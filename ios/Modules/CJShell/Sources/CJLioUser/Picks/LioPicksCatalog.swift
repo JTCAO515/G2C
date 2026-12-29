@@ -102,7 +102,18 @@ struct LioPicksCatalog: Sendable {
         .init(id: "xiamen", zh: "厦门", en: "Xiamen"),
         .init(id: "guilin", zh: "桂林", en: "Guilin"),
         .init(id: "qingdao", zh: "青岛", en: "Qingdao"),
-        .init(id: "kunming", zh: "昆明", en: "Kunming")
+        .init(id: "kunming", zh: "昆明", en: "Kunming"),
+        .init(id: "zhangjiajie", zh: "张家界", en: "Zhangjiajie"),
+        .init(id: "lijiang", zh: "丽江", en: "Lijiang"),
+        .init(id: "dali", zh: "大理", en: "Dali"),
+        .init(id: "jiuzhaigou", zh: "九寨沟", en: "Jiuzhaigou"),
+        .init(id: "wuhan", zh: "武汉", en: "Wuhan"),
+        .init(id: "harbin", zh: "哈尔滨", en: "Harbin"),
+        .init(id: "sanya", zh: "三亚", en: "Sanya"),
+        .init(id: "dunhuang", zh: "敦煌", en: "Dunhuang"),
+        .init(id: "huangshan", zh: "黄山", en: "Huangshan"),
+        .init(id: "tianjin", zh: "天津", en: "Tianjin"),
+        .init(id: "foshan", zh: "佛山", en: "Foshan")
     ]
 
     private static let cityDirectory: [String: LioStayFilter.City] = {

@@ -3,6 +3,122 @@
   "city": "xiamen",
   "places": [
     {
+      "id": "pl_xm_andaz",
+      "city": "xiamen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "厦门安达仕酒店",
+      "name_en": "Andaz Xiamen",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "厦门市思明区湖滨东路101号",
+      "address_en": "101 Hubin East Road, Siming District, Xiamen, Fujian 361004",
+      "address_source": "official",
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/andaz/en-US/xmnaz-andaz-xiamen"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/andaz/en-US/xmnaz-andaz-xiamen",
+      "sources": [
+        "https://www.hyatt.com/andaz/en-US/xmnaz-andaz-xiamen"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "紧邻万象城与地铁枢纽的南洋风现代凯悦设计酒店",
+      "intro_short_en": "Nanyang-modern Andaz next to MixC Xiamen and Hubin East Metro",
+      "intro_long_zh": "位于湖滨东路101号，毗邻厦门万象城与地铁1/3号线湖滨东路站，距厦门火车站近。设计灵感取自鼓浪屿老别墅与花砖元素，深受设计酒店爱好者与海外旅客好评。",
+      "intro_long_en": "Next to MixC Mall and Hubin East Road Metro (Lines 1 & 3), channeling Kulangsu villa motifs and Peranakan tiles into a stylish Hyatt boutique stay.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Hyatt",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.hyatt.com/andaz/en-US/xmnaz-andaz-xiamen"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xm_conrad",
+      "city": "xiamen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "厦门康莱德酒店",
+      "name_en": "Conrad Xiamen",
+      "aliases_zh": [
+        "世茂海峡大厦康莱德酒店"
+      ],
+      "aliases_en": [],
+      "address_zh": "厦门市思明区演武西路186号",
+      "address_en": "186 Yanwuxi Road, Siming District, Xiamen, Fujian 361005",
+      "address_source": "official",
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/ja/hotels/xmncici-conrad-xiamen/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/ja/hotels/xmncici-conrad-xiamen/",
+      "sources": [
+        "https://www.hilton.com/ja/hotels/xmncici-conrad-xiamen/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "坐落双子塔高空的希尔顿奢华酒店，俯瞰鼓浪屿海景",
+      "intro_short_en": "Sky-high Conrad in the Twin Towers overlooking Gulangyu and Shapowei",
+      "intro_long_zh": "位于沙坡尾旁世茂海峡大厦双子塔37至54层，紧邻厦门大学与南普陀寺，拥有俯瞰鼓浪屿与鹭江的标志性海景。希尔顿奢华品牌英文接待成熟（现有库仅收其烹饪体验，本条补齐酒店实体）。",
+      "intro_long_en": "Set high in Xiamen's landmark Twin Towers at 186 Yanwuxi Road beside Shapowei and Xiamen University, offering sweeping sea views toward Gulangyu Island.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Hilton",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.hilton.com/ja/hotels/xmncici-conrad-xiamen/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_xm_exp_conrad_minnan_cooking",
       "city": "xiamen",
       "category": "experience",
@@ -507,6 +623,119 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "福建住建厅核世界遗产街区，厦门轮渡官方旅客说明及本月班次公告确认轮渡入口。高德精确为鼓浪屿岛本身。 岛上开放空间、单个预约场馆和客渡各自运营，不采用单一全岛时段。"
+      }
+    },
+    {
+      "id": "pl_xm_gulangyu_concert_hall",
+      "city": "xiamen",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "鼓浪屿音乐厅",
+      "name_en": "Gulangyu Concert Hall",
+      "aliases_zh": [
+        "鼓浪屿音乐厅演出"
+      ],
+      "aliases_en": [
+        "Kulangsu Concert Hall"
+      ],
+      "address_zh": "厦门市思明区鼓浪屿晃岩路1号",
+      "address_en": "1 Huangyan Road, Kulangsu, Siming District, Xiamen",
+      "address_source": "official",
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.glyylq.cn/",
+          "https://kulangsuisland.org/gulangyu-concert-hall-kulangsu-yin-yue-ting/"
+        ]
+      },
+      "official_url": "https://www.glyylq.cn/",
+      "sources": [
+        "https://www.glyylq.cn/",
+        "https://kulangsuisland.org/gulangyu-concert-hall-kulangsu-yin-yue-ting/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "按当日演出节目单开放，常规公益及特邀音乐会多安排在晚间或周末下午",
+      "hours_source": null,
+      "intro_short_zh": "“钢琴之岛”经典古典音乐厅，常设公益及室内乐演出",
+      "intro_short_en": "Historic chamber music hall at the heart of Piano Island",
+      "intro_long_zh": "坐落于鼓浪屿晃岩路1号，紧邻日光岩与菽庄花园，是体验“音乐之岛”氛围的重要演艺场馆。全年常态举办古典室内乐、钢琴独奏及惠民公益音乐会，上岛后可留意门前或文旅官网当日排期。",
+      "intro_long_en": "Located at 1 Huangyan Road on car-free Kulangsu Island, hosting regular classical chamber concerts, piano recitals, and community performances. Check the day's concert board or official cultural portal.",
+      "booking": "recommended",
+      "booking_channel_zh": "鼓浪屿文化旅游发展中心官方渠道或音乐厅现场公告",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xm_hotel_indigo_harbour",
+      "city": "xiamen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "厦门海港英迪格酒店",
+      "name_en": "Hotel Indigo Xiamen Harbour",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "厦门市思明区鹭江道16号",
+      "address_en": "16 Lujiang Road, Siming District, Xiamen, Fujian 361001",
+      "address_source": "official",
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/hotelindigo/hotels/us/en/xiamen/xmnin/hoteldetail/hotel-reviews"
+        ]
+      },
+      "official_url": "https://www.ihg.com/hotelindigo/hotels/us/en/xiamen/xmnin/hoteldetail/hotel-reviews",
+      "sources": [
+        "https://www.ihg.com/hotelindigo/hotels/us/en/xiamen/xmnin/hoteldetail/hotel-reviews"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "upscale",
+      "intro_short_zh": "鹭江道直面鼓浪屿与中山路步行街的口碑精品酒店",
+      "intro_short_en": "Waterfront boutique hotel on Lujiang Road facing Gulangyu Island",
+      "intro_long_zh": "坐落于鹭江道一线海景位置，隔海正望鼓浪屿，步行即达中山路步行街、八市与和平码头。海外社区 r/travelchina 旅客口碑极佳，兼具位置优势与IHG稳定英文服务。",
+      "intro_long_en": "Positioned directly across the water from Gulangyu on Lujiang Road, steps from Zhongshan Road, Eighth Market, and Heping Wharf. Frequently praised on r/travelchina.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "IHG",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.ihg.com/hotelindigo/hotels/us/en/xiamen/xmnin/hoteldetail/hotel-reviews"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -1074,6 +1303,63 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
         "note": "2026-12-03 补核。鼓浪屿文旅发展中心给出港后路7号与园内钢琴馆。高德 B0250043TN 同园，地图总景区道路描述用晃岩路；与港后路7号馆内钢琴点相距约87米，属同一园区。12月3日16时起临时关闭，官方公告明确次日复开。2026-12-03 按运营方景点页补填开放时间（Claude Code 复核）。"
+      }
+    },
+    {
+      "id": "pl_xm_waldorf_astoria",
+      "city": "xiamen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "厦门华尔道夫酒店",
+      "name_en": "Waldorf Astoria Xiamen",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "厦门市思明区莲花北路1号",
+      "address_en": "1 Lianhua North Road, Siming District, Xiamen, Fujian 361009",
+      "address_source": "official",
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "莲花公园旁融汇南洋庄园格调的希尔顿旗舰顶奢酒店",
+      "intro_short_en": "Nanyang-estate-inspired Waldorf Astoria set beside Lianhua Park",
+      "intro_long_zh": "坐落于思明区莲花北路1号，以优雅的闽南与南洋庄园美学闻名，配设标志性孔雀廊下午茶与精致闽菜餐厅。希尔顿旗下最高端品牌，提供高标准英文私人礼宾服务。",
+      "intro_long_en": "Inspired by classic Nanyang manor architecture at 1 Lianhua North Road, featuring Peacock Alley afternoon tea, refined Minnan dining, and personalized English concierge service.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Hilton",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {

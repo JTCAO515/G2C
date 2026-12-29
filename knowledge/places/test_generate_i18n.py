@@ -66,9 +66,10 @@ def _valid_sidecar(lang='ja', entries=None, **overrides):
 
 def test_canonical_language_constants_match_approved_7_langs():
     assert generate_i18n.CANONICAL_7_LANGS == ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko')
-    assert generate_i18n.SIDECAR_LANGS == ('fr', 'ja', 'ru', 'es', 'ko')
-    assert 'ar' not in generate_i18n.CANONICAL_7_LANGS
-    assert 'zh-Hant' not in generate_i18n.CANONICAL_7_LANGS
+    assert generate_i18n.CANONICAL_8_LANGS == ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko', 'de')
+    assert generate_i18n.SIDECAR_LANGS == ('fr', 'ja', 'ru', 'es', 'ko', 'de')
+    assert 'ar' not in generate_i18n.CANONICAL_8_LANGS
+    assert 'zh-Hant' not in generate_i18n.CANONICAL_8_LANGS
     assert generate_i18n.MAX_BYTES == 1_048_576
 
 
@@ -96,7 +97,7 @@ def test_reads_frozen_lio_places_v1_read_only_and_generates_valid_scaffolds(tmp_
         assert doc['schema'] == 'g2c-places-i18n.1'
         assert doc['base_version'] == 'g2c-places-app.1'
         assert doc['lang'] == lang
-        assert len(doc['entries']) == 474
+        assert len(doc['entries']) == 694
 
     assert generate_i18n.main([
         '--check',
@@ -171,7 +172,7 @@ def test_validate_rejects_malformed_sidecars():
         generate_i18n.validate_sidecar_bytes(_valid_sidecar(schema='g2c-places-i18n.2'), base_ids)
     with pytest.raises(placelib.Invalid, match='base_version'):
         generate_i18n.validate_sidecar_bytes(_valid_sidecar(base_version='g2c-places-app.2'), base_ids)
-    for bad_lang in ('zh', 'en', 'ar', 'de', 'ja-JP'):
+    for bad_lang in ('zh', 'en', 'ar', 'pt', 'ja-JP'):
         with pytest.raises(placelib.Invalid, match='lang'):
             generate_i18n.validate_sidecar_bytes(_valid_sidecar(lang=bad_lang), base_ids)
     with pytest.raises(placelib.Invalid, match='generated_on'):

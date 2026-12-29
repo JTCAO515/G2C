@@ -304,9 +304,29 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
 )
 
 _GENERIC_GOV_HOSTS = frozenset((
-    'english.beijing.gov.cn', 'cpc.people.com.cn', 'www.gov.cn', 'shanghaimuseum.cn', 'www.shanghaimuseum.cn',
+    'english.beijing.gov.cn', 'cpc.people.com.cn', 'www.gov.cn', 'gov.cn',
+    'shanghaimuseum.cn', 'www.shanghaimuseum.cn',
+    'szmuseum.com', 'www.szmuseum.com',
+    'hzzx.gov.cn', 'www.hzzx.gov.cn',
+    'xizang.gov.cn', 'www.xizang.gov.cn',
+    'lijiang.cn', 'www.lijiang.cn',
+    'gz.gov.cn', 'www.gz.gov.cn',
+    'zschina.nanjing.gov.cn',
+    'xinhuanet.com', 'www.xinhuanet.com',
+    'xhby.net', 'www.xhby.net',
+    'hznews.hangzhou.com.cn',
+    'ctnews.com.cn', 'www.ctnews.com.cn',
+    'cq.cnr.cn', 'cnr.cn', 'www.cnr.cn',
+    'm.tibetcti.com', 'tibetcti.com',
 ))
-_EXACT_ONLY_ALIASES = frozenset(('national museum', 'the national museum'))
+_EXACT_ONLY_ALIASES = frozenset((
+    'national museum',
+    'the national museum',
+    'suzhou museum',
+    '苏州博物馆',
+    'guangdong museum',
+    'nanjing museum',
+))
 _audit = logging.getLogger('cj_usage.audit')
 
 
@@ -371,14 +391,17 @@ def _load_official_only_rules() -> tuple[OfficialVenueRule, ...]:
             host = (parsed_u.hostname or '').casefold()
             if not host:
                 continue
-            if host in _GENERIC_GOV_HOSTS:
+            bare = host[4:] if host.startswith('www.') else host
+            if host in _GENERIC_GOV_HOSTS or bare in _GENERIC_GOV_HOSTS:
                 path = (parsed_u.path or '').casefold()
-                if path and path != '/' and (host, path) not in prefixes:
-                    prefixes.append((host, path))
+                if path and path != '/':
+                    for h_var in dict.fromkeys((host, bare, f'www.{bare}' if not bare.startswith('www.') and host.startswith('www.') else host)):
+                        if (h_var, path) not in prefixes:
+                            prefixes.append((h_var, path))
             else:
                 hosts.add(host)
                 if host.startswith('www.'):
-                    hosts.add(host[4:])
+                    hosts.add(bare)
 
         merged_rule = OfficialVenueRule(
             vid,

@@ -12,7 +12,7 @@ enum LioAttractionPartner: Sendable, Equatable {
         let url: URL
     }
 
-    /// Venues that stay on their official channels (aligned 1:1 with all 10 `partner_links: false`
+    /// Venues that stay on their official channels (aligned 1:1 with all 30 `partner_links: false`
     /// venues in `attraction_booking_rules.v1.json` and backend `OFFICIAL_ONLY_RULES`), whatever the rule table says.
     static let officialOnly = [
         "beijing.palace-museum",
@@ -25,6 +25,26 @@ enum LioAttractionPartner: Sendable, Equatable {
         "xian.beilin-museum",
         "chengdu.museum",
         "shanghai.museum-east",
+        "suzhou.suzhou-museum-main",
+        "deyang.sanxingdui-museum",
+        "nanjing.nanjing-museum",
+        "nanjing.sun-yat-sen-mausoleum",
+        "nanjing.nanjing-massacre-memorial",
+        "xiamen.gulangyu-ferry",
+        "xiamen.xiamen-university",
+        "hangzhou.lingyin-feilaifeng",
+        "hangzhou.liangzhu-archaeological-ruins",
+        "hangzhou.zhejiang-provincial-museum",
+        "wuhan.hubei-provincial-museum",
+        "changsha.hunan-museum",
+        "dunhuang.mogao-caves",
+        "lhasa.potala-palace",
+        "beijing.lama-temple",
+        "shanghai.astronomy-museum",
+        "guangzhou.guangdong-museum",
+        "zhengzhou.henan-museum",
+        "lijiang.jade-dragon-snow-mountain-cableway",
+        "chongqing.three-gorges-museum",
     ]
 
     /// True once links carry an affiliate ID (server-side hand-off); the #225 disclosure follows it.

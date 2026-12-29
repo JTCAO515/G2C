@@ -1,0 +1,502 @@
+{
+  "version": "g2c-places.1",
+  "city": "dali",
+  "places": [
+    {
+      "id": "pl_dl_cangshan_cableway",
+      "city": "dali",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "苍山世界地质公园（感通索道 / 洗马潭大索道）",
+      "name_en": "Cangshan Geopark (Gantong & Ximatan Cableways)",
+      "aliases_zh": [
+        "苍山",
+        "洗马潭大索道",
+        "感通索道",
+        "玉带云游路"
+      ],
+      "aliases_en": [
+        "Cangshan Mountain",
+        "Mount Cangshan"
+      ],
+      "address_zh": "云南省大理白族自治州大理市苍山风景名胜区（感通寺旁 / 天龙八部影视城旁）",
+      "address_en": "Cangshan Scenic Area (Gantong Temple / Tianlong Babu Film Studio bases), Dali",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.dali.gov.cn/dlzrmzf/c101724/pc/content/1968887167324360704/content_1968887167324360704.html",
+      "sources": [
+        "https://www.dali.gov.cn/dlzrmzf/c101724/pc/content/1968887167324360704/content_1968887167324360704.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "三条索道票价差异大（100-320元不等）且洗马潭常遇半程运行退差价，故 price_cny 留 null 并在频道说明中给出区间参考。",
+      "subcategory": "park",
+      "hours_zh": "索道常规约09:00-17:00运营（通常15:00前后停止售票上山，大风天气随时停运以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方文旅小程序或授权平台预约（洗马潭全程往返参考约320元，感通约130-170元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "俯瞰苍洱全景的地质公园，感通索道走玉带路、洗马潭索道登3,900米山巅。",
+      "intro_short_en": "Alpine ridge above Erhai Lake via Gantong (mid-trail) or Ximatan (3,900 m) cableways.",
+      "intro_long_zh": "苍山十九峰紧邻大理古城西侧，主要有三条索道：感通索道可接清碧溪与平缓的玉带云游路步行俯瞰洱海，最不易受天气停运；中和索道为露天吊椅直达中和寺；洗马潭大索道则直登近3,900米高山冰川遗迹，但对风速极为敏感且高海拔温差大，须提前预约并备防风保暖外套。",
+      "intro_long_en": "Rising directly behind Dali Old Town, Cangshan offers three cableways: Gantong reaches Qingbi Stream and the easy panoramic Jade Belt Cloud Trail; Zhonghe runs open chairlifts to Zhonghe Temple; Ximatan climbs to ~3,900 m glacial pools (frequently affected by high winds—check daily operations and pack warm layers).",
+      "visit_minutes": 240,
+      "best_time_zh": "上午09:00-11:30山间风力较小且视野通透，下午常起云雾或大风停运",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dl_dali_railway",
+      "city": "dali",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "大理站",
+      "name_en": "Dali Railway Station",
+      "aliases_zh": [
+        "大理高铁站",
+        "大理火车站"
+      ],
+      "aliases_en": [
+        "Dali HSR Station",
+        "Dali Train Station"
+      ],
+      "address_zh": "云南省大理白族自治州大理市下关街道巍山路大理站",
+      "address_en": "Weishan Road, Xiaguan Subdistrict, Dali City, Yunnan",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "大理至丽江动车约1.5-2小时（二等座约72-80元），是滇西北最舒适的跨城方式。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "网约车/出租车至大理古城约35-45分钟，至喜洲古镇约50-60分钟；旺季出站口车流大建议按指引到网约车上车区候车。",
+        "站前乘8路公交或大理古城专线大巴可直达大理古城方向。"
+      ],
+      "to_city_en": [
+        "Taxi or Didi reaches Dali Old Town in ~35–45 min and Xizhou in ~50–60 min; follow signage to designated ride-hailing bays.",
+        "Public Bus 8 and tourist shuttles run directly from the station forecourt toward Dali Old Town."
+      ],
+      "foreigner_tips_zh": [
+        "大理站位于下关新城而非古城旁，返程去赶高铁务必预留至少1小时市区交通与安检时间。",
+        "持12306购票所用护照原件刷证或走人工通道进站，旺季昆明/丽江方向动车建议提前数日购票。"
+      ],
+      "foreigner_tips_en": [
+        "Dali Station sits in Xiaguan, not Old Town—allow at least 1 hour before departure for traffic and security.",
+        "Bring your physical passport for 12306 ticket gates and book Kunming/Lijiang trains early during peak holidays."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dl_erhai_ecological_corridor",
+      "city": "dali",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "洱海生态廊道（西岸骑行绿道）",
+      "name_en": "Erhai Lake Ecological Corridor (West Shore Cycling Greenway)",
+      "aliases_zh": [
+        "洱海生态廊道",
+        "才村码头",
+        "龙龛码头",
+        "磻溪S弯"
+      ],
+      "aliases_en": [
+        "Erhai West Shore Greenway",
+        "Panxi S-Bend"
+      ],
+      "address_zh": "云南省大理白族自治州大理市洱海西岸生态廊道（阳南溪至桃源码头全长约46公里）",
+      "address_en": "Erhai West Shore Ecological Corridor (46 km car-free path from Yangnanxi to Taoyuan), Dali",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dali.gov.cn/dlzrmzf/c101533/pc/content/2123330099988160512/content_2123330099988160512.html"
+        ]
+      },
+      "official_url": "https://www.dali.gov.cn/dlzrmzf/c101533/pc/content/2123330099988160512/content_2123330099988160512.html",
+      "sources": [
+        "https://www.dali.gov.cn/dlzrmzf/c101533/pc/content/2123330099988160512/content_2123330099988160512.html",
+        "https://www.dali.gov.cn/dlzrmzf/mail/detail.html?id=2058103581068636160"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "常见外宾避坑：切勿在古城外租用私人小电驴试图骑进生态廊道（会被入口保安拦下），直接打车到龙龛或才村入口后再扫廊道专属单车最省心。",
+      "subcategory": "park",
+      "hours_zh": "廊道全天免费开放（廊道内官方观光电瓶车及租车点一般白天运营至傍晚，具体以现场为准）",
+      "hours_source": "https://www.dali.gov.cn/dlzrmzf/c101533/pc/content/2123330099988160512/content_2123330099988160512.html",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费开放（部分节点按需小程序预约登记）；租单车或乘观光车现场扫码付费",
+        "booking_url": null
+      },
+      "intro_short_zh": "46公里无车滨湖绿道，严禁外部电动车，西岸才村至喜洲骑行公认最美。",
+      "intro_short_en": "46 km car-free lakeside cycling path; private cars and external e-bikes strictly banned.",
+      "intro_long_zh": "紧贴洱海西岸绵延约46公里的无机动车生态慢行廊道，一侧苍山云影、一侧碧波白族村落，串联龙龛码头、才村、磻溪网红S弯、廊桥与喜洲。大理州政府明确规定廊道内严禁机动车、外部电动自行车及外部共享单车进入，游客仅能步行、扫码租用廊道内部合规单车或乘官方观光车。Reddit海外旅客压倒性推荐西岸骑行胜过商业化更重的东岸。",
+      "intro_long_en": "Stretching ~46 km along Erhai's western shore with Cangshan rising on one side and turquoise waters on the other, this paved car-free greenway links Longkan Pier, Caicun, Panxi S-Bend, and Xizhou. Dali authorities strictly ban private cars, external e-bikes, and outside shared bikes inside—walk, scan official corridor bikes, or hop on official sightseeing carts.",
+      "visit_minutes": 240,
+      "best_time_zh": "清晨龙龛码头看日出与水杉，午后15:00-18:00沿才村—磻溪—喜洲段逆光骑行；紫外线极强必涂防晒",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dl_hilton_resort",
+      "city": "dali",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "大理实力希尔顿酒店",
+      "name_en": "Hilton Dali Resort & Spa",
+      "aliases_zh": [
+        "大理希尔顿酒店"
+      ],
+      "aliases_en": [
+        "Hilton Dali"
+      ],
+      "address_zh": "云南省大理白族自治州大理市七里桥感通路以南（近感通寺与苍山风景区）",
+      "address_en": "South of Gantong Road, Qili Bridge (near Gantong Temple & Cangshan), Dali, Yunnan",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/dlugthi-hilton-dali-resort-and-spa/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/dlugthi-hilton-dali-resort-and-spa/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/dlugthi-hilton-dali-resort-and-spa/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "地处古城与下关之间半坡，往返古城需打车约10-15分钟；按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "苍山半坡感通寺旁的希尔顿全景度假酒店，居高俯瞰苍洱风光。",
+      "intro_short_en": "Hillside Hilton resort at the foot of Cangshan with sweeping views over Erhai Lake.",
+      "intro_long_zh": "坐落于苍山脚下七里桥感通路以南，是大理首家国际品牌五星级度假酒店。地势略高于古城，客房与露台可同时远眺苍山与洱海，配备恒温室内泳池、水疗中心及多间餐厅，支持希尔顿英文官网直订、外卡支付与护照入住，距大理古城南门车程约10-15分钟。",
+      "intro_long_en": "Set on the lower slopes of Cangshan near Gantong Temple, Dali's flagship Hilton resort commands elevated views toward Erhai Lake while sitting ~10–15 min by car from Old Town South Gate. Features an indoor pool, full spa, multiple restaurants, and smooth English Hilton booking.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "希尔顿国际度假标准，英语前台与外宾接待流畅，紧邻感通索道起点",
+        "international_brand": "Hilton Honors",
+        "evidence_zh": "Hilton 全球官网直订页（物业码 dlugthi）确认外宾预订与入住",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/dlugthi-hilton-dali-resort-and-spa/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dl_hotel_indigo_erhai",
+      "city": "dali",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "大理洱海天域英迪格酒店",
+      "name_en": "Hotel Indigo Dali Erhai",
+      "aliases_zh": [
+        "大理英迪格酒店"
+      ],
+      "aliases_en": [
+        "Indigo Dali Erhai"
+      ],
+      "address_zh": "云南省大理白族自治州大理市下关镇滨海大道015号",
+      "address_en": "No. 015 Binhai Avenue, Xiaguan Town, Dali, Yunnan",
+      "address_source": "official",
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/hotelindigo/hotels/us/en/dali/dlude/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/hotelindigo/hotels/us/en/dali/dlude/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/hotelindigo/hotels/us/en/dali/dlude/hoteldetail"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "地处下关海滨而非大理古城内，适合赶早班高铁/飞机或偏爱纯现代一线湖景的住客；去古城打车约30-35分钟。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "洱海南岸一线湖景IHG精品酒店，以白族扎染美学与高空无边泳池著称。",
+      "intro_short_en": "Lakefront IHG boutique hotel showcasing Bai tie-dye design and a rooftop infinity pool.",
+      "intro_long_zh": "位于下关滨海大道015号洱海一线水岸，属洲际酒店集团（IHG），室内设计巧妙融合白族蓝白扎染与“风花雪月”邻间文化，并配备直面苍山洱海的标志性高空无边泳池。距大理高铁站仅约10-15分钟车程，支持英文直订与国际卡支付。",
+      "intro_long_en": "Right along Erhai's southern waterfront at 015 Binhai Avenue (~10–15 min from Dali HSR Station), Hotel Indigo Dali Erhai weaves Bai indigo tie-dye motifs into stylish rooms and a striking rooftop infinity pool facing lake and mountains. Full IHG English direct booking.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "IHG精品设计品牌标准，英语沟通顺畅，临近高铁站赶车极为便利",
+        "international_brand": "IHG One Rewards",
+        "evidence_zh": "IHG 全球英文官网直订页（物业码 dlude）确认外宾预订与海景客房",
+        "evidence": [
+          "https://www.ihg.com/hotelindigo/hotels/us/en/dali/dlude/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dl_linden_centre_xizhou",
+      "city": "dali",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "喜林苑（喜洲古镇杨品相宅）",
+      "name_en": "The Linden Centre (Xizhou Heritage Courtyard Hotel)",
+      "aliases_zh": [
+        "大理喜林苑",
+        "喜洲喜林苑"
+      ],
+      "aliases_en": [
+        "Linden Centre Xizhou"
+      ],
+      "address_zh": "云南省大理白族自治州大理市喜洲镇城北村5号",
+      "address_en": "No. 5 Chengbei Village, Xizhou Town, Dali, Yunnan",
+      "address_source": "official",
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.linden-centre.com/",
+          "https://zh.linden-centre.com/"
+        ]
+      },
+      "official_url": "https://www.linden-centre.com/",
+      "sources": [
+        "https://www.linden-centre.com/",
+        "https://zh.linden-centre.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "喜洲共有杨品相宅总店与宝成府院等多座院落，预订时在官网核对具体院落房型，按规范 price_band 留 null。",
+      "subcategory": "boutique",
+      "intro_short_zh": "全国重点文保白族古宅改建的传奇人文客栈，全英文深度在地文化体验。",
+      "intro_short_en": "Restored heritage Bai courtyard inn in Xizhou prized for English cultural programs.",
+      "intro_long_zh": "由美籍学者林登夫妇保护性修缮喜洲富商杨品相宅（国家级文物保护单位“三坊一照壁、四合五天井”白族建筑群）而成，门前即是大片随四季变色的喜洲稻田/麦田。除住宿外更以高水准英文导览、白族市集探访、扎染及烹饪活动闻名海外旅行圈。",
+      "intro_long_en": "Restored by Brian and Jeanee Linden inside a nationally protected 1940s Bai merchant courtyard facing Xizhou's seasonal rice and wheat fields, The Linden Centre is one of China's most celebrated boutique heritage hotels for international guests, offering immersive English-led market walks, craft visits, and Bai home dining.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "中美跨文化创始团队运营，纯正英语礼宾、文化讲座与周边村落深度活动体验在大理无出其右",
+        "international_brand": "The Linden Centre",
+        "evidence_zh": "喜林苑中英文官网（HTTP 200实测）确认外宾预订、喜洲老宅地址及双语文化项目",
+        "evidence": [
+          "https://www.linden-centre.com/",
+          "https://zh.linden-centre.com/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dl_shaxi_ancient_town_link",
+      "city": "dali",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "沙溪古镇联动（剑川县茶马古道古镇与先锋白族书局）",
+      "name_en": "Shaxi Ancient Town Side-Trip (Tea Horse Road & Librairie Avant-Garde)",
+      "aliases_zh": [
+        "沙溪古镇",
+        "寺登街",
+        "玉津桥",
+        "先锋沙溪白族书局"
+      ],
+      "aliases_en": [
+        "Shaxi Old Town",
+        "Sideng Square"
+      ],
+      "address_zh": "云南省大理白族自治州剑川县沙溪镇（距大理古城公路车程约2-2.5小时）",
+      "address_en": "Shaxi Town, Jianchuan County, Dali Prefecture, Yunnan (~2–2.5h drive north of Dali)",
+      "address_source": null,
+      "district_zh": "剑川县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://m.yunnan.cn/system/2023/08/13/032712019.shtml"
+        ]
+      },
+      "official_url": "https://m.yunnan.cn/system/2023/08/13/032712019.shtml",
+      "sources": [
+        "https://m.yunnan.cn/system/2023/08/13/032712019.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "往返剑川盘山路弯道较多，建议白天行车；也可游完沙溪后直接包车约2小时北上丽江，省去折返大理。",
+      "subcategory": "street",
+      "hours_zh": "古镇全天免费开放；每周五上午为传统赶集日，周边北龙村先锋沙溪白族书局白天开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古镇免门票开放；兴教寺及石宝山石窟另购门票",
+        "booking_url": null
+      },
+      "intro_short_zh": "茶马古道唯一幸存的古集市，保留静谧寺登街、玉津桥与最美乡村书局。",
+      "intro_short_en": "Tranquil preserved Tea Horse Road market town between Dali and Lijiang with Friday Market.",
+      "intro_long_zh": "地处大理与丽江之间的剑川县山谷，被海外旅行者誉为“商业化之前的大理与丽江”，免大门门票。核心涵盖明代寺登街四方街、古戏台、兴教寺与晨雾缭绕的黑潓江玉津桥；附近北龙村老粮仓改建的“先锋沙溪白族书局”更是云南文化地标。交通可乘“大理古城⇄沙溪”旅游直达巴士（约2.5-3小时）或大理/丽江包车中转。",
+      "intro_long_en": "Tucked halfway between Dali and Lijiang (no train—~2–2.5h by direct shuttle bus or private car), Shaxi is hailed by Reddit travelers as Yunnan's most atmospheric Tea Horse Road town. Free to explore, it centers on cobblestone Sideng Square, misty Yujin Bridge, the weekly Friday minority market, and the stunning Librairie Avant-Garde granary bookstore in neighboring Beilong Village.",
+      "visit_minutes": 360,
+      "best_time_zh": "建议住1-2晚避开一日游团，清晨拍玉津桥晨雾，若逢周五务必上午逛传统集市",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dl_three_pagodas",
+      "city": "dali",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "崇圣寺三塔文化旅游区",
+      "name_en": "Chongsheng Temple and the Three Pagodas",
+      "aliases_zh": [
+        "大理三塔",
+        "崇圣寺三塔"
+      ],
+      "aliases_en": [
+        "Three Pagodas of Dali",
+        "Chongsheng Temple"
+      ],
+      "address_zh": "云南省大理白族自治州大理市大理古城北1.5公里苍山应乐峰下",
+      "address_en": "1.5 km north of Dali Old Town at the foot of Cangshan Mountain, Dali, Yunnan",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dalisanta.com/content/read/323.html"
+        ]
+      },
+      "official_url": "https://www.dalisanta.com/content/read/323.html",
+      "sources": [
+        "https://www.dalisanta.com/content/read/323.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "园区从山门到高处大雄宝殿有连续台阶爬升，建议穿舒适鞋或单程乘电瓶车上山、步行下山。",
+      "subcategory": "history",
+      "hours_zh": "常规开放07:30-18:30（18:20停止入场，以官网当日公告为准）",
+      "hours_source": "https://www.dalisanta.com/content/read/323.html",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 75,
+        "closed_weekdays": [],
+        "booking_channel_zh": "崇圣寺三塔官方公众号/官网或现场售票处购票（参考75元，电瓶车另购）",
+        "booking_url": "https://www.dalisanta.com/content/read/323.html"
+      },
+      "intro_short_zh": "始建于唐代南诏的大理5A标志性千年佛塔群，背倚苍山极宏伟。",
+      "intro_short_en": "Iconic 9th-century Nanzhao pagodas backed by Cangshan—Dali's flagship 5A landmark.",
+      "intro_long_zh": "大理历史文化名片，主塔千寻塔始建于唐代南诏国时期，与两座宋代小塔呈鼎足而立，历经千年地震屹立不倒。后方为依山势层层抬升的崇圣寺宏大殿群，三塔倒影公园（聚影池）为经典摄影点。景区距大理古城北门仅约1.5公里，打车或步行均可轻松抵达。",
+      "intro_long_en": "Dali's unmistakable emblem, anchored by the 9th-century Qianxun Pagoda built under the Nanzhao Kingdom and flanked by two Song-era pagodas, with the grand terraced halls of Chongsheng Temple climbing behind toward Cangshan. Only 1.5 km north of Dali Old Town; electric shuttle carts inside are optional.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午08:00-10:30顺光拍摄白塔与苍山背景，避开正午强晒",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

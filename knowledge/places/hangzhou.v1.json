@@ -504,6 +504,128 @@
       }
     },
     {
+      "id": "pl_hz_four_seasons_westlake",
+      "city": "hangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "杭州西子湖四季酒店",
+      "name_en": "Four Seasons Hotel Hangzhou at West Lake",
+      "aliases_zh": [
+        "西子湖四季酒店"
+      ],
+      "aliases_en": [
+        "Four Seasons Hangzhou"
+      ],
+      "address_zh": "杭州市西湖区灵隐路5号",
+      "address_en": "5 Lingyin Road, Xihu District, Hangzhou, Zhejiang 310013",
+      "address_source": "official",
+      "district_zh": "西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.fourseasons.com/hangzhou/"
+        ]
+      },
+      "official_url": "https://www.fourseasons.com/hangzhou/",
+      "sources": [
+        "https://www.fourseasons.com/hangzhou/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "坐落灵隐路江南园林中的顶奢度假酒店",
+      "intro_short_en": "Jiangnan garden sanctuary by West Lake with acclaimed dining",
+      "intro_long_zh": "位于西湖西北侧灵隐路5号，由亭台水榭与私密园林构成，毗邻曲院风荷与杨公堤。馆内拥有知名中餐厅金沙厅，提供高水准英文礼宾服务。",
+      "intro_long_en": "An intimate Jiangnan-style garden resort on West Lake's quiet northwest shore at 5 Lingyin Road, home to Jin Sha restaurant and attentive English-speaking concierge service.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Four Seasons",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.fourseasons.com/hangzhou/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hz_grand_hyatt",
+      "city": "hangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "杭州君悦酒店",
+      "name_en": "Grand Hyatt Hangzhou",
+      "aliases_zh": [
+        "杭州凯悦酒店"
+      ],
+      "aliases_en": [
+        "Grand Hyatt West Lake"
+      ],
+      "address_zh": "杭州市上城区湖滨路28号",
+      "address_en": "28 Hubin Road, Shangcheng District, Hangzhou, Zhejiang 310006",
+      "address_source": "official",
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/en-US/hangz-grand-hyatt-hangzhou"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/grand-hyatt/en-US/hangz-grand-hyatt-hangzhou",
+      "sources": [
+        "https://www.hyatt.com/grand-hyatt/en-US/hangz-grand-hyatt-hangzhou"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "紧邻西湖湖滨步行街的国际品牌五星酒店",
+      "intro_short_en": "Lakeside Grand Hyatt steps from West Lake and Hubin promenade",
+      "intro_long_zh": "位于西湖东岸湖滨路28号，步行可达西湖音乐喷泉及地铁龙翔桥站。凯悦集团旗下豪华酒店，英文服务成熟，适合首次到访杭州的海外旅客。",
+      "intro_long_en": "Set directly on West Lake's eastern shore at 28 Hubin Road, steps from the musical fountain and Longxiangqiao Metro. Reliable international service for first-time visitors.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Hyatt",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/en-US/hangz-grand-hyatt-hangzhou"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_hz_greentea_xihu_flagship",
       "city": "hangzhou",
       "category": "food",
@@ -957,6 +1079,61 @@
       }
     },
     {
+      "id": "pl_hz_jinsha_four_seasons",
+      "city": "hangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "金沙厅（杭州西子湖四季酒店）",
+      "name_en": "Jin Sha at Four Seasons Hangzhou",
+      "aliases_zh": [
+        "四季酒店金沙厅"
+      ],
+      "aliases_en": [
+        "Jin Sha"
+      ],
+      "address_zh": "杭州市西湖区灵隐路5号杭州西子湖四季酒店1楼",
+      "address_en": "1F, Four Seasons Hotel Hangzhou at West Lake, 5 Lingyin Road, Xihu District, Hangzhou",
+      "address_source": "official",
+      "district_zh": "西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fourseasons.com/zh/hangzhou/dining/restaurants/jin_sha/"
+        ]
+      },
+      "official_url": "https://www.fourseasons.com/zh/hangzhou/dining/restaurants/jin_sha/",
+      "sources": [
+        "https://www.fourseasons.com/zh/hangzhou/dining/restaurants/jin_sha/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "fine_dining",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "西湖园林内的知名高端中餐厅，需提前订位",
+      "intro_short_en": "Acclaimed Jiangnan and Cantonese fine dining inside Four Seasons",
+      "intro_long_zh": "位于杭州西子湖四季酒店内，主打时令江浙风味与精致粤菜，具备完善英文菜单与侍酒服务，并可提前沟通素食安排。热门日期需提前数周向酒店预订。",
+      "intro_long_en": "Set inside Four Seasons Hotel Hangzhou at West Lake, Jin Sha serves refined seasonal Jiangnan and Cantonese dishes with English service; advance reservation is essential.",
+      "cuisine_zh": "精致江浙菜与粤菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_hz_joycity_gongshu",
       "city": "hangzhou",
       "category": "shopping",
@@ -1275,6 +1452,180 @@
       }
     },
     {
+      "id": "pl_hz_lingyin_feilaifeng",
+      "city": "hangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "灵隐飞来峰景区（灵隐寺）",
+      "name_en": "Lingyin Temple & Feilai Peak Scenic Area",
+      "aliases_zh": [
+        "灵隐寺",
+        "飞来峰景区"
+      ],
+      "aliases_en": [
+        "Lingyin Temple",
+        "Feilai Feng"
+      ],
+      "address_zh": "杭州市西湖区灵隐路法云弄1号",
+      "address_en": "1 Fayun Lane, Lingyin Road, Xihu District, Hangzhou",
+      "address_source": "official",
+      "district_zh": "西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+          "https://hznews.hangzhou.com.cn/chengshi/content/2025-11/19/content_9126895.htm"
+        ]
+      },
+      "official_url": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+      "sources": [
+        "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+        "https://hznews.hangzhou.com.cn/chengshi/content/2025-11/19/content_9126895.htm"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "原45元飞来峰门票及30元灵隐寺香花券政策已于2025年12月1日取消并改为免票预约制。",
+      "subcategory": "history",
+      "hours_zh": "07:30-17:30（17:00停止检票入园，以官方当日公告为准）",
+      "hours_source": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信/支付宝「杭州灵隐飞来峰」官方小程序实名分时预约",
+        "booking_url": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm"
+      },
+      "intro_short_zh": "千年古刹与石窟造像，2025年12月起免门票须预约",
+      "intro_short_en": "Historic Buddhist temple & cliff carvings; free since Dec 2025 with booking",
+      "intro_long_zh": "自2025年12月1日起，灵隐飞来峰景区（含灵隐寺、永福寺、韬光寺）实行免大门票与实名分时预约制。可提前7日每日08:00通过官方小程序预约，带证件原件核验入园。",
+      "intro_long_en": "From Dec 1, 2025, Feilai Peak (including Lingyin, Yongfu, and Taoguang temples) offers free entry with mandatory timed real-name booking up to 7 days ahead at 08:00.",
+      "visit_minutes": 180,
+      "best_time_zh": "提前7日早08:00抢约上午场，避开初一十五与节假日高峰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hz_louwailou_gushan",
+      "city": "hangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "楼外楼（孤山路店）",
+      "name_en": "Lou Wai Lou (Gushan Road)",
+      "aliases_zh": [
+        "杭州楼外楼"
+      ],
+      "aliases_en": [
+        "Louwailou Restaurant"
+      ],
+      "address_zh": "杭州市西湖区孤山路30号",
+      "address_en": "30 Gushan Road, West Lake Scenic Area, Xihu District, Hangzhou",
+      "address_source": "official",
+      "district_zh": "西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ywhz.hangzhou.com.cn/scms/content/content_6218775.htm",
+          "https://www.hzarchives.org.cn/info/6880"
+        ]
+      },
+      "official_url": "https://ywhz.hangzhou.com.cn/scms/content/content_6218775.htm",
+      "sources": [
+        "https://ywhz.hangzhou.com.cn/scms/content/content_6218775.htm",
+        "https://www.hzarchives.org.cn/info/6880"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "始创于1848年的西湖孤山百年杭帮菜名店",
+      "intro_short_en": "Historic 1848 Hangzhou cuisine landmark overlooking West Lake",
+      "intro_long_zh": "坐落于西湖孤山南麓孤山路30号，创于清道光年间，是中华老字号与传统杭帮菜代表，招牌菜包括西湖醋鱼、东坡肉与龙井虾仁。节假日客流大建议错峰。",
+      "intro_long_en": "Founded in 1848 on Gushan Island overlooking West Lake, this China Time-Honored Brand serves classic Hangzhou dishes including West Lake vinegar fish and Dongpo pork.",
+      "cuisine_zh": "传统杭帮菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hz_meijiawu_tea_village",
+      "city": "hangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "梅家坞茶文化村",
+      "name_en": "Meijiawu Tea Culture Village",
+      "aliases_zh": [
+        "梅家坞"
+      ],
+      "aliases_en": [
+        "Meijiawu Tea Plantation"
+      ],
+      "address_zh": "杭州市西湖区梅灵南路梅家坞村",
+      "address_en": "Meijiawu Village, Meiling South Road, Xihu District, Hangzhou",
+      "address_source": null,
+      "district_zh": "西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ywhz.hangzhou.com.cn/scms/content/content_6218777.htm"
+        ]
+      },
+      "official_url": "https://ywhz.hangzhou.com.cn/scms/content/content_6218777.htm",
+      "sources": [
+        "https://ywhz.hangzhou.com.cn/scms/content/content_6218777.htm"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tea",
+      "hours_zh": "村落全天开放，茶室与采茶体验以各商户及春茶季节为准",
+      "hours_source": null,
+      "intro_short_zh": "西湖龙井核心产区梯田茶村，适合品茗与茶园漫步",
+      "intro_short_en": "Terraced West Lake Longjing tea village for tasting and valley walks",
+      "intro_long_zh": "位于西湖西南群山间的西湖龙井核心产区，连片梯田茶园与农家茶室交错。3月下旬至4月清明前后可观春茶采炒，平时也适合清幽品茶并顺路游览云栖竹径。买茶前建议先问清斤两单价。",
+      "intro_long_en": "Set in a lush valley southwest of West Lake, Meijiawu is a core Longjing tea-growing village with terraced hillsides and teahouses. Best in spring harvest (late Mar–Apr); confirm tea prices by weight before buying.",
+      "booking": "none",
+      "booking_channel_zh": null,
+      "duration_minutes": 150,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_hz_midtown_shangrila",
       "city": "hangzhou",
       "category": "hotel",
@@ -1340,6 +1691,63 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "酒店官方到店页与高德 close 的酒店本体门牌一致；同一物业有英文入住指导和官网直订。含早餐方案参考起价人民币1166元每晚。"
+      }
+    },
+    {
+      "id": "pl_hz_park_hyatt",
+      "city": "hangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "杭州柏悦酒店",
+      "name_en": "Park Hyatt Hangzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "杭州市上城区钱江路1366号",
+      "address_en": "1366 Qianjiang Road, Shangcheng District, Hangzhou, Zhejiang 310020",
+      "address_source": "official",
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/hanph-park-hyatt-hangzhou/dining"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/park-hyatt/en-US/hanph-park-hyatt-hangzhou/dining",
+      "sources": [
+        "https://www.hyatt.com/park-hyatt/en-US/hanph-park-hyatt-hangzhou/dining"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "钱江新城万象城高空现代江南风奢华酒店",
+      "intro_short_en": "High-rise Park Hyatt in Qianjiang New City atop MixC",
+      "intro_long_zh": "坐落于钱江新城万象城高区，俯瞰钱塘江景并直连大型商场与地铁。适合偏好高空现代设计与便捷高铁/商务接驳的海外旅客。",
+      "intro_long_en": "Occupying the upper floors of the MixC complex in Qianjiang New City with sweeping Qiantang River views and direct mall and metro access.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Hyatt",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/hanph-park-hyatt-hangzhou/dining"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -1530,6 +1938,57 @@
       }
     },
     {
+      "id": "pl_hz_wangxingji_hefang",
+      "city": "hangzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "王星记扇庄（河坊街店）",
+      "name_en": "Wangxingji Fan Shop (Hefang Street)",
+      "aliases_zh": [
+        "杭州王星记"
+      ],
+      "aliases_en": [
+        "Wang Xing Ji Fans"
+      ],
+      "address_zh": "杭州市上城区河坊街203-205号",
+      "address_en": "203-205 Hefang Street, Shangcheng District, Hangzhou",
+      "address_source": "official",
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ywhz.hangzhou.com.cn/gmwy/content/content_6219849.htm",
+          "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm"
+        ]
+      },
+      "official_url": "https://ywhz.hangzhou.com.cn/gmwy/content/content_6219849.htm",
+      "sources": [
+        "https://ywhz.hangzhou.com.cn/gmwy/content/content_6219849.htm",
+        "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "souvenir",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "清河坊街上的百年非遗制扇老字号，便携伴手礼优选",
+      "intro_short_en": "Century-old Hangzhou folding-fan craft shop on historic Hefang Street",
+      "intro_long_zh": "始创于1875年的中华老字号，以黑纸扇、檀香扇与绢扇闻名，是杭州代表性非遗工艺。河坊街门店方便海外旅客选购轻巧易携带的传统手信，可顺路漫步清河坊历史街区。",
+      "intro_long_en": "Founded in 1875, Wangxingji is famed for black-paper, sandalwood, and silk folding fans. Its Hefang Street shop offers compact, suitcase-friendly gifts in the historic quarter.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_hz_xixi",
       "city": "hangzhou",
       "category": "attraction",
@@ -1594,6 +2053,61 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "杭州市府参观资料和政府地址资料确认周家村入口及天目山路518号，高德 exact 同址。 公开时段资料所指分区或线路不同；另有可核的周家村电瓶船路线，未核到可适用于整个公园的统一时段。"
+      }
+    },
+    {
+      "id": "pl_hz_zhiweiguan_renhe",
+      "city": "hangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "知味观（仁和路总店）",
+      "name_en": "Zhiweiguan (Renhe Road Flagship)",
+      "aliases_zh": [
+        "知味观湖滨总店"
+      ],
+      "aliases_en": [
+        "Zhi Wei Guan"
+      ],
+      "address_zh": "杭州市上城区仁和路83号",
+      "address_en": "83 Renhe Road, Shangcheng District, Hangzhou",
+      "address_source": "official",
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/41ad41ba213349ffa17ebb1377b43267.pdf"
+        ]
+      },
+      "official_url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/41ad41ba213349ffa17ebb1377b43267.pdf",
+      "sources": [
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/41ad41ba213349ffa17ebb1377b43267.pdf"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "湖滨商圈老字号，一楼小吃点心二楼杭帮正餐",
+      "intro_short_en": "Classic Hangzhou snack hall and dining room near West Lake",
+      "intro_long_zh": "位于湖滨商圈仁和路83号，近地铁龙翔桥站。一楼供应小笼包、猫耳朵、片儿川等传统小吃，楼上可点杭帮炒菜，是单人或家庭尝鲜杭味的高效选择。",
+      "intro_long_en": "Close to Longxiangqiao Metro at 83 Renhe Road, Zhiweiguan pairs a bustling ground-floor dim sum and noodle hall with upstairs Hangzhou dining.",
+      "cuisine_zh": "杭帮小吃与传统菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     }
   ]

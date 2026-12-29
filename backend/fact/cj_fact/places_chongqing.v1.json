@@ -2077,19 +2077,19 @@
         "https://whlyw.cq.gov.cn/zwgk_221/zfxxgkml/jyta_205577/202601/t20260106_15295091.html",
         "https://www.cq.gov.cn/ywdt/bmts/202407/t20240726_13434309.html"
       ],
-      "checked_on": "2026-12-03",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": "通常免费免预约，节假日客流较大时按景区现场导向入园。",
       "subcategory": "landmark",
-      "hours_zh": "11:00–23:00，以景区当天公告为准。",
+      "hours_zh": "街区全天免费开放，核心商铺11:00-23:00；夜景亮灯约冬季18:30/夏季19:30至23:00（节假日微调）",
       "hours_source": "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
       "ticket": {
         "booking": "none",
-        "passport_required": null,
+        "passport_required": true,
         "price_cny": 0,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "closed_weekdays": [],
+        "booking_channel_zh": "完全免费免票（仅重大节假日高峰通过官方小程序免费预约）",
+        "booking_url": "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html"
       },
       "intro_short_zh": "在嘉陵江边看洪崖洞的层叠吊脚楼",
       "intro_short_en": "See Hongyadong's stacked riverside buildings beside the Jialing.",
@@ -2147,19 +2147,19 @@
         "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
         "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "low",
       "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
       "subcategory": "history",
-      "hours_zh": "09:00–18:00，17:00停售。",
+      "hours_zh": "每日09:00-18:00（17:00停止售票及入馆；特殊节庆调整以现场公告为准）",
       "hours_source": "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 30,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场售票处或授权旅游平台",
+        "booking_url": "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12510896.html"
       },
       "intro_short_zh": "在湖广会馆看会馆院落与戏台",
       "intro_short_en": "Explore courtyards and stages at Huguang Guild Hall.",
@@ -2236,6 +2236,72 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "九龙仓自有投资物业及项目资料确认独立商场和营业主体，高德商场点位核对通过。单独酒店资料及未证实外语服务移除"
+      }
+    },
+    {
+      "id": "pl_cq_intercontinental_raffles",
+      "city": "chongqing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "重庆来福士洲际酒店",
+      "name_en": "InterContinental Chongqing Raffles City",
+      "aliases_zh": [
+        "来福士洲际"
+      ],
+      "aliases_en": [
+        "IC Chongqing Raffles City"
+      ],
+      "address_zh": "重庆市渝中区长江滨江路2号",
+      "address_en": "2 Yangtze River Binjiang Road, Yuzhong District, Chongqing",
+      "address_source": "official",
+      "district_zh": "渝中区",
+      "nearest_metro": {
+        "station_zh": "朝天门站",
+        "station_en": "Chaotianmen",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/chongqing/chghb/hoteldetail/dining"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/chongqing/chghb/hoteldetail/dining",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/chongqing/chghb/hoteldetail/dining"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "雄踞朝天门“水晶连廊”高空的山城赛博地标酒店",
+      "intro_short_en": "Iconic luxury hotel spanning the horizontal Crystal skybridge above Chaotianmen.",
+      "intro_long_zh": "位于长江与嘉陵江交汇的朝天门来福士广场高空，大堂与餐厅设于250米高横向“水晶连廊”内，饱览两江夜景，是访渝外宾最具辨识度的奢华之选。",
+      "intro_long_en": "Perched at the confluence of the Yangtze and Jialing rivers, this InterContinental places its sky lobby and dining inside Raffles City's dramatic 250m-high Crystal skybridge.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "InterContinental (IHG)",
+        "evidence_zh": "IHG洲际官网英文直订与朝天门地标国际接待",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/chongqing/chghb/hoteldetail/dining"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -2922,6 +2988,72 @@
       }
     },
     {
+      "id": "pl_cq_regent_chongqing",
+      "city": "chongqing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "重庆丽晶酒店",
+      "name_en": "Regent Chongqing",
+      "aliases_zh": [
+        "江北嘴丽晶酒店"
+      ],
+      "aliases_en": [
+        "Regent Hotel Chongqing"
+      ],
+      "address_zh": "重庆市江北区金沙门路66号",
+      "address_en": "66 Jinshamen Road, Jiangbei District, Chongqing",
+      "address_source": "official",
+      "district_zh": "江北区",
+      "nearest_metro": {
+        "station_zh": "大剧院站",
+        "station_en": "Grand Theater",
+        "line": "Line 6",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/regent/hotels/us/en/chongqing/ckgrh/hoteldetail/rooms-and-suites"
+        ]
+      },
+      "official_url": "https://www.ihg.com/regent/hotels/us/en/chongqing/ckgrh/hoteldetail/rooms-and-suites",
+      "sources": [
+        "https://www.ihg.com/regent/hotels/us/en/chongqing/ckgrh/hoteldetail/rooms-and-suites"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "江北嘴隔江正览洪崖洞与渝中半岛夜景的奢华酒店",
+      "intro_short_en": "Ultra-luxury IHG Regent on the Jiangbeizui riverfront facing Hongyadong's glowing skyline.",
+      "intro_long_zh": "坐落于嘉陵江北岸江北嘴中央商务区，江景房与七楼江景露台可无遮挡欣赏对岸洪崖洞、千厮门大桥与渝中摩天楼群，服务细腻周到。",
+      "intro_long_en": "Facing Yuzhong Peninsula across the Jialing River in Jiangbeizui, Regent Chongqing delivers unobstructed views of Hongyadong and Qiansimen Bridge with acclaimed IHG luxury service.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Regent (IHG)",
+        "evidence_zh": "IHG丽晶官网英文直订与江北嘴旗舰国际接待",
+        "evidence": [
+          "https://www.ihg.com/regent/hotels/us/en/chongqing/ckgrh/hoteldetail/rooms-and-suites"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_cq_renmin_dalitang",
       "city": "chongqing",
       "category": "attraction",
@@ -3081,23 +3213,24 @@
         "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
         "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
         "https://www.3gmuseum.cn/",
-        "https://www.3gmuseum.cn/web/article/1430008791799242752/web/content_1430008791799242752.html"
+        "https://www.3gmuseum.cn/web/article/1430008791799242752/web/content_1430008791799242752.html",
+        "https://cq.cnr.cn/jiaodiantu/20251002/t20251002_527383779.shtml"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": "馆方取消预约，入馆仍需出示有效证件。",
       "subcategory": "museum",
-      "hours_zh": "周二至周日09:00–17:00，16:00停止入场，16:45开始清场；周一闭馆（法定节假日除外）。",
+      "hours_zh": "周二至周日09:00-17:00（16:00-16:30停止入场，16:45清场）；每周一闭馆（法定节假日除外）",
       "hours_source": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html",
       "ticket": {
         "booking": "none",
-        "passport_required": null,
+        "passport_required": true,
         "price_cny": 0,
         "closed_weekdays": [
           1
         ],
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking_channel_zh": "日常免预约（外宾携护照现场登记或通过官微扫码领入场码）",
+        "booking_url": "https://www.3gmuseum.cn/"
       },
       "intro_short_zh": "用三峡博物馆展陈认识长江与重庆",
       "intro_short_en": "Explore Yangtze and Chongqing history at the Three Gorges Museum.",
@@ -4043,6 +4176,64 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "龙湖商业运营方及住建部门核对大坪时代天街和到访地址；保留高德同名商场，外语服务留空"
+      }
+    },
+    {
+      "id": "pl_cq_two_rivers_night_cruise",
+      "city": "chongqing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "重庆两江游官方夜游船",
+      "name_en": "Chongqing Two Rivers Night Cruise (Official)",
+      "aliases_zh": [
+        "两江夜游",
+        "朝天门两江游"
+      ],
+      "aliases_en": [
+        "Two Rivers Night Cruise Chongqing"
+      ],
+      "address_zh": "重庆市渝中区朝天门码头 / 洪崖洞客运码头",
+      "address_en": "Chaotianmen Pier / Hongyadong Passenger Pier, Yuzhong District, Chongqing",
+      "address_source": null,
+      "district_zh": "渝中区",
+      "nearest_metro": {
+        "station_zh": "朝天门站",
+        "station_en": "Chaotianmen",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.liangjiangyou.com/",
+      "sources": [
+        "https://www.liangjiangyou.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "常规18:50-21:30/22:00滚动发船（约30分钟一班，具体依水位天气及购票凭证）",
+      "hours_source": "https://www.liangjiangyou.com/",
+      "intro_short_zh": "夜航长江与嘉陵江，全景饱览山城8D赛博天际线",
+      "intro_short_en": "Night cruise along the Yangtze and Jialing rivers showcasing Chongqing's glowing skyline.",
+      "intro_long_zh": "从朝天门或洪崖洞码头启航的官方两江游船，45-60分钟环游长江与嘉陵江交汇核心段，将洪崖洞吊脚楼、来福士与江北嘴灯光秀尽收眼底。",
+      "intro_long_en": "Sailing 45-60 minutes from Chaotianmen or Hongyadong piers, official Two Rivers night cruises offer prime panoramic views of Hongyadong, Raffles City, and Jiangbeizui.",
+      "booking": "recommended",
+      "booking_channel_zh": "重庆两江游官网 liangjiangyou.com、官方小程序或授权OTA实名购票",
+      "duration_minutes": 55,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {

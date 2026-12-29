@@ -414,8 +414,9 @@ struct LioCommerceC2Tests {
             "chengdu.museum",
             "shanghai.museum-east",
         ]
-        #expect(LioAffiliateLinkBuilder.officialOnlyVenueIDs == expected10)
-        for id in expected10 {
+        #expect(expected10.isSubset(of: LioAffiliateLinkBuilder.officialOnlyVenueIDs))
+        #expect(LioAffiliateLinkBuilder.officialOnlyVenueIDs.count == 30)
+        for id in LioAffiliateLinkBuilder.officialOnlyVenueIDs {
             #expect(LioAffiliateLinkBuilder.build(baseURL: tripSearch, partner: .tripCom, venueID: id, config: config) == nil, "\(id)")
         }
 
@@ -604,6 +605,100 @@ struct LioCommerceC2Tests {
         for scenario in LioAntiScamData.scenarios {
             #expect(scenario.showCardContent.hasFace)
             #expect(!scenario.showCardContent.english.isEmpty)
+        }
+    }
+
+    @Test func all30OfficialOnlyURLsAndRedirectWrapsBlockedWhileGenericHostsAndIndependentMuseumsStayUnblocked() throws {
+        let config = LioAffiliateConfig(tripComAllianceID: "111", tripComSID: "222", klookAID: "333", travelpayoutsMarker: "444")
+        let exclusiveRules = LioAttractionBookingRule.all.filter { !$0.partnerLinks }
+        #expect(exclusiveRules.count == 30)
+
+        // P0-2: Every single one of the 30 official-exclusive venues MUST be blocked by URL-only AND Trip.com/Klook redirect wraps.
+        for rule in exclusiveRules {
+            let directURL = rule.officialChannel.url
+            #expect(
+                LioAffiliateLinkBuilder.build(baseURL: directURL, partner: .tripCom, config: config) == nil,
+                "URL-only Trip.com bypass for \(rule.id): \(directURL.absoluteString)"
+            )
+            #expect(
+                LioAffiliateLinkBuilder.build(baseURL: directURL, partner: .klook, config: config) == nil,
+                "URL-only Klook bypass for \(rule.id): \(directURL.absoluteString)"
+            )
+            let encoded = try #require(
+                directURL.absoluteString.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
+            )
+            let tripWrap = try #require(URL(string: "https://www.trip.com/redirect?url=\(encoded)"))
+            let klookWrap = try #require(URL(string: "https://www.klook.com/redirect?target=\(encoded)"))
+            #expect(
+                LioAffiliateLinkBuilder.build(baseURL: tripWrap, partner: .tripCom, config: config) == nil,
+                "Trip.com redirect-wrap bypass for \(rule.id): \(tripWrap.absoluteString)"
+            )
+            #expect(
+                LioAffiliateLinkBuilder.build(baseURL: klookWrap, partner: .klook, config: config) == nil,
+                "Klook redirect-wrap bypass for \(rule.id): \(klookWrap.absoluteString)"
+            )
+        }
+
+        // Explicitly confirm the 5 shared-host exclusive venues flagged in R1.
+        let fiveSharedHostURLs = [
+            "https://www.szmuseum.com/News/Index/OpenGuide",
+            "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+            "https://www.xizang.gov.cn/zwgk/xxfb/gsgg_428/201902/t20190223_61151.html",
+            "https://english.beijing.gov.cn/latest/news/202201/t20220106_2584077.html",
+            "https://www.lijiang.cn/article/133126.html",
+        ]
+        for raw in fiveSharedHostURLs {
+            let u = try #require(URL(string: raw))
+            #expect(LioAffiliateLinkBuilder.build(baseURL: u, partner: .tripCom, config: config) == nil, "Missed shared-host URL \(raw)")
+        }
+
+        // P0-3: Unrelated Guangzhou/Nanjing/news URLs on shared gov/media hosts MUST NOT be falsely blocked.
+        let unrelatedSharedHostURLs = [
+            "https://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_9813546.html",
+            "https://www.gz.gov.cn/zwgk/unrelated.html",
+            "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
+            "https://www.xinhuanet.com/travel/2026/unrelated.htm",
+            "https://www.xhby.net/content/unrelated.html",
+            "https://hznews.hangzhou.com.cn/chengshi/unrelated.htm",
+            "https://www.ctnews.com.cn/dongtai/unrelated.html",
+            "https://cq.cnr.cn/news/unrelated.shtml",
+            "https://m.tibetcti.com/unrelated",
+        ]
+        for raw in unrelatedSharedHostURLs {
+            let u = try #require(URL(string: raw))
+            #expect(
+                LioAffiliateLinkBuilder.build(baseURL: u, partner: .tripCom, config: config) != nil,
+                "Unrelated shared-host URL falsely blocked: \(raw)"
+            )
+        }
+
+        // P1-2: Independent museums NOT blocked by generic substring aliases, while exact names ARE blocked.
+        let tripGeneric = try #require(URL(string: "https://www.trip.com/things-to-do/list?keyword=museum"))
+        let independentMuseums: [(id: String, zh: String, en: String)] = [
+            ("pl_su_suzhou_bowuguan_xi", "苏州博物馆西馆", "Suzhou Museum, West Branch"),
+            ("pl_gz_guangdong_meishuguan", "广东美术馆（白鹅潭馆区）", "Guangdong Museum of Art (Bai'etan)"),
+            ("pl_nj_nanjing_gushengwu", "南京古生物博物馆", "Nanjing Museum of Paleontology"),
+        ]
+        for m in independentMuseums {
+            #expect(
+                !LioAffiliateLinkBuilder.isOfficialOnlyVenue(id: m.id, nameZH: m.zh, nameEN: m.en),
+                "Independent museum falsely marked official-only: \(m.id)"
+            )
+            #expect(
+                LioAffiliateLinkBuilder.build(
+                    baseURL: tripGeneric,
+                    partner: .tripCom,
+                    venueID: m.id,
+                    venueNameZH: m.zh,
+                    venueNameEN: m.en,
+                    config: config
+                ) != nil,
+                "Independent museum partner link falsely blocked: \(m.id)"
+            )
+        }
+        for exactPair in [("苏州博物馆", "Suzhou Museum"), ("广东省博物馆", "Guangdong Museum"), ("南京博物院", "Nanjing Museum")] {
+            #expect(LioAffiliateLinkBuilder.isOfficialOnlyVenue(id: "custom", nameZH: exactPair.0, nameEN: ""))
+            #expect(LioAffiliateLinkBuilder.isOfficialOnlyVenue(id: "custom", nameZH: "", nameEN: exactPair.1))
         }
     }
 }

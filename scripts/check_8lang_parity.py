@@ -291,7 +291,17 @@ def check_ios(root: Path) -> list[str]:
                 elif loc not in ("en", "zh-Hans") and v == en_keys.get(k):
                     errors.append(f"ios/App/{loc}.lproj/InfoPlist.strings value for {k} copied verbatim from English")
 
-    # 3. 6 place sidecars byte-synced & 474 entries each
+    # 3. 6 place sidecars byte-synced & 100% aligned with bundled LioPlaces.v1.json
+    base_places_path = root / "ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json"
+    if not base_places_path.exists():
+        errors.append(f"Missing {base_places_path.relative_to(root)}")
+        base_place_ids: set[str] = set()
+    else:
+        base_places_doc = json.loads(base_places_path.read_text(encoding="utf-8"))
+        base_place_ids = {p["id"] for p in base_places_doc.get("places", [])}
+        if len(base_place_ids) < 694:
+            errors.append(f"LioPlaces.v1.json regressed below 694 places (found {len(base_place_ids)})")
+
     knowledge_dir = root / "knowledge/places/i18n"
     bundle_dir = root / "ios/Modules/CJShell/Sources/CJLioUser/Resources/I18n"
     for lang in SIDECAR_LANGS:
@@ -310,8 +320,14 @@ def check_ios(root: Path) -> list[str]:
             errors.append(f"Place sidecar drift between knowledge/ and Resources/I18n/: {fname}")
         doc = json.loads(k_bytes.decode("utf-8"))
         entries = doc.get("entries", {})
-        if len(entries) != 474:
-            errors.append(f"{fname}: expected 474 entries, found {len(entries)}")
+        if base_place_ids and set(entries.keys()) != base_place_ids:
+            missing_ids = sorted(base_place_ids - set(entries.keys()))
+            extra_ids = sorted(set(entries.keys()) - base_place_ids)
+            errors.append(
+                f"{fname}: entry key mismatch vs LioPlaces.v1.json "
+                f"(entries={len(entries)}, base={len(base_place_ids)}, "
+                f"missing={len(missing_ids)}, extra={len(extra_ids)})"
+            )
 
     # 4. Every Swift file under ios/ with `case .korean` must also handle `.german`
     ios_dir = root / "ios"

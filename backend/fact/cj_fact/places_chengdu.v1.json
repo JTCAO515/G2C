@@ -588,6 +588,115 @@
       }
     },
     {
+      "id": "pl_cd_chengdu_ifs",
+      "city": "chengdu",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "成都国际金融中心（成都IFS）",
+      "name_en": "Chengdu IFS",
+      "aliases_zh": [
+        "成都IFS",
+        "爬墙熊猫"
+      ],
+      "aliases_en": [
+        "International Finance Square Chengdu"
+      ],
+      "address_zh": "成都市锦江区红星路三段1号",
+      "address_en": "1 Section 3 Hongxing Road, Jinjiang District, Chengdu",
+      "address_source": "official",
+      "district_zh": "锦江区",
+      "nearest_metro": {
+        "station_zh": "春熙路站",
+        "station_en": "Chunxi Road",
+        "line": "Line 2 / Line 3",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.cdifs.cn/en/homepage-en"
+        ]
+      },
+      "official_url": "https://www.cdifs.cn/en/homepage-en",
+      "sources": [
+        "https://www.cdifs.cn/en/homepage-en"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": "10:00-22:00（以商场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "春熙路巨型爬墙熊猫地标与高端离境退税购物中心",
+      "intro_short_en": "Chunxi Road luxury landmark famed for its giant climbing panda sculpture and tax refunds.",
+      "intro_long_zh": "与成都太古里隔街相望的九龙仓旗舰商业，建筑外墙的巨型爬墙熊猫装置是成都必拍城市符号，馆内支持众多一线国际品牌离境退税服务。",
+      "intro_long_en": "Facing Taikoo Li above Chunxi Road Metro, Chengdu IFS is famous for Lawrence Argent's giant climbing panda on its 7F rooftop garden plus luxury boutiques with departure tax refunds.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cd_chengdu_skp",
+      "city": "chengdu",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "成都SKP",
+      "name_en": "SKP Chengdu",
+      "aliases_zh": [
+        "SKP成都"
+      ],
+      "aliases_en": [
+        "Chengdu SKP"
+      ],
+      "address_zh": "成都市武侯区（高新区）天府大道北段2001号",
+      "address_en": "2001 North Section of Tianfu Avenue, High-Tech Zone, Chengdu",
+      "address_source": "official",
+      "district_zh": "武侯区",
+      "nearest_metro": {
+        "station_zh": "锦城广场东站",
+        "station_en": "Jincheng Plaza East",
+        "line": "Line 18",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://skp-beijing.com/shop?c=chengdu"
+        ]
+      },
+      "official_url": "https://skp-beijing.com/shop?c=chengdu",
+      "sources": [
+        "https://skp-beijing.com/shop?c=chengdu"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": "10:00-22:00（以商场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "城南下沉式景观公园奢华商场与夜间水幕地标",
+      "intro_short_en": "Sunken park-roof luxury complex on Airport Line 18 famed for its illuminated water towers.",
+      "intro_long_zh": "坐落于天府大道北段2001号，地面为开放式城市景观公园与标志性水柱塔，地下汇集顶级奢华零售与 SKP-S，地铁18号线可直达天府国际机场。",
+      "intro_long_en": "Built beneath an urban landscaped park with six glowing water towers, SKP Chengdu offers high-end tax-refund shopping right on Airport Express Line 18 to Tianfu Airport.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_cd_chengdu_ziran",
       "city": "chengdu",
       "category": "attraction",
@@ -1087,17 +1196,17 @@
         "https://www.panda.org.cn/cn/service/ticket/",
         "https://www.panda.org.cn/yd/about/"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": "按所购上午或下午场次入园，并携带购票时所用的有效证件原件。",
       "subcategory": "experience",
-      "hours_zh": "11月–次年2月08:00–16:30可入园，17:30开始清园。3–10月07:30–17:00可入园，18:00开始清园。",
+      "hours_zh": "3月-10月07:30-17:00入园（18:00清园）；11月-次年2月08:00-16:30入园（17:30清园）；部分热门活动场周一轮休",
       "hours_source": "https://m.panda.org.cn/cn/service/opentime/",
       "ticket": {
         "booking": "required",
-        "passport_required": null,
+        "passport_required": true,
         "price_cny": 55,
-        "closed_weekdays": null,
+        "closed_weekdays": [],
         "booking_channel_zh": "按熊猫基地票务页的官方渠道实名分时购票",
         "booking_url": "https://www.panda.org.cn/yd/service/ticket/"
       },
@@ -1300,17 +1409,17 @@
         "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
         "https://www.cddfct.cn/go-a2336.htm"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": "常规09:00–18:00，17:00停止售票。节假日调整见馆方公告。",
+      "hours_zh": "常规每日09:00-18:00（17:00停止售票；暑期及法定节假日常延至08:30-18:30）",
       "hours_source": "https://www.cddfct.cn/",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
+        "booking": "recommended",
+        "passport_required": true,
         "price_cny": 50,
-        "closed_weekdays": null,
+        "closed_weekdays": [],
         "booking_channel_zh": "杜甫草堂博物馆微信公众号或现场售票服务",
         "booking_url": "https://www.cddfct.cn/go-c20.htm"
       },
@@ -1371,19 +1480,19 @@
         "https://lcj.sc.gov.cn/scslyt/c1055/2025/2/10/4a85d44202364f12a8ba7eb391f0bf40/files/%E3%80%8A%E9%9D%92%E5%9F%8E%E5%B1%B1%E2%80%94%E9%83%BD%E6%B1%9F%E5%A0%B0%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E9%83%BD%E6%B1%9F%E5%A0%B0%E6%99%AF%E5%8C%BA%E5%8F%8A%E9%9D%92%E5%9F%8E%E5%89%8D%E5%90%8E%E5%B1%B1%E7%89%87%E5%8C%BA%E8%AF%A6%E7%BB%86%E8%A7%84%E5%88%92%E3%80%8B.pdf",
         "https://www.cdairport.com/en/traffic3.aspx?t=169"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": "出发前通过景区官方公众号检查实名票务和游客入口。",
       "subcategory": "history",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "旺季（3月2日-10月31日）08:00-18:00（17:30停检）；淡季（11月1日-次年3月1日）08:00-17:30（17:00停检）",
+      "hours_source": "https://www.djy517.com/online.html?channelCode=mpyd",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "都江堰官网 djy517.com / 微信公众号“青城山都江堰”或授权平台",
+        "booking_url": "https://www.djy517.com/online.html?channelCode=mpyd"
       },
       "intro_short_zh": "在都江堰看岷江如何被分流",
       "intro_short_en": "See how the Dujiangyan system divides the Min River.",
@@ -2358,6 +2467,64 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "成都官方英文文旅站明确人民公园内鹤鸣茶社和09:30–21:30营业，高德同址。茶社经营方官网未确认，移除一般性新闻引用"
+      }
+    },
+    {
+      "id": "pl_cd_huangcheng_laoma_hotpot",
+      "city": "chengdu",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "皇城老妈火锅（皇城总店）",
+      "name_en": "Huangcheng Laoma Hotpot (Flagship)",
+      "aliases_zh": [
+        "皇城老妈"
+      ],
+      "aliases_en": [
+        "Huangcheng Laoma"
+      ],
+      "address_zh": "成都市武侯区二环路南三段20号",
+      "address_en": "20 Section 3 South 2nd Ring Road, Wuhou District, Chengdu",
+      "address_source": "official",
+      "district_zh": "武侯区",
+      "nearest_metro": {
+        "station_zh": "神仙树站",
+        "station_en": "Shenxianshu",
+        "line": "Line 5 / Line 7",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "http://www.hclm.net/link.php"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "常规11:00-22:30（以门店实际为准）",
+      "hours_source": null,
+      "intro_short_zh": "环境雅致、支持鸳鸯锅底的成都老牌文化川味火锅",
+      "intro_short_en": "Refined longtime Chengdu Sichuan hotpot house offering mild/spicy split-pot options.",
+      "intro_long_zh": "创立于1986年的成都老牌火锅名店，以雅致巴蜀文化空间、温和醇厚的白味滋补锅与经典川味红汤著称，适合外宾及家庭聚餐体验正宗成都火锅。",
+      "intro_long_en": "Founded in 1986, Huangcheng Laoma elevates Chengdu hotpot in an atmospheric courtyard-inspired setting with split mild/spicy broths well suited to international diners.",
+      "cuisine_zh": "成都川味火锅",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": null,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -3434,6 +3601,72 @@
       }
     },
     {
+      "id": "pl_cd_shangrila_chengdu",
+      "city": "chengdu",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "成都香格里拉",
+      "name_en": "Shangri-La Chengdu",
+      "aliases_zh": [
+        "成都香格里拉大酒店"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Chengdu"
+      ],
+      "address_zh": "成都市锦江区滨江东路9号",
+      "address_en": "9 Binjiang Dong Road, Jinjiang District, Chengdu",
+      "address_source": "official",
+      "district_zh": "锦江区",
+      "nearest_metro": {
+        "station_zh": "东门大桥站",
+        "station_en": "Dongmen Bridge",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/chengdu/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/chengdu/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/chengdu/shangrila/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "紧邻安顺廊桥与九眼桥的锦江河畔香格里拉酒店",
+      "intro_short_en": "Riverside Shangri-La overlooking Anshun Bridge and Jiuyanqiao nightlife.",
+      "intro_long_zh": "地处锦江与府南河交汇处的滨江东路9号，步行即达安顺廊桥与九眼桥夜生活区，视野开阔且国际服务标准稳定，适合高端休闲与商务外宾。",
+      "intro_long_en": "Standing where the Jinjiang meets the Funan River at 9 Binjiang East Road, Shangri-La Chengdu offers river views over illuminated Anshun Bridge and polished international service.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Shangri-La",
+        "evidence_zh": "香格里拉官网英文直订与锦江河畔国际接待",
+        "evidence": [
+          "https://www.shangri-la.com/chengdu/shangrila/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_cd_shuangliujichangzhan",
       "city": "chengdu",
       "category": "hub",
@@ -3594,17 +3827,19 @@
         "https://www.scmuseum.cn/",
         "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml"
       ],
-      "checked_on": "2026-12-03",
+      "checked_on": "2026-12-28",
       "confidence": "low",
       "notes": "通过四川博物院官网的参观须知确认预约和有效证件。",
       "subcategory": "museum",
-      "hours_zh": "周二至周日09:00–17:00，16:00 停止入馆；周一闭馆（法定节假日除外）。",
+      "hours_zh": "周二至周日09:00-17:00（16:00停入；旺季或阶段延时可至18:30/18:00停入，以官微当日为准）；周一闭馆（法定节假日除外）",
       "hours_source": "https://www.scmuseum.cn/",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
         "booking_channel_zh": "四川博物院官网参观预约",
         "booking_url": "https://www.scmuseum.cn/"
       },
@@ -3962,6 +4197,76 @@
       }
     },
     {
+      "id": "pl_cd_upper_house_chengdu",
+      "city": "chengdu",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "成都居舍（旧称博舍）",
+      "name_en": "Upper House Chengdu (formerly The Temple House)",
+      "aliases_zh": [
+        "成都博舍",
+        "博舍酒店",
+        "成都居舍酒店"
+      ],
+      "aliases_en": [
+        "The Temple House",
+        "The Temple House Chengdu"
+      ],
+      "address_zh": "成都市锦江区笔帖式街81号",
+      "address_en": "81 Bitieshi Street, Jinjiang District, Chengdu",
+      "address_source": "official",
+      "district_zh": "锦江区",
+      "nearest_metro": {
+        "station_zh": "春熙路站",
+        "station_en": "Chunxi Road",
+        "line": "Line 2 / Line 3",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.thesetcollection.com/upper-house-chengdu/"
+        ]
+      },
+      "official_url": "https://www.thesetcollection.com/upper-house-chengdu/",
+      "sources": [
+        "https://www.thesetcollection.com/upper-house-chengdu/",
+        "https://www.aspiretravelclub.co.uk/news/swire-hotels-rebrands-house-collective-to-upper-house"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "太古里百年清代院落与当代建筑融合的设计奢华酒店",
+      "intro_short_en": "Swire's iconic Taikoo Li luxury retreat (rebranded from The Temple House in late 2025).",
+      "intro_long_zh": "坐落于成都太古里与大慈寺旁，以修复清代笔帖式院落为入口、结合当代川西竹影立面，内含米其林素食谧寻茶室，2025年10月起由博舍正式更名 Upper House Chengdu。",
+      "intro_long_en": "Entering via a restored Qing courtyard beside Taikoo Li and Daci Temple, Upper House Chengdu (formerly The Temple House) delivers Swire's acclaimed English hospitality and Mi Xun Spa.",
+      "star": null,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Upper House (Swire Hotels)",
+        "evidence_zh": "太古居舍系列官网英文直订与太古里旗舰接待",
+        "evidence": [
+          "https://www.thesetcollection.com/upper-house-chengdu/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_cd_wangjianglou",
       "city": "chengdu",
       "category": "attraction",
@@ -4128,19 +4433,20 @@
         "https://www.wuhouci.net.cn/pwxx",
         "https://www.wuhouci.net.cn/",
         "https://www.wuhouci.net.cn/jjfw",
-        "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
+        "https://whpwm.cdwuhouci.cn/index"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": "文物区实名预约。外籍访客可凭护照或外国人永久居留身份证预约，入馆核验证件及订单二维码。",
       "subcategory": "history",
-      "hours_zh": "文物区09:00–18:00，17:00停止入馆；延时及活动时段以馆方公告为准。",
+      "hours_zh": "文物区09:00-18:00（17:00停止入馆）；西区园林常规09:00-21:00（节假日及庙会以公告为准）",
       "hours_source": "https://www.wuhouci.net.cn/pwxx",
       "ticket": {
         "booking": "required",
-        "passport_required": null,
+        "passport_required": true,
         "price_cny": 50,
-        "closed_weekdays": null,
+        "closed_weekdays": [],
         "booking_channel_zh": "武侯祠博物馆官网或官方微信公众号实名预约",
         "booking_url": "https://www.wuhouci.net.cn/pwxx"
       },

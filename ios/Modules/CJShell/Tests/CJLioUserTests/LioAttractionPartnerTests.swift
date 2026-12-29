@@ -19,8 +19,8 @@ struct LioAttractionPartnerTests {
     }
 
     @Test func officialOnlyVenuesNeverGetThirdPartyLinks() {
-        // All 10 `partner_links: false` venues aligned 1:1 with backend `OFFICIAL_ONLY_RULES` & ADR-0018 R11.
-        let officialOnly = [
+        // All 30 `partner_links: false` venues (preserving the original 10 core anchors) aligned 1:1 with backend `OFFICIAL_ONLY_RULES` & ADR-0018 R11.
+        let coreOfficialOnly = [
             "beijing.palace-museum",
             "beijing.national-museum",
             "beijing.mao-mausoleum",
@@ -32,11 +32,13 @@ struct LioAttractionPartnerTests {
             "chengdu.museum",
             "shanghai.museum-east",
         ]
-        for id in officialOnly {
+        let allNoPartnerIDs = LioAttractionBookingRule.all.filter { !$0.partnerLinks }.map(\.id)
+        #expect(Set(coreOfficialOnly).isSubset(of: Set(allNoPartnerIDs)))
+        for id in allNoPartnerIDs {
             #expect(LioAttractionPartner.links(for: rule(id)).isEmpty, "\(id) is official-channel only")
         }
-        #expect(Set(LioAttractionPartner.officialOnly) == Set(officialOnly))
-        #expect(LioAttractionPartner.officialOnly.count == 10)
+        #expect(Set(LioAttractionPartner.officialOnly) == Set(allNoPartnerIDs))
+        #expect(LioAttractionPartner.officialOnly.count == 30)
     }
 
     @Test func officialOnlyHoldsEvenIfTheTableIsMisedited() {

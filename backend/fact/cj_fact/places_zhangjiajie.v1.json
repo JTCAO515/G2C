@@ -1,0 +1,953 @@
+{
+  "version": "g2c-places.1",
+  "city": "zhangjiajie",
+  "places": [
+    {
+      "id": "pl_zjj_72_qilou",
+      "city": "zhangjiajie",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "张家界七十二奇楼",
+      "name_en": "72 Strange Buildings (72 Qilou)",
+      "aliases_zh": [
+        "七十二奇楼"
+      ],
+      "aliases_en": [
+        "72 Qilou",
+        "Seventy-Two Strange Buildings"
+      ],
+      "address_zh": "湖南省张家界市永定区武陵山大道与沙堤大道交会处",
+      "address_en": "Intersection of Wulingshan Ave & Shadi Ave, Yongding District, Zhangjiajie",
+      "address_source": null,
+      "district_zh": "永定区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zjj.gov.cn/c212/",
+      "sources": [
+        "https://www.zjj.gov.cn/c212/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": "官方门户确认其为永定区核心夜游地标；因不同时段/票型价格浮动较大，price_cny 留 null 待实时查价。",
+      "subcategory": "landmark",
+      "hours_zh": "日间开放，核心亮灯与夜游演艺集中在傍晚至夜间（具体场次以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场售票处或主流线上购票平台实名购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "以土家吊脚楼为蓝本的张家界市区夜游与灯光演艺地标。",
+      "intro_short_en": "Tujia stilt-house architectural landmark known for evening lights and street shows.",
+      "intro_long_zh": "位于永定区城区，以湘西土家族传统吊脚楼为造型灵感并结合现代灯光与演艺节目，是市区夜间打卡与觅食地标。建议日落前抵达，可同时看白景与亮灯效果，票价与场次以当日公示为准。",
+      "intro_long_en": "Located in downtown Yongding District, this monumental Tujia-style stilt building complex hosts light projections, cultural performances, and snack stalls after dusk. Arrive just before sunset to see both daylight architecture and full illumination.",
+      "visit_minutes": 120,
+      "best_time_zh": "18:00后亮灯时段前往体验最佳，可与市区晚餐串联",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_charming_xiangxi",
+      "city": "zhangjiajie",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《魅力湘西》大型民俗歌舞演艺",
+      "name_en": "Charming Xiangxi Cultural Show",
+      "aliases_zh": [
+        "魅力湘西",
+        "魅力湘西大剧院"
+      ],
+      "aliases_en": [
+        "Charming Xiangxi Grand Theatre",
+        "Meili Xiangxi Show"
+      ],
+      "address_zh": "湖南省张家界市武陵源区魅力湘西广场",
+      "address_en": "Charming Xiangxi Square, Wulingyuan District, Zhangjiajie, Hunan",
+      "address_source": null,
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zjj.gov.cn/c212/",
+      "sources": [
+        "https://www.zjj.gov.cn/c212/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": "不同座位区（普通座/VIP/超级VIP）价格差异大，未单填单一 price_cny；外宾可通过舞台视觉与字幕理解大部分节目。",
+      "subcategory": "show",
+      "hours_zh": "每晚演出（淡旺季常规首场约18:00或19:30，旺季加开21:00场，以当日排期为准）",
+      "hours_source": null,
+      "intro_short_zh": "武陵源老牌湘西土家苗族民俗歌舞与室外篝火演艺。",
+      "intro_short_en": "Flagship Tujia and Miao folk music, dance, and bonfire show in Wulingyuan.",
+      "intro_long_zh": "位于武陵源核心景区旁，分室内民俗歌舞与室外篝火互动两段，浓缩呈现湘西土家族、苗族非遗风情，非常适合白天游完森林公园后安排在晚间观看。座位分区定价，建议提前确认当日场次。",
+      "intro_long_en": "Staged near the East Gate of Wulingyuan, this long-running production combines indoor Tujia and Miao folk theatre with an outdoor bonfire finale. It pairs neatly with a daytime visit to Zhangjiajie National Forest Park; check seasonal showtimes in advance.",
+      "booking": "recommended",
+      "booking_channel_zh": "剧院官方渠道或主流旅游平台提前实名选座购票",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_crowne_plaza_wulingyuan",
+      "city": "zhangjiajie",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "张家界纳百利皇冠假日酒店",
+      "name_en": "Crowne Plaza Zhangjiajie Wulingyuan",
+      "aliases_zh": [
+        "张家界武陵源皇冠假日酒店"
+      ],
+      "aliases_en": [
+        "Crowne Plaza Wulingyuan"
+      ],
+      "address_zh": "湖南省张家界市武陵源区高云路168号",
+      "address_en": "No. 168 Gaoyun Road, Wulingyuan District, Zhangjiajie, Hunan",
+      "address_source": "official",
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/zhangjiajie/dygcp/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/zhangjiajie/dygcp/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/us/en/zhangjiajie/dygcp/hoteldetail"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "按规范不采用OTA实时报价作为固定价格带，price_band 留 null，以IHG官网当日房价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "武陵源区IHG旗下国际品牌度假酒店，近森林公园东门。",
+      "intro_short_en": "IHG upscale resort hotel in Wulingyuan convenient to the Forest Park East Gate.",
+      "intro_long_zh": "位于武陵源区高云路，属洲际酒店集团（IHG）旗下，支持英文官网直订、国际信用卡担保与外宾护照入住登记，距离武陵源标志门（东门）与魅力湘西车程便利。",
+      "intro_long_en": "Operated by IHG on Gaoyun Road in Wulingyuan District, this full-service upscale hotel offers English direct booking, passport check-in, and easy road access to the Forest Park East Gate and Charming Xiangxi Theatre.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "IHG国际品牌标准前台与英文直订流程，对首次来张家界的外宾沟通友好",
+        "international_brand": "IHG One Rewards",
+        "evidence_zh": "IHG全球英文官网提供该酒店直订页与外宾入住支持",
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/zhangjiajie/dygcp/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_forest_park_south_gate",
+      "city": "zhangjiajie",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "张家界国家森林公园南门（森林公园门票站）",
+      "name_en": "Zhangjiajie National Forest Park South Gate (Forest Park Entrance)",
+      "aliases_zh": [
+        "森林公园门票站",
+        "张家界森林公园南门"
+      ],
+      "aliases_en": [
+        "South Gate",
+        "Forest Park Ticket Station"
+      ],
+      "address_zh": "湖南省张家界市武陵源区张家界国家森林公园南门",
+      "address_en": "South Gate, Zhangjiajie National Forest Park, Wulingyuan District, Zhangjiajie",
+      "address_source": null,
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://whc.unesco.org/en/list/640/",
+      "sources": [
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "与东门同属武陵源4日有效大门票体系，预约时必须明确勾选“南门（森林公园门票站）”，不可持东门预约票跨门首次入园。",
+      "subcategory": "landmark",
+      "hours_zh": "常规入园时间约07:30-17:00（需与预约门票站及时段一致，以官方小程序当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信搜索“张家界一机游”/“张家界旅游小助手”预约南门入园时段",
+        "booking_url": null
+      },
+      "intro_short_zh": "近市区与张家界西站，直通大氧吧广场、金鞭溪与黄石寨。",
+      "intro_short_en": "Calmer gate closer to Zhangjiajie West HSR, leading to Golden Whip Stream & Huangshizhai.",
+      "intro_long_zh": "南门（森林公园门票站）位于景区西南侧，团队客流明显少于东门。入园即达大氧吧广场，可直接平缓徒步金鞭溪（约7.5公里）前往水绕四门，或乘索道登黄石寨；首次及再次入园均须按所选门站实名分时预约。",
+      "intro_long_en": "Closer to downtown and Zhangjiajie West HSR Station, the South Gate draws fewer tour buses than the East Gate. It opens straight onto Oxygen Bar Square, the trailhead for the flat 7.5 km Golden Whip Stream walk and the Huangshizhai cable car.",
+      "visit_minutes": 240,
+      "best_time_zh": "上午08:00-09:30入园走金鞭溪，光线柔和且游人较少",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_grand_canyon_glass_bridge",
+      "city": "zhangjiajie",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "张家界大峡谷景区（云天渡玻璃桥）",
+      "name_en": "Zhangjiajie Grand Canyon & Glass Bridge (Yuntiandu)",
+      "aliases_zh": [
+        "云天渡玻璃桥",
+        "张家界玻璃桥"
+      ],
+      "aliases_en": [
+        "Zhangjiajie Glass Bridge",
+        "Yuntiandu Glass Bridge"
+      ],
+      "address_zh": "湖南省张家界市慈利县三官寺土家族乡张家界大峡谷景区",
+      "address_en": "Sanguansi Tujia Township, Cili County, Zhangjiajie, Hunan",
+      "address_source": null,
+      "district_zh": "慈利县",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.zjjdaxiagu.com/",
+      "sources": [
+        "https://www.zjjdaxiagu.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "园区内滑索、VR、滑道、游船等高空/体验项目属可选联票，非强制购买；旺季务必提前数日锁定入园时段。",
+      "subcategory": "landmark",
+      "hours_zh": "常规入园约08:30-15:30（冬季或雨雪天气可能延至09:30开园，以官网当日公告为准）",
+      "hours_source": "https://www.zjjdaxiagu.com/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 178,
+        "closed_weekdays": [],
+        "booking_channel_zh": "张家界大峡谷官网/官方公众号或授权平台实名分时预约B线票",
+        "booking_url": "https://www.zjjdaxiagu.com/"
+      },
+      "intro_short_zh": "高空透明玻璃桥与峡谷瀑布溪流步道组合，距武陵源车程约40分钟。",
+      "intro_short_en": "High-altitude pedestrian glass bridge spanning a deep canyon ~40 min from Wulingyuan.",
+      "intro_long_zh": "位于慈利县三官寺乡，距离武陵源区车程约30-40分钟。推荐购买B线套票同时游览云天渡玻璃桥与谷底峡谷游道；上桥须遵守安检规定（通常寄存大包、水杯及专业相机，仅可带手机与小型随身包，穿景区鞋套）。",
+      "intro_long_en": "Located in Cili County about 30–40 min from Wulingyuan, the park pairs the famous Yuntiandu Glass Bridge with a scenic gorge walk below. Book Route B (Bridge + Canyon) online with your passport in advance; large bags and heavy cameras must be stored before stepping onto the glass deck.",
+      "visit_minutes": 210,
+      "best_time_zh": "上午09:00前抵达避开旅游团与午后强逆光，雨雾天易遮挡峡谷视野",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_hehua_airport",
+      "city": "zhangjiajie",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "张家界荷花国际机场",
+      "name_en": "Zhangjiajie Hehua International Airport",
+      "aliases_zh": [
+        "荷花机场",
+        "张家界机场"
+      ],
+      "aliases_en": [
+        "Zhangjiajie Airport",
+        "Hehua Airport"
+      ],
+      "address_zh": "湖南省张家界市永定区官黎坪街道荷花村",
+      "address_en": "Hehua Village, Guanliping Subdistrict, Yongding District, Zhangjiajie",
+      "address_source": null,
+      "district_zh": "永定区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hunanairport.cn/content/zjjAirPort.html",
+          "https://www.nia.gov.cn/n897453/c1688948/content.html"
+        ]
+      },
+      "official_url": "https://www.hunanairport.cn/content/zjjAirPort.html",
+      "sources": [
+        "https://www.hunanairport.cn/content/zjjAirPort.html",
+        "https://www.nia.gov.cn/n897453/c1688948/content.html",
+        "https://jtt.hunan.gov.cn/bsfw/ggfw/gjfw/jcfw/201904/t20190429_5325073.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "湖南省机场管理集团官网与国家移民管理局240小时过境免签公告交叉核实。",
+      "hub_type": "airport",
+      "code": "DYG",
+      "terminals": [
+        {
+          "name": "T2航站楼",
+          "note_zh": "办理国内及国际/地区航班进出港，到达层外可乘出租车、网约车及4路公交",
+          "note_en": "Handles domestic and international arrivals/departures; taxis, ride-hailing, and Bus 4 depart outside arrivals."
+        }
+      ],
+      "to_city_zh": [
+        "出租车/网约车至市区及天门山索道下站约15-20分钟，至张家界西站约20分钟（约30-40元）。",
+        "出租车/网约车直达武陵源东门约40-50分钟。",
+        "4路公交可连通市区及汽车西站方向，适合轻装出行。"
+      ],
+      "to_city_en": [
+        "Taxi or Didi takes ~15–20 min to downtown/Tianmen cableway and ~20 min (~30–40 CNY) to Zhangjiajie West HSR Station.",
+        "Direct taxi or ride-hailing to Wulingyuan East Gate takes ~40–50 min.",
+        "Public Bus 4 links the airport with downtown areas for light-luggage travelers."
+      ],
+      "foreigner_tips_zh": [
+        "符合54国条件的过境旅客可凭联程机票在本口岸申请240小时过境免签，具体以国家移民管理局实时名单为准。",
+        "若首晚入住武陵源区且抵达较晚，建议提前确认酒店接机或直接用支付宝内滴滴呼叫网约车。"
+      ],
+      "foreigner_tips_en": [
+        "Eligible travelers with confirmed onward tickets to a third country/region can apply for 240-hour visa-free transit at DYG; verify current NIA eligibility.",
+        "If landing late and staying in Wulingyuan (~45 min away), pre-arrange hotel pickup or book Didi via Alipay."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_hilton_garden_inn_tianmen",
+      "city": "zhangjiajie",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "张家界天门山希尔顿花园酒店",
+      "name_en": "Hilton Garden Inn Zhangjiajie Tianmen Mountain",
+      "aliases_zh": [
+        "天门山希尔顿花园酒店"
+      ],
+      "aliases_en": [
+        "HGI Zhangjiajie Tianmen Mountain"
+      ],
+      "address_zh": "湖南省张家界市永定区（近天门山索道与市区核心区）",
+      "address_en": "Yongding District (near Tianmen Mountain & downtown), Zhangjiajie, Hunan",
+      "address_source": null,
+      "district_zh": "永定区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/dygtmgi-hilton-garden-inn-zhangjiajie-tianmen-mountain/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/dygtmgi-hilton-garden-inn-zhangjiajie-tianmen-mountain/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/dygtmgi-hilton-garden-inn-zhangjiajie-tianmen-mountain/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "注意区分“天门山店（市区永定区）”与“武陵源店（森林公园东门）”，两家相距约40分钟车程，订房前务必核对行程所在片区。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "市区永定区希尔顿旗下高性价比外宾友好酒店，近天门山与机场。",
+      "intro_short_en": "Reliable Hilton midscale stay in downtown Yongding close to Tianmen Mountain and DYG.",
+      "intro_long_zh": "位于张家界市区永定区，属希尔顿集团直订物业，方便安排天门山A/B线早班行程及衔接荷花机场、张家界西高铁站。支持英文预订、外卡担保与护照入住。",
+      "intro_long_en": "A practical international base in downtown Yongding District for catching early Tianmen Mountain cableway slots, flights at DYG, or trains at Zhangjiajie West. Direct English booking and passport check-in via Hilton.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "希尔顿标准化外宾接待与英语前台支持，常被海外自由行选作天门山住宿据点",
+        "international_brand": "Hilton Honors",
+        "evidence_zh": "Hilton全球英文官网直订页（物业码 dygtmgi）确认外宾接待与英文服务",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/dygtmgi-hilton-garden-inn-zhangjiajie-tianmen-mountain/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_hilton_garden_inn_wulingyuan",
+      "city": "zhangjiajie",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "张家界武陵源希尔顿花园酒店",
+      "name_en": "Hilton Garden Inn Zhangjiajie Wulingyuan",
+      "aliases_zh": [
+        "武陵源希尔顿花园酒店"
+      ],
+      "aliases_en": [
+        "HGI Zhangjiajie Wulingyuan"
+      ],
+      "address_zh": "湖南省张家界市武陵源区（近张家界国家森林公园东门）",
+      "address_en": "Wulingyuan District (near Zhangjiajie National Forest Park East Gate), Hunan",
+      "address_source": null,
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/dyggigi-hilton-garden-inn-zhangjiajie-wulingyuan/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/dyggigi-hilton-garden-inn-zhangjiajie-wulingyuan/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/dyggigi-hilton-garden-inn-zhangjiajie-wulingyuan/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "预订时请核对物业名含 Wulingyuan，避免与市区天门山店混淆。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "武陵源区希尔顿旗下中高端外宾酒店，方便早起进东门。",
+      "intro_short_en": "Hilton midscale property in Wulingyuan ideal for early East Gate park entries.",
+      "intro_long_zh": "位于武陵源核心旅游区，靠近森林公园东门（标志门），省去每天往返张家界市区40分钟车程。由希尔顿官方运营，支持英文直订、国际卡支付及护照登记。",
+      "intro_long_en": "Positioned in Wulingyuan District near the National Forest Park East Gate, saving ~40 min of daily commuting from downtown. Offers Hilton English direct booking, international card acceptance, and smooth passport check-in.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "希尔顿国际标准，英文沟通与外宾住宿登记流程清晰",
+        "international_brand": "Hilton Honors",
+        "evidence_zh": "Hilton全球英文官网直订页（物业码 dyggigi）确认外宾接待",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/dyggigi-hilton-garden-inn-zhangjiajie-wulingyuan/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_pullman_dining",
+      "city": "zhangjiajie",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "张家界京武铂尔曼酒店餐饮（武陵源外宾友好餐厅）",
+      "name_en": "Dining at Pullman Zhangjiajie (Foreigner-Friendly Western & Chinese)",
+      "aliases_zh": [
+        "京武铂尔曼中餐厅",
+        "铂尔曼全日餐厅"
+      ],
+      "aliases_en": [
+        "Pullman Zhangjiajie Restaurants"
+      ],
+      "address_zh": "湖南省张家界市武陵源区高云路188号张家界京武铂尔曼酒店内",
+      "address_en": "Inside Pullman Zhangjiajie, No. 188 Gaoyun Road, Wulingyuan District",
+      "address_source": "official",
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://pullman.accor.com/zh/hotels/zhangjiajie/7934.html"
+        ]
+      },
+      "official_url": "https://pullman.accor.com/zh/hotels/zhangjiajie/7934.html",
+      "sources": [
+        "https://pullman.accor.com/zh/hotels/zhangjiajie/7934.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "非住客前往建议提前致电酒店确认当日自助餐开放时段与价格。",
+      "subcategory": "hotel_dining",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "武陵源国际五星酒店内餐厅，提供清淡中餐、西餐与英文服务。",
+      "intro_short_en": "Wulingyuan hotel dining with non-spicy Chinese, Western dishes & English staff.",
+      "intro_long_zh": "位于武陵源高云路京武铂尔曼酒店内，提供全日制国际自助/西餐及中餐选择。对吃不惯湘西重油重辣、带老人小孩或需要清晰英文菜单与过敏原沟通的海外游客而言，是最稳妥的就餐备选。",
+      "intro_long_en": "Set inside Pullman Zhangjiajie on Gaoyun Road, the hotel's Chinese and all-day dining restaurants offer a reliable fallback when you want non-spicy dishes, Western options, English menus, and international card payment in Wulingyuan.",
+      "cuisine_zh": "中餐与国际西餐",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": null,
+      "vegetarian_friendly": true,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_pullman_wulingyuan",
+      "city": "zhangjiajie",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "张家界京武铂尔曼酒店",
+      "name_en": "Pullman Zhangjiajie",
+      "aliases_zh": [
+        "京武铂尔曼酒店"
+      ],
+      "aliases_en": [
+        "Pullman Zhangjiajie Hotel"
+      ],
+      "address_zh": "湖南省张家界市武陵源区高云路188号",
+      "address_en": "No. 188 Gaoyun Road, Wulingyuan District, Zhangjiajie, Hunan",
+      "address_source": "official",
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://pullman.accor.com/zh/hotels/zhangjiajie/7934.html"
+        ]
+      },
+      "official_url": "https://pullman.accor.com/zh/hotels/zhangjiajie/7934.html",
+      "sources": [
+        "https://pullman.accor.com/zh/hotels/zhangjiajie/7934.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "官方实时房价随淡旺季波动，price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "雅高旗下武陵源旗舰国际度假酒店，外宾接待经验成熟。",
+      "intro_short_en": "Accor's established Wulingyuan five-star resort with mature foreign-guest service.",
+      "intro_long_zh": "坐落于武陵源区高云路188号，由法国雅高集团管理，是武陵源片区海外团队与自由行口碑最稳定的国际品牌度假酒店之一，前往森林公园东门（标志门）车程短，支持官网多语种预订、国际信用卡与护照登记。",
+      "intro_long_en": "Managed by Accor at 188 Gaoyun Road in Wulingyuan, Pullman Zhangjiajie is a longstanding favorite among international visitors for its resort grounds, reliable English support, foreign card acceptance, and quick access to the East Gate.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "雅高国际品牌长期承接欧美及东南亚来华旅客，英语礼宾与景区路线协助成熟",
+        "international_brand": "ALL - Accor Live Limitless",
+        "evidence_zh": "雅高官网直订页（酒店ID 7934）确认外宾预订与入住",
+        "evidence": [
+          "https://pullman.accor.com/zh/hotels/zhangjiajie/7934.html"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_tianmen_mountain",
+      "city": "zhangjiajie",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天门山国家森林公园",
+      "name_en": "Tianmen Mountain National Forest Park",
+      "aliases_zh": [
+        "天门山",
+        "天门洞"
+      ],
+      "aliases_en": [
+        "Tianmen Mountain",
+        "Heaven's Gate Mountain"
+      ],
+      "address_zh": "湖南省张家界市永定区大庸路天门山索道下站",
+      "address_en": "Dayong Road (Tianmen Mountain Cableway Lower Station), Yongding District, Zhangjiajie",
+      "address_source": null,
+      "district_zh": "永定区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zjjtms.com/gonglue.html"
+        ]
+      },
+      "official_url": "https://www.zjjtms.com/gonglue.html",
+      "sources": [
+        "https://www.zjjtms.com/gonglue.html",
+        "https://www.zjjtms.com/contact.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "天门山索道下站就在市区火车站附近，距离荷花机场仅约15分钟车程，非常适合安排在抵达或离开张家界当天，行李可寄存市区酒店或索道站周边。",
+      "subcategory": "park",
+      "hours_zh": "常规运营约08:00-19:00，一般16:00停止检票入园（淡旺季与索道检修期以景区当日公告为准）",
+      "hours_source": "https://www.zjjtms.com/gonglue.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 275,
+        "closed_weekdays": [],
+        "booking_channel_zh": "天门山官方微信公众号/授权平台实名分时预约A/B/C线",
+        "booking_url": "https://www.zjjtms.com/gonglue.html"
+      },
+      "intro_short_zh": "乘超长高山索道俯瞰盘山公路，打卡天门洞与悬崖玻璃栈道。",
+      "intro_short_en": "Ride the ultra-long alpine cableway from downtown to Heaven's Gate and cliff glass walks.",
+      "intro_long_zh": "位于市区永定区，与武陵源森林公园独立售票。购票须选定线路与入园时段：A线从市区大索道上山、天门洞快线索道下山（最经典但上午排队多）；B线反向错峰；C线快线索道往返（不坐超长索道，省时且适合轻度恐高）。玻璃栈道鞋套、山顶小缆车与部分穿山扶梯需另购。",
+      "intro_long_en": "Rising directly above downtown Zhangjiajie (separate ticket from Wulingyuan), Tianmen Mountain enforces timed-entry route tickets: Line A rides the iconic long cableway up from town and returns via the fast cableway (classic, longer morning queues); Line B reverses it to beat crowds; Line C uses the fast cableway both ways. Bring your physical passport.",
+      "visit_minutes": 300,
+      "best_time_zh": "建议预留半天至大半天，选早08:00-09:00时段避人潮；雨雾天山顶能见度低",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_west_railway",
+      "city": "zhangjiajie",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "张家界西站",
+      "name_en": "Zhangjiajie West Railway Station",
+      "aliases_zh": [
+        "张家界高铁站"
+      ],
+      "aliases_en": [
+        "Zhangjiajie West HSR Station"
+      ],
+      "address_zh": "湖南省张家界市永定区沙堤街道张家界西站",
+      "address_en": "Shadi Subdistrict, Yongding District, Zhangjiajie, Hunan",
+      "address_source": null,
+      "district_zh": "永定区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html",
+        "https://www.zjj.gov.cn/c212/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "前往芙蓉镇（23-30分钟）与凤凰古城（约1小时）的高铁均从张家界西站发车，节假日建议提前通过12306购票。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站换乘旅游专线大巴可直达张家界国家森林公园南门或武陵源标志门（东门），车程约30-50分钟。",
+        "网约车/出租车至天门山索道下站或荷花国际机场约20分钟。"
+      ],
+      "to_city_en": [
+        "Direct tourist shuttle buses connect the station to Forest Park South Gate (~30–40 min) and Wulingyuan East Gate (~40–50 min).",
+        "Taxi or Didi takes ~20 min to downtown, Tianmen Mountain cableway, or Hehua Airport (DYG)."
+      ],
+      "foreigner_tips_zh": [
+        "在12306购票与叫车时请认准“张家界西站”，勿与仅停普速列车的市区老“张家界站”混淆。",
+        "持已核验护照原件可直接走支持护照识别的自助闸机或人工通道检票进站。"
+      ],
+      "foreigner_tips_en": [
+        "Always select Zhangjiajie West (张家界西) for high-speed trains—do not confuse it with the older downtown Zhangjiajie Station.",
+        "Bring your physical booking passport to scan at automated passport gates or staffed lanes."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_wulingyuan_east_gate",
+      "city": "zhangjiajie",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "武陵源东门（吴家峪门票站 / 标志门）",
+      "name_en": "Wulingyuan East Gate (Wujiayu / Landmark Gate)",
+      "aliases_zh": [
+        "吴家峪门票站",
+        "武陵源标志门",
+        "森林公园东门"
+      ],
+      "aliases_en": [
+        "Wujiayu Ticket Station",
+        "Landmark Gate",
+        "East Gate"
+      ],
+      "address_zh": "湖南省张家界市武陵源区军地坪街道吴家峪门票站",
+      "address_en": "Wujiayu Ticket Station, Jundiping Subdistrict, Wulingyuan District, Zhangjiajie",
+      "address_source": null,
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://whc.unesco.org/en/list/640/",
+      "sources": [
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "与森林公园4日大门票共用；外宾凭护照原件在人工窗口核验或绑脸后刷脸通行。",
+      "subcategory": "landmark",
+      "hours_zh": "常规入园时间约07:30-17:00（需按预约时段刷证/刷脸入园，以官方小程序当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“张家界一机游”/“张家界旅游小助手”预约东门A线或B线",
+        "booking_url": null
+      },
+      "intro_short_zh": "武陵源最核心主入口，实行A线（天子山）与B线（百龙天梯）严格分流。",
+      "intro_short_en": "Main Wulingyuan town entrance split into Line A (Tianzi) and Line B (Bailong Elevator).",
+      "intro_long_zh": "东门（标志门/吴家峪门票站）紧邻武陵源区酒店群与溪布老街，是客流最密集的主门。购票与4日内再次入园均须选定线路：A线乘环保车赴天子山索道上山，B线赴百龙天梯、水绕四门与十里画廊，两线不可混用。强烈建议07:30开园即入，避开08:30后旅游团排队高峰。",
+      "intro_long_en": "Located right in Wulingyuan town near major international hotels, the East Gate is the busiest entrance and splits ticket holders into two strict streams: Line A heads to the Tianzi Mountain cable car, while Line B goes to the Bailong Elevator and Ten-Mile Gallery. Enter by 07:30 to beat heavy group queues.",
+      "visit_minutes": 360,
+      "best_time_zh": "07:15-07:30首批入园避开团队长队；次日入园别忘提前免费预约再次入园时段",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_wulingyuan_park",
+      "city": "zhangjiajie",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "张家界武陵源风景名胜区（张家界国家森林公园）",
+      "name_en": "Wulingyuan Scenic Area (Zhangjiajie National Forest Park)",
+      "aliases_zh": [
+        "张家界国家森林公园",
+        "武陵源核心景区",
+        "袁家界",
+        "天子山"
+      ],
+      "aliases_en": [
+        "Zhangjiajie National Forest Park",
+        "Avatar Mountains",
+        "Yuanjiajie"
+      ],
+      "address_zh": "湖南省张家界市武陵源区军地坪街道",
+      "address_en": "Jundiping Subdistrict, Wulingyuan District, Zhangjiajie, Hunan",
+      "address_source": null,
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://whc.unesco.org/en/list/640/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/640/",
+      "sources": [
+        "https://whc.unesco.org/en/list/640/",
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "官网 hnzjj.com 存在历史 HTTPS 不可达问题（见 G2C 既有缺口记录），现以微信官方小程序“张家界一机游”/“张家界旅游小助手”及湖南省政府公告为准；因淡旺季及联票结构有差异，price_cny 留 null（旺季门票+环保车参考约240元，单程小交通另计65-76元）。",
+      "subcategory": "park",
+      "hours_zh": "常规入园时间07:30-17:00（17:00停止售票入园，雨雪大雾天以官方小程序当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“张家界一机游”/“张家界旅游小助手”或授权平台实名预约4日票",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界自然遗产与《阿凡达》悬浮山取景灵感地，4日票畅游袁家界与天子山。",
+      "intro_short_en": "UNESCO quartzite-pillar wonderland inspiring Avatar, visited on a 4-day pass.",
+      "intro_long_zh": "1992年列入世界自然遗产，拥有3000余座石英砂岩峰林，涵盖袁家界（乾坤柱）、天子山、杨家界、黄石寨、金鞭溪与十里画廊。大门票含园内环保车连续4日有效，但百龙天梯、天子山/黄石寨/杨家界索道及十里画廊小火车须另购（或买“三索一梯”联票）。首次及4日内再次入园均须按门站与时段实名预约。",
+      "intro_long_en": "Inscribed as a UNESCO World Heritage Site in 1992, Wulingyuan features over 3,000 towering quartz sandstone pillars across Yuanjiajie (Avatar Hallelujah Mountain), Tianzi Mountain, Yangjiajie, Huangshizhai, and Golden Whip Stream. The standard ticket plus eco-bus is valid for 4 consecutive days; Bailong Elevator and cable cars cost extra. Carry your passport and book timed entry slots for each re-entry.",
+      "visit_minutes": 480,
+      "best_time_zh": "4-5月及9-11月晴朗少雾，避开五一/国庆；安排2-3天并早07:30前入园",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_xibu_street",
+      "city": "zhangjiajie",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "溪布老街（武陵源非遗文创与夜游街区）",
+      "name_en": "Xibu Old Street (Wulingyuan Crafts & Night Market)",
+      "aliases_zh": [
+        "溪布街"
+      ],
+      "aliases_en": [
+        "Xibu Street"
+      ],
+      "address_zh": "湖南省张家界市武陵源区武陵大道索溪河畔",
+      "address_en": "Along Suoxi River, Wuling Avenue, Wulingyuan District, Zhangjiajie",
+      "address_source": null,
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://hn.rednet.cn/content/2020/04/09/7006965.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": "街区开放但夜间店铺活跃度受淡旺季影响，部分小店仅收微信/支付宝。",
+      "subcategory": "street",
+      "hours_zh": "街区免费全天开放，商铺与小吃摊主要集中在傍晚至22:00左右营业",
+      "hours_source": null,
+      "intro_short_zh": "武陵源河畔免费民俗步行街，晚间逛土家织锦、莓茶与小吃摊。",
+      "intro_short_en": "Free riverside lane in Wulingyuan for Tujia brocade, berry tea, and evening snacks.",
+      "intro_long_zh": "位于武陵源区索溪河畔，免大门门票，汇聚土家吊脚楼风貌、非遗手作（西兰卡普织锦）、张家界莓茶与湘西小吃摊。Reddit社区外宾常推荐在此解决武陵源晚间小吃，比森林公园大门外的高价团餐店更丰富实惠。",
+      "intro_long_en": "Free to enter along the Suoxi River in Wulingyuan, Xibu Old Street combines stilt-house architecture with craft boutiques (Tujia Xilankapu brocade, local Zhangjiajie berry tea) and evening street-food stalls—a popular alternative to overpriced park-gate restaurants.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zjj_zimugang_middle_gate",
+      "city": "zhangjiajie",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "张家界国家森林公园中门（梓木岗门票站）",
+      "name_en": "Zhangjiajie National Forest Park Middle Gate (Zimugang Entrance)",
+      "aliases_zh": [
+        "梓木岗门票站",
+        "森林公园中门"
+      ],
+      "aliases_en": [
+        "Zimugang Gate",
+        "Middle Gate"
+      ],
+      "address_zh": "湖南省张家界市武陵源区梓木岗门票站",
+      "address_en": "Zimugang Ticket Station, Wulingyuan District, Zhangjiajie, Hunan",
+      "address_source": null,
+      "district_zh": "武陵源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://whc.unesco.org/en/list/640/",
+      "sources": [
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": "公共巴士频次低于东门与南门，建议网约车或民宿接送前往。",
+      "subcategory": "landmark",
+      "hours_zh": "常规入园时间约07:30-17:00（需预约对应门票站与时段，以官方小程序当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“张家界一机游”/“张家界旅游小助手”预约中门（梓木岗）时段",
+        "booking_url": null
+      },
+      "intro_short_zh": "介于东门与南门间的分流门票站，直通水绕四门方向、排队较缓。",
+      "intro_short_en": "Mid-corridor gate between East & South Gates with calmer access to Shuiraosimen.",
+      "intro_long_zh": "梓木岗门票站（中门）地处武陵源景区东南侧、东门与南门之间，客流明显少于东门。入园后可换乘环保车前往水绕四门、百龙天梯与十里画廊方向，适合旺季错峰或下榻周边度假民宿的游客。",
+      "intro_long_en": "Positioned between the East and South Gates, Zimugang (Middle Gate) sees lighter crowds during peak season and connects directly via eco-bus toward Shuiraosimen, Bailong Elevator, and Ten-Mile Gallery. Select this exact gate when reserving timed entry.",
+      "visit_minutes": 240,
+      "best_time_zh": "旺季与节假日东门售罄或排队过长时优先改选本入口",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

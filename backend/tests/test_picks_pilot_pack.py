@@ -76,14 +76,14 @@ def test_pilot_overlays_validate_strictly_and_keep_unverified_facts_unknown():
     by_city = {item["city"]: item for item in report["cities"]}
 
     assert set(by_city.keys()) == {"shanghai", "beijing"}
-    assert by_city["shanghai"]["entries"] == 32
+    assert by_city["shanghai"]["entries"] == 47
     assert by_city["shanghai"]["recommended"] == 13
-    assert by_city["shanghai"]["unrecommended"] == 19
-    assert by_city["shanghai"]["fact_slots"] == 36
-    assert by_city["beijing"]["entries"] == 49
+    assert by_city["shanghai"]["unrecommended"] == 34
+    assert by_city["shanghai"]["fact_slots"] == 67
+    assert by_city["beijing"]["entries"] == 58
     assert by_city["beijing"]["recommended"] == 21
-    assert by_city["beijing"]["unrecommended"] == 28
-    assert by_city["beijing"]["fact_slots"] == 68
+    assert by_city["beijing"]["unrecommended"] == 37
+    assert by_city["beijing"]["fact_slots"] == 86
 
     catalog = proto.load_places_catalog()
     for city in ("shanghai", "beijing"):
@@ -121,21 +121,21 @@ def test_candidates_manifest_and_frozen_places_hash_match_repo():
     summary = json.loads(proc.stdout)
     assert summary["ok"] is True
     assert summary["base_places_sha256"] == pilot.EXPECTED_FROZEN_PLACES_SHA256
-    assert summary["base_places_total"] == 474
+    assert summary["base_places_total"] == 694
     assert summary["image_manifest_total"] == 474
     assert summary["cities"]["shanghai"] == {
-        "accepted": {"hotel": 2, "food": 1, "attraction": 29},
+        "accepted": {"hotel": 10, "food": 5, "attraction": 32},
         "priority_hotels": 10,
         "priority_food": 10,
         "images_registered": 32,
-        "images_missing": 0,
+        "images_missing": 15,
     }
     assert summary["cities"]["beijing"] == {
-        "accepted": {"hotel": 3, "food": 8, "attraction": 38},
+        "accepted": {"hotel": 6, "food": 11, "attraction": 41},
         "priority_hotels": 10,
         "priority_food": 10,
         "images_registered": 49,
-        "images_missing": 0,
+        "images_missing": 9,
     }
     # Confirm report file mentions image gaps cleanly with zero local host paths.
     report_text = (pilot.PICKS_DIR / "PILOT-SH-BJ.md").read_text(encoding="utf-8")
@@ -304,7 +304,7 @@ def test_pilot_pack_and_verify_ed25519_end_to_end_and_rejections(tmp_path):
     key_file.write_bytes(signer.private_bytes_raw())
     key_file.chmod(0o600)
 
-    for city, expected_entries in (("shanghai", 32), ("beijing", 49)):
+    for city, expected_entries in (("shanghai", 47), ("beijing", 58)):
         overlay_file = pilot.overlay_path(city)
         out_file = tmp_path / f"{city}.json"
         pack_res = _sign_with_cli(city, overlay_file, out_file, key_file, revision=1)

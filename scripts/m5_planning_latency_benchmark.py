@@ -1668,55 +1668,55 @@ class _TimeoutSelectorStub:
 
 
 def _tier2_local_stub_fixtures() -> dict[tuple[str, str], tuple[AmapPoiRecord, ...]]:
-    """Curated, strictly offline Tier 2 Amap POI fixtures for non-14-city planning benchmarks ($0)."""
+    """Curated, strictly offline Tier 2 Amap POI fixtures for non-25-city planning benchmarks ($0)."""
     return {
-        # Zhangjiajie (CN_430800) — outside 14 curated cities
-        ('CN_430800', '景点'): (
-            AmapPoiRecord('B0ZJJ001', '天门山国家森林公园', '430802', 29.0512, 110.4789, 'attraction', name_en='Tianmen Mountain National Forest Park', district_zh='永定区'),
-            AmapPoiRecord('B0ZJJ002', '张家界国家森林公园', '430811', 29.3175, 110.4342, 'attraction', name_en='Zhangjiajie National Forest Park', district_zh='武陵源区'),
-            AmapPoiRecord('B0ZJJ003', '七十二奇楼', '430802', 29.1268, 110.4530, 'attraction', subcategory='street', name_en='72 Strange Buildings', district_zh='永定区'),
-            AmapPoiRecord('B0ZJJ004', '黄龙洞景区', '430811', 29.3735, 110.6140, 'attraction', name_en='Yellow Dragon Cave', district_zh='武陵源区'),
-            AmapPoiRecord('B0ZJJ005', '宝峰湖景区', '430811', 29.3426, 110.5567, 'attraction', subcategory='landmark', name_en='Baofeng Lake Scenic Area', district_zh='武陵源区'),
-            AmapPoiRecord('B0ZJJ006', '土家风情园', '430802', 29.1154, 110.4765, 'attraction', subcategory='museum', name_en='Tujia Folk Customs Park', district_zh='永定区'),
+        # Zhuhai (CN_440400) — outside 25 curated cities
+        ('CN_440400', '景点'): (
+            AmapPoiRecord('B0ZH0001', '珠海渔女', '440402', 22.2636, 113.5912, 'attraction', subcategory='landmark', name_en='Zhuhai Fisher Girl Statue', district_zh='香洲区'),
+            AmapPoiRecord('B0ZH0002', '珠海大剧院', '440402', 22.2830, 113.5880, 'attraction', subcategory='landmark', name_en='Zhuhai Grand Theater', district_zh='香洲区'),
+            AmapPoiRecord('B0ZH0003', '圆明新园', '440402', 22.2448, 113.5356, 'attraction', subcategory='park', name_en='New Yuanming Palace', district_zh='香洲区'),
+            AmapPoiRecord('B0ZH0004', '情侣路滨海绿道', '440402', 22.2712, 113.5845, 'attraction', subcategory='street', name_en='Lovers Road Coastal Promenade', district_zh='香洲区'),
+            AmapPoiRecord('B0ZH0005', '景山公园观景台', '440402', 22.2632, 113.5750, 'attraction', subcategory='park', name_en='Jingshan Park Viewpoint', district_zh='香洲区'),
+            AmapPoiRecord('B0ZH0006', '北山大院', '440402', 22.2305, 113.5162, 'attraction', subcategory='street', name_en='Beishan Courtyard Village', district_zh='香洲区'),
         ),
-        ('CN_430800', '美食'): (
-            AmapPoiRecord('B0ZJJFD1', '胡师傅三下锅', '430802', 29.1180, 110.4810, 'food', name_en='Master Hu Sanxiaguo', district_zh='永定区'),
-            AmapPoiRecord('B0ZJJFD2', '溪布街土家风味馆', '430811', 29.3472, 110.5468, 'food', name_en='Xibu Street Tujia Kitchen', district_zh='武陵源区'),
+        ('CN_440400', '美食'): (
+            AmapPoiRecord('B0ZHFD01', '横琴生蚝海鲜坊', '440402', 22.2560, 113.5750, 'food', name_en='Hengqin Oyster Seafood Kitchen', district_zh='香洲区'),
+            AmapPoiRecord('B0ZHFD02', '湾仔海鲜茶楼', '440402', 22.2035, 113.5180, 'food', name_en='Wanzai Seafood Teahouse', district_zh='香洲区'),
         ),
-        ('CN_430800', '火车站'): (
-            AmapPoiRecord('B0ZJJHB1', '张家界西站', '430802', 29.1520, 110.4490, 'hub', hub_type='rail', name_en='Zhangjiajie West Railway Station', district_zh='永定区'),
+        ('CN_440400', '火车站'): (
+            AmapPoiRecord('B0ZHHB01', '珠海站', '440402', 22.2165, 113.5495, 'hub', hub_type='rail', name_en='Zhuhai Railway Station', district_zh='香洲区'),
         ),
-        # Dali (CN_532900) — Tier 2 cross-city leg 1
-        ('CN_532900', '景点'): (
-            AmapPoiRecord('B0DL0001', '大理古城', '532901', 25.6935, 100.1632, 'attraction', subcategory='street', name_en='Dali Ancient City', district_zh='大理市'),
-            AmapPoiRecord('B0DL0002', '洱海生态廊道', '532901', 25.7120, 100.1950, 'attraction', subcategory='landmark', name_en='Erhai Ecological Corridor', district_zh='大理市'),
-            AmapPoiRecord('B0DL0003', '崇圣寺三塔文化旅游区', '532901', 25.7086, 100.1483, 'attraction', name_en='Three Pagodas of Chongsheng Temple', district_zh='大理市'),
-            AmapPoiRecord('B0DL0004', '喜洲古镇', '532901', 25.8477, 100.1304, 'attraction', subcategory='street', name_en='Xizhou Old Town', district_zh='大理市'),
-            AmapPoiRecord('B0DL0005', '双廊古镇', '532901', 25.9108, 100.1977, 'attraction', subcategory='street', name_en='Shuanglang Town', district_zh='大理市'),
-            AmapPoiRecord('B0DL0006', '苍山洗马潭索道下站', '532901', 25.6894, 100.1361, 'attraction', name_en='Cangshan Cableway Station', district_zh='大理市'),
+        # Ningbo (CN_330200) — Tier 2 cross-city leg 1
+        ('CN_330200', '景点'): (
+            AmapPoiRecord('B0NB0001', '天一阁博物院', '330203', 29.8722, 121.5396, 'attraction', subcategory='museum', name_en='Tianyi Pavilion Museum', district_zh='海曙区'),
+            AmapPoiRecord('B0NB0002', '老外滩历史街区', '330205', 29.8805, 121.5594, 'attraction', subcategory='street', name_en='Ningbo Old Bund', district_zh='江北区'),
+            AmapPoiRecord('B0NB0003', '月湖公园', '330203', 29.8703, 121.5432, 'attraction', subcategory='park', name_en='Moon Lake Park', district_zh='海曙区'),
+            AmapPoiRecord('B0NB0004', '南塘老街', '330203', 29.8582, 121.5401, 'attraction', subcategory='street', name_en='Nantang Old Street', district_zh='海曙区'),
+            AmapPoiRecord('B0NB0005', '宁波博物院', '330212', 29.8180, 121.5474, 'attraction', subcategory='museum', name_en='Ningbo History Museum', district_zh='鄞州区'),
+            AmapPoiRecord('B0NB0006', '鼓楼步行街', '330203', 29.8748, 121.5478, 'attraction', subcategory='street', name_en='Ningbo Drum Tower Street', district_zh='海曙区'),
         ),
-        ('CN_532900', '美食'): (
-            AmapPoiRecord('B0DLFD01', '大理段公子白族菜', '532901', 25.6942, 100.1645, 'food', name_en='Dali Bai Ethnic Cuisine', district_zh='大理市'),
-            AmapPoiRecord('B0DLFD02', '喜洲破酥粑粑老铺', '532901', 25.8481, 100.1310, 'food', name_en='Xizhou Traditional Baba Bakery', district_zh='大理市'),
+        ('CN_330200', '美食'): (
+            AmapPoiRecord('B0NBFD01', '缸鸭狗宁波汤圆', '330203', 29.8716, 121.5498, 'food', name_en='Gangyagou Ningbo Tangyuan', district_zh='海曙区'),
+            AmapPoiRecord('B0NBFD02', '宁海食府东海小海鲜', '330212', 29.8625, 121.5570, 'food', name_en='Ninghai Coastal Seafood Kitchen', district_zh='鄞州区'),
         ),
-        ('CN_532900', '火车站'): (
-            AmapPoiRecord('B0DLHB01', '大理站', '532901', 25.5882, 100.2512, 'hub', hub_type='rail', name_en='Dali Railway Station', district_zh='大理市'),
+        ('CN_330200', '火车站'): (
+            AmapPoiRecord('B0NBHB01', '宁波站', '330203', 29.8620, 121.5370, 'hub', hub_type='rail', name_en='Ningbo Railway Station', district_zh='海曙区'),
         ),
-        # Lijiang (CN_530700) — Tier 2 cross-city leg 2
-        ('CN_530700', '景点'): (
-            AmapPoiRecord('B0LJ0001', '丽江古城大研古镇', '530702', 26.8721, 100.2330, 'attraction', subcategory='street', name_en='Lijiang Old Town', district_zh='古城区'),
-            AmapPoiRecord('B0LJ0002', '黑龙潭公园', '530702', 26.8856, 100.2355, 'attraction', subcategory='landmark', name_en='Black Dragon Pool Park', district_zh='古城区'),
-            AmapPoiRecord('B0LJ0003', '束河古镇', '530702', 26.9234, 100.2041, 'attraction', subcategory='street', name_en='Shuhe Old Town', district_zh='古城区'),
-            AmapPoiRecord('B0LJ0004', '木府博物院', '530702', 26.8689, 100.2323, 'attraction', subcategory='museum', name_en='Mu Palace Museum', district_zh='古城区'),
-            AmapPoiRecord('B0LJ0005', '白沙古镇', '530721', 26.9598, 100.2145, 'attraction', subcategory='street', name_en='Baisha Ancient Town', district_zh='玉龙县'),
-            AmapPoiRecord('B0LJ0006', '丽江东巴文化博物馆', '530702', 26.8879, 100.2342, 'attraction', subcategory='museum', name_en='Dongba Culture Museum', district_zh='古城区'),
+        # Changsha (CN_430100) — Tier 2 cross-city leg 2
+        ('CN_430100', '景点'): (
+            AmapPoiRecord('B0CS0001', '橘子洲景区', '430104', 28.1872, 112.9628, 'attraction', subcategory='park', name_en='Orange Isle Scenic Area', district_zh='岳麓区'),
+            AmapPoiRecord('B0CS0002', '岳麓书院', '430104', 28.1820, 112.9415, 'attraction', subcategory='history', name_en='Yuelu Academy', district_zh='岳麓区'),
+            AmapPoiRecord('B0CS0003', '太平老街', '430103', 28.1945, 112.9718, 'attraction', subcategory='street', name_en='Taiping Old Street', district_zh='天心区'),
+            AmapPoiRecord('B0CS0004', '杜甫江阁', '430103', 28.1848, 112.9690, 'attraction', subcategory='landmark', name_en='Du Fu River Pavilion', district_zh='天心区'),
+            AmapPoiRecord('B0CS0005', '爱晚亭', '430104', 28.1835, 112.9390, 'attraction', subcategory='history', name_en='Aiwan Pavilion', district_zh='岳麓区'),
+            AmapPoiRecord('B0CS0006', '梅溪湖国际文化艺术中心', '430104', 28.1982, 112.8855, 'attraction', subcategory='landmark', name_en='Meixi Lake Arts Center', district_zh='岳麓区'),
         ),
-        ('CN_530700', '美食'): (
-            AmapPoiRecord('B0LJFD01', '阿妈意纳西饮食院', '530702', 26.8712, 100.2338, 'food', name_en='Naxi Courtyard Kitchen', district_zh='古城区'),
-            AmapPoiRecord('B0LJFD02', '束河腊排骨火锅', '530702', 26.9228, 100.2052, 'food', name_en='Shuhe Cured Pork Ribs', district_zh='古城区'),
+        ('CN_430100', '美食'): (
+            AmapPoiRecord('B0CSFD01', '火宫殿坡子街总店', '430103', 28.1912, 112.9735, 'food', name_en='Fire Palace Traditional Snacks', district_zh='天心区'),
+            AmapPoiRecord('B0CSFD02', '湘春路地道湘菜馆', '430105', 28.2065, 112.9760, 'food', name_en='Xiangchun Hunan Kitchen', district_zh='开福区'),
         ),
-        ('CN_530700', '火车站'): (
-            AmapPoiRecord('B0LJHB01', '丽江站', '530721', 26.8141, 100.2465, 'hub', hub_type='rail', name_en='Lijiang Railway Station', district_zh='玉龙县'),
+        ('CN_430100', '火车站'): (
+            AmapPoiRecord('B0CSHB01', '长沙南站', '430111', 28.1465, 113.0650, 'hub', hub_type='rail', name_en='Changsha South Railway Station', district_zh='雨花区'),
         ),
     }
 
@@ -1897,28 +1897,28 @@ def default_local_v4_scenarios() -> tuple[_LocalV4Scenario, ...]:
             queue_stub_ms=11.0,
         ),
         _LocalV4Scenario(
-            scenario_id='t2_zhangjiajie_2d_zh',
-            description='张家界 2 天（非 14 城 / 中文 / Tier 2 Amap 可控延迟 stub）',
+            scenario_id='t2_zhuhai_2d_zh',
+            description='珠海 2 天（非 25 城 / 中文 / Tier 2 Amap 可控延迟 stub）',
             mode='single_city',
             focus_mode='preview',
-            legs=(DualTrackLegRequest(1, 'CN_430800', (1, 2), region_adcode='430800'),),
+            legs=(DualTrackLegRequest(1, 'CN_440400', (1, 2), region_adcode='440400'),),
             locale='zh',
             pace='balanced',
-            prompt_text='帮我规划张家界天门山和武陵源两天行程',
+            prompt_text='帮我规划珠海情侣路与大剧院两天行程',
             queue_stub_ms=18.0,
         ),
         _LocalV4Scenario(
-            scenario_id='t2_dali_lijiang_4d_en',
-            description='Cross-city Tier 2: Dali 2d -> Lijiang 2d (en / Tier 2 Amap stub)',
+            scenario_id='t2_ningbo_changsha_4d_en',
+            description='Cross-city Tier 2: Ningbo 2d -> Changsha 2d (en / Tier 2 Amap stub)',
             mode='multi_leg',
             focus_mode='preview',
             legs=(
-                DualTrackLegRequest(1, 'CN_532900', (1, 2), region_adcode='532900'),
-                DualTrackLegRequest(2, 'CN_530700', (3, 4), region_adcode='530700'),
+                DualTrackLegRequest(1, 'CN_330200', (1, 2), region_adcode='330200'),
+                DualTrackLegRequest(2, 'CN_430100', (3, 4), region_adcode='430100'),
             ),
             locale='en',
             pace='relaxed',
-            prompt_text='Plan a 4-day Yunnan trip covering Dali and Lijiang',
+            prompt_text='Plan a 4-day trip covering Ningbo and Changsha',
             queue_stub_ms=24.0,
         ),
     )
@@ -1931,7 +1931,7 @@ def run_local_v4_benchmark(
     target_p95_ms: float = TARGET_P95_MS,
 ) -> dict[str, Any]:
     """Run the zero-cost deterministic local v4 planning latency benchmark + fault-injection audit."""
-    catalog = get_tier1_catalog()  # Warm curated 14-city 639-place read-only index once (matches server runtime)
+    catalog = get_tier1_catalog()  # Warm curated 25-city read-only index once (matches server runtime)
     clock = _HybridMonotonicClockNs()
     budget_gate = InMemoryMeteringBudgetGate(
         max_calls_per_run=12,
@@ -1942,9 +1942,9 @@ def run_local_v4_benchmark(
         _tier2_local_stub_fixtures(),
         clock=clock,
         latency_by_city_ms={
-            'CN_430800': tier2_stub_latency_ms,
-            'CN_532900': tier2_stub_latency_ms * 0.75,
-            'CN_530700': tier2_stub_latency_ms * 0.75,
+            'CN_440400': tier2_stub_latency_ms,
+            'CN_330200': tier2_stub_latency_ms * 0.75,
+            'CN_430100': tier2_stub_latency_ms * 0.75,
         },
         default_latency_ms=tier2_stub_latency_ms,
     )

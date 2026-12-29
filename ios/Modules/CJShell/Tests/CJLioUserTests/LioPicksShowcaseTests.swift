@@ -92,10 +92,12 @@ struct LioPicksShowcaseTests {
     @Test func all474BundledPlaceThumbsResolveToNonEmptyBundledJpegs() throws {
         let catalog = LioPicksCatalog(base: .current, overlay: nil)
         let entries = catalog.base.entries
-        #expect(entries.count == 474)
-        #expect(entries.allSatisfy { LioPlaceThumbnailResolver.isValidFilename($0.place.thumb) })
+        #expect(entries.count == 694)
+        let thumbEntries = entries.filter { $0.place.thumb != nil }
+        #expect(thumbEntries.count == 474)
+        #expect(thumbEntries.allSatisfy { LioPlaceThumbnailResolver.isValidFilename($0.place.thumb) })
 
-        for entry in entries {
+        for entry in thumbEntries {
             let resolved = try #require(
                 LioPlaceThumbnailResolver.bundled.url(for: entry.place),
                 "missing bundled JPEG thumbnail for \(entry.place.id)"
@@ -106,10 +108,10 @@ struct LioPicksShowcaseTests {
             #expect(header == Data([0xFF, 0xD8]), "not a JPEG: \(resolved.lastPathComponent)")
         }
 
-        // Core Picks categories all resolve to bundled illustrations offline.
-        #expect(catalog.base.hotels.count == 39)
-        #expect(catalog.items(category: .food).count == 45)
-        #expect(catalog.items(category: .sights).count == 251)
+        // Core Picks categories reflect all 25 curated cities (694 bundled App places).
+        #expect(catalog.base.hotels.count == 120)
+        #expect(catalog.items(category: .food).count == 65)
+        #expect(catalog.items(category: .sights).count == 325)
 
         // Missing or unbundled filename still safely falls back to nil.
         #expect(LioPlaceThumbnailResolver.bundled.url(forFilename: "pl_zz_missing_thumb.png") == nil)
@@ -242,7 +244,8 @@ struct LioPicksShowcaseTests {
         let catalog = LioPicksCatalog(base: .current, overlay: nil)
         let today = dayDate(2026, 12, 23)
         let hotels = catalog.items(category: .hotels, asOf: today)
-        #expect(hotels.count == 39)
+        #expect(hotels.count == 120)
+        var bundledThumbCount = 0
         for item in hotels {
             let model = LioPicksCardModel.make(item: item, category: .hotels, language: .english, asOf: today)
             #expect(model.starRating == nil)
@@ -251,8 +254,14 @@ struct LioPicksShowcaseTests {
             #expect(model.verifiedFacts.isEmpty)
             #expect(model.personalMatch == nil)
             #expect(model.tradeOffLine == nil)
-            #expect(model.thumbnailURL?.lastPathComponent == "\(item.place.id)_thumb.jpg")
+            if item.place.thumb != nil {
+                bundledThumbCount += 1
+                #expect(model.thumbnailURL?.lastPathComponent == "\(item.place.id)_thumb.jpg")
+            } else {
+                #expect(model.thumbnailURL == nil)
+            }
         }
+        #expect(bundledThumbCount == 39)
     }
 
     @Test func sceneCTAsDurationFilterPreviewCapAndAlternativeTagsAreHonest() throws {
@@ -311,7 +320,10 @@ struct LioPicksShowcaseTests {
     @Test func allRealPlaceKindsHaveLocalizedLabelsWithoutUnderscoresInSevenLanguages() {
         let catalog = LioPicksCatalog(base: .current, overlay: nil)
         let foodKinds = Set(catalog.items(category: .food).compactMap(\.place.kind))
-        #expect(foodKinds == ["local_cuisine", "western", "halal", "vegetarian", "international_brand", "local_restaurant"])
+        #expect(foodKinds == [
+            "local_cuisine", "western", "halal", "vegetarian", "international_brand",
+            "local_restaurant", "regional_chinese", "time_honored_snack", "fine_dining", "hotel_dining",
+        ])
 
         let allKinds = Set(catalog.base.entries.compactMap(\.place.kind))
         #expect(!allKinds.isEmpty)
@@ -359,6 +371,32 @@ struct LioPicksShowcaseTests {
                 #expect(LioPicksCopy.verifiedByLio(language) != LioPicksCopy.verifiedByLio(.english))
                 #expect(LioPicksCopy.detailsPendingVerification(language) != LioPicksCopy.detailsPendingVerification(.english))
                 #expect(LioPicksCopy.ctaTitle(.viewHotel, language) != LioPicksCopy.ctaTitle(.viewHotel, .english))
+            }
+        }
+    }
+
+    @Test func all25CitiesHaveLocalizedLabelsAcrossEightLanguagesWithoutLatinFallback() {
+        let all25 = [
+            "beijing", "shanghai", "guangzhou", "shenzhen", "chengdu", "chongqing", "xian",
+            "hangzhou", "suzhou", "nanjing", "xiamen", "guilin", "kunming", "qingdao",
+            "zhangjiajie", "lijiang", "dali", "jiuzhaigou", "wuhan",
+            "harbin", "sanya", "dunhuang", "huangshan", "tianjin", "foshan",
+        ]
+        let hasASCIIOnly: (String) -> Bool = { s in
+            s.unicodeScalars.allSatisfy { $0.isASCII }
+        }
+        for cityID in all25 {
+            let enLabel = LioPicksCopy.cityLabel(id: cityID, .english)
+            let zhLabel = LioPicksCopy.cityLabel(id: cityID, .chinese)
+            #expect(!enLabel.isEmpty && !zhLabel.isEmpty)
+            #expect(!hasASCIIOnly(zhLabel), "zh cityLabel fell back to ASCII for \(cityID): \(zhLabel)")
+            for language in LioLanguage.allCases {
+                let label = LioPicksCopy.cityLabel(id: cityID, language)
+                #expect(!label.isEmpty, "empty cityLabel for \(cityID) in \(language.bcp47)")
+                if language == .japanese || language == .korean || language == .russian {
+                    #expect(!hasASCIIOnly(label), "\(language.bcp47) cityLabel fell back to Latin English for \(cityID): \(label)")
+                    #expect(label != enLabel, "\(language.bcp47) cityLabel copied EN verbatim for \(cityID): \(label)")
+                }
             }
         }
     }

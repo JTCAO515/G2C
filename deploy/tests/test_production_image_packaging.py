@@ -57,7 +57,7 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
         p.relative_to(ROOT).as_posix()
         for p in (ROOT / 'knowledge' / 'places').glob('*.v1.json')
     )
-    assert len(expected_place_packs) >= 14
+    assert len(expected_place_packs) >= 25
 
     required_files = [
         'contracts/ui/AnswerBlock-v2.schema.json',
@@ -83,6 +83,7 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
     assert not any(rel.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')) for rel in exported_rel)
     assert not any('/tests/' in f'/{rel}' for rel in exported_rel)
     assert not any(rel.startswith('knowledge/places/candidates/') for rel in exported_rel)
+    assert not any(rel.startswith('knowledge/places/community/') for rel in exported_rel)
     assert not any(rel.startswith('knowledge/places/dev/') for rel in exported_rel)
     assert not any(rel.startswith('knowledge/places/review/') for rel in exported_rel)
     assert not any(rel.startswith('knowledge/places/images/') for rel in exported_rel)
@@ -219,21 +220,21 @@ validator = ab.get_answer_block_v2_validator()
 assert validator is not None
 
 registry = geo.CanonicalGeoRegistry.load_default()
-assert len(registry.city_keys) >= 14
-assert registry.entity_count >= 600
+assert len(registry.city_keys) >= 25
+assert registry.entity_count >= 888
 
 gate = geo.OfficialExclusiveNeutralityGate.load_default(registry=registry)
-assert len(gate.venues) == 10
+assert len(gate.venues) == 30
 
 guard = ab.OfficialExclusiveAnswerBlockGuard.load_default()
-assert len(guard.venue_ids) == 10
+assert len(guard.venue_ids) == 30
 
 catalog = resolver.get_geo_catalog()
 assert len(catalog['cities']) >= 300
 
 tier1 = planner.get_tier1_catalog()
-assert len(tier1.city_keys) >= 14
-assert tier1.registry.entity_count >= 600
+assert len(tier1.city_keys) >= 25
+assert tier1.registry.entity_count >= 888
 assert tier1.get('pl_bj_gugong') is not None
 
 thumb_reg = ab.get_default_place_thumb_registry()

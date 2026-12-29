@@ -94,9 +94,11 @@ class LioV4GeoProjectionTests(unittest.TestCase):
         cls.geo_registry = CanonicalGeoRegistry.load_default()
         cls.official_gate = OfficialExclusiveNeutralityGate.load_default(registry=cls.geo_registry)
 
-    def test_registry_loads_all_14_cities_and_639_curated_places(self) -> None:
-        self.assertEqual(len(self.geo_registry.city_keys), 14)
-        self.assertEqual(self.geo_registry.entity_count, 639)
+    def test_registry_loads_all_25_cities_and_888_curated_places(self) -> None:
+        self.assertEqual(len(self.geo_registry.city_keys), 25)
+        self.assertEqual(self.geo_registry.entity_count, 888)
+        self.assertIsNone(self.geo_registry.get('pl_zjj_furong_town_link'))
+        self.assertIsNone(self.geo_registry.get('pl_dl_xizhou_ancient_town'))
         self.assertTrue(self.geo_registry.geo_version.startswith('g2c-places.1+'))
         for city_key in self.geo_registry.city_keys:
             places = self.geo_registry.by_city(city_key)
@@ -194,6 +196,68 @@ class LioV4GeoProjectionTests(unittest.TestCase):
         self.assertEqual(res_bad.verified_block_count, 0)
         self.assertIsNone(res_bad.rendered)
         self.assertEqual(res_bad.violations[0].code, 'ADMIN_PARENT_CHAIN_MISMATCH')
+
+    def test_batch1_generic_hosts_and_independent_museums_not_false_positive_p0_3_p1_2(self) -> None:
+        # P0-3: none of the 8 shared gov/news domains leak into bare exclusive_hosts.
+        leaked_hosts = {
+            'gz.gov.cn', 'zschina.nanjing.gov.cn', 'xinhuanet.com', 'xhby.net',
+            'hznews.hangzhou.com.cn', 'ctnews.com.cn', 'cq.cnr.cn', 'cnr.cn', 'm.tibetcti.com', 'tibetcti.com',
+        }
+        for venue in self.official_gate.venues:
+            self.assertTrue(
+                venue.exclusive_hosts.isdisjoint(leaked_hosts),
+                msg=f'{venue.rule_id} leaked generic host(s): {venue.exclusive_hosts & leaked_hosts}',
+            )
+
+        # Unrelated Guangzhou & Nanjing places on gz.gov.cn / zschina.nanjing.gov.cn stay non-exclusive.
+        for pid in (
+            'pl_gz_guangzhounan',
+            'pl_gz_guangdong_meishuguan',
+            'pl_nj_service_25c781130f93',
+            'pl_nj_service_6eb82cb5dc4b',
+            'pl_nj_nanjing_gushengwu',
+            'pl_su_suzhou_bowuguan_xi',
+        ):
+            ent = self.geo_registry.get(pid)
+            assert ent is not None, f'missing {pid}'
+            matched = self.official_gate.match(
+                canonical_id=ent.canonical_id,
+                names=(ent.name_zh, ent.name_en, *ent.aliases),
+                destination_url=ent.official_url,
+            )
+            self.assertIsNone(matched, msg=f'False-positive official-exclusive match for {pid}: {matched}')
+
+        # Unrelated paths on all 8 shared/news hosts do not trigger false positives.
+        for unrelated_url in (
+            'https://www.gz.gov.cn/zwgk/unrelated.html',
+            'https://wglj.gz.gov.cn/xxgk/qt/unrelated.html',
+            'https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html',
+            'https://www.xinhuanet.com/travel/unrelated.htm',
+            'https://www.xhby.net/content/unrelated.html',
+            'https://hznews.hangzhou.com.cn/chengshi/unrelated.htm',
+            'https://www.ctnews.com.cn/dongtai/unrelated.html',
+            'https://cq.cnr.cn/unrelated.shtml',
+            'https://m.tibetcti.com/unrelated',
+        ):
+            self.assertIsNone(
+                self.official_gate.match(destination_url=unrelated_url),
+                msg=f'Unrelated URL falsely matched official-exclusive gate: {unrelated_url}',
+            )
+
+        # Exact official-exclusive paths on those shared/news hosts DO still match.
+        for exact_rule_id, exact_url in (
+            ('suzhou.suzhou-museum-main', 'https://www.szmuseum.com/News/Index/OpenGuide'),
+            ('hangzhou.lingyin-feilaifeng', 'https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm'),
+            ('lhasa.potala-palace', 'https://www.xizang.gov.cn/zwgk/xxfb/gsgg_428/201902/t20190223_61151.html'),
+            ('beijing.lama-temple', 'https://english.beijing.gov.cn/latest/news/202201/t20220106_2584077.html'),
+            ('lijiang.jade-dragon-snow-mountain-cableway', 'https://www.lijiang.cn/article/133126.html'),
+            ('guangzhou.guangdong-museum', 'https://www.gz.gov.cn/zwgk/zdly/shgysyjs/ggwhty/ggwh/content/post_9864493.html'),
+            ('nanjing.sun-yat-sen-mausoleum', 'https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html'),
+        ):
+            matched = self.official_gate.match(destination_url=exact_url)
+            self.assertIsNotNone(matched, msg=f'Missed exact shared-host URL for {exact_rule_id}')
+            assert matched is not None
+            self.assertEqual(matched.rule_id, exact_rule_id)
 
     def test_tier2_amap_whitelist_hardening_coords_unboxed_collision_and_name_p1_1(self) -> None:
         # Legitimate boxed Tier 2 (Zhangjiajie) + unboxed Tier 2 (Wuhan & Foshan) succeed

@@ -357,19 +357,19 @@
         "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
         "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "常规08:30-18:00（17:00停止售票，17:30停止入场；外围公园免费区以现场公告为准）",
+      "hours_source": "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 60,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“大明宫国家遗址公园官方售票”小程序或丹凤门游客中心",
+        "booking_url": "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html"
       },
       "intro_short_zh": "从丹凤门一带认识唐代宫城尺度",
       "intro_short_en": "Get a sense of a Tang palace complex at Daming Palace.",
@@ -488,21 +488,22 @@
         "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
         "https://qjxq.xa.gov.cn/zjqj/qyts/5df21c46f99d657750e6dde3.html",
         "https://www.tangparadise.cn/its.html?id=753",
-        "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html"
+        "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html",
+        "https://www.tangparadise.cn/guide.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "每日09:00-22:00（21:00停止售票及入园；新春灯会等节庆以官网公告为准）",
+      "hours_source": "https://www.tangparadise.cn/guide.html",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 120,
+        "closed_weekdays": [],
+        "booking_channel_zh": "大唐芙蓉园官网 tangparadise.cn / 官方微信公众号或授权平台",
+        "booking_url": "https://www.tangparadise.cn/guide.html"
       },
       "intro_short_zh": "在湖畔看唐风主题园林的楼阁与桥",
       "intro_short_en": "Walk among Tang-inspired garden buildings at Tang Paradise.",
@@ -1100,21 +1101,22 @@
         "https://www.hqpalaceglobal.com/zh-CN/guide",
         "https://www.xa.gov.cn/ztzl/ztzl/lzledc/ywdc/1824366329290301442.html",
         "https://www.hqpalaceglobal.com/zh-CN",
-        "https://www.hqpalaceglobal.com/en"
+        "https://www.hqpalaceglobal.com/en",
+        "http://m.hqc.cn/Play/Raiders/"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": "日间景区07:30–17:30，17:00停止售票和入园；活动或天气调整以当期公告为准。",
+      "hours_zh": "淡季（12-2月）日间07:30-17:30（17:00停入）；旺季（3-11月）约07:00/07:30-18:00/18:30；晚间为《长恨歌》专场",
       "hours_source": "https://www.hqpalaceglobal.com/zh-CN",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 120,
+        "closed_weekdays": [],
+        "booking_channel_zh": "华清宫官网 hqpalaceglobal.com / 微信公众号“华清宫景区”",
+        "booking_url": "https://www.hqpalaceglobal.com/zh-CN/guide"
       },
       "intro_short_zh": "在骊山山脚看昔日温泉宫苑",
       "intro_short_en": "Explore the former hot-spring palace at the foot of Lishan.",
@@ -1193,6 +1195,65 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "运营方已开业名录确认慈恩路与慈恩西路交汇处、邻大雁塔南广场。高德 exact 指同一西安大悦城。 经营方项目页没有全场营业时段，保留为空。"
+      }
+    },
+    {
+      "id": "pl_xa_laosunjia_halal_dongguan",
+      "city": "xian",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "老孙家饭庄（东关总店）",
+      "name_en": "Lao Sun Jia Halal Restaurant (Dongguan Flagship)",
+      "aliases_zh": [
+        "老孙家泡馍",
+        "老孙家"
+      ],
+      "aliases_en": [
+        "Lao Sun Jia Yangrou Paomo"
+      ],
+      "address_zh": "陕西省西安市碑林区东关正街78号招商广场商业裙楼2-5层",
+      "address_en": "2F-5F, China Merchants Plaza, 78 Dongguan Main Street, Beilin District, Xi'an",
+      "address_source": "official",
+      "district_zh": "碑林区",
+      "nearest_metro": {
+        "station_zh": "大差市站",
+        "station_en": "Dachashi",
+        "line": "Line 4 / Line 6",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/23792.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "halal",
+      "hours_zh": "约08:00-21:30（以门店实际营业时间为准）",
+      "hours_source": null,
+      "intro_short_zh": "始创于1898年的国家级非遗清真牛羊肉泡馍百年老店",
+      "intro_short_en": "1898 halal institution listed as National Intangible Heritage for lamb paomo soup.",
+      "intro_long_zh": "拥有百余年历史的西安清真名店，其牛羊肉泡馍制作技艺入选国家级非物质文化遗产名录，对穆斯林与渴望体验传统手掰泡馍的国际旅客皆为上选。",
+      "intro_long_en": "Founded in 1898 and recognized as National Intangible Cultural Heritage, Lao Sun Jia serves rich halal mutton-and-beef paomo where diners hand-crumble flatbread into fragrant broth.",
+      "cuisine_zh": "清真陕菜/牛羊肉泡馍",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": true,
+      "vegetarian_friendly": null,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -1275,19 +1336,20 @@
       "sources": [
         "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
         "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html?pubDate=20250217",
-        "https://www.xa.gov.cn/ztzl/ztzl/lzledc/ywdc/1824366329290301442.html"
+        "https://www.xa.gov.cn/ztzl/ztzl/lzledc/ywdc/1824366329290301442.html",
+        "https://www.bmy.com.cn/guide.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": "每日 08:30 开始检票；3月16日至11月15日 17:00 停止检票，其余日期 16:30 停止检票；节假日以公告为准。",
+      "hours_zh": "每日08:30开始检票；3月16日-11月15日17:00停止检票，11月16日-次年3月15日16:30停止检票（全年常规无周一闭馆）",
       "hours_source": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html?pubDate=20250217",
       "ticket": {
         "booking": "required",
         "passport_required": true,
         "price_cny": 120,
-        "closed_weekdays": null,
+        "closed_weekdays": [],
         "booking_channel_zh": "官网、秦始皇帝陵博物院或兵马俑票务在线微信公众号",
         "booking_url": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html?pubDate=20250217"
       },
@@ -1583,13 +1645,14 @@
         "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
         "https://www.sxhm.com/guide.html",
         "https://www.xa.gov.cn/ztzl/ztzl/lzledc/ywdc/1824366329290301442.html",
-        "https://wwj.xa.gov.cn/xwzx/tzgg/2103055898856439809.html"
+        "https://wwj.xa.gov.cn/xwzx/tzgg/2103055898856439809.html",
+        "https://en.sxhm.com/en/new/qin_han.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": "冬季（11月15日至次年3月14日）09:00–17:30，16:30 停止入场，每周一闭馆，法定节假日以公告为准。",
+      "hours_zh": "小寨本馆冬季（11月15日-次年3月14日）09:00-17:30（16:30停检），周一闭馆；秦汉馆散客免预约，周二闭馆（法定节假日除外）",
       "hours_source": "https://www.sxhm.com/guide.html",
       "ticket": {
         "booking": "required",
@@ -1623,6 +1686,194 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "馆方冬季公告确认小寨馆小寨东路91号，高德 exact 同地址，并与秦汉馆区分。"
+      }
+    },
+    {
+      "id": "pl_xa_sofitel_legend_xian",
+      "city": "xian",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西安人民大厦索菲特传奇酒店",
+      "name_en": "Sofitel Legend Peoples Grand Hotel Xi'an",
+      "aliases_zh": [
+        "西安索菲特传奇"
+      ],
+      "aliases_en": [
+        "Sofitel Legend Xi'an"
+      ],
+      "address_zh": "陕西省西安市新城区东新街319号",
+      "address_en": "319 Dongxin Street, Xincheng District, Xi'an",
+      "address_source": "official",
+      "district_zh": "新城区",
+      "nearest_metro": {
+        "station_zh": "五路口站",
+        "station_en": "Wulukou",
+        "line": "Line 1 / Line 4",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://sofitel.accor.com/en/hotels/6156.html"
+        ]
+      },
+      "official_url": "https://sofitel.accor.com/en/hotels/6156.html",
+      "sources": [
+        "https://sofitel.accor.com/en/hotels/6156.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "城墙内1953年历史国宾馆改造的雅高索菲特传奇酒店",
+      "intro_short_en": "Restored 1953 heritage palace inside Xi'an's City Wall operated by Sofitel Legend.",
+      "intro_long_zh": "坐落于明城墙内东新街319号大型私家园林中，曾接待多国元首，兼具中苏合璧保护建筑、私人博物馆与法式奢华礼宾服务，是西安最具传奇色彩的国际酒店。",
+      "intro_long_en": "Set within lush walled gardens inside Xi'an's Ming City Wall, this restored 1953 state guesthouse blends French luxury, butler service, and an on-site heritage museum.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Sofitel Legend (Accor)",
+        "evidence_zh": "雅高索菲特传奇官网英文直订与城墙内旗舰接待",
+        "evidence": [
+          "https://sofitel.accor.com/en/hotels/6156.html"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xa_song_of_everlasting_sorrow",
+      "city": "xian",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "华清宫《长恨歌》实景历史舞剧",
+      "name_en": "The Song of Everlasting Sorrow at Huaqing Palace",
+      "aliases_zh": [
+        "长恨歌演出",
+        "冰火长恨歌"
+      ],
+      "aliases_en": [
+        "Everlasting Regret Show",
+        "Song of Everlasting Sorrow"
+      ],
+      "address_zh": "陕西省西安市临潼区华清路38号华清宫景区内",
+      "address_en": "Inside Huaqing Palace, 38 Huaqing Road, Lintong District, Xi'an",
+      "address_source": "official",
+      "district_zh": "临潼区",
+      "nearest_metro": {
+        "station_zh": "华清池站",
+        "station_en": "Huaqingchi",
+        "line": "Line 9",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "http://m.hqc.cn/Play/Raiders/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "http://m.hqc.cn/Play/Raiders/",
+        "https://www.hqpalaceglobal.com/zh-CN/guide"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "晚间分多场（常规第一场约18:30或19:40起，时长约70-80分钟，随季节及冬季冰火版调整）",
+      "hours_source": null,
+      "intro_short_zh": "骊山星夜与九龙湖水面演绎盛唐传奇的顶级实景舞剧",
+      "intro_short_en": "Spectacular outdoor Tang-dynasty dance drama staged over Huaqing Palace's lake and hills.",
+      "intro_long_zh": "以白居易同名长诗为蓝本，在历史发生地华清宫九龙湖与骊山实景上演，舞美声光电震撼且无语言障碍；建议与白天兵马俑行程同日串联，并提前9-10天09:30抢票。",
+      "intro_long_en": "Performed outdoors against Mount Li and Nine-Dragon Lake, this acclaimed Tang-era romance drama uses dazzling water, fire, and mountain-slope lighting; book 9-10 days ahead at 09:30.",
+      "booking": "required",
+      "booking_channel_zh": "微信公众号“华清宫景区”或官方授权平台提前9-10天09:30实名抢票",
+      "duration_minutes": 75,
+      "language_support": true,
+      "price_cny": 249,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xa_tang_dynasty_palace_show",
+      "city": "xian",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "西安唐乐宫《大唐女皇》仿唐乐舞",
+      "name_en": "Tang Dynasty Palace (Empress of the Great Tang Show)",
+      "aliases_zh": [
+        "唐乐宫",
+        "仿唐乐舞"
+      ],
+      "aliases_en": [
+        "Tang Dynasty Music and Dance Show"
+      ],
+      "address_zh": "陕西省西安市碑林区长安北路75号",
+      "address_en": "75 North Chang'an Road, Beilin District, Xi'an",
+      "address_source": "official",
+      "district_zh": "碑林区",
+      "nearest_metro": {
+        "station_zh": "南稍门站",
+        "station_en": "Nanshaomen",
+        "line": "Line 2 / Line 5",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.tangyuegong.com/about/4.html"
+        ]
+      },
+      "official_url": "https://www.tangyuegong.com/about/4.html",
+      "sources": [
+        "https://www.tangyuegong.com/about/4.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "晚间餐饮及演出排期以唐乐宫官网当日公告为准",
+      "hours_source": "https://www.tangyuegong.com/about/4.html",
+      "intro_short_zh": "市区室内剧院式盛唐宫廷乐舞与非遗饺子宴体验",
+      "intro_short_en": "Indoor Tang-dynasty dance theatre in downtown Xi'an with optional dumpling dinner.",
+      "intro_long_zh": "始建于1988年的西安经典剧院餐厅，上演大型史诗乐舞《大唐女皇》并配备现场民族乐队伴奏，支持单购演出票或搭配仿唐饺子晚宴，接待海外游客经验极为丰富。",
+      "intro_long_en": "A longtime favorite for international travelers in central Xi'an, Tang Dynasty Palace pairs live classical orchestra and the Empress of the Great Tang dance show with optional dumpling banquets.",
+      "booking": "recommended",
+      "booking_channel_zh": "唐乐宫官网 tangyuegong.com、官方公众号或授权平台预订",
+      "duration_minutes": 90,
+      "language_support": true,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -1749,6 +2000,72 @@
       }
     },
     {
+      "id": "pl_xa_westin_xian",
+      "city": "xian",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西安威斯汀大饭店",
+      "name_en": "The Westin Xi'an",
+      "aliases_zh": [
+        "曲江威斯汀"
+      ],
+      "aliases_en": [
+        "Westin Xi'an"
+      ],
+      "address_zh": "陕西省西安市雁塔区慈恩路66号",
+      "address_en": "66 Ci'en Road, Yanta District, Xi'an",
+      "address_source": "official",
+      "district_zh": "雁塔区",
+      "nearest_metro": {
+        "station_zh": "大雁塔站",
+        "station_en": "Dayanta",
+        "line": "Line 3 / Line 4",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/xiywi-the-westin-xian/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/xiywi-the-westin-xian/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/xiywi-the-westin-xian/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "正对大雁塔与大唐不夜城、内置艺术博物馆的威斯汀酒店",
+      "intro_short_en": "Upscale Marriott hotel right across from Giant Wild Goose Pagoda and Grand Tang Mall.",
+      "intro_long_zh": "地处大雁塔南广场慈恩路66号，出大门即是大唐不夜城与大雁塔，馆内自带私人文物艺术博物馆，打破现有西安库清一色希尔顿品牌的酒店局限。",
+      "intro_long_en": "Directly facing Giant Wild Goose Pagoda and Grand Tang All Day Mall, The Westin Xi'an offers prime walkable access to Qujiang nightscapes plus its own in-house museum.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Westin (Marriott)",
+        "evidence_zh": "万豪威斯汀官网英文直订与大雁塔核心接待",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/xiywi-the-westin-xian/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_xa_xian_bowuyuan",
       "city": "xian",
       "category": "attraction",
@@ -1822,6 +2139,72 @@
       }
     },
     {
+      "id": "pl_xa_xian_city_wall",
+      "city": "xian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西安城墙景区",
+      "name_en": "Xi'an City Wall",
+      "aliases_zh": [
+        "西安明城墙",
+        "永宁门城墙"
+      ],
+      "aliases_en": [
+        "Fortifications of Xi'an",
+        "Ming City Wall"
+      ],
+      "address_zh": "陕西省西安市碑林区南大街2号（永宁门/南门主登城口）",
+      "address_en": "2 South Street (Yongning Gate / South Gate main entrance), Beilin District, Xi'an",
+      "address_source": "official",
+      "district_zh": "碑林区",
+      "nearest_metro": {
+        "station_zh": "永宁门站",
+        "station_en": "Yongningmen",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "http://www.chinaxiancitywall.com/detail.php?id=62"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "http://www.chinaxiancitywall.com/detail.php?id=62"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": "常规08:00-22:00（部分次要城门关闭较早，永宁门核心登城口开放至22:00，以官方小程序为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 54,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信小程序“西安城墙景区”或“遇见城墙百宝箱”实名购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国现存规模最大保存最完整的明代古城墙地标",
+      "intro_short_en": "China's best-preserved Ming-dynasty city wall; walk or cycle 13.7 km above historic Xi'an.",
+      "intro_long_zh": "全长约13.7公里的古代城垣建筑瑰宝，永宁门（南门）登城最为经典，支持日落漫步、城上骑行与观赏入城仪式；须提前在官方小程序实名购票。",
+      "intro_long_en": "Encircling old Xi'an for 13.7 km, the Ming City Wall is ideal for sunset walks and cycling from Yongningmen (South Gate); book real-name tickets via the official WeChat mini-program.",
+      "visit_minutes": 150,
+      "best_time_zh": "日落前1.5小时从永宁门登城，一次看尽夕阳与城楼亮灯",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_xa_xian_fanzhuang_dongdajie",
       "city": "xian",
       "category": "food",
@@ -1883,6 +2266,60 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市府列东大街298号，西安市地方志及商务局确认总店和陕菜。按正式餐饮名复查高德取298号餐厅，排除楼上酒店。 近期市文旅名录仅列地址，暂未核得官方常态营业时间。"
+      }
+    },
+    {
+      "id": "pl_xa_xian_skp",
+      "city": "xian",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "西安SKP",
+      "name_en": "SKP Xi'an",
+      "aliases_zh": [
+        "南门SKP"
+      ],
+      "aliases_en": [
+        "Xi'an SKP"
+      ],
+      "address_zh": "陕西省西安市碑林区长安北路261号",
+      "address_en": "261 North Chang'an Road, Beilin District, Xi'an",
+      "address_source": "official",
+      "district_zh": "碑林区",
+      "nearest_metro": {
+        "station_zh": "永宁门站",
+        "station_en": "Yongningmen",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.skp-beijing.com/shop?c=xian"
+        ]
+      },
+      "official_url": "https://www.skp-beijing.com/shop?c=xian",
+      "sources": [
+        "https://www.skp-beijing.com/shop?c=xian"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": "10:00-22:00（以商场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "永宁门南城墙外的西北旗舰奢华百货与退税中心",
+      "intro_short_en": "Premier luxury mall right outside South Gate (Yongningmen) with instant tax refunds.",
+      "intro_long_zh": "坐落于西安城墙南门外长安北路261号，地铁2号线永宁门站直达，集国际顶级品牌、餐饮与离境退税“即买即退”服务于一体。",
+      "intro_long_en": "Standing right outside Yongningmen South Gate on Metro Line 2, SKP Xi'an is Northwest China's top luxury shopping destination supporting instant departure tax refunds.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {

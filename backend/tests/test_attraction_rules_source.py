@@ -68,9 +68,18 @@ def test_d05_cross_platform_booking_rules_are_in_sync_across_server_ios_android_
         (ROOT / 'web/src/data/facts/attraction_booking_rules.snapshot.json').read_text(encoding='utf-8')
     )
 
+    assert len(canonical['rules']) == 49
     assert server_doc == canonical
     assert android_doc == canonical
-    assert web_snapshot == canonical
+    # Web snapshot stays strictly frozen in KB-Ingest-1 (zero-diff `web/` boundary until follow-up Web PR
+    # rebuilds Astro `/tickets/<slug>` pages): verify exact field-level subset parity for all 15 Web rules.
+    assert web_snapshot['version'] == canonical['version']
+    assert web_snapshot['review_days'] == canonical['review_days']
+    canonical_by_id = {r['id']: r for r in canonical['rules']}
+    assert len(web_snapshot['rules']) == 15
+    for web_rule in web_snapshot['rules']:
+        assert web_rule['id'] in canonical_by_id, f'web rule missing from canonical: {web_rule["id"]}'
+        assert web_rule == canonical_by_id[web_rule['id']], f'web snapshot drifted on {web_rule["id"]}'
     assert rules.ANDROID_COPY.read_text(encoding='utf-8').strip() == rules.render_android(canonical)
     assert rules.main(['--check']) == 0
 

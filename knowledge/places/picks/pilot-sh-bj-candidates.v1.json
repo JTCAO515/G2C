@@ -3,15 +3,15 @@
   "generated_on": "2026-12-23",
   "refs_issue": "#2392",
   "base_places_version": "g2c-places-app.1",
-  "base_places_sha256": "7e0718d0896d340967fb631d3ed140641c1218e911939f2b1613cf8e243484b3",
-  "base_places_total": 474,
+  "base_places_sha256": "3ef6e2addf8137eef250163560a438dad11359260bf34cf511793291a6552e7d",
+  "base_places_total": 694,
   "image_manifest_total": 474,
   "cities": {
     "shanghai": {
       "accepted_counts": {
-        "hotel": 2,
-        "food": 1,
-        "attraction": 29
+        "hotel": 10,
+        "food": 5,
+        "attraction": 32
       },
       "priority_hotels": [
         {
@@ -488,21 +488,38 @@
           "pl_sh_yuyuan"
         ],
         "manifest_registered_count": 32,
-        "missing_count": 0,
+        "missing_count": 15,
         "missing_by_category": {
           "hotel": [],
           "food": [],
           "attraction": []
         },
         "git_bundled_thumb_png_count": 0,
-        "git_bundled_thumb_jpg_count": 32
+        "git_bundled_thumb_jpg_count": 32,
+        "missing_ids": [
+          "pl_sh_fairmont_peace_hotel",
+          "pl_sh_fuhehui_yuyuan",
+          "pl_sh_hilton_hongqiao_airport",
+          "pl_sh_jw_marriott_tomorrow_sq",
+          "pl_sh_lost_heaven_bund",
+          "pl_sh_lvbolang_yuyuan",
+          "pl_sh_renaissance_yu_garden",
+          "pl_sh_ritz_carlton_pudong",
+          "pl_sh_shanghai_disneyland",
+          "pl_sh_the_shanghai_edition",
+          "pl_sh_top_of_shanghai_tower",
+          "pl_sh_waldorf_astoria_bund",
+          "pl_sh_westin_bund_center",
+          "pl_sh_yershari_superbrand",
+          "pl_sh_yufosi_temple"
+        ]
       }
     },
     "beijing": {
       "accepted_counts": {
-        "hotel": 3,
-        "food": 8,
-        "attraction": 38
+        "hotel": 6,
+        "food": 11,
+        "attraction": 41
       },
       "priority_hotels": [
         {
@@ -998,14 +1015,25 @@
           "pl_bj_zizhuyuan"
         ],
         "manifest_registered_count": 49,
-        "missing_count": 0,
+        "missing_count": 9,
         "missing_by_category": {
           "hotel": [],
           "food": [],
           "attraction": []
         },
         "git_bundled_thumb_png_count": 0,
-        "git_bundled_thumb_jpg_count": 49
+        "git_bundled_thumb_jpg_count": 49,
+        "missing_ids": [
+          "pl_bj_798_art_district",
+          "pl_bj_donglaishun_wangfujing_apm",
+          "pl_bj_gongdelin_qianmen",
+          "pl_bj_intercontinental_sanlitun",
+          "pl_bj_jubaoyuan_niujie",
+          "pl_bj_mandarin_oriental_wfj",
+          "pl_bj_peninsula_beijing",
+          "pl_bj_universal_beijing_resort",
+          "pl_bj_yonghe_lama_temple"
+        ]
       }
     }
   }

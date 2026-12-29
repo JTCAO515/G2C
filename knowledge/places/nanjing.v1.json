@@ -3,6 +3,63 @@
   "city": "nanjing",
   "places": [
     {
+      "id": "pl_nj_andaz_hexi",
+      "city": "nanjing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南京河西安达仕酒店",
+      "name_en": "Andaz Nanjing Hexi",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南京市建邺区白龙江东街108号",
+      "address_en": "108 Bailongjiang East Street, Jianye District, Nanjing, Jiangsu 210019",
+      "address_source": "official",
+      "district_zh": "建邺区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/andaz/en-US/nkgaz-andaz-nanjing-hexi"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/andaz/en-US/nkgaz-andaz-nanjing-hexi",
+      "sources": [
+        "https://www.hyatt.com/andaz/en-US/nkgaz-andaz-nanjing-hexi"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "河西新城融汇江南贡院灵感的凯悦设计酒店",
+      "intro_short_en": "Contemporary Hyatt lifestyle hotel in Hexi New Town near ifc Mall",
+      "intro_long_zh": "位于河西CBD白龙江东街108号，毗邻南京ifc商场与元通地铁枢纽，以现代设计呼应南京科举文化。适合商务或偏好静谧新城区设计的海外旅客。",
+      "intro_long_en": "Set in Nanjing's modern Hexi CBD near ifc Mall and Yuantong Metro, blending sleek Hyatt lifestyle hospitality with subtle Nanjing heritage motifs.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Hyatt",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.hyatt.com/andaz/en-US/nkgaz-andaz-nanjing-hexi"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_nj_avantgarde_wutaishan",
       "city": "nanjing",
       "category": "shopping",
@@ -625,6 +682,130 @@
       }
     },
     {
+      "id": "pl_nj_fuzimiao_qinhuai",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "夫子庙—秦淮风光带",
+      "name_en": "Confucius Temple & Qinhuai River Scenic Belt",
+      "aliases_zh": [
+        "南京夫子庙",
+        "夫子庙步行街"
+      ],
+      "aliases_en": [
+        "Fuzimiao",
+        "Confucius Temple Nanjing"
+      ],
+      "address_zh": "南京市秦淮区贡院街（秦淮河北岸）",
+      "address_en": "Gongyuan Street, north bank of Qinhuai River, Qinhuai District, Nanjing",
+      "address_source": null,
+      "district_zh": "秦淮区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.njfzm.net/fzm-website/",
+          "https://www.njfzm.net/fzm-website/news/"
+        ]
+      },
+      "official_url": "https://www.njfzm.net/fzm-website/",
+      "sources": [
+        "https://www.njfzm.net/fzm-website/",
+        "https://www.njfzm.net/fzm-website/news/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": "步行街区全天24小时免费开放；大成殿、中国科举博物馆等内部收费景点通常09:00-22:00",
+      "hours_source": "https://www.njfzm.net/fzm-website/",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街区免费；中国科举博物馆及画舫游船需另购票",
+        "booking_url": "https://www.njfzm.net/fzm-website/"
+      },
+      "intro_short_zh": "十里秦淮核心夜景地标，串联江南贡院与科举博物馆",
+      "intro_short_en": "Lantern-lit riverside quarter anchored by Confucius Temple and Exam Museum",
+      "intro_long_zh": "以夫子庙古建筑群和秦淮河为轴心的南京经典夜景地标，步行街免票开放，内含中国科举博物馆（江南贡院）与大成殿等单独售票场馆。可搭配已收录的泮池秦淮画舫夜游体验。",
+      "intro_long_en": "Nanjing's famed riverside promenade along the Qinhuai River, free to stroll day and night. Individual sites like the Imperial Examination Museum and Dacheng Hall ticket separately.",
+      "visit_minutes": 120,
+      "best_time_zh": "傍晚至夜间赏秦淮河灯影，春节灯会期间人流极大须注意管控",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nj_intercontinental_zifeng",
+      "city": "nanjing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南京绿地洲际酒店",
+      "name_en": "InterContinental Nanjing",
+      "aliases_zh": [
+        "紫峰大厦洲际酒店"
+      ],
+      "aliases_en": [
+        "InterContinental Nanjing Zifeng Tower"
+      ],
+      "address_zh": "南京市鼓楼区中央路1号（紫峰大厦）",
+      "address_en": "1 Zhongyang Road (Zifeng Tower), Gulou District, Nanjing, Jiangsu 210008",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/nanjing/nkgha/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/nanjing/nkgha/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/nanjing/nkgha/hoteldetail"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "坐落南京地标紫峰大厦高区的洲际云端酒店",
+      "intro_short_en": "Sky-high InterContinental in iconic Zifeng Tower overlooking Xuanwu Lake",
+      "intro_long_zh": "位于鼓楼广场地标建筑紫峰大厦内，高层客房与大堂可俯瞰玄武湖与紫金山，直连地铁1/4号线鼓楼站。IHG 国际标准外宾接待成熟，视野极佳。",
+      "intro_long_en": "Located inside Nanjing's landmark Zifeng Tower at Gulou Metro (Lines 1 & 4), offering panoramic views of Xuanwu Lake and Purple Mountain with dependable IHG international service.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "IHG",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/nanjing/nkgha/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_nj_jiangning_zhizao",
       "city": "nanjing",
       "category": "attraction",
@@ -691,6 +872,118 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市文旅英文馆介列长江路123号，11月市府记录正常开放，高德 exact 选长江路展馆。 运营总馆按长江路123号发布展馆时段和售票截止。另售沉浸展演的场次以演出公告为准。"
+      }
+    },
+    {
+      "id": "pl_nj_jinling_hotel",
+      "city": "nanjing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南京金陵饭店",
+      "name_en": "Jinling Hotel Nanjing",
+      "aliases_zh": [
+        "金陵饭店"
+      ],
+      "aliases_en": [
+        "Jinling Hotel"
+      ],
+      "address_zh": "南京市鼓楼区汉中路2号（新街口广场）",
+      "address_en": "2 Hanzhong Road (Xinjiekou Square), Gulou District, Nanjing, Jiangsu 210005",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://m.jinlingnanjing.cn/"
+        ]
+      },
+      "official_url": "https://m.jinlingnanjing.cn/",
+      "sources": [
+        "https://m.jinlingnanjing.cn/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "新街口广场传奇涉外五星酒店，餐饮梅苑享誉金陵",
+      "intro_short_en": "Storied Nanjing landmark hotel at Xinjiekou with famed Huaiyang dining",
+      "intro_long_zh": "始建于1983年的南京地标涉外五星酒店，地处新街口广场核心，地铁1/2号线直达。接待国际政商宾客历史悠久，楼内金陵大肉包与梅苑淮扬菜深具口碑。",
+      "intro_long_en": "A storied 1983 Nanjing landmark directly on Xinjiekou Square (Metro Lines 1 & 2), long experienced in hosting overseas guests and renowned for its Huaiyang dining.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "本地知名涉外地标酒店，接待海外旅客经验成熟，具体外语服务以当日值班为准。",
+        "international_brand": null,
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://m.jinlingnanjing.cn/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nj_laomendong",
+      "city": "nanjing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "老门东历史文化街区",
+      "name_en": "Laomendong Historic District",
+      "aliases_zh": [
+        "门东历史街区"
+      ],
+      "aliases_en": [
+        "Laomendong"
+      ],
+      "address_zh": "南京市秦淮区剪子巷54号（中华门以东）",
+      "address_en": "54 Jianzixiang (east of Zhonghua Gate), Qinhuai District, Nanjing",
+      "address_source": "official",
+      "district_zh": "秦淮区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.njlyw.cn/websitenew/web/ScenicDetail?m=173&c=QH&i=1274",
+          "https://www.xhby.net/content/s66f80148e4b0458dc38cafb3.html"
+        ]
+      },
+      "official_url": "https://www.njlyw.cn/websitenew/web/ScenicDetail?m=173&c=QH&i=1274",
+      "sources": [
+        "https://www.njlyw.cn/websitenew/web/ScenicDetail?m=173&c=QH&i=1274",
+        "https://www.xhby.net/content/s66f80148e4b0458dc38cafb3.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放，商户及场馆按各自时间营业；节假日可能实施客流管控",
+      "hours_source": "https://www.njlyw.cn/websitenew/web/ScenicDetail?m=173&c=QH&i=1274",
+      "intro_short_zh": "明城墙下的青砖黛瓦老城南街区，比夫子庙更显雅致",
+      "intro_short_en": "Restored Ming-era lanes by Zhonghua Gate with cafes, crafts, and snacks",
+      "intro_long_zh": "北起剪子巷、南抵明城墙中华门段，集中展现老城南马头墙传统民居风貌，汇聚先锋骏惠书屋、金陵小吃与非遗手作店。傍晚亮灯后极具氛围，适合与城墙博物馆串联游览。",
+      "intro_long_en": "Stretching from Jianzixiang to the Ming City Wall east of Zhonghua Gate, Laomendong blends restored brick courtyards, independent bookshops, crafts, and Nanjing snacks—especially atmospheric at dusk.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -813,6 +1106,62 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
         "note": "2026-12-03 补核。南京市博物总馆与文旅局均列长江路302号及固定展览，运营方列公众开放时段；高德 B0019135C5 同名同门牌。"
+      }
+    },
+    {
+      "id": "pl_nj_luliuju_taiping",
+      "city": "nanjing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "绿柳居菜馆（太平南路总店）",
+      "name_en": "Luliuju Halal & Vegetarian Restaurant (Flagship)",
+      "aliases_zh": [
+        "绿柳居素菜馆",
+        "绿柳居清真菜馆"
+      ],
+      "aliases_en": [
+        "Lu Liu Ju"
+      ],
+      "address_zh": "南京市秦淮区太平南路248号",
+      "address_en": "248 Taiping South Road, Qinhuai District, Nanjing",
+      "address_source": "official",
+      "district_zh": "秦淮区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.njgrandgroup.com/goods/show-124.aspx"
+        ]
+      },
+      "official_url": "https://www.njgrandgroup.com/goods/show-124.aspx",
+      "sources": [
+        "https://www.njgrandgroup.com/goods/show-124.aspx"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "halal",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "百年中华老字号，同时满足清真与金陵素菜需求",
+      "intro_short_en": "Century-old Nanjing icon serving both certified halal and vegetarian fare",
+      "intro_long_zh": "位于秦淮区太平南路248号，创立于1912年，是南京极罕见的兼具清真与传统素菜特色的中华老字号。一楼售卖素菜包、清真卤味等外带小吃，楼上可点素什锦与清真金陵热菜。",
+      "intro_long_en": "Founded in 1912 at 248 Taiping South Road, this rare Nanjing Time-Honored Brand serves both halal dishes and classic vegetarian banquets alongside famous takeout veggie buns.",
+      "cuisine_zh": "清真素菜与金陵小吃",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": true,
+      "vegetarian_friendly": true,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -1395,6 +1744,68 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "航空公司机场指南与高德 exact 均指江宁禄口的实际机场，按航司确认出发航站楼。"
+      }
+    },
+    {
+      "id": "pl_nj_ritz_carlton",
+      "city": "nanjing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南京丽思卡尔顿酒店",
+      "name_en": "The Ritz-Carlton, Nanjing",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Ritz-Carlton Nanjing"
+      ],
+      "address_zh": "南京市玄武区中山路18号（德基广场二期）",
+      "address_en": "18 Zhongshan Road (Deji Plaza Phase II), Xuanwu District, Nanjing, Jiangsu 210018",
+      "address_source": "official",
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/destinations/china/room-service-hotels.mi?pg=20",
+          "https://guide.michelin.com/en/hotels-stays/nanjing/the-ritz-carlton-nanjing-16051"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/destinations/china/room-service-hotels.mi?pg=20",
+      "sources": [
+        "https://www.marriott.com/en-us/destinations/china/room-service-hotels.mi?pg=20",
+        "https://guide.michelin.com/en/hotels-stays/nanjing/the-ritz-carlton-nanjing-16051"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "新街口德基广场高空的万豪顶级奢华酒店",
+      "intro_short_en": "Ultra-luxury Ritz-Carlton atop Deji Plaza in central Xinjiekou",
+      "intro_long_zh": "坐落于新街口核心商圈德基广场二期高楼层，直连地铁1/2号线新街口站与德基艺术博物馆。万豪旗下顶级品牌，英文礼宾服务与紫金山/玄武湖高空景观俱佳。",
+      "intro_long_en": "Occupying the upper tower of Deji Plaza Phase II at Xinjiekou Metro (Lines 1 & 2), combining high-rise views with direct access to Deji Art Museum and premier English service.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Marriott",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.marriott.com/en-us/destinations/china/room-service-hotels.mi?pg=20",
+          "https://guide.michelin.com/en/hotels-stays/nanjing/the-ritz-carlton-nanjing-16051"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {

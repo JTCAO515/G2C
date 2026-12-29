@@ -295,11 +295,13 @@ struct LioPerfPRCTests {
     @Test func placeThumbsPreScanMatchesAll474BundledPlacesWithZeroMisses() throws {
         LioPlaceThumbnailResolver.prewarm()
         let entries = LioPlaceCatalog.current.entries
-        #expect(entries.count == 474)
+        #expect(entries.count == 694)
         #expect(LioPlaceThumbnailResolver.bundledIndex.count >= 474)
 
+        let thumbEntries = entries.filter { $0.place.thumb != nil }
+        #expect(thumbEntries.count == 474)
         var hits = 0
-        for entry in entries {
+        for entry in thumbEntries {
             let expectedFile = try #require(LioPlaceThumbnailResolver.bundledFilename(for: entry.place.thumb))
             let indexedURL = try #require(LioPlaceThumbnailResolver.bundledIndex[expectedFile], "missing in pre-scan: \(expectedFile)")
             let resolvedURL = try #require(LioPlaceThumbnailResolver.bundled.url(for: entry.place))
@@ -399,8 +401,8 @@ struct LioPerfPRCTests {
         let repo = LioPlaceRepository.bundled
         let lookup = LioPlaceLookups.standard
         #expect(LioBundledPlaces.parseCount == 1)
-        #expect(catalog.entries.count == 474)
-        #expect(repo.places.count >= 474)
+        #expect(catalog.entries.count == 694)
+        #expect(repo.places.count >= 694)
         #expect(lookup.match(name: "八达岭长城", city: "beijing")?.placeID == "pl_bj_badaling")
 
         // Verify single-pass decodeEntries matches legacy extras(in:) + places(in:) on every bundled entry.

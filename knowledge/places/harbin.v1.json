@@ -1,0 +1,796 @@
+{
+  "version": "g2c-places.1",
+  "city": "harbin",
+  "places": [
+    {
+      "id": "pl_hrb_central_street",
+      "city": "harbin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "中央大街步行街",
+      "name_en": "Central Street (Zhongyang Dajie)",
+      "aliases_zh": [
+        "中央大街",
+        "哈尔滨中央大街"
+      ],
+      "aliases_en": [
+        "Zhongyang Pedestrian Street",
+        "Central Avenue Harbin"
+      ],
+      "address_zh": "黑龙江省哈尔滨市道里区中央大街（北起防洪纪念塔，南至经纬街）",
+      "address_en": "Zhongyang Street, Daoli District, Harbin, Heilongjiang",
+      "address_source": null,
+      "district_zh": "道里区",
+      "nearest_metro": {
+        "station_zh": "中央大街",
+        "station_en": "Zhongyangdajie",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml"
+        ]
+      },
+      "official_url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+      "sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+        "https://www.mct.gov.cn/gtb/index.jsp?url=http%3A%2F%2Fwww.mct.gov.cn%2Fwlbphone%2Fwlbydd%2Fxxfb%2Fqglb%2Fhlj%2F202201%2Ft20220121_930604.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "地铁2号线中央大街站可直达；冬季室外常低至-20℃以下，沿街商场和咖啡馆适合中途回暖。",
+      "subcategory": "street",
+      "hours_zh": "全天开放（沿街商户一般 09:30-21:30 营业）",
+      "hours_source": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "全长1.4公里的百年欧陆风情方石步行街。",
+      "intro_short_en": "A 1.4 km historic cobblestone pedestrian street lined with European architecture.",
+      "intro_long_zh": "始建于1900年前后的中央大街全长1.4公里，汇聚文艺复兴、巴洛克、新艺术运动等欧式建筑，路面铺设防滑方石。北端直通松花江防洪纪念塔，沿街可串游马迭尔宾馆、华梅西餐厅，并步行至圣索菲亚教堂。",
+      "intro_long_en": "Stretching 1.4 km from Jingwei Street to the Songhua River Flood Control Monument, Central Street showcases Renaissance, Baroque, and Art Nouveau facades along granite cobblestones. It links easily on foot with Saint Sophia Cathedral, Madieer, and Huamei Western Restaurant.",
+      "visit_minutes": 120,
+      "best_time_zh": "傍晚亮灯后至20:30；冬季可搭配防洪纪念塔与松花江冰面同游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_harbin_station",
+      "city": "harbin",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "哈尔滨站",
+      "name_en": "Harbin Railway Station",
+      "aliases_zh": [
+        "哈站",
+        "哈尔滨火车站"
+      ],
+      "aliases_en": [
+        "Harbin Station"
+      ],
+      "address_zh": "黑龙江省哈尔滨市南岗区铁路街（南广场）/ 道里区（北广场）",
+      "address_en": "Tielu Street, Nangang / Daoli District, Harbin, Heilongjiang",
+      "address_source": null,
+      "district_zh": "南岗区",
+      "nearest_metro": {
+        "station_zh": "哈尔滨站",
+        "station_en": "Harbin Railway Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a8h96h7nrogsk&title=%E5%93%88%E5%B0%94%E6%BB%A8"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "冬季室外极寒，优先利用站内地铁2号线通道进城可显著减少寒冷暴露。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "站内无缝换乘哈尔滨地铁2号线，数站直达尚志大街、中央大街、太阳岛与冰雪大世界。",
+        "往返太平国际机场可乘机场快线大巴（约20元，视冰雪路况预留充足时间）。"
+      ],
+      "to_city_en": [
+        "Transfer indoors to Metro Line 2 for direct rides to Central Street, Sun Island, and Ice and Snow World.",
+        "Airport express shuttle buses link the station area with Harbin Taiping International Airport (around CNY 20)."
+      ],
+      "foreigner_tips_zh": [
+        "哈尔滨有「哈尔滨站」与「哈尔滨西站」两座主要高铁站，务必核对车票中文站名，避免走错。",
+        "持护照购票的旅客请带好原件；若自动闸机无法识读，请走人工检票通道。"
+      ],
+      "foreigner_tips_en": [
+        "Confirm whether your ticket says Harbin Station (哈尔滨站) or Harbin West (哈尔滨西站) before departing.",
+        "Carry the original passport used to book on 12306; use the staffed lane if e-gates cannot scan it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_harbin_west_station",
+      "city": "harbin",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "哈尔滨西站",
+      "name_en": "Harbin West Railway Station",
+      "aliases_zh": [
+        "哈西站",
+        "哈西高铁站"
+      ],
+      "aliases_en": [
+        "Harbinxi Railway Station"
+      ],
+      "address_zh": "黑龙江省哈尔滨市南岗区哈尔滨大街（哈西高铁站）",
+      "address_en": "Harbin Avenue, Nangang District, Harbin, Heilongjiang",
+      "address_source": null,
+      "district_zh": "南岗区",
+      "nearest_metro": {
+        "station_zh": "哈尔滨西站",
+        "station_en": "Harbin West Railway Station",
+        "line": "3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.airchina.us/US/CN/info/airport-guide-harbin/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "往返京哈高铁多停靠本站，距太平国际机场较哈尔滨站更近。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地下直连哈尔滨地铁3号线（环线），可换乘1号线或2号线进主城区。",
+        "站外客运区有机场巴士2号线（哈西线）直通太平国际机场。"
+      ],
+      "to_city_en": [
+        "Board Metro Line 3 (loop line) underground and transfer to Line 1 or 2 for central Harbin.",
+        "Airport Bus Line 2 connects Harbin West with Harbin Taiping International Airport."
+      ],
+      "foreigner_tips_zh": [
+        "叫车前往时请向司机展示中文「哈尔滨西站」，勿与市中心的「哈尔滨站」混淆。",
+        "请携带购票所用护照原件，如自动闸机无法读取请走人工通道。"
+      ],
+      "foreigner_tips_en": [
+        "Show drivers 哈尔滨西站 so you are not driven to central Harbin Station (哈尔滨站).",
+        "Bring the exact passport used for booking; use a staffed gate if the scanner fails."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_hrb",
+      "city": "harbin",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "哈尔滨太平国际机场",
+      "name_en": "Harbin Taiping International Airport",
+      "aliases_zh": [
+        "太平国际机场",
+        "哈尔滨机场"
+      ],
+      "aliases_en": [
+        "Harbin Airport",
+        "HRB Airport"
+      ],
+      "address_zh": "黑龙江省哈尔滨市道里区迎宾一路",
+      "address_en": "Yingbin 1st Road, Taiping Subdistrict, Daoli District, Harbin, Heilongjiang",
+      "address_source": null,
+      "district_zh": "道里区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.airchina.us/US/CN/info/airport-guide-harbin/"
+        ]
+      },
+      "official_url": "https://www.airchina.us/US/CN/info/airport-guide-harbin/",
+      "sources": [
+        "https://www.airchina.us/US/CN/info/airport-guide-harbin/",
+        "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a8h96h7nrogsk&title=%E5%93%88%E5%B0%94%E6%BB%A8"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "国际航班具体值机航站楼以所乘航司出发前通知为准。",
+      "hub_type": "airport",
+      "code": "HRB",
+      "terminals": [
+        {
+          "name": "T2",
+          "note_zh": "当前主要国内与核心客运航站楼，机场大巴多于一层7号门外乘车。",
+          "note_en": "Primary passenger terminal; airport shuttle buses generally board outside Level 1 Gate 7."
+        }
+      ],
+      "to_city_zh": [
+        "机场大巴（各线约20元/人）直达哈尔滨站、中央大街商圈及哈尔滨西站，乘车点位于T2一层7号门外。",
+        "打车或网约车至中央大街/道里区通常需 45-60 分钟，冬季暴雪大雾时段须额外预留路程时间。"
+      ],
+      "to_city_en": [
+        "Airport shuttle buses (around CNY 20) run from outside T2 Level 1 Gate 7 to Harbin Station, Central Street, and Harbin West.",
+        "Taxis and ride-hailing take roughly 45-60 minutes to downtown; allow extra buffer during snowstorms."
+      ],
+      "foreigner_tips_zh": [
+        "目前无地铁直达机场（9号线尚在规划阶段），切勿按地铁图寻找机场站。",
+        "冬季抵达后请先在航站楼内穿妥羽绒服、帽子与手套再步出取车点。"
+      ],
+      "foreigner_tips_en": [
+        "No metro line reaches HRB yet; rely on official airport shuttle buses, licensed taxis, or DiDi.",
+        "Put on full sub-zero outer layers inside the heated terminal before walking out to the bus or taxi stand."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_ice_snow_world",
+      "city": "harbin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "哈尔滨冰雪大世界",
+      "name_en": "Harbin Ice and Snow World",
+      "aliases_zh": [
+        "冰雪大世界"
+      ],
+      "aliases_en": [
+        "Harbin Ice-Snow World"
+      ],
+      "address_zh": "黑龙江省哈尔滨市松北区太阳岛西侧",
+      "address_en": "West of Sun Island, Songbei District, Harbin, Heilongjiang",
+      "address_source": null,
+      "district_zh": "松北区",
+      "nearest_metro": {
+        "station_zh": "冰雪大世界",
+        "station_en": "Ice and Snow World",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ice.hrbicesnow.com/post/index/30"
+        ]
+      },
+      "official_url": "https://ice.hrbicesnow.com/post/index/30",
+      "sources": [
+        "https://ice.hrbicesnow.com/post/index/30",
+        "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "防寒实操（社区验证要点）：严禁贴身穿纯棉内衣，采用羊毛/速干打底+抓绒+过膝防风羽绒服+防风雪裤+大一码雪地靴配双层羊毛袜+触屏内衬配防风连指手套；手机背面贴暖宝宝防零下25℃瞬间关机，进暖屋前将相机/手机装入密封袋防冷凝水；地铁2号线冰雪大世界站直达。",
+      "subcategory": "park",
+      "hours_zh": "冬季开园期通常 10:00-22:00（约 21:00 停售、21:30 停检，具体开闭园日与时段以官网当日公告为准）",
+      "hours_source": "https://www.hlj.gov.cn/hljapp/c116059/202512/c00_31895936.shtml",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 328,
+        "closed_weekdays": [],
+        "booking_channel_zh": "哈尔滨冰雪大世界官方商城小程序及官方授权渠道实名购票",
+        "booking_url": "https://ice.hrbicesnow.com/post/index/30"
+      },
+      "intro_short_zh": "世界级巨型冰雕主题园区，冬季限定奇观。",
+      "intro_short_en": "World-famous winter park of monumental illuminated ice architecture.",
+      "intro_long_zh": "每年隆冬于松花江北岸采冰建成的超大型冰雪主题乐园，涵盖巨型冰建群、超级冰滑梯、雪花摩天轮与室内演出。强烈建议 15:00 左右入园，一次体验白昼冰晶质感与 16:00 后的璀璨夜景亮灯。",
+      "intro_long_en": "Built each winter from Songhua River ice blocks, this vast park features towering illuminated ice castles, giant ice slides, a Ferris wheel, and heated indoor halls. Enter around 15:00 to catch both daylight carvings and the 16:00 lighting.",
+      "visit_minutes": 240,
+      "best_time_zh": "12月下旬至次年2月中旬，15:00左右入园兼看日景与16:00亮灯夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_ritz_carlton",
+      "city": "harbin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "哈尔滨富力丽思卡尔顿酒店",
+      "name_en": "The Ritz-Carlton, Harbin",
+      "aliases_zh": [
+        "哈尔滨丽思卡尔顿酒店"
+      ],
+      "aliases_en": [
+        "Ritz-Carlton Harbin"
+      ],
+      "address_zh": "黑龙江省哈尔滨市道里区友谊西路660号",
+      "address_en": "660 West Youyi Road, Daoli District, Harbin, Heilongjiang",
+      "address_source": "official",
+      "district_zh": "道里区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ritzcarlton.com/zh-cn/hotels/hrbrz-the-ritz-carlton-harbin/overview/"
+        ]
+      },
+      "official_url": "https://www.ritzcarlton.com/zh-cn/hotels/hrbrz-the-ritz-carlton-harbin/overview/",
+      "sources": [
+        "https://www.ritzcarlton.com/zh-cn/hotels/hrbrz-the-ritz-carlton-harbin/overview/",
+        "https://www.ritzcarlton.com/en/hotels/hrbrz-the-ritz-carlton-harbin/reviews/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "冰雪节期间房价波动剧烈，不预设房价档，请以官网实时查询为准。",
+      "subcategory": "hotel",
+      "intro_short_zh": "俯瞰松花江的万豪系国际奢华高空酒店。",
+      "intro_short_en": "High-rise Marriott luxury hotel overlooking the Songhua River in Daoli.",
+      "intro_long_zh": "哈尔滨富力丽思卡尔顿酒店坐落于道里区友谊西路660号高空楼层，面向松花江，由万豪国际集团官网直营预订。对外籍宾客接待体系成熟，兼具高空江景、室内泳池与冰雪季快速通往江北景区的区位优势。",
+      "intro_long_en": "Set high above the Songhua River at 660 West Youyi Road, The Ritz-Carlton, Harbin offers full international hospitality standards under Marriott Bonvoy, panoramic river views, and convenient road access to Sun Island and Ice and Snow World.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy (The Ritz-Carlton)",
+        "evidence_zh": "哈尔滨富力丽思卡尔顿酒店由万豪国际及丽思卡尔顿中英文官网正式列出并提供外宾直订服务。",
+        "evidence": [
+          "https://www.ritzcarlton.com/zh-cn/hotels/hrbrz-the-ritz-carlton-harbin/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_saint_sophia",
+      "city": "harbin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "圣索菲亚教堂（哈尔滨市建筑艺术馆）",
+      "name_en": "Saint Sophia Cathedral (Harbin Architectural Art Gallery)",
+      "aliases_zh": [
+        "圣索菲亚教堂",
+        "哈尔滨市建筑艺术馆",
+        "索菲亚广场"
+      ],
+      "aliases_en": [
+        "St. Sophia Cathedral",
+        "Saint Sophia Church Harbin"
+      ],
+      "address_zh": "黑龙江省哈尔滨市道里区透笼街（索菲亚广场）",
+      "address_en": "Toulong Street (Sophia Square), Daoli District, Harbin, Heilongjiang",
+      "address_source": null,
+      "district_zh": "道里区",
+      "nearest_metro": {
+        "station_zh": "尚志大街",
+        "station_en": "Shangzhidajie",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml"
+        ]
+      },
+      "official_url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+      "sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml",
+        "https://www.mct.gov.cn/gtb/index.jsp?url=http%3A%2F%2Fwww.mct.gov.cn%2Fwlbphone%2Fwlbydd%2Fxxfb%2Fqglb%2Fhlj%2F202201%2Ft20220121_930604.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "教堂内部面积相对紧凑，部分时段举办室内音乐会需另购演出票；若只拍摄建筑外观无需买票。",
+      "subcategory": "landmark",
+      "hours_zh": "广场全天开放；教堂室内展馆一般 08:30-21:00（淡旺季微调，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 20,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场售票窗口或线上旅游平台实名购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于1907年的红砖绿穹拜占庭风格城市地标。",
+      "intro_short_en": "Iconic 1907 red-brick Russian Orthodox cathedral with emerald onion domes.",
+      "intro_long_zh": "始建于1907年的圣索菲亚教堂是远东地区代表性拜占庭风格东正教建筑，现辟为哈尔滨市建筑艺术馆。外部广场免费开放，雪后白鸽与夜晚暖色灯光勾勒的红墙绿顶极具标志性，距中央大街仅数分钟步程。",
+      "intro_long_en": "Originally built in 1907, this striking red-brick Byzantine-style Russian Orthodox cathedral now houses the Harbin Architectural Art Gallery. Its surrounding plaza is free to visit and especially photogenic in snowfall or illuminated at night.",
+      "visit_minutes": 60,
+      "best_time_zh": "清晨拍雪景白鸽或16:30后拍蓝调与夜景灯光",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_shangri_la",
+      "city": "harbin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "哈尔滨香格里拉",
+      "name_en": "Shangri-La Harbin",
+      "aliases_zh": [
+        "哈尔滨香格里拉大酒店"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Harbin"
+      ],
+      "address_zh": "黑龙江省哈尔滨市道里区友谊路555号",
+      "address_en": "555 Youyi Road, Daoli District, Harbin, Heilongjiang",
+      "address_source": "official",
+      "district_zh": "道里区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/harbin/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/harbin/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/harbin/shangrila/",
+        "https://www.shangri-la.com/cn/harbin/shangrila/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "冬季冰雪季酒店常在户外庭院搭建限定冰宫火锅餐厅，具体开放日期请行前向酒店官网或礼宾确认。",
+      "subcategory": "hotel",
+      "intro_short_zh": "松花江南岸老牌国际五星酒店，冬季曾设冰宫餐厅。",
+      "intro_short_en": "Established riverside Shangri-La hotel in Daoli with easy Ice World access.",
+      "intro_long_zh": "哈尔滨香格里拉位于道里区友谊路555号松花江南岸，拥有完善的英文前台接待体系，驱车过江前往太阳岛和冰雪大世界或东行至中央大街均十分便利，是外籍旅客冬季造访哈尔滨的经典下榻之选。",
+      "intro_long_en": "Positioned on the south bank of the Songhua River at 555 Youyi Road, Shangri-La Harbin offers seasoned English-speaking service and quick access across the bridge to Sun Island and Ice and Snow World as well as Central Street.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Shangri-La Hotels and Resorts",
+        "evidence_zh": "哈尔滨香格里拉由香格里拉集团中英文官方网站正式列出并提供国际直订与英文宾客服务。",
+        "evidence": [
+          "https://www.shangri-la.com/harbin/shangrila/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_siberian_tiger_park",
+      "city": "harbin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "黑龙江东北虎林园",
+      "name_en": "Siberian Tiger Park",
+      "aliases_zh": [
+        "东北虎林园",
+        "哈尔滨东北虎林园"
+      ],
+      "aliases_en": [
+        "Heilongjiang Siberian Tiger Park"
+      ],
+      "address_zh": "黑龙江省哈尔滨市松北区松花江北岸（东北虎林园片区）",
+      "address_en": "North bank of Songhua River, Songbei District, Harbin, Heilongjiang",
+      "address_source": null,
+      "district_zh": "松北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "http://www.dongbeihulinyuan.com/wap/ticket.php"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "http://www.dongbeihulinyuan.com/wap/ticket.php"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": "园区无直达地铁，建议自中央大街或太阳岛打车前往；普通观光车与惊险车套票价格不同（常规约110-130元起），请认准官方售票窗口。",
+      "subcategory": "park",
+      "hours_zh": "08:30-16:30（约 16:00 停止入园与末班观光车，季节可能微调，以官方公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 110,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「黑龙江东北虎林园」官方微信公众号或景区现场窗口购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "松花江北岸大型东北虎繁育基地，乘车近距离观虎。",
+      "intro_short_en": "Large Amur tiger sanctuary north of the Songhua River toured by caged shuttle bus.",
+      "intro_long_zh": "黑龙江东北虎林园坐落于松北区松花江北岸，是大片散养与繁育东北虎的科普观光园区。游客需乘坐普通观光车或惊险铁网车穿越散放区，随后可步行参观幼虎区与科普步行廊道。",
+      "intro_long_en": "Located north of the Songhua River in Songbei District, this expansive breeding center lets visitors ride protected safari buses across open tiger enclosures before touring elevated walkways and cub habitats.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午 09:00-11:00 东北虎较活跃；冬季雪地观虎更具视觉张力",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_songhua_ice_carnival",
+      "city": "harbin",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "哈尔滨松花江冰雪嘉年华",
+      "name_en": "Songhua River Ice and Snow Carnival",
+      "aliases_zh": [
+        "松花江冰雪嘉年华",
+        "松花江冰面游乐园"
+      ],
+      "aliases_en": [
+        "Songhua River Frozen Carnival"
+      ],
+      "address_zh": "黑龙江省哈尔滨市道里区防洪纪念塔北侧松花江冰面",
+      "address_en": "Frozen Songhua River north of Flood Control Monument, Daoli District, Harbin",
+      "address_source": null,
+      "district_zh": "道里区",
+      "nearest_metro": {
+        "station_zh": "人民广场",
+        "station_en": "Renmin Square",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wlt.hlj.gov.cn/wlt/c114254/202502/c00_31813133.shtml"
+        ]
+      },
+      "official_url": "https://wlt.hlj.gov.cn/wlt/c114254/202502/c00_31813133.shtml",
+      "sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202502/c00_31813133.shtml",
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31796109.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "江面空旷风寒效应比街道更强，注意面部防风及鞋底防滑；切勿擅自跨越围栏进入未开放冰面区域。",
+      "subcategory": "seasonal",
+      "hours_zh": "冬季冰封开放期内白昼至傍晚开放（具体开闭园日与项目时间以当季官方公告为准）",
+      "hours_source": "https://wlt.hlj.gov.cn/wlt/c114254/202502/c00_31813133.shtml",
+      "intro_short_zh": "紧邻防洪纪念塔的冰封松花江冬季戏雪乐园。",
+      "intro_short_en": "Seasonal winter playground built directly on the frozen Songhua River.",
+      "intro_long_zh": "依托封冻的松花江江面打造的大型冬季冰雪游乐带，紧邻中央大街北端防洪纪念塔。入园通常免费，提供抽冰尜、冰上自行车、雪圈滑梯、气垫船等丰富冰上娱乐，非常适合亲子及初次赏雪旅客。",
+      "intro_long_en": "Set directly on the frozen Songhua River beside the Flood Control Monument at the north end of Central Street, this seasonal carnival offers free entry and pay-per-ride ice bikes, snow tubing, hovercrafts, and traditional ice games.",
+      "booking": "none",
+      "booking_channel_zh": "现场免费步入江面园区，付费游乐项目可现场或官方渠道购票",
+      "duration_minutes": 120,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_sun_island_snow_expo",
+      "city": "harbin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "太阳岛风景区暨太阳岛雪博会",
+      "name_en": "Sun Island Scenic Area & International Snow Sculpture Art Expo",
+      "aliases_zh": [
+        "太阳岛风景区",
+        "太阳岛雪博会",
+        "太阳岛国际雪雕艺术博览会"
+      ],
+      "aliases_en": [
+        "Sun Island Snow Expo",
+        "Sun Island Park"
+      ],
+      "address_zh": "黑龙江省哈尔滨市松北区太阳大道（太阳岛风景区）",
+      "address_en": "Taiyang Avenue (Sun Island Scenic Area), Songbei District, Harbin, Heilongjiang",
+      "address_source": null,
+      "district_zh": "松北区",
+      "nearest_metro": {
+        "station_zh": "太阳岛",
+        "station_en": "Sun Island",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31795139.shtml"
+        ]
+      },
+      "official_url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31795139.shtml",
+      "sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31795139.shtml",
+        "https://www.news.cn/local/20251227/4077d12f929d4e6dad4e979ca4a032b3/c.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "可从中央大街方向乘松花江观光索道过江，或直接乘地铁2号线至太阳岛站；雪地反光强，建议佩戴太阳镜防雪盲。",
+      "subcategory": "park",
+      "hours_zh": "雪博会冬季运营一般 09:00-17:00（约 16:00 停售、16:30 停检，具体以当季官方公告为准）",
+      "hours_source": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31795139.shtml",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 198,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「太阳岛风景区」官方微信公众号及授权平台实名购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "白昼赏巨型雪雕的太阳岛雪博会，地铁2号线直达。",
+      "intro_short_en": "Daytime showcase of massive snow sculptures on Sun Island via Metro Line 2.",
+      "intro_long_zh": "太阳岛坐落于松花江北岸，夏秋为避暑湿地公园，冬季则变身中国雪雕艺术发源地「太阳岛国际雪雕艺术博览会」。雪雕需在明亮日照下欣赏立体纹理，建议上午至午后游览，傍晚乘2号线一站衔接冰雪大世界。",
+      "intro_long_en": "A green river-island park in summer, Sun Island hosts the renowned International Snow Sculpture Art Expo every winter. Visit in daylight to appreciate the intricate carved white snow reliefs, then ride Metro Line 2 one stop to Ice and Snow World at dusk.",
+      "visit_minutes": 180,
+      "best_time_zh": "冬季晴天 10:00-14:30 光线最适合拍摄雪雕细节",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_unit_731_museum",
+      "city": "harbin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "侵华日军第七三一部队罪证陈列馆",
+      "name_en": "Exhibition Hall of Evidences of Crime Committed by Unit 731",
+      "aliases_zh": [
+        "731部队罪证陈列馆",
+        "七三一陈列馆",
+        "侵华日军第731部队遗址"
+      ],
+      "aliases_en": [
+        "Unit 731 Museum",
+        "Unit 731 Site Museum"
+      ],
+      "address_zh": "黑龙江省哈尔滨市平房区新疆大街23号（新馆）/ 新疆大街47号（本部旧址）",
+      "address_en": "23 Xinjiang Street (New Hall) / 47 Xinjiang Street (Former HQ), Pingfang District, Harbin",
+      "address_source": "official",
+      "district_zh": "平房区",
+      "nearest_metro": {
+        "station_zh": "新疆大街",
+        "station_en": "Xinjiangdajie",
+        "line": "1号线",
+        "exit": "2号口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wlt.hlj.gov.cn/wlt/c114254/202508/c00_31864192.shtml"
+        ]
+      },
+      "official_url": "https://wlt.hlj.gov.cn/wlt/c114254/202508/c00_31864192.shtml",
+      "sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114254/202508/c00_31864192.shtml",
+        "https://hlj.news.cn/20250728/a2cf9f5529e4483bbea2d3e4c85e8abe/c.html",
+        "http://www.ncha.gov.cn/art/2015/8/13/art_1849_123482.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "ADR-0018 官方独家免费场馆（partner_links: false）；外籍旅客预约若遇证件录入问题，可联系馆方咨询渠道或携护照原件在人工服务台核验指引。馆内氛围庄严肃穆，请保持安静。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆；本部旧址 09:00-17:30，周一闭馆，法定节假日除外）",
+      "hours_source": "https://wlt.hlj.gov.cn/wlt/c114254/202508/c00_31864192.shtml",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "「侵华日军第七三一部队罪证陈列馆」官方微信公众号或「畅游哈尔滨」小程序免费预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "记录二战细菌战历史罪证的国家级遗址博物馆。",
+      "intro_short_en": "Solemn national museum and preserved site documenting WWII Unit 731 war crimes.",
+      "intro_long_zh": "位于平房区的侵华日军第七三一部队罪证陈列馆由「黑盒」新馆与本部旧址等历史遗迹组成，通过大量档案、实物与口述证言揭示二战细菌战反人类罪行。全馆免费开放但实行严格实名预约，周一例行闭馆。",
+      "intro_long_en": "Located in Pingfang District, this sobering historical museum combines the 'Black Box' exhibition hall with preserved ruins of Imperial Japan's WWII biological warfare facility. Admission is free by official real-name reservation only; closed Mondays.",
+      "visit_minutes": 150,
+      "best_time_zh": "周二至周日上午首场入馆，避开寒暑假和冬季周末高峰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

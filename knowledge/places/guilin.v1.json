@@ -64,6 +64,65 @@
       }
     },
     {
+      "id": "pl_gl_banyan_tree_yangshuo",
+      "city": "guilin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "阳朔悦榕庄",
+      "name_en": "Banyan Tree Yangshuo",
+      "aliases_zh": [
+        "桂林阳朔悦榕庄"
+      ],
+      "aliases_en": [],
+      "address_zh": "桂林市阳朔县福利镇镇东街168号",
+      "address_en": "168 Zhendong Street, Fuli Town, Yangshuo, Guilin, Guangxi 541905",
+      "address_source": "official",
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.banyantree.com/china/yangshuo"
+        ]
+      },
+      "official_url": "https://www.banyantree.com/china/yangshuo",
+      "sources": [
+        "https://www.banyantree.com/china/yangshuo"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "漓江畔福利古镇旁的桂北村落风顶奢度假村",
+      "intro_short_en": "Riverside Banyan Tree sanctuary framed by Yangshuo karst peaks",
+      "intro_long_zh": "坐落于阳朔福利镇漓江下游宁静河段，以白墙黛瓦桂北民居风格环抱喀斯特群峰，配设私人竹筏码头、白云中餐厅及住客画扇体验（现有库仅收餐厅与体验，本条补齐度假村主体）。",
+      "intro_long_en": "Set along a serene bend of the Li River in Fuli Town at 168 Zhendong Street, blending traditional northern Guangxi village villas with karst views and full English resort concierge.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Banyan Tree",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.banyantree.com/china/yangshuo"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_gl_duxiufeng_wangcheng",
       "city": "guilin",
       "category": "attraction",
@@ -901,6 +960,120 @@
       }
     },
     {
+      "id": "pl_gl_sheraton",
+      "city": "guilin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "桂林喜来登饭店",
+      "name_en": "Sheraton Guilin Hotel",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Sheraton Guilin"
+      ],
+      "address_zh": "桂林市秀峰区滨江路15号",
+      "address_en": "15 Binjiang Road, Xiufeng District, Guilin, Guangxi 541001",
+      "address_source": "official",
+      "district_zh": "秀峰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/kwlsi-sheraton-guilin-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/kwlsi-sheraton-guilin-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/kwlsi-sheraton-guilin-hotel/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "upscale",
+      "intro_short_zh": "桂林市区漓江西岸核心位置的万豪老牌外宾酒店",
+      "intro_short_en": "Central riverside Sheraton on Binjiang Road within walking distance of parks",
+      "intro_long_zh": "坐落于桂林市中心滨江路15号，面朝漓江，步行可达象鼻山、两江四湖码头与东西巷。万豪喜来登标准英文接待完善，适合在桂林市区过渡或次日一早乘漓江游船的旅客。",
+      "intro_long_en": "Centrally located along the Li River at 15 Binjiang Road, walking distance from Elephant Trunk Hill, East-West Alley, and night cruise piers. Reliable Marriott English service.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Marriott",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/kwlsi-sheraton-guilin-hotel/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_gl_two_rivers_four_lakes_cruise",
+      "city": "guilin",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "两江四湖夜游船",
+      "name_en": "Two Rivers and Four Lakes Night Cruise",
+      "aliases_zh": [
+        "夜游两江四湖",
+        "桂林两江四湖游船"
+      ],
+      "aliases_en": [
+        "Two Rivers and Four Lakes Cruise"
+      ],
+      "address_zh": "桂林市象山区文昌桥码头/日月湾码头（以船票载明登船码头为准）",
+      "address_en": "Wenchang Bridge Pier / Riyuewan Pier (check ticket for exact pier), Guilin",
+      "address_source": null,
+      "district_zh": "象山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.glljsh.com/"
+        ]
+      },
+      "official_url": "https://www.glljsh.com/",
+      "sources": [
+        "https://www.glljsh.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "夜游航班集中于傍晚至晚间（常见19:00-21:00多班次），以当日运营公告为准",
+      "hours_source": null,
+      "intro_short_zh": "乘船夜游桂林环城水系，近赏日月双塔与名桥灯火",
+      "intro_short_en": "Evening boat loop through Guilin's illuminated canals, bridges & Twin Pagodas",
+      "intro_long_zh": "串联漓江、桃花江及榕湖、杉湖、桂湖、木龙湖的环城夜游线路，可从水上近观日月双塔、玻璃桥与沿岸灯光演艺。分“两江四湖全线”与“四湖线”，下单前务必核对登船与下船码头是否同址。",
+      "intro_long_en": "Cruise Guilin's interconnected rivers and four urban lakes past the glowing Sun & Moon Pagodas and ornamental bridges. Verify boarding and disembarkation piers on your ticket before departure.",
+      "booking": "required",
+      "booking_channel_zh": "桂林两江四湖官方渠道或正规票务平台实名预订",
+      "duration_minutes": 75,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_gl_xiangbishan",
       "city": "guilin",
       "category": "attraction",
@@ -1026,6 +1199,122 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "漓江景区官方交通页列同名铁路客运站，高德 exact 为同一铁路站。"
+      }
+    },
+    {
+      "id": "pl_gl_yangshuo_sugar_house",
+      "city": "guilin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "阳朔糖舍酒店",
+      "name_en": "Yangshuo Sugar House",
+      "aliases_zh": [
+        "阳朔阿丽拉糖舍（旧称）"
+      ],
+      "aliases_en": [
+        "Alila Yangshuo (former name)",
+        "Aurua Yangshuo Sugar House"
+      ],
+      "address_zh": "桂林市阳朔县东岭路102号",
+      "address_en": "102 Dongling Road, Yangshuo County, Guilin, Guangxi 541900",
+      "address_source": "official",
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://auruaresorts.com/en/SugarHouse"
+        ]
+      },
+      "official_url": "https://auruaresorts.com/en/SugarHouse",
+      "sources": [
+        "https://auruaresorts.com/en/SugarHouse"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "品牌已于前期结束 Alila/Hyatt 管理并更名独立运营，保留旧称别名便于用户检索。",
+      "subcategory": "luxury",
+      "intro_short_zh": "1960年代老糖厂改造的世界知名工业风山水设计酒店",
+      "intro_short_en": "Iconic 1960s sugar mill converted into a riverside karst design resort",
+      "intro_long_zh": "由20世纪60年代漓江边老糖厂改造而成的知名建筑设计度假酒店，保留桁架泳池与红砖烟囱，紧邻喀斯特峰林。注：现已结束与凯悦阿丽拉管理合作，独立以“阳朔糖舍酒店”运营。",
+      "intro_long_en": "A celebrated architectural resort transformed from a 1960s riverside sugar mill at 102 Dongling Road, famed for its truss-framed pool. Note: formerly Alila Yangshuo, now independently operated as Yangshuo Sugar House.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "本地知名涉外地标酒店，接待海外旅客经验成熟，具体外语服务以当日值班为准。",
+        "international_brand": null,
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://auruaresorts.com/en/SugarHouse"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_gl_yulong_river_rafting",
+      "city": "guilin",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "遇龙河竹筏漂流",
+      "name_en": "Yulong River Bamboo Rafting",
+      "aliases_zh": [
+        "阳朔遇龙河人工竹筏"
+      ],
+      "aliases_en": [
+        "Yulong River Rafting"
+      ],
+      "address_zh": "桂林市阳朔县遇龙河景区各码头（金龙桥、骥马、水厄底、万景等）",
+      "address_en": "Yulong River Piers (Jinlong Bridge, Jima, Shuiedi, Wanjing), Yangshuo, Guilin",
+      "address_source": null,
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ysylh.cn/reservation/"
+        ]
+      },
+      "official_url": "https://www.ysylh.cn/reservation/",
+      "sources": [
+        "https://www.ysylh.cn/reservation/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "boat_tour",
+      "hours_zh": "日间按预约时段开筏，须提前30分钟抵达对应码头候场；遇暴雨涨水停漂",
+      "hours_source": null,
+      "intro_short_zh": "阳朔最静谧的人工撑篙双人竹筏，穿越田园与堰坝",
+      "intro_short_en": "Hand-poled bamboo rafting past Yangshuo paddies, stone bridges & small weirs",
+      "intro_long_zh": "区别于机动大船，遇龙河主打安静的人工撑篙双人竹筏（金龙桥—旧县、水厄底等经典段）及万景多人大筏。官方小程序每晚20:00开售次日票；外籍护照游客若线上无法核验，可携护照至码头窗口办理并注意防泼水。",
+      "intro_long_en": "Unlike motorized Li River boats, Yulong River uses serene hand-poled 2-person bamboo rafts gliding over gentle weirs (classic routes: Jinlong Bridge–Jiuxian, Shuiedi). Online tickets drop nightly at 20:00; passport holders may buy/verify at pier windows.",
+      "booking": "required",
+      "booking_channel_zh": "官方微信小程序「遇龙河景区」每晚20:00放次日票；外籍护照可现场窗口或官方指引办理",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     }
   ]

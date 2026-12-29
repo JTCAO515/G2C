@@ -250,13 +250,30 @@ struct LioPlaceTests {
         let noTools = LioPlacePresentation(palace, language: .chinese).actions { _ in false }
         #expect(noTools.actions == [.driver, .navigate])
 
-        // Booking is not known for Jingshan, and Temple of Heaven needs none: no booking button for either.
-        for id in ["pl_bj_jingshan", "pl_bj_tiantan"] {
-            let place = try #require(Self.samples.place(id: id))
-            let actions = LioPlacePresentation(place, language: .english).actions { Self.all.contains($0) }
-            #expect(actions.booking == nil, "\(id)")
-            #expect(actions.taxi != nil && actions.navigation != nil, "\(id)")
-        }
+        // Booking is not known for Jingshan (no booking rule), and a walk-in park with booking=none and no rule has no booking button.
+        let jingshan = try #require(Self.samples.place(id: "pl_bj_jingshan"))
+        let jingshanActions = LioPlacePresentation(jingshan, language: .english).actions { Self.all.contains($0) }
+        #expect(jingshanActions.booking == nil)
+        #expect(jingshanActions.taxi != nil && jingshanActions.navigation != nil)
+
+        let walkInPark = try #require(Self.decode("""
+        {"version": "g2c-places.1", "places": [{
+          "id": "pl_bj_walk_in_park", "city": "beijing", "category": "attraction", "subcategory": "park",
+          "name_zh": "测试免预约公园", "name_en": "Walk-in Park", "aliases_zh": [], "aliases_en": [],
+          "ticket": {"booking": "none"},
+          "location": {"gcj02": {"lat": 39.92, "lng": 116.39}}
+        }]}
+        """).first)
+        let walkInActions = LioPlacePresentation(walkInPark, language: .english).actions { Self.all.contains($0) }
+        #expect(walkInActions.booking == nil)
+        #expect(walkInActions.taxi != nil && walkInActions.navigation != nil)
+
+        // Temple of Heaven has an official booking rule (beijing.temple-of-heaven), so it opens the booking guide.
+        let tiantan = try #require(Self.samples.place(id: "pl_bj_tiantan"))
+        let tiantanActions = LioPlacePresentation(tiantan, language: .english).actions { Self.all.contains($0) }
+        #expect(tiantanActions.booking?.tool == .attractionBooking)
+        #expect(tiantanActions.booking?.parameters == ["sight": "beijing.temple-of-heaven"])
+        #expect(tiantanActions.taxi != nil && tiantanActions.navigation != nil)
 
         // No coordinate: no taxi. The driver card says the address is not confirmed.
         let qijiuba = try #require(Self.samples.place(id: "pl_bj_qijiuba"))

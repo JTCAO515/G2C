@@ -437,6 +437,63 @@
       }
     },
     {
+      "id": "pl_su_four_seasons",
+      "city": "suzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "苏州四季酒店",
+      "name_en": "Four Seasons Hotel Suzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州市工业园区四季路88号",
+      "address_en": "88 Siji Road, Suzhou Industrial Park, Suzhou, Jiangsu 215000",
+      "address_source": "official",
+      "district_zh": "苏州工业园区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://press.fourseasons.com/suzhou/hotel-press-contacts"
+        ]
+      },
+      "official_url": "https://press.fourseasons.com/suzhou/hotel-press-contacts",
+      "sources": [
+        "https://press.fourseasons.com/suzhou/hotel-press-contacts"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "独占金鸡湖私密半岛的江南水岸四季度假酒店",
+      "intro_short_en": "Private-island Four Seasons resort on Suzhou's Jinji Lake",
+      "intro_long_zh": "位于金鸡湖私密岛屿四季路88号，经专桥连接陆地，坐拥湖光园林与别墅客房。提供高标准外宾礼宾与多语种服务，是苏州高端休闲与家庭度假标杆。",
+      "intro_long_en": "Set on a private island connected by bridge at 88 Siji Road on Jinji Lake, combining landscaped gardens, lake-view villas, and international Four Seasons service.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Four Seasons",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://press.fourseasons.com/suzhou/hotel-press-contacts"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_su_huanxiu",
       "city": "suzhou",
       "category": "attraction",
@@ -628,6 +685,63 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "园林局和文旅名录给出虎丘山门及临山塘街路线，2026有日游记录。以正式景区别名取高德主体，排除谷地子景点和检票处。"
+      }
+    },
+    {
+      "id": "pl_su_intercontinental",
+      "city": "suzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "苏州洲际酒店",
+      "name_en": "InterContinental Suzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州市工业园区旺墩路288号",
+      "address_en": "288 Wangdun Road, Suzhou Industrial Park, Suzhou, Jiangsu 215028",
+      "address_source": "official",
+      "district_zh": "苏州工业园区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/de/de/suzhou/suzha/hoteldetail/hotel-reviews"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/de/de/suzhou/suzha/hoteldetail/hotel-reviews",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/de/de/suzhou/suzha/hoteldetail/hotel-reviews"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "金鸡湖东岸圆融时代广场旁的标志性洲际酒店",
+      "intro_short_en": "Crescent-shaped lakefront InterContinental by Jinji Lake CBD",
+      "intro_long_zh": "坐落于金鸡湖东岸旺墩路288号，步行可达诚品生活苏州与月光码头。IHG 洲际品牌提供稳定英文前台及国际信用卡结算，适合商务及休闲旅客。",
+      "intro_long_en": "Set on Jinji Lake's east shore at 288 Wangdun Road, walking distance from Eslite Spectrum Suzhou, with reliable IHG English-speaking front desk service.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "IHG",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/de/de/suzhou/suzha/hoteldetail/hotel-reviews"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -888,6 +1002,124 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
         "note": "2026-12-03 补核。园林和绿化管理局与市文旅局均列小新桥巷6号，并有园方公布的参观价目；高德 B0FFF5U2QK 同名同门牌。未确定当前预约和当日开放时段。"
+      }
+    },
+    {
+      "id": "pl_su_park_hyatt",
+      "city": "suzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "苏州柏悦酒店",
+      "name_en": "Park Hyatt Suzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州市工业园区西洲路69号",
+      "address_en": "69 Xizhou Road, Suzhou Industrial Park, Suzhou, Jiangsu 215028",
+      "address_source": "official",
+      "district_zh": "苏州工业园区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/suzph-park-hyatt-suzhou"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/park-hyatt/en-US/suzph-park-hyatt-suzhou",
+      "sources": [
+        "https://www.hyatt.com/park-hyatt/en-US/suzph-park-hyatt-suzhou"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "金鸡湖畔融合苏式宅邸美学的凯悦顶奢酒店",
+      "intro_short_en": "Suzhou mansion-inspired Park Hyatt beside Jinji Lake",
+      "intro_long_zh": "坐落于工业园区西洲路69号，以传统苏州园林府邸为灵感，配备庭院水景与高端苏帮餐厅西洲轩。国际品牌英文接待标准高，兼顾度假感与金鸡湖商圈便利度。",
+      "intro_long_en": "Designed like a modern Suzhou courtyard residence at 69 Xizhou Road near Jinji Lake, offering polished English service and refined Jiangnan dining.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Hyatt",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/suzph-park-hyatt-suzhou"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_su_pingjiang_road",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "平江路历史文化街区（评弹体验）",
+      "name_en": "Pingjiang Road Historic District & Pingtan Teahouses",
+      "aliases_zh": [
+        "平江历史街区",
+        "平江路"
+      ],
+      "aliases_en": [
+        "Pingjiang Road",
+        "Pingjiang Historic Street"
+      ],
+      "address_zh": "苏州市姑苏区平江路（南起干将东路，北至白塔东路）",
+      "address_en": "Pingjiang Road, Gusu District, Suzhou",
+      "address_source": null,
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml"
+        ]
+      },
+      "official_url": "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml",
+      "sources": [
+        "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": "开放式街区全天免费通行，沿街茶馆与评弹场次按各店公示",
+      "hours_source": "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "水陆并行的宋代格局古街，可乘手摇船与听苏州评弹",
+      "intro_short_en": "Song-era canal lane for morning strolls, wooden boats, and Pingtan ballads",
+      "intro_long_zh": "保留“水陆并行、河街相邻”双棋盘格局的姑苏核心古街，紧邻拙政园与苏州博物馆。沿河分布手摇船码头、苏绣文创店与评弹茶馆，免费开放，游览园林后步行可达。",
+      "intro_long_en": "Preserving Suzhou's Song-era canal-and-lane grid near Suzhou Museum and Humble Administrator's Garden, lined with free-access stone bridges, craft shops, and Pingtan storytelling teahouses.",
+      "visit_minutes": 120,
+      "best_time_zh": "清晨避人流散步或傍晚入茶馆听苏州评弹",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -1378,6 +1610,61 @@
       }
     },
     {
+      "id": "pl_su_songhelou_taijiannong",
+      "city": "suzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "松鹤楼（观前街太监弄店）",
+      "name_en": "Songhelou (Taijiannong Flagship)",
+      "aliases_zh": [
+        "松鹤楼菜馆"
+      ],
+      "aliases_en": [
+        "Song He Lou"
+      ],
+      "address_zh": "苏州市姑苏区太监弄72号",
+      "address_en": "72 Taijiannong, Guanqian Street, Gusu District, Suzhou",
+      "address_source": "official",
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.songhelou.net/mendxx/html/?111.html"
+        ]
+      },
+      "official_url": "https://www.songhelou.net/mendxx/html/?111.html",
+      "sources": [
+        "https://www.songhelou.net/mendxx/html/?111.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "创于乾隆年间的观前街百年苏帮菜代表老字号",
+      "intro_short_en": "Qing-era Suzhou cuisine icon on Taijiannong famed for squirrel fish",
+      "intro_long_zh": "位于姑苏区观前街太监弄72号，始创于清代乾隆年间，以松鼠鳜鱼、响油鳝糊、清炒虾仁等经典苏帮菜闻名。节假日与周末用餐高峰排队明显，建议错峰或提前联系。",
+      "intro_long_en": "Established in the Qing dynasty at 72 Taijiannong off Guanqian Street, Songhelou is Suzhou's signature address for sweet-and-sour squirrel-shaped mandarin fish and classic dishes.",
+      "cuisine_zh": "传统苏帮菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_su_suzhou_bowuguan",
       "city": "suzhou",
       "category": "attraction",
@@ -1513,6 +1800,55 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市府参观公告和高德 exact 均指长江路399号西馆，区分本馆。"
+      }
+    },
+    {
+      "id": "pl_su_suzhou_center_mall",
+      "city": "suzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "苏州中心商场",
+      "name_en": "Suzhou Center Mall",
+      "aliases_zh": [
+        "苏州中心"
+      ],
+      "aliases_en": [
+        "Suzhou Center"
+      ],
+      "address_zh": "苏州市工业园区苏绣路与星港街交汇处",
+      "address_en": "Intersection of Suxiu Road and Xinggang Street, Suzhou Industrial Park, Suzhou",
+      "address_source": null,
+      "district_zh": "苏州工业园区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.capitaland.com/cn/zh/shop/malls-listing/suzhoucenter.html"
+        ]
+      },
+      "official_url": "https://www.capitaland.com/cn/zh/shop/malls-listing/suzhoucenter.html",
+      "sources": [
+        "https://www.capitaland.com/cn/zh/shop/malls-listing/suzhoucenter.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "金鸡湖西岸东方之门旁的超大型现代商业综合体",
+      "intro_short_en": "Major lakeside shopping and dining hub beside the Gate of the Orient",
+      "intro_long_zh": "由凯德与苏州恒泰联合开发，直连地铁1/3号线东方之门站，汇聚国际时尚品牌、中餐与国际餐饮及观湖露台，适合雨天室内逛街或金鸡湖夜游前用餐。",
+      "intro_long_en": "Directly connected to Oriental Gate Metro (Lines 1 & 3) on Jinji Lake's western shore, offering broad international retail, dining, and skyline views.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -1817,6 +2153,63 @@
       }
     },
     {
+      "id": "pl_su_w_suzhou",
+      "city": "suzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "苏州W酒店",
+      "name_en": "W Suzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州市工业园区苏州中心7幢（星港街与苏惠路交汇处）",
+      "address_en": "Building 7, Suzhou Center, Suzhou Industrial Park, Suzhou, Jiangsu 215021",
+      "address_source": null,
+      "district_zh": "苏州工业园区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szvwh-w-suzhou/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/szvwh-w-suzhou/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/szvwh-w-suzhou/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "直连苏州中心与东方之门地铁站的潮流万豪酒店",
+      "intro_short_en": "Design-forward W hotel linked to Suzhou Center and Jinji Lake",
+      "intro_long_zh": "位于金鸡湖西岸苏州中心7幢，紧邻东方之门地铁站（1/3号线），进出古城与园区都很便捷。主打现代苏式潮流美学与高空酒吧，适合年轻外籍旅客。",
+      "intro_long_en": "Directly linked to Suzhou Center Mall and Oriental Gate Metro (Lines 1 & 3), pairing bold modern design with effortless access to Jinji Lake and the Old Town.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Marriott",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szvwh-w-suzhou/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_su_wuwenhua_bowuguan",
       "city": "suzhou",
       "category": "attraction",
@@ -1891,6 +2284,62 @@
       }
     },
     {
+      "id": "pl_su_xiyuan_temple_vegetarian",
+      "city": "suzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "西园寺素面（西园戒幢律寺）",
+      "name_en": "Xiyuan Temple Vegetarian Noodles",
+      "aliases_zh": [
+        "西园戒幢律寺素斋馆",
+        "西园寺素包"
+      ],
+      "aliases_en": [
+        "West Garden Temple Vegetarian Noodles"
+      ],
+      "address_zh": "苏州市姑苏区留园路西园弄18号西园寺内",
+      "address_en": "Inside Xiyuan Temple, 18 Xiyuan Lane, Liuyuan Road, Gusu District, Suzhou",
+      "address_source": "official",
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jcedu.org/202203/20429.html"
+        ]
+      },
+      "official_url": "https://www.jcedu.org/202203/20429.html",
+      "sources": [
+        "https://www.jcedu.org/202203/20429.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "vegetarian",
+      "hours_zh": "寺院常规约07:30-17:00，素面一般供应至下午中段，以寺内当日告示为准",
+      "hours_source": null,
+      "intro_short_zh": "毗邻留园的清幽古刹，以观音素面与现蒸素包闻名",
+      "intro_short_en": "Peaceful Buddhist temple near Lingering Garden famed for veggie noodles",
+      "intro_long_zh": "紧邻留园，入寺一般需购5元香花券。寺内素面馆以清爽浇头素面与素包深受本地人与素食旅客喜爱，庭院松柏成荫且常可见温顺寺猫，建议上午或午餐时段前往。",
+      "intro_long_en": "Next door to Lingering Garden, this serene temple (modest incense-ticket entry) serves beloved vegetarian noodles and steamed buns; visit before mid-afternoon before trays sell out.",
+      "cuisine_zh": "寺院素面与素点",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_su_yipu",
       "city": "suzhou",
       "category": "attraction",
@@ -1955,6 +2404,63 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
         "note": "2026-12-03 补核。园林和绿化管理局与市文旅局均列文衙弄5号，园林局价目保留公共参观；高德 B02000IFCL 同名同门牌。"
+      }
+    },
+    {
+      "id": "pl_su_zhuozheng_wenya_night",
+      "city": "suzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "拙政问雅（夜游拙政园）",
+      "name_en": "Humble Administrator's Garden Night Tour (Zhuozheng Wenya)",
+      "aliases_zh": [
+        "夜游拙政园",
+        "拙政问雅·夜苏博"
+      ],
+      "aliases_en": [
+        "Zhuozheng Wenya Night Garden"
+      ],
+      "address_zh": "苏州市姑苏区东北街201号（拙政园南大门/夜游服务厅）",
+      "address_en": "201 Dongbei Street (South Gate Night Tour Hall), Gusu District, Suzhou",
+      "address_source": "official",
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.szmuseum.com/Activity/Details/jyhd?type=0&guid=b6375df53b984a45835ab0454da4099a",
+          "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
+        ]
+      },
+      "official_url": "https://www.szmuseum.com/Activity/Details/jyhd?type=0&guid=b6375df53b984a45835ab0454da4099a",
+      "sources": [
+        "https://www.szmuseum.com/Activity/Details/jyhd?type=0&guid=b6375df53b984a45835ab0454da4099a",
+        "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "夜间分批次限流入园，具体开放季、场次及停演日以官方小程序当日排期为准",
+      "hours_source": null,
+      "intro_short_zh": "限流夜游世界遗产拙政园，光影与昆曲评弹相融",
+      "intro_short_en": "Capped-capacity illuminated night walk through Humble Administrator's Garden",
+      "intro_long_zh": "依托世界文化遗产拙政园打造的夜间沉浸式游览项目，与日间门票独立售票、严格限流分批入园。通过光影、亭台意境与戏曲展演呈现江南夜韵，旺季须提前多日预约。",
+      "intro_long_en": "A separately ticketed, low-capacity evening experience in Humble Administrator's Garden blending subtle lighting, classical pavilions, and Kunqu/Pingtan accents. Advance booking is required.",
+      "booking": "required",
+      "booking_channel_zh": "「君到苏州」/「苏州博物馆全预约」官方小程序（须与日间门票分开预约）",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {

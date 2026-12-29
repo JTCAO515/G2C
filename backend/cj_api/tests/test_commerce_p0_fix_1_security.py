@@ -951,7 +951,8 @@ class TestP110OfficialOnlyTenVenuesAndHardening(unittest.TestCase):
     ))
 
     def test_all_10_venues_in_static_fallback_and_merged_ssot(self):
-        self.assertEqual(OFFICIAL_ONLY_IDS, self.EXPECTED_10)
+        self.assertTrue(self.EXPECTED_10.issubset(OFFICIAL_ONLY_IDS))
+        self.assertEqual(len(OFFICIAL_ONLY_IDS), 30)
         static_ids = frozenset(r.venue_id for r in affiliate_links._STATIC_OFFICIAL_ONLY_RULES)
         self.assertEqual(static_ids, self.EXPECTED_10)
 
@@ -2299,6 +2300,69 @@ class TestR1P0AndP1RedTeamRegressions(unittest.TestCase):
         )
         self.assertEqual(ref_kwd.amount_minor, 12500)
         self.assertEqual(ref_kwd.currency, 'KWD')
+
+    def test_batch1_generic_hosts_exact_aliases_and_all_30_official_only_urls(self):
+        from urllib.parse import quote
+        from cj_api.commerce.affiliate.links import OFFICIAL_ONLY_RULES, match_official_only
+        from cj_fact.attraction import load_rules as load_booking_rules
+
+        # 1. All 30 official-only rules loaded; none of the 8 shared gov/news domains leak into bare official_hosts.
+        self.assertEqual(len(OFFICIAL_ONLY_RULES), 30)
+        leaked = {
+            'gz.gov.cn', 'www.gz.gov.cn', 'zschina.nanjing.gov.cn',
+            'xinhuanet.com', 'www.xinhuanet.com', 'xhby.net', 'www.xhby.net',
+            'hznews.hangzhou.com.cn', 'ctnews.com.cn', 'www.ctnews.com.cn',
+            'cq.cnr.cn', 'cnr.cn', 'www.cnr.cn', 'm.tibetcti.com', 'tibetcti.com',
+        }
+        for rule in OFFICIAL_ONLY_RULES:
+            self.assertTrue(
+                rule.official_hosts.isdisjoint(leaked),
+                msg=f'{rule.venue_id} leaked generic host: {rule.official_hosts & leaked}',
+            )
+
+        # 2. Every one of the 30 official-exclusive booking rules is blocked by URL-only AND redirect-encoded URL.
+        doc = load_booking_rules()
+        exclusive = [r for r in doc['rules'] if r.get('partner_links') is False]
+        self.assertEqual(len(exclusive), 30)
+        for r in exclusive:
+            u = r['official_channel']['url']
+            self.assertIsNotNone(match_official_only(destination_url=u), msg=f'URL-only bypass: {r["id"]} -> {u}')
+            wrapped = f'https://www.trip.com/redirect?url={quote(u, safe="")}'
+            self.assertIsNotNone(match_official_only(destination_url=wrapped), msg=f'Redirect bypass: {r["id"]} -> {wrapped}')
+
+        # 3. P0-3: Unrelated Guangzhou/Nanjing/news URLs on shared domains are NOT falsely blocked.
+        for unrelated_url in (
+            'https://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_9813546.html',
+            'https://www.gz.gov.cn/zwgk/unrelated.html',
+            'https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html',
+            'https://www.xinhuanet.com/travel/2026/unrelated.htm',
+            'https://www.xhby.net/content/unrelated_article.html',
+            'https://hznews.hangzhou.com.cn/chengshi/unrelated.htm',
+            'https://www.ctnews.com.cn/dongtai/unrelated.html',
+            'https://cq.cnr.cn/news/unrelated.shtml',
+            'https://m.tibetcti.com/other_guide',
+        ):
+            self.assertIsNone(
+                match_official_only(destination_url=unrelated_url),
+                msg=f'Unrelated URL falsely blocked: {unrelated_url}',
+            )
+
+        # 4. P1-2: Independent museums NOT blocked by generic substring aliases, while exact names ARE blocked.
+        for indep_id, indep_zh, indep_en, indep_url in (
+            ('pl_su_suzhou_bowuguan_xi', '苏州博物馆西馆', 'Suzhou Museum, West Branch', 'https://www.szmuseum.com/'),
+            ('pl_gz_guangdong_meishuguan', '广东美术馆（白鹅潭馆区）', "Guangdong Museum of Art (Bai'etan)", 'https://www.gdmoa.org/visitor_guide/'),
+            ('pl_nj_nanjing_gushengwu', '南京古生物博物馆', 'Nanjing Museum of Paleontology', 'https://www.nmp.ac.cn/bwggk/cgzn/'),
+        ):
+            self.assertIsNone(
+                match_official_only(venue_id=indep_id, venue_name=indep_zh, destination_url=indep_url),
+                msg=f'Independent museum ZH falsely blocked: {indep_id}',
+            )
+            self.assertIsNone(
+                match_official_only(venue_id=indep_id, venue_name=indep_en, destination_url=indep_url),
+                msg=f'Independent museum EN falsely blocked: {indep_id}',
+            )
+        for exact_name in ('苏州博物馆', 'Suzhou Museum', 'Guangdong Museum', 'Nanjing Museum'):
+            self.assertIsNotNone(match_official_only(venue_name=exact_name), msg=f'Exact alias missed: {exact_name}')
 
 
 if __name__ == '__main__':

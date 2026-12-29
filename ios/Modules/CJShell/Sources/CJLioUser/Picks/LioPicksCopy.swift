@@ -144,6 +144,28 @@ enum LioPicksCopy {
             return LioTripLocaleCopy.pick(language, en: "Qingdao", zh: "青岛", fr: "Qingdao", ja: "青島", ru: "Циндао", es: "Qingdao", ko: "칭다오", de: "Qingdao")
         case "kunming":
             return LioTripLocaleCopy.pick(language, en: "Kunming", zh: "昆明", fr: "Kunming", ja: "昆明", ru: "Куньмин", es: "Kunming", ko: "쿤밍", de: "Kunming")
+        case "zhangjiajie":
+            return LioTripLocaleCopy.pick(language, en: "Zhangjiajie", zh: "张家界", fr: "Zhangjiajie", ja: "張家界", ru: "Чжанцзяцзе", es: "Zhangjiajie", ko: "장자제", de: "Zhangjiajie")
+        case "lijiang":
+            return LioTripLocaleCopy.pick(language, en: "Lijiang", zh: "丽江", fr: "Lijiang", ja: "麗江", ru: "Лицзян", es: "Lijiang", ko: "리장", de: "Lijiang")
+        case "dali":
+            return LioTripLocaleCopy.pick(language, en: "Dali", zh: "大理", fr: "Dali", ja: "大理", ru: "Дали", es: "Dali", ko: "다리", de: "Dali")
+        case "jiuzhaigou":
+            return LioTripLocaleCopy.pick(language, en: "Jiuzhaigou", zh: "九寨沟", fr: "Jiuzhaigou", ja: "九寨溝", ru: "Цзючжайгоу", es: "Jiuzhaigou", ko: "주자이거우", de: "Jiuzhaigou")
+        case "wuhan":
+            return LioTripLocaleCopy.pick(language, en: "Wuhan", zh: "武汉", fr: "Wuhan", ja: "武漢", ru: "Ухань", es: "Wuhan", ko: "우한", de: "Wuhan")
+        case "harbin":
+            return LioTripLocaleCopy.pick(language, en: "Harbin", zh: "哈尔滨", fr: "Harbin", ja: "ハルビン", ru: "Харбин", es: "Harbin", ko: "하얼빈", de: "Harbin")
+        case "sanya":
+            return LioTripLocaleCopy.pick(language, en: "Sanya", zh: "三亚", fr: "Sanya", ja: "三亜", ru: "Санья", es: "Sanya", ko: "싼야", de: "Sanya")
+        case "dunhuang":
+            return LioTripLocaleCopy.pick(language, en: "Dunhuang", zh: "敦煌", fr: "Dunhuang", ja: "敦煌", ru: "Дуньхуан", es: "Dunhuang", ko: "둔황", de: "Dunhuang")
+        case "huangshan":
+            return LioTripLocaleCopy.pick(language, en: "Huangshan", zh: "黄山", fr: "Huangshan", ja: "黄山", ru: "Хуаншань", es: "Huangshan", ko: "황산", de: "Huangshan")
+        case "tianjin":
+            return LioTripLocaleCopy.pick(language, en: "Tianjin", zh: "天津", fr: "Tianjin", ja: "天津", ru: "Тяньцзинь", es: "Tianjin", ko: "톈진", de: "Tianjin")
+        case "foshan":
+            return LioTripLocaleCopy.pick(language, en: "Foshan", zh: "佛山", fr: "Foshan", ja: "仏山", ru: "Фошань", es: "Foshan", ko: "포산", de: "Foshan")
         default:
             if let city = LioPicksCatalog.city(id: normalized) {
                 return language == .chinese ? city.zh : city.en
@@ -808,11 +830,19 @@ enum LioPicksCopy {
             LioTripLocaleCopy.pick(language, en: "Experience", zh: "体验", fr: "Expérience", ja: "体験", ru: "Впечатление", es: "Experiencia", ko: "체험", de: "Erlebnis")
         case "garden":
             LioTripLocaleCopy.pick(language, en: "Garden", zh: "园林", fr: "Jardin", ja: "庭園", ru: "Сад", es: "Jardín", ko: "정원", de: "Garten")
-        // Food (all 6 real LioPlaces.v1.json values + extras)
+        // Food (all 10 real LioPlaces.v1.json values + extras)
         case "local_cuisine":
             LioTripLocaleCopy.pick(language, en: "Local cuisine", zh: "本地菜", fr: "Cuisine locale", ja: "郷土料理", ru: "Местная кухня", es: "Cocina local", ko: "현지 요리", de: "Lokale Küche")
         case "local_restaurant":
             LioTripLocaleCopy.pick(language, en: "Local restaurant", zh: "本地餐馆", fr: "Restaurant local", ja: "地元食堂", ru: "Местный ресторан", es: "Restaurante local", ko: "현지 식당", de: "Lokales Restaurant")
+        case "regional_chinese":
+            LioTripLocaleCopy.pick(language, en: "Regional Chinese", zh: "地方菜系", fr: "Cuisine régionale", ja: "中国地方料理", ru: "Региональная кухня", es: "Cocina regional", ko: "지역 요리", de: "Regionale Küche")
+        case "time_honored_snack":
+            LioTripLocaleCopy.pick(language, en: "Heritage snack", zh: "老字号小吃", fr: "Spécialité historique", ja: "老舗の軽食", ru: "Традиционные закуски", es: "Bocado tradicional", ko: "전통 간식", de: "Traditioneller Snack")
+        case "fine_dining":
+            LioTripLocaleCopy.pick(language, en: "Fine dining", zh: "精致餐饮", fr: "Gastronomie", ja: "ファインダイニング", ru: "Высокая кухня", es: "Alta cocina", ko: "파인 다이닝", de: "Gehobene Küche")
+        case "hotel_dining":
+            LioTripLocaleCopy.pick(language, en: "Hotel dining", zh: "酒店餐厅", fr: "Table d’hôtel", ja: "ホテルダイニング", ru: "Ресторан при отеле", es: "Restaurante de hotel", ko: "호텔 다이닝", de: "Hotelrestaurant")
         case "western":
             LioTripLocaleCopy.pick(language, en: "Western", zh: "西餐", fr: "Cuisine occidentale", ja: "洋食", ru: "Западная кухня", es: "Cocina occidental", ko: "양식", de: "Westliche Küche")
         case "halal":
@@ -834,16 +864,34 @@ enum LioPicksCopy {
         // Hotels, hubs & shopping
         case "hotel":
             LioTripLocaleCopy.pick(language, en: "Hotel", zh: "酒店", fr: "Hôtel", ja: "ホテル", ru: "Отель", es: "Hotel", ko: "호텔", de: "Hotel")
+        case "boutique":
+            LioTripLocaleCopy.pick(language, en: "Boutique hotel", zh: "精品酒店", fr: "Hôtel-boutique", ja: "ブティックホテル", ru: "Бутик-отель", es: "Hotel boutique", ko: "부티크 호텔", de: "Boutique-Hotel")
+        case "heritage_luxury":
+            LioTripLocaleCopy.pick(language, en: "Heritage luxury", zh: "历史奢华酒店", fr: "Palace historique", ja: "歴史的ラグジュアリー", ru: "Исторический люкс", es: "Lujo histórico", ko: "헤리티지 럭셔리", de: "Historisches Luxushotel")
+        case "luxury":
+            LioTripLocaleCopy.pick(language, en: "Luxury hotel", zh: "奢华酒店", fr: "Hôtel de luxe", ja: "ラグジュアリーホテル", ru: "Отель класса люкс", es: "Hotel de lujo", ko: "럭셔리 호텔", de: "Luxushotel")
+        case "resort":
+            LioTripLocaleCopy.pick(language, en: "Resort", zh: "度假酒店", fr: "Resort", ja: "リゾート", ru: "Курортный отель", es: "Resort", ko: "리조트", de: "Resort")
+        case "upscale":
+            LioTripLocaleCopy.pick(language, en: "Upscale hotel", zh: "高端酒店", fr: "Hôtel haut de gamme", ja: "アッパーグレードホテル", ru: "Отель высокого класса", es: "Hotel de gama alta", ko: "업스케일 호텔", de: "Gehobenes Hotel")
         case "airport":
             LioTripLocaleCopy.pick(language, en: "Airport", zh: "机场", fr: "Aéroport", ja: "空港", ru: "Аэропорт", es: "Aeropuerto", ko: "공항", de: "Flughafen")
         case "rail":
             LioTripLocaleCopy.pick(language, en: "Train station", zh: "火车站", fr: "Gare", ja: "駅", ru: "Вокзал", es: "Estación de tren", ko: "기차역", de: "Bahnhof")
         case "bookstore":
             LioTripLocaleCopy.pick(language, en: "Bookstore", zh: "书店", fr: "Librairie", ja: "書店", ru: "Книжный", es: "Librería", ko: "서점", de: "Buchhandlung")
+        case "crafts":
+            LioTripLocaleCopy.pick(language, en: "Crafts", zh: "手工艺", fr: "Artisanat", ja: "工芸品", ru: "Ремесла", es: "Artesanía", ko: "공예품", de: "Kunsthandwerk")
+        case "district":
+            LioTripLocaleCopy.pick(language, en: "Shopping district", zh: "商圈", fr: "Quartier commerçant", ja: "商業エリア", ru: "Торговый квартал", es: "Zona comercial", ko: "쇼핑 지구", de: "Einkaufsviertel")
+        case "duty_free":
+            LioTripLocaleCopy.pick(language, en: "Duty-free", zh: "免税店", fr: "Hors taxes", ja: "免税店", ru: "Дьюти-фри", es: "Libre de impuestos", ko: "면세점", de: "Duty-free")
         case "mall":
             LioTripLocaleCopy.pick(language, en: "Shopping mall", zh: "商场", fr: "Centre commercial", ja: "ショッピングモール", ru: "ТЦ", es: "Centro comercial", ko: "쇼핑몰", de: "Einkaufszentrum")
         case "market":
             LioTripLocaleCopy.pick(language, en: "Market", zh: "市集", fr: "Marché", ja: "市場", ru: "Рынок", es: "Mercado", ko: "시장", de: "Markt")
+        case "souvenir":
+            LioTripLocaleCopy.pick(language, en: "Souvenirs", zh: "伴手礼", fr: "Souvenirs", ja: "お土産", ru: "Сувениры", es: "Recuerdos", ko: "기념품", de: "Souvenirs")
         case "time_honored_brand":
             LioTripLocaleCopy.pick(language, en: "Heritage shop", zh: "老字号", fr: "Maison historique", ja: "老舗", ru: "Исторический бренд", es: "Tienda tradicional", ko: "노포", de: "Traditionshaus")
         default:

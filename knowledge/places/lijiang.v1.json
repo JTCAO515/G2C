@@ -1,0 +1,887 @@
+{
+  "version": "g2c-places.1",
+  "city": "lijiang",
+  "places": [
+    {
+      "id": "pl_lj_amandayan",
+      "city": "lijiang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "丽江大研安缦酒店",
+      "name_en": "Amandayan",
+      "aliases_zh": [
+        "大研安缦",
+        "丽江安缦"
+      ],
+      "aliases_en": [
+        "Aman Lijiang"
+      ],
+      "address_zh": "云南省丽江市古城区狮山路29号",
+      "address_en": "29 Shishan Road, Gucheng District, Lijiang, Yunnan",
+      "address_source": "official",
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.aman.com/resorts/amandayan"
+        ]
+      },
+      "official_url": "https://www.aman.com/resorts/amandayan",
+      "sources": [
+        "https://www.aman.com/resorts/amandayan"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "顶奢价位随淡旺季变动，price_band 留 null，以官网实时报价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "狮子山顶安缦纳西庭院酒店，静谧俯瞰丽江古城与玉龙雪山。",
+      "intro_short_en": "Hilltop Aman sanctuary of Naxi courtyards overlooking Lijiang Old Town and snow peaks.",
+      "intro_long_zh": "位于古城区狮山路29号，以传统纳西建筑院落与松木雕花打造，占据狮子山绝佳制高点，既可步行下山直入大研古城，又完全避开商业喧嚣。安缦全球英文直订、顶级外宾礼宾及私人文化导览（含文昌宫）口碑出众。",
+      "intro_long_en": "Crowning Lion Hill at 29 Shishan Road, Amandayan sets refined Naxi timber courtyards above the tiled roofs of Lijiang Old Town with Jade Dragon Snow Mountain on the horizon. Offers tranquil seclusion minutes on foot from the lanes, plus Aman's signature English concierge.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "安缦全球顶奢英文礼宾体系，可协助规划白沙、玉龙雪山及茶马古道私人行程",
+        "international_brand": "Aman Resorts",
+        "evidence_zh": "Aman 全球官网直订页（HTTP 200实测）确认外宾预订与狮山路29号选址",
+        "evidence": [
+          "https://www.aman.com/resorts/amandayan"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_baisha_ancient_town",
+      "city": "lijiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "白沙古镇",
+      "name_en": "Baisha Ancient Town",
+      "aliases_zh": [
+        "白沙古镇民居建筑群",
+        "白沙壁画"
+      ],
+      "aliases_en": [
+        "Baisha Old Town",
+        "Baisha Village"
+      ],
+      "address_zh": "云南省丽江市玉龙纳西族自治县白沙镇",
+      "address_en": "Baisha Town, Yulong Naxi Autonomous County, Lijiang, Yunnan",
+      "address_source": null,
+      "district_zh": "玉龙县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/811/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/811/",
+      "sources": [
+        "https://whc.unesco.org/en/list/811/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "从大研古城打车约20-30分钟，亦有公交/古城直通车串联束河与白沙。",
+      "subcategory": "street",
+      "hours_zh": "古镇街区全天免费开放；白沙壁画及精品咖啡馆通常白天开放（具体以现场为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古镇街巷免门票自由出入；白沙壁画现场单独购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "古朴静谧的纳西古镇，露台咖啡直面玉龙雪山，海外口碑远超大研。",
+      "intro_short_en": "Relaxed historic Naxi village with rooftop snow-mountain cafés and Ming-era murals.",
+      "intro_long_zh": "木氏土司最早的发祥地，亦属丽江世界文化遗产组成部分。相比商业化浓重的大研古城，白沙更安静松弛，主街正对玉龙雪山，聚集独立咖啡馆、纳西刺绣与扎染小店，获Reddit海外旅客压倒性好评。镇内大宝积宫“白沙壁画”单独收费且室内严禁拍照。",
+      "intro_long_en": "Part of the UNESCO Old Town of Lijiang listing and ancestral seat of the Naxi Mu clan, Baisha retains a laid-back village feel far calmer than central Dayan. Overseas travelers love its artisan workshops and rooftop cafés framing Jade Dragon Snow Mountain; the historic Baisha Murals require a separate daytime ticket (no photography inside).",
+      "visit_minutes": 180,
+      "best_time_zh": "晴朗上午09:00-11:30雪山云少最清晰，适合在二楼露台喝云南咖啡",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_banyan_tree",
+      "city": "lijiang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "丽江悦榕庄",
+      "name_en": "Banyan Tree Lijiang",
+      "aliases_zh": [
+        "悦榕庄丽江"
+      ],
+      "aliases_en": [
+        "Banyan Tree Lijiang Resort"
+      ],
+      "address_zh": "云南省丽江市古城区束河悦榕路1号（束河龙泉路34号）",
+      "address_en": "Yuerong Road, Shuhe, Gucheng District, Lijiang, Yunnan",
+      "address_source": "official",
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.banyantree.com/china/lijiang"
+        ]
+      },
+      "official_url": "https://www.banyantree.com/china/lijiang",
+      "sources": [
+        "https://www.banyantree.com/china/lijiang",
+        "https://www.banyantree.com/cn/china/lijiang"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "按规范 price_band 留 null，以官网实时报价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "束河旁纳西庭院全别墅度假村，经典倒影池直望玉龙雪山。",
+      "intro_short_en": "All-villa Naxi courtyard sanctuary by Shuhe with snow-mountain pool views.",
+      "intro_long_zh": "位于束河古镇片区，融合纳西青瓦庭院与私人恒温泡池别墅，晴天在主楼水景可清晰欣赏玉龙雪山全景。悦榕庄中英文官网直订、外宾接待与英语礼宾完善，前往白沙古镇与玉龙雪山方向也比大研南门更顺路。",
+      "intro_long_en": "Set beside quiet Shuhe Ancient Town, Banyan Tree Lijiang arranges Naxi-style courtyard villas around serene ponds oriented straight toward Jade Dragon Snow Mountain. Supports English direct booking, foreign cards, and easy access north to Baisha and Yulong.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "悦榕庄国际品牌标准，英文礼宾及雪山/白沙包车服务成熟",
+        "international_brand": "Banyan Group",
+        "evidence_zh": "悦榕庄中英文官网直订页（HTTP 200实测）确认外宾预订与束河地址",
+        "evidence": [
+          "https://www.banyantree.com/china/lijiang"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_black_dragon_pool",
+      "city": "lijiang",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "黑龙潭公园（玉泉公园）",
+      "name_en": "Black Dragon Pool Park (Yuquan Park)",
+      "aliases_zh": [
+        "玉泉公园",
+        "丽江黑龙潭"
+      ],
+      "aliases_en": [
+        "Heilongtan Park"
+      ],
+      "address_zh": "云南省丽江市古城区民主路（象山脚下）",
+      "address_en": "Minzhu Road (foot of Elephant Hill), Gucheng District, Lijiang, Yunnan",
+      "address_source": null,
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://whc.unesco.org/en/list/811/",
+      "sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://www.jfdaily.com/news/detail?id=948059"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": "旱季偶有水位偏低情况，晴晨无风最适合拍摄倒影。",
+      "subcategory": "park",
+      "hours_zh": "常规开放约07:30-21:00（具体以公园现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "公园免门票，入口可能按规定查验丽江古城维护费凭证（50元/365天）",
+        "booking_url": null
+      },
+      "intro_short_zh": "大研古城北侧经典机位，晴晨可拍得月楼与玉龙雪山水中倒影。",
+      "intro_short_en": "Scenic spring-fed park north of Old Town famed for Jade Dragon Snow Mountain reflections.",
+      "intro_long_zh": "紧邻大研古城北侧大水车，步行可达，是拍摄锁翠桥、得月楼与玉龙雪山倒影的标志性机位，园内还设有纳西东巴文化博物馆。公园本身免大门门票，但属丽江古城维护费征收范围核心查验点，入园请备好护照并留意入口古维费核验公告。",
+      "intro_long_en": "Just north of Dayan Old Town's waterwheel, Black Dragon Pool frames the classic postcard reflection of Moon-Embracing Pavilion and Jade Dragon Snow Mountain, and houses the Dongba Culture Museum. Park admission is free, though the 50 CNY (365-day) Lijiang Old Town maintenance fee has traditionally been checked at the gate.",
+      "visit_minutes": 90,
+      "best_time_zh": "晴朗清晨07:30-09:00风平浪静且雪山无云，最易拍出镜面倒影",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_blue_moon_valley",
+      "city": "lijiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "蓝月谷（白水河）",
+      "name_en": "Blue Moon Valley (Baishui River)",
+      "aliases_zh": [
+        "白水河",
+        "玉龙雪山蓝月谷"
+      ],
+      "aliases_en": [
+        "Lanyuegu",
+        "Baishuihe"
+      ],
+      "address_zh": "云南省丽江市玉龙纳西族自治县玉龙雪山风景名胜区内",
+      "address_en": "Inside Yulong Snow Mountain Scenic Area, Yulong County, Lijiang, Yunnan",
+      "address_source": null,
+      "district_zh": "玉龙县",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.lijiang.cn/article/133126.html",
+      "sources": [
+        "https://www.lijiang.cn/article/133126.html",
+        "https://www.ctnews.com.cn/dongtai/content/2025-06/25/content_175505.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "可与《印象丽江》实景演出及冰川公园/云杉坪索道安排在同一天串联。",
+      "subcategory": "park",
+      "hours_zh": "随玉龙雪山景区开放（常规约07:00-16:30入园，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "已含在玉龙雪山进山费（100元）与环保车内；谷内电瓶车为自愿另购项",
+        "booking_url": null
+      },
+      "intro_short_zh": "雪山融水汇成的奶蓝色阶梯湖泊，含在玉龙雪山进山套票内。",
+      "intro_short_en": "Glacial milky-turquoise terraced pools below Jade Dragon Snow Mountain.",
+      "intro_long_zh": "位于玉龙雪山东麓，由雪山冰川融水与富含矿物质的白水河钙华台地形成，晴天呈标志性蒂芙尼蓝。无需单独购买景区门票（需购玉龙雪山100元进山费及环保车），谷内各潭之间沿木栈道步行轻松，电瓶车属可选项而非必买。即使抢不到冰川大索道或惧怕4,500米高反，也可单刷蓝月谷与云杉坪。",
+      "intro_long_en": "Fed by glacial meltwater flowing over mineral-rich limestone terraces, Blue Moon Valley glows brilliant turquoise on sunny days. No separate ticket is required beyond Yulong Snow Mountain park entry (100 CNY) and eco-bus; walking along the lakeside boardwalks is flat and easy (electric shuttle carts are optional). A great lower-altitude highlight even if Glacier Cableway sells out.",
+      "visit_minutes": 120,
+      "best_time_zh": "晴天中午11:00-14:30阳光直射湖面时蓝色最透亮，雨天湖水易呈乳白色",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_dayan_old_town",
+      "city": "lijiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "丽江古城（大研古城）",
+      "name_en": "Old Town of Lijiang (Dayan Ancient Town)",
+      "aliases_zh": [
+        "大研古城",
+        "大研古镇",
+        "四方街"
+      ],
+      "aliases_en": [
+        "Lijiang Old Town",
+        "Dayan Old Town"
+      ],
+      "address_zh": "云南省丽江市古城区大研街道",
+      "address_en": "Dayan Subdistrict, Gucheng District, Lijiang, Yunnan",
+      "address_source": null,
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://whc.unesco.org/en/list/811/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/811/",
+      "sources": [
+        "https://whc.unesco.org/en/list/811/",
+        "https://travel.cnr.cn/dj/20250718/t20250718_527269265.shtml",
+        "https://www.jfdaily.com/news/detail?id=948059"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "古城内均为石板路且机动车禁入，拖大件行李建议选择古城外围路口（如南门、忠义市场旁）酒店或提前联系客栈安排三轮/行李接送。",
+      "subcategory": "street",
+      "hours_zh": "开放式古城街区全天24小时开放（商户与小景点通常约09:00-22:30营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "无封闭大门；按2025新规古城维护费50元（有效期365天，60岁以上等8类人群免征）",
+        "booking_url": null
+      },
+      "intro_short_zh": "1997年世界文化遗产纳西水系古城，2025新规古维费50元365天有效。",
+      "intro_short_en": "UNESCO canal-laced Naxi old town; open streets with 50 CNY (365-day) heritage fee policy.",
+      "intro_long_zh": "1997年列入世界文化遗产，以玉河水系穿街过巷、无城墙格局与纳西传统民居闻名，核心地标包括大水车、四方街、木府与狮子山。2025年新版《丽江古城维护费征收管理办法》规定维护费50元/人次且有效期延长至365天；日常自由行逛街不设封闭闸机，但跟团及部分核验点会查验。海外社区提示白天主街极商业化，清晨07:00-09:00漫步青石板巷弄最具韵味。",
+      "intro_long_en": "Inscribed by UNESCO in 1997 for its intricate canal network and Naxi wooden architecture, Dayan Old Town has no perimeter wall and stays open 24/7. Under the 2025 municipal regulation, the Lijiang heritage maintenance fee is 50 CNY valid for 365 days (checked mainly on tour groups and specific sites like Black Dragon Pool). Walk the alleys before 09:00 to enjoy quiet cobblestone charm before commercial crowds arrive.",
+      "visit_minutes": 210,
+      "best_time_zh": "清晨07:00-09:00拍无人石板街，傍晚登狮子山或逛灯火夜景；白日可转去白沙/束河避人流",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_dongba_paper_craft",
+      "city": "lijiang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "纳西东巴造纸与非遗手作体验（东巴纸坊）",
+      "name_en": "Naxi Dongba Paper Workshops & Heritage Crafts",
+      "aliases_zh": [
+        "丽江东巴纸坊",
+        "东巴纸体验"
+      ],
+      "aliases_en": [
+        "Dongba Paper Mill",
+        "Dongba Paper Workshop"
+      ],
+      "address_zh": "云南省丽江市古城区大研古城（七一街/四方街片区）及白沙古镇均设体验坊",
+      "address_en": "Dayan Old Town (Qiyi St / Sifang St area) and Baisha Ancient Town, Lijiang",
+      "address_source": null,
+      "district_zh": "古城区 / 玉龙县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.lijiang.cn/article/9904009.html",
+      "sources": [
+        "https://www.lijiang.cn/article/9904009.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": "选购伴手礼时建议认准手工纸纹理与现场抄纸工坊，避开批量义乌小商品摊位。",
+      "subcategory": "crafts",
+      "hours_zh": "常规白天至晚间营业（具体以各门店/体验坊当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "以高寒荛花树皮古法制成的“纸寿千年”纳西东巴纸与象形文字手作。",
+      "intro_short_en": "Traditional insect-resistant Naxi bark paper and Dongba pictograph craft workshops.",
+      "intro_long_zh": "东巴纸为纳西族东巴经书专用纸，以高原荛花树皮经浸泡、蒸煮、舂浆、抄纸晒干等古法工序制成，防虫耐潮、号称“纸寿千年”。游客可在大研或白沙的东巴纸坊体验亲手抄纸、拓印或书写东巴象形文字，也是丽江最具在地辨识度、不易踩雷的文化伴手礼。",
+      "intro_long_en": "Made from alpine wikstroemia bark for sacred Naxi scriptures, handmade Dongba paper is naturally durable and insect-resistant. Workshops across Dayan and Baisha let visitors try papermaking and Dongba pictograph calligraphy, or pick up authentic notebooks, lanterns, and postcards.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_hotel_indigo",
+      "city": "lijiang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "丽江古城英迪格酒店",
+      "name_en": "Hotel Indigo Lijiang Ancient Town",
+      "aliases_zh": [
+        "丽江英迪格酒店"
+      ],
+      "aliases_en": [
+        "Indigo Lijiang"
+      ],
+      "address_zh": "云南省丽江市古城区七一街兴文巷111号",
+      "address_en": "No. 111 Xingwen Lane, Qiyi Street, Gucheng District, Lijiang, Yunnan",
+      "address_source": "official",
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/hotelindigo/hotels/us/en/lijiang/ljgin/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/hotelindigo/hotels/us/en/lijiang/ljgin/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/hotelindigo/hotels/us/en/lijiang/ljgin/hoteldetail"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "与紧邻的丽江和府洲际同属南门黄金位置，按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "大研南门IHG茶马古道风格精品酒店，步行入古城且车辆可抵。",
+      "intro_short_en": "IHG Tea Horse Road boutique hotel at Old Town South Gate with easy car drop-off.",
+      "intro_long_zh": "位于古城区七一街兴文巷111号，属洲际酒店集团（IHG），以茶马古道马帮与纳西庭院文化为设计灵感。既坐落于古城南缘方便步行逛街，又省去拖箱走石板路的狼狈，支持英文官网直订、国际卡支付与外宾护照入住。",
+      "intro_long_en": "At 111 Xingwen Lane near the southern edge of Dayan Old Town, this IHG boutique property blends Tea Horse Road horse-caravan motifs with Naxi courtyards. Guests can step straight into the ancient lanes without dragging luggage far across cobblestones.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "IHG精品设计品牌，英语前台与茶马文化体验对海外自由行非常友好",
+        "international_brand": "IHG One Rewards",
+        "evidence_zh": "IHG 全球英文官网直订页（物业码 ljgin）确认外宾预订与入住",
+        "evidence": [
+          "https://www.ihg.com/hotelindigo/hotels/us/en/lijiang/ljgin/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_impression_lijiang",
+      "city": "lijiang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《印象·丽江》大型实景演出",
+      "name_en": "Impression Lijiang Outdoor Show",
+      "aliases_zh": [
+        "印象丽江",
+        "蓝月谷剧场"
+      ],
+      "aliases_en": [
+        "Impression Lijiang"
+      ],
+      "address_zh": "云南省丽江市玉龙纳西族自治县玉龙雪山景区甘海子蓝月谷剧场",
+      "address_en": "Ganhaizi Blue Moon Valley Theatre, Yulong Snow Mountain Scenic Area, Lijiang",
+      "address_source": null,
+      "district_zh": "玉龙县",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.lijiang.cn/news/travel/",
+      "sources": [
+        "https://www.lijiang.cn/news/travel/",
+        "https://www.lijiang.cn/article/133126.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "普通席与VIP席票价不同，且外宾在“丽江旅游集团”小程序下单须按护照实名规则单独建单；雨天提供雨衣但雪山背景易被云遮挡。",
+      "subcategory": "show",
+      "hours_zh": "日间场次（常规每日1-3场，多在13:30前后开演，淡旺季加减场以“丽江旅游集团”小程序当日排期为准）",
+      "hours_source": null,
+      "intro_short_zh": "张艺谋团队执导的雪山脚下白天露天实景演出，500余名少数民族演员参演。",
+      "intro_short_en": "Daytime open-air show by Zhang Yimou at 3,100 m framed by Jade Dragon Snow Mountain.",
+      "intro_long_zh": "由张艺谋、王潮歌、樊跃执导，由丽江旅游集团运营，在海拔约3,100米的甘海子露天剧场以玉龙雪山为天然背景，呈现茶马古道、纳西族等云南少数民族风情。剧场位于玉龙雪山景区内，建议与蓝月谷及索道安排在同一天；高海拔露天座位紫外线强且午后风大，请备防晒帽、墨镜及防风外套。",
+      "intro_long_en": "Directed by Zhang Yimou and staged in an open-air amphitheater at ~3,100 m with Jade Dragon Snow Mountain as the real backdrop, this daytime folk spectacle celebrates Naxi and Tea Horse Road heritage. Located inside Yulong Snow Mountain Park (park entry fee required); bring sunglasses, sunscreen, and a windproof layer.",
+      "booking": "recommended",
+      "booking_channel_zh": "微信“丽江旅游集团”官方小程序或正规授权平台实名购票",
+      "duration_minutes": 60,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_intercontinental",
+      "city": "lijiang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "丽江和府洲际度假酒店",
+      "name_en": "InterContinental Lijiang Ancient Town Resort",
+      "aliases_zh": [
+        "和府洲际酒店",
+        "丽江洲际酒店"
+      ],
+      "aliases_en": [
+        "InterContinental Lijiang"
+      ],
+      "address_zh": "云南省丽江市古城区祥和路276号",
+      "address_en": "276 Xianghe Road, Gucheng District, Lijiang, Yunnan",
+      "address_source": "official",
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/lijiang/ljgxy/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/lijiang/ljgxy/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/lijiang/ljgxy/hoteldetail"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "按规范不填固定价格带，以IHG官网实时报价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "大研古城南门旗舰洲际庭院度假酒店，出门即入古城且可望雪山。",
+      "intro_short_en": "Flagship IHG Naxi-garden resort at Old Town South Gate with car access and snow views.",
+      "intro_long_zh": "位于古城区祥和路276号，融合现代奢华设施与纳西水景庭院，大堂吧与部分景观房晴天可直望玉龙雪山。大门口可直接停靠机场大巴或出租车，步行数分钟即达大研古城核心区，对携带大件行李的海外家庭与首访旅客极为省心。",
+      "intro_long_en": "Located at 276 Xianghe Road right at Dayan's South Gate, this flagship InterContinental combines sprawling Naxi courtyard gardens and snow-mountain sightlines with doorstep taxi/bus access—solving the classic cobblestone luggage headache for international travelers.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "洲际旗舰级英语礼宾团队，擅长协助外宾规划玉龙雪山及虎跳峡交通",
+        "international_brand": "IHG One Rewards",
+        "evidence_zh": "IHG 全球英文官网直订页（物业码 ljgxy）确认外宾接待与祥和路276号地址",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/lijiang/ljgxy/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_jade_dragon_snow_mountain",
+      "city": "lijiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "玉龙雪山风景名胜区（冰川公园大索道）",
+      "name_en": "Jade Dragon Snow Mountain (Yulong Glacier Park Cableway)",
+      "aliases_zh": [
+        "玉龙雪山",
+        "冰川公园大索道",
+        "4680观景台"
+      ],
+      "aliases_en": [
+        "Yulong Snow Mountain",
+        "Glacier Park Cable Car"
+      ],
+      "address_zh": "云南省丽江市玉龙纳西族自治县玉龙雪山风景名胜区",
+      "address_en": "Yulong Snow Mountain Scenic Area, Yulong County, Lijiang, Yunnan",
+      "address_source": null,
+      "district_zh": "玉龙县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.lijiang.cn/article/133126.html"
+        ]
+      },
+      "official_url": "https://www.lijiang.cn/article/133126.html",
+      "sources": [
+        "https://www.lijiang.cn/article/133126.html",
+        "https://www.ctnews.com.cn/dongtai/content/2025-06/25/content_175505.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "Reddit社区外宾特别提醒：纯英文微信小程序操作较吃力时，可请入住的国际酒店礼宾或通过 Trip.com 正规一日游套餐协助锁定大索道时段，切勿找违规代抢黄牛（因人脸识别极易无法入园）。",
+      "subcategory": "park",
+      "hours_zh": "景区常规入园约07:00-16:30；索道票严格按所选半小时时段检票（具体以官方小程序当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 240,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“玉龙雪山服务”买进山票100元，“丽江旅游集团”提前7天20:00抢大索道+环保车140元",
+        "booking_url": null
+      },
+      "intro_short_zh": "海拔4,680米雪山冰川，大索道提前7天20:00开抢且护照须单独下单。",
+      "intro_short_en": "4,680 m glacier; cable car drops 7 days ahead at 20:00 CST, passport orders solo.",
+      "intro_long_zh": "丽江核心自然地标，乘冰川公园大索道从甘海子（3,356m）直达4,506m，再沿栈道攀至4,680m观景台。抢票关键规则：进山费100元在“玉龙雪山服务”购票，冰川公园大索道+环保车（140元）在“丽江旅游集团”小程序提前7天20:00放票（云杉坪索道21:00放票），往往数分钟售罄。外籍护照须与内地身份证分开建单并上传实时自拍绑脸，现场查验护照原件；若抢不到可改选云杉坪或正规一日游含票团。",
+      "intro_long_en": "Lijiang's iconic glacier massif lifts visitors from Ganhaizi (3,356 m) via Glacier Cableway to 4,506 m, with boardwalks to 4,680 m. Park entry (100 CNY) and Glacier Cableway + eco-bus (140 CNY) are booked separately on official WeChat mini-programs; Glacier tickets drop 7 days ahead at 20:00 CST and sell out fast. Passport orders must be placed separately from Chinese IDs with selfie binding; carry your passport.",
+      "visit_minutes": 360,
+      "best_time_zh": "冬春（11-4月）雪量最足且晴天率高；务必提前在丽江市区购好便携氧气与防风羽绒层",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_lijiang_railway",
+      "city": "lijiang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "丽江站",
+      "name_en": "Lijiang Railway Station",
+      "aliases_zh": [
+        "丽江火车站",
+        "丽江高铁站"
+      ],
+      "aliases_en": [
+        "Lijiang Train Station"
+      ],
+      "address_zh": "云南省丽江市玉龙纳西族自治县大丽路丽江站",
+      "address_en": "Dali Road, Yulong County, Lijiang, Yunnan",
+      "address_source": null,
+      "district_zh": "玉龙县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "与大理站区间动车班次密集，是大理-丽江-香格里拉黄金走廊的主干枢纽。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出租车/网约车至大研古城南门约20-30分钟，至束河或白沙古镇约35-45分钟。",
+        "站前广场有多路公交车通往丽江古城方向。"
+      ],
+      "to_city_en": [
+        "Taxi or Didi reaches Dayan Old Town South Gate in ~20–30 min and Shuhe/Baisha in ~35–45 min.",
+        "Public buses run from the station forecourt toward the Old Town."
+      ],
+      "foreigner_tips_zh": [
+        "通过12306英文版或Trip.com预订动车票，进出站请携带订票时使用的护照原件。",
+        "若计划“丽江—虎跳峡—香格里拉”串联，建议坐公路直通车/包车而非买直达香格里拉的火车。"
+      ],
+      "foreigner_tips_en": [
+        "Carry your physical booking passport for station entry/exit gates.",
+        "If visiting Tiger Leaping Gorge between Lijiang and Shangri-La, take a road shuttle or private driver instead of the direct train."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_mufu_palace",
+      "city": "lijiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "木府（丽江木氏土司府邸）",
+      "name_en": "Mu's Residence (Mufu Palace)",
+      "aliases_zh": [
+        "丽江木府"
+      ],
+      "aliases_en": [
+        "Mu Palace",
+        "Mufu"
+      ],
+      "address_zh": "云南省丽江市古城区大研街道光义街官院巷（狮子山脚下）",
+      "address_en": "Guanyuan Lane, Guangyi Street, Dayan Old Town, Lijiang, Yunnan",
+      "address_source": null,
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://whc.unesco.org/en/list/811/",
+      "sources": [
+        "https://whc.unesco.org/en/list/811/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": "地址门牌源自公开旅游指南未获场馆独立官网核验，故 address_source 留 null；外宾参观建议搭配英文语音导览或提前读纳西土司简史。",
+      "subcategory": "history",
+      "hours_zh": "日场常规约09:00-17:30（17:00停止入场；夜游场次以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 40,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场售票处或线上旅游平台购票（日场参考40元，含普通话讲解）",
+        "booking_url": null
+      },
+      "intro_short_zh": "纳西族木氏土司官邸遗址重修群落，登后山三清殿俯瞰古城青瓦。",
+      "intro_short_en": "Restored Naxi Mu Chieftain palace in Old Town with views over tiled roofs.",
+      "intro_long_zh": "素有“北有故宫，南有木府”之称，现存主体为1996年地震后按明清形制重修的纳西木氏土司府邸，融中原宫廷规制与白族、纳西工艺于一体。一路拾级而上至狮子山麓三清殿，是俯瞰大研古城连片青瓦的经典视角。",
+      "intro_long_en": "Reconstructed after the 1996 earthquake along Ming-Qing lines, Mu's Residence was the political heart of the Naxi chieftains for centuries, blending imperial Chinese halls with Naxi and Bai craftsmanship. Climb to the rear pavilions on Lion Hill's lower slope for sweeping views over Old Town rooftops.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午09:30-11:00光线斜照飞檐屋顶，且团队客流相对平稳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_sanyi_airport",
+      "city": "lijiang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "丽江三义国际机场",
+      "name_en": "Lijiang Sanyi International Airport",
+      "aliases_zh": [
+        "丽江机场",
+        "三义机场"
+      ],
+      "aliases_en": [
+        "Lijiang Airport",
+        "Sanyi Airport"
+      ],
+      "address_zh": "云南省丽江市古城区七河镇（距丽江古城约28公里）",
+      "address_en": "Qihe Town, Gucheng District, Lijiang, Yunnan (~28 km from Old Town)",
+      "address_source": null,
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.nia.gov.cn/n897453/c1688948/content.html"
+        ]
+      },
+      "official_url": "https://www.nia.gov.cn/n897453/c1688948/content.html",
+      "sources": [
+        "https://www.nia.gov.cn/n897453/c1688948/content.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "国家移民管理局公告核实丽江三义国际机场为240小时过境免签适用口岸。",
+      "hub_type": "airport",
+      "code": "LJG",
+      "terminals": null,
+      "to_city_zh": [
+        "机场大巴滚动发车至丽江古城南门/蓝天宾馆方向，约50-60分钟，票价约20元。",
+        "出租车/网约车直达大研古城南门约40分钟（约80-100元），往束河/白沙古镇约50-60分钟。"
+      ],
+      "to_city_en": [
+        "Frequent airport shuttle buses reach Lijiang Old Town South Gate / Lantian Hotel in ~50–60 min (~20 CNY).",
+        "Taxi or Didi takes ~40 min (~80–100 CNY) to Dayan South Gate and ~50–60 min to Shuhe or Baisha."
+      ],
+      "foreigner_tips_zh": [
+        "机场位于高海拔地区（约2,243米），初抵无需过度紧张，注意补水与防晒即可。",
+        "若入住古城深处客栈，下车点通常在古城外围路口（南门/大水车），建议提前与酒店确认行李接应。"
+      ],
+      "foreigner_tips_en": [
+        "Eligible travelers with onward tickets to a third country/region can apply for 240-hour visa-free transit at LJG.",
+        "Cars cannot enter central Old Town alleys—coordinate drop-off gate (South Gate / Waterwheel) and luggage pickup with your inn."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lj_shuhe_ancient_town",
+      "city": "lijiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "束河古镇",
+      "name_en": "Shuhe Ancient Town",
+      "aliases_zh": [
+        "束河民居建筑群"
+      ],
+      "aliases_en": [
+        "Shuhe Old Town"
+      ],
+      "address_zh": "云南省丽江市古城区束河街道",
+      "address_en": "Shuhe Subdistrict, Gucheng District, Lijiang, Yunnan",
+      "address_source": null,
+      "district_zh": "古城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/811/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/811/",
+      "sources": [
+        "https://whc.unesco.org/en/list/811/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "从大研古城打车约15-20分钟，也可乘古城南门直通车往返。",
+      "subcategory": "street",
+      "hours_zh": "古镇全天24小时免费开放（茶马古道博物馆等小型展馆白天开放）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免门票自由出入",
+        "booking_url": null
+      },
+      "intro_short_zh": "茶马古道保存完好的清幽纳西古镇，清溪绕巷、避开大研喧嚣。",
+      "intro_short_en": "Quieter UNESCO-listed Tea Horse Road Naxi town with clear streams and boutique inns.",
+      "intro_long_zh": "位于大研古城西北约6公里，是茶马古道重要集镇及丽江世界文化遗产组成部分。青龙桥、九鼎龙潭与穿镇清泉保留了静谧水乡韵味，镇内有茶马古道博物馆与众多精品庭院客栈及餐厅，节奏远比大研古城舒缓，适合午后漫步或住1-2晚。",
+      "intro_long_en": "About 6 km northwest of Dayan, Shuhe is a historic Tea Horse Road market town and part of Lijiang's UNESCO site. Anchored by Qinglong Stone Bridge, Nine-Tripod Dragon Pond, and the Tea Horse Road Museum, it offers a calmer balance between Dayan's buzz and Baisha's village simplicity.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午或午后漫步青龙桥与九鼎龙潭，可与白沙古镇同日串联",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

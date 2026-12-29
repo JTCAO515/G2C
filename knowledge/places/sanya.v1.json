@@ -1,0 +1,882 @@
+{
+  "version": "g2c-places.1",
+  "city": "sanya",
+  "places": [
+    {
+      "id": "pl_sy_atlantis_sanya",
+      "city": "sanya",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "三亚·亚特兰蒂斯",
+      "name_en": "Atlantis Sanya",
+      "aliases_zh": [
+        "三亚亚特兰蒂斯酒店",
+        "海棠湾亚特兰蒂斯"
+      ],
+      "aliases_en": [
+        "Atlantis Sanya Resort"
+      ],
+      "address_zh": "海南省三亚市海棠区海棠北路36号",
+      "address_en": "36 Haitang North Road, Haitang Bay, Sanya, Hainan",
+      "address_source": "official",
+      "district_zh": "海棠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.atlantissanya.com/",
+          "https://www.visitsanya.com/accommodation/atlantis-sanya-resort"
+        ]
+      },
+      "official_url": "https://www.atlantissanya.com/",
+      "sources": [
+        "https://www.atlantissanya.com/",
+        "https://www.visitsanya.com/accommodation/atlantis-sanya-resort"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "海棠湾海域风浪与暗流较大，岸边多禁泳，戏水请以度假村泳池及水世界为主；春节及寒假旺季房价高涨，未预设固定房价档。",
+      "subcategory": "resort",
+      "intro_short_zh": "海棠湾海洋主题旗舰度假村，集水世界与水族馆于一体。",
+      "intro_short_en": "Flagship Haitang Bay marine resort with Aquaventure Waterpark and aquarium.",
+      "intro_long_zh": "坐落于海棠北路36号的三亚·亚特兰蒂斯是集海景客房、失落的空间水族馆、水世界与多国餐饮于一体的大型海洋主题度假地标，距cdf三亚国际免税城车程仅数分钟，尤其受亲子家庭与国际度假旅客欢迎。",
+      "intro_long_en": "Located at 36 Haitang North Road minutes from cdf Sanya Duty Free, Atlantis Sanya combines ocean-view rooms, The Lost Chambers Aquarium, and Aquaventure Waterpark with international resort service suited for families.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Atlantis Resorts (Kerzner / Fosun)",
+        "evidence_zh": "三亚·亚特兰蒂斯设官方站点及三亚旅发局英文推荐页，常规提供外宾接待与英语服务。",
+        "evidence": [
+          "https://www.atlantissanya.com/",
+          "https://www.visitsanya.com/accommodation/atlantis-sanya-resort"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_cdf_duty_free",
+      "city": "sanya",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "cdf 三亚国际免税城",
+      "name_en": "cdf Sanya International Duty Free Shopping Complex",
+      "aliases_zh": [
+        "三亚国际免税城",
+        "海棠湾免税城",
+        "中免三亚国际免税城"
+      ],
+      "aliases_en": [
+        "Sanya International Duty Free City",
+        "CDF Sanya Duty Free"
+      ],
+      "address_zh": "海南省三亚市海棠区海棠北路118号",
+      "address_en": "118 Haitang North Road, Haitang District, Sanya, Hainan",
+      "address_source": "official",
+      "district_zh": "海棠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cdfg.com.cn/4340/4340.html",
+          "https://www.cdfhnmall.com/article.html?id=1141"
+        ]
+      },
+      "official_url": "https://www.cdfg.com.cn/4340/4340.html",
+      "sources": [
+        "https://www.cdfg.com.cn/4340/4340.html",
+        "https://www.cdfhnmall.com/article.html?id=1141"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "客服电话 0898-96656；机场自提请至少提前数小时至1天完成下单（视离岛口岸要求），并预留机场安检后免税提货点排队时间；邮寄送达限寄往海南省外且购买人/支付人/收件人一致。",
+      "subcategory": "duty_free",
+      "hours_zh": "10:00-22:00（具体节假日延时以中免官方公告为准）",
+      "hours_source": "https://www.cdfg.com.cn/4340/4340.html",
+      "intro_short_zh": "海棠湾超大型离岛免税购物地标，外籍旅客凭护照可购。",
+      "intro_short_en": "Massive Haitang Bay offshore duty-free complex open to passport holders departing Hainan.",
+      "intro_long_zh": "位于海棠北路118号的cdf三亚国际免税城是海南离岛免税核心地标，汇集国际美妆、腕表、奢品与酒水。国内外年满18岁旅客凭有效护照/身份证与离岛机票或船票即可按年10万元额度选购，支持机场/车站/码头自提或合规即购即提。",
+      "intro_long_en": "At 118 Haitang North Road, China Duty Free's flagship complex lets domestic and foreign travelers aged 18+ departing Hainan by air, rail, or ferry shop up to CNY 100,000 per year duty-free using a passport and confirmed departure ticket.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_coconut_dream_corridor",
+      "city": "sanya",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "椰梦长廊（三亚湾滨海大道）",
+      "name_en": "Coconut Dream Corridor (Sanya Bay)",
+      "aliases_zh": [
+        "三亚湾椰梦长廊",
+        "椰梦长廊日落大道"
+      ],
+      "aliases_en": [
+        "Sanya Bay Sunset Promenade"
+      ],
+      "address_zh": "海南省三亚市天涯区三亚湾路（绵延约20公里海岸绿道）",
+      "address_en": "Sanya Bay Road, Tianya District, Sanya, Hainan",
+      "address_source": null,
+      "district_zh": "天涯区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.visitsanya.com/zh/27404.html?language=chinese_traditional",
+          "https://ty.sanya.gov.cn/tyqsite/quqing/202606/7a8a738003e34c72b87ce6bfb673cfae.shtml"
+        ]
+      },
+      "official_url": "https://ty.sanya.gov.cn/tyqsite/quqing/202606/7a8a738003e34c72b87ce6bfb673cfae.shtml",
+      "sources": [
+        "https://ty.sanya.gov.cn/tyqsite/quqing/202606/7a8a738003e34c72b87ce6bfb673cfae.shtml",
+        "https://www.visitsanya.com/zh/27404.html?language=chinese_traditional"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "三亚湾海水清澈度不及亚龙湾与蜈支洲岛，但朝西面向日落且交通最便利；日落前30-45分钟抵达海月广场或海坡段视野开阔。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "全天免费开放",
+      "hours_source": "https://ty.sanya.gov.cn/tyqsite/quqing/202606/7a8a738003e34c72b87ce6bfb673cfae.shtml",
+      "intro_short_zh": "绵延20公里的三亚湾椰林滨海绿道，经典日落观赏点。",
+      "intro_short_en": "20 km palm-lined bayfront promenade famed for golden sunsets over Sanya Bay.",
+      "intro_long_zh": "沿着三亚湾伸展约20公里的热带滨海椰林绿道，一侧是绵软沙滩与夕阳落日，另一侧是浓密椰林与市区生活气息。距凤凰机场车程短，非常适合抵达首日傍晚漫步吹风、观赏晚霞与起降航班剪影。",
+      "intro_long_en": "Stretching roughly 20 km along Sanya Bay near Phoenix Airport, this free palm-fringed coastal walkway is Sanya's classic spot for evening strolls and glowing tropical sunsets.",
+      "booking": "none",
+      "booking_channel_zh": null,
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_dadonghai",
+      "city": "sanya",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大东海旅游区",
+      "name_en": "Dadonghai Tourist Area",
+      "aliases_zh": [
+        "大东海",
+        "大东海海滩"
+      ],
+      "aliases_en": [
+        "Dadonghai Bay",
+        "Dadonghai Beach"
+      ],
+      "address_zh": "海南省三亚市吉阳区榆亚路大东海海滨",
+      "address_en": "Dadonghai Beach, Yuya Road, Jiyang District, Sanya, Hainan",
+      "address_source": null,
+      "district_zh": "吉阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.visitsanya.com/zh/19676.html"
+        ]
+      },
+      "official_url": "https://www.visitsanya.com/zh/19676.html",
+      "sources": [
+        "https://www.visitsanya.com/zh/19676.html",
+        "https://www.visitsanya.com/zh/53793.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "下海游泳务必在设有救生员和浮标的合规泳区内活动，遵守海滩红黄旗风浪警示。",
+      "subcategory": "park",
+      "hours_zh": "海滩全天免费开放（指定游泳区救生值守及水上项目一般白昼开放，以海滩警示旗与现场公告为准）",
+      "hours_source": "https://www.visitsanya.com/zh/19676.html",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "紧邻市区的开放式成熟海湾，餐饮夜生活便利。",
+      "intro_short_en": "Accessible central beach bay with lively seaside dining and nightlife.",
+      "intro_long_zh": "大东海三面环山、紧邻吉阳城区与鹿回头半岛，是三亚最早开发且餐饮、商场、海边餐吧最为集中的公共海湾。免费开放、交通便捷，适合预算灵活或偏好城市烟火气与海边夜生活的海外游客。",
+      "intro_long_en": "Framing downtown Sanya next to Luhuitou Peninsula, Dadonghai is a free public crescent beach packed with cafes, restaurants, and walkable city conveniences—ideal for travelers who prefer lively neighborhood access over secluded resorts.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午 09:00-11:00 或傍晚 16:30 后，随后顺路登鹿回头看日落",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_haitang_bay",
+      "city": "sanya",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "海棠湾（国家海岸）",
+      "name_en": "Haitang Bay",
+      "aliases_zh": [
+        "海棠湾度假区",
+        "三亚海棠湾"
+      ],
+      "aliases_en": [
+        "Haitang Bay National Coast"
+      ],
+      "address_zh": "海南省三亚市海棠区海棠北路及海岸带",
+      "address_en": "Haitang North Road Coastline, Haitang District, Sanya, Hainan",
+      "address_source": null,
+      "district_zh": "海棠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.visitsanya.com/zh/19676.html"
+        ]
+      },
+      "official_url": "https://www.visitsanya.com/zh/19676.html",
+      "sources": [
+        "https://www.visitsanya.com/zh/19676.html",
+        "https://www.visitsanya.com/zh/53793.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "距三亚凤凰国际机场约40-50分钟车程；若注重下海游泳与浮潜，建议改住亚龙湾或安排蜈支洲岛日游。",
+      "subcategory": "park",
+      "hours_zh": "海岸线全天开放（仅限观海漫步，遵循禁泳安全提示）",
+      "hours_source": "https://www.visitsanya.com/zh/19676.html",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "国际奢华酒店云集的国家海岸，毗邻免税城与蜈支洲岛。",
+      "intro_short_en": "Upscale resort corridor beside cdf Duty Free and Wuzhizhou Island (no sea swimming).",
+      "intro_long_zh": "位于三亚东部的海棠湾拥有绵长开阔的银白沙滩与全岛最新最集中的国际五星度假酒店群，串联cdf三亚国际免税城、三亚·亚特兰蒂斯与蜈支洲岛码头。需特别注意该湾外海浪急暗流多，适合酒店泳池躺平度假而非下海游泳。",
+      "intro_long_en": "Sanya's modern luxury hotel corridor stretches along open oceanfront near cdf Sanya Duty Free, Atlantis Sanya, and the Wuzhizhou Island pier. Because strong surf and rip currents make sea swimming unsafe, visitors enjoy hotel pools and beach walks instead.",
+      "visit_minutes": 180,
+      "best_time_zh": "11月至次年4月避寒度假；清晨散步海滩观东向海上日出",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_luhuitou",
+      "city": "sanya",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鹿回头风景区",
+      "name_en": "Luhuitou Scenic Area",
+      "aliases_zh": [
+        "鹿回头公园",
+        "三亚鹿回头"
+      ],
+      "aliases_en": [
+        "Luhuitou Park",
+        "Deer Turning Around Park"
+      ],
+      "address_zh": "海南省三亚市吉阳区鹿岭路（鹿回头半岛）",
+      "address_en": "Luling Road, Luhuitou Peninsula, Jiyang District, Sanya, Hainan",
+      "address_source": null,
+      "district_zh": "吉阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.syluhuitou.com/",
+          "https://www.visitsanya.com/zh/53793.html"
+        ]
+      },
+      "official_url": "https://www.syluhuitou.com/",
+      "sources": [
+        "https://www.syluhuitou.com/",
+        "https://www.visitsanya.com/zh/53793.html",
+        "https://www.visitsanya.com/zh/19676.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "山顶与沿途偶见野生猕猴，请收好塑料袋、眼镜和零食，切勿挑逗投喂。",
+      "subcategory": "park",
+      "hours_zh": "08:00-22:30（约 21:30/22:00 停止入园，以景区官方公告为准）",
+      "hours_source": "https://www.syluhuitou.com/",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「三亚鹿回头景区」官方公众号免费预约入园（观光车另购约28元）",
+        "booking_url": "https://www.syluhuitou.com/"
+      },
+      "intro_short_zh": "免大门票的海滨制高点，俯瞰三亚湾日落与城市夜景。",
+      "intro_short_en": "Free hilltop park offering panoramic sunset and night views over Sanya Bay.",
+      "intro_long_zh": "因黎族爱情传说让三亚获称「鹿城」的半岛山顶公园，现已全面免除大门票（仅园内往返电瓶车自愿付费）。沿山路步行或乘车登顶，可将三亚湾、大东海、凤凰岛天际线与晚霞灯火尽收眼底，性价比极高。",
+      "intro_long_en": "Named after a Li ethnic folktale that gave Sanya the nickname 'Deer City,' this peninsular hilltop park now offers free admission (shuttle bus optional, ~CNY 28 round-trip) with sweeping views of Sanya Bay, Phoenix Island, and glowing evening city lights.",
+      "visit_minutes": 120,
+      "best_time_zh": "日落前1小时（约17:30）上山，一次收获金黄日落与华灯初上的三亚湾夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_nanshan_cultural_zone",
+      "city": "sanya",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "三亚南山文化旅游区",
+      "name_en": "Nanshan Cultural Tourism Zone",
+      "aliases_zh": [
+        "南山寺",
+        "南山海上观音",
+        "三亚南山景区"
+      ],
+      "aliases_en": [
+        "Nanshan Temple Sanya",
+        "Guanyin of Nanshan"
+      ],
+      "address_zh": "海南省三亚市崖州区南山村（距市区西约40公里）",
+      "address_en": "Nanshan Village, Yazhou District (40 km west of downtown), Sanya, Hainan",
+      "address_source": null,
+      "district_zh": "崖州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.nanshan.com/nanshan/jqjj.html",
+          "https://www.visitsanya.com/zh/53793.html"
+        ]
+      },
+      "official_url": "https://www.nanshan.com/nanshan/jqjj.html",
+      "sources": [
+        "https://www.nanshan.com/nanshan/jqjj.html",
+        "https://www.nanshan.com/nanshan_JP/pwxz.html",
+        "https://www.visitsanya.com/zh/53793.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "旺季（10月-次年4月）全票129元、淡季（5月-9月）108元；园内观光车另收费。外籍游客持护照购票后于游客中心通道核验；参观殿堂请着装得体。",
+      "subcategory": "history",
+      "hours_zh": "08:00-17:00（17:00停止检票入园，以景区官网当日公告为准）",
+      "hours_source": "https://www.nanshan.com/nanshan_JP/pwxz.html",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 129,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官网 nanshan.com、「海南南山旅游」官方服务号或景区窗口实名购票",
+        "booking_url": "https://www.nanshan.com/nanshan/jqjj.html"
+      },
+      "intro_short_zh": "108米海上观音圣像坐镇的5A级海滨佛教文化园区。",
+      "intro_short_en": "5A coastal Buddhist cultural park crowned by the 108-meter Guanyin statue at sea.",
+      "intro_long_zh": "三亚南山文化旅游区坐落于崖州湾畔，面向南海矗立着高达108米的三面海上观音像，并融合南山寺、长寿谷、金玉观音阁与素斋体验。园区面积庞大，从市区打车约45-60分钟，建议安排半日深度游览。",
+      "intro_long_en": "Set along Yazhou Bay 40 km west of downtown, Nanshan Cultural Tourism Zone is anchored by the towering 108-meter seaside Guanyin statue, Nanshan Temple, tropical gardens, and vegetarian dining halls. Plan half a day and consider the park shuttle.",
+      "visit_minutes": 240,
+      "best_time_zh": "上午 08:30-11:30 顺光拍摄海上观音且避开午后极端暴晒",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_park_hyatt_sunny_bay",
+      "city": "sanya",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "三亚太阳湾柏悦酒店",
+      "name_en": "Park Hyatt Sanya Sunny Bay Resort",
+      "aliases_zh": [
+        "太阳湾柏悦酒店"
+      ],
+      "aliases_en": [
+        "Park Hyatt Sanya"
+      ],
+      "address_zh": "海南省三亚市吉阳区亚龙湾国家旅游度假区太阳湾路5号",
+      "address_en": "5 Sunny Bay Road, Yalong Bay National Resort District, Sanya, Hainan",
+      "address_source": "official",
+      "district_zh": "吉阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/sanph-park-hyatt-sanya/hotel-info"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/park-hyatt/en-US/sanph-park-hyatt-sanya/hotel-info",
+      "sources": [
+        "https://www.hyatt.com/park-hyatt/en-US/sanph-park-hyatt-sanya/hotel-info"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "太阳湾位置极私密安静，外出至亚龙湾中心或市区需经盘海公路乘车约15-40分钟。",
+      "subcategory": "resort",
+      "intro_short_zh": "独享私密太阳湾的设计美学凯悦顶级奢华海滨度假村。",
+      "intro_short_en": "Architectural luxury Park Hyatt retreat occupying secluded Sunny Bay.",
+      "intro_long_zh": "三亚太阳湾柏悦酒店坐落于亚龙湾南侧独立私密的太阳湾路5号，由建筑大师Jean-Michel Gathy操刀，以130米标志性泳池、画廊般的光影连廊与清澈私家湾畔闻名，由凯悦官网直营并提供成熟国际宾客服务。",
+      "intro_long_en": "Tucked inside private Sunny Bay next to Yalong Bay at 5 Sunny Bay Road, Park Hyatt Sanya showcases serene gallery-like architecture, a 130-meter pool, and tranquil oceanfront luxury backed by Hyatt's international hospitality.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hyatt Hotels Corporation (Park Hyatt)",
+        "evidence_zh": "三亚太阳湾柏悦酒店由凯悦国际集团英文官网直营并面向全球宾客提供预订与英语服务。",
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/sanph-park-hyatt-sanya/hotel-info"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_ritz_carlton_yalong",
+      "city": "sanya",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "金茂三亚亚龙湾丽思卡尔顿酒店",
+      "name_en": "The Ritz-Carlton Sanya, Yalong Bay",
+      "aliases_zh": [
+        "三亚亚龙湾丽思卡尔顿酒店",
+        "亚龙湾丽思卡尔顿"
+      ],
+      "aliases_en": [
+        "Ritz-Carlton Yalong Bay"
+      ],
+      "address_zh": "海南省三亚市吉阳区亚龙湾国家旅游度假区",
+      "address_en": "Yalong Bay National Resort District, Jiyang District, Sanya, Hainan",
+      "address_source": null,
+      "district_zh": "吉阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ritzcarlton.com/en/hotels/syxrz-the-ritz-carlton-sanya-yalong-bay/overview/"
+        ]
+      },
+      "official_url": "https://www.ritzcarlton.com/en/hotels/syxrz-the-ritz-carlton-sanya-yalong-bay/overview/",
+      "sources": [
+        "https://www.ritzcarlton.com/en/hotels/syxrz-the-ritz-carlton-sanya-yalong-bay/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "与海棠湾不同，亚龙湾前滩水质清澈浪缓，适合海滩戏水游泳；具体旺淡季房价请以官网实时为准。",
+      "subcategory": "resort",
+      "intro_short_zh": "坐拥亚龙湾优质可泳白沙滩的万豪系奢华海滨度假村。",
+      "intro_short_en": "Classic Marriott luxury beachfront resort along swimmable Yalong Bay.",
+      "intro_long_zh": "金茂三亚亚龙湾丽思卡尔顿酒店背靠红树林与青山、直面亚龙湾细软白沙与澄澈海水，提供多座户外泳池、水疗中心及完善英文礼宾与餐饮体验，是国际游客在亚龙湾度假的标杆之选。",
+      "intro_long_en": "Bordered by mangrove gardens and the calm turquoise waters of Yalong Bay, The Ritz-Carlton Sanya delivers full international beachfront resort facilities, multiple pools, and fluent English guest service under Marriott Bonvoy.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy (The Ritz-Carlton)",
+        "evidence_zh": "酒店由丽思卡尔顿与万豪英文官网直接运营，为外籍宾客提供全面国际度假服务。",
+        "evidence": [
+          "https://www.ritzcarlton.com/en/hotels/syxrz-the-ritz-carlton-sanya-yalong-bay/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_sanya_station",
+      "city": "sanya",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "三亚站",
+      "name_en": "Sanya Railway Station",
+      "aliases_zh": [
+        "三亚高铁站",
+        "三亚火车站"
+      ],
+      "aliases_en": [
+        "Sanya Train Station"
+      ],
+      "address_zh": "海南省三亚市吉阳区育秀路（三亚高铁站）",
+      "address_en": "Yuxiu Road (Sanya Railway Station), Jiyang District, Sanya, Hainan",
+      "address_source": null,
+      "district_zh": "吉阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.sanyaairport.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "环岛高铁海口—三亚东线车次极密（约1.5-2小时），适合海口与三亚双城联游。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "站前可乘三亚有轨电车、多路公交或打车/网约车前往三亚湾与大东海（约15-25分钟）。",
+        "搭乘海南环岛高铁向西1站（约8分钟）即达凤凰机场站，向东可快速往返亚龙湾站、陵水、万宁及海口。"
+      ],
+      "to_city_en": [
+        "Connect to Sanya Bay or Dadonghai by Sanya Tram, city bus, or taxi/ride-hailing (15-25 min).",
+        "Hainan Ring HSR links Sanya Station to Phoenix Airport Station (~8 min), Yalong Bay Station, Wanning, and Haikou."
+      ],
+      "foreigner_tips_zh": [
+        "三亚设有「三亚站」「凤凰机场站」「亚龙湾站」多个高铁站；住海棠湾则往往在陵水站或亚龙湾站下车打车更省时。",
+        "持护照购票请带原件，若自动闸机无法读取请走人工核验通道。"
+      ],
+      "foreigner_tips_en": [
+        "Check station names carefully: Sanya Station serves central Sanya, while Yalong Bay or Lingshui stations are closer to Haitang Bay.",
+        "Bring your original booking passport and use staffed lanes if e-gates cannot read it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_syx",
+      "city": "sanya",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "三亚凤凰国际机场",
+      "name_en": "Sanya Phoenix International Airport",
+      "aliases_zh": [
+        "凤凰国际机场",
+        "三亚机场"
+      ],
+      "aliases_en": [
+        "Phoenix Airport Sanya",
+        "SYX Airport"
+      ],
+      "address_zh": "海南省三亚市天涯区凤凰路机场段",
+      "address_en": "Airport Road, Tianya District, Sanya, Hainan",
+      "address_source": null,
+      "district_zh": "天涯区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://en.sanyaairport.com/enjcdt",
+          "https://www.sanyaairport.com/jcjs"
+        ]
+      },
+      "official_url": "https://www.sanyaairport.com/",
+      "sources": [
+        "https://www.sanyaairport.com/",
+        "https://www.sanyaairport.com/jcjs",
+        "https://en.sanyaairport.com/enjcdt",
+        "https://english.www.gov.cn/news/202502/09/content_WS67a8a5eac6d0868f4e8ef845.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "海南对59国公民实施30天免签入境政策（以国家移民管理局最新公示名单及要求为准），入境后请核查免签停留范围仅限海南省行政区域。",
+      "hub_type": "airport",
+      "code": "SYX",
+      "terminals": [
+        {
+          "name": "T1 / T2 / T3",
+          "note_zh": "保障国内航班（T3于2026年2月正式投运），请依航司值机通知核对航站楼。",
+          "note_en": "Domestic terminals (T3 opened Feb 2026); verify your departure terminal with your airline."
+        },
+        {
+          "name": "国际/地区航站楼",
+          "note_zh": "专门保障国际及港澳台进出港航班联检通关。",
+          "note_en": "Handles international, Hong Kong, Macao, and Taiwan arrivals and departures."
+        }
+      ],
+      "to_city_zh": [
+        "机场旁侧无缝步行接驳海南环岛高铁「凤凰机场站」，约8分钟达三亚站，亦可直达陵水、万宁与海口。",
+        "打车/网约车至三亚湾/大东海约15-30分钟，至亚龙湾约35-45分钟，至海棠湾免税城约40-50分钟。"
+      ],
+      "to_city_en": [
+        "Walk directly to Phoenix Airport HSR Station for 8-minute trains to Sanya Station or onward to Wanning and Haikou.",
+        "Taxis/DiDi take ~15-30 min to Sanya Bay/Dadonghai, ~35-45 min to Yalong Bay, and ~40-50 min to Haitang Bay."
+      ],
+      "foreigner_tips_zh": [
+        "T3航站楼已于2026年2月投运，出发返程前务必在航司App核对精确航站楼。",
+        "在免税城选择「机场自提」的旅客，请提前抵达机场完成安检后至对应登机口提货点凭护照领取免税品。"
+      ],
+      "foreigner_tips_en": [
+        "Terminal 3 opened in February 2026—double-check your airline's terminal assignment before heading back.",
+        "If collecting cdf Duty Free orders at the airport, arrive early enough to clear security and queue at the pickup desk with your passport."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_wuzhizhou_island",
+      "city": "sanya",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "蜈支洲岛旅游区",
+      "name_en": "Wuzhizhou Island",
+      "aliases_zh": [
+        "蜈支洲岛",
+        "三亚蜈支洲岛"
+      ],
+      "aliases_en": [
+        "Wuzhizhou Coral Island"
+      ],
+      "address_zh": "海南省三亚市海棠区林旺镇后海村蜈支洲岛码头",
+      "address_en": "Wuzhizhou Island Pier, Houhai Village, Haitang District, Sanya, Hainan",
+      "address_source": null,
+      "district_zh": "海棠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wuzhizhou.com/en/tourist-guide"
+        ]
+      },
+      "official_url": "https://www.wuzhizhou.com/en/tourist-guide",
+      "sources": [
+        "https://www.wuzhizhou.com/en/tourist-guide",
+        "https://www.visitsanya.com/zh/19676.html",
+        "https://www.visitsanya.com/zh/53793.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "旺季门船票约144元、淡季约136元；晕船者备晕船药；岛上电瓶车环岛游及潜水项目单价较高，按需在官方正规窗口选购；务必留意70岁以上老人及孕妇禁止登岛规定。",
+      "subcategory": "park",
+      "hours_zh": "景区 08:00-18:30（上岛登船约 08:00/08:30-16:00，离岛末班船随海况调整，以官方当日公告为准）",
+      "hours_source": "https://www.wuzhizhou.com/en/tourist-guide",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 144,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「蜈支洲旅游」官方小程序或官网 wuzhizhou.com 提前实名预约门船联票",
+        "booking_url": "https://www.wuzhizhou.com/en/tourist-guide"
+      },
+      "intro_short_zh": "三亚海水能见度最高的5A离岛，潜水与海上运动胜地。",
+      "intro_short_en": "5A coral island off Haitang Bay famed for crystal-clear waters and diving.",
+      "intro_long_zh": "距海棠湾码头约20分钟船程的蜈支洲岛以「玻璃海」珊瑚礁水质和丰富水上项目（潜水、摩托艇、尾波冲浪、环岛观光车）闻名，也是三亚唯一须乘渡轮限量登岛的5A级离岛景区。建议晴天赶早班船上岛，海水透明度最佳。",
+      "intro_long_en": "A 20-minute ferry ride off Haitang Bay, 5A-rated Wuzhizhou Island boasts Sanya's clearest waters for diving, snorkeling, and scenic buggy loops around dramatic cliff overlooks. Book ferry-plus-entry tickets ahead and take an early morning boat.",
+      "visit_minutes": 300,
+      "best_time_zh": "无风晴天搭乘 08:00-09:00 早班渡轮上岛，避开午间登岛排队与大浪",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_yalong_bay",
+      "city": "sanya",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "亚龙湾国家旅游度假区",
+      "name_en": "Yalong Bay National Resort District",
+      "aliases_zh": [
+        "亚龙湾",
+        "亚龙湾海滩"
+      ],
+      "aliases_en": [
+        "Yalong Bay Beach"
+      ],
+      "address_zh": "海南省三亚市吉阳区亚龙湾国家旅游度假区",
+      "address_en": "Yalong Bay National Resort District, Jiyang District, Sanya, Hainan",
+      "address_source": null,
+      "district_zh": "吉阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.visitsanya.com/zh/19676.html"
+        ]
+      },
+      "official_url": "https://www.visitsanya.com/zh/19676.html",
+      "sources": [
+        "https://www.visitsanya.com/zh/19676.html",
+        "https://www.visitsanya.com/zh/53793.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "非住店游客可通过亚龙湾中心广场、海底世界或百花谷公共海滩入口免费步入海滩，无需理会所谓海滩入场收费。",
+      "subcategory": "park",
+      "hours_zh": "海滩全天免费开放（水上运动及海滩救生值守一般 08:30-17:30）",
+      "hours_source": "https://www.visitsanya.com/zh/19676.html",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沙细水清浪缓的「天下第一湾」，三亚首选可泳海滩。",
+      "intro_short_en": "Crescent bay of powdery white sand and calm turquoise waters ideal for swimming.",
+      "intro_long_zh": "亚龙湾以绵延约7公里的细腻白沙滩、湛蓝通透的海水与成熟的一线海景国际度假酒店群被誉为「天下第一湾」。相比风浪湍急的海棠湾，亚龙湾可安全下海畅游，且背靠亚龙湾热带天堂森林公园，实现山海兼享。",
+      "intro_long_en": "Known as China's premier swimming bay, Yalong Bay curves for 7 km of fine white sand and calm clear water backed by luxury beachfront resorts and rainforest hills. Beach access is free via public walkways or resort grounds.",
+      "visit_minutes": 240,
+      "best_time_zh": "11月至次年4月干季阳光充沛、海水能见度佳，上午下海最凉爽清透",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sy_yalong_tropical_park",
+      "city": "sanya",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "亚龙湾热带天堂森林公园",
+      "name_en": "Yalong Bay Tropical Paradise Forest Park",
+      "aliases_zh": [
+        "亚龙湾森林公园",
+        "热带天堂森林公园"
+      ],
+      "aliases_en": [
+        "Yalong Bay Forest Park"
+      ],
+      "address_zh": "海南省三亚市吉阳区亚龙湾路665号",
+      "address_en": "665 Yalong Bay Road, Jiyang District, Sanya, Hainan",
+      "address_source": "official",
+      "district_zh": "吉阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://park.ylwpark.com/tourist/index.html"
+        ]
+      },
+      "official_url": "https://park.ylwpark.com/tourist/index.html",
+      "sources": [
+        "https://park.ylwpark.com/tourist/index.html",
+        "https://www.visitsanya.com/zh/19676.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "基础门票加观光车约140-180元档，若含玻璃栈桥、索桥等项目套票更高；观光车过弯急促，易晕车者请坐前排并备药，同时做好防蚊防晒。",
+      "subcategory": "park",
+      "hours_zh": "08:00-18:00（17:30停止售票及入园，登山步道多于 16:00 关闭，以官网当日公告为准）",
+      "hours_source": "https://park.ylwpark.com/tourist/index.html",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 158,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区官网 ylwpark.com 或线上平台购买门车联票/体验套票",
+        "booking_url": "https://park.ylwpark.com/tourist/index.html"
+      },
+      "intro_short_zh": "俯瞰整个亚龙湾月牙海景的热带雨林山顶公园。",
+      "intro_short_en": "Rainforest hilltop park overlooking the full sweep of Yalong Bay.",
+      "intro_long_zh": "坐落于亚龙湾路665号的滨海山地雨林公园，乘景区盘山观光车串联兰花谷、过江龙索桥、全海景玻璃栈桥与山顶沧海楼，在雨林树冠之上将整片亚龙湾翡翠色海岸全景尽收眼底，是《非诚勿扰2》取景地。",
+      "intro_long_en": "Rising directly above Yalong Bay at 665 Yalong Bay Road, this coastal rainforest park uses mountain shuttles to connect orchid valleys, suspension bridges, a glass skywalk, and summit pavilions with sweeping views over the bay.",
+      "visit_minutes": 210,
+      "best_time_zh": "晴天上午 08:30-11:30 顺光俯拍亚龙湾海水渐变色彩最出片",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -216,7 +216,7 @@ struct LioPicksPilotEndToEndTests {
         let asOf = Date(timeIntervalSince1970: TimeInterval(Self.baseTime))
         #expect(!LioPicksCatalog(base: catalog, overlay: nil).offersStars)
 
-        for (city, expectedTotal, expectedRec) in [("shanghai", 32, 13), ("beijing", 49, 21)] {
+        for (city, expectedTotal, expectedRec) in [("shanghai", 47, 13), ("beijing", 58, 21)] {
             let data = try pilotOverlayData(city: city)
             let overlay = try LioPicksOverlay.decode(from: data)
             #expect(overlay.generatedOn == LioCalendarDay(isoDate: "2026-12-23"))
@@ -277,8 +277,8 @@ struct LioPicksPilotEndToEndTests {
         #expect(try await store.refresh(city: "shanghai") == .unchanged(1))
 
         let merged = LioPicksCatalog(base: catalog, overlay: .empty).resolved(using: store, city: nil, asOf: clockNow)
-        try assertHonestPilotCatalog(merged, city: "shanghai", expectedRecommended: 13, expectedTotal: 32, asOf: clockNow)
-        try assertHonestPilotCatalog(merged, city: "beijing", expectedRecommended: 21, expectedTotal: 49, asOf: clockNow)
+        try assertHonestPilotCatalog(merged, city: "shanghai", expectedRecommended: 13, expectedTotal: 47, asOf: clockNow)
+        try assertHonestPilotCatalog(merged, city: "beijing", expectedRecommended: 21, expectedTotal: 58, asOf: clockNow)
 
         // Fresh store restores both cities independently from disk.
         let reloaded = LioPicksOverlayStore(
@@ -314,8 +314,8 @@ struct LioPicksPilotEndToEndTests {
         #expect(afterRevoke.item(id: "pl_sh_qibao")?.editorialRecommended == false)
         #expect(afterRevoke.item(id: "pl_sh_waitan")?.editorialRecommended == true)
         #expect(afterRevoke.item(id: "pl_bj_gugong")?.editorialRecommended == true)
-        try assertHonestPilotCatalog(afterRevoke, city: "shanghai", expectedRecommended: 12, expectedTotal: 32, asOf: clockNow)
-        try assertHonestPilotCatalog(afterRevoke, city: "beijing", expectedRecommended: 21, expectedTotal: 49, asOf: clockNow)
+        try assertHonestPilotCatalog(afterRevoke, city: "shanghai", expectedRecommended: 12, expectedTotal: 47, asOf: clockNow)
+        try assertHonestPilotCatalog(afterRevoke, city: "beijing", expectedRecommended: 21, expectedTotal: 58, asOf: clockNow)
 
         // Advancing clock to expires_at automatically drops both overlays.
         clockNow = Date(timeIntervalSince1970: TimeInterval(Self.defaultExpiry))
@@ -364,8 +364,8 @@ struct LioPicksPilotEndToEndTests {
         #expect(try await store.refresh(city: "shanghai") == .unchanged(vectors.revision))
 
         let resolved = LioPicksCatalog(base: .current, overlay: .empty).resolved(using: store, city: nil, asOf: now)
-        try assertHonestPilotCatalog(resolved, city: "shanghai", expectedRecommended: 13, expectedTotal: 32, asOf: now)
-        try assertHonestPilotCatalog(resolved, city: "beijing", expectedRecommended: 21, expectedTotal: 49, asOf: now)
+        try assertHonestPilotCatalog(resolved, city: "shanghai", expectedRecommended: 13, expectedTotal: 47, asOf: now)
+        try assertHonestPilotCatalog(resolved, city: "beijing", expectedRecommended: 21, expectedTotal: 58, asOf: now)
 
         // Fresh store restores Python-signed envelopes from disk.
         let reloaded = LioPicksOverlayStore(
@@ -467,8 +467,8 @@ struct LioPicksPilotEndToEndTests {
         #expect(try await store.refresh(city: "beijing") == .adopted(1))
 
         let resolved = LioPicksCatalog(base: .current, overlay: .empty).resolved(using: store, city: nil, asOf: now)
-        try assertHonestPilotCatalog(resolved, city: "shanghai", expectedRecommended: 13, expectedTotal: 32, asOf: now)
-        try assertHonestPilotCatalog(resolved, city: "beijing", expectedRecommended: 21, expectedTotal: 49, asOf: now)
+        try assertHonestPilotCatalog(resolved, city: "shanghai", expectedRecommended: 13, expectedTotal: 47, asOf: now)
+        try assertHonestPilotCatalog(resolved, city: "beijing", expectedRecommended: 21, expectedTotal: 58, asOf: now)
     }
     #endif
 }

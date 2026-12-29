@@ -70,9 +70,11 @@ struct LioTripReadinessSnapshot: Equatable, Sendable {
     let allTenOfficialAnchors: [LioReadinessOfficialAnchor]
     let hasDomesticFlight: Bool
 
-    /// Convenience verifying all 10 official-exclusive trust anchors exist and carry zero commissions.
+    /// Convenience verifying all official-exclusive trust anchors exist and carry zero commissions.
     var satisfiesZeroCommissionTrustInvariant: Bool {
-        allTenOfficialAnchors.count == 10
+        let expectedCount = LioTripReadinessDeriver.allTenOfficialExclusiveRules.count
+        return expectedCount >= 10
+            && allTenOfficialAnchors.count == expectedCount
             && (allTenOfficialAnchors + matchedOfficialAnchors).allSatisfy {
                 $0.officialOnly && $0.commissionRate == 0 && !$0.affiliateActive && $0.commercialOfferURL == nil
             }

@@ -58,7 +58,7 @@ class Toolkit105Test {
         val reviewDays = rules.int("review_days", 1..90).toLong()
         assertEquals(30L, reviewDays)
         val sights = rules.rows("rules", 64)
-        assertEquals(15, sights.size)
+        assertEquals(49, sights.size)
         for (rule in sights) {
             val checked = LocalDate.parse(rule.text("checked_on"))
             assertTrue(freshRule(checked, checked.plusDays(reviewDays - 1), reviewDays))

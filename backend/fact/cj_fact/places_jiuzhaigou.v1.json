@@ -1,0 +1,739 @@
+{
+  "version": "g2c-places.1",
+  "city": "jiuzhaigou",
+  "places": [
+    {
+      "id": "pl_jzg_altitude_medical_service",
+      "city": "jiuzhaigou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "九寨沟游客中心救护点与九寨沟县人民医院（高反安全指引）",
+      "name_en": "Jiuzhaigou Visitor Center Medical Aid & County People's Hospital",
+      "aliases_zh": [
+        "九寨沟景区救护中心",
+        "九寨沟县人民医院",
+        "九寨沟高原反应急救"
+      ],
+      "aliases_en": [
+        "Jiuzhaigou Medical Station",
+        "Jiuzhaigou County People's Hospital"
+      ],
+      "address_zh": "四川省阿坝州九寨沟县漳扎镇游客中心救护点；九寨沟县永乐镇顺城街27号（县人民医院）",
+      "address_en": "Visitor Center Medical Aid, Zhangzha Town; County Hospital at 27 Shuncheng St, Yongle Town",
+      "address_source": "official",
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6144-2017-11-29-32"
+        ]
+      },
+      "official_url": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6144-2017-11-29-32",
+      "sources": [
+        "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6144-2017-11-29-32"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "严守非诊疗红线：不推荐任何具体处方药或诊疗方案。Reddit社区普遍建议对高反敏感者先住较低海拔的九寨沟口（~2,000m）适应后再游黄龙。",
+      "subcategory": "visitor_center",
+      "hours_zh": "景区救护点随景区运营时段开放；综合急诊可拨120或九寨沟县人民医院0837-7732146",
+      "hours_source": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6144-2017-11-29-32",
+      "intro_short_zh": "沟口救护点、县人民医院急诊地址与高反行程安全须知。",
+      "intro_short_en": "Park medical station, county hospital emergency contact, and altitude safety facts.",
+      "intro_long_zh": "九寨沟沟口海拔约2,000m（长海约3,060m），普遍较易适应；但相邻黄龙达3,000-3,900m。景区游客中心旁设救护中心，漳扎镇设有医疗救治点，综合急诊位于永乐镇顺城街27号九寨沟县人民医院（0837-7732146，紧急拨120）。便携压缩氧气罐严禁带上飞机与高铁，须抵达当地购买；有心肺基础疾病者出行前应咨询专业医师，切勿剧烈奔跑。",
+      "intro_long_en": "Jiuzhaigou sits at ~2,000–3,060 m, while nearby Huanglong reaches 3,576–3,900 m. Park medical aid operates at the Visitor Center, with full emergency care at Jiuzhaigou County People's Hospital (27 Shuncheng St, Yongle Town; 0837-7732146; emergency 120). Pressurized oxygen cans are banned on flights and HSR—buy locally if needed, pace yourself, and consult a doctor beforehand if you have heart/lung conditions.",
+      "services_zh": "景区游客中心医疗救护、紧急救援指引（120）与高海拔安全提示",
+      "needs_passport": true,
+      "english_support": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jzg_banyan_tree",
+      "city": "jiuzhaigou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "九寨沟悦榕庄",
+      "name_en": "Banyan Tree Jiuzhaigou",
+      "aliases_zh": [
+        "悦榕庄九寨沟"
+      ],
+      "aliases_en": [
+        "Banyan Tree Jiuzhaigou Resort"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县保华乡保海公路1号",
+      "address_en": "No. 1 Baohai Road, Baohua Township, Jiuzhaigou County, Aba Prefecture, Sichuan",
+      "address_source": "official",
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.banyantree.com/china/jiuzhaigou",
+          "https://www.banyantree.com/cn/china/banyan-tree-jiuzhaigou"
+        ]
+      },
+      "official_url": "https://www.banyantree.com/china/jiuzhaigou",
+      "sources": [
+        "https://www.banyantree.com/china/jiuzhaigou",
+        "https://www.banyantree.com/cn/china/banyan-tree-jiuzhaigou"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "山巅海拔高于漳扎镇沟口，且去景区有盘山车程，若只住1晚次日抢早班进沟，建议改选沟口或鲁能片区酒店。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "高海拔山巅云海奢华度假酒店，支持悦榕庄英文官网直订。",
+      "intro_short_en": "Mountaintop Banyan Tree luxury retreat above the clouds with panoramic valley views.",
+      "intro_long_zh": "位于保华乡保海公路1号高山之巅，全部客房面向群山深谷并配备观景阳台与悦榕Spa，支持多语种官网直订与外宾入住。需注意酒店不在沟口步行圈内，前往九寨沟景区需安排专车接送。",
+      "intro_long_en": "Perched high above the valleys at No. 1 Baohai Road, Banyan Tree Jiuzhaigou pairs mountain-facing suites and signature spa facilities with international-standard service. Note that it sits ~45–60 min by mountain road from the park gate—best for travelers with private transfers.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "悦榕庄国际奢华度假服务标准，全英文官网预订与外宾礼宾安排",
+        "international_brand": "Banyan Group",
+        "evidence_zh": "悦榕庄中英文官网直订页（HTTP 200实测）确认外宾预订与保海公路1号地址",
+        "evidence": [
+          "https://www.banyantree.com/china/jiuzhaigou",
+          "https://www.banyantree.com/cn/china/banyan-tree-jiuzhaigou"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jzg_conrad_jiuzhaigou",
+      "city": "jiuzhaigou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "九寨沟康莱德酒店",
+      "name_en": "Conrad Jiuzhaigou",
+      "aliases_zh": [
+        "九寨康莱德"
+      ],
+      "aliases_en": [
+        "Conrad Jiuzhaigou Resort"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇中查沟入口处",
+      "address_en": "Zhongcha Valley Entrance, Zhangzha Town, Jiuzhaigou County, Aba Prefecture, Sichuan",
+      "address_source": null,
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/jzhcici-conrad-jiuzhaigou/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/jzhcici-conrad-jiuzhaigou/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/jzhcici-conrad-jiuzhaigou/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "与同片区的希尔顿、英迪格邻近鲁能小镇餐饮配套，距景区沟口约12公里车程。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "中查沟口希尔顿旗下奢华山谷度假酒店，融合藏式美学。",
+      "intro_short_en": "Hilton luxury sanctuary at Zhongcha Valley blending modern design & Tibetan motifs.",
+      "intro_long_zh": "坐落于漳扎镇中查沟入口处，拥有面向山谷的客房、套房及带私家露台的山地别墅，设计融入本地藏式木艺元素，提供希尔顿康莱德全英文直订、外卡支付与护照接待服务。",
+      "intro_long_en": "Set at the mouth of Zhongcha Valley in Zhangzha Town, Conrad Jiuzhaigou pairs valley-view rooms and private-terrace mountain villas with refined Tibetan woodwork, full English Hilton booking, and quick road access to Jiuzhaigou National Park.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "康莱德奢华礼宾标准，支持英文行程衔接与国际信用卡结算",
+        "international_brand": "Hilton Honors",
+        "evidence_zh": "Hilton 官网直订页（物业码 jzhcici，HTTP 200实测）确认外宾接待",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/jzhcici-conrad-jiuzhaigou/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jzg_hilton_resort",
+      "city": "jiuzhaigou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "九寨绿发希尔顿度假酒店",
+      "name_en": "Hilton Jiuzhaigou Resort",
+      "aliases_zh": [
+        "九寨沟希尔顿度假酒店",
+        "九寨鲁能希尔顿"
+      ],
+      "aliases_en": [
+        "Hilton Jiuzhaigou"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇中查村",
+      "address_en": "Zhongcha Village, Zhangzha Town, Jiuzhaigou County, Aba Prefecture, Sichuan",
+      "address_source": null,
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/jzhjihi-hilton-jiuzhaigou-resort/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/jzhjihi-hilton-jiuzhaigou-resort/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/jzhjihi-hilton-jiuzhaigou-resort/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "前往沟口需打车或乘酒店/小镇接驳约15-20分钟；早间入沟建议提前约车。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "距沟口约12公里的希尔顿山谷度假酒店，毗邻藏式风情小镇。",
+      "intro_short_en": "Full-service Hilton mountain resort ~12 km from Jiuzhaigou gate beside Luneng Town.",
+      "intro_long_zh": "位于漳扎镇中查村，紧邻美丽汇藏羌风情小镇，距九寨沟景区大门约10-12公里车程。酒店将现代舒适设施与藏式设计结合，支持希尔顿英文官网直订、国际信用卡与外宾护照入住，并提供多样中西餐饮选择。",
+      "intro_long_en": "Nestled in the Min Mountains at Zhongcha Village about 10–12 km from Jiuzhaigou National Park entrance, Hilton Jiuzhaigou Resort blends international hotel comforts with Tibetan touches, English direct booking, and easy dining access in nearby Luneng Town.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "希尔顿大型度假酒店标准，英语前台与外宾入住/包车协助成熟",
+        "international_brand": "Hilton Honors",
+        "evidence_zh": "Hilton 官网直订页（物业码 jzhjihi）确认外宾接待",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/jzhjihi-hilton-jiuzhaigou-resort/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jzg_hotel_indigo",
+      "city": "jiuzhaigou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "九寨英迪格酒店",
+      "name_en": "Hotel Indigo Jiuzhai",
+      "aliases_zh": [
+        "九寨沟英迪格酒店"
+      ],
+      "aliases_en": [
+        "Indigo Jiuzhaigou"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇鲁能胜地美丽汇",
+      "address_en": "Luneng Gorgeous Town, Zhangzha Town, Jiuzhaigou County, Aba Prefecture, Sichuan",
+      "address_source": null,
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/hotelindigo/hotels/us/en/jiuzhaigou/lnljh/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/hotelindigo/hotels/us/en/jiuzhaigou/lnljh/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/hotelindigo/hotels/us/en/jiuzhaigou/lnljh/hoteldetail",
+        "https://www.ihg.com/hotelindigo/hotels/gb/en/jiuzhaigou/lnljh/hoteldetail/dining"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "楼下即是鲁能小镇商街，晚间觅食与采购补给比纯山谷隐世酒店更方便。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "以藏地神鹰传说为灵感的IHG精品设计酒店，餐饮极具在地特色。",
+      "intro_short_en": "Tibetan eagle-themed IHG boutique hotel in Luneng Town with vibrant design and local café.",
+      "intro_long_zh": "位于漳扎镇鲁能胜地美丽汇，隶属洲际酒店集团（IHG），设计深度融合藏族织锦与神鹰意象，邻间餐厅提供酥油茶等藏式风味与国际餐点。支持IHG全英文预订、外卡支付与护照入住，距九寨沟口约15-20分钟车程。",
+      "intro_long_en": "Inspired by local Tibetan folklore, Hotel Indigo Jiuzhai sits in Luneng Gorgeous Town (~15–20 min from the park gate). Its vibrant rooms, neighborhood café serving butter tea alongside international fare, and IHG English direct booking make it a standout stylish stay.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "IHG精品酒店外宾体验极佳，米其林指南亦收录其藏地设计风格",
+        "international_brand": "IHG One Rewards",
+        "evidence_zh": "IHG全球英文官网直订页（物业码 lnljh）确认外宾预订及餐饮配套",
+        "evidence": [
+          "https://www.ihg.com/hotelindigo/hotels/us/en/jiuzhaigou/lnljh/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jzg_huanglong_jiuzhai_railway",
+      "city": "jiuzhaigou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "黄龙九寨站（川青铁路高铁站）",
+      "name_en": "Huanglongjiuzhai Railway Station (Sichuan–Qinghai HSR)",
+      "aliases_zh": [
+        "黄龙九寨高铁站",
+        "川青铁路黄龙九寨站"
+      ],
+      "aliases_en": [
+        "Huanglongjiuzhai HSR Station",
+        "Huanglong-Jiuzhai Station"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州松潘县川主寺镇（海拔约2,977米）",
+      "address_en": "Chuanzhusi Town, Songpan County, Aba Prefecture, Sichuan (elev. ~2,977 m)",
+      "address_source": null,
+      "district_zh": "松潘县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jiuzhai.com/news/notice/9947-2024-09-28-09-56-49",
+          "https://www.12306.cn/en/index.html"
+        ]
+      },
+      "official_url": "https://www.jiuzhai.com/news/notice/9947-2024-09-28-09-56-49",
+      "sources": [
+        "https://www.jiuzhai.com/news/notice/9947-2024-09-28-09-56-49",
+        "https://www.12306.cn/en/index.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "九寨沟官网公告与 Reddit r/chinatravelhelp 实测一致强调“车站离景区仍有2小时山路”及山路弯多备晕车贴提示；若买不到黄龙九寨站票，可查前一站松潘站。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站沿蓝色“景区直通车”指示进换乘大厅：赴九寨沟口车程约2小时（93公里，标准直通车约51元），赴黄龙景区约35-40分钟（27公里，约28元）。",
+        "官方直通车可通过“九旅悦行”或“阿坝旅游网”小程序随动车到站时刻预订，也可包车串联黄龙后再赴九寨沟。"
+      ],
+      "to_city_en": [
+        "Follow blue 'Scenic Shuttle' signs outside arrivals: official buses take ~2 hours (93 km, ~51 CNY) to Jiuzhaigou gate and ~35–40 min (27 km, ~28 CNY) to Huanglong.",
+        "Pre-book shuttles via official Jiulv Yuexing / Aba Tourism mini-programs or Trip.com, or hire a private car if combining Huanglong en route."
+      ],
+      "foreigner_tips_zh": [
+        "切勿把酒店订在高铁站旁（除非专程中转），绝大多数旅客应订在九寨沟沟口或漳扎镇。",
+        "川青铁路动车票旺季极抢手，务必提前15天在12306放票时抢购，持护照原件刷证进出站；出站海拔近3,000米，初下车放慢脚步。"
+      ],
+      "foreigner_tips_en": [
+        "Do NOT book your hotel right next to the HSR station unless transiting—stay near Jiuzhaigou Park Entrance / Zhangzha Town.",
+        "HSR tickets sell out fast in peak autumn; book on 12306 as soon as the 15-day window opens. Step off slowly at ~2,977 m elevation."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jzg_huanglong_scenic",
+      "city": "jiuzhaigou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "黄龙风景名胜区",
+      "name_en": "Huanglong Scenic and Historic Interest Area",
+      "aliases_zh": [
+        "黄龙景区",
+        "五彩池"
+      ],
+      "aliases_en": [
+        "Huanglong National Park",
+        "Huanglong Valley"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州松潘县黄龙乡瑟尔嵯寨",
+      "address_en": "Se'ercuo Village, Huanglong Township, Songpan County, Aba Prefecture, Sichuan",
+      "address_source": null,
+      "district_zh": "松潘县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/638/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/638/",
+      "sources": [
+        "https://whc.unesco.org/en/list/638/",
+        "https://www.songpan.gov.cn/spxrmzf/c100134/202409/61ca141c067e4d67b419ea8def5b73e9.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "冬春季（12月-次年4月）部分钙华池枯水结冰且可能遇大雪关闭索道，行前必查阿坝旅游网当日公告。",
+      "subcategory": "park",
+      "hours_zh": "旺季常规约07:30/08:00入园；冬春淡季（11月21日起）09:00-16:00售票入园，索道上行16:30止、下行17:30止（以官方公告为准）",
+      "hours_source": "https://www.songpan.gov.cn/spxrmzf/c100134/202409/61ca141c067e4d67b419ea8def5b73e9.shtml",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 170,
+        "closed_weekdays": [],
+        "booking_channel_zh": "阿坝旅游网/“美丽阿坝”APP官方实名预约（旺季170元，淡季60元；索道另购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界自然遗产钙华五彩池奇观，海拔超3,500m宜乘索道上行再徒步下山。",
+      "intro_short_en": "UNESCO travertine turquoise pools at 3,000–3,900 m; ride the cable car up first.",
+      "intro_long_zh": "1992年入选世界自然遗产，以绵延数公里的金色钙华梯池与五彩池闻名，距黄龙九寨高铁站仅约35-40分钟车程。旺季（6月1日-12月15日）门票170元、淡季（12月16日-5月31日）60元；索道上行80元、下行40元另计，且有高海拔电瓶车衔接。高反风险明显高于九寨沟，强烈建议“索道上+电瓶车至五彩池附近+缓步下山”，切忌下高铁后仓促冲刺。",
+      "intro_long_en": "Inscribed alongside Jiuzhaigou in 1992, Huanglong showcases luminous terraced travertine pools ~35–40 min from Huanglongjiuzhai HSR Station. Peak admission (Jun 1–Dec 15) is 170 CNY and off-peak (Dec 16–May 31) is 60 CNY; cableway (80 CNY up / 40 CNY down) and upper shuttle bus are extra. Because altitude reaches 3,576–3,900 m, ride the cable car up and walk slowly downhill.",
+      "visit_minutes": 240,
+      "best_time_zh": "7-10月水量最丰、彩池最艳；如对高反敏感，可先游低海拔九寨沟适应1晚后再来黄龙",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jzg_jiuhuang_airport",
+      "city": "jiuzhaigou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "九寨黄龙机场",
+      "name_en": "Jiuzhai Huanglong Airport",
+      "aliases_zh": [
+        "九黄机场"
+      ],
+      "aliases_en": [
+        "Jiuhuang Airport",
+        "Jiuzhaigou Airport"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州松潘县川主寺镇",
+      "address_en": "Chuanzhusi Town, Songpan County, Aba Prefecture, Sichuan",
+      "address_source": null,
+      "district_zh": "松潘县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jiuzhai.com/news/notice/10369-2025"
+        ]
+      },
+      "official_url": "https://www.jiuzhai.com/news/notice/10369-2025",
+      "sources": [
+        "https://www.jiuzhai.com/news/notice/10369-2025"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "九寨沟官网 2025 交通通告核实里程与接驳，具体每日直飞航点按航季调整。",
+      "hub_type": "airport",
+      "code": "JZH",
+      "terminals": null,
+      "to_city_zh": [
+        "机场客运班车/景区直通车随航班动态发车前往九寨沟景区（约1.5-2小时）及黄龙景区（约1小时）。",
+        "出站亦可包车或预约接送直达漳扎镇酒店。"
+      ],
+      "to_city_en": [
+        "Airport shuttle buses align with arrivals to Jiuzhaigou (~1.5–2h) and Huanglong (~1h).",
+        "Private transfers and taxis are available outside arrivals straight to Zhangzha Town hotels."
+      ],
+      "foreigner_tips_zh": [
+        "落地即达3,448米高海拔，下机搬运行李请放缓动作，尽快乘车下撤至海拔约2,000米的九寨沟口休整。",
+        "严禁随身或托运携带高压氧气瓶登机，且遇恶劣天气务必留备选高铁返成都方案。"
+      ],
+      "foreigner_tips_en": [
+        "You step out at 3,448 m—take it easy handling luggage and descend to lower-elevation Zhangzha Town (~2,000 m) to rest.",
+        "Keep a backup Chengdu HSR plan in winter/storm seasons, and never pack pressurized oxygen cans for flights."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jzg_jiuzhaigou_valley",
+      "city": "jiuzhaigou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "九寨沟风景名胜区",
+      "name_en": "Jiuzhaigou Valley Scenic and Historic Interest Area",
+      "aliases_zh": [
+        "九寨沟景区",
+        "九寨沟国家公园"
+      ],
+      "aliases_en": [
+        "Jiuzhaigou National Park",
+        "Jiuzhai Valley"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇九寨沟景区",
+      "address_en": "Zhangzha Town, Jiuzhaigou County, Aba Prefecture, Sichuan",
+      "address_source": null,
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.jiuzhai.com/intelligent-service/tickets",
+          "https://whc.unesco.org/en/list/637/"
+        ]
+      },
+      "official_url": "https://www.jiuzhai.com/intelligent-service/tickets",
+      "sources": [
+        "https://www.jiuzhai.com/intelligent-service/tickets",
+        "https://www.jiuzhai.com/news/notice/10796-2025-11-20-09-00-14",
+        "https://www.jiuzhai.com/news/notice/6834-2019-11-28-13-19-47",
+        "https://whc.unesco.org/en/list/637/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "园区内实行观光车+木栈道混合游览，旺季1天可走完核心景点但步行量大，摄影爱好者可分购2天门票；官方支持外籍护照网上实名预约并现场核验原件入园。",
+      "subcategory": "park",
+      "hours_zh": "旺季07:30-14:00入园，淡季08:30-14:00入园，均14:00停止入园、18:00闭园（以官网公告为准）",
+      "hours_source": "https://www.jiuzhai.com/news/notice/10796-2025-11-20-09-00-14",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 280,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“九寨沟旅游官方平台”/阿坝旅游网实名购票（旺季门票190+车90=280元；淡季80+80=160元）",
+        "booking_url": "https://www.jiuzhai.com/intelligent-service/tickets"
+      },
+      "intro_short_zh": "世界自然遗产翠海叠瀑奇境，全网实名限流4.1万人、必乘观光车。",
+      "intro_short_en": "UNESCO alpine lakes & waterfalls; 100% online passport booking, mandatory park shuttle.",
+      "intro_long_zh": "1992年列入世界自然遗产，呈“Y”字形分布日则沟（五花海、珍珠滩）、则查洼沟（长海、五彩池）与树正沟，海拔2,000-3,060米。景区现场不设售票窗口，必须提前通过官方平台用护照实名购票（旺季4/1-11/15合计280元含观光车；淡季11/16-3/31合计160元）。售罄时距景区40公里内可尝试官方小程序候补；景区14:00停止入园且严禁沟内留宿。",
+      "intro_long_en": "A UNESCO World Heritage masterpiece of turquoise lakes, tiered waterfalls, and snow peaks arranged in a Y-shaped valley (2,000–3,060 m). Tickets are NEVER sold at the gate: book online in advance with your passport (peak Apr 1–Nov 15: 190 CNY entry + 90 CNY mandatory bus = 280 CNY; off-peak Nov 16–Mar 31: 160 CNY total). Last entry is 14:00, closing 18:00, and overnight stays inside the valley are prohibited.",
+      "visit_minutes": 480,
+      "best_time_zh": "10月中旬-11月上旬彩林最盛（须提前抢票），6-9月水量丰沛；07:30首批入园体验最佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jzg_rissai_valley",
+      "city": "jiuzhaigou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "日赛谷丽思卡尔顿隐世酒店",
+      "name_en": "Rissai Valley, a Ritz-Carlton Reserve",
+      "aliases_zh": [
+        "九寨沟丽思卡尔顿隐世酒店",
+        "日赛谷隐世"
+      ],
+      "aliases_en": [
+        "Rissai Valley Ritz-Carlton Reserve"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇中查沟",
+      "address_en": "Zhongcha Valley, Zhangzha Town, Jiuzhaigou County, Aba Prefecture, Sichuan",
+      "address_source": null,
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ritzcarlton.com/en/hotels/jzhrz-rissai-valley-a-ritz-carlton-reserve/overview/"
+        ]
+      },
+      "official_url": "https://www.ritzcarlton.com/en/hotels/jzhrz-rissai-valley-a-ritz-carlton-reserve/overview/",
+      "sources": [
+        "https://www.ritzcarlton.com/en/hotels/jzhrz-rissai-valley-a-ritz-carlton-reserve/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "按规范不填固定房价带（属顶奢价位，以官网实时报价为准），建议提前通过酒店礼宾预约黄龙九寨站专车接驳。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "大中华区首座丽思卡尔顿隐世全别墅酒店，直面藏寨雪山。",
+      "intro_short_en": "China's first Ritz-Carlton Reserve: 87 secluded villas facing Tibetan valleys.",
+      "intro_long_zh": "隐匿于漳扎镇中查沟山谷林间，拥有87栋独立私密别墅，可远眺藏族古村落与岷山雪峰。提供定制藏地文化体验、多语种私人管家服务及万豪丽思卡尔顿全球英文官网直订，是九寨沟最顶级的国际奢华下榻之选。",
+      "intro_long_en": "Tucked inside Zhongcha Valley near the UNESCO reserve, this ultra-luxury sanctuary features 87 private villas facing traditional Tibetan villages and Minshan peaks. Expect bespoke cultural immersion, multilingual dedicated hosts, and seamless international booking via Marriott/Ritz-Carlton.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "全球顶级奢华品牌标准，配备一对一英文管家及高铁站/景区专车礼宾安排",
+        "international_brand": "Marriott Bonvoy / Ritz-Carlton Reserve",
+        "evidence_zh": "丽思卡尔顿全球英文官网（物业码 jzhrz，HTTP 200实测）确认全别墅详情与外宾服务",
+        "evidence": [
+          "https://www.ritzcarlton.com/en/hotels/jzhrz-rissai-valley-a-ritz-carlton-reserve/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jzg_romance_show",
+      "city": "jiuzhaigou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《九寨千古情》大型歌舞演艺（九寨宋城旅游区）",
+      "name_en": "The Romance of Jiuzhai Show (Songcheng Jiuzhai)",
+      "aliases_zh": [
+        "九寨千古情",
+        "九寨宋城"
+      ],
+      "aliases_en": [
+        "Jiuzhai Eternal Love",
+        "Songcheng Jiuzhaigou"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州九寨沟县漳扎镇（近九寨沟风景名胜区）",
+      "address_en": "Zhangzha Town (near Jiuzhaigou National Park), Jiuzhaigou County, Sichuan",
+      "address_source": null,
+      "district_zh": "九寨沟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.songcn.com/show/7",
+      "sources": [
+        "https://www.songcn.com/show/7"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "分观众席、贵宾席及豪华席多档定价，未填单一 price_cny。",
+      "subcategory": "show",
+      "hours_zh": "下午至晚间排演（常规场次多分布在15:00-21:00间，淡旺季及休演期以官网当日排期为准）",
+      "hours_source": "https://www.songcn.com/show/7",
+      "intro_short_zh": "漳扎镇沟口大型室内藏羌文化声光电歌舞演艺，适合游沟后夜观。",
+      "intro_short_en": "Large-scale indoor Tibetan-Qiang stage spectacle in Zhangzha Town for after-park evenings.",
+      "intro_long_zh": "由宋城演艺打造，距九寨沟沟口车程仅数分钟，结合舞台机械、光影与藏羌民族歌舞讲述九寨历史传说。由于场馆为室内且海拔约2,000米，非常适合白天游完九寨沟后在晚间轻松观看，但旺季需提前订座、冬季需确认是否开演。",
+      "intro_long_en": "Produced by Songcheng just minutes from Jiuzhaigou Park Gate, this high-production indoor show blends acrobatics, stage effects, and Tibetan-Qiang legends. Sitting at a comfortable ~2,000 m, it makes an easy evening activity after hiking—check seasonal operating schedules in winter.",
+      "booking": "recommended",
+      "booking_channel_zh": "宋城演艺官网/官方小程序或授权旅游平台实名预订选座",
+      "duration_minutes": 60,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jzg_songpan_ancient_town",
+      "city": "jiuzhaigou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "松潘古城周边联动",
+      "name_en": "Songpan Ancient Town Side-Trip",
+      "aliases_zh": [
+        "松州古城",
+        "松潘"
+      ],
+      "aliases_en": [
+        "Songpan Old Town",
+        "Songzhou Ancient City"
+      ],
+      "address_zh": "四川省阿坝藏族羌族自治州松潘县进安镇（近川青铁路松潘站）",
+      "address_en": "Jin'an Town, Songpan County, Aba Prefecture, Sichuan (near Songpan HSR Station)",
+      "address_source": null,
+      "district_zh": "松潘县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.songpan.gov.cn/spxrmzf/c100134/202409/61ca141c067e4d67b419ea8def5b73e9.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": "海拔约2,850米，游览城墙台阶宜放慢步速。",
+      "subcategory": "history",
+      "hours_zh": "古城街区全天免费开放（登城墙及部分楼阁按现场公示时段收费）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古城街区免门票自由游览；如需登城墙在城门售票口购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "川西北明代茶马古道边城，集藏羌回汉风情于一体，近松潘高铁站。",
+      "intro_short_en": "Ming-era Tea Horse Road walled town by Songpan HSR blending Tibetan, Qiang & Hui.",
+      "intro_long_zh": "始建于唐、成型于明代的川西北军事与商贸重镇，紧邻川青铁路松潘站。城内清真寺、藏式商铺与明代城门并存，漫步古街免费，登城墙另购票。海拔约2,850米，适合在黄龙九寨站余票紧张时作为备选铁路门户或顺路文化停留点。",
+      "intro_long_en": "A historic Ming-dynasty frontier hub on the Tea Horse Road right beside Songpan HSR Station, where Tibetan, Qiang, Hui, and Han heritage meet. Strolling the old lanes is free (wall climb ticketed separately). At ~2,850 m, it also serves as a practical backup rail gateway when Huanglongjiuzhai trains sell out.",
+      "visit_minutes": 120,
+      "best_time_zh": "5-10月气候宜人，可安排在游完黄龙返成都前的2-3小时中转",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

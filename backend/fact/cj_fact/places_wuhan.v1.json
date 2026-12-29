@@ -1,0 +1,1041 @@
+{
+  "version": "g2c-places.1",
+  "city": "wuhan",
+  "places": [
+    {
+      "id": "pl_wh_east_lake_greenway",
+      "city": "wuhan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "东湖生态旅游风景区（东湖绿道）",
+      "name_en": "East Lake Scenic Area & East Lake Greenway",
+      "aliases_zh": [
+        "武汉东湖",
+        "东湖绿道",
+        "磨山景区",
+        "听涛景区"
+      ],
+      "aliases_en": [
+        "Wuhan East Lake",
+        "Donghu Greenway"
+      ],
+      "address_zh": "湖北省武汉市武昌区及洪山区东湖生态旅游风景区（临近湖北省博物馆）",
+      "address_en": "East Lake Eco-Tourism Scenic Area (adjacent to Hubei Provincial Museum), Wuhan",
+      "address_source": null,
+      "district_zh": "东湖风景区",
+      "nearest_metro": {
+        "station_zh": "梨园站 / 省博湖北日报站",
+        "station_en": "Liyuan / Hubei Provincial Museum Station",
+        "line": "8号线",
+        "exit": null
+      },
+      "foreigner_signals": null,
+      "official_url": "https://www.whdonghu.gov.cn/zwgk_6255/xxgkml/gysyjs/lyly/202312/t20231229_2332162.shtml",
+      "sources": [
+        "https://www.whdonghu.gov.cn/zwgk_6255/xxgkml/gysyjs/lyly/202312/t20231229_2332162.shtml",
+        "https://www.wuhan.gov.cn/sy/whyw/202310/t20231025_2286295.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "东湖管委会与武汉市政府官网明确免费开放主体片区与收费体验项目边界。",
+      "subcategory": "park",
+      "hours_zh": "东湖绿道全天24小时免费开放（园内观光车、游船与收费园中园通常运营至约17:30-18:00）",
+      "hours_source": "https://www.whdonghu.gov.cn/zwgk_6255/xxgkml/gysyjs/lyly/202312/t20231229_2332162.shtml",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "绿道及听涛/磨山主体免大门票；樱花园、摩天轮、游船与观光车另行购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "超百公里无机动车城中湖畔骑行绿道，免费开放且紧邻湖北省博物馆。",
+      "intro_short_en": "100+ km car-free urban lakeside cycling greenway right next to Hubei Provincial Museum.",
+      "intro_long_zh": "中国最大的城中湖之一，东湖绿道串联听涛、磨山、落雁与白马片区，主体区域全天免费出入，严控机动车进入。非常适合租用共享单车沿湖畔杉树林与湖中道骑行，也可与紧邻的湖北省博物馆安排同日游览；3月樱花季磨山樱花园（另购票）更是亚洲顶级赏樱胜地。",
+      "intro_long_en": "One of China's largest urban lakes, East Lake's 100+ km car-free greenway links Tingtao, Moshan, and Luoyan zones for free. Rent a shared bike to cruise lakeside cedar paths right after visiting adjacent Hubei Provincial Museum; note that cherry blossom gardens, Ferris wheel, boats, and sightseeing carts carry separate fees.",
+      "visit_minutes": 180,
+      "best_time_zh": "3月中下旬赏东湖樱花，10-11月水杉泛红；午后15:00-18:00从梨园广场骑往磨山最惬意",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_fairmont",
+      "city": "wuhan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "武汉泛海费尔蒙酒店",
+      "name_en": "Fairmont Wuhan",
+      "aliases_zh": [
+        "武汉费尔蒙酒店"
+      ],
+      "aliases_en": [
+        "Fairmont Wuhan Hotel"
+      ],
+      "address_zh": "湖北省武汉市江汉区淮海路249号",
+      "address_en": "249 Huaihai Road, Jianghan District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "江汉区",
+      "nearest_metro": {
+        "station_zh": "范湖站 / 武汉商务区站",
+        "station_en": "Fanhu / Wuhan Business District Station",
+        "line": "2号线 / 3号线 / 7号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.fairmont.com/en/hotels/wuhan/fairmont-wuhan/location-contact.html"
+        ]
+      },
+      "official_url": "https://www.fairmont.com/en/hotels/wuhan/fairmont-wuhan/location-contact.html",
+      "sources": [
+        "https://www.fairmont.com/en/hotels/wuhan/fairmont-wuhan/location-contact.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "按规范不采用第三方实时房价，price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "汉口CBD雅高旗下费尔蒙奢华地标酒店，近汉口站与天河机场快线。",
+      "intro_short_en": "Accor's Fairmont flagship in Hankou CBD with quick access to Hankou Station & WUH.",
+      "intro_long_zh": "坐落于江汉区淮海路249号武汉中央商务区核心，融Art Deco装饰艺术格调与荆楚美学，配备高空餐饮、恒温泳池与费尔蒙水疗。距汉口高铁站仅约10分钟车程，地铁2号线贯通天河机场与江汉路，支持费尔蒙英文官网直订、国际信用卡与外宾护照入住。",
+      "intro_long_en": "Situated at 249 Huaihai Road in Hankou CBD (~10 min from Hankou Railway Station and connected to Tianhe Airport via Metro Line 2), Fairmont Wuhan blends Art Deco glamour with international five-star concierge, English service, and global card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "费尔蒙国际顶奢商旅礼宾，全英语前台与多语种餐饮服务成熟",
+        "international_brand": "ALL - Accor Live Limitless / Fairmont",
+        "evidence_zh": "Fairmont 全球英文官网位置与联系页（HTTP 200实测）确认淮海路249号地址与外宾接待",
+        "evidence": [
+          "https://www.fairmont.com/en/hotels/wuhan/fairmont-wuhan/location-contact.html"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_gude_temple",
+      "city": "wuhan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "古德寺",
+      "name_en": "Gude Temple",
+      "aliases_zh": [
+        "汉口古德寺"
+      ],
+      "aliases_en": [
+        "Hankou Gude Temple"
+      ],
+      "address_zh": "湖北省武汉市江岸区工农兵路（古德寺）",
+      "address_en": "Gongnongbing Road, Jiang'an District, Wuhan, Hubei",
+      "address_source": null,
+      "district_zh": "江岸区",
+      "nearest_metro": {
+        "station_zh": "罗家庄站 / 头道街站 / 赵家条站",
+        "station_en": "Luojiazhuang / Toudaojie / Zhaojiatiao Station",
+        "line": "1号线 / 3号线 / 8号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
+      "sources": [
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "medium",
+      "notes": "门牌号来自公开文旅导览未获寺院独立官网核验，address_source 留 null；外宾若公众号操作困难可带护照咨询山门现场通道。",
+      "subcategory": "history",
+      "hours_zh": "常规约08:00-17:00（17:00停止入园、17:30清场，以寺院当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 13,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“汉口古德寺”官方公众号提前实名预约或按现场通道核验（参考13元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "融欧式哥特、罗马柱与东南亚佛塔于一体的汉口建筑奇观寺院。",
+      "intro_short_en": "Unique Hankou Buddhist temple fusing Gothic, Romanesque, and Burmese architecture.",
+      "intro_long_zh": "始建于清光绪年间的汉口古德寺，其核心圆通宝殿罕见地融合了古希腊廊柱、欧式哥特尖拱、罗马玫瑰窗与缅甸阿难陀寺多宝佛塔造型，在全国汉传佛教寺院中独树一帜。请注意此地为真实修行寺院而非纯拍照影棚，入殿请勿对佛像拍照并遵守着装与礼仪要求。",
+      "intro_long_en": "Founded in the late Qing dynasty, Gude Temple's main Yuantong Hall is unlike any other temple in China—blending European Gothic arches, Greek Corinthian columns, rose windows, and Burmese stupa finials into one striking silhouette. Respect that it is an active nunnery: dress modestly, speak softly, and avoid photographing altar statues.",
+      "visit_minutes": 60,
+      "best_time_zh": "晴朗上午08:30-10:30人少光影美，可与黎黄陂路及汉口江滩安排半日串联",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_hankou_railway",
+      "city": "wuhan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "汉口站",
+      "name_en": "Hankou Railway Station",
+      "aliases_zh": [
+        "汉口火车站"
+      ],
+      "aliases_en": [
+        "Hankou Train Station"
+      ],
+      "address_zh": "湖北省武汉市江汉区发展大道汉口站",
+      "address_en": "Fazhan Avenue, Jianghan District, Wuhan, Hubei",
+      "address_source": null,
+      "district_zh": "江汉区",
+      "nearest_metro": {
+        "station_zh": "汉口火车站",
+        "station_en": "Hankou Railway Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://jtj.wuhan.gov.cn/jtzx/zwdt/202311/t20231109_2298362.shtml"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://jtj.wuhan.gov.cn/jtzx/zwdt/202311/t20231109_2298362.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "武汉市交通运输局官网实证12分钟汉口站—天河机场铁路快联。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地下直接换乘地铁2号线，直达江汉路、汉口江滩方向、武昌光谷及天河国际机场（至机场约40余分钟）。",
+        "可搭乘汉口站至天河机场站直达通勤动车，车程仅约12分钟。"
+      ],
+      "to_city_en": [
+        "Board Metro Line 2 directly underground for Jianghan Road, Wuchang, Optics Valley, or Tianhe Airport (~40+ min).",
+        "Intercity express trains link Hankou Station directly to Tianhe Airport Station in ~12 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "武汉三大站（武汉站、汉口站、武昌站）相距极远且分居长江两岸，订票与打车前务必三遍核对站名！",
+        "持12306购票护照原件刷证或走人工通道进站，尽量不要在汉口站与武汉站之间预留少于90分钟的跨站换乘。"
+      ],
+      "foreigner_tips_en": [
+        "Wuhan has three far-apart stations (Wuhan, Hankou, Wuchang)—always triple-check which station is on your ticket!",
+        "Never leave under 90 minutes if transferring between Hankou Station and Wuhan Station across the river."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_hankou_riverfront",
+      "city": "wuhan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "汉口江滩",
+      "name_en": "Hankou Riverfront Park (Hankou Jiangtan)",
+      "aliases_zh": [
+        "汉口江滩公园",
+        "长江灯光秀汉口观景点"
+      ],
+      "aliases_en": [
+        "Hankou River Beach",
+        "Hankou Bund"
+      ],
+      "address_zh": "湖北省武汉市江岸区沿江大道汉口江滩",
+      "address_en": "Yanjiang Avenue, Jiang'an District, Wuhan, Hubei",
+      "address_source": null,
+      "district_zh": "江岸区",
+      "nearest_metro": {
+        "station_zh": "三阳路站 / 江汉路站 / 粤汉码头附近",
+        "station_en": "Sanyang Road / Jianghan Road Station",
+        "line": "1号线 / 2号线 / 7号线",
+        "exit": null
+      },
+      "foreigner_signals": null,
+      "official_url": "https://www.wuhan.gov.cn/zjwh/whly/index_2.shtml",
+      "sources": [
+        "https://www.wuhan.gov.cn/zjwh/whly/index_2.shtml",
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "汛期（夏季高水位）亲水平台可能临时围挡封闭，请遵守现场安全警示线。",
+      "subcategory": "park",
+      "hours_zh": "夏令（5-10月）05:00-23:00，冬令（11-4月）05:00-22:30（免费入园，以园区公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费开放无需预约；园内知音号演艺与游船另行购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "绵延数公里的亚洲级滨江公园，赏两江四岸长江灯光秀与秋冬芦苇荡。",
+      "intro_short_en": "Expansive Yangtze promenade ideal for evening skyline light shows and autumn reeds.",
+      "intro_long_zh": "沿汉口沿江大道展开的超大规模滨江文化公园，免门票无需预约。傍晚吹江风看长江渡轮往来、欣赏每晚两江四岸跨江天际线灯光秀，是体验武汉“大江大湖”气魄的最佳免费窗口；秋冬季二期江滩绵延芦苇荡极具诗意，与一街之隔的黎黄陂路、巴公房子及《知音号》码头完美联动。",
+      "intro_long_en": "Stretching for kilometers along Yanjiang Avenue, Hankou Riverfront Park is free to stroll with no reservation needed. Come at dusk for breezy Yangtze views, passing ferries, and the nightly Two-Rivers Four-Banks skyline light show, or in autumn for vast riverside reed fields—steps from Lihuangpi Road and the Zhiyin Hao pier.",
+      "visit_minutes": 90,
+      "best_time_zh": "傍晚18:00-21:00赏日落接长江灯光秀；10-12月拍江滩芦苇荡",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_hubei_provincial_museum",
+      "city": "wuhan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "湖北省博物馆",
+      "name_en": "Hubei Provincial Museum",
+      "aliases_zh": [
+        "湖北博物馆",
+        "曾侯乙编钟",
+        "越王勾践剑"
+      ],
+      "aliases_en": [
+        "Hubei Museum",
+        "Chime Bells Museum"
+      ],
+      "address_zh": "湖北省武汉市武昌区东湖路160号",
+      "address_en": "No. 160 Donghu Road, Wuchang District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "武昌区",
+      "nearest_metro": {
+        "station_zh": "省博湖北日报站",
+        "station_en": "Hubei Provincial Museum & Hubei Daily Station",
+        "line": "8号线",
+        "exit": "A口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hbww.org.cn/",
+          "https://pcticket.hbww.org.cn/"
+        ]
+      },
+      "official_url": "https://www.hbww.org.cn/",
+      "sources": [
+        "https://www.hbww.org.cn/",
+        "https://pcticket.hbww.org.cn/",
+        "https://www.wuhan.gov.cn/zjwh/whly/202412/t20241222_2506310.shtml",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/hb_9777/202505/t20250506_959795.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "严守 ADR-0018 官方独家场馆合规红线：partner_links: false、official_only: true，绝不引导第三方加价代约。暑期等高峰常有延时开放与增开编钟场次，以官网当日公告为准。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（16:00停止入馆），周一及除夕闭馆（法定节假日除外；暑期延时以官网公告为准）",
+      "hours_source": "https://pcticket.hbww.org.cn/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方微信小程序或官网 pcticket.hbww.org.cn 免费实名预约（提前5天，支持护照）",
+        "booking_url": "https://pcticket.hbww.org.cn/"
+      },
+      "intro_short_zh": "免费必看镇馆之宝越王勾践剑与曾侯乙编钟，提前5天官方实名预约。",
+      "intro_short_en": "Free world-class museum housing Sword of Goujian & Zeng Chime Bells; book 5d ahead.",
+      "intro_long_zh": "武汉头号必访国家一级博物馆，珍藏两千余年寒光不锈的“天下第一剑”越王勾践剑、先秦礼乐巅峰曾侯乙编钟、元青花四爱图梅瓶与郧县人头骨化石。基本陈列全程免费，但必须通过馆方官方渠道提前最多5天用护照/身份证实名预约（每日定时放票，周末极抢手）；入馆后可另购票观看曾侯乙编钟专场古乐演奏（成人参考约50元，场次依淡旺季与周末增减）。",
+      "intro_long_en": "Wuhan's premier cultural sight and one of China's finest museums, showcasing the pristine 2,500-year-old bronze Sword of Goujian and the monumental Chime Bells of Marquis Yi of Zeng. General admission is strictly FREE via official channels only—book online up to 5 days in advance with your passport (closed Mondays except public holidays). Live chime-bell concerts inside require a separate paid ticket (~50 CNY) bought after entry.",
+      "visit_minutes": 180,
+      "best_time_zh": "周二至周五09:00首批入馆直奔越王勾践剑展厅，避开周末大排长龙，随后游东湖绿道",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_hyatt_optics_valley",
+      "city": "wuhan",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "武汉光谷凯悦酒店",
+      "name_en": "Hyatt Regency Wuhan Optics Valley",
+      "aliases_zh": [
+        "光谷凯悦酒店"
+      ],
+      "aliases_en": [
+        "Hyatt Regency Optics Valley"
+      ],
+      "address_zh": "湖北省武汉市洪山区珞喻路1077号",
+      "address_en": "No. 1077 Luoyu Road, Hongshan District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "洪山区",
+      "nearest_metro": {
+        "station_zh": "光谷大道站",
+        "station_en": "Optics Valley Boulevard Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/hyatt-regency/en-US/wuhrw-hyatt-regency-wuhan-optics-valley"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/hyatt-regency/en-US/wuhrw-hyatt-regency-wuhan-optics-valley",
+      "sources": [
+        "https://www.hyatt.com/hyatt-regency/en-US/wuhrw-hyatt-regency-wuhan-optics-valley"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "纯观光打卡汉口江滩/黎黄陂路/黄鹤楼的旅客住汉口或武昌江边更近，本酒店更侧重光谷商旅与东湖线；按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "武昌光谷地铁2号线旁的凯悦国际五星酒店，科技商旅与东湖线优选。",
+      "intro_short_en": "Five-star Hyatt Regency on Metro Line 2 in Optics Valley for tech & East Lake.",
+      "intro_long_zh": "坐落于洪山区珞喻路1077号，邻近地铁2号线与光谷核心商务区，往返东湖景区及武汉高铁站较汉口更顺路。酒店延续凯悦高水准餐饮（含大堂酒廊与中餐厅）与英语商旅接待服务，支持Hyatt官网英文直订、国际信用卡与护照登记。",
+      "intro_long_en": "Positioned at 1077 Luoyu Road near Metro Line 2 in Wuhan's Optics Valley tech district, Hyatt Regency offers well-regarded dining, international five-star standards, and smooth access to East Lake and Wuhan HSR Station (note: far from Hankou's historic riverfront).",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "凯悦国际品牌长期服务光谷跨国企业外籍访客，英语前台与外卡结算成熟",
+        "international_brand": "World of Hyatt",
+        "evidence_zh": "Hyatt 全球英文官网直订页（物业码 wuhrw）确认珞喻路1077号地址与外宾接待",
+        "evidence": [
+          "https://www.hyatt.com/hyatt-regency/en-US/wuhrw-hyatt-regency-wuhan-optics-valley"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_jianghan_road",
+      "city": "wuhan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "江汉路步行街",
+      "name_en": "Jianghan Road Pedestrian Street",
+      "aliases_zh": [
+        "江汉路",
+        "江汉关"
+      ],
+      "aliases_en": [
+        "Jianghanlu Walking Street"
+      ],
+      "address_zh": "湖北省武汉市江汉区江汉路（南起沿江大道江汉关大楼，北至解放大道）",
+      "address_en": "Jianghan Road (from Wuhan Customs House on Yanjiang Ave to Jiefang Ave), Hankou, Wuhan",
+      "address_source": null,
+      "district_zh": "江汉区",
+      "nearest_metro": {
+        "station_zh": "江汉路站",
+        "station_en": "Jianghan Road Station",
+        "line": "2号线 / 6号线",
+        "exit": null
+      },
+      "foreigner_signals": null,
+      "official_url": "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
+      "sources": [
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "周末晚间人流极大，逛街同时建议串联江汉关博物馆（免费，关注周一闭馆）与武汉关码头夜景。",
+      "subcategory": "street",
+      "hours_zh": "步行街全天免费开放，沿街商场与餐饮通常约10:00-22:00营业",
+      "hours_source": null,
+      "intro_short_zh": "百年民国建筑与潮流商业交织的汉口步行街，南接江汉关与长江轮渡。",
+      "intro_short_en": "Century-old pedestrian shopping street of Republican-era facades ending at the Yangtze.",
+      "intro_long_zh": "武汉最具活力的历史商业步行街，保留了江汉关大楼、中国实业银行旧址等数十座欧陆与近代折衷主义建筑，与现代百货、潮玩文创店及夜间霓虹交相辉映。从武昌乘1.5元长江轮渡到武汉关码头后，上岸即可无缝步行逛江汉路并乘地铁2号线返回。",
+      "intro_long_en": "Running from the landmark Wuhan Customs House (Jianghanguan) to Jiefang Avenue, Jianghan Road pairs stately early-20th-century European-style banking facades with neon-lit malls, street snacks, and Metro Line 2/6 access. Pairs effortlessly with the 1.5 CNY Yangtze Ferry from Wuchang.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_lihuangpi_road",
+      "city": "wuhan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "黎黄陂路历史风貌街区（含巴公房子）",
+      "name_en": "Lihuangpi Road Historic District & Bagong House",
+      "aliases_zh": [
+        "黎黄陂路",
+        "巴公房子",
+        "汉口历史风貌区"
+      ],
+      "aliases_en": [
+        "Lihuangpi Road Street Museum",
+        "Bagong's House"
+      ],
+      "address_zh": "湖北省武汉市江岸区黎黄陂路及鄱阳街86号（巴公房子）",
+      "address_en": "Lihuangpi Road & No. 86 Poyang Street (Bagong House), Jiang'an District, Wuhan",
+      "address_source": "official",
+      "district_zh": "江岸区",
+      "nearest_metro": {
+        "station_zh": "大智路站 / 循礼门站 / 黎黄陂路周边",
+        "station_en": "Dazhi Road / Xunlimen Station",
+        "line": "1号线 / 6号线",
+        "exit": null
+      },
+      "foreigner_signals": null,
+      "official_url": "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
+      "sources": [
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "巴公房子转角路口拍照车流较多，务必站在人行道安全区域内拍摄。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放（沿街咖啡馆与巴公房子内部展厅一般10:00-17:00或晚间营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "历史街区与巴公房子外观免门票；部分内部专题展览按现场指引预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "老汉口欧陆租界风情“街头博物馆”，串联红砖地标巴公房子与独立咖啡馆。",
+      "intro_short_en": "Hankou's concession-era heritage street museum anchored by red-brick Bagong House & cafés.",
+      "intro_long_zh": "全长约604米的黎黄陂路浓缩了百年前汉口作为“东方芝加哥”的近代建筑记忆，沿街保存十余处俄法英旧租界洋房，与鄱阳街86号标志性的三角形红砖建筑“巴公房子”构成武汉最迷人的Citywalk路线。街区免门票，遍布精品咖啡馆、复古书店与手工艺小店，向东步行数分钟即达汉口江滩。",
+      "intro_long_en": "Dubbed an open-air street museum, 604-meter Lihuangpi Road preserves early-20th-century former foreign concession mansions, indie cafés, and boutiques, culminating at the iconic triangular red-brick Bagong House (86 Poyang St, exterior free; interior exhibition spaces open daytime). An effortless heritage walk linking directly to Hankou Riverfront Park.",
+      "visit_minutes": 120,
+      "best_time_zh": "晴朗午后14:00-17:30斜阳洒在红砖老建筑上最出片，傍晚步行衔接汉口江滩",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_marco_polo",
+      "city": "wuhan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "武汉马哥孛罗酒店",
+      "name_en": "Marco Polo Wuhan",
+      "aliases_zh": [
+        "马哥孛罗酒店武汉"
+      ],
+      "aliases_en": [
+        "Marco Polo Hotel Wuhan"
+      ],
+      "address_zh": "湖北省武汉市江岸区沿江大道159号",
+      "address_en": "159 Yanjiang Avenue, Jiang'an District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "江岸区",
+      "nearest_metro": {
+        "station_zh": "三阳路站 / 江汉路站",
+        "station_en": "Sanyang Road / Jianghan Road Station",
+        "line": "1号线 / 2号线 / 7号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marcopolohotels.com/en/marco-polo-wuhan"
+        ]
+      },
+      "official_url": "https://www.marcopolohotels.com/en/marco-polo-wuhan",
+      "sources": [
+        "https://www.marcopolohotels.com/en/marco-polo-wuhan",
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "预订江景房可在房间直赏长江灯光秀；按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "直面长江的汉口老牌国际五星酒店，步行即达江滩、黎黄陂路与知音号。",
+      "intro_short_en": "Riverfront five-star hotel on Yanjiang Ave steps from Hankou Bund & Zhiyin Hao.",
+      "intro_long_zh": "坐落于江岸区沿江大道159号，马路对面即是汉口江滩与长江美景，步行可达黎黄陂路、巴公房子、江汉路步行街及《知音号》登船码头。作为深耕武汉多年的国际品牌酒店，英语服务、外宾登记及国际卡支付成熟稳健。",
+      "intro_long_en": "Facing the Yangtze at 159 Yanjiang Avenue directly across from Hankou Riverfront Park, Marco Polo Wuhan offers unbeatable sightseeing walkability to Lihuangpi Road, Bagong House, Jianghan Road, and the Zhiyin Hao pier, backed by seasoned international hospitality and English front-desk support.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "港资国际酒店集团长期接待外籍商旅与观光客，地段与江景视角在汉口名列前茅",
+        "international_brand": "GHA DISCOVERY / Marco Polo Hotels",
+        "evidence_zh": "Marco Polo 全球英文官网直订页及武汉市政府公开名录核实沿江大道159号地址",
+        "evidence": [
+          "https://www.marcopolohotels.com/en/marco-polo-wuhan"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_sheraton_hankou",
+      "city": "wuhan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "武汉泛海喜来登大酒店",
+      "name_en": "Sheraton Grand Wuhan Hankou Hotel",
+      "aliases_zh": [
+        "汉口喜来登大酒店"
+      ],
+      "aliases_en": [
+        "Sheraton Wuhan Hankou"
+      ],
+      "address_zh": "湖北省武汉市江汉区范湖路80号",
+      "address_en": "No. 80 Fanhu Road, Jianghan District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "江汉区",
+      "nearest_metro": {
+        "station_zh": "范湖站",
+        "station_en": "Fanhu Station",
+        "line": "2号线 / 3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/wuhws-sheraton-grand-wuhan-hankou-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/wuhws-sheraton-grand-wuhan-hankou-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/wuhws-sheraton-grand-wuhan-hankou-hotel/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "按规范 price_band 留 null，以万豪官网实时房价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "汉口范湖地铁2/3号线旁万豪旗舰喜来登，毗邻汉口站与天河机场线。",
+      "intro_short_en": "Marriott Sheraton by Metro Lines 2 & 3, minutes from Hankou Station and WUH link.",
+      "intro_long_zh": "坐落于江汉区范湖路80号，紧邻地铁2号线与3号线交汇的范湖站，一站地铁即抵汉口火车站、直通天河国际机场与江汉路商圈。隶属万豪旅享家体系，支持全英文官网直订、国际信用卡担保与外宾护照快速入住。",
+      "intro_long_en": "At 80 Fanhu Road beside Fanhu Metro Interchange (Lines 2 & 3), Sheraton Grand Wuhan Hankou sits one stop from Hankou Railway Station with direct metro access to Tianhe Airport and Jianghan Road. Full Marriott Bonvoy English booking and foreign card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "万豪旅享家标准化国际商旅服务，英语前台沟通高效",
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "Marriott 全球英文官网直订页（物业码 wuhws，HTTP 200实测）确认范湖路80号与外宾接待",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/wuhws-sheraton-grand-wuhan-hankou-hotel/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_tianhe_airport",
+      "city": "wuhan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "武汉天河国际机场",
+      "name_en": "Wuhan Tianhe International Airport",
+      "aliases_zh": [
+        "天河机场",
+        "武汉机场"
+      ],
+      "aliases_en": [
+        "Wuhan Airport",
+        "Tianhe Airport"
+      ],
+      "address_zh": "湖北省武汉市黄陂区天河街道武汉天河国际机场（距市中心约30公里）",
+      "address_en": "Tianhe Subdistrict, Huangpi District, Wuhan, Hubei (~30 km north of city center)",
+      "address_source": null,
+      "district_zh": "黄陂区",
+      "nearest_metro": {
+        "station_zh": "天河机场站",
+        "station_en": "Tianhe International Airport Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.nia.gov.cn/n897453/c1688948/content.html",
+          "https://jtj.wuhan.gov.cn/jtzx/zwdt/202311/t20231109_2298362.shtml"
+        ]
+      },
+      "official_url": "https://www.nia.gov.cn/n897453/c1688948/content.html",
+      "sources": [
+        "https://www.nia.gov.cn/n897453/c1688948/content.html",
+        "https://jtj.wuhan.gov.cn/jtzx/zwdt/202311/t20231109_2298362.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "国家移民管理局与武汉市交通运输局官网双重核实240小时口岸与空铁联运；注：whairport.com 仅提供 http 门户故优先引用 HTTPS 政务官方来源。",
+      "hub_type": "airport",
+      "code": "WUH",
+      "terminals": [
+        {
+          "name": "T3航站楼",
+          "note_zh": "办理全部国际/港澳台航班及主力国内航班，地下无缝衔接交通中心（GTC）、地铁2号线与城际铁路",
+          "note_en": "Handles all international/regional flights and major domestic routes; directly linked to GTC, Metro Line 2, and intercity rail."
+        },
+        {
+          "name": "T2航站楼",
+          "note_zh": "办理部分国内航班，与T3及交通中心之间设有连廊/摆渡衔接",
+          "note_en": "Handles select domestic flights, connected to T3 and the GTC via walkways and shuttles."
+        }
+      ],
+      "to_city_zh": [
+        "地铁2号线从交通中心发车，直达汉口火车站（约40余分钟）、江汉路步行街及武昌光谷。",
+        "城际铁路/通勤高铁从天河机场站直达汉口站仅需约12分钟（须提前查车次）。",
+        "出租车/网约车至汉口江滩或CBD约35-45分钟，至武昌黄鹤楼片区约50-60分钟。"
+      ],
+      "to_city_en": [
+        "Metro Line 2 runs directly from the airport GTC to Hankou Station (~40+ min), Jianghan Road, and Wuchang.",
+        "Direct intercity trains connect Tianhe Airport Station to Hankou Station in ~12 minutes (check schedules).",
+        "Taxi or Didi takes ~35–45 min to central Hankou and ~50–60 min to Wuchang/Yellow Crane Tower."
+      ],
+      "foreigner_tips_zh": [
+        "符合54国条件的旅客凭240小时内联程机票可在T3边检口岸申请240小时过境免签，入住酒店自动办理住宿登记。",
+        "地铁2号线支持支付宝/微信武汉地铁乘车码或现场自助机购单程票，无需专门买实体卡。"
+      ],
+      "foreigner_tips_en": [
+        "Eligible travelers holding confirmed onward tickets within 240 hours can apply for 10-day visa-free transit at T3 immigration.",
+        "Tap Alipay/WeChat Wuhan Metro QR codes or buy single-journey tickets at station kiosks for Line 2."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_railway",
+      "city": "wuhan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "武汉站",
+      "name_en": "Wuhan Railway Station",
+      "aliases_zh": [
+        "武汉高铁站",
+        "武汉火车站"
+      ],
+      "aliases_en": [
+        "Wuhan HSR Station"
+      ],
+      "address_zh": "湖北省武汉市洪山区杨春湖路武汉站",
+      "address_en": "Yangchunhu Road, Hongshan District, Wuhan, Hubei",
+      "address_source": null,
+      "district_zh": "洪山区",
+      "nearest_metro": {
+        "station_zh": "武汉火车站 / 武汉站东广场站 / 武汉站西广场站",
+        "station_en": "Wuhan Railway Station (Main / East Sq / West Sq)",
+        "line": "4号线 / 5号线 / 19号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "与汉口站相距较远，京广线高铁多停武汉站、沪汉蓉动车多停汉口站，务必核对车票站名。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁4号线（高铁站正下方）直达中南路/楚河汉街/武昌站方向；可转8号线赴省博与东湖。",
+        "地铁5号线（武汉站东广场站）直达司门口黄鹤楼站、昙华林武胜门站。",
+        "地铁19号线（武汉站西广场站）快速直达光谷中心城。"
+      ],
+      "to_city_en": [
+        "Metro Line 4 (directly below the terminal) links Wuchang center and transfers to Line 8 for Hubei Museum/East Lake.",
+        "Metro Line 5 (East Square Station) runs directly to Simenkou Yellow Crane Tower and Tanhualin.",
+        "Metro Line 19 (West Square Station) provides fast express access to Optics Valley."
+      ],
+      "foreigner_tips_zh": [
+        "去黄鹤楼/粮道街直接出站找东广场地铁5号线，无需绕道打车；去汉口江滩则坐地铁4号线转2号线或打车约40分钟。",
+        "持12306购票护照原件检票进站，节假日安检排队多建议提前至少45分钟到站。"
+      ],
+      "foreigner_tips_en": [
+        "Head to East Square for Metro Line 5 straight to Yellow Crane Tower; allow ~40 min by taxi to Hankou Riverfront.",
+        "Bring your physical passport for automated/staffed gates and arrive 45+ min early during holidays."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_yangtze_ferry",
+      "city": "wuhan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "武汉两江轮渡（中华路—武汉关1.5元过江航线）",
+      "name_en": "Wuhan Yangtze River Commuter Ferry (Zhonghua Rd – Wuhanguan)",
+      "aliases_zh": [
+        "武中线轮渡",
+        "武汉长江轮渡",
+        "中华路码头",
+        "武汉关码头"
+      ],
+      "aliases_en": [
+        "Wuhan Yangtze Ferry",
+        "Wuzhong Ferry Line"
+      ],
+      "address_zh": "湖北省武汉市武昌区临江大道中华路1号码头 ⇄ 江汉区沿江大道武汉关码头",
+      "address_en": "Zhonghua Road Pier 1 (Wuchang) ↔ Wuhanguan Pier (Hankou), Wuhan",
+      "address_source": null,
+      "district_zh": "武昌区 / 江汉区",
+      "nearest_metro": {
+        "station_zh": "司门口黄鹤楼站（武昌侧）/ 江汉路站（汉口侧）",
+        "station_en": "Simenkou Yellow Crane Tower (Wuchang) / Jianghan Road (Hankou)",
+        "line": "2号线 / 5号线 / 6号线",
+        "exit": null
+      },
+      "foreigner_signals": null,
+      "official_url": "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
+      "sources": [
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "因 price_cny 字段为整数类型，常规日间票价为 1.5 元（四舍五入记2元，实收1.5元/人，刷武汉通1.3元，20:00后夜航票价另计）；大雾或特大风浪会临时停航。",
+      "subcategory": "boat_tour",
+      "hours_zh": "武中线普通日间客运轮渡常规约06:30-20:00（约20分钟一班，具体航班与夜航票价以码头公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "仅1.5元横渡长江的武汉灵魂体验，无缝串联黄鹤楼与江汉路江滩。",
+      "intro_short_en": "Iconic 1.5 CNY Yangtze commuter ferry linking Yellow Crane Tower and Jianghan Road.",
+      "intro_long_zh": "被海内外游客评为武汉性价比最高的必玩体验：仅需约1.5元（刷武汉通1.3元），花15分钟登上二层露天甲板横渡浩荡长江，远眺武汉长江大桥、龟山电视塔与两岸摩天大楼。航线精准串联武昌侧（黄鹤楼、户部巷、粮道街）与汉口侧（江汉关、江汉路步行街、汉口江滩），黄昏日落航次最震撼。",
+      "intro_long_en": "Arguably Wuhan's greatest bargain: for roughly 1.5 CNY (scan Alipay/WeChat transit QR or buy a token at the pier), step onto the open upper deck for a breezy 15-minute Yangtze crossing with dramatic views of the Yangtze River Bridge and twin skylines. Seamlessly bridges Wuchang's Yellow Crane Tower with Hankou's Jianghan Road—aim for the golden-hour sailing around 17:30–18:40.",
+      "booking": "none",
+      "booking_channel_zh": "码头刷支付宝/微信武汉公交乘车码或现场窗口购票（普通日间航次约1.5元）",
+      "duration_minutes": 15,
+      "language_support": false,
+      "price_cny": 2,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_yellow_crane_tower",
+      "city": "wuhan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "黄鹤楼公园",
+      "name_en": "Yellow Crane Tower Park",
+      "aliases_zh": [
+        "黄鹤楼",
+        "夜上黄鹤楼"
+      ],
+      "aliases_en": [
+        "Yellow Crane Tower",
+        "Huanghelou"
+      ],
+      "address_zh": "湖北省武汉市武昌区蛇山西山坡特1号",
+      "address_en": "No. 1 Special, West Slope of Snake Hill, Wuchang District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "武昌区",
+      "nearest_metro": {
+        "station_zh": "司门口黄鹤楼站",
+        "station_en": "Simenkou Yellow Crane Tower Station",
+        "line": "5号线",
+        "exit": "C口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wuhan.gov.cn/sy/whyw/202407/t20240711_2427365.shtml"
+        ]
+      },
+      "official_url": "https://www.wuhan.gov.cn/sy/whyw/202407/t20240711_2427365.shtml",
+      "sources": [
+        "https://www.wuhan.gov.cn/sy/whyw/202407/t20240711_2427365.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "公园官网 cnhhl.com 仅提供 http 门户，故 official_url 与 sources 优先引用武汉市政府官网（HTTP 200）关于取消强制预约与开放政策公告；日场65岁以上老人凭有效证件免票。",
+      "subcategory": "landmark",
+      "hours_zh": "日场08:30-18:00（17:00停售、17:20停止入园）；夜场《夜上黄鹤楼》常规19:30-22:00（周一常规休演，以公园公告为准）",
+      "hours_source": "https://www.wuhan.gov.cn/sy/whyw/202407/t20240711_2427365.shtml",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场售票处或官方线上渠道购票（日场全票70元；夜游演出另行购票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "江南三大名楼之首，登蛇山俯瞰武汉长江大桥与三镇全景，日夜场分开售票。",
+      "intro_short_en": "Wuhan's landmark pagoda over Yangtze Bridge; daytime & night show sold separately.",
+      "intro_long_zh": "雄踞武昌蛇山之巅的武汉头号历史文化符号。需有真实心理预期：现存主楼为1985年异址重建（内设电梯），建筑本身非古代原构，但登临五层俯瞰武汉长江大桥、滚滚长江与武昌汉阳天际线的视野极震撼。地铁5号线司门口黄鹤楼站C口红墙更是热门打卡机位，游完可无缝步行上长江大桥或乘1.5元轮渡赴汉口。",
+      "intro_long_en": "Crowning Snake Hill above Wuchang, Yellow Crane Tower is Wuhan's signature emblem. Manage expectations: the current concrete-and-tile pagoda was rebuilt in 1985 (complete with an interior elevator), yet its 5th-floor panoramic views over the Yangtze River Bridge and Wuhan's three historic towns are unforgettable. Walk-in tickets are available (bring passport); note that the nighttime light show requires a separate ticket.",
+      "visit_minutes": 120,
+      "best_time_zh": "晴朗上午08:30-10:30避开旅行团，或下午15:30登楼看长江落日再衔接长江大桥步行",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_zhiyinhao_show",
+      "city": "wuhan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《知音号》长江漂移式多维体验剧",
+      "name_en": "Zhiyin Hao (The Zhiyin) Yangtze Immersive Steamship Show",
+      "aliases_zh": [
+        "知音号",
+        "知音号码头"
+      ],
+      "aliases_en": [
+        "Zhiyinhao Cruise Show",
+        "The Zhiyin Steamship"
+      ],
+      "address_zh": "湖北省武汉市江岸区汉口江滩内知音号码头（三阳路与五福路之间临江步道）",
+      "address_en": "Zhiyin Hao Pier, Hankou Riverfront Park (between Sanyang Rd & Wufu Rd), Wuhan",
+      "address_source": null,
+      "district_zh": "江岸区",
+      "nearest_metro": {
+        "station_zh": "三阳路站",
+        "station_en": "Sanyang Road Station",
+        "line": "1号线 / 7号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
+        ]
+      },
+      "official_url": "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
+      "sources": [
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "分工作日/周末及不同舱位套票（常规约200-300余元不等），price_cny 留 null；码头可自费租借民国复古服饰增强代入感，主对白为中文无全程英文同传，建议行前了解“大汉口民国江轮众生相”背景。",
+      "subcategory": "show",
+      "hours_zh": "晚间固定排期（常规首场约19:30登船、19:50停止检票，周一或恶劣天气可能休演，以官方小程序当日排期为准）",
+      "hours_source": null,
+      "intro_short_zh": "登上20世纪初复古蒸汽江轮边航行边演剧，收官甲板直赏长江夜景。",
+      "intro_short_en": "Roam a vintage 1920s Yangtze steamship as live immersive theater unfolds at night.",
+      "intro_long_zh": "武汉极具原创力的现象级夜间文旅IP：整艘按上世纪20-30年代形制打造的复古蒸汽轮船本身就是剧场，观众穿行于舞厅、酒吧与数十间真实客舱间近距离跟随演员推进剧情，最后登上露天顶层甲板在江风中欣赏两江四岸长江灯光秀。实行严格实名制且开船前停止检票，务必提前30分钟抵达汉口江滩码头。",
+      "intro_long_en": "Wuhan's standout evening production transforms a custom-built 1920s–30s steamship into a floating interactive theater. Guests roam the ballroom, lounge, and vintage cabins alongside actors as the boat sails out onto the Yangtze, culminating on the open top deck amid Wuhan's dazzling skyline light show. Strict boarding cutoff—arrive 30 min early with your passport.",
+      "booking": "required",
+      "booking_channel_zh": "微信“知音号”官方公众号/小程序或授权平台提前实名购票",
+      "duration_minutes": 108,
+      "language_support": false,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

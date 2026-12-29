@@ -141,14 +141,17 @@ def test_admitted_hubs_keep_the_six_city_draft_until_all_six_cities_are_covered(
     {**C1, 'id': 'pl_xa_demo', 'city': 'xian', 'address_zh': '西安市示例路1号'},
     {**C1, 'id': 'pl_bj_luggage_demo', 'category': 'service', 'subcategory': 'luggage', 'services_zh': '行李寄存'},
 ])
-def test_offline_accept_preserves_the_location_requirement_for_expansion(tmp_path, draft):
+def test_offline_accept_keeps_unverified_location_null_and_blocks_exact_taxi(tmp_path, draft):
     city, ident = draft['city'], draft['id']
     normalized, _ = importer.normalise(draft)
     candidate = {'id': ident, 'status': 'pending', 'draft': normalized, 'location': None, 'amap': {'status': 'not-run'}}
     answers = {ident: ('accept', None, '官方来源已核对')}
-    _, _, _, problems, _ = apply_review.apply(city, answers, {'candidates': [candidate]}, tmp_path / f'{city}.v1.json',
-                                               'codex-ai', TODAY, offline=True)
-    assert len(problems) == 1 and 'original six cities and categories' in problems[0]
+    doc, _, _, problems, _ = apply_review.apply(city, answers, {'candidates': [candidate]}, tmp_path / f'{city}.v1.json',
+                                                'codex-ai', TODAY, offline=True)
+    assert problems == [] and len(doc['places']) == 1
+    assert doc['places'][0]['location'] is None
+    assert placelib.coord_status(doc['places'][0]) == 'unverified'
+    assert placelib.can_generate_exact_taxi_destination(doc['places'][0]) is False
 
 
 def test_edit_keeps_the_candidate_pending_and_a_blank_row_is_untouched(tmp_path, capsys):

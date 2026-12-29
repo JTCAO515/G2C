@@ -1,0 +1,944 @@
+{
+  "version": "g2c-places.1",
+  "city": "tianjin",
+  "places": [
+    {
+      "id": "pl_tj_ancient_culture_street",
+      "city": "tianjin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天津古文化街旅游区（津门故里）",
+      "name_en": "Tianjin Ancient Culture Street (Guwenhua Jie)",
+      "aliases_zh": [
+        "古文化街",
+        "津门故里"
+      ],
+      "aliases_en": [
+        "Ancient Culture Street Tianjin"
+      ],
+      "address_zh": "天津市南开区东北角东门外海河西岸（南起水阁大街，北起通北路）",
+      "address_en": "West bank of Haihe River, Nankai District, Tianjin",
+      "address_source": null,
+      "district_zh": "南开区",
+      "nearest_metro": {
+        "station_zh": "东南角",
+        "station_en": "Dongnanjiao",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34789",
+          "https://www.tj.gov.cn/sq/yztj/jqjs/202005/t20200520_2467997.html"
+        ]
+      },
+      "official_url": "https://www.tj.gov.cn/sq/yztj/jqjs/202005/t20200520_2467997.html",
+      "sources": [
+        "https://www.tj.gov.cn/sq/yztj/jqjs/202005/t20200520_2467997.html",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34789"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "街区内相声茶馆林立，但部分小店售卖玉器纪念品议价空间大，购买伴手礼优先认准明码标价的中华老字号门店。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放（沿街非遗老字号商铺一般 09:00-18:00 营业）",
+      "hours_source": "https://www.tj.gov.cn/sq/yztj/jqjs/202005/t20200520_2467997.html",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "以元代天后宫为核心的5A津门民俗与非遗老字号老街。",
+      "intro_short_en": "5A folk-culture street centered on Tianhou Palace with traditional Tianjin crafts.",
+      "intro_long_zh": "素有「先有天后宫，后有天津卫」之称的古文化街位于海河三岔河口西岸，仿明清商肆格局汇聚泥人张彩塑、杨柳青年画、桂发祥麻花与耳朵眼炸糕等津门老字号。街区免费步入，步行可衔接海河游船码头与西北角早点街。",
+      "intro_long_en": "Stretching along the Haihe River around the historic Tianhou Palace, this free 5A pedestrian street showcases Tianjin folk heritage—Clay Figurine Zhang sculptures, Yangliuqing woodblock prints, and traditional snacks—near Haihe cruise piers.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午 09:30-11:30 逛非遗老店与天后宫，避开周末午后拥堵",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_astor_hotel",
+      "city": "tianjin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "天津利顺德大饭店",
+      "name_en": "The Astor Hotel, Tianjin",
+      "aliases_zh": [
+        "利顺德大饭店",
+        "天津利顺德大饭店豪华精选酒店"
+      ],
+      "aliases_en": [
+        "The Astor Hotel, a Luxury Collection Hotel, Tianjin"
+      ],
+      "address_zh": "天津市和平区台儿庄路33号（旧址解放北路199号）",
+      "address_en": "33 Tai'erzhuang Road, Heping District, Tianjin",
+      "address_source": "official",
+      "district_zh": "和平区",
+      "nearest_metro": {
+        "station_zh": "小白楼",
+        "station_en": "Xiaobailou",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://astorhoteltianjin.com/"
+        ]
+      },
+      "official_url": "https://astorhoteltianjin.com/",
+      "sources": [
+        "https://astorhoteltianjin.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "非住店游客亦可关注利顺德博物馆对外参观或下午茶安排；酒店步行可达五大道及地铁小白楼站。",
+      "subcategory": "hotel",
+      "intro_short_zh": "始建于1863年的海河畔传奇历史饭店，内设百年博物馆。",
+      "intro_short_en": "China's oldest Western-style hotel (1863) along the Haihe with an in-house museum.",
+      "intro_long_zh": "创设于1863年的天津利顺德大饭店坐落于原英租界海河畔台儿庄路33号，曾下榻孙中山、梅兰芳、美国前总统胡佛等历史人物。酒店保有维多利亚风格维多利亚翼老楼、百年手摇式奥的斯老电梯与馆藏丰富的利顺德博物馆。",
+      "intro_long_en": "Established in 1863 along the Haihe River at 33 Tai'erzhuang Road, The Astor Hotel is a living landmark of modern Chinese history featuring a restored Victoria Wing, an antique Otis elevator, and an on-site heritage museum.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "The Astor Hotel (Historic Luxury Heritage Property)",
+        "evidence_zh": "天津利顺德大饭店英文官方网站（astorhoteltianjin.com）面向全球宾客开放预订并长期接待外籍住客。",
+        "evidence": [
+          "https://astorhoteltianjin.com/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_binhai_library",
+      "city": "tianjin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天津滨海图书馆（滨海文化中心馆区）",
+      "name_en": "Tianjin Binhai Library (The Eye of Binhai)",
+      "aliases_zh": [
+        "滨海图书馆",
+        "滨海之眼图书馆"
+      ],
+      "aliases_en": [
+        "Binhai Library",
+        "Eye of Binhai"
+      ],
+      "address_zh": "天津市滨海新区旭升路347号（滨海文化中心内）",
+      "address_en": "347 Xusheng Road, Binhai Cultural Center, Binhai New Area, Tianjin",
+      "address_source": "official",
+      "district_zh": "滨海新区",
+      "nearest_metro": {
+        "station_zh": "市民广场",
+        "station_en": "Shimin Square",
+        "line": "9号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "http://tjbhlib.org.cn/bhlib/situation/guide/2",
+          "https://www.bhwhzx.cn/MLibrary.aspx"
+        ]
+      },
+      "official_url": "https://www.bhwhzx.cn/MLibrary.aspx",
+      "sources": [
+        "http://tjbhlib.org.cn/bhlib/situation/guide/2",
+        "https://www.bhwhzx.cn/MLibrary.aspx"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "中庭上层大部分为装饰性铝板书脊彩绘，真实藏书位于各层阅览室；此为严肃公共阅读空间，禁止使用三脚架、闪光灯或大声喧哗。京津当日紧促一日游须权衡单程1小时往返耗时。",
+      "subcategory": "landmark",
+      "hours_zh": "周二至周日 09:30-20:00（18:00-20:00仅开放1-3层）；周一 14:00-20:00（周一上午闭馆，法定节假日以公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费免预约直接入馆（馆内须保持安静，严禁闪光灯及商拍）",
+        "booking_url": "https://www.bhwhzx.cn/MLibrary.aspx"
+      },
+      "intro_short_zh": "「滨海之眼」未来感波浪阶梯中庭网红地标图书馆。",
+      "intro_short_en": "Futuristic MVRDV-designed library with sweeping white terraced bookshelves.",
+      "intro_long_zh": "由荷兰MVRDV事务所参与设计的天津滨海图书馆以巨大发光球体报告厅与层叠纯白波浪书山中庭闻名全球。虽属公共图书馆免费入场，但选址滨海新区距老城区较远，建议自天津站乘京津城际至滨海站（再打车约10分钟）或乘地铁9号线前往。",
+      "intro_long_en": "Co-designed by Dutch studio MVRDV, Tianjin Binhai Library dazzles with a luminous spherical auditorium wrapped in floor-to-ceiling terraced white bookshelves. Free entry (opens 14:00 Mondays). Note it lies in Binhai New Area—take a fast intercity train to Binhai Station or Metro Line 9 (~1 hr).",
+      "visit_minutes": 75,
+      "best_time_zh": "周二至周五上午开馆后人流较少；切记周一上午闭馆至14:00",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_guifaxiang_mahua",
+      "city": "tianjin",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "桂发祥十八街麻花（中华老字号旗舰/门店）",
+      "name_en": "Guifaxiang 18th Street Fried Dough Twists",
+      "aliases_zh": [
+        "桂发祥",
+        "十八街麻花",
+        "桂发祥十八街麻花文化馆"
+      ],
+      "aliases_en": [
+        "18th Street Mahua",
+        "Guifaxiang Mahua"
+      ],
+      "address_zh": "天津市河西区洞庭路（麻花文化馆；古文化街、五大道及天津站均有直营店）",
+      "address_en": "Dongting Road, Hexi District (Museum); branches at Ancient Culture Street & Tianjin Station",
+      "address_source": null,
+      "district_zh": "河西区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gfx.com.cn/article/542"
+        ]
+      },
+      "official_url": "https://www.gfx.com.cn/article/542",
+      "sources": [
+        "https://www.gfx.com.cn/article/542"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "购买请认准「桂发祥」直营门店及防伪标识，小支独立包装更适合随身携带与分食。",
+      "subcategory": "time_honored_snack",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "百年中华老字号「天津三绝」之一，夹馅酥脆麻花伴手礼。",
+      "intro_short_en": "Century-old Tianjin heritage brand famous for crisp stuffed twisted dough pastries.",
+      "intro_long_zh": "桂发祥十八街麻花名列「天津三绝」之一，以夹有桂花、姜丝、青红丝与核桃仁等小料酥脆久放不绵而闻名。除洞庭路麻花文化馆外，在古文化街、天津站及滨海机场均设正规直营门店，便于京津一日游离津前选购手信。",
+      "intro_long_en": "One of Tianjin's iconic traditional delicacies, Guifaxiang's multi-strand fried dough twists hide aromatic osmanthus, sesame, and nut fillings. Official retail counters operate at Ancient Culture Street, Tianjin Station, and TSN Airport.",
+      "cuisine_zh": "天津传统老字号糕点",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_haihe_night_cruise",
+      "city": "tianjin",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "海河游船夜游",
+      "name_en": "Haihe River Night Cruise",
+      "aliases_zh": [
+        "天津海河游船",
+        "海河夜游"
+      ],
+      "aliases_en": [
+        "Haihe Sightseeing Boat",
+        "Tianjin River Cruise"
+      ],
+      "address_zh": "天津市河北区天津站码头 / 意风区码头 / 古文化街码头 / 永乐桥码头",
+      "address_en": "Tianjin Station Pier / Italian Style Town Pier / Ancient Culture Street Pier",
+      "address_source": null,
+      "district_zh": "河北区",
+      "nearest_metro": {
+        "station_zh": "天津站",
+        "station_en": "Tianjin Railway Station",
+        "line": "2号线/3号线/9号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.haihetour.com/"
+        ]
+      },
+      "official_url": "https://www.haihetour.com/",
+      "sources": [
+        "https://www.haihetour.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "冬季海河封冻期停航；夏秋节假日夜景航次常售罄，建议提前在线选定码头与班次，并携护照原件核验登船。",
+      "subcategory": "boat_tour",
+      "hours_zh": "通航季分日景航线与夜景航线（夜景多于 19:00 后开航，冬季冰期停航，具体班次以海河游船官网当日公告为准）",
+      "hours_source": "https://www.haihetour.com/",
+      "intro_short_zh": "乘船夜游海河「九桥十三景」，串览解放桥至天津之眼。",
+      "intro_short_en": "Evening river cruise gliding past illuminated European bridges and the Tianjin Eye.",
+      "intro_long_zh": "天津海河游船从天津站、意风区、古文化街及永乐桥四大码头启航，约50分钟环程尽览世纪钟、解放桥、北安桥、津湾广场欧式灯光群与永乐桥「天津之眼」摩天轮，是京津高铁一日游返京前极佳的晚间收尾体验。",
+      "intro_long_en": "Departing from piers by Tianjin Station, Italian Style Town, Ancient Culture Street, and Yongle Bridge, this ~50-minute cruise glides past Century Clock, Jiefang Bridge, and the glowing Tianjin Eye—a breezy finale before boarding an evening HSR train back to Beijing.",
+      "booking": "recommended",
+      "booking_channel_zh": "海河游船官网（haihetour.com）、「天津海河游船」官方小程序或码头购票",
+      "duration_minutes": 50,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_italian_style_town",
+      "city": "tianjin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天津意式风情区",
+      "name_en": "Tianjin Italian Style Town",
+      "aliases_zh": [
+        "意风区",
+        "海河意式风情区",
+        "天津意风区"
+      ],
+      "aliases_en": [
+        "Italian Concession Tianjin",
+        "Tianjin Italian Style Street"
+      ],
+      "address_zh": "天津市河北区自由道与民族路历史风貌街区",
+      "address_en": "Ziyou Dao & Minzu Road Historic Area, Hebei District, Tianjin",
+      "address_source": null,
+      "district_zh": "河北区",
+      "nearest_metro": {
+        "station_zh": "建国道",
+        "station_en": "Jianguodao",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tj.gov.cn/beta/sq/yztj/jqjs/"
+        ]
+      },
+      "official_url": "https://www.tj.gov.cn/beta/sq/yztj/jqjs/",
+      "sources": [
+        "https://www.tj.gov.cn/beta/sq/yztj/jqjs/",
+        "https://www.visitbeijing.com.cn/article/4NrvWDvG67t?device=amp&device=amp"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "区内露天德式/意式餐吧多面向游客定价偏高，纯逛建筑与故居免费或低价；内部梁启超纪念馆通常周一闭馆。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放（内部名人故居如梁启超饮冰室一般日间开放，餐吧营业至深夜）",
+      "hours_source": "https://www.tj.gov.cn/beta/sq/yztj/jqjs/",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "亚洲保存最完整的意式风貌租界建筑群，紧邻天津站。",
+      "intro_short_en": "Restored former Italian concession with plazas, villas, and cafes near Tianjin Station.",
+      "intro_long_zh": "原为1902年设立的天津意租界，完整保留上百座意式洋房、马可·波罗广场、但丁广场及梁启超纪念馆、曹禺故居等历史人文遗址。紧邻天津站与海河东岸，从高铁站步行约10-15分钟即达，日间赏洋楼、夜间逛餐吧皆宜。",
+      "intro_long_en": "Built in 1902 as Tianjin's Italian concession, this pedestrian district preserves Mediterranean villas, Marco Polo Square, and Liang Qichao's former residence just a 10–15 minute walk from Tianjin Railway Station.",
+      "visit_minutes": 90,
+      "best_time_zh": "下午 16:00 至傍晚亮灯，步行衔接天津站与海河沿岸",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_porcelain_house",
+      "city": "tianjin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天津瓷房子博物馆",
+      "name_en": "Porcelain House Museum",
+      "aliases_zh": [
+        "瓷房子",
+        "天津瓷房子"
+      ],
+      "aliases_en": [
+        "China House Tianjin",
+        "Porcelain House"
+      ],
+      "address_zh": "天津市和平区赤峰道72号",
+      "address_en": "72 Chifeng Dao, Heping District, Tianjin",
+      "address_source": "official",
+      "district_zh": "和平区",
+      "nearest_metro": {
+        "station_zh": "和平路",
+        "station_en": "Hepinglu",
+        "line": "3号线/4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://s.visitbeijing.com.cn/attraction/118490"
+        ]
+      },
+      "official_url": "https://s.visitbeijing.com.cn/attraction/118490",
+      "sources": [
+        "https://s.visitbeijing.com.cn/attraction/118490"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "不少旅客反馈外立面已极具视觉震撼、内部展陈相对紧凑且节假日拥挤，可视时间预算决定是否花50元入内参观。",
+      "subcategory": "museum",
+      "hours_zh": "旺季（4月-10月）约 09:00-19:00（18:30停入）；淡季闭馆略早约 18:00（以现场公示为准）",
+      "hours_source": "https://s.visitbeijing.com.cn/attraction/118490",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场售票窗或主流在线平台购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "数亿古瓷片镶嵌于法式洋楼而成的奇幻艺术地标。",
+      "intro_short_en": "Eclectic French-style mansion encrusted head-to-toe in antique porcelain shards and vases.",
+      "intro_long_zh": "由百年法式老洋楼改造而成的瓷房子博物馆，外墙、屋顶与龙形围墙密布历代古瓷片、完整瓷瓶与汉白玉石雕，视觉风格极具超现实张力。位于和平区赤峰道，可与张学良故居、滨江道及五大道轻松步行串联。",
+      "intro_long_en": "A century-old French villa on Chifeng Dao transformed into a surreal private museum covered inside and out with millions of antique porcelain shards, vases, and marble carvings. Easy to pair on foot with Wudadao and Binjiang Avenue.",
+      "visit_minutes": 45,
+      "best_time_zh": "上午 09:00-10:30 避开赤峰道门前密集人潮，或仅在外部街角打卡外观",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_ritz_carlton",
+      "city": "tianjin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "天津丽思卡尔顿酒店",
+      "name_en": "The Ritz-Carlton, Tianjin",
+      "aliases_zh": [
+        "丽思卡尔顿天津"
+      ],
+      "aliases_en": [
+        "Ritz-Carlton Tianjin"
+      ],
+      "address_zh": "天津市和平区大沽北路167号",
+      "address_en": "167 Dagubei Road, Heping District, Tianjin",
+      "address_source": "official",
+      "district_zh": "和平区",
+      "nearest_metro": {
+        "station_zh": "小白楼",
+        "station_en": "Xiaobailou",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ritzcarlton.com/en/hotels/tsnrz-the-ritz-carlton-tianjin/overview/"
+        ]
+      },
+      "official_url": "https://www.ritzcarlton.com/en/hotels/tsnrz-the-ritz-carlton-tianjin/overview/",
+      "sources": [
+        "https://www.ritzcarlton.com/en/hotels/tsnrz-the-ritz-carlton-tianjin/overview/",
+        "https://www.ritzcarlton.com/en/hotels/tsnrz-the-ritz-carlton-tianjin/rooms/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "与利顺德大饭店及解放北路欧式金融历史街区相邻，适合深度两日慢游天津的旅客。",
+      "subcategory": "hotel",
+      "intro_short_zh": "旧英租界核心欧式城堡地标，万豪系天津旗舰奢华酒店。",
+      "intro_short_en": "Grand European-chateau Ritz-Carlton in Tianjin's historic former British concession.",
+      "intro_long_zh": "天津丽思卡尔顿酒店位于和平区大沽北路167号，紧邻原维多利亚花园旧址，以宏伟欧陆宫廷外观与典雅内饰著称。距天津站约10分钟车程，步行可游览五大道、解放北路金融街与利顺德大饭店，外籍商务与休闲客皆宜。",
+      "intro_long_en": "Set at 167 Dagubei Road in the former British concession opposite Victoria Park, The Ritz-Carlton, Tianjin pairs stately European chateau architecture with full international luxury service, minutes from Wudadao and 10 minutes by taxi from Tianjin Station.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy (The Ritz-Carlton)",
+        "evidence_zh": "酒店由丽思卡尔顿与万豪国际英文官网直营并面向国际宾客提供全英文礼宾与预订服务。",
+        "evidence": [
+          "https://www.ritzcarlton.com/en/hotels/tsnrz-the-ritz-carlton-tianjin/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_tianjin_eye",
+      "city": "tianjin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "“天津之眼”摩天轮（永乐桥摩天轮）",
+      "name_en": "The Tianjin Eye Ferris Wheel",
+      "aliases_zh": [
+        "天津之眼",
+        "永乐桥摩天轮",
+        "天津之眼摩天轮"
+      ],
+      "aliases_en": [
+        "Tianjin Eye",
+        "Yongle Bridge Ferris Wheel"
+      ],
+      "address_zh": "天津市红桥区三岔河口永乐桥上",
+      "address_en": "Yongle Bridge over Sancha River Mouth, Hongqiao District, Tianjin",
+      "address_source": null,
+      "district_zh": "红桥区",
+      "nearest_metro": {
+        "station_zh": "金钢桥 / 思源道",
+        "station_en": "Jingangqiao",
+        "line": "6号线（近）",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tj.gov.cn/sy/tjxw/202508/t20250824_7118408.html"
+        ]
+      },
+      "official_url": "https://www.tj.gov.cn/sy/tjxw/202508/t20250824_7118408.html",
+      "sources": [
+        "https://www.tj.gov.cn/sy/tjxw/202508/t20250824_7118408.html",
+        "https://m.gmw.cn/toutiao/2023-04/16/content_1303344499.htm"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "夜场票在周末与节假日极难抢到，若仅想打卡拍照，可在海河岸边或金刚桥免费赏景，并衔接附近古文化街与海河夜游。",
+      "subcategory": "landmark",
+      "hours_zh": "周二至周日 09:30-22:00；周一例行检修，18:00-22:00 开放（法定节假日以官方公告为准）",
+      "hours_source": "https://m.gmw.cn/toutiao/2023-04/16/content_1303344499.htm",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「天津之眼摩天轮」官方微信公众号提前3天实名预约购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "横跨海河永乐桥的桥轮合一地标摩天轮，周一白昼检修。",
+      "intro_short_en": "Iconic bridge-mounted Ferris wheel spanning the Haihe River (Monday daytime maintenance).",
+      "intro_long_zh": "建于海河三岔河口永乐桥之上的「天津之眼」是全球罕见的桥轮合一摩天轮，运转一圈约28-30分钟，可高空饱览海河两岸津城天际线。乘坐须提前在官方公众号实名抢票（日场参考80元、夜场100元），亦可在金刚桥或海河岸边免费远拍全景。",
+      "intro_long_en": "Built directly atop Yongle Bridge over the Haihe River, the Tianjin Eye completes one rotation in ~28 minutes with panoramic city views. Reserve timed tickets ahead on the official WeChat account (day ~CNY 80 / night ~CNY 100); closed daytime Mondays for maintenance.",
+      "visit_minutes": 60,
+      "best_time_zh": "日落蓝调时段乘座舱，或晚间于永乐桥南侧金刚桥免费拍摄摩天轮倒影",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_tianjin_museum",
+      "city": "tianjin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天津博物馆",
+      "name_en": "Tianjin Museum",
+      "aliases_zh": [
+        "天博"
+      ],
+      "aliases_en": [
+        "Tianjin Municipal Museum"
+      ],
+      "address_zh": "天津市河西区平江道62号（天津文化中心内）",
+      "address_en": "62 Pingjiang Dao, Tianjin Cultural Center, Hexi District, Tianjin",
+      "address_source": "official",
+      "district_zh": "河西区",
+      "nearest_metro": {
+        "station_zh": "文化中心",
+        "station_en": "Cultural Center",
+        "line": "5号线/6号线/11号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.visitbeijing.com.cn/article/47QljekDHyy"
+        ]
+      },
+      "official_url": "https://www.tjbwg.com/",
+      "sources": [
+        "https://www.tjbwg.com/",
+        "https://www.visitbeijing.com.cn/article/47QljekDHyy"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "ADR-0018 官方免费公立馆（partner_links: false）；周一闭馆，预约及入馆请携本人护照原件。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-16:30（16:00停止入馆），周一闭馆（法定节假日除外，以官网公告为准）",
+      "hours_source": "https://www.tjbwg.com/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "天津博物馆官网（tjbwg.com）或官方微信公众号提前7日内免费实名预约",
+        "booking_url": "https://www.tjbwg.com/"
+      },
+      "intro_short_zh": "国家一级免费博物馆，珍藏西周太保鼎与百年近代史料。",
+      "intro_short_en": "Free Grade-1 museum showcasing the Western Zhou Taibao Ding and modern Tianjin history.",
+      "intro_long_zh": "坐落于天津文化中心的国家一级博物馆，馆藏青铜器、玉器、明清书画及瓷器近20万件，镇馆之宝包括西周太保鼎、乾隆款珐琅彩芍药雉鸡玉壶春瓶，并系统呈现「中华百年看天津」近代通商口岸变迁史。",
+      "intro_long_en": "Located inside Tianjin Cultural Center, this free Grade-1 museum houses nearly 200,000 artifacts—including the Western Zhou Taibao bronze ding and imperial Qing enamels—alongside a sweeping exhibition on modern China's history through Tianjin.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周日上午或午后，适合雨雪天气或盛夏酷暑室内深度游览",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_tianjin_station",
+      "city": "tianjin",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "天津站",
+      "name_en": "Tianjin Railway Station",
+      "aliases_zh": [
+        "天津东站",
+        "天津火车站"
+      ],
+      "aliases_en": [
+        "Tianjin East Station"
+      ],
+      "address_zh": "天津市河北区新纬路（海河北岸、解放桥东侧）",
+      "address_en": "Xinwei Road (North bank of Haihe River), Hebei District, Tianjin",
+      "address_source": null,
+      "district_zh": "河北区",
+      "nearest_metro": {
+        "station_zh": "天津站",
+        "station_en": "Tianjin Railway Station",
+        "line": "2号线/3号线/9号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+          "http://paper.people.com.cn/zgcsb/html/2018-08/13/content_1874610.htm"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "http://paper.people.com.cn/zgcsb/html/2018-08/13/content_1874610.htm"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "周末傍晚天津站返北京南站的车次常提前售罄，一日游务必在上午出发前即锁定当日晚间返程车票。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出南广场步行即达海河世纪钟、解放桥、海河游船天津站码头及意式风情区（步行约10-15分钟）。",
+        "地下换乘地铁2号线（直通滨海机场/古文化街方向）、3号线（往和平路/五大道方向）及9号线（往滨海新区）。"
+      ],
+      "to_city_en": [
+        "Exit South Square directly to Century Clock, Jiefang Bridge, Haihe cruise pier, and Italian Style Town (10–15 min walk).",
+        "Transfer underground to Metro Line 2 (Binhai Airport), Line 3 (Hepinglu/Wudadao), or Line 9 (Binhai New Area)."
+      ],
+      "foreigner_tips_zh": [
+        "规划京津一日游请在12306优先选购「北京南站—天津站」C字头京津城际，离核心景区最近；避免误买远郊的「天津南站」。",
+        "持护照购票请带原件，若自动闸机无法识读请走人工检票口。"
+      ],
+      "foreigner_tips_en": [
+        "For a Beijing–Tianjin day trip, book C-series trains from Beijing South to Tianjin Station (天津)—not suburban Tianjin South (天津南).",
+        "Bring your original booking passport and use staffed gates if automated scanners cannot read it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_tianjin_west_station",
+      "city": "tianjin",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "天津西站",
+      "name_en": "Tianjin West Railway Station",
+      "aliases_zh": [
+        "天津西高铁站"
+      ],
+      "aliases_en": [
+        "Tianjinxi Railway Station"
+      ],
+      "address_zh": "天津市红桥区西站前街（天津西高铁站）",
+      "address_en": "Xizhanqian Street (Tianjin West HSR Station), Hongqiao District, Tianjin",
+      "address_source": null,
+      "district_zh": "红桥区",
+      "nearest_metro": {
+        "station_zh": "西站",
+        "station_en": "Xizhan (Tianjin West)",
+        "line": "1号线/4号线/6号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "津兴城际开通后，从北京大兴国际机场乘高铁可直达天津西站，衔接颇为便利。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地下换乘天津地铁1号线（1站达西北角，直通营口道/小白楼）、4号线及6号线（直通文化中心天津博物馆）。"
+      ],
+      "to_city_en": [
+        "Connect underground to Metro Line 1 (one stop to Xibeijiao; direct to Yingkoudao/Xiaobailou), Line 4, or Line 6 (Tianjin Museum)."
+      ],
+      "foreigner_tips_zh": [
+        "注意天津西站换乘地铁1/4/6号线，并不通直达滨海机场的2号线（需在西南角站转2号线）。",
+        "持护照购票请带原件，若自动闸机无法识读请走人工检票通道。"
+      ],
+      "foreigner_tips_en": [
+        "Tianjin West connects to Metro Lines 1, 4, and 6 (not Line 2 directly; transfer at Xi'nanjiao for Line 2 to TSN Airport).",
+        "Carry your original booking passport and use staffed gates if automated scanners cannot read it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_tsn",
+      "city": "tianjin",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "天津滨海国际机场",
+      "name_en": "Tianjin Binhai International Airport",
+      "aliases_zh": [
+        "滨海国际机场",
+        "天津机场"
+      ],
+      "aliases_en": [
+        "Tianjin Airport",
+        "TSN Airport"
+      ],
+      "address_zh": "天津市东丽区津汉公路（距市中心约13公里）",
+      "address_en": "Jinhan Highway, Dongli District (13 km east of downtown), Tianjin",
+      "address_source": null,
+      "district_zh": "东丽区",
+      "nearest_metro": {
+        "station_zh": "滨海国际机场",
+        "station_en": "Binhai International Airport",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.tbia.cn/"
+        ]
+      },
+      "official_url": "https://www.tbia.cn/",
+      "sources": [
+        "https://www.tbia.cn/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "天津亦属中国240小时过境免签适用口岸城市之一，具体免签条件以国家移民管理局实时公告为准。",
+      "hub_type": "airport",
+      "code": "TSN",
+      "terminals": [
+        {
+          "name": "T1",
+          "note_zh": "主要负责国际及港澳台地区进出港航班。",
+          "note_en": "Handles international, Hong Kong, Macao, and Taiwan flights."
+        },
+        {
+          "name": "T2",
+          "note_zh": "主要负责国内航班，紧邻地铁2号线机场交通中心。",
+          "note_en": "Handles domestic flights and connects closely to Metro Line 2."
+        }
+      ],
+      "to_city_zh": [
+        "搭乘天津地铁2号线直达天津站（约30分钟）及西南角等市区核心站。",
+        "打车或网约车至和平区五大道/海河中心约25-35分钟。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 2 directly from the airport hub to Tianjin Railway Station (~30 minutes).",
+        "Taxis or DiDi reach Wudadao and central Heping District in ~25–35 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "国际抵达在T1、国内在T2，两楼间步行连通，前往地铁2号线请按「轨道交通/Metro」标识前行。",
+        "经天津转往北京的旅客可乘地铁2号线至天津站再换乘30分钟京津城际直达北京南站。"
+      ],
+      "foreigner_tips_en": [
+        "International flights use T1 and domestic flights use T2; follow 'Metro' signs to reach Line 2.",
+        "To travel onward to Beijing, ride Metro Line 2 to Tianjin Station and board a 30-minute HSR train to Beijing South."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_wudadao",
+      "city": "tianjin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "五大道文化旅游区",
+      "name_en": "Five Great Avenues (Wudadao)",
+      "aliases_zh": [
+        "五大道",
+        "天津五大道",
+        "民园广场"
+      ],
+      "aliases_en": [
+        "Wudadao Historic Area",
+        "Five Avenues Tianjin"
+      ],
+      "address_zh": "天津市和平区重庆道与大理道、马场道核心洋楼街区",
+      "address_en": "Chongqing Dao, Dali Dao & Machang Dao Historic Area, Heping District, Tianjin",
+      "address_source": null,
+      "district_zh": "和平区",
+      "nearest_metro": {
+        "station_zh": "小白楼 / 营口道",
+        "station_en": "Xiaobailou / Yingkoudao",
+        "line": "1号线/3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tj.gov.cn/beta/sq/yztj/jqjs/",
+          "https://www.visitbeijing.com.cn/article/4CLHLqT02au"
+        ]
+      },
+      "official_url": "https://www.tj.gov.cn/beta/sq/yztj/jqjs/",
+      "sources": [
+        "https://www.tj.gov.cn/beta/sq/yztj/jqjs/",
+        "https://www.visitbeijing.com.cn/article/4CLHLqT02au"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "街区范围较大，推荐以民园广场为起点，步行或租借共享单车穿行大理道、睦南道与重庆道；民园广场亦有观光马车体验（单独购票）。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放（民园广场游客中心及独立故居展馆一般 09:00-17:00 开放）",
+      "hours_source": "https://www.visitbeijing.com.cn/article/4CLHLqT02au",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "汇聚两千余栋近代欧美洋楼的「万国建筑博览区」。",
+      "intro_short_en": "Leafy historic enclave of over 2,000 early-20th-century European garden villas.",
+      "intro_long_zh": "由马场道、睦南道、大理道、常德道、重庆道、成都道构成的五大道保留两千余栋二十世纪二三十年代英、意、法、德、西班牙等风格花园洋房与名人旧居，核心地标包括罗马柱环廊式的民园广场、庆王府与疙瘩楼，漫步或骑行体验极佳。",
+      "intro_long_en": "Encompassing Machang, Munan, Dali, Changde, and Chongqing avenues around Minyuan Square, Wudadao preserves over 2,000 early-20th-century European villas and former residences of statesmen—best explored on foot or by shared bicycle.",
+      "visit_minutes": 150,
+      "best_time_zh": "4月初大理道海棠花季或秋日银杏季；上午至午后漫步并顺路在桂园餐厅吃津菜",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}
