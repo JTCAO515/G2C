@@ -23,13 +23,14 @@ from jt.common import CaseExecution, Severity
 from jt.playbook.workflow import StaffAction
 from jt.synthetic import generate_dataset
 
-from . import beta_user_pages, beta_users, billing_console, case_pages, commerce_console, concierge_console, daily_questions, dashboard, early_access, facts_console, feedback_console, growth_console, hk_desk_pages, knowledge_console, operations_pages, pages, queue_pages, redeem_pages, server_switches
+from . import beta_user_pages, beta_users, billing_console, case_pages, commerce_console, concierge_console, daily_questions, dashboard, early_access, experiments_console, facts_console, feedback_console, growth_console, hk_desk_pages, knowledge_console, margin_console, operations_pages, pages, queue_pages, redeem_pages, server_switches
 from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, AuthenticationRequired, InvalidAccount
 from .billing_console import BillingClient, BillingStore
 from .cases import CaseWorkspace, workbench_audit
 from .commerce_console import CommerceStore
 from .concierge_client import ConciergeAuditStore, ConciergeClient
 from .early_access import EarlyAccessDispatcher, EarlyAccessStore
+from .experiments_console import ExperimentsClient, ExperimentsStore
 from .feedback_client import FeedbackAuditStore, FeedbackClient, FeedbackUnavailable
 from .growth_console import GrowthStore
 from .hk_desk_requests import PREVIEW, SUBMIT, Desk
@@ -42,6 +43,8 @@ from .hot_switch_client import (
     HotSwitchUnavailable,
     HotSwitchVerifyFailed,
 )
+from .knowledge_console import KbTriageStore
+from .margin_console import MarginClient, MarginStore
 from .operations import DemoOperations, EvidenceRequired, OperationConflict, OperationMissing, OperationsSource
 from .ops_metrics import OpsMetricsClient, OpsMetricsUnavailable
 from .picks_store import PicksStore
@@ -232,6 +235,11 @@ def create_app(
     billing_store: BillingStore | None = None,
     commerce_store: CommerceStore | None = None,
     redeem_store: RedeemStore | None = None,
+    margin_client: MarginClient | None = None,
+    margin_store: MarginStore | None = None,
+    experiments_client: ExperimentsClient | None = None,
+    experiments_store: ExperimentsStore | None = None,
+    kb_triage_store: KbTriageStore | None = None,
 ) -> FastAPI:
     if hk_release and (switch_reviews is not None or content_actors is not None or review_rehearsal):
         raise ValueError("HK requests cannot share a rehearsal")
@@ -271,7 +279,11 @@ def create_app(
     if facts_desk:
         facts_console.register_facts_console(app, auth)
     if knowledge_desk:
-        knowledge_console.register_knowledge_console(app, auth)
+        active_kb_triage = kb_triage_store if kb_triage_store is not None else KbTriageStore()
+        app.state.kb_triage = active_kb_triage
+        knowledge_console.register_knowledge_console(
+            app, auth, origin=origin, triage_store=active_kb_triage,
+        )
     if early_access_store is not None:
         app.state.early_access = early_access_store
         early_access.register_early_access_routes(
@@ -317,6 +329,18 @@ def create_app(
         commerce_store=active_commerce,
         trusted_proxy=proxy is not None,
     )
+    margin_desk_on = margin_store is not None
+    if margin_store is not None:
+        app.state.margin = margin_store
+        margin_console.register_margin_console(
+            app, auth, origin, client=margin_client, store=margin_store,
+        )
+    experiments_desk_on = experiments_store is not None
+    if experiments_store is not None:
+        app.state.experiments = experiments_store
+        experiments_console.register_experiments_console(
+            app, auth, origin, client=experiments_client, store=experiments_store,
+        )
     if enable_demo:
         signals = generate_dataset().signals if (queue is None or cases is None) else ()
         work_queue = MemoryQueue(signals) if queue is None else queue
@@ -348,6 +372,8 @@ def create_app(
             growth_desk=growth_desk_on,
             billing_desk=billing_desk_on,
             commerce_desk=True,
+            margin_desk=margin_desk_on,
+            experiments_desk=experiments_desk_on,
             hk_release=hk_release,
             content_actors=content_actors,
             review_visible=review_visible,

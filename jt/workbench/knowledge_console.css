@@ -71,6 +71,9 @@
   border-radius: 999px;
   background: rgb(19 43 61 / 8%);
 }
+.kb-tab-count-danger { background: #fbe0da; color: #8d251d; }
+.kb-tab-count-warn { background: #fff0d6; color: #7a4107; }
+.kb-tab-count-ok { background: #dff1ea; color: #124c3f; }
 .kb-tab.is-active .kb-tab-count {
   background: rgb(255 255 255 / 22%);
   color: var(--white);
@@ -183,8 +186,128 @@
   gap: 8px;
 }
 .kb-matrix-card-head strong { font-size: 15px; color: var(--ink); }
+.kb-matrix-title-link { color: var(--ink); text-decoration: none; font-weight: 700; }
+.kb-matrix-title-link:hover { color: var(--accent); text-decoration: underline; }
 .kb-matrix-num { font: 700 18px/1.2 ui-monospace, monospace; color: var(--accent); }
 .kb-matrix-meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.kb-matrix-gap-link { font-size: 12px; font-weight: 650; color: #8d251d; text-decoration: none; }
+.kb-matrix-gap-link:hover { text-decoration: underline; }
+
+/* Native zero-inline-style progress bars (CSP strict parity) */
+.kb-progress-row { display: grid; gap: 4px; margin-top: 4px; min-width: 0; }
+.kb-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+.kb-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #e4ecef;
+  overflow: hidden;
+  display: block;
+}
+.kb-progress::-webkit-progress-bar { background: #e4ecef; border-radius: 999px; }
+.kb-progress-wgs84::-webkit-progress-value { background: #185b54; border-radius: 999px; }
+.kb-progress-wgs84::-moz-progress-bar { background: #185b54; border-radius: 999px; }
+.kb-progress-hotel::-webkit-progress-value { background: #266392; border-radius: 999px; }
+.kb-progress-hotel::-moz-progress-bar { background: #266392; border-radius: 999px; }
+.kb-progress-warn::-webkit-progress-value { background: #a96314; border-radius: 999px; }
+.kb-progress-warn::-moz-progress-bar { background: #a96314; border-radius: 999px; }
+
+/* Triage queue pills, conflict highlights, temporary notice & dual_verified badges */
+.kb-triage-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.kb-triage-card {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border-top: 4px solid var(--accent);
+  min-width: 0;
+}
+.kb-triage-card-danger { border-top-color: #8d251d; }
+.kb-triage-card-warn { border-top-color: #a96314; }
+.kb-triage-card-title { font-size: 13px; color: var(--muted); }
+.kb-triage-card-val { font: 700 20px/1.25 ui-monospace, monospace; color: var(--ink); }
+.kb-triage-queues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.kb-queue-pill {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 650;
+}
+.kb-queue-pill:hover { background: #f3f8f7; }
+.kb-queue-pill.is-active { background: #1d3b4d; color: var(--white); border-color: #1d3b4d; }
+.kb-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+.kb-field-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid #9bbdb5;
+  border-radius: 999px;
+  background: #f5fbf9;
+  color: var(--ink);
+  font-size: 12px;
+  text-decoration: none;
+}
+.kb-field-chip.is-active { background: var(--accent); color: var(--white); border-color: var(--accent); }
+.kb-conflict-box {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-left: 3px solid #8d251d;
+  background: #fff5f3;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #6b1a14;
+}
+.kb-conflict-box ul { margin: 4px 0 0; padding-left: 16px; }
+.kb-temp-note {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-left: 3px solid #a96314;
+  background: #fff9ee;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #6f400c;
+}
+.kb-badge-temp-notice { background: #fff0d6; color: #7a4107; border: 1px solid #d6a463; }
+.kb-badge-dual-verified { background: #dceef9; color: #154566; border: 1px solid #8dbce0; }
+.kb-triage-form { display: grid; gap: 10px; padding: 16px 20px; }
+.kb-triage-inline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+.kb-triage-inline input { min-width: 0; flex: 1 1 140px; }
 
 .kb-filters {
   display: grid;
@@ -362,6 +485,12 @@
     font-size: 13px;
     text-align: center;
   }
+  .kb-tab-triage { grid-column: 1 / -1; }
+  .kb-triage-kpis { grid-template-columns: minmax(0, 1fr); }
+  .kb-triage-queues { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .kb-queue-pill { width: 100%; justify-content: space-between; min-height: 44px; }
+  .kb-triage-inline { flex-direction: column; align-items: stretch; }
+  .kb-triage-inline button { width: 100%; min-height: 44px; }
   .kb-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .kb-kpi { padding: 12px 12px; }
   .kb-kpi dd { font-size: 20px; }

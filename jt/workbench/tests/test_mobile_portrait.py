@@ -16,9 +16,12 @@ from jt.workbench.auth import Auth
 from jt.workbench.billing_console import BillingStore
 from jt.workbench.concierge_client import ConciergeAuditStore
 from jt.workbench.early_access import EarlyAccessStore
+from jt.workbench.experiments_console import ExperimentsStore
 from jt.workbench.feedback_client import FeedbackAuditStore
 from jt.workbench.growth_console import GrowthStore
 from jt.workbench.hot_switch_client import HotSwitchStore
+from jt.workbench.knowledge_console import KbTriageStore
+from jt.workbench.margin_console import MarginStore
 from jt.workbench.picks_store import PicksStore
 from jt.workbench.security import new_token, token_digest
 from jt.workbench.store import Account, MemoryStore, Role, Session
@@ -45,6 +48,9 @@ class MobilePortraitTest(unittest.TestCase):
             concierge_audit_store=ConciergeAuditStore(),
             growth_store=GrowthStore(early_access_store=ea_store),
             billing_store=BillingStore(),
+            margin_store=MarginStore(),
+            experiments_store=ExperimentsStore(),
+            kb_triage_store=KbTriageStore(),
         )
         client = TestClient(app, base_url=ORIGIN, follow_redirects=False)
         if role is not None:
@@ -117,6 +123,7 @@ class MobilePortraitTest(unittest.TestCase):
         admin_routes = (
             ("/", False),
             ("/admin/knowledge", False),
+            ("/admin/knowledge?tab=triage", False),
             ("/admin/picks", False),
             ("/admin/picks/corrections", False),
             ("/admin/facts", False),
@@ -125,6 +132,9 @@ class MobilePortraitTest(unittest.TestCase):
             ("/admin/feedback", False),
             ("/admin/growth", False),
             ("/admin/billing", False),
+            ("/admin/commerce", False),
+            ("/admin/commerce/margin", False),
+            ("/admin/experiments", False),
             ("/admin/concierge", False),
             ("/admin/beta-users", False),
             ("/admin/beta-users/abc123def456", False),
@@ -150,6 +160,15 @@ class MobilePortraitTest(unittest.TestCase):
                         self.assertIn('class="wb-nav-close"', res.text)
                         self.assertIn('class="wb-sidebar"', res.text)
                         self.assertIn('aria-current="page"', res.text)
+                        if path == "/admin/commerce/margin":
+                            body_only = res.text.split("</style>", 1)[-1]
+                            self.assertEqual(
+                                body_only.count('aria-current="page"'),
+                                1,
+                                msg="/admin/commerce/margin must highlight exactly 1 sidebar nav item",
+                            )
+                            self.assertIn('href="/admin/commerce/margin" aria-current="page"', body_only)
+                            self.assertNotIn('href="/admin/commerce" aria-current="page"', body_only)
                         self._assert_csp_and_no_inline_code(res, allow_script=allow_script)
                         table_count = res.text.count("<table")
                         if table_count:

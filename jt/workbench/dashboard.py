@@ -98,12 +98,18 @@ def render_dashboard_page(
     if knowledge_desk and session.role in KNOWLEDGE_READ_ROLES:
         if knowledge_counts is not None:
             kc = knowledge_counts
-            warn_cls = " dash-todo-warn" if kc.get("freshness_alerts", 0) > 0 else ""
+            has_triage = kc.get("freshness_alerts", 0) > 0 or kc.get("conflicts_entries", 0) > 0
+            warn_cls = " dash-todo-warn" if has_triage else ""
+            triage_extra = (
+                f' · 冲突 {kc["conflicts_entries"]} 条 · 待复核 {kc["recheck_entries"]} 条'
+                if "conflicts_entries" in kc
+                else ""
+            )
             todo_cards.append(
                 f'<a class="panel dash-todo{warn_cls}" href="{knowledge_console.PATH}">'
                 f'<span class="dash-todo-title">知识库全景（只读治理中心）</span>'
                 f'<strong>{kc["cities"]} 城 · {kc["places"]} 地点 · {kc["bookings"]} 预约规则</strong>'
-                f'<span class="fc-sub">专项条目 {kc["all_domain_entries"]} 条 · 到期预警 {kc["freshness_alerts"]} 条 →</span></a>'
+                f'<span class="fc-sub">专项条目 {kc["all_domain_entries"]} 条 · 到期预警 {kc["freshness_alerts"]} 条{triage_extra} →</span></a>'
             )
         else:
             todo_cards.append(

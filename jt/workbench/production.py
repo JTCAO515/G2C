@@ -18,6 +18,7 @@ from .__main__ import bootstrap_admin
 from .billing_console import SOCKET_VARIABLE as BILLING_SOCKET, BillingClient, BillingStore
 from .concierge_client import SOCKET_VARIABLE as CONCIERGE_SOCKET, ConciergeAuditStore, ConciergeClient
 from .early_access import EarlyAccessStore, load_env_config as load_early_access_env
+from .experiments_console import SOCKET_VARIABLE as EXPERIMENTS_SOCKET, ExperimentsClient, ExperimentsStore
 from .feedback_client import SOCKET_VARIABLE as FEEDBACK_SOCKET, FeedbackAuditStore, FeedbackClient
 from .growth_console import GrowthStore
 from .hk_desk import STATUS
@@ -25,6 +26,8 @@ from .app import HEALTH_HOST, ProxyEntry, create_app
 from .auth import AccessDenied, Auth, InvalidAccount
 from .beta_users import FRONTEND_ORIGIN, SNAPSHOT_FILE
 from .hot_switch_client import SOCKET_VARIABLE as HOT_SWITCH_SOCKET, HotSwitchClient, HotSwitchStore
+from .knowledge_console import KbTriageStore
+from .margin_console import SOCKET_VARIABLE as MARGIN_SOCKET, MarginClient, MarginStore
 from .ops_metrics import SOCKET_VARIABLE as OPS_METRICS_SOCKET, OpsMetricsClient
 from .picks_store import PicksStore
 from .postgres import DATABASE_VARIABLE, PostgresStore, migrate
@@ -111,6 +114,14 @@ def serve_workbench(store: PostgresStore, auth: Auth) -> None:
     bl_socket = os.environ.get(BILLING_SOCKET)
     billing_client = BillingClient(Path(bl_socket)) if bl_socket else None
     billing_store = BillingStore(pg=store)
+    # jtadmin 3.0 (Refs #2969): optional OPS-MARGIN.1 / OPS-EXPERIMENTS.1 sockets (both default off, fail-closed).
+    mg_socket = os.environ.get(MARGIN_SOCKET)
+    margin_client = MarginClient(Path(mg_socket)) if mg_socket else None
+    margin_store = MarginStore(pg=store)
+    exp_socket = os.environ.get(EXPERIMENTS_SOCKET)
+    experiments_client = ExperimentsClient(Path(exp_socket)) if exp_socket else None
+    experiments_store = ExperimentsStore(pg=store)
+    kb_triage_store = KbTriageStore(pg=store)
     # OW1 (#3565): production hides synthetic demo routes (/queue, /cases, /operations),
     # mounts PostgreSQL-persisted Lio's Picks CMS (/admin/picks) and read-only /admin/facts.
     picks = PicksStore(pg=store)
@@ -138,6 +149,11 @@ def serve_workbench(store: PostgresStore, auth: Auth) -> None:
         growth_store=growth_store,
         billing_client=billing_client,
         billing_store=billing_store,
+        margin_client=margin_client,
+        margin_store=margin_store,
+        experiments_client=experiments_client,
+        experiments_store=experiments_store,
+        kb_triage_store=kb_triage_store,
     )
     config = uvicorn.Config(app, proxy_headers=False, access_log=False, server_header=False)
     with private_listener(path) as listener:

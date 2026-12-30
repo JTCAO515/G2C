@@ -19,10 +19,12 @@ from .rbac import (
     BILLING_READ_ROLES,
     CONCIERGE_READ_ROLES,
     EARLY_ACCESS_READ_ROLES,
+    EXPERIMENT_READ_ROLES,
     FACTS_READ_ROLES,
     FEEDBACK_READ_ROLES,
     GROWTH_READ_ROLES,
     KNOWLEDGE_READ_ROLES,
+    MARGIN_READ_ROLES,
     OPS_DEMO_ROLES,
     PICKS_READ_ROLES,
     QUEUE_READ_ROLES,
@@ -40,6 +42,7 @@ STYLE += "\n" + Path(__file__).with_name("picks_console.css").read_text(encoding
 STYLE += "\n" + Path(__file__).with_name("facts_console.css").read_text(encoding="utf-8")
 STYLE += "\n" + Path(__file__).with_name("knowledge_console.css").read_text(encoding="utf-8")
 STYLE += "\n" + Path(__file__).with_name("commerce_console.css").read_text(encoding="utf-8")
+STYLE += "\n" + Path(__file__).with_name("margin_experiments.css").read_text(encoding="utf-8")
 STYLE_HASH = base64.b64encode(hashlib.sha256(STYLE.encode()).digest()).decode()
 CSP = (
     f"default-src 'none'; style-src 'sha256-{STYLE_HASH}'; "
@@ -99,6 +102,18 @@ ACTION_LABELS = {
     AuditAction.BILLING_REFUND_CREATE: "商业化 · 新建退款核验工单",
     AuditAction.BILLING_REFUND_APPROVE: "商业化 · 四眼核准退款核验单",
     AuditAction.BILLING_REFUND_REJECT: "商业化 · 四眼驳回退款核验单",
+    AuditAction.MARGIN_SNAPSHOT_IMPORT: "净毛利驾驶舱 · 导入对账快照",
+    AuditAction.MARGIN_SCHEDULE_UPDATE: "净毛利驾驶舱 · 追加费率成本版本",
+    AuditAction.EXPERIMENT_PROPOSE: "中立实验台 · 提交实验提案",
+    AuditAction.EXPERIMENT_GUARD_BLOCKED: "中立实验台 · ADR-0018 红线拦截",
+    AuditAction.EXPERIMENT_APPROVE: "中立实验台 · 四眼批准提案",
+    AuditAction.EXPERIMENT_REJECT: "中立实验台 · 四眼驳回提案",
+    AuditAction.EXPERIMENT_CANCEL: "中立实验台 · 撤销提案",
+    AuditAction.EXPERIMENT_ACTIVATE: "中立实验台 · 激活上线",
+    AuditAction.EXPERIMENT_KILL: "中立实验台 · 一键熔断 (Kill Switch)",
+    AuditAction.EXPERIMENT_METRICS_IMPORT: "中立实验台 · 导入脱敏聚合指标",
+    AuditAction.KB_TRIAGE_CREATE: "知识库分诊 · 新建分诊工单",
+    AuditAction.KB_TRIAGE_TRANSITION: "知识库分诊 · 推进分诊工单",
 }
 RESULT_LABELS = {AuditResult.SUCCESS: "成功", AuditResult.DENIED: "拒绝"}
 CASE_ACTION_LABELS = {"claim": "认领", "advance": "推进", "confirm": "确认草稿", "reject": "驳回草稿"}
@@ -125,6 +140,8 @@ class NavContext:
     growth_desk: bool = False
     billing_desk: bool = False
     commerce_desk: bool = False
+    margin_desk: bool = False
+    experiments_desk: bool = False
     hk_release: bool = False
     content_actors: tuple[str, str] | None = None
     review_visible: Callable[[Session], bool] | None = None
@@ -145,7 +162,22 @@ def csrf_field(token: str) -> str:
     return f'<input type="hidden" name="csrf" value="{escape(token, quote=True)}">'
 
 
-def _nav_active(current_path: str, target: str) -> str:
+def _resolve_active_nav(current_path: str, targets: list[str]) -> str:
+    """Longest-prefix match so `/admin/commerce/margin` never double-highlights `/admin/commerce`."""
+    best = ""
+    for target in targets:
+        if target == "/":
+            if current_path == "/" and len(target) > len(best):
+                best = target
+        elif current_path == target or current_path.startswith(target + "/"):
+            if len(target) > len(best):
+                best = target
+    return best
+
+
+def _nav_active(current_path: str, target: str, *, active_target: str | None = None) -> str:
+    if active_target is not None:
+        return ' aria-current="page"' if target == active_target else ""
     if target == "/":
         return ' aria-current="page"' if current_path == "/" else ""
     if current_path == target or current_path.startswith(target + "/"):
@@ -195,6 +227,10 @@ def _nav_groups(session: Session, ctx: NavContext) -> list[tuple[str, list[tuple
         growth_items.append(("/admin/billing", "商业化与售后", "Apple IAP 订阅查询、兑换码哈希登记与四眼退款核验"))
     if ctx.commerce_desk and role in BILLING_READ_ROLES:
         growth_items.append(("/admin/commerce", "Commerce 交易台", "三本账对账差异、跨订单异常聚合、停新售与 /redeem 核销入口"))
+    if ctx.margin_desk and role in MARGIN_READ_ROLES:
+        growth_items.append(("/admin/commerce/margin", "五维净毛利驾驶舱", "五条收入线净毛利、通道费对比、三主体隔离结算与 9 类红线异常"))
+    if ctx.experiments_desk and role in EXPERIMENT_READ_ROLES:
+        growth_items.append(("/admin/experiments", "ADR-0018 中立实验台", "佣金物理隔离、30+ 官方场馆零返佣锁死与四眼审批实验台"))
     if growth_items:
         groups.append(("增长与商业化", growth_items))
 
@@ -250,6 +286,8 @@ def page(
             growth_desk=base_ctx.growth_desk,
             billing_desk=base_ctx.billing_desk,
             commerce_desk=base_ctx.commerce_desk,
+            margin_desk=base_ctx.margin_desk,
+            experiments_desk=base_ctx.experiments_desk,
             hk_release=base_ctx.hk_release,
             content_actors=base_ctx.content_actors,
             review_visible=base_ctx.review_visible,
@@ -277,10 +315,16 @@ def page(
             f'<span class="wb-logout-short" aria-hidden="true">退出</span></button></form>'
             f'</div>'
         )
+        nav_groups = _nav_groups(session, ctx)
+        active_target = _resolve_active_nav(
+            ctx.path,
+            [url for _group_title, items in nav_groups for url, _label, _note in items],
+        )
         groups_html = []
-        for group_title, items in _nav_groups(session, ctx):
+        for group_title, items in nav_groups:
             links = "".join(
-                f'<a class="wb-nav-link" href="{escape(url, quote=True)}"{_nav_active(ctx.path, url)}>'
+                f'<a class="wb-nav-link" href="{escape(url, quote=True)}"'
+                f'{_nav_active(ctx.path, url, active_target=active_target)}>'
                 f'{escape(label)}</a>'
                 for url, label, _note in items
             )
@@ -536,6 +580,18 @@ def audit_page(session: Session, events: tuple[AuditEvent, ...], filters: dict[s
             target = f'商业化 <code>{escape(event.billing_ref)}</code>'
         if event.billing_reason is not None:
             action = f'{action}<br>原因：{escape(event.billing_reason)}'
+        if event.margin_ref is not None:
+            target = f'净毛利 <code>{escape(event.margin_ref)}</code>'
+        if event.margin_reason is not None:
+            action = f'{action}<br>原因：{escape(event.margin_reason)}'
+        if event.experiment_ref is not None:
+            target = f'中立实验 <code>{escape(event.experiment_ref)}</code>'
+        if event.experiment_reason is not None:
+            action = f'{action}<br>原因：{escape(event.experiment_reason)}'
+        if event.kb_triage_ref is not None:
+            target = f'知识库分诊 <code>{escape(event.kb_triage_ref)}</code>'
+        if event.kb_triage_reason is not None:
+            action = f'{action}<br>原因：{escape(event.kb_triage_reason)}'
         rows.append(f'<tr><td><time>{timestamp}</time></td><td>{action}</td><td>{actor}</td>'
                     f'<td>{target}</td><td>{case_id}</td><td>{RESULT_LABELS[event.result]}</td></tr>')
     return page("审计日志", f'''

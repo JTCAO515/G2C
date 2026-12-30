@@ -23,7 +23,7 @@ from .store import Account, AuditAction, AuditEvent, AuditResult, CaseAuditDetai
 DATABASE_VARIABLE = "JT_WORKBENCH_DATABASE_URL"
 MIGRATION_ROLE = "jt_workbench_owner"
 RUNTIME_ROLE = "jt_workbench_runtime"
-SCHEMA_VERSION = 10
+SCHEMA_VERSION = 11
 LOCK_ID = 0x4A54574F524B
 ACCOUNT_COLUMNS = "username, role, password_salt, password_digest, enabled"
 
@@ -49,7 +49,8 @@ def _installed_versions(db: Connection) -> list[int]:
     for table, number in (("case_audit_version", 2), ("operations_audit_version", 3), ("password_auth_version", 4),
                           ("beta_roster_audit_version", 5), ("signin_admin_audit_version", 6),
                           ("workbench_v2_ow1_version", 7), ("workbench_v2_ow2_version", 8),
-                          ("workbench_v2_ow3_version", 9), ("workbench_v2_ow4_version", 10)):
+                          ("workbench_v2_ow3_version", 9), ("workbench_v2_ow4_version", 10),
+                          ("workbench_v3_ops_version", 11)):
         qualified = f"jt_workbench.{table}"
         has_extension, = db.execute("SELECT to_regclass(%s) IS NOT NULL", (qualified,)).fetchone()
         if has_extension:
@@ -134,6 +135,10 @@ class PostgresStore:
         """Return the active transaction connection for OW4 concierge/growth/billing repositories (caller holds `locked()`)."""
         return self._transaction.get()
 
+    def v3_connection(self) -> Connection:
+        """Return the active transaction connection for jtadmin 3.0 margin/experiments/triage repositories."""
+        return self._transaction.get()
+
     def check_ready(self) -> None:
         with self.locked():
             db = self._db()
@@ -152,7 +157,9 @@ class PostgresStore:
             for table in ("jt_workbench.picks_snapshots", "jt_workbench.picks_audit",
                           "jt_workbench.early_access_audit", "jt_workbench.feedback_audit",
                           "jt_workbench.switch_audit", "jt_workbench.concierge_audit",
-                          "jt_workbench.growth_postcard_attributions", "jt_workbench.billing_audit"):
+                          "jt_workbench.growth_postcard_attributions", "jt_workbench.billing_audit",
+                          "jt_workbench.margin_cost_schedules", "jt_workbench.margin_audit",
+                          "jt_workbench.experiment_audit", "jt_workbench.kb_triage_audit"):
                 append_ok, append_unsafe = db.execute("""
                     SELECT has_table_privilege(%s, 'SELECT')
                            AND has_table_privilege(%s, 'INSERT'),
@@ -178,6 +185,22 @@ class PostgresStore:
                 )),
                 ("jt_workbench.billing_refund_tickets", (
                     "ticket_id", "account_id", "order_ref_mask", "product_tier", "reason", "author", "created_at",
+                )),
+                ("jt_workbench.margin_reconciliation_snapshots", (
+                    "id", "period_day", "legal_entity", "revenue_line", "rail_code", "mode", "currency", "source_label",
+                )),
+                ("jt_workbench.experiments", (
+                    "exp_id", "experiment_key", "title", "surface", "platform", "hypothesis",
+                    "bucket_unit", "traffic_bps", "start_date", "end_date", "config_json", "config_sha256",
+                    "neutrality_verified", "uses_commission_features", "targets_official_only_affiliate",
+                    "author", "created_at",
+                )),
+                ("jt_workbench.experiment_metric_snapshots", (
+                    "id", "exp_id", "variant_key", "day",
+                )),
+                ("jt_workbench.kb_triage_tickets", (
+                    "ticket_id", "asset_kind", "asset_id", "city_slug", "triage_kind",
+                    "severity", "summary", "created_by", "created_at",
                 )),
             ):
                 bad_grant, = db.execute("""
@@ -269,10 +292,12 @@ class PostgresStore:
                 signin_account, signin_reason, picks_ref, picks_reason,
                 early_access_ref, early_access_reason,
                 feedback_ref, feedback_reason, switch_key, switch_reason,
-                concierge_ref, concierge_reason, growth_ref, billing_ref, billing_reason
+                concierge_ref, concierge_reason, growth_ref, billing_ref, billing_reason,
+                margin_ref, margin_reason, experiment_ref, experiment_reason,
+                kb_triage_ref, kb_triage_reason
             ) VALUES (
                 %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
-                %s, %s, %s, %s, %s
+                %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
             )
         """, (event.timestamp, event.action, event.actor, event.case_id, event.result, event.staff_target,
               event.signal_reference, detail.action if detail else None, detail.step_id if detail else None,
@@ -282,7 +307,9 @@ class PostgresStore:
               event.early_access_ref, event.early_access_reason,
               event.feedback_ref, event.feedback_reason, event.switch_key, event.switch_reason,
               event.concierge_ref, event.concierge_reason, event.growth_ref,
-              event.billing_ref, event.billing_reason))
+              event.billing_ref, event.billing_reason,
+              event.margin_ref, event.margin_reason, event.experiment_ref, event.experiment_reason,
+              event.kb_triage_ref, event.kb_triage_reason))
 
     def audit_events(self) -> tuple[AuditEvent, ...]:
         events = []
@@ -292,7 +319,9 @@ class PostgresStore:
                    signin_account, signin_reason, picks_ref, picks_reason,
                    early_access_ref, early_access_reason,
                    feedback_ref, feedback_reason, switch_key, switch_reason,
-                   concierge_ref, concierge_reason, growth_ref, billing_ref, billing_reason
+                   concierge_ref, concierge_reason, growth_ref, billing_ref, billing_reason,
+                   margin_ref, margin_reason, experiment_ref, experiment_reason,
+                   kb_triage_ref, kb_triage_reason
             FROM jt_workbench.audit ORDER BY id
         """):
             timestamp, action, actor, case_id, result, staff_target, reference, *fields = row
@@ -302,7 +331,8 @@ class PostgresStore:
                                      AuditResult(result), staff_target, reference, detail, operations,
                                      fields[6], fields[7], fields[8], fields[9], fields[10], fields[11],
                                      fields[12], fields[13], fields[14], fields[15],
-                                     fields[16], fields[17], fields[18], fields[19], fields[20]))
+                                     fields[16], fields[17], fields[18], fields[19], fields[20],
+                                     fields[21], fields[22], fields[23], fields[24], fields[25], fields[26]))
         return tuple(events)
 
     def seed(self, signals: tuple[Signal, ...]) -> None:

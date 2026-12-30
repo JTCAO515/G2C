@@ -27,26 +27,36 @@ import hashlib
 import json
 import math
 import re
-from dataclasses import dataclass
+from asyncio import to_thread
+from collections import Counter
+from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from html import escape
 from pathlib import Path
-from threading import Lock
-from typing import Any
+import secrets
+from threading import Lock, RLock
+from typing import TYPE_CHECKING, Any
 from urllib.parse import quote, urlencode, urlsplit
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import JSONResponse, RedirectResponse, Response
 
 from . import facts_console, pages
-from .auth import Auth
+from .auth import AccessDenied, Auth
+from .commerce_console import scrub_pii
 from .picks_protocol import china_today
-from .rbac import KNOWLEDGE_READ_ROLES
-from .store import AuditAction, AuditEvent
+from .rbac import KNOWLEDGE_READ_ROLES, KNOWLEDGE_TRIAGE_WRITE_ROLES
+from .store import AuditAction, AuditEvent, AuditResult, Role, Session
+
+if TYPE_CHECKING:
+    from .postgres import PostgresStore
 
 PATH = "/admin/knowledge"
 SUMMARY_JSON_PATH = "/admin/knowledge/summary.json"
+TRIAGE_TICKETS_PATH = "/admin/knowledge/triage/tickets"
 EXPIRING_DAYS = 14
+URGENT_72H_DAYS = 3
+TEMP_NOTICE_MAX_SPAN_DAYS = 21
 PAGE_SIZE = 30
 MAX_PAGE = 10_000
 MAX_QUERY_LEN = 96
@@ -61,18 +71,56 @@ SIDECAR_LANGS: tuple[str, ...] = ("fr", "ja", "ru", "es", "ko", "de")
 
 TABS: dict[str, str] = {
     "overview": "总览矩阵",
+    "triage": "冲突与到期分诊",
     "places": "城市与地点",
     "bookings": "景区预约",
     "domains": "垂直知识库",
+}
+
+TRIAGE_QUEUES: dict[str, str] = {
+    "expiring_14d": "14 天内到期与已过期（含临时公告）",
+    "conflicts": "conflicts 待消歧冲突条目",
+    "recheck": "needs_recheck_fields 待复核清单",
+    "missing_coords": "缺坐标与非 CC0 坐标待补全",
+    "all": "全部待分诊项",
+}
+
+TRIAGE_SEVERITY_LABELS: dict[str, str] = {
+    "p0_expired": "P0 已过期",
+    "p0_72h": "P0 72h 极急",
+    "p1_14d": "P1 14 天内到期",
+    "p1_conflict": "P1 冲突消歧",
+    "p2_recheck": "P2 待复核字段",
+    "p2_coords": "P2 缺坐标/非 CC0",
+}
+
+DOMAIN_TRIAGE_LABELS: dict[str, str] = {
+    "conflicts": "仅含待消歧冲突 (conflicts)",
+    "recheck": "仅含待复核字段 (needs_recheck)",
+    "expiring": "仅已过期或 14 天内到期",
+    "dual_verified": "仅双源交叉核验 (dual_verified)",
 }
 
 PLACE_SCOPE_LABELS: dict[str, str] = {
     "": "全部官方地点",
     "lio_picks": "仅 Lio's Picks",
     "official_only": "仅零佣金官方专属 (ADR-0018)",
+    "wgs84_cc0": "仅已核 WGS-84 (CC0) 坐标",
     "missing_coords": "仅无坐标待补全",
+    "hotels_with_card": "仅已配酒店分店卡",
+    "hotels_missing_card": "仅缺酒店分店卡待补全",
     "community": "仅 S3 社区隔离线索",
 }
+
+TRIAGE_TICKET_STATES: tuple[str, ...] = ("open", "in_progress", "resolved", "dismissed")
+TRIAGE_TICKET_STATE_LABELS: dict[str, str] = {
+    "open": "待认领",
+    "in_progress": "处理中",
+    "resolved": "已解决",
+    "dismissed": "已忽略",
+}
+TRIAGE_KINDS: tuple[str, ...] = ("conflict", "expiring", "missing_coords", "recheck")
+TRIAGE_ASSET_KINDS: tuple[str, ...] = ("domain_entry", "booking", "place")
 
 FRESHNESS_LABELS: dict[str, str] = {
     "expired": "已过期",
@@ -185,6 +233,8 @@ DOMAIN_DISPLAY_FALLBACK: dict[str, str] = {
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,127}$")
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,191}$")
+FIELD_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$")
+HEX32_RE = re.compile(r"^[0-9a-f]{32}$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 _CACHE_LOCK = Lock()
@@ -269,6 +319,12 @@ class PlaceRecord:
     i18n_langs: tuple[str, ...]
     i18n_previews: tuple[PlaceI18nPreview, ...]
     source_file: str
+    coord_license: str = ""
+    is_wgs84_cc0: bool = False
+    has_hotel_ops_card: bool = False
+    linked_hotel_card_ids: tuple[str, ...] = ()
+    dual_verified: bool | None = None
+    conflicts: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -301,6 +357,8 @@ class BookingRuleRecord:
     freshness_state: str
     days_remaining: int | None
     source_file: str
+    dual_verified: bool | None = None
+    conflicts: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -340,6 +398,7 @@ class DomainEntryRecord:
     freshness_state: str
     days_remaining: int | None
     source_file: str
+    dual_verified: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -355,6 +414,15 @@ class CityCoverageSummary:
     bookings_count: int
     full_8lang_count: int
     i18n_8lang_pct: float
+    wgs84_coords_count: int = 0
+    wgs84_cc0_count: int = 0
+    wgs84_non_cc0_count: int = 0
+    gcj02_coords_count: int = 0
+    wgs84_coverage_pct: float = 0.0
+    total_coords_pct: float = 0.0
+    hotels_count: int = 0
+    hotel_cards_covered_count: int = 0
+    hotel_cards_coverage_pct: float | None = None
 
 
 @dataclass(frozen=True)
@@ -408,6 +476,39 @@ def _is_real_int(val: Any) -> bool:
 
 def _is_real_number(val: Any) -> bool:
     return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val)
+
+
+def _extract_dual_verified(raw: dict[str, Any], sf: dict[str, Any] | None = None) -> bool | None:
+    """Forward-compatible boolean extractor for Carbon-vs-Codex dual-source verification."""
+    val = raw.get("dual_verified")
+    if isinstance(val, bool):
+        return val
+    if isinstance(sf, dict):
+        sf_val = sf.get("dual_verified")
+        if isinstance(sf_val, bool):
+            return sf_val
+    return None
+
+
+def is_temporary_announcement(
+    checked_on: date | None,
+    expires_on: date | None,
+    update_cadence: str = "",
+) -> bool:
+    """Flag short-lived event/holiday notices so operators never reuse expired temporary promises."""
+    if update_cadence == "event_driven":
+        return True
+    if checked_on is not None and expires_on is not None:
+        return (expires_on - checked_on).days <= TEMP_NOTICE_MAX_SPAN_DAYS
+    return False
+
+
+def _expiring_severity(freshness_state: str, days_remaining: int | None) -> str:
+    if freshness_state == "expired" or (days_remaining is not None and days_remaining <= 0):
+        return "p0_expired"
+    if days_remaining is not None and days_remaining <= URGENT_72H_DAYS:
+        return "p0_72h"
+    return "p1_14d"
 
 
 def _safe_https_url(raw: Any) -> str | None:
@@ -586,6 +687,7 @@ def _dir_fingerprint(knowledge_root: Path, fact_dir: Path | None) -> str:
         knowledge_root / "places" / "i18n",
         knowledge_root / "places" / "picks",
         knowledge_root / "places" / "community",
+        knowledge_root / "hotels",
         knowledge_root / "attractions",
         knowledge_root / "domains",
         knowledge_root / "sourcing",
@@ -650,14 +752,17 @@ def _parse_place_dict(
     aliases_zh = _str_tuple(raw.get("aliases_zh"))
     aliases_en = _str_tuple(raw.get("aliases_en"))
 
-    # Coordinates (strictly distinguish GCJ-02 from WGS-84 reference points)
+    # Coordinates (strictly distinguish GCJ-02 from WGS-84 CC0 reference points; flag non-CC0 / ODbL)
     lat: float | None = None
     lng: float | None = None
     coord_source = ""
     coord_system = ""
+    coord_license = ""
+    is_wgs84_cc0 = False
     loc = raw.get("location")
     if isinstance(loc, dict):
         coord_source = _clean_str(loc.get("coord_source") or loc.get("method"))
+        coord_license = _clean_str(loc.get("license"))
         if isinstance(loc.get("gcj02"), dict):
             pt = loc["gcj02"]
             inferred_system = "GCJ-02"
@@ -673,6 +778,15 @@ def _parse_place_dict(
             if _is_real_number(raw_lat) and _is_real_number(raw_lng):
                 lat, lng = float(raw_lat), float(raw_lng)
                 coord_system = inferred_system
+                if coord_system == "WGS-84":
+                    src_l = coord_source.casefold()
+                    lic_l = coord_license.casefold()
+                    is_wgs84_cc0 = (
+                        ("cc0" in lic_l or src_l.startswith("wikidata"))
+                        and "osm" not in src_l
+                        and "openstreetmap" not in src_l
+                        and "odbl" not in lic_l
+                    )
 
     # Ticket info
     ticket = raw.get("ticket") if isinstance(raw.get("ticket"), dict) else {}
@@ -818,6 +932,10 @@ def _parse_place_dict(
         i18n_langs=tuple(covered_langs),
         i18n_previews=tuple(previews),
         source_file=source_file,
+        coord_license=coord_license,
+        is_wgs84_cc0=is_wgs84_cc0,
+        dual_verified=_extract_dual_verified(raw),
+        conflicts=_str_tuple(raw.get("conflicts")),
     )
 
 
@@ -920,6 +1038,8 @@ def _load_booking_rules(
                 freshness_state=freshness_state,
                 days_remaining=days_remaining,
                 source_file=rel_label,
+                dual_verified=_extract_dual_verified(raw),
+                conflicts=_str_tuple(raw.get("conflicts")),
             )
         )
 
@@ -1062,6 +1182,7 @@ def _load_domains_packs(
                         freshness_state=freshness_state,
                         days_remaining=days_remaining,
                         source_file=rel_label,
+                        dual_verified=_extract_dual_verified(item, sf),
                     )
                 )
 
@@ -1617,6 +1738,43 @@ def _build_knowledge_snapshot(
         )
     )
 
+    # 6b. Dynamic hotel ops card association (dual-key `main_place_id` / `place_id`, deduplicated per hotel).
+    official_hotel_ids: set[str] = {p.place_id for p in places if p.category == "hotel"}
+    hotel_cards_by_place: dict[str, list[str]] = {}
+    for e in all_domain_entries:
+        sf = e.structured_facts
+        if not sf:
+            continue
+        pid = _clean_str(sf.get("main_place_id") or sf.get("place_id"))
+        if pid and pid in official_hotel_ids:
+            hotel_cards_by_place.setdefault(pid, []).append(e.entry_id)
+    # Optional future `knowledge/hotels/*.v1.json` directory scan.
+    hotels_dir = root / "hotels"
+    if hotels_dir.is_dir() and not hotels_dir.is_symlink():
+        for hpath in sorted(hotels_dir.glob("*.v1.json"), key=lambda p: p.name):
+            hdoc, _ = _read_json_safe(hpath, hotels_dir, f"hotels/{hpath.name}", warnings)
+            if isinstance(hdoc, dict) and isinstance(hdoc.get("entries"), list):
+                for item in hdoc["entries"]:
+                    if not isinstance(item, dict):
+                        continue
+                    eid = _clean_str(item.get("id"))
+                    sf = item.get("structured_facts") if isinstance(item.get("structured_facts"), dict) else {}
+                    pid = _clean_str(sf.get("main_place_id") or sf.get("place_id") or item.get("main_place_id") or item.get("place_id"))
+                    if eid and pid and pid in official_hotel_ids:
+                        hotel_cards_by_place.setdefault(pid, []).append(eid)
+    if hotel_cards_by_place:
+        places = [
+            replace(
+                p,
+                has_hotel_ops_card=True,
+                linked_hotel_card_ids=tuple(sorted(set(hotel_cards_by_place[p.place_id]))),
+            )
+            if p.place_id in hotel_cards_by_place
+            else p
+            for p in places
+        ]
+    del official_hotel_ids, hotel_cards_by_place
+
     # 7. City coverage matrix (official cities)
     by_city: dict[str, list[PlaceRecord]] = {}
     for p in places:
@@ -1632,14 +1790,25 @@ def _build_knowledge_snapshot(
     for slug in sorted(by_city, key=lambda c: (-len(by_city[c]), c)):
         c_places = by_city[slug]
         czh, cen = city_names_from_docs.get(slug) or _city_names(slug)
+        total_n = len(c_places)
         full_8 = sum(1 for p in c_places if len(p.i18n_langs) >= len(SUPPORTED_LANGS))
-        pct = round((full_8 / len(c_places)) * 100.0, 1) if c_places else 0.0
+        pct = round((full_8 / total_n) * 100.0, 1) if total_n else 0.0
+        wgs_n = sum(1 for p in c_places if p.lat is not None and p.lng is not None and p.coord_system == "WGS-84")
+        wgs_cc0_n = sum(1 for p in c_places if p.is_wgs84_cc0)
+        wgs_non_cc0_n = wgs_n - wgs_cc0_n
+        gcj_n = sum(1 for p in c_places if p.lat is not None and p.lng is not None and p.coord_system == "GCJ-02")
+        wgs_pct = round((wgs_n / total_n) * 100.0, 1) if total_n else 0.0
+        tot_coords_pct = round(((wgs_n + gcj_n) / total_n) * 100.0, 1) if total_n else 0.0
+        c_hotels = [p for p in c_places if p.category == "hotel"]
+        hotels_n = len(c_hotels)
+        covered_hotels_n = sum(1 for p in c_hotels if p.has_hotel_ops_card)
+        hotels_pct = round((covered_hotels_n / hotels_n) * 100.0, 1) if hotels_n else None
         city_summaries.append(
             CityCoverageSummary(
                 slug=slug,
                 name_zh=czh,
                 name_en=cen,
-                places_count=len(c_places),
+                places_count=total_n,
                 lio_picks_count=sum(1 for p in c_places if p.is_lio_pick),
                 official_only_count=sum(1 for p in c_places if p.official_only),
                 missing_coords_count=sum(1 for p in c_places if p.lat is None or p.lng is None),
@@ -1647,6 +1816,15 @@ def _build_knowledge_snapshot(
                 bookings_count=bookings_by_city.get(slug, 0),
                 full_8lang_count=full_8,
                 i18n_8lang_pct=pct,
+                wgs84_coords_count=wgs_n,
+                wgs84_cc0_count=wgs_cc0_n,
+                wgs84_non_cc0_count=wgs_non_cc0_n,
+                gcj02_coords_count=gcj_n,
+                wgs84_coverage_pct=wgs_pct,
+                total_coords_pct=tot_coords_pct,
+                hotels_count=hotels_n,
+                hotel_cards_covered_count=covered_hotels_n,
+                hotel_cards_coverage_pct=hotels_pct,
             )
         )
 
@@ -1678,13 +1856,43 @@ def _build_knowledge_snapshot(
             )
         )
 
-    # 9. Counts & freshness alerts
+    # 9. Counts & freshness alerts (unified across places + bookings + domain_entries)
+    expired_places = sum(1 for p in places if p.freshness_state == "expired")
+    expiring_places = sum(1 for p in places if p.freshness_state == "expiring")
     expired_bookings = sum(1 for r in bookings if r.freshness_state == "expired")
     expiring_bookings = sum(1 for r in bookings if r.freshness_state == "expiring")
     expired_domains = sum(1 for e in all_domain_entries if e.freshness_state == "expired")
     expiring_domains = sum(1 for e in all_domain_entries if e.freshness_state == "expiring")
-    expired_total = expired_bookings + expired_domains
-    expiring_total = expiring_bookings + expiring_domains
+    expired_total = expired_places + expired_bookings + expired_domains
+    expiring_total = expiring_places + expiring_bookings + expiring_domains
+
+    expiring_72h = (
+        sum(1 for p in places if p.freshness_state == "expiring" and p.days_remaining is not None and 1 <= p.days_remaining <= URGENT_72H_DAYS)
+        + sum(1 for r in bookings if r.freshness_state == "expiring" and r.days_remaining is not None and 1 <= r.days_remaining <= URGENT_72H_DAYS)
+        + sum(1 for e in all_domain_entries if e.freshness_state == "expiring" and e.days_remaining is not None and 1 <= e.days_remaining <= URGENT_72H_DAYS)
+    )
+    temp_announcements_14d = sum(
+        1 for e in all_domain_entries
+        if e.freshness_state in ("expired", "expiring")
+        and is_temporary_announcement(e.checked_on, e.expires_on, e.update_cadence)
+    )
+
+    conflicts_entries = (
+        sum(1 for e in all_domain_entries if e.conflicts)
+        + sum(1 for p in places if p.conflicts)
+        + sum(1 for r in bookings if r.conflicts)
+    )
+    recheck_entries = sum(1 for e in all_domain_entries if e.needs_recheck_fields)
+    recheck_fields_total = sum(len(e.needs_recheck_fields) for e in all_domain_entries)
+
+    wgs84_places = sum(1 for p in places if p.lat is not None and p.lng is not None and p.coord_system == "WGS-84")
+    wgs84_cc0_places = sum(1 for p in places if p.is_wgs84_cc0)
+    wgs84_non_cc0_places = wgs84_places - wgs84_cc0_places
+    gcj02_places = sum(1 for p in places if p.lat is not None and p.lng is not None and p.coord_system == "GCJ-02")
+    hotels_total = sum(1 for p in places if p.category == "hotel")
+    hotels_with_ops_card = sum(1 for p in places if p.category == "hotel" and p.has_hotel_ops_card)
+    dual_verified_entries = sum(1 for e in all_domain_entries if e.dual_verified is True)
+    dual_verified_places = sum(1 for p in places if p.dual_verified is True)
 
     official_fact_total = (
         sum(1 for p in places if p.evidence_type == "official_fact")
@@ -1706,6 +1914,12 @@ def _build_knowledge_snapshot(
     counts = {
         "cities": len(city_summaries),
         "places": len(places),
+        "wgs84_places": wgs84_places,
+        "wgs84_cc0_places": wgs84_cc0_places,
+        "wgs84_non_cc0_places": wgs84_non_cc0_places,
+        "gcj02_places": gcj02_places,
+        "hotels_total": hotels_total,
+        "hotels_with_ops_card": hotels_with_ops_card,
         "lio_picks": sum(1 for p in places if p.is_lio_pick),
         "official_only_places": sum(1 for p in places if p.official_only),
         "missing_coords_places": sum(1 for p in places if p.lat is None or p.lng is None),
@@ -1723,9 +1937,16 @@ def _build_knowledge_snapshot(
         "official_fact_entries": official_fact_total,
         "community_experience_entries": community_exp_total,
         "unverified_lead_entries": unverified_total,
+        "conflicts_entries": conflicts_entries,
+        "recheck_entries": recheck_entries,
+        "recheck_fields_total": recheck_fields_total,
         "expired": expired_total,
+        "expiring_72h": expiring_72h,
         "expiring_14d": expiring_total,
+        "temp_announcements_expiring_14d": temp_announcements_14d,
         "freshness_alerts": expired_total + expiring_total,
+        "dual_verified_entries": dual_verified_entries,
+        "dual_verified_places": dual_verified_places,
         "i18n_langs_loaded": len(all_loaded_langs),
         "i18n_full_8lang_places": full_8lang_places,
     }
@@ -1753,8 +1974,335 @@ def _build_knowledge_snapshot(
 
 
 # ---------------------------------------------------------------------------
+# KB Conflict / Expiry / Missing-Coords Triage Ticket Store (Migration 011)
+# ---------------------------------------------------------------------------
+
+class KbTriageError(ValueError):
+    """Invalid KB triage ticket input."""
+
+
+class KbTriageConflict(KbTriageError):
+    """Invalid KB triage ticket state transition."""
+
+
+@dataclass(frozen=True)
+class KbTriageTicket:
+    ticket_id: str
+    asset_kind: str
+    asset_id: str
+    city_slug: str
+    triage_kind: str
+    severity: str
+    summary: str
+    state: str
+    assignee: str | None
+    created_by: str
+    created_at: int
+    updated_by: str | None = None
+    updated_at: int | None = None
+    resolution_note: str | None = None
+
+
+@dataclass(frozen=True)
+class KbTriageAuditEntry:
+    timestamp: int
+    actor: str
+    action: str
+    ticket_ref: str
+    outcome: str
+    note: str | None
+
+
+class KbTriageStore:
+    """Repository for `/admin/knowledge` conflict/expiry/missing-coords triage workflow tickets."""
+
+    def __init__(self, *, pg: PostgresStore | None = None) -> None:
+        self._pg = pg
+        self._lock = RLock()
+        self._tickets: dict[str, KbTriageTicket] = {}
+        self._audit: list[KbTriageAuditEntry] = []
+
+    def _db(self):
+        assert self._pg is not None
+        return self._pg.v3_connection()
+
+    def _record_audit(
+        self, now: int, actor: str, action: str, ticket_ref: str, outcome: str, note: str | None = None,
+    ) -> None:
+        safe_note = scrub_pii(note, max_len=280) if note else None
+        if self._pg is not None:
+            self._db().execute(
+                "INSERT INTO jt_workbench.kb_triage_audit "
+                "(timestamp, actor, action, ticket_ref, outcome, note) VALUES (%s, %s, %s, %s, %s, %s)",
+                (now, actor, action, ticket_ref, outcome, safe_note),
+            )
+        else:
+            self._audit.append(KbTriageAuditEntry(now, actor, action, ticket_ref, outcome, safe_note))
+
+    def list_tickets(self, *, state: str = "all", limit: int = 100) -> tuple[KbTriageTicket, ...]:
+        bounded = max(1, min(limit, 300))
+        with self._lock:
+            if self._pg is not None:
+                if state != "all":
+                    rows = self._db().execute(
+                        "SELECT ticket_id, asset_kind, asset_id, city_slug, triage_kind, severity, summary, "
+                        "state, assignee, created_by, created_at, updated_by, updated_at, resolution_note "
+                        "FROM jt_workbench.kb_triage_tickets WHERE state = %s ORDER BY created_at DESC LIMIT %s",
+                        (state, bounded),
+                    ).fetchall()
+                else:
+                    rows = self._db().execute(
+                        "SELECT ticket_id, asset_kind, asset_id, city_slug, triage_kind, severity, summary, "
+                        "state, assignee, created_by, created_at, updated_by, updated_at, resolution_note "
+                        "FROM jt_workbench.kb_triage_tickets ORDER BY created_at DESC LIMIT %s",
+                        (bounded,),
+                    ).fetchall()
+                return tuple(KbTriageTicket(*r) for r in rows)
+            items = [t for t in self._tickets.values() if state == "all" or t.state == state]
+            items.sort(key=lambda t: t.created_at, reverse=True)
+            return tuple(items[:bounded])
+
+    def recent_audit(self, *, limit: int = 50) -> tuple[KbTriageAuditEntry, ...]:
+        bounded = max(1, min(limit, 200))
+        with self._lock:
+            if self._pg is not None:
+                rows = self._db().execute(
+                    "SELECT timestamp, actor, action, ticket_ref, outcome, note "
+                    "FROM jt_workbench.kb_triage_audit ORDER BY id DESC LIMIT %s",
+                    (bounded,),
+                ).fetchall()
+                return tuple(KbTriageAuditEntry(*r) for r in rows)
+            return tuple(reversed(self._audit[-bounded:]))
+
+    def create_ticket(
+        self,
+        auth: Auth,
+        actor: str,
+        role: Role,
+        *,
+        asset_kind: str,
+        asset_id: str,
+        city_slug: str,
+        triage_kind: str,
+        severity: str,
+        summary: str,
+    ) -> KbTriageTicket:
+        rejection: Exception | None = None
+        created: KbTriageTicket | None = None
+        with auth.store.locked(), self._lock:
+            now = int(auth.clock())
+            if role not in KNOWLEDGE_TRIAGE_WRITE_ROLES:
+                self._record_audit(now, actor, "create", "triage:denied_role", "denied", "role_not_allowed")
+                auth.store.append_audit(AuditEvent(
+                    now, AuditAction.KB_TRIAGE_CREATE, actor,
+                    result=AuditResult.DENIED, kb_triage_ref="triage:denied_role",
+                    kb_triage_reason="role_not_allowed",
+                ))
+                rejection = AccessDenied()
+            else:
+                try:
+                    ak = asset_kind.strip()
+                    aid = asset_id.strip()
+                    cslug = city_slug.strip()
+                    tk = triage_kind.strip()
+                    sev = severity.strip()
+                    clean_sum = scrub_pii(summary, max_len=280)
+                    if ak not in TRIAGE_ASSET_KINDS:
+                        raise KbTriageError("invalid_asset_kind")
+                    if not ID_RE.fullmatch(aid):
+                        raise KbTriageError("invalid_asset_id")
+                    if cslug and not SLUG_RE.fullmatch(cslug):
+                        raise KbTriageError("invalid_city_slug")
+                    if tk not in TRIAGE_KINDS:
+                        raise KbTriageError("invalid_triage_kind")
+                    if sev not in TRIAGE_SEVERITY_LABELS:
+                        raise KbTriageError("invalid_severity")
+                    if not clean_sum:
+                        raise KbTriageError("summary_required")
+                except KbTriageError as exc:
+                    code = str(exc)
+                    self._record_audit(now, actor, "create", "triage:invalid", "invalid", code)
+                    auth.store.append_audit(AuditEvent(
+                        now, AuditAction.KB_TRIAGE_CREATE, actor,
+                        result=AuditResult.DENIED, kb_triage_ref="triage:invalid",
+                        kb_triage_reason=code,
+                    ))
+                    rejection = exc
+                else:
+                    tid = secrets.token_hex(16)
+                    ticket = KbTriageTicket(
+                        ticket_id=tid,
+                        asset_kind=ak,
+                        asset_id=aid,
+                        city_slug=cslug[:63],
+                        triage_kind=tk,
+                        severity=sev,
+                        summary=clean_sum,
+                        state="open",
+                        assignee=None,
+                        created_by=actor,
+                        created_at=now,
+                    )
+                    if self._pg is not None:
+                        self._db().execute(
+                            "INSERT INTO jt_workbench.kb_triage_tickets ("
+                            "ticket_id, asset_kind, asset_id, city_slug, triage_kind, severity, summary, "
+                            "state, created_by, created_at"
+                            ") VALUES (%s,%s,%s,%s,%s,%s,%s,'open',%s,%s)",
+                            (
+                                ticket.ticket_id, ticket.asset_kind, ticket.asset_id, ticket.city_slug,
+                                ticket.triage_kind, ticket.severity, ticket.summary, ticket.created_by, ticket.created_at,
+                            ),
+                        )
+                    else:
+                        self._tickets[tid] = ticket
+                    safe_ref = f"triage:{tid[:16]}"
+                    note = f"{tk}/{sev} {clean_sum}"[:280]
+                    self._record_audit(now, actor, "create", safe_ref, "success", note)
+                    auth.store.append_audit(AuditEvent(
+                        now, AuditAction.KB_TRIAGE_CREATE, actor,
+                        result=AuditResult.SUCCESS, kb_triage_ref=safe_ref,
+                        kb_triage_reason=note,
+                    ))
+                    created = ticket
+        if rejection is not None:
+            raise rejection
+        assert created is not None
+        return created
+
+    def transition_ticket(
+        self,
+        auth: Auth,
+        actor: str,
+        role: Role,
+        ticket_id: str,
+        action: str,
+        note: str,
+    ) -> KbTriageTicket:
+        rejection: Exception | None = None
+        updated: KbTriageTicket | None = None
+        with auth.store.locked(), self._lock:
+            now = int(auth.clock())
+            if role not in KNOWLEDGE_TRIAGE_WRITE_ROLES:
+                self._record_audit(now, actor, "claim", "triage:denied_role", "denied", "role_not_allowed")
+                auth.store.append_audit(AuditEvent(
+                    now, AuditAction.KB_TRIAGE_TRANSITION, actor,
+                    result=AuditResult.DENIED, kb_triage_ref="triage:denied_role",
+                    kb_triage_reason="role_not_allowed",
+                ))
+                rejection = AccessDenied()
+            elif not HEX32_RE.fullmatch(ticket_id):
+                self._record_audit(now, actor, "claim", "invalid_id", "invalid", "invalid_ticket_id")
+                auth.store.append_audit(AuditEvent(
+                    now, AuditAction.KB_TRIAGE_TRANSITION, actor,
+                    result=AuditResult.DENIED, kb_triage_ref="invalid_id",
+                    kb_triage_reason="invalid_ticket_id",
+                ))
+                rejection = KbTriageError("invalid_ticket_id")
+            elif action not in ("claim", "resolve", "dismiss", "reopen"):
+                safe_ref = f"triage:{ticket_id[:16]}"
+                self._record_audit(now, actor, "claim", safe_ref, "invalid", "invalid_action")
+                auth.store.append_audit(AuditEvent(
+                    now, AuditAction.KB_TRIAGE_TRANSITION, actor,
+                    result=AuditResult.DENIED, kb_triage_ref=safe_ref,
+                    kb_triage_reason="invalid_action",
+                ))
+                rejection = KbTriageError("invalid_action")
+            else:
+                safe_ref = f"triage:{ticket_id[:16]}"
+                clean_note = scrub_pii(note, max_len=280)
+                if action in ("resolve", "dismiss") and not clean_note:
+                    self._record_audit(now, actor, action, safe_ref, "invalid", "resolution_note_required")
+                    auth.store.append_audit(AuditEvent(
+                        now, AuditAction.KB_TRIAGE_TRANSITION, actor,
+                        result=AuditResult.DENIED, kb_triage_ref=safe_ref,
+                        kb_triage_reason="resolution_note_required",
+                    ))
+                    rejection = KbTriageError("resolution_note_required")
+                else:
+                    if self._pg is not None:
+                        row = self._db().execute(
+                            "SELECT ticket_id, asset_kind, asset_id, city_slug, triage_kind, severity, summary, "
+                            "state, assignee, created_by, created_at, updated_by, updated_at, resolution_note "
+                            "FROM jt_workbench.kb_triage_tickets WHERE ticket_id = %s FOR UPDATE",
+                            (ticket_id,),
+                        ).fetchone()
+                        tkt = KbTriageTicket(*row) if row else None
+                    else:
+                        tkt = self._tickets.get(ticket_id)
+                    if tkt is None:
+                        self._record_audit(now, actor, action, safe_ref, "not_found", "ticket_not_found")
+                        auth.store.append_audit(AuditEvent(
+                            now, AuditAction.KB_TRIAGE_TRANSITION, actor,
+                            result=AuditResult.DENIED, kb_triage_ref=safe_ref,
+                            kb_triage_reason="ticket_not_found",
+                        ))
+                        rejection = KbTriageError("ticket_not_found")
+                    else:
+                        allowed_from = {
+                            "claim": ("open",),
+                            "resolve": ("open", "in_progress"),
+                            "dismiss": ("open", "in_progress"),
+                            "reopen": ("resolved", "dismissed"),
+                        }[action]
+                        if tkt.state not in allowed_from:
+                            self._record_audit(now, actor, action, safe_ref, "conflict", "invalid_state_transition")
+                            auth.store.append_audit(AuditEvent(
+                                now, AuditAction.KB_TRIAGE_TRANSITION, actor,
+                                result=AuditResult.DENIED, kb_triage_ref=safe_ref,
+                                kb_triage_reason="invalid_state_transition",
+                            ))
+                            rejection = KbTriageConflict("invalid_state_transition")
+                        else:
+                            new_state = {
+                                "claim": "in_progress",
+                                "resolve": "resolved",
+                                "dismiss": "dismissed",
+                                "reopen": "open",
+                            }[action]
+                            new_assignee = actor if action == "claim" else (None if action == "reopen" else tkt.assignee)
+                            new_res_note = clean_note if action in ("resolve", "dismiss") else (None if action == "reopen" else tkt.resolution_note)
+                            if self._pg is not None:
+                                self._db().execute(
+                                    "UPDATE jt_workbench.kb_triage_tickets "
+                                    "SET state = %s, assignee = %s, updated_by = %s, updated_at = %s, resolution_note = %s "
+                                    "WHERE ticket_id = %s",
+                                    (new_state, new_assignee, actor, now, new_res_note, ticket_id),
+                                )
+                            updated = replace(
+                                tkt,
+                                state=new_state,
+                                assignee=new_assignee,
+                                updated_by=actor,
+                                updated_at=now,
+                                resolution_note=new_res_note,
+                            )
+                            if self._pg is None:
+                                self._tickets[ticket_id] = updated
+                            audit_msg = f"{action}->{new_state} {clean_note or 'ok'}"[:280]
+                            self._record_audit(now, actor, action, safe_ref, "success", audit_msg)
+                            auth.store.append_audit(AuditEvent(
+                                now, AuditAction.KB_TRIAGE_TRANSITION, actor,
+                                result=AuditResult.SUCCESS, kb_triage_ref=safe_ref,
+                                kb_triage_reason=audit_msg,
+                            ))
+        if rejection is not None:
+            raise rejection
+        assert updated is not None
+        return updated
+
+
+# ---------------------------------------------------------------------------
 # Rendering helpers (pure escaped HTML, zero JS, zero inline style)
 # ---------------------------------------------------------------------------
+
+def _dual_verified_badge(dual_verified: bool | None, *, show_false: bool = False) -> str:
+    if dual_verified is True:
+        return '<span class="pk-badge kb-badge-dual-verified">双源交叉核验</span>'
+    if dual_verified is False and show_false:
+        return '<span class="pk-badge pk-badge-neutral">单源待交叉核验</span>'
+    return ""
+
 
 def _freshness_badge(state: str, days_remaining: int | None) -> str:
     if state == "expired":
@@ -1805,8 +2353,15 @@ def _render_warnings(snapshot: KnowledgeSnapshot) -> str:
 
 def _render_header_and_tabs(snapshot: KnowledgeSnapshot, active_tab: str) -> str:
     counts = snapshot.counts
+    triage_count = counts["expired"] + counts["expiring_14d"] + counts["conflicts_entries"]
+    triage_badge_cls = (
+        "kb-tab-count-danger" if (counts["expired"] > 0 or counts.get("expiring_72h", 0) > 0)
+        else "kb-tab-count-warn" if triage_count > 0
+        else "kb-tab-count-ok"
+    )
     tab_counts = {
         "overview": "",
+        "triage": str(triage_count),
         "places": str(counts["places"]),
         "bookings": str(counts["bookings"]),
         "domains": str(counts["all_domain_entries"]),
@@ -1814,8 +2369,11 @@ def _render_header_and_tabs(snapshot: KnowledgeSnapshot, active_tab: str) -> str
     tab_links = []
     for key, label in TABS.items():
         cls = "kb-tab is-active" if key == active_tab else "kb-tab"
+        if key == "triage":
+            cls += " kb-tab-triage"
         aria = ' aria-current="page"' if key == active_tab else ""
-        cnt = f'<span class="kb-tab-count">{tab_counts[key]}</span>' if tab_counts[key] else ""
+        cnt_cls = f"kb-tab-count {triage_badge_cls}" if key == "triage" else "kb-tab-count"
+        cnt = f'<span class="{cnt_cls}">{tab_counts[key]}</span>' if tab_counts[key] != "" else ""
         href = PATH if key == "overview" else f"{PATH}?tab={key}"
         tab_links.append(f'<a class="{cls}" href="{href}"{aria}>{escape(label)}{cnt}</a>')
 
@@ -1909,6 +2467,54 @@ def _render_overview_tab(snapshot: KnowledgeSnapshot) -> str:
         '</dl>'
     )
 
+    non_cc0_alert = (
+        '<div class="kb-warn-strip" role="alert">'
+        f'<strong>坐标合规告警：检测到 {c["wgs84_non_cc0_places"]} 条非 CC0 / 疑似 ODbL 的 WGS-84 坐标！</strong>'
+        '请立即前往 <a href="/admin/knowledge?tab=triage&amp;queue=missing_coords">冲突与到期分诊台</a> 核查并替换为纯 CC0 Wikidata 坐标。'
+        '</div>'
+        if c.get("wgs84_non_cc0_places", 0) > 0
+        else ""
+    )
+
+    # Row 2: Triage & WGS-84 / Hotel Ops Card Coverage Progress cards (native zero-inline-style <progress>)
+    wgs_total_pct = round((c["wgs84_cc0_places"] / c["places"]) * 100.0, 1) if c["places"] else 0.0
+    hotel_total_pct = round((c["hotels_with_ops_card"] / c["hotels_total"]) * 100.0, 1) if c["hotels_total"] else 0.0
+    exp_card_cls = "kb-triage-card-danger" if (c["expired"] > 0 or c["expiring_72h"] > 0) else ("kb-triage-card-warn" if c["expiring_14d"] > 0 else "")
+    conf_card_cls = "kb-triage-card-danger" if c["conflicts_entries"] > 0 else ""
+    triage_row_html = (
+        '<div class="kb-triage-kpis" aria-label="分诊与坐标/酒店卡总进度">'
+        f'<article class="panel kb-triage-card {exp_card_cls}">'
+        '<span class="kb-triage-card-title">14 天内紧急续期（含临时公告）</span>'
+        f'<div class="kb-triage-card-val">{c["freshness_alerts"]} 条</div>'
+        f'<div class="fc-sub">已过期 {c["expired"]} · 72h 极急 {c["expiring_72h"]} · 临时公告 {c["temp_announcements_expiring_14d"]}</div>'
+        f'<a class="kb-detail-link" href="{PATH}?tab=triage&amp;queue=expiring_14d">进入续期队列 →</a>'
+        '</article>'
+        f'<article class="panel kb-triage-card {conf_card_cls}">'
+        '<span class="kb-triage-card-title">待消歧冲突条目（conflicts 非空）</span>'
+        f'<div class="kb-triage-card-val">{c["conflicts_entries"]} 条</div>'
+        f'<div class="fc-sub">双源交叉核验条目 {c["dual_verified_entries"]} · 地点 {c["dual_verified_places"]}</div>'
+        f'<a class="kb-detail-link" href="{PATH}?tab=triage&amp;queue=conflicts">进入冲突消歧 →</a>'
+        '</article>'
+        '<article class="panel kb-triage-card">'
+        '<span class="kb-triage-card-title">待复核字段清单（needs_recheck_fields）</span>'
+        f'<div class="kb-triage-card-val">{c["recheck_entries"]} 条 / {c["recheck_fields_total"]} 字段</div>'
+        '<div class="fc-sub">支持按高频字段芯片一键集中复核</div>'
+        f'<a class="kb-detail-link" href="{PATH}?tab=triage&amp;queue=recheck">进入复核清单 →</a>'
+        '</article>'
+        '<article class="panel kb-triage-card">'
+        '<span class="kb-triage-card-title">全库 WGS-84 CC0 &amp; 酒店分店卡覆盖率</span>'
+        '<div class="kb-progress-row">'
+        f'<div class="kb-progress-head"><span>WGS-84 CC0</span><span>{c["wgs84_cc0_places"]}/{c["places"]} ({wgs_total_pct}%)</span></div>'
+        f'<progress class="kb-progress kb-progress-wgs84" value="{wgs_total_pct}" max="100" aria-label="全库 WGS-84 CC0 坐标覆盖率 {wgs_total_pct}%">{wgs_total_pct}%</progress>'
+        '</div>'
+        '<div class="kb-progress-row">'
+        f'<div class="kb-progress-head"><span>酒店分店卡</span><span>{c["hotels_with_ops_card"]}/{c["hotels_total"]} ({hotel_total_pct}%)</span></div>'
+        f'<progress class="kb-progress kb-progress-hotel" value="{hotel_total_pct}" max="100" aria-label="全库酒店分店卡覆盖率 {hotel_total_pct}%">{hotel_total_pct}%</progress>'
+        '</div>'
+        '</article>'
+        '</div>'
+    )
+
     compliance_html = (
         '<section class="panel kb-compliance-bar" aria-label="合规与红线自检">'
         '<div class="kb-compliance-item">'
@@ -1934,7 +2540,7 @@ def _render_overview_tab(snapshot: KnowledgeSnapshot) -> str:
         '</div></section>'
     )
 
-    # City coverage matrix
+    # City coverage matrix (<article> avoids nested <a> while offering drill-down links & native <progress> bars)
     if snapshot.city_summaries:
         city_cards = []
         for cs in snapshot.city_summaries:
@@ -1944,15 +2550,50 @@ def _render_overview_tab(snapshot: KnowledgeSnapshot) -> str:
                 f"Picks {cs.lio_picks_count}",
                 f"预约 {cs.bookings_count}",
             ]
-            if cs.missing_coords_count:
-                meta_parts.append(f"无坐标 {cs.missing_coords_count}")
             if cs.community_count:
                 meta_parts.append(f"S3 隔离 {cs.community_count}")
+            wgs_cls = "kb-progress-warn" if cs.wgs84_non_cc0_count > 0 else "kb-progress-wgs84"
+            non_cc0_badge = (
+                f' <span class="pk-badge pk-badge-danger">非CC0 {cs.wgs84_non_cc0_count}</span>'
+                if cs.wgs84_non_cc0_count > 0
+                else ""
+            )
+            wgs_bar = (
+                '<div class="kb-progress-row">'
+                f'<div class="kb-progress-head"><span>WGS-84 坐标{non_cc0_badge}</span>'
+                f'<span>{cs.wgs84_coords_count}/{cs.places_count} ({cs.wgs84_coverage_pct}%)</span></div>'
+                f'<progress class="kb-progress {wgs_cls}" value="{cs.wgs84_coverage_pct}" max="100" '
+                f'aria-label="{escape(cs.name_zh, quote=True)} WGS-84 坐标覆盖率 {cs.wgs84_coverage_pct}%">{cs.wgs84_coverage_pct}%</progress>'
+                f'<div class="kb-matrix-meta">CC0 {cs.wgs84_cc0_count} · GCJ-02 {cs.gcj02_coords_count} · 缺 {cs.missing_coords_count}</div>'
+                '</div>'
+            )
+            if cs.hotels_count > 0:
+                h_pct = cs.hotel_cards_coverage_pct if cs.hotel_cards_coverage_pct is not None else 0.0
+                missing_hotels = cs.hotels_count - cs.hotel_cards_covered_count
+                gap_href = _query_url(PATH, {"tab": "places", "city": cs.slug, "scope": "hotels_missing_card"})
+                gap_link = (
+                    f' · <a class="kb-matrix-gap-link" href="{escape(gap_href, quote=True)}">缺 {missing_hotels} 家 →</a>'
+                    if missing_hotels > 0
+                    else ""
+                )
+                hotel_bar = (
+                    '<div class="kb-progress-row">'
+                    f'<div class="kb-progress-head"><span>酒店分店卡</span>'
+                    f'<span>{cs.hotel_cards_covered_count}/{cs.hotels_count} ({h_pct}%){gap_link}</span></div>'
+                    f'<progress class="kb-progress kb-progress-hotel" value="{h_pct}" max="100" '
+                    f'aria-label="{escape(cs.name_zh, quote=True)} 酒店分店卡覆盖率 {h_pct}%">{h_pct}%</progress>'
+                    '</div>'
+                )
+            else:
+                hotel_bar = '<div class="kb-matrix-meta">酒店分店卡：本城暂无主库酒店（—）</div>'
+            card_warn = " kb-matrix-card-warn" if cs.wgs84_non_cc0_count > 0 else ""
             city_cards.append(
-                f'<a class="kb-matrix-card" href="{escape(href, quote=True)}">'
-                f'<div class="kb-matrix-card-head"><strong>{escape(cs.name_zh)} <span class="muted">{escape(cs.name_en)}</span></strong>'
+                f'<article class="kb-matrix-card{card_warn}">'
+                f'<div class="kb-matrix-card-head">'
+                f'<a class="kb-matrix-title-link" href="{escape(href, quote=True)}">{escape(cs.name_zh)} <span class="muted">{escape(cs.name_en)}</span></a>'
                 f'<span class="kb-matrix-num">{cs.places_count}</span></div>'
-                f'<div class="kb-matrix-meta">{" · ".join(escape(m) for m in meta_parts)}</div></a>'
+                f'<div class="kb-matrix-meta">{" · ".join(escape(m) for m in meta_parts)}</div>'
+                f'{wgs_bar}{hotel_bar}</article>'
             )
         city_matrix_body = f'<div class="kb-matrix-grid">{"".join(city_cards)}</div>'
     else:
@@ -2004,7 +2645,401 @@ def _render_overview_tab(snapshot: KnowledgeSnapshot) -> str:
         f'{missing_domains_note}{dom_body}</section>'
     )
 
-    return kpi_html + compliance_html + city_section + domain_section
+    return non_cc0_alert + kpi_html + triage_row_html + compliance_html + city_section + domain_section
+
+
+@dataclass(frozen=True)
+class _TriageRow:
+    asset_kind: str  # "domain_entry" | "booking" | "place"
+    asset_id: str
+    title_zh: str
+    title_en: str
+    cities: tuple[str, ...]
+    domain_slug: str
+    domain_label: str
+    detail_href: str
+    triage_kind: str  # "expiring" | "conflict" | "recheck" | "missing_coords"
+    severity: str  # "p0_expired" | "p0_72h" | "p1_14d" | "p1_conflict" | "p2_recheck" | "p2_coords"
+    freshness_state: str
+    days_remaining: int | None
+    expires_on: date | None
+    is_temp_notice: bool
+    limitation_hint: str
+    conflicts: tuple[str, ...]
+    recheck_fields: tuple[str, ...]
+    evidence_type: str
+    source_tier: str
+    sources_count: int
+    source_file: str
+    dual_verified: bool | None
+    non_cc0_coord: bool = False
+
+
+def _collect_triage_rows(snapshot: KnowledgeSnapshot) -> tuple[list[_TriageRow], Counter[str]]:
+    """Build triage queue items lazily (zero steady-state RAM duplication on KnowledgeSnapshot)."""
+    rows: list[_TriageRow] = []
+    recheck_field_counts: Counter[str] = Counter()
+
+    for e in snapshot.domain_entries:
+        for f_name in e.needs_recheck_fields:
+            recheck_field_counts[f_name] += 1
+        detail_href = f"{PATH}/entry/{quote(e.entry_id, safe='')}"
+        temp = is_temporary_announcement(e.checked_on, e.expires_on, e.update_cadence)
+        lim = e.applicability_limitations[0] if e.applicability_limitations else ""
+        if e.freshness_state in ("expired", "expiring"):
+            rows.append(_TriageRow(
+                asset_kind="domain_entry", asset_id=e.entry_id, title_zh=e.title_zh, title_en=e.title_en,
+                cities=e.cities, domain_slug=e.domain_slug, domain_label=e.domain_label,
+                detail_href=detail_href, triage_kind="expiring",
+                severity=_expiring_severity(e.freshness_state, e.days_remaining),
+                freshness_state=e.freshness_state, days_remaining=e.days_remaining, expires_on=e.expires_on,
+                is_temp_notice=temp, limitation_hint=lim, conflicts=e.conflicts,
+                recheck_fields=e.needs_recheck_fields, evidence_type=e.evidence_type,
+                source_tier=e.source_tier, sources_count=len(e.sources), source_file=e.source_file,
+                dual_verified=e.dual_verified,
+            ))
+        if e.conflicts:
+            rows.append(_TriageRow(
+                asset_kind="domain_entry", asset_id=e.entry_id, title_zh=e.title_zh, title_en=e.title_en,
+                cities=e.cities, domain_slug=e.domain_slug, domain_label=e.domain_label,
+                detail_href=detail_href, triage_kind="conflict", severity="p1_conflict",
+                freshness_state=e.freshness_state, days_remaining=e.days_remaining, expires_on=e.expires_on,
+                is_temp_notice=temp, limitation_hint=lim, conflicts=e.conflicts,
+                recheck_fields=e.needs_recheck_fields, evidence_type=e.evidence_type,
+                source_tier=e.source_tier, sources_count=len(e.sources), source_file=e.source_file,
+                dual_verified=e.dual_verified,
+            ))
+        if e.needs_recheck_fields:
+            rows.append(_TriageRow(
+                asset_kind="domain_entry", asset_id=e.entry_id, title_zh=e.title_zh, title_en=e.title_en,
+                cities=e.cities, domain_slug=e.domain_slug, domain_label=e.domain_label,
+                detail_href=detail_href, triage_kind="recheck", severity="p2_recheck",
+                freshness_state=e.freshness_state, days_remaining=e.days_remaining, expires_on=e.expires_on,
+                is_temp_notice=temp, limitation_hint=lim, conflicts=e.conflicts,
+                recheck_fields=e.needs_recheck_fields, evidence_type=e.evidence_type,
+                source_tier=e.source_tier, sources_count=len(e.sources), source_file=e.source_file,
+                dual_verified=e.dual_verified,
+            ))
+
+    for r in snapshot.bookings:
+        detail_href = f"{PATH}/booking/{quote(r.rule_id, safe='')}"
+        temp = is_temporary_announcement(r.checked_on, r.expires_on)
+        if r.freshness_state in ("expired", "expiring"):
+            rows.append(_TriageRow(
+                asset_kind="booking", asset_id=r.rule_id, title_zh=r.name_zh, title_en=r.name_en,
+                cities=(r.city_slug,), domain_slug="bookings", domain_label="景区预约规则",
+                detail_href=detail_href, triage_kind="expiring",
+                severity=_expiring_severity(r.freshness_state, r.days_remaining),
+                freshness_state=r.freshness_state, days_remaining=r.days_remaining, expires_on=r.expires_on,
+                is_temp_notice=temp, limitation_hint="", conflicts=r.conflicts, recheck_fields=(),
+                evidence_type="official_fact", source_tier="S1", sources_count=len(r.sources),
+                source_file=r.source_file, dual_verified=r.dual_verified,
+            ))
+        if r.conflicts:
+            rows.append(_TriageRow(
+                asset_kind="booking", asset_id=r.rule_id, title_zh=r.name_zh, title_en=r.name_en,
+                cities=(r.city_slug,), domain_slug="bookings", domain_label="景区预约规则",
+                detail_href=detail_href, triage_kind="conflict", severity="p1_conflict",
+                freshness_state=r.freshness_state, days_remaining=r.days_remaining, expires_on=r.expires_on,
+                is_temp_notice=temp, limitation_hint="", conflicts=r.conflicts, recheck_fields=(),
+                evidence_type="official_fact", source_tier="S1", sources_count=len(r.sources),
+                source_file=r.source_file, dual_verified=r.dual_verified,
+            ))
+
+    for p in snapshot.places:
+        detail_href = f"{PATH}/place/{quote(p.city, safe='')}/{quote(p.place_id, safe='')}"
+        temp = is_temporary_announcement(p.checked_on, p.expires_on)
+        if p.freshness_state in ("expired", "expiring"):
+            rows.append(_TriageRow(
+                asset_kind="place", asset_id=p.place_id, title_zh=p.name_zh, title_en=p.name_en,
+                cities=(p.city,), domain_slug="places", domain_label="官方地点库",
+                detail_href=detail_href, triage_kind="expiring",
+                severity=_expiring_severity(p.freshness_state, p.days_remaining),
+                freshness_state=p.freshness_state, days_remaining=p.days_remaining, expires_on=p.expires_on,
+                is_temp_notice=temp, limitation_hint="", conflicts=p.conflicts, recheck_fields=(),
+                evidence_type=p.evidence_type, source_tier=p.source_tier, sources_count=len(p.sources),
+                source_file=p.source_file, dual_verified=p.dual_verified,
+            ))
+        if p.conflicts:
+            rows.append(_TriageRow(
+                asset_kind="place", asset_id=p.place_id, title_zh=p.name_zh, title_en=p.name_en,
+                cities=(p.city,), domain_slug="places", domain_label="官方地点库",
+                detail_href=detail_href, triage_kind="conflict", severity="p1_conflict",
+                freshness_state=p.freshness_state, days_remaining=p.days_remaining, expires_on=p.expires_on,
+                is_temp_notice=temp, limitation_hint="", conflicts=p.conflicts, recheck_fields=(),
+                evidence_type=p.evidence_type, source_tier=p.source_tier, sources_count=len(p.sources),
+                source_file=p.source_file, dual_verified=p.dual_verified,
+            ))
+        is_non_cc0_wgs = p.lat is not None and p.lng is not None and p.coord_system == "WGS-84" and not p.is_wgs84_cc0
+        if p.lat is None or p.lng is None or is_non_cc0_wgs:
+            rows.append(_TriageRow(
+                asset_kind="place", asset_id=p.place_id, title_zh=p.name_zh, title_en=p.name_en,
+                cities=(p.city,), domain_slug="places", domain_label="官方地点库",
+                detail_href=detail_href, triage_kind="missing_coords", severity="p2_coords",
+                freshness_state=p.freshness_state, days_remaining=p.days_remaining, expires_on=p.expires_on,
+                is_temp_notice=False, limitation_hint="非 CC0 WGS-84 坐标合规告警" if is_non_cc0_wgs else "",
+                conflicts=(), recheck_fields=(), evidence_type=p.evidence_type, source_tier=p.source_tier,
+                sources_count=len(p.sources), source_file=p.source_file, dual_verified=p.dual_verified,
+                non_cc0_coord=is_non_cc0_wgs,
+            ))
+
+    return rows, recheck_field_counts
+
+
+def _render_triage_tab(
+    session: Session,
+    snapshot: KnowledgeSnapshot,
+    filters: dict[str, str],
+    page: int,
+    *,
+    triage_tickets: tuple[KbTriageTicket, ...] = (),
+    triage_writable: bool = False,
+) -> str:
+    all_rows, field_counts = _collect_triage_rows(snapshot)
+    queue = filters["queue"] or "expiring_14d"
+
+    queue_counts = {
+        "expiring_14d": sum(1 for r in all_rows if r.triage_kind == "expiring"),
+        "conflicts": sum(1 for r in all_rows if r.triage_kind == "conflict"),
+        "recheck": sum(1 for r in all_rows if r.triage_kind == "recheck"),
+        "missing_coords": sum(1 for r in all_rows if r.triage_kind == "missing_coords"),
+        "all": len(all_rows),
+    }
+
+    if queue == "expiring_14d":
+        pool = [r for r in all_rows if r.triage_kind == "expiring"]
+    elif queue == "conflicts":
+        pool = [r for r in all_rows if r.triage_kind == "conflict"]
+    elif queue == "recheck":
+        pool = [r for r in all_rows if r.triage_kind == "recheck"]
+    elif queue == "missing_coords":
+        pool = [r for r in all_rows if r.triage_kind == "missing_coords"]
+    else:
+        pool = list(all_rows)
+
+    q_lower = filters["q"].casefold()
+    matched: list[_TriageRow] = []
+    for r in pool:
+        if filters["city"] and filters["city"] not in r.cities:
+            continue
+        if filters["domain"] and r.domain_slug != filters["domain"]:
+            continue
+        if filters["severity"] and r.severity != filters["severity"]:
+            continue
+        if filters["field"] and filters["field"] not in r.recheck_fields:
+            continue
+        if q_lower:
+            hay = " ".join((
+                r.asset_id, r.title_zh, r.title_en, r.domain_slug, r.domain_label,
+                " ".join(r.cities), " ".join(r.conflicts), " ".join(r.recheck_fields), r.limitation_hint,
+            )).casefold()
+            if q_lower not in hay:
+                continue
+        matched.append(r)
+
+    sev_rank = {"p0_expired": 0, "p0_72h": 1, "p1_14d": 2, "p1_conflict": 3, "p2_recheck": 4, "p2_coords": 5}
+    fresh_rank = {"expired": 0, "expiring": 1, "fresh": 2, "unknown": 3}
+    if queue == "conflicts":
+        matched.sort(key=lambda r: (-len(r.conflicts), fresh_rank[r.freshness_state], r.domain_slug, r.asset_id))
+    elif queue == "missing_coords":
+        matched.sort(key=lambda r: (0 if r.non_cc0_coord else 1, r.cities[0] if r.cities else "", r.asset_id))
+    else:
+        matched.sort(key=lambda r: (sev_rank[r.severity], r.days_remaining if r.days_remaining is not None else 9999, r.domain_slug, r.asset_id))
+
+    # Queue selector pills
+    queue_pills = []
+    for qk, qlabel in TRIAGE_QUEUES.items():
+        active_cls = " is-active" if qk == queue else ""
+        href = _query_url(PATH, {"tab": "triage", "queue": qk})
+        queue_pills.append(
+            f'<a class="kb-queue-pill{active_cls}" href="{escape(href, quote=True)}">'
+            f'<span>{escape(qlabel)}</span><span class="kb-tab-count">{queue_counts[qk]}</span></a>'
+        )
+    queues_html = f'<nav class="kb-triage-queues" aria-label="分诊队列切换">{"".join(queue_pills)}</nav>'
+
+    # Top-12 high-frequency recheck field chips when viewing recheck queue
+    chips_html = ""
+    if queue == "recheck" and field_counts:
+        top_chips = []
+        for fname, cnt in field_counts.most_common(12):
+            active_c = " is-active" if filters["field"] == fname else ""
+            href = _query_url(PATH, {"tab": "triage", "queue": "recheck", "field": fname})
+            top_chips.append(
+                f'<a class="kb-field-chip{active_c}" href="{escape(href, quote=True)}">'
+                f'<code>{escape(fname)}</code><span>({cnt})</span></a>'
+            )
+        clear_chip = (
+            f'<a class="kb-field-chip" href="{PATH}?tab=triage&amp;queue=recheck">清除字段筛选</a>'
+            if filters["field"] else ""
+        )
+        chips_html = (
+            '<div class="panel kb-chip-bar" aria-label="高频待复核字段芯片">'
+            f'<strong>高频待复核字段（Top 12）：</strong>{"".join(top_chips)}{clear_chip}</div>'
+        )
+
+    # Filter bar
+    city_opts = {cs.slug: f"{cs.name_zh} ({cs.slug})" for cs in snapshot.city_summaries}
+    domain_opts = {ds.slug: ds.label for ds in snapshot.domain_summaries}
+    domain_opts["bookings"] = "景区预约规则 (bookings)"
+    domain_opts["places"] = "官方地点库 (places)"
+    filter_html = (
+        f'<form class="panel kb-filters" method="get" action="{PATH}" aria-label="筛选分诊队列">'
+        '<input type="hidden" name="tab" value="triage">'
+        f'<input type="hidden" name="queue" value="{escape(queue, quote=True)}">'
+        + (f'<input type="hidden" name="field" value="{escape(filters["field"], quote=True)}">' if filters["field"] else "")
+        + f'<label>关键词<input type="search" name="q" maxlength="{MAX_QUERY_LEN}" placeholder="ID、标题、冲突要点或字段名" value="{escape(filters["q"])}"></label>'
+        f'<label>城市<select name="city"><option value="">全部城市</option>{pages.select_options(city_opts, filters["city"])}</select></label>'
+        f'<label>领域/资产<select name="domain"><option value="">全部领域</option>{pages.select_options(domain_opts, filters["domain"])}</select></label>'
+        f'<label>紧急度<select name="severity"><option value="">全部等级</option>{pages.select_options(TRIAGE_SEVERITY_LABELS, filters["severity"])}</select></label>'
+        f'<div class="kb-filter-actions"><button type="submit">筛选</button>'
+        f'<a class="kb-reset-link" href="{PATH}?tab=triage&amp;queue={escape(queue, quote=True)}">重置</a></div>'
+        '</form>'
+    )
+
+    base_params = {
+        "tab": "triage",
+        "queue": queue,
+        "q": filters["q"],
+        "city": filters["city"],
+        "domain": filters["domain"],
+        "field": filters["field"],
+        "severity": filters["severity"],
+    }
+    start, end, pager_html = _render_pagination(base_params, page=page, total_items=len(matched))
+    page_items = matched[start:end]
+
+    rows_html: list[str] = []
+    for r in page_items:
+        sev_cls = "pk-badge-danger" if r.severity in ("p0_expired", "p0_72h", "p1_conflict") or r.non_cc0_coord else "pk-badge-warn"
+        badges = [
+            f'<span class="pk-badge {sev_cls}">{escape(TRIAGE_SEVERITY_LABELS[r.severity])}</span>',
+            _evidence_badge(r.evidence_type, r.source_tier),
+        ]
+        if r.triage_kind == "expiring":
+            badges.append(_freshness_badge(r.freshness_state, r.days_remaining))
+        if r.is_temp_notice:
+            badges.append('<span class="pk-badge kb-badge-temp-notice">临时公告 · 严禁超期沿用</span>')
+        if r.non_cc0_coord:
+            badges.append('<span class="pk-badge pk-badge-danger">非 CC0 / 疑似 ODbL 告警</span>')
+        dv_badge = _dual_verified_badge(r.dual_verified)
+        if dv_badge:
+            badges.append(dv_badge)
+
+        inline_details: list[str] = []
+        if r.is_temp_notice:
+            lim_line = f'<div><strong>适用局限：</strong>{escape(r.limitation_hint)}</div>' if r.limitation_hint else ""
+            inline_details.append(
+                f'<div class="kb-temp-note">{lim_line}'
+                '<div>公告本身过期时，即使复核日更晚也不能继续作当期承诺。</div></div>'
+            )
+        if r.conflicts:
+            c_items = "".join(f"<li>{escape(c)}</li>" for c in r.conflicts[:3])
+            more_c = f"<li>+{len(r.conflicts) - 3} 条见详情</li>" if len(r.conflicts) > 3 else ""
+            inline_details.append(f'<div class="kb-conflict-box"><strong>待消歧冲突（{len(r.conflicts)} 条）：</strong><ul>{c_items}{more_c}</ul></div>')
+        if r.recheck_fields and (queue in ("recheck", "all") or not r.conflicts):
+            f_chips = ", ".join(r.recheck_fields[:6])
+            more_f = f" +{len(r.recheck_fields) - 6}" if len(r.recheck_fields) > 6 else ""
+            inline_details.append(f'<div class="fc-sub"><strong>待复核字段：</strong><code>{escape(f_chips + more_f)}</code></div>')
+
+        tkt_form = ""
+        if triage_writable:
+            default_sum = (
+                r.conflicts[0][:120] if r.conflicts
+                else f"临时公告到期 {r.expires_on.isoformat()}" if (r.is_temp_notice and r.expires_on)
+                else f"到期复核 {r.expires_on.isoformat()}" if r.expires_on
+                else f"待复核字段 {', '.join(r.recheck_fields[:3])}" if r.recheck_fields
+                else "缺失 WGS-84 CC0 坐标待补全"
+            )
+            c_val = r.cities[0] if r.cities else ""
+            tkt_form = (
+                f'<form class="kb-triage-inline" method="post" action="{TRIAGE_TICKETS_PATH}">'
+                f'{pages.csrf_field(session.csrf)}'
+                f'<input type="hidden" name="asset_kind" value="{escape(r.asset_kind, quote=True)}">'
+                f'<input type="hidden" name="asset_id" value="{escape(r.asset_id, quote=True)}">'
+                f'<input type="hidden" name="city_slug" value="{escape(c_val, quote=True)}">'
+                f'<input type="hidden" name="triage_kind" value="{escape(r.triage_kind, quote=True)}">'
+                f'<input type="hidden" name="severity" value="{escape(r.severity, quote=True)}">'
+                f'<input type="hidden" name="summary" value="{escape(default_sum, quote=True)}">'
+                '<button type="submit" class="secondary">建分诊工单</button></form>'
+            )
+
+        cities_disp = " / ".join(_city_names(c)[0] for c in r.cities[:3])
+        rows_html.append(
+            '<tr>'
+            f'<td data-label="待分诊资产"><strong>{escape(r.title_zh)}</strong>'
+            f'<div class="fc-sub"><code>{escape(r.asset_id)}</code> · <code>{escape(r.source_file)}</code></div>'
+            f'<div class="kb-badges">{"".join(badges)}</div>{"".join(inline_details)}</td>'
+            f'<td data-label="领域 / 城市">{escape(r.domain_label)}<div class="fc-sub">{escape(cities_disp)}</div></td>'
+            f'<td data-label="到期 / 来源">到期 {escape(r.expires_on.isoformat() if r.expires_on else "—")}'
+            f'<div class="fc-sub">来源 {r.sources_count} 条</div></td>'
+            f'<td data-label="操作"><a class="kb-detail-link" href="{escape(r.detail_href, quote=True)}">查看详情 →</a>{tkt_form}</td>'
+            '</tr>'
+        )
+
+    table_html = (
+        '<section class="panel table-panel kb-section" aria-label="分诊队列列表">'
+        f'<div class="fc-count"><span>当前队列：<strong>{escape(TRIAGE_QUEUES[queue])}</strong> · '
+        f'匹配 <strong>{len(matched)}</strong> 项（每页 {PAGE_SIZE} 条）</span></div>'
+        '<div class="wb-table-scroll"><table class="kb-stack-table"><thead><tr>'
+        '<th scope="col">待分诊资产与详情</th><th scope="col">领域 / 城市</th>'
+        '<th scope="col">到期 / 来源</th><th scope="col">详情与工单</th>'
+        f'</tr></thead><tbody>{"".join(rows_html) or "<tr><td colspan=\"4\">当前分诊队列已清零（0 项）。</td></tr>"}'
+        f'</tbody></table></div>{pager_html}</section>'
+    )
+
+    # Triage tickets workflow panel (Migration 011 `kb_triage_tickets`)
+    tkt_rows = []
+    for t in triage_tickets:
+        act_html = "—"
+        if triage_writable:
+            t_url = f"{TRIAGE_TICKETS_PATH}/{escape(t.ticket_id, quote=True)}/transition"
+            if t.state == "open":
+                act_html = (
+                    f'<form class="kb-triage-inline" method="post" action="{t_url}">'
+                    f'{pages.csrf_field(session.csrf)}'
+                    '<input type="hidden" name="action" value="claim">'
+                    '<input type="hidden" name="note" value="claimed">'
+                    '<button type="submit" class="secondary">认领</button></form>'
+                )
+            elif t.state == "in_progress":
+                act_html = (
+                    f'<form class="kb-triage-inline" method="post" action="{t_url}">'
+                    f'{pages.csrf_field(session.csrf)}'
+                    '<input name="note" maxlength="200" placeholder="处置/消歧结论（必填）" required>'
+                    '<button type="submit" name="action" value="resolve">标记已解决</button>'
+                    '<button type="submit" name="action" value="dismiss" class="danger">忽略</button></form>'
+                )
+            else:
+                act_html = (
+                    f'<div class="fc-sub">{escape(t.resolution_note or "—")}</div>'
+                    f'<form class="kb-triage-inline" method="post" action="{t_url}">'
+                    f'{pages.csrf_field(session.csrf)}'
+                    '<input type="hidden" name="action" value="reopen">'
+                    '<input type="hidden" name="note" value="reopened">'
+                    '<button type="submit" class="secondary">重开</button></form>'
+                )
+        tkt_rows.append(
+            '<tr>'
+            f'<td data-label="工单 / 资产"><code>{escape(t.ticket_id[:12])}</code>'
+            f'<div class="fc-sub"><code>{escape(t.asset_kind)}:{escape(t.asset_id)}</code></div></td>'
+            f'<td data-label="类型 / 等级"><code>{escape(t.triage_kind)}</code>'
+            f'<div class="fc-sub">{escape(TRIAGE_SEVERITY_LABELS.get(t.severity, t.severity))}</div></td>'
+            f'<td data-label="摘要">{escape(t.summary)}</td>'
+            f'<td data-label="状态 / 认领人"><code>{escape(TRIAGE_TICKET_STATE_LABELS.get(t.state, t.state))}</code>'
+            f'<div class="fc-sub">创建 <code>{escape(t.created_by)}</code> · 认领 <code>{escape(t.assignee or "—")}</code></div></td>'
+            f'<td data-label="流转操作">{act_html}</td>'
+            '</tr>'
+        )
+    tickets_section = (
+        '<section class="panel table-panel kb-section" aria-label="分诊流转工单队列">'
+        f'<div class="fc-count"><strong>分诊流转工单队列（共 {len(triage_tickets)} 单）</strong> · 冲突/到期/缺坐标闭环跟踪（零 PII）</div>'
+        '<div class="wb-table-scroll"><table class="kb-stack-table"><thead><tr>'
+        '<th scope="col">工单 / 资产</th><th scope="col">类型 / 等级</th><th scope="col">摘要</th>'
+        '<th scope="col">状态 / 认领人</th><th scope="col">流转操作</th>'
+        f'</tr></thead><tbody>{"".join(tkt_rows) or "<tr><td colspan=\"5\">暂无分诊流转工单。</td></tr>"}'
+        '</tbody></table></div></section>'
+    )
+    return queues_html + chips_html + filter_html + table_html + tickets_section
 
 
 def _render_places_tab(snapshot: KnowledgeSnapshot, filters: dict[str, str], page: int) -> str:
@@ -2023,7 +3058,13 @@ def _render_places_tab(snapshot: KnowledgeSnapshot, filters: dict[str, str], pag
             continue
         if scope == "official_only" and not p.official_only:
             continue
+        if scope == "wgs84_cc0" and not p.is_wgs84_cc0:
+            continue
         if scope == "missing_coords" and (p.lat is not None and p.lng is not None):
+            continue
+        if scope == "hotels_with_card" and not (p.category == "hotel" and p.has_hotel_ops_card):
+            continue
+        if scope == "hotels_missing_card" and not (p.category == "hotel" and not p.has_hotel_ops_card):
             continue
         if query:
             hay = " ".join((
@@ -2092,9 +3133,17 @@ def _render_places_tab(snapshot: KnowledgeSnapshot, filters: dict[str, str], pag
         if p.lat is None or p.lng is None:
             badges.append('<span class="pk-badge pk-badge-warn">无坐标待补</span>')
         elif p.coord_system == "WGS-84":
-            badges.append('<span class="pk-badge pk-badge-neutral">WGS-84 参考</span>')
+            if p.is_wgs84_cc0:
+                badges.append('<span class="pk-badge pk-badge-neutral">WGS-84 参考 (CC0)</span>')
+            else:
+                badges.append('<span class="pk-badge pk-badge-danger">WGS-84 非CC0告警</span>')
         else:
             badges.append('<span class="pk-badge pk-badge-ok">含 GCJ-02</span>')
+        if p.has_hotel_ops_card:
+            badges.append('<span class="pk-badge pk-badge-ok">已配酒店分店卡</span>')
+        dv_badge = _dual_verified_badge(p.dual_verified)
+        if dv_badge:
+            badges.append(dv_badge)
         lang_badge = (
             f'<span class="pk-badge pk-badge-ok">{len(p.i18n_langs)}/8 语</span>'
             if len(p.i18n_langs) >= len(SUPPORTED_LANGS)
@@ -2210,6 +3259,9 @@ def _render_bookings_tab(snapshot: KnowledgeSnapshot, filters: dict[str, str], p
         badges = [_freshness_badge(r.freshness_state, r.days_remaining)]
         if r.official_only:
             badges.append('<span class="pk-badge kb-badge-official-only">零佣金 · 官方专属</span>')
+        dv_badge = _dual_verified_badge(r.dual_verified)
+        if dv_badge:
+            badges.append(dv_badge)
         rows_html.append(
             '<tr>'
             f'<td data-label="景区与状态"><strong>{escape(r.name_zh)}</strong>'
@@ -2265,6 +3317,15 @@ def _render_domains_tab(snapshot: KnowledgeSnapshot, filters: dict[str, str], pa
             continue
         if filters["freshness"] and e.freshness_state != filters["freshness"]:
             continue
+        triage_f = filters.get("triage", "")
+        if triage_f == "conflicts" and not e.conflicts:
+            continue
+        if triage_f == "recheck" and not e.needs_recheck_fields:
+            continue
+        if triage_f == "expiring" and e.freshness_state not in ("expired", "expiring"):
+            continue
+        if triage_f == "dual_verified" and e.dual_verified is not True:
+            continue
         if query:
             hay = " ".join((
                 e.entry_id,
@@ -2306,6 +3367,7 @@ def _render_domains_tab(snapshot: KnowledgeSnapshot, filters: dict[str, str], pa
         "city": filters["city"],
         "evidence": filters["evidence"],
         "freshness": filters["freshness"],
+        "triage": filters.get("triage", ""),
     }
     start, end, pager_html = _render_pagination(base_params, page=page, total_items=len(matched))
     page_items = matched[start:end]
@@ -2319,8 +3381,13 @@ def _render_domains_tab(snapshot: KnowledgeSnapshot, filters: dict[str, str], pa
         ]
         if e.official_only:
             badges.append('<span class="pk-badge kb-badge-official-only">零佣金 · 官方专属</span>')
+        if e.conflicts:
+            badges.append(f'<span class="pk-badge pk-badge-danger">冲突 {len(e.conflicts)} 条</span>')
         if e.needs_recheck_fields:
             badges.append(f'<span class="pk-badge pk-badge-warn">待复核 {len(e.needs_recheck_fields)} 字段</span>')
+        dv_badge = _dual_verified_badge(e.dual_verified)
+        if dv_badge:
+            badges.append(dv_badge)
         cities_display = " / ".join(_city_names(c)[0] for c in e.cities[:4])
         if len(e.cities) > 4:
             cities_display += f" +{len(e.cities) - 4}"
@@ -2359,6 +3426,8 @@ def _render_domains_tab(snapshot: KnowledgeSnapshot, filters: dict[str, str], pa
         f'{pages.select_options(EVIDENCE_LABELS, filters["evidence"])}</select></label>'
         f'<label>新鲜度<select name="freshness"><option value="">全部状态</option>'
         f'{pages.select_options(FRESHNESS_LABELS, filters["freshness"])}</select></label>'
+        f'<label>分诊/验真<select name="triage"><option value="">全部条目</option>'
+        f'{pages.select_options(DOMAIN_TRIAGE_LABELS, filters.get("triage", ""))}</select></label>'
         f'<div class="kb-filter-actions"><button type="submit">筛选</button>'
         f'<a class="kb-reset-link" href="{PATH}?tab=domains">重置</a></div>'
         '</form>'
@@ -2413,6 +3482,11 @@ def _render_place_detail(session, snapshot: KnowledgeSnapshot, place: PlaceRecor
         badges.append('<span class="pk-badge kb-badge-pick">Lio\'s Picks 推荐</span>')
     if place.official_only:
         badges.append('<span class="pk-badge kb-badge-official-only">ADR-0018 零佣金官方专属</span>')
+    if place.has_hotel_ops_card:
+        badges.append('<span class="pk-badge pk-badge-ok">已配酒店分店卡</span>')
+    dv_badge = _dual_verified_badge(place.dual_verified, show_false=True)
+    if dv_badge:
+        badges.append(dv_badge)
     if place.freshness_state != "unknown":
         badges.append(_freshness_badge(place.freshness_state, place.days_remaining))
 
@@ -2446,6 +3520,14 @@ def _render_place_detail(session, snapshot: KnowledgeSnapshot, place: PlaceRecor
     booking_link_html = (
         f'<a href="{PATH}/booking/{quote(place.linked_booking_rule_id, safe="")}">查看关联官方预约规则 <code>{escape(place.linked_booking_rule_id)}</code> →</a>'
         if place.linked_booking_rule_id
+        else "—"
+    )
+    hotel_cards_html = (
+        " · ".join(
+            f'<a href="{PATH}/entry/{quote(cid, safe="")}"><code>{escape(cid)}</code> →</a>'
+            for cid in place.linked_hotel_card_ids
+        )
+        if place.linked_hotel_card_ids
         else "—"
     )
     fs = place.foreigner_signals
@@ -2490,6 +3572,7 @@ def _render_place_detail(session, snapshot: KnowledgeSnapshot, place: PlaceRecor
         f'<dt>票务与预约</dt><dd>{escape(place.ticket_summary or "—")}</dd>'
         f'<dt>购票渠道</dt><dd>{escape(place.ticket_booking_channel or "—")}</dd>'
         f'<dt>关联预约规则</dt><dd>{booking_link_html}</dd>'
+        f'<dt>关联酒店分店卡</dt><dd>{hotel_cards_html}</dd>'
         f'<dt>外宾友好信号</dt><dd>{escape(fs_text)}</dd>'
         f'<dt>建议时长 / 时段</dt><dd>{escape(f"{place.visit_minutes} 分钟" if place.visit_minutes else "—")}'
         + (f" · {escape(place.best_time_zh)}" if place.best_time_zh else "") + '</dd>'
@@ -2525,6 +3608,9 @@ def _render_booking_detail(session, rule: BookingRuleRecord) -> Response:
     badges = [_freshness_badge(rule.freshness_state, rule.days_remaining)]
     if rule.official_only:
         badges.append('<span class="pk-badge kb-badge-official-only">ADR-0018 零佣金官方专属 (partner_links=false)</span>')
+    dv_badge = _dual_verified_badge(rule.dual_verified, show_false=True)
+    if dv_badge:
+        badges.append(dv_badge)
 
     closed_txt = (
         "、".join(WEEKDAY_LABELS.get(d.lower(), d) for d in rule.closed_weekdays)
@@ -2588,6 +3674,11 @@ def _render_entry_detail(session, entry: DomainEntryRecord) -> Response:
     ]
     if entry.official_only:
         badges.append('<span class="pk-badge kb-badge-official-only">ADR-0018 零佣金官方专属</span>')
+    dv_badge = _dual_verified_badge(entry.dual_verified, show_false=True)
+    if dv_badge:
+        badges.append(dv_badge)
+    if is_temporary_announcement(entry.checked_on, entry.expires_on, entry.update_cadence):
+        badges.append('<span class="pk-badge kb-badge-temp-notice">临时公告 · 严禁超期沿用</span>')
     if entry.compliance_boundary:
         badges.append(f'<span class="pk-badge pk-badge-neutral">{escape(entry.compliance_boundary)}</span>')
 
@@ -2673,8 +3764,21 @@ def _render_entry_detail(session, entry: DomainEntryRecord) -> Response:
 
 
 def build_summary_payload(snapshot: KnowledgeSnapshot) -> dict[str, Any]:
-    """Build strictly PII-free JSON monitoring summary for `/admin/knowledge/summary.json`."""
+    """Build strictly PII-free JSON monitoring summary for `/admin/knowledge/summary.json` (v1.2 backward-compatible)."""
     alerts: list[dict[str, Any]] = []
+    for p in snapshot.places:
+        if p.freshness_state in ("expired", "expiring"):
+            alerts.append({
+                "kind": "place",
+                "id": p.place_id,
+                "city": p.city,
+                "title_zh": p.name_zh,
+                "state": p.freshness_state,
+                "severity": _expiring_severity(p.freshness_state, p.days_remaining),
+                "is_temporary_announcement": is_temporary_announcement(p.checked_on, p.expires_on),
+                "expires_on": p.expires_on.isoformat() if p.expires_on else None,
+                "days_remaining": p.days_remaining,
+            })
     for r in snapshot.bookings:
         if r.freshness_state in ("expired", "expiring"):
             alerts.append({
@@ -2683,6 +3787,8 @@ def build_summary_payload(snapshot: KnowledgeSnapshot) -> dict[str, Any]:
                 "city": r.city_slug,
                 "title_zh": r.name_zh,
                 "state": r.freshness_state,
+                "severity": _expiring_severity(r.freshness_state, r.days_remaining),
+                "is_temporary_announcement": is_temporary_announcement(r.checked_on, r.expires_on),
                 "expires_on": r.expires_on.isoformat() if r.expires_on else None,
                 "days_remaining": r.days_remaining,
             })
@@ -2694,16 +3800,42 @@ def build_summary_payload(snapshot: KnowledgeSnapshot) -> dict[str, Any]:
                 "domain": e.domain_slug,
                 "title_zh": e.title_zh,
                 "state": e.freshness_state,
+                "severity": _expiring_severity(e.freshness_state, e.days_remaining),
+                "is_temporary_announcement": is_temporary_announcement(e.checked_on, e.expires_on, e.update_cadence),
                 "expires_on": e.expires_on.isoformat() if e.expires_on else None,
                 "days_remaining": e.days_remaining,
             })
     state_rank = {"expired": 0, "expiring": 1}
     alerts.sort(key=lambda a: (state_rank[a["state"]], a["days_remaining"] if a["days_remaining"] is not None else 9999, a["id"]))
 
+    conflict_items: list[dict[str, Any]] = []
+    field_counts: Counter[str] = Counter()
+    for e in snapshot.domain_entries:
+        for fn in e.needs_recheck_fields:
+            field_counts[fn] += 1
+        if e.conflicts:
+            conflict_items.append({
+                "kind": "domain_entry",
+                "id": e.entry_id,
+                "domain": e.domain_slug,
+                "conflicts_count": len(e.conflicts),
+                "expires_on": e.expires_on.isoformat() if e.expires_on else None,
+            })
+    conflict_items.sort(key=lambda x: (-x["conflicts_count"], x["domain"], x["id"]))
+
     return {
         "version": "g2c-knowledge-summary.1",
+        "schema_revision": "1.2",
         "as_of": snapshot.today.isoformat(),
         "counts": dict(snapshot.counts),
+        "triage_summary": {
+            "urgent_expiring_14d": alerts[:100],
+            "conflicts": conflict_items[:100],
+            "top_recheck_fields": [
+                {"field": fname, "entries_count": cnt}
+                for fname, cnt in field_counts.most_common(12)
+            ],
+        },
         "domains_index": {
             "present": snapshot.domains_index.present,
             "status": snapshot.domains_index.status,
@@ -2720,6 +3852,14 @@ def build_summary_payload(snapshot: KnowledgeSnapshot) -> dict[str, Any]:
                 "name_zh": cs.name_zh,
                 "name_en": cs.name_en,
                 "places": cs.places_count,
+                "wgs84_coords": cs.wgs84_coords_count,
+                "wgs84_cc0": cs.wgs84_cc0_count,
+                "wgs84_non_cc0": cs.wgs84_non_cc0_count,
+                "gcj02_coords": cs.gcj02_coords_count,
+                "wgs84_pct": cs.wgs84_coverage_pct,
+                "hotels": cs.hotels_count,
+                "hotel_cards_covered": cs.hotel_cards_covered_count,
+                "hotel_cards_pct": cs.hotel_cards_coverage_pct,
                 "lio_picks": cs.lio_picks_count,
                 "official_only": cs.official_only_count,
                 "missing_coords": cs.missing_coords_count,
@@ -2765,9 +3905,11 @@ def register_knowledge_console(
     *,
     knowledge_root: Path | None = None,
     fact_dir: Path | None = None,
+    origin: str | None = None,
+    triage_store: KbTriageStore | None = None,
 ) -> None:
-    """Attach read-only `/admin/knowledge*` routes to the workbench FastAPI app."""
-    from .app import session_token
+    """Attach `/admin/knowledge*` panoramic read-only routes + controlled triage ticket routes."""
+    from .app import read_form, session_token
 
     def _require_access(request: Request) -> tuple[Any, float]:
         with auth.store.locked():
@@ -2794,9 +3936,10 @@ def register_knowledge_console(
 
         tab_allowed = {
             "overview": {"tab"},
+            "triage": {"tab", "queue", "q", "city", "domain", "field", "severity", "page"},
             "places": {"tab", "q", "city", "category", "scope", "page"},
             "bookings": {"tab", "q", "city", "freshness", "official_only", "page"},
-            "domains": {"tab", "q", "domain", "city", "evidence", "freshness", "page"},
+            "domains": {"tab", "q", "domain", "city", "evidence", "freshness", "triage", "page"},
         }[tab]
         if set(params) - tab_allowed:
             raise HTTPException(400, "筛选参数有误。")
@@ -2813,6 +3956,10 @@ def register_knowledge_console(
         evidence = params.get("evidence", "").strip()
         freshness = params.get("freshness", "").strip()
         official_only = params.get("official_only", "").strip()
+        queue = params.get("queue", "").strip()
+        field_filter = params.get("field", "").strip()
+        severity = params.get("severity", "").strip()
+        domain_triage = params.get("triage", "").strip()
 
         if scope and scope not in PLACE_SCOPE_LABELS:
             raise HTTPException(400, "筛选参数有误。")
@@ -2821,6 +3968,14 @@ def register_knowledge_console(
         if official_only and official_only not in OFFICIAL_ONLY_LABELS:
             raise HTTPException(400, "筛选参数有误。")
         if evidence and evidence not in EVIDENCE_LABELS:
+            raise HTTPException(400, "筛选参数有误。")
+        if queue and queue not in TRIAGE_QUEUES:
+            raise HTTPException(400, "筛选参数有误。")
+        if severity and severity not in TRIAGE_SEVERITY_LABELS:
+            raise HTTPException(400, "筛选参数有误。")
+        if domain_triage and domain_triage not in DOMAIN_TRIAGE_LABELS:
+            raise HTTPException(400, "筛选参数有误。")
+        if field_filter and not FIELD_RE.fullmatch(field_filter):
             raise HTTPException(400, "筛选参数有误。")
         if city and not SLUG_RE.fullmatch(city):
             raise HTTPException(400, "筛选参数有误。")
@@ -2832,8 +3987,39 @@ def register_knowledge_console(
         today = date.fromisoformat(china_today(now))
         snapshot = load_knowledge_snapshot(today, knowledge_root=knowledge_root, fact_dir=fact_dir)
 
-        # Validate dynamic enum values against live snapshot so unknown values fail cleanly with 400.
-        if tab == "places":
+        if tab == "triage":
+            valid_cities = {cs.slug for cs in snapshot.city_summaries} | {
+                c for e in snapshot.domain_entries for c in e.cities
+            }
+            valid_domains = {ds.slug for ds in snapshot.domain_summaries} | {"bookings", "places"}
+            if city and city not in valid_cities:
+                raise HTTPException(400, "筛选参数有误。")
+            if domain and domain not in valid_domains:
+                raise HTTPException(400, "筛选参数有误。")
+            tickets: tuple[KbTriageTicket, ...] = ()
+            if triage_store is not None:
+                with auth.store.locked(), triage_store._lock:
+                    tickets = triage_store.list_tickets(limit=100)
+            content = _render_triage_tab(
+                session,
+                snapshot,
+                {
+                    "queue": queue or "expiring_14d",
+                    "q": q,
+                    "city": city,
+                    "domain": domain,
+                    "field": field_filter,
+                    "severity": severity,
+                },
+                page,
+                triage_tickets=tickets,
+                triage_writable=(
+                    triage_store is not None
+                    and origin is not None
+                    and session.role in KNOWLEDGE_TRIAGE_WRITE_ROLES
+                ),
+            )
+        elif tab == "places":
             pool = snapshot.community_places if scope == "community" else snapshot.places
             valid_cities = {p.city for p in pool}
             valid_cats = {p.category for p in pool}
@@ -2864,7 +4050,14 @@ def register_knowledge_console(
                 raise HTTPException(400, "筛选参数有误。")
             content = _render_domains_tab(
                 snapshot,
-                {"q": q, "domain": domain, "city": city, "evidence": evidence, "freshness": freshness},
+                {
+                    "q": q,
+                    "domain": domain,
+                    "city": city,
+                    "evidence": evidence,
+                    "freshness": freshness,
+                    "triage": domain_triage,
+                },
                 page,
             )
         else:
@@ -2874,6 +4067,67 @@ def register_knowledge_console(
             auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
         body = f'<section class="kb">{_render_header_and_tabs(snapshot, tab)}{content}</section>'
         return pages.page("知识库全景", body, session=session)
+
+    if triage_store is not None and origin is not None:
+        @app.post(TRIAGE_TICKETS_PATH)
+        async def knowledge_triage_create(request: Request) -> Response:
+            fields = await read_form(
+                request, origin,
+                ("asset_kind", "asset_id", "city_slug", "triage_kind", "severity", "summary", "csrf"),
+            )
+            token = session_token(request)
+
+            def execute() -> Response:
+                rejection: Exception | None = None
+                with auth.store.locked():
+                    session = auth.require_session(token, csrf=fields["csrf"])
+                try:
+                    triage_store.create_ticket(
+                        auth, session.username, session.role,
+                        asset_kind=fields["asset_kind"],
+                        asset_id=fields["asset_id"],
+                        city_slug=fields["city_slug"],
+                        triage_kind=fields["triage_kind"],
+                        severity=fields["severity"],
+                        summary=fields["summary"],
+                    )
+                except AccessDenied as exc:
+                    rejection = exc
+                except KbTriageError as exc:
+                    rejection = HTTPException(400, f"创建分诊工单失败：{exc}")
+                if rejection is not None:
+                    raise rejection
+                return RedirectResponse(f"{PATH}?tab=triage", status_code=303)
+
+            return await to_thread(execute)
+
+        @app.post(TRIAGE_TICKETS_PATH + "/{ticket_id}/transition")
+        async def knowledge_triage_transition(ticket_id: str, request: Request) -> Response:
+            fields = await read_form(request, origin, ("action", "note", "csrf"))
+            token = session_token(request)
+
+            def execute() -> Response:
+                # Auth ALWAYS runs before validating path ticket_id format.
+                rejection: Exception | None = None
+                with auth.store.locked():
+                    session = auth.require_session(token, csrf=fields["csrf"])
+                try:
+                    triage_store.transition_ticket(
+                        auth, session.username, session.role,
+                        ticket_id, fields["action"].strip(), fields["note"],
+                    )
+                except AccessDenied as exc:
+                    rejection = exc
+                except KbTriageConflict as exc:
+                    rejection = HTTPException(409, f"分诊工单状态冲突：{exc}")
+                except KbTriageError as exc:
+                    status_code = 404 if str(exc) == "ticket_not_found" else 400
+                    rejection = HTTPException(status_code, f"分诊工单流转失败：{exc}")
+                if rejection is not None:
+                    raise rejection
+                return RedirectResponse(f"{PATH}?tab=triage", status_code=303)
+
+            return await to_thread(execute)
 
     @app.get(SUMMARY_JSON_PATH)
     def knowledge_summary_json(request: Request) -> Response:
