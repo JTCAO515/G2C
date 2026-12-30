@@ -342,6 +342,197 @@ class TestB113EAudioGuide(unittest.TestCase):
         # Non-iOS surface passes steering guard (only iOS surfaces are blocked by 3.1.1)
         ag.assert_no_ios_audio_steering('web', 'go2china.space/audio')
 
+    def test_p0_1_adversarial_bypasses_unicode_encoding_userinfo_and_nested_mapping_fields(self):
+        # 1. Surface normalization: hyphen, full-width, zero-width Cf all caught
+        deeply_encoded = '%61'
+        for _ in range(10):
+            deeply_encoded = deeply_encoded.replace('%', '%25')
+        for surface in ('ios-native', 'iOS_App', 'ｉｏｓ', 'i\u200bos', 'app-store', 'Store-Kit'):
+            for payload in (
+                'ｂｕｙ　ｏｎ　ｗｅｂ',
+                'buy\u200bon\u200bweb',
+                'buy-on-web',
+                'save_on_web',
+                'web-discount',
+                'external-payment',
+                'go2china.space/%63heckout',
+                'go2china.space/%2563heckout',
+                '網頁購買更便宜',
+                '免蘋果稅',
+                '繞過蘋果',
+                '0%\u200bApple',
+                deeply_encoded,  # excessive nested percent encoding fails closed
+            ):
+                with self.assertRaises(
+                    ag.AudioGuideComplianceError,
+                    msg=f'Surface {surface!r} failed to block {payload!r}',
+                ):
+                    ag.assert_no_ios_audio_steering(surface, payload)
+
+        # 2. ADR-0018 URL userinfo, custom port, invisible chars, backslash, excessive encoding
+        base_pack = ag.get_audio_guide_pack('beijing.palace-museum', locale='en', is_unlocked=True)
+        for bad_url in (
+            'https://ticket.dpm.org.cn@evil.com/',
+            'https://user:pass@ticket.dpm.org.cn/',
+            'https://ticket.dpm.org.cn:8443/',
+            'https://ticket.dpm.org.cn\\@evil.com/',
+            'https://ticket.dpm.org.cn/\u200b',
+            'https://ticket.dpm.org.cn/?q=' + deeply_encoded,
+            'https://ticket.dpm.org.cn/?ref=klook.com',
+            'https://ticket.dpm.org.cn/?sub_id%3Dabc',
+        ):
+            mutated = dict(base_pack, official_ticket_url=bad_url)
+            with self.assertRaises(ag.AudioGuideComplianceError, msg=f'Failed to reject URL {bad_url!r}'):
+                ag.assert_adr_0018_audio_guide_compliance(mutated)
+
+        # 3. Unscanned nested fields, obfuscated OTA/ticket copy, expanded Chinese 含..门票/联票 regex
+        for extra_field in (
+            {'extra_cta': {'banner': '含故宫门票'}},
+            {'extra_cta': {'banner': '含珍宝馆联票'}},
+            {'extra_cta': {'banner': '含\u200b門\u200b票'}},
+            {'extra_cta': {'banner': '代\u200b搶\u200b票'}},
+            {'extra_cta': {'banner': 'ｋｌｏｏｋ．ｃｏｍ'}},
+            {'extra_cta': {'banner': 'ticket-bundle'}},
+            {'extra_cta': {'banner': 'includes_ticket'}},
+            {'extra_cta': {'banner': '%E4%BB%A3%E6%8A%A2%E7%A5%A8'}},
+            {'extra_cta': ['nested', {'deep': '捆綁門票'}]},
+        ):
+            mutated = dict(base_pack)
+            mutated.update(extra_field)
+            with self.assertRaises(ag.AudioGuideComplianceError, msg=f'Failed to reject {extra_field!r}'):
+                ag.assert_adr_0018_audio_guide_compliance(mutated)
+
+        # 4. stops=None / empty / non-sequence / no preview stop -> AudioGuideComplianceError (never TypeError!)
+        for bad_stops in (None, [], 'not-a-list', 123, [{'stop_id': 's1', 'is_preview': False}], ['bad-stop']):
+            mutated = dict(base_pack, stops=bad_stops)
+            with self.assertRaises(ag.AudioGuideComplianceError, msg=f'Failed to reject stops={bad_stops!r}'):
+                ag.assert_adr_0018_audio_guide_compliance(mutated)
+
+    def test_p1_1_taxi_geography_exact_mainland_polygon_zero_shift_for_overseas_and_hkmotw(self):
+        # Hong Kong, Macau, Taipei, Seoul, Fukuoka must receive ZERO GCJ-02 shift!
+        outside_points = {
+            'hong_kong': (22.3193, 114.1694),
+            'macau': (22.1987, 113.5439),
+            'taipei': (25.0330, 121.5654),
+            'seoul': (37.5665, 126.9780),
+            'fukuoka': (33.5902, 130.4017),
+        }
+        for name, (lat, lng) in outside_points.items():
+            out_lat, out_lng = ag.wgs84_to_gcj02(lat, lng)
+            self.assertEqual((out_lat, out_lng), (lat, lng), f'{name} unexpectedly shifted!')
+
+        # Beijing & Shanghai inside Mainland China DO apply GCJ-02 offset (> 200m).
+        for lat, lng in ((39.9178, 116.3970), (31.2199, 121.5387)):
+            out_lat, out_lng = ag.wgs84_to_gcj02(lat, lng)
+            shift = ag.haversine_meters(lat, lng, out_lat, out_lng)
+            self.assertGreater(shift, 200.0)
+            self.assertLess(shift, 800.0)
+
+    def test_p1_2_in_place_unlock_stale_pruning_clock_rollback_and_strict_types(self):
+        stops = ag.get_all_geofence_stops()
+        jingshan = next(s for s in stops if s.stop_id == 'bj_gugong_03_jingshan_axis')
+        gugong = next(s for s in stops if s.stop_id == 'bj_gugong_01_axis_gate')
+        state = ag.GeofenceSessionState()
+
+        # 1. Hit locked_preview_only -> unlock in place -> immediate next fix triggers without leaving!
+        locked_res = ag.evaluate_geofence_trigger(
+            jingshan.latitude, jingshan.longitude,
+            stops=stops, state=state, now_seconds=2000.0, is_unlocked=False,
+        )
+        self.assertEqual(locked_res.status, 'locked_preview_only')
+        self.assertTrue(locked_res.requires_unlock)
+        self.assertNotIn(jingshan.stop_id, state.active_stop_ids)
+
+        unlocked_in_place = ag.evaluate_geofence_trigger(
+            jingshan.latitude, jingshan.longitude,
+            stops=stops, state=state, now_seconds=2005.0, is_unlocked=True,
+        )
+        self.assertEqual(unlocked_in_place.status, 'triggered')
+        self.assertEqual(unlocked_in_place.triggered_stop_id, jingshan.stop_id)
+        self.assertFalse(unlocked_in_place.requires_unlock)
+
+        # 2. Stale active_stop_ids pruned when stop list changes or becomes empty.
+        state.active_stop_ids.add('stale_deleted_stop')
+        pruned_res = ag.evaluate_geofence_trigger(
+            gugong.latitude, gugong.longitude,
+            stops=(gugong,), state=state, now_seconds=2010.0, is_unlocked=True,
+        )
+        self.assertNotIn('stale_deleted_stop', pruned_res.active_stop_ids)
+        self.assertNotIn(jingshan.stop_id, pruned_res.active_stop_ids)
+        self.assertEqual(pruned_res.status, 'triggered')
+
+        empty_res = ag.evaluate_geofence_trigger(
+            gugong.latitude, gugong.longitude,
+            stops=(), state=state, now_seconds=2015.0, is_unlocked=True,
+        )
+        self.assertEqual(empty_res.status, 'outside')
+        self.assertEqual(empty_res.active_stop_ids, ())
+        self.assertEqual(state.active_stop_ids, set())
+
+        # 3. Clock rollback (now < last_ts) resets timestamp so trigger is not permanently blocked.
+        state.reset()
+        first = ag.evaluate_geofence_trigger(
+            gugong.latitude, gugong.longitude, stops=(gugong,), state=state, now_seconds=5000.0
+        )
+        self.assertEqual(first.status, 'triggered')
+        # Exit zone
+        ag.evaluate_geofence_trigger(
+            gugong.latitude + 0.004, gugong.longitude, stops=(gugong,), state=state, now_seconds=5010.0
+        )
+        # Clock rolled back to 100.0 (< 5000.0): must reset stale timestamp and trigger cleanly!
+        rollback = ag.evaluate_geofence_trigger(
+            gugong.latitude, gugong.longitude, stops=(gugong,), state=state, now_seconds=100.0
+        )
+        self.assertEqual(rollback.status, 'triggered')
+
+        # 4. Strict Python types reject bool/float/inf/bad stop_id/bad CRS/non-bool is_unlocked.
+        sample = stops[0]
+        bad_stop_kwargs = [
+            {'order': True},
+            {'order': 1.5},
+            {'order': float('inf')},
+            {'duration_seconds': True},
+            {'duration_seconds': 120.5},
+            {'stop_id': '../escape'},
+            {'stop_id': 'bad stop id'},
+            {'coordinate_system': 'wgs84'},
+            {'is_preview': 'true'},
+            {'geofence_enabled': 1},
+        ]
+        for override in bad_stop_kwargs:
+            kwargs = dict(
+                stop_id='valid_stop_1',
+                pack_id=sample.pack_id,
+                place_id=sample.place_id,
+                order=1,
+                is_preview=True,
+                geofence_enabled=True,
+                latitude=sample.latitude,
+                longitude=sample.longitude,
+                trigger_radius_meters=120.0,
+                exit_hysteresis_meters=60.0,
+                duration_seconds=120,
+                titles=sample.titles,
+                summaries=sample.summaries,
+                scripts=sample.scripts,
+                coordinate_system='gcj02',
+            )
+            kwargs.update(override)
+            with self.assertRaises(ag.AudioGuideError, msg=f'Failed to reject {override!r}'):
+                ag.AudioGuideStop(**kwargs)  # type: ignore[arg-type]
+
+        for bad_unlocked in ('false', '0', 1, 0, None):
+            with self.assertRaises(ag.AudioGuideError):
+                ag.list_audio_guide_packs(is_unlocked=bad_unlocked)  # type: ignore[arg-type]
+            with self.assertRaises(ag.AudioGuideError):
+                ag.get_audio_guide_pack('beijing.palace-museum', is_unlocked=bad_unlocked)  # type: ignore[arg-type]
+            with self.assertRaises(ag.AudioGuideError):
+                ag.evaluate_geofence_trigger(
+                    gugong.latitude, gugong.longitude,
+                    stops=(gugong,), state=state, now_seconds=3000.0,
+                    is_unlocked=bad_unlocked,  # type: ignore[arg-type]
+                )
+
 
 if __name__ == '__main__':
     unittest.main()

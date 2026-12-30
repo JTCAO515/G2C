@@ -42,14 +42,14 @@ public enum LioAudioGuideData {
     )
 
     public static let independentNoticeBody = LioAudioGuideCopy(
-        en: "This guide offers independent cultural narration only and never includes or resells admission tickets. Book entry directly through the official venue channel below.",
-        zh: "本导览仅为独立历史文化讲解，不含入园门票，与票务完全分离。官方场馆无任何第三方返佣代理，请通过下方官方渠道预约入馆。",
-        fr: "Cet audioguide propose uniquement un commentaire culturel indépendant et n'inclut ni ne revend aucun billet d'entrée. Réservez directement via le canal officiel ci-dessous.",
-        ja: "本ガイドは独立した歴史・文化解説のみを提供し、入場券の販売や代行は行いません。入館予約は下記の公式窓口をご利用ください。",
-        ru: "Этот гид содержит только независимые культурные комментарии и не включает входные билеты. Бронируйте посещение напрямую на официальном сайте ниже.",
-        es: "Esta audioguía ofrece solo narración cultural independiente y nunca incluye ni revende entradas. Reserva tu visita directamente en el canal oficial de abajo.",
-        ko: "이 가이드는 독립 역사·문화 해설만 제공하며 입장권을 포함하거나 대행 판매하지 않습니다. 아래 공식 채널에서 직접 예약하세요.",
-        de: "Dieser Guide bietet ausschließlich unabhängige Kulturkommentare ohne Eintrittskarten oder Vermittlung. Buche deinen Eintritt direkt über den offiziellen Link unten."
+        en: "This guide offers independent cultural narration only — admission tickets are NOT included and zero third-party commission links are attached. Book entry directly through the official venue channel below.",
+        zh: "本语音导览为独立历史文化讲解，不含入园门票且零第三方返佣链接，请直接通过下方官方渠道预约入馆。",
+        fr: "Cet audioguide propose uniquement un commentaire culturel indépendant — les billets d'entrée ne sont PAS inclus et aucun lien affilié tiers n'est présent. Réservez directement via le canal officiel ci-dessous.",
+        ja: "本音声ガイドは独立した歴史・文化解説のみであり、入場券は含まれず第三者手数料リンクも一切ありません。入館予約は下記の公式窓口から直接お手続きください。",
+        ru: "Этот гид содержит только независимые культурные комментарии — входные билеты НЕ включены и сторонних партнёрских ссылок нет. Бронируйте посещение напрямую на официальном сайте ниже.",
+        es: "Esta audioguía ofrece solo narración cultural independiente: las entradas NO están incluidas y no contiene enlaces con comisión de terceros. Reserva tu visita directamente en el canal oficial de abajo.",
+        ko: "이 가이드는 독립 역사·문화 해설만 제공하며 입장권은 포함되지 않고 제3자 수수료 링크가 전혀 없습니다. 아래 공식 채널에서 직접 예약하세요.",
+        de: "Dieser Guide bietet ausschließlich unabhängige Kulturkommentare — Eintrittskarten sind NICHT enthalten und es gibt keinerlei Provisionslinks Dritter. Buche deinen Eintritt direkt über den offiziellen Link unten."
     )
 
     public static let officialChannelActionLabel = LioAudioGuideCopy(
@@ -138,6 +138,17 @@ public enum LioAudioGuideData {
         es: "Reproducción automática por GPS",
         ko: "GPS 도착 시 해설 자동 재생",
         de: "Auto-Start bei GPS-Ankunft"
+    )
+
+    public static let locationPermissionDeniedNotice = LioAudioGuideCopy(
+        en: "Location access is turned off, so GPS auto-play is paused. You can still play all available chapters offline anytime.",
+        zh: "未获得定位权限，已关闭靠近自动讲解；您仍可随时离线手动收听全部已开放章节。",
+        fr: "L'accès à la position est désactivé : la lecture auto GPS est en pause. Vous pouvez toujours écouter les chapitres hors ligne.",
+        ja: "位置情報の許可がオフのためGPS自動再生を停止しました。オフラインでの手動再生はいつでも利用できます。",
+        ru: "Доступ к геолокации отключён, автозапуск по GPS приостановлен. Вы по-прежнему можете слушать главы офлайн вручную.",
+        es: "El acceso a la ubicación está desactivado, por lo que la reproducción automática por GPS está en pausa. Aún puedes escuchar los capítulos sin conexión.",
+        ko: "위치 권한이 꺼져 있어 GPS 자동 재생이 중지되었습니다. 오프라인 수동 재생은 언제든 이용할 수 있습니다.",
+        de: "Der Standortzugriff ist deaktiviert, daher pausiert der GPS-Auto-Start. Du kannst alle offenen Kapitel weiterhin jederzeit offline abspielen."
     )
 
     public static let transcriptHeading = LioAudioGuideCopy(
@@ -909,9 +920,9 @@ public enum LioAudioGuideData {
                 zh: "东馆常设展常规周二闭馆、持有效证件入馆（探索宫/数字馆需预约）；人民广场馆常规周一闭馆，特展以官方公告为准。本语音导览不含门票。",
                 fr: "Site Est fermé le mardi (entrée avec pièce d’identité pour les galeries permanentes) ; Place du Peuple fermé le lundi. Consultez reservation.shanghaimuseum.net. Billet non inclus.",
                 ja: "東館は火曜休館（常設展は本人確認書類で入場、一部特別エリアは要予約）、人民広場館は月曜休館。入場手配は公式窓口にて。",
-                ru: "Восточный корпус закрыт по вторникам (вход по паспорту, часть залов по записи), Народная площадь — по понедельникам. Билет отдельно.",
-                es: "Sede Este cerrada los martes (acceso con pasaporte para salas permanentes); Plaza del Pueblo cerrada los lunes. Consulta reservation.shanghaimuseum.net.",
-                ko: "동관은 화요일 휴관(상설전 여권 입장, 일부 체험관 예약 필요), 인민광장관은 월요일 휴관입니다. 입장권은 공식 사이트를 확인하세요.",
+                ru: "Восточный корпус закрыт по вторникам (вход по оригиналу действующего удостоверения личности, часть залов по записи), Народная площадь — по понедельникам. Билет отдельно.",
+                es: "Sede Este cerrada los martes (acceso con documento de identidad oficial original para salas permanentes); Plaza del Pueblo cerrada los lunes. Consulta reservation.shanghaimuseum.net.",
+                ko: "동관은 화요일 휴관(상설전 유효한 신분증 원본 지참 입장, 일부 체험관 예약 필요), 인민광장관은 월요일 휴관입니다. 입장권은 공식 사이트를 확인하세요.",
                 de: "Ost-Standort dienstags geschlossen (Ausweis/Reisepass mitbringen), Volksplatz montags geschlossen. Offizielle Hinweise unter reservation.shanghaimuseum.net."
             ),
             stops: [

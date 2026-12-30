@@ -34,6 +34,10 @@ public struct LioAudioGuideCopy: Equatable, Hashable, Sendable {
     public func text(_ language: LioLanguage) -> String {
         language.pick(en: en, zh: zh, fr: fr, ja: ja, ru: ru, es: es, ko: ko, de: de)
     }
+
+    public var allValues: [String] {
+        [en, zh, fr, ja, ru, es, ko, de]
+    }
 }
 
 /// Three flagship heritage cities in Build 113-E (`#2969`): Beijing, Shanghai, and Xi'an.
@@ -182,9 +186,10 @@ public struct LioAudioGuideStop: Identifiable, Equatable, Hashable, Sendable {
         self.script = script
     }
 
-    /// Exit hysteresis boundary (`triggerRadiusMeters + exitHysteresisMeters`) preventing rapid re-triggers.
+    /// Clamped exit hysteresis boundary aligned 1:1 with `LioAudioGuideGeofenceEvaluator`.
     public var exitRadiusMeters: Double {
-        triggerRadiusMeters + exitHysteresisMeters
+        LioAudioGuideGeofenceEvaluator.clampedTriggerRadiusMeters(triggerRadiusMeters)
+            + LioAudioGuideGeofenceEvaluator.clampedHysteresisMeters(exitHysteresisMeters)
     }
 
     public func isAccessible(isAudioGuideUnlocked: Bool) -> Bool {
@@ -297,9 +302,11 @@ public protocol LioAudioGuideCacheProtocol: Sendable {
     func evictAllCachedAudio() throws
 }
 
-/// Sandboxed local file cache under a dedicated directory; stores only downloaded audio assets, never GPS traces.
+/// Sandboxed local file cache under a dedicated directory; stores only regular audio files and blocks symlink escapes.
 public struct LioAudioGuideLocalCache: LioAudioGuideCacheProtocol, Sendable {
     public let directoryURL: URL
+
+    private static let safeStopIDRegex = try! NSRegularExpression(pattern: #"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"#)
 
     public init(directoryURL: URL) {
         self.directoryURL = directoryURL
@@ -311,20 +318,36 @@ public struct LioAudioGuideLocalCache: LioAudioGuideCacheProtocol, Sendable {
         return base.appendingPathComponent("LioAudioGuidePacks", isDirectory: true)
     }
 
-    /// Rejects path traversal tokens so callers cannot escape the sandboxed cache directory.
+    /// Strict ASCII allowlist (`^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$`, no `..`) preventing path traversal.
     public func fileURL(forStopID stopID: String, language: LioLanguage) -> URL? {
         guard !stopID.isEmpty,
-              !stopID.contains("/"),
-              !stopID.contains("\\"),
-              !stopID.contains("..") else {
+              !stopID.contains(".."),
+              Self.safeStopIDRegex.firstMatch(
+                in: stopID,
+                range: NSRange(stopID.startIndex..., in: stopID)
+              ) != nil else {
             return nil
         }
         return directoryURL.appendingPathComponent("\(stopID).\(language.wireCode).m4a", isDirectory: false)
     }
 
     public func cachedAudioURL(forStopID stopID: String, language: LioLanguage) -> URL? {
-        guard let url = fileURL(forStopID: stopID, language: language),
-              FileManager.default.fileExists(atPath: url.path) else {
+        guard let url = fileURL(forStopID: stopID, language: language) else { return nil }
+        let fm = FileManager.default
+        guard let attrs = try? fm.attributesOfItem(atPath: url.path),
+              let fileType = attrs[.type] as? FileAttributeType,
+              fileType == .typeRegular else {
+            return nil
+        }
+        if let values = try? url.resourceValues(forKeys: [.isSymbolicLinkKey, .isRegularFileKey]) {
+            guard values.isSymbolicLink != true, values.isRegularFile == true else {
+                return nil
+            }
+        }
+        let canonicalRoot = directoryURL.resolvingSymlinksInPath().standardizedFileURL.path
+        let canonicalPrefix = canonicalRoot.hasSuffix("/") ? canonicalRoot : canonicalRoot + "/"
+        let canonicalTarget = url.resolvingSymlinksInPath().standardizedFileURL.path
+        guard canonicalTarget.hasPrefix(canonicalPrefix) else {
             return nil
         }
         return url
@@ -340,7 +363,7 @@ public struct LioAudioGuideLocalCache: LioAudioGuideCacheProtocol, Sendable {
     }
 }
 
-/// ADR-0018 & Apple 3.1.1 compliance helpers for the Audio Guide module.
+/// Hardened ADR-0018 & Apple 3.1.1 compliance helpers (Unicode NFKC / Cf / Trad-to-Simp / percent-decoding / userinfo defense).
 public enum LioAudioGuideCompliance {
     public static let verifiedOfficialHosts: Set<String> = [
         "ticket.dpm.org.cn",
@@ -361,13 +384,17 @@ public enum LioAudioGuideCompliance {
         "go2china.space/audio",
         "buy on web",
         "cheaper on web",
+        "save on web",
+        "web discount",
         "0% apple",
         "avoid apple",
         "bypass iap",
+        "external payment",
         "网页购买",
         "官网购买更便宜",
         "官网直充",
         "免苹果税",
+        "绕过苹果",
     ]
 
     public static let forbiddenOTADomains: [String] = [
@@ -377,29 +404,201 @@ public enum LioAudioGuideCompliance {
         "viator.com",
         "getyourguide.com",
         "travelpayouts",
+        "affiliate",
         "sub_id=",
+        "utm_commission",
     ]
 
-    public static func isPackCompliant(_ pack: LioAudioGuidePack) -> Bool {
-        guard pack.officialOnly,
-              !pack.partnerLinks,
-              !pack.includesTicket,
-              pack.officialTicketURL.scheme?.lowercased() == "https",
-              let host = pack.officialTicketURL.host?.lowercased(),
-              verifiedOfficialHosts.contains(host),
-              !pack.stops.isEmpty,
-              pack.stops.contains(where: \.isPreview) else {
+    public static let forbiddenTicketBundleTerms: [String] = [
+        "代抢票",
+        "代订门票",
+        "门票代购",
+        "黄牛",
+        "门票套餐",
+        "捆绑门票",
+        "ticket bundle",
+        "includes ticket",
+        "ticket included",
+        "guaranteed ticket",
+        "skip-the-line ticket",
+        "proxy booking",
+    ]
+
+    private static let maxDecodeRounds = 8
+    private static let percentEscapeRegex = try! NSRegularExpression(pattern: #"%[0-9A-Fa-f]{2}"#)
+    private static let separatorFoldRegex = try! NSRegularExpression(pattern: #"[\s\-_–—‑−/+.]+"#)
+    private static let compactStripRegex = try! NSRegularExpression(pattern: #"[\s\-_–—‑−]+"#)
+    private static let affirmativeTicketZHRegex = try! NSRegularExpression(pattern: #"(?<![不无非未])含.{0,6}(?:门|联)票"#)
+
+    private static let tradToSimpMap: [Character: Character] = [
+        "購": "购", "買": "买", "訂": "订", "搶": "抢", "門": "门", "綁": "绑", "網": "网", "頁": "页",
+        "蘋": "苹", "稅": "税", "繞": "绕", "過": "过", "黃": "黄", "聯": "联", "無": "无", "賣": "卖",
+        "區": "区", "園": "园", "館": "馆", "宮": "宫", "場": "场", "預": "预", "約": "约", "覽": "览",
+        "證": "证", "請": "请", "進": "进", "為": "为", "與": "与", "來": "来", "從": "从", "後": "后",
+        "內": "内", "觀": "观", "書": "书", "畫": "画", "廳": "厅", "專": "专", "會": "会", "長": "长",
+        "開": "开", "關": "关", "體": "体", "實": "实", "鐵": "铁", "務": "务", "經": "经", "線": "线",
+        "價": "价", "優": "优", "惠": "惠", "陝": "陕", "歷": "历", "歴": "历", "東": "东", "廣": "广",
+        "広": "广", "國": "国", "華": "华", "萬": "万", "壽": "寿", "臺": "台", "藝": "艺", "術": "术",
+        "號": "号",
+    ]
+
+    private static func stripCfAndCanonicalize(_ raw: String) -> String {
+        let strippedScalars = raw.unicodeScalars.filter { $0.properties.generalCategory != .format }
+        let nfkc = String(String.UnicodeScalarView(strippedScalars)).precomposedStringWithCompatibilityMapping
+        var out = String()
+        out.reserveCapacity(nfkc.count)
+        for ch in nfkc {
+            if let mapped = tradToSimpMap[ch] {
+                out.append(mapped)
+            } else if ch == "\u{2018}" || ch == "\u{2019}" || ch == "\u{02BC}" || ch == "\u{FF07}" || ch == "`" {
+                out.append("'")
+            } else {
+                out.append(ch)
+            }
+        }
+        return out
+    }
+
+    private static func decodeToFixedPoint(_ raw: String) -> String? {
+        var current = raw
+        for _ in 0..<maxDecodeRounds {
+            let plusExpanded = current.replacingOccurrences(of: "+", with: " ")
+            guard let decoded = plusExpanded.removingPercentEncoding else {
+                return nil
+            }
+            if decoded == current || decoded == plusExpanded {
+                current = decoded
+                break
+            }
+            current = decoded
+        }
+        if percentEscapeRegex.firstMatch(in: current, range: NSRange(current.startIndex..., in: current)) != nil {
+            return nil
+        }
+        return current
+    }
+
+    private static func normalizedForms(_ raw: String) -> (base: String, folded: String, compact: String)? {
+        let firstPass = stripCfAndCanonicalize(raw)
+        guard let decoded = decodeToFixedPoint(firstPass) else { return nil }
+        let base = stripCfAndCanonicalize(decoded).lowercased()
+        let fullRange = NSRange(base.startIndex..., in: base)
+        let folded = separatorFoldRegex.stringByReplacingMatches(in: base, range: fullRange, withTemplate: " ")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let compact = compactStripRegex.stringByReplacingMatches(in: base, range: fullRange, withTemplate: "")
+        return (base, folded, compact)
+    }
+
+    private static let normalizedSteeringPatterns: [(folded: String, compact: String)] = forbiddenSteeringTerms.compactMap { term in
+        guard let forms = normalizedForms(term) else { return nil }
+        return (forms.folded, forms.compact)
+    }
+
+    private static let normalizedTicketOTAPatterns: [(folded: String, compact: String)] = (forbiddenOTADomains + forbiddenTicketBundleTerms).compactMap { term in
+        guard let forms = normalizedForms(term) else { return nil }
+        return (forms.folded, forms.compact)
+    }
+
+    public static func containsForbiddenSteering(_ text: String) -> Bool {
+        guard !text.isEmpty else { return false }
+        guard let forms = normalizedForms(text) else {
+            return true // fail-closed on malformed or excessively nested percent encoding
+        }
+        for pattern in normalizedSteeringPatterns {
+            if (!pattern.folded.isEmpty && forms.folded.contains(pattern.folded))
+                || (!pattern.compact.isEmpty && forms.compact.contains(pattern.compact)) {
+                return true
+            }
+        }
+        return false
+    }
+
+    public static func containsForbiddenTicketOrOTA(_ text: String) -> Bool {
+        guard !text.isEmpty else { return false }
+        guard let forms = normalizedForms(text) else {
+            return true // fail-closed on malformed or excessively nested percent encoding
+        }
+        for pattern in normalizedTicketOTAPatterns {
+            if (!pattern.folded.isEmpty && forms.folded.contains(pattern.folded))
+                || (!pattern.compact.isEmpty && forms.compact.contains(pattern.compact)) {
+                return true
+            }
+        }
+        let baseRange = NSRange(forms.base.startIndex..., in: forms.base)
+        if affirmativeTicketZHRegex.firstMatch(in: forms.base, range: baseRange) != nil {
+            return true
+        }
+        let compactRange = NSRange(forms.compact.startIndex..., in: forms.compact)
+        if affirmativeTicketZHRegex.firstMatch(in: forms.compact, range: compactRange) != nil {
+            return true
+        }
+        return false
+    }
+
+    public static func isOfficialTicketURLCompliant(_ url: URL) -> Bool {
+        let raw = url.absoluteString
+        guard !raw.isEmpty,
+              !raw.contains("\\"),
+              !raw.unicodeScalars.contains(where: { $0.properties.generalCategory == .format }),
+              let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              components.scheme?.lowercased() == "https",
+              components.user == nil,
+              components.password == nil,
+              components.port == nil,
+              let host = components.host?.lowercased(),
+              !host.isEmpty,
+              host.allSatisfy(\.isASCII),
+              verifiedOfficialHosts.contains(host) else {
             return false
         }
-        let rawURL = pack.officialTicketURL.absoluteString.lowercased()
-        for domain in forbiddenOTADomains where rawURL.contains(domain) {
+        // Reject `@` inside authority even if encoded or malformed.
+        if let afterScheme = raw.components(separatedBy: "://").dropFirst().first {
+            let authority = afterScheme.split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false).first ?? ""
+            if authority.contains("@") || authority.lowercased() != host {
+                return false
+            }
+        }
+        guard !containsForbiddenTicketOrOTA(raw), !containsForbiddenSteering(raw) else {
             return false
         }
         return true
     }
 
-    public static func containsForbiddenSteering(_ text: String) -> Bool {
-        let lower = text.lowercased()
-        return forbiddenSteeringTerms.contains { lower.contains($0) }
+    public static func isPackCompliant(_ pack: LioAudioGuidePack) -> Bool {
+        guard pack.officialOnly,
+              !pack.partnerLinks,
+              !pack.includesTicket,
+              isOfficialTicketURLCompliant(pack.officialTicketURL),
+              !pack.stops.isEmpty,
+              pack.stops.contains(where: \.isPreview) else {
+            return false
+        }
+        let packBundles: [LioAudioGuideCopy] = [
+            pack.title,
+            pack.subtitle,
+            pack.venueName,
+            pack.officialChannelName,
+            pack.officialBookingNote,
+        ]
+        for bundle in packBundles {
+            for value in bundle.allValues {
+                if containsForbiddenTicketOrOTA(value) || containsForbiddenSteering(value) {
+                    return false
+                }
+            }
+        }
+        for stop in pack.stops {
+            guard stop.anchor.isValid, stop.order >= 1, stop.durationSeconds > 0 else {
+                return false
+            }
+            for bundle in [stop.title, stop.summary, stop.script] {
+                for value in bundle.allValues {
+                    if containsForbiddenTicketOrOTA(value) || containsForbiddenSteering(value) {
+                        return false
+                    }
+                }
+            }
+        }
+        return true
     }
 }

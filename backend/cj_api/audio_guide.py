@@ -24,12 +24,17 @@ Beijing, Shanghai, and Xi'an in all 8 runtime languages (`en/zh/fr/ja/ru/es/ko/d
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 import math
 import os
 import re
 from types import MappingProxyType
 from typing import Any, Iterable, Literal, Mapping
+import unicodedata
+from urllib.parse import unquote_plus, urlparse
+
+from .taxi_geography import in_mainland as _in_mainland_china, wgs_to_gcj as _taxi_wgs_to_gcj
 
 AUDIO_GUIDE_SCHEMA_VERSION = 'g2c-audio-guide.1'
 
@@ -130,35 +135,35 @@ ADR_0018_AUDIO_ATTESTATION: Mapping[str, object] = MappingProxyType({
 
 INDEPENDENT_AUDIO_NOTICE_I18N: Mapping[str, str] = MappingProxyType({
     'en': (
-        'Independent cultural audio commentary only — admission tickets are NOT included. '
-        'Official venues authorize no third-party ticket agents; book entry directly via the official channel.'
+        'Independent cultural audio commentary only — admission tickets are NOT included and zero third-party '
+        'commission links are attached. Book entry directly through the official venue channel.'
     ),
     'zh': (
-        '本内容为独立历史文化语音讲解，不含景区入园门票，与票务完全分离。官方场馆无任何第三方返佣代理，请通过官方渠道预约入馆。'
+        '本语音导览为独立历史文化讲解，不含入园门票且零第三方返佣链接，请直接通过官方渠道预约入馆。'
     ),
     'fr': (
-        'Commentaire culturel audio indépendant uniquement — les billets d’entrée ne sont PAS inclus. '
-        'Réservez votre entrée directement via le canal officiel du site.'
+        'Commentaire culturel audio indépendant uniquement — les billets d’entrée ne sont PAS inclus et aucun '
+        'lien affilié tiers n’est présent. Réservez directement via le canal officiel.'
     ),
     'ja': (
-        '本コンテンツは独立した歴史・文化音声ガイドであり、入場券は含まれません。'
-        '第三者代理店や手数料リンクは一切なく、入場予約は必ず公式サイトから行ってください。'
+        '本音声ガイドは独立した歴史・文化解説のみであり、入場券は含まれず第三者手数料リンクも一切ありません。'
+        '入場予約は公式サイトから直接お手続きください。'
     ),
     'ru': (
-        'Это независимый культурный аудиогид — входные билеты НЕ включены. '
-        'Официальные музеи не работают через посредников; бронируйте вход напрямую на официальном сайте.'
+        'Это независимый культурный аудиогид — входные билеты НЕ включены и сторонних партнёрских ссылок нет. '
+        'Бронируйте посещение напрямую на официальном сайте.'
     ),
     'es': (
-        'Solo audioguía cultural independiente: las entradas NO están incluidas. '
-        'Sin enlaces de comisión ni intermediarios; reserva tu acceso directamente en el canal oficial.'
+        'Solo audioguía cultural independiente: las entradas NO están incluidas y no contiene enlaces con comisión '
+        'de terceros. Reserva tu acceso directamente en el canal oficial.'
     ),
     'ko': (
-        '독립 역사·문화 음성 해설 콘텐츠이며 입장권은 포함되지 않습니다. '
-        '제3자 대행이나 수수료 링크 없이 반드시 공식 채널에서 직접 입장 예약하세요.'
+        '본 음성 가이드는 독립 역사·문화 해설만 제공하며 입장권은 포함되지 않고 제3자 수수료 링크가 전혀 없습니다. '
+        '입장 예약은 공식 채널에서 직접 진행하세요.'
     ),
     'de': (
-        'Unabhängiger kultureller Audioguide — Eintrittskarten sind NICHT enthalten. '
-        'Keine Drittanbieter- oder Provisionslinks; buche deinen Eintritt direkt über den offiziellen Kanal.'
+        'Unabhängiger kultureller Audioguide — Eintrittskarten sind NICHT enthalten und es gibt keinerlei '
+        'Provisionslinks Dritter. Buche deinen Eintritt direkt über den offiziellen Kanal.'
     ),
 })
 
@@ -203,7 +208,7 @@ IOS_AUDIO_STEERING_TERMS: tuple[str, ...] = (
 )
 
 _IOS_STEERING_SURFACES: frozenset[str] = frozenset((
-    'ios', 'ios_native', 'ios_app', 'storekit', 'app_store', 'appstore',
+    'ios', 'iosnative', 'iosapp', 'storekit', 'appstore',
 ))
 
 FORBIDDEN_OTA_AND_TICKET_BUNDLE_TERMS: tuple[str, ...] = (
@@ -230,7 +235,32 @@ FORBIDDEN_OTA_AND_TICKET_BUNDLE_TERMS: tuple[str, ...] = (
     'proxy booking',
 )
 
-_AFFIRMATIVE_INCLUDES_TICKET_ZH_RE = re.compile(r'(?<![不无非])含(?:景区)?(?:入园)?门票')
+_MAX_UNQUOTE_ROUNDS = 8
+_PERCENT_ESCAPE_RE = re.compile(r'%[0-9a-fA-F]{2}')
+_SEPARATOR_FOLD_RE = re.compile(r'[\s\-_–—‑−/+.]+')
+_COMPACT_STRIP_RE = re.compile(r'[\s\-_–—‑−]+')
+_URL_DISALLOWED_CHARS_RE = re.compile(r'[\s\\]')
+_STOP_ID_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$')
+_AFFIRMATIVE_INCLUDES_TICKET_ZH_RE = re.compile(r'(?<![不无非未])含.{0,6}(?:门|联)票')
+
+_APOSTROPHE_FOLD_TABLE = str.maketrans({
+    '\u2018': "'",
+    '\u2019': "'",
+    '\u02bc': "'",
+    '\uff07': "'",
+    '`': "'",
+})
+_TRAD_TO_SIMP_TABLE = str.maketrans({
+    '購': '购', '買': '买', '訂': '订', '搶': '抢', '門': '门', '綁': '绑', '網': '网', '頁': '页',
+    '蘋': '苹', '稅': '税', '繞': '绕', '過': '过', '黃': '黄', '聯': '联', '無': '无', '賣': '卖',
+    '區': '区', '園': '园', '館': '馆', '宮': '宫', '場': '场', '預': '预', '約': '约', '覽': '览',
+    '證': '证', '請': '请', '進': '进', '運': '运', '為': '为', '與': '与', '來': '来', '從': '从',
+    '後': '后', '內': '内', '觀': '观', '書': '书', '畫': '画', '廳': '厅', '專': '专', '會': '会',
+    '長': '长', '開': '开', '關': '关', '體': '体', '實': '实', '鐵': '铁', '務': '务', '經': '经',
+    '線': '线', '價': '价', '優': '优', '惠': '惠', '陝': '陕', '歷': '历', '歴': '历', '東': '东',
+    '廣': '广', '広': '广', '國': '国', '華': '华', '萬': '万', '壽': '寿', '臺': '台', '藝': '艺',
+    '術': '术', '號': '号', '綁': '绑',
+})
 
 _ALLOWED_OFFICIAL_URL_HOSTS: frozenset[str] = frozenset((
     'ticket.dpm.org.cn',
@@ -247,60 +277,164 @@ _ALLOWED_OFFICIAL_URL_HOSTS: frozenset[str] = frozenset((
 ))
 
 
+def _strip_cf_and_canonicalize(value: str) -> str:
+    cleaned = ''.join(ch for ch in value if unicodedata.category(ch) != 'Cf')
+    return unicodedata.normalize('NFKC', cleaned).translate(_APOSTROPHE_FOLD_TABLE).translate(_TRAD_TO_SIMP_TABLE)
+
+
+def _decode_to_fixed_point(value: str) -> str:
+    current = value
+    for _ in range(_MAX_UNQUOTE_ROUNDS):
+        decoded = unquote_plus(current)
+        if decoded == current:
+            return current
+        current = decoded
+    if _PERCENT_ESCAPE_RE.search(current):
+        raise AudioGuideComplianceError('excessively_encoded_compliance_input')
+    return current
+
+
+def _compliance_forms(value: str) -> tuple[str, str, str]:
+    """Return `(base, folded, compact)` normalized forms defeating Cf/NFKC/Trad/percent/separator bypasses."""
+    first_pass = _strip_cf_and_canonicalize(value)
+    decoded = _decode_to_fixed_point(first_pass)
+    base = _strip_cf_and_canonicalize(decoded).casefold()
+    folded = _SEPARATOR_FOLD_RE.sub(' ', base).strip()
+    compact = _COMPACT_STRIP_RE.sub('', base)
+    return base, folded, compact
+
+
+def _normalize_surface(surface: str) -> str:
+    if not isinstance(surface, str):
+        return ''
+    base = _strip_cf_and_canonicalize(surface).casefold()
+    return _COMPACT_STRIP_RE.sub('', base)
+
+
+_NORMALIZED_STEERING_PATTERNS: tuple[tuple[str, str, str], ...] = tuple(
+    (term, _compliance_forms(term)[1], _compliance_forms(term)[2])
+    for term in IOS_AUDIO_STEERING_TERMS
+)
+_NORMALIZED_OTA_BUNDLE_PATTERNS: tuple[tuple[str, str, str], ...] = tuple(
+    (term, _compliance_forms(term)[1], _compliance_forms(term)[2])
+    for term in FORBIDDEN_OTA_AND_TICKET_BUNDLE_TERMS
+)
+
+
 def assert_no_ios_audio_steering(surface: str, text_or_url: str) -> None:
     """Enforce Apple 3.1.1: iOS surfaces must never steer audio guide unlock to Web checkout."""
-    normalized_surface = (surface or '').strip().lower()
+    normalized_surface = _normalize_surface(surface)
     if normalized_surface not in _IOS_STEERING_SURFACES:
         return
-    lowered = (text_or_url or '').strip().lower()
-    for term in IOS_AUDIO_STEERING_TERMS:
-        if term in lowered:
-            raise AudioGuideComplianceError(f'apple_3_1_1_steering_prohibited: {term!r}')
+    if not isinstance(text_or_url, str) or not text_or_url:
+        return
+    _, folded, compact = _compliance_forms(text_or_url)
+    for raw_term, term_folded, term_compact in _NORMALIZED_STEERING_PATTERNS:
+        if (term_folded and term_folded in folded) or (term_compact and term_compact in compact):
+            raise AudioGuideComplianceError(f'apple_3_1_1_steering_prohibited: {raw_term!r}')
 
 
 def _extract_https_host(url: str) -> str:
-    match = re.fullmatch(r'https://([A-Za-z0-9.-]+)(?:/[^\s]*)?', (url or '').strip())
-    if not match:
+    if not isinstance(url, str):
+        raise AudioGuideComplianceError('official_ticket_url_must_be_str')
+    if any(unicodedata.category(ch) == 'Cf' for ch in url):
+        raise AudioGuideComplianceError('official_ticket_url_contains_invisible_chars')
+    stripped = url.strip()
+    if not stripped or _URL_DISALLOWED_CHARS_RE.search(stripped):
         raise AudioGuideComplianceError(f'official_ticket_url_must_be_https: {url!r}')
-    return match.group(1).lower()
+    try:
+        parsed = urlparse(stripped)
+    except ValueError as exc:
+        raise AudioGuideComplianceError(f'official_ticket_url_invalid: {url!r}') from exc
+    if parsed.scheme.lower() != 'https':
+        raise AudioGuideComplianceError(f'official_ticket_url_must_be_https: {url!r}')
+    if parsed.username is not None or parsed.password is not None or '@' in parsed.netloc:
+        raise AudioGuideComplianceError('official_ticket_url_userinfo_prohibited')
+    if parsed.port is not None:
+        raise AudioGuideComplianceError('official_ticket_url_custom_port_prohibited')
+    host = (parsed.hostname or '').lower()
+    if not host or not host.isascii() or parsed.netloc.lower() != host:
+        raise AudioGuideComplianceError(f'official_ticket_url_invalid_host: {url!r}')
+    # Validate path/query/fragment do not hide excessively percent-encoded payloads.
+    _decode_to_fixed_point(parsed.path or '')
+    _decode_to_fixed_point(parsed.query or '')
+    _decode_to_fixed_point(parsed.fragment or '')
+    return host
+
+
+_SCHEMA_ALLOWED_KEYS: frozenset[str] = frozenset((
+    'includes_ticket',
+    'includes_admission_ticket',
+    'bundles_with_tickets',
+    'ticket_resale_or_proxy_booking',
+    'ticket_commission_rate',
+    'official_ticket_url',
+))
+
+
+def _collect_strings_recursive(obj: Any, out: list[str], *, _depth: int = 0) -> None:
+    if _depth > 16:
+        raise AudioGuideComplianceError('compliance_payload_nesting_too_deep')
+    if isinstance(obj, str):
+        out.append(obj)
+    elif isinstance(obj, Mapping):
+        for k, v in obj.items():
+            if isinstance(k, str) and k not in _SCHEMA_ALLOWED_KEYS:
+                out.append(k)
+            _collect_strings_recursive(v, out, _depth=_depth + 1)
+    elif isinstance(obj, (list, tuple, set, frozenset)):
+        for item in obj:
+            _collect_strings_recursive(item, out, _depth=_depth + 1)
+    elif isinstance(obj, AudioGuideStop):
+        out.extend((obj.stop_id, obj.pack_id, obj.place_id))
+        _collect_strings_recursive(obj.titles, out, _depth=_depth + 1)
+        _collect_strings_recursive(obj.summaries, out, _depth=_depth + 1)
+        _collect_strings_recursive(obj.scripts, out, _depth=_depth + 1)
+
+
+def _check_text_blobs_for_adr_0018(text_blobs: Iterable[str]) -> None:
+    for blob in text_blobs:
+        if not blob:
+            continue
+        base, folded, compact = _compliance_forms(blob)
+        for raw_term, term_folded, term_compact in _NORMALIZED_OTA_BUNDLE_PATTERNS:
+            if (term_folded and term_folded in folded) or (term_compact and term_compact in compact):
+                raise AudioGuideComplianceError(f'adr_0018_forbidden_ticket_or_ota_term: {raw_term!r}')
+        if _AFFIRMATIVE_INCLUDES_TICKET_ZH_RE.search(base) or _AFFIRMATIVE_INCLUDES_TICKET_ZH_RE.search(compact):
+            raise AudioGuideComplianceError("adr_0018_forbidden_ticket_or_ota_term: '含门票'")
 
 
 def assert_adr_0018_audio_guide_compliance(pack: 'AudioGuidePack | Mapping[str, Any]') -> None:
-    """Fail-closed check ensuring zero ticket bundling, zero OTA links, and official-only routing."""
+    """Fail-closed check ensuring zero ticket bundling, zero OTA links, preview validity, and official-only routing."""
+    text_blobs: list[str] = []
     if isinstance(pack, AudioGuidePack):
         official_only = pack.official_only
         partner_links = pack.partner_links
         includes_ticket = pack.includes_ticket
         official_url = pack.official_ticket_url
-        text_blobs: list[str] = [official_url]
+        stops: Any = pack.stops
+        text_blobs.extend((pack.pack_id, pack.booking_rule_id, pack.place_id, official_url))
         for mapping in (
+            pack.city_names,
             pack.titles,
             pack.subtitles,
             pack.venue_names,
             pack.official_channel_names,
             pack.official_booking_notes,
         ):
-            text_blobs.extend(mapping.values())
+            _collect_strings_recursive(mapping, text_blobs)
         for stop in pack.stops:
-            text_blobs.extend(stop.titles.values())
-            text_blobs.extend(stop.summaries.values())
-            text_blobs.extend(stop.scripts.values())
+            _collect_strings_recursive(stop, text_blobs)
     elif isinstance(pack, Mapping):
         official_only = pack.get('official_only')
         partner_links = pack.get('partner_links')
         includes_ticket = pack.get('includes_ticket')
-        official_url = str(pack.get('official_ticket_url') or '')
-        text_blobs = [official_url]
-        for key in ('title', 'subtitle', 'venue_name', 'official_channel_name', 'official_booking_note', 'independent_notice'):
-            val = pack.get(key)
-            if isinstance(val, str):
-                text_blobs.append(val)
-        for stop in pack.get('stops', ()):
-            if isinstance(stop, Mapping):
-                for skey in ('title', 'summary', 'script'):
-                    sval = stop.get(skey)
-                    if isinstance(sval, str):
-                        text_blobs.append(sval)
+        raw_url = pack.get('official_ticket_url')
+        if not isinstance(raw_url, str):
+            raise AudioGuideComplianceError('official_ticket_url_must_be_str')
+        official_url = raw_url
+        stops = pack.get('stops')
+        _collect_strings_recursive(pack, text_blobs)
     else:
         raise AudioGuideComplianceError('invalid_audio_guide_pack_type')
 
@@ -311,24 +445,31 @@ def assert_adr_0018_audio_guide_compliance(pack: 'AudioGuidePack | Mapping[str, 
     if includes_ticket is not False:
         raise AudioGuideComplianceError('adr_0018_requires_includes_ticket_false')
 
+    if not isinstance(stops, Sequence) or isinstance(stops, (str, bytes, bytearray)) or len(stops) == 0:
+        raise AudioGuideComplianceError('adr_0018_requires_non_empty_stops')
+    has_preview = False
+    for stop in stops:
+        if isinstance(stop, AudioGuideStop):
+            if stop.is_preview is True:
+                has_preview = True
+        elif isinstance(stop, Mapping):
+            if stop.get('is_preview') is True:
+                has_preview = True
+        else:
+            raise AudioGuideComplianceError('adr_0018_invalid_stop_entry')
+    if not has_preview:
+        raise AudioGuideComplianceError('adr_0018_requires_preview_stop')
+
     host = _extract_https_host(official_url)
     if host not in _ALLOWED_OFFICIAL_URL_HOSTS:
         raise AudioGuideComplianceError(f'unverified_official_ticket_host: {host!r}')
 
-    combined = '\n'.join(text_blobs).lower()
-    for forbidden in FORBIDDEN_OTA_AND_TICKET_BUNDLE_TERMS:
-        if forbidden in combined:
-            raise AudioGuideComplianceError(f'adr_0018_forbidden_ticket_or_ota_term: {forbidden!r}')
-    if _AFFIRMATIVE_INCLUDES_TICKET_ZH_RE.search(combined):
-        raise AudioGuideComplianceError("adr_0018_forbidden_ticket_or_ota_term: '含门票'")
+    _check_text_blobs_for_adr_0018(text_blobs)
 
 
 # ---------------------------------------------------------------------------
 # 2. Coordinate Validation, Haversine & Deterministic Geofence Engine
 # ---------------------------------------------------------------------------
-
-_GCJ_A = 6_378_245.0
-_GCJ_EE = 0.00669342162296594323
 
 
 def _validate_finite_float(value: Any, name: str) -> float:
@@ -338,6 +479,12 @@ def _validate_finite_float(value: Any, name: str) -> float:
     if not math.isfinite(fval):
         raise AudioGuideError(f'{name}_must_be_finite')
     return fval
+
+
+def _validate_bool_flag(value: Any, name: str) -> bool:
+    if not isinstance(value, bool):
+        raise AudioGuideError(f'{name}_must_be_bool')
+    return value
 
 
 def validate_coordinate(lat: Any, lng: Any) -> tuple[float, float]:
@@ -351,40 +498,13 @@ def validate_coordinate(lat: Any, lng: Any) -> tuple[float, float]:
     return lat_f, lng_f
 
 
-def _is_mainland_china_box(lat: float, lng: float) -> bool:
-    return 18.0 <= lat <= 53.6 and 73.4 <= lng <= 135.1
-
-
-def _gcj_transform_lat(x: float, y: float) -> float:
-    ret = -100.0 + 2.0 * x + 3.0 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * math.sqrt(abs(x))
-    ret += (20.0 * math.sin(6.0 * x * math.pi) + 20.0 * math.sin(2.0 * x * math.pi)) * 2.0 / 3.0
-    ret += (20.0 * math.sin(y * math.pi) + 40.0 * math.sin(y / 3.0 * math.pi)) * 2.0 / 3.0
-    ret += (160.0 * math.sin(y / 12.0 * math.pi) + 320.0 * math.sin(y * math.pi / 30.0)) * 2.0 / 3.0
-    return ret
-
-
-def _gcj_transform_lng(x: float, y: float) -> float:
-    ret = 300.0 + x + 2.0 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * math.sqrt(abs(x))
-    ret += (20.0 * math.sin(6.0 * x * math.pi) + 20.0 * math.sin(2.0 * x * math.pi)) * 2.0 / 3.0
-    ret += (20.0 * math.sin(x * math.pi) + 40.0 * math.sin(x / 3.0 * math.pi)) * 2.0 / 3.0
-    ret += (150.0 * math.sin(x / 12.0 * math.pi) + 300.0 * math.sin(x / 30.0 * math.pi)) * 2.0 / 3.0
-    return ret
-
-
 def wgs84_to_gcj02(lat: float, lng: float) -> tuple[float, float]:
-    """Convert WGS-84 coordinates into GCJ-02 inside Mainland China; return unchanged outside."""
+    """Convert WGS-84 coordinates into GCJ-02 inside Mainland China via exact CHN polygon; unchanged outside."""
     lat_f, lng_f = validate_coordinate(lat, lng)
-    if not _is_mainland_china_box(lat_f, lng_f):
+    if not _in_mainland_china(lng_f, lat_f):
         return lat_f, lng_f
-    d_lat = _gcj_transform_lat(lng_f - 105.0, lat_f - 35.0)
-    d_lng = _gcj_transform_lng(lng_f - 105.0, lat_f - 35.0)
-    rad_lat = lat_f / 180.0 * math.pi
-    magic = math.sin(rad_lat)
-    magic = 1.0 - _GCJ_EE * magic * magic
-    sqrt_magic = math.sqrt(magic)
-    d_lat = (d_lat * 180.0) / ((_GCJ_A * (1.0 - _GCJ_EE)) / (magic * sqrt_magic) * math.pi)
-    d_lng = (d_lng * 180.0) / (_GCJ_A / sqrt_magic * math.cos(rad_lat) * math.pi)
-    return lat_f + d_lat, lng_f + d_lng
+    gcj_lng, gcj_lat = _taxi_wgs_to_gcj(lng_f, lat_f)
+    return gcj_lat, gcj_lng
 
 
 def haversine_meters(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
@@ -428,10 +548,18 @@ class AudioGuideStop:
     coordinate_system: Literal['gcj02'] = 'gcj02'
 
     def __post_init__(self) -> None:
+        if not isinstance(self.stop_id, str) or not isinstance(self.pack_id, str) or not isinstance(self.place_id, str):
+            raise AudioGuideError('stop_identifiers_must_be_str')
         if not self.stop_id or not self.pack_id or not self.place_id:
             raise AudioGuideError('stop_identifiers_required')
-        if self.order < 1:
-            raise AudioGuideError('stop_order_must_be_positive')
+        if '..' in self.stop_id or not _STOP_ID_RE.fullmatch(self.stop_id):
+            raise AudioGuideError('invalid_stop_id_format')
+        if type(self.order) is not int or self.order < 1:
+            raise AudioGuideError('stop_order_must_be_positive_int')
+        _validate_bool_flag(self.is_preview, 'is_preview')
+        _validate_bool_flag(self.geofence_enabled, 'geofence_enabled')
+        if self.coordinate_system != 'gcj02':
+            raise AudioGuideError('stop_coordinate_system_must_be_gcj02')
         validate_coordinate(self.latitude, self.longitude)
         rad = _validate_finite_float(self.trigger_radius_meters, 'trigger_radius_meters')
         hyst = _validate_finite_float(self.exit_hysteresis_meters, 'exit_hysteresis_meters')
@@ -439,8 +567,8 @@ class AudioGuideStop:
             raise AudioGuideError('trigger_radius_out_of_bounds')
         if not (MIN_HYSTERESIS_METERS <= hyst <= MAX_HYSTERESIS_METERS):
             raise AudioGuideError('exit_hysteresis_out_of_bounds')
-        if isinstance(self.duration_seconds, bool) or self.duration_seconds <= 0:
-            raise AudioGuideError('duration_seconds_must_be_positive')
+        if type(self.duration_seconds) is not int or self.duration_seconds <= 0:
+            raise AudioGuideError('duration_seconds_must_be_positive_int')
         _validate_i18n_map(self.titles, f'{self.stop_id}.titles')
         _validate_i18n_map(self.summaries, f'{self.stop_id}.summaries')
         _validate_i18n_map(self.scripts, f'{self.stop_id}.scripts')
@@ -543,6 +671,7 @@ def evaluate_geofence_trigger(
     lat_f, lng_f = validate_coordinate(user_lat, user_lng)
     now_f = _validate_finite_float(now_seconds, 'now_seconds')
     cd_f = _validate_finite_float(cooldown_seconds, 'cooldown_seconds')
+    unlocked = _validate_bool_flag(is_unlocked, 'is_unlocked')
     if cd_f < 0.0:
         raise AudioGuideError('cooldown_seconds_must_be_non_negative')
     if input_crs not in ('gcj02', 'wgs84'):
@@ -563,6 +692,10 @@ def evaluate_geofence_trigger(
     eval_lat, eval_lng = wgs84_to_gcj02(lat_f, lng_f) if input_crs == 'wgs84' else (lat_f, lng_f)
 
     fenced_stops = [stop for stop in stops if stop.geofence_enabled]
+    fenced_ids = {stop.stop_id for stop in fenced_stops}
+    # Prune stale active_stop_ids that do not belong to the active stop set.
+    state.active_stop_ids.intersection_update(fenced_ids)
+
     if not fenced_stops:
         return GeofenceTriggerResult(
             status='outside',
@@ -570,7 +703,7 @@ def evaluate_geofence_trigger(
             pack_id=None,
             distance_meters=None,
             requires_unlock=False,
-            active_stop_ids=tuple(sorted(state.active_stop_ids)),
+            active_stop_ids=(),
         )
 
     distances: list[tuple[float, AudioGuideStop]] = []
@@ -595,8 +728,23 @@ def evaluate_geofence_trigger(
 
     if newly_entered:
         dist, best = newly_entered[0]
+        # Check entitlement BEFORE adding to active_stop_ids so unlocking in place triggers immediately.
+        if not best.is_preview and not unlocked:
+            return GeofenceTriggerResult(
+                status='locked_preview_only',
+                triggered_stop_id=best.stop_id,
+                pack_id=best.pack_id,
+                distance_meters=round(dist, 2),
+                requires_unlock=True,
+                active_stop_ids=tuple(sorted(state.active_stop_ids)),
+            )
+
         state.active_stop_ids.add(best.stop_id)
         last_ts = state.last_triggered_at.get(best.stop_id)
+        if last_ts is not None and now_f < last_ts:
+            # Clock moved backwards: reset stale timestamp instead of permanently suppressing triggers.
+            state.last_triggered_at.pop(best.stop_id, None)
+            last_ts = None
         if last_ts is not None and (now_f - last_ts) < cd_f:
             return GeofenceTriggerResult(
                 status='cooldown_suppressed',
@@ -604,15 +752,6 @@ def evaluate_geofence_trigger(
                 pack_id=best.pack_id,
                 distance_meters=round(dist, 2),
                 requires_unlock=False,
-                active_stop_ids=tuple(sorted(state.active_stop_ids)),
-            )
-        if not best.is_preview and not is_unlocked:
-            return GeofenceTriggerResult(
-                status='locked_preview_only',
-                triggered_stop_id=best.stop_id,
-                pack_id=best.pack_id,
-                distance_meters=round(dist, 2),
-                requires_unlock=True,
                 active_stop_ids=tuple(sorted(state.active_stop_ids)),
             )
         state.last_triggered_at[best.stop_id] = now_f
@@ -1434,9 +1573,9 @@ AUDIO_GUIDE_PACKS: tuple[AudioGuidePack, ...] = (
             'zh': '东馆常设展常规周二闭馆、持有效证件入馆（探索宫/数字馆需预约）；人民广场馆常规周一闭馆，特展以官方公告为准。本语音导览不含门票。',
             'fr': 'Site Est fermé le mardi (entrée avec pièce d’identité pour les galeries permanentes) ; Place du Peuple fermé le lundi. Consultez reservation.shanghaimuseum.net. Billet non inclus.',
             'ja': '東館は火曜休館（常設展は本人確認書類で入場、一部特別エリアは要予約）、人民広場館は月曜休館。入場手配は公式窓口にて。',
-            'ru': 'Восточный корпус закрыт по вторникам (вход по паспорту, часть залов по записи), Народная площадь — по понедельникам. Билет отдельно.',
-            'es': 'Sede Este cerrada los martes (acceso con pasaporte para salas permanentes); Plaza del Pueblo cerrada los lunes. Consulta reservation.shanghaimuseum.net.',
-            'ko': '동관은 화요일 휴관(상설전 여권 입장, 일부 체험관 예약 필요), 인민광장관은 월요일 휴관입니다. 입장권은 공식 사이트를 확인하세요.',
+            'ru': 'Восточный корпус закрыт по вторникам (вход по оригиналу действующего удостоверения личности, часть залов по записи), Народная площадь — по понедельникам. Билет отдельно.',
+            'es': 'Sede Este cerrada los martes (acceso con documento de identidad oficial original para salas permanentes); Plaza del Pueblo cerrada los lunes. Consulta reservation.shanghaimuseum.net.',
+            'ko': '동관은 화요일 휴관(상설전 유효한 신분증 원본 지참 입장, 일부 체험관 예약 필요), 인민광장관은 월요일 휴관입니다. 입장권은 공식 사이트를 확인하세요.',
             'de': 'Ost-Standort dienstags geschlossen (Ausweis/Reisepass mitbringen), Volksplatz montags geschlossen. Offizielle Hinweise unter reservation.shanghaimuseum.net.',
         }),
         stops=(
@@ -2116,6 +2255,7 @@ def list_audio_guide_packs(
     env: Mapping[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Return localized audio guide packs (optionally filtered by city). Fails closed when switch enforced."""
+    unlocked = _validate_bool_flag(is_unlocked, 'is_unlocked')
     if enforce_switch:
         require_audio_guide_enabled(env)
     loc = normalize_audio_guide_locale(locale)
@@ -2127,7 +2267,7 @@ def list_audio_guide_packs(
         packs = tuple(p for p in AUDIO_GUIDE_PACKS if p.city == norm_city)
     else:
         packs = AUDIO_GUIDE_PACKS
-    return [_serialize_pack(p, loc, is_unlocked=is_unlocked) for p in packs]
+    return [_serialize_pack(p, loc, is_unlocked=unlocked) for p in packs]
 
 
 def get_audio_guide_pack(
@@ -2139,10 +2279,11 @@ def get_audio_guide_pack(
     env: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     """Return one localized audio guide pack by ID. Fails closed when switch enforced or ID missing."""
+    unlocked = _validate_bool_flag(is_unlocked, 'is_unlocked')
     if enforce_switch:
         require_audio_guide_enabled(env)
     pack = _PACKS_BY_ID.get((pack_id or '').strip())
     if pack is None:
         raise AudioGuideError(f'unknown_audio_guide_pack: {pack_id!r}')
     loc = normalize_audio_guide_locale(locale)
-    return _serialize_pack(pack, loc, is_unlocked=is_unlocked)
+    return _serialize_pack(pack, loc, is_unlocked=unlocked)

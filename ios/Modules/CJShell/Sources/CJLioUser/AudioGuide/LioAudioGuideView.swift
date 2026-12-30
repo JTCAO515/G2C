@@ -6,18 +6,18 @@ import SwiftUI
 /// Design & Compliance invariants:
 /// - Strict 8-language UI (`en/zh/fr/ja/ru/es/ko/de`), zero binary `.text(en, zh)`.
 /// - Uses `LioTheme` semantic tokens exclusively (`>= 4.5:1` WCAG contrast in Light & Dark, zero numeric radii).
-/// - All touch targets `>= 44x44pt` with full AX5 Dynamic Type wrapping (`fixedSize(horizontal: false, vertical: true)`).
-/// - Prominent ADR-0018 official-only / zero-commission ticketing notice linking strictly to verified official portals.
+/// - All touch targets `>= 44x44pt` with full AX5 Dynamic Type wrapping (`fixedSize(horizontal: false, vertical: true)` + `ViewThatFits`).
+/// - Prominent ADR-0018 official-only / zero-commission ticketing notice linking strictly to compliance-checked official portals.
 /// - Zero unconfigured fake StoreKit SKUs and zero Apple 3.1.1 Web steering.
 public struct LioAudioGuideView: View {
     public let language: LioLanguage
     private let explicitEngine: LioAudioGuideEngine?
 
-    @State private var internalEngine: LioAudioGuideEngine
+    @State private var internalEngine: LioAudioGuideEngine?
     @State private var isScriptExpanded = true
 
     private var engine: LioAudioGuideEngine {
-        explicitEngine ?? internalEngine
+        explicitEngine ?? internalEngine!
     }
 
     public init(
@@ -27,7 +27,7 @@ public struct LioAudioGuideView: View {
     ) {
         self.language = language
         self.explicitEngine = engine
-        _internalEngine = State(initialValue: LioAudioGuideEngine(entitlement: entitlement))
+        _internalEngine = State(initialValue: engine == nil ? LioAudioGuideEngine(entitlement: entitlement) : nil)
     }
 
     public var body: some View {
@@ -48,6 +48,12 @@ public struct LioAudioGuideView: View {
         .navigationTitle(LioAudioGuideData.screenTitle.text(language))
         .navigationBarTitleDisplayMode(.inline)
         .lioHidesTabBar()
+        .onAppear {
+            engine.updateLanguage(language)
+        }
+        .onChange(of: language) { _, next in
+            engine.updateLanguage(next)
+        }
         .onDisappear {
             engine.tearDownLiveResources()
         }
@@ -57,7 +63,7 @@ public struct LioAudioGuideView: View {
 
     private var headerBanner: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            HStack(spacing: LioTheme.Spacing.xs) {
+            HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
                 Image(systemName: "headphones")
                     .font(.headline)
                     .foregroundStyle(LioTheme.vermilion)
@@ -65,10 +71,11 @@ public struct LioAudioGuideView: View {
                 Text(verbatim: LioAudioGuideData.offlineVoiceTag.text(language))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(LioTheme.jade)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, LioTheme.Spacing.xs)
                     .padding(.vertical, LioTheme.Spacing.xxs)
                     .background(LioTheme.surfaceSunken, in: Capsule())
-                    .minimumScaleFactor(0.85)
             }
             Text(verbatim: LioAudioGuideData.screenSubtitle.text(language))
                 .font(.subheadline)
@@ -103,6 +110,7 @@ public struct LioAudioGuideView: View {
                             }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
                     .accessibilityIdentifier("lio.audioguide.city.\(city.rawValue)")
                 }
             }
@@ -115,21 +123,35 @@ public struct LioAudioGuideView: View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             ForEach(engine.cityPacks) { pack in
                 let isSelected = pack.id == engine.activePack.id
+                let countText = LioAudioGuideData.chaptersCountLabel(pack.stops.count, language: language)
                 Button {
                     engine.selectPack(pack.id)
                 } label: {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                        HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
-                            Text(verbatim: pack.venueName.text(language))
-                                .font(.headline)
-                                .foregroundStyle(LioTheme.ink)
-                                .multilineTextAlignment(.leading)
-                                .fixedSize(horizontal: false, vertical: true)
-                            Spacer(minLength: LioTheme.Spacing.xs)
-                            Text(verbatim: LioAudioGuideData.chaptersCountLabel(pack.stops.count, language: language))
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(isSelected ? LioTheme.vermilion : LioTheme.inkSecondary)
-                                .minimumScaleFactor(0.85)
+                        ViewThatFits(in: .horizontal) {
+                            HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
+                                Text(verbatim: pack.venueName.text(language))
+                                    .font(.headline)
+                                    .foregroundStyle(LioTheme.ink)
+                                    .multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                Spacer(minLength: LioTheme.Spacing.xs)
+                                Text(verbatim: countText)
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(isSelected ? LioTheme.vermilion : LioTheme.inkSecondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                                Text(verbatim: pack.venueName.text(language))
+                                    .font(.headline)
+                                    .foregroundStyle(LioTheme.ink)
+                                    .multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                Text(verbatim: countText)
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(isSelected ? LioTheme.vermilion : LioTheme.inkSecondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
                         }
                         Text(verbatim: pack.subtitle.text(language))
                             .font(.footnote)
@@ -149,6 +171,7 @@ public struct LioAudioGuideView: View {
                     }
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
                 .accessibilityIdentifier("lio.audioguide.pack.\(pack.id)")
             }
         }
@@ -191,7 +214,7 @@ public struct LioAudioGuideView: View {
 
             if let notice = engine.noticeCopy {
                 HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
-                    Image(systemName: "lock.circle.fill")
+                    Image(systemName: notice == LioAudioGuideData.locationPermissionDeniedNotice ? "location.slash.fill" : "lock.circle.fill")
                         .foregroundStyle(LioTheme.gold)
                         .accessibilityHidden(true)
                     Text(verbatim: notice.text(language))
@@ -242,6 +265,9 @@ public struct LioAudioGuideView: View {
                     Text(verbatim: LioAudioGuideData.transcriptHeading.text(language))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(LioTheme.ink)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 }
                 .tint(LioTheme.porcelain)
             }
@@ -274,6 +300,15 @@ public struct LioAudioGuideView: View {
                     speedButton
                 }
             }
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                playPauseButton(isPlaying: isPlaying, accessible: accessible)
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    previousButton
+                    nextButton
+                    stopButton
+                    speedButton
+                }
+            }
         }
     }
 
@@ -302,10 +337,12 @@ public struct LioAudioGuideView: View {
                     .accessibilityHidden(true)
                 Text(verbatim: (isPlaying ? LioAudioGuideData.pauseLabel : LioAudioGuideData.playLabel).text(language))
                     .font(.subheadline.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
                     .minimumScaleFactor(0.85)
             }
             .foregroundStyle(LioTheme.onVermilion)
             .padding(.horizontal, LioTheme.Spacing.md)
+            .padding(.vertical, LioTheme.Spacing.xs)
             .frame(minWidth: 44, minHeight: 44)
             .background(accessible ? LioTheme.vermilion : LioTheme.inkSecondary, in: Capsule())
         }
@@ -369,6 +406,7 @@ public struct LioAudioGuideView: View {
         return Text(verbatim: label)
             .font(.caption.weight(.semibold))
             .foregroundStyle(color)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, LioTheme.Spacing.xs)
             .padding(.vertical, LioTheme.Spacing.xxs)
             .background(LioTheme.surfaceSunken, in: Capsule())
@@ -387,6 +425,7 @@ public struct LioAudioGuideView: View {
             Text(verbatim: LioAudioGuideData.geofenceRadiusLabel(meters: Int(stop.triggerRadiusMeters), language: language))
                 .font(.caption)
                 .foregroundStyle(LioTheme.porcelain)
+                .fixedSize(horizontal: false, vertical: true)
                 .minimumScaleFactor(0.85)
         }
     }
@@ -403,6 +442,7 @@ public struct LioAudioGuideView: View {
             ForEach(engine.activePack.stops) { stop in
                 let isCurrent = stop.id == engine.activeStop.id
                 let accessible = engine.isStopAccessible(stop)
+                let durationText = LioAudioGuideEngine.formatDuration(stop.durationSeconds)
                 Button {
                     if accessible {
                         _ = engine.play(stop: stop, in: engine.activePack, language: language)
@@ -418,17 +458,30 @@ public struct LioAudioGuideView: View {
                             .foregroundStyle(isCurrent ? LioTheme.vermilion : (accessible ? LioTheme.jade : LioTheme.gold))
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                            HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
-                                Text(verbatim: "\(stop.order). \(stop.title.text(language))")
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(LioTheme.ink)
-                                    .multilineTextAlignment(.leading)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                Spacer(minLength: LioTheme.Spacing.xs)
-                                Text(verbatim: LioAudioGuideEngine.formatDuration(stop.durationSeconds))
-                                    .font(.caption)
-                                    .monospacedDigit()
-                                    .foregroundStyle(LioTheme.inkSecondary)
+                            ViewThatFits(in: .horizontal) {
+                                HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
+                                    Text(verbatim: "\(stop.order). \(stop.title.text(language))")
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(LioTheme.ink)
+                                        .multilineTextAlignment(.leading)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    Spacer(minLength: LioTheme.Spacing.xs)
+                                    Text(verbatim: durationText)
+                                        .font(.caption)
+                                        .monospacedDigit()
+                                        .foregroundStyle(LioTheme.inkSecondary)
+                                }
+                                VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                                    Text(verbatim: "\(stop.order). \(stop.title.text(language))")
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(LioTheme.ink)
+                                        .multilineTextAlignment(.leading)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    Text(verbatim: durationText)
+                                        .font(.caption)
+                                        .monospacedDigit()
+                                        .foregroundStyle(LioTheme.inkSecondary)
+                                }
                             }
                             Text(verbatim: stop.summary.text(language))
                                 .font(.footnote)
@@ -445,6 +498,7 @@ public struct LioAudioGuideView: View {
                     )
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(isCurrent ? .isSelected : [])
                 .accessibilityIdentifier("lio.audioguide.stop.\(stop.id)")
             }
         }
@@ -474,19 +528,21 @@ public struct LioAudioGuideView: View {
                 .font(.footnote)
                 .foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Link(destination: pack.officialTicketURL) {
-                HStack(spacing: LioTheme.Spacing.xs) {
-                    Image(systemName: "arrow.up.right.square")
-                        .accessibilityHidden(true)
-                    Text(verbatim: "\(LioAudioGuideData.officialChannelActionLabel.text(language)): \(pack.officialChannelName.text(language))")
-                        .font(.footnote.weight(.semibold))
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
+            if LioAudioGuideCompliance.isOfficialTicketURLCompliant(pack.officialTicketURL) {
+                Link(destination: pack.officialTicketURL) {
+                    HStack(spacing: LioTheme.Spacing.xs) {
+                        Image(systemName: "arrow.up.right.square")
+                            .accessibilityHidden(true)
+                        Text(verbatim: "\(LioAudioGuideData.officialChannelActionLabel.text(language)): \(pack.officialChannelName.text(language))")
+                            .font(.footnote.weight(.semibold))
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                 }
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .lioExternalLink()
+                .accessibilityIdentifier("lio.audioguide.official.link")
             }
-            .lioExternalLink()
-            .accessibilityIdentifier("lio.audioguide.official.link")
         }
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)

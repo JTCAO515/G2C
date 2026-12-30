@@ -23,7 +23,11 @@ public struct LioAudioGuideGeofenceEvaluator: Sendable {
     public let cooldownSeconds: Double
 
     public init(cooldownSeconds: Double = defaultCooldownSeconds) {
-        self.cooldownSeconds = max(0.0, cooldownSeconds.isFinite ? cooldownSeconds : Self.defaultCooldownSeconds)
+        if cooldownSeconds.isFinite, cooldownSeconds >= 0.0 {
+            self.cooldownSeconds = cooldownSeconds
+        } else {
+            self.cooldownSeconds = Self.defaultCooldownSeconds
+        }
     }
 
     public mutating func reset() {
@@ -100,6 +104,10 @@ public struct LioAudioGuideGeofenceEvaluator: Sendable {
         }
 
         let fenced = stops.filter { $0.geofenceEnabled && $0.anchor.isValid }
+        let fencedIDs = Set(fenced.map(\.id))
+        // Prune stale stop IDs not present in the current fenced stop set.
+        activeStopIDs.formIntersection(fencedIDs)
+
         guard !fenced.isEmpty else {
             return LioAudioGuideGeofenceEvaluation(
                 status: .outside,
@@ -107,7 +115,7 @@ public struct LioAudioGuideGeofenceEvaluator: Sendable {
                 packID: nil,
                 distanceMeters: nil,
                 requiresUnlock: false,
-                activeStopIDs: activeStopIDs.sorted()
+                activeStopIDs: []
             )
         }
 
@@ -121,13 +129,14 @@ public struct LioAudioGuideGeofenceEvaluator: Sendable {
         }
 
         guard !scored.isEmpty else {
+            activeStopIDs.removeAll()
             return LioAudioGuideGeofenceEvaluation(
                 status: .outside,
                 stopID: nil,
                 packID: nil,
                 distanceMeters: nil,
                 requiresUnlock: false,
-                activeStopIDs: activeStopIDs.sorted()
+                activeStopIDs: []
             )
         }
 
@@ -145,20 +154,9 @@ public struct LioAudioGuideGeofenceEvaluator: Sendable {
 
         // 3. Check newly entered stops.
         if let entry = scored.first(where: { $0.distance <= $0.triggerMeters && !activeStopIDs.contains($0.stop.id) }) {
-            activeStopIDs.insert(entry.stop.id)
             let roundedDistance = (entry.distance * 100.0).rounded() / 100.0
 
-            if let previousTimestamp = lastTriggeredAt[entry.stop.id], (now - previousTimestamp) < cooldownSeconds {
-                return LioAudioGuideGeofenceEvaluation(
-                    status: .cooldownSuppressed,
-                    stopID: entry.stop.id,
-                    packID: entry.stop.packID,
-                    distanceMeters: roundedDistance,
-                    requiresUnlock: false,
-                    activeStopIDs: activeStopIDs.sorted()
-                )
-            }
-
+            // Check entitlement BEFORE marking active so unlocking in place triggers immediately.
             if !entry.stop.isAccessible(isAudioGuideUnlocked: isAudioGuideUnlocked) {
                 return LioAudioGuideGeofenceEvaluation(
                     status: .lockedPreviewOnly,
@@ -168,6 +166,23 @@ public struct LioAudioGuideGeofenceEvaluator: Sendable {
                     requiresUnlock: true,
                     activeStopIDs: activeStopIDs.sorted()
                 )
+            }
+
+            activeStopIDs.insert(entry.stop.id)
+            if let previousTimestamp = lastTriggeredAt[entry.stop.id] {
+                if now < previousTimestamp {
+                    // Clock moved backwards: clear stale timestamp instead of permanently suppressing triggers.
+                    lastTriggeredAt.removeValue(forKey: entry.stop.id)
+                } else if (now - previousTimestamp) < cooldownSeconds {
+                    return LioAudioGuideGeofenceEvaluation(
+                        status: .cooldownSuppressed,
+                        stopID: entry.stop.id,
+                        packID: entry.stop.packID,
+                        distanceMeters: roundedDistance,
+                        requiresUnlock: false,
+                        activeStopIDs: activeStopIDs.sorted()
+                    )
+                }
             }
 
             lastTriggeredAt[entry.stop.id] = now
@@ -211,31 +226,103 @@ public struct LioAudioGuideGeofenceEvaluator: Sendable {
 @MainActor
 public protocol LioAudioGuideSpeechDriver: AnyObject {
     var onDidFinishSpeaking: (@MainActor () -> Void)? { get set }
+    var onDidCancelSpeaking: (@MainActor () -> Void)? { get set }
+    var onDidPauseSpeaking: (@MainActor () -> Void)? { get set }
+    var onDidResumeSpeaking: (@MainActor () -> Void)? { get set }
     func speak(text: String, voiceIdentifier: String, rate: LioAudioGuidePlaybackRate)
     func pause()
     func resume()
     func stop()
 }
 
+/// Abstract local audio file player enabling cached offline `.m4a` playback with graceful TTS fallback.
+@MainActor
+public protocol LioAudioGuideAudioFileDriver: AnyObject {
+    var onDidFinishPlaying: (@MainActor () -> Void)? { get set }
+    var onDidPausePlaying: (@MainActor () -> Void)? { get set }
+    var onDidResumePlaying: (@MainActor () -> Void)? { get set }
+    func play(url: URL, rate: LioAudioGuidePlaybackRate) -> Bool
+    func setRate(_ rate: LioAudioGuidePlaybackRate)
+    func pause()
+    func resume()
+    func stop()
+}
+
+/// Abstract ephemeral location controller allowing deterministic testing of authorization & stop lifecycles.
+@MainActor
+public protocol LioAudioGuideLocationControlling: AnyObject {
+    var onFix: (@MainActor (Double, Double, Double) -> Void)? { get set }
+    var onAuthorizationDenied: (@MainActor () -> Void)? { get set }
+    func start()
+    func stop()
+}
+
+#if os(iOS)
+private enum LioAudioGuideSessionHelper {
+    static func activateSpokenAudio() {
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        try? session.setActive(true)
+    }
+
+    static func deactivateSpokenAudio() {
+        let session = AVAudioSession.sharedInstance()
+        try? session.setActive(false, options: [.notifyOthersOnDeactivation])
+    }
+}
+#endif
+
 /// On-device zero-cost `AVSpeechSynthesizer` driver supporting all 8 Go2China runtime languages offline.
 @MainActor
 public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDriver, AVSpeechSynthesizerDelegate {
-    private let synthesizer = AVSpeechSynthesizer()
+    private nonisolated(unsafe) let synthesizer = AVSpeechSynthesizer()
+    private var activeUtteranceID: ObjectIdentifier?
     private var playbackGeneration: UInt64 = 0
+    #if os(iOS)
+    private nonisolated(unsafe) var interruptionObserver: NSObjectProtocol?
+    #endif
+
     public var onDidFinishSpeaking: (@MainActor () -> Void)?
+    public var onDidCancelSpeaking: (@MainActor () -> Void)?
+    public var onDidPauseSpeaking: (@MainActor () -> Void)?
+    public var onDidResumeSpeaking: (@MainActor () -> Void)?
 
     public override init() {
         super.init()
         synthesizer.delegate = self
+        #if os(iOS)
+        interruptionObserver = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.interruptionNotification,
+            object: AVAudioSession.sharedInstance(),
+            queue: .main
+        ) { [weak self] notification in
+            let typeRaw = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+            let optionsRaw = notification.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
+            Task { @MainActor [weak self] in
+                self?.handleAudioInterruption(typeRaw: typeRaw, optionsRaw: optionsRaw)
+            }
+        }
+        #endif
+    }
+
+    deinit {
+        synthesizer.delegate = nil
+        synthesizer.stopSpeaking(at: .immediate)
+        #if os(iOS)
+        if let observer = interruptionObserver {
+            NotificationCenter.default.removeObserver(observer)
+        }
+        LioAudioGuideSessionHelper.deactivateSpokenAudio()
+        #endif
     }
 
     public func speak(text: String, voiceIdentifier: String, rate: LioAudioGuidePlaybackRate) {
         playbackGeneration &+= 1
+        // Clear active utterance BEFORE stopping previous utterance so stale cancel/finish callbacks are ignored.
+        activeUtteranceID = nil
         synthesizer.stopSpeaking(at: .immediate)
         #if os(iOS)
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
-        try? session.setActive(true)
+        LioAudioGuideSessionHelper.activateSpokenAudio()
         #endif
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AVSpeechSynthesisVoice(language: voiceIdentifier)
@@ -244,6 +331,7 @@ public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDri
             minRate: AVSpeechUtteranceMinimumSpeechRate,
             maxRate: AVSpeechUtteranceMaximumSpeechRate
         )
+        activeUtteranceID = ObjectIdentifier(utterance)
         synthesizer.speak(utterance)
     }
 
@@ -259,12 +347,157 @@ public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDri
 
     public func stop() {
         playbackGeneration &+= 1
+        activeUtteranceID = nil
         synthesizer.stopSpeaking(at: .immediate)
+        #if os(iOS)
+        LioAudioGuideSessionHelper.deactivateSpokenAudio()
+        #endif
     }
 
+    #if os(iOS)
+    private func handleAudioInterruption(typeRaw: UInt?, optionsRaw: UInt) {
+        guard let typeRaw, let type = AVAudioSession.InterruptionType(rawValue: typeRaw) else { return }
+        switch type {
+        case .began:
+            if synthesizer.isSpeaking {
+                _ = synthesizer.pauseSpeaking(at: .immediate)
+                onDidPauseSpeaking?()
+            }
+        case .ended:
+            let options = AVAudioSession.InterruptionOptions(rawValue: optionsRaw)
+            if options.contains(.shouldResume), synthesizer.isPaused, activeUtteranceID != nil {
+                LioAudioGuideSessionHelper.activateSpokenAudio()
+                if synthesizer.continueSpeaking() {
+                    onDidResumeSpeaking?()
+                }
+            }
+        @unknown default:
+            break
+        }
+    }
+    #endif
+
     public nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        let finishedID = ObjectIdentifier(utterance)
         Task { @MainActor [weak self] in
-            self?.onDidFinishSpeaking?()
+            guard let self, self.activeUtteranceID == finishedID else { return }
+            self.activeUtteranceID = nil
+            #if os(iOS)
+            LioAudioGuideSessionHelper.deactivateSpokenAudio()
+            #endif
+            self.onDidFinishSpeaking?()
+        }
+    }
+
+    public nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        let cancelledID = ObjectIdentifier(utterance)
+        Task { @MainActor [weak self] in
+            guard let self, self.activeUtteranceID == cancelledID else { return }
+            self.activeUtteranceID = nil
+            #if os(iOS)
+            LioAudioGuideSessionHelper.deactivateSpokenAudio()
+            #endif
+            self.onDidCancelSpeaking?()
+        }
+    }
+
+    public nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didPause utterance: AVSpeechUtterance) {
+        let pausedID = ObjectIdentifier(utterance)
+        Task { @MainActor [weak self] in
+            guard let self, self.activeUtteranceID == pausedID else { return }
+            self.onDidPauseSpeaking?()
+        }
+    }
+
+    public nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didContinue utterance: AVSpeechUtterance) {
+        let resumedID = ObjectIdentifier(utterance)
+        Task { @MainActor [weak self] in
+            guard let self, self.activeUtteranceID == resumedID else { return }
+            self.onDidResumeSpeaking?()
+        }
+    }
+}
+
+/// Real `AVAudioPlayer`-backed local audio file driver with clean audio-session release and failure fallback.
+@MainActor
+public final class LioAVAudioFileGuideDriver: NSObject, LioAudioGuideAudioFileDriver, AVAudioPlayerDelegate {
+    private nonisolated(unsafe) var player: AVAudioPlayer?
+    public var onDidFinishPlaying: (@MainActor () -> Void)?
+    public var onDidPausePlaying: (@MainActor () -> Void)?
+    public var onDidResumePlaying: (@MainActor () -> Void)?
+
+    deinit {
+        player?.delegate = nil
+        player?.stop()
+        #if os(iOS)
+        LioAudioGuideSessionHelper.deactivateSpokenAudio()
+        #endif
+    }
+
+    public func play(url: URL, rate: LioAudioGuidePlaybackRate) -> Bool {
+        stop()
+        guard let nextPlayer = try? AVAudioPlayer(contentsOf: url) else {
+            return false
+        }
+        #if os(iOS)
+        LioAudioGuideSessionHelper.activateSpokenAudio()
+        #endif
+        nextPlayer.delegate = self
+        nextPlayer.enableRate = true
+        nextPlayer.rate = Float(rate.rawValue)
+        guard nextPlayer.prepareToPlay(), nextPlayer.play() else {
+            nextPlayer.delegate = nil
+            #if os(iOS)
+            LioAudioGuideSessionHelper.deactivateSpokenAudio()
+            #endif
+            return false
+        }
+        player = nextPlayer
+        return true
+    }
+
+    public func setRate(_ rate: LioAudioGuidePlaybackRate) {
+        guard let player else { return }
+        player.enableRate = true
+        player.rate = Float(rate.rawValue)
+    }
+
+    public func pause() {
+        guard let player, player.isPlaying else { return }
+        player.pause()
+        onDidPausePlaying?()
+    }
+
+    public func resume() {
+        guard let player, !player.isPlaying else { return }
+        #if os(iOS)
+        LioAudioGuideSessionHelper.activateSpokenAudio()
+        #endif
+        if player.play() {
+            onDidResumePlaying?()
+        }
+    }
+
+    public func stop() {
+        guard let current = player else { return }
+        current.delegate = nil
+        current.stop()
+        player = nil
+        #if os(iOS)
+        LioAudioGuideSessionHelper.deactivateSpokenAudio()
+        #endif
+    }
+
+    public nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        let finishedID = ObjectIdentifier(player)
+        Task { @MainActor [weak self] in
+            guard let self, let current = self.player, ObjectIdentifier(current) == finishedID else { return }
+            current.delegate = nil
+            self.player = nil
+            #if os(iOS)
+            LioAudioGuideSessionHelper.deactivateSpokenAudio()
+            #endif
+            self.onDidFinishPlaying?()
         }
     }
 }
@@ -272,28 +505,45 @@ public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDri
 #if os(iOS)
 /// Ephemeral on-device `CLLocationManager` bridge; forwards raw WGS-84 fixes transiently without ever saving them.
 @MainActor
-private final class LioAudioGuideLocationBridge: NSObject, CLLocationManagerDelegate {
-    private let manager = CLLocationManager()
-    private let onFix: @MainActor (Double, Double, Double) -> Void
+private final class LioAudioGuideLocationBridge: NSObject, CLLocationManagerDelegate, LioAudioGuideLocationControlling {
+    private nonisolated(unsafe) let manager = CLLocationManager()
+    private var isActive = false
 
-    init(onFix: @escaping @MainActor (Double, Double, Double) -> Void) {
-        self.onFix = onFix
+    var onFix: (@MainActor (Double, Double, Double) -> Void)?
+    var onAuthorizationDenied: (@MainActor () -> Void)?
+
+    override init() {
         super.init()
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
         manager.distanceFilter = 15
     }
 
+    deinit {
+        manager.delegate = nil
+        manager.stopUpdatingLocation()
+    }
+
     func start() {
+        isActive = true
         let auth = manager.authorizationStatus
-        if auth == .notDetermined {
+        switch auth {
+        case .notDetermined:
             manager.requestWhenInUseAuthorization()
-        } else if auth == .authorizedWhenInUse || auth == .authorizedAlways {
+        case .authorizedWhenInUse, .authorizedAlways:
             manager.startUpdatingLocation()
+        case .denied, .restricted:
+            isActive = false
+            manager.stopUpdatingLocation()
+            onAuthorizationDenied?()
+        @unknown default:
+            isActive = false
+            manager.stopUpdatingLocation()
         }
     }
 
     func stop() {
+        isActive = false
         manager.stopUpdatingLocation()
     }
 
@@ -301,9 +551,26 @@ private final class LioAudioGuideLocationBridge: NSObject, CLLocationManagerDele
         let status = manager.authorizationStatus
         Task { @MainActor [weak self] in
             guard let self else { return }
-            if status == .authorizedWhenInUse || status == .authorizedAlways {
-                self.manager.startUpdatingLocation()
-            } else {
+            switch status {
+            case .authorizedWhenInUse, .authorizedAlways:
+                if self.isActive {
+                    self.manager.startUpdatingLocation()
+                } else {
+                    self.manager.stopUpdatingLocation()
+                }
+            case .denied, .restricted:
+                let wasActive = self.isActive
+                self.isActive = false
+                self.manager.stopUpdatingLocation()
+                if wasActive {
+                    self.onAuthorizationDenied?()
+                }
+            case .notDetermined:
+                if !self.isActive {
+                    self.manager.stopUpdatingLocation()
+                }
+            @unknown default:
+                self.isActive = false
                 self.manager.stopUpdatingLocation()
             }
         }
@@ -317,7 +584,8 @@ private final class LioAudioGuideLocationBridge: NSObject, CLLocationManagerDele
         let lng = latest.coordinate.longitude
         let acc = latest.horizontalAccuracy
         Task { @MainActor [weak self] in
-            self?.onFix(lat, lng, acc)
+            guard let self, self.isActive else { return }
+            self.onFix?(lat, lng, acc)
         }
     }
 }
@@ -328,6 +596,7 @@ private final class LioAudioGuideLocationBridge: NSObject, CLLocationManagerDele
 /// - Zero location persistence or server upload: GPS fixes are evaluated transiently in memory only.
 /// - Zero inline date or number formatter allocations on hot paths.
 /// - Controlled entitlement gate (`isAudioGuideUnlocked`): free Chapter 1 previews at every landmark.
+/// - Fail-closed ADR-0018 & Apple 3.1.1 compliance filtering on initialization.
 @MainActor
 @Observable
 public final class LioAudioGuideEngine {
@@ -338,15 +607,23 @@ public final class LioAudioGuideEngine {
         case finished
     }
 
+    private enum ActiveDriverMode {
+        case none
+        case speech
+        case audioFile
+    }
+
     public let packs: [LioAudioGuidePack]
     public let cache: any LioAudioGuideCacheProtocol
     private let speechDriver: any LioAudioGuideSpeechDriver
+    private let audioFileDriver: any LioAudioGuideAudioFileDriver
+    private var locationController: (any LioAudioGuideLocationControlling)?
     private var geofenceEvaluator: LioAudioGuideGeofenceEvaluator
     private var activeLanguage: LioLanguage = .english
+    private var activeDriverMode: ActiveDriverMode = .none
 
-    #if os(iOS)
-    private var locationBridge: LioAudioGuideLocationBridge?
-    #endif
+    /// Optional pre-authorization / consent gate invoked before arming live GPS geofencing.
+    public var onBeforeRequestLocationPermission: (@MainActor () -> Bool)?
 
     public var selectedCity: LioAudioGuideCity
     public var activePackID: String
@@ -364,14 +641,23 @@ public final class LioAudioGuideEngine {
         entitlement: any LioAudioGuideEntitlementProviding = LioAudioGuideEntitlementGate(isAudioGuideUnlocked: false),
         cache: any LioAudioGuideCacheProtocol = LioAudioGuideLocalCache(directoryURL: LioAudioGuideLocalCache.defaultDirectoryURL()),
         speechDriver: (any LioAudioGuideSpeechDriver)? = nil,
+        audioFileDriver: (any LioAudioGuideAudioFileDriver)? = nil,
+        locationController: (any LioAudioGuideLocationControlling)? = nil,
         cooldownSeconds: Double = LioAudioGuideGeofenceEvaluator.defaultCooldownSeconds
     ) {
-        let resolvedPacks = packs.isEmpty ? LioAudioGuideData.packs : packs
+        // Fail-closed runtime compliance gate: only ADR-0018 & Apple 3.1.1 compliant packs may load.
+        let compliantInput = packs.filter(LioAudioGuideCompliance.isPackCompliant)
+        let resolvedPacks = compliantInput.isEmpty
+            ? LioAudioGuideData.packs.filter(LioAudioGuideCompliance.isPackCompliant)
+            : compliantInput
         self.packs = resolvedPacks
         self.cache = cache
         self.isAudioGuideUnlocked = entitlement.isAudioGuideUnlocked
-        let driver = speechDriver ?? LioAVSpeechAudioGuideDriver()
-        self.speechDriver = driver
+        let sDriver = speechDriver ?? LioAVSpeechAudioGuideDriver()
+        let fDriver = audioFileDriver ?? LioAVAudioFileGuideDriver()
+        self.speechDriver = sDriver
+        self.audioFileDriver = fDriver
+        self.locationController = locationController
         self.geofenceEvaluator = LioAudioGuideGeofenceEvaluator(cooldownSeconds: cooldownSeconds)
 
         let firstPack = resolvedPacks[0]
@@ -379,8 +665,29 @@ public final class LioAudioGuideEngine {
         self.activePackID = firstPack.id
         self.activeStopID = firstPack.stops[0].id
 
-        driver.onDidFinishSpeaking = { [weak self] in
-            self?.handleSpeechFinished()
+        sDriver.onDidFinishSpeaking = { [weak self] in
+            self?.handlePlaybackFinished(from: .speech)
+        }
+        sDriver.onDidCancelSpeaking = { [weak self] in
+            self?.handlePlaybackCancelled(from: .speech)
+        }
+        sDriver.onDidPauseSpeaking = { [weak self] in
+            self?.handlePlaybackPaused(from: .speech)
+        }
+        sDriver.onDidResumeSpeaking = { [weak self] in
+            self?.handlePlaybackResumed(from: .speech)
+        }
+        fDriver.onDidFinishPlaying = { [weak self] in
+            self?.handlePlaybackFinished(from: .audioFile)
+        }
+        fDriver.onDidPausePlaying = { [weak self] in
+            self?.handlePlaybackPaused(from: .audioFile)
+        }
+        fDriver.onDidResumePlaying = { [weak self] in
+            self?.handlePlaybackResumed(from: .audioFile)
+        }
+        if let locationController {
+            wireLocationController(locationController)
         }
     }
 
@@ -439,8 +746,23 @@ public final class LioAudioGuideEngine {
         }
     }
 
+    /// Synchronizes active runtime language (restarting live playback seamlessly in the new language).
+    public func updateLanguage(_ nextLanguage: LioLanguage) {
+        guard activeLanguage != nextLanguage else { return }
+        activeLanguage = nextLanguage
+        switch playbackState {
+        case .playing:
+            _ = playCurrent(language: nextLanguage)
+        case .paused:
+            stop()
+        case .idle, .finished:
+            break
+        }
+    }
+
     public func selectCity(_ city: LioAudioGuideCity) {
         selectedCity = city
+        lastGeofenceEvaluation = nil
         if activePack.city != city, let first = packs.first(where: { $0.city == city }) {
             stop()
             activePackID = first.id
@@ -455,6 +777,7 @@ public final class LioAudioGuideEngine {
         selectedCity = pack.city
         activePackID = pack.id
         activeStopID = pack.stops[0].id
+        lastGeofenceEvaluation = nil
         noticeCopy = nil
     }
 
@@ -482,16 +805,30 @@ public final class LioAudioGuideEngine {
         activeStopID = stop.id
 
         guard stop.isAccessible(isAudioGuideUnlocked: isAudioGuideUnlocked) else {
-            speechDriver.stop()
-            playbackState = .idle
+            self.stop()
             noticeCopy = LioAudioGuideData.previewGateNotice
             return false
         }
 
         noticeCopy = nil
-        lastPlaybackSourceWasCachedFile = cache.hasCachedAudio(forStopID: stop.id, language: language)
+        if let cachedURL = cache.cachedAudioURL(forStopID: stop.id, language: language) {
+            speechDriver.stop()
+            if audioFileDriver.play(url: cachedURL, rate: playbackRate) {
+                activeDriverMode = .audioFile
+                lastPlaybackSourceWasCachedFile = true
+                playbackState = .playing
+                return true
+            }
+            // Cached audio decode/play failed: fall back gracefully to offline voice synthesis.
+            audioFileDriver.stop()
+        } else {
+            audioFileDriver.stop()
+        }
+
+        lastPlaybackSourceWasCachedFile = false
         let narrationText = stop.script.text(language)
         let voiceID = Self.speechVoiceIdentifier(for: language)
+        activeDriverMode = .speech
         speechDriver.speak(text: narrationText, voiceIdentifier: voiceID, rate: playbackRate)
         playbackState = .playing
         return true
@@ -511,17 +848,33 @@ public final class LioAudioGuideEngine {
 
     public func pause() {
         guard playbackState == .playing else { return }
-        speechDriver.pause()
+        switch activeDriverMode {
+        case .audioFile:
+            audioFileDriver.pause()
+        case .speech:
+            speechDriver.pause()
+        case .none:
+            break
+        }
         playbackState = .paused
     }
 
     public func resume() {
         guard playbackState == .paused else { return }
-        speechDriver.resume()
+        switch activeDriverMode {
+        case .audioFile:
+            audioFileDriver.resume()
+        case .speech:
+            speechDriver.resume()
+        case .none:
+            break
+        }
         playbackState = .playing
     }
 
     public func stop() {
+        activeDriverMode = .none
+        audioFileDriver.stop()
         speechDriver.stop()
         playbackState = .idle
     }
@@ -554,8 +907,14 @@ public final class LioAudioGuideEngine {
 
     public func setPlaybackRate(_ nextRate: LioAudioGuidePlaybackRate, language: LioLanguage) {
         playbackRate = nextRate
-        if playbackState == .playing {
+        guard playbackState == .playing else { return }
+        switch activeDriverMode {
+        case .audioFile:
+            audioFileDriver.setRate(nextRate)
+        case .speech:
             _ = playCurrent(language: language)
+        case .none:
+            break
         }
     }
 
@@ -564,7 +923,7 @@ public final class LioAudioGuideEngine {
         lastGeofenceEvaluation = nil
     }
 
-    /// Evaluates a single transient GPS sample locally on-device and triggers offline audio when entering a geofence.
+    /// Evaluates a single transient GPS sample locally on-device using monotonic uptime by default.
     /// User latitude & longitude are NEVER saved to properties, disk, or logs.
     @discardableResult
     public func processLocationSample(
@@ -573,7 +932,7 @@ public final class LioAudioGuideEngine {
         coordinateSystem: LioAudioGuideCoordinateSystem = .gcj02,
         horizontalAccuracyMeters: Double? = nil,
         language: LioLanguage,
-        now: Double = Date().timeIntervalSince1970
+        now: Double = ProcessInfo.processInfo.systemUptime
     ) -> LioAudioGuideGeofenceEvaluation {
         activeLanguage = language
         let allStops = packs.flatMap(\.geofencedStops)
@@ -606,42 +965,80 @@ public final class LioAudioGuideEngine {
         return evaluation
     }
 
+    public func handleLocationAuthorizationDenied() {
+        isGeofenceArmed = false
+        locationController?.stop()
+        noticeCopy = LioAudioGuideData.locationPermissionDeniedNotice
+    }
+
     public func setGeofenceArmed(_ armed: Bool, language: LioLanguage) {
         activeLanguage = language
-        isGeofenceArmed = armed
-        #if os(iOS)
         if armed {
-            if locationBridge == nil {
-                locationBridge = LioAudioGuideLocationBridge { [weak self] lat, lng, acc in
-                    guard let self, self.isGeofenceArmed else { return }
-                    self.processLocationSample(
-                        latitude: lat,
-                        longitude: lng,
-                        coordinateSystem: .wgs84,
-                        horizontalAccuracyMeters: acc,
-                        language: self.activeLanguage
-                    )
-                }
+            if let gate = onBeforeRequestLocationPermission, !gate() {
+                handleLocationAuthorizationDenied()
+                return
             }
-            locationBridge?.start()
+            isGeofenceArmed = true
+            if noticeCopy == LioAudioGuideData.locationPermissionDeniedNotice {
+                noticeCopy = nil
+            }
+            #if os(iOS)
+            if locationController == nil {
+                let bridge = LioAudioGuideLocationBridge()
+                wireLocationController(bridge)
+                locationController = bridge
+            }
+            #endif
+            locationController?.start()
         } else {
-            locationBridge?.stop()
+            isGeofenceArmed = false
+            locationController?.stop()
         }
-        #endif
     }
 
     public func tearDownLiveResources() {
         stop()
-        #if os(iOS)
-        locationBridge?.stop()
-        locationBridge = nil
-        #endif
         isGeofenceArmed = false
+        locationController?.stop()
     }
 
-    private func handleSpeechFinished() {
-        guard playbackState == .playing else { return }
+    private func wireLocationController(_ controller: any LioAudioGuideLocationControlling) {
+        controller.onFix = { [weak self] lat, lng, acc in
+            guard let self, self.isGeofenceArmed else { return }
+            self.processLocationSample(
+                latitude: lat,
+                longitude: lng,
+                coordinateSystem: .wgs84,
+                horizontalAccuracyMeters: acc,
+                language: self.activeLanguage,
+                now: ProcessInfo.processInfo.systemUptime
+            )
+        }
+        controller.onAuthorizationDenied = { [weak self] in
+            self?.handleLocationAuthorizationDenied()
+        }
+    }
+
+    private func handlePlaybackFinished(from mode: ActiveDriverMode) {
+        guard activeDriverMode == mode, playbackState == .playing else { return }
+        activeDriverMode = .none
         playbackState = .finished
+    }
+
+    private func handlePlaybackCancelled(from mode: ActiveDriverMode) {
+        guard activeDriverMode == mode else { return }
+        activeDriverMode = .none
+        playbackState = .idle
+    }
+
+    private func handlePlaybackPaused(from mode: ActiveDriverMode) {
+        guard activeDriverMode == mode, playbackState == .playing else { return }
+        playbackState = .paused
+    }
+
+    private func handlePlaybackResumed(from mode: ActiveDriverMode) {
+        guard activeDriverMode == mode, playbackState == .paused else { return }
+        playbackState = .playing
     }
 
     private func findStop(id: String) -> (pack: LioAudioGuidePack, stop: LioAudioGuideStop)? {

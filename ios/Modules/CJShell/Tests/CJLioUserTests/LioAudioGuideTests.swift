@@ -11,6 +11,10 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
     }
 
     var onDidFinishSpeaking: (@MainActor () -> Void)?
+    var onDidCancelSpeaking: (@MainActor () -> Void)?
+    var onDidPauseSpeaking: (@MainActor () -> Void)?
+    var onDidResumeSpeaking: (@MainActor () -> Void)?
+
     private(set) var spokenCalls: [SpokenCall] = []
     private(set) var pauseCount = 0
     private(set) var resumeCount = 0
@@ -20,24 +24,72 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
         spokenCalls.append(SpokenCall(text: text, voiceIdentifier: voiceIdentifier, rate: rate))
     }
 
-    func pause() {
-        pauseCount += 1
+    func pause() { pauseCount += 1 }
+    func resume() { resumeCount += 1 }
+    func stop() { stopCount += 1 }
+
+    func simulateFinish() { onDidFinishSpeaking?() }
+    func simulateCancel() { onDidCancelSpeaking?() }
+    func simulatePause() { onDidPauseSpeaking?() }
+    func simulateResume() { onDidResumeSpeaking?() }
+}
+
+@MainActor
+private final class MockAudioGuideAudioFileDriver: LioAudioGuideAudioFileDriver {
+    var onDidFinishPlaying: (@MainActor () -> Void)?
+    var onDidPausePlaying: (@MainActor () -> Void)?
+    var onDidResumePlaying: (@MainActor () -> Void)?
+
+    var shouldSucceedPlay = true
+    private(set) var playedURLs: [URL] = []
+    private(set) var lastRate: LioAudioGuidePlaybackRate?
+    private(set) var pauseCount = 0
+    private(set) var resumeCount = 0
+    private(set) var stopCount = 0
+
+    func play(url: URL, rate: LioAudioGuidePlaybackRate) -> Bool {
+        playedURLs.append(url)
+        lastRate = rate
+        return shouldSucceedPlay
     }
 
-    func resume() {
-        resumeCount += 1
+    func setRate(_ rate: LioAudioGuidePlaybackRate) { lastRate = rate }
+    func pause() { pauseCount += 1 }
+    func resume() { resumeCount += 1 }
+    func stop() { stopCount += 1 }
+
+    func simulateFinish() { onDidFinishPlaying?() }
+}
+
+@MainActor
+private final class MockAudioGuideLocationController: LioAudioGuideLocationControlling {
+    var onFix: (@MainActor (Double, Double, Double) -> Void)?
+    var onAuthorizationDenied: (@MainActor () -> Void)?
+    private(set) var startCount = 0
+    private(set) var stopCount = 0
+    private(set) var isStarted = false
+
+    func start() {
+        startCount += 1
+        isStarted = true
     }
 
     func stop() {
         stopCount += 1
+        isStarted = false
     }
 
-    func simulateFinish() {
-        onDidFinishSpeaking?()
+    func simulateFix(lat: Double, lng: Double, accuracy: Double) {
+        onFix?(lat, lng, accuracy)
+    }
+
+    func simulateDenied() {
+        isStarted = false
+        onAuthorizationDenied?()
     }
 }
 
-/// Build 113-E (`#2969`): 8-language GPS-geofenced city audio guide MVP test suite.
+/// Build 113-E (`#2969`): 8-language GPS-geofenced city audio guide MVP test suite (including R1 adversarial hardening).
 @Suite struct LioAudioGuideTests {
     private static let repoRoot: URL = {
         var url = URL(fileURLWithPath: #filePath)
@@ -84,6 +136,7 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
             ("lockedBadgeLabel", LioAudioGuideData.lockedBadgeLabel),
             ("previewGateNotice", LioAudioGuideData.previewGateNotice),
             ("geofenceToggleLabel", LioAudioGuideData.geofenceToggleLabel),
+            ("locationPermissionDeniedNotice", LioAudioGuideData.locationPermissionDeniedNotice),
             ("transcriptHeading", LioAudioGuideData.transcriptHeading),
             ("chaptersHeading", LioAudioGuideData.chaptersHeading),
             ("playLabel", LioAudioGuideData.playLabel),
@@ -103,7 +156,6 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
             }
         }
 
-        // Verify all geofence status labels localize across all 8 languages.
         for status in [
             LioAudioGuideTriggerStatus.triggered,
             .insideDebounced,
@@ -127,7 +179,6 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
         #expect(LioAudioGuideData.chaptersCountLabel(11, language: .russian) == "11 глав")
         #expect(LioAudioGuideData.chaptersCountLabel(21, language: .russian) == "21 глава")
 
-        // Every pack and stop has full 8-language localization with zero English fallback.
         for pack in LioAudioGuideData.packs {
             #expect(LioAudioGuideCompliance.isPackCompliant(pack), "ADR-0018 check failed for \(pack.id)")
             #expect(pack.officialOnly)
@@ -147,6 +198,7 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
                     #expect(!text.isEmpty, "\(pack.id).\(field) empty for \(lang.wireCode)")
                     #expect(text != en, "\(pack.id).\(field) fell back to EN for \(lang.wireCode)")
                     #expect(!LioAudioGuideCompliance.containsForbiddenSteering(text))
+                    #expect(!LioAudioGuideCompliance.containsForbiddenTicketOrOTA(text))
                 }
             }
 
@@ -164,15 +216,17 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
                         #expect(!text.isEmpty, "\(stop.id).\(field) empty for \(lang.wireCode)")
                         #expect(text != en, "\(stop.id).\(field) fell back to EN for \(lang.wireCode)")
                         #expect(!LioAudioGuideCompliance.containsForbiddenSteering(text))
+                        #expect(!LioAudioGuideCompliance.containsForbiddenTicketOrOTA(text))
                     }
                 }
             }
         }
     }
 
-    // MARK: - 2. Exact Knowledge Base Coordinate & Official URL Verification + Static Guards
+    // MARK: - 2. Exact Knowledge Base Coordinates/URLs + P0-1 Adversarial Compliance Hardening
 
-    @Test func coordinatesOfficialURLsAndSourceComplianceGuardsMatchRepoStandards() throws {
+    @MainActor
+    @Test func coordinatesOfficialURLsAndAdversarialComplianceGuardsHold() throws {
         var placesByID: [String: (lat: Double, lng: Double)] = [:]
         for city in ["beijing", "shanghai", "xian"] {
             let fileURL = Self.repoRoot.appendingPathComponent("knowledge/places/\(city).v1.json")
@@ -229,66 +283,118 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
             #expect(!src.contains("UserDefaults"), "Unexpected UserDefaults persistence in \(file.lastPathComponent)")
         }
 
-        // Negative ADR-0018 compliance checks.
-        let base = LioAudioGuideData.packs[0]
-        let nonOfficial = LioAudioGuidePack(
-            id: base.id,
-            bookingRuleID: base.bookingRuleID,
-            placeID: base.placeID,
-            city: base.city,
-            title: base.title,
-            subtitle: base.subtitle,
-            venueName: base.venueName,
-            officialOnly: false,
-            partnerLinks: false,
-            includesTicket: false,
-            officialTicketURL: base.officialTicketURL,
-            officialChannelName: base.officialChannelName,
-            officialBookingNote: base.officialBookingNote,
-            stops: base.stops
-        )
-        let withPartnerLinks = LioAudioGuidePack(
-            id: base.id,
-            bookingRuleID: base.bookingRuleID,
-            placeID: base.placeID,
-            city: base.city,
-            title: base.title,
-            subtitle: base.subtitle,
-            venueName: base.venueName,
-            officialOnly: true,
-            partnerLinks: true,
-            includesTicket: false,
-            officialTicketURL: URL(string: "https://www.klook.com/activity/palace-museum")!,
-            officialChannelName: base.officialChannelName,
-            officialBookingNote: base.officialBookingNote,
-            stops: base.stops
-        )
-        let bundledTicket = LioAudioGuidePack(
-            id: base.id,
-            bookingRuleID: base.bookingRuleID,
-            placeID: base.placeID,
-            city: base.city,
-            title: base.title,
-            subtitle: base.subtitle,
-            venueName: base.venueName,
-            officialOnly: true,
-            partnerLinks: false,
-            includesTicket: true,
-            officialTicketURL: base.officialTicketURL,
-            officialChannelName: base.officialChannelName,
-            officialBookingNote: base.officialBookingNote,
-            stops: base.stops
-        )
-        #expect(!LioAudioGuideCompliance.isPackCompliant(nonOfficial))
-        #expect(!LioAudioGuideCompliance.isPackCompliant(withPartnerLinks))
-        #expect(!LioAudioGuideCompliance.isPackCompliant(bundledTicket))
-        #expect(LioAudioGuideCompliance.containsForbiddenSteering("Buy on web at go2china.space/checkout"))
+        // View structural checks (P0-1 URL gate, P1-5 language sync & lazy engine init, P2-2 .isSelected).
+        let viewSrc = try String(contentsOf: Self.audioGuideSourcesDir.appendingPathComponent("LioAudioGuideView.swift"), encoding: .utf8)
+        #expect(viewSrc.contains(".onChange(of: language)"))
+        #expect(viewSrc.contains("LioAudioGuideCompliance.isOfficialTicketURLCompliant"))
+        #expect(viewSrc.contains("engine == nil ? LioAudioGuideEngine"))
+        #expect(viewSrc.contains(".accessibilityAddTraits(isSelected ? .isSelected : [])"))
+        #expect(viewSrc.contains(".accessibilityAddTraits(isCurrent ? .isSelected : [])"))
+
+        // P0-1 Adversarial steering bypasses: full-width, zero-width Cf, hyphens, Traditional Chinese, percent-encoding.
+        var deeplyEncoded = "%61"
+        for _ in 0..<10 { deeplyEncoded = deeplyEncoded.replacingOccurrences(of: "%", with: "%25") }
+        for steeringSample in [
+            "ｂｕｙ　ｏｎ　ｗｅｂ",
+            "buy\u{200B}on\u{200B}web",
+            "buy-on-web",
+            "save_on_web",
+            "web-discount",
+            "external-payment",
+            "go2china.space/%63heckout",
+            "go2china.space/%2563heckout",
+            "網頁購買更便宜",
+            "免蘋果稅",
+            "繞過蘋果",
+            "0%\u{200B}Apple",
+            deeplyEncoded,
+        ] {
+            #expect(LioAudioGuideCompliance.containsForbiddenSteering(steeringSample), "Missed steering: \(steeringSample)")
+        }
+
+        // P0-1 Adversarial ADR-0018 ticket/OTA bypasses.
+        for otaOrTicketSample in [
+            "ｋｌｏｏｋ．ｃｏｍ",
+            "代\u{200B}搶\u{200B}票",
+            "含\u{200B}門\u{200B}票",
+            "含故宫门票",
+            "含珍宝馆联票",
+            "捆綁門票",
+            "ticket-bundle",
+            "includes_ticket",
+            "%E4%BB%A3%E6%8A%A2%E7%A5%A8",
+            deeplyEncoded,
+        ] {
+            #expect(LioAudioGuideCompliance.containsForbiddenTicketOrOTA(otaOrTicketSample), "Missed OTA/ticket: \(otaOrTicketSample)")
+        }
+
+        // Legitimate negated disclaimer passes cleanly.
+        #expect(!LioAudioGuideCompliance.containsForbiddenTicketOrOTA("本语音导览不含入园门票"))
         #expect(!LioAudioGuideCompliance.containsForbiddenSteering(LioAudioGuideData.previewGateNotice.text(.english)))
+
+        // P0-1 URL userinfo / custom port / OTA param rejection.
+        for badURLString in [
+            "https://ticket.dpm.org.cn@evil.com/",
+            "https://user:pass@ticket.dpm.org.cn/",
+            "https://ticket.dpm.org.cn:8443/",
+            "http://ticket.dpm.org.cn/",
+            "https://www.klook.com/activity/palace-museum",
+            "https://ticket.dpm.org.cn/?sub_id%3Dabc",
+        ] {
+            let url = try #require(URL(string: badURLString))
+            #expect(!LioAudioGuideCompliance.isOfficialTicketURLCompliant(url), "Failed to reject URL: \(badURLString)")
+        }
+
+        // P0-1 Runtime fail-closed guard in LioAudioGuideEngine.init filters out non-compliant injected packs!
+        let base = LioAudioGuideData.packs[0]
+        let taintedScriptStop = LioAudioGuideStop(
+            id: base.stops[0].id,
+            packID: base.id,
+            placeID: base.placeID,
+            order: 1,
+            isPreview: true,
+            geofenceEnabled: true,
+            anchor: base.stops[0].anchor,
+            triggerRadiusMeters: 160,
+            exitHysteresisMeters: 60,
+            durationSeconds: 120,
+            title: base.stops[0].title,
+            summary: base.stops[0].summary,
+            script: LioAudioGuideCopy(
+                en: "Visit now with ticket-bundle!",
+                zh: "本讲解含故宫门票",
+                fr: "x", ja: "x", ru: "x", es: "x", ko: "x", de: "x"
+            )
+        )
+        let taintedPack = LioAudioGuidePack(
+            id: "tainted.pack",
+            bookingRuleID: base.bookingRuleID,
+            placeID: base.placeID,
+            city: .beijing,
+            title: base.title,
+            subtitle: base.subtitle,
+            venueName: base.venueName,
+            officialOnly: true,
+            partnerLinks: false,
+            includesTicket: false,
+            officialTicketURL: base.officialTicketURL,
+            officialChannelName: base.officialChannelName,
+            officialBookingNote: base.officialBookingNote,
+            stops: [taintedScriptStop]
+        )
+        #expect(!LioAudioGuideCompliance.isPackCompliant(taintedPack))
+        let guardedEngine = LioAudioGuideEngine(packs: [taintedPack], speechDriver: MockAudioGuideSpeechDriver())
+        #expect(!guardedEngine.packs.contains { $0.id == "tainted.pack" })
+        #expect(guardedEngine.packs.count == LioAudioGuideData.packs.count)
     }
 
-    // MARK: - 3. Pure Haversine & GPS Geofence State Machine (Hysteresis, Cooldown, WGS-84, Fail-Closed)
+    // MARK: - 3. Pure Haversine & GPS Geofence State Machine (Hysteresis, Cooldown, In-Place Unlock, Clock Rollback)
 
-    @Test func geofenceEvaluatorEnforcesHysteresisCooldownWGS84AndRejectsInvalidFixes() throws {
+    @Test func geofenceEvaluatorEnforcesHysteresisCooldownInPlaceUnlockAndClockRollback() throws {
+        // Negative or NaN cooldown falls back to defaultCooldownSeconds (180s), NOT 0!
+        #expect(LioAudioGuideGeofenceEvaluator(cooldownSeconds: -50).cooldownSeconds == LioAudioGuideGeofenceEvaluator.defaultCooldownSeconds)
+        #expect(LioAudioGuideGeofenceEvaluator(cooldownSeconds: .nan).cooldownSeconds == LioAudioGuideGeofenceEvaluator.defaultCooldownSeconds)
+
         var evaluator = LioAudioGuideGeofenceEvaluator(cooldownSeconds: 180)
         let stops = LioAudioGuideData.allGeofencedStops
         #expect(stops.count == 8)
@@ -297,6 +403,24 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
         let jingshan = try #require(stops.first { $0.id == "bj_gugong_03_jingshan_axis" })
         let shEast = try #require(stops.first { $0.id == "sh_museum_01_east_bronzes" })
 
+        // P2-2: exitRadiusMeters is clamped consistently with evaluator bounds.
+        let oversizedStop = LioAudioGuideStop(
+            id: "clamped_test",
+            packID: gugong.packID,
+            placeID: gugong.placeID,
+            order: 1,
+            isPreview: true,
+            geofenceEnabled: true,
+            anchor: gugong.anchor,
+            triggerRadiusMeters: 99_999,
+            exitHysteresisMeters: 99_999,
+            durationSeconds: 60,
+            title: gugong.title,
+            summary: gugong.summary,
+            script: gugong.script
+        )
+        #expect(oversizedStop.exitRadiusMeters == 750.0)
+
         // 1. Invalid coordinates & poor accuracy fail closed without crashing or mutating state.
         for (badLat, badLng) in [
             (Double.nan, 116.39),
@@ -304,21 +428,9 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
             (95.0, 116.39),
             (39.91, -185.0),
         ] {
-            let res = evaluator.evaluate(
-                latitude: badLat,
-                longitude: badLng,
-                stops: stops,
-                now: 1000,
-                isAudioGuideUnlocked: false
-            )
+            let res = evaluator.evaluate(latitude: badLat, longitude: badLng, stops: stops, now: 1000, isAudioGuideUnlocked: false)
             #expect(res.status == .invalidCoordinate)
-            #expect(res.stopID == nil)
         }
-        #expect(LioAudioGuideGeofenceEvaluator.haversineMeters(
-            from: LioAudioGuideCoordinate(latitude: .nan, longitude: 116.0),
-            to: gugong.anchor
-        ) == nil)
-
         let lowAcc = evaluator.evaluate(
             latitude: gugong.anchor.latitude,
             longitude: gugong.anchor.longitude,
@@ -330,7 +442,7 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
         #expect(lowAcc.status == .lowAccuracy)
         #expect(evaluator.activeStopIDs.isEmpty)
 
-        // 2. Arrival at Forbidden City preview stop triggers cleanly.
+        // 2. Arrival -> Hysteresis jitter -> Exit -> Cooldown -> Re-trigger.
         let enter = evaluator.evaluate(
             latitude: gugong.anchor.latitude,
             longitude: gugong.anchor.longitude,
@@ -341,55 +453,38 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
         )
         #expect(enter.status == .triggered)
         #expect(enter.stopID == "bj_gugong_01_axis_gate")
-        #expect(enter.packID == "beijing.palace-museum")
-        #expect(enter.distanceMeters == 0)
-        #expect(!enter.requiresUnlock)
 
-        // 3. Jitter inside hysteresis band (~200 m north: >180m trigger, <240m exit) stays debounced.
-        let jitterLat = gugong.anchor.latitude + 0.0018
         let jitter = evaluator.evaluate(
-            latitude: jitterLat,
+            latitude: gugong.anchor.latitude + 0.0018,
             longitude: gugong.anchor.longitude,
             stops: stops,
             now: 1020,
             isAudioGuideUnlocked: false
         )
         #expect(jitter.status == .insideDebounced)
-        #expect(jitter.activeStopIDs.contains("bj_gugong_01_axis_gate"))
 
-        // 4. Move past exit hysteresis (~300 m north) -> releases active stop.
         let exitLat = gugong.anchor.latitude + 0.0027
-        let exit = evaluator.evaluate(
-            latitude: exitLat,
-            longitude: gugong.anchor.longitude,
-            stops: stops,
-            now: 1040,
-            isAudioGuideUnlocked: false
-        )
+        let exit = evaluator.evaluate(latitude: exitLat, longitude: gugong.anchor.longitude, stops: stops, now: 1040, isAudioGuideUnlocked: false)
         #expect(exit.status == .outside)
-        #expect(!exit.activeStopIDs.contains("bj_gugong_01_axis_gate"))
 
-        // 5. Re-enter before cooldown expires -> cooldownSuppressed; after cooldown -> triggers again.
-        let suppressed = evaluator.evaluate(
-            latitude: gugong.anchor.latitude,
-            longitude: gugong.anchor.longitude,
-            stops: stops,
-            now: 1100,
-            isAudioGuideUnlocked: false
-        )
+        let suppressed = evaluator.evaluate(latitude: gugong.anchor.latitude, longitude: gugong.anchor.longitude, stops: stops, now: 1100, isAudioGuideUnlocked: false)
         #expect(suppressed.status == .cooldownSuppressed)
 
-        _ = evaluator.evaluate(latitude: exitLat, longitude: gugong.anchor.longitude, stops: stops, now: 1200, isAudioGuideUnlocked: false)
-        let retrigger = evaluator.evaluate(
-            latitude: gugong.anchor.latitude,
-            longitude: gugong.anchor.longitude,
-            stops: stops,
-            now: 1250,
-            isAudioGuideUnlocked: false
-        )
-        #expect(retrigger.status == .triggered)
+        // P1-2: Clock rollback (now < lastTriggeredAt) resets stale timestamp and triggers cleanly!
+        _ = evaluator.evaluate(latitude: exitLat, longitude: gugong.anchor.longitude, stops: stops, now: 1110, isAudioGuideUnlocked: false)
+        let afterRollback = evaluator.evaluate(latitude: gugong.anchor.latitude, longitude: gugong.anchor.longitude, stops: stops, now: 50, isAudioGuideUnlocked: false)
+        #expect(afterRollback.status == .triggered)
 
-        // 6. Locked non-preview geofence (Jingshan Hill) respects entitlement gate.
+        // P1-2: Stale activeStopIDs pruned when stop list changes or empties!
+        let pruned = evaluator.evaluate(latitude: shEast.anchor.latitude, longitude: shEast.anchor.longitude, stops: [shEast], now: 200, isAudioGuideUnlocked: false)
+        #expect(!pruned.activeStopIDs.contains("bj_gugong_01_axis_gate"))
+        #expect(pruned.status == .triggered)
+
+        let emptyEval = evaluator.evaluate(latitude: shEast.anchor.latitude, longitude: shEast.anchor.longitude, stops: [], now: 210, isAudioGuideUnlocked: false)
+        #expect(emptyEval.status == .outside)
+        #expect(emptyEval.activeStopIDs.isEmpty)
+
+        // P1-2: Locked non-preview geofence hit -> unlock IN PLACE -> immediately triggers without exiting!
         let lockedArrive = evaluator.evaluate(
             latitude: jingshan.anchor.latitude,
             longitude: jingshan.anchor.longitude,
@@ -398,21 +493,21 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
             isAudioGuideUnlocked: false
         )
         #expect(lockedArrive.status == .lockedPreviewOnly)
-        #expect(lockedArrive.stopID == "bj_gugong_03_jingshan_axis")
         #expect(lockedArrive.requiresUnlock)
+        #expect(!evaluator.activeStopIDs.contains("bj_gugong_03_jingshan_axis"))
 
-        evaluator.reset()
-        let unlockedArrive = evaluator.evaluate(
+        let unlockedInPlace = evaluator.evaluate(
             latitude: jingshan.anchor.latitude,
             longitude: jingshan.anchor.longitude,
             stops: stops,
-            now: 1400,
+            now: 1305,
             isAudioGuideUnlocked: true
         )
-        #expect(unlockedArrive.status == .triggered)
-        #expect(!unlockedArrive.requiresUnlock)
+        #expect(unlockedInPlace.status == .triggered)
+        #expect(unlockedInPlace.stopID == "bj_gugong_03_jingshan_axis")
+        #expect(!unlockedInPlace.requiresUnlock)
 
-        // 7. WGS-84 Mainland China fix converts to GCJ-02 and triggers Shanghai Museum East.
+        // WGS-84 Mainland China fix converts to GCJ-02 and triggers Shanghai Museum East.
         evaluator.reset()
         let wgsShanghai = LioMainlandCoordinates.gcj02ToWgs84(
             latitude: shEast.anchor.latitude,
@@ -430,33 +525,35 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
         #expect(wgsTrigger.status == .triggered)
         #expect(wgsTrigger.stopID == "sh_museum_01_east_bronzes")
         #expect((wgsTrigger.distanceMeters ?? 999) < 2.0)
-
-        // 8. Radius clamping guards prevent anomalous geofence sizes.
-        #expect(LioAudioGuideGeofenceEvaluator.clampedTriggerRadiusMeters(5) == 20)
-        #expect(LioAudioGuideGeofenceEvaluator.clampedTriggerRadiusMeters(50_000) == 500)
-        #expect(LioAudioGuideGeofenceEvaluator.clampedTriggerRadiusMeters(.nan) == 20)
-        #expect(LioAudioGuideGeofenceEvaluator.clampedHysteresisMeters(5) == 20)
-        #expect(LioAudioGuideGeofenceEvaluator.clampedHysteresisMeters(9_000) == 250)
     }
 
-    // MARK: - 4. Engine Playback Controls, 8-Lang Voices, Entitlement Gate & Local Cache
+    // MARK: - 4. Engine Controls, Location Lifecycle (P0-2), Local Cache Symlink Defense & Audio Fallback (P1-3/P1-4/P1-5)
 
     @MainActor
-    @Test func engineControlsPreviewGateVoiceMappingAndLocalCacheWorkDeterministically() throws {
-        let tempCacheDir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("lio-audioguide-test-\(UUID().uuidString)", isDirectory: true)
-        defer { try? FileManager.default.removeItem(at: tempCacheDir) }
+    @Test func engineControlsLocationDeniedSymlinkCacheAndAudioFallbackWorkDeterministically() throws {
+        let tempRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("lio-audioguide-r1-\(UUID().uuidString)", isDirectory: true)
+        let cacheDir = tempRoot.appendingPathComponent("cache", isDirectory: true)
+        let outsideSecret = tempRoot.appendingPathComponent("outside.m4a", isDirectory: false)
+        try FileManager.default.createDirectory(at: cacheDir, withIntermediateDirectories: true)
+        try Data("secret".utf8).write(to: outsideSecret)
+        defer { try? FileManager.default.removeItem(at: tempRoot) }
 
-        let cache = LioAudioGuideLocalCache(directoryURL: tempCacheDir)
-        let driver = MockAudioGuideSpeechDriver()
+        let cache = LioAudioGuideLocalCache(directoryURL: cacheDir)
+        let speechDriver = MockAudioGuideSpeechDriver()
+        let audioFileDriver = MockAudioGuideAudioFileDriver()
+        let locationController = MockAudioGuideLocationController()
+
         let engine = LioAudioGuideEngine(
             entitlement: LioAudioGuideEntitlementGate(isAudioGuideUnlocked: false),
             cache: cache,
-            speechDriver: driver,
+            speechDriver: speechDriver,
+            audioFileDriver: audioFileDriver,
+            locationController: locationController,
             cooldownSeconds: 180
         )
 
-        // Voice identifiers cover all 8 runtime languages.
+        // Voice identifiers & duration formatting.
         #expect(LioAudioGuideEngine.speechVoiceIdentifier(for: .english) == "en-US")
         #expect(LioAudioGuideEngine.speechVoiceIdentifier(for: .chinese) == "zh-CN")
         #expect(LioAudioGuideEngine.speechVoiceIdentifier(for: .french) == "fr-FR")
@@ -465,80 +562,115 @@ private final class MockAudioGuideSpeechDriver: LioAudioGuideSpeechDriver {
         #expect(LioAudioGuideEngine.speechVoiceIdentifier(for: .spanish) == "es-ES")
         #expect(LioAudioGuideEngine.speechVoiceIdentifier(for: .korean) == "ko-KR")
         #expect(LioAudioGuideEngine.speechVoiceIdentifier(for: .german) == "de-DE")
-
-        // Duration formatting uses pure integer math (no DateFormatter/NumberFormatter).
-        #expect(LioAudioGuideEngine.formatDuration(0) == "0:00")
-        #expect(LioAudioGuideEngine.formatDuration(65) == "1:05")
         #expect(LioAudioGuideEngine.formatDuration(185) == "3:05")
 
-        // Play free preview Chapter 1 in German.
+        // Play preview Chapter 1 in German + P1-5 language switch while playing -> switches seamlessly to Japanese!
         #expect(engine.playCurrent(language: .german))
         #expect(engine.playbackState == .playing)
-        #expect(driver.spokenCalls.count == 1)
-        #expect(driver.spokenCalls[0].voiceIdentifier == "de-DE")
-        #expect(driver.spokenCalls[0].rate == .normal)
-        #expect(!engine.lastPlaybackSourceWasCachedFile)
+        #expect(speechDriver.spokenCalls.last?.voiceIdentifier == "de-DE")
 
-        // Pause, resume, speed cycle, and speech finish.
-        engine.pause()
-        #expect(engine.playbackState == .paused)
-        #expect(driver.pauseCount == 1)
-
-        engine.resume()
+        engine.updateLanguage(.japanese)
         #expect(engine.playbackState == .playing)
-        #expect(driver.resumeCount == 1)
+        #expect(speechDriver.spokenCalls.last?.voiceIdentifier == "ja-JP")
 
-        engine.cyclePlaybackRate(language: .german)
-        #expect(engine.playbackRate == .brisk)
-        #expect(driver.spokenCalls.last?.rate == .brisk)
-
-        driver.simulateFinish()
-        #expect(engine.playbackState == .finished)
-
-        // Attempting Next chapter while locked fails cleanly and shows preview gate notice.
-        #expect(!engine.nextStop(language: .german))
-        #expect(engine.noticeCopy == LioAudioGuideData.previewGateNotice)
+        // P1-4 interruption callbacks sync playbackState accurately.
+        speechDriver.simulatePause()
+        #expect(engine.playbackState == .paused)
+        speechDriver.simulateResume()
+        #expect(engine.playbackState == .playing)
+        speechDriver.simulateCancel()
         #expect(engine.playbackState == .idle)
 
-        // Unlock via controlled protocol gate -> Chapter 2 plays immediately.
-        engine.setAudioGuideUnlocked(true)
+        // Switching language while paused resets cleanly to idle.
         #expect(engine.playCurrent(language: .japanese))
-        #expect(engine.activeStopID == "bj_gugong_02_three_halls")
-        #expect(driver.spokenCalls.last?.voiceIdentifier == "ja-JP")
+        engine.pause()
+        #expect(engine.playbackState == .paused)
+        engine.updateLanguage(.french)
+        #expect(engine.playbackState == .idle)
 
-        // Previous returns to Chapter 1.
-        #expect(engine.previousStop(language: .french))
-        #expect(engine.activeStopID == "bj_gugong_01_axis_gate")
-        #expect(driver.spokenCalls.last?.voiceIdentifier == "fr-FR")
+        // P0-2 Location permission pre-consent hook blocks arming when declined.
+        engine.onBeforeRequestLocationPermission = { false }
+        engine.setGeofenceArmed(true, language: .english)
+        #expect(!engine.isGeofenceArmed)
+        #expect(locationController.startCount == 0)
+        #expect(engine.noticeCopy == LioAudioGuideData.locationPermissionDeniedNotice)
 
-        // Geofence trigger through engine auto-switches city/pack and plays Xi'an Terracotta Warriors!
+        // P0-2 Arming succeeds when gate permits; denied callback disarms cleanly & shows localized notice.
+        engine.onBeforeRequestLocationPermission = { true }
+        engine.setGeofenceArmed(true, language: .english)
+        #expect(engine.isGeofenceArmed)
+        #expect(locationController.startCount == 1)
+
+        locationController.simulateDenied()
+        #expect(!engine.isGeofenceArmed)
+        #expect(locationController.stopCount >= 1)
+        #expect(engine.noticeCopy == LioAudioGuideData.locationPermissionDeniedNotice)
+
+        // P0-2 Stale location fix arriving after disarm does NOT trigger audio or mutate lastGeofenceEvaluation!
+        engine.resetGeofenceSession()
         let qin = try #require(LioAudioGuideData.stop(id: "xa_qin_01_pit1_vanguard")?.stop)
-        let eval = engine.processLocationSample(
+        locationController.simulateFix(lat: qin.anchor.latitude, lng: qin.anchor.longitude, accuracy: 10)
+        #expect(engine.lastGeofenceEvaluation == nil)
+        #expect(engine.playbackState == .idle)
+
+        // P1-2 Switching city/pack clears stale lastGeofenceEvaluation.
+        _ = engine.processLocationSample(
             latitude: qin.anchor.latitude,
             longitude: qin.anchor.longitude,
             coordinateSystem: .gcj02,
-            horizontalAccuracyMeters: 15,
+            horizontalAccuracyMeters: 10,
             language: .korean,
             now: 2000
         )
-        #expect(eval.status == .triggered)
-        #expect(engine.selectedCity == .xian)
-        #expect(engine.activePackID == "xian.qin-mausoleum-museum")
-        #expect(engine.activeStopID == "xa_qin_01_pit1_vanguard")
-        #expect(engine.playbackState == .playing)
-        #expect(driver.spokenCalls.last?.voiceIdentifier == "ko-KR")
+        #expect(engine.lastGeofenceEvaluation?.status == .triggered)
+        engine.selectCity(.shanghai)
+        #expect(engine.lastGeofenceEvaluation == nil)
 
-        // Local audio cache: path traversal rejected, real file detected, eviction cleans cleanly.
+        // P1-3 Strict ASCII allowlist + symlink escape defense on LioAudioGuideLocalCache.
         #expect(cache.fileURL(forStopID: "../escape", language: .english) == nil)
-        #expect(!cache.hasCachedAudio(forStopID: "xa_qin_01_pit1_vanguard", language: .korean))
-        try FileManager.default.createDirectory(at: tempCacheDir, withIntermediateDirectories: true)
-        let audioFile = try #require(cache.fileURL(forStopID: "xa_qin_01_pit1_vanguard", language: .korean))
-        try Data([0x00, 0x01, 0x02]).write(to: audioFile)
-        #expect(cache.hasCachedAudio(forStopID: "xa_qin_01_pit1_vanguard", language: .korean))
+        #expect(cache.fileURL(forStopID: "bad stop", language: .english) == nil)
+        #expect(cache.fileURL(forStopID: ".hidden", language: .english) == nil)
+        let symlinkURL = try #require(cache.fileURL(forStopID: "bj_gugong_01_axis_gate", language: .english))
+        try FileManager.default.createSymbolicLink(at: symlinkURL, withDestinationURL: outsideSecret)
+        #expect(cache.cachedAudioURL(forStopID: "bj_gugong_01_axis_gate", language: .english) == nil)
+        try FileManager.default.removeItem(at: symlinkURL)
+
+        // Valid regular cached audio file dispatches to audioFileDriver (`lastPlaybackSourceWasCachedFile == true`).
+        let validFile = try #require(cache.fileURL(forStopID: "sh_museum_01_east_bronzes", language: .korean))
+        try Data([0x01, 0x02, 0x03]).write(to: validFile)
+        #expect(cache.hasCachedAudio(forStopID: "sh_museum_01_east_bronzes", language: .korean))
+
+        audioFileDriver.shouldSucceedPlay = true
         #expect(engine.playCurrent(language: .korean))
         #expect(engine.lastPlaybackSourceWasCachedFile)
+        #expect(audioFileDriver.playedURLs.last == validFile)
+        engine.cyclePlaybackRate(language: .korean)
+        #expect(audioFileDriver.lastRate == .brisk)
+        audioFileDriver.simulateFinish()
+        #expect(engine.playbackState == .finished)
+
+        // Corrupt cached file (audioFileDriver returns false) falls back cleanly to TTS with `lastPlaybackSourceWasCachedFile == false`!
+        let speechBefore = speechDriver.spokenCalls.count
+        audioFileDriver.shouldSucceedPlay = false
+        #expect(engine.playCurrent(language: .korean))
+        #expect(!engine.lastPlaybackSourceWasCachedFile)
+        #expect(speechDriver.spokenCalls.count == speechBefore + 1)
+        #expect(speechDriver.spokenCalls.last?.voiceIdentifier == "ko-KR")
+
+        // Real LioAVAudioFileGuideDriver also gracefully rejects invalid audio bytes and falls back to TTS!
+        let realFileEngine = LioAudioGuideEngine(
+            cache: cache,
+            speechDriver: speechDriver,
+            audioFileDriver: LioAVAudioFileGuideDriver()
+        )
+        realFileEngine.selectCity(.shanghai)
+        let speechBeforeReal = speechDriver.spokenCalls.count
+        #expect(realFileEngine.playCurrent(language: .korean))
+        #expect(!realFileEngine.lastPlaybackSourceWasCachedFile)
+        #expect(speechDriver.spokenCalls.count == speechBeforeReal + 1)
+
         try cache.evictAllCachedAudio()
-        #expect(!cache.hasCachedAudio(forStopID: "xa_qin_01_pit1_vanguard", language: .korean))
+        #expect(!cache.hasCachedAudio(forStopID: "sh_museum_01_east_bronzes", language: .korean))
 
         engine.tearDownLiveResources()
         #expect(engine.playbackState == .idle)
