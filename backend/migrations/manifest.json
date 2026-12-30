@@ -682,6 +682,14 @@
       "sha256": "c7fcb50e0ebb82cd8c6155923b2d109a114054074770a16a9573d30101b377f7",
       "down": "backend/migrations/down/0085_expiry_extension_and_feedback_consent_rls.down.sql",
       "down_sha256": "10b41a94f00805fc5f8a8ec84d18d87ea0c2360509f76372595ba68c01748095"
+    },
+    {
+      "version": 86,
+      "name": "live_pulse",
+      "file": "backend/migrations/0086_live_pulse.sql",
+      "sha256": "dba2f21fa7bcf7ef50aa546ede5335327cfb54bc5900a3fdbd92b81355538fcb",
+      "down": "backend/migrations/down/0086_live_pulse.down.sql",
+      "down_sha256": "0027711736885de1391137e2a4c14d830ded47a7b7b5e642597b35e9f8b38e11"
     }
   ]
 }

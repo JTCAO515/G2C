@@ -66,6 +66,11 @@ MIGRATION_UNREGISTERED_ALLOWLIST: dict[str, str] = {
     'cj_commerce_bilingual_medications': '0079_commerce_p2_foundation.sql (staged P2 commerce, default off)',
     'cj_commerce_expense_receipts': '0079_commerce_p2_foundation.sql (staged P2 commerce, default off)',
     'cj_commerce_experience_deposits': '0079_commerce_p2_foundation.sql (staged P2 commerce, default off)',
+    'cj_live_pulse_account_salt': '0086_live_pulse.sql (#2969 staged Live Pulse, default off)',
+    'cj_live_pulse_events': '0086_live_pulse.sql (#2969 staged Live Pulse, default off)',
+    'cj_live_pulse_summary': '0086_live_pulse.sql (#2969 staged Live Pulse, default off)',
+    'cj_live_pulse_anomalies': '0086_live_pulse.sql (#2969 staged Live Pulse, default off)',
+    'cj_live_pulse_admin_audit': '0086_live_pulse.sql (#2969 staged Live Pulse, default off)',
 }
 
 # Non-content / irreversible fence / bounded cleanup-control / retention-purged tables that intentionally

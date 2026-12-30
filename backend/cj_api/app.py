@@ -33,7 +33,8 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
                _v4_turns_engine=None, _v4_turns_auth_checker=None, _v4_turns_scope_resolver=None,
                _v4_turns_execution_bridge=None, _v4_turns_plan_request_factory=None,
                _v4_turns_sse_token_service=None, _v4_turns_direct_sse_base_url=None,
-               _v4_turns_account_active_checker=None):
+               _v4_turns_account_active_checker=None,
+               _live_pulse_repository=None):
     if os.environ.get("CJ_ENV") != "local":
         raise RuntimeError("CJ_ENV must explicitly be local; other environments are not configured")
     # Load the required native solver before creating/serving the API. Fail-fast
@@ -137,5 +138,11 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
         sse_token_service=resolved_sse_tokens,
         direct_sse_base_url=resolved_direct_sse_base,
         account_active_checker=resolved_account_active,
+    )
+    from .live_pulse.routes import register_live_pulse_routes
+    register_live_pulse_routes(
+        app,
+        boundary=_message_boundary,
+        repository=_live_pulse_repository,
     )
     return app
