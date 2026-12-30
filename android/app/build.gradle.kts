@@ -19,19 +19,24 @@ fun failClosedFlag(propName: String, envName: String): Boolean {
 val esimCheckoutEnabled = failClosedFlag("g2cCommerceEsimEnabled", "G2C_COMMERCE_ESIM_ENABLED")
 val l1AffiliateEnabled = failClosedFlag("g2cCommerceL1AffiliateEnabled", "G2C_COMMERCE_L1_AFFILIATE_ENABLED")
 
-// External API host injection (strictly allowlisted to *.go2china.space).
-// Release ALWAYS defaults to production `api.go2china.space` and fails closed if someone attempts to point Release at Beta.
-val allowedApiHostRe = Regex("^[a-z0-9-]+(\\.[a-z0-9-]+)*\\.go2china\\.space$")
-val injectedApiHost = (providers.gradleProperty("g2cApiHost").orNull ?: System.getenv("G2C_API_HOST"))
+// External API host injection (strictly allowlisted RFC 1123 subdomains under *.go2china.space).
+// Debug/HK uses `g2cApiHost` / `G2C_API_HOST` (default `api-beta.go2china.space`).
+// Release uses `g2cReleaseApiHost` / `G2C_RELEASE_API_HOST` (default locked to `api.go2china.space`)
+// and fails closed at release task execution if pointed at ANY non-production host (never breaks debug/test tasks).
+val allowedApiHostRe = Regex("^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\\.go2china\\.space$")
+val injectedDebugApiHost = (providers.gradleProperty("g2cApiHost").orNull ?: System.getenv("G2C_API_HOST"))
     ?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
-if (injectedApiHost != null && !allowedApiHostRe.matches(injectedApiHost)) {
-    error("Unsafe G2C_API_HOST '$injectedApiHost': must be a valid *.go2china.space hostname")
+if (injectedDebugApiHost != null && !allowedApiHostRe.matches(injectedDebugApiHost)) {
+    error("Unsafe G2C_API_HOST '$injectedDebugApiHost': must be a valid *.go2china.space hostname")
 }
-val defaultDebugApiHost = injectedApiHost ?: "api-beta.go2china.space"
-val releaseApiHost = injectedApiHost ?: "api.go2china.space"
-if (releaseApiHost == "api-beta.go2china.space") {
-    error("Fail-closed: Release build must NEVER target api-beta.go2china.space (keep default api.go2china.space)")
+val defaultDebugApiHost = injectedDebugApiHost ?: "api-beta.go2china.space"
+
+val injectedReleaseApiHost = (providers.gradleProperty("g2cReleaseApiHost").orNull ?: System.getenv("G2C_RELEASE_API_HOST"))
+    ?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
+if (injectedReleaseApiHost != null && !allowedApiHostRe.matches(injectedReleaseApiHost)) {
+    error("Unsafe G2C_RELEASE_API_HOST '$injectedReleaseApiHost': must be a valid *.go2china.space hostname")
 }
+val releaseApiHost = injectedReleaseApiHost ?: "api.go2china.space"
 
 // External keystore injection ONLY (zero keystore paths or passwords committed to repository).
 // Fail-closed: if ANY signing parameter is set, all 4 MUST be set AND the keystore file MUST exist.
@@ -232,4 +237,11 @@ val lioArtwork by tasks.registering(Sync::class) {
 }
 android.sourceSets["debug"].res.srcDir(layout.buildDirectory.dir("generated/lio/res"))
 tasks.named("preBuild") { dependsOn(lioArtwork, contractGoldenFixtures) }
+tasks.matching { it.name.matches(Regex("^(pre|assemble|bundle|package|compile|test).*Release.*$")) }.configureEach {
+    doFirst {
+        if (releaseApiHost != "api.go2china.space") {
+            error("Fail-closed: Release build must target api.go2china.space, got '$releaseApiHost'")
+        }
+    }
+}
 tasks.matching { it.name == "preHkProbeBuild" }.configureEach { dependsOn(probeExamples) }

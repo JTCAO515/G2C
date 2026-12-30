@@ -180,6 +180,8 @@ class PlayReleaseAndDataSafetyGateTest {
         assertTrue(gradle.contains("resolvedVersionCode"))
         assertTrue(gradle.contains("resolvedVersionName"))
         assertTrue(gradle.contains("api.go2china.space"))
+        assertTrue(gradle.contains("g2cReleaseApiHost"))
+        assertTrue(gradle.contains("releaseApiHost != \"api.go2china.space\""))
 
         for (rule in listOf(
             "public static int v(...);",
@@ -202,6 +204,7 @@ class PlayReleaseAndDataSafetyGateTest {
             .filter { it.isDirectory }
         assertTrue("Expected production Android source directories", prodSourceDirs.isNotEmpty())
         val forbiddenVendorTokens = listOf("anthropic", "privacy@anthropic.com", "ai model claude")
+        val standaloneClaudeRe = Regex("\\bclaude\\b")
         for (root in prodSourceDirs) {
             root.walkTopDown()
                 .filter { it.isFile && (it.extension == "kt" || it.extension == "xml") }
@@ -213,6 +216,10 @@ class PlayReleaseAndDataSafetyGateTest {
                             token in lowered,
                         )
                     }
+                    assertFalse(
+                        "Forbidden legacy vendor word 'claude' found in ${file.path}",
+                        standaloneClaudeRe.containsMatchIn(lowered),
+                    )
                 }
         }
     }

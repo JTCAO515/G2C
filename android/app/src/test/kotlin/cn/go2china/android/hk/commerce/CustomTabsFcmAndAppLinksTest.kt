@@ -146,35 +146,129 @@ class CustomTabsFcmAndAppLinksTest {
             assertEquals("Expected official URL for $attemptUrl", expectedOfficialUrl, res.url)
         }
 
-        // 8-language diacritic / non-Latin alias checks (FR/DE/ES/RU/JA/KO) on official-exclusive venues.
+        // 8-language diacritic / non-Latin alias & zero-width format-char bypass checks across official-exclusive venues.
         for ((alias, expectedVenueId) in listOf(
             "Cité Interdite" to "beijing.palace-museum",
             "Verbotene Stadt" to "beijing.palace-museum",
             "Запретный город" to "beijing.palace-museum",
             "자금성" to "beijing.palace-museum",
+            "故\u200B宫" to "beijing.palace-museum",
+            "Palace\u200BMuseum" to "beijing.palace-museum",
+            "Palace\u00ADMuseum" to "beijing.palace-museum",
+            "三\uFEFF星堆" to "deyang.sanxingdui-museum",
             "Musée de Sanxingdui" to "deyang.sanxingdui-museum",
             "삼성퇴박물관" to "deyang.sanxingdui-museum",
             "Grottes de Mogao" to "dunhuang.mogao-caves",
             "ポタラ宮" to "lhasa.potala-palace",
             "Drei-Schluchten-Museum" to "chongqing.three-gorges-museum",
             "Lamatempel" to "beijing.lama-temple",
+            "XMU" to "xiamen.xiamen-university",
+            "X\u200BMU" to "xiamen.xiamen-university",
+            "厦大" to "xiamen.xiamen-university",
+            "南博" to "nanjing.nanjing-museum",
+            "湖南博物院" to "changsha.hunan-museum",
+            "河南博物院" to "zhengzhou.henan-museum",
+            "湘博" to "changsha.hunan-museum",
+            "豫博" to "zhengzhou.henan-museum",
+            "鄂博" to "wuhan.hubei-provincial-museum",
+            "粤博" to "guangzhou.guangdong-museum",
+            "国博" to "beijing.national-museum",
+            "成博" to "chengdu.museum",
+            "雍和宫" to "beijing.lama-temple",
         )) {
             val matched = CustomTabsL1Router.matchOfficialExclusive(venueName = alias)
-            assertEquals("Expected 8-lang alias match for '$alias'", expectedVenueId, matched?.venueId)
+            assertEquals("Expected exact venueId match for '$alias'", expectedVenueId, matched?.venueId)
         }
 
-        // Partner-eligible attractions (e.g. Shanghai Museum People's Square, Terracotta Warriors, Summer Palace) stay eligible!
-        for (partnerVenue in listOf(
+        // Exact-keyword URL segment/query matching catches short-word URLs without false-positiving on distinct venues!
+        assertEquals(
+            "xiamen.xiamen-university",
+            CustomTabsL1Router.matchOfficialExclusive(destinationUrl = "https://www.klook.com/search?q=XMU")?.venueId,
+        )
+        assertEquals(
+            "suzhou.suzhou-museum-main",
+            CustomTabsL1Router.matchOfficialExclusive(destinationUrl = "https://www.klook.com/activity/suzhou-museum/")?.venueId,
+        )
+        assertNull(
+            CustomTabsL1Router.matchOfficialExclusive(destinationUrl = "https://www.klook.com/activity/suzhou-museum-west/"),
+        )
+        assertNull(
+            CustomTabsL1Router.matchOfficialExclusive(destinationUrl = "https://www.klook.com/activity/nanjing-museum-of-paleontology/"),
+        )
+
+        // Partner-eligible & distinct non-official venues MUST NEVER falsely trigger officialOnly!
+        for (nonOfficialVenue in listOf(
             "Shanghai Museum (People's Square)",
             "Terracotta Warriors",
             "Summer Palace",
             "Mutianyu Great Wall",
             "Chengdu Panda Base",
+            "Suzhou Museum, West Branch",
+            "Nanjing Museum of Paleontology",
+            "Guangdong Museum of Art",
+            "Guangdong Museum of Art (Bai'etan)",
+            "良渚博物院",
+            "京兆尹（雍和宫店）",
         )) {
             assertNull(
-                "Partner-eligible venue '$partnerVenue' must not falsely trigger officialOnly",
-                CustomTabsL1Router.matchOfficialExclusive(venueName = partnerVenue),
+                "Non-official venue '$nonOfficialVenue' must not falsely trigger officialOnly",
+                CustomTabsL1Router.matchOfficialExclusive(venueName = nonOfficialVenue),
             )
+        }
+
+        // SSOT parity check against knowledge/attractions/booking-rules.v1.json and 335-place LioPlaces.v1.json.
+        val appDir = listOf(java.io.File("."), java.io.File("app"), java.io.File("android/app"))
+            .firstOrNull { java.io.File(it, "build.gradle.kts").isFile }
+        if (appDir != null) {
+            val ssotFile = java.io.File(appDir, "../../knowledge/attractions/booking-rules.v1.json")
+            if (ssotFile.isFile) {
+                val rulesArr = JsonParser.parseString(ssotFile.readText(Charsets.UTF_8)).asJsonObject.getAsJsonArray("rules")
+                var officialCount = 0
+                for (el in rulesArr) {
+                    val obj = el.asJsonObject
+                    val vid = obj.get("id").asString
+                    val nameObj = obj.getAsJsonObject("name")
+                    val zh = nameObj.get("zh").asString
+                    val en = nameObj.get("en").asString
+                    val aliases = obj.getAsJsonArray("aliases")?.map { it.asString }.orEmpty()
+                    val isOfficial = obj.get("official_only")?.asBoolean == true || obj.get("partner_links")?.asBoolean == false
+                    if (isOfficial) {
+                        officialCount++
+                        assertEquals("SSOT zh mismatch for $vid", vid, CustomTabsL1Router.matchOfficialExclusive(venueName = zh)?.venueId)
+                        assertEquals("SSOT en mismatch for $vid", vid, CustomTabsL1Router.matchOfficialExclusive(venueName = en)?.venueId)
+                        for (alias in aliases) {
+                            assertEquals("SSOT alias '$alias' mismatch for $vid", vid, CustomTabsL1Router.matchOfficialExclusive(venueName = alias)?.venueId)
+                        }
+                        val officialUrl = obj.getAsJsonObject("official_channel")?.get("url")?.asString
+                        if (!officialUrl.isNullOrBlank()) {
+                            assertEquals("SSOT official_channel.url mismatch for $vid", vid, CustomTabsL1Router.matchOfficialExclusive(destinationUrl = officialUrl)?.venueId)
+                        }
+                    } else {
+                        assertNull("Partner venue $vid zh falsely matched", CustomTabsL1Router.matchOfficialExclusive(venueName = zh))
+                        assertNull("Partner venue $vid en falsely matched", CustomTabsL1Router.matchOfficialExclusive(venueName = en))
+                        for (alias in aliases) {
+                            assertNull("Partner venue $vid alias '$alias' falsely matched", CustomTabsL1Router.matchOfficialExclusive(venueName = alias))
+                        }
+                    }
+                }
+                assertEquals(30, officialCount)
+            }
+
+            val placesFile = java.io.File(appDir, "src/main/assets/tf105h/LioPlaces.v1.json")
+            if (placesFile.isFile) {
+                val officialPlaceIds = CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES.map { it.placeId }.toSet()
+                val placesEl = JsonParser.parseString(placesFile.readText(Charsets.UTF_8))
+                val placesArr = if (placesEl.isJsonObject) placesEl.asJsonObject.getAsJsonArray("places") else placesEl.asJsonArray
+                for (el in placesArr) {
+                    val p = el.asJsonObject
+                    val pid = p.get("id").asString
+                    if (pid in officialPlaceIds) continue
+                    val pzh = p.get("name_zh")?.takeIf { it.isJsonPrimitive }?.asString.orEmpty()
+                    val pen = p.get("name_en")?.takeIf { it.isJsonPrimitive }?.asString.orEmpty()
+                    assertNull("Non-official place $pid ($pzh) falsely matched", CustomTabsL1Router.matchOfficialExclusive(venueName = pzh))
+                    assertNull("Non-official place $pid ($pen) falsely matched", CustomTabsL1Router.matchOfficialExclusive(venueName = pen))
+                }
+            }
         }
     }
 

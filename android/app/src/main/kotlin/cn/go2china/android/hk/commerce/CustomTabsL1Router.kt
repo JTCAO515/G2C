@@ -22,7 +22,9 @@ import javax.crypto.spec.SecretKeySpec
  * - ADR-0018 R11: All 30 official-exclusive attractions ALWAYS return their official booking URL with
  *   `officialOnly = true` and `affiliateActive = false` (zero ticket commission!), matched across
  *   `venueId`, `targetRef` (both `officialVenueTargetRef` and `placeRef`), `venueName`, and iteratively
- *   URL-decoded `destinationUrl` (hosts, URL prefixes, and 8-language alias keywords with NFKC/diacritic/quote/separator folding).
+ *   URL-decoded `destinationUrl` (hosts, URL prefixes, and 8-language alias keywords with NFKC/format-char/diacritic/quote/separator folding).
+ * - Short/ambiguous names (`南博`/`国博`/`成博`/`粤博`/`豫博`/`湘博`/`鄂博`/`厦大`/`xmu`/`suzhou museum`/`nanjing museum`/`guangdong museum`/`雍和宫`)
+ *   are matched strictly via `exactKeywords` (whole name or exact URL path/query token) to guarantee 0 false positives.
  * - Anonymous HMAC-SHA256 `sub_id` containing ZERO PII, rejecting non-opaque or PII-bearing session buckets.
  */
 data class L1PartnerSpec(
@@ -76,6 +78,7 @@ object CustomTabsL1Router {
     private val PERCENT_ESCAPE_RE = Regex("%[0-9a-fA-F]{2}")
     private val SEPARATOR_FOLD_RE = Regex("[-_./+]+")
     private val OPAQUE_BUCKET_RE = Regex("^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
+    private val URL_TOKEN_SPLIT_RE = Regex("[/?&=#:]+")
 
     val PARTNER_SPECS: Map<String, L1PartnerSpec> = mapOf(
         "travelpayouts" to L1PartnerSpec("travelpayouts", "Travelpayouts", "marker", "sub_id", setOf("tp.media", "c121.travelpayouts.com", "travelpayouts.com", "www.travelpayouts.com"), "https://www.travelpayouts.com/"),
@@ -128,14 +131,14 @@ object CustomTabsL1Router {
             nameZh = "中国国家博物馆",
             officialUrl = "https://www.chnmuseum.cn/",
             keywords = listOf(
-                "国家博物馆", "中国国家博物馆", "中國國家博物館", "国博",
+                "国家博物馆", "中国国家博物馆", "中國國家博物館",
                 "national museum of china", "china national museum", "beijing national museum",
                 "中国国家博物館", "중국국가박물관", "중국 국가박물관",
                 "musee national de chine", "museo nacional de china",
                 "национальный музей китая", "chinesisches nationalmuseum", "nationalmuseum chinas",
             ),
             officialHosts = setOf("chnmuseum.cn", "www.chnmuseum.cn", "pcticket.chnmuseum.cn"),
-            exactKeywords = listOf("national museum", "the national museum"),
+            exactKeywords = listOf("国博", "national museum", "the national museum"),
         ),
         OfficialVenueUrlRule(
             venueId = "beijing.mao-mausoleum",
@@ -238,12 +241,13 @@ object CustomTabsL1Router {
             nameZh = "成都博物馆",
             officialUrl = "https://www.cdmuseum.com/zhinan/",
             keywords = listOf(
-                "成都博物馆", "成都博物館", "成都博物馆新馆", "成都市博物馆", "成博",
+                "成都博物馆", "成都博物館", "成都博物馆新馆", "成都市博物馆",
                 "chengdu museum", "chengdumuseum", "chengdu-museum",
                 "청두박물관", "청두 박물관",
                 "musee de chengdu", "museo de chengdu", "музей чэнду",
             ),
             officialHosts = setOf("cdmuseum.com", "www.cdmuseum.com"),
+            exactKeywords = listOf("成博"),
         ),
         OfficialVenueUrlRule(
             venueId = "shanghai.museum-east",
@@ -274,9 +278,9 @@ object CustomTabsL1Router {
                 "苏州博物馆本馆", "蘇州博物館本館", "苏博本馆",
                 "suzhou museum (main branch)", "suzhou museum main branch", "suzhou museum main", "i.m. pei museum",
                 "쑤저우박물관 본관", "쑤저우 박물관 본관",
-                "musee de suzhou", "museo de suzhou", "музей сучжоу", "suzhou-museum",
+                "musee de suzhou", "museo de suzhou", "музей сучжоу",
             ),
-            exactKeywords = listOf("苏州博物馆", "suzhou museum"),
+            exactKeywords = listOf("苏州博物馆", "suzhou museum", "suzhou-museum"),
             officialUrlPrefixes = listOf(
                 "szmuseum.com" to "/news/index/openguide",
                 "www.szmuseum.com" to "/news/index/openguide",
@@ -303,12 +307,12 @@ object CustomTabsL1Router {
             nameZh = "南京博物院",
             officialUrl = "https://www.njmuseum.com/",
             keywords = listOf(
-                "南京博物院", "南博",
-                "nanjing museum", "nanjingmuseum",
+                "南京博物院",
                 "난징박물원", "난징 박물원",
-                "musee de nankin", "museo de nankin", "нанкинский музей", "nanjing-museum",
+                "musee de nankin", "museo de nankin", "нанкинский музей",
             ),
             officialHosts = setOf("njmuseum.com", "www.njmuseum.com"),
+            exactKeywords = listOf("南博", "nanjing museum", "nanjing-museum", "nanjingmuseum"),
         ),
         OfficialVenueUrlRule(
             venueId = "nanjing.sun-yat-sen-mausoleum",
@@ -361,12 +365,13 @@ object CustomTabsL1Router {
             nameZh = "厦门大学思明校区",
             officialUrl = "https://baowei.xmu.edu.cn/info/1003/1005.htm",
             keywords = listOf(
-                "厦门大学思明校区", "厦门大学", "廈門大學", "厦大",
+                "厦门大学思明校区", "厦门大学", "廈門大學",
                 "xiamen university", "xiamen university (siming campus)",
                 "アモイ大学", "샤먼대학", "샤먼 대학교",
                 "universite de xiamen", "universidad de xiamen", "сямэньский университет", "universitat xiamen",
             ),
             officialHosts = setOf("baowei.xmu.edu.cn"),
+            exactKeywords = listOf("厦大", "xmu"),
         ),
         OfficialVenueUrlRule(
             venueId = "hangzhou.lingyin-feilaifeng",
@@ -389,7 +394,7 @@ object CustomTabsL1Router {
             nameZh = "良渚古城遗址公园",
             officialUrl = "https://www.lzmuseum.cn/ZuiXinGongGao/2024934396935.html",
             keywords = listOf(
-                "良渚古城遗址公园", "良渚遗址公园", "良渚古城", "良渚博物院",
+                "良渚古城遗址公园", "良渚遗址公园", "良渚古城",
                 "archaeological ruins of liangzhu city", "liangzhu ruins", "liangzhu ancient city",
                 "良渚古城遺跡", "량주 고성 유적", "량주 유적지",
                 "ruines de liangzhu", "ruinas de liangzhu", "руины лянчжу", "liangzhu-ruinen",
@@ -418,13 +423,14 @@ object CustomTabsL1Router {
             nameZh = "湖北省博物馆",
             officialUrl = "https://pcticket.hbww.org.cn/",
             keywords = listOf(
-                "湖北省博物馆", "湖北省博物館", "湖北省博", "鄂博",
+                "湖北省博物馆", "湖北省博物館", "湖北省博",
                 "hubei provincial museum", "hubei museum",
                 "후베이성박물관", "후베이성 박물관",
                 "musee provincial du hubei", "museo provincial de hubei",
                 "музей провинции хубэй", "provinzmuseum hubei",
             ),
             officialHosts = setOf("hbww.org.cn", "www.hbww.org.cn", "pcticket.hbww.org.cn"),
+            exactKeywords = listOf("鄂博"),
         ),
         OfficialVenueUrlRule(
             venueId = "changsha.hunan-museum",
@@ -433,12 +439,13 @@ object CustomTabsL1Router {
             nameZh = "湖南博物院",
             officialUrl = "https://yuyues.hnmuseum.com/w/home",
             keywords = listOf(
-                "湖南博物院", "湖南省博物馆", "湖南省博物館", "湘博", "马王堆博物馆",
+                "湖南博物院", "湖南省博物馆", "湖南省博物館", "马王堆博物馆",
                 "hunan museum", "hunan provincial museum", "mawangdui museum",
                 "후난박물원", "후난성 박물관",
                 "musee du hunan", "museo de hunan", "музей хунани", "hunan-museum",
             ),
             officialHosts = setOf("hnmuseum.com", "www.hnmuseum.com", "yuyues.hnmuseum.com"),
+            exactKeywords = listOf("湘博"),
         ),
         OfficialVenueUrlRule(
             venueId = "dunhuang.mogao-caves",
@@ -475,11 +482,12 @@ object CustomTabsL1Router {
             nameZh = "北京雍和宫",
             officialUrl = "https://english.beijing.gov.cn/latest/news/202201/t20220106_2584077.html",
             keywords = listOf(
-                "北京雍和宫", "雍和宫", "雍和宮",
+                "北京雍和宫", "北京雍和宮",
                 "lama temple", "yonghe temple", "yonghegong", "lama temple (yonghegong)",
                 "라마사원", "융허궁",
                 "temple des lamas", "templo de los lamas", "храм юнхэгун", "lamatempel",
             ),
+            exactKeywords = listOf("雍和宫", "雍和宮"),
             officialUrlPrefixes = listOf("english.beijing.gov.cn" to "/latest/news/202201/t20220106_2584077.html"),
         ),
         OfficialVenueUrlRule(
@@ -504,12 +512,13 @@ object CustomTabsL1Router {
             nameZh = "广东省博物馆",
             officialUrl = "https://www.gdmuseum.com/col843/list",
             keywords = listOf(
-                "广东省博物馆", "廣東省博物館", "广东博物馆", "粤博",
-                "guangdong museum", "guangdong provincial museum",
+                "广东省博物馆", "廣東省博物館", "广东博物馆",
+                "guangdong provincial museum",
                 "広東省博物館", "광둥성박물관", "광둥성 박물관",
-                "musee du guangdong", "museo de guangdong", "музей гуандуна", "guangdong-museum",
+                "musee du guangdong", "museo de guangdong", "музей гуандуна",
             ),
             officialHosts = setOf("gdmuseum.com", "www.gdmuseum.com"),
+            exactKeywords = listOf("粤博", "guangdong museum", "guangdong-museum"),
         ),
         OfficialVenueUrlRule(
             venueId = "zhengzhou.henan-museum",
@@ -518,12 +527,13 @@ object CustomTabsL1Router {
             nameZh = "河南博物院",
             officialUrl = "https://www.chnmus.net/ch/service/index.html",
             keywords = listOf(
-                "河南博物院", "河南省博物馆", "河南省博物館", "豫博",
+                "河南博物院", "河南省博物馆", "河南省博物館",
                 "henan museum", "henan provincial museum",
                 "허난박물원", "허난성 박물관",
                 "musee du henan", "museo de henan", "музей хэнани", "henan-museum",
             ),
             officialHosts = setOf("chnmus.net", "www.chnmus.net"),
+            exactKeywords = listOf("豫博"),
         ),
         OfficialVenueUrlRule(
             venueId = "lijiang.jade-dragon-snow-mountain-cableway",
@@ -559,35 +569,26 @@ object CustomTabsL1Router {
         ),
     )
 
-    private fun foldLatinDiacritics(input: String): String {
-        val sb = StringBuilder(input.length)
-        for (ch in input) {
-            if (ch in '\u00C0'..'\u024F' || ch in '\u1E00'..'\u1EFF') {
-                val decomposed = Normalizer.normalize(ch.toString(), Normalizer.Form.NFD)
-                for (d in decomposed) {
-                    if (Character.getType(d).toByte() != Character.NON_SPACING_MARK) {
-                        sb.append(d)
-                    }
-                }
-            } else {
-                sb.append(ch)
-            }
-        }
-        return sb.toString()
-    }
-
     private fun normalizeMatchText(raw: String?): String {
         if (raw.isNullOrBlank()) return ""
         val nfkc = Normalizer.normalize(raw, Normalizer.Form.NFKC)
-        val foldedQuotes = buildString(nfkc.length) {
-            for (ch in nfkc) {
-                when (ch) {
-                    '\u2018', '\u2019', '\u02BC', '\uFF07', '`' -> append('\'')
-                    else -> append(ch)
+        val sb = StringBuilder(nfkc.length)
+        for (ch in nfkc) {
+            // Strip ALL Unicode Format characters (Cf: \u200B..\u200F, \uFEFF, \u00AD, BiDi controls, etc.)
+            // to block zero-width/soft-hyphen bypasses such as "故\u200B宫" or "Palace\u200BMuseum".
+            if (Character.getType(ch).toByte() == Character.FORMAT) continue
+            when {
+                ch in setOf('\u2018', '\u2019', '\u02BC', '\uFF07', '`') -> sb.append('\'')
+                ch in '\u00C0'..'\u024F' || ch in '\u1E00'..'\u1EFF' -> {
+                    val decomposed = Normalizer.normalize(ch.toString(), Normalizer.Form.NFD)
+                    for (d in decomposed) {
+                        if (Character.getType(d).toByte() != Character.NON_SPACING_MARK) sb.append(d)
+                    }
                 }
+                else -> sb.append(ch)
             }
         }
-        return foldLatinDiacritics(foldedQuotes).lowercase().trim()
+        return sb.toString().lowercase().trim().replace(Regex("\\s+"), " ")
     }
 
     private fun foldSeparators(value: String): String =
@@ -629,6 +630,7 @@ object CustomTabsL1Router {
         var parsedPath = ""
         var decodedTarget = ""
         var foldedTarget = ""
+        var urlTokens: Set<String> = emptySet()
         if (!destinationUrl.isNullOrBlank()) {
             val parsed = try {
                 URI(destinationUrl.trim())
@@ -638,8 +640,16 @@ object CustomTabsL1Router {
             parsedHost = parsed.host?.lowercase().orEmpty()
             parsedPath = parsed.rawPath?.lowercase().orEmpty()
             val rawParts = listOfNotNull(parsed.rawPath, parsed.rawQuery, parsed.rawFragment).joinToString(" ")
-            decodedTarget = normalizeMatchText(decodeToFixedPoint(rawParts))
+            val decodedRaw = decodeToFixedPoint(rawParts)
+            decodedTarget = normalizeMatchText(decodedRaw)
             foldedTarget = foldSeparators(decodedTarget)
+            urlTokens = URL_TOKEN_SPLIT_RE.split(decodedRaw)
+                .mapNotNull { seg ->
+                    val ns = normalizeMatchText(seg)
+                    if (ns.isEmpty()) null else listOf(ns, foldSeparators(ns))
+                }
+                .flatten()
+                .toSet()
         }
 
         for (rule in OFFICIAL_EXCLUSIVE_VENUES) {
@@ -674,6 +684,9 @@ object CustomTabsL1Router {
                 val normExact = normalizeMatchText(exactKw)
                 val foldedExact = foldSeparators(normExact)
                 if (normVname.isNotEmpty() && (normVname == normExact || foldedVname == foldedExact)) {
+                    return rule
+                }
+                if (urlTokens.isNotEmpty() && (normExact in urlTokens || foldedExact in urlTokens)) {
                     return rule
                 }
             }

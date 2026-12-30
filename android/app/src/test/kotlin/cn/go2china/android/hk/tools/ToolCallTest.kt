@@ -171,6 +171,10 @@ class ToolCallTest {
         assertTrue(isValidHotelOutUrl("https://api.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "api.go2china.space"))
         assertTrue(isValidHotelOutUrl("https://api-beta.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "api-beta.go2china.space"))
         assertFalse(isValidHotelOutUrl("https://api-beta.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "api.go2china.space"))
+        assertFalse(isValidHotelOutUrl("https://api-beta.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", ""))
+        assertFalse(isValidHotelOutUrl("https://api-beta.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "   "))
+        assertFalse(isValidHotelOutUrl("https://-bad.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "-bad.go2china.space"))
+        assertFalse(isValidHotelOutUrl("https://bad-.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "bad-.go2china.space"))
         assertFalse(isValidHotelOutUrl("https://evil.example.com/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "evil.example.com"))
         assertThrows(IllegalArgumentException::class.java) { call(Tool.Hotel, City to "北京", Guests to "11") }
     }

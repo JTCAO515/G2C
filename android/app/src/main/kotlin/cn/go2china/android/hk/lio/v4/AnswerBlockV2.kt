@@ -111,45 +111,6 @@ object AnswerBlockV2Identity {
         "pl_cq_sanxia_bowuguan",
     )
 
-    private val OFFICIAL_EXCLUSIVE_SELLER_TOKENS: List<String> = listOf(
-        "故宫博物院", "故宫", "紫禁城", "the palace museum", "palace museum", "palacemuseum",
-        "forbidden city", "forbiddencity", "cite interdite", "verbotene stadt", "запретный город", "자금성",
-        "中国国家博物馆", "国家博物馆", "国博", "national museum of china", "national museum",
-        "毛主席纪念堂", "chairman mao memorial hall", "chairman mao memorial",
-        "chairman mao mausoleum", "mao mausoleum", "mausoleum of mao zedong",
-        "天安门城楼", "天安门广场", "天安门",
-        "tiananmen rostrum", "tian'anmen rostrum", "tiananmen gate tower", "tian'anmen gate tower",
-        "tiananmen square", "tian'anmen square", "tiananmen", "tian'anmen",
-        "陕西历史博物馆本馆", "陕西历史博物馆", "陕历博", "shaanxi history museum",
-        "恭王府博物馆", "恭王府",
-        "prince kung's palace museum", "prince kung's mansion",
-        "prince gong's mansion museum", "prince gong's mansion", "prince gong mansion",
-        "西安碑林博物馆", "西安碑林", "碑林博物馆", "碑林",
-        "xi'an beilin museum", "beilin museum", "forest of stone steles", "forest of steles",
-        "成都博物馆", "成博", "chengdu museum",
-        "上海博物馆东馆", "上博东馆", "shanghai museum east",
-        "苏州博物馆本馆", "苏博本馆", "suzhou museum main", "i.m. pei museum",
-        "三星堆博物馆", "三星堆", "sanxingdui museum", "sanxingdui",
-        "南京博物院", "南博", "nanjing museum",
-        "南京中山陵", "中山陵", "sun yat-sen mausoleum",
-        "南京大屠杀遇难同胞纪念馆", "江东门纪念馆", "nanjing massacre memorial",
-        "鼓浪屿轮渡", "鼓浪屿船票", "厦门轮渡", "gulangyu ferry", "kulangsu ferry",
-        "厦门大学思明校区", "厦门大学", "xiamen university",
-        "灵隐飞来峰景区", "灵隐寺", "飞来峰", "lingyin temple", "feilai peak",
-        "良渚古城遗址公园", "良渚古城", "liangzhu ruins",
-        "浙江省博物馆之江馆区", "浙博之江馆", "浙江省博物馆", "zhejiang provincial museum",
-        "湖北省博物馆", "湖北省博", "鄂博", "hubei provincial museum",
-        "湖南博物院", "湖南省博物馆", "湘博", "hunan museum", "hunan provincial museum",
-        "敦煌莫高窟", "莫高窟", "mogao caves", "mogao grottoes",
-        "拉萨布达拉宫", "布达拉宫", "potala palace",
-        "北京雍和宫", "雍和宫", "lama temple", "yonghegong",
-        "上海天文馆", "临港天文馆", "shanghai astronomy museum", "shanghai planetarium",
-        "广东省博物馆", "粤博", "guangdong museum", "guangdong provincial museum",
-        "河南博物院", "河南省博物馆", "豫博", "henan museum", "henan provincial museum",
-        "玉龙雪山冰川公园大索道", "玉龙雪山大索道", "jade dragon snow mountain cableway", "yulong snow mountain cableway",
-        "重庆中国三峡博物馆", "三峡博物馆", "three gorges museum",
-    )
-
     val OFFICIAL_EXCLUSIVE_TARGET_REFS: Set<String> = buildSet {
         OFFICIAL_EXCLUSIVE_VENUE_IDS.forEach { add(officialVenueTargetRef(it)) }
         OFFICIAL_EXCLUSIVE_PLACE_IDS.forEach { add(placeRef(it)) }
@@ -192,29 +153,26 @@ object AnswerBlockV2Identity {
     internal fun degradedBlockId(originalId: String, index: Int): String =
         uuidV5(DEGRADED_BLOCK_NAMESPACE, "expired:$originalId:$index")
 
-    private fun normalizeOfficialText(text: String): String {
-        val nfkc = Normalizer.normalize(text, Normalizer.Form.NFKC)
-        val folded = buildString(nfkc.length) {
-            for (ch in nfkc) {
-                when {
-                    ch in setOf('\u2018', '\u2019', '\u02BC', '\uFF07', '`') -> append('\'')
-                    ch in '\u00C0'..'\u024F' || ch in '\u1E00'..'\u1EFF' -> {
-                        val decomposed = Normalizer.normalize(ch.toString(), Normalizer.Form.NFD)
-                        for (d in decomposed) {
-                            if (Character.getType(d).toByte() != Character.NON_SPACING_MARK) append(d)
-                        }
-                    }
-                    else -> append(ch)
-                }
-            }
-        }
-        return folded.trim().replace(Regex("\\s+"), " ").lowercase()
-    }
-
+    /**
+     * Unified ADR-0018 R11 check delegating directly to [cn.go2china.android.hk.commerce.CustomTabsL1Router.matchOfficialExclusive]
+     * across `targetRef`, `seller`, `mor`, and combined `"$seller $mor"` so all 30 official-exclusive venues,
+     * 8-language aliases, exact short-word guards, and zero-width format-char stripping stay 100% single-sourced.
+     */
     fun isOfficialExclusiveTarget(targetRef: String, seller: String, mor: String): Boolean {
         if (targetRef in OFFICIAL_EXCLUSIVE_TARGET_REFS) return true
-        val haystack = normalizeOfficialText("$seller $mor")
-        return OFFICIAL_EXCLUSIVE_SELLER_TOKENS.any { it in haystack }
+        val combined = "$seller $mor"
+        return runCatching {
+            cn.go2china.android.hk.commerce.CustomTabsL1Router.matchOfficialExclusive(
+                targetRef = targetRef,
+                venueName = seller,
+            ) != null ||
+                cn.go2china.android.hk.commerce.CustomTabsL1Router.matchOfficialExclusive(
+                    venueName = mor,
+                ) != null ||
+                cn.go2china.android.hk.commerce.CustomTabsL1Router.matchOfficialExclusive(
+                    venueName = combined,
+                ) != null
+        }.getOrDefault(false)
     }
 }
 
@@ -1254,7 +1212,7 @@ object AnswerBlockV2Validator {
         val seller = requireSafeString(blk.get("seller"), 96, "$path.seller")
         val mor = requireSafeString(blk.get("mor"), 96, "$path.mor")
         val (expStr, expInstant) = requireRfc3339(blk.get("expires_at"), "$path.expires_at")
-        // ADR-0018 R11: 10 official-exclusive attractions strictly forbid commerce_action_card even when expired.
+        // ADR-0018 R11: 30 official-exclusive attractions strictly forbid commerce_action_card even when expired.
         if (AnswerBlockV2Identity.isOfficialExclusiveTarget(targetRef, seller, mor)) {
             throw AnswerBlockV2ValidationException(
                 AnswerBlockV2ErrorCode.OFFICIAL_EXCLUSIVE_COMMERCE_FORBIDDEN,

@@ -296,7 +296,7 @@ class LioV4WireDecodeAndReconcilerTest {
         val nullEpochSnap = staleSnap.copy(memoryEpoch = null)
         assertTrue(reconciler.applyAuthorizedSnapshot(nullEpochSnap).staleEpochRejected)
 
-        // Inbound tampered AnswerBlock.v2 candidate is tombstoned fail-closed!
+        // Inbound tampered AnswerBlock.v2 candidate on VERIFIED_BLOCK OR PROPOSAL is tombstoned fail-closed!
         val tamperedV2 = LioV4TurnWireEvent(
             turnId = "turn-1",
             seq = 4,
@@ -308,7 +308,50 @@ class LioV4WireDecodeAndReconcilerTest {
         assertTrue("Tampered AnswerBlock.v2 must become tombstone", tamperedApplied.tombstone)
         assertNull(tamperedApplied.payload)
 
-        // Contiguous-prefix gap detection on a fresh reconciler: snapshot with [1, 3] advances only to 1.
+        // Omitted-schema / nested / case-tampered AnswerBlock.v2 inside PROPOSAL must ALSO be tombstoned fail-closed!
+        val tamperedProposal = LioV4TurnWireEvent(
+            turnId = "turn-1",
+            seq = 5,
+            eventType = LioV4TurnEventType.PROPOSAL,
+            cursor = "seq:5",
+            payload = JsonParser.parseString("""{"nested":{"BLOCK_ID":"00000000-0000-0000-0000-000000000018","kind":"commerce_action_card"}}""").asJsonObject,
+        )
+        val proposalApplied = reconciler.ingest(tamperedProposal).newlyApplied.single()
+        assertTrue("Tampered PROPOSAL AnswerBlock.v2 must become tombstone", proposalApplied.tombstone)
+        assertNull(proposalApplied.payload)
+
+        // Redacted events MUST NOT leak structured blocks via extractFromTurnEvent.
+        val redactedEvent = LioV4TurnWireEvent(
+            turnId = "turn-1",
+            seq = 6,
+            eventType = LioV4TurnEventType.VERIFIED_BLOCK,
+            cursor = "seq:6",
+            redacted = true,
+            payload = v2Batch,
+        )
+        val (redB1, redV2) = LioV4WireBlockExtractor.extractFromTurnEvent(redactedEvent, now = corpusNow)
+        assertNull(redB1)
+        assertNull(redV2)
+
+        // Genuine blocks.1 payload passes untouched without accidental tombstoning; legacy WS-0 stubs are NOT v2 candidates.
+        val validBlocks1Event = LioV4TurnWireEvent(
+            turnId = "turn-1",
+            seq = 6,
+            eventType = LioV4TurnEventType.VERIFIED_BLOCK,
+            cursor = "seq:6",
+            payload = JsonParser.parseString(validBlocks1Json()).asJsonObject,
+        )
+        val b1Applied = reconciler.ingest(validBlocks1Event).newlyApplied.single()
+        assertFalse("Valid blocks.1 must not be tombstoned", b1Applied.tombstone)
+        assertNotNull(reconciler.latestStructuredBlocks(corpusNow).first)
+
+        assertFalse(LioV4WireBlockExtractor.looksLikeAnswerBlockV2Candidate(JsonParser.parseString("""{"block_id":"meta"}""").asJsonObject))
+        assertFalse(LioV4WireBlockExtractor.looksLikeAnswerBlockV2Candidate(JsonParser.parseString("""{"block_id":"b1","verified":true,"text":"  "}""").asJsonObject))
+        assertTrue(LioV4WireBlockExtractor.looksLikeAnswerBlockV2Candidate(JsonParser.parseString("""{" SCHEMA ":"other"}""").asJsonObject))
+        assertTrue(LioV4WireBlockExtractor.looksLikeAnswerBlockV2Candidate(JsonParser.parseString("""{"wrapper":{"kind":"commerce_action_card"}}""").asJsonObject))
+        assertTrue(LioV4WireBlockExtractor.looksLikeAnswerBlockV2Candidate(JsonParser.parseString("""{"lio_answer_block_v2":"..."}""").asJsonObject))
+
+        // Contiguous-prefix gap detection & null minRetainedSeq falling back to authorizedMinRetainedSeq.
         val gapRec = LioV4CursorReconciler(turnId = "turn-gap", initialMemoryEpoch = 1, now = { corpusNow })
         val gapSnap = LioV4TurnSnapshot(
             turnId = "turn-gap",
@@ -316,14 +359,14 @@ class LioV4WireDecodeAndReconcilerTest {
             episodeId = "ep-g",
             status = LioV4TurnStatus.COMPLETED,
             lastSeq = 3,
-            minRetainedSeq = 1,
+            minRetainedSeq = null,
             memoryEpoch = 1,
             events = listOf(
                 LioV4TurnWireEvent("turn-gap", 1, LioV4TurnEventType.STATUS, "seq:1"),
                 LioV4TurnWireEvent("turn-gap", 3, LioV4TurnEventType.END, "seq:3"),
             ),
         )
-        val gapRes = gapRec.applyAuthorizedSnapshot(gapSnap)
+        val gapRes = gapRec.applyAuthorizedSnapshot(gapSnap, authorizedMinRetainedSeq = 1)
         assertTrue(gapRes.hasInternalGap)
         assertEquals(listOf(2), gapRes.missingSeqs)
         assertTrue(gapRes.needsResync)
@@ -371,6 +414,25 @@ class LioV4WireDecodeAndReconcilerTest {
         assertEquals(LioV4TurnStatus.COMPLETED, recovered.status)
         assertNotNull(recovered.answerBlocksV2)
         assertNotNull(recovered.metrics?.tUsefulMs)
+
+        // 1b. Stale memory_epoch (0 < 1) on /snapshot MUST return NEEDS_RESYNC (never recovered=true)!
+        client.handler = { httpReq ->
+            when {
+                httpReq.path == "/v2/turns" -> HkResponse(
+                    201,
+                    """{"turn_id":"turn-stale","run_ref":"run-stale","request_id":"req-v4-1","episode_id":"ep-1","idempotent_replay":false,"focus_frame_id":"ff-1","focus_applied":true,"routed_to_origin_task":false,"active_view_revision":1,"active_focus_frame_id":"ff-1","status":"running","memory_epoch":2}""".toByteArray(),
+                )
+                httpReq.path.contains("/events") -> HkResponse(410, """{"error":"cursor_evicted"}""".toByteArray())
+                httpReq.path.contains("/snapshot") -> HkResponse(
+                    200,
+                    """{"turn_id":"turn-stale","run_ref":"run-stale","episode_id":"ep-1","status":"completed","last_seq":1,"min_retained_seq":1,"memory_epoch":1,"events":[{"turn_id":"turn-stale","seq":1,"event_type":"end","cursor":"seq:1","tombstone":false,"redacted":false,"payload":null}]}""".toByteArray(),
+                )
+                else -> error("Unexpected path: ${httpReq.path}")
+            }
+        }
+        val staleOutcome = session.executeTurn(req)
+        assertEquals(LioV4DegradationReason.NEEDS_RESYNC, staleOutcome.degradation)
+        assertFalse(staleOutcome.recoveredViaSnapshot)
 
         // 2. 404 / 501 degrades explicitly to UNSUPPORTED_FALLBACK_TO_LEGACY.
         client.handler = { HkResponse(404, byteArrayOf()) }

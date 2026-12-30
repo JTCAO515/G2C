@@ -617,7 +617,7 @@ class LioBlocks1AndMvpComplianceTest {
         assertTrue(gradle.contains("isDebuggable = false"))
         assertTrue(gradle.contains("\"space.go2china.app\""))
         assertTrue(gradle.contains("\"api.go2china.space\""))
-        assertTrue(gradle.contains("releaseApiHost == \"api-beta.go2china.space\""))
+        assertTrue(gradle.contains("releaseApiHost != \"api.go2china.space\""))
 
         val requiredKeepRules = listOf(
             "-keep class com.google.gson.reflect.TypeToken",

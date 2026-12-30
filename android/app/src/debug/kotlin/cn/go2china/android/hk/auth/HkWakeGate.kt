@@ -47,7 +47,7 @@ internal fun HkWakeGate(
     }
     val sequence = resolved.second
     if (sequence == null) {
-        LaunchedEffect(client) { onExpired?.invoke() }
+        LaunchedEffect(client) { if (!client.isCurrent()) onExpired?.invoke() }
         content()
         return
     }

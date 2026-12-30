@@ -136,7 +136,7 @@ object LioV4WireBlockExtractor {
         now: Instant = Instant.now(),
         authorizedTools: Set<AnswerBlockV2Tool>? = null,
     ): Pair<LioBlocks1Payload?, AnswerBlockV2Batch?> {
-        if (event.tombstone) return null to null
+        if (event.tombstone || event.redacted) return null to null
         if (event.eventType != LioV4TurnEventType.VERIFIED_BLOCK && event.eventType != LioV4TurnEventType.PROPOSAL) {
             return null to null
         }
@@ -162,12 +162,109 @@ object LioV4WireBlockExtractor {
         return blocks1 to answerV2
     }
 
+    private const val CANDIDATE_MAX_DEPTH = 8
+    private val UUID_LOWER_RE = Regex("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+    private val ENVELOPE_CANDIDATE_KEYS: Set<String> = setOf(
+        "schema",
+        "batch_id",
+        "view_ref",
+        "projection_id",
+        "authority_ref",
+        "blocks",
+        "answer_block_v2",
+        "answer_blocks_v2",
+        "lio_answer_block_v2",
+    )
+    private val BLOCK_HINT_KEYS: Set<String> = setOf(
+        "kind",
+        "runs",
+        "place",
+        "places",
+        "draft_ref",
+        "proposal_ref",
+        "entries",
+        "widget",
+        "snapshot_ref",
+        "evidence_ref",
+        "target_ref",
+        "policy_ref",
+        "offer_ref",
+        "cancellation_ref",
+        "seller",
+        "mor",
+    )
+    private val ALL_BLOCK_KINDS_LOWER: Set<String> = setOf(
+        "prose",
+        "place_card",
+        "place_carousel",
+        "trip_draft_card",
+        "trip_diff_card",
+        "tool_action_strip",
+        "inline_widget",
+        "verified_link_card",
+        "commerce_action_card",
+    )
+
+    private fun isCandidateNode(element: JsonElement?, depth: Int): Boolean {
+        if (element == null || element.isJsonNull || depth > CANDIDATE_MAX_DEPTH) return false
+        return when {
+            element.isJsonPrimitive && element.asJsonPrimitive.isString ->
+                element.asString.trim().lowercase() == "answerblock.v2"
+            element.isJsonObject -> {
+                val obj = element.asJsonObject
+                val normKeys = mutableSetOf<String>()
+                for (rawKey in obj.keySet()) {
+                    val norm = rawKey.trim().lowercase()
+                    if (norm in ENVELOPE_CANDIDATE_KEYS) return true
+                    normKeys.add(norm)
+                }
+                if ("block_id" in normKeys) {
+                    if (depth > 0 || !obj.has("block_id") || normKeys.any { it in BLOCK_HINT_KEYS }) {
+                        return true
+                    }
+                    val bid = obj.get("block_id")
+                    if (bid != null && bid.isJsonPrimitive && bid.asJsonPrimitive.isString) {
+                        if (UUID_LOWER_RE.matches(bid.asString.trim().lowercase())) return true
+                    }
+                }
+                for (rawKey in obj.keySet()) {
+                    val child = obj.get(rawKey)
+                    if (rawKey.trim().lowercase() == "kind" &&
+                        child != null && child.isJsonPrimitive && child.asJsonPrimitive.isString
+                    ) {
+                        if (child.asString.trim().lowercase() in ALL_BLOCK_KINDS_LOWER) return true
+                    }
+                    if (isCandidateNode(child, depth + 1)) return true
+                }
+                false
+            }
+            element.isJsonArray -> element.asJsonArray.any { isCandidateNode(it, depth + 1) }
+            else -> false
+        }
+    }
+
+    /**
+     * 1:1 Kotlin port of iOS `LioV4AnswerBlockV2Validator.isAnswerBlockV2Candidate` & backend
+     * `is_answer_block_v2_candidate`: recursively inspects up to depth 8 for normalized envelope
+     * keys, closed block `kind` values, nested/UUID/tampered `block_id`, or `"answerblock.v2"` markers.
+     */
     internal fun looksLikeAnswerBlockV2Candidate(payload: JsonObject?): Boolean {
         if (payload == null) return false
-        val schema = payload.get("schema")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString
-        if (schema == AnswerBlockV2Identity.SCHEMA_VERSION) return true
-        return payload.has("answer_block_v2") || payload.has("answer_blocks_v2") ||
-            (payload.has("batch_id") && payload.has("projection_id") && payload.has("blocks"))
+        return isCandidateNode(payload, depth = 0)
+    }
+
+    /**
+     * True ONLY for a genuine `blocks.1` payload (`{"version":"blocks.1","blocks":[...]}`) whose
+     * elements carry zero `AnswerBlock.v2` markers, preventing accidental tombstoning of valid `blocks.1`.
+     */
+    internal fun isPureValidBlocks1Payload(payload: JsonObject?): Boolean {
+        if (payload == null) return false
+        if (payload.keySet() != setOf("version", "blocks")) return false
+        val ver = payload.get("version")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString
+        if (ver != LioBlocks1Constants.PROTOCOL_VERSION) return false
+        val arr = payload.get("blocks")?.takeIf { it.isJsonArray }?.asJsonArray ?: return false
+        if (arr.any { isCandidateNode(it, depth = 1) }) return false
+        return extractBlocks1(payload) != null
     }
 }
 
@@ -287,11 +384,14 @@ class LioV4CursorReconciler(
             payload = LioV4TurnWireEvent.sanitizeRedactedReceiptPayload(event.payload),
         )
 
-    /** Fail-closed inbound AnswerBlock.v2 gate: tampered or R11-violating v2 candidates become tombstones. */
+    /** Fail-closed inbound AnswerBlock.v2 gate: tampered or R11-violating v2 candidates on VERIFIED_BLOCK or PROPOSAL become tombstones. */
     private fun sanitizeIncomingEvent(event: LioV4TurnWireEvent, evalNow: Instant): LioV4TurnWireEvent {
-        if (event.tombstone) return event
-        if (event.eventType == LioV4TurnEventType.VERIFIED_BLOCK &&
-            LioV4WireBlockExtractor.looksLikeAnswerBlockV2Candidate(event.payload)
+        if (event.tombstone || event.redacted) return event
+        val isBlockCarrier = event.eventType == LioV4TurnEventType.VERIFIED_BLOCK ||
+            event.eventType == LioV4TurnEventType.PROPOSAL
+        if (isBlockCarrier &&
+            LioV4WireBlockExtractor.looksLikeAnswerBlockV2Candidate(event.payload) &&
+            !LioV4WireBlockExtractor.isPureValidBlocks1Payload(event.payload)
         ) {
             val (_, v2) = LioV4WireBlockExtractor.extractFromTurnEvent(
                 event = event,
@@ -471,8 +571,9 @@ class LioV4CursorReconciler(
             dedupedSorted.add(ev)
         }
 
+        val snapMinRetained = snapshot.minRetainedSeq
         val windowStart = when {
-            snapshot.minRetainedSeq >= 1 -> snapshot.minRetainedSeq
+            snapMinRetained != null && snapMinRetained >= 1 -> snapMinRetained
             authorizedMinRetainedSeq != null && authorizedMinRetainedSeq >= 1 -> authorizedMinRetainedSeq
             else -> 1
         }
@@ -763,6 +864,9 @@ internal class LioV4TurnsSession(
                 return degraded(LioV4DegradationReason.INVALID_PAYLOAD, created.turnId)
             }
             val snapResult = reconciler.applyAuthorizedSnapshot(snapshot)
+            if (snapResult.staleEpochRejected) {
+                return degraded(LioV4DegradationReason.NEEDS_RESYNC, created.turnId)
+            }
             recoveredViaSnapshot = true
             finalStatus = snapshot.status
             for (applied in snapResult.snapshotNewlyAppliedEvents) {

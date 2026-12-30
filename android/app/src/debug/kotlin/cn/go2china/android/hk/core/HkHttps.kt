@@ -23,7 +23,9 @@ private const val LIMIT = 16 * 1024 * 1024
 private val REPEATABLE_SAFE_RESPONSE_HEADERS = setOf("vary", "via", "link", "cache-control", "warning")
 
 internal fun activeHkApiHost(): String =
-    cn.go2china.android.BuildConfig.G2C_API_HOST.ifBlank { HOST }
+    cn.go2china.android.BuildConfig.G2C_API_HOST.trim().ifEmpty {
+        if (cn.go2china.android.BuildConfig.DEBUG) HOST else "api.go2china.space"
+    }
 
 private fun accepted(ok: Boolean) {
     if (!ok) throw IOException("Unsupported HK exchange")
