@@ -1,0 +1,463 @@
+{
+  "version": "g2c-places.1",
+  "city": "taian",
+  "places": [
+    {
+      "id": "pl_ta_dai_temple",
+      "city": "taian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "岱庙",
+      "name_en": "Dai Temple",
+      "aliases_zh": [
+        "东岳庙",
+        "泰庙"
+      ],
+      "aliases_en": [
+        "Daimiao Temple",
+        "Temple of the God of Mount Tai"
+      ],
+      "address_zh": "山东省泰安市泰山区东岳大街191号（泰安老城中心）",
+      "address_en": "Taishan District downtown, southern foot of Mount Tai, Tai'an, Shandong",
+      "address_source": "official",
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whlyj.taian.gov.cn/art/2024/1/2/art_69508_4676522.html"
+        ]
+      },
+      "official_url": "https://tsgw.taian.gov.cn/",
+      "sources": [
+        "https://tsgw.taian.gov.cn/",
+        "https://whlyj.taian.gov.cn/art/2024/1/2/art_69508_4676522.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "持泰山3日通票可凭预约证件直接核验进入岱庙。",
+      "subcategory": "history",
+      "hours_zh": "旺季参考08:00-18:00（淡季略有缩短，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 115,
+        "closed_weekdays": [],
+        "booking_channel_zh": "包含在泰山115元大门票（3日内有效）内，亦可经“泰山景区”官方平台单独了解入园核验",
+        "booking_url": "https://tsgw.taian.gov.cn/"
+      },
+      "intro_short_zh": "历代帝王封禅祭祀泰山神的皇家宫殿式古建筑群，藏有宋代巨幅壁画《泰山神启跸回銮图》",
+      "intro_short_en": "Imperial palace-style temple at Mount Tai base where emperors offered sacrifices.",
+      "intro_long_zh": "岱庙坐落于泰安市区南部、泰山南麓中轴起点，与北京故宫、曲阜孔庙并称中国三大古建筑群，素有“不到岱庙，枉登泰山”之说。庙内红墙黄瓦、城堞森严，主体建筑宋天贶殿内保存宏伟的宋代道教壁画，院内遍布汉柏唐槐与秦泰山刻石、汉张迁碑等国宝级石刻碑林。",
+      "intro_long_en": "Enclosed by fortress-like red walls in downtown Tai'an, Dai Temple served as the ceremonial staging palace for emperors preparing to ascend Mount Tai. Its centerpiece Tiankuang Hall preserves monumental Song-dynasty wall paintings, while the courtyards shelter ancient cypresses and priceless stelae including Qin-dynasty engravings.",
+      "visit_minutes": 90,
+      "best_time_zh": "建议安排在登山前一日或上午参观，出北门（厚载门）即可顺古御道走向红门",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ta_hongmen_trailhead",
+      "city": "taian",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "泰山红门游览区（古御道徒步登山口）",
+      "name_en": "Hongmen (Red Gate) Classic Hiking Trailhead",
+      "aliases_zh": [
+        "红门宫",
+        "泰山红门登山口",
+        "泰山夜爬起点"
+      ],
+      "aliases_en": [
+        "Red Gate Trail",
+        "Imperial Climbing Route"
+      ],
+      "address_zh": "山东省泰安市泰山区红门路北端",
+      "address_en": "Northern end of Hongmen Road, Taishan District, Tai'an, Shandong",
+      "address_source": null,
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whlyj.taian.gov.cn/art/2023/9/27/art_334292_10298869.html"
+        ]
+      },
+      "official_url": "https://tsgw.taian.gov.cn/",
+      "sources": [
+        "https://tsgw.taian.gov.cn/",
+        "https://whlyj.taian.gov.cn/art/2023/9/27/art_334292_10298869.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "全程石阶上下对膝盖考验大，建议穿防滑登山鞋并酌情使用登山杖；也可徒步至中天门后视体力换乘索道。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "24小时开放（须提前线上分时预约入园）",
+      "hours_source": null,
+      "intro_short_zh": "泰山最经典的历代帝王封禅古御道徒步起点，串联万仙楼、斗母宫与经石峪。",
+      "intro_short_en": "The historic foot-pilgrimage trailhead of Mount Tai.",
+      "intro_long_zh": "红门是泰山人文遗迹最密集的传统步游线起点。从红门宫出发经万仙楼、斗母宫、壶天阁、中天门，再挑战陡峭的十八盘直抵南天门，全程约9.5公里、7800余级石阶，一般需步行4至6小时。也是泰山标志性夜爬看日出的常规起点，沿途设夜间照明与补给小店。",
+      "intro_long_en": "Starting at Hongmen Palace, the Red Gate path follows the traditional imperial pilgrimage stairway up roughly 9.5 km and 7,863 stone steps to South Heaven Gate. Taking 4 to 6 hours on foot, it passes ancient arches, pavilions, and stone inscriptions before culminating in the steep Eighteen Bends (Shibapan) climb.",
+      "booking": "required",
+      "booking_channel_zh": "经“泰山景区”官方微信公众号预约红门进山口入园时段（凭泰山大门票115元入园）",
+      "duration_minutes": 300,
+      "language_support": null,
+      "price_cny": 115,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ta_mount_tai",
+      "city": "taian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "泰山风景名胜区（岱顶与玉皇顶）",
+      "name_en": "Mount Taishan Scenic Area (Summit & Jade Emperor Peak)",
+      "aliases_zh": [
+        "泰山",
+        "东岳泰山",
+        "玉皇顶",
+        "南天门"
+      ],
+      "aliases_en": [
+        "Mount Tai",
+        "Taishan",
+        "Jade Emperor Peak"
+      ],
+      "address_zh": "山东省泰安市泰山区红门路/环山路沿线（主峰玉皇顶海拔1545米）",
+      "address_en": "Hongmen Road / Huanshan Road, Taishan District, Tai'an, Shandong (Summit 1,545m)",
+      "address_source": null,
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/437/"
+        ]
+      },
+      "official_url": "https://tsgw.taian.gov.cn/",
+      "sources": [
+        "https://whc.unesco.org/en/list/437/",
+        "https://tsgw.taian.gov.cn/",
+        "https://tsgw.taian.gov.cn/art/2025/4/7/art_77180_5653044.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严禁在景区内野外用火；索道与盘山景交车需另行购票，大风雷雨天索道可能停运。",
+      "subcategory": "history",
+      "hours_zh": "红门徒步线通常24小时开放；天外村/桃花峪乘车进山口为日间运营（以官方当日分时预约公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 115,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“泰山景区”官方微信公众号或“泰山旅游游客服务平台”微信小程序实名分时预约（全价票115元，含岱庙，3日内有效）",
+        "booking_url": "https://tsgw.taian.gov.cn/"
+      },
+      "intro_short_zh": "中华五岳之首与世界文化自然双遗产，主峰玉皇顶海拔1545米",
+      "intro_short_en": "Foremost of China's Five Sacred Mountains and a UNESCO Mixed Heritage site (1,545m).",
+      "intro_long_zh": "泰山于1987年列入《世界遗产名录》，是中国文化与自然双重遗产的典范。自秦汉以来历代帝王登临封禅，留下数以千计的摩崖石刻、古刹庙宇与苍劲古松。登顶南天门后，可漫步天街、参访碧霞祠、仰望“五岳独尊”刻石并在日观峰与玉皇顶眺望壮阔日出与云海。",
+      "intro_long_en": "Inscribed by UNESCO in 1987 as a Mixed Cultural and Natural site, Mount Taishan has inspired pilgrimage and imperial state sacrifices for over two millennia. Reaching South Heaven Gate unlocks Tianjie (Heaven Street), Bixia Temple, countless historic cliff carvings, and panoramic sunrises from Sun-Watching Peak and 1,545-meter Jade Emperor Peak.",
+      "visit_minutes": 420,
+      "best_time_zh": "春末与秋季气候晴朗少雾；若看日出可夜爬红门或于山顶提前订房，注意山顶温差极大需备防风羽绒服",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ta_taian_hsr_station",
+      "city": "taian",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "泰安站（京沪高铁站）",
+      "name_en": "Tai'an High-Speed Railway Station",
+      "aliases_zh": [
+        "泰安高铁站"
+      ],
+      "aliases_en": [
+        "Taian HSR Station",
+        "Tai'an Railway Station"
+      ],
+      "address_zh": "山东省泰安市岱岳区（京台高速东侧，距市中心约6.5公里）",
+      "address_en": "Daiyue District, western Tai'an (approx. 6.5 km west of city center), Shandong",
+      "address_source": null,
+      "district_zh": "岱岳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whlyj.taian.gov.cn/art/2023/9/27/art_334292_10298869.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.taian.gov.cn/art/2023/9/27/art_334292_10298869.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "高铁票站名为“泰安（Tai'an）”，普速火车票站名为“泰山（Taishan）”，两站相距较远请务必看清车票。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ta_taishan_railway_station",
+      "city": "taian",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "泰山站（市区普速火车站）",
+      "name_en": "Taishan Railway Station",
+      "aliases_zh": [
+        "泰山火车站"
+      ],
+      "aliases_en": [
+        "Taishan Train Station"
+      ],
+      "address_zh": "山东省泰安市泰山区龙潭路（市中心）",
+      "address_en": "Central Taishan District, Tai'an, Shandong",
+      "address_source": null,
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.taian.gov.cn/art/2023/9/27/art_334292_10298869.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "普速站与京沪高铁“泰安站”为不同车站，请勿走错。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ta_taohuayu_scenic",
+      "city": "taian",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "泰山桃花峪游览区与桃花源索道",
+      "name_en": "Taohuayu Scenic Area & Taohuayuan Cableway",
+      "aliases_zh": [
+        "彩石溪",
+        "桃花源索道"
+      ],
+      "aliases_en": [
+        "Peach Blossom Valley",
+        "Caishixi Stream"
+      ],
+      "address_zh": "山东省泰安市岱岳区泰山西北麓桃花峪",
+      "address_en": "Taohuayu, northwestern slope of Mount Tai, Daiyue District, Tai'an, Shandong",
+      "address_source": null,
+      "district_zh": "岱岳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://tsgw.taian.gov.cn/art/2025/4/7/art_77180_5653044.html"
+        ]
+      },
+      "official_url": "https://tsgw.taian.gov.cn/",
+      "sources": [
+        "https://tsgw.taian.gov.cn/art/2025/4/7/art_77180_5653044.html",
+        "https://tsgw.taian.gov.cn/art/2019/4/28/art_198322_5665476.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距泰安市区较天外村稍远，建议出园后使用网约车或旅游公交返回市区或泰安高铁站。",
+      "subcategory": "park",
+      "hours_zh": "日间运营（旅游车与索道运行时段随淡旺季调整，以当日官方公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 115,
+        "closed_weekdays": [],
+        "booking_channel_zh": "含于泰山大门票（115元）；桃花峪至桃花源旅游专线车单程40元、桃花源索道单程100元需另购",
+        "booking_url": "https://tsgw.taian.gov.cn/"
+      },
+      "intro_short_zh": "泰山西北麓以溪谷彩石和春季桃花闻名的秀美山谷，设桃花源索道可直通岱顶。",
+      "intro_short_en": "Mount Tai's quieter northwestern valley celebrated for colorful streambed geology.",
+      "intro_long_zh": "桃花峪位于泰山西北侧，与人文密布的南坡形成鲜明对比，以清泉跌水、色彩斑斓的彩石溪变质岩地质景观以及漫山桃林著称。游客可从桃花峪游客中心乘专线车至桃花源索道站直登岱顶，也可选择从红门或天外村上前山、乘桃花源索道由后山下山，兼收自然与人文之胜。",
+      "intro_long_en": "Tucked on Mount Tai's northwestern flank, Taohuayu showcases natural scenery over imperial monuments—highlighted by Caishixi Stream's banded metamorphic rock slabs and spring blooms. Many travelers ascend from the classic southern slope and descend via the Taohuayuan Cableway and valley bus for a crowd-light loop.",
+      "visit_minutes": 150,
+      "best_time_zh": "4月春季赏桃花、夏秋溪水丰沛时彩石溪色泽最佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ta_tianwaicun_center",
+      "city": "taian",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "泰山天外村游客中心（乘车进山枢纽）",
+      "name_en": "Tianwai Village Visitor Center & Scenic Bus Hub",
+      "aliases_zh": [
+        "天外村进山口",
+        "天地广场"
+      ],
+      "aliases_en": [
+        "Tianwaicun Gate",
+        "Tianwai Village Shuttle Terminal"
+      ],
+      "address_zh": "山东省泰安市泰山区环山路天外村天地广场",
+      "address_en": "Tianwai Village Square, Huanshan Road, Taishan District, Tai'an, Shandong",
+      "address_source": null,
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://tsgw.taian.gov.cn/art/2025/4/7/art_77180_5653044.html"
+        ]
+      },
+      "official_url": "https://tsgw.taian.gov.cn/",
+      "sources": [
+        "https://tsgw.taian.gov.cn/art/2025/4/7/art_77180_5653044.html",
+        "https://whlyj.taian.gov.cn/art/2023/9/27/art_334292_10298869.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "单程景交车票40元不含泰山大门票（115元）；乘泰安高铁站37路或61路专线车可直达。",
+      "subcategory": "visitor_center",
+      "hours_zh": "旅游专线车一般日间运营（参考06:00-17:00，旺季部分时段延长，以官方当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "泰山西路最省力的乘车进山口，乘官方专线巴士约20至30分钟直达中天门。",
+      "intro_short_en": "The most time-saving Mount Tai entrance, operating scenic shuttle buses up the mountain.",
+      "intro_long_zh": "天外村游客中心位于泰山南麓西侧，是“乘车+索道/徒步”轻松游泰山的核心集散枢纽。游客检票后换乘景区盘山旅游大巴，沿途可远眺黑龙潭与竹林寺谷地，约20至30分钟即可抵达海拔约847米的中天门，随后无缝衔接中天门索道或十八盘徒步段。",
+      "intro_long_en": "Situated on the western side of Mount Tai's base, Tianwai Village is the gateway for an assisted ascent. Official shuttle buses wind up the scenic mountain road in 20–30 minutes directly to Mid-Heaven Gate (Zhongtianmen), eliminating the lower half of the stairway climb for families, seniors, or day-trippers.",
+      "services_zh": "日间运营，最适合携带老人儿童、时间紧凑或希望省力登泰山的游客乘专线巴士直达中天门",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ta_zhongtianmen_cableway",
+      "city": "taian",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "中天门与中天门索道",
+      "name_en": "Mid-Heaven Gate & Zhongtianmen Cableway",
+      "aliases_zh": [
+        "中天门索道",
+        "泰山索道"
+      ],
+      "aliases_en": [
+        "Zhongtianmen Cable Car",
+        "Mount Tai Cableway"
+      ],
+      "address_zh": "山东省泰安市泰山区泰山风景名胜区中天门至南天门段",
+      "address_en": "Mid-Heaven Gate to South Heaven Gate, Mount Taishan Scenic Area, Tai'an, Shandong",
+      "address_source": null,
+      "district_zh": "泰山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://tsgw.taian.gov.cn/"
+        ]
+      },
+      "official_url": "https://tsgw.taian.gov.cn/",
+      "sources": [
+        "https://tsgw.taian.gov.cn/",
+        "https://whlyj.taian.gov.cn/art/2023/9/27/art_334292_10298869.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "遇强风或雷电天气索道可能临时停运，建议出发前查看“泰山景区”实时通告。",
+      "subcategory": "interactive",
+      "hours_zh": "参考06:30-17:30（淡旺季与恶劣天气动态调整，以当日现场及官方通知为准）",
+      "hours_source": null,
+      "intro_short_zh": "泰山半山腰核心中转节点与高空索道，可从中天门凌空跨越十八盘直抵南天门。",
+      "intro_short_en": "The pivotal midway station and aerial cableway soaring above the steep Eighteen Bends.",
+      "intro_long_zh": "中天门是红门徒步线与天外村乘车线的交汇点，也是决定体力分配的关键分水岭。在此既可挑战最险峻的云步桥与十八盘石阶，也可搭乘中天门索道凌空俯瞰深壑松涛，数分钟直抵南天门西侧，大幅降低上下山膝盖负荷，深受家庭与一日游旅客青睐。",
+      "intro_long_en": "Where the Red Gate footpath meets the Tianwai Village shuttle road, Mid-Heaven Gate serves as Mount Tai's strategic midpoint. Travelers can either tackle the strenuous Eighteen Bends stairs or ride the Zhongtianmen Cableway directly to South Heaven Gate, gliding over rugged granite cliffs and saving significant knee strain on descent.",
+      "booking": "recommended",
+      "booking_channel_zh": "单程100元/人，可现场购票或经“泰山景区”官方平台预订",
+      "duration_minutes": 45,
+      "language_support": null,
+      "price_cny": 100,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

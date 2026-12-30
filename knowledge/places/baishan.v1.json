@@ -1,0 +1,448 @@
+{
+  "version": "g2c-places.1",
+  "city": "baishan",
+  "places": [
+    {
+      "id": "pl_bs_cbs_airport",
+      "city": "baishan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "白山长白山机场（NBS）",
+      "name_en": "Changbaishan Airport (NBS)",
+      "aliases_zh": [
+        "长白山机场"
+      ],
+      "aliases_en": [
+        "Baishan Changbaishan Airport",
+        "NBS"
+      ],
+      "address_zh": "吉林省白山市抚松县松江河镇长白山保护开发区池西区（距长白山西景区约15公里）",
+      "address_en": "Songjianghe Town (Chixi District), Fusong County, Baishan, Jilin (~15 km from West Slope)",
+      "address_source": null,
+      "district_zh": "抚松县（池西区）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jlairports.com/changbaishan/"
+        ]
+      },
+      "official_url": "https://www.jlairports.com/changbaishan/",
+      "sources": [
+        "https://www.jlairports.com/changbaishan/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "入住万达或华美胜地酒店的旅客可提前向酒店预约免费接机大巴。",
+      "hub_type": "airport",
+      "code": "NBS",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bs_cbs_south_slope",
+      "city": "baishan",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "长白山南景区（南坡天池·鸭绿江大峡谷）",
+      "name_en": "Changbaishan South Scenic Area (South Slope)",
+      "aliases_zh": [
+        "长白山南坡"
+      ],
+      "aliases_en": [
+        "Changbai Mountain South Slope"
+      ],
+      "address_zh": "吉林省白山市长白朝鲜族自治县境内（长白山保护开发区池南区方向）",
+      "address_en": "Changbai Korean Autonomous County (Chinan gateway), Baishan, Jilin",
+      "address_source": null,
+      "district_zh": "长白朝鲜族自治县 / 池南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.changbaishan.gov.cn/"
+        ]
+      },
+      "official_url": "https://www.changbaishan.gov.cn/",
+      "sources": [
+        "https://www.changbaishan.gov.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "紧邻中朝国界，全程须跟随环保车与观景围栏游览，严禁偏离步道或违规航拍。",
+      "subcategory": "park",
+      "hours_zh": "仅限夏秋季节性开放，具体开放起止日期与时段以“长白山”官方公告为准",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 190,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“长白山”官方微信公众号/小程序实名限量预约（大门票105元+环保车85元，每日限量）",
+        "booking_url": "https://www.changbaishan.gov.cn/"
+      },
+      "intro_short_zh": "白山长白县境内的原生态秘境坡口，距天池水面最近、视角雄浑",
+      "intro_short_en": "Quota-controlled seasonal slope in Changbai County with the closest Heaven Lake view.",
+      "intro_long_zh": "长白山南景区位于白山市长白县中朝边境一带，因生态保护需要常年实施严格限流与冬季休山封闭。开放期间乘环保车可近距离抵近天池水面俯瞰全貌，并游览鸭绿江大峡谷、岳桦双瀑与炭化木遗迹，原始野趣远胜人潮涌动的北坡。",
+      "intro_long_en": "Protected by strict daily quotas and closed throughout winter, the South Slope in Baishan's Changbai County preserves pristine volcanic geology, the dramatic Yalu River Grand Canyon, and an intimate rim view over Heaven Lake.",
+      "visit_minutes": 240,
+      "best_time_zh": "仅限夏秋官方公告开放期（通常7-9月），抢票难度较高需提前7天18:00蹲守。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bs_cbs_west_slope",
+      "city": "baishan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "长白山西景区（西坡天池1442级台阶·锦江大峡谷）",
+      "name_en": "Changbaishan West Scenic Area (West Slope Heaven Lake & Jinjiang Grand Canyon)",
+      "aliases_zh": [
+        "长白山西坡",
+        "白山长白山西景区"
+      ],
+      "aliases_en": [
+        "Changbai Mountain West Slope",
+        "Tianchi West Slope"
+      ],
+      "address_zh": "吉林省白山市抚松县松江河镇长白山保护开发区池西区",
+      "address_en": "Chixi District, Songjianghe Town, Fusong County, Baishan, Jilin",
+      "address_source": null,
+      "district_zh": "抚松县（池西区）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jl.gov.cn/yaowen/202510/t20251013_3503997.html"
+        ]
+      },
+      "official_url": "https://www.changbaishan.gov.cn/",
+      "sources": [
+        "https://www.changbaishan.gov.cn/",
+        "https://www.jl.gov.cn/yaowen/202510/t20251013_3503997.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距长白山机场约15公里，沈白高铁“长白山西站”开通后可乘定制公交直达西景区换乘中心；攀登1442级台阶耗费体力，备好防风衣与饮水。",
+      "subcategory": "park",
+      "hours_zh": "随季节与气象调整，须通过“长白山”官方平台核实当日西景区开放及入园截止时间",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 190,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“长白山”官方微信公众号/小程序提前7天实名分时预约（大门票105元+环保车85元；西坡集散中心接驳巴士视路线另计）",
+        "booking_url": "https://www.changbaishan.gov.cn/"
+      },
+      "intro_short_zh": "位于白山抚松的开阔火山天池观景坡，徒步1442级台阶登顶享无遮挡全景",
+      "intro_short_en": "Located in Baishan's Fusong County near the airport and ski resorts.",
+      "intro_long_zh": "长白山西景区坐落于白山市抚松县境内，拥有极佳的无遮挡天池观景视野——徒步攀登1442级台阶直达中朝界碑俯瞰完整火山口湖面。景区还包含鬼斧神工的锦江大峡谷火山熔岩林地貌，夏季7月更能欣赏高山花园野花盛开。",
+      "intro_long_en": "The West Slope in Fusong County offers the broadest unobstructed panorama of Heaven Lake after an exhilarating 1,442-step ascent to the Sino-Korean boundary marker, complemented by the dramatic volcanic-tuff spires of Jinjiang Grand Canyon and July alpine wildflower meadows.",
+      "visit_minutes": 300,
+      "best_time_zh": "6月下旬至9月下旬（7月高山花园盛放、9月红叶壮观）；冬季须提前确认是否因暴雪安全临时封闭。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bs_cbs_west_station",
+      "city": "baishan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "长白山西站（原松江河站·沈白高铁）",
+      "name_en": "Changbaishan West Railway Station",
+      "aliases_zh": [
+        "松江河站（旧称）"
+      ],
+      "aliases_en": [
+        "Changbaishan Xi Station",
+        "Songjianghe Station (former)"
+      ],
+      "address_zh": "吉林省白山市抚松县松江河镇504国道（松海路）北侧",
+      "address_en": "North side of National Road G504 (Songhai Rd), Songjianghe Town, Fusong County, Baishan, Jilin",
+      "address_source": null,
+      "district_zh": "抚松县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jl.gov.cn/yaowen/202510/t20251013_3503997.html",
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.jl.gov.cn/yaowen/202510/t20251013_3503997.html",
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "购票时请核对目的地坡口：游西坡与住万达/华美胜地选“长白山西站”，游北坡与住二道白河选“长白山站”。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bs_hannashan_hot_spring",
+      "city": "baishan",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "长白山万达汉拿山温泉",
+      "name_en": "Changbaishan Wanda Hannashan Hot Spring",
+      "aliases_zh": [
+        "汉拿山温泉度假会所"
+      ],
+      "aliases_en": [
+        "Hanna Shan Hot Spring"
+      ],
+      "address_zh": "吉林省白山市抚松县松江河镇长白山万达国际度假区内",
+      "address_en": "Inside Changbaishan Wanda International Resort, Fusong County, Baishan, Jilin",
+      "address_source": null,
+      "district_zh": "抚松县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wandaresorts.com/cn/vacation/"
+        ]
+      },
+      "official_url": "https://www.wandaresorts.com/cn/vacation/",
+      "sources": [
+        "https://www.wandaresorts.com/cn/vacation/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "预订万达度假区酒店前可留意房型套餐是否已赠送汉拿山温泉门票，避免重复购买。",
+      "subcategory": "seasonal",
+      "hours_zh": "参考约13:00-23:00（约21:00-21:30停止入场，以现场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "万达度假区内的山地温泉会所，拥有室内外多温区偏硅酸温泉池",
+      "intro_short_en": "An indoor-outdoor geothermal spa within Wanda Changbaishan Resort.",
+      "intro_long_zh": "汉拿山温泉坐落于长白山万达国际度假区核心位置，设有室内水疗、特色药浴池及室外雪景露天汤池。住店滑雪客结束日场滑雪后可便捷前往，夜间开放至23:00前后，无需长途奔波北坡即可享雪地泡汤乐趣。",
+      "intro_long_en": "Conveniently set inside Wanda Changbaishan Resort in Fusong County, Hannashan Hot Spring features soothing indoor hydrotherapy and snow-fringed outdoor soaking pools open late into the evening for après-ski relaxation.",
+      "booking": "recommended",
+      "booking_channel_zh": "万达度假区官方渠道、酒店含泉套餐或主流旅游平台购票（成人参考价约200余元）",
+      "duration_minutes": 120,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bs_huamei_resort",
+      "city": "baishan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "长白山华美胜地国际度假区（原鲁能胜地）",
+      "name_en": "Changbaishan Huamei Resort (formerly Luneng Resort)",
+      "aliases_zh": [
+        "长白山鲁能胜地",
+        "华美胜地滑雪场"
+      ],
+      "aliases_en": [
+        "Luneng Resort Changbaishan",
+        "Huamei Wild World Resort"
+      ],
+      "address_zh": "吉林省白山市抚松县漫江镇长白山华美胜地国际度假区",
+      "address_en": "Manjiang Town, Fusong County, Baishan, Jilin",
+      "address_source": null,
+      "district_zh": "抚松县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://m.swissotelchangbaishan.cn/"
+        ]
+      },
+      "official_url": "https://m.swissotelchangbaishan.cn/",
+      "sources": [
+        "https://m.swissotelchangbaishan.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "如在旧攻略中看到“长白山鲁能胜地”或“鲁能瑞士酒店”，均指向现今的“长白山华美胜地”及“长白山绿发雅高瑞士酒店度假村”。",
+      "subcategory": "seasonal",
+      "hours_zh": "雪季日场运营及四季生态户外项目时段以度假区当季公告为准",
+      "hours_source": null,
+      "intro_short_zh": "由原鲁能胜地升级的四季森林生态与亲子滑雪度假区",
+      "intro_short_en": "Family-friendly four-season alpine resort (formerly Luneng) with wide beginner runs.",
+      "intro_long_zh": "长白山华美胜地坐落于抚松县漫江镇，主打“四季运动、长白原乡”，雪场雪道宽阔平缓且自带越野滑雪场，深受滑雪新手及亲子家庭青睐。区内拥有长白山绿发雅高瑞士酒店度假村等欧式木屋建筑群，远离喧嚣且临近长白山西坡与锦江木屋村。",
+      "intro_long_en": "Located in Manjiang Town near the West Slope, Huamei Resort pairs gentle, wide powder runs and Nordic cross-country trails with Swissôtel alpine chalets and summer forest adventures.",
+      "booking": "recommended",
+      "booking_channel_zh": "“长白山华美胜地”官方小程序或区内雅高瑞士酒店度假村预订套餐",
+      "duration_minutes": 300,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bs_park_hyatt_cbs",
+      "city": "baishan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "长白山柏悦酒店",
+      "name_en": "Park Hyatt Changbaishan",
+      "aliases_zh": [
+        "长白山万达柏悦酒店"
+      ],
+      "aliases_en": [
+        "Park Hyatt Changbai Mountain"
+      ],
+      "address_zh": "吉林省白山市抚松县长白山国际度假区南区冠冕街236号",
+      "address_en": "236 Guanmian St, South Zone, Changbaishan International Resort, Fusong County, Baishan, Jilin",
+      "address_source": "official",
+      "district_zh": "抚松县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/zh-CN/nbsph-park-hyatt-changbaishan/rooms"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/park-hyatt/zh-CN/nbsph-park-hyatt-changbaishan/rooms",
+      "sources": [
+        "https://www.hyatt.com/park-hyatt/zh-CN/nbsph-park-hyatt-changbaishan/rooms"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "预订时请核对房型权益是否包含万达滑雪票、水乐园与机场接送服务。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "长白山最具代表性的国际奢华山地度假酒店，坐拥私密滑进滑出雪屋与室外雪景矿泉泡池。",
+      "intro_short_en": "Changbaishan's flagship luxury alpine retreat featuring private ski-in/ski-out access.",
+      "intro_long_zh": "长白山柏悦酒店坐落于白山抚松万达国际度假区南区，以静谧新中式原木院落与独立别墅融于白桦松林之中。酒店拥有专属滑雪屋实现滑进滑出，并配备恒温室内泳池与热气腾腾的室外矿物质水泡池，是高端粉雪度假与夏季避暑的标杆之选。",
+      "intro_long_en": "Tucked inside the quiet southern zone of Wanda Changbaishan Resort, Park Hyatt Changbaishan pairs understated wood-and-stone mountain residences with a dedicated ski house, direct slope access, and steaming outdoor mineral pools set amid snow-laden pines.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bs_wanda_ski_resort",
+      "city": "baishan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "长白山万达国际度假区滑雪场",
+      "name_en": "Changbaishan Wanda International Resort Ski Area",
+      "aliases_zh": [
+        "长白山万达滑雪场",
+        "长白山国际度假区"
+      ],
+      "aliases_en": [
+        "Wanda Changbaishan Ski Resort"
+      ],
+      "address_zh": "吉林省白山市抚松县松江河镇长白山国际度假区",
+      "address_en": "Changbaishan International Resort, Songjianghe Town, Fusong County, Baishan, Jilin",
+      "address_source": null,
+      "district_zh": "抚松县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.wandaresorts.com/en/",
+          "https://www.wandaresorts.com/cn/vacation/"
+        ]
+      },
+      "official_url": "https://www.wandaresorts.com/en/",
+      "sources": [
+        "https://www.wandaresorts.com/en/",
+        "https://www.wandaresorts.com/cn/vacation/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "滑雪属高风险运动，建议初学者预约持证教练并全程佩戴头盔护具；入住万达度假区酒店通常提供长白山机场免费接驳巴士。",
+      "subcategory": "seasonal",
+      "hours_zh": "雪季日场约08:30-16:30（部分雪道开放夜场，具体以度假区当季公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "中国东北标杆级粉雪滑雪度假小镇，汇聚国际星级酒店群与全地形雪道。",
+      "intro_short_en": "Northeast China's premier master-planned powder-ski resort village.",
+      "intro_long_zh": "坐落于北纬41度世界黄金粉雪带的白山市抚松县，长白山万达国际度假区由国际冬奥雪场设计团队规划，拥有无风港湾式多级雪道、配套滑雪小镇商业街、汉拿山温泉及柏悦、凯悦、喜来登、威斯汀等国际品牌酒店群，距长白山机场仅约20分钟车程。",
+      "intro_long_en": "Set in Baishan's wind-sheltered pine valley along the 41°N powder belt, Wanda Changbaishan Resort offers international-standard trails for beginners to advanced skiers, a pedestrian resort town, geothermal spas, and major global hotel brands just ~20 minutes from Changbaishan Airport.",
+      "booking": "recommended",
+      "booking_channel_zh": "万达国际度假区官网或入住酒店套餐（含雪具租赁与索道权益，票价随平旺季与春节动态浮动）",
+      "duration_minutes": 360,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -1,0 +1,534 @@
+{
+  "version": "g2c-places.1",
+  "city": "zhenjiang",
+  "places": [
+    {
+      "id": "pl_zhenjiang_beigu_mountain",
+      "city": "zhenjiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "北固山风景名胜区",
+      "name_en": "Beigu Mountain Scenic Area",
+      "aliases_zh": [
+        "北固山",
+        "北固山公园",
+        "甘露寺"
+      ],
+      "aliases_en": [
+        "Beigushan Park",
+        "Mount Beigu",
+        "Ganlu Temple"
+      ],
+      "address_zh": "江苏省镇江市京口区东吴路",
+      "address_en": "Dongwu Road, Jingkou District, Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "京口区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34864&curId=10"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "各大平台对成人单票挂牌价在30元与40元间口径不同，故 price_cny 留空；若同游金山、焦山、北固山，建议在售票口或线上核对“三山联票”（约120-130元参考）是否更划算。",
+      "subcategory": "park",
+      "hours_zh": "参考约 07:30-17:30 或 08:00-17:30（16:30-17:00左右停止入园，随季节微调）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方文旅公众号/主流旅游平台预约或东吴路入口窗口凭护照购票（参考成人票约30-40元，或购三山联票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "横枕长江悬崖之巅的5A级三国名山，素称“天下第一江山”",
+      "intro_short_en": "Dramatic 5A Yangtze cliff promontory celebrated as 'First Landscape Under Heaven'.",
+      "intro_long_zh": "雄踞金山与焦山之间的北固山虽海拔仅约58.5米，却因绝壁临江、山势险峻而被南朝梁武帝赞为“天下第一江山”。山体分前、中、后三峰，浓缩了厚重的三国演义与江南诗词记忆：后峰巅坐落着《三国演义》“刘备招亲”故事发生地——甘露寺，旁立试剑石、狠石与铁塔；临江高耸的北固楼与多景楼正是南宋豪放词人辛弃疾写下《永遇乐·京口北固亭怀古》（“千古江山，英雄无觅孙仲谋处”）与唐人王湾吟咏《次北固山下》的壮阔江岸。",
+      "intro_long_en": "Perched between Jinshan and Jiaoshan on a sheer rocky bluff jutting into the Yangtze River, Beigu Mountain rises ~58 meters yet commands sweeping views that earned it the title 'First Landscape Under Heaven.' Fans of Romance of the Three Kingdoms visit hilltop Ganlu Temple—famed setting of Liu Bei's marriage alliance—while literature lovers admire the river panorama from Beigu Pavilion.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午08:30-10:30或下午15:00-16:30登北固楼观浩瀚长江与江轮穿行",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_jiaoshan_scenic_area",
+      "city": "zhenjiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "焦山风景区",
+      "name_en": "Jiaoshan Scenic Area",
+      "aliases_zh": [
+        "焦山",
+        "江中浮玉",
+        "焦山碑林"
+      ],
+      "aliases_en": [
+        "Jiaoshan Island",
+        "Mount Jiao",
+        "Jiaoshan Forest of Steles"
+      ],
+      "address_zh": "江苏省镇江市京口区东吴路",
+      "address_en": "Dongwu Road, Jingkou District, Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "京口区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34864&curId=10"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "旺季（3-5月、9-11月）成人票参考约65元，淡季（6-8月、12-2月）参考约50元，均含往返轮渡费；如遇大雾或极端江风天气渡船可能临时调整，出行前建议查看景区动态。",
+      "subcategory": "park",
+      "hours_zh": "08:00-17:00（南门码头渡船参考 08:00-16:15，约20分钟一班，以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 65,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方文旅公众号/主流旅游平台实名预约或南门码头窗口凭护照购票（含往返渡船，旺季参考65元、淡季约50元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "乘渡船登临的5A级长江江心绿岛“江中浮玉”，以红墙古刹定慧寺闻名。",
+      "intro_short_en": "Lush 5A island floating in the Yangtze River reached by short ferry.",
+      "intro_long_zh": "与已连陆的金山不同，焦山至今仍是四面环水、矗立于浩荡长江江心的苍翠孤岛，因东汉隐士焦光隐居而得名，素有“江中浮玉”与“焦山山裹寺”美誉。游客须在南门码头乘景区轮渡登岛（船费含于门票内），登岸即见红墙古木掩映的千年古刹定慧寺与珍贵碑林。",
+      "intro_long_en": "Unlike Jinshan, which silted onto the riverbank centuries ago, Jiaoshan remains a verdant forested island surrounded on all sides by the mighty Yangtze River—earning it the poetic nickname 'Floating Jade in the River.' A short scenic ferry (included in admission) carries you from the South Gate pier to the island's crimson-walled Dinghui Temple.",
+      "visit_minutes": 150,
+      "best_time_zh": "春秋晴朗午后或上午09:00-11:30，务必于15:00前抵码头留足登岛与往返渡船时间",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_jinshan_scenic_area",
+      "city": "zhenjiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "金山风景区（金山寺）",
+      "name_en": "Jinshan Park & Jinshan Temple",
+      "aliases_zh": [
+        "金山公园",
+        "江天禅寺",
+        "镇江金山寺"
+      ],
+      "aliases_en": [
+        "Jinshan Temple",
+        "Jiangtian Chan Temple",
+        "Golden Hill Park"
+      ],
+      "address_zh": "江苏省镇江市润州区金山路",
+      "address_en": "Jinshan Road, Runzhou District, Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "润州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34864&curId=10"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "旺季（3-11月）成人票参考65元，淡季（12-2月）参考50元；慈寿塔登塔等个别项目或另收费，建议以入园当日公告为准。外籍游客线上预约若遇身份证号限制，可直接持护照原件在人工售票窗口办理。",
+      "subcategory": "history",
+      "hours_zh": "约 07:30-17:30 或 08:00-17:00（约 16:30-17:00停止入园，随淡旺季微调，以现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 65,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方文旅微信公众号实名预约购票，或通过携程/Trip.com及现场售票处凭护照购票（旺季参考65元，淡季约50元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "国家5A级名胜、东晋始建的江南禅宗名刹，以“金山寺裹山”奇观闻名。",
+      "intro_short_en": "5A Buddhist landmark founded in 323 CE, famed for its 'temple wrapping mountain' look.",
+      "intro_long_zh": "始建于东晋（公元323年）、清康熙御题“江天禅寺”的金山寺曾孤立长江江心，后因泥沙淤积与南岸相连，现为国家5A级“镇江三山”之首。整座明黄墙垣的禅寺依山势层层叠建直至山巅，造就“金山寺裹山”的独绝风貌；山顶慈寿塔凌空而立，半山藏有法海洞、白龙洞及苏东坡曾流连的江天胜景，山麓则有“天下第一泉”中泠泉与百花洲园林。",
+      "intro_long_en": "Founded during the Eastern Jin Dynasty in 323 CE and granted the imperial name Jiangtian Chan Temple by the Kangxi Emperor, Jinshan Temple once stood on a Yangtze River island before centuries of silt linked it to shore. Yellow-walled monastic halls hug every slope right up to the hilltop Cishou Pagoda, creating its celebrated 'temple wrapping the mountain' profile.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午08:00-10:30香火清雅、光影柔和且游人较少；春秋气温最适宜环湖登高",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_maoshan_scenic_area",
+      "city": "zhenjiang",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "句容茅山风景区",
+      "name_en": "Jurong Maoshan Scenic Area",
+      "aliases_zh": [
+        "茅山风景区",
+        "句容茅山景区"
+      ],
+      "aliases_en": [
+        "Mount Mao Scenic Area",
+        "Maoshan Taoist Mountain"
+      ],
+      "address_zh": "江苏省镇江市句容市茅山镇",
+      "address_en": "Maoshan Town, Jurong, Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "句容市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.maoshanchina.com.cn/",
+      "sources": [
+        "https://www.maoshanchina.com.cn/ticket.html",
+        "https://www.maoshanchina.com.cn/",
+        "https://jsnews.jschina.com.cn/zt2023/sjfj/sjms/202308/t20230810_3264455.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官网实测提供中文/English/日本語/한국어多语版本及400-108-9996热线；务必预留35元强制景交车费用，且认准“句容茅山景区（5A）”与常州金坛茅山区分开。",
+      "subcategory": "park",
+      "hours_zh": "景区交通车 07:30-17:00（每10分钟一班，景区常规开放约 08:00-17:00，以官网当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": null,
+        "price_cny": 100,
+        "closed_weekdays": [],
+        "booking_channel_zh": "句容茅山景区官网或游客中心现场购票（旺季100元/淡季80元，另需强制景区交通车35元/人，咨询热线 400-108-9996）",
+        "booking_url": "https://www.maoshanchina.com.cn/ticket.html"
+      },
+      "intro_short_zh": "道教“第八洞天、第一福地”及上清派发祥地（5A）",
+      "intro_short_en": "5A cradle of Shangqing Taoism ('Eighth Grotto-Heaven'), crowned by summit Taoist palaces.",
+      "intro_long_zh": "坐落于镇江代管县级市句容东南部的茅山（主峰大茅峰海拔372.5米）是中国道教名山与上清派发祥地，被道家尊为“第八洞天，第一福地”，2014年获评国家5A级景区。景区涵盖山巅红墙黛瓦的九霄万福宫（顶宫）、元符万宁宫（印宫，含33米老子像）、崇禧万寿宫、击掌冒泡的喜客泉、溶洞以及苏南抗战胜利纪念碑等。",
+      "intro_long_en": "Located in Jurong roughly 48 km southwest of downtown Zhenjiang, Mount Mao (Maoshan) is one of China's premier Taoist sacred mountains—birthplace of the Shangqing sect and a National 5A Scenic Area. A mandatory hop-on/hop-off park shuttle bus links its summit Taoist palaces, forest springs, and memorial halls across the mountain ridge.",
+      "visit_minutes": 270,
+      "best_time_zh": "春秋两季（3-5月、10-11月）气候凉爽云雾缥缈，建议上午08:30-09:30抵达游客中心从容游览全山各站",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_marriott_hotel",
+      "city": "zhenjiang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "镇江苏宁万豪酒店",
+      "name_en": "Zhenjiang Marriott Hotel",
+      "aliases_zh": [
+        "镇江万豪酒店",
+        "镇江苏宁凯悦酒店（2025年6月前原名）",
+        "镇江苏宁银河国际酒店（过渡期名称）"
+      ],
+      "aliases_en": [
+        "Zhenjiang Suning Marriott Hotel",
+        "Former Hyatt Regency Zhenjiang"
+      ],
+      "address_zh": "江苏省镇江市京口区中山东路301号（苏宁广场东塔高层）",
+      "address_en": "No. 301 Zhongshan East Road (East Tower, Suning Plaza), Jingkou District, Zhenjiang, Jiangsu 212000",
+      "address_source": "official",
+      "district_zh": "京口区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/czxzm-zhenjiang-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/czxzm-zhenjiang-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/czxzm-zhenjiang-marriott-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "2025年6月起原“镇江苏宁凯悦酒店”已摘牌更名为“镇江苏宁万豪酒店（Zhenjiang Marriott Hotel）”，切勿再通过凯悦渠道查找预订；部分旧中文网页标注苏宁广场临解放路一侧门牌，正门/官方登记地址以中山东路301号为准。",
+      "subcategory": "international_luxury_hotel",
+      "intro_short_zh": "雄踞镇江大市口地标苏宁广场东塔高层的万豪国际酒店",
+      "intro_short_en": "Landmark skyscraper Marriott atop Suning Plaza's East Tower in central Dashikou.",
+      "intro_long_zh": "坐落于镇江市中心大市口商圈中山东路301号苏宁广场东塔高层（原凯悦时期占据59至76层）的镇江苏宁万豪酒店是镇江天际线最高端的外宾友好型酒店。特别提醒查阅旧攻略的旅客：本物业原为“镇江苏宁凯悦酒店（Hyatt Regency Zhenjiang）”，已于2025年6月退出凯悦体系并在过渡后正式换牌加入万豪旅享家旗下（Marriott，代码 czxzm），选址与云端江景硬件不变。",
+      "intro_long_en": "Soaring atop the East Tower of Suning Plaza at 301 Zhongshan East Road in central Dashikou, Zhenjiang Marriott Hotel is the city's premier sky-high international stay with sweeping panoramas of the Yangtze River and surrounding hills. Important update for travelers reading older guides: this landmark property operated as Hyatt Regency Zhenjiang until June 2025 before rebranding under Marriott International at the same address.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_museum",
+      "city": "zhenjiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "镇江博物馆",
+      "name_en": "Zhenjiang Museum",
+      "aliases_zh": [
+        "英国驻镇江领事馆旧址"
+      ],
+      "aliases_en": [
+        "Former British Consulate in Zhenjiang"
+      ],
+      "address_zh": "江苏省镇江市润州区伯先路",
+      "address_en": "Boxian Road, Runzhou District, Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "润州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.yzwb.net/news/jiangsu/202612/t20261222_424925.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "每周一闭馆（法定节假日除外），16:00停止入馆；部分旅游平台提到原英国领事馆旧址深度参观可能另收约20元，请以现场窗口说明为准。镇江无地铁，切勿寻找不存在的地铁站。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆/预约）；每周一闭馆（国家法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方微信公众号“镇江博物馆”免费实名预约（外籍旅客请携护照原件至现场服务台核验协助）",
+        "booking_url": null
+      },
+      "intro_short_zh": "依托1890年国保建筑“英国驻镇江领事馆旧址”与现代新馆建成的国家一级博物馆",
+      "intro_short_en": "National First-Class Museum combining 1890 colonial-veranda British Consulate heritage.",
+      "intro_long_zh": "坐落于伯先路云台山麓、紧邻西津渡古街的镇江博物馆是国家一级博物馆，其建筑本身即是一部鲜活的中西交汇史——老馆区依托建于1889-1890年的五幢外廊式“英国驻镇江领事馆旧址”（全国重点文物保护单位）依山错落布局，红砖拱廊掩映绿荫；现代新馆系统呈现镇江三千年文明，尤为出彩的是吴国青铜器、唐代窖藏金银器、六朝青瓷、明清书画及近代开埠史料。",
+      "intro_long_en": "Set on the leafy hillside of Boxian Road right beside Xijindu Historic Street, Zhenjiang Museum is a National First-Class Museum with a remarkable architectural pairing. Its historic hilltop campus preserves five brick veranda-style buildings constructed in 1889–1890 as the British Consulate in Zhenjiang (a National Key Cultural Heritage Site), while the spacious modern exhibition wing showcases extraordinary Wu-kingdom bronzes.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周五上午09:30-11:30或下午13:30-15:30观展清静，结束后直接步行进入西津渡古街",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_sheraton_hotel",
+      "city": "zhenjiang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "镇江康华汇利喜来登酒店",
+      "name_en": "Sheraton Zhenjiang Hotel",
+      "aliases_zh": [
+        "镇江喜来登酒店",
+        "镇江富力喜来登酒店（原名）"
+      ],
+      "aliases_en": [
+        "Sheraton Zhenjiang",
+        "Former Sheraton Zhenjiang R&F Hotel"
+      ],
+      "address_zh": "江苏省镇江市润州区北府路88号",
+      "address_en": "No. 88 Beifu Road, Runzhou District, Zhenjiang, Jiangsu 212004",
+      "address_source": "official",
+      "district_zh": "润州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/czxsi-sheraton-zhenjiang-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/czxsi-sheraton-zhenjiang-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/czxsi-sheraton-zhenjiang-hotel/overview/",
+        "https://www.marriott.com.cn/hotels/czxsi-sheraton-zhenjiang-hotel/rooms/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "本地中文名已由早期“镇江富力喜来登酒店”更新为“镇江康华汇利喜来登酒店”，打车或导航请认准润州区北府路88号（万达广场旁），勿被部分第三方站点旧地址误导。",
+      "subcategory": "international_upscale_hotel",
+      "intro_short_zh": "毗邻镇江站与万达广场的万豪系喜来登酒店（原富力喜来登）",
+      "intro_short_en": "Full-service Marriott Sheraton steps from Zhenjiang Railway Station and Wanda Plaza.",
+      "intro_long_zh": "位于润州区北府路88号的镇江康华汇利喜来登酒店（曾用名“镇江富力喜来登酒店”，万豪官网英文名 Sheraton Zhenjiang Hotel，代码 czxsi）紧邻镇江万达广场，距市中心镇江站仅几步之遥，对拖行李往返南京、上海或扬州的高铁旅客极为省力。",
+      "intro_long_en": "Situated at 88 Beifu Road right beside Wanda Plaza and just steps from central Zhenjiang Railway Station, Sheraton Zhenjiang Hotel (locally 镇江康华汇利喜来登酒店, formerly R&F Sheraton, Marriott code czxsi) is the easiest upscale base for rail travelers arriving from Nanjing, Shanghai, or Yangzhou.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_vinegar_museum",
+      "city": "zhenjiang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "中国镇江醋文化博物馆",
+      "name_en": "China Zhenjiang Vinegar Culture Museum",
+      "aliases_zh": [
+        "中国醋文化博物馆",
+        "恒顺醋文化博物馆"
+      ],
+      "aliases_en": [
+        "China Vinegar Culture Museum",
+        "Hengshun Vinegar Museum"
+      ],
+      "address_zh": "江苏省镇江市丹徒区恒顺大道",
+      "address_en": "Hengshun Avenue, Dantu District, Zhenjiang, Jiangsu",
+      "address_source": null,
+      "district_zh": "丹徒区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/zhengce_details/11546",
+        "https://www.xhby.net/content/s671b0093e4b03f223402f108.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "各平台基础成人票标示在30元与35-40元之间略有差异，故 price_cny 留空，建议现场或线上实时核对；购买液态瓶装醋乘高铁一般可随身携带（注意单瓶包装稳妥防漏），乘飞机则须办理托运。",
+      "subcategory": "food_tour",
+      "hours_zh": "09:00-17:00（16:00停止入园，以景区当日公示为准）",
+      "hours_source": null,
+      "intro_short_zh": "中华老字号恒顺集团打造的国内首个专业醋文化博物馆（4A）",
+      "intro_short_en": "China's first dedicated vinegar museum (4A), showcasing Hengshun's brewing heritage.",
+      "intro_long_zh": "创自清道光二十年（1840年）的镇江恒顺香醋驰名海外（英文常称 Chinkiang Vinegar），其“固态分层发酵”酿制技艺于2006年入选首批国家级非物质文化遗产名录。坐落于丹徒区恒顺大道的中国镇江醋文化博物馆是国家4A级旅游景区，设醋史馆、老作坊、酱园、酒海、三酉堂、现代工艺馆与体验馆。",
+      "intro_long_en": "Globally prized in Chinese cooking as 'Chinkiang Vinegar,' Zhenjiang's dark aromatic glutinous-rice vinegar has been brewed by Hengshun since 1840 using solid-state layered fermentation—inscribed in China's inaugural 2006 National Intangible Cultural Heritage list.",
+      "booking": "recommended",
+      "booking_channel_zh": "恒顺/景区官方微信公众号、主流旅游平台预约或现场窗口购票（咨询电话 0511-85307790，参考成人票约30-40元）",
+      "duration_minutes": 120,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhenjiang_xijindu",
+      "city": "zhenjiang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西津渡历史文化街区",
+      "name_en": "Xijindu Historic Cultural Street",
+      "aliases_zh": [
+        "西津渡古街",
+        "西津古渡"
+      ],
+      "aliases_en": [
+        "Xijin Ferry Ancient Street",
+        "Xijindu Ancient Ferry"
+      ],
+      "address_zh": "江苏省镇江市润州区迎江路18号",
+      "address_en": "No. 18 Yingjiang Road, Runzhou District, Zhenjiang, Jiangsu",
+      "address_source": "official",
+      "district_zh": "润州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xijindu.com.cn/",
+      "sources": [
+        "https://www.xijindu.com.cn/",
+        "https://cn.chinadaily.com.cn/a/202404/24/WS66288a9ea3109f7860ddac23.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方旅游热线 0511-85288555；街区青石坡道与台阶较多，穿防滑平底鞋为宜。镇江城区无地铁，切勿轻信部分网络旧帖所谓“西津渡地铁站”表述。",
+      "subcategory": "street",
+      "hours_zh": "街区全天24小时免费开放；内部收费小景点（云台阁、救生会等）参考约 08:30-16:30 或 09:00-17:00",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "历史街区免票自由漫步；云台阁等内部收费展馆可现场或经官网/公众号预约购票（旅游热线 0511-85288555）",
+        "booking_url": "https://www.xijindu.com.cn/"
+      },
+      "intro_short_zh": "依云台山麓而建的千年长江古渡活化石，浓缩唐宋至清末民初叠加街巷",
+      "intro_short_en": "Millennium-old Yangtze River ferry street preserving Tang-to-Qing stone lanes.",
+      "intro_long_zh": "西津渡地处镇江云台山麓、京杭大运河与长江交汇咽喉，自三国蒜山渡、唐代金陵渡延续至今逾千年，王安石、苏轼、马可·波罗等都曾由此候渡过江。随着长江岸线北移，老渡口沉淀出中国罕见的“唐宋元明清”多层路面遗迹与砖木青石古街，核心地标包括全国唯一保存完整的元代过街喇嘛塔“昭关石塔”、清代水上公益组织“救生会旧址”、观音洞以及山麓东侧紧邻的镇江博物馆（原英国驻镇江领事馆旧址）。",
+      "intro_long_en": "Built along the rocky foot of Yuntai Hill where the Grand Canal once met the Yangtze River ferry, Xijindu has served river travelers for over a millennium—from Tang and Song poets like Wang Anshi and Su Shi to Marco Polo. As the riverbank shifted north over centuries, Tang, Song, Yuan, Ming, Qing, and 19th-century concession-era layers stacked beside one another in less than 500 meters.",
+      "visit_minutes": 150,
+      "best_time_zh": "下午15:30-20:30最佳：先逛街区古迹与毗邻镇江博物馆，入夜后赏灯笼夜景并品尝周边锅盖面或江鲜",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

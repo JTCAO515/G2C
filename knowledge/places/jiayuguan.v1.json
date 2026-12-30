@@ -1,0 +1,662 @@
+{
+  "version": "g2c-places.1",
+  "city": "jiayuguan",
+  "places": [
+    {
+      "id": "pl_jyg_city_museum",
+      "city": "jiayuguan",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "嘉峪关城市博物馆",
+      "name_en": "Jiayuguan City Museum",
+      "aliases_zh": [
+        "雄关城市博物馆"
+      ],
+      "aliases_en": [
+        "Jiayuguan Urban Museum"
+      ],
+      "address_zh": "甘肃省嘉峪关市五一南路1379号（雄关广场东侧）",
+      "address_en": "1379 Wuyi South Rd (east side of Xiongguan Square), Jiayuguan, Gansu",
+      "address_source": "official",
+      "district_zh": "市区中心（雄关广场片区）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jygcsbwg.cn/"
+        ]
+      },
+      "official_url": "https://www.jygcsbwg.cn/",
+      "sources": [
+        "https://www.jygcsbwg.cn/",
+        "https://www.jygcsbwg.cn/channels/channel_48_1.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官网可查最新临展与开放通告；位于市区中心，交通餐饮便利。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，凭有效身份证件/护照入馆",
+        "booking_url": "https://www.jygcsbwg.cn/"
+      },
+      "intro_short_zh": "呈现戈壁钢城崛起史与丝路雄关城市变迁的现代化地标展馆，免费向公众开放。",
+      "intro_short_en": "Modern free museum chronicling Jiayuguan's story from Silk Road pass to oasis city.",
+      "intro_long_zh": "嘉峪关城市博物馆坐落于雄关广场东侧，以现代化展陈方式讲述嘉峪关因酒钢镜铁山矿业而兴的城市建设史、戈壁生态治理历程与丝路关城人文脉络，适合作为雨雪大风天的室内备选景点。",
+      "intro_long_en": "Located on the east side of Xiongguan Square, the Jiayuguan City Museum presents the region's modern history—how iron mining and steelmaking built a green city in the Gobi—alongside Silk Road heritage displays.",
+      "visit_minutes": 60,
+      "best_time_zh": "避开周一闭馆日；适合午后躲避戈壁烈日或大风天气参观。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jyg_donghu_park",
+      "city": "jiayuguan",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "嘉峪关东湖生态旅游景区",
+      "name_en": "Jiayuguan Donghu Ecological Scenic Area",
+      "aliases_zh": [
+        "嘉峪关东湖公园",
+        "东湖景区"
+      ],
+      "aliases_en": [
+        "Jiayuguan East Lake Park"
+      ],
+      "address_zh": "甘肃省嘉峪关市体育大道东侧（东湖生态旅游景区）",
+      "address_en": "East of Tiyu Ave, Donghu Ecological Scenic Area, Jiayuguan, Gansu",
+      "address_source": null,
+      "district_zh": "嘉峪关东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://gansu.gansudaily.com.cn/system/2024/07/15/031032375.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://gansu.gansudaily.com.cn/system/2024/07/15/031032375.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "注意与武汉东湖区分；嘉峪关市区打车前往极近，适合作为结束关城游览后的傍晚散步放松去处。",
+      "subcategory": "park",
+      "hours_zh": "公园全天开放（碧海明珠塔登塔时段以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区免费入园；登“碧海明珠”海豚塔观景台参考票价约30元",
+        "booking_url": null
+      },
+      "intro_short_zh": "引祁连雪水建成的戈壁绿洲4A景区，拥有7公里环湖步道与海豚塔观景台。",
+      "intro_short_en": "A 4A-rated oasis park fed by Qilian glacial meltwater.",
+      "intro_long_zh": "东湖生态旅游景区是嘉峪关规模最大的城市生态工程，以“三湖、五岛、九桥”格局展现戈壁水韵，同时也是国家级铁人三项赛场。晴日登上标志性的“碧海明珠”海豚塔或漫步湖畔栈道，可向南清晰远眺祁连山皑皑雪峰。",
+      "intro_long_en": "Fed by Qilian Mountain meltwater, Donghu Ecological Scenic Area transforms desert terrain into lakes, islands, and a 7 km walking and cycling loop. On clear days, the park and its 93-meter Dolphin Tower provide crisp southward views of the Qilian peaks.",
+      "visit_minutes": 90,
+      "best_time_zh": "清晨散步慢跑或日落前后拍摄雪山倒影与晚霞最佳。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jyg_fantawild_adventure",
+      "city": "jiayuguan",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "嘉峪关方特欢乐世界",
+      "name_en": "Jiayuguan Fantawild Adventure",
+      "aliases_zh": [
+        "嘉峪关方特一期"
+      ],
+      "aliases_en": [
+        "Fantawild Adventure Jiayuguan"
+      ],
+      "address_zh": "甘肃省嘉峪关市方特大道4111号（讨赖河新区）",
+      "address_en": "4111 Fangte Ave, Taolaihe New District, Jiayuguan, Gansu",
+      "address_source": "official",
+      "district_zh": "讨赖河新区（南市区）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fangte.com/"
+        ]
+      },
+      "official_url": "https://www.fangte.com/",
+      "sources": [
+        "https://www.fangte.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "注意区分位于南市区的“方特欢乐世界（一期）”与位于关城附近的“方特丝路神画（二期）”，两者位置不同且门票独立。",
+      "subcategory": "experience",
+      "hours_zh": "随淡旺季与节假日调整，以“方特旅游”官方App当日公告为准",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 280,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“方特旅游”官方App或官网购票（标准成人票参考约280元）",
+        "booking_url": "https://www.fangte.com/"
+      },
+      "intro_short_zh": "嘉峪关南市区大型综合游乐园，集过山车、亲子游乐与科幻影院于一体。",
+      "intro_short_en": "A full-scale amusement park in southern Jiayuguan featuring roller coasters.",
+      "intro_long_zh": "位于嘉峪关南市区方特大道，与偏重丝路文化的二期“丝路神画”不同，方特欢乐世界更偏向现代刺激骑乘、科幻体验与家庭游乐项目，适合有充裕时间或带儿童游玩的家庭旅客。",
+      "intro_long_en": "Located along Fangte Avenue in southern Jiayuguan, Fantawild Adventure focuses on classic amusement rides, thrill attractions, and family entertainment distinct from the Silk Road cultural theme of Phase 2.",
+      "visit_minutes": 240,
+      "best_time_zh": "5-10月室外项目全面开放时体验更佳。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jyg_fantawild_silk_road",
+      "city": "jiayuguan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "嘉峪关方特丝路神画",
+      "name_en": "Jiayuguan Fantawild Silk Road Dreamland",
+      "aliases_zh": [
+        "方特丝路神画",
+        "嘉峪关方特二期"
+      ],
+      "aliases_en": [
+        "Fantawild Silk Road",
+        "Jiayuguan Fantawild Phase 2"
+      ],
+      "address_zh": "甘肃省嘉峪关市关城路（近嘉峪关关城景区）",
+      "address_en": "Guancheng Rd (near Jiayuguan Fort Scenic Area), Jiayuguan, Gansu",
+      "address_source": null,
+      "district_zh": "关城片区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fangte.com/active/introduction/silkroad/"
+        ]
+      },
+      "official_url": "https://www.fangte.com/active/introduction/silkroad/",
+      "sources": [
+        "https://www.fangte.com/active/introduction/silkroad/",
+        "https://www.fangte.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "主要剧场演出以中文为主；出发前请在官方方特旅游App查看具体项目开放与场次时刻表。",
+      "subcategory": "experience",
+      "hours_zh": "依淡旺季与节假日动态调整（常规约09:30/10:00开园，17:00-22:00闭园，以方特旅游App当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 299,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“方特旅游”官方App或官网实名购票（标准成人票参考约299元，1.1米以下儿童免票）",
+        "booking_url": "https://www.fangte.com/active/introduction/silkroad/"
+      },
+      "intro_short_zh": "以丝绸之路与长城文化为核心的高科技沉浸式主题乐园",
+      "intro_short_en": "High-tech cultural theme park centered on Silk Road legends and Great Wall heritage.",
+      "intro_long_zh": "嘉峪关方特丝路神画将丝路历史、敦煌艺术与华夏神话融入现代声光电和动感影院技术，打造《丝路奇遇》《女娲补天》《梁祝》等大型室内外项目，尤其适合亲子家庭及希望以娱乐化方式感受河西文化的旅客。",
+      "intro_long_en": "Blending Silk Road lore, Great Wall stories, and Chinese mythology with indoor motion theaters and dark rides, Fantawild Silk Road Dreamland is a popular full-day family stop near Jiayuguan Fort.",
+      "visit_minutes": 300,
+      "best_time_zh": "5-10月气候舒适且夜场活动丰富；演出大多为中文配音，非中文旅客建议侧重视觉与动感骑乘体验项目。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jyg_first_pier",
+      "city": "jiayuguan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "长城第一墩（天下第一墩 / 讨赖河墩）",
+      "name_en": "First Pier of the Great Wall (First Beacon Tower)",
+      "aliases_zh": [
+        "天下第一墩",
+        "讨赖河墩"
+      ],
+      "aliases_en": [
+        "Taolai River Beacon Tower",
+        "No. 1 Pier of the Great Wall"
+      ],
+      "address_zh": "甘肃省嘉峪关市嘉峪关关城以南约7.5公里讨赖河北岸悬崖",
+      "address_en": "North cliff of the Taolai River, ~7.5 km south of Jiayuguan Fort, Jiayuguan, Gansu",
+      "address_source": null,
+      "district_zh": "嘉峪关市区西南部讨赖河峡谷",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/438/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
+        "https://whc.unesco.org/en/list/438/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景区大门至讨赖河墩台有一段步行距离，可步行或自费乘坐观光车；峡谷风大注意安全并看护随身物品。",
+      "subcategory": "history",
+      "hours_zh": "旺季约08:30-18:30，淡季约09:00-18:00（以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 110,
+        "closed_weekdays": [],
+        "booking_channel_zh": "凭嘉峪关文物景区联票（旺季约110元/淡季约90元）入园；单独购票参考价约21元，景区电瓶车另计",
+        "booking_url": null
+      },
+      "intro_short_zh": "明代万里长城最西端第一座夯土墩台，矗立于讨赖河深切峡谷绝壁之上",
+      "intro_short_en": "The westernmost beacon tower of the Ming Great Wall.",
+      "intro_long_zh": "长城第一墩又称讨赖河墩，矗立于嘉峪关关城以南7.5公里的讨赖河悬崖之上，与关城、悬壁长城共同组成“墩台—关城—暗壁”明代军事防御体系。悬崖落差震撼，周边建有峡谷玻璃观景台与跨河吊桥，可俯瞰祁连雪水冲刷出的壮阔河谷。",
+      "intro_long_en": "Standing on a towering bluff above the Taolai River Gorge 7.5 km south of Jiayuguan Fort, the First Pier marks the westernmost earthen beacon of the Ming Great Wall, mirroring Old Dragon's Head at Shanhaiguan on the Bohai Sea. Canyon overlooks and suspension bridges offer dramatic vistas.",
+      "visit_minutes": 75,
+      "best_time_zh": "上午顺光拍摄讨赖河大峡谷与墩台轮廓最佳，建议作为嘉峪关三点联游首站。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jyg_fort",
+      "city": "jiayuguan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "嘉峪关关城（天下第一雄关）",
+      "name_en": "Jiayuguan Fort (First and Greatest Pass Under Heaven)",
+      "aliases_zh": [
+        "嘉峪关文物景区",
+        "天下第一雄关",
+        "河西第一隘口"
+      ],
+      "aliases_en": [
+        "Jiayuguan Pass",
+        "Jiayu Pass",
+        "First Pass Under Heaven"
+      ],
+      "address_zh": "甘肃省嘉峪关市关城南路与双拥路交汇处西南侧",
+      "address_en": "Southwest of the intersection of Guancheng South Rd and Shuangyong Rd, Jiayuguan, Gansu",
+      "address_source": null,
+      "district_zh": "雄关区（关城片区）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/438/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://whc.unesco.org/en/list/438/",
+        "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
+        "https://www.chinadaily.com.cn/a/202406/06/WS6661765ba31082fc043cb46c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "嘉峪关文物景区实行关城+悬壁长城+长城第一墩三点联票，三地相距约7-14公里须乘出租车或包车串联；另注：七一冰川已于2017年4月起永久生态关闭，黑山岩画未向普通游客商业开放，请勿盲目前往。",
+      "subcategory": "history",
+      "hours_zh": "旺季（5-10月）约08:30-18:30；淡季（11-4月）约09:00-18:00（提前约30分钟停止售票，以官方当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 110,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方微信公众号“嘉峪关关城景区”实名预约或现场售票处核验护照购票（联票旺季约110元、淡季约90元，含关城、悬壁长城、长城第一墩）",
+        "booking_url": null
+      },
+      "intro_short_zh": "明代万里长城西端起点与世界文化遗产组成部分，保存最完整的明代军事防御关隘。",
+      "intro_short_en": "Western terminus of the Ming Dynasty Great Wall and a UNESCO World Heritage site.",
+      "intro_long_zh": "嘉峪关关城始建于明洪武五年（1372年），由内城、外城、瓮城、罗城与城壕五重防御体系构成，扼守河西走廊咽喉与古丝绸之路要冲，素有“天下第一雄关”之称。城楼可远眺祁连雪山与戈壁大漠，西瓮城后檐的“定城砖”与游击将军府为必看看点。",
+      "intro_long_en": "Built in 1372 during the early Ming Dynasty, Jiayuguan Fort guarded the narrow Hexi Corridor throat along the Silk Road. Its layered defense system features an inner fortress, outer wall, barbicans, and moats, with views toward the snow-capped Qilian Mountains and the Gobi Desert.",
+      "visit_minutes": 150,
+      "best_time_zh": "5-10月气候最佳；上午或傍晚光线斜射夯土城墙与祁连雪山层次感最强，戈壁风沙紫外线强需做好防晒防风。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jyg_great_wall_museum",
+      "city": "jiayuguan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "嘉峪关长城博物馆",
+      "name_en": "Jiayuguan Great Wall Museum",
+      "aliases_zh": [
+        "长城博物馆"
+      ],
+      "aliases_en": [
+        "Great Wall Museum of Jiayuguan"
+      ],
+      "address_zh": "甘肃省嘉峪关市嘉峪关文物景区内（关城北侧）",
+      "address_en": "Inside Jiayuguan Cultural Relics Scenic Area (north side of Jiayuguan Fort), Jiayuguan, Gansu",
+      "address_source": null,
+      "district_zh": "关城景区片区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gswbj.gov.cn/a/2020/10/13/6397.html",
+          "https://www.jygcsbwg.cn/channels/channel_48_1.html"
+        ]
+      },
+      "official_url": "https://www.jygcsbwg.cn/channels/channel_48_1.html",
+      "sources": [
+        "https://www.gswbj.gov.cn/a/2020/10/13/6397.html",
+        "https://www.jygcsbwg.cn/channels/channel_48_1.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "紧邻嘉峪关关城，可与关城联游；注意16:30停止入馆，周一闭馆（法定节假日除外）。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，凭有效身份证件/护照现场登记安检入馆",
+        "booking_url": "https://www.jygcsbwg.cn/channels/channel_48_1.html"
+      },
+      "intro_short_zh": "中国首座以长城历史文化为主题的专题博物馆，系统展示历代长城修筑技艺与丝路文物。",
+      "intro_short_en": "China's first museum dedicated specifically to Great Wall history.",
+      "intro_long_zh": "嘉峪关长城博物馆位于关城景区北侧，建筑外形仿古烽火台城堡，系统陈列春秋战国至明清各代长城修筑史料、河西汉简、军备兵器及魏晋墓出土画像砖等文物，非常适合在登临关城前先行系统了解万里长城防御体系。",
+      "intro_long_en": "Designed like an ancient beacon fortress beside Jiayuguan Fort, this thematic museum traces the evolution of the Great Wall across Chinese dynasties through weapons, wooden slips, construction models, and painted Wei-Jin tomb bricks.",
+      "visit_minutes": 60,
+      "best_time_zh": "建议在游览嘉峪关关城前顺路参观，避开周一例行闭馆日。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jyg_overhanging_wall",
+      "city": "jiayuguan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "悬壁长城",
+      "name_en": "Overhanging Great Wall (Xuanbi Great Wall)",
+      "aliases_zh": [
+        "西部八达岭",
+        "黑山悬壁长城"
+      ],
+      "aliases_en": [
+        "Xuanbi Great Wall",
+        "Hanging Great Wall"
+      ],
+      "address_zh": "甘肃省嘉峪关市市区西北约14公里黑山山脊（关城以北约7公里）",
+      "address_en": "Heishan (Black Mountain) Ridge, ~14 km northwest of downtown Jiayuguan (~7 km north of Jiayuguan Fort), Gansu",
+      "address_source": null,
+      "district_zh": "嘉峪关市区西北部黑山峡口",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/202406/06/WS6661765ba31082fc043cb46c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gswbj.gov.cn/a/2026/12/23/30640.html",
+        "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
+        "https://www.chinadaily.com.cn/a/202406/06/WS6661765ba31082fc043cb46c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距嘉峪关关城约7公里，公共交通班次较少，建议与关城、长城第一墩同日包车或打车联游。",
+      "subcategory": "history",
+      "hours_zh": "与嘉峪关文物景区同步，旺季约08:30-18:30，淡季约09:00-18:00（以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 110,
+        "closed_weekdays": [],
+        "booking_channel_zh": "凭嘉峪关文物景区联票（旺季约110元/淡季约90元）入园；单独购票参考价约21元",
+        "booking_url": null
+      },
+      "intro_short_zh": "始筑于明嘉靖年间的黑山暗壁长城，沿45度陡峭山脊攀升，被誉为“西部八达岭”。",
+      "intro_short_en": "Built along the dark ridges of Heishan Mountain in the Ming Dynasty.",
+      "intro_long_zh": "悬壁长城建于明嘉靖十八年（1539-1540年），为嘉峪关军事防御体系北翼“暗壁”的重要段落，顺黑山陡崖拾级而上，远望如凌空倒挂。登顶可俯瞰茫茫戈壁绿洲与石关峡丝路古道，台阶坡度较陡，建议穿着防滑运动鞋。",
+      "intro_long_en": "Constructed around 1539–1540 as the northern wing of Jiayuguan's Ming defense network, the Overhanging Great Wall climbs sharply up the rocky slopes of Black Mountain. Its steep stone stairways reward climbers with commanding views across the Gobi Desert and oasis.",
+      "visit_minutes": 75,
+      "best_time_zh": "下午光线柔和时登城视野极佳；避开正午暴晒及大风沙尘天气。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jyg_south_station",
+      "city": "jiayuguan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "嘉峪关南站（高铁站）",
+      "name_en": "Jiayuguan South Railway Station",
+      "aliases_zh": [
+        "嘉峪关高铁站"
+      ],
+      "aliases_en": [
+        "Jiayuguan Nan Station"
+      ],
+      "address_zh": "甘肃省嘉峪关市文殊镇雄关大道(距市中心约8公里)",
+      "address_en": "Xiongguan Ave, Wenshu Town (~8 km from downtown), Jiayuguan, Gansu",
+      "address_source": null,
+      "district_zh": "文殊镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "注意与市区普速“嘉峪关站”区分；前往敦煌通常需先至柳园南站换乘或从普速嘉峪关站乘直达敦煌动车/普速列车，购票前务必核对12306站名。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jyg_station",
+      "city": "jiayuguan",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "嘉峪关站",
+      "name_en": "Jiayuguan Railway Station",
+      "aliases_zh": [
+        "嘉峪关火车站"
+      ],
+      "aliases_en": [
+        "Jiayuguan Train Station"
+      ],
+      "address_zh": "甘肃省嘉峪关市迎宾路(市区西南部)",
+      "address_en": "Yingbin Rd, southwest downtown Jiayuguan, Gansu",
+      "address_source": null,
+      "district_zh": "市区西南部",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距市中心打车约10分钟，往返嘉峪关关城亦十分便捷。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jyg_wei_jin_tombs",
+      "city": "jiayuguan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "新城魏晋壁画墓（新城墓群）",
+      "name_en": "Xincheng Wei and Jin Dynasties Mural Tombs",
+      "aliases_zh": [
+        "嘉峪关魏晋墓",
+        "地下画廊"
+      ],
+      "aliases_en": [
+        "Wei-Jin Art Gallery",
+        "Jiayuguan Underground Gallery"
+      ],
+      "address_zh": "甘肃省嘉峪关市新城镇戈壁滩（市区东北约18-20公里）",
+      "address_en": "Xincheng Town, ~18–20 km northeast of downtown Jiayuguan, Gansu",
+      "address_source": null,
+      "district_zh": "新城镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/202406/06/WS6661765ba31082fc043cb46c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
+        "https://www.chinadaily.com.cn/a/202406/06/WS6661765ba31082fc043cb46c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "位于市区东北约18-20公里处，建议与前往嘉峪关酒泉机场或半日包车行程结合；墓室内部严格保护彩绘，禁止使用闪光灯及违规拍摄。",
+      "subcategory": "history",
+      "hours_zh": "常规约09:00-17:00（旺季可能延长，以景区现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 31,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票处现场购票或通过主流旅游平台预订（参考票价约31元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "被誉为“地下画廊”的魏晋砖室壁画墓群，留存《驿使图》等丝路生活画卷。",
+      "intro_short_en": "Underground Art Gallery of 3rd–5th century brick tombs with vivid Silk Road murals.",
+      "intro_long_zh": "新城魏晋壁画墓群分布于嘉峪关市东北新城镇戈壁之上，出土数百幅魏晋十六国时期彩绘画像砖。壁画内容高度写实，涵盖农耕、采桑、狩猎、宴饮、烤肉及中国邮政标志原型《驿使图》，被学界誉为河西走廊与丝绸之路社会生活的百科全书。",
+      "intro_long_en": "Scattered across the Gobi northeast of Jiayuguan, the Xincheng tombs date to the 3rd–5th centuries and feature hundreds of painted clay bricks depicting farming, silk harvesting, feasting, skewered-meat roasting, and the iconic Postal Courier painting.",
+      "visit_minutes": 60,
+      "best_time_zh": "全年均可参观；墓室位于地下常年阴凉，夏季入内可备薄外套，且须包车或打车往返。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

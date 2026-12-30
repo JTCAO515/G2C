@@ -1,0 +1,983 @@
+{
+  "version": "g2c-places.1",
+  "city": "quanzhou",
+  "places": [
+    {
+      "id": "pl_qz_crowne_plaza_riverview",
+      "city": "quanzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "泉州滨江皇冠假日酒店",
+      "name_en": "Crowne Plaza Quanzhou Riverview",
+      "aliases_zh": [
+        "泉州皇冠假日酒店",
+        "鲤城皇冠假日"
+      ],
+      "aliases_en": [
+        "Crowne Plaza Quanzhou"
+      ],
+      "address_zh": "福建省泉州市鲤城区江滨南路2233号",
+      "address_en": "No. 2233 Jiangbin South Road, Licheng District, Quanzhou, Fujian",
+      "address_source": "official",
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/quanzhou/jjnrq/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/quanzhou/jjnrq/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/us/en/quanzhou/jjnrq/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "泉州暂无城市地铁，往返古城建议打车/网约车跨江直达；按规范不填第三方实时房价，price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "鲤城区晋江畔IHG皇冠假日酒店，紧靠古城西街与开元寺的国际五星之选。",
+      "intro_short_en": "Riverside IHG Crowne Plaza in Licheng District with quick hops to Kaiyuan Temple.",
+      "intro_long_zh": "位于泉州古城所在的鲤城区江滨南路2233号，29层高楼坐拥晋江江景，配备室内泳池、健身中心与全日制及中式餐厅。相比位于东海CBD的酒店，跨江打车前往西街、开元寺及涂门街世遗点更为近便，隶属洲际酒店集团（IHG），提供英文官网直订、国际信用卡担保与英语前台。",
+      "intro_long_en": "Rising 29 stories along the Jinjiang River at 2233 Jiangbin South Road in historic Licheng District, Crowne Plaza Quanzhou Riverview pairs IHG's international standards—indoor pool, fitness center, and river-view dining—with convenient taxi access to Kaiyuan Temple, West Street, and UNESCO old-town sites. Full English booking and foreign card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "IHG国际高端品牌，英语前台与外宾护照入住流程规范顺畅",
+        "international_brand": "IHG One Rewards / Crowne Plaza",
+        "evidence_zh": "IHG 全球英文官网物业页（jjnrq）确认鲤城区江滨南路2233号地址与外宾直订",
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/quanzhou/jjnrq/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_guanyue_temple",
+      "city": "quanzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "通淮关岳庙",
+      "name_en": "Tonghuai Guanyue Temple",
+      "aliases_zh": [
+        "泉州关岳庙",
+        "涂门关帝庙",
+        "泉州关帝庙"
+      ],
+      "aliases_en": [
+        "Quanzhou Guanyue Temple",
+        "Guan-Yue Temple"
+      ],
+      "address_zh": "福建省泉州市鲤城区涂门街（通淮关岳庙，紧邻清净寺）",
+      "address_en": "Tumen Street (steps from Qingjing Mosque), Licheng District, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.quanzhou.gov.cn/lyb/lysy/zjsm/200808/t20080811_3510.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/lyb/lysy/zjsm/200808/t20080811_3510.htm",
+        "https://www.quanzhou.gov.cn/lyb/lytj/rmjdtj/202202/t20220224_2699972.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "庙内香火极旺、烟雾较浓，哮喘或烟味敏感旅客建议在殿外庭院欣赏彩绘与屋脊剪瓷雕；入殿请勿跨踩门槛或妨碍信众祭拜。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费开放无需预约，直接步行入庙参观",
+        "booking_url": null
+      },
+      "intro_short_zh": "福建现存最大武庙、泉州香火最旺的闽南民间信仰殿堂，与清净寺仅百米相邻。",
+      "intro_short_en": "Fujian's largest martial temple—vibrant Minnan incense culture steps from a mosque.",
+      "intro_long_zh": "坐落于涂门街、与千年清净寺仅百余米相邻的福建省现存最大武庙，主祀关羽与岳飞，由武成殿、三义庙、崇先殿三座并排古建构成。屋脊剪瓷雕龙凤栩栩如生，殿内留存宋代朱熹《正气》、明代张瑞图《充塞天地》古匾。常年香烟缭绕、博杯求签声不绝，是感受泉州“半城烟火半城仙”活态民俗的震撼窗口。",
+      "intro_long_en": "Just steps east of 11th-century Qingjing Mosque on Tumen Street, Fujian's largest martial temple honors heroes Guan Yu and Yue Fei beneath dazzling Minnan cut-porcelain roof dragons and historic Song–Ming calligraphy plaques. Constantly alive with incense clouds and clattering wooden divination blocks, it showcases Quanzhou's famed religious coexistence.",
+      "visit_minutes": 45,
+      "best_time_zh": "清晨或傍晚亮灯时屋脊剪瓷雕在灯影与香烟中极具视觉冲击力，顺步串联清净寺与府文庙",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_hilton_riverside",
+      "city": "quanzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "泉州泉商希尔顿酒店",
+      "name_en": "Hilton Quanzhou Riverside",
+      "aliases_zh": [
+        "泉州希尔顿酒店",
+        "泉商希尔顿"
+      ],
+      "aliases_en": [
+        "Hilton Quanzhou"
+      ],
+      "address_zh": "福建省泉州市晋江市滨江路999号",
+      "address_en": "No. 999 Binjiang Road, Jinjiang, Quanzhou, Fujian",
+      "address_source": "official",
+      "district_zh": "晋江市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/jjnqchi-hilton-quanzhou-riverside/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/jjnqchi-hilton-quanzhou-riverside/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/jjnqchi-hilton-quanzhou-riverside/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "位于晋江滨江一侧，进泉州古城西街须过刺桐大桥或田安大桥打车前往；按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "晋江南岸希尔顿国际江景五星酒店，顺连晋江国际机场与泉州古城。",
+      "intro_short_en": "Upscale riverfront Hilton bridging Jinjiang International Airport and old Quanzhou.",
+      "intro_long_zh": "位于晋江市滨江路999号，临水远眺晋江与泉州中心城区，距泉州晋江国际机场及晋江五店市传统街区约15-20分钟车程，跨江进入泉州古城亦仅约10余分钟。配备室内泳池、健身中心及闽南/粤菜餐厅，支持希尔顿英文官网直订、国际信用卡与英语前台服务。",
+      "intro_long_en": "Overlooking the Jinjiang River at 999 Binjiang Road, Hilton Quanzhou Riverside sits conveniently between Quanzhou Jinjiang International Airport (JJN) and historic downtown (~10–15 min across the river). Offers contemporary rooms, indoor pool, Minnan/Cantonese dining, English front desk, and full global card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "希尔顿国际商旅服务体系，英语前台沟通与外卡支付可靠",
+        "international_brand": "Hilton Honors",
+        "evidence_zh": "Hilton 全球英文官网物业页（jjnqchi）确认晋江市滨江路999号地址与设施",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/jjnqchi-hilton-quanzhou-riverside/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_intercontinental",
+      "city": "quanzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "泉州泰禾洲际酒店",
+      "name_en": "InterContinental Quanzhou",
+      "aliases_zh": [
+        "泉州洲际酒店",
+        "泰禾洲际"
+      ],
+      "aliases_en": [
+        "InterContinental Quanzhou Hotel"
+      ],
+      "address_zh": "福建省泉州市丰泽区丰海路1005号",
+      "address_en": "No. 1005 Fenghai Road, Fengze District, Quanzhou, Fujian",
+      "address_source": "official",
+      "district_zh": "丰泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/quanzhou/jjnqc/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/quanzhou/jjnqc/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/quanzhou/jjnqc/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "紧邻东海与蟳埔村，如以古城步行深度游为主也可考虑鲤城江滨皇冠假日；按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "东海滨水IHG旗舰洲际奢华酒店，毗邻蟳埔渔村与泰禾商圈。",
+      "intro_short_en": "Quanzhou's flagship luxury InterContinental overlooking the river near Xunpu.",
+      "intro_long_zh": "坐落于丰泽区丰海路1005号东海泰禾广场旁，面朝晋江入海口，拥有290间宽敞江景与城景客房、26层洲际行政俱乐部、恒温泳池、水疗中心及彩丰楼中餐厅。驱车前往蟳埔村极近（约5-10分钟），打车赴古城西街约20分钟，支持IHG英文官网直订、国际信用卡与成熟英语礼宾。",
+      "intro_long_en": "Standing at 1005 Fenghai Road in Fengze's waterfront Tahoe Plaza district, InterContinental is Quanzhou's premier five-star luxury stay with 290 river- and city-view rooms, 26th-floor Club InterContinental, indoor pool, spa, and Cai Feng Lou restaurant. Just minutes from Xunpu Village and ~20 min by taxi from historic West Street.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "泉州国际顶奢接待标杆，英语礼宾与外卡结算完善",
+        "international_brand": "IHG One Rewards / InterContinental",
+        "evidence_zh": "IHG 全球英文官网物业页（jjnqc）确认丰泽区丰海路1005号地址、290间客房及外宾直订",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/quanzhou/jjnqc/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_jjn",
+      "city": "quanzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "泉州晋江国际机场",
+      "name_en": "Quanzhou Jinjiang International Airport",
+      "aliases_zh": [
+        "晋江机场",
+        "泉州机场"
+      ],
+      "aliases_en": [
+        "Jinjiang Airport",
+        "Quanzhou Airport",
+        "JJN Airport"
+      ],
+      "address_zh": "福建省泉州市晋江市和平中路（泉州晋江国际机场）",
+      "address_en": "Heping Middle Road, Jinjiang, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "晋江市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.qzair.com/",
+          "https://www.nia.gov.cn/n897453/c1688948/content.html",
+          "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/kaglc/zwdt/202501/t20250114_6700209.htm"
+        ]
+      },
+      "official_url": "https://www.qzair.com/",
+      "sources": [
+        "https://www.qzair.com/",
+        "https://www.nia.gov.cn/n897453/c1688948/content.html",
+        "https://www.nia.gov.cn/n897453/c1722957/content.html",
+        "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/kaglc/zwdt/202501/t20250114_6700209.htm",
+        "https://jtj.quanzhou.gov.cn/zfxxgkzl/xxgkml/xzxk/202512/t20251203_3237455.htm",
+        "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "国家移民管理局官网（240h新增21口岸明确列出泉州晋江国际机场及57国名单）、福建省商务厅及泉州机场官网核实。",
+      "hub_type": "airport",
+      "code": "JJN",
+      "terminals": [
+        {
+          "name": "主航站楼（国内及国际/地区）",
+          "note_zh": "单一体量紧凑航站楼，国内与国际/港澳台值机及边检集中布局，步行转乘距离短",
+          "note_en": "Compact integrated terminal serving both domestic and international/regional flights with short walking distances."
+        }
+      ],
+      "to_city_zh": [
+        "出租车/网约车：距古城西街与开元寺仅约12-15公里，常规车程约20-30分钟，最省时便捷。",
+        "机场公交：K602路连泉州站、K604路连市区城东方向、K607路串联泉州南站与机场并设深夜衔接班次。"
+      ],
+      "to_city_en": [
+        "Taxi/Didi: Fastest option—only ~12–15 km (~20–30 min) to West Street and Kaiyuan Temple.",
+        "Public Buses: Routes K602 (to Quanzhou Station), K604 (downtown), and K607 (linking Quanzhou South HSR Station with late-night service)."
+      ],
+      "foreigner_tips_zh": [
+        "符合57国条件的过境旅客持确定日期座位的240小时内联程客票，可在JJN口岸办理240小时过境免签游览福建全省及规定跨省区域。",
+        "泉州无地铁，若携大件行李进古城西街，请将网约车定位至古城外围主干道（如钟楼/西街东口/新华北路）再转乘2元“小白”电瓶车。"
+      ],
+      "foreigner_tips_en": [
+        "Eligible travelers from 57 nations with confirmed onward international tickets within 240 hours can enter visa-free at JJN and travel across Fujian and approved provinces.",
+        "Quanzhou has no metro—take a taxi/Didi to the old-town rim (Bell Tower or Xinhua Rd) and hop onto a 2 CNY 'Xiao Bailong' electric shuttle inside narrow alleys."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_kaiyuan_temple",
+      "city": "quanzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "泉州开元寺与东西塔",
+      "name_en": "Quanzhou Kaiyuan Temple & Twin Stone Pagodas",
+      "aliases_zh": [
+        "开元寺",
+        "泉州东西塔",
+        "镇国塔与仁寿塔"
+      ],
+      "aliases_en": [
+        "Kaiyuan Temple Quanzhou",
+        "East and West Pagodas"
+      ],
+      "address_zh": "福建省泉州市鲤城区西街（泉州开元寺）",
+      "address_en": "West Street (Kaiyuan Temple), Licheng District, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1561/",
+          "https://www.quanzhou.gov.cn/lyb/lysy/zjsm/201510/t20151024_176899.htm"
+        ]
+      },
+      "official_url": "https://www.quanzhou.gov.cn/lyb/lysy/zjsm/201510/t20151024_176899.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/lyb/lysy/zjsm/201510/t20151024_176899.htm",
+        "https://whc.unesco.org/en/list/1561/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守免费官渠红线（partner_links: false, official_only: true）。寺院原独立站点 qzdkys.com 实测不可达，主来源引用泉州市政府官网及UNESCO #1561；注意寺内古船陈列馆每逢周一及农历二十六闭馆。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费开放无需购票（大型节假日偶有官方限流预约，出行前留意“泉州文旅”公告）",
+        "booking_url": null
+      },
+      "intro_short_zh": "UNESCO世遗#1561头号名刹，唐代千年古刹与全国最高宋代孪生石塔。",
+      "intro_short_en": "UNESCO #1561 flagship Tang temple crowned by China's tallest twin Song pagodas.",
+      "intro_long_zh": "始建于唐垂拱二年（686年）的福建最大佛教寺院，是泉州古城无可争议的视觉与精神地标。必看四大国宝：中国现存最高的南宋石构双塔“东西塔”（镇国塔与仁寿塔，西塔浮雕藏有宋代猴行者像）、百柱大雄宝殿梁间24尊妙音鸟飞天乐伎、北宋甘露戒坛与1300余年古桑树；寺内亦设展示宋代出土海船的古船陈列馆。",
+      "intro_long_en": "Founded in 686 CE and anchored at the heart of UNESCO World Heritage site #1561, Fujian's largest Buddhist temple is crowned by China's tallest pair of surviving Song-dynasty stone pagodas (Zhenguo East & Renshou West). Marvel at 24 winged celestial musicians in the 100-pillar Main Hall, a 1,300-year-old mulberry tree, and the Song Shipwreck Pavilion inside the grounds (free entry).",
+      "visit_minutes": 120,
+      "best_time_zh": "清晨07:00-09:00人少清幽、红墙光影绝佳，午后移步西街周边天台远眺东西双塔日落",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_luoyang_bridge",
+      "city": "quanzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "洛阳桥",
+      "name_en": "Luoyang Bridge (Wan'an Bridge)",
+      "aliases_zh": [
+        "万安桥",
+        "泉州洛阳桥"
+      ],
+      "aliases_en": [
+        "Wan'an Bridge",
+        "Luoyang Ancient Stone Bridge"
+      ],
+      "address_zh": "福建省泉州市洛江区万安街道洛阳江入海口（洛阳桥）",
+      "address_en": "Luoyang River Estuary, Wan'an Subdistrict, Luojiang District, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "洛江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1561/",
+          "https://www.quanzhou.gov.cn/lyb/lswh/zdww/201510/t20151024_176932.htm"
+        ]
+      },
+      "official_url": "https://www.quanzhou.gov.cn/lyb/lswh/zdww/201510/t20151024_176932.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/lyb/lswh/zdww/201510/t20151024_176932.htm",
+        "https://whc.unesco.org/en/list/1561/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "退潮时可见船形桥墩与牡蛎附着石基细节，涨潮时江面开阔如海；桥面为古老花岗岩大石板，请穿防滑平底鞋。",
+      "subcategory": "history",
+      "hours_zh": "古桥全天免费开放（桥南蔡襄祠等配套文博场所仅日间开放）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "露天历史古桥全天免费步行游览，无需预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "北宋蔡襄筑建的中国现存最早跨海梁式石桥，UNESCO#1561种蛎固基奇迹。",
+      "intro_short_en": "11th-century Song sea-crossing stone beam bridge (UNESCO #1561) stabilized by oysters.",
+      "intro_long_zh": "原名万安桥，由北宋名臣兼书法家蔡襄于1053–1059年主持修筑，全长731.29米，设44座船形石墩与宋代石塔、武士造像，入选UNESCO世界遗产#1561。其独创“筏形基础”与首开世界生物工程先河的“种蛎固基法”（利用牡蛎胶结加固桥基）堪称奇迹；桥南蔡襄祠内更存文、书、刻三绝的《万安桥记》石碑。",
+      "intro_long_en": "Built 1053–1059 CE by famed Northern Song governor and calligrapher Cai Xiang, this 731-meter UNESCO #1561 marvel is China's earliest surviving sea-crossing stone beam bridge. Its 44 boat-shaped piers pioneered raft foundations and biological engineering—cultivating oysters to cement the underwater masonry. Free 24/7; check tides to spot mudflats and mangroves.",
+      "visit_minutes": 90,
+      "best_time_zh": "晴日傍晚16:30-18:30漫步古石桥赏洛阳江红树林落日与晚霞，顺访桥南古街",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_marionette_theater",
+      "city": "quanzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "泉州市木偶剧团·提线木偶戏",
+      "name_en": "Quanzhou Marionette Theater (String Puppetry Show)",
+      "aliases_zh": [
+        "泉州木偶剧院",
+        "泉州提线木偶戏",
+        "泉州市提线木偶戏传承保护中心"
+      ],
+      "aliases_en": [
+        "Quanzhou Puppet Theater",
+        "Fujian String Puppetry"
+      ],
+      "address_zh": "福建省泉州市丰泽区泉山路355号（泉州市木偶剧院）",
+      "address_en": "No. 355 Quanshan Road (Quanzhou Marionette Theater), Fengze District, Quanzhou",
+      "address_source": "official",
+      "district_zh": "丰泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cnqzmt.cn/",
+          "https://ich.unesco.org/en/BSP/strategy-for-training-coming-generations-of-fujian-puppetry-practitioners-00592"
+        ]
+      },
+      "official_url": "https://www.cnqzmt.cn/",
+      "sources": [
+        "https://www.cnqzmt.cn/",
+        "https://www.cnqzmt.cn/contact.html",
+        "https://www.cnqzmt.cn/lianxiwomen/zaixiangoupiao",
+        "https://www.quanzhou.gov.cn/lyb/csrl/202505/t20250526_3173101.htm",
+        "https://ich.unesco.org/en/BSP/strategy-for-training-coming-generations-of-fujian-puppetry-practitioners-00592"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方惠民票价分30/50/80元三档（price_cny 记起价30元），须经剧团官方微信渠道提前购票；官网实测明确提示“请勿佩戴簪花或携带食品饮料入场”，以免遮挡后排视线。",
+      "subcategory": "show",
+      "hours_zh": "按剧团排期定时开演（单场约60分钟，开演前15分钟开始检票，具体场次见官方小程序）",
+      "hours_source": "https://www.quanzhou.gov.cn/lyb/csrl/202505/t20250526_3173101.htm",
+      "intro_short_zh": "UNESCO非遗千年提线木偶绝技，30元起看国家级院团60分钟经典折子戏。",
+      "intro_short_en": "UNESCO-recognized string puppetry mastery—60-min live classics from 30 CNY.",
+      "intro_long_zh": "古称“悬丝傀儡”、唐末五代即盛行泉州的国家级非遗瑰宝，列入联合国教科文组织非遗保护优秀实践名册。60分钟专场荟萃《小沙弥下山》《钟馗醉酒》《驯猴》等经典折子戏，艺师指尖操控十余至三十余根悬丝，木偶拔剑、倒酒、挥毫活灵活现，极具肢体喜剧张力，外宾零中文门槛也能拍案叫绝。",
+      "intro_long_en": "Dating back to the Tang–Five Dynasties and honored on UNESCO's Intangible Cultural Heritage Register, Quanzhou's state marionette troupe brings wooden puppets astonishingly alive on dozens of fine strings—pouring wine, juggling, and tumbling across 60-minute highlight reels (30/50/80 CNY). Highly visual and hilarious even without Mandarin; book early via official WeChat only and remove Xunpu flower headdresses before entering.",
+      "booking": "required",
+      "booking_channel_zh": "微信“泉州市提线木偶戏传承保护中心”官方公众号菜单小程序购票",
+      "duration_minutes": 60,
+      "language_support": false,
+      "price_cny": 30,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_qingjing_mosque",
+      "city": "quanzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "泉州清净寺（艾苏哈卜大清真寺）",
+      "name_en": "Qingjing Mosque (Ashab Mosque)",
+      "aliases_zh": [
+        "清净寺",
+        "艾苏哈卜寺",
+        "泉州清真寺"
+      ],
+      "aliases_en": [
+        "Ashab Mosque",
+        "Quanzhou Mosque"
+      ],
+      "address_zh": "福建省泉州市鲤城区涂门街中段（清净寺）",
+      "address_en": "Middle Section of Tumen Street, Licheng District, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1561/",
+          "https://www.quanzhou.gov.cn/lyb/lytj/rmjdtj/202202/t20220224_2699972.htm"
+        ]
+      },
+      "official_url": "https://www.quanzhou.gov.cn/lyb/lytj/rmjdtj/202202/t20220224_2699972.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/lyb/lytj/rmjdtj/202202/t20220224_2699972.htm",
+        "https://whc.unesco.org/en/list/1561/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "涂门街中段由西向东串联府文庙、清净寺与关岳庙，可半小时步行领略儒释道伊多元共生；现场象征性门票（参考约3元）及每日确切开闭时间以山门公示为准。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [
+          5
+        ],
+        "booking_channel_zh": "山门现场购象征性低额门票入园（无需网上预约，周五不对外开放观光）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于北宋1009年的中国最古石构阿拉伯清真寺，UNESCO#1561多元见证。",
+      "intro_short_en": "China's oldest surviving stone Arab-style mosque (1009 CE), UNESCO #1561.",
+      "intro_long_zh": "始建于北宋大中祥符二年（1009年）、仿叙利亚大马士革伊斯兰教礼拜堂风格以辉绿岩与花岗岩垒砌而成，入选UNESCO世界遗产#1561。巍峨的阿拉伯穹窿门楼、刻满《古兰经》阿拉伯文石刻的奉天坛露天残壁与明代敕谕碑，无声诉说宋元“刺桐港”阿拉伯商团云集的全球贸易盛景，步行数分钟即连府文庙与关岳庙。",
+      "intro_long_en": "Built in 1009 CE during the Northern Song dynasty using green diabase and granite after Damascus models, Qingjing (Ashab) Mosque is China's oldest surviving Arab-style mosque and a flagship UNESCO #1561 monument. Its towering vaulted portal and open-air stone prayer hall etched with Quranic calligraphy evoke Zayton's cosmopolitan medieval port. Dress modestly and avoid Fridays (closed to tourists for prayers).",
+      "visit_minutes": 45,
+      "best_time_zh": "避开每周五（宗教礼拜不对外开放），选择晴朗上午拍摄辉绿岩石拱门与奉天坛蓝天光影",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_qingyuan_mountain",
+      "city": "quanzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "清源山风景名胜区与老君岩",
+      "name_en": "Qingyuan Mountain Scenic Area & Laozi Stone Statue",
+      "aliases_zh": [
+        "清源山",
+        "老君岩造像",
+        "清源山老君岩"
+      ],
+      "aliases_en": [
+        "Qingyuan Mountain",
+        "Statue of Lao Tze",
+        "Laojunyan"
+      ],
+      "address_zh": "福建省泉州市丰泽区泉山路（清源山风景名胜区）",
+      "address_en": "Quanshan Road (Qingyuan Mountain Scenic Area), Fengze District, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "丰泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qysfjq.com/english/",
+          "https://whc.unesco.org/en/list/1561/"
+        ]
+      },
+      "official_url": "https://www.qysfjq.com/english/",
+      "sources": [
+        "https://www.qysfjq.com/english/",
+        "https://www.qysfjq.com/default.aspx",
+        "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/201912/t20191227_5170412.htm",
+        "https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/ztzl/qys/zwxx/202008/t20200806_2399396.htm",
+        "https://whc.unesco.org/en/list/1561/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "福建省发改委官方文件（闽发改服价〔2019〕776号，HTTP 200）明确主景区70元、九日山25元、灵山15元、三景区联票80元且严禁捆绑；台风暴雨天可能临时闭园。",
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票口或“清源山风景区”官方公众号凭有效证件购票（主景区70元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "泉州5A名山与UNESCO#1561宋代花岗岩老君岩巨像，半山品茶俯瞰全城。",
+      "intro_short_en": "5A scenic peak with UNESCO #1561 Song-era granite Laozi statue & panoramic tea views.",
+      "intro_long_zh": "雄踞泉州城北的国家5A级名山（面积62平方公里），核心国宝“老君岩造像”入选UNESCO世界遗产#1561——由整块天然花岗岩雕成的宋代老子坐像高5.63米、宽8.01米，慈祥浑厚，距主入口仅数分钟平路步程。继续登山可访弘一法师舍利塔、米芾“第一山”题刻与儒释道三教并存的南台岩，或在半山露台品一泡铁观音俯瞰泉州城。",
+      "intro_long_en": "Rising directly north of downtown, 5A Qingyuan Mountain guards one of UNESCO #1561's finest treasures: the Song-dynasty Statue of Lao Tze—a serene 5.63m-tall figure carved from a single natural granite boulder just minutes inside the main gate (70 CNY main ticket; 80 CNY 3-site combo). Continue up granite trails past Buddhist-Taoist-Confucian shrines and open-air tea pavilions overlooking Quanzhou.",
+      "visit_minutes": 180,
+      "best_time_zh": "上午避开正午酷热或傍晚16:00上山看老君岩，再去南台岩茶座赏泉州城日落与华灯",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_maritime_museum",
+      "city": "quanzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "泉州海外交通史博物馆",
+      "name_en": "Quanzhou Maritime Museum (Museum of Overseas Communications History)",
+      "aliases_zh": [
+        "泉州海交馆",
+        "海交馆",
+        "伊斯兰文化陈列馆"
+      ],
+      "aliases_en": [
+        "Quanzhou Haijiaoguan",
+        "Museum of Overseas Communications History"
+      ],
+      "address_zh": "福建省泉州市丰泽区东湖街425号",
+      "address_en": "No. 425 Donghu Street, Fengze District, Quanzhou, Fujian",
+      "address_source": "official",
+      "district_zh": "丰泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.quanzhou.gov.cn/lyb/lysy/bwgq/201510/t20151025_176955.htm",
+          "http://www.qzhjg.cn/"
+        ]
+      },
+      "official_url": "https://www.quanzhou.gov.cn/lyb/lysy/bwgq/201510/t20151025_176955.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/lyb/lysy/bwgq/201510/t20151025_176955.htm",
+        "http://www.qzhjg.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "馆方独立官网 http://www.qzhjg.cn/ 仅支持HTTP（实测200并核验东湖街425号、09:00-17:30及农历二十六古船馆闭馆细则），故 official_url 引用HTTPS泉州市政府页、hours_source 留 null 并在 sources 保留官网链接；严守 partner_links: false。",
+      "subcategory": "museum",
+      "hours_zh": "东湖街主馆周二至周日09:00-17:30（17:00停止入场），法定节假日延时至19:00（18:30停止入场），周一闭馆；开元寺内古船馆逢农历二十六闭馆",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信“泉州海外交通史博物馆”官方公众号免费实名预约（带护照原件核验）",
+        "booking_url": null
+      },
+      "intro_short_zh": "全国唯一海丝交通史专题一级博物馆，免费看宗教石刻与宋元大港传奇。",
+      "intro_short_en": "China's sole maritime-history museum—free world-class religious stone carvings.",
+      "intro_long_zh": "读懂宋元“东方第一大港”刺桐城（Zayton）的首选必访博物馆，免费开放。东湖街主馆外形宛如扬帆海船，镇馆陈列包括举世罕见的泉州宗教石刻馆（荟萃宋元阿拉伯文伊斯兰碑刻、古基督教景教天使墓碑、印度教湿婆神像与摩尼教遗存）及中国古代船模馆；开元寺内另设古船分馆展示1974年出土的宋代远洋巨船。",
+      "intro_long_en": "Essential context for understanding UNESCO Quanzhou's medieval global port ('Zayton'). Free to enter (official channels only; closed Mondays), the sail-shaped Donghu Street main building houses an astonishing Religious Stone Carvings Hall featuring Song–Yuan Arabic tombstones, Nestorian Christian angel reliefs, and Hindu carvings, plus historic ship models. Its separate Song Shipwreck annex sits inside Kaiyuan Temple.",
+      "visit_minutes": 120,
+      "best_time_zh": "安排在游览泉州古城世遗点之前首站打卡，建立宋元海上丝绸之路完整历史框架",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_south_station",
+      "city": "quanzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "泉州南站",
+      "name_en": "Quanzhou South Railway Station",
+      "aliases_zh": [
+        "福厦高铁泉州南站",
+        "晋江泉州南站"
+      ],
+      "aliases_en": [
+        "Quanzhounan Railway Station",
+        "Quanzhou South HSR Station"
+      ],
+      "address_zh": "福建省泉州市晋江市永和镇（福厦高铁泉州南站）",
+      "address_en": "Yonghe Town, Jinjiang, Quanzhou, Fujian (Fuzhou–Xiamen HSR)",
+      "address_source": null,
+      "district_zh": "晋江市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202404/t20240410_6426819.htm"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html",
+        "https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202404/t20240410_6426819.htm",
+        "https://www.jinjiang.gov.cn/xxgk/jjyw/202212/t20221208_2820377.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "福建省交通运输厅官网（HTTP 200）及12306核实福厦高铁泉州南站位置与公交衔接保障。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出租车/网约车：往泉州古城西街/开元寺约40-50分钟；往泉州晋江国际机场约20-25分钟。",
+        "公交接驳：K603路往返泉州市区方向，K607路途经泉州晋江国际机场并设深夜衔接班次，另有多条往晋江梧林/五店市专线。"
+      ],
+      "to_city_en": [
+        "Taxi/Didi: ~40–50 minutes to old Quanzhou (West Street/Kaiyuan Temple) or ~20–25 minutes to JJN Airport.",
+        "Public Bus: K603 toward downtown Quanzhou and K607 via JJN Airport (with late-night runs), plus direct buses to Wulin Traditional Village."
+      ],
+      "foreigner_tips_zh": [
+        "泉州现有“泉州站”“泉州南站”“泉州东站”三座高铁站：直奔古城西街首选“泉州站”；若订到“泉州南站”请务必多留45分钟打车进城时间！",
+        "12306购票后持护照原件刷证或走人工通道检票进站。"
+      ],
+      "foreigner_tips_en": [
+        "Quanzhou has three HSR stations (Quanzhou, Quanzhou South, Quanzhou East)—pick 'Quanzhou' for old town; budget 45+ extra minutes if arriving at Quanzhou South.",
+        "Carry your original booking passport for ticket gates and allow buffer time for taxis."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_station",
+      "city": "quanzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "泉州站",
+      "name_en": "Quanzhou Railway Station",
+      "aliases_zh": [
+        "泉州动车站",
+        "泉州火车站"
+      ],
+      "aliases_en": [
+        "Quanzhou Train Station",
+        "Quanzhou HSR Station"
+      ],
+      "address_zh": "福建省泉州市丰泽区北峰街道普贤路（泉州站）",
+      "address_en": "Puxian Road, Beifeng Subdistrict, Fengze District, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "丰泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html",
+          "https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/qzdt/qzyw/201710/t20171026_563809.htm"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html",
+        "https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202404/t20240410_6426819.htm",
+        "https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/qzdt/qzyw/201710/t20171026_563809.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "泉州市政府官网核实古城蓝白“小白”电瓶观光车运营机制，福建省交运厅与12306核实泉州站枢纽地位。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出租车/网约车：至清源山约10分钟，至古城西街/开元寺约20分钟（节假日古城外围易缓行）。",
+        "公交专线：K1路、3路、K602路（往晋江机场）等多线密集发车直通市区与古城边缘。",
+        "古城内接驳：进入古城6平方公里核心区后，随时招手乘坐2元一票制蓝白电瓶车“小白”串联各大世遗点。"
+      ],
+      "to_city_en": [
+        "Taxi/Didi: ~10 min to Qingyuan Mountain and ~20 min to West Street/Kaiyuan Temple.",
+        "Public Bus: Frequent routes including K1, Bus 3, and K602 (to JJN Airport) serve downtown.",
+        "Old-Town Shuttles: Inside the ~6 sq km historic core, flag down 2 CNY blue-and-white 'Xiao Bailong' (小白) electric shuttles on demand."
+      ],
+      "foreigner_tips_zh": [
+        "订厦门/福州往返泉州高铁时，请优先认准“泉州”站（而非泉州南或泉州东），可节省近半小时地面交通。",
+        "古城内“小白”电瓶车招手即停、上车刷支付宝/微信乘车码或投币2元，也可直接把中文景点名给司机看，极省脚力。"
+      ],
+      "foreigner_tips_en": [
+        "Always search for 'Quanzhou' (泉州) rather than Quanzhou South/East when booking trains from Xiamen or Fuzhou to save ~30 min of road transfer.",
+        "In the old town, flag any 'Xiao Bailong' (小白) mini electric shuttle, show the Chinese landmark name, and pay 2 CNY via Alipay/WeChat QR or cash."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_west_street",
+      "city": "quanzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "泉州西街与钟楼",
+      "name_en": "Quanzhou West Street & Bell Tower",
+      "aliases_zh": [
+        "西街",
+        "泉州钟楼",
+        "西街历史街区"
+      ],
+      "aliases_en": [
+        "West Street Quanzhou",
+        "Quanzhou Bell Tower"
+      ],
+      "address_zh": "福建省泉州市鲤城区西街（东起泉州钟楼，西至开元寺及城西路）",
+      "address_en": "West Street (from Bell Tower west past Kaiyuan Temple), Licheng District, Quanzhou",
+      "address_source": null,
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.quanzhou.gov.cn/lyb/lysy/mnjz/201510/t20151024_176940.htm",
+          "https://www.quanzhou.gov.cn/lyb/lyxw/202208/t20220830_2769899.htm"
+        ]
+      },
+      "official_url": "https://www.quanzhou.gov.cn/lyb/lysy/mnjz/201510/t20151024_176940.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/lyb/lysy/mnjz/201510/t20151024_176940.htm",
+        "https://www.quanzhou.gov.cn/lyb/lyxw/202208/t20220830_2769899.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "东段（钟楼至开元寺）节假日傍晚极度拥挤，建议走象峰巷、井亭巷等平行小巷并留意“小白”电瓶车接驳点。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放（沿街老字号小吃、咖啡天台与文创铺通常营业至22:00左右）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式历史文化街区，全天免费自由漫步",
+        "booking_url": null
+      },
+      "intro_short_zh": "东起钟楼的泉州最古烟火老街，串联开元寺东西塔、红砖古厝与天台落日。",
+      "intro_short_en": "Quanzhou's oldest living street linking Bell Tower, Kaiyuan Temple & rooftop views.",
+      "intro_long_zh": "自唐宋沿用至今、泉州中心城区保存最完整的活态古街区，东端以1934年白色西式钟楼为界，向西串起开元寺、东西双塔、城心塔、南洋洋楼与红砖燕尾脊古大厝。主街热闹喧嚣、小吃云集，但真正精华藏在象峰巷、旧馆驿、三朝巷等静谧支巷及可平视东西塔日落的屋顶咖啡天台。",
+      "intro_long_en": "Quanzhou's oldest historic thoroughfare stretches west from the landmark 1934 white Bell Tower past Kaiyuan Temple, red-brick Minnan courtyards, and Republican-era shophouses. While the main strip buzzes with street snacks and evening lanterns, slip into quiet side alleys like Xiangfeng Lane or climb a rooftop terrace café at dusk for unforgettable eye-level views of the Twin Pagodas.",
+      "visit_minutes": 150,
+      "best_time_zh": "傍晚17:00登上西街天台拍东西塔落日，入夜漫步花灯下的西街并拐入中山路骑楼",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_xunpu_village",
+      "city": "quanzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "蟳埔民俗文化村（簪花围与蚵壳厝）",
+      "name_en": "Xunpu Fishing Village (Zanhua Flower Headdress & Oyster-Shell Houses)",
+      "aliases_zh": [
+        "蟳埔村",
+        "蟳埔女簪花围",
+        "蚵壳厝"
+      ],
+      "aliases_en": [
+        "Xunpu Village",
+        "Zanhuawei Village"
+      ],
+      "address_zh": "福建省泉州市丰泽区东海街道蟳埔社区",
+      "address_en": "Xunpu Community, Donghai Subdistrict, Fengze District, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "丰泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.quanzhou.gov.cn/lyb/lyxw/202612/t20261202_3348247.htm"
+        ]
+      },
+      "official_url": "https://www.quanzhou.gov.cn/lyb/lyxw/202612/t20261202_3348247.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/lyb/lyxw/202612/t20261202_3348247.htm",
+        "https://www.quanzhou.gov.cn/lyb/lyxw/202009/t20200925_2428791.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "体验簪花围后若当晚准备前往泉州木偶剧院观演，请牢记剧团规定“禁止佩戴簪花入场”，须提前拆下头饰；周末及节假日村口易堵车，建议打车至东海外围步行进村。",
+      "subcategory": "street",
+      "hours_zh": "村落全天免费开放（村内簪花体验店铺通常日间至晚间营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "渔村免费进入无需门票；簪花围妆造与摄影在村内各店铺自愿另行付费",
+        "booking_url": null
+      },
+      "intro_short_zh": "“把春天戴在头上”的国家级非遗簪花围渔村，探访海丝巨型蚵壳厝古民居。",
+      "intro_short_en": "Historic coastal fishing village famed for Zanhua flower crowns & oyster-shell homes.",
+      "intro_long_zh": "坐落于泉州湾晋江入海口北岸的千年渔村，是国家级非遗“蟳埔女习俗”的活态家园。村中两大奇观令海内外游客惊艳：以宋元远洋商船压舱带回的巨型生蚝壳砌墙、冬暖夏凉的“蚵壳厝”古民居，以及蟳埔女世代相传、将鲜花串成环形戴于发髻的“簪花围”。建议在妈祖顺济宫、海边码头与蚵壳巷漫步摄影，感受渔村海味。",
+      "intro_long_en": "Set where the Jinjiang River meets Quanzhou Bay (~20 min taxi from old town), Xunpu is celebrated for two living Maritime Silk Road legacies: 'Oyster-Shell Houses' (Kekecuo) walled with giant shells once used as ballast on medieval merchant ships, and 'Zanhuawei'—the national intangible heritage custom of weaving lush floral crowns onto hair buns. Free to wander; confirm pricing up front if hiring a local stylist.",
+      "visit_minutes": 150,
+      "best_time_zh": "晴朗上午09:00前错峰拍蚵壳厝与妈祖宫，或下午15:30-17:30于江海滩涂迎着落日余晖拍照",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

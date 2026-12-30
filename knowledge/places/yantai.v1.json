@@ -1,0 +1,943 @@
+{
+  "version": "g2c-places.1",
+  "city": "yantai",
+  "places": [
+    {
+      "id": "pl_yt_changdao_scenic_area",
+      "city": "yantai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "长岛旅游景区（长山列岛）",
+      "name_en": "Changdao Island Scenic Area (Changshan Archipelago)",
+      "aliases_zh": [
+        "长岛",
+        "长岛南北长山旅游景区",
+        "长岛国家海洋公园"
+      ],
+      "aliases_en": [
+        "Changdao Islands",
+        "Miaodao Archipelago"
+      ],
+      "address_zh": "山东省烟台市蓬莱区长岛海洋生态文明综合试验区（经蓬莱港客运站乘船登岛）",
+      "address_en": "Changdao Marine Ecological Civilization Comprehensive Experimental Zone, Penglai District, Yantai (ferry via Penglai Port)",
+      "address_source": null,
+      "district_zh": "蓬莱区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.changdao.gov.cn/",
+          "https://www.changdao.gov.cn/col/col7124/index.html"
+        ]
+      },
+      "official_url": "https://www.changdao.gov.cn/",
+      "sources": [
+        "https://www.changdao.gov.cn/",
+        "https://www.changdao.gov.cn/col/col7124/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "公开旅游资料显示全线套票参考约130–150元（通常2日有效）且不含蓬莱—长岛往返船票，精确季节票价未于政务页固定列出故price_cny留null。渡轮受7级以上大风或海雾影响可能停航，建议行程预留缓冲并随身携带护照原件办理乘船与登岛实名核验。",
+      "subcategory": "park",
+      "hours_zh": "旺季各核心景区参考开放时间约 08:30-17:00（部分景点约15:30停止检票，具体随季节与船期调整，以官方公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「长岛旅游」官方微信公众号或蓬莱港客运站实名购买往返船票与景区套票（船票与景区门票分开计费）",
+        "booking_url": "https://www.changdao.gov.cn/col/col7124/index.html"
+      },
+      "intro_short_zh": "雄踞黄渤海交界的生态列岛，集九丈崖海蚀绝壁、月牙湾球石滩与黄渤海分界线于一体。",
+      "intro_short_en": "Ecological archipelago bridging the Bohai and Yellow Seas.",
+      "intro_long_zh": "由32座岛屿组成的长岛（长山列岛）隔海峡与蓬莱阁相望，须在蓬莱港（海港路附近）乘渡轮约40–50分钟登岛。南北长山核心旅游区串联壮阔的九丈崖海蚀悬崖日落、洁白鹅卵石铺就的月牙湾，以及烽山林海公园清晰可辨的黄海与渤海自然分界线，生态静谧且渔家海鲜丰美。",
+      "intro_long_en": "Lying across the strait from Penglai Pavilion, the Changdao (Changshan) archipelago is reached by a 40–50 minute ferry from Penglai Port. Its main North and South Changshan islands showcase towering Jiuzhang sea cliffs at sunset, the glistening pebble beach of Crescent Bay, and the visible convergence of the Bohai and Yellow Seas at Linhai Park.",
+      "visit_minutes": 360,
+      "best_time_zh": "6月至9月海况平稳且适合登岛避暑观夕阳；大风季节行前务必核查蓬莱港实时通航状态",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_changyu_wine_museum",
+      "city": "yantai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "张裕酒文化博物馆",
+      "name_en": "Changyu Wine Culture Museum",
+      "aliases_zh": [
+        "烟台张裕酒文化博物馆",
+        "张裕百年地下大酒窖"
+      ],
+      "aliases_en": [
+        "Changyu Wine Museum",
+        "Changyu 1892 Historic Cellar"
+      ],
+      "address_zh": "山东省烟台市芝罘区大马路",
+      "address_en": "Dama Road, Zhifu District, Yantai, Shandong",
+      "address_source": null,
+      "district_zh": "芝罘区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cymuseum.cn/",
+          "https://govt.chinadaily.com.cn/s/202409/20/WS66eced4d498ed2d7b7eb9e47/changyu-wine-culture-museum.html"
+        ]
+      },
+      "official_url": "https://www.cymuseum.cn/",
+      "sources": [
+        "https://www.cymuseum.cn/",
+        "https://www.cymuseum.cn/daolan/",
+        "https://dag.yantai.gov.cn/col/col11100/index.html",
+        "https://govt.chinadaily.com.cn/s/202409/20/WS66eced4d498ed2d7b7eb9e47/changyu-wine-culture-museum.html",
+        "https://sd.chinadaily.com.cn/a/202312/25/WS658943e3a310c2083e4147e6.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "公开旅游平台显示基础门票约60–80元且因是否含品酒或白兰地DIY灌装套餐而异，精确套票价格未在官网固定公示故price_cny留null，入馆前请查官网或售票处。距烟台世茂希尔顿酒店与朝阳街均仅数分钟步行距离。",
+      "subcategory": "museum",
+      "hours_zh": "08:00-17:00（16:30停止入场，全年开放，具体以官网公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "张裕酒文化博物馆官网（cymuseum.cn）、官方微信公众号或现场购票（基础票与品鉴/DIY灌装套票分档）",
+        "booking_url": "https://www.cymuseum.cn/daolan/"
+      },
+      "intro_short_zh": "1892年中国近代葡萄酒工业发源地，亚洲唯一OIV国际葡萄·葡萄酒城的核心地标。",
+      "intro_short_en": "Birthplace of industrial Chinese winemaking (1892) with a century-old oak barrel cellar.",
+      "intro_long_zh": "依托爱国华侨张弼士于1892年创办的张裕酿酒公司旧址建成的中国第一座专业葡萄酒文化博物馆，也是烟台获国际葡萄与葡萄酒组织（OIV）授予「亚洲唯一国际葡萄·葡萄酒城」称号的历史见证。馆内核心亮点为始建于1894年、深达地下7米的百年地下大酒窖，珍藏三只1908年法国橡木桶「亚洲桶王」，并呈现1915年巴拿马万国博览会金奖史料及品酒体验。",
+      "intro_long_en": "Occupying the original 1892 site of China's oldest industrial winery founded by Zhang Bishi, this museum anchors Yantai's designation by the OIV as Asia's only International Vine and Wine City. Highlights include the 1894 underground cellar (7 meters deep, naturally ~14°C year-round), three massive 15-ton 1908 French oak 'Barrel Kings,' 1915 Panama-Pacific gold medal heritage, and optional guided tastings.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午或午后与步行可达的朝阳街、烟台山串联游览；地下酒窖常年约14℃，夏季备薄衫",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_chaoyang_street",
+      "city": "yantai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "朝阳街历史文化街区",
+      "name_en": "Chaoyang Street Historic Cultural Block",
+      "aliases_zh": [
+        "朝阳街",
+        "烟台朝阳街"
+      ],
+      "aliases_en": [
+        "Chaoyang Pedestrian Street",
+        "Chaoyang Street Yantai"
+      ],
+      "address_zh": "山东省烟台市芝罘区朝阳街（紧邻烟台山南麓，北起滨海北路、南至南大街）",
+      "address_en": "Chaoyang Street (south foot of Yantai Mountain, between Binhai North Rd and Nanda St), Zhifu District, Yantai, Shandong",
+      "address_source": null,
+      "district_zh": "芝罘区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whlyj.yantai.gov.cn/col/col42161/art/2026/art_2a2ca171d1fe40ed8fc406d1bcfad299.html"
+        ]
+      },
+      "official_url": "https://whlyj.yantai.gov.cn/col/col42161/art/2026/art_2a2ca171d1fe40ed8fc406d1bcfad299.html",
+      "sources": [
+        "https://whlyj.yantai.gov.cn/col/col42161/art/2026/art_2a2ca171d1fe40ed8fc406d1bcfad299.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "街区步行约5–10分钟即可通达烟台山与张裕酒文化博物馆；部分热门红酒主题酒吧与餐厅周末晚间需候位。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放（沿街店铺一般营业至约22:00，夜景亮灯参考约18:00-23:00，以现场为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "烟台山脚下的百年开埠摩登老街，红酒文化、欧式洋行与复古夜经济交织。",
+      "intro_short_en": "Restored treaty-port pedestrian street below Yantai Hill lined with European facades.",
+      "intro_long_zh": "始建于清末开埠时期的朝阳街北接烟台山、东邻张裕酒文化博物馆，保留多处近代欧式洋行、商号与百年邮局建筑。经文旅修缮焕新后，街区以烟台红酒文化为线索，汇聚葡萄酒主题体验店、精品咖啡馆、复古书店、餐吧与本地老牌海鲜鲁菜馆，是体验烟台城市漫步与微醺夜生活的核心街区。",
+      "intro_long_en": "Stretching south from the foot of Yantai Mountain just minutes from the Changyu Wine Museum, Chaoyang Street preserves late-19th-century European trading houses and historic post offices. Revitalized around Yantai's wine heritage, its cobbled lanes are lined with wine tasting rooms, independent cafes, craft shops, and classic Jiaodong seafood dining—especially atmospheric once evening lights turn on.",
+      "visit_minutes": 90,
+      "best_time_zh": "傍晚 17:30 后游览烟台山后顺路步行进入，赏蓝调时刻建筑亮灯与晚间小酌",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_fishermans_wharf",
+      "city": "yantai",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "烟台海昌渔人码头",
+      "name_en": "Yantai Haichang Fisherman's Wharf",
+      "aliases_zh": [
+        "海昌渔人码头",
+        "烟台渔人码头",
+        "烟台海昌鲸鲨海洋公园"
+      ],
+      "aliases_en": [
+        "Haichang Fisherman's Wharf",
+        "Yantai Fisherman's Wharf"
+      ],
+      "address_zh": "山东省烟台市莱山区滨海中路45号",
+      "address_en": "No. 45 Binhai Middle Road, Laishan District, Yantai, Shandong",
+      "address_source": "official",
+      "district_zh": "莱山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.yantai.gov.cn/art/2023/10/7/art_43277_3150139.html",
+          "https://whlyj.yantai.gov.cn/col/col42216/art/2026/art_450154ebc46c4884be196b2dcd9b4bdd.html"
+        ]
+      },
+      "official_url": "https://www.yantai.gov.cn/art/2023/10/7/art_43277_3150139.html",
+      "sources": [
+        "https://www.yantai.gov.cn/art/2023/10/7/art_43277_3150139.html",
+        "https://whlyj.yantai.gov.cn/col/col42216/art/2026/art_450154ebc46c4884be196b2dcd9b4bdd.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "入海轨道位于礁石与潮间带区域，涨潮或风浪较大时湿滑危险，拍照切勿涉水深入；区内海昌鲸鲨海洋公园参考门市价约130–155元，请以当日官方公告为准。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "码头街区及观海栈道全天免费开放；区内海昌鲸鲨海洋公园参考开放时间约 08:30-17:00（16:30停止入园，以现场为准）",
+      "hours_source": null,
+      "intro_short_zh": "三面环海的欧式尖顶建筑半岛，拥有木栈道、入海轨道与鲸鲨海洋公园。",
+      "intro_short_en": "European-style waterfront peninsula with seaside wooden boardwalks.",
+      "intro_long_zh": "位于莱山区滨海中路45号的烟台海昌渔人码头三面环海，错落的维多利亚风格红瓦尖顶建筑与木质海滨栈道勾勒出浓郁欧陆港湾氛围，延伸至海面的船坞「入海轨道」成为热门滨海摄影地标。除免费漫步吹海风、在海景咖啡馆小憩外，亲子旅客亦可另购门票入内参观烟台海昌鲸鲨海洋公园或体验温泉。",
+      "intro_long_en": "Surrounded by water on three sides at 45 Binhai Middle Road, Haichang Fisherman's Wharf pairs terracotta-roofed European facades and timber sea walkways with photogenic slipway tracks descending straight into the surf. Strolling the peninsula and cafes is free, while families can pay separately to visit the adjacent Whale Shark Ocean Park or hot springs.",
+      "booking": "none",
+      "booking_channel_zh": "码头街区免费游览；海昌鲸鲨海洋公园及温泉需另行在现场或官方渠道购票",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_golden_beach",
+      "city": "yantai",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "烟台金沙滩海滨公园（孤独的鲸）",
+      "name_en": "Yantai Golden Beach Park & The Lonely Whale",
+      "aliases_zh": [
+        "金沙滩海滨公园",
+        "孤独的鲸",
+        "烟台金沙滩"
+      ],
+      "aliases_en": [
+        "Golden Beach Yantai",
+        "The Lonely Whale Sculpture"
+      ],
+      "address_zh": "山东省烟台市福山区（黄渤海新区/经济技术开发区）海滨路（城市展览中心东侧海滩一带）",
+      "address_en": "Haibin Road (east of Urban Exhibition Center), Huang-Bohai New Area / Fushan District, Yantai, Shandong",
+      "address_source": null,
+      "district_zh": "福山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.yantai.gov.cn/col/col118136/art/2026/art_d217c7bdaa0d4f009bbf8c40402a907e.html",
+          "https://whlyj.yantai.gov.cn/col/col42216/art/2026/art_450154ebc46c4884be196b2dcd9b4bdd.html"
+        ]
+      },
+      "official_url": "https://www.yantai.gov.cn/col/col118136/art/2026/art_d217c7bdaa0d4f009bbf8c40402a907e.html",
+      "sources": [
+        "https://www.yantai.gov.cn/col/col118136/art/2026/art_d217c7bdaa0d4f009bbf8c40402a907e.html",
+        "https://whlyj.yantai.gov.cn/col/col42216/art/2026/art_450154ebc46c4884be196b2dcd9b4bdd.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距芝罘区市中心约25–35分钟车程，适合与西线蓬莱方向或机场进出港动线顺路安排；下海游泳请务必留在夏季划定的安全浮标区域内。",
+      "subcategory": "seasonal",
+      "hours_zh": "全天24小时免费开放（夏季海滨浴场救生与冲淋配套通常集中于7月至9月中旬）",
+      "hours_source": null,
+      "intro_short_zh": "沙质细腻的黄渤海新区长滩，以沙滩上的巨型「孤独的鲸」艺术雕塑闻名。",
+      "intro_short_en": "Wide sandy beach on Yantai's western coast famed for the giant 'Lonely Whale' artwork.",
+      "intro_long_zh": "绵延于烟台黄渤海新区海滨路的金沙滩沙细水清、坡缓浪稳，是烟台最具代表性的开阔天然浴场之一。沙滩上的标志性公共艺术装置「孤独的鲸」雕塑半卧沙面、面向大海，串联周边的时光塔、后沙广场与海滨绿道，成为烟台西线海岸漫步与观日落的必访地标。",
+      "intro_long_en": "Stretching along Haibin Road in Yantai's western Huang-Bohai New Area, Golden Beach offers fine sand and gentle surf backed by coastal promenades and resort hotels. Its centerpiece public art installation—'The Lonely Whale' sculpture resting on the sand facing the sea—pairs seamlessly with nearby Time Tower for breezy seaside walks and sunset photography.",
+      "booking": "none",
+      "booking_channel_zh": null,
+      "duration_minutes": 100,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_hilton_yantai",
+      "city": "yantai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "烟台世茂希尔顿酒店",
+      "name_en": "Hilton Yantai",
+      "aliases_zh": [
+        "烟台希尔顿酒店",
+        "世茂希尔顿"
+      ],
+      "aliases_en": [
+        "Hilton Yantai Hotel"
+      ],
+      "address_zh": "山东省烟台市芝罘区大马路53号",
+      "address_en": "No. 53 Dama Road, Zhifu District, Yantai, Shandong",
+      "address_source": "official",
+      "district_zh": "芝罘区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/yntjrhi-hilton-yantai/",
+          "https://www.shimaogroup.com/smlist/wap_view.php?aid=266"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/yntjrhi-hilton-yantai/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/yntjrhi-hilton-yantai/",
+        "https://www.shimaogroup.com/smlist/wap_view.php?aid=266"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "若偏好西部金沙滩纯度假海滩环境，烟台亦拥有万豪旗下烟台金沙滩喜来登度假酒店（海滨路88号，marriott.com直订）；未核实时房价档留null。",
+      "subcategory": "hotel",
+      "intro_short_zh": "芝罘滨海高空地标希尔顿酒店，步行即达张裕酒文化博物馆与烟台山。",
+      "intro_short_en": "Downtown waterfront Hilton skyscraper steps from Changyu Museum and Chaoyang Street.",
+      "intro_long_zh": "坐落于芝罘区大马路53号世茂天际高层的烟台世茂希尔顿酒店俯瞰芝罘湾与黄海天际线，与张裕酒文化博物馆仅一街之隔，步行可达滨海广场、朝阳街与烟台山景区。配备高空海景客房、室内泳池及国际标准外宾服务，无论是商旅还是首次造访烟台的国际休闲旅客皆十分顺手。",
+      "intro_long_en": "Occupying upper floors of Yantai's coastal landmark tower at 53 Dama Road, Hilton Yantai overlooks the Yellow Sea and Yantai Harbor right across from the Changyu Wine Culture Museum. Its walkable downtown location puts Chaoyang Street, Yantai Mountain, and seaside restaurants at your doorstep, paired with international hospitality and English-speaking staff.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton Hotels & Resorts",
+        "evidence_zh": "希尔顿全球英文官方网站（hilton.com）直连预订，常规提供国际外宾护照登记与英语前台服务。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/yntjrhi-hilton-yantai/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_penglai_airport",
+      "city": "yantai",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "烟台蓬莱国际机场",
+      "name_en": "Yantai Penglai International Airport",
+      "aliases_zh": [
+        "烟台机场",
+        "蓬莱国际机场",
+        "潮水机场"
+      ],
+      "aliases_en": [
+        "Yantai Airport",
+        "YNT Airport"
+      ],
+      "address_zh": "山东省烟台市蓬莱区潮水镇（距烟台市中心约43公里）",
+      "address_en": "Chaoshui Town, Penglai District (approx. 43 km west of downtown), Yantai, Shandong",
+      "address_source": null,
+      "district_zh": "蓬莱区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ytairport.com.cn/index/Page/index.html?cate=9"
+        ]
+      },
+      "official_url": "https://www.ytairport.com.cn/index/Page/index.html?cate=9",
+      "sources": [
+        "https://www.ytairport.com.cn/index/Page/index.html?cate=9"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "芝罘/莱山机场巴士官方咨询电话 15106590123，蓬莱线 0535-5642018（具体时刻以机场官网及「烟台交运机场巴士」实时公布为准）。",
+      "hub_type": "airport",
+      "code": "YNT",
+      "terminals": [
+        {
+          "name": "T1 / T2",
+          "note_zh": "T1与T2双航站楼运行；机场巴士售票处位于T2到达大厅6号门附近，出发前请核对航空公司所属航站楼。",
+          "note_en": "Dual terminals T1 and T2 operate; verify your airline's assigned terminal before departure. Airport bus ticketing is near T2 Arrival Gate 6."
+        }
+      ],
+      "to_city_zh": [
+        "在T2航站楼到达大厅6号门购票或通过「烟台交运机场巴士」公众号查询班次，搭乘芝罘线（往烟台汽车总站方向）、莱山线、黄渤海新区线或蓬莱线。",
+        "打车或网约车至芝罘区市中心约50–65分钟，前往蓬莱阁景区约35–45分钟（视实时路况而定）。"
+      ],
+      "to_city_en": [
+        "Buy airport shuttle tickets at T2 Arrival Gate 6 for express buses to Zhifu (downtown), Laishan, Huang-Bohai New Area (Golden Beach), Muping, or Penglai.",
+        "Taxis or ride-hailing take ~50–65 minutes to downtown Zhifu, or ~35–45 minutes west to Penglai Pavilion."
+      ],
+      "foreigner_tips_zh": [
+        "烟台暂无地铁，进出机场务必预留公路交通缓冲时间；前往蓬莱阁与长岛的旅客可考虑落地后直接西行蓬莱，减少折返。",
+        "机场巴士随航班动态调整发车，深夜抵达建议直接打车或预约网约车。"
+      ],
+      "foreigner_tips_en": [
+        "Yantai has no metro—allow extra road buffer time; travelers heading straight to Penglai Pavilion or Changdao can go west directly from the airport to save backtracking.",
+        "Shuttle bus schedules follow flight arrivals; for late-night landings, take an official taxi or ride-hailing car."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_penglai_pavilion",
+      "city": "yantai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "蓬莱阁景区",
+      "name_en": "Penglai Pavilion Scenic Area",
+      "aliases_zh": [
+        "蓬莱阁",
+        "蓬莱水城",
+        "丹崖山蓬莱阁"
+      ],
+      "aliases_en": [
+        "Penglai Pavilion",
+        "Penglai Ge",
+        "Penglai Water City"
+      ],
+      "address_zh": "山东省烟台市蓬莱区北关路",
+      "address_en": "Beiguan Road, Penglai District, Yantai, Shandong",
+      "address_source": null,
+      "district_zh": "蓬莱区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.yantai.gov.cn/art/2025/10/27/art_43277_3294179.html",
+          "https://govt.chinadaily.com.cn/s/201812/18/WS5ce664cb498e079e68021783/penglai-pavilion-yantai.html"
+        ]
+      },
+      "official_url": "https://www.yantai.gov.cn/art/2025/10/27/art_43277_3294179.html",
+      "sources": [
+        "https://www.yantai.gov.cn/art/2025/10/27/art_43277_3294179.html",
+        "https://govt.chinadaily.com.cn/s/201812/18/WS5ce664cb498e079e68021783/penglai-pavilion-yantai.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 公立遗产景区（official_only: true, partner_links: false）。官方咨询电话 0535-5621111；公开旅游资料提及门票一般48小时内有效且部分展馆提前闭馆，具体季节时间与优惠政策请在出发前核实。丹崖台阶与海风较大，建议穿防滑运动鞋并备防风外套。",
+      "subcategory": "history",
+      "hours_zh": "旺季（约5月1日-10月10日）08:00-18:00（17:00停止检票）；淡季（约10月11日-次年4月30日）08:00-17:00（16:00停止检票）；以景区当日公告为准",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 100,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“蓬莱阁景区”或“蓬莱阁旅游服务平台”官方微信公众号实名预订；外籍持护照旅客建议携带护照原件至景区人工售票窗口核验办理",
+        "booking_url": "https://www.yantai.gov.cn/art/2025/10/27/art_43277_3294179.html"
+      },
+      "intro_short_zh": "始建于北宋1061年的中国古代四大名楼之一，悬崖观黄渤海分界与明代蓬莱水城。",
+      "intro_short_en": "11th-century Song cliffside pavilion famed for Eight Immortals lore and naval history.",
+      "intro_long_zh": "雄踞蓬莱丹崖山巅的蓬莱阁始建于北宋嘉祐六年（1061年），与黄鹤楼、岳阳楼、滕王阁并称中国古代四大名楼，因「八仙过海」传说、秦皇汉武求仙遗韵及罕见海市蜃楼奇观闻名中外。景区联票涵盖蓬莱阁古建筑群、明代抗倭海防要塞蓬莱水城、戚继光纪念馆及古船博物馆，凭崖远眺可见黄海与渤海交汇海景。",
+      "intro_long_en": "Built in 1061 atop Danya Cliff overlooking where the Bohai and Yellow Seas meet, Penglai Pavilion ranks among China's Four Great Ancient Towers and anchors the Taoist legend of the Eight Immortals. Admission spans the multi-tiered pavilion complex, the well-preserved Ming-era Penglai Water City naval fortress, and maritime history halls.",
+      "visit_minutes": 210,
+      "best_time_zh": "春末至初秋晴朗上午，风小视野清；若与长岛连游建议在蓬莱留宿一晚",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_suochengli",
+      "city": "yantai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "所城里历史文化街区",
+      "name_en": "Suochengli Historic Cultural Block (Qishan Fort)",
+      "aliases_zh": [
+        "所城里",
+        "奇山守御千户所",
+        "所城里大街"
+      ],
+      "aliases_en": [
+        "Suochengli",
+        "Suochengli Ancient Street"
+      ],
+      "address_zh": "山东省烟台市芝罘区所城里大街(南大街南侧片区)",
+      "address_en": "Suochengli Street (south of Nanda Street), Zhifu District, Yantai, Shandong",
+      "address_source": null,
+      "district_zh": "芝罘区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.yantai.gov.cn/art/2024/6/19/art_11748_3200787.html",
+          "https://whlyj.yantai.gov.cn/col/col42161/art/2026/art_2a2ca171d1fe40ed8fc406d1bcfad299.html"
+        ]
+      },
+      "official_url": "https://www.yantai.gov.cn/art/2024/6/19/art_11748_3200787.html",
+      "sources": [
+        "https://www.yantai.gov.cn/art/2024/6/19/art_11748_3200787.html",
+        "https://whlyj.yantai.gov.cn/col/col42161/art/2026/art_2a2ca171d1fe40ed8fc406d1bcfad299.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "紧邻烟台市文化中心与烟台市博物馆，步行或短途打车约10–15分钟即可连通朝阳街；非遗小院多有午后或晚间打烊时段，建议傍晚前入巷参观。",
+      "subcategory": "history",
+      "hours_zh": "街区全天免费开放（非遗院落、展馆与商户一般营业至约21:00-22:00，以现场为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于明洪武三十一年（1398年）的海防千户所旧址，青砖灰瓦与胶东非遗烟火气。",
+      "intro_short_en": "Ming-era 1398 coastal garrison preserved as cobbled courtyards and folk craft lanes.",
+      "intro_long_zh": "所城里原为明洪武三十一年（1398年）为抵御倭寇修建的「奇山守御千户所」城池，是烟台市区历史最早的城市发祥地。街区完整保留了传统的十字大街与青砖灰瓦胶东民居院落，如今引入胶东大鼓、剪纸泥塑等非遗空间、特色茶馆与烟台焖子等风味小吃，与西洋风情的朝阳街形成鲜明对比。",
+      "intro_long_en": "Founded in 1398 as the Qishan Coastal Defense Garrison to guard against maritime raids, Suochengli is the historical root of urban Yantai. Its restored gray-brick Jiaodong courtyard lanes now host intangible heritage workshops, folk arts, teahouses, and local street treats such as pan-fried Yantai menzi (sweet-potato starch cakes with sesame-garlic sauce).",
+      "visit_minutes": 90,
+      "best_time_zh": "下午至傍晚漫步古巷与非遗院落，可与烟台市博物馆或朝阳街同日串联",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_yangma_island",
+      "city": "yantai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "养马岛旅游度假区",
+      "name_en": "Yangma Island Tourist Resort",
+      "aliases_zh": [
+        "养马岛",
+        "烟台养马岛"
+      ],
+      "aliases_en": [
+        "Yangma Island",
+        "Horse-Raising Island"
+      ],
+      "address_zh": "山东省烟台市牟平区天马路(经养马岛跨海大桥上岛)",
+      "address_en": "Tianma Road, Muping District (connected via cross-sea bridge), Yantai, Shandong",
+      "address_source": null,
+      "district_zh": "牟平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whlyj.yantai.gov.cn/col/col42217/art/2026/art_61dc82834468426387c39d5c5cbd9b1f.html",
+          "https://www.yantai.gov.cn/col/col12807/art/2026/art_f5ad9ad0da024efb8f781abdf09cf644.html"
+        ]
+      },
+      "official_url": "https://whlyj.yantai.gov.cn/col/col42217/art/2026/art_61dc82834468426387c39d5c5cbd9b1f.html",
+      "sources": [
+        "https://whlyj.yantai.gov.cn/col/col42217/art/2026/art_61dc82834468426387c39d5c5cbd9b1f.html",
+        "https://www.yantai.gov.cn/col/col12807/art/2026/art_f5ad9ad0da024efb8f781abdf09cf644.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "旺季周末及节假日进岛车流易拥堵，且官方可能实施临时单向通行或外围换乘接驳；非中国驾照旅客不建议自驾，可打车至岛口换乘岛内观光巴士（参考约25元起，以现场为准）或合规骑行观光。",
+      "subcategory": "park",
+      "hours_zh": "海岛全天24小时免费开放（岛内地质海岸栈道等核心游览区建议日间08:00-18:00游览）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "上岛免大门票；岛内环岛观光巴士、电瓶车租借或个别小景点按现场项目另行收费",
+        "booking_url": null
+      },
+      "intro_short_zh": "跨海大桥直连的玻璃海礁石小岛，晴日环岛骑行赏后海悬崖与海蚀地貌。",
+      "intro_short_en": "Bridge-linked coastal island prized for clear turquoise coves and dramatic sea cliffs.",
+      "intro_long_zh": "位于烟台牟平区北部海域的养马岛相传因秦始皇东巡曾在此养马而得名，由跨海大桥直连陆地，免门票即可环岛游览。岛屿北岸（后海）遍布海蚀礁石、悬崖栈道与清澈蓝绿海水，沿环岛路依次经过莲花夕照、秦风崖、獐岛与海岛日记咖啡海岸，晴朗天气下海水层次极佳。",
+      "intro_long_en": "Legend links this scenic island in Muping District to Emperor Qin Shi Huang's royal horse pastures. Accessible free via a cross-sea bridge (no ferry needed), Yangma Island's northern coast reveals dramatic sea-eroded cliffs, boardwalks, and translucent teal water on sunny days—best explored along its coastal loop by shuttle bus, e-bike, or car.",
+      "visit_minutes": 210,
+      "best_time_zh": "5月至10月晴朗日间（上午至午后海水阳光直射下最显蓝绿色）；避开大雾阴天与节假日午后进岛高峰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_yantai_mountain",
+      "city": "yantai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "烟台山景区",
+      "name_en": "Yantai Mountain Scenic Area (Yantaishan)",
+      "aliases_zh": [
+        "烟台山",
+        "烟台山公园",
+        "烟台山领事馆建筑群"
+      ],
+      "aliases_en": [
+        "Yantai Hill",
+        "Yantaishan Park"
+      ],
+      "address_zh": "山东省烟台市芝罘区历新路",
+      "address_en": "Lixin Road, Zhifu District, Yantai, Shandong",
+      "address_source": null,
+      "district_zh": "芝罘区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://dsyjy.yantai.gov.cn/art/2010/7/26/art_1337_378583.html"
+        ]
+      },
+      "official_url": "https://dsyjy.yantai.gov.cn/art/2010/7/26/art_1337_378583.html",
+      "sources": [
+        "https://dsyjy.yantai.gov.cn/art/2010/7/26/art_1337_378583.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "园区免费步入，但各历史领事馆展室开放时间及灯塔登塔票价随季节微调，具体请以当日现场公告为准。",
+      "subcategory": "history",
+      "hours_zh": "夏季旺季参考约 07:30/08:00-18:30，冬季淡季参考约 08:00-17:30（大门免费入园，以景区现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区免费开放；登烟台山灯塔电梯观景台需于现场另购小额门票",
+        "booking_url": null
+      },
+      "intro_short_zh": "三面环海的烟台城市发祥地，汇聚亚洲保存最完整的近代西方领事馆群与山顶灯塔。",
+      "intro_short_en": "Sea-girt headland where Yantai got its name, preserving 19th-century foreign consulates.",
+      "intro_long_zh": "坐落于芝罘区最北端半岛的烟台山因明代1398年设立防倭狼烟墩台而成为「烟台」地名由来。1861年烟台开埠后，十余国先后在此兴建领事馆、教堂与洋行，形成今日风格多元的近代万国建筑博览群，园内还有冰心纪念馆与可360度俯瞰芝罘湾及老城风貌的烟台山灯塔。",
+      "intro_long_en": "Jutting into the Yellow Sea at downtown's northern tip, Yantai Mountain gave the city its name from a 1398 Ming Dynasty anti-pirate smoke-signal beacon. After Yantai opened as a treaty port in 1861, over a dozen Western nations built consulates here; today visitors stroll leafy paths past restored colonial villas, the Bing Xin Memorial Hall, and a summit lighthouse with 360-degree harbor views.",
+      "visit_minutes": 105,
+      "best_time_zh": "晴朗午后至日落前登高望海，顺步下山衔接朝阳街夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_yantai_museum",
+      "city": "yantai",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "烟台市博物馆",
+      "name_en": "Yantai Museum",
+      "aliases_zh": [
+        "烟台博物馆",
+        "烟台市博物馆文化中心主馆"
+      ],
+      "aliases_en": [
+        "Yantai Municipal Museum"
+      ],
+      "address_zh": "山东省烟台市芝罘区南大街61号（烟台市文化中心广场西端）",
+      "address_en": "No. 61 Nanda Street (Yantai Cultural Center), Zhifu District, Yantai, Shandong",
+      "address_source": "official",
+      "district_zh": "芝罘区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.yantai.gov.cn/art/2022/7/28/art_43273_2967890.html"
+        ]
+      },
+      "official_url": "https://www.yantai.gov.cn/art/2022/7/28/art_43273_2967890.html",
+      "sources": [
+        "https://www.yantai.gov.cn/art/2022/7/28/art_43273_2967890.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方免费公立馆（official_only: true, partner_links: false）。主馆官方咨询电话 0535-6232976；周一闭馆请勿跑空。",
+      "subcategory": "museum",
+      "hours_zh": "5月至10月 09:00-17:00（16:30停止入场）；11月至次年4月 09:00-16:30（16:00停止入场）；每周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，凭有效身份证件/护照现场核验入馆（节假日高峰或特展请关注「烟台市博物馆」官方公众号）",
+        "booking_url": "https://www.yantai.gov.cn/art/2022/7/28/art_43273_2967890.html"
+      },
+      "intro_short_zh": "免费公立综合博物馆，系统展示胶东《山海古韵》与烟台开埠近代史。",
+      "intro_short_en": "Free municipal museum chronicling ancient Jiaodong maritime heritage and modern Yantai.",
+      "intro_long_zh": "位于芝罘区南大街61号文化中心广场西端的烟台市博物馆主馆免费向公众开放，常设《山海古韵》《世纪之路》等主题基本陈列，从史前贝丘遗址、商周胶东青铜器一路讲述至明清海防与近代开埠风云。另辖位于毓岚街2号的烟台民俗博物馆（原福建会馆），是中国北方罕见闽南风格古建群。",
+      "intro_long_en": "At 61 Nanda Street in the downtown Cultural Center near Suochengli, Yantai Museum offers free galleries tracing Jiaodong peninsula civilization from Neolithic coastal cultures and Bronze Age artifacts through maritime defense and treaty-port transformation. Its branch Folk Museum on Yulan Street preserves a rare northern Fujian Guild Hall.",
+      "visit_minutes": 100,
+      "best_time_zh": "周二至周日上午或雨天避风时参观，可与步行可达的所城里街区组合半日游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_yantai_port_ferry",
+      "city": "yantai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "烟台港客运站（烟台—大连客滚轮渡）",
+      "name_en": "Yantai Port Passenger Terminal (Bohai Ferry to Dalian)",
+      "aliases_zh": [
+        "烟台港客运站",
+        "烟台环海路客运站",
+        "渤海轮渡烟台客运站"
+      ],
+      "aliases_en": [
+        "Yantai Ferry Terminal",
+        "Bohai Ferry Yantai Port"
+      ],
+      "address_zh": "山东省烟台市芝罘区环海路(烟台港客运站)",
+      "address_en": "Huanhai Road, Zhifu District, Yantai, Shandong",
+      "address_source": null,
+      "district_zh": "芝罘区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.sd-port.com/bookingTickets/index.html",
+          "https://jtj.yantai.gov.cn/",
+          "https://www.yantai.gov.cn/art/2025/10/20/art_31318_3293614.html"
+        ]
+      },
+      "official_url": "https://www.sd-port.com/bookingTickets/index.html",
+      "sources": [
+        "https://www.sd-port.com/bookingTickets/index.html",
+        "https://jtj.yantai.gov.cn/",
+        "https://www.yantai.gov.cn/art/2025/10/20/art_31318_3293614.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "如需从蓬莱出发走较短航线往大连旅顺（约3.5–5小时），另有蓬莱港「蓬旅线」可选；携新能源汽车随船滚渡须提前向航运公司申报专用新能源车班次。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "跨越渤海海峡往返大连的主力客滚轮渡码头，单程约6至7小时，日夜多班。",
+      "intro_short_en": "Main Bohai Strait car-and-passenger ferry terminal linking Yantai and Dalian (~6–7 hours).",
+      "intro_long_zh": "位于芝罘区环海路的烟台港客运站（隶属山东省港口集团烟台港体系）是跨越渤海海峡往返辽宁大连（大连湾新港/大连港方向）的黄金水上通道，由大型豪华客滚轮执航，提供散席及多等级卧铺客舱，单程航时约6–7小时。紧邻烟台火车站，免去绕行陆路千余公里的舟车劳顿，深受串游胶东半岛与东北地区的旅客青睐。",
+      "intro_long_en": "Along Huanhai Road near downtown Yantai Railway Station, Yantai Port Passenger Terminal operates daily daytime and overnight Ro-Pax cruise ferries across the Bohai Strait to Dalian (~6–7 hours), saving a massive overland detour around the Bohai Sea. Large vessels offer seating lounges and private/shared sleeping cabins; real-name passport registration is required.",
+      "services_zh": "华东连接东北的渤海海峡主力海上客滚轮渡枢纽，每日多班日航与夜航往返大连（航程约6–7小时）；实行实名制购票登船，大风海况可能临时停航",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_yantai_station",
+      "city": "yantai",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "烟台站",
+      "name_en": "Yantai Railway Station",
+      "aliases_zh": [
+        "烟台火车站",
+        "烟台站北广场"
+      ],
+      "aliases_en": [
+        "Yantai Train Station"
+      ],
+      "address_zh": "山东省烟台市芝罘区北马路(北马路与大海阳路交汇处)",
+      "address_en": "Beima Road, Zhifu District, Yantai, Shandong",
+      "address_source": null,
+      "district_zh": "芝罘区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/leftTicket/init",
+          "https://www.yantai.gov.cn/art/2025/10/23/art_11800_3293973.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/leftTicket/init",
+      "sources": [
+        "https://kyfw.12306.cn/otn/leftTicket/init",
+        "https://www.yantai.gov.cn/art/2025/10/23/art_11800_3293973.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "前往蓬莱阁与长岛方向时，亦可在12306查询直达「蓬莱站」的动车车次以节省公路换乘时间。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站打车或乘市内公交约10分钟可达烟台山、朝阳街、张裕酒文化博物馆及烟台世茂希尔顿酒店。",
+        "往返烟台港客运站（环海路2号）车程很近，部分客滚航次在烟台站南广场设有开船前接驳巴士或可直接打车前往。"
+      ],
+      "to_city_en": [
+        "Taxis and city buses reach Yantai Hill, Chaoyang Street, Changyu Museum, and Hilton Yantai in ~10 minutes.",
+        "Yantai Port Passenger Terminal (for Dalian ferries) is a short taxi ride away; some sailings also offer pre-departure shuttles from the station area."
+      ],
+      "foreigner_tips_zh": [
+        "特别提醒：烟台南站自2025年10月28日起封站改扩建（预计2027年投运），在12306购票请重点选择「烟台站」（市中心）或按路线核对「蓬莱站」「牟平站」。",
+        "外籍旅客须携带购票护照原件进站，若自助闸机无法识读护照请直接走人工检票口。"
+      ],
+      "foreigner_tips_en": [
+        "Important: Yantai South Station closed for major reconstruction from Oct 28, 2025 (expected through 2027), with trains diverted to central Yantai Station and Muping Station—always double-check your station on 12306.",
+        "Bring your original booking passport and use staffed gates if automated scanners cannot read it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yt_yuhuangding_hospital",
+      "city": "yantai",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "烟台毓璜顶医院（总院）",
+      "name_en": "Yantai Yuhuangding Hospital (Main Campus)",
+      "aliases_zh": [
+        "毓璜顶医院",
+        "烟台市毓璜顶医院"
+      ],
+      "aliases_en": [
+        "Yuhuangding Hospital Yantai"
+      ],
+      "address_zh": "山东省烟台市芝罘区毓璜顶东路20号（又称毓东路20号）",
+      "address_en": "No. 20 Yuhuangding East Road (Yudong Road), Zhifu District, Yantai, Shandong",
+      "address_source": "official",
+      "district_zh": "芝罘区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.sdytyhdyy.cn/about/17.html",
+          "https://www.yantai.gov.cn/col/col66334/index.html"
+        ]
+      },
+      "official_url": "https://www.sdytyhdyy.cn/about/17.html",
+      "sources": [
+        "https://www.sdytyhdyy.cn/about/17.html",
+        "https://www.yantai.gov.cn/col/col66334/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "仅收录医院公开地址、级别与官方总机电话用于应急导航，严格限于公开机构信息，不提供任何疾病诊断、临床治疗或用药建议。若语言沟通不便，建议联系下榻酒店前台协助预约或使用翻译工具。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放（门诊挂号与科室排班以医院官网或现场导诊公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "烟台市区核心三级甲等综合医院",
+      "intro_short_en": "Major Grade-A tertiary general hospital in central Yantai.",
+      "intro_long_zh": "烟台毓璜顶医院为烟台市区主要三级甲等综合公立医院，总院位于芝罘区毓璜顶东路20号（总机电话 0535-6691999），另在莱山区双河西路59号设有莱山院区（电话 0535-6692999）。外籍旅客如遇突发身体不适需前往挂号就诊，请携带有效护照原件及个人医疗保险材料，紧急情况直接拨打中国医疗急救电话 120。",
+      "intro_long_en": "Yantai Yuhuangding Hospital is the primary Grade-A tertiary public general hospital in downtown Yantai, with its main campus at 20 Yuhuangding East Road, Zhifu District (switchboard: +86-535-6691999) and a Laishan campus at 59 Shuanghe West Road (+86-535-6692999). Bring your original passport and travel insurance documents for registration; dial 120 in China for ambulance emergencies.",
+      "services_zh": "综合公立三级甲等医院公开院址与联络总机（急诊24小时；中国医疗急救电话120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

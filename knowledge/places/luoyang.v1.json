@@ -1,0 +1,1017 @@
+{
+  "version": "g2c-places.1",
+  "city": "luoyang",
+  "places": [
+    {
+      "id": "pl_ly_ancient_tombs_museum",
+      "city": "luoyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "洛阳古墓博物馆",
+      "name_en": "Luoyang Ancient Tombs Museum",
+      "aliases_zh": [
+        "洛阳古代艺术博物馆",
+        "河南古代壁画馆"
+      ],
+      "aliases_en": [
+        "Luoyang Ancient Art Museum",
+        "Henan Ancient Murals Museum"
+      ],
+      "address_zh": "河南省洛阳市老城区机场路6号",
+      "address_en": "No. 6 Airport Road, Laocheng District, Luoyang, Henan",
+      "address_source": "official",
+      "district_zh": "老城区",
+      "nearest_metro": {
+        "station_zh": "邙岭站",
+        "station_en": "Mangling Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gumumuseum.com/guide",
+      "sources": [
+        "https://www.gumumuseum.com/guide"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守官方独家免费红线（official_only: true, partner_links: false）；展厅禁止闪光灯和三脚架，入口提供免费寄存。地处老城北部邙山，距地铁邙岭站仍需公交83路或短途打车约10分钟。",
+      "subcategory": "museum",
+      "hours_zh": "夏季（5-10月）09:00-17:00（16:30停入）；冬季（11-4月）09:00-16:30（16:00/16:30停入）；每周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.gumumuseum.com/guide",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方微信公众号“洛阳古墓博物馆”免费实名预约，须持有效证件原件入馆",
+        "booking_url": "https://www.gumumuseum.com/guide"
+      },
+      "intro_short_zh": "深入地下亲步汉魏至唐宋原构墓室与北魏帝陵，免费官方预约，周一闭馆。",
+      "intro_short_en": "Walk inside 25 authentic underground Han–Song tombs & a Northern Wei imperial mausoleum.",
+      "intro_long_zh": "坐落于北邙山麓机场路6号，是国内罕见以中国古代墓葬与壁画艺术为核心的国家专题博物馆。最大亮点在于步入地下展区，亲身穿行25座自西汉、曹魏、北魏至唐宋整体搬迁复原的砖室古墓，并可探访原址保护的北魏宣武帝景陵地宫。常设展免费开放，实行全员预约（周一闭馆）；从洛阳站乘83路或地铁2号线邙岭站转83路直达。",
+      "intro_long_en": "On Mangshan Ridge at 6 Airport Road, this remarkable free museum lets you walk underground through 25 relocated Han-to-Song brick tombs, mural halls, and Northern Wei Emperor Xuanwu's in-situ mausoleum. Advance official booking is required (closed Mondays; bring passport). While Luoyang Museum is closed for 2026–2027 renovation, this is Luoyang's top open museum. Reach via Bus 83 from Luoyang Station or Line 2 Mangling.",
+      "visit_minutes": 150,
+      "best_time_zh": "周二至周五上午09:30抵馆光线清爽且地下墓室不拥挤；地宫偏凉建议备薄外套",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_courtyard_luoyang",
+      "city": "luoyang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "洛阳万怡酒店",
+      "name_en": "Courtyard by Marriott Luoyang",
+      "aliases_zh": [
+        "万怡酒店洛阳"
+      ],
+      "aliases_en": [
+        "Courtyard Luoyang"
+      ],
+      "address_zh": "河南省洛阳市洛龙区开元大道288号",
+      "address_en": "No. 288 Kaiyuan Avenue, Luolong District, Luoyang, Henan",
+      "address_source": "official",
+      "district_zh": "洛龙区",
+      "nearest_metro": {
+        "station_zh": "体育中心站 / 开元湖站",
+        "station_en": "Sports Center / Kaiyuan Lake Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/lyacy-courtyard-luoyang/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/lyacy-courtyard-luoyang/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/lyacy-courtyard-luoyang/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不收录第三方实时房价，price_band 留 null；每年4月牡丹文化节期间洛阳酒店一房难求且涨幅明显，务必提前预订。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "洛龙新区开元大道万豪系国际品质酒店，近洛阳龙门站与地铁2号线，外宾友好。",
+      "intro_short_en": "Reliable Marriott Courtyard on Kaiyuan Ave near Luoyang Longmen HSR & Metro Line 2.",
+      "intro_long_zh": "坐落于洛龙区开元大道288号新区核心，毗邻新区体育中心与地铁2号线，驱车约10-15分钟可达洛阳龙门高铁站，前往龙门石窟与市区老城均十分顺畅。隶属万豪旅享家体系，现代简约设计兼顾商务与休闲体验，支持英文官网直订、国际信用卡担保及护照顺畅办理入住。",
+      "intro_long_en": "Located at 288 Kaiyuan Avenue in modern Luolong District near Metro Line 2 and roughly 10–15 minutes by car from Luoyang Longmen HSR Station, Courtyard by Marriott Luoyang offers crisp international rooms, English front-desk support, foreign credit card acceptance, and reliable Marriott Bonvoy booking for foreign visitors exploring Longmen Grottoes and the Old Town.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "万豪系成熟标准化外宾接待与英语沟通，适合追求稳健国际体验的中高端旅客",
+        "international_brand": "Marriott Bonvoy / Courtyard by Marriott",
+        "evidence_zh": "Marriott 全球官网直订页（物业码 lyacy）核实开元大道288号地址与外宾接待",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/lyacy-courtyard-luoyang/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_erlitou_museum",
+      "city": "luoyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "二里头夏都遗址博物馆",
+      "name_en": "Erlitou Xia Capital Site Museum",
+      "aliases_zh": [
+        "二里头遗址博物馆",
+        "夏都博物馆"
+      ],
+      "aliases_en": [
+        "Erlitou Site Museum of the Xia Capital"
+      ],
+      "address_zh": "河南省洛阳市偃师区古城快速路（二里头夏都遗址博物馆）",
+      "address_en": "Gucheng Expressway, Yanshi District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "偃师区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.eltxdmuseum.com/"
+        ]
+      },
+      "official_url": "https://www.eltxdmuseum.com/",
+      "sources": [
+        "https://www.eltxdmuseum.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守官方独家免费红线（official_only: true, partner_links: false）；地处偃师区（洛阳主城管辖正常开放区域，不受栾川/嵩县等涉外县域限制）；官网主站暂未标注门牌号故 address_source 留 null。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（周一闭馆，国家法定节假日与牡丹文化节除外，以官网公告为准）",
+      "hours_source": "https://www.eltxdmuseum.com/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官网或官方微信公众号免费实名预约，须持有效证件原件核验入馆",
+        "booking_url": "https://www.eltxdmuseum.com/"
+      },
+      "intro_short_zh": "探源3800年前夏代都城与最早青铜礼器的国家级大馆，免费预约，周一闭馆。",
+      "intro_short_en": "National museum of China's earliest Bronze Age capital (c. 1800 BC); free, closed Mon.",
+      "intro_long_zh": "毗邻国家考古遗址公园二里头遗址，以宏大建筑群系统呈现距今约3800年至3500年的夏王朝都城文明，展出中国最早的青铜礼器群、嵌绿松石兽面纹铜牌饰、玉器与宫城中轴线考古模型，被学界誉为“最早的中国”。免费实名预约开放，距洛阳市区东郊约25公里，可从洛阳龙门站乘210路公交直达或与白马寺顺路打车串联。",
+      "intro_long_en": "Beside the archaeological park of China's earliest Bronze Age capital (c. 1800–1500 BC), this striking national museum showcases early bronze ritual vessels, turquoise plaques, and Xia-era urban palace discoveries. Free with advance official booking (closed Mondays; bring passport). Located ~25 km east of downtown—pair easily by taxi with White Horse Temple, or take Bus 210 from Luoyang Longmen HSR Station.",
+      "visit_minutes": 150,
+      "best_time_zh": "与洛阳东郊白马寺安排在同一日（先看白马寺再打车约25分钟抵二里头博物馆）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_hix_city_center",
+      "city": "luoyang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "洛阳中心智选假日酒店",
+      "name_en": "Holiday Inn Express Luoyang City Center",
+      "aliases_zh": [
+        "洛阳开元智选假日酒店",
+        "智选假日酒店洛阳中心"
+      ],
+      "aliases_en": [
+        "HIX Luoyang City Center",
+        "Holiday Inn Express Luoyang Kaiyuan"
+      ],
+      "address_zh": "河南省洛阳市洛龙区开元大道与金城寨街交叉口",
+      "address_en": "Intersection of Kaiyuan Avenue and Jinchengzhai Street, Luolong District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "洛龙区",
+      "nearest_metro": {
+        "station_zh": "开元湖站",
+        "station_en": "Kaiyuan Lake Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/holidayinnexpress/hotels/us/en/luoyang/lyaex/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/luoyang/lyaex/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/holidayinnexpress/hotels/us/en/luoyang/lyaex/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用第三方实时房价，price_band 留 null；IHG官网中文有时标示为“洛阳开元智选假日酒店”，均为同一物业（lyaex）。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "洛龙开元湖畔IHG旗下高性价比国际中端酒店，含早、近地铁2号线且外宾友好。",
+      "intro_short_en": "Smart-value IHG hotel by Kaiyuan Lake & Metro Line 2 with free breakfast & foreign desk.",
+      "intro_long_zh": "坐落于洛龙区开元大道与金城寨街交会处，毗邻开元湖音乐喷泉、泉舜购物中心及地铁2号线开元湖站，前往洛阳龙门高铁站与龙门石窟快捷省心。作为IHG智选假日品牌，常规含双早、客房洁净现代，支持IHG全球英文官网直订、国际信用卡与外宾护照快速登记，是洛阳性价比极高的国际连锁之选。",
+      "intro_long_en": "Set at Kaiyuan Avenue and Jinchengzhai Street near Kaiyuan Lake and Metro Line 2, this IHG Holiday Inn Express gives foreign travelers a clean, dependable midscale base close to Luoyang Longmen HSR Station and Longmen Grottoes. Includes complimentary daily breakfast, direct English booking on IHG.com, foreign card support, and smooth passport check-in.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "IHG国际连锁标准化管理，外宾登记规范、含早便捷，广受自由行外宾欢迎",
+        "international_brand": "IHG One Rewards / Holiday Inn Express",
+        "evidence_zh": "IHG 全球英文官网物业页（物业码 lyaex）核实开元大道与金城寨街交叉口地址与外宾接待",
+        "evidence": [
+          "https://www.ihg.com/holidayinnexpress/hotels/us/en/luoyang/lyaex/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_lijing_gate",
+      "city": "luoyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "丽景门与老城历史街区",
+      "name_en": "Lijing Gate & Luoyang Old Town Historic Quarter",
+      "aliases_zh": [
+        "丽景门",
+        "丽景门景区",
+        "洛阳老城西大街"
+      ],
+      "aliases_en": [
+        "Lijingmen Gate",
+        "Luoyang Old Town"
+      ],
+      "address_zh": "河南省洛阳市老城区西门口街与金业路交会处（丽景门及老城历史街区）",
+      "address_en": "Ximenkou St & Jinye Rd (Lijing Gate & Old Town), Laocheng District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "老城区",
+      "nearest_metro": {
+        "station_zh": "丽景门站",
+        "station_en": "Lijingmen Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://hct.henan.gov.cn/2023/02-17/2691276.html",
+      "sources": [
+        "https://hct.henan.gov.cn/2023/02-17/2691276.html",
+        "https://english.henan.gov.cn/WelcometoHenan/Luoyang/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "登城楼门票参考约20-30元（因未在S1官方页面核实最新实时定价，大门票以免费通行计0元，登城楼另费说明）；注意城内商业铺面同质化小吃较多，买特产可货比三家。",
+      "subcategory": "landmark",
+      "hours_zh": "城门洞与老城街区全天免费开放（登城楼时段与票价以现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "穿越城门与漫步老城西大街免费；登城楼需于现场另行购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "金明老洛阳城宏伟西大门，地铁1号线直达，穿门即入老城西大街与十字街夜市。",
+      "intro_short_en": "Grand western gate of historic Luoyang Old Town on Metro Line 1, opening to snack lanes.",
+      "intro_long_zh": "素有“不到丽景门，枉来洛阳城”之誉，由护城河、瓮城、箭楼与城门楼组成，气势厚重。出地铁1号线丽景门站穿过高大城门洞，即步入青砖灰瓦、商铺林立的老城西大街，汇聚不翻汤、银丝酥、水席餐馆与非遗手作，向东直连热闹的十字街夜市，并可顺路步行前往洛邑古城。",
+      "intro_long_en": "Known locally as the symbolic gateway of historic Luoyang, Lijing Gate features a moat, barbican, and imposing multi-tiered watchtower directly outside Metro Line 1's Lijingmen Station. Walking through the gate arch into West Street and the Old Town quarter is completely free (climbing the upper gate tower carries a separate local fee), leading straight to traditional snacks, Shizijie Night Market, and Luoyi Ancient City.",
+      "visit_minutes": 90,
+      "best_time_zh": "傍晚17:30抵达，先拍夕阳与亮灯后的城门全景，再穿门逛老城街区衔接十字街夜市",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_longmen_grottoes",
+      "city": "luoyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "龙门石窟",
+      "name_en": "Longmen Grottoes",
+      "aliases_zh": [
+        "龙门石窟景区",
+        "奉先寺卢舍那大佛"
+      ],
+      "aliases_en": [
+        "Longmen Caves",
+        "Longmen Buddhist Grottoes"
+      ],
+      "address_zh": "河南省洛阳市洛龙区龙门大道（伊河两岸龙门石窟景区）",
+      "address_en": "Longmen Avenue (both banks of the Yi River), Luolong District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "洛龙区",
+      "nearest_metro": {
+        "station_zh": "八里堂站",
+        "station_en": "Balitang Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.lmsk.cn/",
+          "https://whc.unesco.org/en/list/1003"
+        ]
+      },
+      "official_url": "https://www.lmsk.cn/",
+      "sources": [
+        "https://www.lmsk.cn/",
+        "https://www.lmsk.cn/Pwxx_id_3.html",
+        "https://wwj.henan.gov.cn/2025/03-20/3138685.html",
+        "https://whc.unesco.org/en/list/1003"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家红线（official_only: true, partner_links: false）；西北/东北服务区至检票口步行约20-25分钟，可选乘官方电瓶车单程10元；夜游“灯映龙门”另行售票120元（洛阳年票夜间不可用）。",
+      "subcategory": "history",
+      "hours_zh": "3-10月08:00-18:00（17:30停售、18:00停检、19:00清场）；11-2月08:00-17:00（16:30停售、17:00停检、18:00清场）",
+      "hours_source": "https://www.lmsk.cn/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 90,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官网“入境客人购票”通道/官方微信预约，或携护照至西北服务区窗口购票（全票90元）",
+        "booking_url": "https://www.lmsk.cn/"
+      },
+      "intro_short_zh": "UNESCO世界文化遗产，北魏至盛唐十万余尊崖壁佛像与震撼卢舍那大佛。",
+      "intro_short_en": "UNESCO World Heritage cliffs of 100,000+ Buddhist carvings & colossal Vairocana Buddha.",
+      "intro_long_zh": "列为UNESCO世界文化遗产（#1003）的中国石刻艺术巅峰，自北魏孝文帝迁都洛阳起历时四百余年开凿于伊河两岸峭壁，现存窟龛2300余个、造像逾十万尊，尤以西山宾阳三洞与唐武则天时期雕凿的17米高奉先寺卢舍那大佛震撼世人。全票90元涵盖西山石窟、东山石窟（对岸俯瞰大佛全景必去）、香山寺及白园；距洛阳龙门高铁站仅约4公里、打车约10分钟。",
+      "intro_long_en": "A UNESCO World Heritage masterpiece (#1003) from the Northern Wei to Tang dynasties, Longmen lines the Yi River with 2,300+ caves and 100,000+ statues—crowned by the 17m Vairocana Buddha. The 90 CNY ticket covers West Hill, East Hill (best panoramic views), Xiangshan Temple, and Bai Juyi's Garden. Foreigners can book on lmsk.cn's Inbound portal or buy with passport at Northwest Service Area (~10 min from HSR).",
+      "visit_minutes": 240,
+      "best_time_zh": "清晨08:00开园或午后14:30入园（顺光拍西山大佛，黄昏跨漫水桥赴东山看夕阳与夜景亮灯）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_luoyang_longmen_station",
+      "city": "luoyang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "洛阳龙门站",
+      "name_en": "Luoyang Longmen Railway Station",
+      "aliases_zh": [
+        "龙门高铁站",
+        "洛阳高铁站"
+      ],
+      "aliases_en": [
+        "Luoyang Longmen HSR Station"
+      ],
+      "address_zh": "河南省洛阳市洛龙区通衢路（洛阳龙门站）",
+      "address_en": "Tongqu Road, Luolong District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "洛龙区",
+      "nearest_metro": {
+        "station_zh": "龙门高铁站",
+        "station_en": "Longmen High-Speed Railway Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.lmsk.cn/Pwxx_id_3.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://fgw.henan.gov.cn/2025/08-04/3187004.html",
+        "https://www.lmsk.cn/Pwxx_id_3.html",
+        "https://hct.henan.gov.cn/2023/02-17/2691276.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "河南省发改委2025年答复核实郑州铁路局推进洛阳龙门站安检扩容改造；龙门石窟官网核实4公里/10分钟车程与71路公交。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "距龙门石窟仅约4公里，打车约10分钟直达西北服务区票务中心，或乘71路公交直达（约42分钟）。",
+        "地下换乘地铁2号线（首末班约06:30-22:30）直达开元湖/万豪/万怡酒店群及洛阳火车站，在解放路站换1号线赴应天门与丽景门。",
+        "站外公交210路可直达二里头夏都遗址博物馆。"
+      ],
+      "to_city_en": [
+        "Longmen Grottoes is ~4 km away: ~10 min by taxi/DiDi to the Northwest Service Area, or ~42 min via Bus 71.",
+        "Board Metro Line 2 (~06:30–22:30) directly beneath the station for Kaiyuan Lake hotels and Luoyang Station, or transfer at Jiefanglu to Line 1 for Yingtianmen & Lijing Gate.",
+        "Bus 210 connects the station directly to Erlitou Xia Capital Site Museum."
+      ],
+      "foreigner_tips_zh": [
+        "重要涉外提醒：洛阳下辖栾川县（含老君山）、嵩县（含白云山）及宜阳县对持外国护照旅客实施限制，请勿在站外报团或乘大巴前往老君山；洛阳市区及偃师所有核心景点均对外国护照正常开放。",
+        "可善用站内行李寄存实现“抵洛即轻装逛龙门石窟→傍晚回市区入住”的高效动线；持12306购票护照原件刷证/走人工通道进站。"
+      ],
+      "foreigner_tips_en": [
+        "CRITICAL FOREIGN-VISITOR WARNING: Luanchuan (Laojun Mountain), Song (Baiyun Mountain), and Yiyang counties in Luoyang Prefecture are OFF-LIMITS to foreign passport holders—do not book buses or tours there. All urban Luoyang and Yanshi sites welcome foreign passports normally.",
+        "Store luggage near the station to visit Longmen Grottoes right upon arrival; bring your physical booking passport for rail gates."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_luoyang_museum",
+      "city": "luoyang",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "洛阳博物馆（2026年10月起闭馆改造约一年）",
+      "name_en": "Luoyang Museum (Closed for Renovation from Oct 2026)",
+      "aliases_zh": [
+        "洛博",
+        "洛阳博物馆"
+      ],
+      "aliases_en": [
+        "Luoyang Municipal Museum"
+      ],
+      "address_zh": "河南省洛阳市洛龙区聂泰路",
+      "address_en": "Nietai Road, Luolong District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "洛龙区",
+      "nearest_metro": {
+        "station_zh": "文博园站",
+        "station_en": "Wenbo Park Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.lymuseum.cn/",
+          "https://www.lymuseum.cn/tzgg/2108.html"
+        ]
+      },
+      "official_url": "https://www.lymuseum.cn/",
+      "sources": [
+        "https://www.lymuseum.cn/",
+        "https://www.lymuseum.cn/tzgg/13541.html",
+        "https://www.lymuseum.cn/tzgg/2108.html",
+        "https://hct.henan.gov.cn/2023/02-17/2691276.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守官方独家免费红线（official_only: true, partner_links: false）；2026-12-29直访 lymuseum.cn/tzgg/13541.html 核实全馆闭馆改造公告，设 monthly 复核周期追踪恢复开放动态；复开后凭护照原件在闸机核验入馆。",
+      "subcategory": "museum",
+      "hours_zh": "【闭馆改造中】2026年10月19日起全区域暂停对外开放约一年（原常规周二至周日09:00-19:00、周一闭馆，复开以官网公告为准）",
+      "hours_source": "https://www.lymuseum.cn/tzgg/13541.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "目前闭馆改造中；恢复开放后须在“洛阳博物馆”官方微信持护照免费实名预约",
+        "booking_url": "https://www.lymuseum.cn/"
+      },
+      "intro_short_zh": "【闭馆预警】国家一级馆，2026年10月19日起全馆改造停开约一年，请勿跑空。",
+      "intro_short_en": "[CLOSED] Top national museum shut from Oct 19, 2026 for ~1-year renovation; check status.",
+      "intro_long_zh": "首批国家一级博物馆，以夏商周乳钉纹铜爵、东汉石辟邪、曹魏白玉杯与唐三彩黑釉马闻名。但据馆方2026年10月13日最新公告，自2026年10月19日起全区域暂停对外开放进行基础设施与展陈改造，预计工期约一年。2026年末至2027年赴洛旅客切勿跑空，强烈建议改访正常开放的洛阳古墓博物馆与二里头夏都遗址博物馆，待官网发布复开公告后再行预约。",
+      "intro_long_en": "Normally a premier national museum—famed for its Tang Sancai black-glazed horse, Cao Wei white jade cup, and Eastern Han stone Bixie—Luoyang Museum CLOSED ALL AREAS from Oct 19, 2026 for an estimated one-year renovation per its Oct 13, 2026 official notice. Skip it until reopening is announced on lymuseum.cn; visit the open Luoyang Ancient Tombs Museum and Erlitou Xia Capital Site Museum instead.",
+      "visit_minutes": 180,
+      "best_time_zh": "目前闭馆改造中（预计约至2027年秋）；若计划4月赏洛阳牡丹可改为造访邻近的中国国花园或隋唐城遗址植物园",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_luoyang_station",
+      "city": "luoyang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "洛阳站",
+      "name_en": "Luoyang Railway Station",
+      "aliases_zh": [
+        "洛阳火车站"
+      ],
+      "aliases_en": [
+        "Luoyang Train Station"
+      ],
+      "address_zh": "河南省洛阳市西工区道南路（洛阳站）",
+      "address_en": "Daonan Road, Xigong District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "西工区",
+      "nearest_metro": {
+        "station_zh": "洛阳火车站",
+        "station_en": "Luoyang Railway Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://fgw.henan.gov.cn/2025/08-04/3187004.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://fgw.henan.gov.cn/2025/08-04/3187004.html",
+        "https://hct.henan.gov.cn/2023/02-17/2691276.html",
+        "https://www.lmsk.cn/Pwxx_id_3.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "河南省发改委2025年官方答复核实2024年洛阳车站完成站房改造并与地铁空间打通。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "车站地道直连地铁2号线洛阳火车站（向南一站至解放路换乘1号线赴应天门/丽景门，或直抵洛阳龙门高铁站）。",
+        "站前乘83路公交直达洛阳古墓博物馆；81路直达龙门石窟（约65分钟，打车约30分钟）。"
+      ],
+      "to_city_en": [
+        "Walk straight underground to Metro Line 2 (one stop to Jiefanglu for Line 1 to Old Town, or continue south to Luoyang Longmen HSR).",
+        "Catch Bus 83 directly to Luoyang Ancient Tombs Museum, or Bus 81 (~65 min; taxi ~30 min) to Longmen Grottoes."
+      ],
+      "foreigner_tips_zh": [
+        "多数高铁动车（G/D字头）停靠南部的洛阳龙门站而非本站，订票与打车务必核对站名；两站乘地铁2号线直连约30分钟。",
+        "进站须携购票所用护照原件走人工/证件通道，切勿轻信站前拉客拼车前往外宾限行的老君山。"
+      ],
+      "foreigner_tips_en": [
+        "Most high-speed G/D trains use Luoyang Longmen Station in the south rather than here—always check your ticket (Metro Line 2 connects both in ~30 min).",
+        "Carry your original passport for rail gates, and decline street touts offering trips to Laojun Mountain (restricted for foreign passports)."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_luoyi_ancient_city",
+      "city": "luoyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "洛邑古城",
+      "name_en": "Luoyi Ancient City",
+      "aliases_zh": [
+        "洛阳洛邑古城",
+        "文峰塔景区"
+      ],
+      "aliases_en": [
+        "Luoyi Ancient Town",
+        "Luoyi Gucheng"
+      ],
+      "address_zh": "河南省洛阳市老城区九都东路与柳林街交会处（文峰塔片区）",
+      "address_en": "Intersection of Jiudu East Rd & Liulin St (Wenfeng Pagoda area), Laocheng District, Luoyang",
+      "address_source": null,
+      "district_zh": "老城区",
+      "nearest_metro": {
+        "station_zh": "青年宫站",
+        "station_en": "Qingniangong Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://hct.henan.gov.cn/2023/02-17/2691276.html",
+      "sources": [
+        "https://hct.henan.gov.cn/2023/02-17/2691276.html",
+        "https://english.henan.gov.cn/WelcometoHenan/Luoyang/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "常规开放多为日间至约22:30，因未在S1官方网页直接核实实时开闭园时刻故 hours_zh 留 null；周边汉服租赁价格与含妆造范围差异大，建议进店前确认全包价。",
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "园区免费入园，旺季及晚间高峰需按官方公众号指引实名免费预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "文峰塔与水系灯笼交织的免费唐风夜游园区，洛阳头号汉服沉浸打卡胜地。",
+      "intro_short_en": "Free lantern-lit heritage park around Wenfeng Pagoda—China's premier Hanfu night scene.",
+      "intro_long_zh": "坐落于老城区核心，以清代文峰塔、河南府文庙、妥灵宫及金元古城墙遗址为历史锚点，亭台水榭与灯笼长廊错落其间，是全国知名的汉服妆造与古风夜游地标。园区免收大门票，周边遍布汉服租赁与非遗体验馆；入夜后亮灯氛围极梦幻，建议傍晚游完应天门与丽景门后步行或短途打车前来。",
+      "intro_long_en": "Anchored by the Qing-era Wenfeng Pagoda and historic Jin–Yuan city wall remnants in Laocheng District, Luoyi Ancient City is a free, lantern-draped courtyard park renowned nationwide for Tang-style Hanfu dress-up and glowing evening reflections. Reachable on foot from Metro Line 1 Qingniangong Station or a short walk after Lijing Gate and Shizijie; peak nights require quick free real-name booking.",
+      "visit_minutes": 120,
+      "best_time_zh": "日落前18:00入园避开最密集排队，连看黄昏至入夜华灯初上（周中较周末体验更佳）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_lya",
+      "city": "luoyang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "洛阳北郊机场",
+      "name_en": "Luoyang Beijiao Airport",
+      "aliases_zh": [
+        "洛阳机场",
+        "北郊机场"
+      ],
+      "aliases_en": [
+        "Luoyang Airport"
+      ],
+      "address_zh": "河南省洛阳市老城区机场路（洛阳北郊机场，距市区约10公里）",
+      "address_en": "Airport Road, Laocheng District, Luoyang, Henan (~10 km north of city center)",
+      "address_source": null,
+      "district_zh": "老城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://fgw.henan.gov.cn/2025/08-04/3187004.html",
+          "https://www.lmsk.cn/Pwxx_id_3.html"
+        ]
+      },
+      "official_url": "https://fgw.henan.gov.cn/2025/08-04/3187004.html",
+      "sources": [
+        "https://fgw.henan.gov.cn/2025/08-04/3187004.html",
+        "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+        "https://www.nia.gov.cn/n741440/n741542/c1662221/content.html",
+        "https://www.nia.gov.cn/n897453/c1688948/content.html",
+        "https://www.lmsk.cn/Pwxx_id_3.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "旧官网 luoyangairport.com 当前无法联通，主来源采用河南省发改委2025年枢纽答复、国家移民管理局240小时过境免签公告及龙门石窟官网交通实测数据。",
+      "hub_type": "airport",
+      "code": "LYA",
+      "terminals": [
+        {
+          "name": "航站楼",
+          "note_zh": "以国内航班为主的单体小型航站楼，无轨道交通接驳，步行出楼即出租车与机场公交站",
+          "note_en": "Compact domestic-focused terminal without metro access; taxis and city buses wait right outside arrivals."
+        }
+      ],
+      "to_city_zh": [
+        "出租车/网约车至老城丽景门或洛阳站约20-25分钟，至洛龙新区或龙门石窟约30分钟（约19公里）。",
+        "机场路沿线公交（如83路/98路/1路等）可接驳洛阳火车站及地铁2号线，但携大件行李推荐直接打车。",
+        "国际抵离替代方案：经郑州新郑国际机场（CGO）乘城际/高铁至郑州东站或直达车次赴洛阳龙门站。"
+      ],
+      "to_city_en": [
+        "Taxi or DiDi takes ~20–25 min to Old Town/Luoyang Station, or ~30 min (~19 km) to Luolong District and Longmen Grottoes.",
+        "Local buses connect toward Luoyang Station and Metro Line 2, though taxis are far easier with luggage.",
+        "For international flights, arrive at Zhengzhou Xinzheng Airport (CGO) and transfer by HSR to Luoyang Longmen Station."
+      ],
+      "foreigner_tips_zh": [
+        "LYA 不是240小时过境免签口岸；若需免签过境游河南与洛阳，务必从郑州新郑国际机场（CGO）入境（覆盖河南全省许可停留区，含洛阳市区）。",
+        "出机场后紧邻洛阳古墓博物馆，若航班时段合适可顺路安排；再次提醒勿前往涉外受限的栾川老君山、嵩县白云山与宜阳县。"
+      ],
+      "foreigner_tips_en": [
+        "LYA is NOT eligible for 240-hour visa-free transit; enter via Zhengzhou Xinzheng Airport (CGO), which covers Henan Province including urban Luoyang.",
+        "Luoyang Ancient Tombs Museum is right next to the airport road; remember Luanchuan (Laojun Mountain), Song, and Yiyang counties remain off-limits to foreign passports."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_marriott_luoyang",
+      "city": "luoyang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "洛阳万豪酒店",
+      "name_en": "Luoyang Marriott Hotel",
+      "aliases_zh": [
+        "万豪酒店洛阳"
+      ],
+      "aliases_en": [
+        "Marriott Luoyang"
+      ],
+      "address_zh": "河南省洛阳市洛龙区展览路219号",
+      "address_en": "No. 219 Zhanlan Road, Luolong District, Luoyang, Henan",
+      "address_source": "official",
+      "district_zh": "洛龙区",
+      "nearest_metro": {
+        "station_zh": "开元湖站",
+        "station_en": "Kaiyuan Lake Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/lyamc-luoyang-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/lyamc-luoyang-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/lyamc-luoyang-marriott-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不收录第三方实时房价，price_band 留 null；每年4月牡丹文化节旺季须提前数周预订。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "洛阳开元湖畔万豪旗舰全服务五星酒店，紧邻地铁2号线与龙门高铁站，外宾首选。",
+      "intro_short_en": "Luoyang's flagship full-service Marriott beside Kaiyuan Lake, Metro Line 2 & HSR access.",
+      "intro_long_zh": "位于洛龙区展览路219号，紧邻开元湖公园、泉舜购物中心及地铁2号线开元湖站，前往洛阳龙门高铁站和世界遗产龙门石窟仅约10-15分钟车程。作为洛阳最具代表性的国际全服务品牌旗舰，提供行政酒廊、恒温泳池、全英文礼宾与外卡无障碍支付，极适合首次访洛的国际高端及家庭旅客。",
+      "intro_long_en": "Positioned at 219 Zhanlan Road right by Kaiyuan Lake, Quanshun Mall, and Metro Line 2's Kaiyuan Lake Station, Luoyang Marriott Hotel is the city's flagship international full-service property—just ~10–15 minutes by car from both Luoyang Longmen HSR Station and Longmen Grottoes. Offers executive lounge, indoor pool, polished English concierge, and global credit card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "洛阳国际旗舰五星标杆，英语前台、多语餐饮及外宾登记服务成熟可靠",
+        "international_brand": "Marriott Bonvoy / Marriott Hotels",
+        "evidence_zh": "Marriott 全球官网直订页（物业码 lyamc）核实展览路219号地址与全服务外宾接待",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/lyamc-luoyang-marriott-hotel/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_mingtang_tiantang",
+      "city": "luoyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "隋唐洛阳城明堂天堂景区",
+      "name_en": "Sui-Tang Luoyang City Mingtang & Tiantang Scenic Area",
+      "aliases_zh": [
+        "明堂天堂",
+        "万象神宫",
+        "武则天明堂天堂"
+      ],
+      "aliases_en": [
+        "Mingtang and Tiantang",
+        "Paradise Hall and Bright Hall"
+      ],
+      "address_zh": "河南省洛阳市老城区中州中路与定鼎路交会处西北角（隋唐洛阳城宫城遗址区）",
+      "address_en": "NW corner of Zhongzhou Middle Rd & Dingding Rd, Laocheng District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "老城区",
+      "nearest_metro": {
+        "station_zh": "应天门站",
+        "station_en": "Yingtianmen Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ndrc.gov.cn/xwdt/ztzl/dyhwhbhczly/dxal/202010/t20201021_1248645.html",
+      "sources": [
+        "https://www.ndrc.gov.cn/xwdt/ztzl/dyhwhbhczly/dxal/202010/t20201021_1248645.html",
+        "https://hct.henan.gov.cn/2023/02-17/2691276.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "单票参考约90元，与应天门、九洲池常设组合联票，因未在S1官方页面核实实时浮动定价与营业时刻故 price_cny 与 hours_zh 留 null。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“隋唐洛阳城”官方渠道或现场票务中心持护照购票，可选三景联票",
+        "booking_url": null
+      },
+      "intro_short_zh": "武则天理政万象神宫与皇家礼佛堂原址保护展馆，登顶俯瞰隋唐中轴夜景。",
+      "intro_short_en": "Empress Wu Zetian's imperial Mingtang & 9-story Tiantang pagoda ruins with skyline views.",
+      "intro_long_zh": "坐落于隋唐洛阳城宫城中轴核心，由明堂（唐代万象神宫正殿遗址保护罩）与天堂（武则天皇家礼佛堂，外五层内九层象征九五之尊）组成。需管理预期：地上恢弘阁楼为2010年代原址保护性复建展示建筑，内部则原址展示唐代夯土柱础考古遗存、壁画与宫廷歌舞演艺；登顶天堂九层可360度俯瞰应天门与洛阳老城全景，夜色尤佳。",
+      "intro_long_en": "Across from Yingtianmen on the Sui-Tang palace axis, Mingtang (Empress Wu Zetian's state hall) and Tiantang (her soaring Buddhist pagoda, 5 tiers outside and 9 inside) are modern protective pavilions built over excavated Tang foundations. Visit for the preserved rammed-earth pillar bases inside, Tang-style shows, and 9th-floor dusk views over the ancient axis (combo tickets with Yingtianmen offer better value).",
+      "visit_minutes": 120,
+      "best_time_zh": "下午16:30入园先看地下考古遗址与演艺，黄昏登天堂顶层看亮灯后步行过街赏应天门夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_white_horse_temple",
+      "city": "luoyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "白马寺",
+      "name_en": "White Horse Temple",
+      "aliases_zh": [
+        "洛阳白马寺",
+        "中国第一古刹"
+      ],
+      "aliases_en": [
+        "Baima Temple",
+        "Baima Si"
+      ],
+      "address_zh": "河南省洛阳市瀍河回族区白马寺镇洛白路（洛阳东郊）",
+      "address_en": "Luobai Road, Baimasi Town, Chanhe District (east suburbs), Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "瀍河回族区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.mct.gov.cn/preview/special/3578/3597/201203/t20120330_235404.html",
+      "sources": [
+        "https://www.mct.gov.cn/preview/special/3578/3597/201203/t20120330_235404.html",
+        "https://hct.henan.gov.cn/2026/02-17/3327173.html",
+        "https://english.henan.gov.cn/WelcometoHenan/Luoyang/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守官方独家购票红线（official_only: true, partner_links: false）；公开参考全票约35元、夏秋季约07:40-18:30/冬春季约08:00-17:30，因未在寺院独立S1官网核实实时调价与时刻故 price_cny 与 hours_zh 留 null，以“洛阳白马寺”官方公众号为准；外宾小程序若遇预约障碍可携护照咨询山门现场窗口。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "唯一官方渠道“洛阳白马寺”微信公众号提前实名预约（未授权第三方）",
+        "booking_url": null
+      },
+      "intro_short_zh": "公元68年建成的“中国第一古刹”，兼赏中式千年佛殿与泰印缅国际佛殿奇观。",
+      "intro_short_en": "China's first official Buddhist temple (68 AD), plus Thai, Indian & Burmese shrines.",
+      "intro_long_zh": "始建于东汉永平十一年（公元68年），为佛教传入中国后由官方营造的第一座寺院，被尊为汉传佛教“释源”“祖庭”。中轴线古朴庄严，毗邻宋代齐云塔；西侧独具特色的“国际佛殿苑”汇集印度、泰国、缅甸三国捐建的正统异域佛殿与金塔，在全国寺院中独一无二。地处东郊无地铁直达，打车约25-30分钟，可与二里头博物馆同日串联。",
+      "intro_long_en": "Founded in 68 AD during the Eastern Han Dynasty, White Horse Temple is China's first official Buddhist monastery. Alongside serene Ming–Qing timber halls and the Song-era Qiyun Pagoda, its western International Temple zone gathers authentic Indian, Thai, and Burmese Buddhist shrines in one complex. Book ahead via the official WeChat account (no third-party resellers) and carry your passport; ~25–30 min east by taxi.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午08:30前入寺人少清幽，逛完中轴与国际佛殿苑后可顺路打车前往二里头博物馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_yingtianmen",
+      "city": "luoyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "隋唐洛阳城应天门遗址博物馆",
+      "name_en": "Sui-Tang Luoyang City Yingtianmen Ruins Museum",
+      "aliases_zh": [
+        "应天门",
+        "应天门遗址",
+        "隋唐洛阳城应天门"
+      ],
+      "aliases_en": [
+        "Yingtian Gate",
+        "Yingtianmen Gate"
+      ],
+      "address_zh": "河南省洛阳市老城区凯旋路与定鼎路交会处（隋唐洛阳城应天门遗址）",
+      "address_en": "Intersection of Kaixuan Rd & Dingding Rd, Laocheng District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "老城区",
+      "nearest_metro": {
+        "station_zh": "应天门站",
+        "station_en": "Yingtianmen Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ndrc.gov.cn/xwdt/ztzl/dyhwhbhczly/dxal/202010/t20201021_1248645.html",
+      "sources": [
+        "https://www.ndrc.gov.cn/xwdt/ztzl/dyhwhbhczly/dxal/202010/t20201021_1248645.html",
+        "https://hct.henan.gov.cn/2023/02-17/2691276.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "单票参考约60元（与明堂天堂、九洲池有联票），3D灯光投影秀排期按季节与周末调整，因未在S1官方网页直接核实实时票价与放映表故 price_cny 与 hours_zh 留 null。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“隋唐洛阳城”官方平台或现场窗口持护照购票；北广场外观夜景免费",
+        "booking_url": null
+      },
+      "intro_short_zh": "隋唐紫微城“天下第一门”三出阙遗址展馆，入夜广场灯光与投影秀气势撼人。",
+      "intro_short_en": "Rebuilt Sui-Tang imperial gate museum on Metro Line 1 with dazzling nightly light shows.",
+      "intro_long_zh": "曾是隋唐东都洛阳宫城紫微城的正南门、武则天登基称帝与接见万国来使之所，以古代最高礼制“三出阙”著称。现存巨型仿唐城楼建于原址考古发掘区之上，馆内底层完整保护隋唐门道、夯土墩台与排水涵洞真迹，登顶可远眺明堂天堂与老城天际线。北广场外观全天免费，入夜全楼亮灯并常设3D投影秀，出地铁1号线应天门站即达。",
+      "intro_long_en": "Once the supreme southern gate of the Sui-Tang Imperial Palace where Empress Wu Zetian ascended the throne, Yingtianmen is now a massive protective Tang-style pavilion over excavated gate foundations. Enter with a ticket and passport to see authentic Sui-Tang rammed-earth piers and watchtower views, or enjoy the illuminated facade and evening projection shows from the free North Plaza right outside Metro Line 1.",
+      "visit_minutes": 90,
+      "best_time_zh": "傍晚18:30后亮灯时分气势最震撼，可与一街之隔的明堂天堂组成半日加夜游闭环",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

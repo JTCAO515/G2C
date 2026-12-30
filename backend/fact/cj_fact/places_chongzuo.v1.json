@@ -1,0 +1,670 @@
+{
+  "version": "g2c-places.1",
+  "city": "chongzuo",
+  "places": [
+    {
+      "id": "pl_chongzuo_detian_waterfall",
+      "city": "chongzuo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "德天跨国瀑布景区",
+      "name_en": "Detian Transnational Waterfall Scenic Area",
+      "aliases_zh": [
+        "德天大瀑布",
+        "中越德天（板约）瀑布跨境旅游合作区"
+      ],
+      "aliases_en": [
+        "Detian Waterfall",
+        "Detian-Ban Gioc Waterfall"
+      ],
+      "address_zh": "广西壮族自治区崇左市大新县硕龙镇（德天跨国瀑布景区）",
+      "address_en": "Shuolong Town, Daxin County, Chongzuo, Guangxi",
+      "address_source": null,
+      "district_zh": "大新县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ctgdetian.com/",
+          "https://english.www.gov.cn/news/202412/19/content_WS67641bfac6d0868f4e8ee1f9.html"
+        ]
+      },
+      "official_url": "https://ctgdetian.com/",
+      "sources": [
+        "https://ctgdetian.com/",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202410/t20241030_955959.html",
+        "https://english.www.gov.cn/news/202412/19/content_WS67641bfac6d0868f4e8ee1f9.html",
+        "https://govt.chinadaily.com.cn/s/202410/16/WS670f2707498eec7e1f724e4b/chinas-first-cross-border-tourism-cooperation-zone-operational.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "中旅德天官网、文旅部、国务院英文网与中国日报（HTTP 200）核实5A地位及跨境合作区常态化运营；社区指南核实第三国游客不可经合作区跨境、营业时段及门票+观光车参考价110-115元。",
+      "subcategory": "park",
+      "hours_zh": "日场07:30-18:30（17:00停止入园）；夜场17:30-22:00（19:30停止入园）；观光车日场07:45-18:30",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 115,
+        "closed_weekdays": [],
+        "booking_channel_zh": "通过官方微信小程序“中旅趣边关”实名预约购票（门票+必选往返观光车参考约110-115元/人；竹筏、登高观瀑及夜场另行计费）",
+        "booking_url": "https://ctgdetian.com/"
+      },
+      "intro_short_zh": "亚洲最大跨国5A瀑布，三级跌水轰鸣横跨中越界河；第三国旅客畅游中国侧无须跨境。",
+      "intro_short_en": "Asia's largest transnational 5A waterfall on the China-Vietnam border.",
+      "intro_long_zh": "位于大新县硕龙镇中越界河归春河上的德天跨国瀑布，与对岸越南板约瀑布相连，是亚洲第一大跨国瀑布及国家5A级景区。丰水期（6月至11月）三级瀑布气势磅礴、水雾弥漫；游客除可沿观瀑栈道与登高观景台全景俯瞰，还可乘竹筏近距离感受瀑下水花，傍晚亦可体验实景灯光夜游。",
+      "intro_long_en": "Thundering down tiered limestone cliffs along the Guichun River between China and Vietnam, Detian (paired with Vietnam's Ban Gioc) is Asia's largest transnational waterfall and a national 5A showpiece. Peak water volume hits from June through November; explore cascading boardwalks, elevated viewing platforms, optional bamboo rafts right beneath the spray, and an illuminated evening show.",
+      "visit_minutes": 210,
+      "best_time_zh": "6-11月丰水期上午08:30-11:30顺光观瀑水势最壮观，建议避开正午旅行团高峰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chongzuo_dongna_yuwan",
+      "city": "chongzuo",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "峒那屿湾景区（原安平仙河）",
+      "name_en": "Dongna Yuwan Scenic Area (Anping Fairy River)",
+      "aliases_zh": [
+        "安平仙河",
+        "大新峒那屿湾"
+      ],
+      "aliases_en": [
+        "Anping Fairy River",
+        "Dongnayuwan Scenic Area"
+      ],
+      "address_zh": "广西壮族自治区崇左市大新县雷平镇安平村",
+      "address_en": "Anping Village, Leiping Town, Daxin County, Chongzuo, Guangxi",
+      "address_source": null,
+      "district_zh": "大新县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS65a8d5a6a310af3247ffc732.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS65a8d5a6a310af3247ffc732.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "中国日报官方合作频道（HTTP 200）核实由安平仙河升级打造、4A底蕴及侬峒民俗；夏冬令时与多档水陆票价源自旅行社区资料，购票前请核实当日船班。",
+      "subcategory": "park",
+      "hours_zh": "夏令时（5月1日-10月8日）08:00-17:30；冬令时（10月9日-次年4月30日）08:00-17:10（17:00停售）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": null,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场售票处或在线平台购票（纯陆路门票参考约60-80元/人，含黑水河游船水陆全程套票参考约135-198元/人）",
+        "booking_url": null
+      },
+      "intro_short_zh": "黑水河畔喀斯特石林与水上仙境，乘画舫穿梭翠峰绿岛并体验壮族“侬峒”民俗。",
+      "intro_short_en": "Emerald Heishui River karst gorge & stone islands explored by boat and boardwalk.",
+      "intro_long_zh": "由原4A级“安平仙河”全面升级而成的峒那屿湾坐落于大新县雷平镇黑水河畔，被誉为“别样漓江”，曾是《花千骨》《蜀山战记》等多部影视作品的取景地。景区集河湾碧水、水上石林、官田瀑布、婆皇岛及土司文化于一体，常在春节、暑期等节点呈现浓郁的壮族“侬峒节”山歌对唱与竹竿舞民俗。推荐选购含游船的水陆联游路线，乘船穿行曲折静谧的黑水河谷，再沿亲水木栈道缓行赏景。",
+      "intro_long_en": "Reimagined from the former 4A Anping Fairy River along the emerald Heishui River in Daxin County, Dongna Yuwan pairs dramatic karst river bends, submerged limestone outcrops, and filming locations from hit Chinese fantasy dramas with Zhuang 'Nongdong' folk traditions. Opt for a combined boat-and-foot ticket (~CNY 135–198 vs ~CNY 60–80 land-only) to cruise past stone islands and lush riverbanks before strolling waterside boardwalks.",
+      "visit_minutes": 150,
+      "best_time_zh": "晴朗上午或午后14:00前乘船入谷，水面倒影通透且可赶上民俗互动时段",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chongzuo_guilong_leaning_pagoda",
+      "city": "chongzuo",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "左江斜塔（归龙斜塔）",
+      "name_en": "Zuojiang Leaning Pagoda (Guilong Leaning Tower)",
+      "aliases_zh": [
+        "归龙斜塔",
+        "归龙塔",
+        "水宝塔"
+      ],
+      "aliases_en": [
+        "Guilong Pagoda",
+        "Zuojiang Leaning Tower"
+      ],
+      "address_zh": "广西壮族自治区崇左市江州区太平镇大村附近左江鳌头岛",
+      "address_en": "Aotou Island in the Zuojiang River near Dacun, Taiping Town, Jiangzhou District, Chongzuo, Guangxi",
+      "address_source": null,
+      "district_zh": "江州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://cn.chinadaily.com.cn/a/202212/05/WS638db589a3102ada8b22547c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202212/05/WS638db589a3102ada8b22547c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "中国日报与中文维基百科（HTTP 200）核实1621年建塔史、2019年第八批全国重点文物保护单位与有意筑斜特征；40元参考票价与开放时段源自广西旅游网及旅行平台。",
+      "subcategory": "history",
+      "hours_zh": "约08:30-17:30（约16:30停止入园，具体以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 40,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区现场窗口购票（参考成人约40元/人，具体以现场公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "明代1621年有意筑斜抵御洪水的江心古砖塔，屹立左江鳌头石岛四百年不倒的力学奇迹",
+      "intro_short_en": "1621 river-island brick pagoda intentionally engineered at a 4.4° lean over Zuojiang.",
+      "intro_long_zh": "矗立于左江急流石岛鳌头山上的左江斜塔（又称归龙斜塔）为全国重点文物保护单位，始建于明朝天启元年（1621年），清康熙三十五年（1696年）加建为现今的五层八角楼阁式砖塔。与比萨斜塔等地基沉降导致的被动倾斜截然不同，古代工匠在建造之初便针对江水激流冲击经过精密考量，刻意调整东西两侧砖石层高，使塔身向西南迎水方向自然倾斜约4°24′（偏心约1.41米），借重心平衡奇迹般扛过了四百余年的特大洪水与风浪。",
+      "intro_long_en": "Rising from rocky Aotou Island in the swirling Zuojiang River, the nationally protected Zuojiang (Guilong) Leaning Pagoda dates to 1621 (raised to five octagonal brick stories in 1696). Unlike Pisa's accidental tilt, Ming craftsmen deliberately angled the masonry ~4°24' (~1.41 m off-plumb) into the incoming river current to counterbalance floodwaters and wind pressure—an engineering feat that has withstood four centuries of seasonal torrents.",
+      "visit_minutes": 60,
+      "best_time_zh": "上午或傍晚柔和光线拍摄江心石岛与斜塔倒影",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chongzuo_huashan_rock_art",
+      "city": "chongzuo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "左江花山岩画文化景观",
+      "name_en": "Zuojiang Huashan Rock Art Cultural Landscape",
+      "aliases_zh": [
+        "宁明花山岩画景区",
+        "花山岩画"
+      ],
+      "aliases_en": [
+        "Huashan Rock Art",
+        "Ningming Huashan Rock Paintings"
+      ],
+      "address_zh": "广西壮族自治区崇左市宁明县花山岩画景区游客中心（岜荷码头乘船）",
+      "address_en": "Ningming Huashan Rock Art Scenic Area Visitor Center (Bahe Pier), Ningming County, Chongzuo, Guangxi",
+      "address_source": null,
+      "district_zh": "宁明县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1508/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/1508/",
+      "sources": [
+        "https://whc.unesco.org/en/list/1508/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "UNESCO 官网（whc.unesco.org/en/list/1508/）核实世界遗产断代（公元前5世纪-公元2世纪）与骆越铜鼓文化价值；广西旅游网核实岜荷码头乘船与参考船票约80元。",
+      "subcategory": "history",
+      "hours_zh": "约08:30-17:30（约16:00停止售票；岜荷码头游船参考分时段定时发班，以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区大门票通常免费，需购买岜荷码头往返游船票（参考成人约80元/人，窗口或主流在线平台实名购票，外宾携护照原件）",
+        "booking_url": null
+      },
+      "intro_short_zh": "联合国教科文组织世界文化遗产，乘明江游船仰望两千年前古骆越人赭红绝壁铜鼓祭祀史诗",
+      "intro_short_en": "UNESCO World Heritage site—cruise the Mingjiang River to view 2,000-year rock art.",
+      "intro_long_zh": "于2016年列入《世界遗产名录》的左江花山岩画文化景观，绘制于公元前5世纪至公元2世纪（战国至东汉时期）陡峭的喀斯特绝壁之上，是壮族先民古骆越人留下的大型祭祀与铜鼓文化遗存。赭红色人像、铜鼓与神兽在临江高崖历经两千年风雨依然醒目，被联合国教科文组织誉为中国现存唯一此类宏大崖壁画传统。游览核心方式是在宁明县花山岩画游客中心的岜荷码头乘游船沿明江而下，近岸远眺绝壁奇观。",
+      "intro_long_en": "Inscribed on the UNESCO World Heritage List in 2016, the Zuojiang Huashan Rock Art Cultural Landscape spans sheer karst cliffs above the Mingjiang and Zuojiang rivers. Created between the 5th century BCE and 2nd century CE by the ancient Luoyue people (ancestors of today's Zhuang), thousands of giant ochre-red figures, bronze drums, and ritual motifs remain vividly legible high above the water.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午09:00-10:30或午后非正午顺光船次，避开烈日逆光且易看清崖壁赭红人像细节",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chongzuo_longzhou_french_consulate",
+      "city": "chongzuo",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "法国驻龙州领事馆旧址",
+      "name_en": "Former French Consulate in Longzhou",
+      "aliases_zh": [
+        "龙州法国领事馆旧址"
+      ],
+      "aliases_en": [
+        "Longzhou Former French Consulate"
+      ],
+      "address_zh": "广西壮族自治区崇左市龙州县利民街",
+      "address_en": "Limin Street, Longzhou County, Chongzuo, Guangxi",
+      "address_source": null,
+      "district_zh": "龙州县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinanews.com.cn/m/sh/2018/08-19/8604386.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/m/sh/2018/08-19/8604386.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "中国新闻网（HTTP 200）及国家文物局第八批国保信息核实1889年设馆历史与法式双楼规制；鉴于旅行平台提示存在修缮暂停开放情况，hours_zh 与 ticket.price_cny 严守零虚构原则留 null。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "全国重点文物保护单位，室内展区开放与收费政策可能随保护修缮动态调整，行前请向龙州县文旅部门核实",
+        "booking_url": null
+      },
+      "intro_short_zh": "1889年设立的广西最早外国领事馆旧址，明黄法式拱廊双楼见证近代中法西南边关风云",
+      "intro_short_en": "Guangxi's earliest foreign consulate (1889)—ochre-yellow French colonial arched halls.",
+      "intro_long_zh": "隐匿于龙州县老城利民街的法国驻龙州领事馆旧址，为第八批全国重点文物保护单位。1885年中法战争后《中法新约》开辟龙州为近代广西首个陆路通商口岸，法国遂于1889年设领直至1949年撤离。旧址完好保存两幢对称的二层法式殖民风格砖木楼房，明黄外墙、拱门回廊与枧木旋梯在桂西南边陲极具辨识度。",
+      "intro_long_en": "Tucked on Limin Street in borderland Longzhou, this nationally protected heritage site preserves Guangxi's earliest foreign consulate. Established by France in 1889 after Sino-French treaties opened Longzhou as an inland trade port, its two matching ochre-yellow two-story colonial buildings (~1,560 sq m) feature sweeping masonry arches, wide verandas, and spiral timber staircases.",
+      "visit_minutes": 45,
+      "best_time_zh": "晴朗上午或午后拍摄明黄色法式拱廊建筑外立面光影",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chongzuo_lux_resort",
+      "city": "chongzuo",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "广西崇左秘境丽世度假村",
+      "name_en": "LUX* Chongzuo, Guangxi",
+      "aliases_zh": [
+        "崇左秘境丽世",
+        "崇左丽世度假村"
+      ],
+      "aliases_en": [
+        "LUX Chongzuo Resort",
+        "LUX* Chongzuo"
+      ],
+      "address_zh": "广西壮族自治区崇左市大新县明仕村",
+      "address_en": "Mingshi Village, Daxin County, Chongzuo, Guangxi, China",
+      "address_source": null,
+      "district_zh": "大新县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.luxresorts.com/en/china/hotel/luxchongzuo",
+          "https://www.luxresorts.com/en/china/hotel/luxchongzuo/contact-us"
+        ]
+      },
+      "official_url": "https://www.luxresorts.com/en/china/hotel/luxchongzuo",
+      "sources": [
+        "https://www.luxresorts.com/en/china/hotel/luxchongzuo",
+        "https://www.luxresorts.com/en/china/hotel/luxchongzuo/contact-us"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "LUX* Resorts & Hotels 官方英文主站及联系页（HTTP 200）核实大新明仕村地址、联系电话、预订邮箱、德天专属观瀑廊与国际外宾服务；按规范不写入浮动房价。",
+      "subcategory": "luxury_karst_resort",
+      "intro_short_zh": "享誉国际的明仕河畔热带现代主义野奢度假村，自带德天瀑布专属观瀑廊与英文定制礼宾。",
+      "intro_short_en": "Internationally acclaimed karst luxury retreat on the Mingshi River with English care.",
+      "intro_long_zh": "隐匿于大新县明仕村喀斯特奇峰与碧绿明仕河弯道处的广西崇左秘境丽世度假村，是享誉海外的野奢设计地标。建筑以热带现代主义语汇呼应壮族文化与甘蔗田园，推窗即见如画峰林。对外国自由行旅客而言，酒店支持luxresorts.com 英文直订、国际信用卡结算与成熟英语管家服务，是探访德天瀑布的理想驻地。",
+      "intro_long_en": "Set along a dramatic bend of the Mingshi River amid towering limestone peaks, LUX* Chongzuo, Guangxi is one of China's most celebrated tropical-modernist luxury resorts—and by far the easiest, most English-ready base for overseas visitors exploring Chongzuo.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chongzuo_mingshi_pastoral",
+      "city": "chongzuo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "明仕田园",
+      "name_en": "Mingshi Pastoral Scenic Area",
+      "aliases_zh": [
+        "大新明仕田园",
+        "明仕国家级旅游度假区"
+      ],
+      "aliases_en": [
+        "Mingshi Countryside",
+        "Mingshi Valley",
+        "Mingshi Rural Scenic Area"
+      ],
+      "address_zh": "广西壮族自治区崇左市大新县堪圩乡明仕村",
+      "address_en": "Mingshi Village, Kanxu Township, Daxin County, Chongzuo, Guangxi",
+      "address_source": null,
+      "district_zh": "大新县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS63a51baea3102ada8b227fd1.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS63a51baea3102ada8b227fd1.html",
+        "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/sz8srm/stories/WS6a828328a310099e0fc7c06d.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "中国日报官方合作报道（HTTP 200）核实明仕国家级旅游度假区定位与影视取景特色；景区参考营业时间与竹筏联票价源于主流旅游平台交叉核实，官网 gxmingshi.com 仅HTTP故 official_url 留 null。",
+      "subcategory": "park",
+      "hours_zh": "全年约08:00-18:00（17:30停止入园/售票，具体以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": null,
+        "price_cny": 120,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场窗口或主流旅游平台购票（含竹筏漂流联票参考约120元/人，仅大门票/陆上观光参考约80-100元/人；村落绿道骑行多在度假区外围自由骑行）",
+        "booking_url": null
+      },
+      "intro_short_zh": "媲美桂林却更宁静的喀斯特山水画廊，乘竹筏顺明仕河漂流并骑行翠竹稻田绿道。",
+      "intro_short_en": "Tranquil 'Little Guilin' karst valley for bamboo rafting and cycling along the river.",
+      "intro_long_zh": "藏身大新县堪圩乡的明仕田园获评国家级旅游度假区，也是《花千骨》等影视剧的经典取景地。这里将秀美喀斯特峰林、翠绿稻田、凤尾竹岸与蜿蜒明仕河浓缩成一幅活态水墨画卷，游人远比阳朔稀少，氛围松弛隐逸。最推荐的玩法是搭乘约1小时的明仕河竹筏漂流（联票参考约120元）静赏水中倒影与壮族民居博物园，午后租一辆单车或电动车穿行田间绿道与鱼鳞坝。",
+      "intro_long_en": "Designated a National Tourist Resort in Daxin County, Mingshi Pastoral delivers dramatic Guilin-caliber karst peaks, emerald rice paddies, and bamboo-fringed river bends with far gentler crowds than Yangshuo. Take a lazy ~1-hour bamboo raft float along the Mingshi River (combo ticket ~CNY 120), then rent a bicycle or e-scooter in late afternoon to explore quiet Zhuang farming lanes and fish-scale weirs.",
+      "visit_minutes": 180,
+      "best_time_zh": "清晨07:00-09:30赏山间薄雾，或傍晚16:00-18:00逆光骑行稻田绿道看喀斯特落日",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chongzuo_south_station",
+      "city": "chongzuo",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "崇左南站",
+      "name_en": "Chongzuo South Railway Station",
+      "aliases_zh": [
+        "高铁崇左南站"
+      ],
+      "aliases_en": [
+        "Chongzuonan Railway Station",
+        "Chongzuo South HSR Station"
+      ],
+      "address_zh": "广西壮族自治区崇左市江州区站前大道",
+      "address_en": "Zhanqian Avenue, Jiangzhou District, Chongzuo, Guangxi",
+      "address_source": null,
+      "district_zh": "江州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.news.cn/20250926/c5cb1ac4ccbc4eacb721aed5ff24bd93/c.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.news.cn/20250926/c5cb1ac4ccbc4eacb721aed5ff24bd93/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "12306英文官网与新华网（HTTP 200）核实南凭高铁全线车站与2025年12月崇凭段贯通进展；崇左全城无地铁故 nearest_metro 为 null。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chongzuo_taiping_ancient_city",
+      "city": "chongzuo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "太平古城",
+      "name_en": "Taiping Ancient City",
+      "aliases_zh": [
+        "崇左太平古城",
+        "太平府故城"
+      ],
+      "aliases_en": [
+        "Chongzuo Taiping Ancient Town"
+      ],
+      "address_zh": "广西壮族自治区崇左市江州区太平路",
+      "address_en": "Taiping Road, Jiangzhou District, Chongzuo, Guangxi",
+      "address_source": null,
+      "district_zh": "江州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://gx.chinadaily.com.cn/a/202608/04/WS6a716022a310d709c2fc15b7.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://gx.chinadaily.com.cn/a/202608/04/WS6a716022a310d709c2fc15b7.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "中国日报广西频道与广西旅游网（HTTP 200）核实太平古城文旅定位、免费全天开放与夜游特色；门牌太平路2号及具体亮灯与表演提示源于旅行社区交叉核实。",
+      "subcategory": "street",
+      "hours_zh": "全天24小时免费开放（约19:00起亮灯，最佳夜游时段16:00-22:00）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免大门票免预约；登城楼、游船或壮族服饰旅拍等商业项目按需现场自愿消费",
+        "booking_url": null
+      },
+      "intro_short_zh": "左江畔明代太平府遗址复建4A水城，入夜灯火璀璨、风雨桥倒影与壮乡美食烟火十足。",
+      "intro_short_en": "Illuminated riverside 4A ancient town on the Zuojiang with lantern-lit bridges.",
+      "intro_long_zh": "依左江而建、依托明代太平府古城底蕴修缮打造的太平古城，是崇左市区的国家级夜间文化和旅游消费集聚区与4A级景区。白天这里古墙静谧、适合漫步烟雨长廊；每当19:00前后华灯齐放，朝阳门城楼、水上风雨桥与灯笼水街倒映江面，配合水上戏台天琴民俗演出及节假日非遗打铁花等表演，成为崇左市区最具氛围感的夜游首选。",
+      "intro_long_en": "Built along the Zuojiang River around the historic footprint of Ming-dynasty Taiping Prefecture, this national 4A scenic area and recognized Nighttime Cultural & Tourism Cluster is central Chongzuo's liveliest evening destination. Quiet by day, it transforms around 19:00 when Chaoyang Gate, the covered Wind-and-Rain Bridge, and lantern-lined canals light up over the water.",
+      "visit_minutes": 120,
+      "best_time_zh": "17:30-21:30入园，兼顾左江日落、亮灯瞬间、夜间民俗演出与壮乡小吃",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chongzuo_white_headed_langur",
+      "city": "chongzuo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广西崇左白头叶猴国家级自然保护区（生态旅游区）",
+      "name_en": "Guangxi Chongzuo White-Headed Langur National Nature Reserve",
+      "aliases_zh": [
+        "崇左白头叶猴生态旅游区",
+        "板利白头叶猴保护区"
+      ],
+      "aliases_en": [
+        "Chongzuo White-Headed Langur Reserve",
+        "White-Headed Langur Eco-Tourism Zone"
+      ],
+      "address_zh": "广西壮族自治区崇左市江州区板利镇",
+      "address_en": "Banli Town, Jiangzhou District, Chongzuo, Guangxi",
+      "address_source": null,
+      "district_zh": "江州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.news.cn/20230807/12360be55d75472b9492a43d6b161949/c.html",
+          "https://www.chinadaily.com.cn/a/202205/23/WS628af263a310fd2b29e5e5c8.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.news.cn/20230807/12360be55d75472b9492a43d6b161949/c.html",
+        "https://www.chinadaily.com.cn/a/202205/23/WS628af263a310fd2b29e5e5c8.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "新华社英文网与中国日报（HTTP 200）核实白头叶猴特有分布范围、2012年晋升国家级保护区与种群恢复至1300+只；广西旅游网与旅行平台核实板利镇地址、4A级生态旅游区、80元参考票价与最佳观猴时段。",
+      "subcategory": "park",
+      "hours_zh": "08:00-18:00（17:30停止售票及入园；最佳观猴时段为上午08:00-10:30与下午15:00-17:30）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区现场窗口或在线平台购票（参考成人门票约80元/人；园内观光车约30元、望远镜租赁约30元，出行前可致电0771-7930388确认当日猴群活动）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国特有极危灵长类白头叶猴全球最大天然栖息地",
+      "intro_short_en": "Premier karst sanctuary for China's critically endangered white-headed langurs.",
+      "intro_long_zh": "白头叶猴（Trachypithecus leucocephalus）是全球最濒危的灵长类动物之一，也是仅分布于崇左左江与明江之间约200平方公里喀斯特石山的中国特有国家一级保护动物。历经数十年生态廊道与栖息地恢复，种群数量已从20世纪80年代的约300只回升至1300余只。位于江州区板利镇的生态旅游区距崇左市区车程仅约30分钟，是自然摄影师与野生动物爱好者在全中国都难得一遇的宝藏生态地标。",
+      "intro_long_en": "Endemic solely to ~200 sq km of limestone karst between the Zuojiang and Mingjiang rivers in Chongzuo, the white-headed langur (Trachypithecus leucocephalus) is one of the world's rarest primates—its wild population has rebounded from ~300 in the 1980s to over 1,300 thanks to reserve protection.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午08:00-10:30或下午15:00-17:30（猴群出洞下山觅食最活跃，正午切勿前往）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chongzuo_youyiguan",
+      "city": "chongzuo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "友谊关景区",
+      "name_en": "Youyiguan (Friendship Pass) Scenic Area",
+      "aliases_zh": [
+        "凭祥友谊关",
+        "镇南关旧址"
+      ],
+      "aliases_en": [
+        "Friendship Pass",
+        "Zhennan Pass"
+      ],
+      "address_zh": "广西壮族自治区崇左市凭祥市西南部中越边境（南友高速尽头/凭祥综合保税区旁）",
+      "address_en": "Southwestern China-Vietnam Border (Nanyou Expressway Terminus), Pingxiang, Chongzuo, Guangxi",
+      "address_source": null,
+      "district_zh": "凭祥市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://cn.chinadaily.com.cn/a/202410/03/WS66fe56cfa310b59111d9c974.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202410/03/WS66fe56cfa310b59111d9c974.html",
+        "https://www.news.cn/20240827/ddd9b0b10f144d0b8cbdc351c0833452/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "中国日报、新华网、英文维基百科与广西旅游网（HTTP 200）交叉核实汉代建关史、1885年历史事件、现役一类口岸地位及约37-42元参考票价。",
+      "subcategory": "history",
+      "hours_zh": "08:00-18:00（17:30停止入园；左辅山炮台约17:00闭园、金鸡山炮台约16:00闭园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 42,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区窗口或在线旅游平台购票（参考成人门票约37-42元/人，景区咨询电话0771-8575999）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国九大名关中唯一仍在通关的百年边防雄关，见证镇南关大捷与繁忙中越国际陆路门户。",
+      "intro_short_en": "2,000-year-old 'Southern Gate of China'—an ancient pass still serving as a border port.",
+      "intro_long_zh": "扼守中越边境群山峡谷间的友谊关（古称镇南关）始建于汉代，历经两千余年沧桑，位列中国九大名关，更独一无二地成为至今仍在行使边防通关职能的活态国家一类陆路口岸。主关楼高约22米、雄浑厚重，周边保存着1885年中法战争镇南关大捷相关的左辅山与金鸡山古炮台，以及清末法式风格南关对汛署旧址，站立关城之上可真切感受边境历史风云与今日中越跨境货运脉动。",
+      "intro_long_en": "Guarding a steep mountain pass on the China–Vietnam frontier in Pingxiang, Friendship Pass (historically Zhennan Pass, founded in the Han dynasty) is the only one of China's Nine Famous Passes still operating beside an active Class-I international land border port.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午09:00-11:30或下午14:00前入园，预留时间登左辅山或金鸡山炮台俯瞰雄关",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

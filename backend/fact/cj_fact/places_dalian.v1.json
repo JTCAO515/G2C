@@ -1,0 +1,666 @@
+{
+  "version": "g2c-places.1",
+  "city": "dalian",
+  "places": [
+    {
+      "id": "pl_dlc_castle_hotel",
+      "city": "dalian",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "大连一方城堡豪华精选酒店",
+      "name_en": "The Castle Hotel, a Luxury Collection Hotel, Dalian",
+      "aliases_zh": [
+        "一方城堡酒店",
+        "大连城堡豪华精选酒店"
+      ],
+      "aliases_en": [
+        "Castle Hotel Dalian",
+        "Dalian Castle Luxury Collection"
+      ],
+      "address_zh": "辽宁省大连市沙河口区滨海西路600号",
+      "address_en": "600 Binhai West Road, Shahekou District, Dalian, Liaoning",
+      "address_source": "official",
+      "district_zh": "沙河口区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/dlclc-the-castle-hotel-a-luxury-collection-hotel-dalian/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/dlclc-the-castle-hotel-a-luxury-collection-hotel-dalian/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/dlclc-the-castle-hotel-a-luxury-collection-hotel-dalian/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "酒店位于半山，进出建议打车或预约礼宾车；非住客可在星海广场岸边远眺城堡全景。",
+      "subcategory": "resort",
+      "intro_short_zh": "星海湾半山巴伐利亚童话城堡地标，万豪豪华精选奢华旗舰。",
+      "intro_short_en": "Iconic hillside Bavarian-style Luxury Collection palace overlooking Xinghai Bay.",
+      "intro_long_zh": "雄踞沙河口区滨海西路600号莲花山坡的大连一方城堡豪华精选酒店本身即是大连最醒目的地标建筑之一，客房可饱览星海湾与跨海大桥海景，距星海广场仅数分钟路程，由万豪国际直营并提供高规格英文礼宾服务。",
+      "intro_long_en": "Crowning Lotus Hill at 600 Binhai West Road above Xinghai Square, this Bavarian-inspired Luxury Collection landmark commands sweeping Yellow Sea and cross-sea bridge vistas with full Marriott international hospitality.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "The Luxury Collection (Marriott Bonvoy)",
+        "evidence_zh": "万豪豪华精选官方旗舰酒店，提供全英文前台、礼宾与外宾护照接待服务。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/dlclc-the-castle-hotel-a-luxury-collection-hotel-dalian/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_north_station",
+      "city": "dalian",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "大连北站",
+      "name_en": "Dalian North Railway Station",
+      "aliases_zh": [
+        "大连高铁北站"
+      ],
+      "aliases_en": [
+        "Dalianbei Railway Station"
+      ],
+      "address_zh": "辽宁省大连市甘井子区华北路北侧",
+      "address_en": "North of Huabei Road, Ganjingzi District, Dalian, Liaoning",
+      "address_source": null,
+      "district_zh": "甘井子区",
+      "nearest_metro": {
+        "station_zh": "大连北站",
+        "station_en": "Dalian North Railway Station",
+        "line": "1号线 / 2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "http://www.dalianbus.com/gdjt/index.asp"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "哈大高铁往返沈阳仅约1.5-2小时，是串联辽宁双城游的核心节点。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "乘地铁1号线直达星海广场（约40分钟）与西安路商圈。",
+        "乘地铁2号线直达周水子国际机场、青泥洼桥、中山广场与东港威尼斯水城。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 1 straight to Xi'an Road and Xinghai Square (~40 minutes).",
+        "Take Metro Line 2 directly to Zhoushuizi Airport, Zhongshan Square, and Donggang."
+      ],
+      "foreigner_tips_zh": [
+        "出发叫车务必写明中文「大连北站」，切勿误报市中心「大连站」。",
+        "携护照原件乘车，如遇闸机不识别直接走人工检票口。"
+      ],
+      "foreigner_tips_en": [
+        "Tell drivers 大连北站 explicitly so you are not dropped at downtown Dalian Station.",
+        "Bring the exact passport used on 12306 and head to the staffed lane if needed."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dlc_dalian_station",
+      "city": "dalian",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "大连站",
+      "name_en": "Dalian Railway Station",
+      "aliases_zh": [
+        "大连火车站",
+        "青泥洼桥火车站"
+      ],
+      "aliases_en": [
+        "Dalian Station"
+      ],
+      "address_zh": "辽宁省大连市中山区长江路（青泥洼桥市中心）",
+      "address_en": "Changjiang Road, Qingniwaqiao, Zhongshan District, Dalian, Liaoning",
+      "address_source": null,
+      "district_zh": "中山区",
+      "nearest_metro": {
+        "station_zh": "大连站",
+        "station_en": "Dalian Railway Station",
+        "line": "3号线 / 5号线（近2号线青泥洼桥站）",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "http://www.dalianbus.com/gdjt/index.asp"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南广场出站即可看到穿梭老城区的201路百年有轨电车。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "北侧直连地铁3号线（往金石滩）与5号线；南广场附近可搭201路有轨电车或步行至2号线青泥洼桥站。",
+        "打车前往中山广场约5-10分钟，往星海广场约20分钟。"
+      ],
+      "to_city_en": [
+        "Connect to Metro Line 3 (to Jinshitan) and Line 5 on the north side, or Tram 201 and Line 2 nearby.",
+        "Zhongshan Square is 5-10 minutes by taxi; Xinghai Square is roughly 20 minutes away."
+      ],
+      "foreigner_tips_zh": [
+        "购票务必核对车票是「大连站」还是城北的「大连北站」，两站车程约30-40分钟。",
+        "持护照乘车请携带原件，自助闸机如无法识别请走人工通道。"
+      ],
+      "foreigner_tips_en": [
+        "Verify whether your ticket says Dalian Station (大连站) or Dalian North (大连北站) before departing.",
+        "Keep your booking passport handy and use the staffed inspection gate if e-gates do not scan it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dlc_four_seasons_dalian",
+      "city": "dalian",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "大连四季酒店",
+      "name_en": "Four Seasons Hotel Dalian",
+      "aliases_zh": [
+        "四季酒店大连"
+      ],
+      "aliases_en": [
+        "Dalian Four Seasons"
+      ],
+      "address_zh": "辽宁省大连市中山区珠玉街45号",
+      "address_en": "45 Zhuyu Street, Zhongshan District, Dalian, Liaoning",
+      "address_source": "official",
+      "district_zh": "中山区",
+      "nearest_metro": {
+        "station_zh": "东港",
+        "station_en": "Donggang",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.fourseasons.com/dalian/contact-us/"
+        ]
+      },
+      "official_url": "https://www.fourseasons.com/dalian/contact-us/",
+      "sources": [
+        "https://www.fourseasons.com/dalian/contact-us/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "乘地铁2号线至东港站步行可达，往返周水子机场约30-40分钟。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "东港海滨新晋奢华地标四季酒店，高空海港视野与顶级服务。",
+      "intro_short_en": "Contemporary waterfront Four Seasons in Donggang with sweeping harbor panoramas.",
+      "intro_long_zh": "位于中山区珠玉街45号的大连四季酒店坐拥东港商务区一线海港与天际线景致，步行可达东方威尼斯水城与海滨木栈道，提供四季集团一贯高水准的英文礼宾、水疗与精致粤辽融合餐饮，是海外高端商旅与度假首选。",
+      "intro_long_en": "At 45 Zhuyu Street in the heart of Donggang, Four Seasons Hotel Dalian pairs contemporary harbor-view rooms and refined dining with Four Seasons' signature English-fluent concierge service, steps from the waterfront promenade.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Four Seasons Hotels and Resorts",
+        "evidence_zh": "四季酒店集团官方奢华物业，常规提供流利英语接待与国际旅客专属礼宾服务。",
+        "evidence": [
+          "https://www.fourseasons.com/dalian/contact-us/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dlc_jinshitan_resort",
+      "city": "dalian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "金石滩国家旅游度假区",
+      "name_en": "Jinshitan National Tourist Resort (Golden Pebble Beach)",
+      "aliases_zh": [
+        "大连金石滩",
+        "金石滩地质公园"
+      ],
+      "aliases_en": [
+        "Golden Pebble Beach Dalian"
+      ],
+      "address_zh": "辽宁省大连市金州区金石路（地铁3号线金石滩站终点）",
+      "address_en": "Jinshi Road, Jinzhou District, Dalian, Liaoning (Metro Line 3 terminus)",
+      "address_source": null,
+      "district_zh": "金州区",
+      "nearest_metro": {
+        "station_zh": "金石滩",
+        "station_en": "Jinshitan",
+        "line": "3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jinshitan.com/"
+        ]
+      },
+      "official_url": "https://www.jinshitan.com/",
+      "sources": [
+        "https://www.jinshitan.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "度假区面积广，抵达地铁站后可在游客中心换乘景区观光环线车或打车串联地质公园与黄金海岸。",
+      "subcategory": "park",
+      "hours_zh": "度假区及黄金海岸全天开放；滨海地质公园旺季约 08:00-17:00、淡季 08:30-16:00",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "度假区大门及十里黄金海岸免费；地质公园、发现王国等子景点按需单独购票",
+        "booking_url": "https://www.jinshitan.com/"
+      },
+      "intro_short_zh": "地铁3号线直达的5A海滨度假区，以海蚀奇石地质公园与黄金海岸闻名。",
+      "intro_short_en": "5A coastal resort on Metro Line 3 famed for sea-eroded rock formations and Golden Beach.",
+      "intro_long_zh": "位于大连东北部的金石滩国家旅游度假区拥有震撼的震旦纪—寒武纪海蚀地貌（恐龙探海等奇石）与绵长十里黄金海岸沙滩，以及发现王国主题公园与温泉度假村。由大连站乘地铁3号线即可一线直达，适合安排完整一日游。",
+      "intro_long_en": "An hour northeast of central Dalian at the end of Metro Line 3, Jinshitan pairs dramatic ancient sea-eroded coastal geology with a long sandy beach, museums, and resorts. Entry to the resort zone and main beach is free, with optional tickets for sub-parks.",
+      "visit_minutes": 300,
+      "best_time_zh": "6-10月晴日安排一日游，避开大风降温天气",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dlc_lvshun_museum",
+      "city": "dalian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "旅顺博物馆",
+      "name_en": "Lushun Museum",
+      "aliases_zh": [
+        "大连旅顺博物馆"
+      ],
+      "aliases_en": [
+        "Port Arthur Museum"
+      ],
+      "address_zh": "辽宁省大连市旅顺口区列宁街42号",
+      "address_en": "42 Liening Street, Lushunkou District, Dalian, Liaoning",
+      "address_source": "official",
+      "district_zh": "旅顺口区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.lvshunmuseum.cn/mobile/service_gbook.aspx"
+        ]
+      },
+      "official_url": "https://www.lvshunmuseum.cn/mobile/service_gbook.aspx",
+      "sources": [
+        "https://www.lvshunmuseum.cn/mobile/service_gbook.aspx",
+        "https://lvshunmuseum.cn/mobile/service.aspx?ID=8"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家公益场馆（official_only）；从大连市区可乘地铁1号线至河口换乘12号线至旅顺站再打车约15分钟，或直接包车/打车前往。",
+      "subcategory": "museum",
+      "hours_zh": "旺季(4-10月) 09:00-16:30（16:00止入）；淡季(11-3月) 09:00-16:00（15:30止入）；周一闭馆",
+      "hours_source": "https://lvshunmuseum.cn/mobile/service.aspx?ID=8",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信小程序「掌上旅博」提前实名预约；外籍旅客持护照原件现场登记入馆",
+        "booking_url": "https://www.lvshunmuseum.cn/mobile/service_gbook.aspx"
+      },
+      "intro_short_zh": "百年历史国家一级博物馆，珍藏新疆文物、青铜器与近代史展陈。",
+      "intro_short_en": "Century-old Lushun museum famed for Silk Road relics and early-1900s architecture.",
+      "intro_long_zh": "位于旅顺太阳沟历史街区列宁街42号的旅顺博物馆始建于1917年，主馆本身即为精美的近代折衷主义保护建筑，馆藏丝绸之路新疆文物、商周青铜器与东北亚古陶瓷颇负盛名。常设展免费参观，可与太阳沟落叶大道及日俄监狱旧址安排旅顺一日游。",
+      "intro_long_en": "Set at 42 Liening Street in Lushun's leafy Taiyanggou historic district, Lushun Museum occupies a 1917 heritage building housing remarkable Silk Road artifacts, bronzes, and ceramics. Free entry with advance booking or passport registration; closed Mondays.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周日上午参观，秋季10月下旬至11月初太阳沟银杏红枫尤美",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dlc_lvshun_prison_museum",
+      "city": "dalian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "旅顺日俄监狱旧址博物馆",
+      "name_en": "Lushun Russo-Japanese Prison Site Museum",
+      "aliases_zh": [
+        "日俄监狱旧址博物馆",
+        "旅顺日俄监狱"
+      ],
+      "aliases_en": [
+        "Former Lushun Prison Museum"
+      ],
+      "address_zh": "辽宁省大连市旅顺口区向阳街139号",
+      "address_en": "139 Xiangyang Street, Lushunkou District, Dalian, Liaoning",
+      "address_source": "official",
+      "district_zh": "旅顺口区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/sqgk/whly/ajjq/4ajq/2025101516262562384/index.shtml"
+        ]
+      },
+      "official_url": "https://www.ln.gov.cn/web/sqgk/whly/ajjq/4ajq/2025101516262562384/index.shtml",
+      "sources": [
+        "https://www.ln.gov.cn/web/sqgk/whly/ajjq/4ajq/2025101516262562384/index.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家公益历史场馆（official_only）；入馆须持护照原件核验并保持庄重安静。",
+      "subcategory": "museum",
+      "hours_zh": "旺季(5-10月) 09:00-16:30（16:00止入）；淡季(11-4月) 09:00-16:00（15:30止入）；周一闭馆",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方微信公众号实名免费预约，持有效身份证件核验入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "完整保留的近代殖民历史监狱遗址，免费实名预约参观。",
+      "intro_short_en": "Preserved early-1900s colonial prison complex documenting modern East Asian history.",
+      "intro_long_zh": "位于旅顺口区向阳街139号的旅顺日俄监狱旧址博物馆完整保存了20世纪初沙俄始建、日本扩建的牢房、审讯室、工场及国际义士安重根等历史展陈，是深刻理解近代辽东半岛与东北亚历史的重要遗址场馆。",
+      "intro_long_en": "Located at 139 Xiangyang Street in Lushun, this preserved prison complex built by Imperial Russia and expanded by Japan offers sobering historical context on early-20th-century Manchuria and East Asia. Free with real-name booking; closed Mondays.",
+      "visit_minutes": 100,
+      "best_time_zh": "与旅顺博物馆同日安排旅顺半日/一日历史线，避开周一闭馆日",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dlc_shangri_la_dalian",
+      "city": "dalian",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "大连香格里拉",
+      "name_en": "Shangri-La Dalian",
+      "aliases_zh": [
+        "大连香格里拉大酒店"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Dalian"
+      ],
+      "address_zh": "辽宁省大连市中山区人民路66号",
+      "address_en": "66 Renmin Road, Zhongshan District, Dalian, Liaoning",
+      "address_source": "official",
+      "district_zh": "中山区",
+      "nearest_metro": {
+        "station_zh": "港湾广场",
+        "station_en": "Gangwan Square",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/jp/dalian/shangrila/about/map-directions/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/jp/dalian/shangrila/about/map-directions/",
+      "sources": [
+        "https://www.shangri-la.com/jp/dalian/shangrila/about/map-directions/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "未预设实时房价档；毗邻201路有轨电车沿线与港湾广场商圈。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "人民路市中心老牌国际五星酒店，紧邻中山广场与地铁2号线。",
+      "intro_short_en": "Established central luxury hotel on Renmin Road near Zhongshan Square and Metro Line 2.",
+      "intro_long_zh": "位于中山区人民路66号的大连香格里拉地处传统市中心与东港交汇要道，步行可达中山广场近代建筑群与地铁2号线港湾广场站，深耕大连涉外商务与国际旅游市场多年，英日多语种服务经验丰富。",
+      "intro_long_en": "Positioned at 66 Renmin Road between historic Zhongshan Square and Donggang Harbor, Shangri-La Dalian offers seasoned multi-lingual international service (English/Japanese) and effortless Metro Line 2 access.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Shangri-La Hotels and Resorts",
+        "evidence_zh": "香格里拉集团官方直营酒店，长期接待欧美及日韩外宾，提供多语种前台服务。",
+        "evidence": [
+          "https://www.shangri-la.com/jp/dalian/shangrila/about/map-directions/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dlc_tiger_beach",
+      "city": "dalian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大连老虎滩海洋公园",
+      "name_en": "Dalian Tiger Beach Ocean Park (Laohutan)",
+      "aliases_zh": [
+        "老虎滩海洋公园",
+        "老虎滩"
+      ],
+      "aliases_en": [
+        "Laohutan Ocean Park"
+      ],
+      "address_zh": "辽宁省大连市中山区滨海中路9号",
+      "address_en": "9 Binhai Middle Road, Zhongshan District, Dalian, Liaoning",
+      "address_source": "official",
+      "district_zh": "中山区",
+      "nearest_metro": {
+        "station_zh": "虎滩公园",
+        "station_en": "Hutan Park",
+        "line": "5号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.laohutan.com.cn/"
+        ]
+      },
+      "official_url": "https://www.laohutan.com.cn/",
+      "sources": [
+        "https://www.laohutan.com.cn/",
+        "https://www.laohutan.com.cn/channel.php?id=7"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "淡旺季票价存在切换（约190-210元），故 price_cny 保守留 null 并以官网当日公示为准。",
+      "subcategory": "experience",
+      "hours_zh": "08:30-16:30（16:00停止入园，旺季可能延时，以官网当日公告为准）",
+      "hours_source": "https://www.laohutan.com.cn/channel.php?id=7",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "老虎滩官网/官方公众号购票（淡季约190元、旺季约210元，以官网实时价为准）",
+        "booking_url": "https://www.laohutan.com.cn/channel.php?id=7"
+      },
+      "intro_short_zh": "老牌5A级滨海海洋主题公园，汇集极地海洋馆与珊瑚馆。",
+      "intro_short_en": "Classic 5A waterfront marine park housing polar aquariums, coral halls, and coastal views.",
+      "intro_long_zh": "坐落于滨海中路9号的大连老虎滩海洋公园依山傍湾，拥有极地海洋动物馆、珊瑚馆、海兽馆与鸟语林等场馆，乘坐大连地铁5号线即可便捷抵达，且与渔人码头、滨海路北大桥顺路成线。",
+      "intro_long_en": "Set in a rocky cove at 9 Binhai Middle Road and served by Metro Line 5, Tiger Beach Ocean Park is Dalian's classic 5A marine complex featuring polar exhibits, a coral pavilion, and coastal trails linking straight to Fisherman's Wharf.",
+      "visit_minutes": 240,
+      "best_time_zh": "上午09:00入园错开旅行团高峰，下午顺游渔人码头",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dlc_zhoushuizi_airport",
+      "city": "dalian",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "大连周水子国际机场",
+      "name_en": "Dalian Zhoushuizi International Airport",
+      "aliases_zh": [
+        "周水子机场",
+        "大连国际机场"
+      ],
+      "aliases_en": [
+        "Zhoushuizi Airport",
+        "DLC Airport"
+      ],
+      "address_zh": "辽宁省大连市甘井子区迎客路（距市中心约10公里）",
+      "address_en": "Yingke Road, Ganjingzi District, Dalian, Liaoning",
+      "address_source": null,
+      "district_zh": "甘井子区",
+      "nearest_metro": {
+        "station_zh": "机场",
+        "station_en": "Airport",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.airchina.us/US/CN/info/airport-guide-dalian/"
+        ]
+      },
+      "official_url": "https://www.airchina.us/US/CN/info/airport-guide-dalian/",
+      "sources": [
+        "https://www.airchina.us/US/CN/info/airport-guide-dalian/",
+        "http://www.dalianbus.com/gdjt/index.asp"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "大连公交网 dalianbus.com 为HTTP故 official_url 使用国航英文官方机场指南HTTPS页。",
+      "hub_type": "airport",
+      "code": "DLC",
+      "terminals": [
+        {
+          "name": "主航站楼（国内/国际区）",
+          "note_zh": "单一综合航站楼分区办理国内与国际/地区航班，到达厅外无缝接驳地铁2号线「机场站」。",
+          "note_en": "Single integrated terminal with domestic and international wings; Metro Line 2 Airport Station sits right outside."
+        }
+      ],
+      "to_city_zh": [
+        "乘大连地铁2号线（「机场站」）直达西安路、中山广场、东港（往海之韵方向）或大连北站（往大连北站方向）。",
+        "打车或网约车至市中心、星海广场约20-30分钟。"
+      ],
+      "to_city_en": [
+        "Ride Metro Line 2 directly to Xi'an Road, Zhongshan Square, and Donggang, or north to Dalian North HSR Station.",
+        "Taxis and Didi reach central Dalian or Xinghai Square in roughly 20-30 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "地铁2号线同时串联机场、大连北站与市中心商圈，行李不多时比早晚高峰地面交通更稳妥。",
+        "大连国际航线（尤其是赴日、赴韩航班）密集，国际值机请至少提前2.5小时抵场。"
+      ],
+      "foreigner_tips_en": [
+        "Metro Line 2 connects the airport, Dalian North HSR, and central hotels—often faster than rush-hour traffic.",
+        "Allow at least 2.5 hours before international departures, especially on busy Japan/Korea waves."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

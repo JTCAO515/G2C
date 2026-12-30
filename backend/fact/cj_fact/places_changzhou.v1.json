@@ -1,0 +1,574 @@
+{
+  "version": "g2c-places.1",
+  "city": "changzhou",
+  "places": [
+    {
+      "id": "pl_czh_changzhou_marriott",
+      "city": "changzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "常州万豪酒店",
+      "name_en": "Changzhou Marriott Hotel",
+      "aliases_zh": [
+        "常州现代传媒中心万豪酒店"
+      ],
+      "aliases_en": [
+        "Marriott Changzhou"
+      ],
+      "address_zh": "江苏省常州市新北区龙锦路现代传媒中心高区（近奥体中心与中华恐龙园）",
+      "address_en": "Changzhou Modern Media Center, Longjin Rd, Xinbei District, Changzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "新北区",
+      "nearest_metro": {
+        "station_zh": "奥体中心站",
+        "station_en": "Olympic Sports Center Station",
+        "line": "地铁1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/czxmc-changzhou-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/czxmc-changzhou-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/czxmc-changzhou-marriott-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "纠偏提醒：原「常州香格里拉」已退出香格里拉集团管理，新北区高端国际品牌首选常州万豪或常州富都洲际；未核固定价档留 null。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "雄踞现代传媒中心高区的常州万豪，俯瞰全城、紧邻恐龙园与博物馆。",
+      "intro_short_en": "Skyline Marriott atop Changzhou Modern Media Center near Dinosaur Park and Metro 1.",
+      "intro_long_zh": "常州万豪酒店占据新北区地标摩天楼「现代传媒中心」高层，拥有俯瞰常州城景的落地玻璃客房、高空大堂吧、恒温泳池与全套国际会议餐饮配套。步行可达常州博物馆与地铁1号线奥体中心站，打车至中华恐龙园及常州北站均约10-15分钟。",
+      "intro_long_en": "Occupying the upper floors of Xinbei's landmark Modern Media Center tower, Changzhou Marriott pairs sweeping skyline views with refined international dining, an indoor pool, and convenient proximity to Changzhou Museum, Metro Line 1, China Dinosaurs Park, and Changzhou North HSR Station.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy (Marriott Hotels)",
+        "evidence_zh": "万豪英文官方网站单店页 czxmc 正式上线并面向全球旅客开放直订。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/czxmc-changzhou-marriott-hotel/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_north_station",
+      "city": "changzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "常州北站",
+      "name_en": "Changzhou North Railway Station",
+      "aliases_zh": [
+        "常州高铁北站"
+      ],
+      "aliases_en": [
+        "Changzhoubei Station"
+      ],
+      "address_zh": "江苏省常州市新北区新桥街道（京沪高铁站，直连地铁1号线）",
+      "address_en": "Xinqiao Subdistrict, Xinbei District (Beijing–Shanghai HSR & Metro Line 1), Changzhou",
+      "address_source": null,
+      "district_zh": "新北区",
+      "nearest_metro": {
+        "station_zh": "常州北站",
+        "station_en": "Changzhou North Railway Station",
+        "line": "地铁1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时京沪高铁车次以铁路12306官网为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "站内无缝换乘地铁1号线直抵常州博物馆（市民广场）、常州站及文化宫站（换乘2号线赴天宁寺/青果巷）。",
+        "打车或网约车前往中华恐龙园或常州万豪酒店约15-20分钟。"
+      ],
+      "to_city_en": [
+        "Board Metro Line 1 inside the station for Changzhou Museum, downtown Changzhou Station, and Wenhua Gong (Line 2).",
+        "Taxis reach China Dinosaurs Park or Changzhou Marriott in 15-20 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "常州有「常州站」（市中心沪宁城际）和「常州北站」（城北京沪高铁）两座高铁站，去恐龙园选北站近、去青果巷/天宁寺选常州站近。",
+        "两站均位于地铁1号线沿线，彼此坐地铁直连不换乘，完全不必担心中转困难。"
+      ],
+      "foreigner_tips_en": [
+        "Changzhou North is closer to Dinosaur Park; central Changzhou Station is closer to Qingguo Lane and Tianning Temple—both sit directly on Metro Line 1.",
+        "Foreign passports scan smoothly at e-gates or manual lanes."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_station",
+      "city": "changzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "常州站",
+      "name_en": "Changzhou Railway Station",
+      "aliases_zh": [
+        "常州火车站"
+      ],
+      "aliases_en": [
+        "Changzhou Main Station"
+      ],
+      "address_zh": "江苏省常州市天宁区关河西路/竹林西路（市中心南北广场，直连地铁1号线）",
+      "address_en": "Central Tianning District (Metro Line 1), Changzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "天宁区",
+      "nearest_metro": {
+        "station_zh": "常州火车站",
+        "station_en": "Changzhou Railway Station",
+        "line": "地铁1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时城际列车时刻请以铁路12306官网为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "南广场换乘地铁1号线，2站至「文化宫站」（1/2号线唯一十字换乘枢纽）步行或换2号线前往青果巷、天宁寺与红梅公园。",
+        "北广场设有发往中华恐龙园的市内公交专线，打车至老城核心约5-10分钟。"
+      ],
+      "to_city_en": [
+        "South Square links directly to Metro Line 1; ride 2 stops to Wenhua Gong (Line 2 interchange) for Qingguo Lane and Tianning Temple.",
+        "North Square offers direct bus lines to China Dinosaurs Park; taxis reach Old Town in 5-10 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "纠偏提醒：常州站仅直接通地铁1号线，欲换乘地铁2号线须乘1号线南下2站至「文化宫站」站内换乘。",
+        "沪宁城际班次如公交般密集，是上海/苏州/南京出发轻松一日游常州的最优选择。"
+      ],
+      "foreigner_tips_en": [
+        "Changzhou Station connects directly to Metro Line 1; transfer to Line 2 two stops south at Wenhua Gong Station.",
+        "Frequent Shanghai–Nanjing trains make Changzhou an effortless day trip from Shanghai, Suzhou, or Nanjing."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_czh_czx",
+      "city": "changzhou",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "常州奔牛国际机场",
+      "name_en": "Changzhou Benniu International Airport",
+      "aliases_zh": [
+        "常州机场",
+        "奔牛机场"
+      ],
+      "aliases_en": [
+        "Changzhou Airport",
+        "CZX Airport"
+      ],
+      "address_zh": "江苏省常州市新北区罗溪镇（市区西北约18公里）",
+      "address_en": "Luoxi Town (~18 km northwest of downtown), Xinbei District, Changzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "新北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://czjc.changzhou.gov.cn/"
+        ]
+      },
+      "official_url": "https://czjc.changzhou.gov.cn/",
+      "sources": [
+        "https://czjc.changzhou.gov.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时航班及机场快线发班时刻以常州奔牛国际机场官网 czjc.changzhou.gov.cn 为准。",
+      "hub_type": "airport",
+      "code": "CZX",
+      "terminals": null,
+      "to_city_zh": [
+        "乘机场巴士往返常州市中心、常州站及周边县区（发车时刻以官网与现场公告为准）。",
+        "打车或网约车至常州北站约20-25分钟，至市中心老城或恐龙园约30-40分钟。"
+      ],
+      "to_city_en": [
+        "Airport shuttle buses run to downtown Changzhou and Changzhou Station.",
+        "Taxis reach Changzhou North HSR in 20-25 min and central hotels in 30-40 min."
+      ],
+      "foreigner_tips_zh": [
+        "欧美长途国际航班通常先飞抵上海浦东/虹桥或南京禄口，再乘高铁1小时直达常州更为便捷。",
+        "官网 czjc.changzhou.gov.cn 可实时查询航班与机场大巴信息。"
+      ],
+      "foreigner_tips_en": [
+        "Long-haul arrivals typically fly into Shanghai (PVG/SHA) or Nanjing (NKG) and take a 1-hour HSR straight into Changzhou.",
+        "Check czjc.changzhou.gov.cn for official flight and shuttle updates."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_czh_hilton_changzhou",
+      "city": "changzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "常州新城希尔顿酒店",
+      "name_en": "Hilton Changzhou",
+      "aliases_zh": [
+        "常州希尔顿酒店"
+      ],
+      "aliases_en": [
+        "Changzhou Hilton"
+      ],
+      "address_zh": "江苏省常州市武进区虹北路片区（武进新城核心区，近春秋淹城）",
+      "address_en": "Hongbei Road area, Wujin District (near Yancheng), Changzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "武进区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/zh-hant/hotels/czxwdhi-hilton-changzhou/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/zh-hant/hotels/czxwdhi-hilton-changzhou/",
+      "sources": [
+        "https://www.hilton.com/zh-hant/hotels/czxwdhi-hilton-changzhou/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "常州市内另有常州富都洲际酒店（IHG）、常州万豪及万怡酒店均支持外宾直订；未核固定价档故 price_band 留 null。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "常州武进区希尔顿旗舰五星酒店，毗邻春秋淹城、外宾服务成熟。",
+      "intro_short_en": "Full-service five-star Hilton in southern Wujin District near Yancheng ruins.",
+      "intro_long_zh": "常州新城希尔顿酒店坐落于武进核心区，拥有宽敞现代客房、室内泳池、行政酒廊与多国美食餐厅。地理位置与新北区常州万豪南北互补，适合商旅及计划游览春秋淹城、南下天目湖与南山竹海的国际旅客。",
+      "intro_long_en": "Located in southern Wujin District, Hilton Changzhou offers five-star international standards, an indoor pool, executive lounge, and fluent English concierge care—complementing Xinbei's Marriott for travelers visiting Yancheng or heading south toward Tianmu Lake.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton Honors (Hilton Hotels & Resorts)",
+        "evidence_zh": "希尔顿官方网站单店页 czxwdhi 正式上线并支持全球外籍宾客直订。",
+        "evidence": [
+          "https://www.hilton.com/zh-hant/hotels/czxwdhi-hilton-changzhou/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_czh_nanshan_bamboo_sea",
+      "city": "changzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天目湖南山竹海（溧阳联动）",
+      "name_en": "Tianmu Lake Nanshan Bamboo Sea (Liyang)",
+      "aliases_zh": [
+        "南山竹海",
+        "溧阳南山竹海"
+      ],
+      "aliases_en": [
+        "Nanshan Bamboo Forest"
+      ],
+      "address_zh": "江苏省常州市溧阳市戴埠镇李家园村（苏浙皖三省交界万亩竹海）",
+      "address_en": "Daibu Town, Liyang, Changzhou (near Jiangsu–Zhejiang–Anhui border), Jiangsu",
+      "address_source": null,
+      "district_zh": "溧阳市（常州联动）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tmhtour.com/"
+        ]
+      },
+      "official_url": "https://www.tmhtour.com/",
+      "sources": [
+        "https://www.tmhtour.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "大门票参考约90元，景区内小火车、地面缆车与架空索道均另收费（可按需购组合套票）；适合与天目湖山水园及温泉安排两天一晚溧阳度假。",
+      "subcategory": "park",
+      "hours_zh": "常规约08:30-17:00（16:00停止入园，周末节假日或延后，以官网公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 90,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「畅游天目湖」官方微信小程序或官网 tmhtour.com 购票（小火车/缆车另购）",
+        "booking_url": "https://www.tmhtour.com/"
+      },
+      "intro_short_zh": "苏浙皖交界3.5万亩翡翠竹海，乘地轨缆车赴鸡鸣村与竹海熊猫馆。",
+      "intro_short_en": "35,000-mu emerald bamboo forest in Liyang with cliff funicular and mountain pandas.",
+      "intro_long_zh": "南山竹海坐落于常州溧阳南部群山间，三万五千亩毛竹漫山遍野，空气极清冽。可漫步静湖竹筏，再乘网红地面缆车（地轨）直抵苏浙皖三省交界的鸡鸣古村与竹海大熊猫馆，或乘架空索道登吴越「弟」一峰俯瞰无边翠浪。",
+      "intro_long_en": "Part of 5A Tianmu Lake Resort in Liyang (accessible via Liyang HSR Station), Nanshan Bamboo Sea blankets rolling mountains in 35,000 mu of emerald bamboo. Admission is ~CNY 90; optional mini-train, cliff funicular, and cable car reach Jiming village, the Giant Panda House, and tri-province summit views.",
+      "visit_minutes": 240,
+      "best_time_zh": "4-10月避暑吸氧最佳；冬季山脚常配御水温泉体验竹林泡汤",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_czh_qingguo_lane",
+      "city": "changzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "青果巷历史文化街区",
+      "name_en": "Qingguo Lane Historic Quarter",
+      "aliases_zh": [
+        "青果巷",
+        "江南名士第一巷"
+      ],
+      "aliases_en": [
+        "Qingguoxiang Ancient Alley"
+      ],
+      "address_zh": "江苏省常州市天宁区青果巷（京杭大运河古南运河北岸、近文化宫站）",
+      "address_en": "Qingguo Lane (north bank of Grand Canal, near Wenhua Gong Station), Tianning, Changzhou",
+      "address_source": null,
+      "district_zh": "天宁区",
+      "nearest_metro": {
+        "station_zh": "文化宫站 / 南大街站",
+        "station_en": "Wenhua Gong / Nandajie Station",
+        "line": "地铁1号线 / 地铁2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://zg.changzhou.gov.cn/html/czzg/2020/CIBLKPQE_0315/51285.html"
+        ]
+      },
+      "official_url": "https://zg.changzhou.gov.cn/html/czzg/2020/CIBLKPQE_0315/51285.html",
+      "sources": [
+        "https://zg.changzhou.gov.cn/html/czzg/2020/CIBLKPQE_0315/51285.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "与天宁禅寺、红梅公园及双桂坊美食街均在步行/共享单车10分钟生活圈内，地铁文化宫站直达。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放；内部名人故居与展馆一般周二至周日09:00-17:00开放（16:30停入）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式免费历史街区，个别展馆按现场指引免费入内或购联票",
+        "booking_url": null
+      },
+      "intro_short_zh": "大运河畔「江南名士第一巷」，汉语拼音之父周有光等名士辈出。",
+      "intro_short_en": "Grand Canal alley of scholars ('First Alley of Jiangnan') with free Ming-Qing lanes.",
+      "intro_long_zh": "始建于明万历年间的青果巷濒临古运河，保留粉墙黛瓦、梳篦作坊与明清官宦宅第，曾走出「汉语拼音之父」周有光、语言学家赵元任、唐荆川、瞿秋白等逾百位进士与近现代名家。免费漫步石板长巷、探访周有光图书馆与夜赏灯笼倒影极具江南雅韵。",
+      "intro_long_en": "Bordering the ancient Grand Canal since the Ming dynasty, whitewashed Qingguo Lane produced over a hundred imperial scholars plus modern luminaries including Zhou Youguang (father of Hanyu Pinyin) and linguist Yuen Ren Chao. Free to wander 24/7; historic residences inside open Tue–Sun 09:00–17:00.",
+      "visit_minutes": 120,
+      "best_time_zh": "午后逛名人故居与非遗常州梳篦店，留至傍晚看运河长巷暖灯亮起",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_czh_tianmu_lake",
+      "city": "changzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天目湖山水园（天目湖旅游度假区）",
+      "name_en": "Tianmu Lake Shanshui Garden (Tianmu Lake Resort)",
+      "aliases_zh": [
+        "天目湖",
+        "天目湖山水园"
+      ],
+      "aliases_en": [
+        "Tianmuhu Scenic Area"
+      ],
+      "address_zh": "江苏省常州市溧阳市天目湖镇环湖东路（常州下辖溧阳市，高铁溧阳站打车约15分钟）",
+      "address_en": "Tianmuhu Town, Liyang (~15 min from Liyang HSR Station), Changzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "溧阳市（常州联动）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.tmhtour.com/"
+        ]
+      },
+      "official_url": "https://www.tmhtour.com/",
+      "sources": [
+        "https://www.tmhtour.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "price_cny 180 为成人门票含游船参考价，按季与套票组合浮动；溧阳距常州市区约1.5小时，宁杭高铁「溧阳站」往返南京/杭州仅约半小时至1小时。",
+      "subcategory": "park",
+      "hours_zh": "常规约08:00-17:30（16:00停止入园，以官网当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 180,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「畅游天目湖」官方微信小程序或官网 tmhtour.com 购门票+游船套票",
+        "booking_url": "https://www.tmhtour.com/"
+      },
+      "intro_short_zh": "江南明珠5A碧湖茶岛胜地，乘船游湖并品正宗奶白砂锅鱼头汤。",
+      "intro_short_en": "5A emerald lake resort in Liyang famed for boat cruises, tea islands, and fish-head soup.",
+      "intro_long_zh": "天目湖山水园坐拥四面翠峦环抱的澄澈碧湖，可乘大型游船登龙兴岛、中国茶岛探访江南茶文化与湖光山色。游玩后务必在湖畔老字号（如始于1969年的天目湖宾馆等）品尝一锅以天目湖水慢炖数小时、奶白鲜醇的砂锅鱼头汤。",
+      "intro_long_en": "A flagship 5A Yangtze Delta lake resort in Liyang (~15 min from Liyang HSR), Tianmu Lake Shanshui Garden pairs scenic boat cruises to Longxing and Tea islands (~CNY 180 incl. boat) with the region's legendary slow-simmered milky-white claypot fish-head soup.",
+      "visit_minutes": 240,
+      "best_time_zh": "春秋晴日游湖赏茶岛最惬意，常与南山竹海组成2天1晚溧阳慢游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_czh_yancheng_spring_autumn",
+      "city": "changzhou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "中国春秋淹城旅游区（淹城春秋乐园）",
+      "name_en": "China Yancheng Spring & Autumn Scenic Area",
+      "aliases_zh": [
+        "淹城春秋乐园",
+        "春秋淹城遗址",
+        "万岁山淹城乐园"
+      ],
+      "aliases_en": [
+        "Yancheng Spring and Autumn Land"
+      ],
+      "address_zh": "江苏省常州市武进区武宜中路（近常州新城希尔顿与武进中心）",
+      "address_en": "Middle Wuyi Road, Wujin District, Changzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "武进区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cn-yc.com.cn/pwxx"
+        ]
+      },
+      "official_url": "https://www.cn-yc.com.cn/pwxx",
+      "sources": [
+        "https://www.cn-yc.com.cn/pwxx"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "全日门市参考价约220元，线上常有活动优惠票；园区内另与淹城野生动物世界独立购票。",
+      "subcategory": "experience",
+      "hours_zh": "常规约09:00-17:00（16:00停止入园，节假日夜场按当季公告延长）",
+      "hours_source": "https://www.cn-yc.com.cn/pwxx",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 220,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区官网 cn-yc.com.cn、官方微信公众号或现场窗口购票",
+        "booking_url": "https://www.cn-yc.com.cn/pwxx"
+      },
+      "intro_short_zh": "2700年「三城三河」春秋古城遗址与诸子百家文化主题5A景区。",
+      "intro_short_en": "5A site combining a 2,700-year triple-moat Spring & Autumn ruin with a theme park.",
+      "intro_long_zh": "春秋淹城遗址建于约2700年前春秋时期，是中国现存唯一保存完整的「三城三河」（外城、内城、子城与三道护城河）地面城池形制。旅游区将古遗址保护公园与春秋文化主题演艺乐园、野生动物世界相融，呈现独特吴越春秋历史画卷。",
+      "intro_long_en": "Centered on China's best-preserved 2,700-year-old Spring-and-Autumn triple-walled, triple-moated earthen city, 5A Yancheng combines archaeological ruins with historical performances, themed rides, and an adjacent safari park in Wujin District.",
+      "visit_minutes": 240,
+      "best_time_zh": "春秋晴朗周末或节假日夜场观看沉浸式历史实景演艺",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

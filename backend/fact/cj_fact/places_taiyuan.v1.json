@@ -1,0 +1,656 @@
+{
+  "version": "g2c-places.1",
+  "city": "taiyuan",
+  "places": [
+    {
+      "id": "pl_tyn_intercontinental_taiyuan",
+      "city": "taiyuan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "太原洲际酒店",
+      "name_en": "InterContinental Taiyuan",
+      "aliases_zh": [
+        "长风商务区洲际酒店"
+      ],
+      "aliases_en": [
+        "Taiyuan InterContinental"
+      ],
+      "address_zh": "山西省太原市晋源区长兴南街（长风文化商务区，毗邻汾河与山西青铜博物馆）",
+      "address_en": "Changxing South Street, Changfeng Business District, Jinyuan District, Taiyuan, Shanxi",
+      "address_source": null,
+      "district_zh": "晋源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/taiyuan/tynha/hoteldetail/rooms"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/taiyuan/tynha/hoteldetail/rooms",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/taiyuan/tynha/hoteldetail/rooms"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "未核官网页面正文直接显示的中文门牌号故 address_source 保守留 null。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "长风文化岛汾河畔洲际旗舰，步行即达青铜博物馆与万象城。",
+      "intro_short_en": "Modern Fen River InterContinental steps from Shanxi Bronze Museum and MixC Mall.",
+      "intro_long_zh": "矗立于汾河西岸长风文化商务区的太原洲际酒店坐拥开阔河景与现代地标设计，步行可达山西青铜博物馆、山西大剧院与太原万象城，南下前往晋祠与太原古县城尤为顺路，由IHG洲际集团提供高规格涉外服务。",
+      "intro_long_en": "Overlooking the Fen River in Changfeng Cultural Business District, InterContinental Taiyuan sits steps from Shanxi Bronze Museum and upscale MixC dining—offering sleek luxury rooms and polished IHG English hospitality.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "InterContinental Hotels & Resorts (IHG)",
+        "evidence_zh": "IHG洲际集团官方奢华物业，常规提供外籍护照入住与英语礼宾服务。",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/taiyuan/tynha/hoteldetail/rooms"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tyn_jinci_museum",
+      "city": "taiyuan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "晋祠博物馆",
+      "name_en": "Jinci Museum (Jin Memorial Temple)",
+      "aliases_zh": [
+        "太原晋祠",
+        "晋祠圣母殿"
+      ],
+      "aliases_en": [
+        "Jinci Temple Taiyuan"
+      ],
+      "address_zh": "山西省太原市晋源区晋祠镇（晋祠公园西侧核心古建区）",
+      "address_en": "Jinci Town, Jinyuan District, Taiyuan, Shanxi",
+      "address_source": null,
+      "district_zh": "晋源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://app.xinhuanet.com/news/article.html?articleId=13a08874447a82ab6cbe02529061965d"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://app.xinhuanet.com/news/article.html?articleId=13a08874447a82ab6cbe02529061965d",
+        "https://www.sx.xinhuanet.com/shanxiold/lytd/tsjd/051c01.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家国保文博单位（official_only）；淡旺季票价不同故 price_cny 留 null；从市区打车约35-45分钟。",
+      "subcategory": "history",
+      "hours_zh": "旺季(4-10月) 08:00-18:00（17:30止检）；淡季(11-3月) 08:30-17:30（17:00止检）；常年开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方公众号「中国晋祠」/小程序「太原市文保院」实名购票（旺季80元、淡季60元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国古建与祭祀园林巅峰，「三绝三宝」宋代圣母殿与鱼沼飞梁震撼人心。",
+      "intro_short_en": "Ancient temple garden housing Song-era Hall of the Holy Mother and Flying Bridge.",
+      "intro_long_zh": "始建于北魏前、历经宋金元明清续建的晋祠是太原人文灵魂所在。核心「三绝」（周柏、难老泉、宋代彩塑侍女像）与「三宝」（北宋圣母殿、古代十字立交桥孤例鱼沼飞梁、金代无钉献殿）集中展现中国古代木构与雕塑艺术巅峰，强烈建议请官方讲解或租语音导览。",
+      "intro_long_en": "China's earliest surviving royal ancestral temple garden showcases the Song-dynasty Hall of the Holy Mother (with 43 lifelike clay maiden statues), the unique cross-shaped Flying Bridge over Fish Pond, a 3,000-year-old Zhou cypress, and Jin-dynasty timber craftsmanship. Open year-round.",
+      "visit_minutes": 180,
+      "best_time_zh": "上午08:30入园，先逛免费外围晋祠公园再进晋祠博物馆核心区，下午顺游太原古县城",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tyn_jw_marriott_taiyuan",
+      "city": "taiyuan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "太原JW万豪酒店",
+      "name_en": "JW Marriott Hotel Taiyuan",
+      "aliases_zh": [
+        "JW万豪太原"
+      ],
+      "aliases_en": [
+        "Taiyuan JW Marriott"
+      ],
+      "address_zh": "山西省太原市小店区亲贤北街79号",
+      "address_en": "79 Qinxian North Street, Xiaodian District, Taiyuan, Shanxi",
+      "address_source": "official",
+      "district_zh": "小店区",
+      "nearest_metro": {
+        "station_zh": "长风街",
+        "station_en": "Changfeng Street",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/tynjw-jw-marriott-hotel-taiyuan/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/tynjw-jw-marriott-hotel-taiyuan/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/tynjw-jw-marriott-hotel-taiyuan/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距太原南站及武宿机场打车约20-25分钟，餐饮购物下楼即享。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "亲贤长风核心商圈奢华JW万豪，商旅购物与英文礼宾俱佳。",
+      "intro_short_en": "Luxury JW Marriott in Taiyuan's Changfeng shopping district with English service.",
+      "intro_long_zh": "位于小店区亲贤北街79号的太原JW万豪酒店傲居长风亲贤核心商业带，毗邻大型商业综合体与地铁2号线长风街站，前往太原南站、山西博物院与晋祠动线均衡，提供JW万豪品牌标准英语前台、行政酒廊与高端中西餐饮。",
+      "intro_long_en": "At 79 Qinxian North Street in the bustling Changfeng-Qinxian commercial heart near Metro Line 2, JW Marriott Hotel Taiyuan pairs luxury rooms, refined dining, and fluent English concierge care with easy access to Taiyuan South HSR.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "JW Marriott (Marriott Bonvoy)",
+        "evidence_zh": "万豪国际旗下JW万豪官方奢华酒店，提供全英文预订、前台及外宾护照入住登记。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/tynjw-jw-marriott-hotel-taiyuan/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tyn_northern_qi_mural_museum",
+      "city": "taiyuan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "太原北齐壁画博物馆",
+      "name_en": "Taiyuan Northern Qi Dynasty Mural Museum",
+      "aliases_zh": [
+        "北齐壁画博物馆",
+        "徐显秀墓遗址博物馆"
+      ],
+      "aliases_en": [
+        "Northern Qi Mural Museum Taiyuan"
+      ],
+      "address_zh": "山西省太原市迎泽区南十方街与东峰路交汇处西侧",
+      "address_en": "West of South Shifang Street & Dongfeng Road Junction, Yingze District, Taiyuan, Shanxi",
+      "address_source": null,
+      "district_zh": "迎泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/culture/20241030/c132b131b6964134b41a96dda9175cf1/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/culture/20241030/c132b131b6964134b41a96dda9175cf1/c.html",
+        "https://www.xinhuanet.com/culture/20231221/c59ac49303394e158c2f0b6ceb8784d7/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方文博场馆（official_only）；距市区东缘打车约15-20分钟，建议留出时间体验馆内VR墓室漫游。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆）；每周一闭馆",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 35,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信公众号「太原北齐壁画博物馆」提前实名预约购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "全国首座原址北齐壁画博物馆，近距离领略1400年前丝路胡汉融合华彩。",
+      "intro_short_en": "China's first in-situ Northern Qi mural museum showcasing 6th-century Silk Road art.",
+      "intro_long_zh": "依托全国十大考古新发现北齐武安王徐显秀墓原址兴建的太原北齐壁画博物馆于2023年底惊艳开馆，300余平方米色彩艳丽的6世纪胡汉仪仗、宴饮乐舞壁画与前沿数字VR互动完美融合，堪称太原近年最炙手可热的新晋文博顶流。",
+      "intro_long_en": "Opened atop the 6th-century tomb of Northern Qi general Xu Xianxiu, this acclaimed museum preserves over 300 sqm of luminous Silk Road-era banqueting and procession murals enhanced by immersive VR displays. Real-name booking (CNY 35); closed Mondays.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周日提前预约参观，周末与节假日票源紧俏须提前数日锁定",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tyn_pullman_taiyuan",
+      "city": "taiyuan",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "太原富力铂尔曼大酒店",
+      "name_en": "Pullman Taiyuan",
+      "aliases_zh": [
+        "太原铂尔曼酒店"
+      ],
+      "aliases_en": [
+        "Pullman Hotel Taiyuan"
+      ],
+      "address_zh": "山西省太原市杏花岭区晋安东街7号",
+      "address_en": "7 Jin'an East Street, Xinghualing District, Taiyuan, Shanxi",
+      "address_source": "official",
+      "district_zh": "杏花岭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://all.accor.com/hotel/8475/index.en.shtml"
+        ]
+      },
+      "official_url": "https://all.accor.com/hotel/8475/index.en.shtml",
+      "sources": [
+        "https://all.accor.com/hotel/8475/index.en.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "若以地铁出行为主或游览晋祠/长风商圈，可优先选JW万豪或洲际酒店。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "雅高旗下国际五星铂尔曼，城北杏花岭性价比稳健之选。",
+      "intro_short_en": "Accor-managed Pullman hotel in northern Taiyuan with reliable international standards.",
+      "intro_long_zh": "位于杏花岭区晋安东街7号的太原富力铂尔曼大酒店由法国雅高集团运营，配备宽敞客房、健身泳池与国际化自助餐，距东湖醋园及城北出城高速口较近，外籍旅客办理护照入住流程规范顺畅。",
+      "intro_long_en": "Operated by Accor at 7 Jin'an East Street in Xinghualing District, Pullman Taiyuan offers comfortable five-star rooms, international breakfast, and smooth foreign-passport registration near northern highway links toward Wutaishan and Datong.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Pullman Hotels and Resorts (Accor)",
+        "evidence_zh": "法国雅高集团官方直营酒店，支持ALL官网英文预订与外宾护照接待。",
+        "evidence": [
+          "https://all.accor.com/hotel/8475/index.en.shtml"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tyn_shanxi_bronze_museum",
+      "city": "taiyuan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "山西青铜博物馆",
+      "name_en": "Shanxi Bronze Museum",
+      "aliases_zh": [
+        "太原青铜博物馆",
+        "山西博物院青铜分馆"
+      ],
+      "aliases_en": [
+        "China's First Provincial Bronze Museum"
+      ],
+      "address_zh": "山西省太原市晋源区广经路13号（长风商务区文化岛）",
+      "address_en": "13 Guangjing Road, Changfeng Cultural Island, Jinyuan District, Taiyuan, Shanxi",
+      "address_source": "official",
+      "district_zh": "晋源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jp.news.cn/20240707/2a631a6df2d54083b3cfaf4c2ce0fe6a/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://jp.news.cn/20240707/2a631a6df2d54083b3cfaf4c2ce0fe6a/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家公益场馆（official_only）；若未约到山西博物院主馆，本馆是极佳且免预约的高含金量替代与补充。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；每周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费入馆，常规实行免预约持有效证件原件入馆（高峰以官微公告为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国首座省级青铜专题大馆，2200余件商周晋国青铜器震撼呈现。",
+      "intro_short_en": "China's first provincial bronze museum displaying 2,200+ Shang and Zhou bronzes.",
+      "intro_long_zh": "位于长风文化岛广经路13号标志性「五红碗」建筑群内的山西青铜博物馆展出夏商周至秦汉晋地青铜重器与失蜡法铸造工艺，与太原洲际酒店仅咫尺之遥，免费免预约即可深度感受中国青铜时代礼乐文明。",
+      "intro_long_en": "Housed inside the striking red bowl-shaped pavilions of Changfeng Cultural Island at 13 Guangjing Road, Shanxi Bronze Museum exhibits over 2,200 exquisite Shang and Zhou bronzes and casting techniques. Free walk-in entry with ID/passport; closed Mondays.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周日参观，可与同在长风文化岛的太原市博物馆、山西大剧院顺游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tyn_shanxi_museum",
+      "city": "taiyuan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "山西博物院",
+      "name_en": "Shanxi Museum",
+      "aliases_zh": [
+        "晋博",
+        "山西省博物馆"
+      ],
+      "aliases_en": [
+        "Shanxi Provincial Museum"
+      ],
+      "address_zh": "山西省太原市万柏林区滨河西路北段13号",
+      "address_en": "13 North Section of Binhe West Road, Wanbailin District, Taiyuan, Shanxi",
+      "address_source": "official",
+      "district_zh": "万柏林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jp.news.cn/20240707/2a631a6df2d54083b3cfaf4c2ce0fe6a/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://jp.news.cn/20240707/2a631a6df2d54083b3cfaf4c2ce0fe6a/c.html",
+        "http://www.jccq.gov.cn/mobile/zwzx_mobile/sxyw_mobile/202504/t20250415_2129672.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家公益场馆（official_only）；外籍旅客携护照原件可至人工核验通道协助办理入馆。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；每周一、除夕及正月初一闭馆",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信公众号「山西博物院」提前3日免费实名预约，凭护照/身份证原件入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "首批国家一级馆，西周晋侯鸟尊、北朝墓葬壁画与晋商文物荟萃。",
+      "intro_short_en": "First-grade museum housing the Western Zhou Bird Zun bronze and Northern Qi art.",
+      "intro_long_zh": "坐落于汾河西岸滨河西路北段13号的山西博物院以「晋魂」为主线，七大历史专题与五大艺术展厅汇集镇馆之宝西周「晋侯鸟尊」、娄睿墓北齐壁画真迹、佛风遗韵石刻与明清晋商票号文物，是深度游览山西前不可错过的总览殿堂。",
+      "intro_long_en": "Overlooking the Fen River at 13 Binhe West Road, Shanxi Museum traces five millennia of Jin culture through seven historical galleries—crowned by the Western Zhou Marquis of Jin Bird-Shaped Bronze Vessel, Northern Qi tomb murals, Buddhist sculptures, and Shanxi merchant bank artifacts. Free with advance booking; closed Mondays.",
+      "visit_minutes": 180,
+      "best_time_zh": "周二至周日提前3日预约早场入馆，旺季门票抢手切勿临场扑空",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tyn_taiyuan_south_station",
+      "city": "taiyuan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "太原南站",
+      "name_en": "Taiyuan South Railway Station",
+      "aliases_zh": [
+        "太原高铁南站"
+      ],
+      "aliases_en": [
+        "Taiyuannan Railway Station"
+      ],
+      "address_zh": "山西省太原市小店区北营北路（太原南站交通枢纽）",
+      "address_en": "Beiying North Road, Xiaodian District, Taiyuan, Shanxi",
+      "address_source": null,
+      "district_zh": "小店区",
+      "nearest_metro": {
+        "station_zh": "太原南站",
+        "station_en": "Taiyuan South Railway Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.news.cn/local/20250222/4c29306374be4a4f8b8a6ba8f51ecb81/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "山西古建深度游（平遥、大同、临汾、运城）最重要的中转门户站。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "站内换乘太原地铁1号线，东行直达武宿机场，西行直抵太原站、五一广场及大南门（换2号线）。",
+        "打车前往长风商务区、晋祠或市中心钟楼街约15-35分钟。"
+      ],
+      "to_city_en": [
+        "Connect directly to Metro Line 1 east to Wusu Airport or west to central Taiyuan and Dananmen (Line 2 transfer).",
+        "Taxis reach Changfeng CBD, Zhonglou Street, or Jinci in 15-35 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "前往平遥古城请于12306购买「太原南 → 平遥古城」高铁票（仅约30分钟），比普速列车快捷。",
+        "务必区分「太原南站」与老城「太原站」，并带购票护照原件走人工核验通道。"
+      ],
+      "foreigner_tips_en": [
+        "For Pingyao, book high-speed trains from Taiyuan South to Pingyao Ancient City Station (~30 minutes) on 12306.",
+        "Verify your ticket says Taiyuan South (太原南站) vs. Taiyuan Station (太原站), and bring your passport."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tyn_taiyuan_station",
+      "city": "taiyuan",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "太原站",
+      "name_en": "Taiyuan Railway Station",
+      "aliases_zh": [
+        "太原火车站"
+      ],
+      "aliases_en": [
+        "Taiyuan Station"
+      ],
+      "address_zh": "山西省太原市迎泽区迎泽大街东端",
+      "address_en": "East end of Yingze Street, Yingze District, Taiyuan, Shanxi",
+      "address_source": null,
+      "district_zh": "迎泽区",
+      "nearest_metro": {
+        "station_zh": "太原站西广场",
+        "station_en": "Taiyuan Station West Square",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.news.cn/local/20250222/4c29306374be4a4f8b8a6ba8f51ecb81/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "地铁1号线已将老站与南站、机场完全打通，跨站换乘便捷。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "乘地铁1号线直达五一广场、大南门（换2号线往钟楼街）、双塔、太原南站与武宿机场。",
+        "打车前往钟楼街、食品街约10-15分钟。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 1 to Wuyi Square, Dananmen (Line 2), Twin Pagoda Temple, Taiyuan South, or Wusu Airport.",
+        "Zhonglou Street and Food Street are 10-15 minutes away by taxi."
+      ],
+      "foreigner_tips_zh": [
+        "多数跨省高铁停靠太原南站而非本站，订票和叫车务必核对「太原站」或「太原南站」。",
+        "持护照原件乘车请走人工实名核验通道。"
+      ],
+      "foreigner_tips_en": [
+        "Most interprovincial high-speed trains stop at Taiyuan South—double-check your ticket station name.",
+        "Present your original passport at the staffed lane if automatic gates cannot scan it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tyn_wusu_airport",
+      "city": "taiyuan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "太原武宿国际机场",
+      "name_en": "Taiyuan Wusu International Airport",
+      "aliases_zh": [
+        "武宿机场",
+        "太原机场"
+      ],
+      "aliases_en": [
+        "Wusu Airport",
+        "TYN Airport"
+      ],
+      "address_zh": "山西省太原市小店区太榆路（武宿国际机场）",
+      "address_en": "Taiyu Road, Xiaodian District, Taiyuan, Shanxi",
+      "address_source": null,
+      "district_zh": "小店区",
+      "nearest_metro": {
+        "station_zh": "武宿1号2号航站楼",
+        "station_en": "Wusu Terminals 1 & 2",
+        "line": "1号线",
+        "exit": "A口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.news.cn/local/20250222/4c29306374be4a4f8b8a6ba8f51ecb81/c.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/local/20250222/4c29306374be4a4f8b8a6ba8f51ecb81/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "新华网2025年2月官方通车报道确认太原地铁1号线实现空铁无缝串联。",
+      "hub_type": "airport",
+      "code": "TYN",
+      "terminals": [
+        {
+          "name": "T1",
+          "note_zh": "承接部分国内航班，经地下通道可接太原地铁1号线「武宿1号2号航站楼站」。",
+          "note_en": "Serves selected domestic carriers with underground links to Metro Line 1."
+        },
+        {
+          "name": "T2",
+          "note_zh": "主力综合航站楼，办理主要国内与国际/港澳台航班，到达3号门外直通地铁1号线A口及机场巴士。",
+          "note_en": "Main terminal for domestic and international flights; Gate 3 connects directly to Metro Line 1 Exit A and airport buses."
+        }
+      ],
+      "to_city_zh": [
+        "乘太原地铁1号线（「武宿1号2号航站楼站」）直达太原南站、双塔、太原站，或于大南门站换乘2号线赴钟楼街/长风商圈。",
+        "T2一层到达厅3号门外可乘循环机场巴士（约10元）往太原南站与五一广场，打车进市区约25-35分钟。"
+      ],
+      "to_city_en": [
+        "Ride Metro Line 1 directly to Taiyuan South HSR, Twin Pagoda Temple, and Taiyuan Station, or transfer at Dananmen to Line 2.",
+        "Airport shuttle buses (~CNY 10) depart outside T2 Arrivals Gate 3; taxis reach central Taiyuan in 25-35 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "太原是游览平遥古城、五台山、大同云冈石窟的理想航空门户，下机乘地铁1号线极速即抵太原南站换乘高铁。",
+        "出发前请确认T1或T2值机并留意三期T3改扩建期间现场最新交通指引。"
+      ],
+      "foreigner_tips_en": [
+        "Metro Line 1 makes air-to-rail transfers at Taiyuan South seamless for onward bullet trains to Pingyao Ancient City or Datong.",
+        "Confirm T1 vs. T2 before departure and allow extra time during T3 expansion works."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

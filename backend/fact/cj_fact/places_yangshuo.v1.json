@@ -1,0 +1,491 @@
+{
+  "version": "g2c-places.1",
+  "city": "yangshuo",
+  "places": [
+    {
+      "id": "pl_ys_hilton_garden_inn_yangshuo",
+      "city": "yangshuo",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "桂林阳朔腾昇希尔顿花园酒店",
+      "name_en": "Hilton Garden Inn Guilin Yangshuo",
+      "aliases_zh": [
+        "阳朔希尔顿花园酒店"
+      ],
+      "aliases_en": [
+        "Hilton Garden Inn Yangshuo"
+      ],
+      "address_zh": "广西壮族自治区桂林市阳朔县兴坪镇新榕街63号",
+      "address_en": "No. 63 Xinrong Street, Xingping Town, Yangshuo, Guilin, Guangxi",
+      "address_source": "official",
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/zh-hant/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/hotel-info/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/zh-hant/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/hotel-info/",
+      "sources": [
+        "https://www.hilton.com/zh-hant/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/hotel-info/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采信OTA报价，price_band 留 null；注意该酒店在兴坪镇而非阳朔县城。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "兴坪镇希尔顿旗下国际酒店，近阳朔高铁站与漓江精华段。",
+      "intro_short_en": "Hilton-branded hotel in Xingping close to Yangshuo HSR Station and 20-RMB scenery.",
+      "intro_long_zh": "位于阳朔兴坪镇新榕街63号，属希尔顿集团旗下中高端精选服务品牌（物业代码 kwlysgi），距离阳朔高铁站及兴坪古镇车程便捷。对希望避开县城西街喧嚣、一早看兴坪漓江晨雾或次日赶早班高铁的境外自由行旅客尤为友好，支持希尔顿官网直订与国际信用卡担保。",
+      "intro_long_en": "Located at No. 63 Xinrong Street in Xingping Town near Yangshuo High-Speed Railway Station and the iconic 20-RMB Li River bend, this Hilton Garden Inn (kwlysgi) provides reliable international standards, English direct booking, and passport check-in away from West Street's crowds.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "希尔顿国际品牌标准前台与英文直订流程，方便衔接阳朔高铁站",
+        "international_brand": "Hilton Honors",
+        "evidence_zh": "希尔顿官网 kwlysgi 物业页确认兴坪镇新榕街63号地址与外宾接待",
+        "evidence": [
+          "https://www.hilton.com/zh-hant/hotels/kwlysgi-hilton-garden-inn-guilin-yangshuo/hotel-info/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ys_longtou_xingping_piers",
+      "city": "yangshuo",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "阳朔龙头山码头与兴坪朝板山码头（漓江水运枢纽）",
+      "name_en": "Yangshuo Longtou Mountain Pier & Xingping Chaobanshan Pier",
+      "aliases_zh": [
+        "龙头山码头",
+        "朝板山码头",
+        "兴坪码头"
+      ],
+      "aliases_en": [
+        "Longtou Mountain Pier",
+        "Xingping Pier",
+        "Chaobanshan Wharf"
+      ],
+      "address_zh": "广西壮族自治区桂林市阳朔县滨江路龙头山码头及兴坪镇朝板山码头",
+      "address_en": "Longtou Mountain Pier (Yangshuo Town) & Chaobanshan Pier (Xingping Town), Yangshuo, Guilin",
+      "address_source": null,
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ljjq.com/"
+        ]
+      },
+      "official_url": "https://www.ljjq.com/",
+      "sources": [
+        "https://www.ljjq.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "桂林漓江景区官网 ljjq.com 与社区实测交叉核实。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "桂林—阳朔漓江游船下船核心码头与兴坪精华段排筏枢纽。",
+      "intro_short_en": "Main Li River cruise arrival pier in Yangshuo Town and scenic raft hub in Xingping.",
+      "intro_long_zh": "龙头山码头位于阳朔县城滨江路南侧，是所有桂林磨盘山/竹江出发的漓江三星、四星大游船（约4小时航程）抵达阳朔的下船码头，出码头步行约10-15分钟即抵西街（亦可乘景区电瓶车）。兴坪朝板山码头则主打兴坪—九马画山/20元人民币背景短途漓江电动排筏与游船往返线，方便住兴坪或阳朔站出站旅客。",
+      "intro_long_en": "Longtou Mountain Pier on Yangshuo's riverside is the arrival dock for all 3-star and 4-star Li River cruises sailing downstream from Guilin (Mopanshan/Zhujiang piers), sitting a 10–15 min walk from West Street. Meanwhile, Chaobanshan Pier in Xingping launches short scenic cruises and electric rafts past the 20-RMB banknote stretch.",
+      "services_zh": "桂林磨盘山/竹江至阳朔漓江三星/四星游船的阳朔终点下船枢纽（龙头山码头，紧邻西街），以及兴坪漓江精华段往返竹筏/游船发船枢纽（朝板山码头）。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ys_silver_cave_link",
+      "city": "yangshuo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "银子岩景区（荔浦跨县联动溶洞奇观）",
+      "name_en": "Silver Cave (Yinziyan Karst Cavern — Lipu Side-Trip)",
+      "aliases_zh": [
+        "银子岩",
+        "桂林银子岩"
+      ],
+      "aliases_en": [
+        "Silver Cave",
+        "Yinziyan Cave"
+      ],
+      "address_zh": "广西壮族自治区桂林市荔浦市马岭镇321国道旁（距阳朔县城约20公里）",
+      "address_en": "Maling Town, Lipu City, Guilin, Guangxi (~20 km south of Yangshuo Town)",
+      "address_source": null,
+      "district_zh": "荔浦市（跨县联动）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.yinziyan.com/"
+        ]
+      },
+      "official_url": "https://www.yinziyan.com/",
+      "sources": [
+        "https://www.yinziyan.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "已显式标注属荔浦市跨县联动景区；官方门市成人参考价65元。",
+      "subcategory": "park",
+      "hours_zh": "常规08:30-17:30（17:30停止入园，以官网当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 65,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口、官方微信公众号或主流平台购票（含语音导览）",
+        "booking_url": "https://www.yinziyan.com/"
+      },
+      "intro_short_zh": "距阳朔约20公里的巨型喀斯特层楼溶洞，雨天避暑首选。",
+      "intro_short_en": "Vast multi-tier limestone cavern ~20 km south of Yangshuo; ideal rainy-day sight.",
+      "intro_long_zh": "行政上属荔浦市马岭镇但几乎全部游客从阳朔往返（车程约30分钟）。洞体贯穿十二座山峰，分下洞、大厅、上洞三层，以音乐石屏、瑶池仙境、雪山飞瀑等洁白晶莹的喀斯特钟乳石奇观著称，洞内四季恒温且不受室外暴雨影响，游览约1-1.5小时。",
+      "intro_long_en": "Administratively in neighboring Lipu City (~30 min south of Yangshuo), Silver Cave spans three subterranean levels through twelve karst hills, famous for sparkling calcite curtains and mirror-pool reflections like 'Snow Mountain Waterfall.' Constant cool temperatures make it the premier rainy-day or hot-afternoon alternative.",
+      "visit_minutes": 90,
+      "best_time_zh": "遇阳朔大雨导致竹筏停运或盛夏正午酷热时段前往最合适",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ys_sugar_house_dining",
+      "city": "yangshuo",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "阳朔糖舍糖舍餐厅与1969吧",
+      "name_en": "The Sugar House Restaurant & 1969 Bar",
+      "aliases_zh": [
+        "糖舍餐厅",
+        "1969吧"
+      ],
+      "aliases_en": [
+        "1969 Bar Yangshuo",
+        "Sugar House Restaurant"
+      ],
+      "address_zh": "广西壮族自治区桂林市阳朔县东岭路102号阳朔糖舍内",
+      "address_en": "No. 102 Dongling Road (inside Yangshuo Sugar House), Yangshuo, Guilin",
+      "address_source": "official",
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://auruaresorts.com/SugarHouse",
+          "https://www.marriott.com/en-us/hotels/kwlay-aurua-yangshuo-sugar-house-a-member-of-design-hotels/overview/"
+        ]
+      },
+      "official_url": "https://auruaresorts.com/SugarHouse",
+      "sources": [
+        "https://auruaresorts.com/SugarHouse",
+        "https://www.marriott.com/en-us/hotels/kwlay-aurua-yangshuo-sugar-house-a-member-of-design-hotels/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "不与现有 guilin.v1.json 悦榕庄白云餐厅重复；人均消费随午/晚餐及酒水波动，price_per_person_cny 留 null。",
+      "subcategory": "fine_dining",
+      "hours_zh": "早餐/午晚餐及晚间酒吧分时段营业（非住客须提前致电或预约确认当日接待时段）",
+      "hours_source": null,
+      "intro_short_zh": "百年工业老糖厂精炼车间改造的精品餐厅与1969朗姆酒廊。",
+      "intro_short_en": "Design-forward restaurant & 1969 rum bar inside a restored 1960s riverside sugar mill.",
+      "intro_long_zh": "由原1960年代阳朔老糖厂压榨及精炼车间改建而成，挑高混凝土桁架与粗犷砖墙间呈献精致融合广西风味料理、西式简餐与以甘蔗朗姆酒为灵感的1969吧特调。适合寻求高品质卫生环境、英文服务及建筑美学的境外旅客，非住客强烈建议提前预订。",
+      "intro_long_en": "Set inside the soaring concrete trusses of a 1960s sugar mill overlooking the Li River, the Sugar House Restaurant and 1969 Bar pair refined Guangxi and Western dishes with sugarcane-inspired craft cocktails. English menus and international cards are fully supported; non-resident guests must reserve ahead.",
+      "cuisine_zh": "创意广西菜与西餐酒廊",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ys_ten_mile_gallery",
+      "city": "yangshuo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "阳朔十里画廊与月亮山",
+      "name_en": "Ten-Mile Gallery & Moon Hill",
+      "aliases_zh": [
+        "十里画廊",
+        "月亮山"
+      ],
+      "aliases_en": [
+        "Shili Hualang",
+        "Moon Hill"
+      ],
+      "address_zh": "广西壮族自治区桂林市阳朔县城南321国道沿线至高田镇月亮山",
+      "address_en": "Along G321 South of Yangshuo Town to Moon Hill, Gaotian Town, Yangshuo",
+      "address_source": null,
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ysylh.cn/",
+      "sources": [
+        "https://www.ysylh.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景观廊道免费（price_cny: 0），沿线独立小景点如登月亮山另行购票；旺季可能实行私家车限行。",
+      "subcategory": "park",
+      "hours_zh": "十里画廊道路全天开放（沿线月亮山等收费小景点约08:00-17:30开放）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景观走廊免费；沿途月亮山等个别付费景点现场单独购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "阳朔县城南喀斯特峰林田园走廊，远眺天然月牙石拱月亮山。",
+      "intro_short_en": "Scenic karst valley south of Yangshuo Town culminating at natural Moon Hill arch.",
+      "intro_long_zh": "沿阳朔县城南321国道延伸约十里的喀斯特山水画廊，串起工农桥、大榕树、蝴蝶泉与标志性天然山体圆洞“月亮山”，并与遇龙河畔乡间骑行道交织。主路本身免大门票，但旺季车流与旅游车密集，经验旅客多推荐在工农桥右转深入遇龙河乡间田园骑行，远观月亮山赏月道视角更佳。",
+      "intro_long_en": "Stretching south from Yangshuo Town toward Gaotian, Ten-Mile Gallery frames dramatic karst spires, Gongnong Bridge, Banyan Tree, and the iconic natural limestone arch of Moon Hill. The road itself is free (individual sights charge modest fees); turn off near Gongnong Bridge onto quieter Yulong River lanes for safer cycling.",
+      "visit_minutes": 180,
+      "best_time_zh": "清晨08:00前或傍晚16:30后沿工农桥看日落倒影并避开正午酷晒与车流",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ys_xingping_ancient_town",
+      "city": "yangshuo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "兴坪古镇与20元人民币背景观景台",
+      "name_en": "Xingping Ancient Town & 20-RMB Banknote Viewpoint",
+      "aliases_zh": [
+        "兴坪古镇",
+        "20元人民币背景",
+        "黄布倒影"
+      ],
+      "aliases_en": [
+        "Xingping Old Town",
+        "20 Yuan Viewpoint",
+        "Yellow Cloth Shoal"
+      ],
+      "address_zh": "广西壮族自治区桂林市阳朔县兴坪镇",
+      "address_en": "Xingping Town, Yangshuo County, Guilin, Guangxi",
+      "address_source": null,
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ljjq.com/",
+          "https://whc.unesco.org/en/list/1248/"
+        ]
+      },
+      "official_url": "https://www.ljjq.com/",
+      "sources": [
+        "https://www.ljjq.com/",
+        "https://whc.unesco.org/en/list/1248/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "备一张实体20元人民币纸币对照江景拍照体验极佳；江边与渔民鸬鹚合影须先谈妥费用。",
+      "subcategory": "history",
+      "hours_zh": "古镇及沿江观景步道全天免费开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古镇免费；漓江兴坪段游船/竹筏在朝板山码头或官方渠道另购",
+        "booking_url": "https://www.ljjq.com/"
+      },
+      "intro_short_zh": "漓江精华段千年古镇与20元人民币实景地，距阳朔站仅7公里。",
+      "intro_short_en": "Historic Li River town & iconic 20-RMB banknote scenery just 7 km from Yangshuo HSR.",
+      "intro_long_zh": "拥有逾1,700年历史的漓江古镇，保留青石板老街、古戏台与明清民居，更是第五套20元人民币背面“黄布倒影”与元宝山的实景取景地。相比喧闹的阳朔西街，兴坪更为古朴静谧且紧邻阳朔高铁站（车程15-20分钟），海外自由行旅客强烈推荐在此安排半日游或静住一晚，并顺登老寨山。",
+      "intro_long_en": "Set on the most dramatic stretch of the Li River just 7 km from Yangshuo High-Speed Railway Station, 1,700-year-old Xingping features flagstone Ming-Qing lanes and the famous 'Yellow Cloth Shoal' featured on China's 20-RMB banknote. Far calmer than West Street, it pairs easily with Chaobanshan boat trips and Laozhai Hill.",
+      "visit_minutes": 180,
+      "best_time_zh": "上午09:00前或傍晚17:00后打卡20元背景江滩，光线柔美且避开一日游大巴高峰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ys_yangshuo_mountain_retreat",
+      "city": "yangshuo",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "阳朔胜地酒店（遇龙河畔）",
+      "name_en": "Yangshuo Mountain Retreat",
+      "aliases_zh": [
+        "阳朔胜地"
+      ],
+      "aliases_en": [
+        "Mountain Retreat Yangshuo"
+      ],
+      "address_zh": "广西壮族自治区桂林市阳朔县高田镇凤楼村王家村遇龙河畔",
+      "address_en": "Wangjia Village, Fenglou, Gaotian Town, Yulong River, Yangshuo, Guilin",
+      "address_source": null,
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.yangshuomountainretreat.com/bookings.html"
+        ]
+      },
+      "official_url": "https://www.yangshuomountainretreat.com/bookings.html",
+      "sources": [
+        "https://www.yangshuomountainretreat.com/bookings.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用OTA报价，price_band 留 null，以官网实时直订价为准。",
+      "subcategory": "eco_boutique",
+      "intro_short_zh": "遇龙河畔老牌外籍高口碑生态精品酒店，英文礼宾与户外服务极佳。",
+      "intro_short_en": "Beloved eco-boutique lodge on Yulong River with top English concierge & bike access.",
+      "intro_long_zh": "坐落宁静的遇龙河河湾、远离县城噪音，以桂北乡土砖木风格与无敌山河田园阳台闻名。酒店团队深耕国际自由行客群多年，可流畅以英语协助安排机场/高铁接送、遇龙河竹筏、攀岩、太极课与乡间骑行，并设有口碑极佳的河畔中西餐厅。",
+      "intro_long_en": "Tucked beside a quiet bend of the Yulong River outside downtown Yangshuo, this longstanding eco-boutique hotel is a favorite among international travelers for its serene karst river views, fluent English staff, bicycle access, reliable airport/HSR transfers, and welcoming riverside restaurant.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "专精国际自由行旅客的流利英语前台、户外向导对接与河畔中西餐饮",
+        "international_brand": null,
+        "evidence_zh": "阳朔胜地酒店官方英文直订页与 Wikivoyage 核实其外宾接待与全英文服务",
+        "evidence": [
+          "https://www.yangshuomountainretreat.com/bookings.html"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ys_yulong_river",
+      "city": "yangshuo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "遇龙河国家级旅游度假区",
+      "name_en": "Yulong River National Tourist Resort",
+      "aliases_zh": [
+        "遇龙河",
+        "遇龙河景区",
+        "小漓江"
+      ],
+      "aliases_en": [
+        "Yulong River",
+        "Yulong River Scenic Area"
+      ],
+      "address_zh": "广西壮族自治区桂林市阳朔县白沙镇至高田镇遇龙河流域",
+      "address_en": "Yulong River Valley, Baisha to Gaotian, Yangshuo County, Guilin, Guangxi",
+      "address_source": null,
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ysylh.cn/"
+        ]
+      },
+      "official_url": "https://www.ysylh.cn/",
+      "sources": [
+        "https://www.ysylh.cn/",
+        "https://whc.unesco.org/en/list/1248/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景区沿河步行与骑行完全免费；夏秋季稻田翠绿或金黄出片率极高。",
+      "subcategory": "park",
+      "hours_zh": "沿河绿道与古桥全天免费开放（竹筏及接驳车约08:00-17:30运营）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "沿河景观与步行骑行绿道免费；竹筏体验另经“遇龙河”官方渠道预约",
+        "booking_url": "https://www.ysylh.cn/"
+      },
+      "intro_short_zh": "素有“小漓江”之称的喀斯特田园秘境，古桥稻田步道全天免费。",
+      "intro_short_en": "Pastoral 'Little Li River' valley of stone bridges, paddies & car-free bike lanes.",
+      "intro_long_zh": "漓江在阳朔境内最长、最清幽的一级支流，两岸峰林倒影、翠竹掩映、稻田连绵，散落着明代遇龙桥、富里桥与旧县古村。整个沿河生态步道与骑行绿道免收大门票，即使不乘竹筏，沿着骥马—旧县—遇龙桥骑行或散步依然是体验桂林田园画卷的巅峰方式。",
+      "intro_long_en": "Known as the 'Little Li River,' the Yulong Valley is Yangshuo's most serene pastoral landscape—dotted with Ming-era stone bridges (Yulong Bridge, Fuli Bridge), lotus ponds, rice paddies, and quiet villages. Its riverside walking and cycling paths are completely free to explore even without riding a raft.",
+      "visit_minutes": 240,
+      "best_time_zh": "清晨07:30-10:00或下午16:00后骑行绿道，水面倒影与稻田光影最梦幻",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

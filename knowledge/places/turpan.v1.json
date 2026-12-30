@@ -1,0 +1,373 @@
+{
+  "version": "g2c-places.1",
+  "city": "turpan",
+  "places": [
+    {
+      "id": "pl_tp_gaochang_ruins",
+      "city": "turpan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "高昌故城",
+      "name_en": "Gaochang Ancient City Ruins",
+      "aliases_zh": [
+        "高昌城遗址",
+        "亦都护城"
+      ],
+      "aliases_en": [
+        "Qocho Ruins",
+        "Ancient City of Gaochang"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区三堡乡（火焰山南麓，距市区约45公里）",
+      "address_en": "Sanbao Township (~45 km southeast of Turpan), Gaochang District, Xinjiang",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1442/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://whc.unesco.org/en/list/1442/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 世界遗产遗址（partner_links: false）；遗址区极大且暴晒，建议加购景区区间车并备足饮水。",
+      "subcategory": "history",
+      "hours_zh": "日常约10:00-19:00（19:00停售，随季节微调，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区游客中心凭护照实名购票（景区区间电瓶车另购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界遗产丝路重镇与高昌回鹘王都遗址，唐僧玄奘曾于此讲经。",
+      "intro_short_en": "UNESCO mud-brick Silk Road capital where monk Xuanzang once lectured.",
+      "intro_long_zh": "高昌故城始建于公元前1世纪西汉高昌壁，历经高昌国、唐西州与高昌回鹘王国千年繁盛，唐代玄奘西行曾在此讲经一月。夯土城墙与西南大佛寺、宫城遗址以火焰山为背景极富沧桑感，为世界遗产丝路廊道重要遗产点。",
+      "intro_long_en": "Inscribed in the UNESCO Silk Roads Chang'an–Tianshan Corridor, sprawling Gaochang flourished for over 1,300 years as a major oasis capital and Buddhist center where Xuanzang lectured in AD 630. Set beneath the Flaming Mountains, its vast mud-brick ruins are best explored by shuttle bus outside midday heat.",
+      "visit_minutes": 90,
+      "best_time_zh": "傍晚或清晨气温较低时参观；相比交河故城若时间有限二选一，通常优先交河故城",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tp_grape_valley",
+      "city": "turpan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "葡萄沟风景区",
+      "name_en": "Grape Valley Scenic Area",
+      "aliases_zh": [
+        "吐鲁番葡萄沟"
+      ],
+      "aliases_en": [
+        "Putao Gou"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区葡萄沟街道（火焰山西端绿洲峡谷）",
+      "address_en": "Putaogou Subdistrict (western Flaming Mountains oasis), Gaochang, Turpan, Xinjiang",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://app.xinhuanet.com/news/article.html?articleId=a5c78e3a146ae02b938c0b4096280d8e"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://app.xinhuanet.com/news/article.html?articleId=a5c78e3a146ae02b938c0b4096280d8e"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "防坑提示：免大门票后仅区间车（约23元）及沟内私人农家消费/采摘另收费，购买葡萄干与水果前请先问清按公斤还是按斤（500g）计价。",
+      "subcategory": "park",
+      "hours_zh": "日常约09:30-19:00（随季节微调，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "2025年5月起免大门票入园，仅乘坐景区区间车需现场另购车票",
+        "booking_url": null
+      },
+      "intro_short_zh": "火焰山西端清凉绿洲峡谷，2025年5月起已实行免大门票开放。",
+      "intro_short_en": "Shaded vineyard oasis cutting through the Flaming Mountains—free general entry since 2025.",
+      "intro_long_zh": "藏于火焰山西端峡谷中的葡萄沟是吐鲁番最凉爽的绿洲避暑胜地，渠水潺潺、葡萄架连绵数公里，山坡矗立着极具辨识度的多孔土坯葡萄干晾房（荫房）。自2025年5月1日起景区正式免收大门票，游客可免费探访青蛙巷、王洛宾音乐馆与达瓦孜民俗风情园。",
+      "intro_long_en": "Tucked into a cool, stream-fed canyon along the western Flaming Mountains, Grape Valley pairs shady vineyard lanes with traditional perforated mud-brick raisin drying houses. Since May 1, 2025, general admission is free (shuttle buses ~CNY 23 optional), peaking during July–September harvest.",
+      "visit_minutes": 150,
+      "best_time_zh": "7月下旬至9月葡萄丰收季，正午酷热时入沟纳凉最惬意",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tp_hampton_turpan",
+      "city": "turpan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "吐鲁番希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Turpan",
+      "aliases_zh": [
+        "吐鲁番高昌希尔顿欢朋"
+      ],
+      "aliases_en": [
+        "Hampton Turpan"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区高昌路44号",
+      "address_en": "No. 44 Gaochang Road, Gaochang District, Turpan, Xinjiang",
+      "address_source": "official",
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/ja/hotels/tlqcnhx-hampton-turpan/",
+          "https://www.hilton.com/en/locations/china/turpan/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/ja/hotels/tlqcnhx-hampton-turpan/",
+      "sources": [
+        "https://www.hilton.com/ja/hotels/tlqcnhx-hampton-turpan/",
+        "https://www.hilton.com/en/locations/china/turpan/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方门牌「高昌路44号」经希尔顿官网单店页直接核实；入住新疆酒店请务必随身携护照原件，未核实时价档留 null。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "希尔顿吐鲁番官方涉外酒店，含热早、外宾护照登记省心可靠。",
+      "intro_short_en": "Official Hilton property on Gaochang Road with free breakfast and smooth foreign check-in.",
+      "intro_long_zh": "吐鲁番希尔顿欢朋酒店位于高昌区高昌路44号，纳入希尔顿全球官方预订网络，提供空调强劲的现代客房、健身中心、免费热早餐与规范外宾护照住宿登记服务，往返交河故城、吐鲁番博物馆及葡萄沟均交通顺畅。",
+      "intro_long_en": "Located at 44 Gaochang Road in central Turpan, Hampton by Hilton Turpan offers strong air-conditioning, complimentary hot breakfast, fitness facilities, and reliable international passport registration—a stress-free base for exploring Turpan's Silk Road ruins.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton Honors (Hampton by Hilton)",
+        "evidence_zh": "希尔顿官方网站单店页 tlqcnhx 公开披露高昌路44号地址与国际宾客直订通道。",
+        "evidence": [
+          "https://www.hilton.com/ja/hotels/tlqcnhx-hampton-turpan/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tp_hie_turpan",
+      "city": "turpan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "吐鲁番智选假日酒店",
+      "name_en": "Holiday Inn Express Turpan",
+      "aliases_zh": [
+        "吐鲁番洲际智选假日"
+      ],
+      "aliases_en": [
+        "HIE Turpan"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区城区片区（前往葡萄沟便捷）",
+      "address_en": "Gaochang District (convenient for Grape Valley), Turpan, Xinjiang",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/holidayinnexpress/hotels/us/en/turpan/tlqpn/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/turpan/tlqpn/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/holidayinnexpress/hotels/us/en/turpan/tlqpn/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时房价受7-9月吐鲁番旅游旺季影响，未核固定价档留 null。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "洲际集团吐鲁番官方涉外酒店，洁净现代、含免费早餐。",
+      "intro_short_en": "Official IHG midscale hotel in Turpan with complimentary breakfast and foreign check-in.",
+      "intro_long_zh": "吐鲁番智选假日酒店隶属IHG洲际酒店集团，提供高标准的洁净客房、自助洗衣与免费中西早餐，且位置便于往返葡萄沟、吐鲁番北站与市区夜市，是外籍旅客在吐鲁番的另一稳妥国际品牌落脚点。",
+      "intro_long_en": "Part of IHG Hotels & Resorts, Holiday Inn Express Turpan delivers crisp modern rooms, complimentary breakfast, and dependable international guest check-in within easy driving reach of Grape Valley, Turpan North HSR Station, and city dining.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "IHG Hotels & Resorts (Holiday Inn Express)",
+        "evidence_zh": "IHG 英文官方网站单店页 tlqpn 正式上线并开放全球旅客直订。",
+        "evidence": [
+          "https://www.ihg.com/holidayinnexpress/hotels/us/en/turpan/tlqpn/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tp_jiaohe_ruins",
+      "city": "turpan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "交河故城",
+      "name_en": "Jiaohe Ancient City Ruins",
+      "aliases_zh": [
+        "交河城遗址",
+        "雅尔乃孜故城"
+      ],
+      "aliases_en": [
+        "Ancient City of Jiaohe",
+        "Yar-Khoto"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区亚尔镇（市区以西约10公里柳叶形黄土台地）",
+      "address_en": "Ya'er Town (~10 km west of downtown), Gaochang District, Turpan, Xinjiang",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1442/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://whc.unesco.org/en/list/1442/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 世界遗产遗址（partner_links: false）；严禁攀爬或触碰生土遗址墙体，须穿防滑徒步鞋并携足量饮用水。",
+      "subcategory": "history",
+      "hours_zh": "日常约09:30-19:30（19:30停入，随季节微调，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「一部手机游新疆」小程序或游客中心凭护照实名购票（区间车另收约25元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界现存最古老最大生土建筑城市遗址，向下掏挖于双河孤岛台地。",
+      "intro_short_en": "UNESCO world's largest earthen-city ruins carved downward into a cliffside plateau.",
+      "intro_long_zh": "交河故城曾为车师前国都城与唐代安西都护府初治地，坐落于两条河谷夹峙的30米高柳叶形黄土台地之上，无需城墙且几乎所有官署、民居与佛寺均采用「减地留墙」向下掏挖而成，保存度远胜高昌故城。夕阳余晖洒在2000年黄土佛塔与断壁间堪称吐鲁番最震撼画面。",
+      "intro_long_en": "Perched atop a sheer 30-meter willow-leaf plateau between two rivers 10 km west of Turpan, UNESCO-listed Jiaohe is the world's largest and best-preserved earthen city—remarkably carved downward into the loess earth rather than built up. Entry is ~CNY 70 (shuttle ~CNY 25 extra); visit at sunrise or late afternoon.",
+      "visit_minutes": 150,
+      "best_time_zh": "清晨开园或傍晚17:30-19:30斜阳金色时刻，务必避开夏季午间极端酷暑",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tp_turpan_north_station",
+      "city": "turpan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "吐鲁番北站",
+      "name_en": "Turpan North Railway Station",
+      "aliases_zh": [
+        "吐鲁番高铁站"
+      ],
+      "aliases_en": [
+        "Turpanbei Station",
+        "Turpan High-Speed Rail Station"
+      ],
+      "address_zh": "新疆维吾尔自治区吐鲁番市高昌区大河沿镇附近（距市区约12公里）",
+      "address_en": "Near Daheyan (~12 km northwest of downtown), Gaochang District, Turpan, Xinjiang",
+      "address_source": null,
+      "district_zh": "高昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时动车时刻请以铁路12306官方公布为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "打车或网约车前往吐鲁番高昌区中心酒店约20-30分钟。",
+        "站外公交接驳市区；若进行吐鲁番一日游，常可直接预约正规包车在北站接送。"
+      ],
+      "to_city_en": [
+        "Taxis or ride-hailing take 20-30 minutes to central Gaochang District hotels.",
+        "For day trips from Urumqi, licensed drivers can pick up directly outside Turpan North."
+      ],
+      "foreigner_tips_zh": [
+        "12306购票务必认准高铁「吐鲁番北站」，不要误买距市区逾45公里、交通不便的普速「吐鲁番站」。",
+        "进出新疆高铁站安检及实名核验较细，请随身携护照原件并预留至少45分钟候车。"
+      ],
+      "foreigner_tips_en": [
+        "Book 'Turpan North' (HSR), never the distant conventional 'Turpan' station 45 km away.",
+        "Keep your passport handy and arrive at least 45 minutes early for station security checks."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

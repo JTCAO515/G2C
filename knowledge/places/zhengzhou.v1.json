@@ -1,0 +1,966 @@
+{
+  "version": "g2c-places.1",
+  "city": "zhengzhou",
+  "places": [
+    {
+      "id": "pl_zz_cgo",
+      "city": "zhengzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "郑州新郑国际机场",
+      "name_en": "Zhengzhou Xinzheng International Airport",
+      "aliases_zh": [
+        "新郑机场",
+        "郑州机场"
+      ],
+      "aliases_en": [
+        "Xinzheng Airport",
+        "Zhengzhou Airport",
+        "CGO Airport"
+      ],
+      "address_zh": "河南省郑州市郑州航空港经济综合实验区迎宾大道（郑州新郑国际机场）",
+      "address_en": "Yingbin Avenue, Zhengzhou Airport Economy Zone, Zhengzhou, Henan",
+      "address_source": null,
+      "district_zh": "郑州航空港区",
+      "nearest_metro": {
+        "station_zh": "新郑机场站",
+        "station_en": "Xinzheng Airport Station",
+        "line": "城郊线（与2号线贯通运营）",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.zzairport.com/",
+          "https://www.nia.gov.cn/n897453/c1688948/content.html",
+          "https://www.nia.gov.cn/n897453/c1722957/content.html"
+        ]
+      },
+      "official_url": "https://www.zzairport.com/",
+      "sources": [
+        "https://www.zzairport.com/",
+        "https://www.zzairport.com/index.php?c=category&id=32",
+        "https://www.zzairport.com/index.php?c=category&id=33",
+        "https://www.nia.gov.cn/n897453/c1688948/content.html",
+        "https://www.nia.gov.cn/n897453/c1722957/content.html",
+        "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "河南机场集团官网（HTTP 200）及国家移民管理局240小时过境免签公告（2025年6月扩容至57国）核实。",
+      "hub_type": "airport",
+      "code": "CGO",
+      "terminals": [
+        {
+          "name": "T2航站楼与综合交通换乘中心（GTC）",
+          "note_zh": "主力国内外及国际/地区客运航站楼；GTC地下直连新郑机场城际铁路站与地铁城郊线B2层",
+          "note_en": "Main domestic & international passenger terminal directly connected to the GTC for intercity rail and Metro Chengjiao Line (Level B2)."
+        }
+      ],
+      "to_city_zh": [
+        "城际铁路：从GTC新郑机场站乘郑机城际直达郑州东站（约15-20分钟）或郑州站、开封，须经12306凭护照购票。",
+        "地铁城郊线：在GTC负2层乘城郊线（与地铁2号线贯通运营），直达紫荆山及主城区。",
+        "出租车/网约车：至郑东新区CBD或主城区通常约35-50分钟（视高峰路况）。"
+      ],
+      "to_city_en": [
+        "Intercity Rail: Board trains from GTC Xinzheng Airport Station to Zhengzhou East (~15–20 min), Zhengzhou Station, or Kaifeng (book on 12306 with passport).",
+        "Metro Chengjiao Line: Board at GTC Level B2 (through-running onto Line 2) directly into central Zhengzhou.",
+        "Taxi/Didi: ~35–50 minutes to Zhengdong CBD or central Jinshui District depending on traffic."
+      ],
+      "foreigner_tips_zh": [
+        "符合57国条件的过境旅客持确定日期及座位的240小时内联程机票，可在郑州新郑国际机场口岸申请240小时过境免签并跨省游览规定区域。",
+        "前往郑州东站转高铁首选GTC城际铁路；地铁城郊线支持支付宝/微信乘车码或现场自助机购票。"
+      ],
+      "foreigner_tips_en": [
+        "Citizens of 57 eligible countries with confirmed onward tickets within 240 hours can apply for 10-day visa-free transit at CGO immigration.",
+        "Take the GTC intercity train for fastest transfer to Zhengzhou East HSR Station, or tap Alipay/WeChat Metro QR for the Chengjiao Line."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_erqi_memorial_tower",
+      "city": "zhengzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "郑州二七纪念塔与德化步行街",
+      "name_en": "Erqi Memorial Tower & Dehua Pedestrian Street",
+      "aliases_zh": [
+        "二七纪念塔",
+        "二七塔",
+        "二七广场",
+        "德化步行街"
+      ],
+      "aliases_en": [
+        "February 7 Memorial Tower",
+        "Erqi Square",
+        "Dehua Walking Street"
+      ],
+      "address_zh": "河南省郑州市二七区二七广场（南接百年德化步行街）",
+      "address_en": "Erqi Square (connecting south to Dehua Pedestrian Street), Erqi District, Zhengzhou",
+      "address_source": null,
+      "district_zh": "二七区",
+      "nearest_metro": {
+        "station_zh": "二七广场站",
+        "station_en": "Erqi Square Station",
+        "line": "1号线 / 3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zz27.com.cn/",
+      "sources": [
+        "https://www.zz27.com.cn/",
+        "https://www.zz27.com.cn/cgdh.asp?ID=377&typeNumber=0001",
+        "https://www.zz27.com.cn/cgdh.asp?ID=379&typeNumber=0001"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方参观须知明确：馆内不提供包件寄存服务且严禁大件行李入展厅；另注意官网页脚“钱塘路82号”为二七纪念堂地址，二七纪念塔位于二七广场。",
+      "subcategory": "landmark",
+      "hours_zh": "周二至周日09:00-17:00，周一闭馆（法定节假日及重要抗战纪念日照常开放）；二七广场与德化步行街全天免费开放",
+      "hours_source": "https://www.zz27.com.cn/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信“郑州二七纪念馆订阅号”官方渠道免费实名预约（广场外观免预约）",
+        "booking_url": null
+      },
+      "intro_short_zh": "1971年建成的双身并联纪念塔，郑州老城核心地标，紧邻百年德化步行街。",
+      "intro_short_en": "Zhengzhou's iconic twin-tower 1923 railway-strike monument beside Dehua Street.",
+      "intro_long_zh": "矗立于郑州核心二七广场的双身并联仿古塔，为纪念1923年京汉铁路工人大罢工而建，是郑州最具辨识度的城市象征。登塔内部免费开放（须官方预约、周一闭馆），可了解郑州近现代铁路建城史并俯瞰老城商圈；出广场向南即为百年德化步行街，距郑州火车站步行约十余分钟。",
+      "intro_long_en": "Standing at the heart of downtown Zhengzhou, the twin-bodied pagoda honors the historic 1923 Beijing–Hankou Railway Workers' Strike and symbolizes the city's rail-born rise. Exterior square views and nearby century-old Dehua Pedestrian Street are free 24/7; climbing inside the tower museum is free with official WeChat reservation (closed Mondays; no large luggage storage).",
+      "visit_minutes": 90,
+      "best_time_zh": "傍晚亮灯后拍塔身夜景并逛德化步行街；若需登塔参观请周二至周日16:00前到场",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_henan_museum",
+      "city": "zhengzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "河南博物院",
+      "name_en": "Henan Museum",
+      "aliases_zh": [
+        "河南省博物院",
+        "豫博",
+        "华夏古乐厅"
+      ],
+      "aliases_en": [
+        "Henan Provincial Museum",
+        "Huaxia Ancient Music Hall"
+      ],
+      "address_zh": "河南省郑州市金水区农业路8号",
+      "address_en": "No. 8 Nongye Road, Jinshui District, Zhengzhou, Henan",
+      "address_source": "official",
+      "district_zh": "金水区",
+      "nearest_metro": {
+        "station_zh": "关虎屯站",
+        "station_en": "Guanhutun Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://english.chnmus.net/en/visit/index.html",
+          "https://henanpc.hdwbcloud.com/museum-en/"
+        ]
+      },
+      "official_url": "https://english.chnmus.net/en/visit/index.html",
+      "sources": [
+        "https://www.chnmus.net/",
+        "https://www.chnmus.net/ch/service/index.html",
+        "https://english.chnmus.net/en/visit/index.html",
+        "https://henanpc.hdwbcloud.com/museum-en/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守官方独家免费合规红线（partner_links: false, official_only: true）。开放时间20:30闭馆及官方英文预约网址均于2026-12-29在馆方英文官网实测核验。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-20:30（19:30停止入馆；常规预约段09:00-12:00/12:00-16:00，延时段16:00-19:30当日16:00放票），周一闭馆（法定节假日除外）",
+      "hours_source": "https://english.chnmus.net/en/visit/index.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方英文网 henanpc.hdwbcloud.com/museum-en 或微信“河南博物院”免费预约",
+        "booking_url": "https://henanpc.hdwbcloud.com/museum-en/"
+      },
+      "intro_short_zh": "中国顶级免费博物院，珍藏八千年前贾湖骨笛与商周青铜，设官方英文预约。",
+      "intro_short_en": "China's top museum for 8,000-year Jiahu Bone Flute & bronzes; free EN booking.",
+      "intro_long_zh": "郑州绝对不可错过的中华文明宝库，常设展《泱泱华夏 择中建都》贯通史前至宋元中原史，镇院之宝包括近九千年前可吹奏七声音阶的贾湖骨笛、妇好鸮尊、莲鹤方壶与武则天金简。基本陈列免费且设有官方英文预约网站，持护照走人工检票口入馆；强烈推荐入馆后加购一场华夏古乐厅复原古乐器现场演奏。",
+      "intro_long_en": "Zhengzhou's unmissable centerpiece and one of China's finest museums. Its galleries span early Chinese civilization with treasures like the 8,000+ year-old Jiahu Bone Flute, Shang Dynasty Fu Hao Owl Zun bronze, and Empress Wu Zetian's Gold Slip. Admission is strictly FREE via the museum's official English web portal (bring original passport for manual check-in); don't miss the separate live Huaxia Ancient Music concert inside.",
+      "visit_minutes": 180,
+      "best_time_zh": "周二至周五09:00首批入馆，或抢当日16:00放票的晚间延时段（16:00-20:30）错峰观展",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_hilton_zhengzhou",
+      "city": "zhengzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "郑州希尔顿酒店",
+      "name_en": "Hilton Zhengzhou",
+      "aliases_zh": [
+        "郑州希尔顿"
+      ],
+      "aliases_en": [
+        "Zhengzhou Hilton Hotel"
+      ],
+      "address_zh": "河南省郑州市金水区金水路288号",
+      "address_en": "No. 288 Jinshui Road, Jinshui District, Zhengzhou, Henan",
+      "address_source": "official",
+      "district_zh": "金水区",
+      "nearest_metro": {
+        "station_zh": "曼哈顿广场周边 / 燕庄站",
+        "station_en": "Yanzhuang Station",
+        "line": "1号线 / 6号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/cgozhhi-hilton-zhengzhou/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/cgozhhi-hilton-zhengzhou/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/cgozhhi-hilton-zhengzhou/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不填第三方实时房价，price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "金水路中心商圈国际五星希尔顿，居中衔接河南博物院与郑州东站。",
+      "intro_short_en": "Central Jinshui Road Hilton balancing access to Henan Museum and Zhengzhou East.",
+      "intro_long_zh": "位于金水区金水路288号，地处老城中心与郑东新区之间的黄金中轴，打车往返河南博物院、郑州商都遗址、二七广场及郑州东站均较为顺畅。配备恒温泳池、24小时健身房与中西餐厅（含豫菜与意大利菜），支持希尔顿英文官网直订、国际信用卡与护照登记。",
+      "intro_long_en": "Centrally placed at 288 Jinshui Road between historic downtown and Zhengdong CBD, Hilton Zhengzhou offers easy access to Henan Museum, Erqi Square, and Zhengzhou East HSR Station. Features an indoor pool, 24-hour fitness center, Chinese and Italian dining, English front-desk service, and global card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "希尔顿标准化国际商旅礼宾，全英语前台与国际信用卡结算稳定",
+        "international_brand": "Hilton Honors",
+        "evidence_zh": "Hilton 全球英文官网物业页（cgozhhi）确认金水路288号地址与外宾直订支持",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/cgozhhi-hilton-zhengzhou/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_jw_marriott",
+      "city": "zhengzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "郑州绿地JW万豪酒店",
+      "name_en": "JW Marriott Hotel Zhengzhou",
+      "aliases_zh": [
+        "郑州JW万豪酒店",
+        "大玉米JW万豪"
+      ],
+      "aliases_en": [
+        "JW Marriott Zhengzhou"
+      ],
+      "address_zh": "河南省郑州市郑东新区商务中央公园2号千玺广场",
+      "address_en": "Millennium Royal Plaza, No. 2 Business Central Park, Zhengdong New District, Zhengzhou",
+      "address_source": "official",
+      "district_zh": "郑东新区",
+      "nearest_metro": {
+        "station_zh": "会展中心站",
+        "station_en": "Convention and Exhibition Center Station",
+        "line": "1号线 / 4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/cgojw-jw-marriott-hotel-zhengzhou/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/cgojw-jw-marriott-hotel-zhengzhou/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/cgojw-jw-marriott-hotel-zhengzhou/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用第三方实时房价，price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "盘踞280米地标“大玉米”高层的万豪顶奢酒店，俯瞰郑东如意湖全景。",
+      "intro_short_en": "Sky-high JW Marriott crowning Zhengzhou's iconic 280m 'Big Corn' over Ruyi Lake.",
+      "intro_long_zh": "坐落于郑东新区如意湖畔280米高的千玺广场（建筑灵感源自登封古塔嵩岳寺塔），客房分布于41至55层高空，推窗即览郑东CBD环形天际线。酒店设空中大堂、多间餐厅、恒温泳池与水疗，紧邻地铁1/4号线会展中心站，直通郑州东站，全英文礼宾与国际卡结算成熟。",
+      "intro_long_en": "Occupying floors 41–55 inside the landmark 280m Millennium Royal Plaza ('Big Corn', inspired by ancient Songyue Pagoda) overlooking Ruyi Lake, JW Marriott is Zhengzhou's premier luxury address. Steps from Metro Lines 1 & 4 for fast rides to Zhengzhou East HSR Station, with sky-high dining, indoor pool, English concierge, and global cards.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "郑州外宾接待标杆级国际奢华酒店，英语礼宾与高空餐饮配套成熟",
+        "international_brand": "Marriott Bonvoy / JW Marriott",
+        "evidence_zh": "Marriott 全球英文官网物业页（cgojw）确认千玺广场2号地址、41-55层客房及外宾直订",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/cgojw-jw-marriott-hotel-zhengzhou/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_le_meridien",
+      "city": "zhengzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "郑州建业艾美酒店",
+      "name_en": "Le Méridien Zhengzhou",
+      "aliases_zh": [
+        "郑州艾美酒店",
+        "建业艾美"
+      ],
+      "aliases_en": [
+        "Le Meridien Zhengzhou"
+      ],
+      "address_zh": "河南省郑州市金水区中州大道1188号",
+      "address_en": "No. 1188 Zhongzhou Avenue, Jinshui District, Zhengzhou, Henan",
+      "address_source": "official",
+      "district_zh": "金水区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/cgomd-le-meridien-zhengzhou/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/cgomd-le-meridien-zhengzhou/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/cgomd-le-meridien-zhengzhou/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用第三方实时房价，price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "万豪旗下现代艺术设计感五星酒店，中州大道主轴毗邻CBD与市区。",
+      "intro_short_en": "Art-forward Marriott luxury hotel on Zhongzhou Ave bridging downtown & CBD.",
+      "intro_long_zh": "位于金水区中州大道1188号，建筑与室内空间融入现代艺术与龙门石窟灵感元素，呈现标志性的艾美创驿大堂（Le Méridien Hub）社交空间。配备室内泳池、水疗、中/日/全日制餐厅，支持万豪旅享家英文直订、外宾护照入住与国际信用卡支付。",
+      "intro_long_en": "Set at 1188 Zhongzhou Avenue between central Jinshui and Zhengdong New District, Le Méridien Zhengzhou pairs bold contemporary art design with its signature Hub lobby lounge, indoor pool, spa, and international/Chinese/Japanese dining. Full Marriott Bonvoy English support and foreign card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "万豪系国际设计五星品牌，英语前台及跨国商旅接待流程规范",
+        "international_brand": "Marriott Bonvoy / Le Méridien",
+        "evidence_zh": "Marriott 全球英文官网物业页（cgomd）确认中州大道1188号地址与设施",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/cgomd-le-meridien-zhengzhou/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_only_henan_drama",
+      "city": "zhengzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "只有河南·戏剧幻城",
+      "name_en": "Unique Henan · Land of Dramas (Only Henan Drama Fantasy City)",
+      "aliases_zh": [
+        "只有河南",
+        "戏剧幻城"
+      ],
+      "aliases_en": [
+        "Only Henan",
+        "Henan Drama Fantasy City"
+      ],
+      "address_zh": "河南省郑州市中牟县平安大道与广信街交叉口西北角（大孟街道）",
+      "address_en": "NW corner of Ping'an Ave & Guangxin St, Zhongmu County, Zhengzhou, Henan",
+      "address_source": null,
+      "district_zh": "中牟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://www.zhongmu.gov.cn/jqjd/5895435.jhtml",
+          "https://www.mct.gov.cn/whzx/qgwhxxlb/hn/202508/t20250813_961706.htm"
+        ]
+      },
+      "official_url": "https://www.zhongmu.gov.cn/jqjd/5895435.jhtml",
+      "sources": [
+        "https://www.zhongmu.gov.cn/jqjd/5895435.jhtml",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/hn/202508/t20250813_961706.htm",
+        "https://hct.henan.gov.cn/2023/03-01/2698961.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "分1日票（含1场主剧+小剧场）与2日全通票（含3大主剧），随淡旺季浮动故 price_cny 留 null；须提前在官方小程序锁定主剧时段并至少提前30分钟检票入园。",
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "21座剧场、700分钟不重复演出的巨型夯土戏剧幻城，视觉与史诗级沉浸体验。",
+      "intro_short_en": "Monumental 21-theater rammed-earth cultural park staging 700 min of Henan dramas.",
+      "intro_long_zh": "由导演王潮歌与建业联手打造、占地622亩的全球罕见超大型戏剧聚落群。百亩麦田与328米巨型夯土城墙内藏21座风格迥异的剧场（三大主剧《幻城剧场》《火车站剧场》《李家村剧场》及十余微剧场），以震撼舞美讲述中原土地、粮食与文明传承。全程中文演艺且体量庞大，至少预留一整天并由郑州东站打车约40分钟前往。",
+      "intro_long_en": "Spanning 622 mu of golden wheat fields and soaring rammed-earth walls in Zhongmu County (~40 min by taxi from Zhengzhou East), this acclaimed 4A cultural park houses 21 distinct theaters staging 700 non-repeating minutes of drama on Yellow River civilization. Note that dialogue is in Mandarin without full English translation—prioritize the visually stunning 'Fantasy City Theater' main show and budget a full day.",
+      "booking": "required",
+      "booking_channel_zh": "微信“只有河南戏剧幻城”官方小程序实名购票并预约主剧场次",
+      "duration_minutes": 480,
+      "language_support": false,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_shang_city_museum",
+      "city": "zhengzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "郑州商代都城遗址博物院",
+      "name_en": "Zhengzhou Shang Dynasty Ruins Museum",
+      "aliases_zh": [
+        "郑州商都遗址博物院",
+        "郑州商城遗址",
+        "商都国家考古遗址公园"
+      ],
+      "aliases_en": [
+        "Shang City Site Museum",
+        "Zhengzhou Shang City Ruins"
+      ],
+      "address_zh": "河南省郑州市管城回族区东大街（郑州商都国家考古遗址公园内）",
+      "address_en": "East Street (inside Zhengzhou Shang Capital National Archaeological Site Park), Guancheng District",
+      "address_source": null,
+      "district_zh": "管城回族区",
+      "nearest_metro": {
+        "station_zh": "东大街站 / 城东南路站",
+        "station_en": "Dongdajie / Chengdong South Road Station",
+        "line": "2号线 / 3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wwj.henan.gov.cn/2026/10-14/3436955.html",
+      "sources": [
+        "https://wwj.henan.gov.cn/2026/10-14/3436955.html",
+        "https://hct.henan.gov.cn/2025/06-13/3169453.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "该馆未设独立PC官方网站，行前请以官方微信公众号“郑州商都遗址博物院”公告核对当日闭馆日与最新开放时段；严守官方独家免费红线（partner_links: false）。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信“郑州商都遗址博物院”官方公众号免费实名预约或持有效证件登记",
+        "booking_url": null
+      },
+      "intro_short_zh": "紧贴3600年前商代早期夯土城墙而建的免费遗址博物院，见证中华早期王都。",
+      "intro_short_en": "Free archaeological museum beside 3,600-year-old Shang Dynasty rammed-earth walls.",
+      "intro_long_zh": "坐落于3600年前商汤亳都——郑州商城遗址核心区，是郑州作为“中国八大古都”之一的最直接历史实证。馆内系统呈现商代早期青铜铸造、宫殿基址、杜岭方鼎发掘史与王都格局，出馆即可漫步于闹市中绵延数公里的商代夯土城墙公园与毗邻的郑州文庙。",
+      "intro_long_en": "Built directly inside Zhengzhou Shang Capital National Archaeological Site Park, this modern free museum showcases the 3,600-year-old early Shang Dynasty capital—from royal bronze casting and palace foundations to city planning. Step straight outside to walk along authentic Bronze Age rammed-earth ramparts still slicing through downtown.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周日上午与相邻商代城墙遗址公园及郑州文庙串联半日游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_shaolin_temple",
+      "city": "zhengzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "嵩山少林景区（少林寺与塔林）",
+      "name_en": "Songshan Shaolin Scenic Area (Shaolin Temple & Pagoda Forest)",
+      "aliases_zh": [
+        "少林寺",
+        "嵩山少林寺",
+        "少林寺塔林",
+        "三皇寨"
+      ],
+      "aliases_en": [
+        "Shaolin Temple",
+        "Shaolin Pagoda Forest",
+        "Mount Songshan Shaolin"
+      ],
+      "address_zh": "河南省郑州市登封市嵩山少林景区",
+      "address_en": "Songshan Shaolin Scenic Area, Dengfeng, Zhengzhou, Henan",
+      "address_source": null,
+      "district_zh": "登封市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1305/",
+          "https://hct.henan.gov.cn/2019/11-06/992871.html"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/1305/",
+      "sources": [
+        "https://whc.unesco.org/en/list/1305/",
+        "https://hct.henan.gov.cn/2019/11-06/992871.html",
+        "https://hct.henan.gov.cn/2023/03-01/2698961.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "可从郑州中心汽车站/郑州东站乘登封大巴或包车往返（单程约1.5小时），亦常见于郑州—洛阳龙门石窟跨城包车一日游；具体实时票价、索道费及淡旺季停售时间以“嵩山旅游”官方公众号为准。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“嵩山旅游”官方公众号实名预约购票，外籍游客携护照至窗口核验换票",
+        "booking_url": null
+      },
+      "intro_short_zh": "UNESCO遗产#1305核心，禅宗祖庭与少林功夫发源地，含塔林与三皇寨。",
+      "intro_short_en": "UNESCO #1305 cradle of Chan Buddhism & kung fu with ancient Pagoda Forest.",
+      "intro_long_zh": "列为UNESCO“登封‘天地之中’历史建筑群”（#1305）核心的千年古刹，既是汉传佛教禅宗祖庭也是少林功夫发源地。主景区囊括少林寺常住院、历代高僧墓塔林（中国现存规模最大的古塔林）、定时少林功夫演武及壮丽峭壁栈道三皇寨。建议预期管理：寺前商业化较重，但古建碑刻、塔林与嵩山群峰徒步极具历史与山水震撼力。",
+      "intro_long_en": "A centerpiece of UNESCO World Heritage site #1305 ('Historic Monuments of Dengfeng'), Shaolin Temple in Dengfeng (~1.5 hrs from downtown Zhengzhou; no metro) is the birthplace of Chan Buddhism and Shaolin Kung Fu. Explore the main monastery complex, China's largest ancient Pagoda Forest, scheduled wushu demonstrations, and dramatic cliffside trails at Sanhuangzhai (cable cars extra).",
+      "visit_minutes": 300,
+      "best_time_zh": "早08:00前抵达避开旅行团，上午游常住院、塔林与演武，下午乘索道探访三皇寨绝壁栈道",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_songyang_academy",
+      "city": "zhengzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "嵩阳书院",
+      "name_en": "Songyang Academy of Classical Learning",
+      "aliases_zh": [
+        "登封嵩阳书院",
+        "嵩阳景区"
+      ],
+      "aliases_en": [
+        "Songyang Academy",
+        "Songyang Shuyuan"
+      ],
+      "address_zh": "河南省郑州市登封市嵩山南麓太室山脚下（嵩阳书院景区）",
+      "address_en": "Foot of Mount Taishi, Dengfeng, Zhengzhou, Henan",
+      "address_source": null,
+      "district_zh": "登封市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1305/",
+          "https://hct.henan.gov.cn/2019/11-06/992871.html"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/1305/",
+      "sources": [
+        "https://whc.unesco.org/en/list/1305/",
+        "https://hct.henan.gov.cn/2019/11-06/992871.html",
+        "https://hct.henan.gov.cn/2023/03-01/2698961.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "单点票与嵩阳景区通票（含太室山/嵩岳寺塔/法王寺等）分开售卖，具体时令价格与停检时间以“嵩山旅游”官方公众号当日公告为准。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“嵩山旅游”官方公众号或景区窗口购单点票/嵩阳联票",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国古代四大书院之一、UNESCO遗产#1305，院内藏汉武帝御封千年古柏。",
+      "intro_short_en": "One of China's Four Great Ancient Academies (UNESCO #1305) with Han-era cypresses.",
+      "intro_long_zh": "北魏初创、宋代鼎盛的儒家理学重镇，与岳麓、白鹿洞、应天并称中国古代四大书院，程颢、程颐、司马光等名儒皆曾讲学于此。五进古朴院落背倚嵩山太室山，院内珍存逾4500年历史的“将军柏”古树群与高逾9米的《大唐嵩阳观纪圣德感应之颂》巨碑，较喧嚣的少林寺更显清幽雅致。",
+      "intro_long_en": "Inscribed under UNESCO #1305 at the quiet foot of Mount Taishi in Dengfeng, Songyang is one of imperial China's Four Great Classical Academies where Song Neo-Confucian masters lectured. Far more serene than Shaolin Temple, its five-courtyard complex preserves ancient 'General Cypress' trees crowned by Emperor Wu of Han and a towering Tang-dynasty stone stele.",
+      "visit_minutes": 90,
+      "best_time_zh": "与少林寺安排登封同日游：上午少林寺、下午避人潮来嵩阳书院品古柏与太室山麓清幽",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_yellow_river_park",
+      "city": "zhengzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "郑州黄河文化公园",
+      "name_en": "Zhengzhou Yellow River Cultural Park",
+      "aliases_zh": [
+        "郑州黄河风景名胜区",
+        "炎黄二帝巨塑",
+        "黄河文化公园"
+      ],
+      "aliases_en": [
+        "Yellow River Scenic Area",
+        "Emperors Yan and Huang Statues"
+      ],
+      "address_zh": "河南省郑州市惠济区江山路黄河南岸（郑州黄河文化公园）",
+      "address_en": "South Bank of the Yellow River, Jiangshan Road, Huiji District, Zhengzhou",
+      "address_source": null,
+      "district_zh": "惠济区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://hct.henan.gov.cn/2026/08-21/3401281.html",
+      "sources": [
+        "https://hct.henan.gov.cn/2019/11-06/992871.html",
+        "https://hct.henan.gov.cn/2026/08-21/3401281.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景区官网 hhscenic.com 实测无法连通，主来源采用河南省文旅厅官网（HTTP 200）；具体实时票价与淡旺季停售时间请以入园前官方通告为准。",
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或官方线上渠道购票（索道与气垫船另行计费）",
+        "booking_url": null
+      },
+      "intro_short_zh": "黄河中下游分界与悬河起点地标公园，登岳山远眺苍茫大河与106米炎黄巨塑。",
+      "intro_short_en": "Monumental Yellow River overlook featuring 106m Emperors Yan & Huang cliffs.",
+      "intro_long_zh": "坐落于黄土高原终点、黄河中下游分界及“地上悬河”起点的国家4A级景区。南依邙山、北临浩荡黄河，核心看点包括高达106米的炎黄二帝巨型山体雕塑、五龙峰、岳山寺及黄河地质博物馆。登高俯瞰宽阔浑黄的母亲河河道，是郑州直观感受“大河奔流”地理奇观的经典半日游目的地。",
+      "intro_long_en": "Marking the geological transition where the Yellow River exits the Loess Plateau onto the North China Plain as an elevated 'suspended river,' this 4A park sits ~25 km northwest of central Zhengzhou. Highlights include the towering 106-meter stone-carved statues of mythical Emperors Yan and Huang and panoramic bluff overlooks (taxi/Didi recommended; boat & cable car extra).",
+      "visit_minutes": 180,
+      "best_time_zh": "春秋晴朗上午或傍晚前往，河岸风大注意添衣，可远眺日落大河",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_zhengdong_cbd",
+      "city": "zhengzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "郑东新区如意湖与千玺广场",
+      "name_en": "Zhengdong New District Ruyi Lake & Millennium Plaza",
+      "aliases_zh": [
+        "如意湖",
+        "千玺广场",
+        "郑州大玉米",
+        "郑东CBD"
+      ],
+      "aliases_en": [
+        "Ruyi Lake",
+        "Millennium Plaza",
+        "Big Corn Zhengzhou"
+      ],
+      "address_zh": "河南省郑州市郑东新区CBD商务内环路（如意湖与千玺广场片区）",
+      "address_en": "CBD Inner Ring Road (Ruyi Lake & Millennium Plaza), Zhengdong New District, Zhengzhou",
+      "address_source": null,
+      "district_zh": "郑东新区",
+      "nearest_metro": {
+        "station_zh": "会展中心站 / 中央商务区站",
+        "station_en": "Convention & Exhibition Center / CBD Station",
+        "line": "1号线 / 4号线 / 5号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/cgojw-jw-marriott-hotel-zhengzhou/overview/",
+          "https://hct.henan.gov.cn/2026/06-11/3364851.html"
+        ]
+      },
+      "official_url": "https://hct.henan.gov.cn/2026/06-11/3364851.html",
+      "sources": [
+        "https://hct.henan.gov.cn/2026/06-11/3364851.html",
+        "https://www.marriott.com/en-us/hotels/cgojw-jw-marriott-hotel-zhengzhou/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "如意湖广场常年举办河南省市级惠民戏曲及户外文化展演；游船与千玺广场高层观光/酒店酒廊属独立消费项目。",
+      "subcategory": "landmark",
+      "hours_zh": "如意湖及滨湖广场全天免费开放（夜景亮灯通常为傍晚至夜间）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "环湖步道与广场免费开放无需预约（千玺广场高空观光/游船另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "黑川纪章规划的现代CBD水岸核心，赏280米“大玉米”夜景与艺术中心。",
+      "intro_short_en": "Modern skyline loop around Ruyi Lake crowned by the 280m 'Big Corn' tower.",
+      "intro_long_zh": "由日本建筑大师黑川纪章规划的郑东新区CBD核心，双环建筑群围绕形似吉祥物“如意”的人工湖展开。湖畔矗立三座现代地标：灵感取自登封千年嵩岳寺塔的280米千玺广场（俗称“大玉米”）、五枚金色椭圆体组成的河南艺术中心，以及郑州国际会展中心。华灯初上时湖面倒映摩天楼宇，尽显现代中原都市气派。",
+      "intro_long_en": "Master-planned by Kisho Kurokawa, Zhengdong's circular CBD wraps around tranquil Ruyi Lake. Its skyline trio unites the 280m Millennium Plaza ('Big Corn', echoing ancient Songyue Pagoda), the five golden ovoid shells of Henan Art Center, and Zhengzhou International Convention Center. Completely free to stroll and spectacularly illuminated after sunset, just off Metro Line 1.",
+      "visit_minutes": 90,
+      "best_time_zh": "傍晚18:30-21:30环湖漫步拍摄千玺广场亮灯与如意湖倒影，顺道在湖畔用餐",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_east_station",
+      "city": "zhengzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "郑州东站",
+      "name_en": "Zhengzhou East Railway Station",
+      "aliases_zh": [
+        "高铁郑州东站",
+        "郑州高铁东站"
+      ],
+      "aliases_en": [
+        "Zhengzhoudong Railway Station",
+        "Zhengzhou East HSR Station"
+      ],
+      "address_zh": "河南省郑州市郑东新区商鼎路与心怡路交会处（郑州东站）",
+      "address_en": "Shangding Rd & Xinyi Rd, Zhengdong New District, Zhengzhou, Henan",
+      "address_source": null,
+      "district_zh": "郑东新区",
+      "nearest_metro": {
+        "station_zh": "郑州东站",
+        "station_en": "Zhengzhou East Railway Station",
+        "line": "1号线 / 5号线 / 8号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html",
+          "https://www.zzairport.com/index.php?c=category&id=32"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.zzairport.com/index.php?c=category&id=32"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "12306英文官网与河南机场集团官网核实实名购票及郑州东站—新郑机场城际联运事实。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁1号线直达会展中心（郑东CBD/千玺广场）、紫荆山、二七广场与郑州火车站。",
+        "地铁5号线为市区环线，并与8号线实现地下同台换乘；往只有河南·戏剧幻城建议出站打车约35-45分钟。",
+        "郑机城际铁路从郑州东站直达新郑国际机场站（GTC）约15-20分钟。"
+      ],
+      "to_city_en": [
+        "Metro Line 1 runs directly to Zhengdong CBD (Convention Center), Zijingshan, Erqi Square, and Zhengzhou Station.",
+        "Metro Line 5 loops central Zhengzhou (cross-platform transfer with Line 8); take a 35–45 min taxi/Didi to Only Henan.",
+        "Intercity trains connect directly to Xinzheng Airport (CGO) GTC in ~15–20 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "郑州站与郑州东站相距约10余公里（地铁1号线约25-30分钟），订票与出发前务必核对车票站名！",
+        "外籍旅客在12306凭护照实名购票，刷护照原件或走人工通道检票；大站客流密集请至少提前40分钟到站。"
+      ],
+      "foreigner_tips_en": [
+        "Triple-check whether your ticket says Zhengzhou East (郑州东) or downtown Zhengzhou (郑州)—they are ~25–30 min apart on Metro Line 1.",
+        "Bring your original passport for e-gates or staffed lanes and arrive 40+ min early at this massive terminal."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_station",
+      "city": "zhengzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "郑州站",
+      "name_en": "Zhengzhou Railway Station",
+      "aliases_zh": [
+        "郑州火车站",
+        "郑州老火车站"
+      ],
+      "aliases_en": [
+        "Zhengzhou Train Station"
+      ],
+      "address_zh": "河南省郑州市二七区二马路（郑州火车站东/西广场）",
+      "address_en": "Er'ma Road (East & West Squares), Erqi District, Zhengzhou, Henan",
+      "address_source": null,
+      "district_zh": "二七区",
+      "nearest_metro": {
+        "station_zh": "郑州火车站",
+        "station_en": "Zhengzhou Railway Station",
+        "line": "1号线 / 10号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html",
+          "https://www.zzairport.com/index.php?c=category&id=32"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.zzairport.com/index.php?c=category&id=32"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "12306英文官网与河南机场集团官网核实郑州站实名检票与城际联运信息。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁1号线与10号线位于西广场地下，出站可直抵二七广场（1站）、紫荆山（换2号线赴河南博物院）及郑州东站。",
+        "往嵩山少林寺：附近郑州中心汽车站开行登封/少林方向公路班车。"
+      ],
+      "to_city_en": [
+        "Head to West Square for Metro Lines 1 & 10—one stop to Erqi Square, transfer at Zijingshan (Line 2) for Henan Museum, or ride Line 1 directly to Zhengzhou East.",
+        "Zhengzhou Central Bus Station near East Square runs regional coaches toward Dengfeng and Shaolin Temple."
+      ],
+      "foreigner_tips_zh": [
+        "抵达后换乘地铁务必按标识往“西广场”出站（地铁1/10号线集中在西广场地下），避免在东广场绕行。",
+        "多数跨省350km/h主力高铁停靠“郑州东站”而非“郑州站”，购票与中转请预留充足换乘时间并携带护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "Follow signs to West Square after disembarking to reach Metro Lines 1 & 10 smoothly.",
+        "Most long-distance G-trains use Zhengzhou East instead—always verify station names and carry your original passport."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

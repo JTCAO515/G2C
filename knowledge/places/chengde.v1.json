@@ -1,0 +1,833 @@
+{
+  "version": "g2c-places.1",
+  "city": "chengde",
+  "places": [
+    {
+      "id": "pl_cde_chengde_medical_hospital",
+      "city": "chengde",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "承德医学院附属医院",
+      "name_en": "Affiliated Hospital of Chengde Medical University",
+      "aliases_zh": [
+        "承医附院",
+        "承德医学院附属医院本部"
+      ],
+      "aliases_en": [
+        "Chengde Medical University Affiliated Hospital"
+      ],
+      "address_zh": "河北省承德市双桥区南营子大街",
+      "address_en": "Nanyingzi Street, Shuangqiao District, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.cdmc.edu.cn/col/col371/index.html",
+      "sources": [
+        "https://www.cdmc.edu.cn/col/col371/index.html",
+        "https://wsjkw.hebei.gov.cn/zcfg2/423551.jhtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "仅收录公开医院地址与总机/急救电话，不提供任何医疗诊断或临床建议；院方另在双桥区高新区设有南院区，市区游客一般就近前往南营子大街本部。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；普通门诊时段请致电咨询0314-2279596核实",
+      "hours_source": null,
+      "intro_short_zh": "承德市中心省直三甲综合医院，紧邻避暑山庄核心区。",
+      "intro_short_en": "Grade-A tertiary public hospital in central Chengde near the Mountain Resort.",
+      "intro_long_zh": "承德医学院附属医院（本部）位于双桥区南营子大街，是承德地区主要省级三级甲等综合医院，距离避暑山庄与市区酒店车程便捷。外籍旅客如需紧急就医请直接前往急诊或拨打120急救电话（院内急诊电话0314-2060999、就医咨询0314-2279596），挂号时请携带护照原件，必要时提前准备翻译辅助。",
+      "intro_long_en": "Located on Nanyingzi Street in downtown Shuangqiao District near the Mountain Resort, the Affiliated Hospital of Chengde Medical University is Chengde's main provincial Grade-A tertiary hospital. For urgent care, go directly to the emergency room or dial 120 (emergency desk: 0314-2060999; general inquiry: 0314-2279596). Bring your original passport; English desk coverage is not confirmed.",
+      "services_zh": "三级甲等综合医院、急诊急救（紧急拨120或0314-2060999）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_chengde_museum",
+      "city": "chengde",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "承德博物馆",
+      "name_en": "Chengde Museum",
+      "aliases_zh": [
+        "承德避暑山庄博物院（承德博物馆）"
+      ],
+      "aliases_en": [
+        "Chengde Municipal Museum"
+      ],
+      "address_zh": "河北省承德市双桥区狮子园路与普宁路交叉口东北角（避暑山庄东北侧）",
+      "address_en": "Northeast corner of Shiziyuan Road & Puning Road (northeast of Mountain Resort), Shuangqiao District, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wenwu.hebei.gov.cn/system/2024/03/04/030278980.shtml",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/heibei/202307/t20230704_945593.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "公立博物馆遵循official_only=true、partner_links=false；部分英文地图将周边道路标作Wenwei Road（文伟路），实际入口在避暑山庄东北侧狮子园路与普宁路交口附近，打车直接定位「承德博物馆」即可。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "「承德博物馆」官方微信公众号免费实名预约（护照不便线上预约可现场咨询窗口）",
+        "booking_url": null
+      },
+      "intro_short_zh": "毗邻避暑山庄的现代化国家一级馆，系统展陈清代热河与民族交融文物。",
+      "intro_short_en": "Modern first-class public museum showcasing Qing imperial and multi-ethnic heritage.",
+      "intro_long_zh": "承德博物馆位于避暑山庄东北侧，紧邻普宁寺与外八庙片区，是系统读懂清代塞外行宫政治、木兰秋狝与蒙藏满汉民族交融史的最佳序章。常设展汇集清宫御用珍宝、藏传佛教造像与「和合承德」历史文物，展陈现代且避暑舒适。建议安排在游览避暑山庄与外八庙之前参观，凭护照实名免费入馆。",
+      "intro_long_en": "Set just northeast of Chengde Mountain Resort near Puning Temple, this modern national first-class museum introduces Qing court life at Rehe, imperial autumn hunts, and multi-ethnic diplomacy through imperial artifacts and Buddhist art. Visit before touring the resort and outer temples for richer historical context. Free admission; real-name booking required (closed Mondays).",
+      "visit_minutes": 120,
+      "best_time_zh": "上午09:00开馆后或午后高温时段入馆避暑观展，避开周一闭馆日",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_chengde_south_station",
+      "city": "chengde",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "承德南站",
+      "name_en": "Chengde South Railway Station",
+      "aliases_zh": [
+        "高铁承德南站"
+      ],
+      "aliases_en": [
+        "Chengdenan Railway Station",
+        "Chengde South HSR Station"
+      ],
+      "address_zh": "河北省承德市双桥区冯营子镇郭营子村（京哈高铁站）",
+      "address_en": "Guoyingzi Village, Fengyingzi Town, Shuangqiao District, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+          "https://cn.chinadaily.com.cn/a/202101/24/WS600ce23ba3101e7ce973c577.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://cn.chinadaily.com.cn/a/202101/24/WS600ce23ba3101e7ce973c577.html",
+        "https://china.chinadaily.com.cn/a/202102/04/WS601bb8c5a3101e7ce973e857.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "承德无城市地铁，抵站后前往避暑山庄、酒店或外八庙以出租车/网约车最便捷；前往金山岭长城或塞罕坝通常需包车或转乘长途旅游车。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_hilton_garden_inn_resort",
+      "city": "chengde",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "承德避暑山庄希尔顿花园酒店",
+      "name_en": "Hilton Garden Inn Chengde Mountain Resort",
+      "aliases_zh": [
+        "希尔顿花园酒店（承德避暑山庄店）"
+      ],
+      "aliases_en": [
+        "Hilton Garden Inn Chengde"
+      ],
+      "address_zh": "河北省承德市双桥区南营子大街1号",
+      "address_en": "No. 1 Nanyingzi Road, Shuangqiao District, Chengde, Hebei 067020",
+      "address_source": "official",
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/cdegigi-hilton-garden-inn-chengde-mountain-resort/",
+          "https://www.hilton.com/en/hotels/cdegigi-hilton-garden-inn-chengde-mountain-resort/hotel-info/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/cdegigi-hilton-garden-inn-chengde-mountain-resort/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/cdegigi-hilton-garden-inn-chengde-mountain-resort/",
+        "https://www.hilton.com/en/hotels/cdegigi-hilton-garden-inn-chengde-mountain-resort/hotel-info/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时房价及国际信用卡担保政策以Hilton官网预订页为准；如重点观看双滦区《康熙大典》，亦可留意当地IHG旗下承德元宝山假日酒店。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "步行可达避暑山庄的希尔顿旗下国际品牌酒店，位于市中心商圈。",
+      "intro_short_en": "Hilton hotel within walking distance of Chengde Mountain Resort in central Chengde.",
+      "intro_long_zh": "位于双桥区南营子大街1号的承德避暑山庄希尔顿花园酒店由希尔顿集团运营，步行约10分钟即可抵达避暑山庄核心景区，前往普宁寺、承德博物馆与老城餐馆亦十分顺路。酒店配有24小时健身房、全日餐厅与会议空间，支持Hilton.com英文直订与外宾护照入住，是承德市中心国际标准化住宿优选。",
+      "intro_long_en": "Operated by Hilton at No. 1 Nanyingzi Road in central Shuangqiao District, Hilton Garden Inn Chengde Mountain Resort sits roughly a 10-minute walk from the imperial Mountain Resort and a short drive from Puning Temple and Chengde Museum. Facilities include a restaurant, 24-hour fitness center, and direct English booking via Hilton.com with passport check-in.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_jinshanling_great_wall",
+      "city": "chengde",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "金山岭长城",
+      "name_en": "Jinshanling Great Wall",
+      "aliases_zh": [
+        "承德金山岭长城",
+        "滦平金山岭长城"
+      ],
+      "aliases_en": [
+        "Jinshanling Section of the Great Wall"
+      ],
+      "address_zh": "河北省承德市滦平县巴克什营镇花楼沟村",
+      "address_en": "Hualougou Village, Bakeshiying Town, Luanping County, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "滦平县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/202605/09/WS69feaac6a310d6866eb47b07.html",
+          "https://r.visitbeijing.com.cn/attraction/818"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinadaily.com.cn/a/202605/09/WS69feaac6a310d6866eb47b07.html",
+        "https://www.chinadaily.com.cn/a/202501/10/WS67807366a310f1265a1da036.html",
+        "https://r.visitbeijing.com.cn/attraction/818"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "国家遗产景区遵循official_only=true、partner_links=false；price_cny标注旺季全价65元（淡季55元），不含景交车（约往返20元）与索道（单程约40元/往返约60元，视天气开放）。咨询电话0314-8830222。",
+      "subcategory": "history",
+      "hours_zh": "旺季（约4月中旬-10月中旬）正门常规日间开放至17:00-18:00（东门/西门时段较短）；淡季约08:30-16:30（以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 65,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「金山岭长城」官方微信公众号实名购票，外宾亦可携护照现场窗口购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "明代长城精华段，「万里长城金山独秀」，徒步与摄影殿堂。",
+      "intro_short_en": "Iconic, sparsely crowded Ming Dynasty Great Wall prized by hikers and photographers.",
+      "intro_long_zh": "金山岭长城位于承德市滦平县与北京密云交界处，距北京城区约130-140公里、距承德市区约90公里，保留了密集多样的明代敌楼、挡马墙与文字砖，游客明显少于八达岭，被誉为「万里长城，金山独秀」。经典砖垛口至东五眼楼徒步路线视野壮阔，春赏杏花、秋观红叶皆极出片；旺季全价票65元、淡季55元，可选乘景交车或索道节力。",
+      "intro_long_en": "Straddling Luanping County in Chengde near the Beijing border (~130–140 km from Beijing), Jinshanling preserves original Ming brickwork, dense watchtowers, and sweeping ridge views with far fewer crowds than Badaling. Peak admission is 65 CNY (55 CNY off-season), with optional shuttle buses and cable car. Popular for spring apricot blossoms, autumn foliage, and half-day hikes.",
+      "visit_minutes": 240,
+      "best_time_zh": "4月杏花季与10月红叶季最佳；清晨或下午15:00后登城光线柔和且少团客",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_kangxi_grand_ceremony",
+      "city": "chengde",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《鼎盛王朝·康熙大典》大型实景演出",
+      "name_en": "Kangxi Grand Ceremony (Ding Sheng Wang Chao) Live Show",
+      "aliases_zh": [
+        "康熙大典实景演出",
+        "鼎盛王朝康熙大典"
+      ],
+      "aliases_en": [
+        "Flourishing Age: Kangxi Grand Ceremony",
+        "Kangxi Dadian Show"
+      ],
+      "address_zh": "河北省承德市双滦区元宝山大街204号（承德鼎盛文化产业园内）",
+      "address_en": "No. 204 Yuanbaoshan Avenue (Dingsheng Cultural Industrial Park), Shuangluan District, Chengde, Hebei",
+      "address_source": "official",
+      "district_zh": "双滦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://kangxidadian.com/",
+      "sources": [
+        "https://kangxidadian.com/",
+        "https://www.kangxidadian.com/show/13.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方分区票价跨度大（普通座至VIP约198-1868元不等），故price_cny留null；官方咨询热线4006-4008-40，冬季前往承德请勿将本演出排入行程。",
+      "subcategory": "show",
+      "hours_zh": "每年约4月中下旬至10月中旬晚间演出（常规首场约19:40或20:00，每场约70分钟；冬季停演）",
+      "hours_source": null,
+      "intro_short_zh": "元宝山丹霞实景剧场大型马术歌舞史诗演艺（4-10月晚间开演）。",
+      "intro_short_en": "Outdoor equestrian and historical spectacle against Yuanbao Mountain (Apr–Oct).",
+      "intro_long_zh": "以承德双滦区元宝山天然丹霞山体为幕景，《鼎盛王朝·康熙大典》集结数百名演员与战马，通过声光电与实景舞台演绎康熙帝治国安邦与避暑山庄历史画卷，时长约70分钟。演出极具视觉与马术冲击力，外宾即便不懂中文亦可欣赏大场面调度。仅限4月中下旬至10月中旬晚间上演，夜间山区偏凉请备外套。",
+      "intro_long_en": "Staged outdoors against the dramatic Danxia cliffs of Yuanbao Mountain in Shuangluan District, this 70-minute evening spectacle tells Emperor Kangxi's saga with hundreds of performers, live cavalry, lighting, and rotating grandstands. Visually accessible even for non-Chinese speakers. Runs seasonally from mid/late April to mid-October only; bring a jacket for cool mountain evenings.",
+      "booking": "required",
+      "booking_channel_zh": "「康熙大典实景演出」官方小程序、官网kangxidadian.com或授权平台实名选座",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_mountain_resort",
+      "city": "chengde",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "承德避暑山庄",
+      "name_en": "Chengde Mountain Resort",
+      "aliases_zh": [
+        "避暑山庄",
+        "热河行宫",
+        "承德离宫"
+      ],
+      "aliases_en": [
+        "Bishu Shanzhuang",
+        "Imperial Summer Palace of Chengde"
+      ],
+      "address_zh": "河北省承德市双桥区丽正门大街避暑山庄景区（东侧临山庄东路）",
+      "address_en": "Lizhengmen Street (Mountain Resort Scenic Area), Shuangqiao District, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/703/",
+          "https://english.www.gov.cn/news/202405/30/content_WS66587162c6d0868f4e8e7a9f.html"
+        ]
+      },
+      "official_url": "https://www.bishushanzhuang.com.cn/",
+      "sources": [
+        "https://whc.unesco.org/en/list/703/",
+        "https://www.bishushanzhuang.com.cn/",
+        "https://english.www.gov.cn/news/202405/30/content_WS66587162c6d0868f4e8e7a9f.html",
+        "https://s.visitbeijing.com.cn/attraction/120852"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "世界遗产官方景区遵循official_only=true、partner_links=false；price_cny为旺季全价130元（淡季90元），若同日游览小布达拉宫等外八庙可于官方小程序核查联票。",
+      "subcategory": "history",
+      "hours_zh": "旺季（4月1日-10月31日）约07:00/07:30-17:30/18:00；淡季（11月1日-次年3月31日）约08:00-16:40/17:00（闭园前约30-60分钟停售）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 130,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「承德避暑山庄及其周围寺庙」官方微信小程序或正门现场凭护照实名购票",
+        "booking_url": "https://www.bishushanzhuang.com.cn/"
+      },
+      "intro_short_zh": "世界文化遗产、中国现存最大古代帝王宫苑，清代夏都与政治中心。",
+      "intro_short_en": "UNESCO World Heritage Site and China's largest surviving imperial garden-palace complex.",
+      "intro_long_zh": "始建于1703年、历时89年建成的承德避暑山庄（热河行宫）是清代皇帝夏季避暑与处理边疆政务的夏宫，由宫殿区、湖泊区、平原区与山峦区组成，融江南水乡园林与塞北草原山景于一体。门票含避暑山庄博物馆（旺季130元、淡季90元），园内环山车与游船另购。注意11月至次年5月山区因防火封山，夏季荷花满湖最为迷人。",
+      "intro_long_en": "Constructed between 1703 and 1792, this UNESCO-listed imperial summer retreat of Qing emperors blends palace courtyards, Jiangnan-style lakes, northern plains, and forested mountains. Admission includes the Palace Museum inside (130 CNY peak Apr–Oct; 90 CNY off-season Nov–Mar; shuttle buses and boats extra). Note that the mountain zone closes Nov 1–May 31 for forest fire prevention.",
+      "visit_minutes": 300,
+      "best_time_zh": "6-9月避暑赏荷（且山区开放）或10月赏秋；早08:00前由丽正门先游宫殿区避开团客",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_pule_temple",
+      "city": "chengde",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "普乐寺",
+      "name_en": "Pule Temple (Temple of Universal Joy)",
+      "aliases_zh": [
+        "圆亭子",
+        "承德普乐寺"
+      ],
+      "aliases_en": [
+        "Round Pavilion Temple"
+      ],
+      "address_zh": "河北省承德市双桥区环城东路喇嘛寺村（武烈河东岸、磬锤峰西侧）",
+      "address_en": "Lamasi Village, Huancheng East Road (east bank of Wulie River, west of Qingchui Peak), Shuangqiao District, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/703/"
+        ]
+      },
+      "official_url": "https://www.bishushanzhuang.com.cn/",
+      "sources": [
+        "https://whc.unesco.org/en/list/703/",
+        "https://whc.unesco.org/zh/list/703",
+        "https://www.bishushanzhuang.com.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "世界遗产官方景区遵循official_only=true、partner_links=false；单独全价票参考约30元，淡旺季及含磬锤峰/安远庙联票请以官方小程序实时价目为准。",
+      "subcategory": "history",
+      "hours_zh": "旺季约08:00-17:30；淡季约08:30-16:30（闭园前半小时停售，以官方当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 30,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「承德避暑山庄及其周围寺庙」官方小程序或景区窗口凭护照购票（可查磬锤峰联票）",
+        "booking_url": "https://www.bishushanzhuang.com.cn/"
+      },
+      "intro_short_zh": "外八庙之「圆亭子」，核心旭光阁重檐圆形金顶神似北京天坛。",
+      "intro_short_en": "UNESCO Outer Temple crowned by the circular Xuguang Pavilion facing Bangchui Rock.",
+      "intro_long_zh": "普乐寺建于清乾隆年间，坐落于避暑山庄东北武烈河东岸的平岗上，因主体建筑旭光阁呈重檐圆形攒尖顶而俗称「圆亭子」。前部沿袭汉式佛寺格局，后部曼陀罗式高台与旭光阁融汇藏汉建筑精髓，阁内斗拱藻井华美庄严，且与后山磬锤峰（棒槌山）遥相呼应，适合与磬锤峰同半日游览。",
+      "intro_long_en": "Built during Emperor Qianlong's reign on the east bank of the Wulie River, Pule Temple is a UNESCO-listed Outer Temple famed for its elevated mandala terrace and Xuguang Pavilion—a circular double-eaved hall reminiscent of Beijing's Temple of Heaven. Its hillside axis aligns directly with Qingchui Peak, making the two easy to combine in half a day.",
+      "visit_minutes": 60,
+      "best_time_zh": "上午顺光拍摄旭光阁金顶与背后磬锤峰同框，随后衔接磬锤峰国家森林公园",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_puning_airport",
+      "city": "chengde",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "承德普宁机场",
+      "name_en": "Chengde Puning Airport (CDE)",
+      "aliases_zh": [
+        "承德机场",
+        "普宁机场"
+      ],
+      "aliases_en": [
+        "CDE Airport"
+      ],
+      "address_zh": "河北省承德市承德县头沟镇小梁后境内",
+      "address_en": "Xiaolianghou, Tougou Town, Chengde County, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "承德县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whly.hebei.gov.cn/c/2026-03-30/584772.html",
+        "https://cn.chinadaily.com.cn/a/202402/20/WS65d5a2f5a3109f7860dd2792.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "河北机场管理集团官网未提供已核实HTTPS页面故official_url留null；航班频次受冬春/夏秋换季影响大，请以航司实时查询为准。",
+      "hub_type": "airport",
+      "code": "CDE",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_puning_temple",
+      "city": "chengde",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "普宁寺",
+      "name_en": "Puning Temple (Temple of Universal Peace)",
+      "aliases_zh": [
+        "大佛寺",
+        "承德普宁寺"
+      ],
+      "aliases_en": [
+        "Big Buddha Temple Chengde"
+      ],
+      "address_zh": "河北省承德市双桥区普宁路(避暑山庄东北侧武烈河畔)",
+      "address_en": "Puning Road (northeast of Mountain Resort), Shuangqiao District, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/703/",
+          "https://s.visitbeijing.com.cn/attraction/120852"
+        ]
+      },
+      "official_url": "https://www.bishushanzhuang.com.cn/",
+      "sources": [
+        "https://whc.unesco.org/en/list/703/",
+        "https://www.bishushanzhuang.com.cn/",
+        "https://s.visitbeijing.com.cn/attraction/120852"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "世界遗产官方景区遵循official_only=true、partner_links=false；旺季参考全价约80元（淡季常见约36-60元区间，具体以官方小程序实时价目为准），殿内佛像区域通常禁止拍照请留意提示牌。",
+      "subcategory": "history",
+      "hours_zh": "旺季约08:00-17:30；淡季约08:30-16:30（闭园前半小时停售，以官方当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「承德避暑山庄及其周围寺庙」官方小程序或现场售票处凭护照实名购票",
+        "booking_url": "https://www.bishushanzhuang.com.cn/"
+      },
+      "intro_short_zh": "外八庙代表名刹，大乘之阁供奉27.21米世界最大金漆木雕千手观音。",
+      "intro_short_en": "Flagship UNESCO Outer Temple housing a 27.21 m wooden Thousand-Armed Guanyin statue.",
+      "intro_long_zh": "普宁寺俗称「大佛寺」，始建于清乾隆二十年（1755年），是外八庙中唯一仍在常年举行宗教仪轨的藏传佛教格鲁派名刹。寺院前部呈典型汉式伽蓝中轴布局，后部仿西藏桑耶寺营造曼陀罗建筑群，核心大乘之阁内供奉高27.21米的金漆木雕千手千眼观音像，气势震撼。毗邻承德博物馆，便于同半日串联。",
+      "intro_long_en": "Founded in 1755 and still an active Tibetan Buddhist monastery, Puning Temple unites a traditional Han-style front courtyard with a rear mandala complex modeled on Tibet's Samye Monastery. Its centerpiece, the Mahayana Pavilion, enshrines a 27.21-meter golden-lacquered wooden statue of the Thousand-Armed Avalokitesvara (Guanyin)—one of the world's tallest wooden sculptures. Easily paired with nearby Chengde Museum.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午08:30-10:30香火宁静光线通透，可与承德博物馆、普陀宗乘之庙同日游览",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_putuo_zongcheng_temple",
+      "city": "chengde",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "普陀宗乘之庙（小布达拉宫）",
+      "name_en": "Putuo Zongcheng Temple (Little Potala Palace)",
+      "aliases_zh": [
+        "小布达拉宫",
+        "布达拉行宫景区"
+      ],
+      "aliases_en": [
+        "Small Potala Palace",
+        "Putuo Zongchengzhimiao"
+      ],
+      "address_zh": "河北省承德市双桥区避暑山庄北部狮子沟北坡（环城北路沿线）",
+      "address_en": "North slope of Shizigou (north of Mountain Resort), Shuangqiao District, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/703/",
+          "https://whc.unesco.org/zh/list/703"
+        ]
+      },
+      "official_url": "https://www.bishushanzhuang.com.cn/",
+      "sources": [
+        "https://whc.unesco.org/en/list/703/",
+        "https://whc.unesco.org/zh/list/703",
+        "https://www.bishushanzhuang.com.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "世界遗产官方景区遵循official_only=true、partner_links=false；通常与须弥福寿之庙共用「布达拉·行宫景区」门票（旺季80元/淡季60元，景区摆渡车另计），亦可核查与避暑山庄的二景区联票。",
+      "subcategory": "history",
+      "hours_zh": "旺季约08:00-17:30；淡季约08:30-16:30（闭园前半小时停售，以官方当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「承德避暑山庄及其周围寺庙」官方小程序或景区窗口凭护照购「布达拉·行宫」联票",
+        "booking_url": "https://www.bishushanzhuang.com.cn/"
+      },
+      "intro_short_zh": "仿拉萨布达拉宫建成的「小布达拉宫」，外八庙中规模最宏大。",
+      "intro_short_en": "Largest of Chengde's UNESCO Outer Temples, modeled directly on Lhasa's Potala Palace.",
+      "intro_long_zh": "普陀宗乘之庙建于1767至1771年间，是乾隆帝为庆贺自身六十寿辰与皇太后八十大寿、并接待土尔扈特部万里东归及蒙藏王公而仿拉萨布达拉宫修建的宏伟藏式寺庙群。依山叠筑的白台建筑群与山巅巍峨大红台、鎏金铜瓦万法归一殿极具视觉震撼力。景区台阶较多，建议穿舒适鞋履并与相邻的须弥福寿之庙合并游览。",
+      "intro_long_en": "Built in 1767–1771 for Emperor Qianlong's 60th birthday and to welcome Tibetan and Mongol dignitaries—including the returning Torghut Mongols—Putuo Zongcheng Temple is the grandest of the Eight Outer Temples. Modeled on Lhasa's Potala Palace, its white hillside pavilions culminate in the towering Great Red Terrace and gilded Wanfa Guiyi Hall. Usually ticketed together with neighboring Xumi Fushou Temple (80 CNY peak / 60 CNY off-season).",
+      "visit_minutes": 120,
+      "best_time_zh": "下午顺光拍摄大红台与鎏金屋顶最为壮观，预留2-3小时连游须弥福寿之庙",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_qingchui_peak_park",
+      "city": "chengde",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "磬锤峰国家森林公园（棒槌山）",
+      "name_en": "Qingchui Peak National Forest Park (Bangchui Mountain)",
+      "aliases_zh": [
+        "棒槌山",
+        "磬锤峰景区"
+      ],
+      "aliases_en": [
+        "Hammer Peak National Forest Park",
+        "Club Peak"
+      ],
+      "address_zh": "河北省承德市双桥区普乐路（避暑山庄东侧、隔武烈河相对）",
+      "address_en": "Pule Road (east of Mountain Resort across Wulie River), Shuangqiao District, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://s.visitbeijing.com.cn/attraction/119816",
+        "https://www.bishushanzhuang.com.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "管理中心传统官网仅见HTTP页面故official_url留null；公立森林公园遵循official_only=true、partner_links=false，索道票需另购并受天气影响。",
+      "subcategory": "park",
+      "hours_zh": "旺季（5月1日-10月9日）07:30-18:00（17:10停入）；淡季（10月10日-次年4月30日）08:30-16:30（16:10停入）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区入口窗口或官方合作平台凭护照实名购票（可核查含普乐寺联票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "承德标志性丹霞孤峰「棒槌山」，登高可远眺避暑山庄与外八庙全景。",
+      "intro_short_en": "Chengde's iconic club-shaped Danxia spire overlooking the Mountain Resort and temples.",
+      "intro_long_zh": "磬锤峰国家森林公园位于避暑山庄东侧武烈河彼岸，因山巅矗立一根上粗下细的天然丹霞奇石柱（清康熙帝赐名「磬锤峰」，俗称「棒槌山」）而成为承德最具辨识度的自然天际线。园内除奇峰与摩崖石刻外，山脊视野开阔，可俯瞰避暑山庄与普乐寺全景，亦可选择步行登山或另购索道上下山。",
+      "intro_long_en": "Rising east of the Wulie River opposite the Mountain Resort, Qingchui Peak National Forest Park is famed for its towering, club-shaped Danxia rock pillar nicknamed Bangchui (Laundry Club) Mountain. Hiking trails and an optional chairlift climb through pine forest to rocky ridge viewpoints overlooking the imperial palace gardens and nearby Pule Temple. Adult admission is ~50 CNY.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午或晴朗傍晚登顶远眺避暑山庄全景，与山脚普乐寺安排在同一半日",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_saihanba_forest_park",
+      "city": "chengde",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "塞罕坝国家森林公园（木兰围场）",
+      "name_en": "Saihanba National Forest Park (Mulan Paddock)",
+      "aliases_zh": [
+        "塞罕坝",
+        "木兰围场",
+        "塞罕坝机械林场生态景区"
+      ],
+      "aliases_en": [
+        "Saihanba Forest Farm",
+        "Mulan Weichang Imperial Hunting Ground"
+      ],
+      "address_zh": "河北省承德市围场满族蒙古族自治县北部御克线沿线",
+      "address_en": "Along Yuke Line, northern Weichang Manchu and Mongol Autonomous County, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "围场满族蒙古族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.www.gov.cn/news/202506/22/content_WS68574834c6d0868f4e8f3852.html",
+        "https://www.forestry.gov.cn/c/www/xtq/144427.jhtml",
+        "https://s.visitbeijing.com.cn/attraction/118592"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "国有生态公园遵循official_only=true、partner_links=false；塞罕坝距承德市区与北京均有数小时车程，无直达火车，建议安排过夜包车或自驾，出发前致电0314-7802673确认防火期开放状况。",
+      "subcategory": "park",
+      "hours_zh": "旺季常规约08:30-17:30（部分区域夏季延至18:00；秋冬及初春防火戒严期可能封闭，出行前请致电0314-7802673核实）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 130,
+        "closed_weekdays": null,
+        "booking_channel_zh": "景区入口及官方渠道购买塞罕坝+御道口联票（约130元；含红松洼三景区约150元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "清代木兰围场旧址与世界最大人工林海，夏秋草原湖泊摄影胜地。",
+      "intro_short_en": "Former Qing imperial hunting ground transformed into the world's largest man-made forest.",
+      "intro_long_zh": "位于承德最北部围场县高原地带的塞罕坝曾是清代皇家猎苑「木兰围场」核心区域，历经三代林场建设者将荒漠沙地变为百万亩林海，成为全球知名的生态修复典范。景区融合落叶松林、高原湿地（如七星湖）与草原风光，通常与御道口实行联票制（两景区约130元、三景区约150元）。仅建议夏秋前往，严守草原林区防火规定。",
+      "intro_long_en": "In northern Weichang County bordering Inner Mongolia, Saihanba was part of the Qing dynasty's Mulan hunting grounds before decades of reforestation created the world's largest planted forest. Expect birch and larch woods, plateau wetlands, and grassland vistas—best visited in cool July–August summers or golden late-September autumn. Joint tickets run ~130–150 CNY; verify winter/spring fire-prevention closures before traveling.",
+      "visit_minutes": 480,
+      "best_time_zh": "7-8月清凉避暑与9月20日-10月10日白桦落叶松秋色巅峰期最佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cde_xumi_fushou_temple",
+      "city": "chengde",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "须弥福寿之庙（班禅行宫）",
+      "name_en": "Xumi Fushou Temple (Panchen Lama's Residence)",
+      "aliases_zh": [
+        "班禅行宫",
+        "承德须弥福寿之庙"
+      ],
+      "aliases_en": [
+        "Temple of Sumeru Happiness and Longevity",
+        "Tashilhunpo of Chengde"
+      ],
+      "address_zh": "河北省承德市双桥区环城北路（避暑山庄北面狮子沟南坡、普陀宗乘之庙东侧）",
+      "address_en": "Huancheng North Road (south slope of Shizigou, immediately east of Putuo Zongcheng Temple), Shuangqiao District, Chengde, Hebei",
+      "address_source": null,
+      "district_zh": "双桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/703/",
+          "https://whc.unesco.org/zh/list/703"
+        ]
+      },
+      "official_url": "https://www.bishushanzhuang.com.cn/",
+      "sources": [
+        "https://whc.unesco.org/en/list/703/",
+        "https://whc.unesco.org/zh/list/703",
+        "https://www.bishushanzhuang.com.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "世界遗产官方景区遵循official_only=true、partner_links=false；price_cny为「布达拉·行宫景区」两庙通用旺季全价80元（淡季60元），与普陀宗乘之庙无需重复购票。",
+      "subcategory": "history",
+      "hours_zh": "旺季约08:00-17:30；淡季约08:30-16:30（闭园前半小时停售，以官方当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「承德避暑山庄及其周围寺庙」官方小程序或景区窗口凭护照购「布达拉·行宫」联票",
+        "booking_url": "https://www.bishushanzhuang.com.cn/"
+      },
+      "intro_short_zh": "仿日喀则扎什伦布寺修建的六世班禅行宫，八条鎏金铜龙屋脊耀眼夺目。",
+      "intro_short_en": "UNESCO temple modeled on Tibet's Tashilhunpo Monastery with gilded dragon roof ridges.",
+      "intro_long_zh": "须弥福寿之庙建于清乾隆四十五年（1780年），是乾隆帝为迎接六世班禅进京祝寿而仿西藏日喀则扎什伦布寺营建的行宫，故俗称「班禅行宫」。核心建筑妙高庄严殿大红台之上覆盖鎏金鱼鳞铜瓦，屋脊盘踞八条昂首腾跃的鎏金铜龙，并配有典雅的琉璃万寿塔。紧邻普陀宗乘之庙东侧，一票双庙游览最为顺畅。",
+      "intro_long_en": "Erected in 1780 for the Sixth Panchen Lama's visit to celebrate Emperor Qianlong's 70th birthday, Xumi Fushou Temple mirrors Shigatse's Tashilhunpo Monastery. Highlights include the Miaogao Zhuangyan Hall—crowned with gilded copper tiles and eight sculpted dragons along its roof ridges—and the Glazed Longevity Pagoda. Included on the joint Potala Palace Scenic Area ticket with adjacent Putuo Zongcheng Temple.",
+      "visit_minutes": 75,
+      "best_time_zh": "与相邻的普陀宗乘之庙同半日联游，晴日阳光下屋顶鎏金铜龙反光极佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

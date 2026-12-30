@@ -1,0 +1,745 @@
+{
+  "version": "g2c-places.1",
+  "city": "weihai",
+  "places": [
+    {
+      "id": "pl_weh_chengshantou",
+      "city": "weihai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "成山头风景区",
+      "name_en": "Chengshantou Scenic Area (Cape of Good Hope of China)",
+      "aliases_zh": [
+        "成山头",
+        "天尽头",
+        "成山头国家级风景名胜区"
+      ],
+      "aliases_en": [
+        "Chengshantou Cape",
+        "End of the Sky",
+        "China's Cape of Good Hope"
+      ],
+      "address_zh": "山东省威海市荣成市成山镇西霞口村（中国大陆海岸线最东端）",
+      "address_en": "Xixiakou Village, Chengshan Town, Rongcheng, Weihai, Shandong (easternmost tip of mainland China's coast)",
+      "address_source": null,
+      "district_zh": "荣成市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wlj.weihai.gov.cn/art/2026/11/19/art_64051_6753768.html"
+        ]
+      },
+      "official_url": "https://wlj.weihai.gov.cn/art/2026/11/19/art_64051_6753768.html",
+      "sources": [
+        "https://wlj.weihai.gov.cn/art/2026/11/19/art_64051_6753768.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "公开旅游平台显示成人参考票价约140–180元（随淡旺季及景交套票浮动），未在政务页固定列出单一官方票价故price_cny留null，购票前请核实实时票价。海角风力常年强劲，务必携带防风衣并远离无护栏陡坡。",
+      "subcategory": "park",
+      "hours_zh": "旺季参考约 07:30-17:00/17:30；淡季（约10月下旬-次年春前）参考约 07:30-16:30（约15:00停止入园），以景区当日公告为准",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「西霞口旅游度假区」官方微信公众号或景区售票窗口实名购票（外籍旅客请携护照原件）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国大陆海岸线最东端「天尽头」，三面悬崖绝壁与秦皇汉武东巡拜日遗迹。",
+      "intro_short_en": "Mainland China's easternmost cape with sheer granite sea cliffs and ocean sunrises.",
+      "intro_long_zh": "雄踞山东半岛最东端荣成成山镇的成山头三面环海、一面接陆，被誉为「中国的好望角」和「太阳启升的地方」，与韩国隔黄海相望。这里不仅拥有惊涛拍岸的陡峭花岗岩悬崖与「天尽头」地标，亦留存秦始皇与汉武帝东巡留下的始皇庙、秦代立石与拜日台等历史遗存，是威海东线千里山海自驾路最具震撼力的海岸奇观。",
+      "intro_long_en": "Projecting into the Yellow Sea at the easternmost point of mainland China's coastline, Chengshantou is hailed as 'China's Cape of Good Hope' and one of the country's earliest vantage points for ocean sunrises. Dramatic sheer granite cliffs plunge into churning surf alongside ancient imperial monuments linked to Emperor Qin Shi Huang and Emperor Wu of Han.",
+      "visit_minutes": 180,
+      "best_time_zh": "晴朗清晨观海角日出或上午游览；冬季（11月至次年2月）可顺路前往附近荣成烟墩角观赏越冬大天鹅",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_weh_dashuibo_airport",
+      "city": "weihai",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "威海大水泊国际机场",
+      "name_en": "Weihai Dashuibo International Airport",
+      "aliases_zh": [
+        "威海机场",
+        "威海大水泊机场",
+        "文登机场"
+      ],
+      "aliases_en": [
+        "Weihai Airport",
+        "WEH Airport"
+      ],
+      "address_zh": "山东省威海市文登区大水泊镇（距威海市区约30–40公里）",
+      "address_en": "Dashuibo Town, Wendeng District (approx. 30–40 km from downtown), Weihai, Shandong",
+      "address_source": null,
+      "district_zh": "文登区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.weihai.gov.cn/art/2024/12/27/art_58820_5138806.html"
+        ]
+      },
+      "official_url": "https://www.weihai.gov.cn/art/2024/12/27/art_58820_5138806.html",
+      "sources": [
+        "https://www.weihai.gov.cn/art/2024/12/27/art_58820_5138806.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "威海暂无地铁，前往荣成成山头或那香海方向时，从文登大水泊机场直接向东走陆路亦比先折返威海市区更省时。",
+      "hub_type": "airport",
+      "code": "WEH",
+      "terminals": null,
+      "to_city_zh": [
+        "搭乘机场巴士1号线直通威海站、韩乐坊、威高广场及山大威海校区（参考票价约20–25元、车程约40–60分钟，班次随航班动态调整）。",
+        "打车或网约车前往威海市区或威海站约40–55分钟（车费参考约100元左右，视路况与夜间时段浮动）。"
+      ],
+      "to_city_en": [
+        "Take Airport Bus Line 1 toward Weihai Railway Station, Hanlefang, Weigao Plaza, and Shandong University Weihai (~40–60 min; fare ~CNY 20–25; timed to flight arrivals).",
+        "Taxis or ride-hailing cars reach downtown Weihai or Weihai Station in ~40–55 minutes (~CNY 100 reference)."
+      ],
+      "foreigner_tips_zh": [
+        "机场巴士随航班时刻动态运营，可通过「威海公共交通集团巴士有限公司」官方渠道查班次，深夜抵港建议直接乘正规出租车或网约车。",
+        "因属军民合用机场，起降滑行阶段请遵从机舱广播规定勿打开遮光板或拍摄机场停机坪设施。"
+      ],
+      "foreigner_tips_en": [
+        "Airport shuttle times follow flight schedules—for late-night arrivals, take an official taxi or ride-hailing car.",
+        "As a dual-use civil/military airport, please follow crew announcements regarding window shades and photography during taxi, takeoff, and landing."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_weh_huancui_tower",
+      "city": "weihai",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "环翠楼公园",
+      "name_en": "Huancui Tower Park",
+      "aliases_zh": [
+        "环翠楼",
+        "威海环翠楼公园"
+      ],
+      "aliases_en": [
+        "Huancuilou Park"
+      ],
+      "address_zh": "山东省威海市环翠区统一路(奈古山东麓)",
+      "address_en": "Tongyi Road, Huancui District, Weihai, Shandong",
+      "address_source": null,
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.weihai.gov.cn/szdt/web/mapIndex/3?mapClassificationPid=42"
+        ]
+      },
+      "official_url": "https://www.weihai.gov.cn/szdt/web/mapIndex/3?mapClassificationPid=42",
+      "sources": [
+        "https://www.weihai.gov.cn/szdt/web/mapIndex/3?mapClassificationPid=42"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "公园依山而建含台阶坡道，建议穿舒适步行鞋；环翠楼主体开放时间来自公开旅游平台，登楼前请以现场提示为准。",
+      "subcategory": "history",
+      "hours_zh": "公园全天免费开放；园内环翠楼主楼展馆参考开放时间约 09:00-17:00（16:30停止入场，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "公园及广场免费入园（楼内特展或登顶规定以当日现场公告为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "威海市中心4A免费登高公园，主楼凭栏可远眺威海湾与刘公岛全景。",
+      "intro_short_en": "Free 4A hillside park in central Weihai crowned by Huancui Tower with bay views.",
+      "intro_long_zh": "依奈古山东麓而建的环翠楼公园是威海市中心最具历史底蕴的4A级免费公园，也是「环翠区」地名之源。公园林木葱郁、步行可达老城商圈与威海湾码头，主建筑环翠楼飞檐重阁、典雅庄重，晴日登高向东可一览威海城廓与海上刘公岛相映的精致山海画卷。",
+      "intro_long_en": "Nestled on the eastern slope of Naigu Hill right in central Weihai, this free 4A park lends its name to downtown Huancui District. Shaded pathways climb to the multi-eaved Huancui Tower, rewarding visitors with elevated panoramic views across the city skyline toward Weihai Bay and Liugong Island.",
+      "visit_minutes": 75,
+      "best_time_zh": "晴朗上午或下午顺光时段登高眺望海湾，可与刘公岛码头或市区美食行程搭配",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_weh_huaxia_city",
+      "city": "weihai",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "威海华夏城景区",
+      "name_en": "Weihai Huaxia City Scenic Area",
+      "aliases_zh": [
+        "华夏城",
+        "威海华夏城",
+        "华夏城神游传奇"
+      ],
+      "aliases_en": [
+        "Huaxia City Weihai"
+      ],
+      "address_zh": "山东省威海市环翠区(经济技术开发区)华夏路",
+      "address_en": "Huaxia Road, Huancui District / ETDZ, Weihai, Shandong",
+      "address_source": null,
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34950&curId=10"
+        ]
+      },
+      "official_url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34950&curId=10",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34950&curId=10"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "公开平台显示景区基础大门票参考约98元（不含部分高空游乐、海洋世界及实景演出套票），具体季节套票价未于文旅部名录固定标明故price_cny留null，入园前请查官方公示。",
+      "subcategory": "park",
+      "hours_zh": "旺季（约1月1日-10月6日）参考 08:00-17:30（17:00停止入园）；淡季（约10月7日-12月31日）参考 08:00-17:00（16:30停止入园），以景区当日公告为准",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「华夏文旅」或「威海华夏城」官方微信公众号或现场售票处购票（玻璃桥、海洋世界及《神游传奇》演出通常另行计票或购套票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "由废弃采石矿坑生态修复蜕变而成的国家5A级东方古典文化与演艺景区。",
+      "intro_short_en": "5A cultural and ecological park transformed from abandoned quarries.",
+      "intro_long_zh": "位于威海经区华夏路的国家5A级景区威海华夏城原为数十处废弃采石矿坑，历经多年大规模生态治理与植树造林，蝶变为集东方古典建筑群、山谷湖景与文化演艺于一体的生态文旅示范地标。园内涵盖宏伟的华夏第一牌楼、夏园与禹王宫、威海神游海洋世界及大型旋转观众席实景秀《神游传奇》。",
+      "intro_long_en": "Built across dozens of formerly scarred limestone quarries through years of ecological restoration, 5A-rated Weihai Huaxia City showcases traditional Chinese architecture, landscaped valley lakes, and folk heritage halls near Weihai Station. Optional paid attractions inside include an oceanarium, glass bridge, and the 360-degree rotating outdoor spectacle 'Shenyou Legend.'",
+      "visit_minutes": 180,
+      "best_time_zh": "春至秋季白天入园游览；若计划观看《神游传奇》实景演出请提前核实当季开演排期",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_weh_intl_bathing_beach",
+      "city": "weihai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "威海国际海水浴场",
+      "name_en": "Weihai International Bathing Beach",
+      "aliases_zh": [
+        "国际海水浴场",
+        "威海第一国际海水浴场"
+      ],
+      "aliases_en": [
+        "International Bathing Beach Weihai"
+      ],
+      "address_zh": "山东省威海市环翠区北环海路(紧邻火炬八街与万亩松林)",
+      "address_en": "Beihuanhai Road (adjacent to Torch 8th Street), Huancui District, Weihai, Shandong",
+      "address_source": null,
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.weihai.gov.cn/art/2025/7/4/art_58820_5626525.html"
+        ]
+      },
+      "official_url": "https://www.weihai.gov.cn/art/2025/7/4/art_58820_5626525.html",
+      "sources": [
+        "https://www.weihai.gov.cn/art/2025/7/4/art_58820_5626525.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "下海游泳务必遵守现场救生员广播并在浮标围合的安全游泳区内活动；夏季强烈紫外线注意防晒，体验摩托艇等水上项目前请核对明码价目。",
+      "subcategory": "seasonal",
+      "hours_zh": "全天免费开放（夏季7–9月海澡季安全救生、更衣冲淋及水上项目配套最完善）",
+      "hours_source": null,
+      "intro_short_zh": "沙细水清、背靠松林的威海王牌天然海水浴场，夏夜海风与日落绝佳。",
+      "intro_short_en": "Pine-backed fine-sand beach with clear water and guarded summer swimming zones.",
+      "intro_long_zh": "坐落于高新区北环海路的威海国际海水浴场东接火炬八街、背倚郁郁葱葱的沿海黑松林，以水质澄澈、沙粒细腻、坡度平缓闻名。每逢盛夏，当地会在安全水域布设防鲨与防离岸流浮标并提供规范救生守护；春秋季节则是骑行环海路、漫步沙滩与拍摄海面晚霞的理想海岸。",
+      "intro_long_en": "Bordered by coastal pine woods right beside Torch 8th Street, Weihai International Bathing Beach is celebrated for clean water, soft pale sand, and gentle slope. During summer swimming season, clearly marked buoyed swim zones and beach services operate, while shoulder seasons draw sunset strollers and cyclists along Beihuanhai Road.",
+      "booking": "none",
+      "booking_channel_zh": "海滩免费开放；水上快艇、摩托艇及冲淋寄包等增值服务按现场明码标价另计",
+      "duration_minutes": 120,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_weh_liugong_island",
+      "city": "weihai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "刘公岛景区（中国甲午战争博物院）",
+      "name_en": "Liugong Island Scenic Area & Museum of the First Sino-Japanese War",
+      "aliases_zh": [
+        "刘公岛",
+        "中国甲午战争博物院",
+        "北洋海军提督署"
+      ],
+      "aliases_en": [
+        "Liugong Island",
+        "Liugongdao",
+        "Sino-Japanese War Museum"
+      ],
+      "address_zh": "山东省威海市环翠区海滨北路101-2号（刘公岛客运中心乘船登岛）",
+      "address_en": "No. 101-2 Haibin North Road (Liugong Island Ferry Terminal), Huancui District, Weihai, Shandong",
+      "address_source": "official",
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.liugongdao.com.cn/",
+          "https://www.liugongdao.com.cn/index.php?m=wap&siteid=1&a=show&catid=9&typeid=4&id=4257",
+          "https://govt.chinadaily.com.cn/s/201812/17/WS5c176311498ee2f0291e3f18/liugong-island-weihai.html"
+        ]
+      },
+      "official_url": "https://www.liugongdao.com.cn/",
+      "sources": [
+        "https://www.liugongdao.com.cn/",
+        "https://www.liugongdao.com.cn/index.php?m=content&c=index&a=show&catid=10&id=3499",
+        "https://www.liugongdao.com.cn/index.php?m=wap&siteid=1&a=show&catid=9&typeid=4&id=4257",
+        "https://www.weihai.gov.cn/art/2023/5/5/art_131277_3618367.html",
+        "https://govt.chinadaily.com.cn/s/201812/17/WS5c176311498ee2f0291e3f18/liugong-island-weihai.html",
+        "https://english.news.cn/20260922/5c5c1221636f43338a34ed4ad8dea66d/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方公立遗产景区与博物院（official_only: true, partner_links: false）。官方服务热线 0631-5287807。中国甲午战争博物院本身免费但须购刘公岛景区进岛联票（含往返船票，公开平台参考约122元起，因套票组合不同未在官网单一标价故price_cny留null）。大风大雾天气渡轮可能停航，出行前请核实实时开航通知。",
+      "subcategory": "history",
+      "hours_zh": "旺季参考约 07:30开始售票进岛、15:30前后进岛末班船、17:30出岛末班船；淡季约 08:30-16:30（16:00停止入场）；具体航班视海况与季节以官网公告为准",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "刘公岛景区官网（liugongdao.com.cn）及官方公众号；外籍持护照旅客须带护照原件至刘公岛客运中心人工售票窗口实名核验购票",
+        "booking_url": "https://www.liugongdao.com.cn/"
+      },
+      "intro_short_zh": "北洋水师诞生地与甲午战争核心遗址，国家5A级历史海岛景区。",
+      "intro_short_en": "Historic 5A island headquarters of China's Beiyang Fleet.",
+      "intro_long_zh": "扼守威海湾口的刘公岛距市区码头约20分钟航程，是中国近代第一支海军北洋水师的诞生地及1894–1895年中日甲午战争决战遗址。岛上核心包括免费面向登岛游客开放的中国甲午战争博物院（含北洋海军提督署、陈列馆）、清代铁码头与炮台遗址、近代英租威海卫时期欧式建筑群、定远舰复原景观与国家森林公园。",
+      "intro_long_en": "Guarding the mouth of Weihai Bay a 20-minute ferry ride from downtown, Liugong Island served as headquarters of the Qing Dynasty's modernized Beiyang Fleet and the pivotal battleground of the 1894–1895 First Sino-Japanese War. Visitors explore the Sino-Japanese War Museum (free once on the island), Admiral's Headquarters, early-1900s British-leasehold villas, and scenic coastal forest trails.",
+      "visit_minutes": 270,
+      "best_time_zh": "晴朗上午08:30前抵达码头登岛，避开旅游团高峰并留足游览博物院与环岛步道时间",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_weh_municipal_hospital",
+      "city": "weihai",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "威海市立医院（和平路院区 / 总院）",
+      "name_en": "Weihai Municipal Hospital (Heping Road Main Campus)",
+      "aliases_zh": [
+        "威海市立医院",
+        "威海市市立医院"
+      ],
+      "aliases_en": [
+        "Weihai City Hospital"
+      ],
+      "address_zh": "山东省威海市环翠区和平路70号",
+      "address_en": "No. 70 Heping Road, Huancui District, Weihai, Shandong",
+      "address_source": "official",
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.weihai.gov.cn/art/2025/4/16/art_74500_5417390.html",
+          "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00594"
+        ]
+      },
+      "official_url": "https://www.weihai.gov.cn/art/2025/4/16/art_74500_5417390.html",
+      "sources": [
+        "https://www.weihai.gov.cn/art/2025/4/16/art_74500_5417390.html",
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00594"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "仅收录医院公开地址、三甲等级与常规联络信息用于紧急导航，严格限于公开机构信息，不涉及任何药物推荐或临床医疗建议。如需语言协助，建议请下榻酒店礼宾或前台协助沟通。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放（常规门诊挂号与排班以院方官网或现场导诊公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "威海市区核心三级甲等综合医院",
+      "intro_short_en": "Primary Grade-A tertiary public hospital in central Weihai.",
+      "intro_long_zh": "威海市立医院（和平路总院）位于威海环翠老城区和平路70号，是威海主要三级甲等综合公立医院，毗邻市区主要酒店与商圈（公开预约咨询电话参考 0631-5289120）。外籍旅客如遇紧急医疗需求前往就诊，请携带有效护照原件与个人保险单据，突发危急情况请直接拨打中国医疗急救电话 120。",
+      "intro_long_en": "Located centrally at 70 Heping Road in Huancui District, Weihai Municipal Hospital is Weihai's principal Grade-A tertiary public general hospital (general appointment/inquiry line: +86-631-5289120). Carry your original passport and travel insurance details when registering, and dial 120 anywhere in China for emergency ambulance dispatch.",
+      "services_zh": "综合公立三级甲等医院公开院址与预约咨询电话（急诊24小时；中国医疗急救电话120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_weh_weihai_marriott",
+      "city": "weihai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "威海万豪酒店",
+      "name_en": "Weihai Marriott Hotel",
+      "aliases_zh": [
+        "威海万豪",
+        "经区万豪酒店"
+      ],
+      "aliases_en": [
+        "Marriott Weihai"
+      ],
+      "address_zh": "山东省威海市经济技术开发区皇冠街道滨海大道293号",
+      "address_en": "No. 293 Binhai Avenue, Huangguan Sub-district, Economic and Technological Development Zone, Weihai, Shandong 264205",
+      "address_source": "official",
+      "district_zh": "经济技术开发区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/wehmc-weihai-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/wehmc-weihai-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/wehmc-weihai-marriott-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "威海经区亦设有洲际旗下威海经开区智选假日酒店（齐鲁大道78号，ihg.com直订）作为精选商旅备选；未核实时房价档留null。",
+      "subcategory": "hotel",
+      "intro_short_zh": "万豪旗下威海滨海全服务高端酒店，方便串联威海站、韩乐坊与海岸公园。",
+      "intro_short_en": "Full-service international Marriott along Binhai Avenue near Weihai seafront parks.",
+      "intro_long_zh": "坐落于威海经济技术开发区滨海大道293号的威海万豪酒店是威海代表性的国际联号高端酒店之一，依托万豪旅享家全球标准提供外宾护照登记、英语前台支持与海滨舒居体验。酒店地处市区海岸带与经区之间，前往威海公园、韩乐坊夜市、威海高铁站及威海港客运码头均十分顺畅。",
+      "intro_long_en": "Located at 293 Binhai Avenue in Weihai's Economic and Technological Development Zone, Weihai Marriott Hotel delivers dependable international hospitality and English-capable front-desk service. Its coastal location connects effortlessly to Weihai Park, Hanlefang's Korean dining district, Weihai Railway Station, and the international ferry terminal.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Hotels (Marriott International)",
+        "evidence_zh": "万豪国际英文官方网站（marriott.com）提供全球直订，常规接待外籍住客并提供英语前台服务。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/wehmc-weihai-marriott-hotel/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_weh_weihai_museum",
+      "city": "weihai",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "威海市博物馆",
+      "name_en": "Weihai Museum",
+      "aliases_zh": [
+        "威海博物馆",
+        "威海文化艺术中心博物馆"
+      ],
+      "aliases_en": [
+        "Weihai Municipal Museum"
+      ],
+      "address_zh": "山东省威海市环翠区即墨路（威海文化艺术中心3楼）",
+      "address_en": "3F, Weihai Culture & Art Center, Jimo Road, Huancui District, Weihai, Shandong",
+      "address_source": null,
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.weihai.gov.cn/art/2023/8/22/art_59723_3901928.html"
+        ]
+      },
+      "official_url": "https://www.weihai.gov.cn/art/2023/8/22/art_59723_3901928.html",
+      "sources": [
+        "https://www.weihai.gov.cn/art/2023/8/22/art_59723_3901928.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方免费公立馆（official_only: true, partner_links: false）。官方服务台咨询电话 0631-5310118 / 办公室 0631-5893012；请携带有效护照原件登记入馆。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-16:30，每周一闭馆（国家法定节假日除外，以馆方公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "个人凭有效身份证件/护照现场登记免费入馆；团体参观可提前2–3天电话预约",
+        "booking_url": "https://www.weihai.gov.cn/art/2023/8/22/art_59723_3901928.html"
+      },
+      "intro_short_zh": "免费市级公立博物馆，全景呈现胶东古海洋文明、明代威海卫海防与近代英租沧桑史。",
+      "intro_short_en": "Free municipal museum covering ancient Jiaodong maritime history and naval heritage.",
+      "intro_long_zh": "设于环翠区即墨路2A号威海文化艺术中心3楼的威海市博物馆是全面了解威海城市脉络的室内文化殿堂。馆内系统陈列胶东史前贝丘与青铜文物、明代威海卫海防沿革、晚清北洋防务及1898–1930年英租「威海卫」与回归历程，适合作为登刘公岛前的历史预习或雨风天气室内参访点。",
+      "intro_long_en": "Housed on the third floor of the Weihai Culture & Art Center on Jimo Road, Weihai Museum traces local history from Neolithic coastal settlements and Ming Dynasty anti-pirate garrisons to the late-Qing naval era and the 1898–1930 British leasehold of Weihaiwei. Free entry with ID or passport makes it an ideal primer before visiting Liugong Island.",
+      "visit_minutes": 90,
+      "best_time_zh": "周二至周日上午或海边刮风下雨时段参观，切记周一例行闭馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_weh_weihai_park",
+      "city": "weihai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "威海公园（大相框“画中画”）",
+      "name_en": "Weihai Park ('Big Picture Frame' Landmark)",
+      "aliases_zh": [
+        "威海公园大相框",
+        "威海之窗",
+        "画中画雕塑",
+        "悦海公园灯塔滨海段"
+      ],
+      "aliases_en": [
+        "Window of Weihai",
+        "Weihai Park Big Frame"
+      ],
+      "address_zh": "山东省威海市环翠区海滨中路(南连海滨南路悦海公园)",
+      "address_en": "Haibin Middle Road (connecting south to Yuehai Park along Haibin South Rd), Huancui District, Weihai, Shandong",
+      "address_source": null,
+      "district_zh": "环翠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.weihai.gov.cn/art/2024/4/17/art_58820_4495707.html"
+        ]
+      },
+      "official_url": "https://www.weihai.gov.cn/art/2024/4/17/art_58820_4495707.html",
+      "sources": [
+        "https://www.weihai.gov.cn/art/2024/4/17/art_58820_4495707.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "威海公园与南侧悦海公园（海滨南路2号）沿海岸绿道无缝相连，骑行或徒步串联两园体验极佳；旺季大相框前留影需短时排队。",
+      "subcategory": "park",
+      "hours_zh": "全天24小时免费开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "市中心大型滨海带状公园，标志性「大相框」雕塑将黄海与刘公岛框入画中。",
+      "intro_short_en": "3.2 km downtown seafront park featuring the iconic giant 'Picture Frame' sculpture.",
+      "intro_long_zh": "沿威海市区东海岸绵延约3.2公里的威海公园是中国城市中规模领先的开放式海滨公园，其中由艺术家傅中望设计的《画中画》大型铜色双手托举方框雕塑（「大相框」）将碧海蓝天与远处的刘公岛自然框入画面，成为威海最出圈的城市名片。沿海岸步道一路向南漫步即无缝进入悦海公园，可顺道打卡49米白色灯塔与传统胶东海草房景观。",
+      "intro_long_en": "Stretching 3.2 km along downtown's eastern shore, Weihai Park is anchored by the beloved 'Picture within a Picture' ('Big Picture Frame') bronze sculpture, where giant sculpted hands frame the Yellow Sea and distant Liugong Island. Continue strolling south along the uninterrupted waterfront promenade straight into neighboring Yuehai Park to see its 49-meter white lighthouse and traditional Jiaodong seaweed-roofed cottages.",
+      "visit_minutes": 100,
+      "best_time_zh": "晴朗清晨观海面顺光，或傍晚 16:30-18:30 沿威海公园步行至悦海公园灯塔赏夕阳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_weh_weihai_port",
+      "city": "weihai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "威海港国际客运中心（威海港客运站）",
+      "name_en": "Weihai Port International Passenger Terminal",
+      "aliases_zh": [
+        "威海港客运站",
+        "威海港新港客运站",
+        "威东航运威海客运中心"
+      ],
+      "aliases_en": [
+        "Weihai Ferry Terminal",
+        "Weihai Port Passenger Center"
+      ],
+      "address_zh": "山东省威海市经济技术开发区疏港路（威海港新港作业区国际客运中心）",
+      "address_en": "Shugang Road, Weihai New Port Area, ETDZ, Weihai, Shandong",
+      "address_source": null,
+      "district_zh": "经济技术开发区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jtj.weihai.gov.cn/col/col14892/index.html",
+          "https://www.icpa.or.kr/icferry/eng/realp2mis/realP2misList.do?menuKey=664",
+          "https://www.icpa.or.kr/icferry/mchn/main.do?menuKey=1032"
+        ]
+      },
+      "official_url": "https://jtj.weihai.gov.cn/col/col14892/index.html",
+      "sources": [
+        "https://jtj.weihai.gov.cn/col/col14892/index.html",
+        "https://www.icpa.or.kr/icferry/eng/realp2mis/realP2misList.do?menuKey=664",
+        "https://www.icpa.or.kr/icferry/mchn/main.do?menuKey=1032",
+        "https://chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140869"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "千万区分「威海港国际客运中心（新港，往大连/仁川）」与「刘公岛客运中心（海滨北路，仅往刘公岛景区）」，两处码头并不在同一位置。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中韩国际客轮与国内大连轮渡口岸，运营威海至韩国仁川及大连定期客滚航线。",
+      "intro_short_en": "International and domestic ferry port operating overnight Ro-Pax ferries to Incheon.",
+      "intro_long_zh": "位于威海湾南岸新港区疏港路的威海港国际客运中心承担中韩国际班轮与国内渤海客滚双重客运功能。国际航线由威东航运（Weidong Ferry，「新金桥VII号」等大型客箱轮）常态运营威海往返韩国仁川港国际客运中心的过夜航程（单程约14–15小时，每周多班）；国内方向亦有往返辽宁大连的定期客滚轮（多为夜航），是东亚跨海慢旅行的独特门户。",
+      "intro_long_en": "Situated in Weihai's New Port zone on the southern bay shore, Weihai Port International Passenger Terminal links Shandong by sea with both South Korea and Northeast China. Weidong Ferry operates large overnight cruise-ferries (such as New Golden Bridge VII, ~14–15 hrs) multiple times weekly between Weihai and Incheon, while domestic Ro-Pax ferries sail regularly overnight to Dalian.",
+      "services_zh": "中韩海运客运重要口岸及渤海湾国内客滚码头，运营威东航运「威海⇄韩国仁川」国际过夜客滚轮（航程约14–15小时）及「威海⇄大连」国内客滚船",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_weh_weihai_station",
+      "city": "weihai",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "威海站",
+      "name_en": "Weihai Railway Station",
+      "aliases_zh": [
+        "威海火车站",
+        "威海高铁站"
+      ],
+      "aliases_en": [
+        "Weihai Train Station"
+      ],
+      "address_zh": "山东省威海市经济技术开发区疏站路（上海路南侧、紧邻韩乐坊）",
+      "address_en": "Shuzhan Road (south of Shanghai Rd, next to Hanlefang), ETDZ, Weihai, Shandong",
+      "address_source": null,
+      "district_zh": "经济技术开发区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.weihai.gov.cn/szdt/web/mapIndex/3?mapClassificationPid=27",
+          "https://kyfw.12306.cn/otn/leftTicket/init"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/leftTicket/init",
+      "sources": [
+        "https://www.weihai.gov.cn/szdt/web/mapIndex/3?mapClassificationPid=27",
+        "https://kyfw.12306.cn/otn/leftTicket/init"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "威海站至烟台站高铁动车车程紧凑且班次密集，非常便于规划烟台—威海双城胶东海岸联游。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站步行约5–10分钟即可抵达韩乐坊美食街区，或直接在综合枢纽换乘市内公交及机场巴士。",
+        "打车前往威海公园/悦海公园约10–15分钟，前往刘公岛客运中心约20分钟，前往火炬八街/国际海水浴场约25–35分钟。"
+      ],
+      "to_city_en": [
+        "Walk 5–10 minutes straight to Hanlefang's restaurants, or board city buses and airport shuttles at the adjacent transit hub.",
+        "Taxis take ~10–15 min to Weihai Park, ~20 min to Liugong Island Ferry Terminal, and ~25–35 min to Torch 8th Street."
+      ],
+      "foreigner_tips_zh": [
+        "威海另有「威海北站」（位于高新区，更靠近火炬八街与国际海水浴场）；在12306购票时可按住宿区域选择「威海站」（经区/韩乐坊/港口）或「威海北站」（高新区/海滩）。",
+        "持护照购票务必携带护照原件进站，若自动闸机无法刷卡识读请走人工检票通道。"
+      ],
+      "foreigner_tips_en": [
+        "Weihai also has Weihai North Station (closer to Torch 8th Street and International Bathing Beach); pick Weihai Station (威海) for Hanlefang/Weihai Park/Port or Weihai North (威海北) for the northern beach zone.",
+        "Bring your original booking passport and use staffed inspection lanes if automated gates cannot scan it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

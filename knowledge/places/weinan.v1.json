@@ -1,0 +1,239 @@
+{
+  "version": "g2c-places.1",
+  "city": "weinan",
+  "places": [
+    {
+      "id": "pl_wn_huayin_laoqiang",
+      "city": "weinan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "华阴老腔国家级非遗演艺体验",
+      "name_en": "Huayin Laoqiang Intangible Cultural Heritage Performance",
+      "aliases_zh": [
+        "华阴老腔",
+        "双泉村老腔"
+      ],
+      "aliases_en": [
+        "Huayin Old Melody",
+        "Chinese Folk Rock Opera"
+      ],
+      "address_zh": "陕西省渭南市华阴市西岳庙 / 华山游客中心周边及双泉村非遗展演点",
+      "address_en": "Xiyue Temple / Huashan Visitor Center venues & Shuangquan Village, Huayin, Weinan, Shaanxi",
+      "address_source": null,
+      "district_zh": "华阴市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://shx.chinadaily.com.cn/a/202505/17/WS682834b3a310205377033937.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://shx.chinadaily.com.cn/a/202505/17/WS682834b3a310205377033937.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "非单一固定全天剧场，务必抵达华阴后向游客中心或酒店确认当日正规演艺排场。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "被誉为“中国农耕时代最早的摇滚乐”，以木凳拍击节奏配高亢苍凉秦韵嘶吼闻名海内外。",
+      "intro_short_en": "National intangible heritage folk opera famed as 'China's earliest folk rock music'.",
+      "intro_long_zh": "华阴老腔起源于黄河渭水交汇处的华阴双泉村，拥有数百年传承历史并入选国家级非物质文化遗产名录。演出中乐师手持二弦、月琴、三弦、板胡并以木质长板凳猛力敲击地面打节拍，唱腔高亢激昂、豪迈磅礴，视觉与听觉感染力极强，无需懂陕西方言也能直击人心。",
+      "intro_long_en": "Born centuries ago in Shuangquan Village along the Wei River, Huayin Laoqiang brings together stringed instruments, piercing chorus shouts, and performers rhythmically slamming heavy wooden benches for percussion. Even without understanding Shaanxi dialect, international audiences find its raw acoustic energy unforgettable.",
+      "booking": "recommended",
+      "booking_channel_zh": "随西岳庙文旅节庆活动或华山周边演艺剧场当日排期购票观演",
+      "duration_minutes": 45,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wn_mount_huashan",
+      "city": "weinan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西岳华山风景名胜区（五峰主景区）",
+      "name_en": "Mount Huashan Scenic Area (Five Peaks)",
+      "aliases_zh": [
+        "华山",
+        "西岳华山",
+        "东南西北中五峰"
+      ],
+      "aliases_en": [
+        "Mount Hua",
+        "Huashan National Park"
+      ],
+      "address_zh": "陕西省渭南市华阴市华山镇集灵路与华山路交叉口东南侧（华山游客中心）",
+      "address_en": "Southeast corner of Jiling Rd & Huashan Rd (Huashan Visitor Center), Huayin, Weinan, Shaanxi",
+      "address_source": null,
+      "district_zh": "华阴市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/201812/17/WS5c1763d4498ee2f0291e3f1c/huashan-mountain-weinan.html"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/tentativelists/1626/",
+      "sources": [
+        "https://whc.unesco.org/en/tentativelists/1626/",
+        "https://govt.chinadaily.com.cn/s/201812/17/WS5c1763d4498ee2f0291e3f1c/huashan-mountain-weinan.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "重要提醒：华山主景区内长空栈道与鹞子翻身自2026年9月15日起因设施维护升级暂停开放，恢复日期以景区官方后续公告为准；严禁在山区吸烟用火。",
+      "subcategory": "park",
+      "hours_zh": "乘索游客中心检票：旺季07:00-16:00、冬季（12-2月）08:00-16:00；玉泉院华山门徒步线24小时开放（按预约时段检票）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 100,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信小程序“华山旅游服务平台”或授权OTA提前10天内实名预约（淡季12-2月100元、旺季3-11月160元；索道及进山车另购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中华五岳之西岳与国家5A级景区，以刀劈斧削的白色花岗岩绝壁闻名。",
+      "intro_short_en": "Western Sacred Mountain of China (5A scenic area).",
+      "intro_long_zh": "华山雄踞渭南华阴市南侧，素有“奇险天下第一山”之誉，由东峰（朝阳峰观日出）、南峰（落雁峰最高峰）、西峰（莲花峰巨崖奇绝）、北峰（云台峰）及中峰（玉女峰）五座花岗岩主峰组成。多数一日游旅客选择“西上北下”或“西上西下”乘索游览五峰精华，体力充沛者亦可从玉泉院挑战“自古华山一条路”徒步或夜爬。",
+      "intro_long_en": "Rising abruptly above the Wei River plain in Huayin, Mount Huashan comprises five soaring granite summits—North, East, South (highest), West, and Central. While the main stone staircases are solidly equipped with handrails and chains, the vertical climb is physically demanding; most visitors combine the West Peak and North Peak cable cars for an unforgettable one-day ridge traverse.",
+      "visit_minutes": 480,
+      "best_time_zh": "4至10月气候晴朗少结冰；建议工作日错峰并优先选择“西上北下”经典不走回头路环线",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wn_novotel_huashan",
+      "city": "weinan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "华山雅高诺富特酒店",
+      "name_en": "Novotel Huashan",
+      "aliases_zh": [
+        "华山诺富特酒店"
+      ],
+      "aliases_en": [
+        "Accor Novotel Huashan"
+      ],
+      "address_zh": "陕西省渭南市华阴市华岳路与东岳路交汇处西南侧",
+      "address_en": "Southwest corner of Huayue Road & Dongyue Road, Huayin, Weinan, Shaanxi",
+      "address_source": null,
+      "district_zh": "华阴市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://all.accor.com/a/en/destination/city/hotels-huayin-v193098.html"
+        ]
+      },
+      "official_url": "https://all.accor.com/a/en/destination/city/hotels-huayin-v193098.html",
+      "sources": [
+        "https://all.accor.com/a/en/destination/city/hotels-huayin-v193098.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "若希望观东峰日出而选择山顶过夜，须提前另行预订东峰饭店等条件相对简朴的山顶住宿并自备御寒衣物。",
+      "subcategory": "hotel",
+      "intro_short_zh": "雅高旗下国际品牌酒店，距华山游客中心仅约10分钟车程且紧邻西岳庙",
+      "intro_short_en": "International Accor hotel in Huayin roughly 10 minutes from Huashan Visitor Center.",
+      "intro_long_zh": "华山雅高诺富特酒店坐落于华阴市华岳路与东岳路交汇处西南侧，是华山脚下颇具口碑的国际品牌酒店。酒店距离华山旅游综合服务中心约10分钟车程、紧邻西岳庙，配宽敞现代客房（部分高层山景房可直望华山）、全日餐厅与健身房，对希望次日抢乘首班进山车或爬山后高质量休整的海外自由行旅客十分省心。",
+      "intro_long_en": "Positioned at the intersection of Huayue and Dongyue Roads in Huayin, Novotel Huashan delivers international Accor comfort just a 10-minute drive from the Huashan Visitor Center and minutes from Xiyue Temple. Spacious rooms (some facing the granite peaks), an all-day restaurant, and English-capable service make it an ideal overnight base before or after the climb.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wn_xiyue_temple",
+      "city": "weinan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西岳庙（陕西小故宫）",
+      "name_en": "Xiyue Temple (Western Peak Temple)",
+      "aliases_zh": [
+        "华山岳庙",
+        "陕西故宫"
+      ],
+      "aliases_en": [
+        "Xiyuemiao",
+        "Shaanxi Little Forbidden City"
+      ],
+      "address_zh": "陕西省渭南市华阴市岳庙仿古步行街东段",
+      "address_en": "East section of Yuemiao Pedestrian Street, Huayin, Weinan, Shaanxi",
+      "address_source": null,
+      "district_zh": "华阴市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://shx.chinadaily.com.cn/a/202505/17/WS682834b3a310205377033937.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://shx.chinadaily.com.cn/a/202505/17/WS682834b3a310205377033937.html",
+        "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS6487b8bba310dbde06d230dd.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景区官网域名为 www.xiyuemiao.org.cn；持华山大门票48小时内可免另购票入园。",
+      "subcategory": "history",
+      "hours_zh": "08:00-17:00（以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 15,
+        "closed_weekdays": [],
+        "booking_channel_zh": "包含于华山主景区48小时门票内（凭华山票免费入内，亦可单独购票参考约15元/人）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于西汉的历代帝王祭祀华山神之皇家庙宇，高墙角楼、金瓦红门形制堪比京城紫禁城",
+      "intro_short_en": "Grand Western Han imperial temple complex built for emperors honoring Mount Huashan.",
+      "intro_long_zh": "西岳庙坐落于华阴市区东侧，始建于汉武帝时期，现存明清皇家规制建筑群城垣高耸、四角设楼，中轴依次展开灏灵门、棂星门、金城门、灏灵殿与万寿阁，登临万寿阁即可远眺南侧巍峨的华山五峰全景。相比喧闹的主峰区，西岳庙开阔静谧，且常举办华阴老腔等非遗文博展演。",
+      "intro_long_en": "Founded under Emperor Wu of the Han dynasty in downtown Huayin, Xiyue Temple rivals Beijing's Forbidden City in miniature with crenellated walls, corner watchtowers, glazed imperial roofs, and towering cypresses. Climbing Wanshou Pavilion frames an uninterrupted panorama of Mount Huashan's five peaks to the south.",
+      "visit_minutes": 90,
+      "best_time_zh": "安排在登华山前一日下午或下山次日上午顺游，从华山游客中心有直通车可达",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

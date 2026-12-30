@@ -1,0 +1,604 @@
+{
+  "version": "g2c-places.1",
+  "city": "guiyang",
+  "places": [
+    {
+      "id": "pl_gy_guiyang_east_station",
+      "city": "guiyang",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "贵阳东站",
+      "name_en": "Guiyang East Railway Station",
+      "aliases_zh": [
+        "贵阳高铁东站"
+      ],
+      "aliases_en": [
+        "Guiyangdong Railway Station"
+      ],
+      "address_zh": "贵州省贵阳市乌当区奶牛场片区",
+      "address_en": "Wudang District, Guiyang, Guizhou",
+      "address_source": null,
+      "district_zh": "乌当区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.gzgyairport.com/contents/43/66.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "优先选择停靠贵阳北站的班次进出贵阳最为便捷。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "直接搭乘出租车或网约车前往市区约30-45分钟；往返龙洞堡国际机场可乘机场巴士3号线。",
+        "亦可乘快速公交接驳换乘市内地铁线。"
+      ],
+      "to_city_en": [
+        "Use taxis or Didi to reach central Guiyang in 30-45 minutes, or Airport Bus Line 3 for Longdongbao Airport.",
+        "Bus shuttles connect onward to downtown metro stations."
+      ],
+      "foreigner_tips_zh": [
+        "因暂无地铁直通，切勿误将「贵阳东站」车票当作「贵阳北站」前往，两站相距较远。",
+        "携带购票护照原件，走人工通道核验乘车。"
+      ],
+      "foreigner_tips_en": [
+        "Do not confuse Guiyang East with Guiyang North—there is no direct metro here, so budget extra taxi time.",
+        "Keep your booking passport ready for staffed ticket inspection."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_gy_guiyang_north_station",
+      "city": "guiyang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "贵阳北站",
+      "name_en": "Guiyang North Railway Station",
+      "aliases_zh": [
+        "贵阳高铁北站"
+      ],
+      "aliases_en": [
+        "Guiyangbei Railway Station"
+      ],
+      "address_zh": "贵州省贵阳市观山湖区大关路（高铁北站枢纽）",
+      "address_en": "Daguan Road, Guanshanhu District, Guiyang, Guizhou",
+      "address_source": null,
+      "district_zh": "观山湖区",
+      "nearest_metro": {
+        "station_zh": "贵阳北站",
+        "station_en": "Guiyang North Railway Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.gzgyairport.com/contents/43/66.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "出站后优先走地铁1号线避开老城山城路段高峰拥堵。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地下无缝换乘地铁1号线直达国际生态会议中心（省博）、喷水池（换2号线往机场）及河滨公园（近青云市集）。",
+        "乘机场巴士或打车前往龙洞堡国际机场约40-50分钟。"
+      ],
+      "to_city_en": [
+        "Transfer directly underground to Metro Line 1 for Guizhou Museum, Penshuichi (Line 2 to airport), and central Guiyang.",
+        "Airport shuttle buses and taxis reach Longdongbao Airport in 40-50 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "贵阳有「贵阳北站」「贵阳东站」「贵阳站」三座火车站，购票与打车务必核对中文站名，切勿跑错。",
+        "旺季前往荔波、凯里南、安顺西的高铁票极紧俏，建议提前在12306 App预购并带护照原件走人工核验口。"
+      ],
+      "foreigner_tips_en": [
+        "Distinguish carefully between Guiyang North (贵阳北站), Guiyang East (贵阳东站), and old Guiyang Station (贵阳站).",
+        "Summer/holiday HSR tickets to Libo, Kaili South, and Anshun West sell out fast—book early on 12306 with your passport."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_gy_guizhou_museum",
+      "city": "guiyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "贵州省博物馆",
+      "name_en": "Guizhou Provincial Museum",
+      "aliases_zh": [
+        "贵博"
+      ],
+      "aliases_en": [
+        "Guizhou Museum"
+      ],
+      "address_zh": "贵州省贵阳市观山湖区林城东路107号",
+      "address_en": "107 Lincheng East Road, Guanshanhu District, Guiyang, Guizhou",
+      "address_source": "official",
+      "district_zh": "观山湖区",
+      "nearest_metro": {
+        "station_zh": "国际生态会议中心",
+        "station_en": "International Eco-Conference Center",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.museumschina.cn/museums/details?id=202002031709551024"
+        ]
+      },
+      "official_url": "https://www.museumschina.cn/museums/details?id=202002031709551024",
+      "sources": [
+        "https://www.museumschina.cn/museums/details?id=202002031709551024"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家公益场馆（official_only）；传统官网 gzmuseum.com 为HTTP故 official_url 使用中国博物馆协会官方目录HTTPS页。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；每周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.museumschina.cn/museums/details?id=202002031709551024",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信公众号「贵州省博物馆」提前实名分时预约，持护照/身份证原件入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "读懂贵州苗侗银饰刺绣与远古海百合化石的省级大馆，免费需预约。",
+      "intro_short_en": "Provincial museum showcasing Miao/Dong embroidery, silver craft, and ancient fossils.",
+      "intro_long_zh": "坐落于观山湖区林城东路107号的贵州省博物馆系统呈现「民族贵州」「古生物王国」与「历史贵州」三大脉络，苗族百鸟衣、繁复银饰、侗族鼓楼营造技艺及关岭海百合化石尤为惊艳。地铁1号线直达且临近贵阳北站与万丽酒店。",
+      "intro_long_en": "At 107 Lincheng East Road along Metro Line 1 near Guiyang North, Guizhou Provincial Museum highlights extraordinary Miao embroidered robes, intricate silver headdresses, Dong architecture, and Triassic marine fossils. Free with advance booking; closed Mondays.",
+      "visit_minutes": 150,
+      "best_time_zh": "周二至周日上午开馆后参观，暑期旺季请提前数日预约名额",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_gy_kempinski_guiyang",
+      "city": "guiyang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "贵阳凯宾斯基大酒店",
+      "name_en": "Kempinski Hotel Guiyang",
+      "aliases_zh": [
+        "凯宾斯基贵阳"
+      ],
+      "aliases_en": [
+        "Guiyang Kempinski Hotel"
+      ],
+      "address_zh": "贵州省贵阳市南明区护国路68号",
+      "address_en": "68 Huguo Road, Nanming District, Guiyang, Guizhou",
+      "address_source": "official",
+      "district_zh": "南明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.kempinski.com/en/hotel-guiyang/imprint",
+          "https://english.guiyang.gov.cn/2024-02/01/c_356004.htm"
+        ]
+      },
+      "official_url": "https://www.kempinski.com/en/hotel-guiyang/imprint",
+      "sources": [
+        "https://www.kempinski.com/en/hotel-guiyang/imprint",
+        "https://english.guiyang.gov.cn/2024-02/01/c_356004.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "老城旅游观光与美食打卡区位极佳，距龙洞堡机场车程约25分钟。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "老城核心护国路欧式奢华地标，步行串联甲秀楼与咖啡街区。",
+      "intro_short_en": "European luxury landmark on central Huguo Road, walkable to Jiaxiu Pavilion and cafes.",
+      "intro_long_zh": "雄踞南明区护国路68号高楼的贵阳凯宾斯基大酒店处于贵阳老城吃逛核心腹地，步行可至甲秀楼、文昌阁、电台街独立咖啡馆及民生路小吃街，配备欧式德啤餐吧与成熟英文礼宾团队，获贵阳市政府英文门户推荐。",
+      "intro_long_en": "Towering over central Nanming at 68 Huguo Road, Kempinski Hotel Guiyang places international guests within walking distance of Jiaxiu Pavilion, Wenchang Pavilion, and indie coffee alleys, backed by European five-star hospitality and English-speaking staff.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Kempinski Hotels",
+        "evidence_zh": "凯宾斯基国际奢华品牌直营且获贵阳市政府英文网推介，提供英语前台与外宾护照接待。",
+        "evidence": [
+          "https://www.kempinski.com/en/hotel-guiyang/imprint",
+          "https://english.guiyang.gov.cn/2024-02/01/c_356004.htm"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_gy_longdongbao_airport",
+      "city": "guiyang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "贵阳龙洞堡国际机场",
+      "name_en": "Guiyang Longdongbao International Airport",
+      "aliases_zh": [
+        "龙洞堡机场",
+        "贵阳机场"
+      ],
+      "aliases_en": [
+        "Longdongbao Airport",
+        "KWE Airport"
+      ],
+      "address_zh": "贵州省贵阳市南明区机场路（龙洞堡片区）",
+      "address_en": "Airport Road, Longdongbao, Nanming District, Guiyang, Guizhou",
+      "address_source": null,
+      "district_zh": "南明区",
+      "nearest_metro": {
+        "station_zh": "龙洞堡机场",
+        "station_en": "Longdongbao Airport",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.gzgyairport.com/contents/43/66.html"
+        ]
+      },
+      "official_url": "https://www.gzgyairport.com/contents/43/66.html",
+      "sources": [
+        "https://www.gzgyairport.com/contents/43/66.html",
+        "https://gz.people.com.cn/n2/2021/1216/c393087-35053331.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "龙洞堡机场与贵阳北站/东站联动，是前往黄果树瀑布、荔波小七孔、西江千户苗寨的理想空中入口。",
+      "hub_type": "airport",
+      "code": "KWE",
+      "terminals": [
+        {
+          "name": "T2",
+          "note_zh": "紧邻地铁2号线龙洞堡机场站及国铁龙洞堡站，到达层外设网约车与出租车区。",
+          "note_en": "Adjacent to Metro Line 2 and Longdongbao Rail Station with taxi/ride-hail pickup outside arrivals."
+        },
+        {
+          "name": "T3",
+          "note_zh": "大型新建主航站楼，配套完善国内及国际航班保障，1层到达外设出租车及机场巴士通道。",
+          "note_en": "Modern main terminal serving major domestic and international routes with curbside taxis and express buses."
+        }
+      ],
+      "to_city_zh": [
+        "乘地铁2号线（运营约06:20-23:00）进市区，于喷水池站换乘1号线直达贵阳北站（全程约50分钟）。",
+        "乘机场巴士1/3号线直达贵阳北站或贵阳东站，打车进南明老城区约25-35分钟。"
+      ],
+      "to_city_en": [
+        "Ride Metro Line 2 (~06:20-23:00) into central Guiyang, transferring at Penshuichi to Line 1 for Guiyang North (~50 min total).",
+        "Airport express buses serve Guiyang North and Guiyang East; taxis reach central Nanming in 25-35 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "出发前请核对机票确认在T2还是T3办理值机，两楼间有步行通道与摆渡接驳。",
+        "地下国铁「龙洞堡站」直达贵阳北站的动车班次极少，绝大多数旅客应选地铁2号线换1号线或打车。"
+      ],
+      "foreigner_tips_en": [
+        "Double-check whether your flight uses T2 or T3 before arriving.",
+        "Direct trains from underground Longdongbao Rail Station to Guiyang North are infrequent—use Metro Line 2 -> Line 1 or a taxi instead."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_gy_qianlingshan_park",
+      "city": "guiyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "黔灵山公园",
+      "name_en": "Qianlingshan Park",
+      "aliases_zh": [
+        "贵阳黔灵山公园",
+        "黔灵公园"
+      ],
+      "aliases_en": [
+        "Qianling Mountain Park"
+      ],
+      "address_zh": "贵州省贵阳市云岩区枣山路（南大门）",
+      "address_en": "Zaoshan Road (South Gate), Yunyan District, Guiyang, Guizhou",
+      "address_source": null,
+      "district_zh": "云岩区",
+      "nearest_metro": {
+        "station_zh": "黔灵山公园",
+        "station_en": "Qianlingshan Park",
+        "line": "3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gywb.cn/pages/web/2026/04/29/f99d86c25d164ca3863eb2d72fa0c4b1.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gywb.cn/pages/web/2026/04/29/f99d86c25d164ca3863eb2d72fa0c4b1.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "防猴提示：野生猕猴会抢夺塑料袋、奶茶杯及未拉拉链的背包，请勿主动投喂、近拍或直视挑逗猕猴。",
+      "subcategory": "park",
+      "hours_zh": "07:00-20:00（19:30停止入园；大熊猫馆约10:00-17:00，以园方公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信公众号「黔灵山公园」或「贵客荟」免费实名预约（园内弘福寺/动物园另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "市中心4A森林公园，免大门票看野生猕猴、大熊猫与古刹弘福寺。",
+      "intro_short_en": "Free downtown forest mountain park home to wild macaques, giant pandas, and Hongfu Temple.",
+      "intro_long_zh": "被誉为「黔南第一山」的黔灵山公园坐落于贵阳主城核心，融合苍翠喀斯特山林、黔灵湖、百年古刹弘福寺、大熊猫馆与成群自由出没的野生猕猴。现已免大门票（须提前线上预约），地铁3号线直达，是体验贵阳「爽爽的避暑山城」首选。",
+      "intro_long_en": "An extraordinary downtown mountain forest reached by Metro Line 3, Qianlingshan blends misty karst trails, Qing-era Hongfu Temple, a giant panda house, and troops of bold free-roaming macaques. Park entry is free with advance real-name booking.",
+      "visit_minutes": 180,
+      "best_time_zh": "清晨08:00-10:30入园看晨练与熊猫，切忌携带外露食物与塑料袋",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_gy_qingyun_market",
+      "city": "guiyang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "青云市集（老厂区改造夜经济街区）",
+      "name_en": "Qingyun Market (Night Food & Creative Quarter)",
+      "aliases_zh": [
+        "贵阳青云市集",
+        "青云路步行街"
+      ],
+      "aliases_en": [
+        "Qingyun Road Night Market",
+        "Qingyun Shiji"
+      ],
+      "address_zh": "贵州省贵阳市南明区青云路（原贵阳针织厂旧厂区改造）",
+      "address_en": "Qingyun Road (former Guiyang Knitting Mill), Nanming District, Guiyang, Guizhou",
+      "address_source": null,
+      "district_zh": "南明区",
+      "nearest_metro": {
+        "station_zh": "河滨公园",
+        "station_en": "Hebin Park",
+        "line": "1号线",
+        "exit": "A口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.mct.gov.cn/whzx/qgwhxxlb/gz/202508/t20250811_961653.htm"
+        ]
+      },
+      "official_url": "https://www.mct.gov.cn/whzx/qgwhxxlb/gz/202508/t20250811_961653.htm",
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/gz/202508/t20250811_961653.htm",
+        "https://www.gzdx.gov.cn/dwjl/15308"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "晚高峰青云路车行较缓，推荐乘地铁1号线至河滨公园站A口步行约10分钟前往。",
+      "subcategory": "night_tour",
+      "hours_zh": "街区全天免费开放（核心美食商铺与夜市摊位多在 10:00-23:30 营业，18:00后最旺）",
+      "hours_source": null,
+      "intro_short_zh": "老针织厂焕新而成的国家级夜游美食市集，老贵阳烟火与潮玩兼具。",
+      "intro_short_en": "Former knitting mill reborn as Guiyang's neon night market for Guizhou eats and bars.",
+      "intro_long_zh": "由原贵阳针织厂工业红砖厂房改造的青云市集秉持「老贵阳，新调调」，保留赛博霓虹与工业美学的同时汇聚肠旺面、酸汤牛肉、铁板烙锅、烤鱼、丝娃娃、手打冰浆及独立精酿酒吧，是游完甲秀楼后的夜生活压轴地标。",
+      "intro_long_en": "Transformed from an old brick knitting factory near Jiaxiu Pavilion, national-level leisure quarter Qingyun Market packs neon-lit alleys with Guizhou sizzling skillets (laoguo), sour-soup beef, grilled fish, shaved-fruit ice slurry, craft beer bars, and indie boutiques.",
+      "booking": "none",
+      "booking_channel_zh": null,
+      "duration_minutes": 120,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_gy_renaissance_guiyang",
+      "city": "guiyang",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "贵阳万丽酒店",
+      "name_en": "Renaissance Guiyang Hotel",
+      "aliases_zh": [
+        "观山湖万丽酒店"
+      ],
+      "aliases_en": [
+        "Guiyang Renaissance Hotel"
+      ],
+      "address_zh": "贵州省贵阳市观山湖区林城东路8号",
+      "address_en": "8 Lincheng East Road, Guanshanhu District, Guiyang, Guizhou",
+      "address_source": "official",
+      "district_zh": "观山湖区",
+      "nearest_metro": {
+        "station_zh": "林城西路",
+        "station_en": "Lincheng West Road",
+        "line": "1号线 / 2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/kwebr-renaissance-guiyang-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/kwebr-renaissance-guiyang-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/kwebr-renaissance-guiyang-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "位于新城观山湖区；若侧重老城甲秀楼与夜宵步行游可优先选凯宾斯基或喜来登。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "毗邻观山湖公园、省博与贵阳北站的万豪五星设计酒店。",
+      "intro_short_en": "Spacious Renaissance beside Guanshanhu Park, Guizhou Museum, and Guiyang North HSR.",
+      "intro_long_zh": "位于观山湖区林城东路8号的贵阳万丽酒店紧邻葱郁的观山湖公园与贵州省博物馆，距贵阳北站车程短且周边地铁1/2号线交汇，客房空间较老城更宽敞静谧，适合高铁高频中转与亲子商旅外宾。",
+      "intro_long_en": "At 8 Lincheng East Road facing leafy Guanshanhu Park and minutes from Guizhou Provincial Museum and Guiyang North HSR Station, Renaissance Guiyang offers spacious rooms and seamless Marriott international service.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Renaissance Hotels (Marriott Bonvoy)",
+        "evidence_zh": "万豪国际官方直营万丽酒店，支持外籍护照入住并提供英文礼宾服务。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/kwebr-renaissance-guiyang-hotel/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_gy_sheraton_guiyang",
+      "city": "guiyang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "贵阳喜来登贵航酒店",
+      "name_en": "Sheraton Guiyang Hotel",
+      "aliases_zh": [
+        "贵阳喜来登酒店"
+      ],
+      "aliases_en": [
+        "Guiyang Sheraton"
+      ],
+      "address_zh": "贵州省贵阳市南明区中华南路49号",
+      "address_en": "49 Zhonghua South Road, Nanming District, Guiyang, Guizhou",
+      "address_source": "official",
+      "district_zh": "南明区",
+      "nearest_metro": {
+        "station_zh": "中山西路",
+        "station_en": "Zhongshan West Road",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/kwesi-sheraton-guiyang-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/kwesi-sheraton-guiyang-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/kwesi-sheraton-guiyang-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "适合需要地铁直连贵阳北站又想住老城区的自由行与商务旅客。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "中华南路老城中轴经典喜来登，近地铁1号线与甲秀楼商圈。",
+      "intro_short_en": "Central Sheraton on Zhonghua South Road near Metro Line 1 and Jiaxiu Pavilion.",
+      "intro_long_zh": "位于南明区中华南路49号的贵阳喜来登贵航酒店紧邻老城主商圈与地铁1号线，既便于乘地铁直抵贵阳北站赶赴黄果树/荔波高铁，也可步行逛民生路、甲秀楼与太平路咖啡街，提供万豪标准英文接待。",
+      "intro_long_en": "At 49 Zhonghua South Road right by Metro Line 1, Sheraton Guiyang connects travelers directly to Guiyang North HSR Station while keeping Jiaxiu Pavilion, Minsheng Road snacks, and downtown dining within an easy stroll.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Sheraton Hotels & Resorts (Marriott Bonvoy)",
+        "evidence_zh": "万豪旅享家旗下喜来登官方直营酒店，常规提供英语前台与外籍护照登记服务。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/kwesi-sheraton-guiyang-hotel/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

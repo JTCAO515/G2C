@@ -1,0 +1,763 @@
+{
+  "version": "g2c-places.1",
+  "city": "pingyao",
+  "places": [
+    {
+      "id": "pl_py_ancient_city",
+      "city": "pingyao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "平遥古城（世界文化遗产通票核心区）",
+      "name_en": "Ancient City of Pingyao (UNESCO World Heritage)",
+      "aliases_zh": [
+        "平遥古城",
+        "平遥古城通票"
+      ],
+      "aliases_en": [
+        "Pingyao Ancient City",
+        "Ping Yao Old Town"
+      ],
+      "address_zh": "山西省晋中市平遥县城内明清历史街区",
+      "address_en": "Walled Old Town, Pingyao County, Jinzhong, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/812/",
+          "https://pingyao888.cn/"
+        ]
+      },
+      "official_url": "https://pingyao888.cn/",
+      "sources": [
+        "https://pingyao888.cn/",
+        "https://whc.unesco.org/en/list/812/",
+        "https://swt.shanxi.gov.cn/ztzl/mtxx/202609/t20260904_10214467.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "通票不含城外双林寺、镇国寺及《又见平遥》演出；外宾买票及检票务必随身携带护照原件。",
+      "subcategory": "history",
+      "hours_zh": "古城街道全天免费开放；通票内景点约08:00-17:30（冬季）/18:30（夏秋季），闭馆前15-30分钟停检",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 125,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信公众号“平遥古城景区官方服务平台”或城门游客中心实名购125元3日通票",
+        "booking_url": "https://pingyao888.cn/"
+      },
+      "intro_short_zh": "1997年列入世界遗产的明清晋商古城，街道免费、125元通票游22点。",
+      "intro_short_en": "Remarkably intact 14th-century UNESCO walled city; free streets, 125 CNY 3-day site pass.",
+      "intro_long_zh": "中国保存最为完整的传统汉族明清县城（1997年列入UNESCO世界文化遗产），19世纪曾是中国金融票号中心。步入古城四门与大街小巷本身免门票且全城实行无私家车步行化管理；若入内参观古城墙、日昇昌、平遥县衙、协同庆、文庙等22处国保文物景点须购125元通票（3日有效、实名刷证/护照，每点限入一次）。",
+      "intro_long_en": "Inscribed by UNESCO in 1997, Pingyao preserves an extraordinary 14th-to-19th-century Ming-Qing walled townscape and former banking capital of Imperial China. Entering the pedestrianized walled streets is free; visiting the 22 interior heritage monuments (City Wall, Rishengchang, County Yamen, Confucian Temple, etc.) requires the 125 CNY 3-day combo pass (one entry per site, passport required).",
+      "visit_minutes": 480,
+      "best_time_zh": "安排住古城内四合院客栈2晚，清晨07:00或入夜20:30后漫步避开白天旅行团",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_py_city_wall",
+      "city": "pingyao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "平遥古城墙",
+      "name_en": "Pingyao Ancient City Wall",
+      "aliases_zh": [
+        "平遥城墙",
+        "迎薰门城墙"
+      ],
+      "aliases_en": [
+        "Pingyao City Wall"
+      ],
+      "address_zh": "山西省晋中市平遥县古城迎薰门（南门）等城墙登城口",
+      "address_en": "South Gate (Yingxun Gate) & Perimeter Gates, Pingyao Ancient City, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/812/"
+        ]
+      },
+      "official_url": "https://pingyao888.cn/",
+      "sources": [
+        "https://pingyao888.cn/",
+        "https://whc.unesco.org/en/list/812/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "通票每点仅限进入一次，故建议挑晴朗黄昏时段一次性登城走精华段（南门至西门或东门）。",
+      "subcategory": "history",
+      "hours_zh": "约08:00-17:30（冬季）/18:30（夏秋季，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 125,
+        "closed_weekdays": [],
+        "booking_channel_zh": "持125元平遥古城通票核验登城（无单独城墙散票，限登一次）",
+        "booking_url": "https://pingyao888.cn/"
+      },
+      "intro_short_zh": "周长约6公里明洪武年完整砖砌古城墙，黄昏登城俯瞰满城灰瓦。",
+      "intro_short_en": "Intact 6 km Ming brick ramparts offering golden-hour views over grey tile rooftops.",
+      "intro_long_zh": "现存规制始建于明洪武三年（1370年），周长逾6公里、高约12米，设6座城门瓮城与72座敌楼，是中国保存最完整的明代县级砖石城垣之一。含于125元古城通票内且不单售，建议下午16:30左右由迎薰门（南门）登城，向西或向北俯瞰纵横棋盘街巷与落日余晖下的青砖灰瓦群落。",
+      "intro_long_en": "Built in 1370 during the early Ming Dynasty, Pingyao's massive 6 km earthen-and-brick perimeter wall features six barbican gates and 72 watchtowers. Included inside the 125 CNY 3-day city pass (no standalone wall ticket; single entry only)—climb at the South Gate about an hour before sunset for unforgettable rooftop vistas.",
+      "visit_minutes": 90,
+      "best_time_zh": "闭馆前1.5小时由迎薰门（南门）登城赏夕阳斜照古城灰瓦",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_py_county_yamen",
+      "city": "pingyao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "平遥县衙博物馆",
+      "name_en": "Pingyao County Government Office (Yamen Museum)",
+      "aliases_zh": [
+        "平遥县衙",
+        "古县衙"
+      ],
+      "aliases_en": [
+        "Pingyao Yamen",
+        "Ancient County Government Office"
+      ],
+      "address_zh": "山西省晋中市平遥县衙门街",
+      "address_en": "Yamen Street, Pingyao Ancient City, Jinzhong, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/812/"
+        ]
+      },
+      "official_url": "https://pingyao888.cn/",
+      "sources": [
+        "https://pingyao888.cn/",
+        "https://whc.unesco.org/en/list/812/",
+        "https://www.mct.gov.cn/whzx/ggtz/200606/t20060609_694678.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "含于古城通票不另收费；院落纵深大，建议预留1.5小时并可租借英文语音导览。",
+      "subcategory": "history",
+      "hours_zh": "约08:00-17:30（冬季）/18:30（夏秋季，以景区公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 125,
+        "closed_weekdays": [],
+        "booking_channel_zh": "含于125元平遥古城3日通票内（刷票及护照入内）",
+        "booking_url": "https://pingyao888.cn/"
+      },
+      "intro_short_zh": "中国现存规模最完整的六进古县衙，元代建筑遗存与古牢房俱全。",
+      "intro_short_en": "China's best-preserved imperial county office spanning six courtyards & historic jail.",
+      "intro_long_zh": "坐落古城西南衙门街，始建于北魏、定型于元明清，占地逾2.6万平方米，完整留存大门、仪门、大堂、宅门、二堂、内宅及后花园六进院落，以及中国极少见的古代县级牢狱与元代建筑遗存。是平遥古城通票中规模最大、最值得细看的核心古建群。",
+      "intro_long_en": "Covering over 26,000 sqm along Yamen Street, Pingyao's County Government Office is China's largest and most intact imperial magistrate compound, retaining six axial courtyards, ceremonial courtroom halls, magistrate living quarters, an intact Ming-Qing jailhouse, and a Yuan-era hall. Included in the 125 CNY city pass.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午09:00-11:00入内可看升堂民俗情景演示并避开午后团客",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_py_encore_pingyao",
+      "city": "pingyao",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《又见平遥》大型室内情境体验剧",
+      "name_en": "Encore Pingyao Immersive Walk-Through Drama",
+      "aliases_zh": [
+        "又见平遥",
+        "又见平遥剧场"
+      ],
+      "aliases_en": [
+        "See Pingyao Again",
+        "Encore Pingyao"
+      ],
+      "address_zh": "山西省晋中市平遥县顺城路又见平遥剧场（古城西门外）",
+      "address_en": "Encore Pingyao Theatre, Shuncheng Road (outside West Gate), Pingyao, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://tjj.shanxi.gov.cn/tjsj/sjxx/201909/t20190906_707733.shtml",
+      "sources": [
+        "https://tjj.shanxi.gov.cn/tjsj/sjxx/201909/t20190906_707733.shtml",
+        "https://swt.shanxi.gov.cn/ztzl/mtxx/202609/t20260904_10214467.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "对白以中文为主、无全程同步英文字幕，但视觉空间与表演极富感染力；未核剧场官网精确门牌故省略门牌并设 address_source: null。",
+      "subcategory": "immersive_show",
+      "hours_zh": "周二至周日常规两场14:00及19:00（旺季或加场），每周一例行休演（法定节假日除外）",
+      "hours_source": null,
+      "intro_short_zh": "王潮歌执导的行进式晋商血脉沉浸大剧，逢周一例行休演。",
+      "intro_short_en": "Acclaimed walk-through immersive Shanxi merchant drama; dark Mondays (238 CNY).",
+      "intro_long_zh": "由王潮歌执导、位于古城西门外专属黄土夯墙剧场内的大型室内情境体验剧，打破传统观众席，让观众跟随镖师与清末晋商家族穿越沙尘巷道、镖局、大院选妻与面食魂归等震撼空间场景。标准参考票价238元（不含在古城通票内），逢周一例行休演，演出前大半程需步行站立建议穿舒适平底鞋。",
+      "intro_long_en": "Directed by Wang Chaoge inside a purpose-built mud-brick theater outside Pingyao's West Gate, Encore Pingyao immerses audiences as walking participants inside a dramatic Qing-era tale of Jin merchant honor and escort warriors. Separate from the city pass (~238 CNY; closed Mondays; typically 14:00 & 19:00). Reading a short English synopsis beforehand greatly boosts enjoyment.",
+      "booking": "required",
+      "booking_channel_zh": "官方微信小程序“又见平遥”或授权旅游平台提前实名预订（选14:00或19:00场）",
+      "duration_minutes": 90,
+      "language_support": false,
+      "price_cny": 238,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_py_gucheng_hsr_station",
+      "city": "pingyao",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "平遥古城站（大西高铁站，距古城约7–10公里）",
+      "name_en": "Pingyao Gucheng High-Speed Railway Station (HSR)",
+      "aliases_zh": [
+        "平遥古城高铁站"
+      ],
+      "aliases_en": [
+        "Pingyaogucheng Station",
+        "Pingyao Ancient City HSR"
+      ],
+      "address_zh": "山西省晋中市平遥县洪善镇（大西高铁线）",
+      "address_en": "Hongshan Town, Pingyao County, Jinzhong, Shanxi (~7–10 km SW of Old Town)",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "12306、Wikivoyage 与 Reddit r/chinatravel 交叉核实车站距古城约7-10公里及108路/客栈接站攻略。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": [
+        {
+          "name": "平遥古城站站房",
+          "note_zh": "出站广场衔接108路公交（分南/北线往古城各门）、正规出租车队列及网约车区",
+          "note_en": "Forecourt connects to Bus 108 (to Old Town gates), metered taxi queues, and ride-hailing bays."
+        }
+      ],
+      "to_city_zh": [
+        "公交108路（南线/北线）往平遥古城各主要城门，约25-35分钟，经济实惠。",
+        "正规出租车或支付宝滴滴至古城南门/西门/北门约15-20分钟（参考20-30元），随后换乘城内观光电瓶车或步行入客栈。",
+        "强烈建议提前一天联系古城内预订的客栈确认是否提供接站服务，并核对距离客栈最近的城门（东/南/西/北门）。"
+      ],
+      "to_city_en": [
+        "Public Bus 108 (South/North branches) connects to Pingyao's main gates (~25–35 min).",
+        "Taxi or Didi takes ~15–20 min (~20–30 CNY) to the city gate nearest your inn.",
+        "Ask your courtyard guesthouse in advance about station pickup and which gate is closest to avoid dragging bags over cobblestones."
+      ],
+      "foreigner_tips_zh": [
+        "切勿轻信站外拉客黑车或声称“免费接站但须报团/买票”的非正规揽客人员，优先选滴滴或客栈直派车辆。",
+        "古城内石板路禁行外部汽车，抵达城门后可乘官方10元电瓶车或请客栈电瓶车接送行李。"
+      ],
+      "foreigner_tips_en": [
+        "Ignore touts outside the exit offering 'free rides' tied to tours; stick to Didi, official taxis, or your inn's driver.",
+        "Private cars cannot enter the ancient walls—confirm which gate is closest to your hotel and use official electric carts for heavy bags."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_py_pingyao_railway_station",
+      "city": "pingyao",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "平遥站（普速铁路站，紧邻古城西门步行可达）",
+      "name_en": "Pingyao Railway Station (Conventional Rail — Walkable to West Gate)",
+      "aliases_zh": [
+        "平遥火车站",
+        "平遥普速站"
+      ],
+      "aliases_en": [
+        "Pingyao Old Train Station"
+      ],
+      "address_zh": "山西省晋中市平遥县古城下西门外约700米",
+      "address_en": "Outside Lower West Gate (~700 m west of Old Town), Pingyao County, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "12306 与 Wikivoyage 核实双站区分及距西门步行距离。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": [
+        {
+          "name": "平遥站普速站房",
+          "note_zh": "紧邻古城西侧，轻装步行约10-15分钟入下西门，亦有出租车及公交衔接",
+          "note_en": "Small conventional station walkable in 10–15 min to Lower West Gate."
+        }
+      ],
+      "to_city_zh": [
+        "出站沿中都路向东步行约10-15分钟（约600-800米）直抵平遥古城下西门或北门。",
+        "携大件行李可在站前打车起步价约5分钟抵对应城门，再转古城观光电瓶车。"
+      ],
+      "to_city_en": [
+        "Walk east ~600–800 m (10–15 min) straight to Lower West Gate or North Gate.",
+        "With heavy bags, a 5-min base-fare taxi drops you at your hotel's nearest gate."
+      ],
+      "foreigner_tips_zh": [
+        "订票及返程离境务必分清“平遥站”（普速）与“平遥古城站”（高铁），两站相距约8公里。",
+        "太原往返平遥若乘普速约1.5小时、乘高铁抵平遥古城站仅约35分钟。"
+      ],
+      "foreigner_tips_en": [
+        "Verify your ticket carefully: 'Pingyao' is this walkable conventional station, whereas 'Pingyaogucheng' is the HSR station ~8 km away."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_py_rishengchang_bank",
+      "city": "pingyao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "日昇昌票号旧址（中国票号博物馆）",
+      "name_en": "Rishengchang Former Draft Bank (China's First Bank)",
+      "aliases_zh": [
+        "日昇昌",
+        "日升昌票号"
+      ],
+      "aliases_en": [
+        "Rishengchang Bank",
+        "Rishengchang Exchange Shop"
+      ],
+      "address_zh": "山西省晋中市平遥县古城西大街",
+      "address_en": "West Street, Pingyao Ancient City, Jinzhong, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/812/",
+          "https://www.mct.gov.cn/whzx/ggtz/200606/t20060609_694678.htm"
+        ]
+      },
+      "official_url": "https://pingyao888.cn/",
+      "sources": [
+        "https://pingyao888.cn/",
+        "https://whc.unesco.org/en/list/812/",
+        "https://www.mct.gov.cn/whzx/ggtz/200606/t20060609_694678.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "含于125元通票内不可单买；院落纵深紧凑，租用英文讲解器更能读懂密押防伪故事。",
+      "subcategory": "museum",
+      "hours_zh": "约08:00-17:30（冬季）/18:30（夏秋季，以景区公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 125,
+        "closed_weekdays": [],
+        "booking_channel_zh": "含于125元平遥古城3日通票内（实名核验入馆）",
+        "booking_url": "https://pingyao888.cn/"
+      },
+      "intro_short_zh": "1823年创立的中国第一家专营汇兑票号，“汇通天下”金融史地标。",
+      "intro_short_en": "China's first draft bank (est. 1823), pioneering nationwide remittance & cipher security.",
+      "intro_long_zh": "坐落平遥西大街、创立于清道光三年（1823年），开创中国“以汇票代现银、汇通天下”的金融先河，巅峰期分号遍布全国及海外商埠。三进清代深宅内完整复原柜台账房、掌柜客房、防伪水印密押汇票与屋顶防盗铁丝网，可与斜对面带地下金库的“协同庆钱庄”顺路串联参观。",
+      "intro_long_en": "Established in 1823 on West Street, Rishengchang was China's very first specialized draft bank—replacing perilous silver-bullion convoys with watermarked remittance notes and secret cipher codes across the empire. Its compact three-courtyard complex preserves historic counters, ledgers, and anti-theft rooftop wiring; pair with nearby Xietongqing's underground vault.",
+      "visit_minutes": 45,
+      "best_time_zh": "08:00-09:00首批入馆或16:30后参观，避开狭小院落里的旅行团拥堵",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_py_shuanglin_temple",
+      "city": "pingyao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "平遥双林寺（东方彩塑艺术宝库）",
+      "name_en": "Shuanglin Temple (UNESCO Painted Sculptures)",
+      "aliases_zh": [
+        "双林寺",
+        "双林寺彩塑艺术馆"
+      ],
+      "aliases_en": [
+        "Shuanglin Si",
+        "Shuanglin Temple Pingyao"
+      ],
+      "address_zh": "山西省晋中市平遥县桥头村北侧（距古城西南约6公里）",
+      "address_en": "Qiaotou Village (~6 km SW of Old Town), Pingyao County, Jinzhong, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/812/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/812/",
+      "sources": [
+        "https://whc.unesco.org/en/list/812/",
+        "https://pingyao888.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "淡旺季及修缮期票价约28-35元略有调整故 price_cny 留 null；明确标注千佛殿修缮动态防止旅客预期落差。",
+      "subcategory": "history",
+      "hours_zh": "旺季（5月1日-10月9日）08:00-18:30；淡季（10月10日-次年4月30日）08:00-17:30（闭馆前30分钟停售）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信公众号“平遥古城景区官方服务平台”或寺门售票处单独购票（不含在古城通票）",
+        "booking_url": "https://pingyao888.cn/"
+      },
+      "intro_short_zh": "距古城6公里的世遗古刹，珍藏逾2,000尊明代悬塑彩塑极品。",
+      "intro_short_en": "UNESCO temple 6 km SW of Pingyao safeguarding over 2,000 Ming painted sculptures.",
+      "intro_long_zh": "始创于北齐、现存建筑多为明代重修，与平遥古城同列世界文化遗产，殿内完好保存宋、元、明、清历代彩绘泥塑逾2,000尊——尤以自在观音、韦驮像与满壁悬塑惊艳全球美术史，被誉为“东方彩塑艺术宝库”。距古城车程约15分钟，需单独购票（参考28-35元）；注意千佛殿因文物保护工程实施半封闭修缮（预计至2028年9月），其余天王殿、释迦殿等仍极震撼。",
+      "intro_long_en": "Part of the Pingyao UNESCO World Heritage listing just 6 km southwest of town (~15 min by taxi), Shuanglin Temple houses over 2,000 astonishing Song-to-Ming painted clay sculptures—most famously the dynamic Weituo Guardian and Guanyin statues. Requires a separate ticket (~28–35 CNY). Note: Thousand-Buddha Hall is undergoing conservation repairs through ~Sept 2028; check current hall access before going.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午光线清亮适合透过殿门欣赏彩塑细节，殿内严禁闪光灯拍摄",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_py_south_street_ming_qing",
+      "city": "pingyao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "平遥南大街（明清一条街与市楼）",
+      "name_en": "South Street (Ming-Qing Street & Market Tower)",
+      "aliases_zh": [
+        "南大街",
+        "明清一条街",
+        "平遥市楼"
+      ],
+      "aliases_en": [
+        "Ming-Qing Street",
+        "Nan Dajie",
+        "Pingyao Market Tower"
+      ],
+      "address_zh": "山西省晋中市平遥县古城南大街",
+      "address_en": "South Street, Pingyao Ancient City, Jinzhong, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/812/"
+        ]
+      },
+      "official_url": "https://pingyao888.cn/",
+      "sources": [
+        "https://pingyao888.cn/",
+        "https://whc.unesco.org/en/list/812/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守零仿牌红线，选购平遥传统非遗推光漆器请选正规口碑工坊；街道完全免费。",
+      "subcategory": "street",
+      "hours_zh": "街道全天免费开放（沿街店铺与餐馆多为09:00-22:00营业，晚间红灯笼亮灯极美）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街道免费漫步；沿街协同庆钱庄、镖局等文保景点持古城通票入内",
+        "booking_url": null
+      },
+      "intro_short_zh": "清代“中国华尔街”古商街中轴，市楼红灯笼夜景最具平遥韵味。",
+      "intro_short_en": "Pingyao's lantern-lit Ming-Qing commercial spine anchored by the iconic Market Tower.",
+      "intro_long_zh": "平遥古城历史最繁华的中轴商街，清代曾云集票号、当铺、绸缎庄与镖局，素有古代“中国华尔街”之称。街道中央跨街而立的明清三层市楼覆盖黄绿琉璃瓦，是全城最经典地标。全街免费步行，入夜红灯笼点亮青石板街面后尤具电影感，也是品尝晋菜、推光漆器非遗工艺与老陈醋的核心地带。",
+      "intro_long_en": "Once the bustling financial spine of Qing China, South Street preserves two-story wooden shopfronts, escort agencies, traditional lacquerware boutiques, vinegar shops, and the glazed-tile Market Tower straddling the lane. Free to stroll 24/7—magical after dusk when red lanterns glow along the flagstones.",
+      "visit_minutes": 120,
+      "best_time_zh": "清晨07:00拍无人古街与市楼，或晚19:30-21:30赏红灯笼夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_py_wang_family_compound_link",
+      "city": "pingyao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "王家大院周边联动（晋中灵石县静升镇）",
+      "name_en": "Wang Family Compound Side-Trip (Lingshi County)",
+      "aliases_zh": [
+        "王家大院",
+        "灵石王家大院"
+      ],
+      "aliases_en": [
+        "Wang Family Grand Courtyard",
+        "Wangjia Dayuan"
+      ],
+      "address_zh": "山西省晋中市灵石县静升镇静升村（距平遥古城约35–40公里）",
+      "address_en": "Jingsheng Village, Jingsheng Town, Lingshi County, Jinzhong, Shanxi (~35–40 km S of Pingyao)",
+      "address_source": null,
+      "district_zh": "灵石县（跨县联动）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.mct.gov.cn/whzx/ggtz/200606/t20060609_694678.htm",
+          "https://tjj.shanxi.gov.cn/tjsj/sjxx/201909/t20190906_707733.shtml"
+        ]
+      },
+      "official_url": "https://tjj.shanxi.gov.cn/tjsj/sjxx/201909/t20190906_707733.shtml",
+      "sources": [
+        "https://tjj.shanxi.gov.cn/tjsj/sjxx/201909/t20190906_707733.shtml",
+        "https://www.mct.gov.cn/whzx/ggtz/200606/t20060609_694678.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "已明确注明属灵石县跨县联动；成人票淡旺季35-55元浮动故 price_cny 留 null。",
+      "subcategory": "history",
+      "hours_zh": "旺季（4月1日-10月31日）约08:30-17:30；淡季（11月1日-次年3月31日）约08:30-17:00（以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票口或主流平台购票（成人参考35-55元淡旺季浮动）",
+        "booking_url": null
+      },
+      "intro_short_zh": "距平遥约40公里的“民间故宫”，明清城堡式百院千房晋商大宅。",
+      "intro_short_en": "Fortress-like 'Folk Forbidden City' of 123 courtyards ~40 km south of Pingyao.",
+      "intro_long_zh": "行政上属灵石县静升镇，是全国重点文物保护单位及海内外建筑迷公认的平遥头号周边半日游。由高家崖、红门堡等依山而建的庞大城堡式民居群构成，高墙深巷与精湛砖雕、木雕、石雕叹为观止，规模远胜乔家大院。常见玩法是从平遥包车半日串联王家大院+张壁古堡或双林寺，亦可乘大西高铁一站至灵石东站打车前往。",
+      "intro_long_en": "Located 35–40 km south in Lingshi County, the Wang Family Compound dwarfs Qiao Family Courtyard with fortress-walled hillside residences (Gaojiaya and Hongmenbu) spanning over a hundred courtyards and intricate brick, wood, and stone carvings. Easily visited as a half-day private-car trip from Pingyao or via a 16-min bullet train to Lingshi East Station.",
+      "visit_minutes": 180,
+      "best_time_zh": "上午09:00出发避开团客，登上红门堡顶层城墙俯瞰“王”字形城堡全景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_py_yunjincheng_mansion",
+      "city": "pingyao",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "平遥云锦成公馆（晋商文化主题古院酒店）",
+      "name_en": "Pingyao Yunjincheng Mansion Hotel",
+      "aliases_zh": [
+        "云锦成公馆",
+        "云锦成大酒店"
+      ],
+      "aliases_en": [
+        "Yunjincheng Hotel Pingyao"
+      ],
+      "address_zh": "山西省晋中市平遥古城西大街（近日昇昌票号）",
+      "address_en": "West Street (near Rishengchang Bank), Pingyao Ancient City, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://en.pyyjc.cn/"
+        ]
+      },
+      "official_url": "https://en.pyyjc.cn/",
+      "sources": [
+        "https://en.pyyjc.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用OTA实时报价，price_band 留 null。",
+      "subcategory": "boutique_courtyard",
+      "intro_short_zh": "西大街核心地段明清晋商多进古院公馆，步行即达日昇昌与南大街。",
+      "intro_short_en": "Expansive multi-courtyard Jin-merchant mansion hotel on West Street near Rishengchang.",
+      "intro_long_zh": "雄踞平遥古城西大街核心位置、毗邻日昇昌票号旧址，由连片明清老院落修缮融汇而成，院内回廊曲径、雕梁画栋尽显晋商大宅气派，同时配备较为完备的现代客房设施与餐饮空间。提供独立英文官网展示与外宾护照入住登记服务，出门即核心景点带极为省腿。",
+      "intro_long_en": "Occupying a prime multi-courtyard historic mansion complex on West Street right near Rishengchang Bank, Yunjincheng blends grand Ming-Qing merchant architecture with modern guestroom amenities and an English official website—placing all key Pingyao landmarks steps from the front gate.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "具备独立英文官网与古城核心地段优势，外宾登记流程成熟",
+        "international_brand": null,
+        "evidence_zh": "酒店英文官网 en.pyyjc.cn 核实西大街核心位置与涉外接待服务",
+        "evidence": [
+          "https://en.pyyjc.cn/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_py_zhenguo_temple",
+      "city": "pingyao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "平遥镇国寺（五代木构建筑万佛殿）",
+      "name_en": "Zhenguo Temple (Five Dynasties Timber Architecture)",
+      "aliases_zh": [
+        "镇国寺",
+        "万佛殿"
+      ],
+      "aliases_en": [
+        "Zhenguo Si",
+        "Ten Thousand Buddhas Hall"
+      ],
+      "address_zh": "山西省晋中市平遥县城东北约12–15公里郝洞村",
+      "address_en": "Haodong Village (~12–15 km NE of Old Town), Pingyao County, Jinzhong, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/812/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/812/",
+      "sources": [
+        "https://whc.unesco.org/en/list/812/",
+        "https://pingyao888.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "修缮期与淡旺季票价约20-25元浮动故 price_cny 留 null；明确标注万佛殿修缮期至2027年9月。",
+      "subcategory": "history",
+      "hours_zh": "旺季（5月1日-10月9日）08:00-18:30；淡季（10月10日-次年4月30日）08:00-17:30（闭馆前30分钟停售）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信公众号“平遥古城景区官方服务平台”或现场售票处单独购票",
+        "booking_url": "https://pingyao888.cn/"
+      },
+      "intro_short_zh": "距古城东北约12公里世遗古寺，存千年五代木构建筑万佛殿。",
+      "intro_short_en": "UNESCO temple 12 km NE of Pingyao housing the rare 963 AD timber Buddha Hall.",
+      "intro_long_zh": "坐落平遥城东北郝洞村，与平遥古城、双林寺共同组成世界文化遗产。核心建筑万佛殿始建于五代北汉天会七年（公元963年），是全国现存最古老的稀世木结构古建筑之一，殿内同期五代彩塑亦属国宝孤例。距古城打车约25分钟，须单独购票（参考20-25元）；近期万佛殿正实施半封闭修缮（预计至2027年9月），出行前务必确认开放情况。",
+      "intro_long_en": "Located 12–15 km northeast of Pingyao as part of its UNESCO heritage listing, Zhenguo Temple's Ten Thousand Buddhas Hall (963 AD) is one of China's oldest surviving wooden structures, famed for monumental Five Dynasties bracket sets and contemporary polychrome statues. Separate ticket (~20–25 CNY); note the main hall is undergoing semi-enclosed conservation through ~Sept 2027.",
+      "visit_minutes": 60,
+      "best_time_zh": "建筑史爱好者可与双林寺安排半日包车联游，去前务必查万佛殿修缮开放公告",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

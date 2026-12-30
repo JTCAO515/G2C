@@ -5,7 +5,7 @@ Implements spec §2.1, §2.2, and §8 (#01, #03, #21, #24, #27):
   projected onto a canonical entity carrying `(canonical_id, city_key, adcode, admin_parent_chain,
   geo_version, leg_no)` resolved from `CanonicalGeoRegistry`.
 - **Two-tier canonical registry**:
-  - Tier 1: All 14 curated cities (639 verified places) loaded from `knowledge/places/*.v1.json`
+  - Tier 1: All 100 curated city packs (98 GB/T 2260 prefectures) loaded from `knowledge/places/*.v1.json`
     plus bounding-box cross-checks from `knowledge/places/city-boxes.amap.json`.
   - Tier 2: Dynamic per-turn Amap POI canonical whitelist derived strictly from verified 6-digit
     PRC GB/T 2260 `adcode` + finite coordinates inside China bounds and city bounding boxes (with
@@ -266,8 +266,9 @@ def _build_full_city_meta_tables() -> tuple[dict[str, CityAdminMeta], dict[str, 
         )
         by_key[ck] = meta
         by_slug.setdefault(slug, meta)
-    # Batch-1 curated destination pack slugs that map onto their GB/T 2260 prefecture city_keys
-    # (Jiuzhaigou County 513225 -> Aba CN_513200; Dunhuang City 620982 -> Jiuquan CN_620900).
+    # Curated destination pack slugs that map onto their GB/T 2260 prefecture city_keys
+    # (Batch 1: Jiuzhaigou -> Aba CN_513200, Dunhuang -> Jiuquan CN_620900;
+    #  Batch 4: 15 county-level / destination-slug packs mapping onto their prefecture city_keys).
     for dest_slug, ck, dest_names in (
         (
             'jiuzhaigou',
@@ -280,6 +281,96 @@ def _build_full_city_meta_tables() -> tuple[dict[str, CityAdminMeta], dict[str, 
             'CN_620900',
             {'zh': '敦煌', 'en': 'Dunhuang', 'ja': '敦煌', 'ko': '둔황',
              'fr': 'Dunhuang', 'es': 'Dunhuang', 'ru': 'Дуньхуан', 'de': 'Dunhuang'},
+        ),
+        (
+            'yiwu',
+            'CN_330700',
+            {'zh': '义乌', 'en': 'Yiwu', 'ja': '義烏', 'ko': '이우',
+             'fr': 'Yiwu', 'es': 'Yiwu', 'ru': 'Иу', 'de': 'Yiwu'},
+        ),
+        (
+            'pingyao',
+            'CN_140700',
+            {'zh': '平遥', 'en': 'Pingyao', 'ja': '平遥', 'ko': '핑야오',
+             'fr': 'Pingyao', 'es': 'Pingyao', 'ru': 'Пинъяо', 'de': 'Pingyao'},
+        ),
+        (
+            'yangshuo',
+            'CN_450300',
+            {'zh': '阳朔', 'en': 'Yangshuo', 'ja': '陽朔', 'ko': '양숴',
+             'fr': 'Yangshuo', 'es': 'Yangshuo', 'ru': 'Яншо', 'de': 'Yangshuo'},
+        ),
+        (
+            'daocheng',
+            'CN_513300',
+            {'zh': '稻城', 'en': 'Daocheng', 'ja': '稲城', 'ko': '다오청',
+             'fr': 'Daocheng', 'es': 'Daocheng', 'ru': 'Даочэн', 'de': 'Daocheng'},
+        ),
+        (
+            'qufu',
+            'CN_370800',
+            {'zh': '曲阜', 'en': 'Qufu', 'ja': '曲阜', 'ko': '취푸',
+             'fr': 'Qufu', 'es': 'Qufu', 'ru': 'Цюйфу', 'de': 'Qufu'},
+        ),
+        (
+            'wuyishan',
+            'CN_350700',
+            {'zh': '武夷山', 'en': 'Wuyishan', 'ja': '武夷山', 'ko': '우이산',
+             'fr': 'Wuyishan', 'es': 'Wuyishan', 'ru': 'Уишань', 'de': 'Wuyishan'},
+        ),
+        (
+            'fenghuang',
+            'CN_433100',
+            {'zh': '凤凰', 'en': 'Fenghuang', 'ja': '鳳凰', 'ko': '펑황',
+             'fr': 'Fenghuang', 'es': 'Fenghuang', 'ru': 'Фэнхуан', 'de': 'Fenghuang'},
+        ),
+        (
+            'shangrila',
+            'CN_533400',
+            {'zh': '香格里拉', 'en': 'Shangri-La', 'ja': 'シャングリラ', 'ko': '샹그릴라',
+             'fr': 'Shangri-La', 'es': 'Shangri-La', 'ru': 'Шангри-Ла', 'de': 'Shangri-La'},
+        ),
+        (
+            'tengchong',
+            'CN_530500',
+            {'zh': '腾冲', 'en': 'Tengchong', 'ja': '騰衝', 'ko': '텅충',
+             'fr': 'Tengchong', 'es': 'Tengchong', 'ru': 'Тэнчун', 'de': 'Tengchong'},
+        ),
+        (
+            'wuyuan',
+            'CN_361100',
+            {'zh': '婺源', 'en': 'Wuyuan', 'ja': '婺源', 'ko': '우위안',
+             'fr': 'Wuyuan', 'es': 'Wuyuan', 'ru': 'Уюань', 'de': 'Wuyuan'},
+        ),
+        (
+            'langzhong',
+            'CN_511300',
+            {'zh': '阆中', 'en': 'Langzhong', 'ja': '閬中', 'ko': '랑중',
+             'fr': 'Langzhong', 'es': 'Langzhong', 'ru': 'Ланчжун', 'de': 'Langzhong'},
+        ),
+        (
+            'dujiangyan',
+            'CN_510100',
+            {'zh': '都江堰', 'en': 'Dujiangyan', 'ja': '都江堰', 'ko': '두장옌',
+             'fr': 'Dujiangyan', 'es': 'Dujiangyan', 'ru': 'Дуцзянъянь', 'de': 'Dujiangyan'},
+        ),
+        (
+            'turpan',
+            'CN_650400',
+            {'zh': '吐鲁番', 'en': 'Turpan', 'ja': 'トルファン', 'ko': '투루판',
+             'fr': 'Tourfan', 'es': 'Turpán', 'ru': 'Турфан', 'de': 'Turfan'},
+        ),
+        (
+            'yanji',
+            'CN_222400',
+            {'zh': '延吉', 'en': 'Yanji', 'ja': '延吉', 'ko': '옌지',
+             'fr': 'Yanji', 'es': 'Yanji', 'ru': 'Яньцзи', 'de': 'Yanji'},
+        ),
+        (
+            'yining',
+            'CN_654000',
+            {'zh': '伊宁', 'en': 'Yining', 'ja': '伊寧', 'ko': '이닝',
+             'fr': 'Yining', 'es': 'Yining', 'ru': 'Инин', 'de': 'Yining'},
         ),
     ):
         parent = by_key.get(ck)
@@ -574,7 +665,7 @@ class Tier2AmapPoiInput:
 
 
 class CanonicalGeoRegistry:
-    """Immutable Tier 1 (14 curated cities, 639 places) + per-turn Tier 2 Amap POI whitelist."""
+    """Immutable Tier 1 (100 curated city packs) + per-turn Tier 2 Amap POI whitelist."""
 
     def __init__(
         self,

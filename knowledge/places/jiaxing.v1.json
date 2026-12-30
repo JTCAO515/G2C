@@ -1,0 +1,511 @@
+{
+  "version": "g2c-places.1",
+  "city": "jiaxing",
+  "places": [
+    {
+      "id": "pl_jx_marriott",
+      "city": "jiaxing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "嘉兴万豪酒店",
+      "name_en": "Jiaxing Marriott Hotel",
+      "aliases_zh": [
+        "万豪酒店嘉兴"
+      ],
+      "aliases_en": [
+        "Marriott Jiaxing"
+      ],
+      "address_zh": "浙江省嘉兴市南湖区秦逸路418号",
+      "address_en": "No. 418 Qinyi Road, Nanhu District, Jiaxing, Zhejiang",
+      "address_source": "official",
+      "district_zh": "南湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/hghjx-jiaxing-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/hghjx-jiaxing-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/hghjx-jiaxing-marriott-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "嘉兴市区同级国际品牌另可选嘉兴希尔顿酒店（南湖区云东路969号）。",
+      "subcategory": "international_hotel",
+      "intro_short_zh": "嘉兴主城区高标准国际五星酒店，配备室内泳池与行政酒廊",
+      "intro_short_en": "Full-service Marriott in downtown Jiaxing with an indoor pool and English service.",
+      "intro_long_zh": "嘉兴万豪酒店位于南湖区秦逸路418号，提供万豪品牌标准化的现代客房、健身中心、室内泳池与多语种礼宾服务，适合希望以嘉兴主城为据点、轻松辐射南湖、月河、西塘与海宁盐官的国际旅客。",
+      "intro_long_en": "Situated in Nanhu District, Jiaxing Marriott Hotel provides international dining, an indoor pool, and multilingual service standards for travelers using Jiaxing city as a hub for Nanhu Lake, Yuehe Old Street, and nearby water towns.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jx_puyuan_town",
+      "city": "jiaxing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "濮院时尚古镇",
+      "name_en": "Puyuan Fashion Historic Town",
+      "aliases_zh": [
+        "濮院古镇",
+        "桐乡濮院"
+      ],
+      "aliases_en": [
+        "Puyuan Ancient Town",
+        "Puyuan Town"
+      ],
+      "address_zh": "浙江省嘉兴市桐乡市濮院镇濮川大街233号",
+      "address_en": "No. 233 Puchuan Street, Puyuan Town, Tongxiang, Jiaxing, Zhejiang",
+      "address_source": "official",
+      "district_zh": "桐乡市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.puyuantown.com/"
+        ]
+      },
+      "official_url": "https://www.puyuantown.com/",
+      "sources": [
+        "https://www.puyuantown.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距桐乡站与乌镇均不远，适合与乌镇组成“双古镇两日游”。",
+      "subcategory": "street",
+      "hours_zh": "冬令（11-3月）09:00-22:00；夏令（4-10月）09:00-22:30（约21:30停止入场）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 120,
+        "closed_weekdays": [],
+        "booking_channel_zh": "濮院时尚古镇官网（puyuantown.com）或官方微信小程序预约",
+        "booking_url": "https://www.puyuantown.com/"
+      },
+      "intro_short_zh": "格局宏阔的宋韵江南古镇新地标，融合唐宋规制福善寺与古银杏树。",
+      "intro_short_en": "Expansive Song-style canal town blending grand temple courtyards and ancient ginkgos.",
+      "intro_long_zh": "濮院历史上以“日出万匹绸”闻名江南，修缮开放后的濮院时尚古镇体量宽敞疏朗，以宋代美学与禅意庭院为基调，核心亮点包括宋韵福善寺与近千年双银杏、北更楼与漱芳禅园，客流相较乌镇更从容，适合建筑摄影与慢节奏度假。",
+      "intro_long_en": "Historically famed as a silk-weaving powerhouse, the restored Puyuan Fashion Historic Town pairs spacious Song-dynasty timber aesthetics—highlighted by Fushan Temple's ancient ginkgo trees and Zen water gardens—with fashion exhibitions and lighter crowds than neighboring Wuzhen.",
+      "visit_minutes": 240,
+      "best_time_zh": "11月下旬至12月上旬福善寺古银杏金黄时节最为出片；四季傍晚夜景均佳。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jx_south_station",
+      "city": "jiaxing",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "嘉兴南站（沪昆高铁主力枢纽）",
+      "name_en": "Jiaxing South Railway Station (HSR Hub)",
+      "aliases_zh": [
+        "嘉兴高铁南站"
+      ],
+      "aliases_en": [
+        "Jiaxingnan Railway Station"
+      ],
+      "address_zh": "浙江省嘉兴市南湖区余新镇/长水街道清晖路（双溪路片区）",
+      "address_en": "Qinghui Road, Nanhu District, Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "南湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/leftTicket/init"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/leftTicket/init",
+      "sources": [
+        "https://kyfw.12306.cn/otn/leftTicket/init"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "前往乌镇请优先选桐乡站；前往西塘请优先选嘉善南站；前往嘉兴市区南湖/月河选嘉兴南站。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jx_tongxiang_station",
+      "city": "jiaxing",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "桐乡站（乌镇与濮院高铁接驳门户）",
+      "name_en": "Tongxiang Railway Station (HSR Gateway to Wuzhen & Puyuan)",
+      "aliases_zh": [
+        "桐乡高铁站",
+        "乌镇高铁站"
+      ],
+      "aliases_en": [
+        "Tongxiang HSR Station"
+      ],
+      "address_zh": "浙江省嘉兴市桐乡市高桥街道高桥大道（桐九公路附近）",
+      "address_en": "Gaoqiao Avenue, Gaoqiao Subdistrict, Tongxiang, Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "桐乡市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/leftTicket/init"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/leftTicket/init",
+      "sources": [
+        "https://kyfw.12306.cn/otn/leftTicket/init"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "携带大件行李的外籍游客建议直接打车或网约车直达乌镇西栅游客服务中心，避免K282+K350二次换乘。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jx_wufangzhai",
+      "city": "jiaxing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "五芳斋（建国南路老字号与南湖天地食坊）",
+      "name_en": "Wufangzhai (Flagship Jiaxing Zongzi House)",
+      "aliases_zh": [
+        "嘉兴五芳斋",
+        "五芳斋建国路总店"
+      ],
+      "aliases_en": [
+        "Wufangzhai Zongzi"
+      ],
+      "address_zh": "浙江省嘉兴市南湖区建国南路(及南湖路南湖天地门店)",
+      "address_en": "Jianguo South Road (and Nanhu Tiandi, Nanhu Road), Nanhu District, Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "南湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wufangzhai.com/investor-relations"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wufangzhai.com/investor-relations"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "国际旅客切记：含猪肉或蛋黄成分的粽子通常禁止携带入境海外多数国家/地区海关，建议在当地堂食享用。",
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "始于1921年的“江南粽子大王”中华老字号，主打现蒸蛋黄鲜肉粽。",
+      "intro_short_en": "Iconic 1921 heritage brand celebrated across China for freshly steamed zongzi.",
+      "intro_long_zh": "五芳斋创设于嘉兴老城，是中国最具代表性的百年粽子老字号。到访嘉兴建国南路总店或南湖天地门店，可品尝刚出锅糯润油香的招牌大肉粽、蛋黄肉粽与咸豆浆，体验正宗嘉禾早餐文化。",
+      "intro_long_en": "Founded in Jiaxing in 1921, Wufangzhai is synonymous with Chinese zongzi. Visiting its downtown Jiaxing restaurants lets travelers taste piping-hot braised pork and salted-egg-yolk sticky-rice dumplings straight from the steamer rather than supermarket packs.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jx_wuzhen_dongzha",
+      "city": "jiaxing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "乌镇东栅景区",
+      "name_en": "Wuzhen East Scenic Zone (Dongzha)",
+      "aliases_zh": [
+        "乌镇东栅",
+        "东栅",
+        "茅盾故居"
+      ],
+      "aliases_en": [
+        "Wuzhen Dongzha",
+        "East Gate Wuzhen"
+      ],
+      "address_zh": "浙江省嘉兴市桐乡市乌镇东大街（距西栅约1.5公里）",
+      "address_en": "East Street, Wuzhen Town, Tongxiang, Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "桐乡市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://m.ewuzhen.com/ticket/detail?ticketId=255761210962563074&parkId=214432045038940161"
+        ]
+      },
+      "official_url": "https://m.ewuzhen.com/ticket/detail?ticketId=255761210962563074&parkId=214432045038940161",
+      "sources": [
+        "https://m.ewuzhen.com/ticket/detail?ticketId=255761210962563074&parkId=214432045038940161"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "东栅无夜游项目；如仅有一天时间可购东西栅联票（约190元），若时间紧张且只选一处则优先西栅。",
+      "subcategory": "street",
+      "hours_zh": "夏令（5-9月）07:00-18:00；冬令（10-4月）07:00-17:30",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 110,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“乌镇旅游官方预订网”或东栅景区售票口",
+        "booking_url": "https://m.ewuzhen.com/ticket/detail?ticketId=255761210962563074&parkId=214432045038940161"
+      },
+      "intro_short_zh": "保留较多原住民烟火与民俗作坊的乌镇传统日游区",
+      "intro_short_en": "Daytime historic quarter of Wuzhen retaining local residents and Mao Dun's residence.",
+      "intro_long_zh": "相比偏重夜间度假的西栅，东栅更完整保留了乌镇原生态生活格局与历史展馆，涵盖现代作家茅盾故居、江南百床馆、三白酒坊与传统高杆船、皮影戏等民俗展示，适合上午安排半日游览后乘免费班车转赴西栅。",
+      "intro_long_en": "More compact and residential than Xizha, Wuzhen's East Scenic Zone focuses on daytime heritage sightseeing: the former residence of literary icon Mao Dun, the Hundred-Bed Museum, traditional Sanbai distillery, and live shadow-puppetry. Free shuttle buses connect East and West zones.",
+      "visit_minutes": 150,
+      "best_time_zh": "早07:30-09:30入园避开团队大巴，午后衔接西栅。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jx_wuzhen_waterside_resort",
+      "city": "jiaxing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "乌镇枕水度假酒店（西栅景区内）",
+      "name_en": "Wuzhen Waterside Resort (Inside Xizha)",
+      "aliases_zh": [
+        "枕水度假酒店"
+      ],
+      "aliases_en": [
+        "Waterside Resort Wuzhen"
+      ],
+      "address_zh": "浙江省嘉兴市桐乡市乌镇西栅景区女红街118号",
+      "address_en": "No. 118 Nühong Street, Wuzhen West Scenic Zone, Tongxiang, Jiaxing, Zhejiang",
+      "address_source": "official",
+      "district_zh": "桐乡市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.wuzhenwatersideresort.cn/"
+        ]
+      },
+      "official_url": "https://www.wuzhenwatersideresort.cn/",
+      "sources": [
+        "https://www.wuzhenwatersideresort.cn/",
+        "https://m.ewuzhen.com/ticket/detail?ticketId=255761210962563074&parkId=214432045038940161"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "旺季及周末房源紧俏，建议提前通过官方渠道预订并核对房费是否包含西栅门票。",
+      "subcategory": "boutique_hotel",
+      "intro_short_zh": "推窗见水巷的乌镇西栅旗舰度假酒店，享景区免费行李托运。",
+      "intro_short_en": "Flagship canal-side resort inside Wuzhen Xizha with luggage transfer from the gate.",
+      "intro_long_zh": "乌镇枕水度假酒店紧邻西市河南岸与游客服务中心，由江南传统水乡院落群改建而成，兼具现代卫浴暖气与临河古韵。住客无需拖行李走石板路（游客中心可托运至房间），更能独享清晨09:00前无日游团客的水乡晨雾。",
+      "intro_long_en": "Built across traditional courtyard residences along Xizha's main canal, Wuzhen Waterside Resort lets overnight guests experience lantern-lit evenings and misty pre-9:00 AM lanes before day-trippers arrive, with complimentary luggage forwarding from the main entrance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jx_wuzhen_xizha",
+      "city": "jiaxing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "乌镇西栅景区",
+      "name_en": "Wuzhen West Scenic Zone (Xizha)",
+      "aliases_zh": [
+        "乌镇西栅",
+        "西栅"
+      ],
+      "aliases_en": [
+        "Wuzhen Xizha",
+        "West Gate Wuzhen"
+      ],
+      "address_zh": "浙江省嘉兴市桐乡市乌镇西栅大街（乌镇西栅游客服务中心）",
+      "address_en": "Xizha Street, Wuzhen Town, Tongxiang, Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "桐乡市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://m.ewuzhen.com/ticket/detail?ticketId=255761210962563074&parkId=214432045038940161"
+        ]
+      },
+      "official_url": "https://m.ewuzhen.com/ticket/detail?ticketId=255761210962563074&parkId=214432045038940161",
+      "sources": [
+        "https://m.ewuzhen.com/ticket/detail?ticketId=255761210962563074&parkId=214432045038940161"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "从桐乡高铁站可乘K282路至乌镇汽车站，再换K350路直达西栅景区；景区实行统一严管，餐饮住宿均明码标价。",
+      "subcategory": "street",
+      "hours_zh": "09:00-22:00（西栅夜景亮灯一般至22:00左右，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 150,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“乌镇旅游官方预订网”（ewuzhen.com）或“乌镇旅游官方商城”小程序实名预订",
+        "booking_url": "https://m.ewuzhen.com/ticket/detail?ticketId=255761210962563074&parkId=214432045038940161"
+      },
+      "intro_short_zh": "中国管理标杆级江南水乡夜景目的地，12座小岛由70余座古石桥相连",
+      "intro_short_en": "China's best-managed Jiangnan water town resort zone, famed for glowing evening canals.",
+      "intro_long_zh": "乌镇西栅由十二座小岛与纵横水巷构成，拥有极佳的卫生秩序与清晰中英标识，非常适合首次到访中国的国际游客。区内汇集草木本色染坊、昭明书院、水上集市、木心美术馆及乌镇大剧院，入夜后沿河灯笼倒映水面，是江南水乡夜景的典范。",
+      "intro_long_en": "Comprising twelve canal-laced islets linked by over 70 stone bridges, Wuzhen's West Scenic Zone (Xizha) offers immaculate preservation, English signage, and seamless hospitality. Highlights include traditional indigo dye workshops, rowing-boat canals, Mu Xin Art Museum, and China's most celebrated lantern-lit water-town nightscape.",
+      "visit_minutes": 300,
+      "best_time_zh": "强烈建议下午15:00入园或入住景区内一晚，兼赏日落、夜景与次日清晨未开园前的静谧水巷。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jx_yuehe_district",
+      "city": "jiaxing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "月河历史街区（京杭大运河嘉兴段畔）",
+      "name_en": "Yuehe Historic District (Grand Canal Heritage Quarter)",
+      "aliases_zh": [
+        "月河老街",
+        "月河历史文化街区"
+      ],
+      "aliases_en": [
+        "Yuehe Old Street",
+        "Moon River Historic District"
+      ],
+      "address_zh": "浙江省嘉兴市南湖区中基路（京杭大运河畔）",
+      "address_en": "Zhongji Road (along the Grand Canal), Nanhu District, Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "南湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1443/maps/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/1443/maps/",
+      "sources": [
+        "https://whc.unesco.org/en/list/1443/maps/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": "街区全天24小时免费开放（商铺及展馆通常营业至约 21:00-22:00）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费开放，无需门票",
+        "booking_url": null
+      },
+      "intro_short_zh": "依京杭大运河而兴的嘉兴市中心活态老街，汇集水巷花鸟市与古酱园。",
+      "intro_short_en": "Jiaxing's atmospheric downtown canal quarter beside the UNESCO Grand Canal.",
+      "intro_long_zh": "月河因河道蜿蜒“其水弯曲抱城如月”得名，紧贴千年京杭大运河，是嘉兴市区保存最完整的明清鱼骨状街巷。街区内包含嘉兴粽子文化博物馆、花鸟古玩市集与运河游船码头，全天免票，适合嘉兴市区夜游觅食。",
+      "intro_long_en": "Named for the crescent-shaped canal hugging old Jiaxing along the UNESCO-listed Grand Canal, Yuehe Historic District preserves traditional fishbone alleys, stone bridges, a lively flower-and-bird market, the Zongzi Culture Museum, and lantern-lit canal restaurants—all with free entry.",
+      "visit_minutes": 120,
+      "best_time_zh": "傍晚至21:30亮灯游览，顺访街区内嘉兴粽子文化博物馆。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

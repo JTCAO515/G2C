@@ -1,0 +1,1029 @@
+{
+  "version": "g2c-places.1",
+  "city": "changsha",
+  "places": [
+    {
+      "id": "pl_cs_changsha_jiandu_museum",
+      "city": "changsha",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "长沙简牍博物馆",
+      "name_en": "Changsha Bamboo Slips Museum",
+      "aliases_zh": [
+        "简牍博物馆",
+        "走马楼吴简博物馆"
+      ],
+      "aliases_en": [
+        "Changsha Jiandu Museum",
+        "Bamboo and Wooden Slips Museum"
+      ],
+      "address_zh": "湖南省长沙市天心区白沙路92号",
+      "address_en": "No. 92 Baisha Road, Tianxin District, Changsha, Hunan",
+      "address_source": "official",
+      "district_zh": "天心区",
+      "nearest_metro": {
+        "station_zh": "南门口站",
+        "station_en": "Nanmenkou Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.chinajiandu.cn/",
+      "sources": [
+        "https://www.chinajiandu.cn/",
+        "https://www.chinajiandu.cn/News/Details/fw",
+        "https://www.hunan.gov.cn/hnszf/jxxx/hslv/c101474/202108/t20210827_20403927.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守官方独家免费红线（official_only: true, partner_links: false）；每日上午限2500人次、下午限1500人次，入口设免费行李寄存（16:30前取回）。",
+      "subcategory": "museum",
+      "hours_zh": "周三至周一09:00-17:00（16:30停止领票入馆），每周二及除夕、正月初一至初二闭馆",
+      "hours_source": "https://www.chinajiandu.cn/News/Details/fw",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          2
+        ],
+        "booking_channel_zh": "官方微信公众号免费实名预约或携有效证件原件现场领票",
+        "booking_url": "https://www.chinajiandu.cn/News/Details/fw"
+      },
+      "intro_short_zh": "专藏十万枚三国走马楼吴简的国家一级免费馆，罕见周一开放、周二闭馆。",
+      "intro_short_en": "Free national museum of 100,000 Three Kingdoms bamboo slips; open Mon, closed Tue.",
+      "intro_long_zh": "紧邻天心阁的国家一级专题博物馆，核心珍藏1996年长沙走马楼出土的十万余枚三国孙吴纪年竹木简牍（入选20世纪中国百项考古大发现），并展出西汉东汉简牍及长沙王后渔阳墓漆木器。官方永久免费开放，每天限流参观。与多数博物馆周一闭馆不同，本馆每周二闭馆、周一照常开放，极适合安排在周一行程中。",
+      "intro_long_en": "Beside Tianxin Pavilion, China's premier museum dedicated to ancient bamboo and wooden slips showcases over 100,000 Three Kingdoms Sun Wu administrative records unearthed at Zoumalou plus Western Han lacquerware. Admission is permanently free via official channels (bring passport). Unusually for China, it is OPEN on Mondays and CLOSED on Tuesdays—an ideal Monday backup when Hunan Museum is closed.",
+      "visit_minutes": 90,
+      "best_time_zh": "周一上午错峰参观（可完美填补湖南博物院周一闭馆空档），并顺步游览隔壁天心阁",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_changsha_south_station",
+      "city": "changsha",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "长沙南站",
+      "name_en": "Changsha South Railway Station",
+      "aliases_zh": [
+        "长沙火车南站",
+        "长沙高铁站"
+      ],
+      "aliases_en": [
+        "Changsha South HSR Station",
+        "Changshanan Station"
+      ],
+      "address_zh": "湖南省长沙市雨花区花侯路（长沙南站）",
+      "address_en": "Huahou Road, Yuhua District, Changsha, Hunan",
+      "address_source": null,
+      "district_zh": "雨花区",
+      "nearest_metro": {
+        "station_zh": "长沙火车南站",
+        "station_en": "Changsha South Railway Station",
+        "line": "2号线 / 4号线 / 长沙磁浮快线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.hncsmtr.com/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.hncsmtr.com/",
+        "https://www.hunan.gov.cn/hnyw/zwdt/201812/t20181207_5230197.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "湖南省政府官网核实磁浮快线全长18.55公里直连长沙南站与黄花机场；地铁支持支付宝/微信长沙地铁乘车码。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁2号线直达长沙火车站、五一广场（约25-30分钟）与橘子洲站，无需换乘。",
+        "地铁4号线直达阜埠河、湖南大学站（岳麓山南门及岳麓书院）。",
+        "东广场换乘长沙磁浮快线（全程18.55公里，单程约20分钟）直达长沙黄花国际机场。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 2 directly to Changsha Railway Station, Wuyi Square (~25–30 min), and Orange Isle.",
+        "Take Metro Line 4 directly to Hunan University Station for Yuelu Mountain South Gate and Yuelu Academy.",
+        "Board the Changsha Maglev Express at East Square (18.55 km, ~20 min) directly to Huanghua Airport (CSX)."
+      ],
+      "foreigner_tips_zh": [
+        "长沙南站（高铁站）与市中心的长沙站分属两站，购票与打车前务必核对票面站名，两站间乘地铁2号线直连约20分钟。",
+        "持12306购票所用护照原件走实名制核验/人工通道进站，节假日安检排队多建议提前45分钟抵站。"
+      ],
+      "foreigner_tips_en": [
+        "Do not confuse Changsha South (HSR) with central Changsha Station; Metro Line 2 links both directly in ~20 minutes.",
+        "Carry the original passport used for 12306 booking and allow 45+ minutes before departure during holidays."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_changsha_station",
+      "city": "changsha",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "长沙站",
+      "name_en": "Changsha Railway Station",
+      "aliases_zh": [
+        "长沙火车站"
+      ],
+      "aliases_en": [
+        "Changsha Train Station"
+      ],
+      "address_zh": "湖南省长沙市芙蓉区车站中路（长沙站）",
+      "address_en": "Chezhan Middle Road, Furong District, Changsha, Hunan",
+      "address_source": null,
+      "district_zh": "芙蓉区",
+      "nearest_metro": {
+        "station_zh": "长沙火车站",
+        "station_en": "Changsha Railway Station",
+        "line": "2号线 / 3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.hncsmtr.com/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.hncsmtr.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "城际场靠近东侧锦泰广场，普速场位于西侧老站房，乘城际或常益长动车请留意站内指示牌。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁2号线向西约3-4站即达五一广场商圈、太平老街及橘子洲，向东直达长沙南站。",
+        "地铁3号线贯通市区东北至西南片区（可达洋湖湿地与烈士公园周边换乘）。"
+      ],
+      "to_city_en": [
+        "Metro Line 2 runs west to Wuyi Square and Orange Isle in ~10 minutes, or east to Changsha South HSR Station.",
+        "Metro Line 3 connects northeast and southwest Changsha across the city."
+      ],
+      "foreigner_tips_zh": [
+        "部分赴张家界西站动车自长沙站（城际场/锦泰广场侧）发车，而多数南北主干高铁停长沙南站，购票务必看清站名与进站广场。",
+        "进站须携带12306实名购票护照原件，若闸机无法识读请走人工核验通道。"
+      ],
+      "foreigner_tips_en": [
+        "Some Zhangjiajie trains depart from Changsha Station's intercity side (Jintai Square) rather than Changsha South—check your ticket closely.",
+        "Bring your original booking passport and use staffed inspection lanes if e-gates cannot read it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_csx",
+      "city": "changsha",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "长沙黄花国际机场",
+      "name_en": "Changsha Huanghua International Airport",
+      "aliases_zh": [
+        "黄花机场",
+        "长沙机场"
+      ],
+      "aliases_en": [
+        "Changsha Airport",
+        "Huanghua Airport"
+      ],
+      "address_zh": "湖南省长沙市长沙县黄花镇长沙黄花国际机场",
+      "address_en": "Huanghua Town, Changsha County, Changsha, Hunan",
+      "address_source": null,
+      "district_zh": "长沙县",
+      "nearest_metro": {
+        "station_zh": "黄花机场T1T2站 / 磁浮机场站",
+        "station_en": "Huanghua Airport T1&T2 / Maglev Airport Station",
+        "line": "6号线 / 长沙磁浮快线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+          "https://www.hunan.gov.cn/hnszf/hnyw/zwdt/202412/t20241218_33527870.html"
+        ]
+      },
+      "official_url": "https://www.hunan.gov.cn/hnszf/hnyw/zwdt/202412/t20241218_33527870.html",
+      "sources": [
+        "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+        "https://www.nia.gov.cn/n897453/c1688948/content.html",
+        "https://www.hunan.gov.cn/hnszf/hnyw/zwdt/202412/t20241218_33527870.html",
+        "https://swt.hunan.gov.cn/swt/hnswt/85753/fdzdgknr/yw/202612/t20261221_663484898827143040.html",
+        "https://www.hunan.gov.cn/hnyw/zwdt/201812/t20181207_5230197.html",
+        "https://www.hncsmtr.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "csa.hnjcjt.com 仅提供 http 且返回403，故主官方来源优先采用湖南省政府、省商务厅2026年12月21日官方调度公告及国家移民管理局 HTTPS 权威页面。",
+      "hub_type": "airport",
+      "code": "CSX",
+      "terminals": [
+        {
+          "name": "T2航站楼",
+          "note_zh": "办理全部国际/港澳台航班与主力国内航班，设240小时过境免签边检通道，连廊衔接磁浮机场站与地铁6号线",
+          "note_en": "Handles all international/regional flights and major domestic routes, 240h transit immigration, plus direct corridors to Maglev and Metro Line 6."
+        },
+        {
+          "name": "T1航站楼",
+          "note_zh": "办理部分国内航班，与T2及地铁6号线黄花机场T1T2站相邻衔接（T3航站楼定于2027年10月28日转场投运）",
+          "note_en": "Handles select domestic flights adjacent to T2 and Metro Line 6 (new T3 terminal scheduled to open Oct 28, 2027)."
+        }
+      ],
+      "to_city_zh": [
+        "长沙磁浮快线（磁浮机场站→磁浮高铁站）：全长18.55公里，约20分钟直达长沙南高铁站，适合空铁联运或换乘地铁2/4号线。",
+        "长沙地铁6号线（黄花机场T1T2站）：一车直入城区并换乘1/2/3/4/5号线前往五一广场及岳麓区。",
+        "出租车/网约车至五一商圈约35-50分钟（视高峰路况）。"
+      ],
+      "to_city_en": [
+        "Changsha Maglev Express (18.55 km, ~20 min) links directly to Changsha South HSR Station for HSR or Metro Line 2/4 connections.",
+        "Metro Line 6 (Huanghua Airport T1&T2 Station) runs straight into urban Changsha with interchanges to Lines 1–5.",
+        "Taxi or DiDi to Wuyi Square takes roughly 35–50 minutes depending on traffic."
+      ],
+      "foreigner_tips_zh": [
+        "符合57国条件的旅客持240小时内联程机票可在T2边检申请240小时过境免签，覆盖湖南全省（含张家界）及跨省许可区域。",
+        "若行程衔接高铁前往张家界、桂林、武汉或广州，优先搭乘磁浮快线直达长沙南站比打车更稳定快捷。",
+        "2026年底至2027年秋仍使用T1/T2航站楼，请留意2027年10月28日T3转场节点公告。"
+      ],
+      "foreigner_tips_en": [
+        "Eligible citizens from 57 countries with confirmed onward tickets within 240 hours can apply for 10-day visa-free transit at T2 (covers Hunan including Zhangjiajie).",
+        "Transferring to high-speed rail? Take the Changsha Maglev Express straight to Changsha South Station to bypass road traffic.",
+        "Flights operate from T1/T2 through late 2026–2027 until the scheduled T3 transition on Oct 28, 2027."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_dufu_pavilion",
+      "city": "changsha",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "杜甫江阁",
+      "name_en": "Du Fu Pavilion (Dufu Jiangge)",
+      "aliases_zh": [
+        "长沙杜甫江阁"
+      ],
+      "aliases_en": [
+        "Dufu Pavilion",
+        "Du Fu River Pavilion"
+      ],
+      "address_zh": "湖南省长沙市天心区湘江中路二段108号",
+      "address_en": "No. 108 Section 2 of Xiangjiang Middle Road, Tianxin District, Changsha, Hunan",
+      "address_source": "official",
+      "district_zh": "天心区",
+      "nearest_metro": {
+        "station_zh": "南门口站 / 黄兴广场站",
+        "station_en": "Nanmenkou / Huangxing Square Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/201909/t20190910_5475088.html",
+      "sources": [
+        "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/201909/t20190910_5475088.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "湖南省文旅厅早期页面载旧票价12元，近年常规登阁成人票参考约18元，因未在最新S1官网核实最新调价及开放时段故 price_cny 与 hours_zh 留 null，以现场及官方公众号公示为准。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方微信公众号或现场窗口购登阁票（江边广场观赏外景与夜景免费）",
+        "booking_url": null
+      },
+      "intro_short_zh": "湘江东岸宏伟仿唐阁楼，纪念诗圣杜甫，入夜亮灯远眺橘子洲与岳麓山。",
+      "intro_short_en": "Tang-style riverside pavilion honoring poet Du Fu, glowing at night opposite Orange Isle.",
+      "intro_long_zh": "矗立于天心区湘江中路二段108号湘江风光带，为纪念晚年寓居湖湘的唐代诗圣杜甫而建，主阁高33米、飞檐斗拱气势恢宏，是长沙规模最大的仿唐建筑群。傍晚时分阁体亮灯倒映湘江，与隔江相望的橘子洲、岳麓山同框构成经典“山水洲城”画卷；江边外观免费，登阁观景与游览室内诗圣陈列需另购票。",
+      "intro_long_en": "Rising 33 meters on the east bank of the Xiang River at 108 Section 2 Xiangjiang Middle Road, this grand Tang-style wooden pavilion commemorates the Tang poet Du Fu's final years in Hunan. Admire its illuminated golden eaves from the free riverfront promenade at dusk with Orange Isle and Yuelu Mountain across the water, or purchase an entry ticket to climb inside for panoramic views.",
+      "visit_minutes": 60,
+      "best_time_zh": "傍晚日落前后18:00-20:30观赏亮灯瞬间与湘江夜景，可与坡子街、海信广场步行联动",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_grand_hyatt",
+      "city": "changsha",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "长沙君悦酒店",
+      "name_en": "Grand Hyatt Changsha",
+      "aliases_zh": [
+        "君悦酒店长沙"
+      ],
+      "aliases_en": [
+        "Grand Hyatt Changsha Hotel"
+      ],
+      "address_zh": "湖南省长沙市天心区湘江中路36号",
+      "address_en": "No. 36 Middle Xiangjiang Road, Tianxin District, Changsha, Hunan",
+      "address_source": "official",
+      "district_zh": "天心区",
+      "nearest_metro": {
+        "station_zh": "黄兴广场站 / 南门口站",
+        "station_en": "Huangxing Square / Nanmenkou Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/en-US/csxgh-grand-hyatt-changsha"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/grand-hyatt/en-US/csxgh-grand-hyatt-changsha",
+      "sources": [
+        "https://www.hyatt.com/grand-hyatt/en-US/csxgh-grand-hyatt-changsha"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不收录第三方实时房价，price_band 留 null；建议优先选择江景房型欣赏湘江与橘子洲夜景。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "直面橘子洲与湘江的凯悦旗舰奢华酒店，下楼即超级文和友、坡子街与杜甫江阁。",
+      "intro_short_en": "Riverfront Grand Hyatt facing Orange Isle, steps from Super Wenheyou & Pozi Street.",
+      "intro_long_zh": "位于天心区湘江中路36号高空楼层，客房与大堂直面湘江、橘子洲及岳麓山全景，楼下无缝连接海信广场与超级文和友，步行数分钟即达坡子街火宫殿、杜甫江阁及黄兴南路步行街。作为凯悦集团旗舰豪华酒店，全英语前台礼宾、国际信用卡支付与护照登记体验成熟。",
+      "intro_long_en": "Perched above Xiangjiang Middle Road directly facing Orange Isle and Yuelu Mountain, Grand Hyatt Changsha sits at the same riverfront complex as Hisense Plaza and Super Wenheyou, within an easy stroll of Pozi Street, Huo Gong Dian, and Du Fu Pavilion. Full World of Hyatt English concierge, passport check-in, and international card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "凯悦旗舰国际豪华标准，英语沟通与外宾接待流畅，一线江景视野在长沙极具口碑",
+        "international_brand": "World of Hyatt / Grand Hyatt",
+        "evidence_zh": "Hyatt 全球官网物业页（物业码 csxgh）核实天心区湘江中路36号地址与外宾直订支持",
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/en-US/csxgh-grand-hyatt-changsha"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_hunan_museum",
+      "city": "changsha",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "湖南博物院",
+      "name_en": "Hunan Museum",
+      "aliases_zh": [
+        "湖南省博物馆",
+        "湘博",
+        "马王堆汉墓博物馆"
+      ],
+      "aliases_en": [
+        "Hunan Provincial Museum",
+        "Mawangdui Han Tombs Museum"
+      ],
+      "address_zh": "湖南省长沙市开福区东风路50号",
+      "address_en": "No. 50 Dongfeng Road, Kaifu District, Changsha, Hunan",
+      "address_source": "official",
+      "district_zh": "开福区",
+      "nearest_metro": {
+        "station_zh": "烈士公园南站 / 文昌阁站",
+        "station_en": "Martyrs Park South / Wenchangge Station",
+        "line": "6号线 / 1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hnmuseum.com/en",
+          "https://www.hnmuseum.com/"
+        ]
+      },
+      "official_url": "https://www.hnmuseum.com/en",
+      "sources": [
+        "https://www.hnmuseum.com/",
+        "https://www.hnmuseum.com/en"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守 ADR-0018 官方独家场馆红线（partner_links: false, official_only: true），严防第三方加价代约；官网公告明确65周岁及以上老人等特定群体凭有效证件原件免预约入馆；部分临时特展另行售票。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（16:00停止入馆），每周一闭馆（法定节假日顺延，以馆方通告为准）",
+      "hours_source": "https://www.hnmuseum.com/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官网/官方微信/支付宝提前7天每晚20:00实名预约，支持护照",
+        "booking_url": "https://www.hnmuseum.com/en"
+      },
+      "intro_short_zh": "免费必看两千年前马王堆汉墓辛追夫人与素纱单衣，提前7天20:00官方实名抢票。",
+      "intro_short_en": "Free world-class museum of Mawangdui Han Tombs & Lady Dai; book 7d ahead at 20:00.",
+      "intro_long_zh": "中国顶级国家一级博物馆，坐落于东风路50号烈士公园旁。镇馆核心“长沙马王堆汉墓陈列”展出2100余年前惊世保存的辛追夫人湿尸、重仅49克的素纱单衣、T形帛画与漆器珍宝，另设“湖南人——三湘历史文化陈列”。基本陈列全程免费，须提前7天于每晚20:00通过官方渠道以护照实名预约，入馆务必携带护照原件。",
+      "intro_long_en": "Changsha's top cultural highlight displays the 2,100-year-old Mawangdui Han Dynasty Tombs—including preserved Lady Dai (Xin Zhui), the 49-gram gauze gown, T-shaped silk banner, and lacquerware. Permanent galleries are strictly FREE via official channels only: book 7 days ahead at 20:00 Beijing Time using your passport, and bring the original passport for entry (closed Mondays).",
+      "visit_minutes": 180,
+      "best_time_zh": "周二至周五09:00首场入馆直奔三楼马王堆展厅；若遇周一闭馆可先去长沙简牍博物馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_huogongdian",
+      "city": "changsha",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "火宫殿（坡子街总店）",
+      "name_en": "Huo Gong Dian (Fire Palace · Pozi Street Flagship)",
+      "aliases_zh": [
+        "长沙火宫殿",
+        "火宫殿坡子街店",
+        "乾元宫"
+      ],
+      "aliases_en": [
+        "Fire Palace Changsha",
+        "Huogongdian Pozi Street"
+      ],
+      "address_zh": "湖南省长沙市天心区坡子街127号",
+      "address_en": "No. 127 Pozi Street, Tianxin District, Changsha, Hunan",
+      "address_source": "official",
+      "district_zh": "天心区",
+      "nearest_metro": {
+        "station_zh": "黄兴广场站 / 五一广场站",
+        "station_en": "Huangxing Square / Wuyi Square Station",
+        "line": "1号线 / 2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.huogongdian.com/",
+      "sources": [
+        "https://www.huogongdian.com/",
+        "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/201909/t20190910_5475088.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "火宫殿官网与湖南省文旅厅官方页面双重核实1747年历史及坡子街127号总店地址；官网明确提醒认准直营总店，未在官网核实最新营业时间及人均价故留 null。",
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "始于1747年的坡子街火神庙中华老字号，一站尝遍长沙经典湘风小吃与正宗湘菜。",
+      "intro_short_en": "Historic 1747 temple-courtyard institution on Pozi St for stinky tofu & Hunan snacks.",
+      "intro_long_zh": "坐落于坡子街127号，前身为清乾隆年间祭祀火神祝融的乾元宫，集古戏台、庙宇与饮食于一体，被湖南省文旅厅誉为“湘风小吃的源头”。园内分“小吃王国”大厅与“湘菜首府”正餐楼，可一站品尝黑色臭豆腐、糖油粑粑、龙脂猪血、荷兰粉及剁椒鱼头等代表风味。游客量较大，口味偏传统稳健，亦可顺逛坡子街夜色。",
+      "intro_long_en": "Founded in 1747 as a Fire God temple at 127 Pozi Street, this time-honored courtyard complex blends temple gates, an antique opera stage, and Changsha's most famous snack hall. Visitors can sample black stinky tofu, sugar-oil rice cakes (tangyou baba), and classic sit-down Hunan dishes under one historic roof—free to enter, though busy at peak meal times.",
+      "cuisine_zh": "长沙传统小吃 / 经典湘菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_ifs_wuyi_square",
+      "city": "changsha",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "长沙国金中心IFS与五一商圈",
+      "name_en": "Changsha IFS & Wuyi Square Commercial District",
+      "aliases_zh": [
+        "长沙IFS",
+        "长沙国际金融中心",
+        "五一广场商圈",
+        "黄兴路步行街"
+      ],
+      "aliases_en": [
+        "Changsha International Finance Square",
+        "Wuyi Square"
+      ],
+      "address_zh": "湖南省长沙市芙蓉区解放西路188号",
+      "address_en": "188 Jiefang West Road, Furong District, Changsha, Hunan",
+      "address_source": "official",
+      "district_zh": "芙蓉区",
+      "nearest_metro": {
+        "station_zh": "五一广场站 / 黄兴广场站",
+        "station_en": "Wuyi Square / Huangxing Square Station",
+        "line": "1号线 / 2号线",
+        "exit": "五一广场站4号口 / 黄兴广场站1号口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.csifs.cn/en/contactus",
+          "https://www.csifs.cn/cn/contactus"
+        ]
+      },
+      "official_url": "https://www.csifs.cn/en/contactus",
+      "sources": [
+        "https://www.csifs.cn/",
+        "https://www.csifs.cn/cn/contactus",
+        "https://www.csifs.cn/en/contactus"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方中英文联系页 HTTP 200 实测核实解放西路188号、10:00-22:00营业时间及地铁出入口；楼上1号塔楼即长沙尼依格罗酒店。",
+      "subcategory": "mall",
+      "hours_zh": "周一至周日10:00-22:00",
+      "hours_source": "https://www.csifs.cn/cn/contactus",
+      "intro_short_zh": "华中顶流摩天旗舰商场，地铁1/2号线直达，7楼天台雕塑花园与五一商圈核心。",
+      "intro_short_en": "Central China's flagship luxury mall at Wuyi Square with rooftop sculpture garden.",
+      "intro_long_zh": "由九龙仓集团打造的长沙第一高楼商业地标，坐落于解放西路188号五一商圈核心，地铁五一广场站4号口与黄兴广场站1号口直通。汇聚国际一线奢侈品牌、潮流旗舰店、寰球餐饮与7楼露天雕塑花园（KAWS打卡地标），向南即无缝步入黄兴南路步行街与解放西夜生活带，国际信用卡与中英文导览支持完善。",
+      "intro_long_en": "Anchoring Wuyi Square at 188 Jiefang West Road (direct underground access from Wuyi Square Exit 4 and Huangxing Square Exit 1), Wharf Group's Changsha IFS is Central China's premier luxury mall. Browse global flagship boutiques, international dining, and the famous 7th-floor rooftop KAWS sculpture garden, then step right onto Huangxing Pedestrian Street and Jiefang West's vibrant nightlife.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_niccolo",
+      "city": "changsha",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "长沙尼依格罗酒店",
+      "name_en": "Niccolo Changsha",
+      "aliases_zh": [
+        "尼依格罗酒店长沙",
+        "长沙IFS尼依格罗酒店"
+      ],
+      "aliases_en": [
+        "Niccolo Hotel Changsha"
+      ],
+      "address_zh": "湖南省长沙市芙蓉区解放西路188号长沙国金中心1号塔楼",
+      "address_en": "Tower 1, Changsha IFS, 188 Jiefang West Road, Furong District, Changsha, Hunan",
+      "address_source": "official",
+      "district_zh": "芙蓉区",
+      "nearest_metro": {
+        "station_zh": "五一广场站",
+        "station_en": "Wuyi Square Station",
+        "line": "1号线 / 2号线",
+        "exit": "4号口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.niccolohotels.com/en/niccolo-changsha",
+          "https://www.niccolohotels.com/en/niccolo-changsha/contact-us"
+        ]
+      },
+      "official_url": "https://www.niccolohotels.com/en/niccolo-changsha",
+      "sources": [
+        "https://www.niccolohotels.com/en/niccolo-changsha",
+        "https://www.niccolohotels.com/en/niccolo-changsha/contact-us"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用第三方实时房价，price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "雄踞长沙IFS 1号塔楼云端之巅的奢华地标酒店，下楼即五一商圈与地铁枢纽。",
+      "intro_short_en": "Sky-high luxury landmark crowning Changsha IFS Tower 1 right above Wuyi Square.",
+      "intro_long_zh": "隶属九龙仓酒店集团旗下奢华品牌尼依格罗（GHA DISCOVERY成员），占据长沙国金中心IFS 1号塔楼云端高层，俯瞰湘江、橘子洲与全城天际线，标志性高空酒廊Bar 93与欣厨备受赞誉。下楼直通IFS商场与地铁五一广场站，距长沙南站约30分钟、黄花机场约40分钟车程，英语服务与国际卡支付完备。",
+      "intro_long_en": "Crowning Tower 1 of Changsha IFS at 188 Jiefang West Road, Wharf Hotels' Niccolo Changsha delivers sweeping cloud-level views over the Xiang River and skyline, acclaimed high-altitude dining and Bar 93, and direct elevator access into IFS Mall and Wuyi Square Metro (Lines 1 & 2). Roughly 30 min from Changsha South HSR and 40 min from CSX, with polished English hospitality and global card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "港资国际奢华品牌标杆，高空礼宾与全英文服务水准在长沙首屈一指",
+        "international_brand": "GHA DISCOVERY / Niccolo Hotels (Wharf Hotels)",
+        "evidence_zh": "Niccolo 全球英文官网及联系页（HTTP 200实测）核实IFS 1号塔楼地址与外宾接待",
+        "evidence": [
+          "https://www.niccolohotels.com/en/niccolo-changsha/contact-us"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_orange_isle",
+      "city": "changsha",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "橘子洲景区",
+      "name_en": "Orange Isle Scenic Area (Juzizhou)",
+      "aliases_zh": [
+        "橘子洲头",
+        "橘子洲公园"
+      ],
+      "aliases_en": [
+        "Orange Island",
+        "Tangerine Island",
+        "Juzizhou Park"
+      ],
+      "address_zh": "湖南省长沙市岳麓区橘子洲头（湘江江心洲）",
+      "address_en": "Orange Isle (middle of the Xiang River), Yuelu District, Changsha, Hunan",
+      "address_source": null,
+      "district_zh": "岳麓区",
+      "nearest_metro": {
+        "station_zh": "橘子洲站",
+        "station_en": "Juzizhou Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.csjzzjq.com/",
+      "sources": [
+        "https://www.csjzzjq.com/",
+        "https://whhlyt.hunan.gov.cn/whhlyt/news/wlyw/202304/t20230425_29323425.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "重要提示：节假日或汛期高水位期间橘子洲可能临时跳站不停地铁或闭园，出行前务必查“岳麓山橘子洲旅游区”官方当日通知；外宾小程序操作困难可持护照咨询现场游客中心。",
+      "subcategory": "park",
+      "hours_zh": "景区主体全天开放（分时入园预约时段与园内观光车运营时段以官方小程序当日公告为准）",
+      "hours_source": "https://www.csjzzjq.com/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“岳麓山橘子洲旅游区”提前3天每日00:00免费预约（观光小火车另购票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "湘江江心5A级狭长绿洲，地铁2号线直达，打卡青年毛泽东巨型雕塑与山水洲城全景。",
+      "intro_short_en": "Scenic 5A river island reached by Metro Line 2, famed for its monumental young Mao statue.",
+      "intro_long_zh": "横卧湘江江心的狭长冲积沙洲，自古以盛产美橘闻名，是长沙“山水洲城”最核心的城市名片。洲头矗立宏伟的青年毛泽东艺术雕塑，隔江东望现代摩天楼群、西眺巍峨岳麓山。景区免大门票，但必须通过微信“岳麓山橘子洲旅游区”提前3天免费实名预约；因沙洲狭长，地铁站往返洲头步行较远，园内环洲观光小火车（官网标20元/人起，具体以现场为准）极省脚力。",
+      "intro_long_en": "Stretching down the Xiang River, this 5A island is Changsha's signature landmark, crowned at its tip by the colossal Young Mao Zedong statue facing Yuelu Mountain and the downtown skyline. Entry is free with advance real-name booking (3 days ahead at midnight via the official WeChat mini-program; carry passport). Metro Line 2 stops mid-island; ride the sightseeing train to skip the ~6 km round-trip walk.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午08:30前或傍晚16:30后避开烈日与人流；可乘地铁2号线与五一广场或岳麓山同日串联",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_st_regis",
+      "city": "changsha",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "长沙瑞吉酒店",
+      "name_en": "The St. Regis Changsha",
+      "aliases_zh": [
+        "瑞吉酒店长沙"
+      ],
+      "aliases_en": [
+        "St Regis Changsha"
+      ],
+      "address_zh": "湖南省长沙市雨花区沙湾路289号运达中央广场",
+      "address_en": "Yunda Central Plaza, No. 289 Shawan Road, Yuhua District, Changsha, Hunan",
+      "address_source": "official",
+      "district_zh": "雨花区",
+      "nearest_metro": {
+        "station_zh": "长沙大道站 / 沙湾公园站",
+        "station_en": "Changsha Avenue / Shawan Park Station",
+        "line": "2号线 / 4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/csxxr-the-st-regis-changsha/overview/",
+          "https://whhlyt.hunan.gov.cn/whhlyt/english/Services/Hotels/202205/t20220531_24796734.html"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/csxxr-the-st-regis-changsha/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/csxxr-the-st-regis-changsha/overview/",
+        "https://whhlyt.hunan.gov.cn/whhlyt/english/Services/Hotels/202205/t20220531_24796734.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距五一广场乘地铁2号线约15分钟，更侧重高铁/机场便捷与静谧奢华；按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "毗邻长沙南高铁站的万豪顶奢瑞吉酒店，配标志性瑞吉管家与63层高空泳池。",
+      "intro_short_en": "Ultra-luxury St. Regis near Changsha South HSR with butler service & 63rd-floor pool.",
+      "intro_long_zh": "位于雨花区沙湾路289号运达中央广场高空楼层，距长沙南高铁站仅约10分钟车程（地铁2号线长沙大道站直连），往返黄花国际机场也较市中心江边更为快捷。配备188间典雅客房、63层高空天际泳池、特色餐饮及瑞吉专属管家服务，全英文官网直订、国际信用卡与外宾接待标准成熟。",
+      "intro_long_en": "Rising atop Yunda Central Plaza at 289 Shawan Road, The St. Regis Changsha sits just minutes from Changsha South HSR Station (two stops on Metro Line 2) and offers faster access to CSX Airport than riverfront hotels. Features 188 refined rooms, signature St. Regis Butler Service, a dramatic 63rd-floor sky pool, and full Marriott Bonvoy English booking and card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "万豪顶奢瑞吉管家体系，全英语前台与跨国商旅接待极其规范",
+        "international_brand": "Marriott Bonvoy / St. Regis",
+        "evidence_zh": "Marriott 全球官网物业页（csxxr）及湖南省文旅厅英文官网名录双重核实沙湾路289号地址",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/csxxr-the-st-regis-changsha/overview/",
+          "https://whhlyt.hunan.gov.cn/whhlyt/english/Services/Hotels/202205/t20220531_24796734.html"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_taiping_street",
+      "city": "changsha",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "太平老街",
+      "name_en": "Taiping Old Street",
+      "aliases_zh": [
+        "太平街",
+        "太平街历史文化街区",
+        "贾谊故居"
+      ],
+      "aliases_en": [
+        "Taiping Street",
+        "Taiping Historic Street"
+      ],
+      "address_zh": "湖南省长沙市天心区太平街（五一大道与解放西路之间）",
+      "address_en": "Taiping Street (between Wuyi Ave and Jiefang West Rd), Tianxin District, Changsha",
+      "address_source": null,
+      "district_zh": "天心区",
+      "nearest_metro": {
+        "station_zh": "五一广场站",
+        "station_en": "Wuyi Square Station",
+        "line": "1号线 / 2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/201909/t20190910_5475088.html",
+      "sources": [
+        "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/201909/t20190910_5475088.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "周末及节假日晚间人流极度密集，注意随身物品安全；贾谊故居常设每周一闭馆维护，具体以现场公告为准。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放（沿街店铺多为日间至晚间营业；街内贾谊故居按文物场馆时段免费开放）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费开放无需门票；参观街内贾谊故居请携带有效证件按现场指引进入",
+        "booking_url": null
+      },
+      "intro_short_zh": "历经两千年鱼骨街巷格局犹存的老长沙缩影，内藏西汉贾谊故居与湖湘小吃。",
+      "intro_short_en": "2,000-year-old fishbone-grid heritage lane housing Jia Yi's residence and Hunan snacks.",
+      "intro_long_zh": "位于五一广场西南侧，自战国楚汉时期起即为长沙古城核心肌理，青砖封火墙、麻石板路与明清老商号建筑保存完好。街区南端坐落着西汉名臣贾谊故居（长沙现存最古老的湖湘文化古迹，免费参观），沿街云集茶颜悦色、臭豆腐、糖油粑粑、独立书店与文创手作铺，兼具深厚历史底蕴与热烈市井烟火。",
+      "intro_long_en": "Just southwest of Wuyi Square, Taiping Street preserves Changsha's original 2,000-year-old fishbone alley grid lined with grey-brick fire walls and flagstone paving. Alongside vibrant snack stalls, teahouses, and indie boutiques, its southern end protects the Former Residence of Western Han statesman Jia Yi (free)—the city's oldest surviving cultural relic.",
+      "visit_minutes": 90,
+      "best_time_zh": "下午先安静游览贾谊故居与古戏台，傍晚17:30-21:00体验老街亮灯与小吃氛围（周末极拥挤）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_yuelu_academy",
+      "city": "changsha",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "岳麓书院",
+      "name_en": "Yuelu Academy",
+      "aliases_zh": [
+        "湖南大学岳麓书院",
+        "中国书院博物馆"
+      ],
+      "aliases_en": [
+        "Yuelu Shuyuan",
+        "Academy of Yuelu"
+      ],
+      "address_zh": "湖南省长沙市岳麓区麓山南路湖南大学内",
+      "address_en": "Hunan University, Lushan South Road, Yuelu District, Changsha, Hunan",
+      "address_source": null,
+      "district_zh": "岳麓区",
+      "nearest_metro": {
+        "station_zh": "湖南大学站",
+        "station_en": "Hunan University Station",
+        "line": "4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ylsy.hnu.edu.cn/wbly/cgdn/zxdp.htm"
+        ]
+      },
+      "official_url": "https://ylsy.hnu.edu.cn/",
+      "sources": [
+        "https://ylsy.hnu.edu.cn/",
+        "https://ylsy.hnu.edu.cn/wbly/cgdn/zxdp.htm",
+        "https://ylsy.hnu.edu.cn/wbly/cgdn/kfsj.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "岳麓书院门票与岳麓山景区免费预约分开办理；65周岁及以上老人免票，60-64岁老人及全日制本科及以下学生享半价20元（仍须实名预约）。",
+      "subcategory": "history",
+      "hours_zh": "5-10月07:50-17:30（17:40停入、18:00闭馆）；11-4月07:50-17:00（17:10停入、17:30闭馆）；春节常闭园三日",
+      "hours_source": "https://ylsy.hnu.edu.cn/wbly/cgdn/zxdp.htm",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 40,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“岳麓书院”提前4天（含当天）实名预约，支持护照，特殊情况可人工窗口购票",
+        "booking_url": "https://ylsy.hnu.edu.cn/wbly/cgdn/zxdp.htm"
+      },
+      "intro_short_zh": "北宋976年创立的“千年学府”四大书院之首，与爱晚亭、岳麓山无缝相连。",
+      "intro_short_en": "Millennium-old Song Dynasty academy (976 AD) inside Hunan University at Mount Yuelu.",
+      "intro_long_zh": "始建于北宋开宝九年（976年），历经宋元明清至现代湖南大学办学弦歌不绝逾千年，门前“惟楚有材，于斯为盛”名联传诵古今。书院保留赫曦台、讲堂、御书楼、文庙与清雅园林格局，内含中国书院博物馆。门票40元，须在官方微信“岳麓书院”提前4天实名预约（支持护照），后门步行数分钟即达爱晚亭并可登岳麓山。",
+      "intro_long_en": "Founded in 976 AD and still part of Hunan University today, Yuelu Academy is one of China's Four Great Ancient Academies. Stroll serene timber lecture halls, imperial book pavilions, gardens, and the Chinese Academy Museum. Admission is 40 CNY with advance real-name booking (4 days ahead via WeChat; passports accepted, staffed desk for special cases), exiting right toward Aiwan Pavilion on Yuelu Mountain.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午08:30-10:00先游书院避开旅行团，再从后门步行经爱晚亭登岳麓山",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cs_yuelu_mountain",
+      "city": "changsha",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "岳麓山风景名胜区与爱晚亭",
+      "name_en": "Yuelu Mountain Scenic Area & Aiwan Pavilion",
+      "aliases_zh": [
+        "岳麓山",
+        "爱晚亭",
+        "麓山景区"
+      ],
+      "aliases_en": [
+        "Mount Yuelu",
+        "Autumn-Admiring Pavilion"
+      ],
+      "address_zh": "湖南省长沙市岳麓区湘江西岸（岳麓山风景名胜区与爱晚亭）",
+      "address_en": "West Bank of the Xiang River, Yuelu District, Changsha, Hunan",
+      "address_source": null,
+      "district_zh": "岳麓区",
+      "nearest_metro": {
+        "station_zh": "湖南大学站（南门）/ 溁湾镇站（东门）",
+        "station_en": "Hunan University (South Gate) / Yingwanzhen (East Gate) Station",
+        "line": "4号线 / 2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://whhlyt.hunan.gov.cn/whhlyt/news/wlyw/202304/t20230425_29323425.html",
+      "sources": [
+        "https://whhlyt.hunan.gov.cn/whhlyt/news/wlyw/202304/t20230425_29323425.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景区官网旧域名 en.yls.hnyls.com 当前无法访问，主来源引用湖南省文旅厅官方公告；东门索道节假日排队较长，建议早到或步行登顶（约40-60分钟）。",
+      "subcategory": "park",
+      "hours_zh": "06:00-23:00（索道、滑道与观光车运营时段以景区当日公告为准）",
+      "hours_source": "https://whhlyt.hunan.gov.cn/whhlyt/news/wlyw/202304/t20230425_29323425.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“岳麓山橘子洲旅游区”提前3天每日00:00免费预约（索道/滑道/岳麓书院另收费）",
+        "booking_url": null
+      },
+      "intro_short_zh": "免费5A级湘江西岸名山，藏四大名亭爱晚亭、古麓山寺与俯瞰长沙城全景视角。",
+      "intro_short_en": "Free 5A forested hill across the Xiang River with Aiwan Pavilion & city skyline views.",
+      "intro_long_zh": "巍然耸立于湘江西岸，集自然林泉与湖湘文脉于一身，山脚坐落中国四大名亭之一爱晚亭（深秋红枫掩映如画）与千年古麓山寺，山顶观景台可俯瞰橘子洲与全城天际线。大门票免费，须提前3天于微信“岳麓山橘子洲旅游区”免费实名预约。经典省力路线为：地铁2号线溁湾镇站从东门乘敞开式索道或观光车上山，徒步下山途经爱晚亭与岳麓书院从南门出。",
+      "intro_long_en": "Overlooking the Xiang River and Orange Isle, Mount Yuelu blends gentle trails with rich heritage—including Aiwan Pavilion (famous for late-autumn maples) and ancient Lushan Temple. Entry is free with real-name booking (3 days ahead via WeChat; carry passport). For an easy route, ride the East Gate chairlift/shuttle (Line 2 Yingwanzhen), enjoy summit skyline views, and walk downhill past Aiwan Pavilion to Yuelu Academy.",
+      "visit_minutes": 180,
+      "best_time_zh": "11月下旬至12月上中旬赏爱晚亭红枫最美；日常推荐上午东门上、南门下无缝衔接岳麓书院",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

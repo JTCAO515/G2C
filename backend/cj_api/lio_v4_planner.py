@@ -1,4 +1,4 @@
-"""G2C v4 (Build 109 Phase 3-A) — Dual-Track Planning Engine (Tier 1 14-City Fast Track + Tier 2 Amap POI Dynamic Whitelist).
+"""G2C v4 (Build 109 Phase 3-A) — Dual-Track Planning Engine (Tier 1 100-City Fast Track + Tier 2 Amap POI Dynamic Whitelist).
 
 Implements Spec §2.1, §2.2, §4, §5, §7 Phase 3, and Adversarial Tests #01, #02, #03, #04, #21, #24, #25, #27:
 - **Zero-compromise `VERIFY_BEFORE_EMIT` iron rule**:
@@ -8,12 +8,12 @@ Implements Spec §2.1, §2.2, §4, §5, §7 Phase 3, and Adversarial Tests #01, 
   official-exclusive venue neutrality all pass atomically. If Day 1 is valid while Day 3 violates
   cross-city rules or suffers a supplier drop, the ENTIRE plan fails closed (`verified=False`,
   `verified_block_count=0`, `rendered=None`, `downgraded_to_consult=False`, Case #24).
-- **Tier 1 Fast Track (14 curated cities, 639 verified places; budget 2.5–4.5s)**:
+- **Tier 1 Fast Track (100 curated city packs / 98 prefectures; budget 2.5–4.5s)**:
   Cached, SHA-256 version-stamped read-only index over `knowledge/places/*.v1.json` +
   `knowledge/attractions/booking-rules.v1.json`. Deterministic local feasibility solver (hard
   constraints first -> soft preference ranking -> fixed tie-break order) + <=120-token compact
   candidate selection vector codec (`encode_compact_vector` / `decode_compact_vector`).
-- **Tier 2 Long-Tail & Custom Track (all-China coverage outside 14 cities or niche venues; budget 4.0–6.0s)**:
+- **Tier 2 Long-Tail & Custom Track (all-China coverage outside curated Tier 1 cities or sparse/niche venues; budget 4.0–6.0s)**:
   Injectable `AmapPoiLookupPort` strictly wrapped by `MeteringBudgetGatePort` (every outbound
   call pre-checked & reserved before hitting Amap; impossible to bypass; explicit error on failure
   with ZERO silent supplier switching or legacy-chain fallback). Concurrent fan-out populates a
@@ -868,7 +868,7 @@ class Tier1PlaceRecord:
 
 
 class Tier1CatalogIndex:
-    """Immutable, version-stamped read-only index of all 14 curated Tier 1 cities (639 places)."""
+    """Immutable, version-stamped read-only index of all 100 curated Tier 1 city packs (98 prefectures)."""
 
     def __init__(
         self,
@@ -912,6 +912,34 @@ class Tier1CatalogIndex:
         except ValueError:
             return False
         return ck in self._by_city
+
+    def has_curated_itinerary_coverage(
+        self,
+        city_key_or_slug: str,
+        *,
+        min_visits: int = 1,
+        require_hub: bool = False,
+    ) -> bool:
+        """True iff the curated catalog holds enough verified visitable places (and hub if needed) for a Tier 1 plan.
+
+        Sparse official-hotel-only or single-attraction city packs (e.g., Hohhot CN_150100, Xining CN_630100,
+        or 1-attraction provincial capitals on multi-day itineraries) remain indexed in `self._by_city` for
+        lookup/entity grounding while returning False here so `DualTrackPlanner` routes those itineraries
+        cleanly to metered `tier2_amap` rather than failing on insufficient Tier 1 sightseeing candidates.
+        """
+        try:
+            ck = city_key_for_slug(city_key_or_slug)
+        except ValueError:
+            return False
+        recs = self._by_city.get(ck)
+        if not recs:
+            return False
+        visits = sum(1 for r in recs if r.category in ('attraction', 'experience', 'shopping'))
+        if visits < max(1, min_visits):
+            return False
+        if require_hub and not any(r.category == 'hub' for r in recs):
+            return False
+        return True
 
     def get(self, canonical_id: str) -> Tier1PlaceRecord | None:
         return self._records.get(canonical_id)
@@ -2276,7 +2304,7 @@ def _soft_score(
 
 
 class DualTrackPlanner:
-    """Build 109 Phase 3-A Dual-Track Planning Engine (Tier 1 14-city + Tier 2 Amap POI)."""
+    """Build 109 Phase 3-A Dual-Track Planning Engine (Tier 1 100-city + Tier 2 Amap POI)."""
 
     def __init__(
         self,
@@ -2299,14 +2327,25 @@ class DualTrackPlanner:
     def official_gate(self) -> OfficialExclusiveNeutralityGate:
         return self._catalog.official_gate
 
+    def _leg_min_curated_visits(self, request: DualTrackPlanRequest, leg: DualTrackLegRequest | PlanLegSpec, pace: PaceProfile) -> int:
+        if request.mode == 'compare':
+            return 1
+        day_count = max(1, len(leg.days))
+        return max(1, (day_count - 1) * pace.stops_per_day + 1)
+
     def select_track(self, request: DualTrackPlanRequest) -> PlanningTrack:
-        """Route between Tier 1 (14 curated cities, 639 places) and Tier 2 (Amap POI dynamic whitelist)."""
+        """Route between Tier 1 (curated cities with sufficient itinerary coverage) and Tier 2 (Amap POI dynamic whitelist)."""
         if request.force_tier2:
             return 'tier2_amap'
+        pace = extract_pace_profile_from_source(request.pace)
+        require_hub = request.mode == 'multi_leg' and len(request.legs) > 1
         for leg in request.legs:
             if leg.custom_queries:
                 return 'tier2_amap'
-            if not self._catalog.has_city(leg.city_key):
+            min_visits = self._leg_min_curated_visits(request, leg, pace)
+            if not self._catalog.has_curated_itinerary_coverage(
+                leg.city_key, min_visits=min_visits, require_hub=require_hub
+            ):
                 return 'tier2_amap'
         for cid in request.must_include_ids:
             if cid.startswith('amap:') or self._catalog.get(cid) is None:
@@ -3313,11 +3352,15 @@ class DualTrackPlanner:
                 )
 
             amap_queries: list[tuple[str, str, str | None]] = []
+            require_hub = request.mode == 'multi_leg' and len(legs) > 1
             for raw_leg, norm_leg in zip(request.legs, legs):
+                min_visits = self._leg_min_curated_visits(request, norm_leg, pace)
                 if raw_leg.custom_queries:
                     for q in raw_leg.custom_queries:
                         amap_queries.append((norm_leg.city_key, q, raw_leg.region_adcode))
-                elif request.force_tier2 or not self._catalog.has_city(norm_leg.city_key):
+                elif request.force_tier2 or not self._catalog.has_curated_itinerary_coverage(
+                    norm_leg.city_key, min_visits=min_visits, require_hub=require_hub
+                ):
                     # P1-2: force_tier2=True MUST genuinely execute metered Amap queries (never silently 0-call Tier 1!)
                     amap_queries.append((norm_leg.city_key, '景点', raw_leg.region_adcode))
                     amap_queries.append((norm_leg.city_key, '美食', raw_leg.region_adcode))

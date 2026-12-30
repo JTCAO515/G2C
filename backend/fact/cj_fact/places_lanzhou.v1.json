@@ -1,0 +1,334 @@
+{
+  "version": "g2c-places.1",
+  "city": "lanzhou",
+  "places": [
+    {
+      "id": "pl_lz_crowne_plaza",
+      "city": "lanzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "兰州皇冠假日酒店",
+      "name_en": "Crowne Plaza Lanzhou",
+      "aliases_zh": [
+        "兰州滨河皇冠假日"
+      ],
+      "aliases_en": [
+        "Crowne Plaza Lanzhou by IHG"
+      ],
+      "address_zh": "甘肃省兰州市城关区北滨河东路1号",
+      "address_en": "No. 1 North Binhe East Road, Chengguan District, Lanzhou, Gansu, 730046, China",
+      "address_source": "official",
+      "district_zh": "城关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/lanzhou/lhwln/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/lanzhou/lhwln/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/us/en/lanzhou/lhwln/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "请注意区分主城区的“兰州皇冠假日酒店”与兰州新区的“兰州新区皇冠假日酒店”。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "位于黄河北岸北滨河东路的IHG皇冠假日酒店，涉外接待经验丰富。",
+      "intro_short_en": "An established IHG upscale riverside hotel on the north bank of the Yellow River.",
+      "intro_long_zh": "兰州皇冠假日酒店地处城关区北滨河东路1号，紧邻黄河与城关黄河大桥，视野开阔，方便前往中山桥、白塔山及城关核心商圈。提供IHG官方英文预订渠道与规范涉外入住接待。",
+      "intro_long_en": "Set at No. 1 North Binhe East Road facing downtown across the Yellow River, Crowne Plaza Lanzhou offers reliable IHG international hospitality, spacious river-facing rooms, and straightforward access to Zhongshan Bridge.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lz_gansu_museum",
+      "city": "lanzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "甘肃省博物馆",
+      "name_en": "Gansu Provincial Museum",
+      "aliases_zh": [
+        "甘博",
+        "甘肃博物馆"
+      ],
+      "aliases_en": [
+        "Gansu Museum"
+      ],
+      "address_zh": "甘肃省兰州市七里河区西津西路3号",
+      "address_en": "No. 3 Xijin West Road, Qilihe District, Lanzhou, Gansu",
+      "address_source": "official",
+      "district_zh": "七里河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gansumuseum.com/"
+        ]
+      },
+      "official_url": "https://www.gansumuseum.com/",
+      "sources": [
+        "https://www.gansumuseum.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外籍旅客须携带护照原件核验入馆；一楼文创区人气极高。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止约票，16:30停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信服务号“甘肃省博物馆”或“这里是甘博”提前1-3天实名免费预约",
+        "booking_url": "https://www.gansumuseum.com/"
+      },
+      "intro_short_zh": "丝绸之路文物重镇，收藏中国旅游标志“铜奔马（马踏飞燕）”与马家窑彩陶。",
+      "intro_short_en": "Silk Road flagship museum housing the bronze Flying Horse of Wuwei and painted pottery.",
+      "intro_long_zh": "甘肃省博物馆坐落于七里河区西津西路（对面为兰州中心），常设丝绸之路文明、甘肃彩陶、佛教艺术及古生物化石展厅。馆藏国宝东汉“铜奔马”及汉代仪仗车马俑吸引大量海内外游客，旺季预约极为抢手。",
+      "intro_long_en": "Located across from Lanzhou Center in Qilihe District, Gansu Provincial Museum is one of Northwest China's most important museums. Its galleries showcase Neolithic Majiayao painted pottery, Silk Road trade artifacts, Buddhist art, and the celebrated Eastern Han bronze Flying Horse of Wuwei.",
+      "visit_minutes": 180,
+      "best_time_zh": "暑期及节假日务必提前放票时预约上午场次",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lz_hilton",
+      "city": "lanzhou",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "兰州希尔顿酒店",
+      "name_en": "Hilton Lanzhou City Center",
+      "aliases_zh": [
+        "兰州盛达希尔顿酒店"
+      ],
+      "aliases_en": [
+        "Hilton Lanzhou"
+      ],
+      "address_zh": "甘肃省兰州市城关区天水中路3号",
+      "address_en": "No. 3 Tianshui Middle Road, Chengguan District, Lanzhou, Gansu, 730013, China",
+      "address_source": "official",
+      "district_zh": "城关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en-gb/hotels/lhwtrhi-hilton-lanzhou-city-center/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en-gb/hotels/lhwtrhi-hilton-lanzhou-city-center/",
+      "sources": [
+        "https://www.hilton.com/en-gb/hotels/lhwtrhi-hilton-lanzhou-city-center/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外卡支付与房型权益以希尔顿官网预订页为准。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "城关中心区天水中路的高层希尔顿酒店，坐拥全城天际线视野，交通枢纽衔接顺畅。",
+      "intro_short_en": "A soaring Hilton hotel on central Tianshui Middle Road offering skyline panoramas.",
+      "intro_long_zh": "兰州希尔顿酒店位于城关区核心干道天水中路3号，高层客房可俯瞰兰州市区与南北两山轮廓，临近兰州站与东方红广场方向。支持希尔顿官方英文预订与规范国际旅客登记服务。",
+      "intro_long_en": "Situated on central Tianshui Middle Road in Chengguan District, Hilton Lanzhou City Center delivers panoramic valley views, Hilton international service standards, and convenient access to Lanzhou Railway Station and downtown dining.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lz_hyatt_regency",
+      "city": "lanzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "兰州凯悦酒店",
+      "name_en": "Hyatt Regency Lanzhou",
+      "aliases_zh": [
+        "凯悦兰州",
+        "滨河凯悦"
+      ],
+      "aliases_en": [
+        "Hyatt Lanzhou"
+      ],
+      "address_zh": "甘肃省兰州市城关区南滨河东路501号",
+      "address_en": "No. 501 South Binhe East Road, Chengguan District, Lanzhou, Gansu, China",
+      "address_source": "official",
+      "district_zh": "城关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/hyatt-regency/en-US/lhwrl-hyatt-regency-lanzhou/rooms/RGXX"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/hyatt-regency/en-US/lhwrl-hyatt-regency-lanzhou/rooms/RGXX",
+      "sources": [
+        "https://www.hyatt.com/hyatt-regency/en-US/lhwrl-hyatt-regency-lanzhou/rooms/RGXX"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外卡支付类型与入住押金政策以凯悦官网预订页说明为准。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "矗立于南滨河东路黄河岸边的凯悦直营高空河景酒店，毗邻水车博览园。",
+      "intro_short_en": "Modern riverside Hyatt Regency tower along Nanbinhe East Road with Yellow River views.",
+      "intro_long_zh": "兰州凯悦酒店紧贴南滨河东路黄河风情线，临近水车博览园与城关核心区，高楼层河景房可俯瞰黄河奔流与北山景观。作为凯悦旗下主力物业，提供标准英文官网预订与完善的国际旅客服务。",
+      "intro_long_en": "Positioned directly along the southern embankment of the Yellow River near Waterwheel Expo Park, Hyatt Regency Lanzhou pairs dramatic river-valley panoramas with Hyatt's international dining, concierge, and English booking standards.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lz_mazilu",
+      "city": "lanzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "马子禄牛肉面（大众巷总店）",
+      "name_en": "Mazilu Beef Noodles (Dazhong Lane Flagship)",
+      "aliases_zh": [
+        "马子禄",
+        "兰州牛肉面老字号"
+      ],
+      "aliases_en": [
+        "Mazilu Lanzhou Lamian"
+      ],
+      "address_zh": "甘肃省兰州市城关区大众巷",
+      "address_en": "Dazhong Lane, Chengguan District, Lanzhou, Gansu",
+      "address_source": null,
+      "district_zh": "城关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://lanzhou-lamian.com/zh/"
+        ]
+      },
+      "official_url": "https://lanzhou-lamian.com/zh/",
+      "sources": [
+        "https://lanzhou-lamian.com/zh/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "切记兰州老牌牛肉面馆多于下午14:00前后收摊，晚餐时段请勿扑空。",
+      "subcategory": "snacks",
+      "hours_zh": "06:30-14:00（传统早午市，具体收摊时间以门店当日售罄情况为准）",
+      "hours_source": null,
+      "intro_short_zh": "百年中华老字号兰州牛肉面特级店，汤清肉烂、辣油醇香，需在早午市打卡。",
+      "intro_short_en": "Century-old Lanzhou hand-pulled beef noodle institution famous for morning bowls.",
+      "intro_long_zh": "马子禄牛肉面是兰州最具历史声望的中华老字号牛肉面代表，坚守“一清二白三红四绿五黄”标准，现场可自选毛细、细、二细、韭叶、宽等不同面型，搭配卤牛肉与凉菜，是抵达兰州的第一碗必吃仪式感。",
+      "intro_long_en": "As Lanzhou's most celebrated heritage beef-noodle brand, Mazilu crafts aromatic, crystal-clear beef broth over freshly hand-pulled noodles cut to your chosen thickness—from hair-thin (maoxi) to flat ribbons—garnished with radish, cilantro, and fragrant chili oil.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lz_zhongchuan_airport",
+      "city": "lanzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "兰州中川国际机场（T3航站楼及中川机场东站）",
+      "name_en": "Lanzhou Zhongchuan International Airport (LHW / Terminal 3)",
+      "aliases_zh": [
+        "中川机场T3",
+        "中川机场东站",
+        "LHW"
+      ],
+      "aliases_en": [
+        "Lanzhou Airport",
+        "LHW Airport",
+        "Zhongchuan Airport East Station"
+      ],
+      "address_zh": "甘肃省兰州市皋兰县机场大道59号（兰州新区）",
+      "address_en": "No. 59 Airport Avenue, Gaolan County (Lanzhou New Area), Lanzhou, Gansu",
+      "address_source": "official",
+      "district_zh": "皋兰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.stdaily.com/web/gdxw/2025-03/21/content_312897.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.stdaily.com/web/gdxw/2025-03/21/content_312897.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "购城际火车票请务必搜索新车站名“中川机场东站”，切勿误搜已停用的老站名；另有1/2/3/5号线机场大巴通往市区。",
+      "hub_type": "airport",
+      "code": "LHW",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -1,0 +1,873 @@
+{
+  "version": "g2c-places.1",
+  "city": "jingdezhen",
+  "places": [
+    {
+      "id": "pl_jdz_ancient_kiln_folk_customs",
+      "city": "jingdezhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "景德镇古窑民俗博览区（国家5A级）",
+      "name_en": "Jingdezhen Ancient Kiln Folk Customs Museum",
+      "aliases_zh": [
+        "古窑民俗博览区",
+        "景德镇古窑"
+      ],
+      "aliases_en": [
+        "Ancient Kiln Museum",
+        "Jingdezhen Ancient Kiln"
+      ],
+      "address_zh": "江西省景德镇市昌江区枫树山蟠龙岗古窑路1号",
+      "address_en": "No. 1 Guyao Road, Changjiang District, Jingdezhen, Jiangxi",
+      "address_source": "official",
+      "district_zh": "昌江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jdz.gov.cn/zjcd/mljdz/sj/t932863.shtml"
+        ]
+      },
+      "official_url": "https://www.jdz.gov.cn/zjcd/mljdz/sj/t932863.shtml",
+      "sources": [
+        "https://www.jdz.gov.cn/zjcd/mljdz/sj/t932863.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "门市全票约百元档因淡旺季/联票浮动留 null，外宾携护照在“畅游景德镇”或现场售票处购票。",
+      "subcategory": "history",
+      "hours_zh": "常规08:00-17:30（约16:30停止入园，瓷乐演奏定时场次以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信小程序“畅游景德镇”、景区官方公众号或现场窗口购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "全国唯一陶瓷主题国家5A景区，活态展示历代古窑与非遗手工制瓷。",
+      "intro_short_en": "China's only 5A ceramic heritage park with working historic kilns and live artisan demos.",
+      "intro_long_zh": "坐落昌江区枫树山蟠龙岗，完整复建并复烧清代镇窑、明代葫芦窑、元代馒头窑、宋代龙窑及明清御窑六式窑，园内非遗传承老艺人现场演示拉坯、利坯、画青花、施釉等七十二道手工制瓷工序，并有独具特色的青花瓷乐演奏，是直观理解传统制瓷工艺的活态教科书。",
+      "intro_long_en": "China's only 5A-rated ceramic heritage park, showcasing reconstructed working kilns from the Song, Yuan, Ming, and Qing dynasties alongside veteran master artisans demonstrating traditional hand-throwing, trimming, and blue-and-white painting live inside historic workshops, plus porcelain-instrument musical performances.",
+      "visit_minutes": 180,
+      "best_time_zh": "上午09:00-11:30参观可赶上老艺人工作与整点瓷乐演出",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_china_ceramics_museum",
+      "city": "jingdezhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "景德镇中国陶瓷博物馆",
+      "name_en": "Jingdezhen China Ceramics Museum",
+      "aliases_zh": [
+        "中国陶瓷博物馆",
+        "无语菩萨博物馆"
+      ],
+      "aliases_en": [
+        "China Ceramics Museum",
+        "Speechless Buddha Museum"
+      ],
+      "address_zh": "江西省景德镇市昌江区紫晶北路1号",
+      "address_en": "No. 1 Zijing North Road, Changjiang District, Jingdezhen, Jiangxi",
+      "address_source": "official",
+      "district_zh": "昌江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jdz.gov.cn/zwgk/fdzdgknr/zdlyxxgk/shgysyyzdmsly/ggwh/t1085885.shtml"
+        ]
+      },
+      "official_url": "https://www.jdz.gov.cn/zwgk/fdzdgknr/zdlyxxgk/shgysyyzdmsly/ggwh/t1085885.shtml",
+      "sources": [
+        "https://www.jdz.gov.cn/zwgk/fdzdgknr/zdlyxxgk/shgysyyzdmsly/ggwh/t1085885.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守免费官博合规红线：official_only: true、partner_links: false，绝不引导第三方加价代约。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（16:30停止入馆），每周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.jdz.gov.cn/zwgk/fdzdgknr/zdlyxxgk/shgysyyzdmsly/ggwh/t1085885.shtml",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "唯一官方免费预约渠道：微信小程序“畅游景德镇”或博物馆官方公众号（提前5天）",
+        "booking_url": "https://www.jdz.gov.cn/zwgk/fdzdgknr/zdlyxxgk/shgysyyzdmsly/ggwh/t1085885.shtml"
+      },
+      "intro_short_zh": "国家一级免费陶瓷博物馆，藏元青花珍品与爆红“沉思罗汉”。",
+      "intro_short_en": "Free national ceramics museum housing imperial porcelain & the viral 'Speechless Buddha'.",
+      "intro_long_zh": "中国首座大型陶瓷专题艺术博物馆，系统陈列从新石器时代至宋影青、元青花、明清御窑再到近现代名家瓷器的数万件藏品，六楼民国雕塑大师曾龙升所作“沉思罗汉（无语菩萨）”更是爆红海内外的打卡焦点。全馆严格免费但须提前最多5天通过“畅游景德镇”实名预约，外宾避开身份证自助闸机直接持护照走人工核验通道。",
+      "intro_long_en": "China's premier ceramics museum, tracing porcelain history from Song celadon and Yuan blue-and-white to imperial Ming-Qing masterpieces—plus the viral 1940s 'Contemplative Luohan' ('Speechless Buddha') on the 6th floor. Strictly free via official WeChat mini-program 'Changyou Jingdezhen' up to 5 days ahead (closed Mondays); foreign visitors use the staffed passport lane.",
+      "visit_minutes": 150,
+      "best_time_zh": "开馆即入直乘电梯上6楼看沉思罗汉，再由高往低顺历史脉络观展避开排队",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_fairfield_marriott",
+      "city": "jingdezhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "景德镇万枫酒店",
+      "name_en": "Fairfield by Marriott Jingdezhen",
+      "aliases_zh": [
+        "万枫酒店景德镇"
+      ],
+      "aliases_en": [
+        "Fairfield Jingdezhen"
+      ],
+      "address_zh": "江西省景德镇市珠山区万枫路3号",
+      "address_en": "No. 3 Wanfeng Road, Zhushan District, Jingdezhen, Jiangxi",
+      "address_source": "official",
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/jdzfi-fairfield-jingdezhen/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/jdzfi-fairfield-jingdezhen/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/jdzfi-fairfield-jingdezhen/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用OTA报价，price_band 留 null，以万豪官网实时房价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "近陶溪川的万豪旗下高性价比国际精选酒店，外宾入住省心。",
+      "intro_short_en": "Reliable Marriott Bonvoy midscale hotel near Taoxichuan with English direct booking.",
+      "intro_long_zh": "位于珠山区万枫路3号，毗邻陶溪川文创街区且赴景德镇北高铁站车程便捷。属万豪国际集团旗下万枫品牌（物业代码 jdzfi），提供标准化含早住宿、自助洗衣房、健身房与稳定的外宾护照入住及国际信用卡结算流程。",
+      "intro_long_en": "Situated at No. 3 Wanfeng Road near Taoxichuan Ceramic Art Avenue and convenient to Jingdezhen North HSR Station, Fairfield by Marriott (jdzfi) delivers consistent international comfort, English online booking, and straightforward passport check-in.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "万豪旅享家国际标准流程，英文直订与国际信用卡支持稳定",
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "万豪全球英文官网 jdzfi 核实万枫路3号地址与外宾接待",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/jdzfi-fairfield-jingdezhen/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_fuzhou_lane_snacks",
+      "city": "jingdezhen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "抚州弄市井小吃街（油条包麻糍/冷粉/饺子粑）",
+      "name_en": "Fuzhou Lane Traditional Snack Alley",
+      "aliases_zh": [
+        "抚州弄",
+        "抚州弄小吃街"
+      ],
+      "aliases_en": [
+        "Fuzhou Nong",
+        "Fuzhou Alley"
+      ],
+      "address_zh": "江西省景德镇市珠山区老城区抚州弄",
+      "address_en": "Fuzhou Lane (Fuzhou Nong), Old Town, Zhushan District, Jingdezhen, Jiangxi",
+      "address_source": null,
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": false,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.jdz.gov.cn/zwzx/jrcd/t1124808.shtml"
+        ]
+      },
+      "official_url": "https://www.jdz.gov.cn/zwzx/jrcd/t1124808.shtml",
+      "sources": [
+        "https://www.jdz.gov.cn/zwzx/jrcd/t1124808.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景德镇市政府网确认抚州弄历史街巷与美食聚集地属性；摊位多无英文菜单，强烈建议先配好绑定外卡的支付宝/微信支付。",
+      "subcategory": "street_food",
+      "hours_zh": "早市核心约06:30-13:00（网红油条包麻糍摊位常排队且售完即止，部分小吃店营业至晚间）",
+      "hours_source": null,
+      "intro_short_zh": "景德镇老城碳水小吃圣地，必尝现炸油条包麻糍、冷粉与饺子粑。",
+      "intro_short_en": "Lively old-town breakfast alley famed for mochi-stuffed youtiao & cold rice noodles.",
+      "intro_long_zh": "藏身珠山老城的历史里弄，也是本地人与游客清晨觅食的宝藏美食巷。招牌“油条包麻糍”以现炸酥脆油条包裹热糯手工麻糍再滚黑芝麻白糖粉；同巷还可一站吃齐粗米粉辣拌的景德镇冷粉、薄皮蒸制饺子粑、炒碱水粑与香辣牛骨粉。清晨07:30前抵达可减少排长队，点粉面时怕辣请提前说“不要辣”。",
+      "intro_long_en": "A historic alleyway in central Zhushan District doubling as Jingdezhen's quintessential morning food street. Highlights include freshly fried crispy youtiao wrapped around warm sticky rice mochi rolled in black sesame sugar, thick spiced 'cold noodles' (lengfen), steamed jiaoziba rice dumplings, and rich beef-bone noodle soup. Arrive early and request mild/no chili if spice-sensitive.",
+      "cuisine_zh": "景德镇传统小吃",
+      "price_per_person_cny": null,
+      "english_menu": false,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_hyatt_place_taoxichuan",
+      "city": "jingdezhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "景德镇陶溪川凯悦嘉轩酒店",
+      "name_en": "Hyatt Place Jingdezhen Taoxichuan",
+      "aliases_zh": [
+        "陶溪川凯悦嘉轩"
+      ],
+      "aliases_en": [
+        "Hyatt Place Taoxichuan"
+      ],
+      "address_zh": "江西省景德镇市珠山区珠山大道与陶溪川南路交叉口陶溪川二期2栋",
+      "address_en": "Building 2, Phase II Taoxichuan, Zhushan Ave & Taoxichuan South Rd, Jingdezhen",
+      "address_source": null,
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/hyatt-place/en-US/jdzzj-hyatt-place-jingdezhen-taoxichuan/hotel-info"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/hyatt-place/en-US/jdzzj-hyatt-place-jingdezhen-taoxichuan/hotel-info",
+      "sources": [
+        "https://www.hyatt.com/hyatt-place/en-US/jdzzj-hyatt-place-jingdezhen-taoxichuan/hotel-info"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用OTA报价，price_band 留 null，以凯悦官网当日价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "步出即达陶溪川创意市集的凯悦嘉轩，适合家庭与自由行外宾。",
+      "intro_short_en": "Modern Hyatt Place right inside Taoxichuan Phase II, steps from the weekend craft market.",
+      "intro_long_zh": "坐落陶溪川二期核心位置（物业代码 jdzzj），与陶溪川酒店（凯悦臻选）相邻，步行数分钟即入陶溪川红砖厂房展馆与周五至周日创意夜市。客房延续凯悦嘉轩宽敞沙发床与明快现代设计，全英文官网直订、国际信用卡担保与外宾护照入住极为顺畅。",
+      "intro_long_en": "Located inside Taoxichuan Phase II (jdzzj) next to its luxury Unbound Collection sister property, Hyatt Place offers spacious modern rooms just steps from the weekend ceramic night market, galleries, and cafes—with seamless World of Hyatt English booking and international card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "凯悦集团标准化英文前台与直订体验，陶溪川核心步行位置极佳",
+        "international_brand": "World of Hyatt",
+        "evidence_zh": "凯悦全球英文官网 jdzzj 核实物业地址与外宾服务",
+        "evidence": [
+          "https://www.hyatt.com/hyatt-place/en-US/jdzzj-hyatt-place-jingdezhen-taoxichuan/hotel-info"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_imperial_kiln_museum",
+      "city": "jingdezhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "景德镇御窑博物馆",
+      "name_en": "Jingdezhen Imperial Kiln Museum",
+      "aliases_zh": [
+        "御窑博物馆",
+        "御窑博物院"
+      ],
+      "aliases_en": [
+        "Imperial Kiln Museum",
+        "Jingdezhen Royal Kiln Museum"
+      ],
+      "address_zh": "江西省景德镇市珠山区珠山中路187号陶阳里历史文化旅游区内",
+      "address_en": "No. 187 Zhushan Middle Road (inside Taoyangli Historic District), Jingdezhen, Jiangxi",
+      "address_source": "official",
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jdz.gov.cn/zjcd/mljdz/sj/t932856.shtml"
+        ]
+      },
+      "official_url": "https://www.jdz.gov.cn/zjcd/mljdz/sj/t932856.shtml",
+      "sources": [
+        "https://www.jdz.gov.cn/zjcd/mljdz/sj/t932856.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "注：御窑博物院独立官网 jdzyybwy.com 仅提供 HTTP，已改用 HTTPS 景德镇市政府网作主源；博物馆本身官方免费预约，标记 official_only: true。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-22:00（21:30停止入场），每周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方微信小程序“畅游景德镇”免费预约入馆（须另购陶阳里景区大门票入园）",
+        "booking_url": null
+      },
+      "intro_short_zh": "朱锫设计的世界级老窑砖拱顶建筑，展出明清皇家御窑修复珍品。",
+      "intro_short_en": "Architect Zhu Pei's vaulted brick masterpiece displaying Ming-Qing imperial kiln relics.",
+      "intro_long_zh": "矗立于明清皇家御窑厂遗址之上，著名建筑师朱锫以传统蛋形柴窑为灵感、采用数十万块老窑砖筑就八座下沉式多拱砖窑体量，屡获国际建筑大奖。馆内陈列明洪武至清代御窑遗址发掘修复的绝世官窑器与落选残瓷。周二至周日开放至晚22:00（21:30停入），黄昏至亮灯时砖拱倒映水面美不胜收；博物馆免费预约但须购陶阳里景区门票进入。",
+      "intro_long_en": "Built atop Ming-Qing Imperial Kiln ruins by architect Zhu Pei using recycled kiln bricks in sweeping barrel vaults, this acclaimed museum displays reconstructed imperial porcelain treasures. Open till 22:00 Tue–Sun (closed Mondays)—visit at dusk for magical water reflections. Museum entry is free via 'Changyou Jingdezhen' booking, though entering surrounding Taoyangli requires a park ticket (~50 CNY).",
+      "visit_minutes": 150,
+      "best_time_zh": "16:30入园逛老窑遗址与日间展厅，18:30后拍蓝调亮灯水景倒影最佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_luojia_airport",
+      "city": "jingdezhen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "景德镇罗家机场",
+      "name_en": "Jingdezhen Luojia Airport (JDZ)",
+      "aliases_zh": [
+        "罗家机场",
+        "景德镇机场"
+      ],
+      "aliases_en": [
+        "Jingdezhen Airport",
+        "Luojia Airport"
+      ],
+      "address_zh": "江西省景德镇市浮梁县洪源镇罗家村",
+      "address_en": "Luojia Village, Hongyuan Town, Fuliang County, Jingdezhen, Jiangxi",
+      "address_source": null,
+      "district_zh": "浮梁县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jdz.gov.cn/zjcd/mljdz/sj/t934005.shtml"
+        ]
+      },
+      "official_url": "https://www.jdz.gov.cn/zjcd/mljdz/sj/t934005.shtml",
+      "sources": [
+        "https://www.jdz.gov.cn/zjcd/mljdz/sj/t934005.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景德镇市政府官网核实4C级支线机场及浮梁县洪源镇位置。",
+      "hub_type": "airport",
+      "code": "JDZ",
+      "terminals": [
+        {
+          "name": "航站楼",
+          "note_zh": "小型国内航站楼，值机与安检流程快捷，到达口外可乘出租车、网约车或机场巴士",
+          "note_en": "Compact single domestic terminal with quick check-in; taxis and ride-hailing wait outside arrivals."
+        }
+      ],
+      "to_city_zh": [
+        "出租车或支付宝滴滴至老城区/陶溪川约20-25分钟，至景德镇北高铁站约25分钟。",
+        "航班抵达后有机场接驳巴士通往市区方向（班次依航班动态调整）。"
+      ],
+      "to_city_en": [
+        "Taxi or Didi reaches downtown/Taoxichuan in ~20–25 min and Jingdezhen North HSR Station in ~25 min.",
+        "Airport shuttle buses connect select arrivals to central Jingdezhen."
+      ],
+      "foreigner_tips_zh": [
+        "本机场仅为国内航班机场，境外旅客须先于北京、上海、广州、杭州、南昌等国际口岸入境再转国内航班或高铁抵景。",
+        "购瓷器若随身手提登机，易碎大型瓷瓶请提前确认航司随身尺寸限额或选择专业防震木架快递。"
+      ],
+      "foreigner_tips_en": [
+        "JDZ handles domestic flights only—clear international immigration at major hubs (PVG/PEK/CAN/HGH) first.",
+        "Check carry-on size limits before flying out with fragile porcelain, or ship larger pieces professionally."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_north_railway",
+      "city": "jingdezhen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "景德镇北站（核心高铁枢纽）",
+      "name_en": "Jingdezhen North Railway Station (HSR Hub)",
+      "aliases_zh": [
+        "景德镇北高铁站"
+      ],
+      "aliases_en": [
+        "Jingdezhenbei Station",
+        "Jingdezhen North HSR"
+      ],
+      "address_zh": "江西省景德镇市珠山区迎宾大道景德镇北站",
+      "address_en": "Yingbin Avenue, Zhushan District, Jingdezhen, Jiangxi",
+      "address_source": null,
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jdz.gov.cn/zjcd/mljdz/sj/t933032.shtml",
+          "https://www.12306.cn/en/index.html"
+        ]
+      },
+      "official_url": "https://www.jdz.gov.cn/zjcd/mljdz/sj/t933032.shtml",
+      "sources": [
+        "https://www.jdz.gov.cn/zjcd/mljdz/sj/t933032.shtml",
+        "https://www.12306.cn/en/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景德镇市政府网与12306核实高铁枢纽及北广场客运驿站往瑶里等接驳功能。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": [
+        {
+          "name": "景德镇北站高架站房及北广场客运驿站",
+          "note_zh": "出站衔接网约车/出租车上客区及北广场客运驿站（含往瑶里古镇等旅游班车）",
+          "note_en": "Elevated HSR concourse with taxi/Didi pickup zones and North Plaza shuttle hub for Yaoli & counties."
+        }
+      ],
+      "to_city_zh": [
+        "出租车或支付宝滴滴至陶溪川、陶阳里御窑景区及市区酒店约15-20分钟（约20-35元）。",
+        "北广场客运驿站可换乘直达瑶里古镇及乐平等方向的旅游/城乡专线班车。",
+        "多路市区公交在站前广场发车通往珠山老城区与瓷都大道。"
+      ],
+      "to_city_en": [
+        "Taxi or Didi takes ~15–20 min (~20–35 CNY) to Taoxichuan, Taoyangli/Imperial Kiln, and downtown hotels.",
+        "North Plaza passenger station runs direct shuttle buses to Yaoli Ancient Town and surrounding townships.",
+        "City buses also depart from the station forecourt toward central Zhushan."
+      ],
+      "foreigner_tips_zh": [
+        "12306购票务必选择“景德镇北”（Jingdezhenbei），切勿混淆市区老普速“景德镇站”。",
+        "非常适合与黄山、婺源串联成3-5日华东山水瓷艺高铁环线，外宾刷护照原件即可进出站。"
+      ],
+      "foreigner_tips_en": [
+        "Select 'Jingdezhen North' (Jingdezhenbei) on 12306—not the older conventional 'Jingdezhen' station.",
+        "Pairs effortlessly by bullet train with Huangshan and Wuyuan for an iconic East China heritage loop."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_sanbao_ceramic_village",
+      "city": "jingdezhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "三宝国际瓷谷（三宝村）",
+      "name_en": "Sanbao International Ceramic Village",
+      "aliases_zh": [
+        "三宝村",
+        "三宝国际陶艺村"
+      ],
+      "aliases_en": [
+        "Sanbao Ceramic Valley",
+        "Sanbao Village"
+      ],
+      "address_zh": "江西省景德镇市珠山区竟成镇三宝路沿线山谷",
+      "address_en": "Sanbao Road Valley, Jingcheng Town, Zhushan District, Jingdezhen, Jiangxi",
+      "address_source": null,
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jdz.gov.cn/zjcd/mljdz/sj/t932852.shtml"
+        ]
+      },
+      "official_url": "https://jdz.gov.cn/zjcd/mljdz/sj/t932852.shtml",
+      "sources": [
+        "https://jdz.gov.cn/zjcd/mljdz/sj/t932852.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "三宝路狭长且仅双向两车道，节假日私家车极易拥堵，建议骑电动车或早出发。",
+      "subcategory": "street",
+      "hours_zh": "村落街区全天免费开放（沿途美术馆、工作室与咖啡馆多为09:00-20:00营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "山谷免费进入；三宝蓬艺术聚落内个别特展及陶艺村茶席另行预约或购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "千年瓷土开采古村变身的国际陶艺山谷，聚集美术馆与咖啡茶院。",
+      "intro_short_en": "Verdant 10 km artisan valley of historic clay mines, ceramic galleries, studios & cafes.",
+      "intro_long_zh": "拥有千年瓷土开采史的溪畔山谷，自1995年陶艺家李见深创办三宝国际陶艺村以来，吸引世界各地数百名艺术家驻留创作。沿蜿蜒三宝路分布着三宝蓬艺术聚落、不空山、9494美学空间、传统水碓遗址与网红瓷片墙，兼具田园静谧与当代设计美学，距市区车程仅约15-20分钟。",
+      "intro_long_en": "A 1,000-year-old porcelain-clay mining valley transformed into an international artists' enclave since ceramicist Jackson Li founded the Sanbao Ceramic Art Institute in 1995. Lined with contemporary galleries (Sanbaopeng), pottery studios, water-powered clay mills, porcelain-shard walls, and hillside tea houses—best explored by e-scooter or hop-on Didi.",
+      "visit_minutes": 240,
+      "best_time_zh": "工作日上午入谷避开周末窄路塞车，租电动车慢游并安排谷内茶室午餐",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_sculpture_factory_market",
+      "city": "jingdezhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "景德镇雕塑瓷厂（明清园与乐天陶社周六集市）",
+      "name_en": "Sculpture Porcelain Factory & Pottery Workshop Saturday Market",
+      "aliases_zh": [
+        "雕塑瓷厂",
+        "乐天集市",
+        "明清园"
+      ],
+      "aliases_en": [
+        "Sculpture Factory",
+        "Letian Market",
+        "The Pottery Workshop"
+      ],
+      "address_zh": "江西省景德镇市珠山区新厂东路139号",
+      "address_en": "No. 139 Xinchang East Road, Zhushan District, Jingdezhen, Jiangxi",
+      "address_source": "official",
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://wb.jdz.gov.cn/zwzx/dwcgd/t39230.shtml"
+        ]
+      },
+      "official_url": "https://wb.jdz.gov.cn/zwzx/dwcgd/t39230.shtml",
+      "sources": [
+        "https://wb.jdz.gov.cn/zwzx/dwcgd/t39230.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "纯原创与手工艺陶瓷市集，严守零仿牌合规红线；乐天市集仅周六上午举办，建议周六09:00前抵达。",
+      "subcategory": "ceramic_market",
+      "hours_zh": "园区每日约08:00-20:00免费开放；乐天市集周六上午开市；明清园/塑空间周末市集约08:00-20:00",
+      "hours_source": null,
+      "intro_short_zh": "1956年老瓷厂活化的宝藏市集，周六乐天集市汇集海内外独立陶艺家。",
+      "intro_short_en": "1956 porcelain factory housing studios & the coveted Saturday Letian craft market.",
+      "intro_long_zh": "始建于1956年的老国营雕塑瓷厂，保留锯齿车间、红砖烟囱与老窑房，是国内外“景漂”与国际驻场陶艺家最集中的活态创作社区（香港乐天陶社亦驻扎于此）。相比规整商业的陶溪川，这里更具波西米亚市井质感：既能推门看手艺人拉坯彩绘，也能在周六上午逛门槛最高、原创水准顶尖的乐天创意市集或平价淘瓷的明清园。",
+      "intro_long_en": "Founded in 1956 and preserved as industrial heritage, the Sculpture Porcelain Factory is a bohemian labyrinth of open-door artisan workshops, ceramic supply shops, and The Pottery Workshop (PWS). Visit on Saturday morning for the curated Letian Artist Market (advance WeChat booking often needed) and weekend Mingqingyuan stalls.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_taoxichuan",
+      "city": "jingdezhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "陶溪川文创街区（及周末创意夜市）",
+      "name_en": "Taoxichuan Ceramic Art Avenue & Weekend Market",
+      "aliases_zh": [
+        "陶溪川",
+        "陶溪川创意园",
+        "陶溪川夜市"
+      ],
+      "aliases_en": [
+        "Taoxichuan",
+        "Taoxichuan Art Avenue"
+      ],
+      "address_zh": "江西省景德镇市珠山区新厂西路150号",
+      "address_en": "No. 150 Xinchang West Road, Zhushan District, Jingdezhen, Jiangxi",
+      "address_source": "official",
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://wb.jdz.gov.cn/zwzx/dwcgd/t39458.shtml"
+        ]
+      },
+      "official_url": "https://wb.jdz.gov.cn/zwzx/dwcgd/t39458.shtml",
+      "sources": [
+        "https://wb.jdz.gov.cn/zwzx/dwcgd/t39458.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "行程规划强建议将景德镇安排跨周五或周六，方能打卡陶溪川周末夜市与雕塑瓷厂周六乐天集市。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放（店铺展馆多为09:00-22:00）；创意夜市每周五、六、日17:00-22:00",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街区与周末夜市免费逛；陶溪川美术馆及中央美术学院陶溪川美术馆特展另购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "原宇宙瓷厂红砖厂房活化的文创地标，周五至周日创意夜市必逛。",
+      "intro_short_en": "Old porcelain factory reborn as a red-brick arts hub with Fri–Sun craft night markets.",
+      "intro_long_zh": "在原国营宇宙瓷厂22栋工业老厂房、圆窑包与大烟囱基础上改造而成的“活态陶瓷博物馆”，集陶溪川美术馆、邑空间青年创客店、国际艺术家驻留工作室、精品酒店与咖啡餐吧于一体。每周五至周日晚17:00-22:00的陶溪川创意市集汇聚数百位美院学生与青年陶艺家直售原创手作，是外宾挑选高品质当代陶瓷的首选地。",
+      "intro_long_en": "Transformed from 22 red-brick factory halls and chimneys of the former Cosmic Porcelain Factory, Taoxichuan is Jingdezhen's flagship contemporary design district featuring galleries, cafes, international artist residencies, and Hyatt hotels. Its free Friday–Sunday night market (17:00–22:00) showcases hundreds of university students and young ceramicists selling original handmade works.",
+      "visit_minutes": 180,
+      "best_time_zh": "周五至周日17:30-21:00逛亮灯红砖建筑与原创青年创意夜市最佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_taoxichuan_hotel_hyatt",
+      "city": "jingdezhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "景德镇陶溪川酒店（凯悦臻选品牌）",
+      "name_en": "Taoxichuan Hotel, The Unbound Collection by Hyatt",
+      "aliases_zh": [
+        "陶溪川凯悦臻选酒店",
+        "陶溪川酒店"
+      ],
+      "aliases_en": [
+        "Taoxichuan Hotel Hyatt",
+        "Unbound Collection Jingdezhen"
+      ],
+      "address_zh": "江西省景德镇市珠山区珠山大道与陶溪川南路交叉口陶溪川二期B1栋",
+      "address_en": "Building 1, Phase II Taoxichuan, Corner of Zhushan Ave & Taoxichuan South Rd, Jingdezhen",
+      "address_source": null,
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/unbound-collection/en-US/jdzub-taoxichuan-hotel/hotel-info"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/unbound-collection/en-US/jdzub-taoxichuan-hotel/hotel-info",
+      "sources": [
+        "https://www.hyatt.com/unbound-collection/en-US/jdzub-taoxichuan-hotel/hotel-info"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用OTA报价，price_band 留 null，以凯悦官网当日含税价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "普利兹克奖大师操刀的凯悦臻选旗舰，融瓷韵美学与陶溪川零距离。",
+      "intro_short_en": "Design-driven luxury Hyatt Unbound Collection flagship right on Taoxichuan Art Avenue.",
+      "intro_long_zh": "坐落陶溪川二期B1栋（物业代码 jdzub），建筑由普利兹克建筑奖得主 David Chipperfield 团队操刀，室内大量运用青瓷釉色、老窑砖与静谧庭院水景，宛如一座当代陶瓷艺术馆。步出大堂即可逛陶溪川美术馆与周末创意市集，配备恒温泳池、精致中餐厅与流畅英语礼宾服务，是高端海外访客首选下榻地。",
+      "intro_long_en": "Housed in Building 1 of Taoxichuan Phase II (jdzub) with architecture by Pritzker laureate David Chipperfield's studio, Taoxichuan Hotel blends kiln-brick courtyards and celadon-inspired interiors with five-star Hyatt hospitality. Steps from the weekend ceramic market, offering full English service and international card support.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "凯悦臻选奢华品牌英文礼宾，建筑与当代瓷艺美学深受海外旅客赞誉",
+        "international_brand": "World of Hyatt / The Unbound Collection",
+        "evidence_zh": "凯悦全球英文官网 jdzub 确认陶溪川二期B1栋位置与外宾接待",
+        "evidence": [
+          "https://www.hyatt.com/unbound-collection/en-US/jdzub-taoxichuan-hotel/hotel-info"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_taoyangli_historic_district",
+      "city": "jingdezhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "陶阳里历史文化旅游区（御窑厂遗址与明清窑作老弄）",
+      "name_en": "Taoyangli Historic & Cultural District (Imperial Kiln Site)",
+      "aliases_zh": [
+        "陶阳里",
+        "御窑厂国家考古遗址公园"
+      ],
+      "aliases_en": [
+        "Taoyangli",
+        "Imperial Kiln Archaeological Park"
+      ],
+      "address_zh": "江西省景德镇市珠山区珠山中路187号",
+      "address_en": "No. 187 Zhushan Middle Road, Zhushan District, Jingdezhen, Jiangxi",
+      "address_source": "official",
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jdz.gov.cn/zjcd/mljdz/sj/t932856.shtml"
+        ]
+      },
+      "official_url": "https://www.jdz.gov.cn/zjcd/mljdz/sj/t932856.shtml",
+      "sources": [
+        "https://www.jdz.gov.cn/zjcd/mljdz/sj/t932856.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景区门票参考约50元档但随日/夜场或联票调整故 price_cny 留 null；入园须实名出示护照。",
+      "subcategory": "history",
+      "hours_zh": "常规08:30-22:00（老街区与遗址夜游亮灯开放，园内御窑博物馆逢周一休展，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信小程序“畅游景德镇”或景区南门/东门售票处实名购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "明清御窑遗址、龙珠阁与百条老瓷行里弄交织的千年瓷都原点。",
+      "intro_short_en": "Historic heart of Jingdezhen uniting Imperial Kiln ruins, Longzhu Pavilion & old alleys.",
+      "intro_long_zh": "以全国重点文物保护单位明清御窑厂遗址为核心，完整留存龙珠阁、明清窑房遗址、清代徐家窑复烧柴窑、湖北会馆与纵横交错的里弄民居，展现“陶阳十三里，烟火十万家”的瓷都根脉。购票入园后可顺带免费预约参观园内的网红御窑博物馆，傍晚登龙珠阁、漫步古窑砖墙巷弄尤为迷人。",
+      "intro_long_en": "Centered on the Ming-Qing Imperial Kiln archaeological site, Taoyangli preserves Longzhu Pavilion, ancient firing remains, the Xu Family wood-burning kiln, merchant guildhalls, and traditional brick-walled alleys that once housed 100,000 ceramic workers. Entry covers the grounds and connects directly with the Imperial Kiln Museum inside.",
+      "visit_minutes": 180,
+      "best_time_zh": "15:30入园先逛古里弄与龙珠阁，傍晚衔接御窑博物馆夜场灯光",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_yaoli_ancient_town",
+      "city": "jingdezhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "瑶里古镇风景区（高岭土发源地）",
+      "name_en": "Yaoli Ancient Town (Birthplace of Kaolin Clay)",
+      "aliases_zh": [
+        "瑶里古镇",
+        "高岭瑶里"
+      ],
+      "aliases_en": [
+        "Yaoli",
+        "Gaoling Yaoli Scenic Area"
+      ],
+      "address_zh": "江西省景德镇市浮梁县瑶里镇（距景德镇市区约50公里）",
+      "address_en": "Yaoli Town, Fuliang County, Jingdezhen, Jiangxi (~50 km NE of downtown)",
+      "address_source": null,
+      "district_zh": "浮梁县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://jdz.gov.cn/zjcd/mljdz/tscd/t288997.shtml",
+      "sources": [
+        "https://jdz.gov.cn/zjcd/mljdz/tscd/t288997.shtml",
+        "https://www.jdz.gov.cn/zjcd/mljdz/sj/t933032.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "古镇开放街区免费（price_cny: 0），内部个别文保展馆及高岭矿遗址另购联票；下午返城班车较早须提前确认末班时刻。",
+      "subcategory": "history",
+      "hours_zh": "古镇街区全天免费开放（程氏宗祠等内部收费小景点约08:00-17:30开放）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古镇滨溪街区免费；古矿坑、宗祠等联票景点可现场另购",
+        "booking_url": null
+      },
+      "intro_short_zh": "国际矿物术语“高岭土”发源地，白墙黛瓦徽派溪水古镇。",
+      "intro_short_en": "Tranquil Huizhou-style riverside village and namesake birthplace of global 'kaolin' clay.",
+      "intro_long_zh": "古名“窑里”，位于景德镇东北浮梁深山，素有“瓷之源、茶之乡、林之海”美誉，紧邻的高岭村更是举世闻名制瓷原料“高岭土（Kaolin）”的发祥与命名地。穿镇而过的清澈瑶河两岸保存完好明清徽派古民居、马头墙、青石桥与古矿坑遗址，极少商业喧嚣，适合安排半日至一日包车慢游。",
+      "intro_long_en": "Historically named 'Kiln Village' and nestled beside Gaoling—the birthplace of the world's term 'kaolin' porcelain clay—Yaoli pairs whitewashed Ming-Qing Huizhou courtyard homes and stone arch bridges over a clear mountain stream with ancient porcelain-mining heritage. About 1–1.5 hours from downtown via North Station shuttle or private car.",
+      "visit_minutes": 240,
+      "best_time_zh": "春秋季晴雨交替晨雾时分赴古镇最似水墨画，建议与寒溪村茶山或丙丁柴窑包车串联",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

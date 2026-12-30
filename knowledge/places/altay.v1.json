@@ -1,0 +1,303 @@
+{
+  "version": "g2c-places.1",
+  "city": "altay",
+  "places": [
+    {
+      "id": "pl_alt_hemu_village",
+      "city": "altay",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "禾木景区（禾木村）",
+      "name_en": "Hemu Village Scenic Area",
+      "aliases_zh": [
+        "禾木村",
+        "禾木哈纳斯蒙古族乡",
+        "哈登观景平台"
+      ],
+      "aliases_en": [
+        "Hemu Tuvan Village",
+        "Hemu Valley"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区布尔津县禾木哈纳斯蒙古族乡",
+      "address_en": "Hemu-Kanas Mongolian Township, Burqin County, Altay Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "布尔津县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/202601/30/WS697b1269a310d6866eb36713.html"
+        ]
+      },
+      "official_url": "https://www.xinjiang.gov.cn/xinjiang/xwfb/202412/f9ab8e0cd0c54bb4b18e6fb6855e2dd7.shtml",
+      "sources": [
+        "https://www.chinadaily.com.cn/a/202601/30/WS697b1269a310d6866eb36713.html",
+        "https://www.xinjiang.gov.cn/xinjiang/xwfb/202412/f9ab8e0cd0c54bb4b18e6fb6855e2dd7.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "极寒冬日手机与相机电池掉电极快，请备暖贴；旺季与冬季节假日木屋住宿紧俏需提前1个月以上预订；部分私家车禁入核心村区须换乘区间车。",
+      "subcategory": "street",
+      "hours_zh": "全村开放（景区换乘区间车旺季约08:00-20:00、冬季约10:00-18:00，以当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“喀纳斯景区”微信公众号或“游新疆”小程序预约（参考门票50元/人，景区区间车往返约52元/人）",
+        "booking_url": null
+      },
+      "intro_short_zh": "阿尔泰山河谷间的童话图瓦原木古村，金秋白桦晨雾与冬日粉雪木屋迷人。",
+      "intro_short_en": "Fairytale Tuvan log-cabin village in an Altai valley famed for autumn birch & snow.",
+      "intro_long_zh": "禾木村坐落于布尔津县东部宽阔河谷之中，数百座尖顶原木搭建的图瓦木屋错落散布在禾木河畔与白桦林间。清晨登上村北哈登观景台，可俯瞰日出金光穿透缕缕炊烟与河谷晨雾的绝景；入冬后大雪没膝、木屋顶积雪如蘑菇，游客可体验马拉爬犁与毗邻的吉克普林粉雪风光。常规外籍与国内旅客前往禾木均无需边防证。",
+      "intro_long_en": "Set inside a wide valley ringed by birch and larch forests, Hemu preserves hundreds of traditional pitched-roof log cabins inhabited by Tuvan herders. Climb Hadeng Viewpoint at sunrise to watch chimney smoke drift through valley mist in September, or visit from December to February for deep-snow fairytales and horse-drawn sled rides. No border permit is needed for Hemu.",
+      "visit_minutes": 480,
+      "best_time_zh": "9月下旬秋色巅峰与12-2月深冬雪国体验最佳，强烈建议在村内原木民宿住1至2晚",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_alt_jiangjunshan_ski",
+      "city": "altay",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "阿勒泰将军山国际滑雪度假区",
+      "name_en": "Jiangjunshan International Ski Resort",
+      "aliases_zh": [
+        "将军山滑雪场"
+      ],
+      "aliases_en": [
+        "Altay General Mountain Ski Resort",
+        "Jiangjunshan Ski Area"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区阿勒泰市将军山路",
+      "address_en": "Jiangjunshan Road, Altay City, Altay Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "阿勒泰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xinjiang.gov.cn/xinjiang/xwfb/202412/f9ab8e0cd0c54bb4b18e6fb6855e2dd7.shtml",
+      "sources": [
+        "https://www.xinjiang.gov.cn/xinjiang/xwfb/202412/f9ab8e0cd0c54bb4b18e6fb6855e2dd7.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "阿勒泰冬季气温常低于-15℃，务必做好护脸、雪镜防雾、防水手套等保暖防护并购买含滑雪保障的旅行保险。",
+      "subcategory": "seasonal",
+      "hours_zh": "雪季日场常规10:00-18:30（部分时段开设夜场可延至23:00前后，以官方雪场实时公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "紧贴阿勒泰市中心仅约2公里的国家级滑雪旅游度假地",
+      "intro_short_en": "China's rare city-adjacent alpine ski resort just 10–20 minutes from downtown Altay.",
+      "intro_long_zh": "将军山国际滑雪度假区坐落于“中国雪都”阿勒泰市将军山路，距市区酒店仅10至20分钟车程，交通与餐饮配套远比偏远雪场便利。雪场拥有天然干爽粉雪与覆盖初级教学区、公园地形到陡峭野雪道的多层次雪道体系，傍晚登上山顶观赏落日洒满群山与城市灯火更是冬季阿勒泰的标志性体验。",
+      "intro_long_en": "Located practically inside Altay City limits on Jiangjunshan Road, Jiangjunshan International Ski Resort pairs world-class dry powder with effortless urban access—just a 10–20 minute taxi from downtown hotels. Catering to beginners, freestyle park riders, and advanced skiers alike, it is also famous for sunset viewpoints overlooking the snowy city below.",
+      "booking": "recommended",
+      "booking_channel_zh": "官方小程序或授权旅游平台预订（初级区含雪具日场参考260元起，全山票、夜场票及观光缆车约98元起按档计费）",
+      "duration_minutes": 360,
+      "language_support": null,
+      "price_cny": 260,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_alt_kanas_scenic",
+      "city": "altay",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "喀纳斯风景名胜区（喀纳斯湖）",
+      "name_en": "Kanas Scenic Area & Kanas Lake",
+      "aliases_zh": [
+        "喀纳斯湖",
+        "喀纳斯国家地质公园"
+      ],
+      "aliases_en": [
+        "Kanas Nature Reserve",
+        "Kanas Lake"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区布尔津县北部山区（贾登峪大门换乘入园）",
+      "address_en": "Northern Burqin County (entry via Jiadengyu Transfer Gate), Altay Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "布尔津县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/202608/11/WS6a7a57f6a310986e2b469fea.html"
+        ]
+      },
+      "official_url": "https://www.xinjiang.gov.cn/xinjiang/xwfb/202412/f9ab8e0cd0c54bb4b18e6fb6855e2dd7.shtml",
+      "sources": [
+        "https://www.xinjiang.gov.cn/xinjiang/xwfb/202412/f9ab8e0cd0c54bb4b18e6fb6855e2dd7.shtml",
+        "https://www.chinadaily.com.cn/a/202608/11/WS6a7a57f6a310986e2b469fea.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "喀纳斯核心区常年禁飞无人机；游览喀纳斯湖与禾木均不需要边防证，仅前往白哈巴村须办理边境通行证。",
+      "subcategory": "park",
+      "hours_zh": "旺季（5月1日-10月15日）08:00-20:00（约19:00停止检票）；淡季/冬季参考10:00-18:00（以官方当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 160,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“喀纳斯景区”微信公众号或“游新疆”小程序实名分时预约（旺季参考门票160元，一进区间车往返70元/二进110元另购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "阿尔泰山深处的冰川堰塞变色湖与泰加针叶林圣地（国家5A级景区）",
+      "intro_short_en": "A glacial alpine lake nestled inside Siberia-like taiga forests of the Altai Mountains.",
+      "intro_long_zh": "喀纳斯景区位于阿勒泰地区布尔津县北部，阿尔泰山友谊峰冰川融水汇聚成月牙状深水高山湖泊，湖水随季节光照与冰川岩粉含量呈现乳白、碧绿至湛蓝的梦幻变幻。景区内保存中国罕见的西伯利亚泰加林生态与图瓦人原生态木屋村落，旺季须在贾登峪门票站换乘官方环保区间车进入核心湖区与三湾。",
+      "intro_long_en": "Carved by glaciers below Friendship Peak in northern Altay, Kanas Lake shifts from milky jade to deep cobalt across the seasons, bordered by dense larch and Siberian pine forests and traditional Tuvan timber villages. Private vehicles park outside at Jiadengyu during peak season, with official shuttle buses connecting the lakefront, villages, and riverside bays.",
+      "visit_minutes": 480,
+      "best_time_zh": "9月中旬至10月上旬金秋白桦红松层林尽染最震撼；6-8月避暑绿野；12-2月静谧极寒雪景（气温常至-20℃至-30℃）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_alt_keketuohai_geopark",
+      "city": "altay",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "可可托海世界地质公园（额尔齐斯大峡谷）",
+      "name_en": "Keketuohai UNESCO Global Geopark (Irtysh Grand Canyon)",
+      "aliases_zh": [
+        "可可托海景区",
+        "神钟山",
+        "三号矿坑",
+        "可可苏里"
+      ],
+      "aliases_en": [
+        "Koktokay Global Geopark",
+        "China's Yosemite"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区富蕴县可可托海镇",
+      "address_en": "Keketuohai Town, Fuyun County, Altay Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "富蕴县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.unesco.org/en/iggp/keketuohai-unesco-global-geopark"
+        ]
+      },
+      "official_url": "https://www.unesco.org/en/iggp/keketuohai-unesco-global-geopark",
+      "sources": [
+        "https://www.unesco.org/en/iggp/keketuohai-unesco-global-geopark",
+        "https://wlt.xinjiang.gov.cn/wlt/c112782/202208/ff929404c3a247c7a98a9ca58e17a02b.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距阿勒泰市区较远（富蕴县境内），建议安排独立1至2日包车或自驾行程；具体当日门票与区间车票价留null请以官方平台为准。",
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "通过“游新疆”小程序或景区现场购票（含区间车联票，以当日官方公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "被联合国教科文组织誉为“中国优胜美地”的世界地质公园",
+      "intro_short_en": "UNESCO Global Geopark nicknamed 'China's Yosemite' for towering granite cliffs.",
+      "intro_long_zh": "可可托海世界地质公园横跨阿尔泰山南坡富蕴县约788平方公里，海拔介于1072至3234米之间。公园核心额尔齐斯大峡谷以钟状、穹状与锥状花岗岩巨峰（如标志性的神钟山）和奔涌的额尔齐斯河闻名；区域内还保存享誉地质学界的稀有金属三号伟晶岩矿坑、1931/1933年富蕴大地震地表断层遗迹以及可可苏里水鸟湿地。",
+      "intro_long_en": "Covering 788 sq km on the southern slopes of the Altai Mountains in Fuyun County, Keketuohai UNESCO Global Geopark features dramatic bell- and dome-shaped granite cliffs rising beside the Irtysh River, alongside the world-famous No. 3 rare-metal pegmatite deposit, an open-air magnitude-8 earthquake rupture zone, and lush Kekesuli wetlands.",
+      "visit_minutes": 300,
+      "best_time_zh": "9月中下旬至10月上旬额尔齐斯河谷白桦金黄与花岗岩峭壁对比最为惊艳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_alt_keketuohai_ski",
+      "city": "altay",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "可可托海国际滑雪度假区",
+      "name_en": "Keketuohai International Ski Resort",
+      "aliases_zh": [
+        "可可托海滑雪场",
+        "宝石大道雪道"
+      ],
+      "aliases_en": [
+        "Koktokay International Ski Resort"
+      ],
+      "address_zh": "新疆维吾尔自治区阿勒泰地区富蕴县可可托海镇（距富蕴县城约50公里）",
+      "address_en": "Keketuohai Town (approx. 50 km from Fuyun County seat), Altay Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "富蕴县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xinjiang.gov.cn/xinjiang/xwfb/202412/f9ab8e0cd0c54bb4b18e6fb6855e2dd7.shtml"
+        ]
+      },
+      "official_url": "https://www.xinjiang.gov.cn/xinjiang/xwfb/202412/f9ab8e0cd0c54bb4b18e6fb6855e2dd7.shtml",
+      "sources": [
+        "https://www.xinjiang.gov.cn/xinjiang/xwfb/202412/f9ab8e0cd0c54bb4b18e6fb6855e2dd7.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "山高气温低，初学者切勿盲目进入高难度陡道或野雪区；不同雪季阶段票价差异较大故price_cny留null。",
+      "subcategory": "seasonal",
+      "hours_zh": "雪季运营期间参考每日10:00-18:00（缆车运行视天气与雪情实时调整）",
+      "hours_source": null,
+      "intro_short_zh": "坐落于可可托海世界地质公园的高海拔大落差国际滑雪度假区",
+      "intro_short_en": "High-altitude alpine ski resort inside Keketuohai Geopark with China's longest season.",
+      "intro_long_zh": "可可托海国际滑雪度假区位于富蕴县可可托海镇阿尔泰山高海拔地带，以雪期极长、雪量充沛、风力温和及超长机压与野雪道著称，既满足专业运动员及进阶滑手追求大落差与粉雪的梦想，也设有风景壮观的“宝石大道”初级长雪道。雪季住宿多选可可托海镇酒店并每日通勤上山。",
+      "intro_long_en": "Set high in the Altai Mountains near Keketuohai Town, this flagship resort boasts an exceptionally long season (often opening in autumn and stretching into spring), abundant dry powder, dramatic vertical relief, and scenic long runs suited to both intermediate cruisers and seasoned freeriders.",
+      "booking": "recommended",
+      "booking_channel_zh": "通过官方渠道或授权旅游平台按4小时/全天及自带板/租板档位实名预订",
+      "duration_minutes": 420,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

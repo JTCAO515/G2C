@@ -1,0 +1,1220 @@
+{
+  "version": "g2c-places.1",
+  "city": "hongkong",
+  "places": [
+    {
+      "id": "pl_hk_dragons_back_trail",
+      "city": "hongkong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "龙脊远足径（石澳郊野公园）",
+      "name_en": "Dragon's Back Hiking Trail (Shek O Country Park)",
+      "aliases_zh": [
+        "龙脊",
+        "港岛径第八段"
+      ],
+      "aliases_en": [
+        "Dragon's Back",
+        "Hong Kong Trail Section 8"
+      ],
+      "address_zh": "香港岛石澳郊野公园石澳道土地湾起步点",
+      "address_en": "To Tei Wan Trailhead, Shek O Road, Shek O Country Park, Hong Kong Island",
+      "address_source": null,
+      "district_zh": "南区",
+      "nearest_metro": {
+        "station_zh": "筲箕湾站",
+        "station_en": "Shau Kei Wan Station",
+        "line": "港岛线",
+        "exit": "A3出口转新巴/城巴9号至土地湾"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-dragon-s-back.html"
+        ]
+      },
+      "official_url": "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-dragon-s-back.html",
+      "sources": [
+        "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-dragon-s-back.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "免费公共郊野径，全程标距柱与中英文指路牌清晰；夏季高温高湿须防暑，出发前查香港天文台天气警告。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "全天开放（无夜间照明，仅建议日间出行并预留日落前下山时间）",
+      "hours_source": null,
+      "intro_short_zh": "港岛东南部海景山脊健行线，俯瞰石澳与大浪湾。",
+      "intro_short_en": "Scenic ridge hike overlooking Shek O and Big Wave Bay, easily reached by MTR and Bus 9.",
+      "intro_long_zh": "位于石澳郊野公园、属港岛径第八段，是海外游客口碑最高的香港城市近郊徒步线。乘港铁至筲箕湾站A3口转乘9号巴士在土地湾站下车起步，沿蜿蜒山脊俯瞰石澳、大浪湾与南中国海，终点可衔接大浪湾沙滩。沿途补给极少且多暴晒路段，务必自备饮水、防晒与防滑鞋。",
+      "intro_long_en": "Part of Section 8 of the Hong Kong Trail in Shek O Country Park, Dragon's Back is Hong Kong's signature coastal ridge hike. Take MTR Shau Kei Wan Exit A3 and board Bus 9 to To Tei Wan; the trail climbs onto an undulating ridge with panoramic views over Shek O and finishes toward Big Wave Bay. Carry sufficient water and hike only in clear daylight.",
+      "booking": "none",
+      "booking_channel_zh": null,
+      "duration_minutes": 240,
+      "language_support": true,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_eaton_hk",
+      "city": "hongkong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "香港逸东酒店",
+      "name_en": "Eaton HK",
+      "aliases_zh": [
+        "逸东酒店"
+      ],
+      "aliases_en": [
+        "Eaton Hotel Hong Kong"
+      ],
+      "address_zh": "香港九龙佐敦弥敦道380号",
+      "address_en": "380 Nathan Road, Jordan, Kowloon, Hong Kong",
+      "address_source": "official",
+      "district_zh": "油尖旺区",
+      "nearest_metro": {
+        "station_zh": "佐敦站",
+        "station_en": "Jordan Station",
+        "line": "荃湾线",
+        "exit": "B1出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.eatonworkshop.com/en-us/hong-kong/"
+        ]
+      },
+      "official_url": "https://www.eatonworkshop.com/en-us/hong-kong/",
+      "sources": [
+        "https://www.eatonworkshop.com/en-us/hong-kong/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采信OTA报价，price_band 留 null，以酒店官网实时港币含税价为准。",
+      "subcategory": "upscale_lifestyle",
+      "intro_short_zh": "佐敦弥敦道艺术文化型酒店，设米其林粤菜与地下美食廊。",
+      "intro_short_en": "Design-led cultural hotel on Nathan Road in Jordan with rooftop pool and food hall.",
+      "intro_long_zh": "坐落于九龙佐敦弥敦道380号，由Eaton Workshop打造为结合精品住宿、艺廊、黑胶广播与餐饮社交的文化酒店，步行至港铁佐敦站仅数分钟，衔接西九龙高铁站与机场巴士A21线亦极便利。支持全英文官网直订与国际信用卡结算。",
+      "intro_long_en": "Located at 380 Nathan Road in Jordan, Eaton HK blends contemporary rooms with cultural spaces, a rooftop pool, dining hall, and acclaimed Cantonese dining. Minutes on foot from Jordan MTR Station and well positioned for West Kowloon HSR and Airport Bus A21, it supports full English direct booking and international cards.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "全英文前台与国际化创意社区氛围，适合首次访港自由行旅客",
+        "international_brand": "Eaton Workshop",
+        "evidence_zh": "Eaton Workshop 官方英文站确认香港物业地址、英文直订与国际客服务",
+        "evidence": [
+          "https://www.eatonworkshop.com/en-us/hong-kong/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_grand_hyatt_hong_kong",
+      "city": "hongkong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "香港君悦酒店",
+      "name_en": "Grand Hyatt Hong Kong",
+      "aliases_zh": [
+        "君悦酒店"
+      ],
+      "aliases_en": [
+        "Grand Hyatt HK"
+      ],
+      "address_zh": "香港湾仔港湾道1号",
+      "address_en": "1 Harbour Road, Wan Chai, Hong Kong",
+      "address_source": "official",
+      "district_zh": "湾仔区",
+      "nearest_metro": {
+        "station_zh": "会展站",
+        "station_en": "Exhibition Centre Station",
+        "line": "东铁线",
+        "exit": "B3出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/en-US/hkggh-grand-hyatt-hong-kong/rooms"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/grand-hyatt/en-US/hkggh-grand-hyatt-hong-kong/rooms",
+      "sources": [
+        "https://www.hyatt.com/grand-hyatt/en-US/hkggh-grand-hyatt-hong-kong/rooms"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范 price_band 留 null，以凯悦官网实时港币含税价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "湾仔维港海滨奢华凯悦旗舰，直连会展中心与50米恒温泳池。",
+      "intro_short_en": "Waterfront luxury Hyatt flagship in Wan Chai connected to HKCEC with harbour views.",
+      "intro_long_zh": "位于港岛湾仔港湾道1号，直通香港会议展览中心并坐拥维多利亚港一线海景，配备50米室外恒温泳池、水疗中心及多家知名餐厅。港铁东铁线会展站开通后可一线直达罗湖/落马洲口岸与红磡，同时毗邻湾仔天星小轮码头。",
+      "intro_long_en": "Rising above Victoria Harbour at 1 Harbour Road in Wan Chai and linked directly to the Hong Kong Convention and Exhibition Centre, Grand Hyatt Hong Kong offers harbour-view rooms, a 50-meter heated outdoor pool, spa, and acclaimed dining. The nearby Exhibition Centre MTR station provides direct East Rail Line access toward Kowloon and Shenzhen border crossings.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "凯悦全球旗舰级英语礼宾与多语服务，支持国际信用卡与英文官网直订",
+        "international_brand": "World of Hyatt",
+        "evidence_zh": "凯悦全球英文官网确认香港君悦酒店物业 hkggh 及港湾道1号地址",
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/en-US/hkggh-grand-hyatt-hong-kong/rooms"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_hk_disneyland",
+      "city": "hongkong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "香港迪士尼乐园",
+      "name_en": "Hong Kong Disneyland",
+      "aliases_zh": [
+        "香港迪士尼",
+        "迪士尼乐园"
+      ],
+      "aliases_en": [
+        "HKDL",
+        "Hong Kong Disneyland Resort"
+      ],
+      "address_zh": "香港大屿山竹篙湾香港迪士尼乐园度假区",
+      "address_en": "Hong Kong Disneyland Resort, Penny's Bay, Lantau Island, Hong Kong",
+      "address_source": null,
+      "district_zh": "离岛区",
+      "nearest_metro": {
+        "station_zh": "迪士尼站",
+        "station_en": "Disneyland Resort Station",
+        "line": "迪士尼线",
+        "exit": "A出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hongkongdisneyland.com/"
+        ]
+      },
+      "official_url": "https://www.hongkongdisneyland.com/",
+      "sources": [
+        "https://www.hongkongdisneyland.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实行多档日历港币票价（按淡旺季浮动），price_cny 留 null；持有效门票亦须在官方入园预约系统登记日期。",
+      "subcategory": "park",
+      "hours_zh": "常规约10:00-20:30或21:00（每日开闭园时间及巡游烟花时刻以官网日历为准）",
+      "hours_source": "https://www.hongkongdisneyland.com/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "香港迪士尼官网或官方App购票并完成入园日期预约",
+        "booking_url": "https://www.hongkongdisneyland.com/"
+      },
+      "intro_short_zh": "大屿山竹篙湾主题乐园，港铁迪士尼线直达、邻近机场。",
+      "intro_short_en": "Lantau Island theme park with World of Frozen, reached directly via MTR Disneyland Line.",
+      "intro_long_zh": "位于大屿山竹篙湾，由港铁欣澳站换乘迪士尼线一站直达，距离香港国际机场车程约15-20分钟。园内拥有全球首个“魔雪奇缘世界”园区、灰熊山极速矿车与迷离大宅等独家项目，实行多级日历票价（港币计价）并要求所有宾客提前于官网完成入园预约。",
+      "intro_long_en": "Located at Penny's Bay on Lantau Island—directly connected via the MTR Disneyland Resort Line from Sunny Bay and 15–20 min by taxi from HKG Airport—Hong Kong Disneyland features unique lands including World of Frozen and Mystic Manor. Tickets follow tiered HKD calendar pricing and require advance park reservation via the official website or app.",
+      "visit_minutes": 480,
+      "best_time_zh": "周二至周四非公众假期入园排队较少，建议提前下载官方App查等候时间",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_hk_palace_museum",
+      "city": "hongkong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "香港故宫文化博物馆",
+      "name_en": "Hong Kong Palace Museum",
+      "aliases_zh": [
+        "香港故宫",
+        "HKPM"
+      ],
+      "aliases_en": [
+        "Hong Kong Palace Museum WestK"
+      ],
+      "address_zh": "香港九龙西九文化区博物馆道8号",
+      "address_en": "8 Museum Drive, West Kowloon Cultural District, Kowloon, Hong Kong",
+      "address_source": "official",
+      "district_zh": "油尖旺区",
+      "nearest_metro": {
+        "station_zh": "九龙站",
+        "station_en": "Kowloon Station",
+        "line": "东涌线/机场快线",
+        "exit": "E4/E5出口经艺术公园或乘接驳巴士"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hkpm.org.hk/en/visit/plan-your-visit",
+          "https://www.hkpm.org.hk/en/visit/ticket"
+        ]
+      },
+      "official_url": "https://www.hkpm.org.hk/en/visit/plan-your-visit",
+      "sources": [
+        "https://www.hkpm.org.hk/en/visit/plan-your-visit",
+        "https://www.hkpm.org.hk/en/visit/ticket"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "港币计价（全馆通行HK$180/220，专题票价依当期展陈而定），price_cny 留 null；遵循官网直订原则，标记 official_only: true。",
+      "subcategory": "museum",
+      "hours_zh": "周一、三、四、日10:00-18:00；周五、六及公众假期10:00-20:00；逢周二及农历年初一、二闭馆（售票处闭馆前1小时停止服务）",
+      "hours_source": "https://www.hkpm.org.hk/en/visit/plan-your-visit",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [
+          2
+        ],
+        "booking_channel_zh": "香港故宫官网或西九文化区官方票务平台购票（接受国际信用卡）",
+        "booking_url": "https://www.hkpm.org.hk/en/visit/ticket"
+      },
+      "intro_short_zh": "西九海滨紫禁城珍宝与国际特展博物馆，逢周二闭馆。",
+      "intro_short_en": "West Kowloon waterfront museum presenting Palace Museum treasures; closed Tuesdays.",
+      "intro_long_zh": "坐落西九文化区临海西端，常设展厅轮换展出北京故宫博物院借展的珍贵文物及宫廷器物，并设第8、9展厅承办重磅国际特展。全馆通行成人票HK$180（固定日期）/HK$220（弹性），6岁及以下免费；周一照常开放而周二休馆，恰与相邻周一休馆的M+博物馆错开。",
+      "intro_long_en": "Situated at the western waterfront of the West Kowloon Cultural District, HKPM displays rotating treasures loaned from Beijing's Palace Museum alongside blockbuster international exhibitions in Galleries 8–9. Full Access adult tickets are HK$180 (fixed-date) or HK$220 (flex); note it opens on Mondays and closes on Tuesdays (opposite M+ next door).",
+      "visit_minutes": 180,
+      "best_time_zh": "周一游香港故宫避开闭馆坑，傍晚于西九海滨长廊顺看维港日落",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_hkg_airport",
+      "city": "hongkong",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "香港国际机场（赤鱲角）",
+      "name_en": "Hong Kong International Airport (HKG)",
+      "aliases_zh": [
+        "赤鱲角机场",
+        "香港机场"
+      ],
+      "aliases_en": [
+        "HKIA",
+        "Chek Lap Kok Airport"
+      ],
+      "address_zh": "香港大屿山赤鱲角翔天路1号",
+      "address_en": "1 Sky Plaza Road, Hong Kong International Airport, Lantau, Hong Kong",
+      "address_source": "official",
+      "district_zh": "离岛区",
+      "nearest_metro": {
+        "station_zh": "机场站",
+        "station_en": "Airport Station",
+        "line": "机场快线",
+        "exit": "接机大堂直连站台"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hongkongairport.com/en/",
+          "https://www.mtr.com.hk/digitalleaflet/en/detail.html?article=airport-express-service-guide"
+        ]
+      },
+      "official_url": "https://www.hongkongairport.com/en/",
+      "sources": [
+        "https://www.hongkongairport.com/en/",
+        "https://www.mtr.com.hk/digitalleaflet/en/detail.html?article=airport-express-service-guide",
+        "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-hong-kong-international-airport.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "香港机场管理局及港铁机场快线官方指南交叉核实。",
+      "hub_type": "airport",
+      "code": "HKG",
+      "terminals": [
+        {
+          "name": "一号客运大楼 (Terminal 1)",
+          "note_zh": "处理主要国际/地区进出港航班，接机大堂直接连通机场快线站台、机场巴士总站及的士站",
+          "note_en": "Main international arrivals/departures terminal directly connected to Airport Express, A-series buses, and taxis."
+        }
+      ],
+      "to_city_zh": [
+        "港铁机场快线直达青衣、九龙站（约22分钟，可步行衔接西九龙高铁站）及中环香港站（约24分钟）。",
+        "城巴A线机场快线巴士（如A21往尖沙咀/旺角、A11往中环/湾仔）性价比高，适合大件行李直达酒店附近。",
+        "乘B4巴士约10分钟可达港珠澳大桥香港口岸，转金巴24小时赴澳门或珠海。"
+      ],
+      "to_city_en": [
+        "MTR Airport Express reaches Kowloon Station in ~22 min (walkable to West Kowloon HSR) and Hong Kong Station (Central) in ~24 min.",
+        "Cityflyer A-series buses (e.g., A21 to Kowloon/TST, A11 to Central/Wan Chai) offer budget-friendly direct street-level drop-offs.",
+        "Bus B4 links the airport to HZMB Hong Kong Port in ~10 min for 24/7 Golden Bus crossings to Macau or Zhuhai."
+      ],
+      "foreigner_tips_zh": [
+        "抵达大堂可直接办理八达通卡（或Apple Pay内添加旅客八达通），亦可在港铁蓝色闸机直接拍Visa/Mastercard感应支付。",
+        "如需中转高铁入内地，乘机场快线至九龙站后经圆方商场步行约8-15分钟至香港西九龙站，务必预留至少45-60分钟过关时间。"
+      ],
+      "foreigner_tips_en": [
+        "Pick up a physical Octopus Card on arrival (or add Tourist Octopus in Apple Wallet); contactless Visa/Mastercard also works at designated blue MTR gates.",
+        "Transferring to Mainland High-Speed Rail? Take Airport Express to Kowloon Station, walk 8–15 min via ELEMENTS mall to West Kowloon Station, and allow 45–60 min for dual immigration."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_hzmb_hk_port",
+      "city": "hongkong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "港珠澳大桥香港口岸",
+      "name_en": "HZMB Hong Kong Port",
+      "aliases_zh": [
+        "大桥香港口岸",
+        "港珠澳大桥口岸"
+      ],
+      "aliases_en": [
+        "Hong Kong-Zhuhai-Macao Bridge Hong Kong Port"
+      ],
+      "address_zh": "香港大屿山港珠澳大桥香港口岸旅检大楼",
+      "address_en": "Passenger Clearance Building, HZMB Hong Kong Port, Lantau, Hong Kong",
+      "address_source": null,
+      "district_zh": "离岛区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hzmb.gov.hk/en/cross-boundary.html",
+          "https://www.hzmbus.com/en"
+        ]
+      },
+      "official_url": "https://www.hzmb.gov.hk/en/cross-boundary.html",
+      "sources": [
+        "https://www.hzmb.gov.hk/en/cross-boundary.html",
+        "https://www.hzmbus.com/en",
+        "https://en.nia.gov.cn/n147413/c187308/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "港珠澳大桥香港官网 hzmb.gov.hk、金巴官网 hzmbus.com 及国家移民管理局 240 小时过境免签公告交叉核实。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "24小时跨境陆桥枢纽，金巴日间HK$65直通澳门与珠海。",
+      "intro_short_en": "24/7 cross-boundary hub running Golden Shuttle Buses to Macau and Zhuhai (HK$65 day).",
+      "intro_long_zh": "毗邻香港国际机场人工岛，是经港珠澳大桥陆路前往澳门或珠海的24小时核心口岸。旅客办妥香港出境后乘“港珠澳大桥穿梭巴士（金巴）”横跨大桥（日间06:00-23:59成人HK$65、夜间00:00-05:59为HK$70，高峰每5-10分钟一班），约40分钟抵澳门或珠海边检大楼。经此赴珠海口岸入境已纳入240小时过境免签适用口岸。",
+      "intro_long_en": "Built on an artificial island adjacent to HKG Airport, HZMB Hong Kong Port operates 24/7 for overland crossings to Macau and Zhuhai via the Golden Shuttle Bus (HK$65 day 06:00–23:59; HK$70 overnight 00:00–05:59; every 5–10 min at peak; ~40 min crossing). The Zhuhai HZMB entry port is eligible for China's 240-hour visa-free transit policy.",
+      "services_zh": "24小时运作跨境陆路口岸，穿梭巴士（金巴）全天往返澳门口岸及珠海口岸；港珠澳大桥珠海口岸已列入中国240小时过境免签适用口岸。",
+      "needs_passport": null,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_k11_musea",
+      "city": "hongkong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "K11 MUSEA 文化零售地标",
+      "name_en": "K11 MUSEA",
+      "aliases_zh": [
+        "K11人文购物艺术馆"
+      ],
+      "aliases_en": [
+        "K11 MUSEA Victoria Dockside"
+      ],
+      "address_zh": "香港九龙尖沙咀梳士巴利道18号维港文化汇",
+      "address_en": "Victoria Dockside, 18 Salisbury Road, Tsim Sha Tsui, Kowloon, Hong Kong",
+      "address_source": "official",
+      "district_zh": "油尖旺区",
+      "nearest_metro": {
+        "station_zh": "尖东站",
+        "station_en": "East Tsim Sha Tsui Station",
+        "line": "屯马线",
+        "exit": "J出口直连地下通道"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-k11-musea.html"
+        ]
+      },
+      "official_url": "https://www.k11musea.com/",
+      "sources": [
+        "https://www.k11musea.com/",
+        "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-k11-musea.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "正规大型文化商业综合体，严守零仿牌合规红线；k11musea.com 对自动化 HEAD 探针返回 403，已同步挂靠香港旅游发展局官网核实。",
+      "subcategory": "cultural_mall",
+      "hours_zh": "每日10:00-22:00（个别餐饮、展馆及商户营业时间略有差异）",
+      "hours_source": null,
+      "intro_short_zh": "尖沙咀海滨博物馆级设计购物中心，紧邻星光大道。",
+      "intro_short_en": "Museum-retail design landmark at Victoria Dockside right beside the Avenue of Stars.",
+      "intro_long_zh": "坐落尖沙咀维港文化汇（梳士巴利道18号），紧邻星光大道与香港艺术馆，由全球百余名设计师共同打造。馆内标志性的金色球形中庭 Opera Theatre、国际设计师旗舰店、高空观景露台与精品餐饮相融，非常适合串联尖沙咀海滨散步与雨天室内行程。",
+      "intro_long_en": "Anchoring Victoria Dockside at 18 Salisbury Road right beside the Avenue of Stars, K11 MUSEA blends museum-grade architecture and contemporary art installations with international fashion, specialty coffee, and harbour-view dining. Directly linked to East Tsim Sha Tsui MTR Exit J.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_lo_wu_lok_ma_chau_ports",
+      "city": "hongkong",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "罗湖及落马洲支线管制站（港铁东铁线深港口岸）",
+      "name_en": "Lo Wu & Lok Ma Chau Spur Line Control Points (MTR to Shenzhen)",
+      "aliases_zh": [
+        "罗湖口岸香港侧",
+        "落马洲支线口岸"
+      ],
+      "aliases_en": [
+        "Lo Wu Control Point",
+        "Lok Ma Chau MTR Border Crossing"
+      ],
+      "address_zh": "香港新界北区港铁东铁线罗湖站及落马洲站",
+      "address_en": "MTR East Rail Line Lo Wu Station & Lok Ma Chau Station, North District, Hong Kong",
+      "address_source": null,
+      "district_zh": "北区",
+      "nearest_metro": {
+        "station_zh": "罗湖站/落马洲站",
+        "station_en": "Lo Wu / Lok Ma Chau Station",
+        "line": "东铁线",
+        "exit": "出境大堂直连过关通道"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.immd.gov.hk/eng/contactus/control_points.html",
+          "https://www.mtr.com.hk/en/customer/services/to_from_lw_lmc.html"
+        ]
+      },
+      "official_url": "https://www.immd.gov.hk/eng/contactus/control_points.html",
+      "sources": [
+        "https://www.immd.gov.hk/eng/contactus/control_points.html",
+        "https://www.mtr.com.hk/en/customer/services/to_from_lw_lmc.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "仅收录官方入境事务处及港铁口岸交通职能，绝不推荐任何口岸周边仿牌市场。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": [
+        {
+          "name": "罗湖管制站 (Lo Wu)",
+          "note_zh": "开放时间06:30-24:00，对接深圳罗湖口岸（深圳地铁1号线）",
+          "note_en": "Open 06:30–24:00 daily; connects to Shenzhen Luohu Port (Shenzhen Metro Line 1)."
+        },
+        {
+          "name": "落马洲支线管制站 (Lok Ma Chau Spur Line)",
+          "note_zh": "开放时间06:30-22:30，对接深圳福田口岸（深圳地铁4/10号线）",
+          "note_en": "Open 06:30–22:30 daily; connects across a footbridge to Shenzhen Futian Port (Metro Lines 4 & 10)."
+        }
+      ],
+      "to_city_zh": [
+        "乘港铁东铁线南下直达旺角东、红磡、会展及金钟，全程约45-55分钟，全程支持八达通及感应式信用卡。",
+        "若错过22:30落马洲关闸，可改走罗湖口岸（至24:00）或改经24小时皇岗口岸巴士过关。"
+      ],
+      "to_city_en": [
+        "Board MTR East Rail Line south directly to Mong Kok East, Hung Hom, Exhibition Centre, and Admiralty (~45–55 min).",
+        "If you miss Lok Ma Chau's 22:30 cutoff, use Lo Wu (open until 24:00) or 24-hour cross-border coaches via Huanggang/Lok Ma Chau."
+      ],
+      "foreigner_tips_zh": [
+        "上水站往北东铁线列车会交替开往“罗湖”与“落马洲”，乘车前务必确认月台显示屏终点站。",
+        "如计划申请中国240小时过境免签入境广东，请改用符合资格的香港西九龙高铁站、蛇口码头或港珠澳大桥口岸，勿直接走罗湖/落马洲。"
+      ],
+      "foreigner_tips_en": [
+        "Northbound East Rail Line trains alternate between Lo Wu and Lok Ma Chau after Sheung Shui—check platform displays carefully.",
+        "Neither Lo Wu nor Lok Ma Chau is a 240-hour visa-free transit entry port; TWOV travelers should enter Guangdong via West Kowloon HSR, HZMB, or Shekou ferry instead."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_m_plus_museum",
+      "city": "hongkong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "M+ 视觉文化博物馆",
+      "name_en": "M+ Museum",
+      "aliases_zh": [
+        "M+博物馆",
+        "西九M+"
+      ],
+      "aliases_en": [
+        "M+ West Kowloon",
+        "M Plus Museum"
+      ],
+      "address_zh": "香港九龙西九文化区博物馆道38号",
+      "address_en": "38 Museum Drive, West Kowloon Cultural District, Kowloon, Hong Kong",
+      "address_source": "official",
+      "district_zh": "油尖旺区",
+      "nearest_metro": {
+        "station_zh": "九龙站",
+        "station_en": "Kowloon Station",
+        "line": "东涌线/机场快线",
+        "exit": "C1/D1出口经圆方商场步行约5-10分钟"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.mplus.org.hk/en/plan-your-visit/",
+          "https://www.westk.hk/en/venue/mplus"
+        ]
+      },
+      "official_url": "https://www.mplus.org.hk/en/plan-your-visit/",
+      "sources": [
+        "https://www.mplus.org.hk/en/plan-your-visit/",
+        "https://www.westk.hk/en/venue/mplus"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "港币计价（成人HK$190/优惠HK$100），price_cny 留 null；建议官网直购，标记 official_only: true。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周四、六、日及公众假期10:00-18:00；周五10:00-22:00；逢周一闭馆（最后入场为闭馆前30分钟）",
+      "hours_source": "https://www.mplus.org.hk/en/plan-your-visit/",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "M+ 官网或西九文化区官方渠道在线购票（支持国际信用卡）",
+        "booking_url": "https://www.mplus.org.hk/en/plan-your-visit/"
+      },
+      "intro_short_zh": "亚洲全球性当代视觉文化博物馆，周五夜场开至22:00。",
+      "intro_short_en": "Asia's flagship contemporary visual culture museum in WestK; open till 22:00 Fri.",
+      "intro_long_zh": "由赫尔佐格和德梅隆设计、矗立西九文化区维港海滨，馆藏横跨20及21世纪视觉艺术、建筑设计与流动影像（含希克藏品等）。标准成人票HK$190、特惠HK$100、6岁及以下免费，天台花园与部分公共空间免费开放并可饱览维港天际线；逢周一休馆，周五夜场最适合错峰看展。",
+      "intro_long_en": "Designed by Herzog & de Meuron on the West Kowloon waterfront, M+ is Asia's global museum of 20th- and 21st-century visual art, design, architecture, and moving image. Standard adult admission is HK$190 (concessions HK$100; 6 and under free), while the harbour-facing Roof Garden is free to enter. Closed Mondays; extended Friday nights until 22:00.",
+      "visit_minutes": 180,
+      "best_time_zh": "周五傍晚18:00后利用夜场避开人流，顺赏M+幕墙灯光与维港夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_peninsula_hong_kong",
+      "city": "hongkong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "香港半岛酒店",
+      "name_en": "The Peninsula Hong Kong",
+      "aliases_zh": [
+        "半岛酒店"
+      ],
+      "aliases_en": [
+        "The Peninsula HK"
+      ],
+      "address_zh": "香港九龙尖沙咀梳士巴利道",
+      "address_en": "Salisbury Road, Tsim Sha Tsui, Kowloon, Hong Kong",
+      "address_source": null,
+      "district_zh": "油尖旺区",
+      "nearest_metro": {
+        "station_zh": "尖沙咀站/尖东站",
+        "station_en": "Tsim Sha Tsui / East Tsim Sha Tsui Station",
+        "line": "荃湾线/屯马线",
+        "exit": "E出口/L3出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.peninsula.com/en/newsroom/hong-kong",
+          "https://www.discoverhongkong.com/eng/travel-guide/accommodation/results/details.id57.the-peninsula-hong-kong.html"
+        ]
+      },
+      "official_url": "https://www.peninsula.com/en/newsroom/hong-kong",
+      "sources": [
+        "https://www.peninsula.com/en/newsroom/hong-kong",
+        "https://www.discoverhongkong.com/eng/travel-guide/accommodation/results/details.id57.the-peninsula-hong-kong.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范 price_band 留 null；非住客体验大堂茶座下午茶通常需现场排队并遵守优雅着装要求。",
+      "subcategory": "luxury_heritage",
+      "intro_short_zh": "尖沙咀百年“远东贵妇”传奇奢华酒店，大堂下午茶闻名全球。",
+      "intro_short_en": "Hong Kong's legendary Grande Dame luxury hotel in Tsim Sha Tsui since 1928.",
+      "intro_long_zh": "创立于1928年、坐镇尖沙咀梳士巴利道核心海滨，素有“远东贵妇”美誉。标志性的墨绿色劳斯莱斯车队、大堂茶座经典下午茶、嘉麟楼粤菜与吉地士法餐均享誉国际，步行数分钟可达天星小轮码头、星光大道与K11 MUSEA。",
+      "intro_long_en": "Opened in 1928 on Salisbury Road in Tsim Sha Tsui, The Peninsula Hong Kong is celebrated as the 'Grande Dame of the Far East,' famous for its green Rolls-Royce fleet, classic afternoon tea in The Lobby, and acclaimed restaurants Spring Moon and Gaddi's. Steps from Star Ferry Pier and the harbour promenade.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "顶级多语礼宾团队与百年奢华服务水准，全英文官网直订",
+        "international_brand": "The Peninsula Hotels",
+        "evidence_zh": "半岛酒店集团官网与香港旅游发展局官网确认其五星奢华资质与外宾服务",
+        "evidence": [
+          "https://www.peninsula.com/en/newsroom/hong-kong",
+          "https://www.discoverhongkong.com/eng/travel-guide/accommodation/results/details.id57.the-peninsula-hong-kong.html"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_star_ferry",
+      "city": "hongkong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "天星小轮（中环/湾仔—尖沙咀航线）",
+      "name_en": "Star Ferry Victoria Harbour Crossing",
+      "aliases_zh": [
+        "天星小轮"
+      ],
+      "aliases_en": [
+        "The Star Ferry"
+      ],
+      "address_zh": "香港中环天星码头（7号码头）至九龙尖沙咀天星码头",
+      "address_en": "Central Ferry Pier 7 / Wan Chai Pier to Tsim Sha Tsui Star Ferry Pier, Hong Kong",
+      "address_source": null,
+      "district_zh": "中西区",
+      "nearest_metro": {
+        "station_zh": "香港站/中环站",
+        "station_en": "Hong Kong / Central Station",
+        "line": "港岛线/荃湾线/机场快线",
+        "exit": "A出口经天桥步行至7号码头"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.starferry.com.hk/en/service"
+        ]
+      },
+      "official_url": "https://www.starferry.com.hk/en/service",
+      "sources": [
+        "https://www.starferry.com.hk/en/service"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "港币收费（平日上层约HK$5.0、周末假期约HK$6.5，以官网现行票价表为准），price_cny 留 null。",
+      "subcategory": "boat_tour",
+      "hours_zh": "中环—尖沙咀线每日06:30-23:30（约6-12分钟一班；湾仔—尖沙咀线约07:20-23:00，以官网航班表为准）",
+      "hours_source": "https://www.starferry.com.hk/en/service",
+      "intro_short_zh": "百年绿白双层渡轮横越维多利亚港，超高性价比海景体验。",
+      "intro_short_en": "Historic double-deck ferries crossing Victoria Harbour since 1888 for just ~HK$5–6.5.",
+      "intro_long_zh": "穿梭维多利亚港逾百年的标志性绿白渡轮，10分钟航程即可从水面平视港岛与九龙摩天大楼群，被公认为全球性价比最高的城市水上体验之一。中环7号码头与尖沙咀码头班次最密（06:30-23:30），强烈建议选择视野更开阔的上层客舱，支持八达通及感应式信用卡拍卡进闸。",
+      "intro_long_en": "Operating across Victoria Harbour for over a century, the iconic green-and-white Star Ferry delivers a sweeping 10-minute skyline crossing between Central Pier 7 (or Wan Chai) and Tsim Sha Tsui. Upper deck fares on the Central–TST route are around HK$5.0 Mon–Fri and HK$6.5 on weekends/public holidays; tap Octopus or contactless card at the gate.",
+      "booking": "none",
+      "booking_channel_zh": null,
+      "duration_minutes": 15,
+      "language_support": true,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_tai_kwun",
+      "city": "hongkong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大馆（前中区警署建筑群）",
+      "name_en": "Tai Kwun — Centre for Heritage and Arts",
+      "aliases_zh": [
+        "大馆",
+        "中区警署建筑群"
+      ],
+      "aliases_en": [
+        "Tai Kwun",
+        "Former Central Police Station"
+      ],
+      "address_zh": "香港中环荷李活道10号",
+      "address_en": "10 Hollywood Road, Central, Hong Kong",
+      "address_source": "official",
+      "district_zh": "中西区",
+      "nearest_metro": {
+        "station_zh": "中环站",
+        "station_en": "Central Station",
+        "line": "港岛线/荃湾线",
+        "exit": "D2出口经中环至半山自动扶梯直达"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.taikwun.hk/en/",
+          "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tai+Kwun"
+        ]
+      },
+      "official_url": "https://www.taikwun.hk/en/",
+      "sources": [
+        "https://www.taikwun.hk/en/",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tai+Kwun",
+        "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-tai-kwun.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "免费公共古迹艺术空间，遵循官网导流原则标记 official_only: true。",
+      "subcategory": "history",
+      "hours_zh": "园区每日08:00-23:00（历史故事空间及当代美术馆多于11:00-19:00开放，以官网当日展览排期为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费入园，特展及导赏活动经 taikwun.hk 官网预约",
+        "booking_url": "https://www.taikwun.hk/en/"
+      },
+      "intro_short_zh": "19世纪中区警署与域多利监狱活化的免费古迹艺术中心。",
+      "intro_short_en": "Free heritage & contemporary arts hub inside Hong Kong's historic police compound.",
+      "intro_long_zh": "由拥有逾170年历史的前中区警署、中央裁判司署与域多利监狱活化而成，并融入赫尔佐格和德梅隆设计的赛马会艺方当代建筑。园区保留红砖检阅广场、旧监仓展区与众多精品咖啡餐厅，可乘中环半山扶梯直达荷李活道入口，白天看古迹艺术展、入夜小酌氛围绝佳。",
+      "intro_long_en": "Revitalized from the 19th-century Central Police Station, Central Magistracy, and Victoria Prison—and complemented by contemporary Herzog & de Meuron galleries—Tai Kwun is Hong Kong's flagship heritage and arts hub. Easily reached off the Central–Mid-Levels Escalator at 10 Hollywood Road, general entry is free daily.",
+      "visit_minutes": 120,
+      "best_time_zh": "下午15:00后参观古迹与当代艺展，顺待至傍晚亮灯体验庭院餐饮",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_tian_tan_buddha_ngong_ping",
+      "city": "hongkong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天坛大佛与昂坪360缆车",
+      "name_en": "Tian Tan Buddha & Ngong Ping 360 Cable Car",
+      "aliases_zh": [
+        "昂坪360",
+        "大屿山大佛",
+        "宝莲禅寺"
+      ],
+      "aliases_en": [
+        "Big Buddha",
+        "Ngong Ping 360",
+        "Po Lin Monastery"
+      ],
+      "address_zh": "香港大屿山昂坪宝莲禅寺及东涌达东路11号昂坪360东涌缆车站",
+      "address_en": "Ngong Ping, Lantau Island (Cable Car Terminal: 11 Tat Tung Road, Tung Chung), Hong Kong",
+      "address_source": "official",
+      "district_zh": "离岛区",
+      "nearest_metro": {
+        "station_zh": "东涌站",
+        "station_en": "Tung Chung Station",
+        "line": "东涌线",
+        "exit": "B出口步行约2分钟至昂坪360缆车站"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.np360.com.hk/en",
+          "https://www.np360.com.hk/en/tickets-promotions"
+        ]
+      },
+      "official_url": "https://www.np360.com.hk/en",
+      "sources": [
+        "https://www.np360.com.hk/en",
+        "https://www.np360.com.hk/en/tickets-promotions"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "大佛与寺院本身免费；缆车按标准/水晶/全景车厢分档港币计价，price_cny 留 null；强风或维修日可改乘23路巴士。",
+      "subcategory": "landmark",
+      "hours_zh": "昂坪360缆车常规每日10:00-18:00（节假日或延时，定期维修日停运，以官网实时公告为准）",
+      "hours_source": "https://www.np360.com.hk/en",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "昂坪360官网 np360.com.hk 预订标准/水晶车厢缆车票",
+        "booking_url": "https://www.np360.com.hk/en/tickets-promotions"
+      },
+      "intro_short_zh": "乘25分钟跨海缆车登大屿山昂坪，瞻仰天坛大佛与宝莲禅寺。",
+      "intro_short_en": "25-min scenic cable car across Lantau to Tian Tan Big Buddha & Po Lin Monastery.",
+      "intro_long_zh": "从港铁东涌站旁乘昂坪360缆车跨越海湾与山谷约25分钟即抵昂坪市集，沿268级石阶登临天坛大佛并参观百年宝莲禅寺。紧邻香港国际机场，非常适合抵港首日或离港前半日游（东涌缆车站及东荟城设有行李寄存）；遇缆车维修或强风时可改乘新大屿山23号巴士上山。",
+      "intro_long_en": "Ride the 25-minute Ngong Ping 360 cable car (standard or glass-bottom Crystal cabin) from Tung Chung MTR across Lantau's bays and mountains to Ngong Ping Village, the 268-step Tian Tan Big Buddha, and Po Lin Monastery. Close to HKG Airport—ideal for arrival/departure half-days; check np360.com.hk for scheduled maintenance days.",
+      "visit_minutes": 240,
+      "best_time_zh": "上午10:00开闸首批乘缆车可避开东涌站大排长龙，晴天能见度高",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_victoria_harbour_avenue_of_stars",
+      "city": "hongkong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "维多利亚港与尖沙咀星光大道",
+      "name_en": "Victoria Harbour & Avenue of Stars",
+      "aliases_zh": [
+        "星光大道",
+        "尖沙咀海滨花园",
+        "维港"
+      ],
+      "aliases_en": [
+        "Avenue of Stars",
+        "Tsim Sha Tsui Promenade"
+      ],
+      "address_zh": "香港九龙尖沙咀海滨花园星光大道",
+      "address_en": "Tsim Sha Tsui Promenade, Tsim Sha Tsui, Kowloon, Hong Kong",
+      "address_source": null,
+      "district_zh": "油尖旺区",
+      "nearest_metro": {
+        "station_zh": "尖东站",
+        "station_en": "East Tsim Sha Tsui Station",
+        "line": "屯马线",
+        "exit": "J出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-avenue-of-stars.html"
+        ]
+      },
+      "official_url": "https://www.avenueofstars.com.hk/",
+      "sources": [
+        "https://www.avenueofstars.com.hk/",
+        "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-avenue-of-stars.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "完全免费公共海滨空间；avenueofstars.com.hk 对自动化 HEAD 探针返回 403，已同步挂靠香港旅游发展局官网。",
+      "subcategory": "landmark",
+      "hours_zh": "全天24小时免费开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "尖沙咀免费海滨长廊，李小龙铜像与维港璀璨天际线最佳机位。",
+      "intro_short_en": "Free 24/7 Tsim Sha Tsui waterfront promenade framing Hong Kong Island's iconic skyline.",
+      "intro_long_zh": "沿尖沙咀海滨蜿蜒伸展，致敬香港电影传奇，沿途设有李小龙及梅艳芳铜像与百余位影人掌印栏杆。与港岛中环、湾仔摩天大楼隔海相望，傍晚至晚间灯火齐亮时视野最为震撼，可与天星小轮、香港艺术馆及K11 MUSEA无缝串联。",
+      "intro_long_en": "Stretching along the Tsim Sha Tsui waterfront, the Avenue of Stars celebrates Hong Kong cinema with statues of Bruce Lee and Anita Mui plus celebrity handprints along its railings. Open free 24/7, it offers the quintessential front-row panorama of Hong Kong Island's illuminated skyline across Victoria Harbour.",
+      "visit_minutes": 90,
+      "best_time_zh": "日落前30分钟抵达看蓝调时刻与20:00灯光秀，平日夜间体验更从容",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_victoria_peak",
+      "city": "hongkong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "太平山顶与山顶缆车（凌霄阁摩天台428）",
+      "name_en": "Victoria Peak, The Peak Tram & Sky Terrace 428",
+      "aliases_zh": [
+        "太平山顶",
+        "山顶缆车",
+        "凌霄阁"
+      ],
+      "aliases_en": [
+        "The Peak",
+        "Peak Tram",
+        "Sky Terrace 428"
+      ],
+      "address_zh": "香港中环花园道33号山顶缆车总站至山顶道128号凌霄阁",
+      "address_en": "33 Garden Road, Central (Lower Terminus) to 128 Peak Road, The Peak, Hong Kong",
+      "address_source": "official",
+      "district_zh": "中西区",
+      "nearest_metro": {
+        "station_zh": "中环站",
+        "station_en": "Central Station",
+        "line": "港岛线/荃湾线",
+        "exit": "J2出口步行约10分钟至花园道总站"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.thepeak.com.hk/en",
+          "https://www.thepeak.com.hk/en/ticket-and-booking/purchase-ticket/peak-tram-sky-pass"
+        ]
+      },
+      "official_url": "https://www.thepeak.com.hk/en",
+      "sources": [
+        "https://www.thepeak.com.hk/en",
+        "https://www.thepeak.com.hk/en/ticket-and-booking/purchase-ticket/peak-tram-sky-pass"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "港币计价（成人往返HK$116、套票HK$182），price_cny 留 null；官网明确提示警惕仿冒购票网站。",
+      "subcategory": "landmark",
+      "hours_zh": "山顶缆车07:30-23:00；凌霄阁07:00-23:00；摩天台428观景台08:30-22:00（每日开放）",
+      "hours_source": "https://www.thepeak.com.hk/en",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "山顶缆车官网 thepeak.com.hk 官方购票或现场拍八达通乘车",
+        "booking_url": "https://www.thepeak.com.hk/en/ticket-and-booking/purchase-ticket/peak-tram-sky-pass"
+      },
+      "intro_short_zh": "百年陡坡红绿缆车登香港岛之巅，俯瞰维港全景天际线。",
+      "intro_short_en": "Historic steep funicular climbing to Hong Kong's signature Victoria Harbour panorama.",
+      "intro_long_zh": "香港头号必访城市地标，自1888年营运至今的山顶缆车由中环花园道攀升至太平山凌霄阁。官方标准票价参考：成人单程HK$82/往返HK$116，往返加摩天台428套票HK$182（小童及长者享优惠）。若不想在傍晚排队下山，可免费漫步卢吉道环山步道看维港全景，回程改乘15号巴士或小巴下中环。",
+      "intro_long_en": "Hong Kong's quintessential vantage point since 1888. The Peak Tram climbs steeply from 33 Garden Road to The Peak Tower (daily 07:30–23:00; Sky Terrace 428 open 08:30–22:00; adult return HK$116, return + Sky Terrace HK$182). For a free skyline view without deck crowds, stroll Lugard Road—and consider Bus 15 downhill if evening tram queues peak.",
+      "visit_minutes": 180,
+      "best_time_zh": "16:30前上山兼看日景、日落与维港华灯，晴朗通透天气前往最佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_west_kowloon_station",
+      "city": "hongkong",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "香港西九龙站（广深港高铁“一地两检”口岸）",
+      "name_en": "Hong Kong West Kowloon Station (High Speed Rail)",
+      "aliases_zh": [
+        "西九龙高铁站",
+        "香港西九龙高铁站"
+      ],
+      "aliases_en": [
+        "West Kowloon HSR Station",
+        "HK West Kowloon"
+      ],
+      "address_zh": "香港九龙油尖旺区柯士甸道西3号",
+      "address_en": "3 Austin Road West, West Kowloon, Kowloon, Hong Kong",
+      "address_source": "official",
+      "district_zh": "油尖旺区",
+      "nearest_metro": {
+        "station_zh": "柯士甸站/九龙站",
+        "station_en": "Austin Station / Kowloon Station",
+        "line": "屯马线/东涌线/机场快线",
+        "exit": "行人天桥及地下通道直连"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.highspeed.mtr.com.hk/",
+          "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hong_kong_west_kowloon_station/index.html"
+        ]
+      },
+      "official_url": "https://www.highspeed.mtr.com.hk/",
+      "sources": [
+        "https://www.highspeed.mtr.com.hk/",
+        "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hong_kong_west_kowloon_station/index.html",
+        "https://en.nia.gov.cn/n147413/c187308/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "港铁高铁官网、香港运输署及国家移民管理局240小时过境免签新增口岸公告交叉核实。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": [
+        {
+          "name": "B1票务大堂 / B3离境层 / B2抵港层",
+          "note_zh": "B1购票安检，B3依次办理香港出境与内地入境一地两检后候车；B2办理抵港双边通关",
+          "note_en": "B1 ticketing & security, B3 co-located departure clearance (HK exit + Mainland entry), B2 arrivals clearance."
+        }
+      ],
+      "to_city_zh": [
+        "经行人天桥及圆方商场步行约8-15分钟可达港铁九龙站，换乘机场快线约22分钟直达香港国际机场。",
+        "经地下通道步行约4-5分钟可达港铁屯马线柯士甸站，快速前往尖东、红磡及新界。",
+        "站外地面设有西九龙站巴士总站及的士站，通达港岛中环、旺角及尖沙咀。"
+      ],
+      "to_city_en": [
+        "Walk 8–15 min via footbridge/ELEMENTS mall to MTR Kowloon Station for the 22-min Airport Express to HKG.",
+        "Connected by subway walkway (~4–5 min) to Austin MTR Station (Tuen Ma Line) for Tsim Sha Tsui and Kowloon.",
+        "Surface taxi stands and the West Kowloon Station Bus Terminus serve Central, Mong Kok, and TST."
+      ],
+      "foreigner_tips_zh": [
+        "因须在发车前于站内连续通过安检、香港出境与内地入境两道口岸，务必至少提前45-60分钟抵达（周末及节假日建议60-90分钟）。",
+        "如利用西九龙高铁口岸申请240小时过境免签入粤，请事先确认国籍资格并备齐240小时内离境前往第三国/地区的联程机票或车船票证明。"
+      ],
+      "foreigner_tips_en": [
+        "Arrive at least 45–60 min before departure (60–90 min on weekends/holidays) because you clear both HK exit and Mainland entry immigration inside the station before boarding.",
+        "Confirm current NIA 240-hour visa-free transit eligibility and carry printed onward tickets to a third country/region if entering Mainland China without a visa."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_yung_kee_central",
+      "city": "hongkong",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "镛记酒家",
+      "name_en": "Yung Kee Restaurant",
+      "aliases_zh": [
+        "镛记",
+        "中环镛记"
+      ],
+      "aliases_en": [
+        "Yung Kee Central"
+      ],
+      "address_zh": "香港中环威灵顿街32-40号镛记大厦",
+      "address_en": "Yung Kee Building, 32-40 Wellington Street, Central, Hong Kong",
+      "address_source": "official",
+      "district_zh": "中西区",
+      "nearest_metro": {
+        "station_zh": "中环站",
+        "station_en": "Central Station",
+        "line": "港岛线/荃湾线",
+        "exit": "D2出口步行约5分钟"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://yungkee.com.hk/en/home/"
+        ]
+      },
+      "official_url": "https://yungkee.com.hk/en/home/",
+      "sources": [
+        "https://yungkee.com.hk/en/home/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "港币计价并另收常规10%服务费，price_per_person_cny 留 null。",
+      "subcategory": "cantonese_roast",
+      "hours_zh": "每日11:00-22:30（各楼层截单时间略有差异，以官网公示为准）",
+      "hours_source": "https://yungkee.com.hk/en/home/",
+      "intro_short_zh": "1942年创立的中环粤菜殿堂，以炭火烧鹅与经典怀旧菜驰名。",
+      "intro_short_en": "Historic 1942 Central Cantonese institution renowned for charcoal-roasted goose.",
+      "intro_long_zh": "屹立中环威灵顿街逾八十载的多层粤菜老字号，以“飞天烧鹅”炭烧黑鬃鹅、溏心酸姜皮蛋及传统手工怀旧粤菜蜚声海内外。底层侧重快捷烧味与外卖，楼上为典雅中式正餐厅，位置紧邻兰桂坊与大馆，提供全英文菜单及国际信用卡支付。",
+      "intro_long_en": "Operating from Wellington Street in Central since 1942, Yung Kee is a multi-story Cantonese institution celebrated worldwide for its charcoal-roasted goose, preserved century eggs with pickled ginger, and heritage Cantonese banquet cuisine. Walk-ins work on casual lower levels, while formal upstairs dinner merits booking.",
+      "cuisine_zh": "传统粤菜与烧味",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

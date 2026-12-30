@@ -1,0 +1,289 @@
+{
+  "version": "g2c-places.1",
+  "city": "jinan",
+  "places": [
+    {
+      "id": "pl_jn_intercontinental",
+      "city": "jinan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "济南鲁能贵和洲际酒店",
+      "name_en": "InterContinental Jinan City Center",
+      "aliases_zh": [
+        "济南洲际酒店",
+        "贵和洲际"
+      ],
+      "aliases_en": [
+        "InterContinental Jinan"
+      ],
+      "address_zh": "山东省济南市历下区天地坛街3号",
+      "address_en": "No. 3 Tianditan Street, Lixia District, Jinan, Shandong, 250011, China",
+      "address_source": "official",
+      "district_zh": "历下区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/jinan/tnach/hoteldetail/rooms"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/jinan/tnach/hoteldetail/rooms",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/jinan/tnach/hoteldetail/rooms",
+        "https://www.ihg.com/intercontinental/hotels/us/en/jinan/tnach/hoteldetail/hotel-offers"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "旺季建议通过IHG官方渠道提前预订，外卡受理以酒店前台实时公告为准。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "市中心贵和商圈内的IHG洲际豪华酒店，紧邻泉城广场与核心泉水景区。",
+      "intro_short_en": "An IHG luxury hotel in central Jinan beside Quancheng Square with full English booking.",
+      "intro_long_zh": "济南鲁能贵和洲际酒店坐落于历下区天地坛街，毗邻贵和购物中心、泉城广场、趵突泉及大明湖。酒店配备全日制餐厅与洲际行政酒廊，支持IHG官方英文渠道预订与规范涉外入住接待。",
+      "intro_long_en": "Located on Tianditan Street in central Lixia District, InterContinental Jinan City Center connects guests directly to downtown shopping and major spring landmarks, offering full IHG international standards and Club InterContinental facilities.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jn_shandong_museum",
+      "city": "jinan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "山东博物馆",
+      "name_en": "Shandong Museum",
+      "aliases_zh": [
+        "山东省博物馆",
+        "鲁博"
+      ],
+      "aliases_en": [
+        "Shandong Provincial Museum"
+      ],
+      "address_zh": "山东省济南市历下区经十东路11899号",
+      "address_en": "No. 11899 Jingshi East Road, Lixia District, Jinan, Shandong",
+      "address_source": "official",
+      "district_zh": "历下区",
+      "nearest_metro": {
+        "station_zh": "山东博物馆站（B口出，2025年12月27日开通）",
+        "station_en": null,
+        "line": "济南地铁4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://news.museum.cn/museum/566a491e-fdde-460e-9cc8-4b79356a36d1"
+        ]
+      },
+      "official_url": "https://www.sdmuseum.com",
+      "sources": [
+        "https://news.museum.cn/museum/566a491e-fdde-460e-9cc8-4b79356a36d1",
+        "https://app.xinhuanet.com/news/article.html?articleId=1ece132414ec64f9a0fc6e3824f695a1"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "所有观众须通过官方免费渠道实名预约，携带护照原件核验入馆。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方微信小程序“山东博物馆”或微信公众号免费实名预约（严禁轻信第三方付费代抢）",
+        "booking_url": "https://www.sdmuseum.com"
+      },
+      "intro_short_zh": "国家一级博物馆，馆藏龙山文化蛋壳黑陶杯、亚醜钺等齐鲁瑰宝。",
+      "intro_short_en": "A premier national first-class museum housing Longshan eggshell black pottery.",
+      "intro_long_zh": "山东博物馆是新中国成立后建立的首座省级综合性地志博物馆，系统呈现大汶口文化、龙山文化至汉唐明清的齐鲁文明脉络，代表文物包括蛋壳黑陶高柄杯、亚醜钺及汉代画像石。随着济南地铁4号线山东博物馆站开通，公共交通直达更为便捷。",
+      "intro_long_en": "Established in 1954 as the first provincial general museum founded in the PRC, Shandong Museum traces Qilu civilization from Dawenkou and Longshan Neolithic cultures through the Han and Ming dynasties. Highlights include paper-thin Longshan black pottery and inscribed Shang bronzes, now directly accessible via Jinan Metro Line 4.",
+      "visit_minutes": 180,
+      "best_time_zh": "工作日上午09:00开馆时段参观体验更佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jn_shangrila",
+      "city": "jinan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "济南香格里拉大酒店",
+      "name_en": "Shangri-La Jinan",
+      "aliases_zh": [
+        "济南香格里拉"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Jinan"
+      ],
+      "address_zh": "山东省济南市历下区泺源大街106号",
+      "address_en": "No. 106 Luoyuan Street, Lixia District, Jinan, Shandong, 250011, China",
+      "address_source": "official",
+      "district_zh": "历下区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/jinan/shangrila/about/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/jinan/shangrila/about/",
+      "sources": [
+        "https://www.shangri-la.com/jinan/shangrila/about/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "具体可刷外卡类型及押金政策以预订时酒店官网页面为准。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "位于泉城广场旁的国际五星级酒店，涉外接待规范，步行可达趵突泉。",
+      "intro_short_en": "International 5-star hotel by Quancheng Square within walking distance of Baotu Spring.",
+      "intro_long_zh": "济南香格里拉大酒店地处历下区泺源大街核心地段，毗邻泉城广场与趵突泉景区。作为国际豪华酒店集团直营物业，提供英文官网预订、规范护照登记及多语种前台礼宾服务，是外籍旅客游览泉城老城区的省心首选。",
+      "intro_long_en": "Situated on Luoyuan Street beside Quancheng Square, Shangri-La Jinan places international visitors within easy walking distance of Baotu Spring and central parks, backed by standardized multilingual hospitality and official English booking support.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jn_sheraton",
+      "city": "jinan",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "济南喜来登酒店",
+      "name_en": "Sheraton Jinan Hotel",
+      "aliases_zh": [
+        "喜来登济南"
+      ],
+      "aliases_en": [
+        "Sheraton Jinan"
+      ],
+      "address_zh": "山东省济南市历下区龙奥北路8号",
+      "address_en": "No. 8 Long'ao North Road, Lixia District, Jinan, Shandong, 250098, China",
+      "address_source": "official",
+      "district_zh": "历下区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/tnajs-sheraton-jinan-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/tnajs-sheraton-jinan-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/tnajs-sheraton-jinan-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距老城趵突泉片区有一定车程，观光客如主逛老城可优先考虑市中心酒店。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "济南东部奥体与政务片区的万豪旗下喜来登酒店，距山东博物馆较近。",
+      "intro_short_en": "A Marriott Bonvoy full-service hotel in eastern Jinan near the Olympic Sports Center.",
+      "intro_long_zh": "济南喜来登酒店位于历下区东部龙奥北路，毗邻奥体中心与济南东部商务片区，前往山东博物馆及济南东站交通便利。酒店提供万豪集团标准英文线上预订与国际化商务及休闲配套。",
+      "intro_long_en": "Positioned along Long'ao North Road in eastern Lixia District, Sheraton Jinan Hotel suits business travelers and museum-focused visitors seeking Marriott international standards close to the Olympic Sports Center and Shandong Museum.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jn_west_station",
+      "city": "jinan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "济南西站",
+      "name_en": "Jinan West Railway Station",
+      "aliases_zh": [
+        "济南西客站",
+        "高铁济南西站"
+      ],
+      "aliases_en": [
+        "Jinanxi Railway Station",
+        "Jinan West HSR Station"
+      ],
+      "address_zh": "山东省济南市槐荫区威海路与齐鲁大道交叉口附近",
+      "address_en": "Near Weihai Road & Qilu Avenue, Huaiyin District, Jinan, Shandong",
+      "address_source": null,
+      "district_zh": "槐荫区",
+      "nearest_metro": {
+        "station_zh": "、4号线、6号线西段 济南西站",
+        "station_en": null,
+        "line": "济南地铁1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/",
+        "https://app.xinhuanet.com/news/article.html?articleId=1ece132414ec64f9a0fc6e3824f695a1"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "济南市区共有济南站、济南西站、济南东站与大明湖站等多座客站，购票和出行务必核对票面站名。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

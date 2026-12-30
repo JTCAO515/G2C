@@ -1,0 +1,376 @@
+{
+  "version": "g2c-places.1",
+  "city": "datong",
+  "places": [
+    {
+      "id": "pl_dt_datong_museum",
+      "city": "datong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大同市博物馆",
+      "name_en": "Datong Museum",
+      "aliases_zh": [
+        "大同博物馆"
+      ],
+      "aliases_en": [
+        "Datong City Museum"
+      ],
+      "address_zh": "山西省大同市平城区太和路（御东新区文博广场）",
+      "address_en": "Taihe Road, Yudong New District, Pingcheng District, Datong, Shanxi",
+      "address_source": null,
+      "district_zh": "平城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/202305/29/WS64740bca498ea274927bbefd/datong-museum.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://govt.chinadaily.com.cn/s/202305/29/WS64740bca498ea274927bbefd/datong-museum.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 免费公立博物馆（partner_links: false）；距大同南站约15分钟车程，可安排在抵达或离开大同当天顺路参观。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（16:00-16:30停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "「大同市博物馆」微信公众号实名分时预约，外籍持护照现场核验",
+        "booking_url": null
+      },
+      "intro_short_zh": "国家一级博物馆，珍藏北魏司马金龙墓漆画与辽金文物。",
+      "intro_short_en": "Free first-class museum showcasing Northern Wei lacquers and Liao-Jin treasures.",
+      "intro_long_zh": "大同市博物馆坐落于御东新区，外形宛如盘龙腾跃。基本陈列以「沧桑代地」「魏都平城」「辽金西京」「明清重镇」为脉络，展出北魏司马金龙墓漆画屏风、釉陶俑、辽金壁画等重量级文物，是理解云冈石窟历史背景的最佳室内课堂。",
+      "intro_long_en": "Housed in a sculptural bronze-toned pavilion in Yudong New District, Datong Museum traces Datong's role as Northern Wei capital and Liao-Jin western capital. Highlights include Northern Wei painted lacquer screens, terracotta figurines, and Liao murals. Free with real-name booking; closed Mondays.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周日上午开馆入场，或作为云冈石窟之后的下午室内避暑/避寒站",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dt_datong_south_station",
+      "city": "datong",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "大同南站",
+      "name_en": "Datong South Railway Station",
+      "aliases_zh": [
+        "大同高铁站"
+      ],
+      "aliases_en": [
+        "Datongnan Station",
+        "Datong High-Speed Rail Station"
+      ],
+      "address_zh": "山西省大同市平城区开源街南侧（御东新区）",
+      "address_en": "South of Kaiyuan Street, Yudong New District, Pingcheng District, Datong",
+      "address_source": null,
+      "district_zh": "平城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时车次及北京北/清河站发车时刻请以铁路12306官方公布为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "打车或网约车至大同古城中心约15-20分钟，至云冈石窟约35-45分钟。",
+        "出站步行至大同综合客运中心可换乘市内公交及往返云冈石窟/古城景区直通车。"
+      ],
+      "to_city_en": [
+        "Taxis or ride-hailing reach Datong Ancient City in 15-20 min and Yungang Grottoes in ~40 min.",
+        "Walk to the adjacent transit center for city buses and scenic shuttle buses."
+      ],
+      "foreigner_tips_zh": [
+        "切勿混淆「大同南站」（高铁站）与「大同站」（市区普速老站）；持护照核验后可走人工或支持护照的检票口进站。",
+        "前往悬空寺与应县木塔当日往返包车常可约在南站直接接送，节省折返时间。"
+      ],
+      "foreigner_tips_en": [
+        "Do not confuse Datong South (HSR) with old Datong Station; foreign passports scan at passport-enabled gates or staff lanes.",
+        "Private drivers for Hanging Temple + Yingxian Wooden Pagoda day trips can pick up directly here."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dt_four_points_pingcheng",
+      "city": "datong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "大同平城福朋喜来登酒店",
+      "name_en": "Four Points by Sheraton Datong Pingcheng",
+      "aliases_zh": [
+        "大同福朋喜来登"
+      ],
+      "aliases_en": [
+        "Four Points Datong"
+      ],
+      "address_zh": "山西省大同市平城区御河东岸片区（近御河生态公园与大同古城东侧）",
+      "address_en": "Pingcheng District (east of Datong Ancient City, near Yuhe Park), Datong, Shanxi",
+      "address_source": null,
+      "district_zh": "平城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/datfp-four-points-datong-pingcheng/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/datfp-four-points-datong-pingcheng/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/datfp-four-points-datong-pingcheng/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时房价随暑期与国庆旺季波动明显，未核固定房价档故 price_band 留 null。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "万豪旗下平城区高档酒店，毗邻御河与大同古城，外宾服务完善。",
+      "intro_short_en": "Marriott upscale hotel by Yuhe Park near the Ancient City with foreign-guest readiness.",
+      "intro_long_zh": "大同平城福朋喜来登酒店隶属万豪旅享家体系，坐落于平城区御河畔，距大同古城与高铁大同南站均车程便利。酒店提供国际化客房标准、全日制餐厅、健身中心与规范外籍旅客入住登记服务，是外籍自由行稳妥之选。",
+      "intro_long_en": "Part of Marriott Bonvoy, Four Points by Sheraton Datong Pingcheng sits beside Yuhe Ecological Park east of the Ancient City with easy access to Datong South Station. It offers modern rooms, fitness amenities, and seamless international guest registration.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy (Four Points by Sheraton)",
+        "evidence_zh": "万豪英文官方网站单店页公开上线并开放全球外籍旅客直接预订。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/datfp-four-points-datong-pingcheng/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dt_hanging_temple",
+      "city": "datong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "悬空寺",
+      "name_en": "Hanging Temple (Xuankong Si)",
+      "aliases_zh": [
+        "恒山悬空寺",
+        "玄空阁"
+      ],
+      "aliases_en": [
+        "Hanging Monastery",
+        "Xuankong Temple"
+      ],
+      "address_zh": "山西省大同市浑源县恒山金龙峡西侧翠屏峰峭壁（须先至恒山游客中心换乘摆渡车）",
+      "address_en": "Jinlong Gorge, Hunyuan County (transfer via Hengshan Visitor Center), Datong, Shanxi",
+      "address_source": null,
+      "district_zh": "浑源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.byhs.net.cn/culture_detial/79.html",
+          "https://ja.byhs.net.cn/Travel_Guide/1.html"
+        ]
+      },
+      "official_url": "https://www.byhs.net.cn/culture_detial/79.html",
+      "sources": [
+        "https://www.byhs.net.cn/culture_detial/79.html",
+        "https://ja.byhs.net.cn/Travel_Guide/1.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方限流文物场馆（partner_links: false）；price_cny 115 为首道15元+登临100元全价合计（不含摆渡车）。景区提示70岁以上、体重超100kg、严重恐高或心脑血管病旅客不建议登临。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 115,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「北岳云游」官方微信小程序提前7日预约（07:20-21:00）或游客中心当日限量窗",
+        "booking_url": "https://www.byhs.net.cn/"
+      },
+      "intro_short_zh": "嵌于恒山峭壁的北魏三教合一木构奇迹，登临票每日严格限量。",
+      "intro_short_en": "1,500-year-old cliff-hugging wooden monastery; ascending tickets strictly capped.",
+      "intro_long_zh": "悬空寺始建于北魏后期，依托力学半插横梁嵌于金龙峡绝壁之上，融合佛、道、儒三教于一寺，距大同市区约1.5小时车程。参观须先抵恒山游客中心换乘摆渡车；15元首道票仅限谷底仰望，走上空中木栈道必须另抢限量100元登临票。",
+      "intro_long_en": "Built over 1,500 years ago into a sheer canyon cliff in Hunyuan County (~1.5 hr from Datong), the Hanging Temple unites Buddhist, Taoist, and Confucian halls on timber beams. All visitors transfer via Hengshan Visitor Center shuttle. A CNY 15 entry ticket views from below; climbing the narrow walkways requires a strictly capped CNY 100 ascending ticket.",
+      "visit_minutes": 120,
+      "best_time_zh": "提前7日早07:20抢线上登临票；常与应县木塔拼成大同南线包车一日游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dt_holiday_inn_datong",
+      "city": "datong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "大同假日酒店",
+      "name_en": "Holiday Inn Datong",
+      "aliases_zh": [
+        "大同平城假日酒店"
+      ],
+      "aliases_en": [
+        "Holiday Inn Datong City Center"
+      ],
+      "address_zh": "山西省大同市平城区核心商务片区",
+      "address_en": "Pingcheng District, Datong, Shanxi",
+      "address_source": null,
+      "district_zh": "平城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/holidayinn/hotels/cn/zh/datong/datso/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/holidayinn/hotels/cn/zh/datong/datso/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/holidayinn/hotels/cn/zh/datong/datso/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "另有希尔顿欢朋（近高铁站）与万豪万枫可选，旺季建议提前预订；实时价档留 null。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "洲际集团旗下大同口碑国际品牌酒店，亲子与外宾接待成熟。",
+      "intro_short_en": "IHG full-service international hotel in Pingcheng District ideal for foreign visitors.",
+      "intro_long_zh": "大同假日酒店由洲际酒店集团（IHG）运营管理，位于平城区交通便捷位置，配备现代客房、中西自助餐厅及家庭友好设施，对持护照入住的外籍旅客流程规范，往返大同古城、博物馆与南站均十分省心。",
+      "intro_long_en": "Operated by IHG Hotels & Resorts in Datong's Pingcheng District, Holiday Inn Datong delivers reliable international standards, family-friendly dining, and smooth passport registration with convenient taxi access to the Ancient City and high-speed rail station.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "IHG Hotels & Resorts (Holiday Inn)",
+        "evidence_zh": "洲际酒店集团官方网站单店页 datso 正式上线并面向全球旅客开放直订。",
+        "evidence": [
+          "https://www.ihg.com/holidayinn/hotels/cn/zh/datong/datso/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dt_yungang_grottoes",
+      "city": "datong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "云冈石窟",
+      "name_en": "Yungang Grottoes",
+      "aliases_zh": [
+        "云冈石窟景区",
+        "武周山石窟"
+      ],
+      "aliases_en": [
+        "Yungang Caves"
+      ],
+      "address_zh": "山西省大同市云冈区云冈镇武周山南麓（市区以西约16公里）",
+      "address_en": "South foot of Wuzhou Mountain, Yungang District (~16 km west of Datong), Shanxi",
+      "address_source": null,
+      "district_zh": "云冈区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1039/",
+          "https://app.xinhuanet.com/news/article.html?articleId=554aff2ad27f5390f74b21b58d6ca7e8"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://whc.unesco.org/en/list/1039/",
+        "https://app.xinhuanet.com/news/article.html?articleId=554aff2ad27f5390f74b21b58d6ca7e8"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 世界遗产官方预约场馆（partner_links: false）；旺季（4-10月）全价120元、淡季（11-次年3月）100元。研究院官网 yungang.org 暂不支持有效HTTPS，故 official_url 留 null；洞窟内严禁拍照与触碰造像。",
+      "subcategory": "history",
+      "hours_zh": "旺季（4月1日-10月31日）08:30-17:00/17:30；淡季（11月1日-次年3月31日）08:30-16:30（以官方小程序当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 120,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「云冈研究院」或「云冈石窟文旅」官方微信小程序至少提前1天实名预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界文化遗产北魏皇家石窟群，须至少提前1天实名预约。",
+      "intro_short_en": "UNESCO 5th-century Buddhist grottoes with 51,000 statues; advance booking required.",
+      "intro_long_zh": "云冈石窟始凿于北魏和平初年（公元460年），依山开凿252座洞窟、存造像51,000余尊，尤以第20窟高13.7米的露天释迦牟尼大佛与绚丽的第5、6窟、音乐窟第12窟震撼世人。距市区约16公里，务必提前至少1天线上实名预约。",
+      "intro_long_en": "Carved under the Northern Wei dynasty in the 5th-6th centuries, UNESCO-listed Yungang Grottoes house 252 caves and over 51,000 Buddhist sculptures, crowned by the iconic 13.7-meter open-air Buddha of Cave 20. Located 16 km west of Datong; online real-name tickets must be booked at least one day ahead.",
+      "visit_minutes": 210,
+      "best_time_zh": "早08:30开园首批入内直奔第5-20窟核心洞窟，避开上午10:00后的旅行团高峰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

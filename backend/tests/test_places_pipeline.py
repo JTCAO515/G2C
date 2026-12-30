@@ -698,13 +698,104 @@ def test_codex_fix_3_d02_curated_coords_backfilled_and_unverified_blocked():
 
 def test_wikivoyage_rejected_as_third_party_and_cross_city_furong_excluded():
     assert 'wikivoyage.org' in placelib.THIRD_PARTY_HOSTS
+    assert 'wikimedia.org' in placelib.THIRD_PARTY_HOSTS
     with pytest.raises(placelib.Invalid, match='third-party'):
         placelib.url('https://en.wikivoyage.org/wiki/Dali', 'sources[0]', official=True)
+    with pytest.raises(placelib.Invalid, match='third-party'):
+        placelib.url('https://commons.wikimedia.org/wiki/File:Example.jpg', 'sources[0]', official=True)
     for city in placelib.CITIES:
-        raw = (placelib.PLACES_DIR / f'{city}.v1.json').read_text(encoding='utf-8')
-        assert 'wikivoyage.org' not in raw.lower(), f'wikivoyage leak in {city}.v1.json'
+        raw = (placelib.PLACES_DIR / f'{city}.v1.json').read_text(encoding='utf-8').lower()
+        assert 'wikivoyage.org' not in raw, f'wikivoyage leak in {city}.v1.json'
+        assert 'wikipedia.org' not in raw, f'wikipedia leak in {city}.v1.json'
+        assert 'wikimedia.org' not in raw, f'wikimedia leak in {city}.v1.json'
     zjj = json.loads((placelib.PLACES_DIR / 'zhangjiajie.v1.json').read_text(encoding='utf-8'))
     assert 'pl_zjj_furong_town_link' not in {p['id'] for p in zjj['places']}
     dl = json.loads((placelib.PLACES_DIR / 'dali.v1.json').read_text(encoding='utf-8'))
     assert 'pl_dl_xizhou_ancient_town' not in {p['id'] for p in dl['places']}
+
+
+def test_batch4_100_cities_server_sync_zero_app_bundle_bloat_and_community_isolation(tmp_path):
+    assert len(placelib.CITIES) == 100
+    assert len(placelib.APP_BUNDLED_CITIES) == 25
+    assert set(placelib.APP_BUNDLED_CITIES) < set(placelib.CITIES)
+
+    # All 100 cities exist canonically and match backend/fact/cj_fact/places_<city>.v1.json byte-for-byte.
+    official_ids: set[str] = set()
+    batch4_cities = [c for c in placelib.CITIES if c not in placelib.APP_BUNDLED_CITIES]
+    for city in placelib.CITIES:
+        src = placelib.PLACES_DIR / f'{city}.v1.json'
+        srv = generate.LAYOUT.server_dir / f'places_{city}.v1.json'
+        assert src.is_file(), f'missing city pack {src}'
+        assert srv.is_file(), f'missing server copy {srv}'
+        assert src.read_bytes() == srv.read_bytes(), f'server copy drifted for {city}'
+        raw_text = src.read_text(encoding='utf-8')
+        doc = json.loads(raw_text)
+        official_ids.update(p['id'] for p in doc['places'])
+        if city in batch4_cities:
+            low = raw_text.lower()
+            for forbidden in (
+                'gov.uk/foreign-travel-advice', 'csair.com', 'thepaper.cn',
+                'zhaopin.zju4h.cn', 'zcps.rlsbt.zj.gov.cn', 'secret-retreats.com',
+                'chnmus.net/content/redirect?',
+            ):
+                assert forbidden not in low, f'forbidden url/token {forbidden!r} in {city}.v1.json'
+            for entry in doc['places']:
+                assert any(u.startswith('https://') for u in entry['sources']), f'{city}/{entry["id"]} missing https source'
+                if entry.get('address_source') is None and entry.get('address_en'):
+                    import re
+                    assert not re.search(r'\bNo\.?\s*[A-Za-z]?\d', entry['address_en'], re.I), (
+                        f'unverified door number in address_en: {city}/{entry["id"]}: {entry["address_en"]}'
+                    )
+    assert len(official_ids) == 1629
+    # P1-1: dujiangyan/yangshuo physical duplicates removed in favor of existing chengdu/guilin records.
+    for dup_id in (
+        'pl_djy_irrigation_system', 'pl_djy_guanxian_ancient_town',
+        'pl_ys_yulong_bamboo_rafting', 'pl_ys_banyan_tree_yangshuo',
+        'pl_ys_yangshuo_sugar_house', 'pl_ys_yangshuo_railway',
+    ):
+        assert dup_id not in official_ids
+    # P1-3: Hunan Museum aligned to booking-rules.v1.json (7-day booking window).
+    cs_doc = json.loads((placelib.PLACES_DIR / 'changsha.v1.json').read_text(encoding='utf-8'))
+    hnm = next(p for p in cs_doc['places'] if p['id'] == 'pl_cs_hunan_museum')
+    assert '提前7天' in hnm['ticket']['booking_channel_zh']
+    assert 'book 7d ahead' in hnm['intro_short_en']
+
+    # App bundle stays strictly locked to the 25 flagship cities (694 entries, zero Batch-4 bloat).
+    app_doc = json.loads(generate.LAYOUT.app_path.read_text(encoding='utf-8'))
+    assert len(app_doc['places']) == 694
+    assert set(p['city'] for p in app_doc['places']) == set(placelib.APP_BUNDLED_CITIES)
+
+    # Synthetic layout confirms a server-only Batch-4 city (lhasa) syncs to server but stays out of LioPlaces.v1.json.
+    lay = layout(tmp_path)
+    write_city(tmp_path, city_doc(library_entry(C1)))
+    lhasa_entry = library_entry(
+        {
+            **C1,
+            'id': 'pl_ls_demo_spot',
+            'city': 'lhasa',
+            'name_zh': '布达拉宫广场示例',
+            'name_en': 'Potala Square Demo',
+            'aliases_zh': [],
+            'aliases_en': [],
+            'address_zh': '拉萨市城关区北京中路',
+            'address_source': None,
+            'district_zh': '城关区',
+            'nearest_metro': None,
+        },
+        location=None,
+    )
+    lhasa_src = write_city(tmp_path, city_doc(lhasa_entry, city='lhasa'))
+    outputs = generate.expected(lay)
+    assert outputs[generate.server_copy(lay, 'lhasa')] == lhasa_src.read_bytes()
+    app_ids = [p['id'] for p in json.loads(outputs[lay.app_path])['places']]
+    assert app_ids == ['pl_bj_gugong']
+
+    # Batch-4 community & non-official archive stays strictly isolated from official places.
+    archive_path = placelib.PLACES_DIR / 'community' / 'batch4-community-places.v1.json'
+    archive = json.loads(archive_path.read_text(encoding='utf-8'))
+    assert archive['count'] == len(archive['places']) == 485
+    archived_ids = {p['id'] for p in archive['places']}
+    assert {'pl_bs_cbs_north_slope', 'pl_hk_tim_ho_wan_sham_shui_po', 'pl_ls_gonggar_airport', 'pl_py_jings_residence'} <= archived_ids
+    assert official_ids.isdisjoint(archived_ids)
+
 

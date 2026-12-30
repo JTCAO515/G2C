@@ -1,0 +1,717 @@
+{
+  "version": "g2c-places.1",
+  "city": "shantou",
+  "places": [
+    {
+      "id": "pl_st_chen_cihong_residence",
+      "city": "shantou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "陈慈黉故居",
+      "name_en": "Chen Cihong Former Residence",
+      "aliases_zh": [
+        "岭南第一侨宅",
+        "澄海陈慈黉故居"
+      ],
+      "aliases_en": [
+        "Former Residence of Chen Cihong",
+        "Chen Cihong Mansion"
+      ],
+      "address_zh": "广东省汕头市澄海区隆都镇前美村",
+      "address_en": "Qianmei Village, Longdu Town, Chenghai District, Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "澄海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://rd.shantou.gov.cn/rd/zjshmst/201907/6749948c18e041c4968cbeceed4208c4.shtml",
+      "sources": [
+        "https://rd.shantou.gov.cn/rd/zjshmst/201907/6749948c18e041c4968cbeceed4208c4.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "国家级重点文物保护单位（official_only: true, partner_links: false）；公开平台显示的门票价格在40-58元区间存在差异，为避免误差将 price_cny 留 null，请以景区现场售票公示为准。",
+      "subcategory": "history",
+      "hours_zh": "08:30-17:30（具体停止入园时间以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口现场购票（公开旅游资料参考全价票约40-58元，具体以景区当日公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "旅泰华侨巨商陈慈黉家族耗时数十年修建的506间中西合璧巨宅",
+      "intro_short_en": "Sprawling 506-room Sino-Western mansion compound built by a Thai-Teochew merchant.",
+      "intro_long_zh": "位于澄海区隆都镇前美村的陈慈黉故居始建于清宣统二年（1910年），由旅泰著名华侨实业家与金融家陈慈黉家族历时近三十年分期兴建，为全国重点文物保护单位。整座宅群以潮汕传统「驷马拖车」大厝格局为骨架，巧妙融合西式洋楼、通廊天桥、罗马柱、进口花砖与彩色满洲窗，多达506间大小厅房迷宫般彼此贯通，精美的潮州嵌瓷、石雕与木雕随处可见，是解读潮汕华侨跨洋商帮财富与审美交融的震撼建筑标本。",
+      "intro_long_en": "Begun in 1910 in Qianmei Village by the family of Chen Cihong—a prominent Teochew merchant who built a rice-and-finance empire in Thailand—this National Key Cultural Relic is famed as the 'First Overseas-Chinese Mansion of Lingnan.' Its 506 interconnected rooms fuse traditional Chaoshan courtyards with Western balconies, skybridges, and imported geometric floor tiles.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午09:00-11:30趁光线斜射入天井与花砖通廊时游览拍照，随后可顺道往返澄海品尝正宗狮头卤鹅",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_st_laoma_palace",
+      "city": "shantou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "汕头老妈宫及老妈宫戏台",
+      "name_en": "Laoma Palace (Tianhou Temple) & Historic Opera Stage",
+      "aliases_zh": [
+        "老妈宫",
+        "汕头天后宫",
+        "老妈宫戏台"
+      ],
+      "aliases_en": [
+        "Shantou Tianhou Temple",
+        "Laoma Gong Opera Stage"
+      ],
+      "address_zh": "广东省汕头市金平区升平路(近小公园历史街区)",
+      "address_en": "Shengping Road, Jinping District, Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "金平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gdstwhg.com/portal/articles/223?cid=224&nid=24,203"
+        ]
+      },
+      "official_url": "https://www.gdstwhg.com/portal/articles/223?cid=224&nid=24,203",
+      "sources": [
+        "https://www.gdstwhg.com/portal/articles/223?cid=224&nid=24,203",
+        "https://www.gdstwhg.com/portal/articles/216?cid=217&nid=25,188"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "老妈宫戏台为市文化馆管理的公共文化惠民场馆（official_only: true, partner_links: false），逢周一闭馆；老妈宫庙宇本体一般每日白天开放，入庙请保持庄重。",
+      "subcategory": "history",
+      "hours_zh": "老妈宫戏台周二至周日 09:00-17:00（周一闭馆）；老妈宫庙宇日间开放（参考约 08:00-17:30，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费免预约开放（文化惠民戏台演出场次以现场或「汕头市文化馆」公告为准）",
+        "booking_url": "https://www.gdstwhg.com/portal/articles/216?cid=217&nid=25,188"
+      },
+      "intro_short_zh": "清嘉庆年间建成的汕头开埠前精神原点，妈祖古庙与对街非遗潮剧老戏台交相辉映。",
+      "intro_short_en": "Pre-treaty-port Mazu sea-goddess temple paired with an active Chaoshan opera stage.",
+      "intro_long_zh": "位于升平路的老妈宫（汕头天后宫）始建于清代嘉庆年间，早于1860年汕头开埠近半个世纪，堪称老汕头港口聚落的精神起点。昔日潮汕渔民出海与华侨「过番」远渡南洋前，无不先来此祭拜妈祖祈求风平浪静。庙宇屋脊嵌瓷与木雕精美古朴，正对面的「老妈宫戏台」经修缮活化后由汕头市文化馆常态化举办免费潮剧折子戏与非遗展示，一旁还有闻名的「老妈宫粽球」老字号可顺路品尝。",
+      "intro_long_en": "Founded during the Qing Jiaqing reign—decades before Shantou officially opened as a treaty port in 1860—Laoma Palace (Tianhou Temple) marks the spiritual birthplace of the port city. Generations of fishermen and departing overseas Chaoshan migrants prayed here to Mazu, goddess of the sea, before boarding junks for Southeast Asia.",
+      "visit_minutes": 45,
+      "best_time_zh": "周二至周日游览小公园时顺路到访，如遇周末惠民潮剧折子戏演出气氛最佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_st_nanao_island",
+      "city": "shantou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南澳岛（青澳湾与北回归线「自然之门」）",
+      "name_en": "Nan'ao Island (Qing'ao Bay & Tropic of Cancer Gate of Nature)",
+      "aliases_zh": [
+        "南澳岛",
+        "青澳湾",
+        "自然之门"
+      ],
+      "aliases_en": [
+        "Nanao Island",
+        "Qing'ao Bay",
+        "Gate of Nature Tropic of Cancer"
+      ],
+      "address_zh": "广东省汕头市南澳县（核心海滨地标青澳湾旅游度假区及北回归线广场）",
+      "address_en": "Nan'ao County (Qing'ao Bay Resort Area & Tropic of Cancer Plaza), Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "南澳县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://guangdong.chinatax.gov.cn/gdsw/stswzjshmst/2022-01/04/content_0b23c611e0c14c799bba910e34fa6f27.shtml",
+      "sources": [
+        "https://guangdong.chinatax.gov.cn/gdsw/stswzjshmst/2022-01/04/content_0b23c611e0c14c799bba910e34fa6f27.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "国际旅客通常无中国内地驾照，最省心的方式是在汕头市区包车一日环岛或搭乘161路等跨海公交登岛后换乘岛内环岛公交/打车；南澳大桥小客车往返过桥费96元由车辆缴纳（包车前请确认报价是否含过桥费）。",
+      "subcategory": "park",
+      "hours_zh": "全岛及青澳湾、自然之门全天24小时开放（海滨浴场建议 08:00-18:30 期间涉水；岛上个别历史小景点按各自时段开放）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "上岛及青澳湾、自然之门、环岛灯塔观景免费；小客车经南澳大桥上岛收取往返过桥费96元（入岛单向合并收取），总兵府等个别岛内收费景点现场购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "广东唯一海岛县，集9公里南澳跨海大桥、灯塔公路与海湾风光于一体。",
+      "intro_short_en": "Guangdong's only island county—linked by the 9 km Nan'ao Bridge.",
+      "intro_long_zh": "坐落于粤闽交界海域的南澳岛是广东省唯一的海岛县，自南澳大桥通车后成为汕头最受欢迎的山海度假地。顺时针沿环岛公路慢游，可依次串联启航广场长山尾红色灯塔、钱澳湾灯塔、三囱崖灯塔、云澳渔港与海风车山脊，最终抵达素有「东方夏威夷」美誉的青澳湾月牙沙滩及北回归线标志塔「自然之门」（每年夏至正午阳光垂直穿过球孔）。安排一日包车环岛或住一晚海景民宿看日出、在后宅镇品尝生猛海鲜，体验极佳。",
+      "intro_long_en": "Guangdong's sole island county, Nan'ao Island is reached via the sweeping 9-kilometer Nan'ao Cross-Sea Bridge and makes a quintessential coastal day trip or overnight escape from Shantou. Drive or charter a car along its scenic ring road past crimson Changshanwei Lighthouse, Qian'ao Bay Lighthouse, wind-turbine ridges, and working fishing harbors to reach crescent-shaped Qing'ao Bay and the iconic 'Gate of Nature' marking the Tropic of Cancer.",
+      "visit_minutes": 420,
+      "best_time_zh": "4-11月晴朗工作日环岛视野最清透，避开五一/国庆及台风天气",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_st_port_opening_hall",
+      "city": "shantou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "汕头开埠文化陈列馆",
+      "name_en": "Shantou Port Opening Culture Exhibition Hall",
+      "aliases_zh": [
+        "开埠馆",
+        "汕头开埠文化馆"
+      ],
+      "aliases_en": [
+        "Shantou Port-Opening Culture Exhibition Hall",
+        "Swatow Treaty Port Museum"
+      ],
+      "address_zh": "广东省汕头市金平区永平路1号（小公园开埠区核心，潮海关钟楼对面）",
+      "address_en": "1 Yongping Road, Jinping District, Shantou, Guangdong (Small Park Historic District)",
+      "address_source": "official",
+      "district_zh": "金平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://stgsl.shantou.gov.cn/stgsl/zjshm/201907/f375e9f874de43328481de7f9290ac35.shtml"
+        ]
+      },
+      "official_url": "https://stgsl.shantou.gov.cn/stgsl/zjshm/201907/f375e9f874de43328481de7f9290ac35.shtml",
+      "sources": [
+        "https://stgsl.shantou.gov.cn/stgsl/zjshm/201907/f375e9f874de43328481de7f9290ac35.shtml",
+        "https://news.southcn.com/node_54a44f01a2/9910b8ada7.shtml",
+        "https://mus.museum.cn/museum/575bf0cb-a54f-40de-9271-a28347a705a4"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方免费公立文博场馆（official_only: true, partner_links: false），逢周一闭馆（法定节假日除外）；外籍旅客请携带护照备查。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入场），逢周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，携护照/身份证现场登记入馆（节假日客流高峰以「汕头市博物馆」官方微信公众号公告为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "坐落于1907年欧陆老建筑内的免费专题馆，呈现汕头1860年开埠后的商埠历史。",
+      "intro_short_en": "Free museum in a 1907 neoclassical bank chronicling Shantou's 1860 treaty-port era.",
+      "intro_long_zh": "坐落于金平区永平路1号、与潮海关钟楼隔街相望的汕头开埠文化陈列馆，本身便是一栋始建于1907年的三层半欧陆式历史保护建筑（原日本台湾银行汕头支行旧址）。馆内通过珍贵历史照片、商贸契约、老物件与复原场景，系统梳理汕头自1860年正式开埠通商后从滨海渔村跃升为华南重要商埠的百年历程，对国际旅客理解小公园骑楼群与近代中外贸易交流极有启发。",
+      "intro_long_en": "Housed inside a handsome 1907 European-style historic building (the former Shantou branch of the Bank of Taiwan) directly across from the old Customs Clock Tower at 1 Yongping Road, this free exhibition hall tells the story of Shantou's transformation after opening as a treaty port in 1860.",
+      "visit_minutes": 60,
+      "best_time_zh": "周二至周日上午或下午游览小公园前率先参观，先懂历史再逛老街更有共鸣",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_st_qiaopi_museum",
+      "city": "shantou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "侨批文物馆（汕头市档案馆侨批分馆）",
+      "name_en": "Shantou Qiaopi Museum (Overseas Chinese Remittance Letters Museum)",
+      "aliases_zh": [
+        "汕头侨批文物馆",
+        "侨批馆"
+      ],
+      "aliases_en": [
+        "Qiaopi Museum Shantou",
+        "Shantou Municipal Archives Qiaopi Branch"
+      ],
+      "address_zh": "广东省汕头市金平区外马路18号（近小公园开埠区）",
+      "address_en": "18 Waima Road, Jinping District, Shantou, Guangdong",
+      "address_source": "official",
+      "district_zh": "金平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.unesco.org/en/memory-world/qiaopi-and-yinxin-correspondence-and-remittance-documents-overseas-chinese",
+          "https://english.news.cn/20260521/c8e80ca3af1f45ee953396e8bee604d4/c.html"
+        ]
+      },
+      "official_url": "https://daj.shantou.gov.cn/daj/1500/202104/94d280030d3a49fc9f954c238534cc38.shtml",
+      "sources": [
+        "https://daj.shantou.gov.cn/daj/1500/202104/94d280030d3a49fc9f954c238534cc38.shtml",
+        "https://www.unesco.org/en/memory-world/qiaopi-and-yinxin-correspondence-and-remittance-documents-overseas-chinese",
+        "https://mobile.chinadaily.com.cn/cn/html5/2025-08/30/content_011_68b22017ed50ccabe1518737.htm",
+        "https://english.news.cn/20260521/c8e80ca3af1f45ee953396e8bee604d4/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方免费公立档案馆展馆（official_only: true, partner_links: false），建议外籍旅客携带护照登记入馆，并配合翻译软件阅读手写书信细节。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入场），逢周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，携有效身份证件（护照/身份证）登记入馆；节假日安排以「汕头市档案馆」官方公告为准",
+        "booking_url": null
+      },
+      "intro_short_zh": "全国首座侨批专题博物馆，珍藏入选《世界记忆名录》的万余封华侨家书汇款。",
+      "intro_short_en": "China's first museum of Qiaopi—UNESCO Memory of the World overseas-Chinese letters.",
+      "intro_long_zh": "位于外马路18号的侨批文物馆（汕头市档案馆侨批分馆）是中国首家专门展示「侨批」文化的博物馆。所谓「侨批」，是19至20世纪旅居东南亚、北美及大洋洲的潮汕华侨通过民间批局寄回故乡、集家书与汇款凭证于一体的珍贵档案，并于2013年入选联合国教科文组织《世界记忆名录》。",
+      "intro_long_en": "Located at 18 Waima Road just steps from Small Park, the Qiaopi Museum is China's first institution dedicated to 'qiaopi'—combined family letters and money-remittance receipts sent home by 19th- and 20th-century overseas Chinese migrants across Southeast Asia, North America, and Oceania, inscribed on UNESCO's Memory of the World Register in 2013.",
+      "visit_minutes": 60,
+      "best_time_zh": "周二至周日与开埠文化陈列馆、小公园步行串联游览，避开周一闭馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_st_queshi_scenic_area",
+      "city": "shantou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "礐石风景名胜区",
+      "name_en": "Queshi Scenic Area",
+      "aliases_zh": [
+        "礐石风景区",
+        "礐石山"
+      ],
+      "aliases_en": [
+        "Queshi Scenic Spot",
+        "Kakchio Scenic Area"
+      ],
+      "address_zh": "广东省汕头市濠江区礐石街道礐石社区海旁路(汕头内海湾南岸)",
+      "address_en": "Haipang Road, Queshi Subdistrict, Haojiang District, Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "濠江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://rd.shantou.gov.cn/rd/zjshmst/201907/6749948c18e041c4968cbeceed4208c4.shtml",
+      "sources": [
+        "https://rd.shantou.gov.cn/rd/zjshmst/201907/6749948c18e041c4968cbeceed4208c4.shtml",
+        "https://stzx.shantou.gov.cn/stzx/sysdhfy/201008/208c2edaed924b94a65a0e7eaf01befb.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方管理4A风景名胜区（official_only: true, partner_links: false）；山路多台阶与石洞，建议穿防滑运动鞋，索道缆车具体价格以现场窗口为准。",
+      "subcategory": "park",
+      "hours_zh": "08:00-17:00（16:30停止入场，索道运营时段及景区动态以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区大门票免费入园；观光索道缆车（社区参考单程约25元、往返约40元）及部分园内体验项目于现场另行购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "与老市区隔内海湾相望的4A级海山胜地，藏有领事馆旧址并可登亭瞰汕头。",
+      "intro_short_en": "Granite coastal hills across Shantou Inner Bay with boulder caves & bay views.",
+      "intro_long_zh": "雄踞汕头内海湾南岸的礐石风景名胜区素居「汕头八景」之首，以罕见的海滨花岗岩石蛋丘陵、幽深石洞（如垂虹洞）与葱郁山林著称，同时散落着19世纪开埠时期的外国领事馆、教堂与洋行旧址。从金平区人民广场码头搭乘1元广场轮渡横渡内海湾，上岸步行即达景区入口，可徒步或乘缆车登上塔山飘然亭，将汕头港、礐石大桥与新老城区天际线尽收眼底。",
+      "intro_long_en": "Rising directly across the inner harbor from downtown Shantou, 4A-rated Queshi Scenic Area ('Kakchio' in historic Swatow records) pairs dramatic coastal granite boulder formations and labyrinthine stone caves with preserved late-19th-century foreign consulate buildings, churches, and villas.",
+      "visit_minutes": 150,
+      "best_time_zh": "晴朗午后乘广场轮渡登岸游览，16:30前下山顺接傍晚返程轮渡看海湾夕照",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_st_shantou_marriott",
+      "city": "shantou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "汕头国厦万豪酒店",
+      "name_en": "Shantou Marriott Hotel",
+      "aliases_zh": [
+        "汕头万豪酒店"
+      ],
+      "aliases_en": [
+        "Marriott Shantou"
+      ],
+      "address_zh": "广东省汕头市龙湖区珠城路28号（国瑞会展中心）",
+      "address_en": "No. 28 Zhucheng Road, Longhu District, Shantou, Guangdong 515041",
+      "address_source": "official",
+      "district_zh": "龙湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/swams-shantou-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/swams-shantou-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/swams-shantou-marriott-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "Marriott官网直接核实酒店英文页、龙湖区地址与室内泳池/健身房等配套；具体外卡受理类型及当日房价请于Marriott官网预订时确认。",
+      "subcategory": "hotel",
+      "intro_short_zh": "万豪集团旗下龙湖滨海高端旗舰酒店，设施现代且兼具海湾视野与高效外宾接待标准。",
+      "intro_short_en": "Flagship Marriott property in Longhu District offering contemporary upscale rooms.",
+      "intro_long_zh": "坐落于龙湖区珠城路28号国瑞会展中心的汕头国厦万豪酒店隶属万豪国际集团（Marriott International），配备多间餐厅、室内泳池、健身中心与现代化商务休闲设施。地处汕头新兴滨海CBD，往来汕头站与前往南澳岛、富苑饮食车程顺畅，同时提供可靠的国际品牌英语服务与外宾护照入住体验，是国际旅客在汕头的旗舰品质之选。",
+      "intro_long_en": "Located at 28 Zhucheng Road in Longhu District's modern waterfront exhibition zone, Shantou Marriott Hotel delivers polished international five-star standards under Marriott Bonvoy, complete with on-site dining, room service, an indoor swimming pool, and fitness center.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_st_shantou_museum",
+      "city": "shantou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "汕头市博物馆",
+      "name_en": "Shantou Museum",
+      "aliases_zh": [
+        "汕博"
+      ],
+      "aliases_en": [
+        "Shantou Municipal Museum"
+      ],
+      "address_zh": "广东省汕头市金平区月眉路与韩堤路交界处（中山公园西北角）",
+      "address_en": "Junction of Yuemei Road and Handi Road (northwest corner of Zhongshan Park), Jinping District, Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "金平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://mus.museum.cn/museum/575bf0cb-a54f-40de-9271-a28347a705a4"
+        ]
+      },
+      "official_url": "https://mus.museum.cn/museum/575bf0cb-a54f-40de-9271-a28347a705a4",
+      "sources": [
+        "https://mus.museum.cn/museum/575bf0cb-a54f-40de-9271-a28347a705a4"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方免费公立博物馆（official_only: true, partner_links: false），外籍旅客请随身携带护照以便登记入馆。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入场），逢周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，携护照/身份证现场核验入馆（特展及节假日预约规则以「汕头市博物馆」官方微信公众号公告为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于1960年的国家二级公立博物馆，背倚中山公园，系统收藏潮汕古今文物与书画。",
+      "intro_short_en": "Free Grade-2 municipal museum beside Zhongshan Park preserving Chaoshan antiquities.",
+      "intro_long_zh": "始建于1960年的汕头市博物馆坐落于金平区中山公园西北角，是国家二级综合性博物馆（同时代管小公园片区的汕头开埠文化陈列馆）。馆藏涵盖粤东新石器与南澳一号沉船相关海洋文化展品、潮汕传统木雕陶瓷工艺及岭东书画珍品，空间安静宽敞、免费入馆，适合在老城漫游或避开午间酷暑时搭配中山公园一并游览。",
+      "intro_long_en": "Established in 1960 on the northwest corner of Zhongshan Park, Shantou Museum is a national Grade-2 comprehensive museum (which also oversees the Port Opening Culture Exhibition Hall). Its free galleries trace eastern Guangdong archaeology, maritime trade heritage, Chaoshan decorative crafts, and regional calligraphy and painting—providing a calm, air-conditioned cultural retreat between culinary stops.",
+      "visit_minutes": 75,
+      "best_time_zh": "周二至周日午后避暑或雨天参观，避开周一闭馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_st_shantou_station",
+      "city": "shantou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "汕头站",
+      "name_en": "Shantou Railway Station",
+      "aliases_zh": [
+        "高铁汕头站",
+        "新汕头站"
+      ],
+      "aliases_en": [
+        "Shantou High-Speed Railway Station",
+        "Shantou HSR Station"
+      ],
+      "address_zh": "广东省汕头市龙湖区珠池街道泰山南路",
+      "address_en": "Taishan South Road, Zhuchi Subdistrict, Longhu District, Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "龙湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.shanwei.gov.cn/swsjtysj/gkmlpt/content/1/1076/post_1076260.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.shanwei.gov.cn/swsjtysj/gkmlpt/content/1/1076/post_1076260.html",
+        "https://static.nfnews.com/content/202512/16/c11997867.html?enterColumnId=6349"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "汕头市内无地铁，出站可于综合交通枢纽无缝换乘出租车、网约车或城市公交；若搭乘航班抵离揭阳潮汕国际机场（SWA），可乘机场快线或经潮汕站/打车衔接汕头市区。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_st_sheraton_shantou",
+      "city": "shantou",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "汕头龙光喜来登酒店",
+      "name_en": "Sheraton Shantou Hotel",
+      "aliases_zh": [
+        "汕头喜来登酒店"
+      ],
+      "aliases_en": [
+        "Sheraton Shantou"
+      ],
+      "address_zh": "广东省汕头市龙湖区长平路11街区（龙光世纪大厦）",
+      "address_en": "Block 11, Logan Century Mansion, Changping Road, Longhu District, Shantou, Guangdong 515011",
+      "address_source": null,
+      "district_zh": "龙湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/swasi-sheraton-shantou-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/swasi-sheraton-shantou-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/swasi-sheraton-shantou-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "Marriott官网直接核实喜来登酒店设施、行政酒廊与长平路11街区定位；外卡具体卡种及房价请以Marriott官方预订页实时信息为准。",
+      "subcategory": "hotel",
+      "intro_short_zh": "位处长平路核心商圈的万豪系五星酒店，紧邻龙眼南路美食街与万象城，逛吃极便。",
+      "intro_short_en": "Central Longhu five-star Sheraton hotel along Changping Road.",
+      "intro_long_zh": "坐落于龙湖区长平路11街区龙光世纪大厦的汕头龙光喜来登酒店隶属万豪国际集团，拥有行政酒廊、室外泳池、健身中心与多间餐厅。酒店最大的优势在于黄金中心区位——下楼步行或短途打车即可直达万象城、龙眼南路美食街、富苑饮食与老城小公园，兼顾成熟的外宾英语接待体系与极致便捷的汕头美食探索动线。",
+      "intro_long_en": "Positioned in the central commercial hub along Changping Road at Logan Century Mansion, Sheraton Shantou Hotel combines familiar Marriott Bonvoy reliability—including a Club Lounge, outdoor swimming pool, fitness center, and multiple restaurants—with unbeatable proximity to Shantou's food scene. MixC Mall, Longyan South Road Food Street, Fuyuan Restaurant, and Small Park are all a quick stroll or short taxi ride away.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_st_small_park",
+      "city": "shantou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "汕头小公园历史文化街区（中山纪念亭）",
+      "name_en": "Shantou Small Park Historic District (Zhongshan Memorial Pavilion)",
+      "aliases_zh": [
+        "汕头小公园",
+        "小公园开埠区",
+        "中山纪念亭"
+      ],
+      "aliases_en": [
+        "Small Park Shantou",
+        "Xiaogongyuan Historic District",
+        "Sun Yat-sen Memorial Pavilion Shantou"
+      ],
+      "address_zh": "广东省汕头市金平区安平路、升平路、国平路交会处（中山纪念亭核心区）",
+      "address_en": "Intersection of Anping, Shengping, and Guoping Roads (Zhongshan Memorial Pavilion), Jinping District, Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "金平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://guangdong.chinatax.gov.cn/gdsw/stswzjshmst/2019-08/22/content_e7d7b65a3d3441bfaef2b576a1fa6e23.shtml",
+      "sources": [
+        "https://guangdong.chinatax.gov.cn/gdsw/stswzjshmst/2019-08/22/content_e7d7b65a3d3441bfaef2b576a1fa6e23.shtml",
+        "https://news.southcn.com/node_17a07e5926/285e0f76ca.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "小公园片区与开埠文化陈列馆、侨批文物馆、老妈宫彼此仅数分钟步程，非常适合串成半日徒步路线；注意周边博物馆多逢周一闭馆。",
+      "subcategory": "street",
+      "hours_zh": "街区全天24小时开放（沿街店铺多为 09:00-22:00 左右营业，夜间骑楼亮灯氛围极佳）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费开放式历史街区，无需购票或预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "以中山纪念亭为圆心的中国内地最大规模民国放射状骑楼街区，「百载商埠」原点。",
+      "intro_short_en": "China's largest surviving radial 1930s Nanyang-style Qilou arcade historic quarter.",
+      "intro_long_zh": "汕头「小公园」并非传统公园，而是以1934年筹建、现以传统榫卯工艺复原的八角红柱中山纪念亭为中心，沿安平路、升平路、国平路呈扇形放射延展的近代骑楼老城区。这里保存着中国内地规模最大、格局最完整的20世纪30年代中西合璧骑楼群与南生百货大楼等历史地标，既是汕头开埠繁华商贸的实景博物馆，也是全球潮汕华侨的精神家园。",
+      "intro_long_en": "Not a literal park, Shantou's 'Small Park' is the historic commercial heart of Old Swatow—a unique fan-shaped grid of 1930s Sino-Western Qilou shophouse arcades radiating outward from the octagonal Zhongshan Memorial Pavilion and landmark Nansheng Department Store. Preserving mainland China's largest intact cluster of early-20th-century arcade architecture, it embodies Shantou's 1860 treaty-port boom and overseas Teochew roots.",
+      "visit_minutes": 150,
+      "best_time_zh": "下午15:30开始漫步骑楼与周边展馆，待日落亮灯后欣赏「百载商埠」金色骑楼夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_st_sumc_first_hospital",
+      "city": "shantou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "汕头大学医学院第一附属医院",
+      "name_en": "First Affiliated Hospital of Shantou University Medical College",
+      "aliases_zh": [
+        "汕大附一院",
+        "汕头大学医学院第一附属医院本部"
+      ],
+      "aliases_en": [
+        "SUMC First Affiliated Hospital",
+        "First Affiliated Hospital of Shantou University"
+      ],
+      "address_zh": "广东省汕头市金平区长平路(长平路与东厦路交界处)",
+      "address_en": "Changping Road (junction of Changping Road and Dongsha Road), Jinping District, Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "金平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://job.med.stu.edu.cn/index/article/formal/0/id/195"
+        ]
+      },
+      "official_url": "https://www.stuh.com.cn",
+      "sources": [
+        "https://job.med.stu.edu.cn/index/article/formal/0/id/195",
+        "https://www.stuh.com.cn"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "本条目仅收录公开地址、官网、总机（0754-88258290）与全国急救电话（120）作为应急参考，不涉及任何临床医疗或用药建议；外语门诊与国际医保直付情况未核实，建议提前请酒店前台或翻译协助联络。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时接诊；普通门诊排班请通过医院官网或官方微信公众号查询",
+      "hours_source": null,
+      "intro_short_zh": "汕头市中心省属公立三级甲等综合医院（汕大附一院），提供公开地址、总机与应急参考。",
+      "intro_short_en": "Major provincial Grade-A tertiary public general hospital in central Shantou.",
+      "intro_long_zh": "位于金平区长平路的汕头大学医学院第一附属医院（简称「汕大附一院」）是省属大型公立三级甲等综合医院，紧邻市中心商圈及酒店群。医院公开总机咨询电话为 0754-88258290，设有24小时急诊通道；外籍旅客如需挂号就诊请务必携带实体护照原件，如遇紧急突发状况请立即拨打中国大陆统一急救电话 120。（市区另一核心三甲综合医院为位于金平区外马路的汕头市中心医院。）",
+      "intro_long_en": "Situated centrally along Changping Road near downtown hotels, the First Affiliated Hospital of Shantou University Medical College is a major provincial Grade-A tertiary public general hospital with a 24-hour emergency department. Its published general switchboard is +86 754-88258290.",
+      "services_zh": "省属大型公立三级甲等综合医院与广东省高水平医院建设单位（仅提供公开地址、总机及急救联络指引，不涉及任何临床医疗或用药建议）",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

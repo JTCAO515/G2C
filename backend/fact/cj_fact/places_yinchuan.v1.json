@@ -1,0 +1,286 @@
+{
+  "version": "g2c-places.1",
+  "city": "yinchuan",
+  "places": [
+    {
+      "id": "pl_yc_jw_marriott",
+      "city": "yinchuan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "银川JW万豪酒店",
+      "name_en": "JW Marriott Hotel Yinchuan",
+      "aliases_zh": [
+        "JW万豪银川"
+      ],
+      "aliases_en": [
+        "JW Marriott Yinchuan"
+      ],
+      "address_zh": "宁夏回族自治区银川市金凤区北京中路166号",
+      "address_en": "No. 166 Beijing Middle Road, Jinfeng District, Yinchuan, Ningxia, 750000, China",
+      "address_source": "official",
+      "district_zh": "金凤区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/incjw-jw-marriott-hotel-yinchuan/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/incjw-jw-marriott-hotel-yinchuan/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/incjw-jw-marriott-hotel-yinchuan/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方联系电话 +86-951-8808888；同址另设有性价比更高的银川万怡酒店（Courtyard by Marriott）。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "正对宁夏博物馆的万豪旗舰级JW万豪酒店，兼具贺兰山远景与现代奢华居停体验。",
+      "intro_short_en": "Flagship modern JW Marriott facing Ningxia Museum and People's Square in central Jinfeng.",
+      "intro_long_zh": "银川JW万豪酒店位于金凤区北京中路166号（与同综合体银川万怡酒店相邻），正对宁夏博物馆与人民广场，距河东机场车程约30-35分钟。配备高水准中西餐饮、健身泳池及万豪官方英文直订服务。",
+      "intro_long_en": "Positioned directly across from Ningxia Museum at 166 Beijing Middle Road, JW Marriott Hotel Yinchuan offers sleek luxury accommodations, refined dining, and seamless Marriott Bonvoy international hospitality roughly 30–35 minutes from Hedong Airport.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yc_kempinski",
+      "city": "yinchuan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "银川凯宾斯基饭店",
+      "name_en": "Kempinski Hotel Yinchuan",
+      "aliases_zh": [
+        "凯宾斯基银川"
+      ],
+      "aliases_en": [
+        "Kempinski Yinchuan"
+      ],
+      "address_zh": "宁夏回族自治区银川市金凤区北京中路160号",
+      "address_en": "No. 160 Beijing Middle Road, Jinfeng District, Yinchuan, Ningxia, 750001, China",
+      "address_source": "official",
+      "district_zh": "金凤区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.kempinski.com/en/kempinski-hotel-yinchuan"
+        ]
+      },
+      "official_url": "https://www.kempinski.com/en/kempinski-hotel-yinchuan",
+      "sources": [
+        "https://www.kempinski.com/en/kempinski-hotel-yinchuan"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外卡支付类型及押金规则以凯宾斯基官网预订页说明为准。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "金凤区CBD核心欧式奢华酒店，紧邻宁夏博物馆，拥有成熟国际化多语种服务。",
+      "intro_short_en": "Yinchuan's European-luxury 5-star hotel in Jinfeng CBD next to shopping and parks.",
+      "intro_long_zh": "银川凯宾斯基饭店坐落于金凤区北京中路160号，步行即可到达宁夏博物馆、人民广场与国际会展中心，往返银川站与览山公园亦很便捷。酒店提供凯宾斯基官网英文预订及高标准涉外礼宾服务。",
+      "intro_long_en": "Centrally placed in Jinfeng District right beside Ningxia Museum and the Exhibition Center, Kempinski Hotel Yinchuan delivers seasoned European luxury hospitality, official English booking, and convenient road links to both Yinchuan Station and the Helan sights.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yc_ningxia_museum",
+      "city": "yinchuan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "宁夏回族自治区博物馆（宁夏博物馆）",
+      "name_en": "Ningxia Museum",
+      "aliases_zh": [
+        "宁夏博物馆",
+        "宁博"
+      ],
+      "aliases_en": [
+        "Museum of Ningxia Hui Autonomous Region"
+      ],
+      "address_zh": "宁夏回族自治区银川市金凤区人民广场东街6号",
+      "address_en": "No. 6 Renmin Square East Street, Jinfeng District, Yinchuan, Ningxia",
+      "address_source": "official",
+      "district_zh": "金凤区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://mus.museum.cn/museum/68b2ea00-1158-45d9-aad6-2648edaaf653"
+        ]
+      },
+      "official_url": "https://mus.museum.cn/museum/68b2ea00-1158-45d9-aad6-2648edaaf653",
+      "sources": [
+        "https://mus.museum.cn/museum/68b2ea00-1158-45d9-aad6-2648edaaf653"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外籍旅客携护照原件核验入馆。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信公众号“宁夏博物馆”提前实名免费预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "国家一级博物馆，珍藏镇馆之宝西夏鎏金铜牛、石刻胡旋舞墓门与贺兰山岩画拓片。",
+      "intro_short_en": "A national first-class museum showcasing the gilded Western Xia bronze ox.",
+      "intro_long_zh": "宁夏博物馆位于金凤区人民广场旁（对面即JW万豪与凯宾斯基酒店），系统展出旧石器时代水洞沟遗存、北朝丝路胡旋舞石刻墓门、西夏鎏金铜牛及红军西征历史。先逛宁博再游西夏陵能大幅提升历史理解深度。",
+      "intro_long_en": "Located beside People's Square across from Jinfeng District's leading international hotels, Ningxia Museum presents indispensable context before visiting the Western Xia Tombs—highlighted by the gilded bronze ox, Silk Road Sogdian stone reliefs, and Helan Mountain petroglyph displays.",
+      "visit_minutes": 150,
+      "best_time_zh": "周二至周五上午入馆，暑期及节假日须提前数日预约",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yc_sheraton",
+      "city": "yinchuan",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "银川喜来登酒店",
+      "name_en": "Sheraton Yinchuan",
+      "aliases_zh": [
+        "喜来登银川"
+      ],
+      "aliases_en": [
+        "Sheraton Hotel Yinchuan"
+      ],
+      "address_zh": "宁夏回族自治区银川市金凤区后海路155号",
+      "address_en": "No. 155 Houhai Road, Jinfeng District, Yinchuan, Ningxia, 750000, China",
+      "address_source": "official",
+      "district_zh": "金凤区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/incsi-sheraton-yinchuan/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/incsi-sheraton-yinchuan/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/incsi-sheraton-yinchuan/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外卡支付与押金政策以万豪官网实时预订页为准。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "金凤区现代滨湖片区的喜来登高星酒店，靠近览山公园日落打卡点与阅海湖湿地。",
+      "intro_short_en": "A contemporary Sheraton hotel in northern Jinfeng District convenient to Yuehai Lake.",
+      "intro_long_zh": "银川喜来登酒店坐落于金凤区后海路155号，环境清幽现代，前往览山公园欣赏贺兰山日落十分便利。依托万豪国际预订系统，提供规范涉外接待与完备商旅休闲设施。",
+      "intro_long_en": "Set on Houhai Road in Jinfeng District close to Yuehai Wetland and Lanshan Park, Sheraton Yinchuan delivers modern Marriott accommodations and reliable international service in a quiet lakeside setting.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yc_xixia_tombs",
+      "city": "yinchuan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西夏陵（西夏王陵 · 世界文化遗产）",
+      "name_en": "Xixia Imperial Tombs (UNESCO World Heritage Site)",
+      "aliases_zh": [
+        "西夏王陵",
+        "西夏陵国家考古遗址公园",
+        "东方金字塔"
+      ],
+      "aliases_en": [
+        "Western Xia Imperial Tombs",
+        "Xixia Wangling"
+      ],
+      "address_zh": "宁夏回族自治区银川市西夏区贺兰山东麓",
+      "address_en": "Eastern Foothills of Helan Mountain, Xixia District, Yinchuan, Ningxia",
+      "address_source": null,
+      "district_zh": "西夏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/zh/list/1736"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/zh/list/1736",
+      "sources": [
+        "https://whc.unesco.org/zh/list/1736"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "遗址区地处荒漠戈壁边缘、遮阴稀少且风沙较大，建议备足饮水并做好防晒。",
+      "subcategory": "history",
+      "hours_zh": "旺季（4月1日-10月31日）约 08:00-18:00/20:00；淡季（11月1日-次年3月31日）约 08:00-17:30（具体售票截止以景区官微当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 95,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信小程序“西夏陵景区”实名预约购票（参考价约95元含大门票与基础电瓶车，特定惠民开放日及联票以现场公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "2025年新晋联合国教科文组织世界文化遗产，苍凉雄浑的西夏王朝皇家夯土陵台群。",
+      "intro_short_en": "Inscribed on the UNESCO World Heritage List in 2025.",
+      "intro_long_zh": "西夏陵背倚巍峨贺兰山，是11至13世纪党项族建立的西夏王朝（1038-1227年）皇家陵园遗址群，由9座帝陵与众多陪葬墓组成，被誉为“东方金字塔”。2025年正式列入《世界遗产名录》（编号1736），遗址博物馆与三号陵（泰陵）最为震撼。",
+      "intro_long_en": "Backed by the stark peaks of the Helan Mountains, the Xixia Imperial Tombs preserve nine imperial mausoleums and hundreds of satellite tombs of the Tangut Western Xia Dynasty (1038–1227). Newly inscribed as China's 60th UNESCO World Heritage Site (WHC #1736), the site pairs an outstanding museum with monumental pyramid-like earthen tomb mounds.",
+      "visit_minutes": 180,
+      "best_time_zh": "下午15:30后参观，斜阳映照贺兰山与三号陵夯土陵台质感绝佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

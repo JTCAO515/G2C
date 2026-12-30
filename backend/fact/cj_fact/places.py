@@ -21,6 +21,21 @@ CITIES = {
     'kunming': 'km', 'qingdao': 'qd',
     'zhangjiajie': 'zjj', 'lijiang': 'lj', 'dali': 'dl', 'jiuzhaigou': 'jzg', 'wuhan': 'wh',
     'harbin': 'hrb', 'sanya': 'sy', 'dunhuang': 'dh', 'huangshan': 'hs', 'tianjin': 'tj', 'foshan': 'fs',
+    'altay': 'alt', 'anshun': 'anshun', 'baishan': 'bs', 'beihai': 'bh', 'changchun': 'cc',
+    'changsha': 'cs', 'changzhou': 'czh', 'chaozhou': 'cz', 'chengde': 'cde', 'chizhou': 'chz',
+    'chongzuo': 'chongzuo', 'dalian': 'dlc', 'daocheng': 'dc', 'datong': 'dt', 'dujiangyan': 'djy',
+    'fenghuang': 'fh', 'fuzhou': 'fz', 'ganzhou': 'ganzhou', 'guiyang': 'gy', 'haikou': 'hak',
+    'hefei': 'hf', 'hohhot': 'hhht', 'hongkong': 'hk', 'hulunbuir': 'hlb', 'jiaxing': 'jx',
+    'jiayuguan': 'jyg', 'jinan': 'jn', 'jingdezhen': 'jdz', 'kaifeng': 'kf', 'kashgar': 'khg',
+    'langzhong': 'langzhong', 'lanzhou': 'lz', 'leshan': 'lsh', 'lhasa': 'ls', 'luoyang': 'ly',
+    'macau': 'mo', 'nanchang': 'nc', 'nanning': 'nn', 'nantong': 'nantong', 'ningbo': 'nb',
+    'pingyao': 'py', 'quanzhou': 'qz', 'qufu': 'qf', 'shangrila': 'xg', 'shantou': 'st',
+    'shaoxing': 'sx', 'shenyang': 'she', 'shigatse': 'rkz', 'taian': 'ta', 'taiyuan': 'tyn',
+    'tengchong': 'tc', 'turpan': 'tp', 'urumqi': 'urc', 'weifang': 'wf', 'weihai': 'weh',
+    'weinan': 'wn', 'wenzhou': 'wz', 'wuxi': 'wx', 'wuyishan': 'wys', 'wuyuan': 'wy',
+    'xining': 'xn', 'xishuangbanna': 'xsbn', 'xuzhou': 'xz', 'yangshuo': 'ys', 'yangzhou': 'yz',
+    'yanji': 'yj', 'yantai': 'yt', 'yinchuan': 'yc', 'yining': 'yn', 'yiwu': 'yw',
+    'zhangye': 'zhangye', 'zhengzhou': 'zz', 'zhenjiang': 'zhenjiang', 'zhuhai': 'zuh', 'zunyi': 'zunyi',
 }
 CATEGORIES = frozenset({'attraction', 'food', 'shopping', 'hotel', 'hub', 'experience', 'service'})
 MAX_BYTES = 8 * 1024 * 1024

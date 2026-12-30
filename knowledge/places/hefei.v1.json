@@ -1,0 +1,338 @@
+{
+  "version": "g2c-places.1",
+  "city": "hefei",
+  "places": [
+    {
+      "id": "pl_hf_baogong_park",
+      "city": "hefei",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "包公园",
+      "name_en": "Lord Bao Park (Bao Gong Park)",
+      "aliases_zh": [
+        "合肥包公园",
+        "包公祠",
+        "包公墓",
+        "清风阁"
+      ],
+      "aliases_en": [
+        "Bao Park",
+        "Memorial Temple of Lord Bao"
+      ],
+      "address_zh": "安徽省合肥市包河区芜湖路",
+      "address_en": "Wuhu Road, Baohe District, Hefei, Anhui",
+      "address_source": null,
+      "district_zh": "包河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cnr.cn/ah/ygkx/20240426/t20240426_526681997.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外籍旅客若线上小程序预约不便，可携护照至景区现场人工窗口办理预约登记。",
+      "subcategory": "history",
+      "hours_zh": "每日 09:00-17:00（16:30停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信公众号“合肥包公园”分时段免费预约，或凭有效证件现场窗口办理人工预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "纪念北宋清官包拯的环城人文园林，涵盖包公祠、包公墓、清风阁与浮庄。",
+      "intro_short_en": "A lakeside heritage park dedicated to Song Dynasty judge Bao Zheng.",
+      "intro_long_zh": "包公园沿合肥古护城河包河而建，是纪念出生于合肥的北宋名臣包拯（包青天）的国家4A级景区。园内串联包公祠、包公墓、清风阁及浮庄四大主体景点，已整体面向公众实行免费实名预约开放。",
+      "intro_long_en": "Stretching along Hefei's historic Baohe moat, Lord Bao Park honors Bao Zheng, the famed Song Dynasty magistrate celebrated across Chinese history for impartiality and integrity. The complex combines Bao's Memorial Temple, Tomb, Qingfeng Pavilion, and Fuzhuang Islet with free timed admission.",
+      "visit_minutes": 120,
+      "best_time_zh": "春秋上午或午后沿包河漫步",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hf_grand_hyatt",
+      "city": "hefei",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "合肥君悦酒店",
+      "name_en": "Grand Hyatt Hefei",
+      "aliases_zh": [
+        "君悦合肥",
+        "华润大厦君悦"
+      ],
+      "aliases_en": [
+        "Grand Hyatt Hefei China Resources Tower"
+      ],
+      "address_zh": "安徽省合肥市蜀山区潜山路111号（华润大厦高层）",
+      "address_en": "No. 111 Qianshan Road, Shushan District, Hefei, Anhui, 230000, China",
+      "address_source": "official",
+      "district_zh": "蜀山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/en-US/hfegh-grand-hyatt-hefei"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/grand-hyatt/en-US/hfegh-grand-hyatt-hefei",
+      "sources": [
+        "https://www.hyatt.com/grand-hyatt/en-US/hfegh-grand-hyatt-hefei",
+        "https://www.hyatt.com/grand-hyatt/en-US/hfegh-grand-hyatt-hefei/gallery"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方联系电话+86 551 6282 1234；外卡受理细则以凯悦官网预订页为准。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "坐落于华润大厦高层的云端奢华酒店，俯瞰天鹅湖全景并直通万象城。",
+      "intro_short_en": "Sky-high luxury hotel atop Hefei's China Resources Tower overlooking Swan Lake.",
+      "intro_long_zh": "合肥君悦酒店占据蜀山区潜山路华润大厦43层及以上空间（空中大堂位于55层），可俯瞰天鹅湖与政务区天际线，且邻近安徽博物院蜀山馆与万象城购物中心。提供凯悦官方英文预订及国际化餐饮礼宾服务。",
+      "intro_long_en": "Occupying floors 43 and above of the landmark China Resources Building with a 55th-floor sky lobby, Grand Hyatt Hefei offers sweeping views of Swan Lake, direct access to The MixC shopping mall, and polished international service close to Anhui Museum.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hf_langham",
+      "city": "hefei",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "合肥柏景朗廷酒店",
+      "name_en": "The Langham, Hefei",
+      "aliases_zh": [
+        "合肥朗廷酒店"
+      ],
+      "aliases_en": [
+        "Langham Hefei"
+      ],
+      "address_zh": "安徽省合肥市蜀山区政务区怀宁路200号",
+      "address_en": "No. 200 Huaining Road, Zhengwu District, Hefei, Anhui, 230071, China",
+      "address_source": "official",
+      "district_zh": "蜀山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.langhamhotels.com/en/the-langham/hefei/discover/"
+        ]
+      },
+      "official_url": "https://www.langhamhotels.com/en/the-langham/hefei/discover/",
+      "sources": [
+        "https://www.langhamhotels.com/en/the-langham/hefei/discover/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外卡支付与押金细则以朗廷官网预订确认页为准。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "政务区怀宁路上的英伦奢华品牌酒店，紧邻安徽博物院与天鹅湖。",
+      "intro_short_en": "A refined luxury hotel on Huaining Road in Hefei's Zhengwu District close to Anhui Museum.",
+      "intro_long_zh": "合肥柏景朗廷酒店坐落于政务区怀宁路200号，步行或短途车程即可到达安徽博物院蜀山馆、合肥大剧院及天鹅湖公园，提供朗廷品牌标志性英文官网预订、英式下午茶及规范涉外接待。",
+      "intro_long_en": "Set at 200 Huaining Road near Swan Lake and Anhui Museum, The Langham, Hefei combines classic British luxury touches with modern business facilities and full English-language booking support.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hf_shangrila",
+      "city": "hefei",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "合肥香格里拉大酒店",
+      "name_en": "Shangri-La Hefei",
+      "aliases_zh": [
+        "合肥香格里拉"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Hefei"
+      ],
+      "address_zh": "安徽省合肥市庐阳区濉溪路256号",
+      "address_en": "No. 256 Suixi Road, Luyang District, Hefei, Anhui, 230041, China",
+      "address_source": "official",
+      "district_zh": "庐阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/hefei/shangrila/about/map-directions/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/hefei/shangrila/about/map-directions/",
+      "sources": [
+        "https://www.shangri-la.com/hefei/shangrila/about/map-directions/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "具体银行卡受理范围及接机服务以香格里拉官网实时公告为准。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "位于庐阳区的国际五星级酒店，前往老城核心景点与合肥站交通便利。",
+      "intro_short_en": "International 5-star Shangri-La in Luyang District with easy downtown access.",
+      "intro_long_zh": "合肥香格里拉大酒店坐落于庐阳区濉溪路，毗邻老城区商圈，前往淮河路步行街、逍遥津公园与李鸿章故居均较为便捷。提供国际品牌标准的多语种接待、官方英文网站预订及全套商务康体设施。",
+      "intro_long_en": "Located on Suixi Road in Luyang District, Shangri-La Hefei pairs reliable international 5-star hospitality with straightforward road access to Hefei's historic center, Huaihe Road, and Xiaoyaojin Park.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hf_tongqinglou",
+      "city": "hefei",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "同庆楼（徽菜中华老字号）",
+      "name_en": "Tongqinglou (Anhui Cuisine Heritage Restaurant)",
+      "aliases_zh": [
+        "同庆楼酒家",
+        "同庆楼长丰路店"
+      ],
+      "aliases_en": [
+        "Tongqinglou Restaurant"
+      ],
+      "address_zh": "安徽省合肥市蜀山区安庆西路(长丰路店;市内另有多家分店)",
+      "address_en": "Anqing West Road, Shushan District, Hefei, Anhui (multiple branches citywide)",
+      "address_source": null,
+      "district_zh": "蜀山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tongqinglou.cn/"
+        ]
+      },
+      "official_url": "https://www.tongqinglou.cn/",
+      "sources": [
+        "https://www.tongqinglou.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "合肥设有多家分店，可就近选择门店并核对当日营业时段。",
+      "subcategory": "regional_cuisine",
+      "hours_zh": "10:30-14:00，16:30-21:00（参考营业时段，各分店略有差异）",
+      "hours_source": null,
+      "intro_short_zh": "享誉安徽的中华老字号徽菜名店，以臭鳜鱼、红烧肉与精致点心著称。",
+      "intro_short_en": "Anhui's time-honored restaurant group renowned for Mandarin fish and braised pork.",
+      "intro_long_zh": "同庆楼是发源于安徽的中华老字号大型餐饮品牌，在合肥市区布局多家交通便利的门店（如长丰路店、包河万达店等）。招牌菜包括臭鳜鱼、同庆楼红烧肉与传统小笼包，就餐环境宽敞卫生，适合初尝徽菜的国际旅客。",
+      "intro_long_en": "One of Anhui's most celebrated time-honored culinary brands, Tongqinglou serves refined Hui cuisine across several comfortable Hefei branches. Signature specialties include fermented Stinky Mandarin Fish (chouguiyu), braised pork belly, and handmade xiaolongbao.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hf_xinqiao_airport",
+      "city": "hefei",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "合肥新桥国际机场",
+      "name_en": "Hefei Xinqiao International Airport (HFE)",
+      "aliases_zh": [
+        "新桥机场",
+        "合肥机场",
+        "HFE"
+      ],
+      "aliases_en": [
+        "Hefei Airport",
+        "HFE Airport"
+      ],
+      "address_zh": "安徽省合肥市蜀山区高刘镇",
+      "address_en": "Gaoliu Town, Shushan District, Hefei, Anhui",
+      "address_source": null,
+      "district_zh": "蜀山区",
+      "nearest_metro": {
+        "station_zh": "新桥2号航站楼站（2026年11月19日开通，五里墩2号线换乘站2026年12月26日启用）",
+        "station_en": null,
+        "line": "合肥轨道交通S1线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hfairport.com/AirportBus/index.aspx"
+        ]
+      },
+      "official_url": "https://www.hfairport.com/AirportBus/index.aspx",
+      "sources": [
+        "https://www.hfairport.com/AirportBus/index.aspx"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "乘坐轨道S1线抵达“新桥2号航站楼站”后，如航班在T1航站楼运营，可按指引搭乘机场免费接驳巴士。",
+      "hub_type": "airport",
+      "code": "HFE",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

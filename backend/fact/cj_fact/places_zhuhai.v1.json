@@ -1,0 +1,744 @@
+{
+  "version": "g2c-places.1",
+  "city": "zhuhai",
+  "places": [
+    {
+      "id": "pl_zuh_chimelong_hengqin_bay_hotel",
+      "city": "zhuhai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "珠海长隆横琴湾酒店",
+      "name_en": "Chimelong Hengqin Bay Hotel",
+      "aliases_zh": [
+        "长隆横琴湾酒店",
+        "横琴湾酒店"
+      ],
+      "aliases_en": [
+        "Hengqin Bay Hotel Chimelong"
+      ],
+      "address_zh": "广东省珠海市横琴粤澳深度合作区富祥湾（长隆度假区内）",
+      "address_en": "Fuxiang Bay, Hengqin Cooperation Zone, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.chimelong.com/groupen/contact/"
+        ]
+      },
+      "official_url": "https://www.chimelong.com/groupen/contact/",
+      "sources": [
+        "https://www.chimelong.com/groupen/contact/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "旺季与寒暑假房价及酒景套票浮动较大，未预设固定价格档。",
+      "subcategory": "resort",
+      "intro_short_zh": "横琴长隆旗舰海豚主题度假酒店，住客畅享双园联动与水世界。",
+      "intro_short_en": "Flagship dolphin-themed family resort inside Hengqin Chimelong with park perks.",
+      "intro_long_zh": "坐落于横琴富祥湾的长隆横琴湾酒店是长隆度假区标志性大型海洋主题度假村，园内设有海豚池、水世界与运河游船通往海洋王国。预订「酒景套票」可一站式覆盖海洋王国与飞船乐园两日畅玩，外籍家庭凭护照入住流畅。",
+      "intro_long_en": "Chimelong's flagship ocean-themed resort in Hengqin features an indoor-outdoor waterpark, dolphin lagoon, and canal boat transfers to Ocean Kingdom. Hotel-plus-ticket packages make multi-day family visits seamless for international guests.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Chimelong Resorts",
+        "evidence_zh": "长隆集团官方旗舰度假酒店，提供英文官网渠道与外宾家庭护照接待服务。",
+        "evidence": [
+          "https://www.chimelong.com/groupen/contact/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zuh_chimelong_ocean_kingdom",
+      "city": "zhuhai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "珠海长隆海洋王国",
+      "name_en": "Chimelong Ocean Kingdom",
+      "aliases_zh": [
+        "横琴长隆海洋王国",
+        "长隆海洋王国"
+      ],
+      "aliases_en": [
+        "Zhuhai Chimelong Ocean Kingdom"
+      ],
+      "address_zh": "广东省珠海市横琴粤澳深度合作区富祥湾（横琴长隆旅游度假区内）",
+      "address_en": "Fuxiang Bay, Hengqin Cooperation Zone, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.chimelongresort.com/global/zh-cn/poi/chimelong-ocean-kingdom-zh56"
+        ]
+      },
+      "official_url": "https://www.chimelongresort.com/global/zh-cn/poi/chimelong-ocean-kingdom-zh56",
+      "sources": [
+        "https://www.chimelongresort.com/global/zh-cn/poi/chimelong-ocean-kingdom-zh56",
+        "https://xzx.chimelong.com/scenicDetail?scenicCode=ZH56"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "平日/特定日及双园套票动态定价故 price_cny 留 null；外籍旅客购票填护照号并带原件核验入园。",
+      "subcategory": "experience",
+      "hours_zh": "常规约 10:00-20:00（每日开闭园与烟花时段以长隆官网当日公告为准）",
+      "hours_source": "https://www.chimelongresort.com/global/zh-cn/poi/chimelong-ocean-kingdom-zh56",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "长隆旅游官网/官方App实名购票（平日与特定日约395-450元浮动）",
+        "booking_url": "https://www.chimelongresort.com/global/zh-cn/poi/chimelong-ocean-kingdom-zh56"
+      },
+      "intro_short_zh": "横琴世界级海洋主题乐园，鲸鲨馆与夜间烟花大秀享誉亚洲。",
+      "intro_short_en": "Flagship Hengqin marine theme park famous for its whale shark aquarium and fireworks.",
+      "intro_long_zh": "珠海长隆海洋王国集巨型鲸鲨馆、极地企鹅与白鲸展区、鹦鹉过山车及每晚压轴海洋幻彩烟花无人机大秀于一体，实行「一人一证一票」实名入园。乘珠机城际至「珠海长隆站」或下榻长隆配套酒店均可便捷入园。",
+      "intro_long_en": "Zhuhai's premier family attraction combines a massive whale shark dome, polar exhibits, thrill rides, and an evening fireworks-and-drone finale. Tickets are ID/passport-linked; arrive easily via Zhuhai Chimelong Intercity Station.",
+      "visit_minutes": 420,
+      "best_time_zh": "开园即入先刷热门展馆与过山车，傍晚留足时间看花车巡游及烟花秀",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zuh_chimelong_spaceship",
+      "city": "zhuhai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "长隆飞船乐园",
+      "name_en": "Chimelong Spaceship",
+      "aliases_zh": [
+        "长隆宇宙飞船",
+        "珠海长隆飞船乐园"
+      ],
+      "aliases_en": [
+        "Chimelong Spaceship Park"
+      ],
+      "address_zh": "广东省珠海市横琴粤澳深度合作区长隆大道（紧邻海洋王国）",
+      "address_en": "Chimelong Avenue, Hengqin Cooperation Zone, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.chimelong.com/zh/zh-park-science/"
+        ]
+      },
+      "official_url": "https://www.chimelong.com/zh/zh-park-science/",
+      "sources": [
+        "https://www.chimelong.com/zh/zh-park-science/",
+        "https://www.chimelongresort.com/global/zh-cn/poi/zh60"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实行一人一证一票实名入园；平日/特定日票价浮动故 price_cny 留 null；未核官网正文门牌原文故 address_source 留 null。",
+      "subcategory": "experience",
+      "hours_zh": "常规约 10:00-18:00（具体以长隆官网当日公示为准）",
+      "hours_source": "https://www.chimelong.com/zh/zh-park-science/",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "长隆旅游官网/App实名购票，可与海洋王国组合两日双园套票",
+        "booking_url": "https://www.chimelong.com/zh/zh-park-science/"
+      },
+      "intro_short_zh": "全室内恒温巨型海洋科普乐园，雨天与盛夏亲子畅玩优选。",
+      "intro_short_en": "Massive climate-controlled indoor marine science and ride park beside Ocean Kingdom.",
+      "intro_long_zh": "与长隆海洋王国相距仅约420米的长隆飞船乐园采用全室内恒温设计，集多生态海洋科普展区、大型室内游乐项目与互动剧场于一体，完全不受台风阵雨或岭南酷暑影响，适合与海洋王国安排两日联游。",
+      "intro_long_en": "Just 420 meters from Ocean Kingdom, Chimelong Spaceship is an enormous all-indoor, air-conditioned marine conservation and ride park—an ideal rain-or-heat-proof pairing for a two-day Hengqin family trip.",
+      "visit_minutes": 300,
+      "best_time_zh": "适合排在台风雨天或午后酷热时段游览",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zuh_hengqin_port",
+      "city": "zhuhai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "横琴口岸（24小时琴澳一站式口岸）",
+      "name_en": "Hengqin Port (24h Zhuhai-Macao Joint Border Crossing)",
+      "aliases_zh": [
+        "横琴粤澳口岸"
+      ],
+      "aliases_en": [
+        "Hengqin Border Port"
+      ],
+      "address_zh": "广东省珠海市横琴粤澳深度合作区环岛东路（珠机城际横琴站直通）",
+      "address_en": "Huandao East Road, Hengqin Guangdong-Macao In-Depth Cooperation Zone, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://smartport.hengqin.gov.cn/"
+        ]
+      },
+      "official_url": "https://smartport.hengqin.gov.cn/",
+      "sources": [
+        "https://smartport.hengqin.gov.cn/",
+        "https://pub-zhtb.hizh.cn/a/202009/18/AP5f6852c8e4b07c18bb45e409.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外籍护照旅客走人工联合查验通道；前往香港须改走港珠澳大桥珠海公路口岸。",
+      "subcategory": "visitor_center",
+      "hours_zh": "24小时全天候通关",
+      "hours_source": "https://smartport.hengqin.gov.cn/",
+      "intro_short_zh": "24小时琴澳「一次放行」智能口岸，城际横琴站直连，近长隆与澳门路氹。",
+      "intro_short_en": "24-hour streamlined Hengqin-Macao border directly connected to Hengqin Intercity Station.",
+      "intro_long_zh": "横琴口岸实行先进的「合作查验、一次放行」通关模式，一次排队即可完成琴澳两地边检，24小时全天候运行。地下直通珠机城际「横琴站」，过关即达澳门路氹城度假区，毗邻横琴长隆度假区，是避开拱北高峰的优选。",
+      "intro_long_en": "Operating 24/7 with single-queue joint inspection between Zhuhai and Macao's Cotai Strip, Hengqin Port connects underground to Hengqin Intercity Rail Station—ideal for travelers combining Chimelong resorts with Macao.",
+      "services_zh": "24小时琴澳「合作查验、一次放行」出入境通关、城轨换乘与跨境巴士接驳",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zuh_hilton_zhuhai",
+      "city": "zhuhai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "珠海希尔顿酒店",
+      "name_en": "Hilton Zhuhai",
+      "aliases_zh": [
+        "希尔顿珠海"
+      ],
+      "aliases_en": [
+        "Zhuhai Hilton"
+      ],
+      "address_zh": "广东省珠海市香洲区南湾南路片区（临澳门湾畔）",
+      "address_en": "Nanwan South Road area overlooking Macao Bay, Xiangzhou District, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/zuhhihi-hilton-zhuhai/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/zuhhihi-hilton-zhuhai/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/zuhhihi-hilton-zhuhai/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "未核官网具体中文门牌号故 address_source 留 null；另有横琴希尔顿逸林酒店可供长隆周边入住选择。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "面朝澳门湾的国际五星希尔顿，兼顾市区情侣路与横琴动线。",
+      "intro_short_en": "Full-service Hilton facing Macao Bay with balanced access to Gongbei and Hengqin.",
+      "intro_long_zh": "珠海希尔顿酒店坐拥面向澳门湾的开阔海景，位置居中于拱北口岸、情侣路与横琴长隆之间，配备行政酒廊与国际化餐饮，适合需要可靠英文前台和稳定商务度假体验的海外旅客。",
+      "intro_long_en": "Overlooking Macao Bay between downtown Lovers' Road and Hengqin, Hilton Zhuhai offers modern sea-view rooms, international dining, and reliable English-speaking front desk support.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton Hotels & Resorts",
+        "evidence_zh": "希尔顿全球官方直营酒店，提供英文预订、外籍护照入住登记与国际标准服务。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/zuhhihi-hilton-zhuhai/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zuh_hzmb_official_tour",
+      "city": "zhuhai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "港珠澳大桥游（官方登桥蓝海豚岛观光）",
+      "name_en": "Hong Kong-Zhuhai-Macao Bridge Official Tour (Blue Dolphin Island)",
+      "aliases_zh": [
+        "港珠澳大桥旅游",
+        "蓝海豚岛游"
+      ],
+      "aliases_en": [
+        "HZMB Official Sightseeing Tour"
+      ],
+      "address_zh": "广东省珠海市香洲区港珠澳大桥珠海公路口岸（口岸天地B区旅游检查厅）",
+      "address_en": "HZMB Zhuhai Port Tourism Inspection Hall (Zone B), Xiangzhou District, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://news.southcn.com/node_df49aa1985/4d2fc5df39.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://news.southcn.com/node_df49aa1985/4d2fc5df39.shtml",
+        "http://gongbei.customs.gov.cn/gongbei_customs/2026-12/17/article_2026121712055859999.html",
+        "http://gongbei.customs.gov.cn/gongbei_customs/2026-10/30/article_2026103016295894047.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方小程序试运营/优惠票价动态调整故 price_cny 留 null；外籍护照游客若不符合团游证件范围，仍可通过正常出入境乘金巴体验全程大桥。",
+      "subcategory": "architecture_tour",
+      "hours_zh": "每日发班多集中在 09:00-17:00，全程约140分钟（须按预约班次提前检票）",
+      "hours_source": null,
+      "intro_short_zh": "官方授权登港珠澳大桥与蓝海豚岛观光，近览世纪跨海工程。",
+      "intro_short_en": "Authorized shuttle tour onto the HZMB bridge and Blue Dolphin Island from Zhuhai Port.",
+      "intro_long_zh": "「港珠澳大桥游」从珠海公路口岸出发，乘专线巴士沿世纪跨海大桥途经风帆塔、海豚塔及中国结桥塔并登岛游览蓝海豚岛（东人工岛），全程约140分钟团进团出原路返珠。无须港澳通行证（内地居民持身份证；外籍旅客预约前请务必核实官方当前受理证件范围）。",
+      "intro_long_en": "Departing from HZMB Zhuhai Port on dedicated tour coaches, this authorized 140-minute round-trip sightseeing tour crosses the iconic sea bridge towers to Blue Dolphin (East Artificial) Island and returns to Zhuhai. Advance real-name booking is mandatory; foreign visitors should verify current eligible ID rules on the official mini-program.",
+      "booking": "required",
+      "booking_channel_zh": "微信「港珠澳大桥游」官方小程序实名预约购票",
+      "duration_minutes": 140,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zuh_hzmb_zhuhai_port",
+      "city": "zhuhai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "港珠澳大桥珠海公路口岸（24小时珠港金巴枢纽）",
+      "name_en": "HZMB Zhuhai Port (24h Hong Kong-Zhuhai-Macao Bridge Terminal)",
+      "aliases_zh": [
+        "港珠澳大桥珠海口岸",
+        "大桥珠海口岸"
+      ],
+      "aliases_en": [
+        "Hong Kong-Zhuhai-Macao Bridge Zhuhai Port",
+        "HZMB Golden Bus Terminal"
+      ],
+      "address_zh": "广东省珠海市香洲区珠澳口岸人工岛",
+      "address_en": "Zhuhai-Macao Boundary Crossing Facilities Artificial Island, Xiangzhou District, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hzmb.gov.hk/sc/transport.html"
+        ]
+      },
+      "official_url": "https://www.hzmb.gov.hk/sc/transport.html",
+      "sources": [
+        "https://www.hzmb.gov.hk/sc/transport.html",
+        "https://www.dsat.gov.mo/hzmb/bus_mac_hk.aspx",
+        "https://www.hzmbqfs.gov.hk/sc/BookingForTravel/",
+        "http://gongbei.customs.gov.cn/gongbei_customs/2026-12/17/article_2026121712055859999.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外籍旅客由香港经大桥入境珠海前，请确认自身符合中国免签、240小时过境免签或已持有效中国签证；进入珠海属入境中国内地，出境赴港属离境。",
+      "subcategory": "visitor_center",
+      "hours_zh": "旅检通道与穿梭巴士（金巴）24小时全天候运行",
+      "hours_source": "https://www.hzmb.gov.hk/sc/transport.html",
+      "intro_short_zh": "24小时珠港澳跨海通关枢纽，乘金巴约40分钟直达香港口岸。",
+      "intro_short_en": "24-hour bridge port linking Zhuhai to Hong Kong via Golden Bus in 40 minutes.",
+      "intro_long_zh": "坐落于珠澳口岸人工岛的港珠澳大桥珠海公路口岸全天候24小时开放。往返香港的旅客通关后搭乘「金巴」穿梭巴士约40分钟即抵香港口岸（紧邻香港国际机场），白昼发车频密，日间参考票价约人民币58元/夜间63元，并支持珠澳合作查验。",
+      "intro_long_en": "On the Zhuhai-Macao artificial island, the 24-hour HZMB Zhuhai Port links mainland China directly to Hong Kong via frequent Golden Shuttle Buses (~40 minutes; around CNY 58 daytime / CNY 63 overnight) right next to Hong Kong International Airport.",
+      "services_zh": "24小时出入境边检通关、港珠澳大桥穿梭巴士（金巴）售检票、跨境专线接驳",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zuh_jinwan_airport",
+      "city": "zhuhai",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "珠海金湾机场",
+      "name_en": "Zhuhai Jinwan Airport",
+      "aliases_zh": [
+        "珠海机场",
+        "三灶机场"
+      ],
+      "aliases_en": [
+        "Zhuhai Airport",
+        "ZUH Airport"
+      ],
+      "address_zh": "广东省珠海市金湾区三灶镇机场路",
+      "address_en": "Airport Road, Sanzao Town, Jinwan District, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "金湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.zhairport.com/"
+        ]
+      },
+      "official_url": "https://www.zhairport.com/",
+      "sources": [
+        "https://www.zhairport.com/",
+        "https://www.zhairport.com/phone/content/details_88_56971344.html",
+        "https://cn.chinadaily.com.cn/a/202605/06/WS69fab0faa310942cc49aac12.html",
+        "https://www.zhjckx.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "国际航班经香港机场衔接珠海可留意海关「经珠港飞」封关巴士联运政策。",
+      "hub_type": "airport",
+      "code": "ZUH",
+      "terminals": [
+        {
+          "name": "T1",
+          "note_zh": "早期投用航站楼，保障部分国内航班抵离，与综合交通枢纽相连。",
+          "note_en": "Original terminal serving selected domestic routes with ground transit access."
+        },
+        {
+          "name": "T2",
+          "note_zh": "新建大型现代航站楼，配套大型综合交通中心并衔接珠机城际与机场快线。",
+          "note_en": "Newer flagship terminal linked with the intercity rail station and express bus hub."
+        }
+      ],
+      "to_city_zh": [
+        "步行至「珠海机场站」乘珠机城际（12306购票），约35-40分钟直达横琴长隆、横琴站及珠海站（拱北）。",
+        "乘坐珠海机场快线大巴（zhjckx.com）直达拱北口岸、吉大、香洲及港珠澳大桥珠海口岸。"
+      ],
+      "to_city_en": [
+        "Take the Zhuhai Airport Intercity train (book on 12306) from Zhuhai Airport Station to Chimelong, Hengqin, or Zhuhai Station in 35-40 minutes.",
+        "Airport express coaches run directly to Gongbei Port, Xiangzhou, Jida, and the HZMB Zhuhai Port."
+      ],
+      "foreigner_tips_zh": [
+        "出发前请在航空公司或珠海机场官网确认值机在T1还是T2。",
+        "乘珠机城际往返市区须凭护照原件在12306购票并走人工或合规证件闸机。"
+      ],
+      "foreigner_tips_en": [
+        "Verify whether your flight uses T1 or T2 before heading to the airport.",
+        "Intercity rail tickets to Zhuhai Station or Chimelong require booking on 12306 with your original passport."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zuh_lovers_road_fisher_girl",
+      "city": "zhuhai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "情侣路与珠海渔女雕像",
+      "name_en": "Lovers' Road & Zhuhai Fisher Girl Statue",
+      "aliases_zh": [
+        "珠海情侣路",
+        "珠海渔女"
+      ],
+      "aliases_en": [
+        "Qinglu Road",
+        "Fisher Girl Statue"
+      ],
+      "address_zh": "广东省珠海市香洲区情侣中路香炉湾畔",
+      "address_en": "Qinglu Middle Road along Xianglu Bay, Xiangzhou District, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.discovergreaterbayarea.com/eng/zhuhai.html"
+        ]
+      },
+      "official_url": "https://www.discovergreaterbayarea.com/eng/zhuhai.html",
+      "sources": [
+        "https://www.discovergreaterbayarea.com/eng/zhuhai.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "可搭乘珠海观光双层巴士「情侣路观光线」串联沿线海湾地标。",
+      "subcategory": "landmark",
+      "hours_zh": "全天24小时免费开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "珠海城市名片滨海长廊，串联香炉湾沙滩、珠海渔女与日月贝。",
+      "intro_short_en": "Scenic seaside boulevard linking Xianglu Bay, the Fisher Girl statue, and Opera House.",
+      "intro_long_zh": "蜿蜒沿海的情侣路是珠海最具代表性的城市海岸线，中段香炉湾畔矗立着手擎明珠的城市象征「珠海渔女」石雕。沿途无缝串联城市阳台、爱情邮局灯塔与野狸岛珠海大剧院，傍晚海风与跨海大桥远景尤为惬意。",
+      "intro_long_en": "Winding along the Pearl River Estuary, Lovers' Road is Zhuhai's signature waterfront promenade, anchored by the iconic Fisher Girl statue at Xianglu Bay. Stroll or cycle freely between coastal lookouts, Love Post Office lighthouse, and Yeli Island.",
+      "visit_minutes": 150,
+      "best_time_zh": "16:30至日落后，一路从爱情邮局、珠海渔女散步至野狸岛看日月贝亮灯",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zuh_opera_house_yeli_island",
+      "city": "zhuhai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "珠海大剧院（日月贝）与野狸岛",
+      "name_en": "Zhuhai Opera House (Sun & Moon Shell) & Yeli Island",
+      "aliases_zh": [
+        "日月贝",
+        "野狸岛公园",
+        "珠海大剧院"
+      ],
+      "aliases_en": [
+        "Sun and Moon Shell",
+        "Yeli Island"
+      ],
+      "address_zh": "广东省珠海市香洲区野狸岛渔湾路（情侣中路东侧海岛）",
+      "address_en": "Yuwan Road, Yeli Island, Xiangzhou District, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.discovergreaterbayarea.com/eng/zhuhai.html"
+        ]
+      },
+      "official_url": "https://www.discovergreaterbayarea.com/eng/zhuhai.html",
+      "sources": [
+        "https://www.discovergreaterbayarea.com/eng/zhuhai.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "上岛经海燕桥/新月桥步行或骑行最惬意，周末傍晚周边车流较缓。",
+      "subcategory": "landmark",
+      "hours_zh": "野狸岛及外围广场全天开放；亮灯多为日落后至约22:00（观演以场次为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "外围海岛免费；入剧院观演须经「珠海大剧院」官微按场次购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国唯一海岛歌剧院「日月贝」，傍晚环岛骑行赏海景灯光绝佳。",
+      "intro_short_en": "China's only island opera house, famed for its twin-shell silhouette lit up at night.",
+      "intro_long_zh": "矗立于情侣路旁野狸岛上的珠海大剧院由一大一小两座洁白贝壳造型构成，俗称「日月贝」。环岛绿道全天免费开放，适合骑行漫步、打卡海风广场与滨海商业，日落后贝壳外立面灯光倒映海面极具现代美学感。",
+      "intro_long_en": "Set on Yeli Island just off Lovers' Road, Zhuhai Opera House rises as two luminous white shells nicknamed the Sun and Moon Shell. Yeli Island's waterfront loop is free to walk or bike, especially atmospheric after dusk when the shells illuminate.",
+      "visit_minutes": 120,
+      "best_time_zh": "日落前登岛环岛骑行，19:00后在海韵城或对岸名亭公园远拍日月贝夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zuh_st_regis_zhuhai",
+      "city": "zhuhai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "珠海瑞吉酒店",
+      "name_en": "The St. Regis Zhuhai",
+      "aliases_zh": [
+        "瑞吉珠海",
+        "十字门瑞吉酒店"
+      ],
+      "aliases_en": [
+        "St. Regis Zhuhai"
+      ],
+      "address_zh": "广东省珠海市香洲区十字门中央商务区珠海中心大厦（近湾仔）",
+      "address_en": "Zhuhai Tower, Shizimen CBD, Xiangzhou District, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/zuhxr-the-st-regis-zhuhai/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/zuhxr-the-st-regis-zhuhai/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/zuhxr-the-st-regis-zhuhai/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "部分英文资料亦标注为 Shizimen Avenue 168 / 银湾路片区，为避免门牌口径冲突 address_source 保守留 null。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "珠海中心大厦云端奢华标杆，高空正望澳门半岛与湾仔海景。",
+      "intro_short_en": "Sky-high St. Regis in Zhuhai Tower facing Macau's skyline with signature butler service.",
+      "intro_long_zh": "雄踞十字门珠海中心大厦高层的珠海瑞吉酒店可俯瞰澳门旅游塔、琴澳水道与港珠澳大桥壮阔海景，毗邻珠机城际十字门站与湾仔海鲜街，前往横琴长隆与拱北均十分便捷，提供万豪旗下瑞吉标志性英文管家与涉外接待。",
+      "intro_long_en": "Perched atop Zhuhai Tower in Shizimen CBD directly across the water from Macau Tower, The St. Regis Zhuhai combines panoramic bay views, Marriott's hallmark butler service, and quick access to Wanzai Seafood Street and Hengqin.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "St. Regis Hotels & Resorts (Marriott Bonvoy)",
+        "evidence_zh": "万豪旅享家旗下瑞吉官方奢华酒店，具备完整英文前台、礼宾与外宾接待服务。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/zuhxr-the-st-regis-zhuhai/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zuh_zhuhai_station",
+      "city": "zhuhai",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "珠海站",
+      "name_en": "Zhuhai Railway Station",
+      "aliases_zh": [
+        "珠海高铁站",
+        "拱北城轨站"
+      ],
+      "aliases_en": [
+        "Zhuhai Station",
+        "Gongbei Rail Station"
+      ],
+      "address_zh": "广东省珠海市香洲区拱北街道昌盛路（紧邻拱北口岸）",
+      "address_en": "Changsheng Road, Gongbei, Xiangzhou District, Zhuhai, Guangdong (beside Gongbei Port)",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.zhairport.com/phone/content/details_88_56971344.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "港珠澳大桥珠海公路口岸距本站车程约10-15分钟，可乘口岸专线巴士或打车前往。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "步行10-15分钟直达拱北口岸通关至澳门关闸；站外设大型公交总站及出租车/网约车区。",
+        "站内换乘珠机城际直达十字门、横琴（横琴口岸）、珠海长隆及珠海机场。"
+      ],
+      "to_city_en": [
+        "Walk 10-15 minutes to Gongbei Port for Macau border crossing; buses, taxis, and Didi wait outside the plaza.",
+        "Transfer onto Zhuhai Airport Intercity trains to Shizimen, Hengqin Port, Chimelong, and Zhuhai Airport."
+      ],
+      "foreigner_tips_zh": [
+        "出境前往澳门前请确认签证次数（单次中国内地签证出境后不可再次入境内地，免签或多次签除外）。",
+        "拱北口岸通常 06:00-次日01:00 开放；若深夜往返澳门请改走24小时横琴口岸。"
+      ],
+      "foreigner_tips_en": [
+        "Before crossing into Macau, verify your China visa entries—a single-entry visa cannot be reused to re-enter Zhuhai.",
+        "Gongbei Port runs roughly 06:00-01:00; use 24-hour Hengqin Port for overnight crossings."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}
