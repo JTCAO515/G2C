@@ -581,7 +581,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与已入库的明堂天堂、应天门景区相邻但为独立购票园区；演出场次以景区当日公告为准。",
+      "notes": "与明堂天堂、应天门景区相邻但为独立购票园区；演出场次以景区当日公告为准。",
       "subcategory": "night_tour",
       "hours_zh": null,
       "hours_source": null,
@@ -719,7 +719,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "medium",
-      "notes": "与交通枢纽条目 pl_ly_luoyang_longmen_station 区分，聚焦站内旅客服务与旅游接驳指引；具体寄存收费以现场标识或12306公告为准。",
+      "notes": "具体寄存收费以现场标识或12306公告为准。",
       "subcategory": "visitor_center",
       "hours_zh": null,
       "hours_source": null,
@@ -736,7 +736,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_longmen_station_service); 河南省文旅厅交旅融合方案与地铁文旅指南核实枢纽换乘服务定位；动态服务期限设 60 天复核"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_longmen_station_service); 河南省文旅厅交旅融合方案与地铁文旅指南核实枢纽换乘服务定位；动态服务期限设 60 天复核; 与交通枢纽条目 pl_ly_luoyang_longmen_station 区分"
       }
     },
     {
@@ -777,7 +777,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与景点条目 pl_ly_longmen_grottoes 区分，专指景区官方服务与客流保障设施。",
+      "notes": "窗口服务与客流引导安排以景区当日公告为准。",
       "subcategory": "visitor_center",
       "hours_zh": null,
       "hours_source": null,
@@ -794,7 +794,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_longmen_visitor_center); 河南省文物局2026年1月官方通报核实龙门石窟游客服务区停车与保障设施；未核精确寄存收费不编造"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_longmen_visitor_center); 河南省文物局2026年1月官方通报核实龙门石窟游客服务区停车与保障设施；未核精确寄存收费不编造; 与景点条目 pl_ly_longmen_grottoes 区分"
       }
     },
     {

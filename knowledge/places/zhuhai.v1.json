@@ -786,7 +786,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与已入库的海洋王国、飞船乐园为各自独立购票场馆；演出场次随平日/周末及节假日调整，未核固定单一票价故price_cny留null。",
+      "notes": "与海洋王国、飞船乐园为各自独立购票场馆；演出场次与票价随平日/周末及节假日调整，请以长隆官网公示为准。",
       "subcategory": "show",
       "hours_zh": null,
       "hours_source": null,
@@ -805,7 +805,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_chimelong_theater); 长隆官网S1页面核实长隆剧院及《长隆秀》实名制购票信息；动态排期与浮动票价留null"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_chimelong_theater); 长隆官网S1页面核实长隆剧院及《长隆秀》实名制购票信息；动态排期与浮动票价留null; 动态浮动票价不固化，price_cny 留空"
       }
     },
     {
@@ -1142,7 +1142,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00422",
+      "official_url": null,
       "sources": [
         "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00422"
       ],
@@ -1198,7 +1198,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "票价按平日/节假日及套票档位调整故price_cny留null；从金湾机场打车前往车程短，注意预留闭馆停检时间。",
+      "notes": "票价按平日/节假日及套票档位调整，请以官方购票渠道公示为准；从金湾机场打车前往车程短，注意预留闭馆停检时间。",
       "subcategory": "interactive",
       "hours_zh": "周二至周五 10:00-17:00（16:30停检）；周末及节假日 09:30-18:30（18:00停检）；周一闭馆（法定节假日除外）",
       "hours_source": null,
@@ -1217,7 +1217,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_space_center); 珠海特区报S2官方报道核实正式营业开放时间与周一闭馆规则；动态票价留null"
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_space_center); 珠海特区报S2官方报道核实正式营业开放时间与周一闭馆规则；动态票价留null; 动态档位票价不固化，price_cny 留空"
       }
     },
     {

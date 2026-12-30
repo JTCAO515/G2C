@@ -134,12 +134,7 @@
       "address_en": "Jinshi Road, Jinshitan National Tourist Resort, Jinzhou District, Dalian, Liaoning",
       "address_source": null,
       "district_zh": "金州区",
-      "nearest_metro": {
-        "station_zh": "金石滩站",
-        "station_en": "Jinshitan",
-        "line": "Line 3 (Jinshitan Rail)",
-        "exit": null
-      },
+      "nearest_metro": null,
       "foreigner_signals": {
         "english_signage": null,
         "foreign_cards": null,
@@ -152,14 +147,14 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "园区存在明显季节性运营特点，出行前请务必核实开园日期与当日演艺表。",
+      "notes": "开闭园日期与当日夜场演艺安排请行前核对园区官方公告。",
       "subcategory": "interactive",
       "hours_zh": null,
       "hours_source": null,
-      "intro_short_zh": "金石滩海滨大型主题乐园，坐拥六大园区与108米“大连之眼”摩天轮",
-      "intro_short_en": "Coastal theme park in Jinshitan featuring six themed zones and a 108m Ferris wheel.",
-      "intro_long_zh": "坐落于大连金石滩国家旅游度假区的滨海大型主题公园，划分六大主题区域并集合过山车、主题巡游演艺及高108米的“大连之眼”海景摩天轮。从大连站乘快轨3号线金石滩线至终点金石滩站换乘即可抵达，暑期常设夜场演艺。",
-      "intro_long_en": "Located in Jinshitan National Tourist Resort and reachable via Light Rail Line 3 to Jinshitan Station, Dalian Haichang Discoveryland features six themed zones, roller coasters, parades, and the 108-meter Eye of Dalian Ferris wheel overlooking the coast. Seasonal closure applies in winter.",
+      "intro_short_zh": "金石滩滨海大型主题公园，拥有108米“大连之眼”海景摩天轮与暑期夜游",
+      "intro_short_en": "Jinshitan coastal theme park with the 108m Eye of Dalian Ferris wheel and night tours.",
+      "intro_long_zh": "位于大连金普新区金石滩国家旅游度假区的滨海大型主题公园，园内高108米的“大连之眼”摩天轮可360度俯瞰金石滩蔚蓝海景与连绵群山；暑期联动金普新区沙滩文化节推出主题乐园夜游与多层次文旅体验，具体开闭园日期与演艺场次以园区官方公告为准。",
+      "intro_long_en": "Located in Jinshitan National Tourist Resort in Dalian Jinpu New Area, Dalian Haichang Discoveryland features the 108-meter Eye of Dalian Ferris wheel offering 360-degree views of the coastline and surrounding hills, alongside summer night-tour programming linked with Jinpu beach cultural events. Check official park announcements for current opening dates and schedules.",
       "booking": "recommended",
       "booking_channel_zh": "园区官方售票渠道或现场窗口购票，季节开园时间与票价以官方公告为准",
       "duration_minutes": null,
@@ -171,7 +166,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_dalian_discoveryland); 新华网2026暑期报道（已移除航空攻略副链，仅保留新华网官媒S2信源）核实六大主题区、108米摩天轮与快轨3号线交通"
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_dalian_discoveryland); 新华网2026年7月报道核实大连海昌发现王国位于金石滩、高108米“大连之眼”摩天轮360度海景与暑期主题乐园夜游，已移除原航空攻略副链及正文未载的分区/快轨/季节休园表述"
       }
     },
     {
@@ -199,7 +194,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=02118",
+      "official_url": null,
       "sources": [
         "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=02118",
         "https://ypjg.ln.gov.cn/ypjg/ztzl/ypyfcxxxfw/ywlcsyzq/snjgqk/2026080616075684997/index.shtml"

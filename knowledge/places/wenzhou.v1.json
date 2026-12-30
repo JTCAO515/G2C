@@ -320,18 +320,7 @@
       "intro_long_en": "Situated in Yongjia County north of urban Wenzhou, the Nanxi River contrasts Yandang's jagged cliffs with crystal-clear shallows, pebble shoals, and serene historic villages. Visitors drift downstream on bamboo rafts and wander traditional settlements such as Lishui Ancient Street and Furong Village, laid out on classical feng shui principles.",
       "visit_minutes": 360,
       "best_time_zh": "4-6月及9-11月；避开汛期暴雨，傍晚游览丽水古街氛围最佳。",
-      "location": {
-        "wgs84": {
-          "lat": 28.0381,
-          "lng": 120.673
-        },
-        "method": "wikidata-cc0",
-        "coord_source": "wikidata_cc0",
-        "license": "CC0-1.0",
-        "wikidata_qid": "Q3335815",
-        "geocoded_on": "2026-12-30",
-        "verified_at": "2026-12-30"
-      },
+      "location": null,
       "rank": null,
       "review": {
         "status": "approved",

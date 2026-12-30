@@ -622,7 +622,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与已入库的雕塑瓷厂、陶溪川、陶阳新村夜市定位不同，侧重成规模的非遗工坊与大师品牌馆。",
+      "notes": "侧重成规模的非遗手工制瓷工坊与大师品牌馆，适合系统选购精品陶瓷。",
       "subcategory": "heritage_craft",
       "hours_zh": null,
       "hours_source": null,
@@ -672,7 +672,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与高铁枢纽条目 pl_jdz_north_railway 区分，专指站区自助行李寄存与旅游志愿服务；具体计费以储物柜屏幕为准。",
+      "notes": "具体寄存计费以储物柜屏幕实时公示为准。",
       "subcategory": "luggage",
       "hours_zh": null,
       "hours_source": null,
@@ -689,7 +689,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_north_station_luggage); 景德镇市人民政府官网2025-2026年三篇动态核实高铁北站新增智能储物柜与窑火红志愿服务"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_north_station_luggage); 景德镇市人民政府官网2025-2026年三篇动态核实高铁北站新增智能储物柜与窑火红志愿服务; 与高铁枢纽条目 pl_jdz_north_railway 区分"
       }
     },
     {
@@ -727,7 +727,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与已入库的雕塑瓷厂、陶溪川夜市分属不同类型采购地，环境现代化且品类齐全。",
+      "notes": "现代化大型室内国际陶瓷交易中心，品类齐全，适合一站式比价选购。",
       "subcategory": "shopping_mall",
       "hours_zh": null,
       "hours_source": null,
@@ -776,7 +776,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与已入库的陶溪川文创街区（pl_jdz_taoxichuan）区分，为独立专业演艺剧场。",
+      "notes": "位于陶溪川文创街区内，为独立售票的专业演艺剧场，演出排期以当期公告为准。",
       "subcategory": "show",
       "hours_zh": null,
       "hours_source": null,
@@ -795,7 +795,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_taoxichuan_grand_theatre); 中新网江西、新华网与景德镇市政府公告核实建筑设计、赣剧演出及站点巴士节点"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_taoxichuan_grand_theatre); 中新网江西、新华网与景德镇市政府公告核实建筑设计、赣剧演出及站点巴士节点; 与陶溪川文创街区（pl_jdz_taoxichuan）区分"
       }
     },
     {
@@ -830,7 +830,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与景区条目 pl_jdz_taoyangli_historic_district 区分，专指老城官方游客配套服务中心。",
+      "notes": "提供景区官方旅游咨询与便民服务，具体窗口时段以现场公告为准。",
       "subcategory": "visitor_center",
       "hours_zh": null,
       "hours_source": null,
@@ -847,7 +847,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_taoyangli_visitor_center); 景德镇市政府2025年11月陶阳里服务专题与2026年4月出行指南核实游客服务与接驳配套"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_taoyangli_visitor_center); 景德镇市政府2025年11月陶阳里服务专题与2026年4月出行指南核实游客服务与接驳配套; 与景区条目 pl_jdz_taoyangli_historic_district 区分"
       }
     },
     {

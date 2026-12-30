@@ -914,7 +914,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与 Codex continuation-07 剧院条目完全错位；未在引证 S1 页核实精确门牌号故按片区表述。",
+      "notes": null,
       "subcategory": "interactive",
       "hours_zh": null,
       "hours_source": null,
@@ -933,7 +933,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_happy_valley); 武汉市人民政府门户网站与湖北省非物质文化遗产网 S1 报道核实；未核门牌与票价留 null"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_happy_valley); 武汉市人民政府门户网站与湖北省非物质文化遗产网 S1 报道核实；未核门牌与票价留 null; 与 Codex continuation-07 剧院条目错位；未在引证 S1 页核实精确门牌号故按片区表述"
       }
     },
     {
@@ -1024,7 +1024,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与已入库的过江轮渡（pl_wh_yangtze_ferry）及《知音号》（pl_wh_zhiyinhao_show）明显区分；遇大风暴雨或航道管制可能调整班次。",
+      "notes": "属观光夜游船项目，区别于日常过江轮渡与《知音号》剧场；遇大风暴雨或航道管制可能调整班次。",
       "subcategory": "boat_tour",
       "hours_zh": null,
       "hours_source": null,
@@ -1043,7 +1043,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_liangjiang_night_cruise); 武汉市人民政府官网2025年两篇文旅报道核实运营方与11艘夜游船规模；未核固定票价与门牌号留空"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_liangjiang_night_cruise); 武汉市人民政府官网2025年两篇文旅报道核实运营方与11艘夜游船规模；未核固定票价与门牌号留空; 与过江轮渡（pl_wh_yangtze_ferry）及《知音号》（pl_wh_zhiyinhao_show）区分"
       }
     },
     {
@@ -1136,7 +1136,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与 Codex continuation-07 剧院条目完全错位；东西湖区政府文旅局页面直接核实金银潭大道96号门牌地址。",
+      "notes": null,
       "subcategory": "interactive",
       "hours_zh": null,
       "hours_source": null,
@@ -1155,7 +1155,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_polar_ocean_park); 东西湖区政府官网及海合安文旅官网交叉核实；未核实时票价与营业时段留 null"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_polar_ocean_park); 东西湖区政府官网及海合安文旅官网交叉核实；未核实时票价与营业时段留 null; 与 Codex continuation-07 剧院条目错位；东西湖区政府文旅局页面直接核实金银潭大道96号门牌地址"
       }
     },
     {
@@ -1282,7 +1282,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与机场枢纽条目 pl_wh_tianhe_airport 区分，聚焦离境退税口岸核验与机场接驳行李寄存；航站楼内人工寄存与中转权益请以现场问询台公告为准。",
+      "notes": "航站楼内人工寄存与中转权益请以现场问询台公告为准。",
       "subcategory": "tax_refund",
       "hours_zh": null,
       "hours_source": null,
@@ -1299,7 +1299,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_tianhe_t3_tax_luggage); 武汉市商务局双语退税指南、一单一包一码公告、湖北省商务厅及武汉市政府地铁寄存公告核实T3退税与天河机场站8台寄存柜"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_tianhe_t3_tax_luggage); 武汉市商务局双语退税指南、一单一包一码公告、湖北省商务厅及武汉市政府地铁寄存公告核实T3退税与天河机场站8台寄存柜; 与机场枢纽条目 pl_wh_tianhe_airport 区分"
       }
     },
     {
@@ -1453,7 +1453,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与已入库的江汉路步行街（pl_wh_jianghan_road）属不同商圈；营业时间以商场官方公告为准。",
+      "notes": "营业时间以商场官方公告为准。",
       "subcategory": "tax_refund_mall",
       "hours_zh": null,
       "hours_source": null,
@@ -1467,7 +1467,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_wushang_mall); 武商集团官网核实解放大道690号地址，湖北省商务厅与武汉市商务局核实市内免税店、集中退付点及一单一包一码试点"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_wushang_mall); 武商集团官网核实解放大道690号地址，湖北省商务厅与武汉市商务局核实市内免税店、集中退付点及一单一包一码试点; 与江汉路步行街（pl_wh_jianghan_road）属不同商圈"
       }
     },
     {

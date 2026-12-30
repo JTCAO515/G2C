@@ -99,7 +99,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "medium",
-      "notes": "官方政务页面仅确认位于大理市，具体门牌与营业时间未在官方源核实故留空。",
+      "notes": "具体门牌与营业时间请以商场现场公告为准。",
       "subcategory": "shopping_mall",
       "hours_zh": null,
       "hours_source": null,
@@ -113,7 +113,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dali_aegean_mall); 依据云南省司法厅官网2025年12月活动报道核验场馆存在与活跃运营状态，未核门牌与营业时间留空。"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_dali_aegean_mall); 依据云南省司法厅官网2025年12月活动报道核验场馆存在与活跃运营状态，未核门牌与营业时间留空。; 官方政务页面仅确认位于大理市，门牌与营业时间未在官方源核实"
       }
     },
     {

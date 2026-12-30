@@ -409,18 +409,18 @@
       "city": "haikou",
       "category": "service",
       "tier": "main",
-      "name_zh": "海口美兰国际机场离岛免税提货点与行李寄存服务",
-      "name_en": "Haikou Meilan Airport Duty-Free Pickup & Luggage Storage Services",
+      "name_zh": "海口美兰国际机场离岛免税提货点与值机旅客服务",
+      "name_en": "Haikou Meilan Airport Duty-Free Pickup & Check-In Services",
       "aliases_zh": [
         "美兰机场免税提货点",
-        "美兰机场行李寄存处"
+        "美兰机场值机服务"
       ],
       "aliases_en": [
         "HAK Airport Duty-Free Pickup",
-        "Meilan Airport Left Luggage"
+        "Meilan Airport Check-In Services"
       ],
-      "address_zh": "海南省海口市美兰区海口美兰国际机场T1/T2航站楼（提货点在安检隔离区内；寄存柜台在一层2号门对面）",
-      "address_en": "Terminals 1 & 2, Haikou Meilan International Airport (Duty-Free Pickup airside; Luggage Storage opposite Gate 2, 1F)",
+      "address_zh": "海南省海口市美兰区海口美兰国际机场T1及T2航站楼（提货点在安检隔离区内：T1 14-15号登机区、T2 60号登机口及32号登机门附近）",
+      "address_en": "Terminals 1 & 2, Haikou Meilan International Airport (Airside Duty-Free Pickup: T1 Gates 14–15; T2 near Gates 60 & 32)",
       "address_source": null,
       "district_zh": "美兰区",
       "nearest_metro": null,
@@ -441,14 +441,14 @@
       "checked_on": "2026-12-30",
       "confidence": "high",
       "notes": "建议离岛免税提货旅客在值机安检外额外预留30-60分钟隔离区排队提货时间，并核对航班所在航站楼（T1或T2）。",
-      "subcategory": "luggage",
+      "subcategory": "visitor_center",
       "hours_zh": null,
       "hours_source": null,
-      "intro_short_zh": "美兰机场T1/T2隔离区离岛免税提货指引与航站楼官方行李寄存点。",
-      "intro_short_en": "Airside Hainan duty-free pickup counters and official luggage storage at Meilan Airport.",
-      "intro_long_zh": "海口美兰国际机场在T1与T2航站楼安检后隔离区内设有离岛免税提货点，提货须出示护照/有效证件、登机牌与提货单（切勿把提货单放入托运行李）。国内航班起飞前35分钟截载、T2国际/地区航班起飞前45分钟截载；机场另设行李寄存柜台（国内候机楼一层2号门对面，不寄存现金与贵重文件），热线0898-966114。",
-      "intro_long_en": "At Haikou Meilan International Airport, offshore duty-free pickup counters sit airside past security in T1 and T2—keep your pickup slip out of checked luggage and show your passport and boarding pass. Check-in closes 35 min before domestic flights and 45 min before T2 international flights. Official luggage storage operates opposite Gate 2 on 1F (helpline: 0898-966114).",
-      "services_zh": "T1/T2隔离区离岛免税提货指引、航站楼行李寄存与值机咨询（热线0898-966114）",
+      "intro_short_zh": "美兰机场T1/T2隔离区离岛免税提货点与值机截载旅客服务指引。",
+      "intro_short_en": "Airside Hainan duty-free pickup points and check-in guidance at Meilan Airport.",
+      "intro_long_zh": "海口美兰国际机场在T1国内出发厅14—15号登机区及T2安检隔离区内60号登机口（海航方向）、32号登机门（南航方向）附近设有离岛免税提货点，提货须出示本人有效证件与行程凭证（切勿将提货单夹入托运行李）。国内航班起飞前35分钟截载，T2国际及港澳台航班起飞前45分钟截载，24小时服务热线0898-966114。",
+      "intro_long_en": "At Haikou Meilan International Airport, airside offshore duty-free pickup points operate at T1 Domestic Departures Gates 14–15 and in T2 near Gate 60 (Hainan Airlines side) and Gate 32 (China Southern side)—keep pickup slips out of checked luggage and present your valid passport/ID. Check-in closes 35 min before domestic flights and 45 min before T2 international flights (24h hotline: 0898-966114).",
+      "services_zh": "T1/T2隔离区离岛免税提货指引（T1 14-15登机区、T2 60/32登机口）、值机截载与24小时热线0898-966114",
       "needs_passport": true,
       "english_support": true,
       "location": null,
@@ -457,7 +457,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_meilan_airport_dutyfree_luggage); 美兰机场官网S1（已移除航空攻略副链，仅保留美兰机场官网S1信源）核实隔离区提货点、值机截载时间、一层2号门对面行李寄存点与0898-966114热线"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_meilan_airport_dutyfree_luggage); 美兰机场官网S1（zjfw/ldms）直接核实T1 14-15号登机区及T2 60/32号登机口隔离区免税提货点、国内35分钟/T2国际45分钟值机截载及0898-966114热线，已移除原航空攻略副链及无源旧行李寄存表述"
       }
     },
     {
@@ -615,7 +615,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "官网hntwzoo.com暂不支持HTTPS故official_url留null；热带户外蚊虫较多且午后多阵雨，建议携带驱蚊液与雨具。",
+      "notes": "热带户外蚊虫较多且午后多阵雨，建议携带驱蚊液与雨具。",
       "subcategory": "interactive",
       "hours_zh": null,
       "hours_source": null,
@@ -634,7 +634,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_tropical_wildlife_park); 中新网海南2026-11 S2官媒核实琼东路688号门牌地址及0898-68529999咨询电话；未在HTTPS官方页核实营业时段与固定票价故留null"
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_tropical_wildlife_park); 中新网海南2026-11 S2官媒核实琼东路688号门牌地址及0898-68529999咨询电话；未在HTTPS官方页核实营业时段与固定票价故留null; 官网 hntwzoo.com 暂不支持 HTTPS 故 official_url 留空"
       }
     },
     {
@@ -642,8 +642,8 @@
       "city": "haikou",
       "category": "service",
       "tier": "main",
-      "name_zh": "海口新海港客运综合枢纽旅客服务与行李寄存中心",
-      "name_en": "Haikou Xinhai Port Passenger Hub & Luggage Service Center",
+      "name_zh": "海口新海港综合交通枢纽站",
+      "name_en": "Haikou Xinhai Port Integrated Passenger Transport Hub",
       "aliases_zh": [
         "新海港客运综合枢纽",
         "新海港GTC换乘中心"
@@ -652,8 +652,8 @@
         "Xinhai Port Ferry Hub",
         "Xinhai Port GTC"
       ],
-      "address_zh": "海南省海口市秀英区海色路片区（紧邻cdf海口国际免税城）",
-      "address_en": "Haise Road area (beside cdf Haikou International Duty-Free), Xiuying District, Haikou, Hainan",
+      "address_zh": "海南省海口市秀英区新海港区（海口新海港综合交通枢纽站）",
+      "address_en": "Xinhai Port Area (Haikou Xinhai Port Integrated Transport Hub), Xiuying District, Haikou, Hainan",
       "address_source": null,
       "district_zh": "秀英区",
       "nearest_metro": null,
@@ -673,11 +673,11 @@
       "subcategory": "visitor_center",
       "hours_zh": null,
       "hours_source": null,
-      "intro_short_zh": "琼州海峡现代化客滚轮渡综合枢纽，提供预约登船、换乘与行李寄存。",
-      "intro_short_en": "Modern Qiongzhou Strait ferry terminal offering GTC transit and luggage lockers.",
-      "intro_long_zh": "紧邻cdf海口国际免税城的海口新海港客运综合枢纽是连接海南岛与广东徐闻港的琼州海峡核心水上客运门户，采用对标机场的人车分流与廊桥登船流程，枢纽内配套综合交通换乘中心（GTC）、旅客咨询与行李寄存服务。过海车辆与旅客须提前预约船票，进港查验原则上不早于开航前2小时。",
-      "intro_long_en": "Adjacent to cdf Haikou International Duty-Free, Xinhai Port Passenger Hub is Haikou's modern airport-style ferry terminal crossing the Qiongzhou Strait to Xuwen, Guangdong. It features a Ground Transportation Center (GTC), passenger information counters, and luggage storage. Advance ticket booking is required; check-in opens up to 2 hours before sailing.",
-      "services_zh": "琼州海峡轮渡预约登船指引、综合交通换乘（GTC）、旅客咨询与站内行李寄存",
+      "intro_short_zh": "琼州海峡现代化客滚轮渡综合枢纽，实现人车分流、廊桥登船与GTC换乘。",
+      "intro_short_en": "Modern Qiongzhou Strait ferry hub with passenger boarding bridges and GTC transit.",
+      "intro_long_zh": "海口新海港综合交通枢纽站是连接海南岛与北岸徐闻港的琼州海峡现代化客滚综合门户，覆盖12个轮船泊位，集港口候船、人车分流、安检与廊桥登离船、口岸查验及一站式换乘于一体；进岛散客经廊桥下船后沿三楼通道直达GTC综合交通枢纽，可换乘公交、出租车等交通工具。",
+      "intro_long_en": "Connecting Hainan Island across the Qiongzhou Strait to Xuwen Port, Haikou Xinhai Port Integrated Transport Hub serves 12 ferry berths with airport-style vehicle-passenger separation, security screening, boarding bridges, and port inspection. Arriving foot passengers walk along the 3F corridor directly to the Ground Transportation Center (GTC) for buses and taxis.",
+      "services_zh": "琼州海峡客滚轮渡候船与廊桥登离船、口岸查验及三楼GTC公交/出租车换乘",
       "needs_passport": true,
       "english_support": null,
       "location": null,
@@ -686,7 +686,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_xinhai_port_passenger_center); 中新网海南S2官媒（已移除移动端带参副链）核实新海港综合交通枢纽投运、预约进港不早于开航2小时规则及旅客服务配套"
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_xinhai_port_passenger_center); 中新网海南S2官媒核实新海港综合交通枢纽站车客分流、12泊位廊桥登船及三楼GTC公交出租车换乘，已移除移动端带参副链及正文未载的2小时进港与行李寄存表述"
       }
     },
     {

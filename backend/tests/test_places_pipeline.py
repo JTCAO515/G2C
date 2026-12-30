@@ -828,8 +828,8 @@ def test_batch5_codex_115_official_places_46_isolated_and_374_wikidata_cc0_wgs84
     wgs84_refs = [p for p in all_places if placelib.has_wgs84_reference_coords(p)]
     null_locs = [p for p in all_places if p['location'] is None]
     assert len(gcj_verified) == 636
-    assert len(wgs84_refs) == 595
-    assert len(null_locs) == 689
+    assert len(wgs84_refs) == 592
+    assert len(null_locs) == 692
     assert len(gcj_verified) + len(wgs84_refs) + len(null_locs) == 1920
 
     # Every WGS-84 coordinate must be pure CC0 Wikidata, never ODbL/OSM, and never enable GCJ-02 taxi routing.
@@ -952,22 +952,23 @@ def test_batch5_codex_115_official_places_46_isolated_and_374_wikidata_cc0_wgs84
     assert [p['id'] for p in json.loads(outputs[lay.app_path])['places']] == ['pl_bj_gugong']
 
 
-def test_batch6_wave2_176_official_places_4_isolated_and_221_wikidata_cc0_wgs84():
-    """Batch 6 / Wave-2 (#2740): 176 verified 20-city places + 221 new CC0 Wikidata WGS-84 coords (595 total),
-    4 strictly isolated non-qualifying entries, unique global QIDs, zero ODbL/OSM/airline-guide/redirect leakage,
-    and 0-diff LioPlaces.v1.json (694 entries)."""
+def test_batch6_wave2_176_official_places_4_isolated_and_218_wikidata_cc0_wgs84():
+    """Batch 6 / Wave-2 (#2740): 176 verified 20-city places + 218 new CC0 Wikidata WGS-84 coords (592 total;
+    3 drifted points reverted on R1 review), 4 strictly isolated non-qualifying entries, unique global QIDs,
+    zero ODbL/OSM/airline-guide/redirect leakage, zero internal jargon in notes, and 0-diff LioPlaces.v1.json (694)."""
     docs = {doc['city']: doc for doc in validate.validate()[0]}
     all_places = [p for doc in docs.values() for p in doc['places']]
+    by_id = {p['id']: p for p in all_places}
     assert len(all_places) == 1920
 
-    # Global QID uniqueness across all 595 CC0 Wikidata WGS-84 reference points (374 Batch-5 + 221 Wave-2).
+    # Global QID uniqueness across all 592 CC0 Wikidata WGS-84 reference points (374 Batch-5 + 218 Wave-2).
     wgs84_refs = [p for p in all_places if placelib.has_wgs84_reference_coords(p)]
-    assert len(wgs84_refs) == 595
+    assert len(wgs84_refs) == 592
     qids = [p['location']['wikidata_qid'] for p in wgs84_refs]
-    assert len(set(qids)) == 595
+    assert len(set(qids)) == 592
 
     wave2_coords = [p for p in wgs84_refs if p['location']['verified_at'] == '2026-12-30']
-    assert len(wave2_coords) == 221
+    assert len(wave2_coords) == 218
     for p in wave2_coords:
         loc = p['location']
         assert 'gcj02' not in loc
@@ -977,6 +978,32 @@ def test_batch6_wave2_176_official_places_4_isolated_and_221_wikidata_cc0_wgs84(
         assert placelib.coord_status(p) == 'unverified'
         assert placelib.can_generate_exact_taxi_destination(p) is False
 
+    # R1 P1-1 (+ P2-2): drifted Wikidata coordinates reverted to null.
+    for reverted_id in ('pl_tp_grape_valley', 'pl_wz_nanxi_river', 'pl_wx_wuxi_museum'):
+        assert by_id[reverted_id]['location'] is None
+
+    # R1 P1-2: orphan facts removed after secondary URL pruning.
+    meilan = by_id['pl_hak_haikou_meilan_airport_dutyfree_luggage']
+    assert '一层2号门' not in meilan['address_zh'] and '一层2号门' not in meilan['intro_long_zh']
+    assert '60号登机口' in meilan['intro_long_zh'] and '32号登机门' in meilan['intro_long_zh']
+    dl_park = by_id['pl_dlc_dalian_discoveryland']
+    assert dl_park['nearest_metro'] is None
+    assert '六大' not in dl_park['intro_long_zh'] and '快轨3号线' not in dl_park['intro_long_zh']
+    xinhai = by_id['pl_hak_haikou_xinhai_port_passenger_center']
+    assert '不早于开航前2小时' not in xinhai['intro_long_zh'] and '行李寄存' not in xinhai['intro_long_zh']
+
+    # R1 P1-3: Yangzhou 486 ICH cluster is in Guangling District (广陵区).
+    assert by_id['pl_yz_yangzhou_ich_treasure_hall']['district_zh'] == '广陵区'
+
+    # R1 P2-2: non-hospital directory/news URLs kept in sources only, never official_url.
+    for hosp_id in (
+        'pl_ls_lhasa_peoples_hospital',
+        'pl_dlc_dalian_dmu_first_hospital',
+        'pl_khg_kashgar_first_peoples_hospital',
+        'pl_zuh_zhuhai_peoples_hospital',
+    ):
+        assert by_id[hosp_id]['official_url'] is None
+
     # Batch-6 Wave-2 official places: 176 entries across 20 cities (61 shopping, 57 experience, 58 service).
     batch6 = [p for p in all_places if p['review']['reviewer'] == 'kb-ingest-wave2-batch6']
     assert len(batch6) == 176
@@ -985,9 +1012,11 @@ def test_batch6_wave2_176_official_places_4_isolated_and_221_wikidata_cc0_wgs84(
     assert sum(1 for p in batch6 if p['category'] == 'experience') == 57
     assert sum(1 for p in batch6 if p['category'] == 'service') == 58
     import re
+    internal_notes_re = re.compile(r'(codex|continuation-07|pl_[a-z]|official_url|price_cny|留\s*null|已入库)', re.I)
     for p in batch6:
         assert p['district_zh'], f'{p["id"]} missing district_zh'
         assert p['location'] is None
+        assert not internal_notes_re.search(p['notes'] or ''), f'internal jargon in notes on {p["id"]}: {p["notes"]}'
         assert any(u.startswith('https://') for u in p['sources']), f'{p["id"]} missing https source'
         all_urls = [u for u in [*p['sources'], p['official_url'], p['hours_source']] if u]
         for u in all_urls:

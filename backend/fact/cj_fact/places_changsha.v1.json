@@ -37,7 +37,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与机场枢纽条目 pl_cs_csx 区分，专指离境退税口岸服务；旅客亦可选从张家界荷花国际机场口岸核验离境。",
+      "notes": "旅客亦可选从张家界荷花国际机场口岸核验离境。",
       "subcategory": "tax_refund",
       "hours_zh": null,
       "hours_source": null,
@@ -54,7 +54,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_changsha_csx_tax_refund_service); 湖南省政府通告与湖南日报/红网2026年9月海关报道核实离境退税2.0无纸化服务码与多语种指引"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_changsha_csx_tax_refund_service); 湖南省政府通告与湖南日报/红网2026年9月海关报道核实离境退税2.0无纸化服务码与多语种指引; 与机场枢纽条目 pl_cs_csx 区分，专指离境退税口岸服务"
       }
     },
     {
@@ -89,7 +89,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与已入库的长沙国金中心IFS（pl_cs_ifs_wuyi_square）区分；官方中英文地址直接核自湖南省政府英文网2026年退税商店名单。",
+      "notes": null,
       "subcategory": "tax_refund_mall",
       "hours_zh": null,
       "hours_source": null,
@@ -103,7 +103,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_changsha_hisense_plaza); 湖南省政府英文网2026年3月退税名录核实精确中英文门牌号，湖南省商务厅与红网2026年7月核实集中退付点授牌"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_changsha_hisense_plaza); 湖南省政府英文网2026年3月退税名录核实精确中英文门牌号，湖南省商务厅与红网2026年7月核实集中退付点授牌; 与长沙国金中心IFS（pl_cs_ifs_wuyi_square）区分"
       }
     },
     {
@@ -222,7 +222,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与橘子洲景区条目（pl_cs_orange_isle）区分，为独立售票室内沉浸演艺剧场。",
+      "notes": "位于橘子洲景区内，为独立售票的室内沉浸演艺剧场。",
       "subcategory": "immersive_show",
       "hours_zh": null,
       "hours_source": null,
@@ -241,7 +241,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_changsha_qia_tongxue_theatre); 红网与新华社报道核实橘子洲地铁口步行100米位置及四大分镜+主剧场沉浸式结构"
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_changsha_qia_tongxue_theatre); 红网与新华社报道核实橘子洲地铁口步行100米位置及四大分镜+主剧场沉浸式结构; 与橘子洲景区条目（pl_cs_orange_isle）区分"
       }
     },
     {
@@ -359,7 +359,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与高铁枢纽条目 pl_cs_changsha_south_station 区分；试点收费可能随铁路部门动态调整，以12306 App下单页为准。",
+      "notes": "试点收费可能随铁路部门动态调整，以12306 App下单页为准。",
       "subcategory": "luggage",
       "hours_zh": null,
       "hours_source": null,
@@ -376,7 +376,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_changsha_south_station_luggage); 湖南省文旅厅官网2025年6月官方通报直接核实试点范围、35公里半径、68/98元试点价与12306预约入口"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_changsha_south_station_luggage); 湖南省文旅厅官网2025年6月官方通报直接核实试点范围、35公里半径、68/98元试点价与12306预约入口; 与高铁枢纽条目 pl_cs_changsha_south_station 区分"
       }
     },
     {
@@ -482,7 +482,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与 Codex continuation-07 梅溪湖/音乐厅条目完全错位；未在引证官页确认精确门牌号故仅列至街道。",
+      "notes": null,
       "subcategory": "interactive",
       "hours_zh": null,
       "hours_source": null,
@@ -501,7 +501,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_changsha_tongguanyao_park); 湖南省政府英文官网 S1 与长沙晚报/红网 S2 报道交叉核实；未核实时票价与营业时段留 null"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_changsha_tongguanyao_park); 湖南省政府英文官网 S1 与长沙晚报/红网 S2 报道交叉核实；未核实时票价与营业时段留 null; 与 Codex continuation-07 梅溪湖/音乐厅条目错位；未在引证官页确认精确门牌号故仅列至街道"
       }
     },
     {
@@ -538,7 +538,7 @@
       ],
       "checked_on": "2026-12-30",
       "confidence": "high",
-      "notes": "与已入库的长沙国金中心IFS（pl_cs_ifs_wuyi_square）为不同主体商业体；市内免税店实时营业楼层与提货规则以现场公告为准。",
+      "notes": "市内免税店实时营业楼层与提货规则以现场公告为准。",
       "subcategory": "tax_refund_mall",
       "hours_zh": null,
       "hours_source": null,
@@ -552,7 +552,7 @@
         "status": "approved",
         "reviewer": "kb-ingest-wave2-batch6",
         "reviewed_on": "2026-12-30",
-        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_changsha_wangfujing_wuyi); 湖南省政府英文网退税名录与省政府2025年1月、10月官网公告核实黄兴中路27号地址、8层市内免税店与集中退税点资质"
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_changsha_wangfujing_wuyi); 湖南省政府英文网退税名录与省政府2025年1月、10月官网公告核实黄兴中路27号地址、8层市内免税店与集中退税点资质; 与长沙国金中心IFS（pl_cs_ifs_wuyi_square）为不同主体商业体"
       }
     },
     {
