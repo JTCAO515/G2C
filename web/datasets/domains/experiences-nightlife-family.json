@@ -8,17 +8,17 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d",
-  "domain_sha256": "ceefea646f26e6032574c3c59e796bdb27fe339225e8d2eaa18245613e1a6db7",
-  "pack_count": 5,
-  "entry_count": 65,
-  "latest_checked_on": "2026-12-29",
+  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
+  "domain_sha256": "07629ca494abb5618e9b4fbf5d0de4077523785300874317b2515425046dac01",
+  "pack_count": 7,
+  "entry_count": 93,
+  "latest_checked_on": "2026-12-30",
   "evidence_counts": {
-    "official_fact": 49,
+    "official_fact": 77,
     "community_experience": 16
   },
   "source_tier_counts": {
-    "S1": 43,
+    "S1": 71,
     "S2": 6,
     "S3": 16
   },
@@ -789,6 +789,2003 @@
           "publisher": "上海博物馆",
           "tier": "S1",
           "excerpt": "可通过我馆微信小程序用兑换码进行参观人实名兑换预约"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.changsha-january-venues",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "meeting_point",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-10",
+      "update_cadence": "event_driven",
+      "title_zh": "长沙交响乐团1月8日和9日演出在同一地点吗？",
+      "title_en": "Are the two January Changsha Symphony concerts at the same venue?",
+      "summary_zh": "湖南省文旅厅预告，2027年1月8日晚“谭盾与法国印象派”在长沙音乐厅，1月9日郎朗新年音乐会在长沙七彩盒子F剧场。两场都有长沙交响乐团。",
+      "summary_en": "The provincial listings put Tan Dun’s French Impressionism concert on 8 January 2027 at Changsha Concert Hall and Lang Lang’s New Year Concert on 9 January at Qicai Hezi Theatre F. Both feature the Changsha Symphony Orchestra.",
+      "applicability": {
+        "who": "持上述音乐会订单的观众",
+        "when": "2027-01-08或2027-01-09",
+        "conditions": [
+          "两场预告中的长沙交响乐团合作演出"
+        ],
+        "limitations": [
+          "预告不能确认场次不变、余票或检票入口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对票面日期和领衔音乐家，不要只发乐团名称。",
+        "把对应场馆全名发给同行者，入场口和到场时间以最新场次通知为准。"
+      ],
+      "actionable_steps_en": [
+        "Check the date and featured artist on your ticket before sharing the venue.",
+        "Send the exact venue name to your group. Verify entry doors and arrival time in the event notice."
+      ],
+      "pitfalls_or_warnings": [
+        "预告不能确认场次不变、余票或检票入口。"
+      ],
+      "structured_facts": {
+        "venue_zh": "长沙音乐厅及七彩盒子F剧场",
+        "venue_en": "Changsha Concert Hall and Qicai Hezi Theatre F",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "两场预告中的长沙交响乐团合作演出",
+        "notice_date": "2026-12-10",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-10",
+            "page_date": "2026-12-10"
+          },
+          {
+            "notice_date": "2026-10-29",
+            "page_date": "2026-10-29"
+          }
+        ],
+        "planned_venues": {
+          "2027-01-08": "长沙音乐厅",
+          "2027-01-09": "长沙七彩盒子F剧场"
+        },
+        "entrance": null,
+        "ticket_availability": null
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202612/t20261210_34122915.html",
+          "publisher": "湖南省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "2027年1月8日晚，谭盾将执棒长沙交响乐团，在长沙音乐厅奏响"
+        },
+        {
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202610/t20261029_34090629.html",
+          "publisher": "湖南省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "2027年1月9日在长沙七彩盒子F剧场举行"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.chongqing-drone-jan-2027",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "event_calendar",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "重庆2027年1月无人机秀安排在哪几晚？",
+      "title_en": "Which January 2027 nights are listed for Chongqing’s drone show?",
+      "summary_zh": "重庆海事局通告列出1月1、2、3、9、16、23、30日20:30至20:50，活动水域为朝天门水道南岸侧夫归石。两江游船另有特别管控措施。",
+      "summary_en": "Chongqing’s maritime notice lists 20:30–20:50 on 1, 2, 3, 9, 16, 23 and 30 January 2027, over the waters by Fuguishi on the south bank of the Chaotianmen channel. Sightseeing boats have separate controls.",
+      "applicability": {
+        "who": "计划看灯光秀或同晚乘船的旅客",
+        "when": "仅2027年1月通告所列日期",
+        "conditions": [
+          "新韵重庆无人机灯光秀计划时段"
+        ],
+        "limitations": [
+          "水域不是观众集合点。通告不保证实际起飞、游船正常运行或船上视野。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对日期，再查当晚主办方变更及现场分流指引。",
+        "如已订两江游，另向船方确认班次和登船点。"
+      ],
+      "actionable_steps_en": [
+        "Match your date and check for same-day changes and crowd directions.",
+        "Confirm cruise timing and boarding location separately with the operator. The notice does not guarantee a show or a view."
+      ],
+      "pitfalls_or_warnings": [
+        "水域不是观众集合点。通告不保证实际起飞、游船正常运行或船上视野。"
+      ],
+      "structured_facts": {
+        "venue_zh": "新韵重庆无人机灯光秀",
+        "venue_en": "New Charm of Chongqing drone show",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "新韵重庆无人机灯光秀计划时段",
+        "notice_date": "2026-12-28",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-28",
+            "page_date": "2026-12-28"
+          }
+        ],
+        "notice_number": "渝航通〔2026〕0227号",
+        "scheduled_dates": [
+          "2027-01-01",
+          "2027-01-02",
+          "2027-01-03",
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30"
+        ],
+        "start_local": "20:30",
+        "end_local": "20:50",
+        "water_area": "朝天门水道南岸侧夫归石水域",
+        "spectator_meeting_point": null,
+        "operation_confirmed": null
+      },
+      "sources": [
+        {
+          "url": "https://cj.msa.gov.cn/xxgk/xxgkml/hxtg/202612/t20261228_3640456_slhxq.shtml",
+          "publisher": "重庆海事局（长江海事局官网）",
+          "tier": "S1",
+          "excerpt": "2027年1月1日、2日、3日、9日、16日、23日、30日"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.hkaf-family-suitability",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "child_admission",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港艺术节木偶戏与《长夜漫漫路迢迢》适合多大孩子？",
+      "title_en": "How do the festival’s puppet shows compare with Long Day’s Journey into Night for a teenager?",
+      "summary_zh": "加比奥泽木偶剧场建议12岁以上（含12），格鲁吉亚语对白，《Ramona》有烟雾效果。《长夜漫漫路迢迢》建议16岁以上（含16），罗马尼亚语，含成人内容和暴力场面。两者均配中英文字幕。",
+      "summary_en": "Gabriadze Theatre recommends ages 12+ for its Georgian-language puppet programme. Ramona uses smoke effects. Long Day’s Journey into Night is in Romanian, recommended for 16+, with adult content and violence. Both offer Chinese and English surtitles.",
+      "applicability": {
+        "who": "带青少年观演的家庭",
+        "when": "第55届香港艺术节选场前",
+        "conditions": [
+          "加比奥泽木偶剧场与罗马尼亚语版《长夜漫漫路迢迢》"
+        ],
+        "limitations": [
+          "12岁和16岁是选场建议。艺术节一般不接待未满6岁者，节目另有说明除外。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按语言和内容提示选场，再查具体节目入场条款。",
+        "不要把推荐年龄当作强制门槛。除非另有说明，未满6岁不能入场。"
+      ],
+      "actionable_steps_en": [
+        "Use language and content notes to shortlist shows, then check admission terms.",
+        "The age recommendations are advisory. Under-sixes are not admitted unless otherwise stated."
+      ],
+      "pitfalls_or_warnings": [
+        "12岁和16岁是选场建议。艺术节一般不接待未满6岁者，节目另有说明除外。"
+      ],
+      "structured_facts": {
+        "venue_zh": "第55届香港艺术节",
+        "venue_en": "55th Hong Kong Arts Festival",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "加比奥泽木偶剧场与罗马尼亚语版《长夜漫漫路迢迢》",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "edition": 55,
+        "festival_year": 2027,
+        "default_min_age_unless_stated": 6,
+        "recommended_age_min": {
+          "gabriadze": 12,
+          "long_days_journey": 16
+        },
+        "smoke_effects": "Ramona"
+      },
+      "sources": [
+        {
+          "url": "https://www.hk.artsfestival.org/en/programme/Gabriadze-Theatre/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "Recommended for ages 12 and above"
+        },
+        {
+          "url": "https://www.hk.artsfestival.org/en/programme/Long-Days-Journey-into-Night",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "Recommended for ages 16 and above"
+        },
+        {
+          "url": "https://www.hk.artsfestival.org/en/tickets/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "Patrons below the age of six will not be admitted unless stated otherwise."
+        },
+        {
+          "url": "https://www.hk.artsfestival.org/tc/programme/Gabriadze-Theatre/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "格魯吉亞語對白，附中、英文字幕"
+        },
+        {
+          "url": "https://www.hk.artsfestival.org/tc/programme/Long-Days-Journey-into-Night/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "羅馬尼亞錫比烏國家劇院《長夜漫漫路迢迢》"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.hkaf-late-reentry",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "late_admission",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港艺术节中场出去后迟回，还能入座吗？",
+      "title_en": "What if I return late after the Hong Kong Arts Festival interval?",
+      "summary_zh": "开演后迟到或中场后迟回都可能被拒入。获准者也只能在指定节点入场。因迟到被拒不退换；若场外有电视转播，字幕也不保证可见。",
+      "summary_en": "Late arrival or a late return after the interval can mean refusal. If admitted, wait for a designated break. Refusal due to lateness does not qualify for a refund or exchange. Even an available lobby relay may lack readable surtitles.",
+      "applicability": {
+        "who": "可能中途离席或晚到的持票人",
+        "when": "第55届香港艺术节现场演出期间",
+        "conditions": [
+          "艺术节场内演出迟到及再次入场"
+        ],
+        "limitations": [
+          "不保证中场能补入，也不能承诺一定提供转播。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离席前向引座员确认回场限制。",
+        "若已迟到，在指定处等待工作人员安排，依赖字幕时先问有无字幕转播。"
+      ],
+      "actionable_steps_en": [
+        "Ask an usher about re-entry before leaving.",
+        "If late, wait where directed and ask whether any relay carries captions."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证中场能补入，也不能承诺一定提供转播。"
+      ],
+      "structured_facts": {
+        "venue_zh": "第55届香港艺术节",
+        "venue_en": "55th Hong Kong Arts Festival",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "艺术节场内演出迟到及再次入场",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "edition": 55,
+        "festival_year": 2027,
+        "late_entry_guaranteed": false,
+        "late_refusal_refund": false,
+        "relay_captions_guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hk.artsfestival.org/en/tickets/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "designated latecomer points"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.hkaf-urbtix-pickup",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_collection",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港艺术节临近开演才买票，能等邮寄吗？",
+      "title_en": "Can I wait for Hong Kong Arts Festival tickets by post in the final week?",
+      "summary_zh": "通过城市售票网网站或电话信用卡订购的艺术节实体票，演出前7天内预订仅可到售票点或自助取票机领取。取票须带购票所用信用卡。",
+      "summary_en": "For physical tickets ordered online or by phone through URBTIX with a credit card within seven days of the performance, collect at a URBTIX outlet or dispensing machine. Bring the card used to book.",
+      "applicability": {
+        "who": "需领取实体票的信用卡购票人",
+        "when": "第55届香港艺术节演出前7天内订票",
+        "conditions": [
+          "城市售票网网站或电话信用卡订单"
+        ],
+        "limitations": [
+          "不套用到其他售票系统或电子票，不能保证剧场门口有取票机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查订单系统与票种，提前确定可用取票点。",
+        "携原购票信用卡取票，离柜前核对演出日期、场次和座位。"
+      ],
+      "actionable_steps_en": [
+        "Check the ticket system and format and locate a collection point before travelling.",
+        "Present the original payment card and check the date, session and seats before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用到其他售票系统或电子票，不能保证剧场门口有取票机。"
+      ],
+      "structured_facts": {
+        "venue_zh": "第55届香港艺术节",
+        "venue_en": "55th Hong Kong Arts Festival",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "城市售票网网站或电话信用卡订单",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "edition": 55,
+        "festival_year": 2027,
+        "channel": "URBTIX",
+        "within_days": 7,
+        "postal_available_in_window": false,
+        "pickup": [
+          "售票点",
+          "自助取票机"
+        ],
+        "original_payment_card_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hk.artsfestival.org/en/tickets/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "Tickets booked within 7 days"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.hkaf-zhao-surtitles",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "language_access",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港艺术节《赵氏孤儿》听不懂粤语怎么选座？",
+      "title_en": "Can I follow The Orphan of Zhao without Cantonese?",
+      "summary_zh": "第55届香港艺术节这版《赵氏孤儿》用粤语演出，配中英文字幕。艺术节提示部分座位可能看不全字幕。",
+      "summary_en": "This 55th Hong Kong Arts Festival production is in Cantonese with Chinese and English surtitles. Some seats may have an obstructed view of the text.",
+      "applicability": {
+        "who": "依赖字幕的观众",
+        "when": "第55届艺术节选座时",
+        "conditions": [
+          "2027年香港艺术节粤剧《赵氏孤儿》"
+        ],
+        "limitations": [
+          "不能把字幕理解为英语对白，也不能承诺任何票价都能看清。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对节目页的语言说明，先确认是该届粤剧。",
+        "选座时查遮挡提示，必要时问票房该座能否看清字幕。"
+      ],
+      "actionable_steps_en": [
+        "Check the programme and edition for the Cantonese opera.",
+        "Look for restricted-view warnings and ask the box office about the surtitle sightline."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把字幕理解为英语对白，也不能承诺任何票价都能看清。"
+      ],
+      "structured_facts": {
+        "venue_zh": "第55届香港艺术节",
+        "venue_en": "55th Hong Kong Arts Festival",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "2027年香港艺术节粤剧《赵氏孤儿》",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": "2026-10-06",
+            "page_date": "2026-10-06"
+          }
+        ],
+        "edition": 55,
+        "festival_year": 2027,
+        "spoken_language": "Cantonese",
+        "surtitles": [
+          "Chinese",
+          "English"
+        ],
+        "unobstructed_surtitles_guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hk.artsfestival.org/en/programme/The-Orphan-of-Zhao",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "Performed in Cantonese with Chinese and English surtitles"
+        },
+        {
+          "url": "https://www.hk.artsfestival.org/en/tickets/index.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "obstructed view of surtitles"
+        },
+        {
+          "url": "https://www.hk.artsfestival.org/en/press/press-release/press-release-20261006.html",
+          "publisher": "香港艺术节协会",
+          "tier": "S1",
+          "excerpt": "55th HKAF in 2027"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.houhu-dialect",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "language_access",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "长沙后湖·戏码头的方言字幕是英文吗？",
+      "title_en": "Does the Houhu immersive play have English captions?",
+      "summary_zh": "湖南省文旅厅介绍的后湖·戏码头创业题材演出用长沙话，配方言字幕。该介绍没有确认英文字幕，也未给出常驻演出日历。",
+      "summary_en": "Hunan’s tourism department describes a Houhu play about three graduates using Changsha dialect with dialect captions. It confirms neither English surtitles nor a standing schedule.",
+      "applicability": {
+        "who": "依赖英语或普通话理解剧情的旅客",
+        "when": "选定具体演出版本前",
+        "conditions": [
+          "文旅厅2026年12月介绍的后湖·戏码头创业题材演出"
+        ],
+        "limitations": [
+          "不能把演出报道推成当前营业、英语场或所有剧目均有字幕。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对订单是否为后湖·戏码头这一版本。",
+        "购票前向剧场出示“这场说长沙话吗？有英文字幕吗？”"
+      ],
+      "actionable_steps_en": [
+        "Verify the title and production at 后湖·戏码头.",
+        "Before booking, ask the venue (show staff in Chinese): \"这场说长沙话吗？有英文字幕吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不能把演出报道推成当前营业、英语场或所有剧目均有字幕。"
+      ],
+      "structured_facts": {
+        "venue_zh": "后湖·戏码头",
+        "venue_en": "Houhu theatre district",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "文旅厅2026年12月介绍的后湖·戏码头创业题材演出",
+        "notice_date": "2026-12-04",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-04",
+            "page_date": "2026-12-04"
+          }
+        ],
+        "reported_language": "长沙话",
+        "reported_captions": "方言字幕",
+        "english_surtitles": null,
+        "current_schedule": null,
+        "evidence_scope": "报道所述版本"
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202612/t20261204_34118454.html",
+          "publisher": "湖南省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "说的是长沙话，配的是方言字幕"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.huaqing-seat-proof",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_exchange",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "《长恨歌》电子座位凭证能直接过闸吗？",
+      "title_en": "Is a seat slip enough at Huaqing Palace?",
+      "summary_zh": "华清宫经典版指引要求先换纸票或电子座位凭证，入园还要核对人、证和票。护照游客到津阳门（东门）售票处换票。",
+      "summary_en": "For The Song of Everlasting Sorrow, the classic production guide requires a paper ticket or electronic seat slip before the identity check. Passport holders exchange tickets at Jinyang Gate (East Gate). Confirm the current procedure for your edition.",
+      "applicability": {
+        "who": "经典版观众",
+        "when": "订单仍采用经典版换票流程时",
+        "conditions": [
+          "经典版《长恨歌》演出核验"
+        ],
+        "limitations": [
+          "2024年指引不证明本季排期，冰火版另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对版本、当晚场次和当期换票说明。",
+        "带购票护照到津阳门售票处，换票后保留原件供核验。"
+      ],
+      "actionable_steps_en": [
+        "Check the edition, session and current instructions.",
+        "Bring your booking passport to 津阳门售票处. Keep the original for checks."
+      ],
+      "pitfalls_or_warnings": [
+        "2024年指引不证明本季排期，冰火版另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "华清宫《长恨歌》",
+        "venue_en": "Huaqing Palace, The Song of Everlasting Sorrow",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "经典版《长恨歌》演出核验",
+        "notice_date": "2024-03-25",
+        "source_dates": [
+          {
+            "notice_date": "2024-03-25",
+            "page_date": "2024-03-25"
+          }
+        ],
+        "edition": "经典版",
+        "seat_slip_alone_sufficient": false,
+        "passport_exchange": "津阳门（东门）售票处",
+        "current_run": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hqc.cn/news/Scenic/897.html",
+          "publisher": "华清宫景区",
+          "tier": "S1",
+          "excerpt": "演出票或电子座位凭证不作为入园凭证"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.humble-garden-night-pass",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "night_admission",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "拙政问雅能用园林年卡吗？几点停检？",
+      "title_en": "Does a garden annual pass cover the Humble Administrator’s Garden night visit?",
+      "summary_zh": "园林年卡不可用于“拙政问雅”。夜游通常21:00停止检票，22:00结束。周一除国家法定节假日外闭园。",
+      "summary_en": "The annual pass excludes 拙政问雅. Regular checks end at 21:00 and the programme ends at 22:00. Closed Mondays except statutory holidays.",
+      "applicability": {
+        "who": "年卡持有人及夜游散客",
+        "when": "常规夜游开放日",
+        "conditions": [
+          "拙政问雅夜游票"
+        ],
+        "limitations": [
+          "现场不保证余票，必须按预约时段入场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“拙政问雅服务号”确认实名票和时段，已到场可向夜游拙政园服务厅售票处咨询。",
+        "按票面时段提前到东北街201号，预留检票时间。"
+      ],
+      "actionable_steps_en": [
+        "Confirm a named booking via 拙政问雅服务号. On site ask the night visitor hall ticket counter.",
+        "Reach 东北街201号 in time for your slot and checks."
+      ],
+      "pitfalls_or_warnings": [
+        "现场不保证余票，必须按预约时段入场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "拙政问雅",
+        "venue_en": "Humble Administrator’s Garden night programme",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "拙政问雅夜游票",
+        "notice_date": "2026-09-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-20",
+            "page_date": "2026-09-20"
+          },
+          {
+            "notice_date": "2025-01-09",
+            "page_date": "2025-01-09"
+          }
+        ],
+        "annual_pass_valid": false,
+        "last_check": "21:00",
+        "end": "22:00",
+        "closed_monday_except_statutory_holidays": true,
+        "counter": "夜游拙政园服务厅售票处"
+      },
+      "sources": [
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yeyuan/202609/e60613bccec042c0812b1bd8ca7db12b.shtml",
+          "publisher": "苏州市文化广电和旅游局（苏州市旅游咨询中心）",
+          "tier": "S1",
+          "excerpt": "园林年卡不可用"
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+          "publisher": "苏州市园林和绿化管理局",
+          "tier": "S1",
+          "excerpt": "停止检票时间：21:00"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.nets-garden-last-entry",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "night_admission",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州网师夜花园周日和周五最晚入园时间相同吗？",
+      "title_en": "Sunday versus Friday last entry at the Master of the Nets Garden",
+      "summary_zh": "文旅局列出的演出季为3月中旬至11月中旬。常规周日至周四20:55停入，周五、周六及法定节假日21:35停入。",
+      "summary_en": "The city lists a mid-March to mid-November season. Last entry is 20:55 Sunday–Thursday and 21:35 on Fridays, Saturdays and statutory holidays. December is outside that published season.",
+      "applicability": {
+        "who": "想听昆曲、评弹或古琴的散客",
+        "when": "夜花园演出季按当年票历",
+        "conditions": [
+          "网师园古典夜花园分时夜游"
+        ],
+        "limitations": [
+          "12月不在指南所列演出季，不能把参考时刻当作今晚有场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“苏州园林旅游”官微查目标日是否可订及所选时段。",
+        "按预约时间去阔家头巷11号。周日先核对是否遇法定节假日。"
+      ],
+      "actionable_steps_en": [
+        "Check 苏州园林旅游 on WeChat for an actual date and slot before travelling.",
+        "Go to 阔家头巷11号 for your slot. On Sundays check whether holiday hours apply."
+      ],
+      "pitfalls_or_warnings": [
+        "12月不在指南所列演出季，不能把参考时刻当作今晚有场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "网师夜花园",
+        "venue_en": "Master of the Nets Garden night programme",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "网师园古典夜花园分时夜游",
+        "notice_date": "2026-09-20",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-20",
+            "page_date": "2026-09-20"
+          }
+        ],
+        "season_zh": "3月中旬至11月中旬",
+        "sun_thu_nonholiday_last_entry": "20:55",
+        "fri_sat_or_statutory_holiday_last_entry": "21:35",
+        "address": "阔家头巷11号",
+        "confirmed_today": null
+      },
+      "sources": [
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yeyuan/202609/bb1e13819c024053b378d426455752d2.shtml",
+          "publisher": "苏州市文化广电和旅游局（苏州市旅游咨询中心）",
+          "tier": "S1",
+          "excerpt": "周日至周四（不含法定节假日）18:25至21:40(20:55停止入园，21:40闭园)"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.silk-road-two-schedules",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "programme_change",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛《丝路千古情》和《电音派对》看哪张节目单？",
+      "title_en": "Which Qingdao schedule covers the Silk Road show and the electronic music party?",
+      "summary_zh": "歌舞《丝路千古情》是主秀。《电音派对》《丝路快闪》列在园区活动中。官网分别列出千古情场次和园区节目单，天气或现场情况可能导致调整或取消。",
+      "summary_en": "Silk Road Romance is the main production. The electronic music party and Silk Road flash mob are park activities. Check the two schedules separately. Weather and site conditions can lead to changes or cancellations.",
+      "applicability": {
+        "who": "想在同一晚看主秀和园区活动的游客",
+        "when": "出发前及入园后",
+        "conditions": [
+          "青岛上合示范区丝路千古情景区"
+        ],
+        "limitations": [
+          "节目介绍不能证明当天有场、主秀票包含全部项目或取消后自动退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去和谐大道1号前，在景区官网扫码分别查“千古情场次”和“园区节目单”。",
+        "到场再核对临时公告，别用开园时间倒推派对开场。"
+      ],
+      "actionable_steps_en": [
+        "Before travelling to 和谐大道1号, use the official page’s QR code to check 千古情场次 and 园区节目单.",
+        "Check notices on arrival. Park hours do not establish a party start time."
+      ],
+      "pitfalls_or_warnings": [
+        "节目介绍不能证明当天有场、主秀票包含全部项目或取消后自动退款。"
+      ],
+      "structured_facts": {
+        "venue_zh": "丝路千古情景区",
+        "venue_en": "Silk Road Romance Park, Qingdao",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青岛上合示范区丝路千古情景区",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "main_show": "丝路千古情",
+        "park_events": [
+          "电音派对",
+          "丝路快闪"
+        ],
+        "same_day_notice_required": true,
+        "party_time": null,
+        "refund_if_cancelled": null
+      },
+      "sources": [
+        {
+          "url": "https://www.songcn.com/park/27",
+          "publisher": "宋城演艺",
+          "tier": "S1",
+          "excerpt": "开园时间、千古情场次、园区节目单、地图"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.xian-debao-gate",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "meeting_point",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "西安千古情会合写得宝门，别只写“长安门”",
+      "title_en": "Meet at Debao Gate for Xi’an Romance Park",
+      "summary_zh": "官网列出的到达点是浐灞国际港世博园得宝门。长安门、宋城门列在园内景观中。",
+      "summary_en": "The operator lists Debao Gate at Expo Park as the arrival point. Chang’an Gate and Songcheng Gate are landmarks inside.",
+      "applicability": {
+        "who": "分头到场的观众",
+        "when": "当晚有演出，尚未入园时",
+        "conditions": [
+          "西安千古情景区会合点"
+        ],
+        "limitations": [
+          "得宝门是景区地址标志，不代表主秀检票口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "给同行人发“西安千古情景区，浐灞国际港世博园得宝门”。",
+        "入园后再看地图和主秀场次，按票面指引去剧场。"
+      ],
+      "actionable_steps_en": [
+        "Share the meeting point with your group (in Chinese): \"西安千古情景区，浐灞国际港世博园得宝门\".",
+        "Once inside, match the main show on your ticket to the park map and schedule."
+      ],
+      "pitfalls_or_warnings": [
+        "得宝门是景区地址标志，不代表主秀检票口。"
+      ],
+      "structured_facts": {
+        "venue_zh": "西安千古情景区",
+        "venue_en": "Xi’an Romance Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "西安千古情景区会合点",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "arrival_marker": "世博园得宝门",
+        "inside_landmarks": [
+          "长安门",
+          "宋城门"
+        ],
+        "auditorium_checkpoint": null
+      },
+      "sources": [
+        {
+          "url": "https://www.songcn.com/park/3",
+          "publisher": "宋城演艺",
+          "tier": "S1",
+          "excerpt": "西安千古情景区地址：浐灞国际港世博园得宝门"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a5.experiences_nightlife_family.yangshuo-secondary-show",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "seat_availability",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "看《桂林千古情》，《大地震》也保证有座吗？",
+      "title_en": "Does a Guilin Romance booking guarantee a seat at the earthquake show?",
+      "summary_zh": "主秀是《桂林千古情》。园内《大地震》等附加剧院演出不对票入座，先到先得，座满即止，可能因天气或现场情况调整或取消。",
+      "summary_en": "Guilin Romance is the main production. Additional theatre shows like 大地震 seat visitors in arrival order until full. Weather or local conditions can change or cancel a performance.",
+      "applicability": {
+        "who": "计划同晚看多个节目的游客",
+        "when": "目标日有场次时",
+        "conditions": [
+          "阳朔千古情大道景区内《大地震》等附加节目"
+        ],
+        "limitations": [
+          "此座位规则不适用于主秀，也不证明附加节目每晚演出。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核准主秀场次，再看当日节目单有没有《大地震》。",
+        "到场看公告，若已满座就按主秀时间另排活动。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the main performance first, then check today’s programme for 大地震.",
+        "Check notices on arrival. If full, leave time for the main show."
+      ],
+      "pitfalls_or_warnings": [
+        "此座位规则不适用于主秀，也不证明附加节目每晚演出。"
+      ],
+      "structured_facts": {
+        "venue_zh": "桂林千古情景区",
+        "venue_en": "Guilin Romance Park, Yangshuo",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "阳朔千古情大道景区内《大地震》等附加节目",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "address": "阳朔县千古情大道",
+        "main_show": "桂林千古情",
+        "secondary_show": "大地震",
+        "reserved_seating_secondary": false,
+        "seating_guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://songcn.com/park/8",
+          "publisher": "宋城演艺",
+          "tier": "S1",
+          "excerpt": "演出不对票入座，先到先得，座满即止"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.beijing-character-meal",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_hotel_dining",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球酒店订了含早房，就有角色互动吗？",
+      "title_en": "Universal Beijing · Does breakfast included mean a character meal?",
+      "summary_zh": "官网区分另购的角色餐和常规早餐。环球影城大酒店二层莲花园的角色早餐列每日6:30–10:00，诺金度假酒店熙悦餐厅的角色早午餐列周日12:00–15:00。",
+      "summary_en": "The resort lists separately purchased character dining. The Lotus Garden on level 2 of Universal Studios Grand Hotel lists breakfast daily from 06:30 to 10:00. Café Royal at NUO lists character brunch on Sundays from 12:00 to 15:00. Ordinary breakfast alone does not confirm either.",
+      "applicability": {
+        "who": "带孩子预订北京环球度假区两家酒店的家庭",
+        "when": "选择酒店餐饮产品时",
+        "conditions": [
+          "北京环球度假区 · 莲花园角色早餐与诺金角色早午餐",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "核对日期、餐厅和人数。角色轮换，无法指定出场或保证余位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“订单里写的是普通早餐还是角色餐？孩子也有对应餐位吗？”",
+        "核对日期、餐厅和人数。角色轮换，无法指定出场或保证余位。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this booking include regular or character dining, and is the child included?”",
+        "Show staff in Chinese: \"订单里写的是普通早餐还是角色餐？孩子也有对应餐位吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "核对日期、餐厅和人数。角色轮换，无法指定出场或保证余位。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京环球度假区",
+        "venue_or_area_en": "Universal Beijing Resort",
+        "source_scope": "hotel_dining",
+        "item_zh": "莲花园角色早餐与诺金角色早午餐",
+        "item_en": "Character breakfast versus character brunch",
+        "documented_components_zh": [
+          "角色餐须有对应购买权益",
+          "莲花园每日早餐",
+          "熙悦餐厅周日早午餐"
+        ],
+        "show_staff_zh": "订单里写的是普通早餐还是角色餐？孩子也有对应餐位吗？",
+        "staff_question_en": "Does this booking include regular or character dining, and is the child included?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "选择酒店餐饮产品时"
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/en/contact/faq",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "英文酒店问答逐项列明两种角色餐须单独购买及各自服务时段。"
+        },
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/contact/faq",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "中文问答区分熙悦自助早餐和周日早午餐，角色可能更换。"
+        },
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/restaurant/lianhuayuan",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "莲花园餐厅页列环球影城大酒店二层及早餐形式。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.beijing-studios-infant-exception",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_admission",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球度假区能带玻璃瓶辅食和大人的自热饭吗？",
+      "title_en": "Universal Beijing · Is a baby food jar treated like an adult self-heating meal?",
+      "summary_zh": "北京环球度假区对玻璃制品及需加热加工食品的限制都列有婴幼儿、医疗或特殊饮食需求例外。成人普通自热饭不能因为和婴儿同行就按例外处理。",
+      "summary_en": "Universal Beijing lists infant, medical and special dietary exceptions to both its glass and food preparation restrictions. An adult’s ordinary self-heating meal does not qualify just because a baby is present.",
+      "applicability": {
+        "who": "携婴儿辅食入园的家庭",
+        "when": "打包及过安检前",
+        "conditions": [
+          "北京环球度假区 · 安检餐饮及玻璃制品例外",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "分开出示并接受检查，不能把例外扩大到全家餐食或保证放行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是宝宝的玻璃瓶辅食，能否按婴幼儿需要接受检查？成人的自热食品怎么处理？”",
+        "分开出示并接受检查，不能把例外扩大到全家餐食或保证放行。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you check this glass jar under the infant exception? What should we do with the adult self-heating food?”",
+        "Show staff in Chinese: \"这是宝宝的玻璃瓶辅食，能否按婴幼儿需要接受检查？成人的自热食品怎么处理？\""
+      ],
+      "pitfalls_or_warnings": [
+        "分开出示并接受检查，不能把例外扩大到全家餐食或保证放行。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京环球度假区",
+        "venue_or_area_en": "Universal Beijing Resort",
+        "source_scope": "admission",
+        "item_zh": "安检餐饮及玻璃制品例外",
+        "item_en": "Baby food and glass at security",
+        "documented_components_zh": [
+          "玻璃制品有限制及需求例外",
+          "加热加工食品有限制及需求例外"
+        ],
+        "show_staff_zh": "这是宝宝的玻璃瓶辅食，能否按婴幼儿需要接受检查？成人的自热食品怎么处理？",
+        "staff_question_en": "Can you check this glass jar under the infant exception? What should we do with the adult self-heating food?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "打包及过安检前"
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/ubrbasepage/ruyuanxuzhi",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "入园须知分别在玻璃制品与餐饮政策列出婴幼儿等需求例外，限制普通需加热、加工的食品。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.beijing-studios-water",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_water",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球影城的直饮水点能接热水吗？",
+      "title_en": "Universal Beijing · Where should I ask for hot water?",
+      "summary_zh": "度假区把园内直饮水点和部分室内餐厅的热水分开列出。多数餐饮点有饮品出售。需要热水时直接问哪家室内餐厅现在提供。",
+      "summary_en": "The resort lists drinking fountains separately from hot water at some indoor restaurants. Most food outlets sell drinks. Ask a team member which indoor restaurant currently offers hot water.",
+      "applicability": {
+        "who": "带水杯、需要饮水或热水的家庭",
+        "when": "在园内找饮水点时",
+        "conditions": [
+          "北京环球度假区 · 直饮水与热水",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "未确认直饮点出热水、收费或温度，不以此判断婴儿配奶用水。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“最近的直饮水点在哪里？哪家室内餐厅现在能提供热水？”",
+        "未确认直饮点出热水、收费或温度，不以此判断婴儿配奶用水。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Where is the nearest drinking fountain, and which indoor restaurant currently offers hot water?”",
+        "Show staff in Chinese: \"最近的直饮水点在哪里？哪家室内餐厅现在能提供热水？\""
+      ],
+      "pitfalls_or_warnings": [
+        "未确认直饮点出热水、收费或温度，不以此判断婴儿配奶用水。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京环球度假区",
+        "venue_or_area_en": "Universal Beijing Resort",
+        "source_scope": "water",
+        "item_zh": "直饮水与热水",
+        "item_en": "Water fountains and hot water",
+        "documented_components_zh": [
+          "园区有直饮水点",
+          "部分室内餐厅有热水"
+        ],
+        "show_staff_zh": "最近的直饮水点在哪里？哪家室内餐厅现在能提供热水？",
+        "staff_question_en": "Where is the nearest drinking fountain, and which indoor restaurant currently offers hot water?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "在园内找饮水点时"
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/contact/faq",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "中文 FAQ 饮用水条目区分饮品销售、部分室内餐厅热水和直饮水。"
+        },
+        {
+          "url": "https://www.universalbeijingresort.com/en/contact/faq",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "英文 FAQ 对应说明部分室内餐厅提供热水，详情向工作人员询问。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.guangzhou-waterpark-food",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_admission",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州长隆水上乐园允许自带哪些午餐？",
+      "title_en": "Chimelong Water Park Guangzhou · Can we bring lunch?",
+      "summary_zh": "水上乐园允许带供本人食用的食品饮料，但排除需加热、加工、冷藏、保温或气味刺激的食品。需加热水的方便面不合要求。罐装或玻璃容器限制另列婴幼儿食品例外。",
+      "summary_en": "The water park permits personal food and drinks subject to restrictions. Items needing heating, preparation, refrigeration or temperature maintenance and pungent foods are excluded. Instant noodles needing hot water are an example. The can and glass restriction has a baby-food exception.",
+      "applicability": {
+        "who": "给孩子准备常温点心和午餐的家庭",
+        "when": "准备入园食物时",
+        "conditions": [
+          "广州长隆水上乐园 · 自带餐饮及容器",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "只适用广州长隆水上乐园。容器例外不等于可带所有需冷藏食品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这些常温点心和宝宝罐装辅食符合水上乐园规定吗？”",
+        "只适用广州长隆水上乐园。容器例外不等于可带所有需冷藏食品。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Do these shelf-stable snacks and this canned baby food meet the water park rules?”",
+        "Show staff in Chinese: \"这些常温点心和宝宝罐装辅食符合水上乐园规定吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "只适用广州长隆水上乐园。容器例外不等于可带所有需冷藏食品。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "广州长隆水上乐园",
+        "venue_or_area_en": "Chimelong Water Park Guangzhou",
+        "source_scope": "admission",
+        "item_zh": "自带餐饮及容器",
+        "item_en": "Packed lunch and containers",
+        "documented_components_zh": [
+          "自用食品饮料有条件可带",
+          "需加热水的泡面受限",
+          "罐装和玻璃容器有婴幼儿食品例外"
+        ],
+        "show_staff_zh": "这些常温点心和宝宝罐装辅食符合水上乐园规定吗？",
+        "staff_question_en": "Do these shelf-stable snacks and this canned baby food meet the water park rules?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "准备入园食物时"
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/gz/waterpark/notice/",
+          "publisher": "广州长隆水上乐园",
+          "tier": "S1",
+          "excerpt": "游园须知列个人餐饮准入条件、需热水方便面例子及婴幼儿食品容器例外。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.hangzhou-coffee-garden",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_buffet",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "杭州香格里拉咖啡苑，三个未满七岁的孩子都免自助餐吗？",
+      "title_en": "Shangri-La Hangzhou · Can three young children all eat free?",
+      "summary_zh": "按咖啡苑中文页，住店会员同行时每房最多两名6岁及以下孩子免全日餐厅自助餐费，额外同龄孩子及7至11岁儿童半价。英文页要求付费会员陪同。非住店会员不要套用住店免费档。",
+      "summary_en": "For a staying Shangri-La Circle member paying for the buffet, the Chinese page limits free meals to two children aged six or younger per room. Additional children under seven and children aged seven to eleven get half price. Confirm nonresident terms separately.",
+      "applicability": {
+        "who": "同住一间房、由付费用餐会员陪同的家庭",
+        "when": "订自助餐或核账前",
+        "conditions": [
+          "杭州香格里拉咖啡苑 · 咖啡苑儿童自助餐",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "中英文页对住店条件详略不同，非住店中文页列未满12岁半价。仅限本店自助餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我们一个房间，三名孩子都未满七岁，会员大人付费吃自助。第三名按半价吗？”",
+        "中英文页对住店条件详略不同，非住店中文页列未满12岁半价。仅限本店自助餐。"
+      ],
+      "actionable_steps_en": [
+        "Ask “We have one room, three children under seven and a paying member. Is the third child half price?”",
+        "Show staff in Chinese: \"我们一个房间，三名孩子都未满七岁，会员大人付费吃自助。第三名按半价吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "中英文页对住店条件详略不同，非住店中文页列未满12岁半价。仅限本店自助餐。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "杭州香格里拉咖啡苑",
+        "venue_or_area_en": "Coffee Garden, Shangri-La Hangzhou",
+        "source_scope": "buffet",
+        "item_zh": "咖啡苑儿童自助餐",
+        "item_en": "Coffee Garden children’s buffet",
+        "documented_components_zh": [
+          "住店会员陪同",
+          "付费会员",
+          "每房最多两名未满7岁免费",
+          "额外未满7岁及7至11岁半价"
+        ],
+        "show_staff_zh": "我们一个房间，三名孩子都未满七岁，会员大人付费吃自助。第三名按半价吗？",
+        "staff_question_en": "We have one room, three children under seven and a paying member. Is the third child half price?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "订自助餐或核账前",
+        "document_discrepancy": "英文未展开非住店和每房限制，中文按住店及非住店分别说明。"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/restaurants-bars/hangzhou/shangrila/coffee-garden/",
+          "publisher": "杭州香格里拉咖啡苑",
+          "tier": "S1",
+          "excerpt": "中文页注明住店会员每房上限和非住店会员儿童半价条款。"
+        },
+        {
+          "url": "https://www.shangri-la.com/restaurants-bars/hangzhou/shangrila/coffee-garden/",
+          "publisher": "Shangri-La Hangzhou",
+          "tier": "S1",
+          "excerpt": "英文页注明付费会员陪同、两名上限和额外儿童折扣。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.hkdl-baby-kitchen",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_baby_care",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼哪里有喂食椅和微波炉？员工能代热辅食吗？",
+      "title_en": "Hong Kong Disneyland · Where can I feed my baby and ask about a microwave?",
+      "summary_zh": "美国小镇大街转角餐厅旁和灰熊山谷矿车入口附近各有护理中心。正常开园时段免费，列有高脚椅、冰箱、微波炉和水槽。园方同时说明员工不能代存、处理或加热自带食物。",
+      "summary_en": "The centers by Main Street Corner Cafe and near the Grizzly Gulch mine train entrance are free during regular park hours. Both list highchairs, a fridge, microwave and sink. Cast Members cannot store, prepare or reheat outside food for guests.",
+      "applicability": {
+        "who": "携婴儿在乐园内找喂食设施的家长",
+        "when": "入园后找喂食设施时",
+        "conditions": [
+          "香港迪士尼乐园 · 婴儿护理中心和加热服务",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "设备清单不改变入园食品限制。自助使用方式和可用状态到场确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“請問最近的嬰兒護理中心在哪裡？家長可否自己使用微波爐？”",
+        "设备清单不改变入园食品限制。自助使用方式和可用状态到场确认。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Where is the nearest Baby Care Center? Can a parent use the microwave directly?”",
+        "Show staff in Chinese: \"請問最近的嬰兒護理中心在哪裡？家長可否自己使用微波爐？\""
+      ],
+      "pitfalls_or_warnings": [
+        "设备清单不改变入园食品限制。自助使用方式和可用状态到场确认。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼乐园",
+        "venue_or_area_en": "Hong Kong Disneyland",
+        "source_scope": "baby_care",
+        "item_zh": "婴儿护理中心和加热服务",
+        "item_en": "Baby Care Centers and heating",
+        "documented_components_zh": [
+          "两处中心均列喂食椅、冰箱、微波炉和水槽",
+          "正常开园时段免费",
+          "员工不得代存或加热"
+        ],
+        "show_staff_zh": "請問最近的嬰兒護理中心在哪裡？家長可否自己使用微波爐？",
+        "staff_question_en": "Where is the nearest Baby Care Center? Can a parent use the microwave directly?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "入园后找喂食设施时"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/en/guest-services/baby-care-center/",
+          "publisher": "香港迪士尼乐园",
+          "tier": "S1",
+          "excerpt": "护理中心页列两个位置、正常开园时段免费和厨房设备。"
+        },
+        {
+          "url": "https://www.hongkongdisneyland.com/en/guest-services/dietary-requests/",
+          "publisher": "香港迪士尼乐园度假区",
+          "tier": "S1",
+          "excerpt": "个人食品段说明演职人员不得代客存放、准备、烹煮或重新加热外食。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.hkdl-dining-voucher",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_meal_voucher",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼的餐饮兑换券能当入园票，或饭后再补用吗？",
+      "title_en": "Hong Kong Disneyland · When do I show a meal voucher?",
+      "summary_zh": "园内兑餐须另持有效乐园门票。核对券面或确认邮件所列餐厅和有效期，在点餐及付款时出示。兑换取决于营业时间和供应。适用服务费时按原价计10%。",
+      "summary_en": "For redemption inside the park, guests need valid admission. Check the venue and dates on the voucher or confirmation. Show it when ordering and paying. Redemption depends on opening hours and availability. A 10% service charge on the original price applies where applicable.",
+      "applicability": {
+        "who": "持餐饮券安排孩子在园内用餐的家庭",
+        "when": "选餐厅、点单及付款前",
+        "conditions": [
+          "香港迪士尼乐园度假区 · 餐饮推广或兑换券",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "通用条款不能证明某一儿童套餐、座位或餐厅必可兑换，未承诺结账后补兑。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“這張券可以兌換小朋友選的套餐嗎？請問服務費是否另計？”",
+        "通用条款不能证明某一儿童套餐、座位或餐厅必可兑换，未承诺结账后补兑。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can this voucher cover the child’s chosen meal? Is a service charge payable separately?”",
+        "Show staff in Chinese: \"這張券可以兌換小朋友選的套餐嗎？請問服務費是否另計？\""
+      ],
+      "pitfalls_or_warnings": [
+        "通用条款不能证明某一儿童套餐、座位或餐厅必可兑换，未承诺结账后补兑。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼乐园度假区",
+        "venue_or_area_en": "Hong Kong Disneyland Resort",
+        "source_scope": "meal_voucher",
+        "item_zh": "餐饮推广或兑换券",
+        "item_en": "F&B promotion and redemption vouchers",
+        "documented_components_zh": [
+          "券限指定餐厅和有效期",
+          "点餐及付款时出示",
+          "园内另需有效门票",
+          "适用时按原价收10%服务费"
+        ],
+        "show_staff_zh": "這張券可以兌換小朋友選的套餐嗎？請問服務費是否另計？",
+        "staff_question_en": "Can this voucher cover the child’s chosen meal? Is a service charge payable separately?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "选餐厅、点单及付款前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/ticket-general-terms-conditions/",
+          "publisher": "香港迪士尼乐园度假区",
+          "tier": "S1",
+          "excerpt": "餐饮推广及兑换通用条款第6节列出地点、期限、出示环节、供应、服务费和入园凭证。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.hkdl-jar-cooler",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_park_rules",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼能带小玻璃辅食罐，就能带冷藏餐吗？",
+      "title_en": "Hong Kong Disneyland · Does a baby jar exemption cover chilled food?",
+      "summary_zh": "玻璃容器禁令为小型婴儿食品罐等留有例外。自带食品另需满足个人食用、不需加热、加工、冷藏或控温、无刺激气味等条件。容器符合并不解决食物本身的要求。",
+      "summary_en": "Small containers such as baby food jars are an exception to the glass restriction. Food for personal consumption must also need no heating, processing, refrigeration or temperature control and have no pungent smell. The jar exception alone does not qualify a chilled meal.",
+      "applicability": {
+        "who": "携带小罐辅食和冷藏餐盒的家庭",
+        "when": "准备自带餐食时",
+        "conditions": [
+          "香港迪士尼乐园 · 玻璃辅食罐与冷藏食品",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "不能将小罐例外扩大为所有玻璃瓶、所有婴儿餐或所有冷藏食品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“這是小玻璃罐裝嬰兒食品，另一份需要冷藏，能分別確認入園規定嗎？”",
+        "不能将小罐例外扩大为所有玻璃瓶、所有婴儿餐或所有冷藏食品。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you check these separately, a small baby food jar and a meal that needs refrigeration?”",
+        "Show staff in Chinese: \"這是小玻璃罐裝嬰兒食品，另一份需要冷藏，能分別確認入園規定嗎？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不能将小罐例外扩大为所有玻璃瓶、所有婴儿餐或所有冷藏食品。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼乐园",
+        "venue_or_area_en": "Hong Kong Disneyland",
+        "source_scope": "park_rules",
+        "item_zh": "玻璃辅食罐与冷藏食品",
+        "item_en": "Small baby jars and chilled food",
+        "documented_components_zh": [
+          "小型婴儿食品罐属玻璃例外",
+          "自用食品不得需要冷藏或控温"
+        ],
+        "show_staff_zh": "這是小玻璃罐裝嬰兒食品，另一份需要冷藏，能分別確認入園規定嗎？",
+        "staff_question_en": "Can you check these separately, a small baby food jar and a meal that needs refrigeration?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "准备自带餐食时"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/park-rules/",
+          "publisher": "香港迪士尼乐园",
+          "tier": "S1",
+          "excerpt": "乐园规则分别列自用食物条件和小玻璃婴儿食品罐例外。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.hkdl-return-after-lunch",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_park_rules",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼出园用餐，返场时孩子不想拍照怎么办？",
+      "title_en": "Hong Kong Disneyland · How should a family plan re-entry without a photo?",
+      "summary_zh": "香港乐园规则要求返场使用门票及照片和／或适用的有效身份证明。若不希望自己或孩子被拍照，要在首次入园前向演职人员询问替代核验安排。",
+      "summary_en": "Park rules require the ticket and photo and/or applicable valid identification for re-entry. If you prefer not to have a photo taken of yourself or your child, ask about alternative verification before the first entry.",
+      "applicability": {
+        "who": "有同日返场计划且希望使用其他核验方式的家庭",
+        "when": "首次入园前及同日返场前",
+        "conditions": [
+          "香港迪士尼乐园 · 同日出园吃饭后返场核验",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "保留本人有效票；其他核验方式以现场安排为准，不能转票或承诺免核验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我們午飯會出園，孩子不想拍照。首次入園前可怎樣安排替代核驗？”",
+        "保留本人有效票；其他核验方式以现场安排为准，不能转票或承诺免核验。"
+      ],
+      "actionable_steps_en": [
+        "Ask “We may leave for lunch. How do we arrange alternative verification before entry if our child will not be photographed?”",
+        "Show staff in Chinese: \"我們午飯會出園，孩子不想拍照。首次入園前可怎樣安排替代核驗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "保留本人有效票；其他核验方式以现场安排为准，不能转票或承诺免核验。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼乐园",
+        "venue_or_area_en": "Hong Kong Disneyland",
+        "source_scope": "park_rules",
+        "item_zh": "同日出园吃饭后返场核验",
+        "item_en": "Same-day admission checks",
+        "documented_components_zh": [
+          "保留原票",
+          "返场核验照片或适用身份证明",
+          "替代核验须首次入园前询问"
+        ],
+        "show_staff_zh": "我們午飯會出園，孩子不想拍照。首次入園前可怎樣安排替代核驗？",
+        "staff_question_en": "We may leave for lunch. How do we arrange alternative verification before entry if our child will not be photographed?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "首次入园前及同日返场前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/park-rules/",
+          "publisher": "香港迪士尼乐园",
+          "tier": "S1",
+          "excerpt": "入园规则列明返场核验资料、拒绝拍照时的提前询问及同一人使用门票的要求。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.hongkou-shangbin",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_baby_care",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海虹口上滨生活广场用餐前哪里能温奶？",
+      "title_en": "Hongkou, Shanghai · Where was a bottle warmer listed at 上滨生活广场?",
+      "summary_zh": "虹口区政府2025年介绍的上滨生活广场母婴室位于地下一层，有温奶器、儿童座椅和多个独立哺乳间。需向服务台核实今天是否可用。",
+      "summary_en": "A 2025 Hongkou district notice lists a B1 nursing room at 上滨生活广场 with a bottle warmer, child seating and private nursing rooms. Ask the desk whether the equipment is available today.",
+      "applicability": {
+        "who": "在商场用餐前找母婴设施的家庭",
+        "when": "商场就餐前",
+        "conditions": [
+          "上海市虹口区人民政府 · 上滨生活广场喂奶设施",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "区政府设施介绍不证明餐厅内有加热设备或可代存食物。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问去地下一层母婴室怎么走？今天温奶器可以用吗？”",
+        "区政府设施介绍不证明餐厅内有加热设备或可代存食物。"
+      ],
+      "actionable_steps_en": [
+        "Ask “How do we reach the B1 nursing room? Is the warmer available today?”",
+        "Show staff in Chinese: \"请问去地下一层母婴室怎么走？今天温奶器可以用吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "区政府设施介绍不证明餐厅内有加热设备或可代存食物。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海市虹口区人民政府",
+        "venue_or_area_en": "Hongkou District, Shanghai",
+        "source_scope": "baby_care",
+        "item_zh": "上滨生活广场喂奶设施",
+        "item_en": "Feeding facilities at 上滨生活广场",
+        "documented_components_zh": [
+          "B1母婴室",
+          "温奶器及儿童座椅",
+          "独立哺乳间"
+        ],
+        "show_staff_zh": "请问去地下一层母婴室怎么走？今天温奶器可以用吗？",
+        "staff_question_en": "How do we reach the B1 nursing room? Is the warmer available today?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "商场就餐前",
+        "notice_year": 2025
+      },
+      "sources": [
+        {
+          "url": "https://www.shhk.gov.cn/xwzx/002014/20250313/d8bb27cb-6d20-492a-a6bc-3efc1819f64d.html",
+          "publisher": "上海市虹口区人民政府",
+          "tier": "S1",
+          "excerpt": "虹口区政府2025年3月介绍上滨生活广场B1层母婴室位置及设施。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.palace-museum-warmer",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_baby_care",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京故宫参观途中，去哪里问温奶器？",
+      "title_en": "Beijing Palace Museum · Where can I ask about a bottle warmer?",
+      "summary_zh": "2018年馆方开设公告记载，乾清门广场西侧隆宗门内、军机处南侧的母婴护理室当时配温奶器和婴幼儿座椅。当前导览有母婴室图例，设备现况仍需问服务人员。",
+      "summary_en": "The 2018 opening notice placed a nursing room inside Longzong Gate west of Qianqing Gate Square, south of the Grand Council offices, with a bottle warmer and child seating. The visitor guide marks nursing rooms. Verify the current location and equipment.",
+      "applicability": {
+        "who": "在故宫中路参观的家长",
+        "when": "游览中安排喂奶前",
+        "conditions": [
+          "文化和旅游部（故宫博物院） · 故宫参观中途温奶",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "历史设施记录不能证明当日开放，不承诺微波炉或代热服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问今天哪间母婴室可以使用温奶器？隆宗门那间现在开放吗？”",
+        "历史设施记录不能证明当日开放，不承诺微波炉或代热服务。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which nursing room has a working warmer today? Is the one inside Longzong Gate open?”",
+        "Show staff in Chinese: \"请问今天哪间母婴室可以使用温奶器？隆宗门那间现在开放吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "历史设施记录不能证明当日开放，不承诺微波炉或代热服务。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "文化和旅游部（故宫博物院）",
+        "venue_or_area_en": "Palace Museum, Beijing",
+        "source_scope": "baby_care",
+        "item_zh": "故宫参观中途温奶",
+        "item_en": "Bottle warming at the Palace Museum",
+        "documented_components_zh": [
+          "开设公告记载隆宗门内位置与温奶器",
+          "现有导览列母婴室"
+        ],
+        "show_staff_zh": "请问今天哪间母婴室可以使用温奶器？隆宗门那间现在开放吗？",
+        "staff_question_en": "Which nursing room has a working warmer today? Is the one inside Longzong Gate open?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "游览中安排喂奶前",
+        "notice_year": 2018
+      },
+      "sources": [
+        {
+          "url": "https://www.mct.gov.cn/whzx/zsdw/ggbwy/201809/t20180921_835016.html",
+          "publisher": "文化和旅游部（故宫博物院）",
+          "tier": "S1",
+          "excerpt": "文旅部发布的2018年馆方开设说明列位置、温奶器和座椅。"
+        },
+        {
+          "url": "https://www.dpm.org.cn/Visit.html",
+          "publisher": "故宫博物院",
+          "tier": "S1",
+          "excerpt": "故宫导览服务图例列母婴室。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.shanghai-hilton-six",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_hotel_dining",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海城中希尔顿的孩子刚满六岁，早餐按哪档算？",
+      "title_en": "Hilton Shanghai City Center · What about a child who is exactly six?",
+      "summary_zh": "酒店英文页列未满6岁免费、7至12岁半价，恰好6岁没有明确归档。中文“6岁以下”也不足以解决两种语言的边界。付费前请酒店按孩子用餐日年龄确认。",
+      "summary_en": "The English page says under six eat free and ages seven to twelve pay half. It leaves age six unclear. The Chinese wording does not settle that boundary across both versions. Ask the hotel before paying.",
+      "applicability": {
+        "who": "孩子正好六岁、预订早餐的家庭",
+        "when": "预订或支付早餐前",
+        "conditions": [
+          "上海城中希尔顿酒店 · 家庭早餐年龄边界",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "不要替酒店补齐年龄空档，另查房价是否已经含儿童餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“孩子用餐当天已经满六岁、还不到七岁。这份订单的儿童早餐收费怎么算？”",
+        "不要替酒店补齐年龄空档，另查房价是否已经含儿童餐。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Our child will be six, not yet seven, on the breakfast date. What applies to our booking?”",
+        "Show staff in Chinese: \"孩子用餐当天已经满六岁、还不到七岁。这份订单的儿童早餐收费怎么算？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不要替酒店补齐年龄空档，另查房价是否已经含儿童餐。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海城中希尔顿酒店",
+        "venue_or_area_en": "Hilton Shanghai City Center",
+        "source_scope": "hotel_dining",
+        "item_zh": "家庭早餐年龄边界",
+        "item_en": "Child breakfast age bands",
+        "documented_components_zh": [
+          "英文未满6岁免费",
+          "7至12岁半价",
+          "恰好6岁需确认"
+        ],
+        "show_staff_zh": "孩子用餐当天已经满六岁、还不到七岁。这份订单的儿童早餐收费怎么算？",
+        "staff_question_en": "Our child will be six, not yet seven, on the breakfast date. What applies to our booking?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订或支付早餐前",
+        "document_discrepancy": "中英文页均未把已满六岁、未满七岁的处理写得足够明确。"
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/zh-hans/hotels/shamshi-hilton-shanghai-city-center/",
+          "publisher": "上海城中希尔顿酒店",
+          "tier": "S1",
+          "excerpt": "中文家庭儿童栏列6岁以下和7至12岁两档。"
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/shamshi-hilton-shanghai-city-center/",
+          "publisher": "Hilton Shanghai City Center",
+          "tier": "S1",
+          "excerpt": "英文家庭政策使用 under 6 及 7–12 两档，未明确六周岁。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.shanghai-tavern-kids",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_child_menu",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海老藤树食栈11岁还能点儿童餐吗？可以选水吗？",
+      "title_en": "Shanghai Disneyland · Is an 11-year-old eligible for the kids’ meal with water?",
+      "summary_zh": "公开菜单第3页标儿童餐适用3至11周岁，含两端。米奇蒸蛋配面条的饮品选项列190毫升牛奶、250毫升无酒精冷饮（特色饮料除外）或350毫升矿泉水。",
+      "summary_en": "Page 3 lists ages 3 through 11 inclusive for the kids’ meal. The steamed egg and noodle option lists a choice of 190 ml milk, a 250 ml non-alcoholic cold beverage excluding specialty drinks, or 350 ml mineral water.",
+      "applicability": {
+        "who": "到老藤树食栈点儿童套餐的家庭",
+        "when": "核对儿童菜单时",
+        "conditions": [
+          "上海迪士尼度假区 · 老藤树食栈儿童套餐",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "年龄条件限此餐单，不代表乐园票龄。饮品库存、替换及具体套餐以当日说明为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“孩子十一岁，今天这份儿童餐可以选矿泉水吗？哪些冷饮不在套餐内？”",
+        "年龄条件限此餐单，不代表乐园票龄。饮品库存、替换及具体套餐以当日说明为准。"
+      ],
+      "actionable_steps_en": [
+        "Ask “My child is eleven. Can we choose mineral water today? Which cold drinks are excluded?”",
+        "Show staff in Chinese: \"孩子十一岁，今天这份儿童餐可以选矿泉水吗？哪些冷饮不在套餐内？\""
+      ],
+      "pitfalls_or_warnings": [
+        "年龄条件限此餐单，不代表乐园票龄。饮品库存、替换及具体套餐以当日说明为准。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海迪士尼度假区",
+        "venue_or_area_en": "Shanghai Disney Resort",
+        "source_scope": "child_menu",
+        "item_zh": "老藤树食栈儿童套餐",
+        "item_en": "Tangled Tree Tavern kids’ meal",
+        "documented_components_zh": [
+          "3至11岁含两端",
+          "可选牛奶、非特色无酒精冷饮或矿泉水"
+        ],
+        "show_staff_zh": "孩子十一岁，今天这份儿童餐可以选矿泉水吗？哪些冷饮不在套餐内？",
+        "staff_question_en": "My child is eleven. Can we choose mineral water today? Which cold drinks are excluded?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "核对儿童菜单时",
+        "menu_page": 3,
+        "age_min_inclusive": 3,
+        "age_max_inclusive": 11
+      },
+      "sources": [
+        {
+          "url": "https://static.shanghaidisneyresort.com/web-img-gallery/tangled_tree_tavern.pdf",
+          "publisher": "上海迪士尼度假区",
+          "tier": "S1",
+          "excerpt": "老藤树食栈菜单第3页列年龄区间、儿童蒸蛋面条和三项饮品选择。"
+        },
+        {
+          "url": "https://www.shanghaidisneyresort.com/zh-cn/experience/restaurant/tangled-tree-tavern/",
+          "publisher": "上海迪士尼度假区",
+          "tier": "S1",
+          "excerpt": "餐厅页面列有儿童餐和家庭餐。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.zhuhai-ocean-lunch",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_park_rules",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "珠海海洋王国能照搬广州水上乐园的零食规则吗？",
+      "title_en": "Zhuhai Ocean Kingdom · Can we pack the same snacks as in Guangzhou?",
+      "summary_zh": "珠海横琴长隆海洋王国只列婴儿食品和本人适量饮用水为例外，其他食品饮品谢绝带入。广州长隆水上乐园的自用食品政策不能直接套用。",
+      "summary_en": "Chimelong Ocean Kingdom in Zhuhai makes exceptions for baby food and a reasonable amount of drinking water for personal use. Other food and drinks are not permitted. The Guangzhou water park has a different rule.",
+      "applicability": {
+        "who": "跨城游览两座长隆乐园的家庭",
+        "when": "从广州转去珠海打包时",
+        "conditions": [
+          "珠海横琴长隆海洋王国 · 海洋王国自带食品",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "适量没有给出固定毫升数，普通儿童零食不能自动算婴儿食品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是宝宝的辅食和个人饮用水，水量合适吗？孩子大一点的零食需要留在园外吗？”",
+        "适量没有给出固定毫升数，普通儿童零食不能自动算婴儿食品。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this amount of personal drinking water acceptable with the baby food? Should snacks for an older child stay outside?”",
+        "Show staff in Chinese: \"这是宝宝的辅食和个人饮用水，水量合适吗？孩子大一点的零食需要留在园外吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "适量没有给出固定毫升数，普通儿童零食不能自动算婴儿食品。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "珠海横琴长隆海洋王国",
+        "venue_or_area_en": "Chimelong Ocean Kingdom Zhuhai",
+        "source_scope": "park_rules",
+        "item_zh": "海洋王国自带食品",
+        "item_en": "Ocean Kingdom outside food",
+        "documented_components_zh": [
+          "婴儿食品例外",
+          "本人适量饮用水例外",
+          "普通零食和其他饮料不在例外内"
+        ],
+        "show_staff_zh": "这是宝宝的辅食和个人饮用水，水量合适吗？孩子大一点的零食需要留在园外吗？",
+        "staff_question_en": "Is this amount of personal drinking water acceptable with the baby food? Should snacks for an older child stay outside?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "从广州转去珠海打包时"
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/zh/oceankingdom/notice/",
+          "publisher": "珠海横琴长隆海洋王国",
+          "tier": "S1",
+          "excerpt": "海洋王国游园须知以动物安全为由，列婴儿食品和本人适量饮用水两个例外。"
+        },
+        {
+          "url": "https://www.chimelong.com/gz/waterpark/notice/",
+          "publisher": "广州长隆水上乐园",
+          "tier": "S1",
+          "excerpt": "广州水上乐园游园须知对自用食品饮料另有条件。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f7.experiences_nightlife_family.zhuhai-ocean-reentry",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_park_rules",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "珠海海洋王国普通当日票，可以出去吃饭再回来吗？",
+      "title_en": "Ocean Kingdom Zhuhai · Can we leave for lunch and come back?",
+      "summary_zh": "同一份官网须知一处说普通当日票一次入园、离园失效，另处写同日再进须在出园前到入闸口出示门票办手续。未确认票种权限前，不能把后一句当成普通票可返场的承诺。",
+      "summary_en": "The same park notice describes ordinary day tickets as single-entry, yet elsewhere tells guests seeking same-day re-entry to present tickets and complete formalities at the entrance before leaving. Do not count on a return until staff confirm your ticket.",
+      "applicability": {
+        "who": "持普通当日票或酒店套票的家庭",
+        "when": "仍在闸内、离园吃饭前",
+        "conditions": [
+          "珠海横琴长隆海洋王国 · 午餐出园与返场",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "先在闸内问清。无法核实时按不能返场安排午餐，不能只凭酒店住宿推定可多次入园。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请先查我们每个人的票能不能同日再进。可以的话，出园前要办什么手续？”",
+        "先在闸内问清。无法核实时按不能返场安排午餐，不能只凭酒店住宿推定可多次入园。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can each of our tickets be used again today? If so, what must we do before leaving?”",
+        "Show staff in Chinese: \"请先查我们每个人的票能不能同日再进。可以的话，出园前要办什么手续？\""
+      ],
+      "pitfalls_or_warnings": [
+        "先在闸内问清。无法核实时按不能返场安排午餐，不能只凭酒店住宿推定可多次入园。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "珠海横琴长隆海洋王国",
+        "venue_or_area_en": "Chimelong Ocean Kingdom Zhuhai",
+        "source_scope": "park_rules",
+        "item_zh": "午餐出园与返场",
+        "item_en": "Lunch exit and re-entry",
+        "documented_components_zh": [
+          "普通当日票条款为一次入园",
+          "另有出园前办理返场手续条款",
+          "多次入园产品另看有效期及权益"
+        ],
+        "show_staff_zh": "请先查我们每个人的票能不能同日再进。可以的话，出园前要办什么手续？",
+        "staff_question_en": "Can each of our tickets be used again today? If so, what must we do before leaving?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "仍在闸内、离园吃饭前",
+        "document_discrepancy": "同页有普通当日票离园失效和同日再入须事先办理两段文字，未明确后者覆盖哪些票种。"
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/zh/oceankingdom/notice/",
+          "publisher": "珠海横琴长隆海洋王国",
+          "tier": "S1",
+          "excerpt": "海洋王国同页先列普通单次票及多次入园产品例外，随后另列当日再进需出园前持票办理。"
         }
       ]
     },

@@ -212,9 +212,9 @@ export const CITY_COMPARISONS: CityComparisonSpec[] = [
       'Direct international airport (Hangzhou Xiaoshan) plus 5 railway hubs make multi-city connections flexible.',
       'Balances outdoor lakeside walks with museum stops such as the China National Tea Museum (Shuangfeng Site), Southern Song Deshou Palace Ruins Museum and Hangzhou Museum.',
     ],
-    tradeoff: 'Pick Suzhou instead if you only have a single day from Shanghai and want dense classical garden density — Suzhou tracks 12 curated attractions (vs 8 in Hangzhou) and sits a shorter rail ride from Shanghai.',
+    tradeoff: 'Pick Suzhou instead if you only have a single day from Shanghai and want dense classical garden density — Suzhou tracks 13 curated attractions (vs 9 in Hangzhou) and sits a shorter rail ride from Shanghai.',
     bestForA: 'An overnight or 2-day slower stay pairing West Lake tea culture, museums and onward flights/trains.',
-    bestForB: 'A compact garden-focused day trip from Shanghai with 23 curated places and quick rail hops.',
+    bestForB: 'A compact garden-focused day trip from Shanghai with 49 curated places and quick rail hops.',
     faqs: [
       {
         q: 'Can you visit Hangzhou and Suzhou both from Shanghai by high-speed train?',
@@ -226,7 +226,7 @@ export const CITY_COMPARISONS: CityComparisonSpec[] = [
       },
       {
         q: 'How many curated places does Go2China track in each city?',
-        a: 'Go2China’s current LioPlaces catalogue includes 19 bilingual entries for Hangzhou and 23 for Suzhou (attractions, food, shopping, hotels and transit hubs).',
+        a: 'Go2China’s current bilingual places catalogue includes 42 verified entries for Hangzhou and 49 for Suzhou (attractions, food, shopping, hotels, experiences, services and transit hubs).',
       },
     ],
   },
@@ -243,7 +243,7 @@ export const CITY_COMPARISONS: CityComparisonSpec[] = [
     defaultPickSlug: 'shanghai',
     defaultPickHeadline: 'Default pick for an easy first landing in China: Shanghai',
     reasons: [
-      'Lower passport-booking stress: Go2China tracks 2 verified Shanghai museum booking rules (one not requiring advance general admission) vs 8 booking-intensive landmarks in Beijing.',
+      'Lower passport-booking stress: Go2China tracks 4 verified Shanghai attraction booking rules (including Shanghai Museum East, which requires no advance general admission) vs 11 verified landmarks in Beijing.',
       'Fast rail links to Hangzhou, Suzhou and Nanjing make building a relaxed 5–7 day corridor straightforward.',
     ],
     tradeoff: 'Pick Beijing instead if seeing The Palace Museum (Forbidden City), Tian’anmen Square and the Great Wall is your top priority — just set reminders for 7-day / 10-day Beijing-time drops and Monday closures.',
@@ -253,7 +253,7 @@ export const CITY_COMPARISONS: CityComparisonSpec[] = [
     faqs: [
       {
         q: 'Which city has stricter advance passport booking rules?',
-        a: 'Beijing requires much tighter scheduling: 6 of Go2China’s 8 verified Beijing venues release tickets 5–30 days ahead, and flagship sites like The Palace Museum sell no same-day tickets.',
+        a: 'Beijing requires much tighter scheduling: 8 of Go2China’s 11 verified Beijing venues release tickets 6–30 days ahead, and flagship sites like The Palace Museum sell no same-day tickets.',
       },
       {
         q: 'How do Beijing and Shanghai metro payments differ for foreign bank cards?',
@@ -307,13 +307,13 @@ export const CITY_COMPARISONS: CityComparisonSpec[] = [
       'Compare Beijing vs Xi’an using verified attraction booking rules (Terracotta Warriors, Shaanxi History Museum, Forbidden City), curated counts and rail vs flight links.',
     title: 'Beijing vs Xi’an: which historic capital first?',
     summary:
-      'Both anchor China’s imperial history and connect via high-speed rail or direct flights. Beijing delivers monumental scale across 66 curated places; Xi’an concentrates ancient heritage into a tighter footprint.',
+      'Both anchor China’s imperial history and connect via high-speed rail or direct flights. Beijing delivers monumental scale across 107 curated places; Xi’an concentrates ancient heritage into a tighter footprint.',
     cityA: 'beijing',
     cityB: 'xian',
     defaultPickSlug: 'beijing',
     defaultPickHeadline: 'Default pick if you can only pick one: Beijing',
     reasons: [
-      'Broader variety and airport connectivity: 66 curated places (38 attractions, 10 major hubs including Capital and Daxing Airports) vs 29 in Xi’an.',
+      'Broader variety and airport connectivity: 107 curated places (41 attractions, 10 major hubs including Capital and Daxing Airports) vs 48 in Xi’an.',
       'Pairs imperial palace sites with Great Wall sections (Mutianyu and Badaling) without needing another intercity flight.',
     ],
     tradeoff: 'Pick Xi’an instead for a shorter, tighter 2–3 day history stop anchored by Terracotta Warriors, Shaanxi History Museum and Xi’an Beilin Museum — still plan ahead for Monday closures and 5-day 17:00 drops at Shaanxi History Museum.',
@@ -327,7 +327,7 @@ export const CITY_COMPARISONS: CityComparisonSpec[] = [
       },
       {
         q: 'Is Beijing or Xi’an easier for a 3-day visit?',
-        a: 'Xi’an’s 29 curated entries are tighter to cover in 2–3 days, whereas Beijing’s scale usually rewards 4–5 days.',
+        a: 'Xi’an’s 48 curated entries are tighter to cover in 2–3 days, whereas Beijing’s scale usually rewards 4–5 days.',
       },
       {
         q: 'Should you fly or take the high-speed train between Beijing and Xi’an?',

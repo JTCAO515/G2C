@@ -157,7 +157,7 @@ export const GUIDES_ES: GuideEntry[] = [
       'Plazos de reserva, horas de Pekín y cierres semanales para la Ciudad Prohibida, Museo Nacional, Gran Muralla, Guerreros de Terracota y Base de Pandas.',
     title: 'Cómo reservar las principales atracciones de China con pasaporte',
     summary:
-      'Ventanas exactas de salida en hora de Pekín (UTC+8), cierres de lunes/martes y reglas de pasaporte en 15 recintos verificados.',
+      'Ventanas exactas de salida en hora de Pekín (UTC+8), cierres de lunes/martes y reglas de pasaporte en 49 recintos verificados.',
     verifiedAnswer:
       'La mayoría de los grandes museos requieren reserva previa nominativa con el pasaporte original. La Ciudad Prohibida abre 7 días antes a las 20:00 (Pekín), el Museo Nacional 7 días antes a las 17:00 y el Museo de Chengdu 14 días antes a las 19:00.',
     appliesTo: 'Visitantes internacionales en Pekín, Xi’an, Chengdu y Shanghai.',

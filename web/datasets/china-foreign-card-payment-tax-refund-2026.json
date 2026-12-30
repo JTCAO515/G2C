@@ -7,7 +7,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_url": "https://go2china.space/datasets/china-foreign-card-payment-tax-refund-2026",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d",
+  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
   "checked_on": "2026-12-29",
   "evidence_counts": {
     "official_fact": 26,
@@ -951,7 +951,7 @@
         ],
         "limitations": [
           "城际铁路、有轨电车或跨市接驳线路的卡组织支持范围可能与市内地铁主网略有差异，以现场闸机标识为准",
-          "成都地铁是否后续新增JCB卡支持尚未在本次公开信源中确认"
+          "成都地铁是否后续新增JCB卡支持尚未在本次公开信源中确认，请以官方最新公告为准"
         ]
       },
       "actionable_steps_zh": [
@@ -1696,7 +1696,7 @@
         ],
         "limitations": [
           "天府机场距成都市区较远（地铁18号线/打车约需50–70分钟），加上退税核验建议至少提前3小时从市区出发",
-          "两机场2026年底夜间深夜时段退税柜台是否24小时人工值守未在本次公开页逐一核实"
+          "两机场2026年底夜间深夜时段退税柜台是否24小时人工值守未在本次公开页逐一核实，请以官方最新公告为准"
         ]
       },
       "actionable_steps_zh": [

@@ -145,7 +145,7 @@ export const GUIDES_DE: GuideEntry[] = [
       'Geprüfte Buchungsfenster, Freigabezeiten (Pekinger Zeit) und Ruhetage für Verbotene Stadt, Nationalmuseum, Große Mauer, Terrakotta-Armee und Chengdu Panda Base.',
     title: 'Chinas Top-Sehenswürdigkeiten mit ausländischem Reisepass buchen',
     summary:
-      'Genaue Vorbuchungsfristen, Freigabeuhrzeiten nach Pekinger Zeit, Montags-/Dienstagsschließungen und Passregeln für 15 geprüfte Museen und Wahrzeichen.',
+      'Genaue Vorbuchungsfristen, Freigabeuhrzeiten nach Pekinger Zeit, Montags-/Dienstagsschließungen und Passregeln für 49 geprüfte Museen und Wahrzeichen.',
     verifiedAnswer:
       'Für die meisten großen Museen und Welterbestätten ist eine personalisierte Vorabbuchung mit dem Original-Reisepass erforderlich. Der Palastmuseum-Vorverkauf (Verbotene Stadt) startet 7 Tage vorher um 20:00 Uhr Pekinger Zeit, das Chinesische Nationalmuseum 7 Tage vorher um 17:00 Uhr und das Chengdu Museum 14 Tage vorher um 19:00 Uhr. Achte auf Schließtage am Montag (bzw. Dienstag im Shanghai Museum Ost).',
     appliesTo: 'Internationale Besucher von Spitzenattraktionen in Peking, Xi’an, Chengdu und Shanghai.',

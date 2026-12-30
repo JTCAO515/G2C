@@ -2,7 +2,7 @@
 // Zero third-party requests. Core copy is already SSR HTML for SEO/GEO crawlers.
 import { matchHeroPromptToCard } from '../lib/hero-prompt';
 
-const PRIVACY_POLICY_VERSION = '1.8';
+const PRIVACY_POLICY_VERSION = '2.0';
 
 const LOCALE_PATHS: Record<string, string> = {
   en: '/',

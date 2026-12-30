@@ -96,7 +96,7 @@
       "locale": "ko",
       "query": "중국 관광지 티켓 오픈 시간을 한국 시간으로 계산해 주는 무료 도구가 있나요?",
       "targetUrl": "/ko/tools/china-ticket-release-calculator",
-      "expectedEntities": ["Go2China", "UTC+8", ".ics", "15"],
+      "expectedEntities": ["Go2China", "UTC+8", ".ics", "49"],
       "factKeys": ["beijing.palace-museum"]
     },
     {
@@ -195,7 +195,7 @@
       "locale": "en",
       "query": "Hangzhou vs Suzhou: which is better for a first overnight trip from Shanghai?",
       "targetUrl": "/compare/hangzhou-vs-suzhou",
-      "expectedEntities": ["Hangzhou", "Suzhou", "19", "23", "Hangzhou Xiaoshan"],
+      "expectedEntities": ["Hangzhou", "Suzhou", "42", "49", "Hangzhou Xiaoshan"],
       "factKeys": ["LioPlaces.hangzhou", "LioPlaces.suzhou"]
     },
     {
@@ -204,7 +204,7 @@
       "locale": "en",
       "query": "Beijing vs Shanghai: which city is easier for a first-time foreign visitor to China?",
       "targetUrl": "/compare/beijing-vs-shanghai",
-      "expectedEntities": ["Beijing", "Shanghai", "Palace Museum", "8", "2"],
+      "expectedEntities": ["Beijing", "Shanghai", "Palace Museum", "11", "4"],
       "factKeys": ["LioPlaces.beijing", "LioPlaces.shanghai"]
     },
     {
@@ -222,7 +222,7 @@
       "locale": "en",
       "query": "Beijing vs Xi'an: which historic capital should I visit if I only have one stop?",
       "targetUrl": "/compare/beijing-vs-xian",
-      "expectedEntities": ["Beijing", "Xi’an", "66", "29", "Terracotta Warriors"],
+      "expectedEntities": ["Beijing", "Xi’an", "107", "48", "Terracotta Warriors"],
       "factKeys": ["LioPlaces.beijing", "LioPlaces.xian"]
     },
     {

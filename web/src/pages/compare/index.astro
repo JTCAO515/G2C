@@ -4,7 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { COPY } from '../../data/locales';
 import { buildCollectionJsonLd, canonicalUrl } from '../../data/seo';
-import { CITY_COMPARISONS } from '../../lib/city-data';
+import { ATTRACTIONS_TOTAL_RULES, CITIES_COUNT, CITY_COMPARISONS } from '../../lib/city-data';
 
 const siteCopy = COPY.en;
 const title = 'China City Decision Comparisons — Go2China';
@@ -54,8 +54,8 @@ const jsonLd = buildCollectionJsonLd({
       <h2>Also compare intercity transport</h2>
       <div class="guide-cta-actions">
         <a class="btn btn-primary btn-sm" href="/tools/china-train-vs-flight">Train vs flight estimator →</a>
-        <a class="btn btn-glass btn-sm" href="/cities">All 14 city guides →</a>
-        <a class="btn btn-glass btn-sm" href="/tickets">15 ticket rule cards →</a>
+        <a class="btn btn-glass btn-sm" href="/cities">All {CITIES_COUNT} city guides →</a>
+        <a class="btn btn-glass btn-sm" href="/tickets">{ATTRACTIONS_TOTAL_RULES} ticket rule cards →</a>
       </div>
     </aside>
   </main>

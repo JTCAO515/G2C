@@ -1,5 +1,5 @@
 // PR-W2 Offline CI verification:
-// 1. Deterministic whitelist-sanitized fact sync (16 domains / 98 packs / 1,461 entries,
+// 1. Deterministic whitelist-sanitized fact sync (16 domains / 122 packs / 1,918 entries,
 //    49 attractions incl. 30 official-only zero-commission, 100 cities / 1,920 places / 592 CC0 coords).
 // 2. Full /datasets catalog + 6 flagship thematic open datasets (HTML + JSON + Markdown)
 //    + 16 vertical domain streams (JSON + Markdown) under CC-BY-4.0 with valid Schema.org DataCatalog & Dataset JSON-LD.
@@ -146,7 +146,7 @@ function auditJsonTree(node, fileLabel, prefix = '') {
   }
 }
 
-test('sync-facts.mjs --check passes deterministically with 16 domains/1,461 entries, 49 attractions/30 official-only, 100 cities/1,920 places', () => {
+test('sync-facts.mjs --check passes deterministically with 16 domains/1,918 entries, 49 attractions/30 official-only, 100 cities/1,920 places', () => {
   const out = execFileSync(process.execPath, [path.join(WEB, 'scripts/sync-facts.mjs'), '--check'], {
     encoding: 'utf8',
   });
@@ -174,9 +174,9 @@ test('sync-facts.mjs --check passes deterministically with 16 domains/1,461 entr
     fs.readFileSync(path.join(WEB, 'src/data/facts/open_domains_index.snapshot.json'), 'utf8'),
   );
   assert.equal(domainsIdx.total_domains, 16);
-  assert.equal(domainsIdx.total_packs, 98);
-  assert.equal(domainsIdx.total_entries, 1461);
-  assert.equal(domainsIdx.evidence_counts.official_fact, 1258);
+  assert.equal(domainsIdx.total_packs, 122);
+  assert.equal(domainsIdx.total_entries, 1918);
+  assert.equal(domainsIdx.evidence_counts.official_fact, 1715);
   assert.equal(domainsIdx.evidence_counts.community_experience, 203);
   assert.match(domainsIdx.corpus_sha256, /^[0-9a-f]{64}$/);
   assert.deepEqual(domainsIdx.domains.map((d) => d.domain_dir).sort(), [...EXPECTED_16_DOMAINS].sort());
@@ -413,7 +413,7 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
     assert.ok(!FORBIDDEN_HTTP_URL_RE.test(md), `${mdRel}: leaked non-HTTPS http:// URL`);
     assert.doesNotMatch(md, /<script|\/Users\/|file:\/\/\/|(?:^|[\s"'(=])\/home\/[a-z0-9._-]+\/|CJ Agent/i);
   }
-  assert.equal(domainEntriesTotal, 1461, 'all 16 domain streams must sum to 1,461 bilingual entries');
+  assert.equal(domainEntriesTotal, 1918, 'all 16 domain streams must sum to 1,918 bilingual entries');
 
   // 4) Value-level sanitization & zero-http audit across ALL 23 synced snapshots
   const allSnapshotFiles = [
@@ -446,7 +446,7 @@ test('llms.txt, llms-full.txt, sitemap.xml and GEO Benchmark 120 pass complete o
   ]) {
     assert.ok(txt.includes('/datasets'), `${label} missing /datasets`);
     assert.ok(txt.includes('CC-BY-4.0'), `${label} missing CC-BY-4.0`);
-    assert.ok(txt.includes('1461'), `${label} missing 1461 entries count`);
+    assert.ok(txt.includes('1918'), `${label} missing 1918 entries count`);
     assert.ok(txt.includes('49'), `${label} missing 49 attractions`);
     assert.ok(txt.includes('100'), `${label} missing 100 cities`);
     assert.ok(txt.includes('1920'), `${label} missing 1920 places`);

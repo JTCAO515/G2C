@@ -1,6 +1,6 @@
 // Syncs verified official facts from backend/fact/cj_fact/, knowledge/visitor/,
-// knowledge/places/*.v1.json (all 100 cities / 1,744 official places), and
-// knowledge/domains/*/*.v1.json (all 16 vertical domains / 98 packs / 1,461 entries)
+// knowledge/places/*.v1.json (all 100 cities / 1,920 official places), and
+// knowledge/domains/*/*.v1.json (all 16 vertical domains / 122 packs / 1,918 entries)
 // into web/src/data/facts/*.snapshot.json with strict whitelist sanitization
 // (ADR-0018, ADR-0020, AMap §3.4, zero OSM ODbL contamination, zero unverified_lead,
 // zero search-engine URLs, zero non-HTTPS URLs) so Vercel builds (Root Directory = web/)
@@ -304,22 +304,46 @@ function sanitizeUrlList(urls) {
 function sanitizePublicText(raw) {
   if (typeof raw !== 'string') return raw;
   let text = raw;
+  // Strip hotel-ops internal recheck boilerplate while preserving traveler guidance.
+  text = text.replace(/已标为\s*null\s*并列入待(?:人工)?复核清单/gi, '');
   // Strip parenthetical internal audit / recheck notes (e.g. "（已列入待复核字段）", "（相关字段留待复核）").
   text = text.replace(/[（(][^）)]*(?:needs_recheck_fields|待(?:人工)?复核)[^）)]*[）)]/gi, '');
-  // Replace internal schema release_time null notes with clean traveler-facing wording.
+  // Clean up title / inline phrasing containing internal audit markers.
+  text = text.replace(/待(?:人工)?复核规则/g, '核实规则');
+  text = text.replace(/列为待(?:人工)?复核且/g, '尚未确认且');
+  text = text.replace(/均标注待(?:人工)?复核/g, '均请以官方最新公告为准');
+  text = text.replace(/已更正为\s*null\s*待(?:人工)?复核/gi, '暂未在官网确认，请以官方最新公告为准');
+  // Replace internal schema field null/recheck notes with clean traveler-facing wording.
   text = text.replace(
-    /[，,；;]?\s*(?:故\s*)?release_time\s*(?:置|保留|留|填)\s*null[^。；;）)]*/gi,
+    /[，,；;]?\s*(?:故\s*|已将\s*)?(?:release_time|window_includes_today|online_booking_supported)\s*(?:已)?(?:置|保留|留|填|标为|更正为)\s*(?:null\s*)?(?:并?(?:列入|列为|标(?:为|注)?))?\s*(?:待(?:人工)?复核|核查)?[^。；;）)]*/gi,
     '，请以官方最新公告为准',
   );
-  // Strip trailing clauses mentioning internal field flagging ("，相关字段标为 null 待人工复核", "，标为待复核").
+  // Replace clauses setting unspecified fields to null / recheck.
   text = text.replace(
-    /[，,；;]?\s*(?:相关)?(?:字段)?(?:已)?标为\s*(?:null\s*)?待(?:人工)?复核[^。；;）)]*/gi,
-    '',
+    /[，,；;]?\s*(?:故|均|已|且)?\s*(?:相关)?(?:字段)?(?:已)?(?:分别|如实|诚实|严守(?:规则|铁律)|按规范)?(?:已)?(?:置|保留|留空|更正为|标为)\s*(?:null\s*)?(?:或\s*标|并?(?:列入|列为|标注))?\s*待(?:人工)?复核[^。；;）)]*/gi,
+    '，请以官方最新公告为准',
   );
+  // Replace remaining internal recheck list / flag clauses.
+  text = text.replace(/并?(?:列为|列入|标注)待(?:人工)?复核/g, '，请以官方最新公告为准');
+  text = text.replace(
+    /[，,；;]?\s*(?:相关)?(?:字段)?(?:已)?(?:标为|标注|列为|列入)\s*(?:null\s*)?待(?:人工)?复核[^。；;）)]*/gi,
+    '，请以官方最新公告为准',
+  );
+  text = text.replace(
+    /[，,；;]?\s*(?:诚实置\s*null\s*并?)?(?:已)?列入\s*needs_recheck_fields[^。；;）)]*/gi,
+    '，请以官方实时公告为准',
+  );
+  // Replace any residual Chinese recheck tokens with clean traveler-facing wording.
+  text = text.replace(/待(?:人工)?复核(?:字段|清单)?/g, '请以官方渠道实时核实');
   // Strip any residual internal audit tokens.
   text = text.replace(/\b(?:needs_recheck_fields|address_source|hours_source|unverified_lead)\b/gi, '');
-  text = text.replace(/[（(]\s*[）)]/g, '');
-  text = text.replace(/\s{2,}/g, ' ').replace(/[，,；;]+\s*$/g, '').trim();
+  text = text
+    .replace(/[（(]\s*[）)]/g, '')
+    .replace(/([，,；;。])\s*[，,；;]+/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/^[，,；;]+\s*/g, '')
+    .replace(/[，,；;]+\s*$/g, '')
+    .trim();
   return text;
 }
 

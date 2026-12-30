@@ -108,7 +108,7 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
     openTool: 'Open tool',
     roadmapHeading: 'Need a bilingual Chinese phone call or restaurant booking?',
     roadmapNote:
-      'Explore our 14 city guides, 15 official ticket rules, or submit a request on our bilingual remote Concierge page.',
+      'Explore our 100 city guides, 49 official ticket rules, or submit a request on our bilingual remote Concierge page.',
     allergyCardLinkLabel: 'Food allergy & Halal card builder',
     reviewNote: '',
     visa: {
@@ -233,7 +233,7 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
       eyebrow: 'Free booking calculator',
       heading: 'China attraction ticket release countdown',
       answerFirst:
-        'Pick one of 15 verified attractions from Go2China’s official rulebook and your visit date. The calculator computes the exact Beijing release date and time (CST, UTC+8), converts it to your browser’s local timezone, warns about regular Monday/Tuesday closures, and exports a free .ics calendar reminder with no account needed.',
+        'Pick one of 49 verified attractions from Go2China’s official rulebook and your visit date. The calculator computes the exact Beijing release date and time (CST, UTC+8), converts it to your browser’s local timezone, warns about regular Monday/Tuesday closures, and exports a free .ics calendar reminder with no account needed.',
       lastVerifiedLabel: 'Latest attraction check',
       attractionLabel: 'Attraction',
       dateLabel: 'Planned visit date',
@@ -259,7 +259,7 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
       notesHeading: 'Practical notes',
       disclaimerBody:
         'Ticket release windows, hours and holiday exceptions can change without notice. Always confirm on the attraction’s official channel linked above before buying flights or hotels. Note: sites not listed here (such as Yu Garden in Shanghai) are omitted because they have no fixed published release time in our verified rulebook.',
-      tableHeading: 'All 15 verified attraction release rules',
+      tableHeading: 'All 49 verified attraction release rules',
       tableHeaders: ['Attraction', 'City', 'Advance window', 'Release time (Beijing)', 'Closed', 'Passport'],
       daysBeforeSuffix: 'days before',
       notPublished: 'Not published',
@@ -307,7 +307,7 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
     openTool: 'ツールを開く',
     roadmapHeading: '中国語での電話確認や人気レストラン予約が必要ですか？',
     roadmapNote:
-      '8種の無料ツールに加え、14都市ガイド・15施設の公式チケット規則や、バイリンガル遠隔コンシェルジュもご利用いただけます。',
+      '8種の無料ツールに加え、100都市ガイド・49施設の公式チケット規則や、バイリンガル遠隔コンシェルジュもご利用いただけます。',
     allergyCardLinkLabel: '中国語アレルギー・食事制限カード',
     reviewNote:
       '本ページの日本語表記はネイティブ担当者による最終校閲前です。出入国やチケット予約などの重要事項は、英語版および各公式機関の最新発表を優先してご確認ください。',
@@ -429,11 +429,11 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
     ticket: {
       seoTitle: '中国人気景区チケット発売カウントダウン＆.ics登録 — Go2China',
       seoDesc:
-        '故宮・国家博物館・万里の長城・兵馬俑・成都パンダ基地など15施設の発売日時（北京時間）と日本時間など現地時刻を自動計算し、.icsカレンダーリマインダーを無料出力。',
+        '故宮・国家博物館・万里の長城・兵馬俑・成都パンダ基地など49施設の発売日時（北京時間）と日本時間など現地時刻を自動計算し、.icsカレンダーリマインダーを無料出力。',
       eyebrow: '無料予約カウントダウン',
       heading: '中国人気景区 チケット発売時刻計算ツール',
       answerFirst:
-        '検証済み15施設と訪問予定日を選ぶと、正確な発売日時（北京時間 UTC+8）とお使いのブラウザ現地時間（日本時間等）を自動換算します。月曜休館などの警告表示と、ブラウザ内で完結する .ics カレンダー書き出しに対応しています。',
+        '検証済み49施設と訪問予定日を選ぶと、正確な発売日時（北京時間 UTC+8）とお使いのブラウザ現地時間（日本時間等）を自動換算します。月曜休館などの警告表示と、ブラウザ内で完結する .ics カレンダー書き出しに対応しています。',
       lastVerifiedLabel: '景区データ最新確認日',
       attractionLabel: '施設を選択',
       dateLabel: '訪問予定日',
@@ -459,7 +459,7 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
       notesHeading: '実務メモ',
       disclaimerBody:
         '発売枠や休館例外は予告なく変更されることがあります。航空券やホテル確定前に必ず公式予約窓口でご確認ください。豫園など固定発売時刻が公式未掲載の施設は本ツールに含めていません。',
-      tableHeading: '検証済み15施設の発売ルール一覧',
+      tableHeading: '検証済み49施設の発売ルール一覧',
       tableHeaders: ['施設', '都市', '事前日数', '発売時刻（北京）', '休館日', 'パスポート'],
       daysBeforeSuffix: '日前',
       notPublished: '未公表',
@@ -507,7 +507,7 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
     openTool: '도구 열기',
     roadmapHeading: '중국어 전화 확인이나 인기 식당 예약이 필요하신가요?',
     roadmapNote:
-      '8종의 무료 도구 외에도 14개 도시 가이드, 15곳 공식 티켓 규정 및 이중언어 원격 컨시어지 페이지를 이용할 수 있습니다.',
+      '8종의 무료 도구 외에도 100개 도시 가이드, 49곳 공식 티켓 규정 및 이중언어 원격 컨시어지 페이지를 이용할 수 있습니다.',
     allergyCardLinkLabel: '중국어 알레르기·식단 카드',
     reviewNote:
       '본 한국어 페이지는 원어민 담당자의 최종 검수 전입니다. 출입국 및 티켓 예약 등 중요 규정은 영문판과 각 공식 기관의 최신 공지를 기준으로 확인하세요.',
@@ -629,11 +629,11 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
     ticket: {
       seoTitle: '중국 인기 관광지 티켓 오픈 카운트다운 & .ics 저장 — Go2China',
       seoDesc:
-        '자금성·국가박물관·만리장성·병마용·청두 판다기지 등 15곳의 공식 티켓 오픈 시간(베이징 기준)과 한국 시간 등 현지 시각을 자동 변환하고 .ics 캘린더 알림을 무료 다운로드하세요.',
+        '자금성·국가박물관·만리장성·병마용·청두 판다기지 등 49곳의 공식 티켓 오픈 시간(베이징 기준)과 한국 시간 등 현지 시각을 자동 변환하고 .ics 캘린더 알림을 무료 다운로드하세요.',
       eyebrow: '무료 예매 카운트다운',
       heading: '중국 인기 관광지 티켓 오픈 계산기',
       answerFirst:
-        '검증된 15곳 중 방문할 관광지와 날짜를 고르면 베이징 기준 정확한 오픈 시각(UTC+8)과 사용자 브라우저 현지 시각(한국 시간 등)을 자동 변환하고, 월요일 휴관 경고 및 무료 .ics 캘린더 알림 파일을 생성합니다.',
+        '검증된 49곳 중 방문할 관광지와 날짜를 고르면 베이징 기준 정확한 오픈 시각(UTC+8)과 사용자 브라우저 현지 시각(한국 시간 등)을 자동 변환하고, 월요일 휴관 경고 및 무료 .ics 캘린더 알림 파일을 생성합니다.',
       lastVerifiedLabel: '최신 관광지 확인일',
       attractionLabel: '관광지 선택',
       dateLabel: '방문 예정일',
@@ -659,7 +659,7 @@ export const TOOLS_UI: Record<ToolLocale, ToolsUiCopy> = {
       notesHeading: '실무 참고 사항',
       disclaimerBody:
         '티켓 오픈 규정과 휴관 예외는 예고 없이 바뀔 수 있습니다. 항공권·숙소 확정 전 공식 예매 채널에서 꼭 확인하세요. 예원처럼 고정 오픈 시각이 검증 데이터에 없는 곳은 포함하지 않았습니다.',
-      tableHeading: '검증된 15개 관광지 오픈 규정 한눈에 보기',
+      tableHeading: '검증된 49개 관광지 오픈 규정 한눈에 보기',
       tableHeaders: ['관광지', '도시', '사전 일수', '오픈 시각(베이징)', '휴관일', '여권'],
       daysBeforeSuffix: '일 전',
       notPublished: '미공개',

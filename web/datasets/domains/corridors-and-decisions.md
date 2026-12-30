@@ -7,12 +7,210 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/corridors-and-decisions.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d`
-- **Domain SHA-256**: `49da9db9ecb5449f6f3273723cc369dc69762dd85b33b94c3331e09209e34aad`
-- **Entries**: 80 (5 packs · 61 official_fact · 19 community_experience · S1=53, S2=8, S3=19)
-- **Latest checked**: 2026-12-29
+- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
+- **Domain SHA-256**: `32f2197b2458e266bcde4f1fddf10cfca896ee1d80d712018cd8bd6b504d075f`
+- **Entries**: 95 (6 packs · 76 official_fact · 19 community_experience · S1=68, S2=8, S3=19)
+- **Latest checked**: 2026-12-30
 
-## Entries (80)
+## Entries (95)
+
+### Which MTR interchange for Shenzhen Bay or Huanggang early on New Year’s Day? (元旦凌晨从港铁换车，深圳湾和皇岗各走哪站？)
+- **ID**: `cdx_a7.corridors_decisions.border-night-buses` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-02
+- **Cities**: hongkong, shenzhen
+- **Summary (EN)**: Early on 1 January 2027 only, change at Yuen Long or Tin Shui Wai for NB2 to Shenzhen Bay, or Tuen Mun for NB3. After Lo Wu closes, the special NB73 runs from Sheung Shui to Huanggang.
+- **Summary (ZH)**: 仅2027年1月1日凌晨特别安排，深圳湾方向在元朗或天水围转NB2，屯门转NB3。罗湖关闭后可在上水转NB73短程车去皇岗。
+- **Actionable steps**:
+  - Match your crossing to its transfer station.
+  - Check stop locations and departures with staff and allow for queues.
+- **Pitfalls / warnings**:
+  - 不延伸至1月1日晚或其他日期，班距和余位待现场核实。
+- **Sources**:
+  - [S1] 香港特区政府: https://www.info.gov.hk/gia/general/202612/28/P2026122700428.htm
+
+### When can I register at Shanghai’s civil defense education center during Spring Festival? (上海民防科普教育馆春节没约上，哪天能登记？)
+- **ID**: `cdx_a7.corridors_decisions.civil-defense-spring` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-15
+- **Cities**: shanghai
+- **Summary (EN)**: Closed 5–8 February 2027. The centre opens normally 9–14 February and allows visitors without bookings to register at reception.
+- **Summary (ZH)**: 2027年2月5日至8日闭馆，2月9日至14日正常开放。馆方允许未预约观众在前台登记后参观。
+- **Actionable steps**:
+  - Move an 8 February visit to 9–14 February.
+  - Confirm hours and required ID before using the reception desk.
+- **Pitfalls / warnings**:
+  - 现场登记仅限开放日，公告未明确证件种类、每日钟点或容量。
+- **Sources**:
+  - [S1] 上海民防科普教育馆（上海市国防动员办公室）: https://gfdy.sh.gov.cn/zhxx/gsgg/20261222/7397cbb0379c42e79498b6b328702f82.html
+
+### Can I see the upper galleries at China National Film Museum in the evening? (元旦中国电影博物馆晚间能上四楼看展吗？)
+- **ID**: `cdx_a7.corridors_decisions.film-museum-floors` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
+- **Cities**: beijing
+- **Summary (EN)**: On 1–3 January 2027 floors 2–4 close at 17:00. The ground-floor rotunda and galleries stay open until 20:00, with entry ending at 19:00. Cinemas follow the last screening.
+- **Summary (ZH)**: 2027年1月1日至3日，二至四层展区17:00结束，一层中央圆厅和展厅至20:00，19:00停止入馆。影厅按排片开放至最后一场结束。
+- **Actionable steps**:
+  - Visit floors 2–4 before 17:00 and leave the ground floor for later.
+  - Check the screening and cinema entry instructions separately.
+- **Pitfalls / warnings**:
+  - 末场电影不延长楼上展览或一般入馆时间。
+- **Sources**:
+  - [S1] 中国电影博物馆（北京市政府门户网站）: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261229_5025408.html
+
+### Where is my Harbin Forest Museum code after booking? (森林博物馆预约成功却看不到二维码，先查哪里？)
+- **ID**: `cdx_a7.corridors_decisions.forest-code` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-03
+- **Cities**: harbin
+- **Summary (EN)**: For 31 December 2026–2 January 2027 the museum checks timed bookings. Its standing guide says the QR code displays dynamically on the visit day in Personal Center. Two uncancelled no-shows on one ID trigger a 60-day booking restriction.
+- **Summary (ZH)**: 元旦场按时段验码。馆方常规指南说明，二维码在“个人中心”于参观当日动态显示。不能赴约须提前取消，同一身份证累计两次未到且未取消，限制预约60天。
+- **Actionable steps**:
+  - Check the order in 个人中心 and reopen it on the visit date.
+  - If unable to attend, cancel in advance and check the resulting status.
+- **Pitfalls / warnings**:
+  - 假期公告没有另给取消截止钟点，不能以截图代替动态码。
+- **Sources**:
+  - [S1] 东北林业大学中国（哈尔滨）森林博物馆: https://cfm.nefu.edu.cn/info/1011/4985.htm
+  - [S1] 东北林业大学中国（哈尔滨）森林博物馆: https://cfm.nefu.edu.cn/info/1011/4735.htm
+
+### Will the Harbin Forest Museum QR code get me through campus security? (哈尔滨森林博物馆跨年预约码能直接进校吗？)
+- **ID**: `cdx_a7.corridors_decisions.forest-gate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-03
+- **Cities**: harbin
+- **Summary (EN)**: The holiday opening covers 31 December 2026–2 January 2027. After booking, use the original resident ID card at Gate 7 on the Wenchang Street service road. Enter and exit on foot. The museum checks the card and QR code in the booked slot.
+- **Summary (ZH)**: 本次免费预约开放为2026年12月31日至2027年1月2日。预约成功后仅从文昌街辅路7号门刷本人身份证原件步行进出，入馆还须按时段核验原件和预约二维码。
+- **Actionable steps**:
+  - Confirm success in 东北林业大学博物馆预约. Passport-only entry is unconfirmed.
+  - Allow time for both checks. Entry stops at 15:30 and there is no re-entry.
+- **Pitfalls / warnings**:
+  - 未公布护照替代路径，不能凭预约码单独入校，不能外推至1月3日。
+- **Sources**:
+  - [S1] 东北林业大学中国（哈尔滨）森林博物馆: https://cfm.nefu.edu.cn/info/1011/4985.htm
+
+### Is there a second New Year fountain show at Jinji Lake? (元旦金鸡湖音乐喷泉会加场吗？)
+- **ID**: `cdx_a7.corridors_decisions.jinji-crowd` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
+- **Cities**: suzhou
+- **Summary (EN)**: Only one show per evening is listed for 1–3 January 2027, scheduled for 19:30 for 30 minutes. Crowd alerts can shift the start. Thunderstorms, strong wind or freezing conditions can suspend the show.
+- **Summary (ZH)**: 2027年1月1日至3日每晚仅公布一场，计划19:30开始、30分钟。广场客流预警可能微调开场，雷雨、大风、冰冻等会暂停开放。
+- **Actionable steps**:
+  - Check the notice at City Square before waiting.
+  - Allow extra time for busy public transport after the show.
+- **Pitfalls / warnings**:
+  - 不保证准点、加场或停演后补演。
+- **Sources**:
+  - [S1] 苏州工业园区综合行政执法局（金鸡湖景区）: https://jinjilake.sipac.gov.cn/zuixinzixun_article-342-4764.html
+
+### Which Jinshan carnival night has free shuttles? (金山沙滩嘉年华，免费短驳哪晚有？)
+- **ID**: `cdx_a7.corridors_decisions.jinshan-shuttle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-01
+- **Cities**: shanghai
+- **Summary (EN)**: The carnival runs through 2 January 2027. Free shuttles are listed only for 31 December 2026, inbound 18:00–19:30 and outbound 20:30–21:30.
+- **Summary (ZH)**: 活动持续至2027年1月2日，但免费短驳仅2026年12月31日晚。进场18:00至19:30，返程20:30至21:30。
+- **Actionable steps**:
+  - Board at the west bus stop at 隆安东路/同凯路. Get off on 沪杭公路 at 蒙山路 or 戚家墩路.
+  - Use the marked return stops at those two junctions for the original west-side stop.
+- **Pitfalls / warnings**:
+  - 首辆返程车20:15到上客点，不代表该时刻已开行。
+- **Sources**:
+  - [S1] 上海市金山区人民政府: https://www.shanghai.gov.cn/nw17239/20261228/0639c31a2768496984e0774955ad1c81.html
+
+### Does the overnight MTR reach Lo Wu after the countdown? (香港跨年后，金钟还能通宵坐到罗湖吗？)
+- **ID**: `cdx_a7.corridors_decisions.lo-wu-last-train` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-02
+- **Cities**: hongkong, shenzhen
+- **Summary (EN)**: On 1 January 2027 the last Lo Wu train leaves Admiralty at 01:56. Passenger clearance at Lo Wu runs until 03:00. The 03:30 departure runs the opposite way, from Lo Wu to Admiralty.
+- **Summary (ZH)**: 2027年1月1日凌晨，金钟往罗湖尾班车01:56开，罗湖旅客通关延至03:00。03:30是罗湖往金钟的反向尾班车。
+- **Actionable steps**:
+  - Reach Admiralty early and allow time for clearance.
+  - If you miss the train, check the special NB73 connection from Sheung Shui to Huanggang.
+- **Pitfalls / warnings**:
+  - 上水至罗湖及落马洲段不属通宵范围，末班发车不保证赶上通关。
+- **Sources**:
+  - [S1] 香港特区政府: https://www.info.gov.hk/gia/general/202612/28/P2026122700428.htm
+  - [S1] 香港特区政府: https://www.info.gov.hk/gia/general/202612/28/P2026122800521.htm
+
+### Which Prince Kung’s Palace deadline avoids a holiday no-show? (恭王府元旦赶不上，几点退票才能不算爽约？)
+- **ID**: `cdx_a7.corridors_decisions.prince-kung-deadlines` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
+- **Cities**: beijing
+- **Summary (EN)**: On 1–3 January 2027 checks end at 16:10 and the museum closes at 17:00. Under standing rules cancel before 16:00 to avoid a no-show. Unused presales can be submitted for refund before 22:00 that day. Cancelling after 16:00 still counts as a no-show.
+- **Summary (ZH)**: 2027年1月1日至3日16:10停检、17:00闭馆。常规购票须知要求当天16:00前退票才不计爽约。未使用预售票当天22:00前可在原平台申请退款，16:00后退仍计爽约。
+- **Actionable steps**:
+  - If you cannot make it, cancel through the original platform before 16:00.
+  - If later, check the unused-ticket refund window and retain the result.
+- **Pitfalls / warnings**:
+  - 已检票不退，不承诺退款即时到账。
+- **Sources**:
+  - [S1] 文化和旅游部恭王府博物馆: https://www.pgm.org.cn/pgm/zxgg/202612/0099bbe3fb154b3ebf1921d9b6a0a402.shtml
+  - [S1] 文化和旅游部恭王府博物馆: https://www.pgm.org.cn/pgm/pwfw/202307/3cbdbeee2c9d4c6584c6a8afbab7b21a.shtml
+
+### Are China Science and Technology Museum cinemas open on Lunar New Year Monday? (中国科技馆春节初三周一能看特效电影吗？)
+- **ID**: `cdx_a7.corridors_decisions.science-spring-festival` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-14
+- **Cities**: beijing
+- **Summary (EN)**: The museum closes 5–7 February 2027. Exhibition halls and special-effects cinemas are listed as open 8–13 February, including Monday the 8th.
+- **Summary (ZH)**: 2027年2月5日至7日闭馆，2月8日初三虽是周一，展厅和特效影院均列入2月8日至13日的正常开放范围。
+- **Actionable steps**:
+  - Check dates from 8 to 13 February after the closure.
+  - Confirm screening times and admission separately. Do not assume a Monday closure.
+- **Pitfalls / warnings**:
+  - 开馆日通知没有电影场次、放票时刻或票种互通信息。
+- **Sources**:
+  - [S1] 中国科学技术馆: https://www.cstm.org.cn/ykfw/tzgg/art/2024/art_655f33f33c96489a8813dd472ae4f338.html
+
+### Which Shaanxi museum ticket covers the Han Xiu tomb mural exhibition? (元旦想看唐墓壁画展，秦汉馆的VR是同一张票吗？)
+- **ID**: `cdx_a7.corridors_decisions.shaanxi-mural-choices` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
+- **Cities**: xian
+- **Summary (EN)**: On 1–3 January 2027 a paid Tang mural ticket at the main site’s east B1 gallery also admits you to the Han Xiu tomb mural exhibition in west B1. Qinhan lists a separate paid VR experience.
+- **Summary (ZH)**: 2027年元旦三天，本馆东展厅负一层的收费“唐代壁画珍品展”购票可看西展厅负一层韩休墓壁画展。秦汉馆“壁画那边是唐朝”是另列的收费VR展。
+- **Actionable steps**:
+  - For Han Xiu check main-site entry and the paid exhibition.
+  - For VR look for Qinhan Area 1, first floor.
+- **Pitfalls / warnings**:
+  - 不能把秦汉馆免预约理解为VR免费，也不保证本馆特展票替代入馆预约。
+- **Sources**:
+  - [S1] 陕西历史博物馆: https://www.sxhm.com/guide/visit/detail/3018636.html
+
+### Which Shaanxi History Museum branch still checks tickets late in the afternoon? (元旦傍晚到陕历博，本馆和秦汉馆几点停检？)
+- **ID**: `cdx_a7.corridors_decisions.shaanxi-new-year-branches` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
+- **Cities**: xian
+- **Summary (EN)**: On 1–3 January 2027 the Xiaozhai main site opens 08:00–19:00, with checks ending at 18:00 and 14,000 reservations per day. Qinhan opens 09:00–17:30 with checks ending at 16:30 and walk-in admission with valid ID.
+- **Summary (ZH)**: 2027年1月1日至3日小寨本馆08:00至19:00，18:00停检，每日预约量14000人次。秦汉馆09:00至17:30，16:30停检，持有效身份证件免预约。
+- **Actionable steps**:
+  - Check your main-site order and slot for 小寨东路91号.
+  - For Qinhan on 兰池三路东段 allow travel time to arrive before 16:30.
+- **Pitfalls / warnings**:
+  - 秦汉馆免预约不适用于本馆，闭馆时间不能当停检时间。
+- **Sources**:
+  - [S1] 陕西历史博物馆: https://www.sxhm.com/guide/visit/detail/3018636.html
+
+### Which part of Shenzhen University Town Library stays open in the evening during winter break? (深圳大学城图书馆寒假晚上还有哪个区域开放？)
+- **ID**: `cdx_a7.corridors_decisions.shenzhen-winter-seats` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-18
+- **Cities**: shenzhen
+- **Summary (EN)**: On 21 January–4 February and 9–17 February 2027 the main library opens 09:30–17:30 and first-floor We-Space 07:30–22:00. Both close 5–8 February. Online and 24-hour self-service library services continue.
+- **Summary (ZH)**: 2027年1月21日至2月4日及2月9日至17日，主馆舍09:30至17:30，一楼We-Space 07:30至22:00。2月5日至8日闭馆，网上和24小时自助图书馆正常服务。
+- **Actionable steps**:
+  - Exclude 5–8 February for indoor seating.
+  - For other break evenings choose We-Space. Register for campus entry online or on site.
+- **Pitfalls / warnings**:
+  - 自助服务不等于主馆座位通宵开放，校门仍需实名登记。
+- **Sources**:
+  - [S1] 深圳大学城图书馆: https://www.utszlib.edu.cn/article/view/id-22202.html?locale=zh_CN
+
+### Where to park and rejoin the Suzhou Museum holiday shuttle? (苏州元旦自驾去苏博，停车场和回程站怎么配？)
+- **ID**: `cdx_a7.corridors_decisions.suzhou-park-ride` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
+- **Cities**: suzhou
+- **Summary (EN)**: On 1–3 January 2027 Donghui Park opens first, followed as lots fill by the hospital north lots and then Suzhan Road. Return shuttles run 08:30–20:00 from the garden and museum stop on Qimen Road.
+- **Summary (ZH)**: 2027年1月1日至3日，东北片区先开东汇公园换乘停车场，满后依次启用苏大附一院北停车场东西区、苏站路停车场。返程在齐门路拙政园苏博公交站，运行08:30至20:00。
+- **Actionable steps**:
+  - Check which lot is open. From Donghui Park use 古韵园林1号线 outbound, 07:30–19:00.
+  - Keep the lot name and return to 齐门路（拙政园苏博公交站）.
+- **Pitfalls / warnings**:
+  - 不适用苏博西馆；晚间演出后不能默认仍有返程车。
+- **Sources**:
+  - [S1] 苏州市公安局: https://gonganju.suzhou.gov.cn/gaj/ghjh/202612/186c05b0345c461f82321ad14086cbb8.shtml
+
+### Does the Zhihua Temple evening concert repeat on New Year’s Day? (智化寺跨年夜音乐专场元旦还延续吗？)
+- **ID**: `cdx_a7.corridors_decisions.zhihua-new-year-eve` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-04
+- **Cities**: beijing
+- **Summary (EN)**: The 18:30 Jing Music performance in Zhihua Hall is listed only for 31 December 2026. Last entry is 20:30 and closing 21:00. On 1–3 January 2027 hours revert to 09:00–17:00 with last entry at 16:30.
+- **Summary (ZH)**: 仅2026年12月31日公告列18:30智化殿京音乐专场，20:30停入、21:00闭馆。2027年1月1日至3日恢复09:00至17:00，16:30停止入馆。
+- **Actionable steps**:
+  - On 31 December use normal admission without advance booking. Reach 智化殿 before 18:30.
+  - Plan a daytime visit on 1–3 January.
+- **Pitfalls / warnings**:
+  - 延时活动不另收费仍按日常票务入馆，不能承诺跨年连续四晚有演出。
+- **Sources**:
+  - [S1] 北京文博交流馆（北京市政府门户网站）: https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261228_5022949.html
 
 ### Compact 7-Day First-Timer Express: Beijing – Shanghai HSR Corridor (+Optional Suzhou) (紧凑 7 天首游双城「京-沪高铁直连（+苏州可选）」走廊)
 - **ID**: `corridors.classic.beijing-shanghai-express-7d` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-05-29

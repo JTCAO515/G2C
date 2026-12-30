@@ -7,7 +7,7 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/transit-hubs-and-ports-240h.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d`
+- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
 - **Domain SHA-256**: `87d00be9a6d6b6e4002f35bf7463441b0cf3c78aa69496b25b27fa7a7f943b42`
 - **Entries**: 60 (5 packs · 54 official_fact · 6 community_experience · S1=51, S2=3, S3=6)
 - **Latest checked**: 2026-12-29

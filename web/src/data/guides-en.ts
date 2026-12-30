@@ -183,7 +183,7 @@ export const GUIDES_EN: GuideEntry[] = [
       'Verified passport booking rules, release windows, Beijing drop times and Monday/Tuesday closures for the Forbidden City, National Museum, Great Wall, Terracotta Warriors and Chengdu Panda Base.',
     title: 'How to book China’s top attractions with a foreign passport',
     summary:
-      'Exact advance booking windows, Beijing-time drop hours, weekly closures and passport acceptance across 15 verified museums, walls and heritage sites.',
+      'Exact advance booking windows, Beijing-time drop hours, weekly closures and passport acceptance across 49 verified museums, walls and heritage sites.',
     verifiedAnswer:
       'Most flagship museums and heritage sites in China require real-name advance booking using the exact original passport you will carry at the gate. Release windows vary sharply — The Palace Museum (Forbidden City) opens 7 days ahead at 20:00 Beijing time, National Museum of China opens 7 days ahead at 17:00, and Chengdu Museum opens 14 days ahead at 19:00. Always check Monday closures before locking in flights or hotel nights.',
     appliesTo: 'International visitors booking major attractions in Beijing, Xi’an, Chengdu and Shanghai.',
@@ -240,7 +240,7 @@ export const GUIDES_EN: GuideEntry[] = [
     relatedTool: {
       href: '/tools/china-ticket-release-calculator',
       label: 'Calculate exact ticket drops in your local timezone',
-      desc: 'Live Beijing-to-local countdown, closure alerts and free .ics calendar export for all 15 verified venues.',
+      desc: 'Live Beijing-to-local countdown, closure alerts and free .ics calendar export for all 49 verified venues.',
     },
     faqs: [
       {

@@ -172,7 +172,7 @@ export const GUIDES_FR: GuideEntry[] = [
       'Fenêtres de mise en vente, horaires de Pékin (UTC+8) et fermetures hebdomadaires pour la Cité interdite, le Musée national, la Grande Muraille, l’Armée de terre cuite et les pandas de Chengdu.',
     title: 'Comment réserver les grands sites chinois avec un passeport étranger',
     summary:
-      'Horaires exacts d’ouverture des ventes (heure de Pékin), fermetures du lundi/mardi et acceptation du passeport sur 15 sites vérifiés.',
+      'Horaires exacts d’ouverture des ventes (heure de Pékin), fermetures du lundi/mardi et acceptation du passeport sur 49 sites vérifiés.',
     verifiedAnswer:
       'La plupart des musées majeurs exigent une réservation nominative à l’avance avec le passeport original présenté à l’entrée. La Cité interdite ouvre 7 jours avant à 20h00 (Pékin), le Musée national 7 jours avant à 17h00, et le Musée de Chengdu 14 jours avant à 19h00. Vérifiez les fermetures du lundi avant de réserver vols et hôtels.',
     appliesTo: 'Visiteurs internationaux réservant les sites phares de Pékin, Xi’an, Chengdu et Shanghai.',

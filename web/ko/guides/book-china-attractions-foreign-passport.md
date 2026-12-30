@@ -1,6 +1,6 @@
 # 외국인 여권으로 중국 인기 관광지·박물관 예약하기
 
-> 검증된 15곳의 사전 예약 일수, 베이징 기준 오픈 시각, 정기 휴관 요일 및 여권 예매 안내를 한눈에 확인하세요.
+> 검증된 49곳의 사전 예약 일수, 베이징 기준 오픈 시각, 정기 휴관 요일 및 여권 예매 안내를 한눈에 확인하세요.
 
 - Canonical HTML: https://go2china.space/ko/guides/book-china-attractions-foreign-passport
 - 최종 확인일: 2026-12-30
@@ -52,7 +52,7 @@ _주요 관광지 공식 예매 규칙 (베이징 시간 UTC+8, 한국은 +1시�
 
 ## 무료 인터랙티브 도구
 
-- [한국 시간으로 자동 변환되는 티켓 오픈 계산기 열기](https://go2china.space/ko/tools/china-ticket-release-calculator): 검증된 15곳 카운트다운, 휴관 경고, .ics 캘린더 알림 무료 저장.
+- [한국 시간으로 자동 변환되는 티켓 오픈 계산기 열기](https://go2china.space/ko/tools/china-ticket-release-calculator): 검증된 49곳 카운트다운, 휴관 경고, .ics 캘린더 알림 무료 저장.
 
 ## 자주 묻는 질문
 

@@ -1,6 +1,6 @@
 # Chinas Top-Sehenswürdigkeiten mit ausländischem Reisepass buchen
 
-> Genaue Vorbuchungsfristen, Freigabeuhrzeiten nach Pekinger Zeit, Montags-/Dienstagsschließungen und Passregeln für 15 geprüfte Museen und Wahrzeichen.
+> Genaue Vorbuchungsfristen, Freigabeuhrzeiten nach Pekinger Zeit, Montags-/Dienstagsschließungen und Passregeln für 49 geprüfte Museen und Wahrzeichen.
 
 - Canonical HTML: https://go2china.space/de/guides/book-china-attractions-foreign-passport
 - Zuletzt geprüft: 2026-12-30
