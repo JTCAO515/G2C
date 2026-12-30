@@ -2,16 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import ToolConversionCta from './ToolConversionCta.astro';
 import { getToolChromeCopy } from '../data/tools-chrome';
 import { CHINA_SIM_UI } from '../data/china-sim-i18n';
 import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_W3_SHARED_I18N } from '../data/tools-w3-shared-i18n';
+import { TOOL_DATASET_REFS } from '../lib/tool-facts-extractors';
 import { BRIGHT_FACE_ALLERGY_ZH } from '../lib/china-sim';
 import {
   PAGE_LOCALES,
-  SITE_URL,
   TOOL_LOCALES,
   TOOL_SELECT_LOCALE_ORDER,
   alternateLinksForSubpath,
+  buildToolJsonLd,
   canonicalUrl,
   localizedSubpath,
   toolLangRoutesFor,
@@ -26,78 +29,31 @@ const { locale } = Astro.props;
 const siteCopy = getToolChromeCopy(locale);
 const toolsUi = TOOLS_UI[locale];
 const copy = CHINA_SIM_UI[locale];
+const shared = TOOLS_W3_SHARED_I18N[locale];
+const ssim = shared.sim;
 const subpath = '/sim';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
 const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
 const langRoutes = toolLangRoutesFor(subpath);
 const homeHref = PAGE_LOCALES[locale].path;
 const toolsHref = localizedSubpath(locale, '/tools');
-const meta = PAGE_LOCALES[locale];
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
-      name: 'Go2China',
-      url: `${SITE_URL}/`,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_URL}/assets/g2c-logo.png`,
-        width: 192,
-        height: 192,
-      },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      url: `${SITE_URL}/`,
-      name: 'Go2China',
-      publisher: { '@id': `${SITE_URL}/#organization` },
-    },
-    {
-      '@type': 'WebApplication',
-      '@id': `${canonical}#webapp`,
-      url: canonical,
-      name: copy.heading,
-      description: copy.seoDesc,
-      applicationCategory: 'TravelApplication',
-      operatingSystem: 'All',
-      inLanguage: meta.htmlLang,
-      dateModified: '2026-12-29',
-      isPartOf: { '@id': `${SITE_URL}/#website` },
-      publisher: { '@id': `${SITE_URL}/#organization` },
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${canonical}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Go2China', item: canonicalUrl(homeHref) },
-        { '@type': 'ListItem', position: 2, name: copy.heading, item: canonical },
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${canonical}#faq`,
-      inLanguage: meta.htmlLang,
-      isPartOf: { '@id': `${canonical}#webapp` },
-      mainEntity: copy.faqs.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.a,
-        },
-      })),
-    },
+const jsonLd = buildToolJsonLd({
+  locale,
+  routePath: '/sim',
+  title: copy.heading,
+  description: copy.seoDesc,
+  datePublished: '2026-12-29',
+  dateModified: TOOL_DATASET_REFS.sim.dateModified,
+  toolsLabel: toolsUi.toolsLabel,
+  featureList: [
+    '5-minute interactive China survival sandbox covering QR pay, 12306 foreign-passport gates, QR menu decoding, ride verification and NIA arrival safety',
+    'Interactive checkable pre-trip China essential apps readiness drawer (no +86 SMS vs foreign card matrix)',
+    'Pure Simplified Chinese BrightFace allergen show-card & zero-PII 9:16 Passport Stamp export',
   ],
-};
+  dataset: TOOL_DATASET_REFS.sim,
+  faqs: copy.faqs,
+});
 ---
 <BaseLayout
   locale={locale}
@@ -198,6 +154,47 @@ const jsonLd = {
         </div>
       </section>
 
+      <details class="doc-section sim-app-drawer" data-sim-app-drawer open>
+        <summary style="cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;">
+          <strong>{ssim.appDrawerHeading}</strong>
+          <span
+            class="verified-chip"
+            id="sim-app-progress"
+            data-progress-fmt={ssim.progressFmt}
+          >
+            {ssim.progressFmt.replace('{done}', '0').replace('{total}', String(ssim.rows.length))}
+          </span>
+        </summary>
+        <p class="result-meta" style="margin:10px 0 12px;">{ssim.appDrawerDesc}</p>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {ssim.headers.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {ssim.rows.map((row) => (
+                <tr>
+                  <td>
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                      <input type="checkbox" data-sim-app-check={row.id} />
+                      <strong>{row.category}</strong>
+                    </label>
+                  </td>
+                  <td>{row.overseas}</td>
+                  <td><strong>{row.chinaApp}</strong></td>
+                  <td>{row.overseasPhone}</td>
+                  <td>{row.foreignCard}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <ToolConversionCta locale={locale} toolId="china-sim" src="sim_cta" />
+
       <aside class="tool-callout">
         <h2>{copy.starterPackCta}</h2>
         <p>{copy.starterPackDesc}</p>
@@ -222,7 +219,7 @@ const jsonLd = {
   </main>
 
   <dialog id="sim-brightface-dialog" class="driver-modal allergy-modal" aria-label={copy.l3BtnShowBrightFace}>
-    <div class="driver-modal-card allergy-modal-card">
+    <div class="driver-modal-card allergy-modal-card showcard-zh-lock">
       <p class="allergy-modal-zh" id="sim-brightface-zh" lang="zh-CN" dir="ltr">{BRIGHT_FACE_ALLERGY_ZH}</p>
       <p class="result-meta">{copy.l3BrightFaceHint}</p>
       <div class="allergy-actions" style="justify-content:center;">

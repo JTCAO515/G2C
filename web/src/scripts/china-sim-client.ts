@@ -985,6 +985,22 @@ function initChinaSim() {
     dispatch({ type: 'menu_show_brightface' });
   });
 
+  // Pre-trip essential China apps checklist drawer counter (100% browser-local)
+  const appDrawer = root.querySelector<HTMLElement>('[data-sim-app-drawer]');
+  const appProgress = document.getElementById('sim-app-progress');
+  if (appDrawer && appProgress) {
+    const fmt = appProgress.dataset.progressFmt || '{done} / {total}';
+    const boxes = Array.from(appDrawer.querySelectorAll<HTMLInputElement>('[data-sim-app-check]'));
+    const updateAppsProgress = () => {
+      const done = boxes.filter((b) => b.checked).length;
+      appProgress.textContent = fmt
+        .replace('{done}', String(done))
+        .replace('{total}', String(boxes.length));
+    };
+    boxes.forEach((b) => b.addEventListener('change', updateAppsProgress));
+    updateAppsProgress();
+  }
+
   render();
 }
 

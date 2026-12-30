@@ -311,6 +311,18 @@ function initLayoverFlash(): void {
         other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
       }
       syncHubTerminals(code);
+      const ctaAnchor = root.querySelector<HTMLAnchorElement>(
+        '[data-cta-channel="app-universal-link"] a[href^="/r/open"]',
+      );
+      if (ctaAnchor) {
+        try {
+          const u = new URL(ctaAnchor.getAttribute('href') || '/r/open', 'https://go2china.space');
+          u.searchParams.set('hub', code);
+          ctaAnchor.setAttribute('href', `/r/open?${u.searchParams.toString()}`);
+        } catch {
+          // Keep SSR href
+        }
+      }
       render();
     });
   }

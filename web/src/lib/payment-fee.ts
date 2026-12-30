@@ -110,3 +110,63 @@ export function calculatePaymentFees(input: FeeCalcInput): FeeBreakdown {
 }
 
 export const WEIXIN_REFERENCE_AMOUNTS = [50, 150, 200, 201, 300, 500, 1000, 2000] as const;
+
+export interface TripBudgetExpenseItem {
+  label: string;
+  amountRmb: number;
+  count: number;
+}
+
+export interface TripBudgetSummary {
+  totalTransactions: number;
+  totalSpendRmb: number;
+  unsplitWeixinFeeRmb: number;
+  bankFxFeeRmb: number;
+  unsplitTotalRmb: number;
+  potentialSplitSavingsRmb: number;
+  chargeableTransactions: number;
+  waivedTransactions: number;
+}
+
+export function calculateTripBudgetFees(
+  items: readonly TripBudgetExpenseItem[],
+  bankFxRatePct = 0,
+): TripBudgetSummary {
+  const fxPct = Number.isFinite(Number(bankFxRatePct)) && Number(bankFxRatePct) >= 0
+    ? Math.min(Number(bankFxRatePct), 15)
+    : 0;
+
+  let totalTransactions = 0;
+  let totalSpendRmb = 0;
+  let unsplitWeixinFeeRmb = 0;
+  let chargeableTransactions = 0;
+  let waivedTransactions = 0;
+
+  for (const raw of items) {
+    const amt = Number(raw.amountRmb);
+    const cnt = Math.max(0, Math.min(100, Math.round(Number(raw.count) || 0)));
+    if (!Number.isFinite(amt) || amt <= 0 || cnt <= 0) continue;
+
+    const single = calculatePaymentFees({ amountRmb: amt, bankFxRatePct: 0 });
+    totalTransactions += cnt;
+    totalSpendRmb += amt * cnt;
+    unsplitWeixinFeeRmb += single.weixin.appFeeRmb * cnt;
+    if (single.weixin.waived) waivedTransactions += cnt;
+    else chargeableTransactions += cnt;
+  }
+
+  const roundedSpend = round2(totalSpendRmb);
+  const roundedWeixinFee = round2(unsplitWeixinFeeRmb);
+  const bankFxFeeRmb = round2(roundedSpend * (fxPct / 100));
+
+  return {
+    totalTransactions,
+    totalSpendRmb: roundedSpend,
+    unsplitWeixinFeeRmb: roundedWeixinFee,
+    bankFxFeeRmb,
+    unsplitTotalRmb: round2(roundedSpend + roundedWeixinFee + bankFxFeeRmb),
+    potentialSplitSavingsRmb: roundedWeixinFee,
+    chargeableTransactions,
+    waivedTransactions,
+  };
+}

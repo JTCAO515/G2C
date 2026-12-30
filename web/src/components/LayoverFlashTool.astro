@@ -2,9 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import ToolConversionCta from './ToolConversionCta.astro';
 import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
 import { LAYOVER_FLASH_UI } from '../data/layover-flash-i18n';
+import { TOOL_DATASET_REFS } from '../lib/tool-facts-extractors';
 import arrivalRulesRaw from '../data/facts/arrival_rules.snapshot.json';
 import type { ArrivalRulesData } from '../lib/visa-checker';
 import {
@@ -15,10 +17,10 @@ import {
 } from '../lib/layover-flash';
 import {
   PAGE_LOCALES,
-  SITE_URL,
   TOOL_LOCALES,
   TOOL_SELECT_LOCALE_ORDER,
   alternateLinksForSubpath,
+  buildToolJsonLd,
   canonicalUrl,
   localizedSubpath,
   toolLangRoutesFor,
@@ -77,71 +79,23 @@ const initialEval = evaluateLayoverFlash(
 const initialHubCopy = copy.hubs[initialEval.hub.code];
 const initialTerminalNote = initialHubCopy.terminalNotes[initialEval.terminal] || '';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
-      name: 'Go2China',
-      url: `${SITE_URL}/`,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_URL}/assets/g2c-logo.png`,
-        width: 192,
-        height: 192,
-      },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      url: `${SITE_URL}/`,
-      name: 'Go2China',
-      publisher: { '@id': `${SITE_URL}/#organization` },
-    },
-    {
-      '@type': 'WebApplication',
-      '@id': `${canonical}#webapp`,
-      url: canonical,
-      name: copy.heading,
-      description: copy.seoDesc,
-      applicationCategory: 'TravelApplication',
-      operatingSystem: 'All',
-      inLanguage: meta.htmlLang,
-      dateModified: '2026-12-29',
-      isPartOf: { '@id': `${SITE_URL}/#website` },
-      publisher: { '@id': `${SITE_URL}/#organization` },
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${canonical}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Go2China', item: canonicalUrl(homeHref) },
-        { '@type': 'ListItem', position: 2, name: toolsUi.toolsLabel, item: canonicalUrl(toolsHref) },
-        { '@type': 'ListItem', position: 3, name: copy.heading, item: canonical },
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${canonical}#faq`,
-      inLanguage: meta.htmlLang,
-      isPartOf: { '@id': `${canonical}#webapp` },
-      mainEntity: copy.faqs.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.a,
-        },
-      })),
-    },
+const jsonLd = buildToolJsonLd({
+  locale,
+  routePath: '/layover',
+  title: copy.heading,
+  description: copy.seoDesc,
+  datePublished: '2026-12-29',
+  dateModified: TOOL_DATASET_REFS.layover.dateModified,
+  toolsLabel: toolsUi.toolsLabel,
+  featureList: [
+    'Deterministic latest-turnback redline formula across PVG, PKX, PEK, CAN, TFU and HKG',
+    '240h visa-free transit nationality & A→CN→A fail-closed guardrails',
+    'Airport express, luggage lockers, 2.5h / 4.5h / 7h micro-routes and pure Chinese BrightFace driver card',
+    'ADR-0018 free L0 unbundled transparency across independent sellers',
   ],
-};
+  dataset: TOOL_DATASET_REFS.layover,
+  faqs: copy.faqs,
+});
 ---
 <BaseLayout
   locale={locale}
@@ -408,6 +362,8 @@ const jsonLd = {
         </div>
       </section>
 
+      <ToolConversionCta locale={locale} toolId="layover" hub="PVG" src="layover_cta" />
+
       <aside class="tool-callout">
         <h2>{copy.ctaHeading}</h2>
         <p>{copy.ctaDesc}</p>
@@ -433,7 +389,7 @@ const jsonLd = {
 
   <dialog id="layover-driver-dialog" class="driver-modal allergy-modal" aria-label={copy.driverCardBtn}>
     <div class="driver-modal-card allergy-modal-card layover-brightface-card">
-      <div class="layover-brightface-zh" id="layover-brightface-content" lang="zh-CN" dir="ltr">
+      <div class="layover-brightface-zh showcard-zh-lock" id="layover-brightface-content" lang="zh-CN" dir="ltr">
         <p class="layover-bf-polite" id="layover-bf-greeting">{initialEval.driverCard.greetingZh}</p>
         <p class="layover-bf-main" id="layover-bf-main">{initialEval.driverCard.mainZh}</p>
         <p class="layover-bf-addr" id="layover-bf-address">{initialEval.driverCard.addressZh}</p>

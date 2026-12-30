@@ -120,3 +120,59 @@ export function calculateTaxRefund(input: TaxRefundInput): TaxRefundResult {
     instantPreAuthRequired: mode === 'instant_in_store',
   };
 }
+
+export const TAX_REFUND_COUNTER_CARD = Object.freeze({
+  zh: '请帮我开离境退税单（退税申请单），这是我的护照，谢谢！',
+  pinyin: 'Qǐng bāng wǒ kāi líjìng tuìshuìdān (tuìshuì shēnqǐngdān), zhè shì wǒ de hùzhào, xièxie!',
+  customsReminderZh: '托运行李前请先到机场海关退税验核柜台核验未拆封商品并盖章。',
+});
+
+export interface InstantRefundDeadlineResult {
+  valid: boolean;
+  purchaseDateIso: string;
+  deadlineDateIso: string | null;
+  deadlineDays: number;
+  reminderUtcMs: number | null;
+}
+
+export function calculateInstantRefundDeadline(
+  purchaseDateIso: string,
+  mode: TaxRefundMode = 'instant_in_store',
+): InstantRefundDeadlineResult {
+  const deadlineDays = mode === 'instant_in_store' ? TAX_REFUND_INSTANT_DAYS : TAX_REFUND_STANDARD_DAYS;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((purchaseDateIso || '').trim());
+  if (!m) {
+    return { valid: false, purchaseDateIso: '', deadlineDateIso: null, deadlineDays, reminderUtcMs: null };
+  }
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const check = new Date(Date.UTC(y, mo - 1, d));
+  if (check.getUTCFullYear() !== y || check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d) {
+    return { valid: false, purchaseDateIso: '', deadlineDateIso: null, deadlineDays, reminderUtcMs: null };
+  }
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const deadlineDate = new Date(Date.UTC(y, mo - 1, d + deadlineDays));
+  const deadlineDateIso = `${deadlineDate.getUTCFullYear()}-${pad(deadlineDate.getUTCMonth() + 1)}-${pad(deadlineDate.getUTCDate())}`;
+  // Set calendar reminder 2 days before the deadline at 09:00 CST (01:00 UTC)
+  const reminderDate = new Date(Date.UTC(y, mo - 1, d + Math.max(1, deadlineDays - 2), 1, 0, 0));
+  return {
+    valid: true,
+    purchaseDateIso: `${y}-${pad(mo)}-${pad(d)}`,
+    deadlineDateIso,
+    deadlineDays,
+    reminderUtcMs: reminderDate.getTime(),
+  };
+}
+
+/**
+ * China Customs outbound RMB cash carry cap is RMB 20,000 per traveler.
+ * Flag a border cash-carry reminder whenever cash payout is selected (or refund nears/exceeds RMB 20,000).
+ */
+export function requiresCashCarryBorderNotice(
+  netRefundRmb: number,
+  payoutMethod: TaxRefundPayoutMethod,
+): boolean {
+  if (!Number.isFinite(netRefundRmb) || netRefundRmb <= 0) return false;
+  return payoutMethod === 'cash' || netRefundRmb >= 10000;
+}

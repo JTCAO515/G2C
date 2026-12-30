@@ -2,11 +2,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import ToolConversionCta from './ToolConversionCta.astro';
 import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
+import { TOOLS_W3_SHARED_I18N } from '../data/tools-w3-shared-i18n';
 import attractionData from '../data/facts/attraction_booking_rules.snapshot.json';
 import { ATTRACTION_RULES_LATEST_CHECKED } from '../data/guides-fact-meta';
+import { TOOL_DATASET_REFS } from '../lib/tool-facts-extractors';
+import { isOfficialOnlyRule } from '../lib/ticket-calculator';
 import {
+  GUIDE_LOCALES,
+  PAGE_LOCALES,
   TOOL_LOCALES,
   TOOL_SELECT_LOCALE_ORDER,
   alternateLinksForSubpath,
@@ -14,6 +20,7 @@ import {
   canonicalUrl,
   localizedSubpath,
   toolLangRoutesFor,
+  type GuideLocaleCode,
 } from '../data/seo';
 import type { ToolLocale } from '../data/guides-types';
 
@@ -22,17 +29,38 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const meta = PAGE_LOCALES[locale];
 const siteCopy = getToolChromeCopy(locale);
 const ui = TOOLS_UI[locale];
 const t = ui.ticket;
+const shared = TOOLS_W3_SHARED_I18N[locale];
+const st = shared.ticket;
+
 const subpath = '/tools/china-ticket-release-calculator';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
 const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
-const homeHref = locale === 'en' || locale === 'de' ? '/' : `/${locale}`;
-const guideLocale = locale === 'zh' || locale === 'de' ? 'en' : locale;
+const homeHref = meta.path;
+const guideLocale: GuideLocaleCode = (GUIDE_LOCALES as readonly string[]).includes(locale)
+  ? (locale as GuideLocaleCode)
+  : 'en';
 const toolsIndexHref = localizedSubpath(locale, '/tools');
 const guideHref = localizedSubpath(guideLocale, '/guides/book-china-attractions-foreign-passport');
 const langRoutes = toolLangRoutesFor(subpath);
+
+const uniqueCities = Array.from(
+  new Map(
+    attractionData.rules.map((r) => [
+      r.city.en,
+      {
+        en: r.city.en,
+        local: locale === 'zh' ? r.city.zh : st.cityNames[r.city.en] || r.city.en,
+      },
+    ]),
+  ).values(),
+).sort((a, b) => a.local.localeCompare(b.local, meta.htmlLang));
+
+const localizeCity = (cityEn: string, cityZh: string) =>
+  locale === 'zh' ? cityZh : st.cityNames[cityEn] || cityEn;
 
 const clientLabels = {
   locale,
@@ -49,7 +77,14 @@ const clientLabels = {
   icsUnavailable: t.icsUnavailable,
   notPublished: t.notPublished,
   officialChannelLabel: t.officialChannelLabel,
+  officialOnlyBadge: shared.common.officialOnlyBadge,
+  officialPrimaryBadge: shared.common.officialPrimaryBadge,
+  emptyLimitsNote: st.emptyLimitsNote,
+  emptyNotesNote: st.emptyNotesNote,
+  showingCountTemplate: st.showingCountTemplate,
+  countdownFmt: st.countdownFmt,
   weekdayNames: t.weekdayNames,
+  cityNames: st.cityNames,
 };
 
 const jsonLd = buildToolJsonLd({
@@ -57,8 +92,16 @@ const jsonLd = buildToolJsonLd({
   slug: 'china-ticket-release-calculator',
   title: t.heading,
   description: t.seoDesc,
+  datePublished: '2026-12-23',
   dateModified: ATTRACTION_RULES_LATEST_CHECKED,
   toolsLabel: ui.toolsLabel,
+  featureList: [
+    '49 verified China attractions with Beijing UTC+8 to local timezone conversion across 9 languages',
+    'Regular weekly closure & Chinese public holiday exception alerts',
+    'ADR-0018 Official-Only zero-commission transparency for 30 state museums & landmarks',
+    'Browser-local RFC 5545 .ics calendar alert export',
+  ],
+  dataset: TOOL_DATASET_REFS.ticket,
   faqs: t.faqs,
 });
 ---
@@ -84,7 +127,7 @@ const jsonLd = buildToolJsonLd({
     <article class="doc-card" data-ticket-tool>
       <div class="doc-meta-row">
         <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
-        <span class="verified-chip">{t.lastVerifiedLabel}: <time datetime={ATTRACTION_RULES_LATEST_CHECKED}>{ATTRACTION_RULES_LATEST_CHECKED}</time></span>
+        <span class="verified-chip">{t.lastVerifiedLabel}: <time datetime={ATTRACTION_RULES_LATEST_CHECKED} dir="ltr">{ATTRACTION_RULES_LATEST_CHECKED}</time></span>
       </div>
       <h1>{t.heading}</h1>
       <p class="doc-lede">{t.answerFirst}</p>
@@ -92,23 +135,46 @@ const jsonLd = buildToolJsonLd({
       {ui.reviewNote && (
         <p class="legal-review-note">
           {ui.reviewNote}{' '}
-          <a href={subpath}>English verified version</a>.
+          <a href={subpath}>{shared.common.enVerifiedLinkLabel}</a>.
         </p>
       )}
 
       <div class="tool-panel">
         <div class="tool-two-col">
           <div class="tool-step">
+            <label for="ticket-city-filter">{st.cityFilterLabel}</label>
+            <select id="ticket-city-filter" class="tool-input">
+              <option value="">{st.allCitiesOption}</option>
+              {uniqueCities.map((c) => (
+                <option value={c.en}>{c.local}</option>
+              ))}
+            </select>
+          </div>
+          <div class="tool-step">
+            <label for="ticket-search">{st.searchPlaceholder}</label>
+            <input id="ticket-search" class="tool-input" type="search" placeholder={st.searchPlaceholder} />
+          </div>
+        </div>
+        <p class="result-meta" id="ticket-filter-count">
+          {st.showingCountTemplate
+            .replace('{shown}', String(attractionData.rules.length))
+            .replace('{total}', String(attractionData.rules.length))}
+        </p>
+
+        <div class="tool-two-col">
+          <div class="tool-step">
             <label for="ticket-attraction">{t.attractionLabel}</label>
             <select id="ticket-attraction" class="tool-input">
               {attractionData.rules.map((r) => (
-                <option value={r.id}>{r.city.en} — {r.name.en} ({r.name.zh})</option>
+                <option value={r.id}>
+                  {localizeCity(r.city.en, r.city.zh)} — {locale === 'zh' ? r.name.zh : `${r.name.en} (${r.name.zh})`}
+                </option>
               ))}
             </select>
           </div>
           <div class="tool-step">
             <label for="ticket-date">{t.dateLabel}</label>
-            <input id="ticket-date" class="tool-input" type="date" />
+            <input id="ticket-date" class="tool-input" type="date" dir="ltr" />
           </div>
         </div>
 
@@ -121,22 +187,25 @@ const jsonLd = buildToolJsonLd({
 
         <div id="ticket-result" class="tool-result" hidden aria-live="polite">
           <div id="ticket-closed-banner" class="closed-banner" hidden></div>
+          <p class="passport-line">
+            <span class="verified-chip" id="ticket-policy-badge">{shared.common.officialOnlyBadge}</span>
+          </p>
 
           <div class="ticket-times-grid">
             <div class="time-tile">
               <span class="time-tile-label">{t.beijingTimeLabel}</span>
-              <strong id="ticket-beijing-time">—</strong>
+              <strong id="ticket-beijing-time" dir="ltr">—</strong>
             </div>
             <div class="time-tile">
               <span class="time-tile-label">{t.localTimeLabel}</span>
-              <strong id="ticket-local-time">—</strong>
+              <strong id="ticket-local-time" dir="ltr">—</strong>
             </div>
           </div>
 
           <p class="ticket-status-line"><strong>{t.statusLabel}:</strong> <span id="ticket-status">—</span></p>
           <p class="passport-line">
             <span class="passport-badge" id="ticket-passport"></span>
-            <span class="result-meta">Checked: <span id="ticket-checked-on"></span></span>
+            <span class="result-meta">{shared.common.checkedLabel}: <span id="ticket-checked-on" dir="ltr"></span></span>
           </p>
           <p><a id="ticket-official-link" href="https://ticket.dpm.org.cn/" rel="noopener noreferrer" target="_blank"></a></p>
 
@@ -164,38 +233,65 @@ const jsonLd = buildToolJsonLd({
             <thead>
               <tr>
                 {t.tableHeaders.map((h) => <th>{h}</th>)}
+                <th>{st.commercialPolicyHeader}</th>
               </tr>
             </thead>
             <tbody>
-              {attractionData.rules.map((r) => (
-                <tr>
-                  <td><a href={r.official_channel.url} rel="noopener noreferrer" target="_blank">{r.name.en}</a></td>
-                  <td>{r.city.en}</td>
-                  <td>{r.window_days !== null ? `${r.window_days} ${t.daysBeforeSuffix}` : t.notPublished}</td>
-                  <td>{r.release_time || t.notPublished}</td>
-                  <td>
-                    {Array.isArray(r.closed_weekdays)
-                      ? r.closed_weekdays.length
-                        ? r.closed_weekdays.map((d) => t.weekdayNames[d] || d).join(', ')
-                        : t.noRegularClosure
-                      : t.checkVenueNotice}
-                  </td>
-                  <td>{r.passport === 'accepted' ? t.passportAccepted : t.notPublished}</td>
-                </tr>
-              ))}
+              {attractionData.rules.map((r) => {
+                const officialOnly = isOfficialOnlyRule(r);
+                return (
+                  <tr data-official-only={String(officialOnly)}>
+                    <td>
+                      <a href={r.official_channel.url} rel="noopener noreferrer" target="_blank">
+                        {locale === 'zh' ? r.name.zh : r.name.en}
+                      </a>
+                    </td>
+                    <td>{localizeCity(r.city.en, r.city.zh)}</td>
+                    <td>
+                      {r.window_days !== null ? (
+                        <bdi dir="ltr">{r.window_days} {t.daysBeforeSuffix}</bdi>
+                      ) : (
+                        t.notPublished
+                      )}
+                    </td>
+                    <td>
+                      {r.release_time ? <bdi dir="ltr">{r.release_time}</bdi> : t.notPublished}
+                    </td>
+                    <td>
+                      {Array.isArray(r.closed_weekdays)
+                        ? r.closed_weekdays.length
+                          ? r.closed_weekdays.map((d) => t.weekdayNames[d] || d).join(', ')
+                          : t.noRegularClosure
+                        : t.checkVenueNotice}
+                    </td>
+                    <td>{r.passport === 'accepted' ? t.passportAccepted : t.notPublished}</td>
+                    <td>{officialOnly ? st.officialOnlyShort : st.officialPrimaryShort}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
       </section>
 
+      <ToolConversionCta
+        locale={locale}
+        toolId="tickets"
+        att="beijing.palace-museum"
+        mode="official_only"
+        officialOnly={true}
+      />
+
       <aside class="tool-callout">
         <h2>{t.relatedGuideLabel}</h2>
         <p>{t.relatedGuideDesc}</p>
-        <a class="btn btn-glass btn-sm" href={guideHref}>{t.relatedGuideLabel} →</a>
+        <a class="btn btn-glass btn-sm" href={guideHref}>
+          {t.relatedGuideLabel} <span class="dir-arrow" aria-hidden="true">→</span>
+        </a>
       </aside>
 
       <section class="doc-section">
-        <h2>FAQ</h2>
+        <h2>{shared.common.faqHeading}</h2>
         <div class="faq-list">
           {t.faqs.map((item) => (
             <details class="faq-item" open>
@@ -208,8 +304,8 @@ const jsonLd = buildToolJsonLd({
     </article>
   </main>
 
-  <script is:inline id="ticket-rules-data" type="application/json" set:html={JSON.stringify(attractionData.rules)} />
-  <script is:inline id="ticket-labels-data" type="application/json" set:html={JSON.stringify(clientLabels)} />
-  <script src="../scripts/tools-and-cards.ts"></script>
+  <script is:inline id="ticket-rules-data" type="application/json" set:html={JSON.stringify(attractionData.rules).replace(/</g, '\\u003c')} />
+  <script is:inline id="ticket-labels-data" type="application/json" set:html={JSON.stringify(clientLabels).replace(/</g, '\\u003c')} />
+  <script src="../scripts/tools/china-ticket-release-calculator.client.ts"></script>
   <Footer copy={siteCopy} />
 </BaseLayout>
