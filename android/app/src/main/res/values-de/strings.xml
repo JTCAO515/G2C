@@ -55,4 +55,19 @@
     <string name="trip_pass_sync_only_badge">Konto-Synchronisierung · Kein In-App-Digitalkauf im Android-MVP</string>
     <string name="trip_pass_policy_notice">Die kostenlose Version enthält dauerhaft Notfallkarten (110/120/12367), Offline-Roadbooks und offizielle provisionsfreie Regeln. Trip-Pass-Rechte (Fair Use) werden über Ihr Konto synchronisiert.</string>
     <string name="esim_real_world_exemption_note">Reise-eSIM/SIM ist ein realer Mobilfunkdienst, getrennt vom digitalen Trip Pass. Kompatibilitätsprüfung und Flughafen-SIM-Leitfaden sind kostenlos offline verfügbar.</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_appearance">Erscheinungsbild</string>
+    <string name="settings_privacy_permissions">Datenschutz &amp; Berechtigungen</string>
+    <string name="settings_ai_processing">KI-Verarbeitung</string>
+    <string name="settings_select_language">Sprache wählen (8 Sprachen)</string>
+    <string name="account_delete_web_cta">Konto-Löschseite öffnen</string>
+    <string name="account_delete_summary">Widerrufen Sie Einwilligungen unter Profil oder beantragen Sie die endgültige Konto- und Datenlöschung (CLEANUP-API@1) unter go2china.space/account-deletion.</string>
+    <string name="lio_ask_placeholder">Frag Lio…</string>
+    <string name="lio_send_button">Senden</string>
+    <string name="lio_offline_notice">Offline oder nicht verfügbar. Bitte später prüfen; Offline-Notfallkarten und Roadbooks bleiben nutzbar.</string>
+    <string name="lio_answer_cards">Antwortkarten</string>
+    <string name="lio_reply_status">Antwortstatus</string>
+    <string name="nav_back">Zurück</string>
+    <string name="nav_local_support">Hilfe vor Ort</string>
+    <string name="action_skip">Überspringen</string>
 </resources>

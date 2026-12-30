@@ -95,8 +95,8 @@ class CustomTabsFcmAndAppLinksTest {
         )
         assertTrue(CustomTabsL1Router.resolve("klook", "https://www.klook.com:443/activity/123") is L1LinkResolution.OpenCustomTab)
 
-        // All 10 official-exclusive attractions MUST return officialOnly=true, affiliateActive=false via venueId OR placeRef!
-        assertEquals(10, CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES.size)
+        // All 30 official-exclusive attractions MUST return officialOnly=true, affiliateActive=false via venueId OR placeRef!
+        assertEquals(30, CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES.size)
         for (rule in CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES) {
             val resById = CustomTabsL1Router.resolve(
                 partnerId = "klook",
@@ -119,7 +119,7 @@ class CustomTabsFcmAndAppLinksTest {
             assertEquals(rule.officialUrl, resByPlaceRef.url)
         }
 
-        // R11 URL-inspection parity: destinationUrl containing official host, double-encoded aliases, or curly quotes MUST redirect to official channel!
+        // R11 URL-inspection & 8-language alias parity across all 30 venues (including diacritics, encoded aliases & curly quotes)!
         val urlBypassAttempts = listOf(
             "https://www.klook.com/activity/palace_museum-tickets/" to "https://ticket.dpm.org.cn/",
             "https://www.klook.com/activity/forbiddencity-tour/" to "https://ticket.dpm.org.cn/",
@@ -129,6 +129,11 @@ class CustomTabsFcmAndAppLinksTest {
             "https://www.klook.com/activity/tian%E2%80%99anmen-rostrum/" to "https://www.tiananmenchenglou.com/",
             "https://www.klook.com/activity/chairman-mao-mausoleum/" to "https://cpc.people.com.cn/GB/143527/143528/index.html",
             "https://www.klook.com/activity/%E7%A2%91%E6%9E%97/" to "https://www.beilin-museum.com/",
+            "https://www.klook.com/activity/sanxingdui-museum-tickets/" to "https://www.sxd.cn/SocialEducation?type=203",
+            "https://www.klook.com/activity/mogao-caves-dunhuang/" to "https://www.mgk.org.cn/",
+            "https://www.klook.com/activity/potala-palace-lhasa/" to "https://www.xizang.gov.cn/zwgk/xxfb/gsgg_428/201902/t20190223_61151.html",
+            "https://www.klook.com/activity/gulangyu-ferry-ticket/" to "https://www.xmferry.com/wybm/wshlk/wlgpp/index.htm",
+            "https://www.klook.com/activity/three-gorges-museum/" to "https://www.3gmuseum.cn/",
         )
         for ((attemptUrl, expectedOfficialUrl) in urlBypassAttempts) {
             val res = CustomTabsL1Router.resolve(
@@ -139,6 +144,37 @@ class CustomTabsFcmAndAppLinksTest {
             assertTrue("Expected officialOnly=true for URL bypass $attemptUrl", res.officialOnly)
             assertFalse("Expected affiliateActive=false for URL bypass $attemptUrl", res.affiliateActive)
             assertEquals("Expected official URL for $attemptUrl", expectedOfficialUrl, res.url)
+        }
+
+        // 8-language diacritic / non-Latin alias checks (FR/DE/ES/RU/JA/KO) on official-exclusive venues.
+        for ((alias, expectedVenueId) in listOf(
+            "Cité Interdite" to "beijing.palace-museum",
+            "Verbotene Stadt" to "beijing.palace-museum",
+            "Запретный город" to "beijing.palace-museum",
+            "자금성" to "beijing.palace-museum",
+            "Musée de Sanxingdui" to "deyang.sanxingdui-museum",
+            "삼성퇴박물관" to "deyang.sanxingdui-museum",
+            "Grottes de Mogao" to "dunhuang.mogao-caves",
+            "ポタラ宮" to "lhasa.potala-palace",
+            "Drei-Schluchten-Museum" to "chongqing.three-gorges-museum",
+            "Lamatempel" to "beijing.lama-temple",
+        )) {
+            val matched = CustomTabsL1Router.matchOfficialExclusive(venueName = alias)
+            assertEquals("Expected 8-lang alias match for '$alias'", expectedVenueId, matched?.venueId)
+        }
+
+        // Partner-eligible attractions (e.g. Shanghai Museum People's Square, Terracotta Warriors, Summer Palace) stay eligible!
+        for (partnerVenue in listOf(
+            "Shanghai Museum (People's Square)",
+            "Terracotta Warriors",
+            "Summer Palace",
+            "Mutianyu Great Wall",
+            "Chengdu Panda Base",
+        )) {
+            assertNull(
+                "Partner-eligible venue '$partnerVenue' must not falsely trigger officialOnly",
+                CustomTabsL1Router.matchOfficialExclusive(venueName = partnerVenue),
+            )
         }
     }
 
@@ -323,14 +359,33 @@ class CustomTabsFcmAndAppLinksTest {
             AppLinkDestination.ChinaReadyStart,
             AppLinkRouter.parse("https://go2china.space:443/start"),
         )
+        assertEquals(
+            AppLinkDestination.ChinaSim,
+            AppLinkRouter.parse("https://go2china.space/sim"),
+        )
 
-        // P1-3 hardening: non-443 port, unallowlisted query params, and URL-encoded PII rejected!
-        assertNull(AppLinkRouter.parse("https://go2china.space:8443/start"))
-        assertNull(AppLinkRouter.parse("https://go2china.space/t/beijing-5d?foo=bar"))
-        assertNull(AppLinkRouter.parse("https://go2china.space/plan?city=CN_110000&utm_source=evil"))
-        assertNull(AppLinkRouter.parse("https://go2china.space/plan?city=EA1234567"))
-        assertNull(AppLinkRouter.parse("https://go2china.space/t/Room%201208"))
-        assertNull(AppLinkRouter.parse("https://go2china.space/t/13800138000"))
-        assertNull(AppLinkRouter.parse("https://go2china.space/start?%65mail=alice%40example.com"))
+        // P1-3 & Phase 2 hardening: dangerous schemes, non-443 ports, fragments, non-ASCII/BiDi, unallowlisted queries & PII rejected!
+        for (dangerous in listOf(
+            "javascript:alert(1)",
+            "intent://go2china.space/start#Intent;scheme=https;end",
+            "file:///etc/passwd",
+            "content://space.go2china.app.share/secret",
+            "data:text/html,<script>alert(1)</script>",
+            "tel:110",
+            "mailto:alice@example.com",
+            "https://go2china.space/start#passport=EA1234567",
+            "https://go2china.space/sim#section",
+            "https://go2china.space/start\u202E",
+            "https://go2china.space/t/beijing\u0000",
+            "https://go2china.space:8443/start",
+            "https://go2china.space/t/beijing-5d?foo=bar",
+            "https://go2china.space/plan?city=CN_110000&utm_source=evil",
+            "https://go2china.space/plan?city=EA1234567",
+            "https://go2china.space/t/Room%201208",
+            "https://go2china.space/t/13800138000",
+            "https://go2china.space/start?%65mail=alice%40example.com",
+        )) {
+            assertNull("Expected strict AppLink rejection for: $dangerous", AppLinkRouter.parse(dangerous))
+        }
     }
 }

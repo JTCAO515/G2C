@@ -18,10 +18,13 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import cn.go2china.android.hk.commerce.CustomTabsL1Router
+import cn.go2china.android.hk.commerce.L1AttributionConfig
+import cn.go2china.android.hk.commerce.L1LinkResolution
 import cn.go2china.android.hk.me.MeApi
 import cn.go2china.android.hk.me.WalletPage
 import cn.go2china.android.hk.me.WalletStore
 import cn.go2china.android.hk.me.walletKey
+import cn.go2china.android.hk.tools.CustomTabsLauncher
 import cn.go2china.android.hk.tools.Field
 import cn.go2china.android.hk.tools.RidePoint
 import cn.go2china.android.hk.tools.Tool
@@ -34,6 +37,8 @@ import cn.go2china.android.hk.trips.BrightFaceShowCard
 import cn.go2china.android.hk.trips.DriverDialog
 import cn.go2china.android.hk.trips.DriverPlace
 import cn.go2china.android.hk.trips.GuideStop
+import cn.go2china.android.i18n.G2CCopy
+import cn.go2china.android.i18n.G2CLocale
 import cn.go2china.android.shell.*
 import kotlinx.coroutines.*
 import java.io.IOException
@@ -61,9 +66,11 @@ internal fun AnswerDetails(
         LaunchedEffect(Unit) { close() }
         return
     }
+    val context = LocalContext.current
     val nav = LocalAppNavigation.current
     val origin = remember(page, message) { ReplyOrigin(session, page, message) }
-    val zh = language == "zh"
+    val locale = G2CLocale.normalize(language)
+    val zh = locale == G2CLocale.ZH
     val plan = message.itinerary
     val placeLookup = plan?.contentVersion == "structured.4"
     val scope = rememberCoroutineScope()
@@ -94,7 +101,7 @@ internal fun AnswerDetails(
         scope.launch {
             try {
                 if (placeLookup) places = withContext(Dispatchers.IO) { origin.trip() }
-                else cards = withContext(Dispatchers.IO) { origin.cards() }
+                else cards = withContext(Dispatchers.IO) { origin.cardsV2(locale = locale) }
                 loaded = true
             } catch (_: IOException) {
                 failed = true
@@ -146,23 +153,76 @@ internal fun AnswerDetails(
         return
     }
 
-    PicksPage(t("回答卡片", "Answer cards"), zh, close) {
+    PicksPage(G2CCopy.lioAnswerCards(locale), zh, close) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(message.text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            message.blocks1?.let { blocksPayload ->
+            val resolvedBlocks1 = message.blocks1 ?: cards?.blocks1
+            val resolvedV2Batch = message.answerBlocksV2 ?: cards?.answerBlocksV2
+            resolvedBlocks1?.let { blocksPayload ->
                 LioBlocks1BatchView(
                     payload = blocksPayload,
                     language = language,
                     onAction = { uiAction ->
-                        if (uiAction is LioBlocks1UiAction.CallEmergencyNumber) {
-                            cardActions.onDial?.invoke(uiAction.number)
+                        when (uiAction) {
+                            is LioBlocks1UiAction.CallEmergencyNumber -> cardActions.onDial?.invoke(uiAction.number)
+                            is LioBlocks1UiAction.MemoryToastAction -> { close(); nav.privacy() }
+                            is LioBlocks1UiAction.OpenSource -> {
+                                if (!nav.isProbe) {
+                                    val official = runCatching {
+                                        CustomTabsL1Router.matchOfficialExclusive(
+                                            venueName = uiAction.source.title,
+                                            destinationUrl = uiAction.source.url,
+                                        )
+                                    }.getOrNull()
+                                    val targetUrl = official?.officialUrl ?: uiAction.source.url
+                                    val safeHost = verifiedPublicHttpsHost(targetUrl)
+                                    if (safeHost != null) {
+                                        CustomTabsLauncher.launch(
+                                            context,
+                                            L1LinkResolution.OpenCustomTab(
+                                                url = targetUrl,
+                                                host = safeHost,
+                                                partnerId = null,
+                                                officialOnly = official != null,
+                                                affiliateActive = false,
+                                                disclosureRequired = false,
+                                            ),
+                                        )
+                                    }
+                                }
+                            }
+                            else -> Unit
                         }
                     },
                 )
             }
-            message.answerBlocksV2?.let { v2Batch ->
-                AnswerBlockV2BatchView(batch = v2Batch, language = language)
+            resolvedV2Batch?.let { v2Batch ->
+                AnswerBlockV2BatchView(
+                    batch = v2Batch,
+                    language = language,
+                    onAction = { uiAction ->
+                        when (uiAction) {
+                            is AnswerBlockV2UiAction.ReviewTripDraft,
+                            is AnswerBlockV2UiAction.ReviewTripDiff,
+                            -> { close(); nav.open(AppDestination.Trips) }
+                            is AnswerBlockV2UiAction.OpenOfficialOrSourceLink -> {
+                                if (!nav.isProbe && uiAction.card.isOfficialExclusive) {
+                                    val resolved = CustomTabsL1Router.resolve(
+                                        partnerId = "",
+                                        targetRef = uiAction.card.targetRef,
+                                        venueName = uiAction.card.label,
+                                        config = L1AttributionConfig.FAIL_CLOSED_DEFAULT,
+                                    )
+                                    if (resolved is L1LinkResolution.OpenCustomTab && resolved.officialOnly && !resolved.affiliateActive) {
+                                        CustomTabsLauncher.launch(context, resolved)
+                                    }
+                                }
+                            }
+                            else -> Unit
+                        }
+                    },
+                )
             }
             Text(t("回答来源", "Sources"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             if (message.citations.isEmpty()) {

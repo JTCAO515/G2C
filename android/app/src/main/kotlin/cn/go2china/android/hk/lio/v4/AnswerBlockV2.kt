@@ -35,7 +35,7 @@ object AnswerBlockV2Identity {
     const val MAX_PAYLOAD_UTF8_BYTES = 262_144
     const val MAX_BLOCKS_PER_BATCH = 24
     const val EXPECTED_PLACE_THUMB_COUNT = 474
-    const val EXPECTED_OFFICIAL_EXCLUSIVE_COUNT = 10
+    const val EXPECTED_OFFICIAL_EXCLUSIVE_COUNT = 30
 
     private val PLACE_REF_NAMESPACE = UUID.fromString("5e3d4c2b-1a0f-4e7d-8c6b-0f1e2d3c4b5a")
     private val PLACE_THUMB_ASSET_NAMESPACE = UUID.fromString("6f4e5d3c-2b1a-4f8e-9d7c-1a2b3c4d5e6f")
@@ -43,21 +43,41 @@ object AnswerBlockV2Identity {
     private val OFFICIAL_VENUE_TARGET_NAMESPACE = UUID.fromString("8b6c7d5e-4f3a-4b0c-9d7e-3c4d5e6f7a8b")
     private val DEGRADED_BLOCK_NAMESPACE = UUID.fromString("9c7d8e6f-5a4b-4c1d-8e9f-4d5e6f7a8b9c")
 
-    /** Exact 10 official-exclusive venue IDs aligned 1:1 with `OFFICIAL_ONLY_RULES` & ADR-0018 R11. */
+    /** Exact 30 official-exclusive venue IDs aligned 1:1 with `booking-rules.v1.json` & ADR-0018 R11. */
     val OFFICIAL_EXCLUSIVE_VENUE_IDS: List<String> = listOf(
         "beijing.palace-museum",
         "beijing.national-museum",
         "beijing.mao-mausoleum",
         "beijing.tiananmen-rostrum",
         "beijing.tiananmen-square",
-        "xian.shaanxi-history-museum",
         "beijing.prince-gong-mansion",
+        "xian.shaanxi-history-museum",
         "xian.beilin-museum",
         "chengdu.museum",
         "shanghai.museum-east",
+        "suzhou.suzhou-museum-main",
+        "deyang.sanxingdui-museum",
+        "nanjing.nanjing-museum",
+        "nanjing.sun-yat-sen-mausoleum",
+        "nanjing.nanjing-massacre-memorial",
+        "xiamen.gulangyu-ferry",
+        "xiamen.xiamen-university",
+        "hangzhou.lingyin-feilaifeng",
+        "hangzhou.liangzhu-archaeological-ruins",
+        "hangzhou.zhejiang-provincial-museum",
+        "wuhan.hubei-provincial-museum",
+        "changsha.hunan-museum",
+        "dunhuang.mogao-caves",
+        "lhasa.potala-palace",
+        "beijing.lama-temple",
+        "shanghai.astronomy-museum",
+        "guangzhou.guangdong-museum",
+        "zhengzhou.henan-museum",
+        "lijiang.jade-dragon-snow-mountain-cableway",
+        "chongqing.three-gorges-museum",
     )
 
-    /** Canonical place IDs corresponding to the 10 official-exclusive attractions in `LioPlaces.v1.json`. */
+    /** Canonical place IDs corresponding to the 30 official-exclusive attractions. */
     val OFFICIAL_EXCLUSIVE_PLACE_IDS: List<String> = listOf(
         "pl_bj_gugong",
         "pl_bj_guojia_bowuguan",
@@ -69,11 +89,31 @@ object AnswerBlockV2Identity {
         "pl_xa_beilin",
         "pl_cd_chengdu_bowuguan",
         "pl_sh_shangbo_dongguan",
+        "pl_su_suzhou_bowuguan",
+        "pl_dy_sanxingdui",
+        "pl_nj_nanjing_bowuyuan",
+        "pl_nj_zhongshanling",
+        "pl_nj_yunan_tongbao_jinianguan",
+        "pl_xm_gulangyu_ferry",
+        "pl_xm_xiamen_daxue",
+        "pl_hz_lingyin_feilaifeng",
+        "pl_hz_liangzhu_yizhi",
+        "pl_hz_zhejiang_bowuguan",
+        "pl_wh_hubei_bowuguan",
+        "pl_cs_hunan_bowuyuan",
+        "pl_dh_mogaoku",
+        "pl_ls_budalagong",
+        "pl_bj_yonghegong",
+        "pl_sh_tianwenguan",
+        "pl_gz_guangdong_bowuguan",
+        "pl_zz_henan_bowuyuan",
+        "pl_lj_yulong_xueshan_suodao",
+        "pl_cq_sanxia_bowuguan",
     )
 
     private val OFFICIAL_EXCLUSIVE_SELLER_TOKENS: List<String> = listOf(
         "故宫博物院", "故宫", "紫禁城", "the palace museum", "palace museum", "palacemuseum",
-        "forbidden city", "forbiddencity",
+        "forbidden city", "forbiddencity", "cite interdite", "verbotene stadt", "запретный город", "자금성",
         "中国国家博物馆", "国家博物馆", "国博", "national museum of china", "national museum",
         "毛主席纪念堂", "chairman mao memorial hall", "chairman mao memorial",
         "chairman mao mausoleum", "mao mausoleum", "mausoleum of mao zedong",
@@ -88,6 +128,26 @@ object AnswerBlockV2Identity {
         "xi'an beilin museum", "beilin museum", "forest of stone steles", "forest of steles",
         "成都博物馆", "成博", "chengdu museum",
         "上海博物馆东馆", "上博东馆", "shanghai museum east",
+        "苏州博物馆本馆", "苏博本馆", "suzhou museum main", "i.m. pei museum",
+        "三星堆博物馆", "三星堆", "sanxingdui museum", "sanxingdui",
+        "南京博物院", "南博", "nanjing museum",
+        "南京中山陵", "中山陵", "sun yat-sen mausoleum",
+        "南京大屠杀遇难同胞纪念馆", "江东门纪念馆", "nanjing massacre memorial",
+        "鼓浪屿轮渡", "鼓浪屿船票", "厦门轮渡", "gulangyu ferry", "kulangsu ferry",
+        "厦门大学思明校区", "厦门大学", "xiamen university",
+        "灵隐飞来峰景区", "灵隐寺", "飞来峰", "lingyin temple", "feilai peak",
+        "良渚古城遗址公园", "良渚古城", "liangzhu ruins",
+        "浙江省博物馆之江馆区", "浙博之江馆", "浙江省博物馆", "zhejiang provincial museum",
+        "湖北省博物馆", "湖北省博", "鄂博", "hubei provincial museum",
+        "湖南博物院", "湖南省博物馆", "湘博", "hunan museum", "hunan provincial museum",
+        "敦煌莫高窟", "莫高窟", "mogao caves", "mogao grottoes",
+        "拉萨布达拉宫", "布达拉宫", "potala palace",
+        "北京雍和宫", "雍和宫", "lama temple", "yonghegong",
+        "上海天文馆", "临港天文馆", "shanghai astronomy museum", "shanghai planetarium",
+        "广东省博物馆", "粤博", "guangdong museum", "guangdong provincial museum",
+        "河南博物院", "河南省博物馆", "豫博", "henan museum", "henan provincial museum",
+        "玉龙雪山冰川公园大索道", "玉龙雪山大索道", "jade dragon snow mountain cableway", "yulong snow mountain cableway",
+        "重庆中国三峡博物馆", "三峡博物馆", "three gorges museum",
     )
 
     val OFFICIAL_EXCLUSIVE_TARGET_REFS: Set<String> = buildSet {
@@ -136,8 +196,14 @@ object AnswerBlockV2Identity {
         val nfkc = Normalizer.normalize(text, Normalizer.Form.NFKC)
         val folded = buildString(nfkc.length) {
             for (ch in nfkc) {
-                when (ch) {
-                    '\u2018', '\u2019', '\u02BC', '\uFF07', '`' -> append('\'')
+                when {
+                    ch in setOf('\u2018', '\u2019', '\u02BC', '\uFF07', '`') -> append('\'')
+                    ch in '\u00C0'..'\u024F' || ch in '\u1E00'..'\u1EFF' -> {
+                        val decomposed = Normalizer.normalize(ch.toString(), Normalizer.Form.NFD)
+                        for (d in decomposed) {
+                            if (Character.getType(d).toByte() != Character.NON_SPACING_MARK) append(d)
+                        }
+                    }
                     else -> append(ch)
                 }
             }

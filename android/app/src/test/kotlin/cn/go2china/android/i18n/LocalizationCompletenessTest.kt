@@ -75,7 +75,7 @@ class LocalizationCompletenessTest {
             code to parseStringsXml(File(root, relPath))
         }
         val baseEn = parsed.getValue("en")
-        assertTrue("Expected at least 55 localized string keys", baseEn.size >= 55)
+        assertTrue("Expected at least 70 localized string keys", baseEn.size >= 70)
 
         // values-zh and values-zh-rCN must stay 100% synchronized.
         assertEquals("values-zh and values-zh-rCN drift detected", parsed.getValue("zh"), parsed.getValue("zh-rCN"))
@@ -89,6 +89,12 @@ class LocalizationCompletenessTest {
             "emergency_12367_non_emergency_note", "allergy_cross_contamination_title",
             "non_clinical_disclaimer_title", "trip_pass_title",
             "trip_pass_policy_notice", "esim_real_world_exemption_note",
+            "settings_title", "settings_language", "settings_appearance",
+            "settings_privacy_permissions", "settings_select_language",
+            "account_delete_web_cta", "account_delete_summary",
+            "lio_ask_placeholder", "lio_send_button", "lio_offline_notice",
+            "lio_answer_cards", "lio_reply_status", "nav_back",
+            "nav_local_support", "action_skip", "esim_airport_sim_heading",
         )
         val allForbidden = G2CCopy.FORBIDDEN_COMPLIANCE_TERMS + extraForbiddenTerms
 
@@ -137,6 +143,34 @@ class LocalizationCompletenessTest {
             assertTrue(G2CCopy.nonClinicalDisclaimerBanner(locale).isNotBlank())
             assertTrue(G2CCopy.officialZeroCommissionNote(locale).isNotBlank())
             assertTrue(G2CCopy.tripPassPolicyNotice(locale).isNotBlank())
+            val phase2Copy = listOf(
+                G2CCopy.settingsTitle(locale),
+                G2CCopy.settingsLanguageLabel(locale),
+                G2CCopy.settingsPrivacyPermissions(locale),
+                G2CCopy.settingsDeleteAccountEntry(locale),
+                G2CCopy.accountDeletionSummary(locale),
+                G2CCopy.accountDeletionOpenWeb(locale),
+                G2CCopy.privacyPermanentDeletionNote(locale),
+                G2CCopy.esimInfoModeBadge(locale),
+                G2CCopy.esimPreflightHeading(locale),
+                G2CCopy.esimAirportSimHeading(locale),
+                G2CCopy.esimLpaInvalid(locale),
+                G2CCopy.lioAskPlaceholder(locale),
+                G2CCopy.lioSendButton(locale),
+                G2CCopy.lioOfflineNotice(locale),
+                G2CCopy.mePrivacyMemory(locale),
+                G2CCopy.meSignOut(locale),
+                G2CCopy.appLinkPlanPrompt("CN_110000", locale),
+                G2CCopy.sharedTripBanner("beijing-5d", locale),
+            )
+            val allForbidden = G2CCopy.FORBIDDEN_COMPLIANCE_TERMS + extraForbiddenTerms
+            for (text in phase2Copy) {
+                assertTrue("Blank Phase 2 copy in $locale", text.isNotBlank())
+                val lowered = text.lowercase()
+                for (forbidden in allForbidden) {
+                    assertFalse("Forbidden term '$forbidden' in Phase 2 copy ($locale): $text", forbidden in lowered)
+                }
+            }
         }
     }
 }

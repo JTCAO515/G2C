@@ -319,7 +319,7 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
     }
     when (resolveStartupRoute(introVisible = intro.value, restorePending = restorePending)) {
         StartupRoute.INTRO -> {
-            WelcomeIntro(language == "zh") { intro.value = false }
+            WelcomeIntro(language == "zh", language) { intro.value = false }
             return
         }
         StartupRoute.RESTORING -> {
@@ -343,7 +343,7 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         language = language,
         header = {
             CompositionLocalProvider(LocalAppNavigation provides navigation) {
-                HomeHeader(language == "zh", null, false, changeLanguage)
+                HomeHeader(language == "zh", null, false, changeLanguage, languageCode = language)
             }
         },
         onExpired = {

@@ -58,12 +58,42 @@ val hasExternalReleaseSigning = when (providedSigningCount) {
         if (!storeFile.isFile) {
             error("External release signing misconfigured (fail-closed): keystore file does not exist at '$releaseStoreFilePath'")
         }
+        val alias = requireNotNull(releaseKeyAlias).trim()
+        val storePass = requireNotNull(releaseStorePassword)
+        val keyPass = requireNotNull(releaseKeyPassword)
+        if (storeFile.name.equals("debug.keystore", ignoreCase = true) ||
+            alias.equals("androiddebugkey", ignoreCase = true) ||
+            (storePass == "android" && keyPass == "android")
+        ) {
+            error("Fail-closed: Release build must NEVER be signed with Android debug keystore or androiddebugkey")
+        }
         true
     }
     else -> {
         val missing = releaseSigningEntries.filterValues { it.isNullOrBlank() }.keys.joinToString(", ")
         error("External release signing partially configured (fail-closed). Missing required properties/env vars: $missing")
     }
+}
+
+val rawVersionCode = (providers.gradleProperty("g2cVersionCode").orNull ?: System.getenv("G2C_ANDROID_VERSION_CODE"))?.trim()
+val resolvedVersionCode = if (rawVersionCode.isNullOrEmpty()) {
+    1
+} else {
+    val parsed = rawVersionCode.toIntOrNull()
+    if (parsed == null || parsed < 1) {
+        error("Unsafe G2C_ANDROID_VERSION_CODE '$rawVersionCode': must be a positive integer >= 1")
+    }
+    parsed
+}
+val allowedVersionNameRe = Regex("^[0-9]+\\.[0-9]+\\.[0-9]+(-[a-zA-Z0-9.-]+)?$")
+val rawVersionName = (providers.gradleProperty("g2cVersionName").orNull ?: System.getenv("G2C_ANDROID_VERSION_NAME"))?.trim()
+val resolvedVersionName = if (rawVersionName.isNullOrEmpty()) {
+    "1.0.0-mvp"
+} else {
+    if (!allowedVersionNameRe.matches(rawVersionName)) {
+        error("Unsafe G2C_ANDROID_VERSION_NAME '$rawVersionName': must match semver X.Y.Z[-label]")
+    }
+    rawVersionName
 }
 
 val probeExamples by tasks.registering(Sync::class) {
@@ -89,15 +119,13 @@ val contractGoldenFixtures by tasks.registering(Sync::class) {
 
 android {
     namespace = "cn.go2china.android"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "cn.go2china.android.sandbox"
         minSdk = 26
-        targetSdk = 35
-        versionCode = (providers.gradleProperty("g2cVersionCode").orNull ?: System.getenv("G2C_ANDROID_VERSION_CODE"))
-            ?.toIntOrNull()?.coerceAtLeast(1) ?: 1
-        versionName = (providers.gradleProperty("g2cVersionName").orNull ?: System.getenv("G2C_ANDROID_VERSION_NAME"))
-            ?.takeIf { it.isNotBlank() } ?: "1.0.0-mvp"
+        targetSdk = 36
+        versionCode = resolvedVersionCode
+        versionName = resolvedVersionName
         buildConfigField("boolean", "G2C_COMMERCE_ESIM_ENABLED", esimCheckoutEnabled.toString())
         buildConfigField("boolean", "G2C_COMMERCE_L1_AFFILIATE_ENABLED", l1AffiliateEnabled.toString())
         buildConfigField("String", "G2C_API_HOST", "\"$defaultDebugApiHost\"")

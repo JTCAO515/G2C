@@ -8,6 +8,8 @@ import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Info
+import cn.go2china.android.i18n.G2CCopy
+import cn.go2china.android.i18n.G2CLocale
 import cn.go2china.android.shell.LocalAppNavigation
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -26,7 +28,8 @@ internal fun LioReplyActions(
 ) {
     val client = requireNotNull(page.session)
     val nav = LocalAppNavigation.current
-    fun tr(zh: String, en: String) = if (language == "zh") zh else en
+    val locale = G2CLocale.normalize(language)
+    fun tr(zh: String, en: String) = if (locale == G2CLocale.ZH) zh else en
     val jobs = rememberCoroutineScope()
     var showing by remember { mutableStateOf<Detail?>(null) }
     var loading by remember { mutableStateOf(false) }
@@ -70,12 +73,12 @@ internal fun LioReplyActions(
 
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
         if (message.status == "completed") {
-            TextButton({ request(Detail.Support) }, enabled = enabled && !loading) {
-                Text(tr("本地帮助", "Local help"))
+            TextButton({ request(Detail.Support) }, enabled = enabled && !loading, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(G2CCopy.localSupportTitle(locale))
             }
         }
-        TextButton({ request(Detail.Status) }, enabled = enabled && !loading) {
-            Text(tr("回答状态", "Reply status"))
+        TextButton({ request(Detail.Status) }, enabled = enabled && !loading, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(G2CCopy.lioReplyStatus(locale))
         }
         if (message.status == "completed") {
             IconButton({
@@ -83,13 +86,13 @@ internal fun LioReplyActions(
                     onInspect()
                     showCards = true
                 }
-            }, enabled = enabled && !loading) {
-                Icon(Icons.Default.Info, tr("回答卡片", "Answer cards"), Modifier.size(20.dp))
+            }, enabled = enabled && !loading, modifier = Modifier.size(48.dp)) {
+                Icon(Icons.Default.Info, G2CCopy.lioAnswerCards(locale), Modifier.size(20.dp))
             }
             IconButton({
                 if (client.isCurrent() && message in page.messages) nav.feedback(message.messageId)
-            }, enabled = enabled && !loading) {
-                Icon(Icons.Default.Email, tr("反馈这条回答", "Give feedback on this reply"), Modifier.size(18.dp))
+            }, enabled = enabled && !loading, modifier = Modifier.size(48.dp)) {
+                Icon(Icons.Default.Email, G2CCopy.lioGiveFeedback(locale), Modifier.size(18.dp))
             }
         }
     }
@@ -105,7 +108,7 @@ internal fun LioReplyActions(
     }
     AlertDialog(
         onDismissRequest = ::close,
-        title = { Text(if (support) tr("本地帮助", "Local help") else tr("回答状态", "Reply status")) },
+        title = { Text(if (support) G2CCopy.localSupportTitle(locale) else G2CCopy.lioReplyStatus(locale)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 when {
@@ -162,6 +165,6 @@ internal fun LioReplyActions(
                 }
             }
         },
-        confirmButton = { TextButton(::close) { Text(tr("关闭", "Close")) } },
+        confirmButton = { TextButton(::close) { Text(G2CCopy.closeButton(locale)) } },
     )
 }

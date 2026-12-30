@@ -340,15 +340,34 @@ internal fun Toolkit.LinkButton(link: Link) {
     var failed by remember(link.url) { mutableStateOf(false) }
     OutlinedButton(onClick = {
         if (client.isCurrent()) {
-            try {
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link.url)).addCategory(Intent.CATEGORY_BROWSABLE))
-            } catch (_: ActivityNotFoundException) {
+            val official = runCatching {
+                cn.go2china.android.hk.commerce.CustomTabsL1Router.matchOfficialExclusive(
+                    venueName = link.label,
+                    destinationUrl = link.url,
+                )
+            }.getOrNull()
+            val targetUrl = official?.officialUrl ?: link.url
+            val safeHost = cn.go2china.android.hk.lio.verifiedPublicHttpsHost(targetUrl)
+            if (safeHost == null) {
                 failed = true
-            } catch (_: SecurityException) {
-                failed = true
+            } else {
+                val launched = CustomTabsLauncher.launch(
+                    context,
+                    cn.go2china.android.hk.commerce.L1LinkResolution.OpenCustomTab(
+                        url = targetUrl,
+                        host = safeHost,
+                        partnerId = null,
+                        officialOnly = official != null,
+                        affiliateActive = false,
+                        disclosureRequired = false,
+                    ),
+                )
+                if (!launched) failed = true
             }
         }
-    }, enabled = !nav.isProbe) { Text(t("外部打开 ", "Open externally · ") + link.label) }
+    }, enabled = !nav.isProbe, modifier = Modifier.heightIn(min = 48.dp)) {
+        Text(t("外部打开 ", "Open externally · ") + link.label)
+    }
     if (nav.isProbe) Note(t("离线演示不打开外部链接。", "External links are off in the offline preview."))
     if (failed) Text(t("无法打开链接", "Unable to open link"))
 }

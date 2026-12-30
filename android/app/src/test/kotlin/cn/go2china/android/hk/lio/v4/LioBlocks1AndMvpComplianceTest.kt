@@ -240,7 +240,7 @@ class LioBlocks1AndMvpComplianceTest {
             partnerIds = mapOf("klook" to "aid-test-99"),
             subIdSecret = "test-secret",
         )
-        assertEquals(10, CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES.size)
+        assertEquals(30, CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES.size)
         for (rule in CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES) {
             val pick = LioBlocks1Parser.parseBlock(
                 JsonParser.parseString(
