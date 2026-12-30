@@ -103,7 +103,7 @@ EXPECTED_TOTAL_DOMAINS = 16
 EXPECTED_TOTAL_FILES = 122
 EXPECTED_TOTAL_ENTRIES = 1918
 EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 1715, 'community_experience': 203}
-EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 1642, 'S2': 73, 'S3': 203}
+EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 1641, 'S2': 74, 'S3': 203}
 
 WAVE2_NEW_CITY_PAIRS: tuple[tuple[str, str], ...] = (
     ('chaka', '茶卡'),
@@ -237,6 +237,14 @@ def test_wave2_457_entries_schema_zero_dup_zero_s3_zero_ota_wiki_shortener_track
             assert eid not in seen_entry_ids, f'duplicate entry id: {eid}'
             seen_entry_ids.add(eid)
 
+            # Global R1 hygiene: zero plaintext `http://` anywhere across all 1,918 entries,
+            # and zero `thepaper.cn` source elevated to S1 across all 122 packs.
+            assert 'http://' not in json.dumps(entry, ensure_ascii=False), f'{eid}: plaintext http:// forbidden'
+            for src in entry['sources']:
+                host_all = (urlsplit(src['url']).hostname or '').lower().rstrip('.')
+                if host_all == 'thepaper.cn' or host_all.endswith('.thepaper.cn'):
+                    assert src['tier'] != 'S1', f'{eid}: thepaper.cn must not be tier S1 ({src["url"]})'
+
             if not is_wave2:
                 continue
 
@@ -268,7 +276,7 @@ def test_wave2_457_entries_schema_zero_dup_zero_s3_zero_ota_wiki_shortener_track
 
     assert len(seen_entry_ids) == EXPECTED_TOTAL_ENTRIES
     assert wave2_checked == 457
-    assert wave2_tiers == {'S1': 445, 'S2': 12, 'S3': 0}
+    assert wave2_tiers == {'S1': 444, 'S2': 13, 'S3': 0}
     assert wave2_urls >= 900
 
 
@@ -347,6 +355,35 @@ def test_wave2_zero_bare_chinese_in_actionable_steps_en_and_compliance_boundarie
     assert leshan['source_tier'] == 'S2'
     assert leshan['sources'][0]['tier'] == 'S1' and 'leshan.gov.cn' in leshan['sources'][0]['url']
     assert all(s['tier'] == 'S2' for s in leshan['sources'] if 'hi-leshan.com' in s['url'])
+
+    # 5. R1 P1-1: thepaper.cn downgraded to S2 and ordered after S1 on Changbai/Huanglong; Huangguoshu entry_tier=S2.
+    for s1_eid in ('booking_s1.baishan.changbai-mountain', 'booking_s1.aba.huanglong-scenic-area'):
+        e = dk.get_entry_by_id(s1_eid, as_of='2026-12-30')
+        assert e is not None and e['source_tier'] == 'S1'
+        tiers = [s['tier'] for s in e['sources']]
+        assert tiers == sorted(tiers, key=lambda t: (0 if t == 'S1' else 1)), (s1_eid, tiers)
+        assert all(s['tier'] == 'S2' for s in e['sources'] if 'thepaper.cn' in s['url'])
+    hgs = dk.get_entry_by_id('booking_s1.anshun.huangguoshu-waterfall', as_of='2026-12-30')
+    assert hgs is not None and hgs['source_tier'] == 'S2'
+    assert all(s['tier'] == 'S2' for s in hgs['sources'])
+
+    # 6. R1 P1-2: Liangzhu fail-closed official_only=True; Shanghai Museum People's Square cross-refs booking_rules.museum.shanghai-museum.
+    liangzhu = dk.get_entry_by_id('booking_s1.hangzhou.liangzhu-archaeological-ruins', as_of='2026-12-30')
+    assert liangzhu is not None
+    assert liangzhu['structured_facts']['official_only'] is True
+    assert liangzhu['structured_facts']['partner_links'] is False
+
+    shm = dk.get_entry_by_id('booking_s1.shanghai.museum-peoples-square', as_of='2026-12-30')
+    assert shm is not None
+    assert any('booking_rules.museum.shanghai-museum' in c for c in shm['conflicts'])
+
+    # 7. R1 P1-3: Huangshan Baiyun Hotel has zero http:// and traveler-facing warning (no internal jargon).
+    baiyun = dk.get_entry_by_id('hotel_ops.huangshan.huangshan-baiyun-hotel', as_of='2026-12-30')
+    assert baiyun is not None
+    baiyun_blob = json.dumps(baiyun, ensure_ascii=False)
+    assert 'http://' not in baiyun_blob
+    assert '主库次级链接' not in baiyun_blob
+    assert 'm.baiyunhotelhuangshan.com' in baiyun_blob
 
 
 def test_wave2_xiamen_relocation_alignment_near_review_expiries_and_cross_corpus_conflicts():

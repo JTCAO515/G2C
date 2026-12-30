@@ -4,14 +4,14 @@
   "total_domains": 16,
   "total_files": 122,
   "total_entries": 1918,
-  "corpus_sha256": "9359a4ff187693865da537c4408ebeab83b008918d4597d6621f30a63d6a7186",
+  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
   "evidence_counts": {
     "official_fact": 1715,
     "community_experience": 203
   },
   "source_tier_counts": {
-    "S1": 1642,
-    "S2": 73,
+    "S1": 1641,
+    "S2": 74,
     "S3": 203
   },
   "domains": [
@@ -131,7 +131,7 @@
             "official_fact": 64,
             "community_experience": 0
           },
-          "sha256": "79df9a345730f7b0a439ce7330616e0e83bb09d675c060969c3756e9ed3b6a33"
+          "sha256": "42fd58bbc4794014fc8e3046441b596eb0d9db2305048cbe1ffc03575bc736ce"
         },
         {
           "path": "attractions-booking-master/codex-ext-a.v1.json",
@@ -587,7 +587,7 @@
             "official_fact": 13,
             "community_experience": 0
           },
-          "sha256": "6139e379d8a9fba3ced89d6c526a19c66df61dc57d424163f213eb2ad03ebd5b"
+          "sha256": "a457ef3a4db4c22a430809c3a6ff8cb97387de75d6bdcd3a8bbed7424141342c"
         },
         {
           "path": "experiences-nightlife-family/codex-wave6-f.v1.json",
@@ -935,7 +935,7 @@
             "official_fact": 27,
             "community_experience": 0
           },
-          "sha256": "3e4c0549a4f46bb1cf6eb8c3de9f5bbc74aa4c374468e201f1612c7f7098b6d2"
+          "sha256": "a8f0492f5fcf881d3cb038604a00abe93e63dfeba0be037efd6b40539f93391c"
         },
         {
           "path": "living-and-expat-ops/kb35-hotels-northwest-silkroad.v1.json",

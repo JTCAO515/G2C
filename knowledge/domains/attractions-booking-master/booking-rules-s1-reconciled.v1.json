@@ -874,7 +874,8 @@
       ],
       "conflicts": [
         "旧库 requirement 标为 booking_or_on_site 且参考2025年散客免预约政策：现根据上博官网实时公告，2026-07-09 至 2027-11-14 全馆为收费特展，所有观众均须购票，已更正为 requirement='required'。",
-        "商业分销网摘提及约148元成人票价，但本次未在 S1 官方页查实精确票价体系，故 ticket_price_cny 严格置 null 并列入 needs_recheck_fields。"
+        "商业分销网摘提及约148元成人票价，但本次未在 S1 官方页查实精确票价体系，故 ticket_price_cny 严格置 null 并列入 needs_recheck_fields。",
+        "跨库 ADR-0018 边界说明：同库常规条目 booking_rules.museum.shanghai-museum（含上海博物馆东馆常设展免费预约口径）执行 official_only=true、partner_links=false；而本条人民广场馆 2026-07-09 至 2027-11-14 收费特展期由馆方预约首页 reservation.shanghaimuseum.net 明文并列授权 Trip.com（携程国际版）售票，故仅限人民广场馆特展期受控标注 partner_links=true，严禁外推至东馆或其他免费公立常设展。"
       ],
       "needs_recheck_fields": [
         "window_days",
@@ -1672,7 +1673,7 @@
         ]
       },
       "actionable_steps_zh": [
-        "计划参访日前1至7天，在微信或支付宝搜索「良渚古城」官方小程序（或经合规渠道）实名预约「良渚古城遗址公园」门票（成人全价60元；勿错选成「良渚博物院」）。",
+        "计划参访日前1至7天，在微信或支付宝搜索「良渚古城」官方小程序实名预约「良渚古城遗址公园」门票（成人全价60元；勿错选成「良渚博物院」）。",
         "若行程同时涵盖「良渚博物院」（免费），务必分开提交博物院预约且注意博物院逢非节假日周一闭馆，而遗址公园周一正常开放。",
         "参观当日于16:00停止入园前抵达访客中心；持外籍护照者携护照原件与预约凭证前往人工服务窗口由工作人员协助核验取票，再按需现场购买园内观光车票。",
         "如不能成行请在参观日前线上退票，避免连续3次退票或3次爽约触发90天预约限制。"
@@ -1717,12 +1718,12 @@
           "passport_required": true,
           "online_booking_supported": true,
           "entry_mode": "manual_service_window_passport_assist_ticket",
-          "channel_zh": "官网 Visit 页第7条明文规定：持护照等非身份证件的访客可在访客中心人工服务窗口由工作人员协助核验取票入园（线上可通过官方微信/支付宝小程序或合规渠道预约）。",
-          "channel_en": "Rule VII on the official Visit page explicitly states visitors holding non-Chinese ID documents such as passports can obtain/verify tickets at the Manual Service Window with staff assistance after reserving via WeChat/Alipay mini-programs or authorized channels."
+          "channel_zh": "官网 Visit 页第7条明文规定：持护照等非身份证件的访客可在访客中心人工服务窗口由工作人员协助核验取票入园（线上请通过官方微信/支付宝「良渚古城」小程序预约）。",
+          "channel_en": "Rule VII on the official Visit page explicitly states visitors holding non-Chinese ID documents such as passports can obtain/verify tickets at the Manual Service Window with staff assistance after reserving via the official '良渚古城' WeChat/Alipay mini-programs."
         },
-        "official_only": false,
-        "partner_links": true,
-        "adr0018_rationale_zh": "良渚古城遗址公园为收费世界遗产公园，官网 S1 原文明确载明可通过官方微信/支付宝小程序「or other channels」购票，且无禁止第三方分销禁令；依 ADR-0018 可允许合规伙伴链接，同时优先推荐官方「良渚古城」小程序原价渠道。",
+        "official_only": true,
+        "partner_links": false,
+        "adr0018_rationale_zh": "严格遵循 ADR-0018 fail-closed 商业中立原则并与主干 knowledge/attractions/booking-rules.v1.json（PR #3751）保持跨库一致：良渚古城遗址公园（世界文化遗产）设为 official_only=true、partner_links=false，仅引导官方良渚遗址官网（liangzhusite.com）、微信/支付宝「良渚古城」小程序及访客中心人工窗口原价购票。",
         "official_url_2026": "https://www.liangzhusite.com/class/2/index.html",
         "official_channel": {
           "name_zh": "良渚遗址官网（liangzhusite.com）/ 微信与支付宝「良渚古城」小程序",
@@ -6609,12 +6610,6 @@
       },
       "sources": [
         {
-          "url": "https://www.thepaper.cn/newsDetail_forward_31377093",
-          "publisher": "澎湃号·政务（长白山景区官方购票服务与帮助，2025-08-12）",
-          "tier": "S1",
-          "excerpt": "提前7日实名购票，每日18:00更新新预售库存、18:30返还退票库存；南坡5月1日开放、4月24日18时开售；门票仅限当日当次有效；护照购票无需换票，持护照原件与带证件号电子二维码入区；详列北/西/南坡票价。"
-        },
-        {
           "url": "https://www.changbaishan.gov.cn/hdjl/zfsqpt/jlszbsbhkfqglwyh/sqck/blhf/202309/t20230912_259549.html",
           "publisher": "吉林省长白山保护开发区管理委员会官网",
           "tier": "S1",
@@ -6625,6 +6620,12 @@
           "publisher": "长白山旅游股份有限公司官网",
           "tier": "S1",
           "excerpt": "北、西、南景区分别独立游览与乘车集散。"
+        },
+        {
+          "url": "https://www.thepaper.cn/newsDetail_forward_31377093",
+          "publisher": "澎湃号·政务（长白山景区官方购票服务与帮助，2025-08-12）",
+          "tier": "S2",
+          "excerpt": "提前7日实名购票，每日18:00更新新预售库存、18:30返还退票库存；南坡5月1日开放、4月24日18时开售；门票仅限当日当次有效；护照购票无需换票，持护照原件与带证件号电子二维码入区；详列北/西/南坡票价。"
         }
       ],
       "conflicts": [
@@ -6761,7 +6762,7 @@
         "guiyang"
       ],
       "evidence_type": "official_fact",
-      "source_tier": "S1",
+      "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-30",
       "expires_on": "2027-01-29",
@@ -6850,19 +6851,19 @@
         {
           "url": "https://www.thepaper.cn/newsDetail_forward_32638681",
           "publisher": "澎湃号·政务（安顺旅游集团2026年2月20日官方提示）",
-          "tier": "S1",
+          "tier": "S2",
           "excerpt": "实行「无预约、不旅游」，在微信或支付宝「安旅通」实名预约，最早提前15天、最晚提前1天；第三方平台购票须再登「安旅通」约水帘洞。"
         },
         {
           "url": "https://www.thepaper.cn/newsDetail_forward_33345329",
           "publisher": "澎湃号·政务（黄果树景区2026年6月9日公告）",
-          "tier": "S1",
+          "tier": "S2",
           "excerpt": "水帘洞每日限流6000人分时预约且当日有效；黄果树景区门票10天有效，未约到水帘洞仍可正常游览大瀑布、天星桥、陡坡塘。"
         },
         {
           "url": "https://www.thepaper.cn/newsDetail_forward_33431546",
           "publisher": "澎湃号·政务（安顺旅游集团2026年6月22日公告）",
-          "tier": "S1",
+          "tier": "S2",
           "excerpt": "2026年6月22日起检票07:00-17:00（7-8月06:30起），线下窗口售票06:30-16:00；再次重申提前1-15天通过「安旅通」预约，服务热线400-800-9998。"
         },
         {
@@ -7384,7 +7385,7 @@
         {
           "url": "https://www.thepaper.cn/newsDetail_forward_29702145",
           "publisher": "黄龙国家级风景名胜区管理局官方政务号（澎湃政务《黄龙景区关于冬季旅游接待的通告》）",
-          "tier": "S1",
+          "tier": "S2",
           "excerpt": "冬季旅游期间（当年12月16日起至次年3月31日）黄龙主景区日承载量13,000人次、实行当日二次入园免费政策（步行入口处办理）；实行「实名、预约、限量、错峰」措施；载明票务0837-7249188、索道运行0837-7249666与年度索道检修安排。"
         },
         {

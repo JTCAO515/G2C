@@ -1412,7 +1412,7 @@
       ],
       "pitfalls_or_warnings": [
         "山顶酒店（海拔约 1,700 米）车辆无法直达且无任何酒店机场/高铁班车；若错过当日索道末班时间将无法当日抵达入住！",
-        "主库次级链接 http://m.baiyunhotelhuangshan.com/ja/ 为 HTTP 第三方代理订房站（标注 Booking Website / Online booking discount），非官方 S1 源，请勿作为政策依据。",
+        "注意防范第三方代理订房站：域名 m.baiyunhotelhuangshan.com 为非加密第三方代理站（标注 Booking Website / Online booking discount），并非酒店官网，请勿作为预订或政策依据，一切条款请以黄山旅游官方门户 hstd.com 为准。",
         "黄山旅游官网（hstd.com）未公开入离时间、外卡支持、押金、行李寄存、早餐价格、加床、无障碍、连通房、英文服务与宠物政策，务必行前致电核实。"
       ],
       "structured_facts": {
@@ -1476,7 +1476,7 @@
         }
       ],
       "conflicts": [
-        "Main repo secondary source http://m.baiyunhotelhuangshan.com/ja/ is an HTTP-only third-party booking affiliate site ('Booking Website, Online booking discount') and excluded from S1 provenance; official S1 operator URL is https://www.hstd.com/core/bybg.html."
+        "Third-party affiliate domain m.baiyunhotelhuangshan.com (non-HTTPS site labeled 'Booking Website, Online booking discount') is excluded from S1 provenance; official S1 operator URL is https://www.hstd.com/core/bybg.html."
       ],
       "needs_recheck_fields": [
         "check_in_time",
