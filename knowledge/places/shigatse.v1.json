@@ -162,7 +162,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.351667,
+          "lng": 89.306944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1083293",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -226,7 +237,18 @@
       "intro_long_en": "Built beneath Gyantse Dzong in the early 15th century, Pelkor Chöde remarkably houses chapels of the Sakya, Shalu, and Gelugpa orders within a single walled compound. Its centerpiece Gyantse Kumbum is Tibet's largest chorten, packed with dozens of mural-lined shrines.",
       "visit_minutes": 120,
       "best_time_zh": "4-10月沿拉萨—江孜—日喀则南线顺游；上午顺光拍摄十万佛塔金顶与身后宗山古堡极佳。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.923931,
+          "lng": 89.595324
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1785045",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -333,7 +355,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.223333,
+          "lng": 88.911944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q17499024",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -456,7 +489,18 @@
       "intro_long_en": "Situated in Sakya County off the Friendship Highway toward Everest, Sakya Monastery resembles a formidable medieval citadel striped in the Sakyapa colors of grey, white, and red. Inside, towering timber pillars frame an extraordinary wall of tens of thousands of ancient Buddhist manuscripts and Yuan-era murals.",
       "visit_minutes": 120,
       "best_time_zh": "4-10月气候适宜；适合在日喀则前往定日/珠峰的陆路途中顺访。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.904761,
+          "lng": 88.017821
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1585564",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -517,7 +561,18 @@
       "intro_long_en": "Located 20 km southeast of Shigatse, Shalu Monastery was rebuilt with Yuan imperial patronage by both Han and Tibetan artisans—producing green-glazed sweeping Chinese tiled roofs atop traditional Tibetan courtyard walls and exquisite early murals.",
       "visit_minutes": 75,
       "best_time_zh": "适合在江孜往返日喀则途中绕道顺访；殿内壁画光线幽暗，严禁使用闪光灯。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.127321,
+          "lng": 88.993076
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q25681",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -580,7 +635,18 @@
       "intro_long_en": "Founded in 1447 against the southern hillside of Nyima Mountain, Tashilhunpo Monastery is the historic seat of the Panchen Lama and the spiritual heart of Tsang (western Tibet). Its gilded rooftops enclose the monumental 26.2-meter Maitreya Buddha Hall, Panchen Lama stupa chapels, and vast assembly courtyards.",
       "visit_minutes": 150,
       "best_time_zh": "上午09:00-11:30入寺避开中午佛殿午休时段；顺时针绕行转经道，殿内严禁未经许可拍照并须着装端庄。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.26706,
+          "lng": 88.870511
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q877445",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -631,7 +697,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.60444,
+          "lng": 86.80099
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q107723739",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -710,6 +710,7 @@
       "domain": "transit_hubs_240h",
       "subtopic": "hainan_regional_visa_free",
       "cities": [
+        "hainan",
         "haikou",
         "sanya"
       ],

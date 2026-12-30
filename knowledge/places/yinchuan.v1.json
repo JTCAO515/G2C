@@ -45,7 +45,18 @@
       "hotel_class": null,
       "accepts_foreigners": true,
       "foreign_service": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.482128,
+          "lng": 106.222547
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404210",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -159,7 +170,18 @@
       "intro_long_en": "Located beside People's Square across from Jinfeng District's leading international hotels, Ningxia Museum presents indispensable context before visiting the Western Xia Tombs—highlighted by the gilded bronze ox, Silk Road Sogdian stone reliefs, and Helan Mountain petroglyph displays.",
       "visit_minutes": 150,
       "best_time_zh": "周二至周五上午入馆，暑期及节假日须提前数日预约",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.4845,
+          "lng": 106.2307
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q27490888",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -273,7 +295,18 @@
       "intro_long_en": "Backed by the stark peaks of the Helan Mountains, the Xixia Imperial Tombs preserve nine imperial mausoleums and hundreds of satellite tombs of the Tangut Western Xia Dynasty (1038–1227). Newly inscribed as China's 60th UNESCO World Heritage Site (WHC #1736), the site pairs an outstanding museum with monumental pyramid-like earthen tomb mounds.",
       "visit_minutes": 180,
       "best_time_zh": "下午15:30后参观，斜阳映照贺兰山与三号陵夯土陵台质感绝佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 38.435035,
+          "lng": 105.987167
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1069411",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

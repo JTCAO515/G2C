@@ -46,7 +46,18 @@
       "intro_short_en": "Flagship offshore duty-free megamall near Xinhai Port, open to foreign passport holders.",
       "intro_long_zh": "位于秀英区海色路5号的cdf海口国际免税城汇聚数百个国际奢品、美妆、腕表及威士忌品牌，内部「天际秘林」中庭极具建筑感。乘飞机、火车或轮渡离岛但不离境的国内外旅客凭护照及离岛行程可享海南离岛免税，支持美兰机场、新海港、海口站提货或合规邮寄。",
       "intro_long_en": "At 5 Haise Road beside Xinhai Port, cdf Haikou International Duty-Free pairs dramatic atrium architecture with hundreds of luxury, beauty, watch, and spirits boutiques. Departing domestic and foreign travelers with a passport and confirmed air/rail/ferry ticket off Hainan can shop duty-free for port pickup or eligible delivery.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 20.049533,
+          "lng": 110.158411
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q121103517",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -109,7 +120,18 @@
         "Haikou East is over 20 km from Haikou Station; always show drivers 海口东站 and verify your 12306 ticket.",
         "Carry the original passport used to book; use the staffed gate if automated scanners cannot read it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 19.98571,
+          "lng": 110.33863
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11150372",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -174,7 +196,18 @@
         "Most island-ring trains to Sanya depart from Haikou East, not here—double-check your 12306 station name.",
         "Cross-strait trains split and roll onto ferries at South Port; brief power/AC pauses during boarding are normal."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 20.029444,
+          "lng": 110.1575
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11150388",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -238,7 +271,18 @@
       "intro_long_en": "At 76 Guoxing Avenue, Hainan Provincial Museum showcases South China Sea shipwreck ceramics (Huaguang Reef No. 1), Li ethnic brocade, and Hainan's maritime history. Individual visitors enter free without advance booking upon showing a valid original ID or passport.",
       "visit_minutes": 150,
       "best_time_zh": "周二至周日上午开馆后或午后避暑时段，避开周一闭馆日",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 20.0175,
+          "lng": 110.374722
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11150077",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -437,7 +481,18 @@
         "Confirm whether your flight departs from T1 or T2 beforehand; shuttle buses connect both terminals.",
         "If picking up Hainan offshore duty-free purchases airside, allow extra time after security and keep your passport ready."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 19.934722,
+          "lng": 110.458889
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1143116",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -499,7 +554,18 @@
       "intro_long_en": "Set inside Mission Hills Haikou, this large-scale movie backlot lets visitors stroll through meticulously built Republican-era, Nanyang-style, and historic Beijing streetscapes with live period performances and retro photo spots.",
       "visit_minutes": 180,
       "best_time_zh": "下午15:00入园兼顾日光建筑与夜间亮灯氛围",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 19.921944,
+          "lng": 110.340278
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q16895506",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -686,7 +752,18 @@
       "intro_long_en": "About 15 km southwest of downtown, this Global Geopark preserves dormant Quaternary craters, basalt lava formations, and lush tropical foliage. Stone trails wind down into Ma'anling Crater and up to Haikou's highest lookout overlooking the Qiongzhou Strait.",
       "visit_minutes": 150,
       "best_time_zh": "上午08:30-11:00，避开热带午后高温与阵雨",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 19.933028,
+          "lng": 110.221343
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q8535635",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -749,7 +826,18 @@
       "intro_long_en": "Designed with organic concrete curves and ocean-facing portholes along Haikou Bay, the Wormhole Library is Haikou's signature contemporary landmark. Indoor reading entry is free via advance booking (closed Mondays), while the surrounding sunset lawn is open freely anytime.",
       "visit_minutes": 90,
       "best_time_zh": "日落前1小时抵达海口湾草坪，可顺沿外滩步道散步至世纪大桥",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 20.0487,
+          "lng": 110.3121
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q133809051",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -810,7 +898,18 @@
       "intro_long_en": "Known as the 'First Pavilion of Hainan,' this tranquil complex of red-timber halls, courtyards, and steles commemorates five Tang and Song officials exiled to the island—alongside a dedicated shrine to Song dynasty poet Su Dongpo.",
       "visit_minutes": 90,
       "best_time_zh": "上午或傍晚清凉时段，可与海南省博物馆顺路同游",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 20.01,
+          "lng": 110.355278
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q826816",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

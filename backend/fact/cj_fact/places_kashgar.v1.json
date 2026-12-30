@@ -290,7 +290,18 @@
       "intro_long_en": "Dating to 1442 at the heart of Kashgar's main square, Xinjiang's largest historic mosque pairs an iconic ochre-yellow arched facade with shaded poplar courtyards and a pillared prayer hall. Dress modestly, avoid midday prayers (~14:00-16:30) and Friday Jumu'ah hours, and stay quiet inside.",
       "visit_minutes": 60,
       "best_time_zh": "上午10:30-13:30或下午16:30-19:00错峰参观，避开礼拜时段与周五主麻",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.47227,
+          "lng": 75.984106
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1325825",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -412,7 +423,18 @@
         "Arrive 45-60 minutes before departure for staffed passport inspection and thorough security screening.",
         "Book Urumqi-Kashgar soft-sleeper berths well in advance on 12306 during peak June-October months."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.491944,
+          "lng": 76.046111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q800996",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

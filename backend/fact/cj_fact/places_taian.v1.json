@@ -55,7 +55,18 @@
       "intro_long_en": "Enclosed by fortress-like red walls in downtown Tai'an, Dai Temple served as the ceremonial staging palace for emperors preparing to ascend Mount Tai. Its centerpiece Tiankuang Hall preserves monumental Song-dynasty wall paintings, while the courtyards shelter ancient cypresses and priceless stelae including Qin-dynasty engravings.",
       "visit_minutes": 90,
       "best_time_zh": "建议安排在登山前一日或上午参观，出北门（厚载门）即可顺古御道走向红门",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.195,
+          "lng": 117.125
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q569025",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

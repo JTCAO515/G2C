@@ -576,7 +576,7 @@
       "needs_recheck_fields": []
     },
     {
-      "id": "policies_safety.visa.hainan-59-countries-30d-and-hk-macao-144h",
+      "id": "policies_safety.visa.hainan-81-countries-30d-and-hk-macao-144h",
       "domain": "policies_safety",
       "subtopic": "visa_regional_hainan_cruise",
       "cities": ["hainan", "sanya", "haikou"],
@@ -586,68 +586,81 @@
       "checked_on": "2026-12-29",
       "expires_on": "2027-01-28",
       "update_cadence": "monthly",
-      "title_zh": "海南 59 国 30 天免签与港澳外国旅游团入境海南 144 小时免签政策",
-      "title_en": "Hainan 59-Country 30-Day Visa-Free Policy & HK/Macao 144-Hour Tour Group Entry",
-      "summary_zh": "中国对 59 个国家（含美国、加拿大、英国、澳大利亚、新西兰、日韩、俄罗斯及多数欧洲国家）持普通护照人员实施入境海南免签 30 天政策：自 2024 年 2 月起事由已扩大至旅游、商贸、访问、探亲、医疗、会展、体育竞技（不含工作、学习），可从海南任一对外开放口岸（海口美兰、三亚凤凰等）直飞、经港澳/第三国中转或乘邮轮免签入境，停留期自入境次日零时起算 30 天，活动范围严格限于海南省行政区域。另对与中国建交国家公民经港澳合法旅行社组团（2 人及以上）入境海南实施 144 小时（6 天）免签。",
-      "summary_en": "Ordinary passport holders from 59 countries (including the US, Canada, UK, Australia, New Zealand, Japan, South Korea, Russia, and most European states) may enter Hainan visa-free for up to 30 days (counted from 00:00 the next day) for tourism, business/trade, visits, family visits, medical treatment, exhibitions, or sports competitions (excluding work and study). Entry is allowed via any open port in Hainan (direct flights, transit via HK/Macao/third countries, or cruises), but travel is strictly limited to Hainan Province. Separately, 2+ person tour groups of nationals from countries with diplomatic ties to China organized by HK/Macao registered travel agencies receive 144-hour visa-free entry to Hainan.",
+      "title_zh": "海南 81 国 30 天免签（NIA 2026年第9号公告，叠加全国免签共108国）与港澳旅游团 144 小时免签",
+      "title_en": "Hainan 81-Country 30-Day Visa-Free Policy (NIA Notice No. 9 of 2026; 108 Combined) & HK/Macao 144-Hour Group Entry",
+      "summary_zh": "依据国家移民管理局 2026 年第 9 号公告，自 2026 年 12 月 18 日起，海南专项 30 天入境免签政策在原 61 国基础上新增 20 国扩大至 81 国（叠加全国双边互免及单方面免签后共 108 国可免签入境海南，含美国、加拿大、英国、澳大利亚、新西兰、日韩、俄罗斯及多数欧洲国家等）。事由涵盖旅游、商贸、访问、探亲、医疗、会展、体育竞技（不含工作、学习），可从海南任一对外开放口岸（海口美兰、三亚凤凰等）直飞、经境外中转或乘邮轮免签入境，停留期自入境次日零时起算 30 天，活动范围严格限于海南省行政区域；另自 2027 年 2 月 1 日起允许适用海南免签外国人经广州白云机场 24 小时内中转往返海南。同时并行港澳外国旅游团（2 人及以上）入境海南 144 小时免签政策。",
+      "summary_en": "Under National Immigration Administration (NIA) Announcement No. 9 of 2026 effective December 18, 2026, Hainan's dedicated 30-day visa-free entry policy expanded by 20 countries to 81 countries (108 countries total when combined with China's nationwide bilateral and unilateral visa-free policies, including the US, Canada, UK, Australia, New Zealand, Japan, South Korea, Russia, and most European states). Entry covers tourism, business/trade, visits, family visits, medical treatment, exhibitions, and sports competitions (excluding work and study) via any open port in Hainan, counted for 30 days from 00:00 the day after entry and strictly limited to Hainan Province. Effective February 1, 2027, eligible Hainan visa-free travelers may also transit via Guangzhou Baiyun Airport within 24 hours. Separately, 2+ person tour groups of nationals from countries with diplomatic ties to China organized by HK/Macao registered travel agencies receive 144-hour visa-free entry to Hainan.",
       "applicability": {
-        "who": "59 国普通护照个人/团体旅客（30 天）；或建交国公民经港澳正规旅行社组团（144 小时）",
-        "when": "现行长期政策",
+        "who": "81 国海南专项免签普通护照旅客（叠加全国免签共 108 国，30 天）；或建交国公民经港澳正规旅行社组团（144 小时）",
+        "when": "81 国扩容自 2026-12-18 起生效；经广州白云机场 24 小时中转自 2027-02-01 起生效",
         "conditions": [
-          "30 天免签：59 国普通护照，从海南对外开放口岸入境，不含工作或学习",
+          "30 天免签：81 国海南专项免签名单（或全国免签合计 108 国）普通护照，从海南对外开放口岸入境，不含工作、学习或新闻采访",
           "144 小时免签：须经香港/澳门合法注册旅行社组团（≥2 人），整团入境与出境海南"
         ],
         "limitations": [
-          "活动范围严格限定在海南省行政区域内；若仅凭海南 59 国免签入境，严禁擅自乘机/乘船前往北京、上海、广州等内地其他省市",
-          "如需从海南离岛前往中国内地其他城市，必须提前向公安出入境部门申请签证或本身适用 50 国单方面免签/有效中国签证"
+          "活动范围严格限定在海南省行政区域内；若仅凭海南 81 国专项免签入境，严禁擅自乘机/乘船前往北京、上海、广州等内地其他省市",
+          "在 2027-02-01 广州白云机场中转新政落地前，仅持海南专项免签者须直飞或经境外中转入境海南口岸；如需离岛前往中国内地其他城市，必须提前向公安出入境部门申请签证或本身适用 50 国单方面免签/双边互免/有效中国签证"
         ]
       },
       "actionable_steps_zh": [
-        "美国等不在 50 国全国单方面免签内但在海南 59 国名单内的旅客，若仅游览三亚/海口，可直接利用海南 30 天免签直飞或经港澳转机抵达。",
-        "抵达前核实返程或离岛机票直接飞往境外（含港澳），不要规划凭海南免签再飞往内地其他省份。",
+        "美国等不在 50 国全国单方面免签内但在海南 81 国名单内的旅客，若仅游览三亚/海口，可直接利用海南 30 天免签直飞或经港澳/第三国转机抵达（2027-02-01 起亦可评估经广州白云机场 24 小时内中转）。",
+        "抵达前核实返程或离岛机票直接飞往境外（含港澳），不要规划凭海南专项免签再飞往内地其他省份。",
         "如临时决定离岛前往中国内地其他省市，须事先向海南当地公安机关出入境管理部门咨询并办妥相应签证手续。"
       ],
       "actionable_steps_en": [
-        "Travelers from countries on Hainan's 59-country list (such as the US) visiting only Hainan can fly directly or transit via Hong Kong/Macao into Haikou or Sanya visa-free for up to 30 days.",
+        "Travelers from countries on Hainan's 81-country list (such as the US) visiting only Hainan can fly directly or transit via Hong Kong/Macao/third countries into Haikou or Sanya visa-free for up to 30 days (and from Feb 1, 2027 may also utilize 24-hour transit via Guangzhou Baiyun Airport).",
         "Ensure your departure flight exits Hainan directly to an overseas destination (including Hong Kong or Macao) rather than another mainland province.",
         "If you need to travel onward to other mainland Chinese provinces, obtain a valid Chinese visa in advance or apply through Hainan exit-entry authorities where eligible."
       ],
       "pitfalls_or_warnings": [
         "最大误区：持美国护照用海南 30 天免签落地三亚后，试图买国内机票飞往上海或北京——机场登机或出入境核查将直接受阻且涉嫌越界违法停留。",
-        "注意：网上部分第三方站点声称海南免签为 61 国，但截至本次核验，NIA 与外交部驻港公署官方页面均标明 59 国，请以 NIA 官网最新清单为准。"
+        "注意：网上大量 2024–2026 年旧攻略仍写作“59 国”或“61 国”；依据 NIA 2026 年第 9 号公告，自 2026-12-18 起海南专项免签已正式扩至 81 国（叠加全国免签共 108 国），出行前请以 NIA 官网最新清单为准。"
       ],
       "structured_facts": {
-        "hainan_individual_eligible_countries": 59,
+        "hainan_individual_eligible_countries": 81,
+        "dedicated_hainan_countries_count": 81,
+        "combined_national_plus_hainan_countries_count": 108,
+        "latest_expansion_announcement": "NIA Announcement No. 9 of 2026 (2026年第9号)",
+        "latest_expansion_effective_date": "2026-12-18",
+        "can_airport_24h_transfer_effective_date": "2027-02-01",
         "hainan_individual_max_stay_days": 30,
         "hainan_individual_purposes": ["tourism", "business_trade", "visits", "family_visits", "medical", "exhibitions", "sports"],
         "hainan_hk_macao_group_max_stay_hours": 144,
         "hainan_hk_macao_group_min_size": 2,
-        "geographic_restriction": "Hainan Province only"
+        "geographic_restriction": "Hainan Province only",
+        "official_only": true,
+        "partner_links": false
       },
       "sources": [
         {
-          "url": "https://en.nia.gov.cn/n147413/c160943/content.html",
-          "publisher": "National Immigration Administration (NIA English)",
+          "url": "https://www.nia.gov.cn/News/news/content.jsp?id=1646389",
+          "publisher": "国家移民管理局官网（NIA）",
           "tier": "S1",
-          "excerpt": "NIA announcement expanding entry purposes for the 59-country 30-day visa-free policy in Hainan (effective Feb 9, 2024)."
+          "excerpt": "海南入境免签事由扩展至商贸、访问、探亲、医疗、会展、体育竞技等，限定海南省行政区域内停留不超过 30 天。"
         },
         {
-          "url": "https://hk.ocmfa.gov.cn/eng/fwxx/wgrqz/202408/t20240801_11464564.htm",
-          "publisher": "Office of the Commissioner of MFA in HKSAR",
+          "url": "https://www.nia.gov.cn/n794014/n1050176/n1050508/c1747146/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
           "tier": "S1",
-          "excerpt": "Official summary of Hainan's 59-country 30-day visa-free policy, allowed ports, and Hainan-only geographic restriction."
+          "excerpt": "海南区域性入境免签政策与全国性免签叠加便利化官方说明。"
         },
         {
-          "url": "https://en.nia.gov.cn/n147413/c166593/content.html",
+          "url": "https://www.news.cn/politics/20261217/f971798cf6ab403e865fdb7f4306535a/c.html",
+          "publisher": "新华网（引述国家移民管理局 2026 年第 9 号公告）",
+          "tier": "S2",
+          "excerpt": "自 2026 年 12 月 18 日起海南入境免签适用国家新增 20 国至 81 国（叠加全国免签共 108 国），明确 7 类事由与 30 天停留期及 2027-02-01 起广州白云机场中转便利。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147413/c166543/content.html",
           "publisher": "National Immigration Administration (NIA English)",
           "tier": "S1",
           "excerpt": "Official NIA policy for 144-hour visa-free entry to Hainan for foreign tourist groups (2+ persons) from Hong Kong and Macao."
         }
       ],
       "conflicts": [
-        "One non-official travel website claimed 61 countries for Hainan visa-free; official S1 NIA and MFA Hong Kong sources state 59 countries as of verification."
+        "2024–2026 年中部分旧网页与攻略仍标注 59 国或 61 国；国家移民管理局 2026 年第 9 号公告已于 2026-12-18 正式扩至 81 国（叠加全国免签共 108 国）。"
       ],
-      "needs_recheck_fields": ["hainan_individual_eligible_countries"]
+      "needs_recheck_fields": []
     },
     {
       "id": "policies_safety.visa.cruise-ship-tour-group-15d-13-ports",

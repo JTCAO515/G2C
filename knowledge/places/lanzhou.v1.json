@@ -107,7 +107,18 @@
       "intro_long_en": "Located across from Lanzhou Center in Qilihe District, Gansu Provincial Museum is one of Northwest China's most important museums. Its galleries showcase Neolithic Majiayao painted pottery, Silk Road trade artifacts, Buddhist art, and the celebrated Eastern Han bronze Flying Horse of Wuwei.",
       "visit_minutes": 180,
       "best_time_zh": "暑期及节假日务必提前放票时预约上午场次",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.066944,
+          "lng": 103.771944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2114104",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -212,7 +223,18 @@
       "hotel_class": null,
       "accepts_foreigners": true,
       "foreign_service": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.062445,
+          "lng": 103.839518
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404177",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -366,7 +366,18 @@
           "https://www.hilton.com/en/hotels/yntjrhi-hilton-yantai/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.53863,
+          "lng": 121.401733
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405747",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -436,7 +447,18 @@
         "Yantai has no metro—allow extra road buffer time; travelers heading straight to Penglai Pavilion or Changdao can go west directly from the airport to save backtracking.",
         "Shuttle bus schedules follow flight arrivals; for late-night landings, take an official taxi or ride-hailing car."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.66009,
+          "lng": 120.97857
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q6587733",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -501,7 +523,18 @@
       "intro_long_en": "Built in 1061 atop Danya Cliff overlooking where the Bohai and Yellow Seas meet, Penglai Pavilion ranks among China's Four Great Ancient Towers and anchors the Taoist legend of the Eight Immortals. Admission spans the multi-tiered pavilion complex, the well-preserved Ming-era Penglai Water City naval fortress, and maritime history halls.",
       "visit_minutes": 210,
       "best_time_zh": "春末至初秋晴朗上午，风小视野清；若与长岛连游建议在蓬莱留宿一晚",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.829989,
+          "lng": 120.750732
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1937908",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -628,7 +661,18 @@
       "intro_long_en": "Legend links this scenic island in Muping District to Emperor Qin Shi Huang's royal horse pastures. Accessible free via a cross-sea bridge (no ferry needed), Yangma Island's northern coast reveals dramatic sea-eroded cliffs, boardwalks, and translucent teal water on sunny days—best explored along its coastal loop by shuttle bus, e-bike, or car.",
       "visit_minutes": 210,
       "best_time_zh": "5月至10月晴朗日间（上午至午后海水阳光直射下最显蓝绿色）；避开大雾阴天与节假日午后进岛高峰",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.458333,
+          "lng": 121.610405
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15951825",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -690,7 +734,18 @@
       "intro_long_en": "Jutting into the Yellow Sea at downtown's northern tip, Yantai Mountain gave the city its name from a 1398 Ming Dynasty anti-pirate smoke-signal beacon. After Yantai opened as a treaty port in 1861, over a dozen Western nations built consulates here; today visitors stroll leafy paths past restored colonial villas, the Bing Xin Memorial Hall, and a summit lighthouse with 360-degree harbor views.",
       "visit_minutes": 105,
       "best_time_zh": "晴朗午后至日落前登高望海，顺步下山衔接朝阳街夜景",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.546803,
+          "lng": 121.396747
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15904493",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -752,7 +807,18 @@
       "intro_long_en": "At 61 Nanda Street in the downtown Cultural Center near Suochengli, Yantai Museum offers free galleries tracing Jiaodong peninsula civilization from Neolithic coastal cultures and Bronze Age artifacts through maritime defense and treaty-port transformation. Its branch Folk Museum on Yulan Street preserves a rare northern Fujian Guild Hall.",
       "visit_minutes": 100,
       "best_time_zh": "周二至周日上午或雨天避风时参观，可与步行可达的所城里街区组合半日游",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.53737,
+          "lng": 121.39204
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q48886529",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -875,7 +941,18 @@
         "Important: Yantai South Station closed for major reconstruction from Oct 28, 2025 (expected through 2027), with trains diverted to central Yantai Station and Muping Station—always double-check your station on 12306.",
         "Bring your original booking passport and use staffed gates if automated scanners cannot read it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.5475,
+          "lng": 121.3775
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15904262",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

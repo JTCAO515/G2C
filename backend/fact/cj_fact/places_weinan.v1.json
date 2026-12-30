@@ -226,7 +226,18 @@
       "intro_long_en": "Founded under Emperor Wu of the Han dynasty in downtown Huayin, Xiyue Temple rivals Beijing's Forbidden City in miniature with crenellated walls, corner watchtowers, glazed imperial roofs, and towering cypresses. Climbing Wanshou Pavilion frames an uninterrupted panorama of Mount Huashan's five peaks to the south.",
       "visit_minutes": 90,
       "best_time_zh": "安排在登华山前一日下午或下山次日上午顺游，从华山游客中心有直通车可达",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.580556,
+          "lng": 110.102222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2598395",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

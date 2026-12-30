@@ -150,7 +150,18 @@
       "hotel_class": null,
       "accepts_foreigners": true,
       "foreign_service": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.643137,
+          "lng": 101.71957
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404201",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -52,7 +52,18 @@
       "intro_long_en": "Founded in the Ming dynasty and named by Emperor Kangxi, Baoguo Temple is Mount Emei's gateway monastery at the mountain base. Rising across four courtyard tiers beside the main transit hub, it makes an easy, atmospheric half-day visit without needing a main mountain ticket.",
       "visit_minutes": 60,
       "best_time_zh": "抵达峨眉山首日下午或次日登金顶前清晨听早课，避开节假日正午",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.57046,
+          "lng": 103.44057
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11076652",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -174,7 +185,18 @@
         "Always book 'Emeishan' station—not the older 'Emei' station farther from the park.",
         "Pair Leshan Giant Buddha and Mount Emei seamlessly with a 15-minute HSR hop between stations."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.578536,
+          "lng": 103.464528
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q24834199",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -236,7 +258,18 @@
       "intro_long_en": "Carved over 90 years starting in AD 713 at the confluence of three rivers, the 71-meter Leshan Giant Buddha is the world's largest stone-carved Buddha. The CNY 80 hiking ticket includes Lingyun Temple, the narrow cliffside Nine-Turn Plank Road down to the Buddha's feet, and Mahao Cliff Tombs; river cruise tickets are separate.",
       "visit_minutes": 180,
       "best_time_zh": "早08:00前抵达北门首批走九曲栈道，大幅避开午间酷暑与数小时排队",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.546944,
+          "lng": 103.76925
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q205131",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -297,7 +330,18 @@
           "https://www.hilton.com/en/hotels/ctulshx-hampton-emeishan-scenic-area/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.561215,
+          "lng": 103.455274
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404539",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -420,7 +464,18 @@
           "https://www.marriott.com/en-us/hotels/ctumd-le-meridien-emei-mountain-resort/rooms/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.571702,
+          "lng": 103.456526
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404535",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -543,7 +598,18 @@
         "Weekend trains between Chengdu and Leshan sell out quickly—book round-trip tickets ahead on 12306.",
         "Luggage storage is available near the station and Buddha visitor center for light day trips."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.604339,
+          "lng": 103.710512
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q21017238",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -604,7 +670,18 @@
       "intro_long_en": "One of China's four sacred Buddhist mountains and a UNESCO mixed heritage site, Mount Emei rises to the 3,077m Golden Summit with its gleaming Samantabhadra statue. Entry (CNY 160 peak / 110 mid-Dec to mid-Jan) lasts two days; eco-buses (~CNY 90 RT, timed booking required) and Golden Summit cable cars (~CNY 120 RT peak) are ticketed separately.",
       "visit_minutes": 480,
       "best_time_zh": "安排1.5-2天（宿山脚或雷洞坪/金顶）早起看云海日出；冬春赏雪景但防滑冰",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.519722,
+          "lng": 103.3325
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q134927",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -45,7 +45,18 @@
       "services_zh": "三级甲等综合医院、急诊急救（紧急拨120或0314-2060999）",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.969705,
+          "lng": 117.93602
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30254248",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -158,7 +169,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.883037,
+          "lng": 117.958632
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5091307",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -275,7 +297,18 @@
       "intro_long_en": "Straddling Luanping County in Chengde near the Beijing border (~130–140 km from Beijing), Jinshanling preserves original Ming brickwork, dense watchtowers, and sweeping ridge views with far fewer crowds than Badaling. Peak admission is 65 CNY (55 CNY off-season), with optional shuttle buses and cable car. Popular for spring apricot blossoms, autumn foliage, and half-day hikes.",
       "visit_minutes": 240,
       "best_time_zh": "4月杏花季与10月红叶季最佳；清晨或下午15:00后登城光线柔和且少团客",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.678766,
+          "lng": 117.25084
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1689619",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -458,7 +491,18 @@
       "intro_long_en": "Built during Emperor Qianlong's reign on the east bank of the Wulie River, Pule Temple is a UNESCO-listed Outer Temple famed for its elevated mandala terrace and Xuguang Pavilion—a circular double-eaved hall reminiscent of Beijing's Temple of Heaven. Its hillside axis aligns directly with Qingchui Peak, making the two easy to combine in half a day.",
       "visit_minutes": 60,
       "best_time_zh": "上午顺光拍摄旭光阁金顶与背后磬锤峰同框，随后衔接磬锤峰国家森林公园",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.995833,
+          "lng": 117.954722
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1301033",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -570,7 +614,18 @@
       "intro_long_en": "Founded in 1755 and still an active Tibetan Buddhist monastery, Puning Temple unites a traditional Han-style front courtyard with a rear mandala complex modeled on Tibet's Samye Monastery. Its centerpiece, the Mahayana Pavilion, enshrines a 27.21-meter golden-lacquered wooden statue of the Thousand-Armed Avalokitesvara (Guanyin)—one of the world's tallest wooden sculptures. Easily paired with nearby Chengde Museum.",
       "visit_minutes": 90,
       "best_time_zh": "上午08:30-10:30香火宁静光线通透，可与承德博物馆、普陀宗乘之庙同日游览",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.014444,
+          "lng": 117.946111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q188404",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -634,7 +689,18 @@
       "intro_long_en": "Built in 1767–1771 for Emperor Qianlong's 60th birthday and to welcome Tibetan and Mongol dignitaries—including the returning Torghut Mongols—Putuo Zongcheng Temple is the grandest of the Eight Outer Temples. Modeled on Lhasa's Potala Palace, its white hillside pavilions culminate in the towering Great Red Terrace and gilded Wanfa Guiyi Hall. Usually ticketed together with neighboring Xumi Fushou Temple (80 CNY peak / 60 CNY off-season).",
       "visit_minutes": 120,
       "best_time_zh": "下午顺光拍摄大红台与鎏金屋顶最为壮观，预留2-3小时连游须弥福寿之庙",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.0125,
+          "lng": 117.927778
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1683898",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

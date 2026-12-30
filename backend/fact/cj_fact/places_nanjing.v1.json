@@ -1297,6 +1297,54 @@
       }
     },
     {
+      "id": "pl_nj_nanjing_arts_centre",
+      "city": "nanjing",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "南京市文化艺术中心",
+      "name_en": "Nanjing Culture and Art Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "玄武区长江路101号",
+      "address_en": "101 Changjiang Road, Xuanwu District",
+      "address_source": "official",
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlj.nanjing.gov.cn/whcg/whg/njswhg/202209/t20220923_3707507.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "新街口附近的文化中心，订票时分清大剧院与音乐厅。",
+      "intro_short_en": "Near Xinjiekou, check whether your ticket is for the theatre or the concert hall.",
+      "intro_long_zh": "新街口附近的文化中心，订票时分清大剧院与音乐厅。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Near Xinjiekou, check whether your ticket is for the theatre or the concert hall. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_nanjing_arts_centre); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_nj_nanjing_bowuyuan",
       "city": "nanjing",
       "category": "attraction",
@@ -1361,6 +1409,187 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
         "note": "2026-12-03 补核。馆方现行参观须知确认实名预约、16:00停止检票，外籍护照预约后持原件和凭证走正门东侧人工窗口。绿通窗口是办入馆手续，未写成免预约。高德中山东路321号原点不变。"
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_central_mall",
+      "city": "nanjing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "中央商场（新街口）",
+      "name_en": "Central Shopping Centre, Xinjiekou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "秦淮区中山南路79号",
+      "address_en": "79 South Zhongshan Road, Qinhuai District",
+      "address_source": "official",
+      "district_zh": "秦淮区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://yht.nanjing.gov.cn/rednanjing/hszxmap/202506/t20250611_5583643.html",
+        "https://wb.nanjing.gov.cn/english_67934/travelling/shopping/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "department_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中山南路的老商场，可与新街口商圈其他百货一起逛。",
+      "intro_short_en": "Combine this historic store on South Zhongshan Road with other Xinjiekou shops.",
+      "intro_long_zh": "中山南路的老商场，可与新街口商圈其他百货一起逛。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Combine this historic store on South Zhongshan Road with other Xinjiekou shops. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_nanjing_central_mall); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_city_info",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "南京全域旅游服务中心",
+      "name_en": "Nanjing Citywide Tourism Service Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "玄武湖东岸紫金山脚下",
+      "address_en": "East shore of Xuanwu Lake at the foot of Purple Mountain",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nanjing.gov.cn/zt/yhyyfwhjzq/zxzz/202310/t20231013_4030701.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "玄武湖东岸的旅游服务中心，一楼可查询景点和预约。",
+      "intro_short_en": "Ask about attractions and reservations on the ground floor by Xuanwu Lake's east shore.",
+      "intro_long_zh": "玄武湖东岸的旅游服务中心，一楼可查询景点和预约。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Ask about attractions and reservations on the ground floor by Xuanwu Lake's east shore. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "玄武湖东岸的旅游服务中心，一楼可查询景点和预约。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_nanjing_city_info); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_deji_refund",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "德基广场即买即退窗口",
+      "name_en": "Deji Plaza Instant Tax Refund Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南京新街口德基广场内",
+      "address_en": "Inside Deji Plaza, Xinjiekou, Nanjing",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202504/t20250429_5137990.html",
+        "https://www.nanjing.gov.cn/njxx/202603/t20260310_5802628.html",
+        "https://wb.nanjing.gov.cn/english_67934/travelling/shopping/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在德基广场购物，可到专门窗口咨询退税流程和手机办理方式。",
+      "intro_short_en": "Ask at the dedicated desk about eligible purchases and the mobile refund process.",
+      "intro_long_zh": "在德基广场购物，可到专门窗口咨询退税流程和手机办理方式。限符合条件的旅客和商户。请核对受理范围及离境手续。",
+      "intro_long_en": "Ask at the dedicated desk about eligible purchases and the mobile refund process. Confirm the shop and purchase qualify, and check what to do at departure.",
+      "services_zh": "在德基广场购物，可到专门窗口咨询退税流程和手机办理方式。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_nanjing_deji_refund); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_golden_eagle_world",
+      "city": "nanjing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "金鹰世界",
+      "name_en": "Golden Eagle World",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "建邺区应天大街888号",
+      "address_en": "888 Yingtian Street, Jianye District",
+      "address_source": "official",
+      "district_zh": "建邺区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wb.nanjing.gov.cn/english_67934/travelling/shopping/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "河西新城的购物中心，前往时可用应天大街门牌区分金鹰其他门店。",
+      "intro_short_en": "Use the Yingtian Street address to identify the Golden Eagle mall in Hexi.",
+      "intro_long_zh": "河西新城的购物中心，前往时可用应天大街门牌区分金鹰其他门店。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Use the Yingtian Street address to identify the Golden Eagle mall in Hexi. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_nanjing_golden_eagle_world); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -1485,6 +1714,143 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "英文经营方网站给出345号和现营商店，实际高德命中同门牌商场主体。 营运方中文到访资料明确江东中路345号商场时段，影院和办公塔楼时段不代填。"
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_nkg_t1_info",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "南京市文旅咨询（机场）服务中心",
+      "name_en": "Nanjing Airport Visitor Information Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南京禄口国际机场T1航站楼到达层",
+      "address_en": "Terminal 1 arrivals, Nanjing Lukou International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202404/t20240429_4655442.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在禄口机场T1到达层，可用自助屏查询景区客流和预约信息。",
+      "intro_short_en": "Use the self-service screen at T1 arrivals to check visitor numbers and reservations.",
+      "intro_long_zh": "在禄口机场T1到达层，可用自助屏查询景区客流和预约信息。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Use the self-service screen at T1 arrivals to check visitor numbers and reservations. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "在禄口机场T1到达层，可用自助屏查询景区客流和预约信息。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_nanjing_nkg_t1_info); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_poly_grand",
+      "city": "nanjing",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "南京保利大剧院",
+      "name_en": "Nanjing Poly Grand Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "建邺区邺城路6号",
+      "address_en": "6 Yecheng Road, Jianye District",
+      "address_source": "official",
+      "district_zh": "建邺区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://newtown.nanjing.gov.cn/xcyx/pzxc/wtpt/201703/t20170317_2110459.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "剧院毗邻南京眼，可把江边散步和晚间观演安排在同一片区。",
+      "intro_short_en": "Pair a walk near the Nanjing Eye with a performance at this theatre.",
+      "intro_long_zh": "剧院毗邻南京眼，可把江边散步和晚间观演安排在同一片区。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Pair a walk near the Nanjing Eye with a performance at this theatre. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_nanjing_poly_grand); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_sasseur",
+      "city": "nanjing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "砂之船奥莱（南京）",
+      "name_en": "Sasseur Outlets Nanjing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江宁区秣周东路18号",
+      "address_en": "18 Mozhou East Road, Jiangning District",
+      "address_source": "official",
+      "district_zh": "江宁区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wb.nanjing.gov.cn/english_67934/travelling/shopping/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "outlet",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "江宁区的奥莱购物点，前往砂之船时认准秣周东路。",
+      "intro_short_en": "For Sasseur outlet shopping in Jiangning, use the East Mozhou Road address.",
+      "intro_long_zh": "江宁区的奥莱购物点，前往砂之船时认准秣周东路。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "For Sasseur outlet shopping in Jiangning, use the East Mozhou Road address. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_nanjing_sasseur); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -1799,7 +2165,18 @@
           "https://guide.michelin.com/en/hotels-stays/nanjing/the-ritz-carlton-nanjing-16051"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.047192,
+          "lng": 118.779863
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405510",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

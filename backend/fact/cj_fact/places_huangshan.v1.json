@@ -121,7 +121,18 @@
           "https://www.banyantree.com/china/huangshan/accommodation"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.021326,
+          "lng": 117.974883
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405642",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -306,7 +317,18 @@
         "Huangshan North is ~60 km from Mount Huangshan's Tangkou gate; budget at least 90 minutes for bus transfer plus park shuttle.",
         "Bring your booking passport and use staffed gates if needed; consider Yixian East Station if heading straight to Hongcun/Xidi."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.817778,
+          "lng": 118.2675
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q20505903",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -548,7 +570,18 @@
         "Search Yixiandong (黟县东) on 12306 when heading straight to Hongcun or Xidi, though train frequency is lower than Huangshan North.",
         "Bring your original booking passport and use staffed lanes if e-gates cannot read it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.888296,
+          "lng": 118.042786
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q124035216",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

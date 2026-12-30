@@ -108,7 +108,18 @@
       "hotel_class": null,
       "accepts_foreigners": true,
       "foreign_service": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.006972,
+          "lng": 120.599396
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404293",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -169,7 +180,18 @@
       "intro_long_en": "Nestled among lush bamboo groves southwest of central Shaoxing, Orchid Pavilion is revered across East Asia as the birthplace of Wang Xizhi's masterwork calligraphy 'Lanting Ji Xu.' Visitors stroll past the Goose Pond stele, Imperial Stele Pavilion, winding drinking stream, and the Calligraphy Museum.",
       "visit_minutes": 120,
       "best_time_zh": "春季（3-5月）竹影新绿或细雨天，曲水流觞氛围极佳。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.92901,
+          "lng": 120.49601
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3373102",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -235,7 +257,18 @@
       "intro_long_en": "Directly accessible via Shaoxing Metro Line 1, Lu Xun Native Place preserves the late-Qing residential compounds, courtyard garden (Baicao Garden), private schoolhouse (Sanwei Study), and museum dedicated to China's seminal 20th-century author. Entry is free with mandatory real-name time-slot reservation.",
       "visit_minutes": 150,
       "best_time_zh": "平日早08:30首批入园或晚间18:30后避开白日团客高峰；法定节假日客流极高。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.995,
+          "lng": 120.581111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11173165",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -50,7 +50,7 @@ EXPECTED_TOTAL_FILES = 63
 EXPECTED_TOTAL_ENTRIES = 804
 EXPECTED_OFFICIAL_FACT_COUNT = 612
 EXPECTED_COMMUNITY_EXPERIENCE_COUNT = 192
-EXPECTED_SOURCE_TIER_COUNTS = {'S1': 553, 'S2': 59, 'S3': 192}
+EXPECTED_SOURCE_TIER_COUNTS = {'S1': 552, 'S2': 60, 'S3': 192}
 
 
 def _load_domainlib():
@@ -645,6 +645,77 @@ def test_domain_city_region_and_exact_tags_filtering():
 
     gba_hits = dk.search_domain_entries(city='大湾区', domain='events-cruise-gba', limit=50, as_of='2026-12-29')
     assert len(gba_hits) >= 10
+
+    # Yangtze Delta region alias covers all 16 cities (including the 10 newly added regional cities).
+    expected_yangtze = frozenset((
+        'shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wenzhou', 'zhoushan',
+        'hefei', 'jiaxing', 'ningbo', 'shaoxing', 'tongxiang',
+        'wuxi', 'yangzhou', 'zhenjiang', 'changzhou', 'nantong',
+    ))
+    assert dk._REGION_CITY_SETS['yangtze_delta'] == expected_yangtze
+    assert dk._REGION_CITY_SETS['长三角'] == expected_yangtze
+    yd_en = dk.search_domain_entries(city='yangtze_delta', limit=500, as_of='2026-12-29')
+    yd_zh = dk.search_domain_entries(city='长三角', limit=500, as_of='2026-12-29')
+    assert [e['id'] for e in yd_en] == [e['id'] for e in yd_zh]
+    yd_ids = {e['id'] for e in yd_en}
+    for sub_city in ('hefei', 'jiaxing', 'ningbo', 'shaoxing', 'tongxiang'):
+        sub_hits = dk.search_domain_entries(city=sub_city, limit=50, as_of='2026-12-29')
+        assert len(sub_hits) >= 1, f'expected KB entries for Yangtze Delta city {sub_city}'
+        assert {e['id'] for e in sub_hits} <= yd_ids
+
+    # Cross-batch Hainan 30-day visa-free 81-country (108 combined) consistency across all 3 domains.
+    hainan_hits = dk.search_domain_entries(query='海南 30天 免签', as_of='2026-12-29', limit=10)
+    hainan_policy_ids = {
+        'transit240h.policy.hainan-30d-visa-free-81-countries-dec2026',
+        'policies_safety.visa.hainan-81-countries-30d-and-hk-macao-144h',
+        'cruise.port.sanya-phoenix-island-hainan-free',
+    }
+    found_hainan = {e['id']: e for e in hainan_hits if e['id'] in hainan_policy_ids}
+    assert set(found_hainan.keys()) == hainan_policy_ids
+    for eid, entry in found_hainan.items():
+        assert '81' in entry['summary_zh'] and '81' in entry['summary_en'], eid
+        assert '108' in entry['summary_zh'] and '108' in entry['summary_en'], eid
+        assert '59国' not in entry['title_zh'] and '59 国' not in entry['title_zh'], eid
+        assert '61国' not in entry['title_zh'] and '61 国' not in entry['title_zh'], eid
+        sf = entry['structured_facts']
+        country_counts = [
+            sf.get(k) for k in (
+                'dedicated_hainan_countries_count',
+                'hainan_individual_eligible_countries',
+                'hainan_visa_free_countries_expanded_count',
+            )
+            if k in sf
+        ]
+        assert country_counts and all(c == 81 for c in country_counts), (eid, country_counts)
+        assert sf.get('combined_national_plus_hainan_countries_count') == 108, eid
+
+    # Secondary/UGC source tier governance checks (PR #3740 follow-up):
+    # - user.guancha.cn removed from Tiger Leaping Gorge official_fact
+    # - hi-leshan.com downgraded to S2 on Leshan Giant Buddha
+    # - i.ifeng.com and sina.cn downgraded to S3 on Tianmen Mountain & Mount Huashan
+    tlg = dk.get_entry_by_id('trek.yunnan.tiger-leaping-gorge', as_of='2026-12-29')
+    assert tlg is not None
+    assert not any('user.guancha.cn' in s['url'] for s in tlg['sources'])
+    assert len([s for s in tlg['sources'] if s['tier'] == 'S1']) >= 2
+
+    leshan = dk.get_entry_by_id('booking_rules.heritage.leshan-giant-buddha', as_of='2026-12-29')
+    assert leshan is not None
+    assert leshan['source_tier'] == 'S2'
+    assert all(s['tier'] == 'S2' for s in leshan['sources'] if 'hi-leshan.com' in s['url'])
+
+    tianmen = dk.get_entry_by_id('booking_rules.nature.zhangjiajie-tianmen-mountain', as_of='2026-12-29')
+    assert tianmen is not None
+    assert all(s['tier'] == 'S3' for s in tianmen['sources'] if 'i.ifeng.com' in s['url'])
+    assert any(s['tier'] == 'S1' for s in tianmen['sources'])
+
+    huashan = dk.get_entry_by_id('trek.shaanxi.mount-huashan', as_of='2026-12-29')
+    assert huashan is not None
+    assert all(s['tier'] == 'S3' for s in huashan['sources'] if 'sina.cn' in s['url'])
+    assert len([s for s in huashan['sources'] if s['tier'] == 'S1']) >= 2
+    # S1 official sources precede secondary S3 sina.cn, and price/closure status are tracked for recheck.
+    assert [s['tier'] for s in huashan['sources'][:2]] == ['S1', 'S1']
+    assert 'ticket_price_cny' in huashan['needs_recheck_fields']
+    assert 'changkong_and_yaozifanshen_status' in huashan['needs_recheck_fields']
 
     sh_only = dk.search_domain_entries(city='shanghai', domain='policies-and-safety', limit=200, as_of='2026-12-29')
     sh_plus_nat = dk.search_domain_entries(

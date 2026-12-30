@@ -1033,7 +1033,18 @@
           "https://www.ihg.com/intercontinental/hotels/us/en/qingdao/daoha/hoteldetail/rooms"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.056702,
+          "lng": 120.392687
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405612",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1289,7 +1300,18 @@
       "intro_long_en": "China's highest coastal peak, famed for Taoist Taiqing Palace, dramatic sea-cliff vistas, and granite trails. Qingdao abolished mandatory advance entry reservations for regular days, but real-name tickets and passports are required.",
       "visit_minutes": 300,
       "best_time_zh": "乘地铁4号线直达大河东站换乘景区观光车游南线（太清宫+山海公路）或巨峰线",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.17722,
+          "lng": 120.62667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q29633370",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1674,6 +1696,52 @@
       }
     },
     {
+      "id": "pl_qd_qingdao_tao",
+      "city": "qingdao",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "青岛胶东机场境外来宾综合服务中心",
+      "name_en": "Qingdao Jiaodong Airport International Visitor Service Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "青岛胶东国际机场内",
+      "address_en": "Inside Qingdao Jiaodong International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.qingdao.gov.cn/ywdt/zwyw/202605/t20260522_10601132.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：境外来宾综合服务中心。英文名供检索或对照中文使用。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可问支付、通信和交通卡服务，具体能否办理看证件及当日窗口。",
+      "intro_short_en": "Ask about payments, SIMs and transit cards. Bring the required ID.",
+      "intro_long_zh": "可问支付、通信和交通卡服务，具体能否办理看证件及当日窗口。请按机场现场标识及旅客可进入区域咨询，具体服务时段以现场为准，不承诺全天开放。",
+      "intro_long_en": "Ask about payments, SIMs and transit cards. Bring the required ID. Follow airport signage in accessible passenger areas and verify desk operating hours on arrival.",
+      "services_zh": "可问支付、通信和交通卡服务，具体能否办理看证件及当日窗口。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_qingdao_tao); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
       "id": "pl_qd_qingdao_west_railway",
       "city": "qingdao",
       "category": "hub",
@@ -2018,7 +2086,18 @@
           "https://www.shangri-la.com/qingdao/shangrila/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.06456,
+          "lng": 120.373425
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405598",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2203,7 +2282,18 @@
       "intro_long_en": "Housed in the original 1903 brewery at 56 Dengzhou Road with heritage galleries, historic mash tuns, and unfiltered draft tastings. IMPORTANT: Closed for renovation Dec 1, 2026 to approx. Feb 21, 2027; visit Tailiu Road Draft Beer Tour meanwhile.",
       "visit_minutes": 120,
       "best_time_zh": "2027年2月下旬恢复开放后优先上午入馆避团客；维护期间可打卡沿街1903面包坊或转往台柳路纯生之旅",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.07889,
+          "lng": 120.34139
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15914948",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

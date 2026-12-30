@@ -58,7 +58,18 @@
       "intro_long_en": "Founded in 282 CE during the Western Jin dynasty and listed as a National Key Cultural Heritage site, Ayuwang Temple is China's only monastery named after Indian Emperor Ashoka, renowned for enshrining a sacred Shakyamuni Buddha relic stupa. Admission is free and easily reached via Metro Line 1 (Baozhuang Station), with historic Tiantong Chan Temple a short bus or taxi ride further into the hills.",
       "visit_minutes": 90,
       "best_time_zh": "上午08:30-11:30清幽参访，顺路于宝幢站转公交或打车联游天童禅寺",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.849165,
+          "lng": 121.739166
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q726233",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -467,7 +478,18 @@
         "Ignore outdated guides mentioning a shuttle from T1: all flights operate at T2 with direct indoor access to Metro Line 2.",
         "Eligible travelers from 57 countries with confirmed onward tickets within 240 hours can enter visa-free at NGB and travel across permitted Yangtze Delta regions."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.826667,
+          "lng": 121.461944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3243622",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -536,7 +558,18 @@
       "intro_long_en": "Designed by China's first Pritzker Architecture Prize laureate Wang Shu, Ningbo Museum is an architectural pilgrimage in itself—clad in monumental 'Wa Pan' walls hand-built from recycled Ming-Qing bricks and tiles salvaged from demolished local villages. Inside, free permanent halls trace 7,000-year-old Hemudu culture, Yue celadon, and Maritime Silk Road trade (closed Mondays; open until 21:00 on weekends and holidays).",
       "visit_minutes": 150,
       "best_time_zh": "晴朗午后14:30入馆先看室内常设展，傍晚17:00后拍“瓦爿墙”斜阳与建筑夜景",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.817389,
+          "lng": 121.541222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1070226",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -609,7 +642,18 @@
         "Present your original booking passport at 12306 gates (use staffed lanes if scanners fail) and arrive 40+ min early during holidays.",
         "Follow clear signs for North vs. South Square when meeting taxis or DiDi drivers."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.864656,
+          "lng": 121.53265
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1017158",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -935,7 +979,18 @@
       "intro_long_en": "Built between 1561 and 1566 by Ming official Fan Qin—named after the I Ching phrase 'Heaven generates water' to guard against fire—Tianyi Pavilion is China and Asia's oldest surviving private library, holding nearly 300,000 ancient volumes and inspiring Qing imperial libraries. Stroll tranquil scholars' gardens, an ornate opera stage, and the Mahjong Origin Hall; note it closes Monday mornings and opens at 13:30.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周五08:30开园首波入园静赏藏书楼与园林，周一请安排13:30之后前往",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.873753,
+          "lng": 121.535622
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10938775",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

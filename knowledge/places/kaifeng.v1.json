@@ -115,7 +115,18 @@
       "intro_long_en": "Once the supreme imperial monastery and bustling fairground of Northern Song Kaifeng—and immortalized in the classic novel 'Water Margin'—Daxiangguo Temple sits right in the old city core. Its architectural highlight is the unique Octagonal Glazed Hall housing an astonishing four-faced, thousand-armed Guanyin carved from a single massive ginkgo tree.",
       "visit_minutes": 90,
       "best_time_zh": "上午 09:00-11:00 参访殿宇与千手观音，中午步行至寺后街第一楼品尝灌汤包",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.792778,
+          "lng": 114.348889
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1178995",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -233,7 +244,18 @@
       "services_zh": "综合医院急诊（24小时）及门诊公开联络信息：急诊热线 0371-25959120 / 0371-22736717，咨询电话 0371-22736996",
       "needs_passport": true,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.800143,
+          "lng": 114.346425
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30260768",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -426,7 +448,18 @@
         "Kaifeng North lies directly on the same HSR corridor as Xuzhou East, making an Xuzhou–Kaifeng heritage twin-city itinerary seamless. For Zhengzhou East or CGO Airport, also check Zhengkai Intercity trains.",
         "Carry your physical passport and use staffed ticket gates if automated scanners do not read it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.840556,
+          "lng": 114.256111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q19852516",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -615,7 +648,18 @@
           "https://pullman.accor.com/en/hotels/kaifeng/8509.html"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.817326,
+          "lng": 114.337049
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404789",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -681,7 +725,18 @@
       "intro_long_en": "Built along West Longting Lake following Zhang Zeduan's famous Northern Song scroll and the Song architectural manual Yingzao Fashi, this 5A park brings 11th-century Bianliang to life with Rainbow Bridge, canal boats, craft markets, and constant live reenactments—culminating at night in the spectacular water-stage production 'Grand Song: Reminiscences of the Eastern Capital.'",
       "visit_minutes": 240,
       "best_time_zh": "13:30 后入园兼顾日场实景剧目、虹桥夜景亮灯及晚间《大宋·东京梦华》演出",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.80986,
+          "lng": 114.3342
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15909131",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -742,7 +797,18 @@
       "intro_long_en": "Built in 1776 on the former estate of Ming general Xu Da's descendants by prosperous merchants from Shanxi, Shaanxi, and Gansu, this compact national heritage gem preserves Kaifeng's only surviving historic opera stage, a soaring six-pillar archway, and a Guandi hall encrusted in astonishing multi-layer openwork wood, brick, and stone carvings—the acclaimed 'Three Wonders.'",
       "visit_minutes": 60,
       "best_time_zh": "上午 09:30-11:30 院内光线明亮且游客稀少，最宜细赏檐下多层镂空木雕细节",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.79841,
+          "lng": 114.34742
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q17024937",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -806,7 +872,18 @@
         "Kaifeng has no commercial airport of its own; flying into Zhengzhou Xinzheng (CGO) and boarding a direct intercity train to Songchenglu or Kaifeng Station is the smoothest gateway.",
         "Double-check whether your intercity ticket terminates at Songchenglu (宋城路) or old-town Kaifeng Station (开封), and keep your original passport on hand."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.7857,
+          "lng": 114.2785
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q19852369",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

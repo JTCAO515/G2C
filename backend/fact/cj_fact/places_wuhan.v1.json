@@ -121,7 +121,18 @@
           "https://www.fairmont.com/en/hotels/wuhan/fairmont-wuhan/location-contact.html"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.601325,
+          "lng": 114.244872
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111650486",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -183,7 +194,18 @@
       "intro_long_en": "Founded in the late Qing dynasty, Gude Temple's main Yuantong Hall is unlike any other temple in China—blending European Gothic arches, Greek Corinthian columns, rose windows, and Burmese stupa finials into one striking silhouette. Respect that it is an active nunnery: dress modestly, speak softly, and avoid photographing altar statues.",
       "visit_minutes": 60,
       "best_time_zh": "晴朗上午08:30-10:30人少光影美，可与黎黄陂路及汉口江滩安排半日串联",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.62096,
+          "lng": 114.3026
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10913316",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -251,7 +273,18 @@
         "Wuhan has three far-apart stations (Wuhan, Hankou, Wuchang)—always triple-check which station is on your ticket!",
         "Never leave under 90 minutes if transferring between Hankou Station and Wuhan Station across the river."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.62043,
+          "lng": 114.24984
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1010546",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -384,7 +417,18 @@
       "intro_long_en": "Wuhan's premier cultural sight and one of China's finest museums, showcasing the pristine 2,500-year-old bronze Sword of Goujian and the monumental Chime Bells of Marquis Yi of Zeng. General admission is strictly FREE via official channels only—book online up to 5 days in advance with your passport (closed Mondays except public holidays). Live chime-bell concerts inside require a separate paid ticket (~50 CNY) bought after entry.",
       "visit_minutes": 180,
       "best_time_zh": "周二至周五09:00首批入馆直奔越王勾践剑展厅，避开周末大排长龙，随后游东湖绿道",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.563889,
+          "lng": 114.358889
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4391403",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -450,7 +494,18 @@
           "https://www.hyatt.com/hyatt-regency/en-US/wuhrw-hyatt-regency-wuhan-optics-valley"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.509781,
+          "lng": 114.417255
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404957",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -774,7 +829,18 @@
         "Eligible travelers holding confirmed onward tickets within 240 hours can apply for 10-day visa-free transit at T3 immigration.",
         "Tap Alipay/WeChat Wuhan Metro QR codes or buy single-journey tickets at station kiosks for Line 2."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.77484,
+          "lng": 114.21739
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q601091",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -845,7 +911,18 @@
         "Head to East Square for Metro Line 5 straight to Yellow Crane Tower; allow ~40 min by taxi to Hankou Riverfront.",
         "Bring your physical passport for automated/staffed gates and arrive 45+ min early during holidays."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.60967,
+          "lng": 114.41898
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q584376",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

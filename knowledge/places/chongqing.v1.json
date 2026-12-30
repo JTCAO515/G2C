@@ -147,6 +147,92 @@
       }
     },
     {
+      "id": "pl_cq_chongqing_century_new_capital",
+      "city": "chongqing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "新世纪百货世纪新都商场",
+      "name_en": "New Century Department Store, Shiji Xindu",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "观音桥步行街",
+      "address_en": "Guanyinqiao pedestrian street",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cq.gov.cn/ywdt/jrcq/202203/t20220317_10517781.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "department_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "观音桥步行街的百货商场，购物之外还有美发等生活服务。",
+      "intro_short_en": "A department store on Guanyinqiao pedestrian street with services including hairdressing.",
+      "intro_long_zh": "观音桥步行街的百货商场，购物之外还有美发等生活服务。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "A department store on Guanyinqiao pedestrian street with services including hairdressing. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chongqing_century_new_capital); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_cq_chongqing_department_store",
+      "city": "chongqing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "重庆百货大楼（解放碑）",
+      "name_en": "Chongqing Department Store, Jiefangbei",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "解放碑商圈重庆百货大楼",
+      "address_en": "Chongqing Department Store, Jiefangbei shopping area",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cq.gov.cn/ywdt/bmts/202509/t20250926_15046200.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "department_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "解放碑商圈的百货大楼，选购数码产品前可问退税开单方式。",
+      "intro_short_en": "Ask about tax refund paperwork before buying electronics in this Jiefangbei store.",
+      "intro_long_zh": "解放碑商圈的百货大楼，选购数码产品前可问退税开单方式。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Ask about tax refund paperwork before buying electronics in this Jiefangbei store. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chongqing_department_store); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_cq_chongqing_dongwuyuan",
       "city": "chongqing",
       "category": "attraction",
@@ -214,6 +300,98 @@
       }
     },
     {
+      "id": "pl_cq_chongqing_florentia",
+      "city": "chongqing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "重庆佛罗伦萨小镇名品奥特莱斯",
+      "name_en": "Florentia Village Chongqing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "沙坪坝区和阳路8号",
+      "address_en": "8 Heyang Road, Shapingba District",
+      "address_source": "official",
+      "district_zh": "沙坪坝区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.florentiavillage.com/chongqing",
+      "sources": [
+        "https://www.florentiavillage.com/chongqing",
+        "https://www.cq.gov.cn/ywdt/bmts/202509/t20250926_15046200.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "outlet",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "奥特莱斯的客服中心可咨询即买即退，出发前可查小镇接驳班车。",
+      "intro_short_en": "Ask guest services about instant refunds and check the outlet shuttle before visiting.",
+      "intro_long_zh": "奥特莱斯的客服中心可咨询即买即退，出发前可查小镇接驳班车。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Ask guest services about instant refunds and check the outlet shuttle before visiting. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chongqing_florentia); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_cq_chongqing_guotai",
+      "city": "chongqing",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "重庆国泰艺术中心",
+      "name_en": "Chongqing Guotai Arts Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "解放碑街道临江路3号",
+      "address_en": "3 Linjiang Road, Jiefangbei Subdistrict",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyw.cq.gov.cn/zwgk_221/fdzdgknr/xzxk/xzxkjg/whxzxkjg/202607/t20260729_15869590.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "解放碑附近的演艺场馆，注意区分云瑚音乐厅与大剧院。",
+      "intro_short_en": "Near Jiefangbei, check whether your event is at Yunhu Concert Hall or the main theatre.",
+      "intro_long_zh": "解放碑附近的演艺场馆，注意区分云瑚音乐厅与大剧院。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Near Jiefangbei, check whether your event is at Yunhu Concert Hall or the main theatre. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chongqing_guotai); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_cq_chongqing_huanlegu",
       "city": "chongqing",
       "category": "attraction",
@@ -277,6 +455,52 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市政府游客名录核对礼嘉金渝大道29号、高德精确，按园方公告确认日夜场。时段复核：两江街道公示明确常态日场口径；记录明确要求夜场及当日安排查园方"
+      }
+    },
+    {
+      "id": "pl_cq_chongqing_jiangbei_welcome",
+      "city": "chongqing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "重庆江北国际机场入境服务中心",
+      "name_en": "Chongqing Jiangbei Airport Arrival Service Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆江北国际机场入境服务中心",
+      "address_en": "Arrival Service Center, Chongqing Jiangbei International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cq.gov.cn/ywdt/jrcq/202601/t20260101_15284900_app.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "入境后可在机场集中咨询通信、支付、交通和本地游览。",
+      "intro_short_en": "Ask about mobile service, payment, transport and sightseeing after arrival.",
+      "intro_long_zh": "入境后可在机场集中咨询通信、支付、交通和本地游览。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Ask about mobile service, payment, transport and sightseeing after arrival. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "入境后可在机场集中咨询通信、支付、交通和本地游览。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chongqing_jiangbei_welcome); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -419,6 +643,145 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "馆方资料与高德核对临江路1号的重庆美术馆，按当期展览安排参观。时段复核：美术馆官网现行参观须知核对开放与末次入场"
+      }
+    },
+    {
+      "id": "pl_cq_chongqing_north_paradise_walk",
+      "city": "chongqing",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "北城天街",
+      "name_en": "North Paradise Walk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆观音桥商圈北城天街",
+      "address_en": "North Paradise Walk, Guanyinqiao shopping area",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://admin.cq.gov.cn/zt/cyscjjq/xtfz/gjxfmdd/202504/t20250422_14545565.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "观音桥商圈购物中心，可从有玻璃幕墙的B馆开始逛。",
+      "intro_short_en": "Start at the glass facade of Block B when exploring this Guanyinqiao mall.",
+      "intro_long_zh": "观音桥商圈购物中心，可从有玻璃幕墙的B馆开始逛。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Start at the glass facade of Block B when exploring this Guanyinqiao mall. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chongqing_north_paradise_walk); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_cq_chongqing_shi_guangnan",
+      "city": "chongqing",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "重庆施光南大剧院",
+      "name_en": "Chongqing Shi Guangnan Grand Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南岸区海棠溪街道烟雨路7号",
+      "address_en": "7 Yanyu Road, Haitangxi, Nan'an District",
+      "address_source": "official",
+      "district_zh": "南岸区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyw.cq.gov.cn/zwgk_221/fdzdgknr/xzxk/xzxkjg/whxzxkjg/202502/t20250220_14324920.html",
+        "https://whlyw.cq.gov.cn/zwgk_221/fdzdgknr/xzxk/xzxkjg/whxzxkjg/202512/t20251222_15262386.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南岸区烟雨路的演出场馆，曾安排声乐音乐会。",
+      "intro_short_en": "This theatre on Yanyu Road in Nan'an has hosted vocal concerts.",
+      "intro_long_zh": "南岸区烟雨路的演出场馆，曾安排声乐音乐会。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "This theatre on Yanyu Road in Nan'an has hosted vocal concerts. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chongqing_shi_guangnan); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_cq_chongqing_starlight_refund",
+      "city": "chongqing",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "观音桥星光68集中退付点",
+      "name_en": "Starlight 68 Instant Tax Refund Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "观音桥商圈星光68商场内",
+      "address_en": "Inside Starlight 68, Guanyinqiao shopping area",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cq.gov.cn/ywdt/bmts/202509/t20250926_15046200.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202601/t20260118_15330067_wap.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "逛观音桥后，可到星光68咨询符合条件的跨店退税。",
+      "intro_short_en": "At Starlight 68, ask about eligible purchases made at other participating stores.",
+      "intro_long_zh": "逛观音桥后，可到星光68咨询符合条件的跨店退税。限符合条件的旅客和商户。请核对受理范围及离境手续。",
+      "intro_long_en": "At Starlight 68, ask about eligible purchases made at other participating stores. Confirm the shop and purchase qualify, and check what to do at departure.",
+      "services_zh": "逛观音桥后，可到星光68咨询符合条件的跨店退税。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chongqing_starlight_refund); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -2295,7 +2658,18 @@
           "https://www.ihg.com/intercontinental/hotels/us/en/chongqing/chghb/hoteldetail/dining"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.568796,
+          "lng": 106.58394
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404628",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

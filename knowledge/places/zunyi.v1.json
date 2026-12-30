@@ -184,7 +184,18 @@
       "intro_long_en": "At 96 Ziyin Road in old Honghuagang, this two-story Sino-Western brick-and-wood mansion hosted the pivotal Jan 1935 Long March conference, paired with a modern exhibition hall and nearby Red Army sites. Strictly free via official WeChat or zunyihy.cn real-name booking (bring passport; closed Mondays outside holidays/school breaks). ~20–25 min by taxi from Zunyi HSR Station, and minutes on foot from Laosha Alley.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周五08:30开馆首批入场或旺季晚间错峰参观，顺步逛红军街与捞沙巷",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.691389,
+          "lng": 106.916111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15931369",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -884,7 +895,18 @@
         "Zunyi has two airports: Xinzhou (ZYI) serves downtown/Hailongtun/Wujiang Village, while Maotai (WMT) is much closer to Maotai Town and Chishui.",
         "For 240h visa-free transit entry, fly into Guiyang (KWE) or Chongqing (CKG) first and ride the fast Chongqing–Guiyang HSR to Zunyi."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.8111,
+          "lng": 107.2463
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q8075311",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

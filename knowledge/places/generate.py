@@ -46,6 +46,46 @@ APP_KEYS = ('id', 'city', 'category', 'kind', 'tier', 'rank', 'name_zh', 'name_e
 # copy until the App supports those categories and their practical fields.
 APP_CATEGORIES = ('attraction', 'food', 'shopping', 'hotel', 'hub')
 
+# Server-only Batch-5 Top-20 enrichment shopping entries in App-bundled flagship cities kept out of
+# LioPlaces.v1.json so the frozen 694-entry App bundle, 6 i18n sidecars, and web snapshot stay 0-diff
+# (experience/service are already excluded by APP_CATEGORIES, and hongkong/macau by APP_BUNDLED_CITIES).
+APP_EXCLUDED_IDS = frozenset((
+    'pl_bj_beijing_beijing_gifts_fun',
+    'pl_bj_beijing_wangfujing_pek',
+    'pl_cd_chengdu_florentia',
+    'pl_cd_chengdu_parkson_chunxi',
+    'pl_cd_chengdu_yanlord_duty_free',
+    'pl_cq_chongqing_century_new_capital',
+    'pl_cq_chongqing_department_store',
+    'pl_cq_chongqing_florentia',
+    'pl_cq_chongqing_north_paradise_walk',
+    'pl_gz_guangzhou_grandbuy_beijing_road',
+    'pl_gz_guangzhou_wanguo_outlets',
+    'pl_hz_hangzhou_hgh_t4_duty_free',
+    'pl_hz_hangzhou_westlake_66',
+    'pl_nj_nanjing_central_mall',
+    'pl_nj_nanjing_golden_eagle_world',
+    'pl_nj_nanjing_sasseur',
+    'pl_sh_shanghai_bicester',
+    'pl_sh_shanghai_kerry_jingan',
+    'pl_sh_shanghai_thousand_trees',
+    'pl_su_suzhou_matro_new_district',
+    'pl_su_suzhou_yanlord_cangjie',
+    'pl_sy_sanya_guomian',
+    'pl_sy_sanya_htdf',
+    'pl_sy_sanya_phoenix',
+    'pl_sy_sanya_summer',
+    'pl_sz_shenzhen_downtown_duty_free',
+    'pl_sz_shenzhen_sun_plaza',
+    'pl_xa_xian_mixc',
+    'pl_xa_xian_qujiang_creative_valley',
+    'pl_zjj_zhangjiajie_brocade',
+    'pl_zjj_zhangjiajie_hehuastore',
+    'pl_zjj_zhangjiajie_lvdian',
+    'pl_zjj_zhangjiajie_meini',
+    'pl_zjj_zhangjiajie_royaldye',
+))
+
 
 def server_copy(layout, city):
     return layout.server_dir / f'places_{city}.v1.json'
@@ -53,14 +93,16 @@ def server_copy(layout, city):
 
 def app_place(entry, thumb):
     location = entry['location']
-    point = location['gcj02'] if location is not None else {'lat': None, 'lng': None}
+    gcj02 = location.get('gcj02') if isinstance(location, dict) else None
+    point = gcj02 if isinstance(gcj02, dict) else {'lat': None, 'lng': None}
     return {
         'id': entry['id'], 'city': entry['city'], 'category': entry['category'],
         'kind': entry['hub_type'] if entry['category'] == 'hub' else entry['subcategory'],
         'tier': entry['tier'], 'rank': entry['rank'],
         'name_zh': entry['name_zh'], 'name_en': entry['name_en'],
         'aliases_zh': entry['aliases_zh'], 'aliases_en': entry['aliases_en'],
-        'lat': point['lat'], 'lng': point['lng'], 'amap_id': location['amap_id'] if location is not None else None,
+        'lat': point['lat'], 'lng': point['lng'],
+        'amap_id': location.get('amap_id') if isinstance(location, dict) else None,
         # Hotels only (null for every other category): "Stay" filters on these and intersects with Amap results.
         'price_band': entry.get('price_band'), 'star': entry.get('star'),
         'accepts_foreigners': entry.get('accepts_foreigners'),
@@ -76,7 +118,8 @@ def render_app(docs, thumbs=None):
     places = [
         app_place(entry, thumbs.get(entry['id']))
         for doc in docs if doc['city'] in APP_BUNDLED_CITIES
-        for entry in doc['places'] if entry['category'] in APP_CATEGORIES
+        for entry in doc['places']
+        if entry['category'] in APP_CATEGORIES and entry['id'] not in APP_EXCLUDED_IDS
     ]
     places.sort(key=lambda p: (cities.index(p['city']), APP_CATEGORIES.index(p['category']), p['rank'] is None, p['rank'] or 0, p['id']))
     return json.dumps({'version': placelib.APP_VERSION, 'places': places}, ensure_ascii=False, separators=(',', ':')) + '\n'
@@ -134,7 +177,11 @@ def expected(layout=LAYOUT, thumbs=None):
         _require_canonical(path, raw, doc)
         docs.append(doc)
         out[server_copy(layout, doc['city'])] = raw
-    if any(entry['category'] in APP_CATEGORIES for doc in docs if doc['city'] in APP_BUNDLED_CITIES for entry in doc['places']):
+    if any(
+        entry['category'] in APP_CATEGORIES and entry['id'] not in APP_EXCLUDED_IDS
+        for doc in docs if doc['city'] in APP_BUNDLED_CITIES
+        for entry in doc['places']
+    ):
         out[layout.app_path] = render_app(docs, thumbs).encode('utf-8')
     hubs = render_hubs(docs, layout.required_hub_cities) if layout.hubs_path else None
     if hubs is not None:
