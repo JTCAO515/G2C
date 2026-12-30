@@ -1,0 +1,892 @@
+{
+  "version": 1,
+  "domain": "care_and_wellness",
+  "pack_id": "codex-wave22-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r23.care_and_wellness.puh-imc-foreign",
+      "domain": "care_and_wellness",
+      "subtopic": "国际门诊",
+      "tags": [
+        "国际门诊",
+        "外籍商保患者",
+        "北医三院",
+        "IMC"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院国际医疗部外籍商保预约后如何取号",
+      "title_en": "Commercial cover and ID checks at Peking University Third Hospital",
+      "summary_zh": "北医三院国际医疗部商保预约指南列外籍患者工作日8:00–17:00拨15611908308。也可请保险公司客服代约。",
+      "summary_en": "The international department’s commercial insurance guide lists 15611908308 for foreign patients on working days 08:00–17:00. Your insurer can also request a booking.",
+      "applicability": {
+        "who": "外籍商保患者",
+        "when": "北医三院国际医疗部外籍商保预约后如何取号",
+        "conditions": [
+          "北医三院国际医疗部商保预约指南列外籍患者工作日8:00–17:00拨15611908308"
+        ],
+        "limitations": [
+          "须核实当前签约及个人保障，未确认英语接听。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "用北医三院应用预约后到国际部门诊确认身份，再办直付取号。",
+        "「我已经预约，在哪里确认保险身份？」"
+      ],
+      "actionable_steps_en": [
+        "After app booking verify identity with outpatient staff before direct-billing ticket collection.",
+        "“I booked already. Where do I verify my insurance status?”"
+      ],
+      "pitfalls_or_warnings": [
+        "须核实当前签约及个人保障，未确认英语接听。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "应用预约后先在国际部门诊确认身份再办直付取号",
+        "procedure": "商保段外籍预约15611908308工作日8至17时"
+      },
+      "sources": [
+        {
+          "url": "https://www.puh3.net.cn/info/5421/166061.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "商保预约段列外籍电话，应用预约后仍需国际部门诊确认身份。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍列公立三甲及国际医疗部。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r23.care_and_wellness.puh-after-office",
+      "domain": "care_and_wellness",
+      "subtopic": "晚间预约",
+      "tags": [
+        "晚间预约",
+        "北医三院患者",
+        "晚间特需",
+        "自助报到"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院下班后预约应选哪类号",
+      "title_en": "Selecting an evening appointment at Peking University Third Hospital",
+      "summary_zh": "国际医疗部攻略列周一至五17:30–20:00晚间特需，以专家门诊为主。在线挂号选对应科室晚间门诊（特需）。",
+      "summary_en": "The international department guide lists mainly specialist evening sessions Monday to Friday 17:30–20:00. Select the department’s 晚间门诊（特需） option.",
+      "applicability": {
+        "who": "北医三院患者",
+        "when": "北医三院下班后预约应选哪类号",
+        "conditions": [
+          "国际医疗部攻略列周一至五17:30–20:00晚间特需，以专家门诊为主"
+        ],
+        "limitations": [
+          "普通非急诊预约，当前排班和号源另核，不提供诊疗判断。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "取号后按挂号单去相应诊区自助机扫码报到。",
+        "「这张挂号单应该在哪个诊区报到？」"
+      ],
+      "actionable_steps_en": [
+        "Use the ticket to locate the correct check-in scanner.",
+        "“Which area is printed on my ticket for check-in?”"
+      ],
+      "pitfalls_or_warnings": [
+        "普通非急诊预约，当前排班和号源另核，不提供诊疗判断。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "选科室晚间门诊特需，按实时排班",
+        "procedure": "取号后到单上相应诊区扫码报到"
+      },
+      "sources": [
+        {
+          "url": "https://www.puh3.net.cn/info/5421/166061.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "晚间特需通常周一至五17:30至20点，取号后按单扫码报到。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍列公立三甲及国际医疗部。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r23.care_and_wellness.puh-no-slot",
+      "domain": "care_and_wellness",
+      "subtopic": "特约预约",
+      "tags": [
+        "特约预约",
+        "北医三院患者",
+        "国际医疗部",
+        "特约专线"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院国际部自助机没有目标号源怎么办",
+      "title_en": "When an international clinic slot is missing at Peking University Third Hospital",
+      "summary_zh": "院内自助机查七日内号源。目标医生非常规出诊或未约到，可工作日8:00–17:00拨特约专线010-82265553协调。",
+      "summary_en": "Kiosks show slots within seven days. For a doctor outside the regular schedule or a missing slot, call 010-82265553 on working days 08:00–17:00 to ask for coordination.",
+      "applicability": {
+        "who": "北医三院患者",
+        "when": "北医三院国际部自助机没有目标号源怎么办",
+        "conditions": [
+          "院内自助机查七日内号源"
+        ],
+        "limitations": [
+          "协调不等于加号成功，不要求向聊天提供病情或证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向院方说明科室、姓名、希望时段，个人资料只在官方渠道核验。",
+        "「自助机上没找到，可以协调其他时间吗？」"
+      ],
+      "actionable_steps_en": [
+        "Give the hospital the department, doctor's name and preferred time. Verify private details only there.",
+        "“I saw no appointment on the kiosk. Could you check another time?”"
+      ],
+      "pitfalls_or_warnings": [
+        "协调不等于加号成功，不要求向聊天提供病情或证件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "自助机查七日内",
+        "procedure": "特约专线010-82265553工作日8至17时可询"
+      },
+      "sources": [
+        {
+          "url": "https://www.puh3.net.cn/info/5421/166061.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "自助机查七日内号源，无号或非常规出诊可在工作日联系特约专线。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍列公立三甲及国际医疗部。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r23.care_and_wellness.puh-admit-guarantee",
+      "domain": "care_and_wellness",
+      "subtopic": "住院前手续",
+      "tags": [
+        "住院前手续",
+        "北医三院商保患者",
+        "国际医疗部",
+        "担保函"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院国际部门诊开了住院单后还要准备什么",
+      "title_en": "After receiving an admission slip from the international department",
+      "summary_zh": "北京大学第三医院国际部开具住院通知单后需等待医院通知入院。商保直付患者应在入院前联系保险公司申请费用担保函。",
+      "summary_en": "Wait for admission instructions from Peking University Third Hospital after the slip is issued. Direct-billing patients should request a guarantee of payment from their insurer beforehand.",
+      "applicability": {
+        "who": "北医三院商保患者",
+        "when": "北医三院国际部门诊开了住院单后还要准备什么",
+        "conditions": [
+          "北京大学第三医院国际部开具住院通知单后需等待医院通知入院"
+        ],
+        "limitations": [
+          "不代表床位或保险批准已确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "微信北医三院服务号进入诊疗、我的住院预填。",
+        "「收到住院单了，还要等入院通知吗？」"
+      ],
+      "actionable_steps_en": [
+        "Use 诊疗 → 我的住院 in the official service account for advance details.",
+        "“I have the slip. Should I wait for an admission message?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不代表床位或保险批准已确认。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "等待院方入院通知",
+        "procedure": "入院前向商保申请费用担保函"
+      },
+      "sources": [
+        {
+          "url": "https://www.puh3.net.cn/info/5421/166061.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "开住院通知单后等待院方通知，服务号可预填，入院前向商保申请担保函。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍列公立三甲及国际医疗部。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r23.care_and_wellness.puh-claim-stamp",
+      "domain": "care_and_wellness",
+      "subtopic": "索赔证明",
+      "tags": [
+        "索赔证明",
+        "北医三院门诊患者",
+        "保险索赔",
+        "盖章"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院门诊为保险索赔开证明能否事后盖复印件",
+      "title_en": "Getting a certificate stamped for an insurance claim at PKU Third",
+      "summary_zh": "北医三院门诊因保险索赔开诊断证明需单位或相关单位介绍信及病历记录，注明开具时间。",
+      "summary_en": "For an outpatient claim certificate the hospital requires an introduction letter from the relevant organisation and medical records. The issue time must be recorded.",
+      "applicability": {
+        "who": "北医三院门诊患者",
+        "when": "北医三院门诊为保险索赔开证明能否事后盖复印件",
+        "conditions": [
+          "北医三院门诊因保险索赔开诊断证明需单位或相关单位介绍信及病历记录，注明开具时间"
+        ],
+        "limitations": [
+          "仅限门诊须知，不能保证接受任意保险邮件或英文出具。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "当天到门诊服务中心盖章窗口审核，证明复印件不盖公章。",
+        "「我带了介绍信，今天可以审核原件吗？」"
+      ],
+      "actionable_steps_en": [
+        "Take the original for review at the outpatient service centre stamp desk the same day. Copies are not stamped.",
+        "“I have the letter. Can you review the original today?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限门诊须知，不能保证接受任意保险邮件或英文出具。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "相关单位介绍信及病历记录",
+        "procedure": "当天原件审核盖章，复印件不盖"
+      },
+      "sources": [
+        {
+          "url": "https://www.puh3.net.cn/info/2541/112991.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "保险索赔需介绍信与病历记录，诊断证明当日审核盖章，复印件不盖。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍列公立三甲及国际医疗部。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r23.care_and_wellness.puh-discharge-replace",
+      "domain": "care_and_wellness",
+      "subtopic": "补开出院证明",
+      "tags": [
+        "补开出院证明",
+        "北医三院出院患者",
+        "住院病房",
+        "医务处"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院丢了出院诊断证明应先到哪儿",
+      "title_en": "Replacing a lost discharge certificate at PKU Third",
+      "summary_zh": "出院诊断证明书遗失先联系原住院病房补开。患者再持新证明去行政楼2段一层医务处办公室审核盖章。",
+      "summary_en": "Ask the inpatient ward for a replacement discharge certificate. The patient then takes it to Medical Affairs on Floor 1, Section 2 of the Administration Building for review and stamping.",
+      "applicability": {
+        "who": "北医三院出院患者",
+        "when": "北医三院丢了出院诊断证明应先到哪儿",
+        "conditions": [
+          "出院诊断证明书遗失先联系原住院病房补开"
+        ],
+        "limitations": [
+          "未证实远程补开或代领，不指向费用清单窗口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去院前向原病区核实材料及院区。",
+        "「我丢了出院诊断证明，可以联系原病房补开吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the campus and documents with the ward first.",
+        "“I lost the discharge certificate. Can the original ward reissue it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未证实远程补开或代领，不指向费用清单窗口。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "原住院病房补开",
+        "procedure": "行政楼2段一层医务处审核盖章"
+      },
+      "sources": [
+        {
+          "url": "https://www.puh3.net.cn/info/2551/182431.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "遗失诊断证明联系住院病房，补开后到行政楼二段一层医务处审核盖章。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍列公立三甲及国际医疗部。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r23.care_and_wellness.puh-itemized-copy",
+      "domain": "care_and_wellness",
+      "subtopic": "费用清单补领",
+      "tags": [
+        "费用清单补领",
+        "北医三院患者",
+        "住院处10号窗口",
+        "代办"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院请人补领住院费用明细",
+      "title_en": "Sending someone for a replacement inpatient breakdown at PKU Third",
+      "summary_zh": "北医三院补领住院费用明细清单，代办需患者及代办人身份证复印件，在复印件上注明入出院日期及住院病历号。",
+      "summary_en": "For replacement itemized charges the hospital lists copies of the patient's and representative's ID cards annotated with admission and discharge dates and inpatient record number.",
+      "applicability": {
+        "who": "北医三院患者",
+        "when": "北医三院请人补领住院费用明细",
+        "conditions": [
+          "北医三院补领住院费用明细清单，代办需患者及代办人身份证复印件，在复印件上注明入出院日期及住院病历号"
+        ],
+        "limitations": [
+          "同条中央医疗住院票据限2025年1月1日前结算，不能套到新发票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "工作日去住院处10号窗口，护照替代及授权要求先核实。",
+        "「外籍患者能用护照复印件吗，还需委托书吗？」"
+      ],
+      "actionable_steps_en": [
+        "Go to inpatient office Window 10 on working days. Check passport and authorization rules first.",
+        "“Will a passport copy work and do I need a letter of authority?”"
+      ],
+      "pitfalls_or_warnings": [
+        "同条中央医疗住院票据限2025年1月1日前结算，不能套到新发票。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "工作日住院处10号窗口",
+        "procedure": "双方身份证复印件注明入出院日期及住院病历号，护照另核"
+      },
+      "sources": [
+        {
+          "url": "https://www.puh3.net.cn/info/2551/182431.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "工作日住院处10号窗口，双方身份证复印件注明住院病历号及出入院日期。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍列公立三甲及国际医疗部。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r23.care_and_wellness.puh-lost-deposit",
+      "domain": "care_and_wellness",
+      "subtopic": "预交金收据",
+      "tags": [
+        "预交金收据",
+        "北医三院患者",
+        "现金",
+        "押金单"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院结账前弄丢现金押金凭条",
+      "title_en": "Lost a cash deposit slip before settling at PKU Third",
+      "summary_zh": "现金、支票、汇款的住院预交金收据遗失，办理出院结算时院方列患者、交款人、经办人身份证复印件。",
+      "summary_en": "For a lost inpatient deposit slip paid by cash, cheque or remittance, bring ID card copies for patient, payer and person handling discharge settlement.",
+      "applicability": {
+        "who": "北医三院患者",
+        "when": "北医三院结账前弄丢现金押金凭条",
+        "conditions": [
+          "现金、支票、汇款的住院预交金收据遗失，办理出院结算时院方列患者、交款人、经办人身份证复印件"
+        ],
+        "limitations": [
+          "不保证护照替代或立即补发。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实外籍证件；支票另需出票单位证明列患者姓名、支票号及金额，审核后才可补办。",
+        "「患者和交款人不同，能先确认所需证件吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check foreign ID acceptance first. Cheques also need the issuer’s letter naming patient, cheque number and amount for review.",
+        "“The payer and patient differ. Can you confirm ID requirements?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证护照替代或立即补发。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "患者、交款人、经办人的身份证复印件",
+        "procedure": "出院结算审核后补办，护照另核"
+      },
+      "sources": [
+        {
+          "url": "https://www.puh3.net.cn/info/2551/182431.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "现金支票汇款预交金收据丢失，需三方身份证复印件，支票另需单位证明。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍列公立三甲及国际医疗部。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r23.care_and_wellness.puh-no-notice",
+      "domain": "care_and_wellness",
+      "subtopic": "线上结算",
+      "tags": [
+        "线上结算",
+        "北医三院患者",
+        "住院消息",
+        "票据邮寄"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院出院后还没看到结算通知",
+      "title_en": "Checking for a missing settlement notice at PKU Third",
+      "summary_zh": "住院全程微信、扫码或银行卡支付者可选线上结算。非产科通常出院后3个工作日内通知，产科通知时间取决于诊断证明提交时间。",
+      "summary_en": "Patients who paid entirely by WeChat, QR or bank card may choose online settlement. For non-obstetric cases the notice usually arrives within three working days of discharge. For obstetrics, timing depends on when the certificate is submitted.",
+      "applicability": {
+        "who": "北医三院患者",
+        "when": "北医三院出院后还没看到结算通知",
+        "conditions": [
+          "住院全程微信、扫码或银行卡支付者可选线上结算"
+        ],
+        "limitations": [
+          "不承诺境外寄递、混合现金资格或产科固定时限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "应用消息中心找住院消息，接通知后30日内提交邮寄信息。",
+        "「能核实我的结算通知发出了吗？」"
+      ],
+      "actionable_steps_en": [
+        "Look in 住院消息 in the app message centre. Submit mailing details within 30 days of notification.",
+        "“Can you check if my notice has been sent?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺境外寄递、混合现金资格或产科固定时限。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "应用住院消息，产科通知取决于证明提交",
+        "procedure": "接到通知后30日内提交邮寄信息"
+      },
+      "sources": [
+        {
+          "url": "https://www.puh3.net.cn/info/2551/185871.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "全程微信扫码或银行卡的患者可选线上，通知通常3工作日，产科另计，通知后30日提交。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍列公立三甲及国际医疗部。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r23.care_and_wellness.puh-receipt-download",
+      "domain": "care_and_wellness",
+      "subtopic": "电子票据",
+      "tags": [
+        "电子票据",
+        "北医三院患者",
+        "邮寄明细",
+        "住院收据"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北医三院收到邮寄明细后为什么还缺住院收据",
+      "title_en": "Finding the inpatient receipt outside the PKU Third mail packet",
+      "summary_zh": "线上结算后北医三院邮寄出院诊断证明、适用的医保结算单及费用明细。住院收费收据为电子收据。",
+      "summary_en": "After online settlement the mailed set includes the discharge certificate, applicable insurance statement and charge breakdown. The inpatient receipt is electronic.",
+      "applicability": {
+        "who": "北医三院患者",
+        "when": "北医三院收到邮寄明细后为什么还缺住院收据",
+        "conditions": [
+          "线上结算后北医三院邮寄出院诊断证明、适用的医保结算单及费用明细"
+        ],
+        "limitations": [
+          "不承诺纸质原件随寄或境外保险接受。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开北医三院服务号或应用的电子票据，自行下载打印。",
+        "「能指给我看电子住院票据在哪里吗？」"
+      ],
+      "actionable_steps_en": [
+        "Download and print from 电子票据 in the official service account or app.",
+        "“Could you show me where the inpatient e-receipt is?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺纸质原件随寄或境外保险接受。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "邮寄明细与电子住院收据分开",
+        "procedure": "服务号或应用电子票据下载打印"
+      },
+      "sources": [
+        {
+          "url": "https://www.puh3.net.cn/info/2551/185871.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "线上结算后诊断证明、医保结算单及明细邮寄，电子收据单独下载。"
+        },
+        {
+          "url": "https://www.puh3.net.cn/info/5421/113301.htm",
+          "publisher": "北京大学第三医院",
+          "tier": "S1",
+          "excerpt": "院方介绍列公立三甲及国际医疗部。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r23.care_and_wellness.cover-medical-original",
+      "domain": "care_and_wellness",
+      "subtopic": "旅行险材料",
+      "tags": [
+        "旅行险材料",
+        "澳洲Cover-More投保人",
+        "Overseas Medical and Dental Expenses",
+        "itemised account"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳洲Cover-More上传中国医院票据后能丢原件吗",
+      "title_en": "Keeping originals after a Cover-More Australia medical upload",
+      "summary_zh": "澳洲Cover-More海外医疗及牙科材料列逐项账单和收据扫描件或复印件，并要求保留原始收据、账单及说明情况的医疗报告或医院记录。",
+      "summary_en": "Cover-More Australia lists scanned or copied receipts with itemised accounts for overseas medical and dental claims. Keep original bills, receipts and medical reports or hospital records describing the issue.",
+      "applicability": {
+        "who": "澳洲Cover-More投保人",
+        "when": "澳洲Cover-More上传中国医院票据后能丢原件吗",
+        "conditions": [
+          "澳洲Cover-More海外医疗及牙科材料列逐项账单和收据扫描件或复印件，并要求保留原始收据、账单及说明情况的医疗报告或医院记录"
+        ],
+        "limitations": [
+          "草稿期限不等于索赔期限，未确认翻译格式或赔付。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "线上材料未齐可保存草稿，最长28天内返回继续。",
+        "「请给我明细和报告原件，我要留作理赔。」"
+      ],
+      "actionable_steps_en": [
+        "Save incomplete online claims and return within the stated maximum of 28 days.",
+        "“Could I have the itemised bill and original report for my claim?”"
+      ],
+      "pitfalls_or_warnings": [
+        "草稿期限不等于索赔期限，未确认翻译格式或赔付。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "保存原账单收据及报告",
+        "procedure": "在线草稿最长28天，不是申报期限"
+      },
+      "sources": [
+        {
+          "url": "https://www.covermore.com.au/claims",
+          "publisher": "Cover-More Australia",
+          "tier": "S1",
+          "excerpt": "海外医疗牙科清单列逐项票据扫描或副本、原始医疗报告及原账单收据，线上草稿可暂存。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r23.care_and_wellness.cover-change",
+      "domain": "care_and_wellness",
+      "subtopic": "改程凭证",
+      "tags": [
+        "改程凭证",
+        "澳洲Cover-More投保人",
+        "Additional Expenses Benefit",
+        "itinerary"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳洲Cover-More旅途中因健康原因改程需留哪些英文清单项目",
+      "title_en": "Cover-More Australia's checklist for a health-related itinerary change",
+      "summary_zh": "适用出发后额外开支项目，保单持有人因健康原因改程需旅途中接诊者的证明，说明改程必要性。",
+      "summary_en": "For Additional Expenses Benefit after departure, health-related changes for a policyholder require a certificate from the practitioner consulted during the trip confirming the need to change plans.",
+      "applicability": {
+        "who": "澳洲Cover-More投保人",
+        "when": "澳洲Cover-More旅途中因健康原因改程需留哪些英文清单项目",
+        "conditions": [
+          "适用出发后额外开支项目，保单持有人因健康原因改程需旅途中接诊者的证明，说明改程必要性"
+        ],
+        "limitations": [
+          "不自行判断能否旅行，英文清单不等于院方承诺英文证明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "留行程副本和酒店明细、交通票及收据扫描件，原件保存。",
+        "「我想请接诊方核实能否出具改程相关证明。」"
+      ],
+      "actionable_steps_en": [
+        "Keep the itinerary copy, itemised hotel account, tickets and receipts. Retain originals after scanning.",
+        "“Can the practitioner confirm whether documentation is available for the change?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不自行判断能否旅行，英文清单不等于院方承诺英文证明。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "需旅途中接诊者确认改程必要性",
+        "procedure": "留行程副本、酒店明细及相关交通票据"
+      },
+      "sources": [
+        {
+          "url": "https://www.covermore.com.au/claims",
+          "publisher": "Cover-More Australia",
+          "tier": "S1",
+          "excerpt": "出发后额外开支项列酒店明细、交通票据、行程及旅行中接诊者关于改程必要性的证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r23.care_and_wellness.fudan-family",
+      "domain": "care_and_wellness",
+      "subtopic": "国际部住院协助",
+      "tags": [
+        "国际部住院协助",
+        "复旦儿科患者家属",
+        "床旁结算",
+        "多语翻译机"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海复旦儿科国际部家属怎样请求结算语言协助",
+      "title_en": "Language help for families settling bills at Children’s Hospital of Fudan University",
+      "summary_zh": "复旦大学附属儿科医院报道国际医疗部引入多语种翻译机并开展床旁结算，住院家属可向病区核实。",
+      "summary_en": "The international department reports multilingual translation devices and bedside settlement. Families can ask the ward about both.",
+      "applicability": {
+        "who": "复旦儿科患者家属相关旅客",
+        "when": "上海复旦儿科国际部家属怎样请求结算语言协助",
+        "conditions": [
+          "复旦大学附属儿科医院报道国际医疗部引入多语种翻译机并开展床旁结算，住院家属可向病区核实"
+        ],
+        "limitations": [
+          "不保证指定语言、人工翻译、英文病历或保险直付。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先说明语言，向病区核实结算地点和可取文件。",
+        "「能用翻译机解释在床旁结账要准备什么吗？」"
+      ],
+      "actionable_steps_en": [
+        "Name your language and ask where to settle and collect documents.",
+        "“Could we use a translation device to discuss bedside settlement?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证指定语言、人工翻译、英文病历或保险直付。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "国际部引入多语种翻译机",
+        "procedure": "有床旁结算报道，当日向病区核实"
+      },
+      "sources": [
+        {
+          "url": "https://ch.shmu.edu.cn/main/news/content/id/492/pid/19186.html",
+          "publisher": "复旦大学附属儿科医院",
+          "tier": "S1",
+          "excerpt": "国际医疗部报道列多语种翻译机和一站式床旁结算。"
+        },
+        {
+          "url": "https://ch.shmu.edu.cn/news/content/pid/11544/id/548.html",
+          "publisher": "复旦大学附属儿科医院",
+          "tier": "S1",
+          "excerpt": "院方列明委属三级甲等儿童专科医院。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,861 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave19-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a20.booking_rules.jiuhua-red",
+      "domain": "booking_rules",
+      "subtopic": "jiuhua-red",
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "九华山红色预警时还能买核心区票吗？",
+      "title_en": "Where can I go during a Jiuhua red alert?",
+      "summary_zh": "九华山2019年高峰客流预案规定，一级红色预警时核心区停卖门票，分流方向包括地藏圣像和花台。",
+      "summary_en": "Jiuhua’s 2019 crowd plan suspends core ticket sales under a level-one red alert and directs visitors to the Ksitigarbha statue area and Huatai.",
+      "applicability": {
+        "who": "现场购票者",
+        "when": "一级客流预警期间",
+        "conditions": [
+          "九华山核心区门票"
+        ],
+        "limitations": [
+          "不能推断分流景区免费、原票通用或有余位。",
+          "先确认现场是否仍按2019年预案执行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看景区是否解除预警。",
+        "改去花台前另查开放与票种。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the alert has been lifted.",
+        "Check Huatai access and tickets separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不能推断分流景区免费、原票通用或有余位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九华山风景区",
+        "venue_en": "Mount Jiuhua",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "九华山核心区门票",
+        "notice_date": "2019-01-31",
+        "source_dates": [
+          {
+            "notice_date": "2019-01-31",
+            "page_date": "2019-01-31"
+          }
+        ],
+        "level": 1,
+        "core_sales": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jiuhuashan.gov.cn/file_cz/54/202408/2024082315d1705236474c17a057c01236386f34.pdf#page=11",
+          "publisher": "九华山风景区管理委员会",
+          "tier": "S1",
+          "excerpt": "核心景区暂停售票，欢迎到地藏圣像景区和花台景区"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "九华山风景区",
+        "Mount Jiuhua"
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.jiuhua-bus",
+      "domain": "booking_rules",
+      "subtopic": "jiuhua-bus",
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "九华山下山客流积压时去哪里确认调车？",
+      "title_en": "Where are extra downhill buses staged at Mount Jiuhua?",
+      "summary_zh": "九华山2019年高峰客流预案规定，下山游客积压时车辆调至迎仙桥停车场载客下山。",
+      "summary_en": "Jiuhua’s 2019 crowd plan directs vehicles to Yingxian Bridge car park to take visitors down when downhill queues build up.",
+      "applicability": {
+        "who": "滞留下山乘客",
+        "when": "启动高峰预案并发生下山积压",
+        "conditions": [
+          "九华山应急下山车"
+        ],
+        "limitations": [
+          "不作日常固定站点或保底末班车承诺。",
+          "先确认现场是否仍按2019年预案执行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认是否实施集中调车。",
+        "听从现场指引到指定队列。"
+      ],
+      "actionable_steps_en": [
+        "Ask if the emergency transfer is active.",
+        "Follow staff to the assigned queue."
+      ],
+      "pitfalls_or_warnings": [
+        "不作日常固定站点或保底末班车承诺。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九华山风景区",
+        "venue_en": "Mount Jiuhua",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "九华山应急下山车",
+        "notice_date": "2019-01-31",
+        "source_dates": [
+          {
+            "notice_date": "2019-01-31",
+            "page_date": "2019-01-31"
+          }
+        ],
+        "staging_zh": "迎仙桥停车场",
+        "departure_time": null
+      },
+      "sources": [
+        {
+          "url": "https://www.jiuhuashan.gov.cn/file_cz/54/202408/2024082315d1705236474c17a057c01236386f34.pdf#page=13",
+          "publisher": "九华山风景区管理委员会",
+          "tier": "S1",
+          "excerpt": "车辆调配至迎仙桥停车场，载客下山"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "departure_time"
+      ],
+      "tags": [
+        "九华山风景区",
+        "Mount Jiuhua"
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.tiantai-capacity",
+      "domain": "booking_rules",
+      "subtopic": "tiantai-capacity",
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天台或百岁宫人满时，上下行如何调整？",
+      "title_en": "Does a lift ticket guarantee an ascent at Tiantai or Baisui Palace?",
+      "summary_zh": "九华山2019年高峰客流预案要求，百岁宫或天台达到瞬时容量上限即停上行载客。下行积压时工作人员会引导步行下撤。",
+      "summary_en": "Under Jiuhua’s 2019 crowd plan, at instantaneous capacity, uphill rides stop at the affected Baisui Palace or Tiantai area. Staff may direct passengers downhill on foot if descent queues build up.",
+      "applicability": {
+        "who": "索道或缆车乘客",
+        "when": "高峰管控生效时",
+        "conditions": [
+          "百岁宫或天台运载"
+        ],
+        "limitations": [
+          "不自行走封闭步道，不外推到花台。",
+          "先确认现场是否仍按2019年预案执行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认所在线路和方向。",
+        "行动不便者先向站方说明。"
+      ],
+      "actionable_steps_en": [
+        "Check the line and direction.",
+        "Tell station staff about any mobility needs before moving."
+      ],
+      "pitfalls_or_warnings": [
+        "不自行走封闭步道，不外推到花台。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九华山风景区",
+        "venue_en": "Mount Jiuhua",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "百岁宫或天台运载",
+        "notice_date": "2019-01-31",
+        "source_dates": [
+          {
+            "notice_date": "2019-01-31",
+            "page_date": "2019-01-31"
+          }
+        ],
+        "capacity_stops_ascent": true
+      },
+      "sources": [
+        {
+          "url": "https://www.jiuhuashan.gov.cn/file_cz/54/202408/2024082315d1705236474c17a057c01236386f34.pdf#page=13",
+          "publisher": "九华山风景区管理委员会",
+          "tier": "S1",
+          "excerpt": "当百岁宫或天台景区游客量达到最大瞬时承载量时，应立即"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "九华山风景区",
+        "Mount Jiuhua"
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.jiuhua-emergency-refund",
+      "domain": "booking_rules",
+      "subtopic": "jiuhua-emergency-refund",
+      "cities": [
+        "chizhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "九华山应急改走步道，索道票怎么办？",
+      "title_en": "Can I recover an unused Jiuhua lift fare after an emergency diversion?",
+      "summary_zh": "九华山2019年高峰客流预案要求，已买索道票、因紧急情况改为步行上下山的，由索道或缆车公司及时退票。",
+      "summary_en": "Jiuhua’s 2019 crowd plan requires the lift operator to refund tickets promptly when an emergency forces a ticket holder to walk up or down.",
+      "applicability": {
+        "who": "已购索道票游客",
+        "when": "应急分流实际发生后",
+        "conditions": [
+          "紧急改步行的索道票"
+        ],
+        "limitations": [
+          "未说明自愿改行退费、到账时间或大门票退款。",
+          "先确认现场是否仍按2019年预案执行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留原票和分流通知。",
+        "向运营方说明未乘区段。"
+      ],
+      "actionable_steps_en": [
+        "Keep the ticket and diversion notice.",
+        "Show the operator which leg you missed."
+      ],
+      "pitfalls_or_warnings": [
+        "未说明自愿改行退费、到账时间或大门票退款。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九华山风景区",
+        "venue_en": "Mount Jiuhua",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "紧急改步行的索道票",
+        "notice_date": "2019-01-31",
+        "source_dates": [
+          {
+            "notice_date": "2019-01-31",
+            "page_date": "2019-01-31"
+          }
+        ],
+        "emergency_walk_refund": true,
+        "settlement_time": null
+      },
+      "sources": [
+        {
+          "url": "https://www.jiuhuashan.gov.cn/file_cz/54/202408/2024082315d1705236474c17a057c01236386f34.pdf#page=13",
+          "publisher": "九华山风景区管理委员会",
+          "tier": "S1",
+          "excerpt": "对已购买索道票因紧急情况而步行上、下山的"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "settlement_time"
+      ],
+      "tags": [
+        "九华山风景区",
+        "Mount Jiuhua"
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.huangling-paper",
+      "domain": "booking_rules",
+      "subtopic": "huangling-paper",
+      "cities": [
+        "wuyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "篁岭官网购票后到哪换票？",
+      "title_en": "How do I redeem a Huangling website order?",
+      "summary_zh": "此商品要求本人用实名手机号到现场购票窗口换纸质票，再检票入园。",
+      "summary_en": "This website product requires your own registered mobile number to exchange the order for a paper ticket at the on-site ticket window.",
+      "applicability": {
+        "who": "官网购票人",
+        "when": "入园前",
+        "conditions": [
+          "官网篁岭景区门票"
+        ],
+        "limitations": [
+          "境外号码、护照代换和截图直入未获确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对订单手机号。",
+        "无法提供时先咨询窗口再排检票队。"
+      ],
+      "actionable_steps_en": [
+        "Check the phone number on your order.",
+        "If you cannot supply it, ask the ticket window before joining the entrance queue."
+      ],
+      "pitfalls_or_warnings": [
+        "境外号码、护照代换和截图直入未获确认。"
+      ],
+      "structured_facts": {
+        "venue_zh": "婺源篁岭",
+        "venue_en": "Huangling Village",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "官网篁岭景区门票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "paper_exchange": true,
+        "foreign_mobile_accepted": null
+      },
+      "sources": [
+        {
+          "url": "https://www.wyhl.cc/site/wyhl/zxyy/pwyd/detail2026-07-28-2.html",
+          "publisher": "婺源篁岭",
+          "tier": "S1",
+          "excerpt": "线上购买门票后需凭本人实名手机号到现场购票窗口兑换纸质票检票入园"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "foreign_mobile_accepted"
+      ],
+      "tags": [
+        "婺源篁岭",
+        "Huangling Village"
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.huangling-activation",
+      "domain": "booking_rules",
+      "subtopic": "huangling-activation",
+      "cities": [
+        "wuyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "篁岭门票激活后能退或再进吗？",
+      "title_en": "Can I leave Huangling and use the same ticket again?",
+      "summary_zh": "官网这款票限当日当次使用，激活后不可退票。",
+      "summary_en": "This website ticket covers a single visit on the day and becomes non-refundable once activated.",
+      "applicability": {
+        "who": "散客",
+        "when": "入园或离场前",
+        "conditions": [
+          "篁岭官网单次票"
+        ],
+        "limitations": [
+          "不承诺激活前无条件退款，不推断激活节点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认同行者和游览安排。",
+        "离场前向检票口确认下一次入园需要的票。"
+      ],
+      "actionable_steps_en": [
+        "Settle your plans before activation.",
+        "Ask the gate what you need for another visit before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺激活前无条件退款，不推断激活节点。"
+      ],
+      "structured_facts": {
+        "venue_zh": "婺源篁岭",
+        "venue_en": "Huangling Village",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "篁岭官网单次票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "uses": 1,
+        "refundable_after_activation": false
+      },
+      "sources": [
+        {
+          "url": "https://www.wyhl.cc/site/wyhl/zxyy/pwyd/detail2026-07-28-2.html",
+          "publisher": "婺源篁岭",
+          "tier": "S1",
+          "excerpt": "门票当日当次有效，一经激活不可退票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "婺源篁岭",
+        "Huangling Village"
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.huangling-drift",
+      "domain": "booking_rules",
+      "subtopic": "huangling-drift",
+      "cities": [
+        "wuyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "篁岭漂流和冒险森林能顺路玩吗？",
+      "title_en": "Where are Huangling’s rafting slide and forest course?",
+      "summary_zh": "两项都列在古村索道出站口，滑道漂流和冒险森林穿越各标为收费体验。",
+      "summary_en": "Both activities are listed by the Ancient Village cable car exit. The rafting slide and the forest course are each listed as paid activities.",
+      "applicability": {
+        "who": "携儿童散客",
+        "when": "选体验项目前",
+        "conditions": [
+          "滑道漂流与冒险森林"
+        ],
+        "limitations": [
+          "未公布本日开放、身高或套票减免。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "认准古村索道出口。",
+        "逐项问开放状态、费用和儿童条件。"
+      ],
+      "actionable_steps_en": [
+        "Find the Ancient Village exit.",
+        "Check availability, fees and child eligibility for each activity."
+      ],
+      "pitfalls_or_warnings": [
+        "未公布本日开放、身高或套票减免。"
+      ],
+      "structured_facts": {
+        "venue_zh": "婺源篁岭",
+        "venue_en": "Huangling Village",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "滑道漂流与冒险森林",
+        "notice_date": "2023-08-16",
+        "source_dates": [
+          {
+            "notice_date": "2023-08-16",
+            "page_date": "2023-08-16"
+          },
+          {
+            "notice_date": "2023-08-16",
+            "page_date": "2023-08-16"
+          }
+        ],
+        "paid": [
+          "滑道漂流",
+          "冒险森林"
+        ],
+        "height_limit": null
+      },
+      "sources": [
+        {
+          "url": "https://wyhl.cc/wzhl/xxyl/detail2023-08-16-45.html",
+          "publisher": "婺源篁岭",
+          "tier": "S1",
+          "excerpt": "漂流体验（收费项目）"
+        },
+        {
+          "url": "https://wyhl.cc/wzhl/xxyl/detail2023-08-16-46.html",
+          "publisher": "婺源篁岭",
+          "tier": "S1",
+          "excerpt": "体验项目：从林穿越（收费项目）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "height_limit"
+      ],
+      "tags": [
+        "婺源篁岭",
+        "Huangling Village"
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.huangling-zip",
+      "domain": "booking_rules",
+      "subtopic": "huangling-zip",
+      "cities": [
+        "wuyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "篁岭极速溜索从哪里参加？",
+      "title_en": "Where should I look for Huangling’s zip line?",
+      "summary_zh": "官网把极速溜索列为垒心桥头的收费体验。不要把往返索道当作溜索凭证。",
+      "summary_en": "Huangling lists the zip line as a paid experience at the end of Leixin Bridge. A cable car return ticket alone does not establish eligibility.",
+      "applicability": {
+        "who": "体验游客",
+        "when": "现场选项目时",
+        "conditions": [
+          "极速溜索"
+        ],
+        "limitations": [
+          "未确认桥哪一侧、即时开放或年龄体重门槛。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找垒心桥头的项目标识。",
+        "先查运行和参与限制再付费。"
+      ],
+      "actionable_steps_en": [
+        "Look for the activity sign at Leixin Bridge.",
+        "Confirm operation and eligibility before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认桥哪一侧、即时开放或年龄体重门槛。"
+      ],
+      "structured_facts": {
+        "venue_zh": "婺源篁岭",
+        "venue_en": "Huangling Village",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "极速溜索",
+        "notice_date": "2023-08-16",
+        "source_dates": [
+          {
+            "notice_date": "2023-08-16",
+            "page_date": "2023-08-16"
+          }
+        ],
+        "paid": true,
+        "access_zh": "垒心桥头"
+      },
+      "sources": [
+        {
+          "url": "https://wyhl.cc/wzhl/xxyl/detail2023-08-16-47.html",
+          "publisher": "婺源篁岭",
+          "tier": "S1",
+          "excerpt": "位置：垒心桥头"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "婺源篁岭",
+        "Huangling Village"
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.raft-piers",
+      "domain": "booking_rules",
+      "subtopic": "raft-piers",
+      "cities": [
+        "wuyishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "九曲溪竹筏接送车怎样定上下客点？",
+      "title_en": "Where should a driver drop me off and collect me for a Nine Bend raft?",
+      "summary_zh": "省发改委列明的单次竹筏运输方向为星村码头至武夷宫码头，乘坐自愿、单独售票。",
+      "summary_en": "The published raft service runs from Xingcun Pier to Wuyi Palace Pier. It is optional and sold separately.",
+      "applicability": {
+        "who": "竹筏乘客",
+        "when": "预约接送前",
+        "conditions": [
+          "九曲溪竹筏运输"
+        ],
+        "limitations": [
+          "不能推断反向发筏或私车可直达码头。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去程按星村码头核对筏票。",
+        "约接人前再查武夷宫码头的车辆通行范围。"
+      ],
+      "actionable_steps_en": [
+        "Verify Xingcun Pier on the rafting order.",
+        "Check vehicle access around Wuyi Palace Pier before arranging collection."
+      ],
+      "pitfalls_or_warnings": [
+        "不能推断反向发筏或私车可直达码头。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九曲溪竹筏",
+        "venue_en": "Nine Bend Stream bamboo raft",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "九曲溪竹筏运输",
+        "notice_date": "2021-10-09",
+        "source_dates": [
+          {
+            "notice_date": "2021-10-09",
+            "page_date": "2021-10-11"
+          }
+        ],
+        "from_zh": "星村码头",
+        "to_zh": "武夷宫码头",
+        "standalone_sale": true
+      },
+      "sources": [
+        {
+          "url": "https://fgw.fj.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202110/t20211011_5702240.htm",
+          "publisher": "福建省发展和改革委员会",
+          "tier": "S1",
+          "excerpt": "从星村码头至武夷宫码头，含资源有偿使用费"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "九曲溪竹筏",
+        "Nine Bend Stream bamboo raft"
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.tongmu-stay",
+      "domain": "booking_rules",
+      "subtopic": "tongmu-stay",
+      "cities": [
+        "wuyishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "桐木过夜可以直接睡在停车场吗？",
+      "title_en": "Can I stay overnight at a Tongmu parking area?",
+      "summary_zh": "管理局没有对外露营场所，停车场、野餐场地和路边停车带不能露营或停放车辆过夜。访客中心可受理桐木三港小区住宿预订。",
+      "summary_en": "The park authority offers no public campsites. Overnight parking and camping are barred at car parks, picnic areas and roadside bays. The visitor centre takes lodging enquiries for Sangang in Tongmu.",
+      "applicability": {
+        "who": "自驾游客",
+        "when": "留宿前",
+        "conditions": [
+          "武夷山保护区桐木住宿"
+        ],
+        "limitations": [
+          "住宿预订不能证明获准入区，余房未知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向访客中心询问三港住宿。",
+        "另外确认入区资格和交通。"
+      ],
+      "actionable_steps_en": [
+        "Ask the visitor centre for Sangang lodging.",
+        "Check access and transport separately."
+      ],
+      "pitfalls_or_warnings": [
+        "住宿预订不能证明获准入区，余房未知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "武夷山国家公园",
+        "venue_en": "Wuyishan National Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "武夷山保护区桐木住宿",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "stay_zh": "三港小区",
+        "overnight_parking": false
+      },
+      "sources": [
+        {
+          "url": "https://wysgjgy.fj.gov.cn/aqxz/ykaq/",
+          "publisher": "武夷山国家公园管理局",
+          "tier": "S1",
+          "excerpt": "可通过武夷山国家公园访客中心（0599－5272021）预订三港小区的住宿"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "武夷山国家公园",
+        "Wuyishan National Park"
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.reserve-stream",
+      "domain": "booking_rules",
+      "subtopic": "reserve-stream",
+      "cities": [
+        "wuyishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武夷山保护区可加溪钓或涉水过溪吗？",
+      "title_en": "Can I add fishing and stream crossings in the Wuyishan reserve?",
+      "summary_zh": "保护区游客须知要求不钓鱼、不涉水或横跨溪流。",
+      "summary_en": "The reserve asks visitors to refrain from fishing, wading and crossing streams.",
+      "applicability": {
+        "who": "亲子户外游客",
+        "when": "设计行程时",
+        "conditions": [
+          "自然保护区溪流体验"
+        ],
+        "limitations": [
+          "不外推到区外经营场所或核准竹筏项目。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "删去野钓环节。",
+        "向管理人员确认无需涉水的开放路线。"
+      ],
+      "actionable_steps_en": [
+        "Drop the fishing stop.",
+        "Ask staff for an open route without stream crossings."
+      ],
+      "pitfalls_or_warnings": [
+        "不外推到区外经营场所或核准竹筏项目。"
+      ],
+      "structured_facts": {
+        "venue_zh": "武夷山国家公园",
+        "venue_en": "Wuyishan National Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "自然保护区溪流体验",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "fishing": false,
+        "wading": false
+      },
+      "sources": [
+        {
+          "url": "https://wysgjgy.fj.gov.cn/aqxz/ykaq/",
+          "publisher": "武夷山国家公园管理局",
+          "tier": "S1",
+          "excerpt": "请勿在保护区内钓鱼, 涉水或横跨溪流"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "武夷山国家公园",
+        "Wuyishan National Park"
+      ]
+    },
+    {
+      "id": "cdx_a20.booking_rules.reserve-sampling",
+      "domain": "booking_rules",
+      "subtopic": "reserve-sampling",
+      "cities": [
+        "wuyishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武夷山研学团能采标本或临停拍野生动物吗？",
+      "title_en": "Can my Wuyishan field trip collect specimens or stop for wildlife?",
+      "summary_zh": "保护区内采标本需先获允许。行车见野生动物不可在道路上随意停车，应保持距离。",
+      "summary_en": "Collecting specimens in the reserve requires permission. Drivers should keep their distance and avoid stopping on the road for wildlife.",
+      "applicability": {
+        "who": "研学团队",
+        "when": "行前排活动时",
+        "conditions": [
+          "保护区自然观察"
+        ],
+        "limitations": [
+          "门票不能代替采集许可，不承诺可获取许可。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前核实采集许可。",
+        "改作不干扰动物的观察记录。"
+      ],
+      "actionable_steps_en": [
+        "Verify collection permission before the trip.",
+        "Observe without disturbing wildlife."
+      ],
+      "pitfalls_or_warnings": [
+        "门票不能代替采集许可，不承诺可获取许可。"
+      ],
+      "structured_facts": {
+        "venue_zh": "武夷山国家公园",
+        "venue_en": "Wuyishan National Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "保护区自然观察",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "sampling_permission": true,
+        "arbitrary_road_stops": false
+      },
+      "sources": [
+        {
+          "url": "https://wysgjgy.fj.gov.cn/aqxz/ykaq/",
+          "publisher": "武夷山国家公园管理局",
+          "tier": "S1",
+          "excerpt": "未经允许不能在保护区内采集标本"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "武夷山国家公园",
+        "Wuyishan National Park"
+      ]
+    }
+  ]
+}

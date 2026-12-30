@@ -1,0 +1,885 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave14-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t15.transport.mtr-phone-card",
+      "domain": "transport",
+      "subtopic": "gate_payment",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "港铁进闸用手机，能拿同一账户的实体卡出闸吗",
+      "title_en": "MTR, can a plastic card finish a phone tap?",
+      "summary_zh": "港铁感应式银行卡要求同一实体卡或同一支付设备进出。绑的是同一张卡，也不要在手机、手表和实体卡之间切换。",
+      "summary_en": "Use the same physical card or the same device at both gates. A phone, watch and plastic card are separate even when linked to one account.",
+      "applicability": {
+        "who": "使用银行卡拍卡旅客",
+        "when": "出闸设备不可用时",
+        "conditions": [
+          "香港港铁感应式银行卡"
+        ],
+        "limitations": [
+          "不适用于八达通或高铁。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先找回进站设备。",
+        "没电或读卡失败请客务中心核实，不连续试多张卡。"
+      ],
+      "actionable_steps_en": [
+        "Try the original device.",
+        "If unavailable ask station staff to check the journey before using any other card."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于八达通或高铁。"
+      ],
+      "structured_facts": {
+        "same_device": true,
+        "swap_phone_card": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/main/about_contactless.html",
+          "publisher": "港铁·感应式银行卡",
+          "tier": "S1",
+          "excerpt": "港铁问答明确实体卡和支付设备不可混用。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/cs.html",
+          "publisher": "港铁·车站客务中心",
+          "tier": "S1",
+          "excerpt": "车站客务中心协助处理车票问题。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "same_device",
+        "swap_phone_card"
+      ],
+      "tags": [
+        "MTR",
+        "contactless",
+        "感应式银行卡"
+      ]
+    },
+    {
+      "id": "cdx_t15.transport.mtr-tst-two-rides",
+      "domain": "transport",
+      "subtopic": "gate_payment",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "尖沙咀转尖东，为什么显示两程",
+      "title_en": "Two fares between Tsim Sha Tsui and East Tsim Sha Tsui",
+      "summary_zh": "港铁感应式银行卡和电子钱包乘车码经尖沙咀与尖东换乘均计两个独立车程。银行卡账单又可能按日合并。",
+      "summary_en": "Contactless bank cards and wallet travel QR codes count a Tsim Sha Tsui–East Tsim Sha Tsui interchange as two rides. Bank statements may aggregate charges by day.",
+      "applicability": {
+        "who": "换乘后怀疑重复扣费的人",
+        "when": "核账时",
+        "conditions": [
+          "只讨论这两种介质"
+        ],
+        "limitations": [
+          "不能据笔数断定重复扣费，八达通另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐段比对起讫站。",
+        "银行卡在港铁交易查询平台看记录，仍有差异找客务。"
+      ],
+      "actionable_steps_en": [
+        "Match each leg to its stations.",
+        "For bank cards check the MTR transaction portal and ask staff about discrepancies."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据笔数断定重复扣费，八达通另核。"
+      ],
+      "structured_facts": {
+        "pair": [
+          "尖沙咀",
+          "尖东"
+        ],
+        "journeys": 2,
+        "media": [
+          "感应银行卡",
+          "钱包乘车码"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/main/about_contactless.html",
+          "publisher": "港铁·感应式银行卡",
+          "tier": "S1",
+          "excerpt": "银行卡换乘两程独立计费，可查行程。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/ch/customer/main/about_qr_code_ticket.html",
+          "publisher": "港铁·电子钱包乘车码",
+          "tier": "S1",
+          "excerpt": "乘车码同样视为两程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pair",
+        "journeys",
+        "media"
+      ],
+      "tags": [
+        "Tsim Sha Tsui",
+        "East Tsim Sha Tsui",
+        "尖东"
+      ]
+    },
+    {
+      "id": "cdx_t15.transport.mtr-pending",
+      "domain": "transport",
+      "subtopic": "gate_payment",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "港铁显示 0.1 港元待处理，算重复票款吗",
+      "title_en": "A pending HK$0.10 after tapping into MTR",
+      "summary_zh": "港铁说明 Mastercard 或银联感应式卡入闸时可能有 0.1 港元待处理验证，通常不实际入账。正式车费可能合并多个乘车日。",
+      "summary_en": "A HK$0.10 pending item on a Mastercard or UnionPay contactless tap can be a validation hold. MTR normally does not post it. Actual settlement can span more than one travel day.",
+      "applicability": {
+        "who": "境外银行卡乘客",
+        "when": "看到小额待处理时",
+        "conditions": [
+          "仅港铁所列卡组织及待处理状态"
+        ],
+        "limitations": [
+          "已经正式入账的未知金额仍应核查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先区分待处理和已入账。",
+        "对照港铁行程与银行明细，未解除或不符时询发卡行。"
+      ],
+      "actionable_steps_en": [
+        "Check pending versus posted status.",
+        "Compare MTR records with the statement and ask the issuer about a persistent or unexplained item."
+      ],
+      "pitfalls_or_warnings": [
+        "已经正式入账的未知金额仍应核查。"
+      ],
+      "structured_facts": {
+        "status": "pending",
+        "networks": [
+          "Mastercard",
+          "UnionPay"
+        ],
+        "amount_hkd": 0.1
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/main/about_contactless.html",
+          "publisher": "港铁·感应式银行卡",
+          "tier": "S1",
+          "excerpt": "小额待处理用于卡片有效性确认，正式车费通常合并。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "status",
+        "networks",
+        "amount_hkd"
+      ],
+      "tags": [
+        "Mastercard",
+        "UnionPay",
+        "pending transaction"
+      ]
+    },
+    {
+      "id": "cdx_t15.transport.mtr-qr-class",
+      "domain": "transport",
+      "subtopic": "gate_payment",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "没坐东铁头等，为什么二维码仍有附加费",
+      "title_en": "First Class left on in a Hong Kong MTR QR code",
+      "summary_zh": "电子钱包码可能沿用上一程的票种和等级。入闸后不能更改。若选了头等，即使进出都不是东铁站仍有指定附加费。",
+      "summary_en": "A wallet QR ticket can retain the previous fare class. You cannot change it after entry. Selecting First Class can incur a supplement even with neither endpoint on East Rail.",
+      "applicability": {
+        "who": "用电子钱包码的人",
+        "when": "发现车费偏高时",
+        "conditions": [
+          "港铁电子钱包乘车码"
+        ],
+        "limitations": [
+          "港铁按已选类别收费，选错不设退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实订单票种和头等开关。",
+        "下次入闸前选回正确等级，记录不符问客务。"
+      ],
+      "actionable_steps_en": [
+        "Review the selected ticket and class.",
+        "Reset before the next entry. Ask staff if records differ from your selection."
+      ],
+      "pitfalls_or_warnings": [
+        "港铁按已选类别收费，选错不设退款。"
+      ],
+      "structured_facts": {
+        "change_after_entry": false,
+        "wrong_selection_refundable": false,
+        "default": "可沿用上一程"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/ch/customer/main/about_qr_code_ticket.html",
+          "publisher": "港铁·电子钱包乘车码",
+          "tier": "S1",
+          "excerpt": "选择头等的二维码即使非东铁两端亦可能收附加费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "change_after_entry",
+        "wrong_selection_refundable",
+        "default"
+      ],
+      "tags": [
+        "东铁线头等",
+        "East Rail First Class",
+        "QR"
+      ]
+    },
+    {
+      "id": "cdx_t15.transport.companion-two-systems",
+      "domain": "transport",
+      "subtopic": "gate_payment",
+      "cities": [
+        "hong_kong",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "香港同行码过闸后，深圳也能一部手机扫两人吗",
+      "title_en": "One phone for two riders in Hong Kong and Shenzhen",
+      "summary_zh": "港铁列支付宝或微信的同行码，可在一部手机分别出码，主钱包付款。深圳通乘车码限本人使用，不能重复扫给朋友。",
+      "summary_en": "MTR supports separate companion codes on one phone through Alipay or WeChat, paid by the main wallet. Shenzhen Tong’s travel code is personal and cannot be scanned twice for a friend.",
+      "applicability": {
+        "who": "同行游客",
+        "when": "跨城更换乘车产品时",
+        "conditions": [
+          "只限指定钱包已开通功能"
+        ],
+        "limitations": [
+          "同一手机分码和重复使用本人码是两种操作。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "香港先分别选票种和同行码。",
+        "到深圳给同行人另备有效票。"
+      ],
+      "actionable_steps_en": [
+        "Select each rider’s code and fare category in Hong Kong.",
+        "Arrange another valid ticket for your companion in Shenzhen."
+      ],
+      "pitfalls_or_warnings": [
+        "同一手机分码和重复使用本人码是两种操作。"
+      ],
+      "structured_facts": {
+        "mtr": "独立同行码",
+        "shenzhen_tong": "本人使用"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/ch/customer/main/about_qr_code_ticket.html",
+          "publisher": "港铁·电子钱包乘车码",
+          "tier": "S1",
+          "excerpt": "同行码分别扫码、主钱包付款。"
+        },
+        {
+          "url": "https://jtys.sz.gov.cn/zwgk/ztzl/ggqsydw/jt/szt/ywxx/cjwt/content/post_12425895.html",
+          "publisher": "深圳市交通运输局·深圳通同行使用",
+          "tier": "S1",
+          "excerpt": "深圳通问答限定本人使用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "mtr",
+        "shenzhen_tong"
+      ],
+      "tags": [
+        "同行碼",
+        "深圳通",
+        "companion QR"
+      ]
+    },
+    {
+      "id": "cdx_t15.transport.hangzhou-east-transfer",
+      "domain": "transport",
+      "subtopic": "gate_payment",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "杭州东站换 19 号线，为什么出闸扣一次",
+      "title_en": "Hangzhou East, why pay at the first exit?",
+      "summary_zh": "火车东站1、4号线和东广场6、19号线间，合资格同介质30分钟内换乘可连续计价，首段先扣。实体单程票、纪念票须重新购票。",
+      "summary_en": "At Hangzhou East, changing between lines 1/4 and East Square lines 6/19 within 30 minutes can preserve continuous pricing with eligible media. The first leg is charged first. Physical singles and souvenir tickets require repurchase.",
+      "applicability": {
+        "who": "站外换线乘客",
+        "when": "第一次扣费后",
+        "conditions": [
+          "限火车东站1、4号线与火车东站（东广场）6、19号线间出站换乘。乘车码须为同一客户端同一账户。"
+        ],
+        "limitations": [
+          "不保证两段独立车费均退还。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘车码必须同客户端同账户，记录出闸时间。",
+        "首段按实际票价扣款。核对第二段是否按全程票价减去首段原始票价、计算适用折扣后补扣。"
+      ],
+      "actionable_steps_en": [
+        "Keep the same app and account and note the exit time.",
+        "The first charge is the actual fare for that leg. For the second charge, subtract the original first-leg fare from the full trip fare, then apply any applicable discount."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证两段独立车费均退还。"
+      ],
+      "structured_facts": {
+        "pair": [
+          "1/4",
+          "6/19"
+        ],
+        "window_minutes": 30,
+        "qr": "同客户端同账户"
+      },
+      "sources": [
+        {
+          "url": "https://www.hhtz.gov.cn/art/2025/7/15/art_1486030_59077300.html",
+          "publisher": "杭州地铁·滨江区政府票务规则",
+          "tier": "S1",
+          "excerpt": "第11条列连续计价的介质、时限和两段扣款。"
+        }
+      ],
+      "conflicts": [
+        "第11条起首列出电子单程票，第4款笼统排除单程票。电子单程票适用性须向杭州地铁核实，不据此承诺。"
+      ],
+      "needs_recheck_fields": [
+        "pair",
+        "window_minutes",
+        "qr"
+      ],
+      "tags": [
+        "杭州东站",
+        "东广场",
+        "Hangzhou East"
+      ]
+    },
+    {
+      "id": "cdx_t15.transport.hangzhou-missing-leg",
+      "domain": "transport",
+      "subtopic": "gate_payment",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "杭州乘车码漏记一端，今天去柜台还是明天补登",
+      "title_en": "Hangzhou Metro, how to complete a missing gate record",
+      "summary_zh": "杭州地铁乘车码、交通码漏记时，当日可到任意站客服，次日起3日内可在相应应用补实际行程。银联IC卡漏记须在3日内到站处理。",
+      "summary_en": "For a missing Hangzhou Metro QR record use any station service desk that day or the relevant app within three days starting the next day. For UnionPay IC cards use a station desk within three days.",
+      "applicability": {
+        "who": "缺少一端记录的乘客",
+        "when": "发现补登提示时",
+        "conditions": [
+          "仅杭州地铁对应票种"
+        ],
+        "limitations": [
+          "不补可能按进闸站线网最高单程票价收费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对使用介质和实际站点。",
+        "按对应期限处理，已扣款异议在扣费后3日内找发行方或任一站客服。"
+      ],
+      "actionable_steps_en": [
+        "Check the actual station and payment method.",
+        "Use the applicable window. Dispute an existing charge with the issuer or station within three days of charging."
+      ],
+      "pitfalls_or_warnings": [
+        "不补可能按进闸站线网最高单程票价收费。"
+      ],
+      "structured_facts": {
+        "qr": "当日站务或次日起3日内应用",
+        "ic": "3日内站务",
+        "dispute_days": 3
+      },
+      "sources": [
+        {
+          "url": "https://www.hhtz.gov.cn/art/2025/7/15/art_1486030_59077300.html",
+          "publisher": "杭州地铁·滨江区政府票务规则",
+          "tier": "S1",
+          "excerpt": "第12条分别列漏记、补登与扣费异议时限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "qr",
+        "ic",
+        "dispute_days"
+      ],
+      "tags": [
+        "杭州地铁",
+        "漏刷",
+        "missing journey"
+      ]
+    },
+    {
+      "id": "cdx_t15.transport.hangzhou-gate-error",
+      "domain": "transport",
+      "subtopic": "gate_payment",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "杭州实体单程票闸门没开，是否还能更新",
+      "title_en": "Hangzhou, failed entry on a physical single ticket",
+      "summary_zh": "已有进闸记录但进闸异常，20分钟内可去本站客服免费更新。超过20分钟实体单程票作废回收。正常入闸后又同站出闸的单程票直接回收。",
+      "summary_en": "For a recorded but failed entry, seek a free update at the same station within 20 minutes. A physical single is invalidated and collected after that. A normal entry followed by same-station exit also consumes it.",
+      "applicability": {
+        "who": "实体单程票旅客",
+        "when": "入口未放行时",
+        "conditions": [
+          "杭州地铁已记录的进站异常"
+        ],
+        "limitations": [
+          "无进闸记录的未用退票另按购票站当天规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在原站客服中心核对是否留下进闸记录。",
+        "有记录但闸机未放行，从记录产生起20分钟内申请免费更新。只有无进闸记录且票内信息可读的未用实体单程票，才按当日购票站未用票规则申请退票。"
+      ],
+      "actionable_steps_en": [
+        "Ask customer service at the original station to check the entry record.",
+        "If entry was recorded but the gate failed, request a free update within 20 minutes of that record. The same-day unused physical ticket refund at the selling station requires a readable ticket without an entry record."
+      ],
+      "pitfalls_or_warnings": [
+        "无进闸记录的未用退票另按购票站当天规则。"
+      ],
+      "structured_facts": {
+        "update_minutes": 20,
+        "location": "本站客服",
+        "physical_single": "超时作废回收"
+      },
+      "sources": [
+        {
+          "url": "https://www.hhtz.gov.cn/art/2025/7/15/art_1486030_59077300.html",
+          "publisher": "杭州地铁·滨江区政府票务规则",
+          "tier": "S1",
+          "excerpt": "第12、13条区分异常进闸、同站出闸及未用票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "update_minutes",
+        "location",
+        "physical_single"
+      ],
+      "tags": [
+        "杭州地铁",
+        "单程票",
+        "gate failure"
+      ]
+    },
+    {
+      "id": "cdx_t15.transport.shanghai-suishen-mismatch",
+      "domain": "transport",
+      "subtopic": "gate_payment",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "随申码两端切换应用，进站记录找不到",
+      "title_en": "Shanghai city travel code missing after switching apps",
+      "summary_zh": "随申码坐地铁须在同一渠道同一账户进出站，换应用或小程序可能漏记并重复扣费。该码也可用于上海轮渡，但仅限本人。",
+      "summary_en": "Shanghai’s city travel code requires the same app channel and account at both metro gates. Switching can leave a missing record or duplicate charge. The code also works on local ferries for its owner only.",
+      "applicability": {
+        "who": "随申码乘客",
+        "when": "出口找不到记录时",
+        "conditions": [
+          "上海城市出行码"
+        ],
+        "limitations": [
+          "不保证切回即可消除已扣款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开进闸所用渠道及原账户。",
+        "仍不匹配请站务核实，保留两渠道记录。"
+      ],
+      "actionable_steps_en": [
+        "Open the original channel and account.",
+        "Ask staff to reconcile the journey and retain records from both apps."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证切回即可消除已扣款。"
+      ],
+      "structured_facts": {
+        "name": "上海城市出行码",
+        "match": [
+          "渠道",
+          "账户"
+        ],
+        "personal_only": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/xbhygq/20231206/646ef8c98d8b4b0995177dd8c71d595c.html",
+          "publisher": "上海市政府·随申行问答",
+          "tier": "S1",
+          "excerpt": "随申行问答禁止跨渠道及共享截图。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "name",
+        "match",
+        "personal_only"
+      ],
+      "tags": [
+        "随申码",
+        "上海城市出行码",
+        "Suishen"
+      ]
+    },
+    {
+      "id": "cdx_t15.transport.shenzhentong-timeout",
+      "domain": "transport",
+      "subtopic": "gate_payment",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "深圳通扫码被拦，是漏刷还是超时",
+      "title_en": "Shenzhen Tong, blocked after a long stay inside",
+      "summary_zh": "进闸超过210分钟，非运营方原因时须付本次票款并按普通车厢线网最高单程票价补交，优惠票按规定折算。缺一端记录则按补登提醒处理。",
+      "summary_en": "Beyond 210 minutes, unless the operator caused the timeout, pay the journey fare plus the ordinary network maximum single fare subject to applicable concessions. Missing records follow a separate correction process.",
+      "applicability": {
+        "who": "深圳通乘车码用户",
+        "when": "出闸受阻时",
+        "conditions": [
+          "深圳城市轨交"
+        ],
+        "limitations": [
+          "不能用补登虚构较短行程。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "让票亭核对进站时间及运营延误。",
+        "按核定补缴后刷码出闸，漏记则按实际站点补登。"
+      ],
+      "actionable_steps_en": [
+        "Have the booth check time and service delays.",
+        "Settle any applicable fare before scanning out, or supply the actual missing stop."
+      ],
+      "pitfalls_or_warnings": [
+        "不能用补登虚构较短行程。"
+      ],
+      "structured_facts": {
+        "minutes": 210,
+        "exception": "运营方原因",
+        "desk": "票亭"
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/zwgk/ztzl/ggqsydw/jt/szt/ywxx/cjwt/content/post_10814270.html",
+          "publisher": "深圳市交通运输局·深圳通超时处理",
+          "tier": "S1",
+          "excerpt": "深圳通超时按票亭核算补交后刷码出闸。"
+        },
+        {
+          "url": "https://jtys.sz.gov.cn/zwgk/ztzl/ggqsydw/jt/szt/ywxx/cjwt/content/post_12639231.html",
+          "publisher": "深圳市交通运输局·深圳通补登",
+          "tier": "S1",
+          "excerpt": "单边记录须补实际站点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "minutes",
+        "exception",
+        "desk"
+      ],
+      "tags": [
+        "深圳通",
+        "Shenzhen Tong",
+        "超时"
+      ]
+    },
+    {
+      "id": "cdx_t15.transport.guangzhou-short-fare",
+      "domain": "transport",
+      "subtopic": "gate_payment",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "广州地铁坐过票面站，补差还是按无票算",
+      "title_en": "Guangzhou Metro, overtravel or no valid ticket?",
+      "summary_zh": "有效票不足以支付实际车费时补超程车费。无票或无效凭证按出闸站线网单程最高票价处理。电子记录不全按补登提醒确认费用。",
+      "summary_en": "An otherwise valid ticket short of the fare needs an excess fare payment. No valid ticket triggers the exit station network maximum single fare. For missing electronic records follow the correction prompt.",
+      "applicability": {
+        "who": "广州城市轨交旅客",
+        "when": "出闸金额不符",
+        "conditions": [
+          "市轨道交通乘客守则第5至8条"
+        ],
+        "limitations": [
+          "不套广东城际票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示原票请站务分辨超程、超时或记录异常。",
+        "按实际站点补差，运营方导致的超时另说明。"
+      ],
+      "actionable_steps_en": [
+        "Ask staff to distinguish overtravel, timeout and missing records.",
+        "Pay the applicable difference and report any operator-caused timeout."
+      ],
+      "pitfalls_or_warnings": [
+        "不套广东城际票。"
+      ],
+      "structured_facts": {
+        "valid": "超程补差",
+        "invalid": "出闸站线网单程最高票价",
+        "incomplete": "按补登提醒"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.gz.gov.cn/gkmlpt/content/9/9724/mpost_9724662.html",
+          "publisher": "广州市交通运输局",
+          "tier": "S1",
+          "excerpt": "守则区分无票、超程及记录不完整。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "valid",
+        "invalid",
+        "incomplete"
+      ],
+      "tags": [
+        "广州地铁",
+        "超程",
+        "excess fare"
+      ]
+    },
+    {
+      "id": "cdx_t15.transport.fujian-ecard-mode",
+      "domain": "transport",
+      "subtopic": "intercity_ticket",
+      "cities": [
+        "fuzhou",
+        "quanzhou",
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "福厦铁路 e 卡通入站刷证，出站能换码吗",
+      "title_en": "Fujian railway e-card, switching from ID to QR",
+      "summary_zh": "福厦高铁及杭深线福厦段公布的15站刷证模式允许本人二代身份证和铁路e卡通码分别进出。未约号直接使用还需预先设置乘车区间。",
+      "summary_en": "The published 15-station Fujian scheme allows a Chinese second-generation ID and the same rider’s Railway e-card QR at opposite gates in ID mode. Direct use without reservation requires a preset travel section.",
+      "applicability": {
+        "who": "同行中有铁路e卡通用户的人",
+        "when": "在福州南、泉州东或厦门北等站",
+        "conditions": [
+          "已开通相应刷证模式"
+        ],
+        "limitations": [
+          "不能把护照、普通地铁码当作该身份证或铁路码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实本人产品开通及区间。",
+        "如使用外国护照普通票，改找站员按实际订单验票。"
+      ],
+      "actionable_steps_en": [
+        "Check that ID mode and the travel section are set.",
+        "For a regular passport ticket, ask staff to verify that booking separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把护照、普通地铁码当作该身份证或铁路码。"
+      ],
+      "structured_facts": {
+        "mode": "铁路e卡通刷证",
+        "stations": [
+          "福清西",
+          "泉港",
+          "泉州东",
+          "泉州南",
+          "福州南",
+          "莆田",
+          "厦门北",
+          "福州",
+          "福清",
+          "涵江",
+          "仙游",
+          "惠安",
+          "泉州",
+          "晋江",
+          "厦门"
+        ],
+        "id": "本人二代身份证",
+        "preset_if_unreserved": true
+      },
+      "sources": [
+        {
+          "url": "https://fgw.fujian.gov.cn/ztzl/tljsbgs/fjstlfzqk/fjtljscg/202311/t20231120_6303154.htm",
+          "publisher": "福建省发改委·南昌铁路局授权信息",
+          "tier": "S1",
+          "excerpt": "南昌铁路局授权说明列车站、刷证与码混用及未约号区间要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "mode",
+        "stations",
+        "id",
+        "preset_if_unreserved"
+      ],
+      "tags": [
+        "铁路e卡通",
+        "福厦高铁",
+        "刷证模式"
+      ]
+    },
+    {
+      "id": "cdx_t15.transport.real-name-ferry-loss",
+      "domain": "transport",
+      "subtopic": "ferry_ticket",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "实名船票丢了，要重新买一张吗",
+      "title_en": "Lost a named ferry ticket, do I need to buy again?",
+      "summary_zh": "实行水路实名制的船票遗失，经核实身份，经营者或委托售票单位应免费补办。符合免费乘船条件的儿童也须凭有效证件原件申领实名票。",
+      "summary_en": "On services subject to water transport real-name rules, the operator or authorized seller must replace a lost ticket without charge after identity verification. Eligible free children still need a named ticket with original ID.",
+      "applicability": {
+        "who": "实名制水路旅客",
+        "when": "丢票或家庭漏领免费票时",
+        "conditions": [
+          "仅依法实行实名制的船舶和客运码头，含琼州海峡省际旅客运输。"
+        ],
+        "limitations": [
+          "不推断普通市内轮渡适用，也不能用补票变更乘船人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带本人有效证件原件到承运方或授权售票点。",
+        "办理补票或儿童票后，按票、人、证一致要求接受查验。"
+      ],
+      "actionable_steps_en": [
+        "Take the original valid travel document to the operator or authorized seller.",
+        "Obtain the replacement or child ticket before identity checks."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断普通市内轮渡适用，也不能用补票变更乘船人。"
+      ],
+      "structured_facts": {
+        "rule": "水路旅客运输实名制管理规定第3、5、6、17条",
+        "replacement": "核验后免费",
+        "child": "免票仍需实名票"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.weihai.gov.cn/art/2026/2/27/art_140436_3877167.html",
+          "publisher": "威海市交通运输局·水路实名制规定",
+          "tier": "S1",
+          "excerpt": "实名范围、遗失补票和免费实名票要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "rule",
+        "replacement",
+        "child"
+      ],
+      "tags": [
+        "实名船票",
+        "琼州海峡",
+        "lost ferry ticket"
+      ]
+    }
+  ]
+}

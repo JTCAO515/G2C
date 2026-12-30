@@ -1,0 +1,804 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave22-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s23.payments_tax_shopping.pack-total",
+      "domain": "payments_tax_shopping",
+      "subtopic": "pack_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同款小袋装一盒只写总净含量怎么办",
+      "title_en": "One total weight for a multipack",
+      "summary_zh": "同种多件可标单件净含量及总件数，也可标总净含量。净含量扣除包装容器和材料，比较时别把礼盒毛重算进去。",
+      "summary_en": "An identical multipack can show the quantity per item and count or a combined net quantity. Net quantity excludes containers and wrapping.",
+      "applicability": {
+        "who": "比价同款多件礼盒的游客",
+        "when": "在中国大陆购买礼品前",
+        "conditions": [
+          "同一生产者且品种、净含量标注、规格和包装材料相同的定量包装商品"
+        ],
+        "limitations": [
+          "另有强制国标规定时从其规定，散装现场称重不适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认每袋同种同规格",
+        "按总净重折算同一单位价格"
+      ],
+      "actionable_steps_en": [
+        "Confirm identical packs",
+        "Divide by the net amount in a common unit"
+      ],
+      "pitfalls_or_warnings": [
+        "另有强制国标规定时从其规定，散装现场称重不适用。"
+      ],
+      "structured_facts": {
+        "label_options": [
+          "单件净含量及总件数",
+          "总净含量"
+        ],
+        "exclude": "容器及包装材料"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_7ca30c3e1b47458cace623dbaab78389.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "第七、二十条规定同种多件的标示选择，净含量扣除容器及包装材料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "label_options",
+        "exclude"
+      ],
+      "tags": [
+        "净含量",
+        "礼盒",
+        "net quantity"
+      ]
+    },
+    {
+      "id": "cdx_s23.payments_tax_shopping.pack-assorted",
+      "domain": "payments_tax_shopping",
+      "subtopic": "pack_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "混装礼盒怎么比各品种的份量",
+      "title_en": "Compare quantities inside an assorted gift box",
+      "summary_zh": "不同种商品应按种类列单件净含量和相应件数，或分别列各类总净含量。整盒重量不能告诉你其中一种占多少。",
+      "summary_en": "For mixed goods look for each type’s net amount per unit and count, or a separate net total for each type. A single combined weight hides the mix.",
+      "applicability": {
+        "who": "比较不同种商品组合的旅客",
+        "when": "在中国大陆购买礼品前",
+        "conditions": [
+          "一盒含不同种定量包装商品"
+        ],
+        "limitations": [
+          "强制性国家标准另有规定时优先适用，不能按件数平均推算各类数量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把各类商品分开核算",
+        "未见分项时向商家索取规格说明"
+      ],
+      "actionable_steps_en": [
+        "Calculate each type separately",
+        "Request a breakdown if it is missing"
+      ],
+      "pitfalls_or_warnings": [
+        "强制性国家标准另有规定时优先适用，不能按件数平均推算各类数量。"
+      ],
+      "structured_facts": {
+        "by_type": [
+          "每种单件净含量及其件数",
+          "每种总净含量"
+        ],
+        "basis": "第7、10条"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_7ca30c3e1b47458cace623dbaab78389.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "第七条不同种商品须按种类分别列单件净含量与件数，或各类总净含量。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "by_type",
+        "basis"
+      ],
+      "tags": [
+        "混装礼盒",
+        "assorted gift box"
+      ]
+    },
+    {
+      "id": "cdx_s23.payments_tax_shopping.pack-count",
+      "domain": "payments_tax_shopping",
+      "subtopic": "pack_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "纸品只标多少张，少了净含量三个字吗",
+      "title_en": "When a pack of paper is sold by sheet count",
+      "summary_zh": "按计数、长度或面积标净含量可省去“净含量”三字，仍要标数字和对应单位。计数单位用中文表示。",
+      "summary_en": "For count, length or area the words 净含量 may be omitted. A number and unit remain necessary, with count units expressed in Chinese.",
+      "applicability": {
+        "who": "看手工纸等定量包装标签的旅客",
+        "when": "在中国大陆购买礼品前",
+        "conditions": [
+          "按计数、长度或面积标注，且无强制标准另行规定"
+        ],
+        "limitations": [
+          "不能外推到按重量、体积标注的产品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找数字与张、套等计数单位",
+        "比价前再核单张尺寸和每套内容"
+      ],
+      "actionable_steps_en": [
+        "Find the number and unit such as sheets or sets",
+        "Compare sheet sizes and set contents too"
+      ],
+      "pitfalls_or_warnings": [
+        "不能外推到按重量、体积标注的产品。"
+      ],
+      "structured_facts": {
+        "omission": [
+          "计数",
+          "长度",
+          "面积"
+        ],
+        "required": "数字和相应单位"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_7ca30c3e1b47458cace623dbaab78389.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "第五条允许按长度、面积、计数标示时省略净含量中文字样。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "omission",
+        "required"
+      ],
+      "tags": [
+        "计数单位",
+        "净含量",
+        "piece count"
+      ]
+    },
+    {
+      "id": "cdx_s23.payments_tax_shopping.down-weight",
+      "domain": "payments_tax_shopping",
+      "subtopic": "down_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "羽绒服的百分数和克数各指什么",
+      "title_en": "Down percentages versus grams",
+      "summary_zh": "绒子含量表示比例，充绒量表示整件填充的羽绒重量，通常用克。蓬松度是羽绒储存空气的能力。",
+      "summary_en": "Down cluster content is a percentage. Fill weight is the total down filling in grams. Fill power measures loft and air retention.",
+      "applicability": {
+        "who": "挑选羽绒外套的旅客",
+        "when": "在中国大陆购买礼品前",
+        "conditions": [
+          "比较标注绒子含量的羽绒服"
+        ],
+        "limitations": [
+          "不按一个数字保证耐寒温度、质量等级或真伪。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别找绒子含量与充绒量",
+        "核相应尺码的蓬松度和结构"
+      ],
+      "actionable_steps_en": [
+        "Find both cluster percentage and fill weight",
+        "Check loft and construction for the size offered"
+      ],
+      "pitfalls_or_warnings": [
+        "不按一个数字保证耐寒温度、质量等级或真伪。"
+      ],
+      "structured_facts": {
+        "cluster": "比例",
+        "fill_weight": "整件羽绒总重量，通常为克",
+        "loft": "储气能力"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20261118/a7c698df69c1468080cf50944ccd0877.html",
+          "publisher": "上海市市场监督管理局（上海市政府网）",
+          "tier": "S1",
+          "excerpt": "羽绒总重量常用克表示，绒子含量指占比，蓬松度另反映储气能力。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cluster",
+        "fill_weight",
+        "loft"
+      ],
+      "tags": [
+        "绒子含量",
+        "充绒量",
+        "fill power"
+      ]
+    },
+    {
+      "id": "cdx_s23.payments_tax_shopping.quilt-filling",
+      "domain": "payments_tax_shopping",
+      "subtopic": "quilt_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "蚕丝被标几斤要问清算不算被面",
+      "title_en": "Check what a silk quilt’s weight includes",
+      "summary_zh": "吊牌重量可能是整被重量。另核填充物重量、蚕丝种类、占比和丝绵长度，分清被面与填料。",
+      "summary_en": "The stated weight may cover the entire quilt. Check filling weight, silk type, percentage and fibre length separately from the casing.",
+      "applicability": {
+        "who": "选购蚕丝被的旅客",
+        "when": "在中国大陆购买礼品前",
+        "conditions": [
+          "比较相同尺寸被子的填料"
+        ],
+        "limitations": [
+          "被重不能折算纯蚕丝重量，标识不能代替检测。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对比吊牌与耐久标签",
+        "请商家分列填料重量和丝种"
+      ],
+      "actionable_steps_en": [
+        "Compare the hangtag and sewn label",
+        "Ask for filling weight and silk type separately"
+      ],
+      "pitfalls_or_warnings": [
+        "被重不能折算纯蚕丝重量，标识不能代替检测。"
+      ],
+      "structured_facts": {
+        "mass": "整被或填充物",
+        "types": [
+          "桑蚕丝",
+          "柞蚕丝"
+        ],
+        "compare": "丝绵长度和含量"
+      },
+      "sources": [
+        {
+          "url": "https://amr.hainan.gov.cn/zw/xfts/202501/t20250121_3806534.html",
+          "publisher": "海南省市场监督管理局",
+          "tier": "S1",
+          "excerpt": "填充物标识要看蚕丝种类和丝绵长度。"
+        },
+        {
+          "url": "https://dxal.gov.cn/dxal/c100141/202503/c13_308067.shtml",
+          "publisher": "大兴安岭地区行政公署（地区市场监督管理局）",
+          "tier": "S1",
+          "excerpt": "总重量与填充物重量可能不同，吊牌要核实重量口径。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "mass",
+        "types",
+        "compare"
+      ],
+      "tags": [
+        "桑蚕丝",
+        "柞蚕丝",
+        "silk quilt"
+      ]
+    },
+    {
+      "id": "cdx_s23.payments_tax_shopping.glasses-label",
+      "domain": "payments_tax_shopping",
+      "subtopic": "glasses_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "太阳镜送人，发票上还要留什么",
+      "title_en": "Receipt details for sunglasses",
+      "summary_zh": "浅色太阳镜偏装饰，与遮阳镜用途不同。保留包装和吊牌，请商家在发票写清品牌、类别和型号。",
+      "summary_en": "Light-tinted fashion sunglasses and sun-shading glasses serve different purposes. Keep the packaging and tag and request brand, category and model on the invoice.",
+      "applicability": {
+        "who": "买太阳镜作礼物的旅客",
+        "when": "在中国大陆购买礼品前",
+        "conditions": [
+          "需要区分标签用途并保留售后凭据"
+        ],
+        "limitations": [
+          "不按镜片颜色推断防紫外线等级、驾驶适用性或医疗效果。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按标签查类别",
+        "发票与吊牌对应保存"
+      ],
+      "actionable_steps_en": [
+        "Check the labelled category",
+        "Keep the matching invoice and tag"
+      ],
+      "pitfalls_or_warnings": [
+        "不按镜片颜色推断防紫外线等级、驾驶适用性或医疗效果。"
+      ],
+      "structured_facts": {
+        "documents": [
+          "包装",
+          "吊牌",
+          "发票"
+        ],
+        "invoice": [
+          "品牌",
+          "类别",
+          "型号"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fengxian.gov.cn/scjg/xfzzc/xfts/20231101/55999.html",
+          "publisher": "上海市奉贤区人民政府",
+          "tier": "S1",
+          "excerpt": "浅色太阳镜偏装饰，保留包装吊牌并请发票注明品牌、类别、型号。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "documents",
+        "invoice"
+      ],
+      "tags": [
+        "浅色太阳镜",
+        "遮阳镜",
+        "sunglasses"
+      ]
+    },
+    {
+      "id": "cdx_s23.payments_tax_shopping.flask-test",
+      "domain": "payments_tax_shopping",
+      "subtopic": "flask_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "保温杯只写保温几小时怎样比较",
+      "title_en": "Comparing hours on a vacuum flask",
+      "summary_zh": "304、316等是材质标称。保温还涉及真空结构和密封，比较时核对容量、室温、初温、经过时长和末温。",
+      "summary_en": "304 and 316 identify materials. Insulation also depends on vacuum construction and sealing. Compare capacity, ambient temperature, starting temperature, duration and final temperature.",
+      "applicability": {
+        "who": "比较旅行保温杯的顾客",
+        "when": "在中国大陆购买礼品前",
+        "conditions": [
+          "比较不同材质和时长宣传"
+        ],
+        "limitations": [
+          "官方提示中的温度为举例，不套用到全部容量和型号。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核内胆用材和杯盖密封",
+        "索取同条件保温效能数据"
+      ],
+      "actionable_steps_en": [
+        "Check liner material and lid seal",
+        "Ask for heat retention data under matching conditions"
+      ],
+      "pitfalls_or_warnings": [
+        "官方提示中的温度为举例，不套用到全部容量和型号。"
+      ],
+      "structured_facts": {
+        "material": "内胆牌号",
+        "compare": [
+          "容量",
+          "室温",
+          "起温",
+          "时长",
+          "末温"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/rkjcs/sjdt/hd/art/2026/art_91231da94557494cb76a6a1413cedf92.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "内胆材质、真空结构和密封性分别核对，保温效能示例给出容量、起温、室温及终温。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "material",
+        "compare"
+      ],
+      "tags": [
+        "保温杯",
+        "保温效能",
+        "vacuum flask"
+      ]
+    },
+    {
+      "id": "cdx_s23.payments_tax_shopping.ceramic-display",
+      "domain": "payments_tax_shopping",
+      "subtopic": "ceramic_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "装饰瓷盘能拿来分餐吗",
+      "title_en": "Can a decorative plate serve food?",
+      "summary_zh": "标明装饰用的瓷盘不能拿来盛食物。对餐饮具，微波炉、烤箱和洗碗机适用性要分别看对应标示。",
+      "summary_en": "Keep plates labelled for decoration out of food service. For tableware look for separate microwave, oven or dishwasher suitability markings.",
+      "applicability": {
+        "who": "买纪念瓷盘的消费者",
+        "when": "在中国大陆购买礼品前",
+        "conditions": [
+          "计划用作餐具或放入厨房电器"
+        ],
+        "limitations": [
+          "图案、价格和工艺不能证明食品接触或家电适用性。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查是否仅供装饰",
+        "核对计划使用的电器标示"
+      ],
+      "actionable_steps_en": [
+        "Check for decoration-only wording",
+        "Match the marking to each intended appliance"
+      ],
+      "pitfalls_or_warnings": [
+        "图案、价格和工艺不能证明食品接触或家电适用性。"
+      ],
+      "structured_facts": {
+        "decorative": "不用于盛装食物",
+        "appliance_marks": [
+          "微波炉",
+          "烤箱",
+          "洗碗机"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zljds/xfzn/art/2023/art_b5dba13c633f4ce584c7fc3b5602877c.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "标明装饰用途的瓷器不能盛食物，家电适用性按对应标示看。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "decorative",
+        "appliance_marks"
+      ],
+      "tags": [
+        "装饰瓷盘",
+        "decorative plate",
+        "洗碗机适用"
+      ]
+    },
+    {
+      "id": "cdx_s23.payments_tax_shopping.ceramic-glaze",
+      "domain": "payments_tax_shopping",
+      "subtopic": "ceramic_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "日用彩瓷碗看花纹还要看哪里",
+      "title_en": "Checking a painted bowl for daily meals",
+      "summary_zh": "总局提示可选色彩较淡或釉下彩产品，尽量避开花纹凹凸或接触食物面装饰过多的款式。另看有无裂痕、缺口。",
+      "summary_en": "Official guidance favours lighter decoration or underglaze work. Look for raised patterns, heavy decoration on food-contact areas, cracks and chips before choosing.",
+      "applicability": {
+        "who": "挑日用彩瓷碗的顾客",
+        "when": "在中国大陆购买礼品前",
+        "conditions": [
+          "已标为陶瓷餐饮具"
+        ],
+        "limitations": [
+          "消费提示是选购建议，不能由触感鉴定彩绘工艺或迁移量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查产品合格证明和材质",
+        "逐件看碗沿、釉面及内壁纹饰"
+      ],
+      "actionable_steps_en": [
+        "Check conformity documentation and material",
+        "Inspect the rim, glaze and inside decoration"
+      ],
+      "pitfalls_or_warnings": [
+        "消费提示是选购建议，不能由触感鉴定彩绘工艺或迁移量。"
+      ],
+      "structured_facts": {
+        "inspect": [
+          "内壁纹饰",
+          "裂痕",
+          "缺口"
+        ],
+        "advice": "色彩较淡或釉下彩"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zljds/xfzn/art/2023/art_b5dba13c633f4ce584c7fc3b5602877c.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "选餐具可看釉下彩、接触面纹饰和缺口裂痕，核对产品合格证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "inspect",
+        "advice"
+      ],
+      "tags": [
+        "釉下彩",
+        "瓷碗",
+        "underglaze"
+      ]
+    },
+    {
+      "id": "cdx_s23.payments_tax_shopping.chopsticks-finish",
+      "domain": "payments_tax_shopping",
+      "subtopic": "chopsticks_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "竹木礼筷开盒检查什么",
+      "title_en": "Inspecting bamboo and wood gift chopsticks",
+      "summary_zh": "先看材质、生产者和标准。总局建议选择天然未涂漆竹木筷，检查是否有毛刺、霉斑、变形或油漆味。",
+      "summary_en": "Check material, maker and standard. The guidance suggests unpainted natural bamboo or wood. Look for splinters, mould, warping and paint odour.",
+      "applicability": {
+        "who": "挑选可重复使用竹木筷的旅客",
+        "when": "在中国大陆购买礼品前",
+        "conditions": [
+          "用餐用途的竹木制品"
+        ],
+        "limitations": [
+          "外观筛查无法代替检测，不鉴定木材树种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照标签和实物表面",
+        "如有异常，换看其他样品"
+      ],
+      "actionable_steps_en": [
+        "Compare the label with the finish",
+        "Ask to inspect another set if defects appear"
+      ],
+      "pitfalls_or_warnings": [
+        "外观筛查无法代替检测，不鉴定木材树种。"
+      ],
+      "structured_facts": {
+        "finish": "建议天然未涂漆",
+        "checks": [
+          "毛刺",
+          "霉斑",
+          "变形",
+          "油漆味"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zljds/xfzn/art/2023/art_b5dba13c633f4ce584c7fc3b5602877c.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "竹木筷选购可查看材质和厂商信息，检查弯曲、毛刺、霉斑及漆味，建议天然未涂漆款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "finish",
+        "checks"
+      ],
+      "tags": [
+        "竹木筷子",
+        "竹筷",
+        "chopsticks"
+      ]
+    },
+    {
+      "id": "cdx_s23.payments_tax_shopping.toy-mark",
+      "domain": "payments_tax_shopping",
+      "subtopic": "toy_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "电玩具送人，认证和年龄提示分开看",
+      "title_en": "Check the certification and age label on an electric toy",
+      "summary_zh": "市场监管总局提示电玩具需标3C。还要看包装或吊牌上的适用年龄、安全警示、厂家及产品信息。",
+      "summary_en": "China’s market regulator lists electric toys among products requiring the CCC mark. Check the age range, warnings, manufacturer and product details separately.",
+      "applicability": {
+        "who": "为儿童购买电玩具的游客",
+        "when": "在中国大陆购买礼品前",
+        "conditions": [
+          "明确属于电玩具产品"
+        ],
+        "limitations": [
+          "不把电玩具范围外推至所有纪念摆件或毛绒制品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认产品类别和3C标识",
+        "对照年龄范围及警示，信息不清先核实"
+      ],
+      "actionable_steps_en": [
+        "Check the product category and CCC mark",
+        "Review the age range and warnings and clarify missing details"
+      ],
+      "pitfalls_or_warnings": [
+        "不把电玩具范围外推至所有纪念摆件或毛绒制品。"
+      ],
+      "structured_facts": {
+        "category": "电玩具",
+        "mark": "3C",
+        "label": [
+          "适用年龄",
+          "安全警示",
+          "厂名厂址",
+          "执行标准"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/xw/sj/art/2026/art_f505c48ef72a4883be8e06d240613525.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "电玩具等应标3C，包装或吊牌应列适龄范围、安全警示、厂名厂址、名称和执行标准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "category",
+        "mark",
+        "label"
+      ],
+      "tags": [
+        "电玩具",
+        "3C认证",
+        "CCC"
+      ]
+    },
+    {
+      "id": "cdx_s23.payments_tax_shopping.case-hardware",
+      "domain": "payments_tax_shopping",
+      "subtopic": "case_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同尺寸箱子交付前试哪些部件",
+      "title_en": "Test a suitcase before leaving the shop",
+      "summary_zh": "核规格型号与合格证明后，试拉杆升降和锁止、走轮转动和轮轴配合，再检查拉链顺滑度与咬合。",
+      "summary_en": "Check model and conformity details, then test the handle lock, wheel movement, axle fit and zipper engagement on the case you will take.",
+      "applicability": {
+        "who": "购买旅行箱的旅客",
+        "when": "在中国大陆购买礼品前",
+        "conditions": [
+          "选同尺寸不同配置的拉杆箱"
+        ],
+        "limitations": [
+          "尺寸名称不能代替航司行李规定，未核保修。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看实物型号是否和订单一致",
+        "逐项试拉杆、轮子和拉链"
+      ],
+      "actionable_steps_en": [
+        "Match the model to the order",
+        "Test handle, wheels and zip on the actual case"
+      ],
+      "pitfalls_or_warnings": [
+        "尺寸名称不能代替航司行李规定，未核保修。"
+      ],
+      "structured_facts": {
+        "components": [
+          "拉杆及锁",
+          "走轮及轮轴",
+          "拉链及缝合"
+        ],
+        "documents": [
+          "规格型号",
+          "合格证明"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://scjgj.wuhan.gov.cn/zwgk_65/fdzdgk/gysyjs/cpzl/jdjc/202504/t20250422_2571046.shtml",
+          "publisher": "武汉市市场监督管理局",
+          "tier": "S1",
+          "excerpt": "旅行箱包需核规格和合格信息，检查拉杆锁、轮轴配合和拉链咬合。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "components",
+        "documents"
+      ],
+      "tags": [
+        "旅行箱",
+        "走轮",
+        "拉杆",
+        "suitcase"
+      ]
+    }
+  ]
+}

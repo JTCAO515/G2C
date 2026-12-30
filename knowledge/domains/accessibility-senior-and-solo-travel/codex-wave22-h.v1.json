@@ -1,0 +1,844 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave22-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h23.accessibility_senior_solo.szx-late-care",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "szx_late_care",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳宝安机场｜夜间先找哪类母婴室",
+      "title_en": "Shenzhen Airport after the flagship nursing room closes",
+      "summary_zh": "旗舰母婴室在航站楼三层国内出发西指廊328号登机口旁，06:30至22:30。标配母婴室列全天开放，在各洗手间旁。",
+      "summary_en": "The flagship room beside gate 328 on level 3 of the domestic departures west pier runs 06:30–22:30. Standard rooms beside toilets are listed around the clock.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "在当地寻找设施时",
+        "conditions": [
+          "深圳宝安机场，限所列入口和区域"
+        ],
+        "limitations": [
+          "不同区域受通行限制，不保证标配房有旗舰设备。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认自己所在的候机区。",
+        "深夜就近按洗手间标志找标配房。"
+      ],
+      "actionable_steps_en": [
+        "Identify your departure zone.",
+        "After hours, follow local toilet signs for a standard room."
+      ],
+      "pitfalls_or_warnings": [
+        "不同区域受通行限制，不保证标配房有旗舰设备。"
+      ],
+      "structured_facts": {
+        "flagship": "Domestic west pier L3 gate 328",
+        "hours": "06:30–22:30",
+        "standard": "24 h beside toilets",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairport/blss/202008/a455ec82e8bc4c768f2689bb16a8f976.shtml",
+          "publisher": "深圳机场",
+          "tier": "S1",
+          "excerpt": "旗舰和标配的地点、时段各自列明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "flagship",
+        "hours",
+        "standard"
+      ],
+      "tags": [
+        "深圳机场",
+        "SZX",
+        "母婴室"
+      ]
+    },
+    {
+      "id": "cdx_h23.accessibility_senior_solo.hkia-accessible-change",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "hkia_accessible_change",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港机场｜抵港后需要可如厕淋浴的更衣室",
+      "title_en": "Accessible changing after landing in Hong Kong",
+      "summary_zh": "行动不便旅客的无障碍更衣室列在一号客运大楼抵港层L5、69号闸口附近，内设如厕和淋浴设施。",
+      "summary_en": "An accessible changing room with a toilet and shower is listed near gate 69 on the T1 arrivals level, L5.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "在当地寻找设施时",
+        "conditions": [
+          "香港机场，限所列入口和区域"
+        ],
+        "limitations": [
+          "未确认公众接机者可进入或提供照护人手。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离开抵港流程前先向航空公司确认路径。",
+        "也可问机管局 +852 2181 8888。"
+      ],
+      "actionable_steps_en": [
+        "Check the route with your airline before leaving the arrivals flow.",
+        "Ask the Airport Authority on +852 2181 8888."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认公众接机者可进入或提供照护人手。"
+      ],
+      "structured_facts": {
+        "level": "T1 L5 arrivals",
+        "near_gate": 69,
+        "facilities": [
+          "toilet",
+          "shower"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/accessible-changing-room",
+          "publisher": "Airport Authority Hong Kong",
+          "tier": "S1",
+          "excerpt": "为行动不便者列有厕浴设施、地点与咨询途径。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "level",
+        "near_gate",
+        "facilities"
+      ],
+      "tags": [
+        "HKIA",
+        "无障碍更衣室",
+        "Accessible Changing Room"
+      ]
+    },
+    {
+      "id": "cdx_h23.accessibility_senior_solo.skypier-feeding",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "skypier_feeding",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "海天中转大楼｜船到和船离怎样找育婴室",
+      "title_en": "SkyPier nursing rooms by ferry direction",
+      "summary_zh": "船抵港层L3列有登记大堂育婴室，乘船离港层L4在5号泊位附近。房间提供喂哺及换片设施。",
+      "summary_en": "At SkyPier use the check-in hall on ferry arrivals L3 or look near berth 5 on ferry departures L4. Nursing rooms support feeding and changing.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "在当地寻找设施时",
+        "conditions": [
+          "海天中转大楼，限所列入口和区域"
+        ],
+        "limitations": [
+          "不能按泊位信息自行跨越出入境或安检界线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先判定乘船方向。",
+        "留在获准中转路线内问当层工作人员。"
+      ],
+      "actionable_steps_en": [
+        "Check the ferry direction.",
+        "Ask staff on your permitted transfer route."
+      ],
+      "pitfalls_or_warnings": [
+        "不能按泊位信息自行跨越出入境或安检界线。"
+      ],
+      "structured_facts": {
+        "arrivals": "L3 check-in hall",
+        "departures": "L4 berth 5",
+        "facility": "feeding and changing",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/nursing-rooms",
+          "publisher": "Airport Authority Hong Kong",
+          "tier": "S1",
+          "excerpt": "海天两层按乘船方向分列，含喂哺换片。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "arrivals",
+        "departures",
+        "facility"
+      ],
+      "tags": [
+        "海天中转大楼",
+        "SkyPier",
+        "育嬰室"
+      ]
+    },
+    {
+      "id": "cdx_h23.accessibility_senior_solo.hkia-checkin-aisles",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "hkia_checkin_aisles",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港机场｜办票前后别找错育婴室",
+      "title_en": "Nursing rooms near check-in at Hong Kong Airport",
+      "summary_zh": "出发层L7按所在客运大楼找柜台行末端。一号在A或G行，二号在R或V行。一号另列离境后美食广场。",
+      "summary_en": "On departures L7 check the ends of aisles A or G in T1, or R or V in T2. T1 also lists a food court location after departures.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "在当地寻找设施时",
+        "conditions": [
+          "香港机场，限所列入口和区域"
+        ],
+        "limitations": [
+          "两个客运大楼的柜台字母不能通用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按办票柜台字母定位。",
+        "已离境时问当前区域，不回穿检查线。"
+      ],
+      "actionable_steps_en": [
+        "Use the check-in aisle letter.",
+        "Once through departures, ask on your side of the checkpoint."
+      ],
+      "pitfalls_or_warnings": [
+        "两个客运大楼的柜台字母不能通用。"
+      ],
+      "structured_facts": {
+        "level": "L7",
+        "T1": [
+          "A",
+          "G"
+        ],
+        "T2": [
+          "R",
+          "V"
+        ],
+        "T1_after_departures": "food court",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/nursing-rooms",
+          "publisher": "Airport Authority Hong Kong",
+          "tier": "S1",
+          "excerpt": "离境层两座客运大楼及美食广场的育婴位置。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "level",
+        "T1",
+        "T2",
+        "T1_after_departures"
+      ],
+      "tags": [
+        "香港国际机场",
+        "HKIA",
+        "Nursing Rooms"
+      ]
+    },
+    {
+      "id": "cdx_h23.accessibility_senior_solo.admiralty-family",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "admiralty_family",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "金钟站｜携婴儿车进站与换片分开找",
+      "title_en": "Admiralty station by lift with a baby",
+      "summary_zh": "闸外升降机列于E出口，A、D列楼梯升降台。育婴室在F出口附近的付费区大堂，无障碍洗手间也只在付费区标有。",
+      "summary_en": "The unpaid lift is at E. A and D list stair lifts. The babycare room is inside the paid concourse by F. Accessible toilets are listed on the paid side only.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "在当地寻找设施时",
+        "conditions": [
+          "金钟站，限所列入口和区域"
+        ],
+        "limitations": [
+          "F是育婴室定位，不代表闸外直梯入口或免付费许可。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "要普通升降机先认E。",
+        "尚未入闸时先问站员能怎样安排。"
+      ],
+      "actionable_steps_en": [
+        "Use E for a conventional lift.",
+        "Ask station staff about access before tapping in."
+      ],
+      "pitfalls_or_warnings": [
+        "F是育婴室定位，不代表闸外直梯入口或免付费许可。"
+      ],
+      "structured_facts": {
+        "unpaid_lift": "E",
+        "stair_lifts": [
+          "A",
+          "D"
+        ],
+        "babycare": "F paid",
+        "accessible_toilets": "paid",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/free_search.php?station=2",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "金钟闸外E升降机，A、D楼梯升降台及闸内卫生设施。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/breastfeeding.html",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "金钟站育婴室靠F，属付费区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "unpaid_lift",
+        "stair_lifts",
+        "babycare",
+        "accessible_toilets"
+      ],
+      "tags": [
+        "金钟站",
+        "金鐘",
+        "Admiralty"
+      ]
+    },
+    {
+      "id": "cdx_h23.accessibility_senior_solo.hung-hom-crossing",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "hung_hom_crossing",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "红磡站｜接站人不入闸也能找无障碍洗手间吗",
+      "title_en": "Accessible toilets on both sides of Hung Hom gates",
+      "summary_zh": "红磡站付费及非付费区均列有无障碍洗手间。C1、C3同时列平层通道及闸外升降机，C2的闸外升降机由其他单位管理。",
+      "summary_en": "Accessible toilets are listed both inside and outside the gates. C1 and C3 offer level access and unpaid lifts. The unpaid lift at C2 is managed separately.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "在当地寻找设施时",
+        "conditions": [
+          "红磡站，限所列入口和区域"
+        ],
+        "limitations": [
+          "出口编号定位的是升降机，未给洗手间门牌。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先说明在闸内或闸外。",
+        "从街面来可按C1或C3找升降机，再问厕所方向。"
+      ],
+      "actionable_steps_en": [
+        "Specify which side of the gates you are on.",
+        "Use C1 or C3 for lift access and ask for the toilet on that side."
+      ],
+      "pitfalls_or_warnings": [
+        "出口编号定位的是升降机，未给洗手间门牌。"
+      ],
+      "structured_facts": {
+        "accessible_toilets": [
+          "paid",
+          "unpaid"
+        ],
+        "level_and_lift": [
+          "C1",
+          "C3"
+        ],
+        "external_lift": "C2",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/free_search.php?station=64",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "红磡两侧卫生设施与闸外电梯管理方分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "accessible_toilets",
+        "level_and_lift",
+        "external_lift"
+      ],
+      "tags": [
+        "紅磡站",
+        "Hung Hom",
+        "红磡"
+      ]
+    },
+    {
+      "id": "cdx_h23.accessibility_senior_solo.kai-tak-gates",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "kai_tak_gates",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "启德与宋皇台｜换片先确认在哪边闸口",
+      "title_en": "Babycare access at Kai Tak and Sung Wong Toi",
+      "summary_zh": "启德站育婴室在C出口非付费区大堂，宋皇台站在D出口付费区大堂。港铁列有换片垫。",
+      "summary_en": "Kai Tak has a babycare room on the unpaid side near C. Sung Wong Toi lists one on the paid side near D. MTR lists changing mats.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "在当地寻找设施时",
+        "conditions": [
+          "启德与宋皇台，限所列入口和区域"
+        ],
+        "limitations": [
+          "不能为找育婴室直接绕闸或承诺即时安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核站名及是否已出闸。",
+        "没有专室的站可问职员能否安排私密空间。"
+      ],
+      "actionable_steps_en": [
+        "Check station and gate side first.",
+        "At a station without a dedicated room, ask about arranging privacy."
+      ],
+      "pitfalls_or_warnings": [
+        "不能为找育婴室直接绕闸或承诺即时安排。"
+      ],
+      "structured_facts": {
+        "kai_tak": "C unpaid",
+        "sung_wong_toi": "D paid",
+        "changing_mat": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/breastfeeding.html",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "站厅育婴室位置、换片垫及未设专室时的安排。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "kai_tak",
+        "sung_wong_toi",
+        "changing_mat"
+      ],
+      "tags": [
+        "啟德站",
+        "Kai Tak",
+        "宋皇臺站",
+        "Sung Wong Toi"
+      ]
+    },
+    {
+      "id": "cdx_h23.accessibility_senior_solo.palace-care",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "palace_care",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港故宫｜需要换护床还是独立喂哺空间",
+      "title_en": "Baby care versus accessible toilets at Hong Kong Palace Museum",
+      "summary_zh": "入口有触觉引路带通往服务台、无障碍升降机及洗手间。各层无障碍洗手间列折叠护理床，育婴室只列LG及4楼。",
+      "summary_en": "Tactile paths link entrances, desks, accessible lifts and toilets. Accessible toilets on all floors have folding nursing beds. Baby care rooms are listed on LG and 4/F.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "在当地寻找设施时",
+        "conditions": [
+          "香港故宫，限所列入口和区域"
+        ],
+        "limitations": [
+          "未给护理床载重，不保证适合成人移位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向地面层咨询处说明需要哪种空间。",
+        "如需不限性别洗手间，先问LG层。"
+      ],
+      "actionable_steps_en": [
+        "Describe the space you need at G/F Information.",
+        "Ask about LG for a unisex toilet."
+      ],
+      "pitfalls_or_warnings": [
+        "未给护理床载重，不保证适合成人移位。"
+      ],
+      "structured_facts": {
+        "baby_care": [
+          "LG",
+          "4/F"
+        ],
+        "accessible_toilets": "all floors",
+        "unisex": "LG",
+        "tactile_guidance": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/en/visit/plan-your-visit/",
+          "publisher": "Hong Kong Palace Museum",
+          "tier": "S1",
+          "excerpt": "育婴、无障碍厕格、护理床、男女共用洗手间及触觉路径分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "baby_care",
+        "accessible_toilets",
+        "unisex",
+        "tactile_guidance"
+      ],
+      "tags": [
+        "香港故宫文化博物馆",
+        "HKPM",
+        "香港故宮"
+      ]
+    },
+    {
+      "id": "cdx_h23.accessibility_senior_solo.ho-tung-side",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "ho_tung_side",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "何东图书馆｜从侧门进入先找哪层",
+      "title_en": "Sir Robert Ho Tung Library via the side entrance",
+      "summary_zh": "岗顶前地3号入口侧门有无障碍通道。无障碍洗手间在地面层，放大镜和桌面感应线圈在二楼服务台。",
+      "summary_en": "Use the accessible side entrance at 3 Largo de Santo Agostinho. The accessible toilet is on the ground floor. Magnifiers and a counter loop are at the second-floor desk.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "在当地寻找设施时",
+        "conditions": [
+          "何东图书馆，限所列入口和区域"
+        ],
+        "limitations": [
+          "按馆方楼层名，不把地面层换算为一楼。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在地面层问洗手间。",
+        "需要听觉辅助再按楼层标识找二楼服务台。"
+      ],
+      "actionable_steps_en": [
+        "Ask for the toilet at ground level.",
+        "For hearing assistance follow local floor signs to the second-floor desk."
+      ],
+      "pitfalls_or_warnings": [
+        "按馆方楼层名，不把地面层换算为一楼。"
+      ],
+      "structured_facts": {
+        "entry": "side door",
+        "toilet": "ground",
+        "desk_loop": "2F",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.macauculture.gov.mo/gb/AccessibilityFacilities",
+          "publisher": "澳门特别行政区政府文化体育局",
+          "tier": "S1",
+          "excerpt": "何东图书馆侧门通道及地面与二楼设施。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "entry",
+        "toilet",
+        "desk_loop"
+      ],
+      "tags": [
+        "何東圖書館",
+        "Ho Tung Library"
+      ]
+    },
+    {
+      "id": "cdx_h23.accessibility_senior_solo.patane-mezzanine",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "patane_mezzanine",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "沙梨头图书馆｜地面层助读后去哪里如厕",
+      "title_en": "Patane Library from the reading area to the toilet",
+      "summary_zh": "海边街69至81号馆列无障碍出入口。地面层有视障阅读机及字体放大机，夹层和一楼有无障碍洗手间。升降机楼层按钮有凸字。",
+      "summary_en": "The library at 69–81 Rua da Ribeira do Patane lists accessible entry and reading aids at ground level. Accessible toilets are on the mezzanine and first floor. Lift buttons have raised floor labels.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "在当地寻找设施时",
+        "conditions": [
+          "沙梨头图书馆，限所列入口和区域"
+        ],
+        "limitations": [
+          "未列地面层无障碍厕位或街门具体方向。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从无障碍入口找地面层服务台。",
+        "按电梯凸字楼层按钮选夹层或一楼。"
+      ],
+      "actionable_steps_en": [
+        "Find the ground-level desk via the accessible entrance.",
+        "Use raised lift labels for the mezzanine or first floor."
+      ],
+      "pitfalls_or_warnings": [
+        "未列地面层无障碍厕位或街门具体方向。"
+      ],
+      "structured_facts": {
+        "ground": "reading aids",
+        "toilet": [
+          "mezzanine",
+          "1F"
+        ],
+        "raised_lift_labels": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.macauculture.gov.mo/gb/AccessibilityFacilities",
+          "publisher": "澳门特别行政区政府文化体育局",
+          "tier": "S1",
+          "excerpt": "沙梨头地面阅读辅助、夹层及一楼厕位和凸字按钮。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ground",
+        "toilet",
+        "raised_lift_labels"
+      ],
+      "tags": [
+        "沙梨頭圖書館",
+        "Patane Library"
+      ]
+    },
+    {
+      "id": "cdx_h23.accessibility_senior_solo.gifts-versus-art",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "gifts_versus_art",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "回归贺礼陈列馆与澳门艺术博物馆｜无障碍厕位楼层不同",
+      "title_en": "Accessible toilets in the Handover Gifts Museum and Macao Museum of Art",
+      "summary_zh": "两馆各有馆外无障碍通道入内，并列轮椅借用。贺礼馆无障碍洗手间列一楼和三楼，艺术博物馆列零层和一楼。",
+      "summary_en": "Both museums list an accessible approach from outside and wheelchair loans. Accessible toilets are on levels 1 and 3 in the Handover Gifts Museum and 0 and 1 in the Museum of Art.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "在当地寻找设施时",
+        "conditions": [
+          "回归贺礼陈列馆与澳门艺术博物馆，限所列入口和区域"
+        ],
+        "limitations": [
+          "不保证两馆同层相通或轮椅跨馆使用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按展馆全名确认入口。",
+        "向两馆分别确认借还位置，离馆前问清能否带出，勿默认跨馆使用。"
+      ],
+      "actionable_steps_en": [
+        "Check the full museum name at each entrance.",
+        "Ask each museum where to borrow and return a wheelchair. Check permission before taking it outside or to the other museum."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证两馆同层相通或轮椅跨馆使用。"
+      ],
+      "structured_facts": {
+        "handover_gifts": [
+          1,
+          3
+        ],
+        "museum_of_art": [
+          0,
+          1
+        ],
+        "wheelchair_loan": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.macauculture.gov.mo/gb/AccessibilityFacilities",
+          "publisher": "澳门特别行政区政府文化体育局",
+          "tier": "S1",
+          "excerpt": "文化综合体两馆分别列入口、轮椅、洗手间楼层及升降机。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "handover_gifts",
+        "museum_of_art",
+        "wheelchair_loan"
+      ],
+      "tags": [
+        "澳門藝術博物館",
+        "回歸賀禮陳列館",
+        "MAM"
+      ]
+    },
+    {
+      "id": "cdx_h23.accessibility_senior_solo.xiaozhai-nursing",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "xiaozhai_nursing",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "陕历博小寨本馆｜进门后找母婴室还是借车",
+      "title_en": "Shaanxi History Museum main site with a baby",
+      "summary_zh": "小寨东路91号本馆序言大厅左侧是游客服务中心，可凭有效证件免费借童车。参观指南将母婴室分别标在东厅和西厅卫生间。",
+      "summary_en": "At the main site at 91 Xiaozhai East Road the visitor centre on the left inside offers free stroller loans with valid ID. The guide locates baby rooms at both east and west hall toilets.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "在当地寻找设施时",
+        "conditions": [
+          "陕历博小寨本馆，限所列入口和区域"
+        ],
+        "limitations": [
+          "据馆方假期指南核位置，未核今日开放、设备及秦汉馆配置。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入馆先确认哪侧母婴室开放。",
+        "需要借车再到序言大厅左侧询问。"
+      ],
+      "actionable_steps_en": [
+        "Check which hall’s baby room is open on arrival.",
+        "For a stroller ask on the left inside the introductory hall."
+      ],
+      "pitfalls_or_warnings": [
+        "据馆方假期指南核位置，未核今日开放、设备及秦汉馆配置。"
+      ],
+      "structured_facts": {
+        "venue": "小寨本馆",
+        "baby_rooms": [
+          "东厅卫生间",
+          "西厅卫生间"
+        ],
+        "stroller_desk": "序言大厅西侧",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.sxhm.com/info/announcement/detail/16110.html",
+          "publisher": "陕西历史博物馆",
+          "tier": "S1",
+          "excerpt": "本馆东西厅卫生间和序言大厅服务点位置。"
+        },
+        {
+          "url": "https://www.sxhm.com/info/announcement/detail/15861.html",
+          "publisher": "陕西历史博物馆",
+          "tier": "S1",
+          "excerpt": "本馆游客服务中心凭有效证件免费借童车。"
+        },
+        {
+          "url": "https://www.sxhm.com/guide.html",
+          "publisher": "陕西历史博物馆",
+          "tier": "S1",
+          "excerpt": "本馆地址及秦汉馆区分。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "venue",
+        "baby_rooms",
+        "stroller_desk"
+      ],
+      "tags": [
+        "陕历博",
+        "陕西历史博物馆",
+        "Shaanxi History Museum"
+      ]
+    }
+  ]
+}

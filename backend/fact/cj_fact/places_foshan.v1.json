@@ -497,6 +497,55 @@
       }
     },
     {
+      "id": "pl_fs_foshan_w7a_grand_theater",
+      "city": "foshan",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "佛山大剧院",
+      "name_en": "Foshan Grand Theater",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "佛山市顺德区乐从镇华康道1号（坊塔东侧）",
+      "address_en": "No. 1 Huakang Avenue, Lecong Town, Shunde District, Foshan City",
+      "address_source": "official",
+      "district_zh": "顺德区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whly.gd.gov.cn/file/20190404/1554346628285201.pdf",
+        "https://www.sz.gov.cn/en_szgov/aboutsz/whatson/content/post_12404748.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "坊塔东侧的剧院有大、小剧场，购票后看清厅名。",
+      "intro_short_en": "Check the auditorium at this two-space theatre in Lecong, Shunde.",
+      "intro_long_zh": "坊塔东侧的剧院有大、小剧场，购票后看清厅名。大剧场可承办歌剧、舞剧等，小剧场也可举办室内乐等活动。具体场地看当期节目。",
+      "intro_long_en": "Check the auditorium at this two-space theatre in Lecong, Shunde. The main stage accommodates opera and dance. Chamber music can use the smaller theatre. Confirm the room for your performance.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_fs_foshan_wangfujing_ziweigang",
       "city": "foshan",
       "category": "shopping",

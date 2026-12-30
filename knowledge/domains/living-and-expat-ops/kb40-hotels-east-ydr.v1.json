@@ -1,0 +1,2244 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "kb40-hotels-east-ydr",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "hotel_ops_w3.changzhou.changzhou-marriott",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "常州万豪酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Changzhou Marriott Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "常州万豪酒店（Marriott 代码 CZXMC，新北区龙锦路 1590 号现代传媒中心高区）官网明确标准入住 14:00、退房 12:00、最低入住年龄 18 岁，住客享免费自助停车，禁止携带宠物（服务犬免费免证接待）；配备高层行政酒廊、City Bistro 国际自助早餐、连通房及无障碍客房与公共无障碍通道/泳池入口。机场/高铁接驳政策、具体受理的外卡卡种、押金预授权金额、免费行李寄存与加床/婴儿床收费未在公开官网页明示，须到店前致电 +86 519-6801-8888 核实。",
+      "summary_en": "Changzhou Marriott Hotel (Marriott code CZXMC, No. 1590 Long Jin Road, Xin Bei District) publishes 14:00 check-in, 12:00 check-out, minimum check-in age 18, complimentary on-site self-parking, and a no-pets policy (service animals welcome without fee or documentation). Official pages confirm a high-floor Executive Lounge, daily buffet breakfast at City Bistro, connecting rooms, and accessible rooms plus accessible parking, elevators, public routes, and pool entrance. Airport/HSR transfer service, specific international card networks, deposit/pre-auth amounts, complimentary luggage storage, and extra-bed/crib rules are not itemized on public Marriott pages and should be confirmed directly (+86 519-6801-8888).",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打车或导航请认准完整门牌「常州市新北区龙锦路 1590 号（现代传媒中心高区）」，抵店前如需往返常州奔牛机场或常州北站的专车接驳，请提前致电 +86 519-6801-8888 向礼宾部确认可行性与报价。",
+        "标准入住时间为 14:00 起、退房 12:00 前，主登记住客须年满 18 岁并出示有效护照原件。",
+        "预订行政楼层房型或符合资格的万豪旅享家精英会员可使用高空行政酒廊；同行家庭如需连通房或无障碍客房，请在 Marriott.com 预订时备注并提前与酒店确认房态及加床/婴儿床费用。",
+        "官网虽支持信用卡支付，但未在公开概况页逐一列明 Visa/Mastercard/Amex 卡种及现场预授权额度，建议携带双标或外卡备用并提前致电核实。"
+      ],
+      "actionable_steps_en": [
+        "Use the full official street address (No. 1590 Long Jin Road, Xin Bei District, Changzhou) for taxis/navigation; call +86 519-6801-8888 in advance if you need private airport or HSR station transfer quotes.",
+        "Plan around 14:00 check-in and 12:00 check-out; the primary registered guest must be at least 18 years old with a valid passport.",
+        "Confirm Executive Lounge eligibility with executive-tier bookings or Marriott Bonvoy status, and specify connecting or accessible room requests during booking while reconfirming extra-bed/crib fees directly.",
+        "Because individual foreign card brands and on-site incidental deposit amounts are not itemized on the public overview, confirm Visa/Mastercard/Amex acceptance and deposit rules before arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "万豪公开概况页未明示是否提供机场/高铁站班车或礼车接驳，也未披露免费行李寄存、加床/婴儿床及前台押金细则，切勿默认免费接机。",
+        "部分旧版地址缺失门牌号「1590号」，打车请出示完整地址「新北区龙锦路1590号现代传媒中心」。",
+        "切勿轻信非万豪官方的第三方镜像域名，请认准 marriott.com 官方物业代码 CZXMC。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_czh_changzhou_marriott",
+        "hotel_name_zh": "常州万豪酒店",
+        "hotel_name_en": "Changzhou Marriott Hotel",
+        "brand_group": "Marriott International (Marriott Hotels)",
+        "official_url": "https://www.marriott.com/en-us/hotels/czxmc-changzhou-marriott-hotel/overview/",
+        "address_zh": "江苏省常州市新北区龙锦路1590号现代传媒中心高区",
+        "address_en": "No. 1590 Long Jin Road, Xin Bei District, Changzhou, Jiangsu, 213022, China",
+        "phone": "+86 519-6801-8888",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": null,
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Public marriott.com property pages do not explicitly confirm or deny a hotel-operated airport or HSR station shuttle; contact +86 519-6801-8888 for transfer options."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Marriott official overview states credit cards are accepted, but individual international card networks (Visa/Mastercard/Amex/UnionPay) are not itemized on public pages."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Daily international buffet breakfast is served at City Bistro; inclusion depends on the booked rate plan or Marriott Bonvoy elite benefits (standalone walk-in fee and child pricing not itemized on public overview).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Accessible guest room options selectable during booking subject to availability",
+            "Accessible on-site parking",
+            "Property elevators",
+            "Accessible public areas and routes from principal entrance",
+            "Accessible entrance to on-site pool",
+            "Service animals welcome without fee or documentation"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Executive Lounge",
+          "access_notes": "High-floor panoramic Executive Lounge accessible to executive-tier room guests and eligible Marriott Bonvoy elite members."
+        },
+        "parking_policy": "Complimentary on-site self-parking for registered guests, including accessible parking spaces.",
+        "pet_policy": "Pets are not allowed; service animals are welcome without fee or documentation.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/czxmc-changzhou-marriott-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms CZXMC check-in 14:00, check-out 12:00, minimum check-in age 18, phone +86 519-6801-8888, complimentary on-site self-parking, no pets (service animals welcome), Executive Lounge, and accessible public/parking/pool facilities."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/czxmc-changzhou-marriott-hotel/rooms/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms connecting room configurations and selectable accessible guest room types subject to availability."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/czxmc-changzhou-marriott-hotel/dining/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms on-site dining venues including City Bistro (international buffet serving daily breakfast), The Hao (Chinese), Tuscany Grill (Italian), and The Lounge."
+        }
+      ],
+      "conflicts": [
+        "主知识库地址「新北区龙锦路现代传媒中心高区」缺少门牌号与邮编；Marriott 官网（CZXMC）确认为「No. 1590 Long Jin Road, Xin Bei District, Changzhou, Jiangsu, 213022」。"
+      ],
+      "needs_recheck_fields": [
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.changzhou.hilton-changzhou",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "常州新城希尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hilton Changzhou — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "常州新城希尔顿酒店（Hilton 代码 CZXWDHI，武进区虹北路 68 号）官网明确标准入住 15:00、退房 12:00、最低入住年龄 18 岁，不提供机场班车，但提供住客免费自助停车及充电桩（无代客泊车），禁止携带宠物；明确受理 Visa、MasterCard、American Express、Diners Club 及中国银联；配备行政酒廊、无障碍客房（如无障碍角房）及按需申请婴儿床，但官网注明不提供可在线锁定的「确认连通房」。押金具体额度、免费行李寄存与成人加床费用未在希尔顿官网明示，须致电 +86 519 8998 8888 核实。",
+      "summary_en": "Hilton Changzhou (Hilton code CZXWDHI, No. 68 Hongbei Road, Wujin District) confirms via official Hilton pages: 15:00 check-in, 12:00 check-out, minimum check-in age 18, no airport shuttle, complimentary on-site self-parking with EV charging (no valet), and no pets allowed. Accepted cards include Visa, MasterCard, American Express, Diners Club, and China UnionPay. Verified facilities include an Executive Lounge, accessible rooms, and cribs on request, while Confirmed Connecting Rooms are explicitly marked unavailable online. Incidental deposit amount, complimentary luggage storage, and rollaway/extra-bed charges are not published on official Hilton pages and require confirmation (+86 519 8998 8888).",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "希尔顿官网明确不提供本地机场班车，抵常后请通过出租车、网约车或提前预约包车前往「常州市武进区虹北路 68 号」。",
+        "办理入住时间为 15:00 起、退房 12:00 前，主登记人须年满 18 岁并携有效护照；前台受理 Visa、MasterCard、Amex、Diners Club 及银联卡。",
+        "家庭旅客请注意：酒店不提供在线保证的「确认连通房（Confirmed Connecting Rooms）」；如需相邻房、婴儿床或加床，请提前电邮 changzhou.info@hilton.com 或致电 +86 519 8998 8888 沟通。",
+        "自驾旅客可使用酒店免费自助停车场及新能源充电桩（不设代客泊车）；早餐通常需另付或包含在特定含早房价及希尔顿荣誉客会餐饮礼遇中。"
+      ],
+      "actionable_steps_en": [
+        "Arrange taxi, ride-hailing, or private car transfer to No. 68 Hongbei Road, Wujin District, as Hilton explicitly confirms no airport shuttle is offered.",
+        "Arrive for 15:00 check-in with valid passports (minimum check-in age 18); Visa, MasterCard, American Express, Diners Club, and China UnionPay are accepted.",
+        "Note that Hilton Confirmed Connecting Rooms are not available online; email changzhou.info@hilton.com or call +86 519 8998 8888 in advance for adjacent rooms, cribs, rollaway fees, and luggage storage.",
+        "Use complimentary self-parking with on-site EV charging (no valet parking), and confirm whether breakfast is included in your rate or Hilton Honors benefit."
+      ],
+      "pitfalls_or_warnings": [
+        "官网明确不提供机场接驳班车，也不支持在线锁定连通房（Confirmed Connecting Rooms），大家庭出行须提前人工协调相邻房。",
+        "部分渠道仅标注「虹北路片区」而无门牌号；希尔顿官网确认为「武进区虹北路 68 号（邮编 213161）」。",
+        "希尔顿官网未明示现场杂费押金金额、免费行李寄存与加床收费标准，抵店前请邮件或电话确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_czh_hilton_changzhou",
+        "hotel_name_zh": "常州新城希尔顿酒店",
+        "hotel_name_en": "Hilton Changzhou",
+        "brand_group": "Hilton (Hilton Hotels & Resorts)",
+        "official_url": "https://www.hilton.com/en/hotels/czxwdhi-hilton-changzhou/",
+        "address_zh": "江苏省常州市武进区虹北路68号",
+        "address_en": "No. 68 Hongbei Road, Wujin District, Changzhou, Jiangsu, 213161, China",
+        "phone": "+86 519 8998 8888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Local airports (Changzhou Benniu CZX, Nanjing NKG, Shanghai SHA/PVG) — no hotel airport shuttle",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Hilton official hotel-location page explicitly confirms airport shuttle service is not available."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "Diners Club",
+            "China UnionPay"
+          ],
+          "notes": "Hilton official hotel-info and payment guidance list Visa, MasterCard, American Express, Diners Club, and China UnionPay; local mobile payment (Alipay/WeChat Pay) is standard in China."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "Infant cribs are listed as available upon request on Hilton's official hotel-info page; rollaway/extra bed availability and surcharges are not explicitly specified and should be confirmed via changzhou.info@hilton.com.",
+        "breakfast_policy": "Breakfast is available for a fee unless included in the booked rate plan or eligible Hilton Honors MyWay benefit (walk-in rate and child pricing not itemized on public overview).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Accessible guest rooms available (e.g., King Corner Room View Accessible)"
+          ]
+        },
+        "connecting_rooms": false,
+        "executive_lounge": {
+          "available": true,
+          "name": "Executive Lounge",
+          "access_notes": "On-site Executive Lounge available for Executive-level room/suite guests and qualifying Hilton Honors tier members."
+        },
+        "parking_policy": "Complimentary on-site self-parking for guests with EV charging stations; valet parking is not available.",
+        "pet_policy": "Pets are not allowed.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/czxwdhi-hilton-changzhou/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Confirms check-in 15:00, check-out 12:00, no pets allowed, on-site Executive Lounge, and accessible room categories including King Corner Room View Accessible."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/czxwdhi-hilton-changzhou/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Confirms address No. 68 Hongbei Road (213161), phone +86 519 8998 8888, email changzhou.info@hilton.com, minimum check-in age 18, accepted cards (Amex/UnionPay/Diners/MasterCard/Visa), cribs available on request, breakfast for a fee, and Confirmed Connecting Rooms not available."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/czxwdhi-hilton-changzhou/hotel-location/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Confirms complimentary on-site self-parking with EV charging, no valet parking, and no airport shuttle service."
+        },
+        {
+          "url": "https://www.hilton.com/en/help-center/reservations/payment-for-hilton-reservations/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Official Hilton payment methods guidance confirming standard card acceptance across Hilton properties."
+        }
+      ],
+      "conflicts": [
+        "主知识库地址仅写「武进区虹北路片区」缺少门牌号与邮编；Hilton 官网（CZXWDHI）确认为「No. 68 Hongbei Road, Wujin District, Changzhou, Jiangsu, 213161」。"
+      ],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.hefei.the-langham-hefei",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "合肥柏景朗廷酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "The Langham, Hefei — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "合肥柏景朗廷酒店（政务区怀宁路 200 号，电话 +86 551 6568 8888）官网详列交通与付费礼车接机报价：距新桥国际机场 40 公里（约 47 分钟，出租车约 CNY 90–120，酒店豪华轿车单程 CNY 700 / 往返 CNY 1,400，七座商务车单程 CNY 500）、距合肥南站 7.6 公里（约 18 分钟）；官网确认 2 层 SEASONS 自助早餐时段、44 层朗廷会行政酒廊（私人入住、早茶及 17:30–20:00 晚间酒水）及豪华房/行政房可按需加床。因官网公开页面未明示标准入住/退房时间、最低入住年龄、具体外卡卡种、押金、停车、无障碍/连通房及宠物政策，本卡置信度定为 medium，抵店前须直接确认。",
+      "summary_en": "The Langham, Hefei (No. 200 Huaining Road, Zhengwu District; +86 551 6568 8888) publishes transparent airport/rail transfer details on its official site: 40 km (~47 min) from Hefei Xinqiao Airport (taxi ~CNY 90–120; hotel limousine CNY 700 one-way / CNY 1,400 round-trip for up to 4 guests; 7-seater van CNY 500 one-way) and 7.6 km (~18 min) from Hefei South Railway Station. Official pages confirm SEASONS breakfast buffet hours (2F), The Langham Club (44F, private check-in, breakfast, evening drinks 17:30–20:00), and extra beds available upon request in Deluxe and Club rooms. Because standard check-in/out times, minimum check-in age, card networks, deposits, parking, luggage storage, accessible/connecting rooms, and pet rules are omitted on public official pages, confidence is calibrated to medium and direct confirmation is required.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如需新桥机场专车接机，请提前致电 +86 551 6568 8888 或发邮件至 tlhfe.info@langhamhotels.com 预约礼车（轿车单程 CNY 700 / 往返 CNY 1,400，7 座商务车单程 CNY 500）；亦可乘机场巴士 3 号线至天鹅湖大酒店再打车约 10 分钟，或直接打车（参考 CNY 90–120）。",
+        "由于朗廷官网公开页未列明标准入离时间、最低入住年龄、具体受理的外卡品牌及前台押金金额，请在预订确认后直接邮件向酒店核实上述条款。",
+        "SEASONS 国际自助早餐位于 2 层（周一至五 06:30–10:00，周末 06:30–10:30）；预订行政房或套房的宾客可在 44 层朗廷会（06:30–22:30）享专属办理入住、早餐、下午茶及 17:30–20:00 晚间鸡尾酒。",
+        "豪华客房与行政天际客房官网注明可按需申请加床，抵店前请一并核实加床/婴儿床费用、停车政策、连通房与无障碍客房可用性。"
+      ],
+      "actionable_steps_en": [
+        "To book hotel airport transfers from Hefei Xinqiao Airport (HFE, 40 km / ~47 min), contact concierge via tlhfe.info@langhamhotels.com or +86 551 6568 8888 (limousine CNY 700 one-way / CNY 1,400 round-trip; 7-seater van CNY 500 one-way); metered taxis cost approx. CNY 90–120 one-way, or take Airport Bus Line 3 to Swan Lake Hotel + 10-min taxi.",
+        "Because public Langham Hefei web pages do not state standard check-in/out times, minimum check-in age, accepted foreign credit card networks, or deposit/pre-auth rules, confirm them directly after booking.",
+        "Breakfast buffet runs at SEASONS (2F: 06:30–10:00 Mon–Fri, 06:30–10:30 Sat–Sun); Executive Club Room and Suite guests enjoy 44F The Langham Club (06:30–22:30) with private check-in, breakfast, afternoon tea, and evening drinks (17:30–20:00).",
+        "Extra beds are listed as available upon request for Deluxe and Club rooms; reconfirm extra-bed/crib fees, parking, luggage storage, connecting rooms, accessible room inventory, and pet policy directly."
+      ],
+      "pitfalls_or_warnings": [
+        "朗廷合肥公开官网未公布标准入住/退房时间、外卡卡种列表、押金政策、停车政策、无障碍客房、连通房与宠物政策，切勿依据 OTA 信息默认适用。",
+        "机场礼车价格（CNY 500–700 单程）远高于市区出租车（CNY 90–120），官网同时提示车费可能随期调整，预订前请二次确认最新报价。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_hf_langham",
+        "hotel_name_zh": "合肥柏景朗廷酒店",
+        "hotel_name_en": "The Langham, Hefei",
+        "brand_group": "Langham Hospitality Group (The Langham Hotels & Resorts)",
+        "official_url": "https://www.langhamhotels.com/en/the-langham/hefei/",
+        "address_zh": "安徽省合肥市蜀山区政务区怀宁路200号",
+        "address_en": "No. 200 Huaining Road, Zhengwu District, Hefei, Anhui, China",
+        "phone": "+86 551 6568 8888",
+        "check_in_time": null,
+        "check_out_time": null,
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Hefei Xinqiao International Airport (HFE, 40 km / 24.9 miles, ~47-min drive); Hefei South Railway Station (7.6 km / 4.7 miles, ~18-min drive)",
+          "advance_booking_notice": "Contact hotel concierge in advance (tlhfe.info@langhamhotels.com or +86 551 6568 8888)",
+          "fee_summary": "Limousine CNY 700 one-way (up to 4 guests) / CNY 1,400 round-trip; 7-seater van CNY 500 one-way (prices subject to change)",
+          "notes": "Official location page also lists metered taxi from HFE Airport at CNY 90–120 one-way, and Airport Shuttle Bus Line 3 to Swan Lake Hotel plus a 10-minute taxi (from CNY 27)."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Individual accepted foreign card networks are not itemized on public Langham Hefei official pages; confirm Visa/Mastercard/Amex acceptance via tlhfe.info@langhamhotels.com."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "The Langham Club lists packing and unpacking assistance for Club guests, but general complimentary luggage storage terms for all guests are not published on public pages.",
+        "family_extra_bed_policy": "Official Deluxe Room and Club Executive Skyline View Room pages confirm an extra bed is available upon request (surcharges and infant crib/child stay rules are not published on public room pages).",
+        "breakfast_policy": "International buffet breakfast at SEASONS (2F): 06:30–10:00 Mon–Fri and 06:30–10:30 Sat–Sun; The Langham Club (44F) serves Club breakfast 06:30–10:30 Mon–Fri and 06:30–11:00 Sat–Sun (standalone adult/child fee not listed on public dining page).",
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "The Langham Club",
+          "access_notes": "44th floor (06:30–22:30, smart casual) for Executive Club Room and Suite guests; includes private check-in, breakfast (06:30–10:30 Mon–Fri / 06:30–11:00 Sat–Sun), Langham Afternoon Tea, evening alcoholic refreshments (17:30–20:00), 2-hour boardroom use, and pressing of 3 garments per person."
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.langhamhotels.com/en/the-langham/hefei/",
+          "publisher": "Langham Hotels International Limited",
+          "tier": "S1",
+          "excerpt": "Official property homepage confirming address No. 200 Huaining Road, Zhengwu District, Hefei, phone 86 (551) 6568 8888, email tlhfe.info@langhamhotels.com, dining venues, and Langham Club."
+        },
+        {
+          "url": "https://www.langhamhotels.com/en/the-langham/hefei/discover/our-location/",
+          "publisher": "Langham Hotels International Limited",
+          "tier": "S1",
+          "excerpt": "Confirms distances to Hefei Xinqiao Airport (40 km / 47 min) and Hefei South Railway Station (7.6 km / 18 min), taxi CNY 90–120, Airport Bus Line 3 + taxi, and hotel limousine transfer fees (CNY 700 one-way / CNY 1,400 round-trip; 7-seater van CNY 500)."
+        },
+        {
+          "url": "https://www.langhamhotels.com/en/the-langham/hefei/stay/langham-club/",
+          "publisher": "Langham Hotels International Limited",
+          "tier": "S1",
+          "excerpt": "Confirms 44F The Langham Club hours (06:30–22:30), breakfast hours, evening alcoholic refreshments (17:30–20:00), private check-in, 2-hour boardroom, and complimentary pressing of 3 garments."
+        },
+        {
+          "url": "https://www.langhamhotels.com/en/the-langham/hefei/stay/rooms/deluxe-room/",
+          "publisher": "Langham Hotels International Limited",
+          "tier": "S1",
+          "excerpt": "Confirms Deluxe Room (45 sqm, floors 31–39, King or 2 Double Beds) with extra bed available upon request."
+        },
+        {
+          "url": "https://www.langhamhotels.com/en/the-langham/hefei/dine/seasons/",
+          "publisher": "Langham Hotels International Limited",
+          "tier": "S1",
+          "excerpt": "Confirms SEASONS (2F) international breakfast buffet hours: 06:30–10:00 Mon–Fri and 06:30–10:30 Sat–Sun, reservations ext. 6770."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "check_in_time",
+        "check_out_time",
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "accessible_rooms",
+        "connecting_rooms",
+        "parking_policy",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.hefei.shangri-la-hefei",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "合肥香格里拉大酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Shangri-La Hefei — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "合肥香格里拉大酒店（庐阳区濉溪路 256 号，电话 +86 551 6550 9888）官网明确标准入住 14:00、退房 12:00（豪华阁宾客视房态延迟退房至 16:00），提供新桥机场、合肥南站及合肥站的付费酒店礼车接送（机场参考价别克 GL8 约 CNY 480、奥迪 A6L 约 CNY 544，须提前 1–2 天预约）；配备 1 层皖咖啡自助早餐（2 名 6 岁以下儿童随付费成人免费，6–12 岁半价）、免费停车、豪华阁贵宾廊、豪华连通房及残障人士无障碍设施。最低入住年龄、具体外卡卡种、前台杂费押金、免费行李寄存、加床/婴儿床费用及宠物政策未在官网明示，须到店前核实。",
+      "summary_en": "Shangri-La Hefei (No. 256 Suixi Road, Luyang District; +86 551 6550 9888) publishes 14:00 check-in and 12:00 check-out (Horizon Club late check-out to 16:00), plus advance-bookable hotel limousine transfers for Hefei Xinqiao Airport (approx. CNY 480 Buick GL8 / CNY 544 Audi A6L; book 1–2 days ahead), Hefei South Station, and Hefei Railway Station. Official pages confirm Café Wan breakfast buffet (up to 2 children under 6 free with paying adult; ages 6 to under 12 at 50% off), complimentary on-site parking, Horizon Club Lounge, inter-connecting Deluxe rooms, and facilities for guests with disabilities. Minimum check-in age, foreign card brands, front-desk deposit, free luggage storage, extra-bed/crib fees, dedicated accessible room count, and pet rules are not published on official pages and require confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如需预约机场或高铁站酒店礼车接送（新桥机场参考价别克 GL8 约 CNY 480、奥迪 A6L 约 CNY 544），请至少提前 1–2 天致电 +86 551 6550 9888 或发邮件至 reservations.slhf@shangri-la.com 锁定车型与最新价格。",
+        "标准入住时间 14:00 起、退房 12:00 前；预订豪华阁客房可享豪华阁贵宾廊礼遇及延长退房至 16:00。",
+        "家庭出行可直订官网「Two Deluxe Rooms Inter-Connecting」豪华连通房，并在 1 层皖咖啡（Café Wan，周一至五 06:15–10:00，周末 06:15–10:30）享受 2 名 6 岁以下儿童免自助早餐、6–12 岁半价优惠。",
+        "香格里拉集团条款要求有效信用卡/借记卡担保预订（到店日 18:00 前 24 小时内取消或未到店扣 1 晚房费），但单店页未逐一列明 Visa/Mastercard/Amex 卡种及现场押金，抵店前请电邮 hefei@shangri-la.com 核实。"
+      ],
+      "actionable_steps_en": [
+        "Book hotel limousine pickup from Hefei Xinqiao Airport (approx. CNY 480 Buick GL8 / CNY 544 Audi A6L) or Hefei/Hefei South rail stations at least 1–2 days ahead via +86 551 6550 9888 or reservations.slhf@shangri-la.com.",
+        "Plan for 14:00 check-in and 12:00 check-out; Horizon Club guests receive Horizon Club Lounge access and late check-out until 16:00.",
+        "Families can book official Two Deluxe Rooms Inter-Connecting options and take advantage of Café Wan buffet breakfast (06:15–10:00 Mon–Fri, 06:15–10:30 Sat–Sun; up to 2 children under 6 free with a paying adult, ages 6 to under 12 at 50% off).",
+        "Confirm accepted international card networks, on-site incidental deposit, complimentary luggage storage, extra-bed/crib charges, accessible room inventory, and pet policy directly via hefei@shangri-la.com."
+      ],
+      "pitfalls_or_warnings": [
+        "不提供免费机场班车；酒店礼车为付费专车服务且须提前 1–2 天预约。",
+        "单店官网仅标注具备残障人士设施，未列明专用无障碍客房数量；外卡具体卡种、宠物与加床收费亦须提前确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_hf_shangrila",
+        "hotel_name_zh": "合肥香格里拉大酒店",
+        "hotel_name_en": "Shangri-La Hefei",
+        "brand_group": "Shangri-La Group",
+        "official_url": "https://www.shangri-la.com/hefei/shangrila/",
+        "address_zh": "安徽省合肥市庐阳区濉溪路256号",
+        "address_en": "No. 256 Suixi Road, Luyang District, Hefei, Anhui, 230041, China",
+        "phone": "+86 551 6550 9888",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Hefei Xinqiao International Airport (HFE), Hefei South Railway Station, and Hefei Railway Station",
+          "advance_booking_notice": "Book at least 1–2 days in advance via +86 551 6550 9888 or reservations.slhf@shangri-la.com",
+          "fee_summary": "Airport pick-up approx. CNY 480 (Buick GL8) or CNY 544 (Audi A6L); confirm latest rates upon booking",
+          "notes": "Paid hotel limousine transfer available for both airport and local rail stations; complimentary shuttle bus is not offered."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Shangri-La corporate terms require a valid credit/debit card to guarantee reservations, but individual foreign card networks are not itemized on the Hefei property pages."
+        },
+        "deposit_preauth_policy": "Per Shangri-La corporate terms, a valid credit/debit card is required to guarantee reservations (late cancellation/no-show incurs 1 night charge); on-site front-desk incidental deposit amount is not published on the Hefei property page and should be confirmed directly.",
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Buffet breakfast at Café Wan (1F): 06:15–10:00 Mon–Fri and 06:15–10:30 Sat–Sun. Up to 2 children under age 6 accompanying a paying adult dine free; children aged 6 to under 12 receive 50% off (adult walk-in fee not listed on public overview).",
+        "accessible_rooms": {
+          "available": null,
+          "features": [
+            "Facilities for guests with disabilities listed on official services-facilities page; dedicated accessible guest room inventory not explicitly specified"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Horizon Club Lounge",
+          "access_notes": "Horizon Club guests receive Horizon Club Lounge access and late check-out extended until 16:00."
+        },
+        "parking_policy": "Complimentary on-site parking available for registered guests.",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/hefei/shangrila/about/map-directions/hotel-limousine/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms check-in 14:00, check-out 12:00, phone (86 551) 6550 9888, Horizon Club late check-out until 16:00, and advance-bookable limousine transfers to HFE Airport (approx. CNY 480 Buick GL8 / CNY 544 Audi A6L) and Hefei/Hefei South rail stations via reservations.slhf@shangri-la.com."
+        },
+        {
+          "url": "https://www.shangri-la.com/hefei/shangrila/about/services-facilities/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms facilities for guests with disabilities, express check-in/out, 24-hour room service, laundry/valet, and babysitting services."
+        },
+        {
+          "url": "https://www.shangri-la.com/hefei/shangrila/dining/restaurants/cafe-wan/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms Café Wan (1F) breakfast buffet hours (06:15–10:00 Mon–Fri, 06:15–10:30 Sat–Sun) and child dining policy (up to 2 children under 6 free; ages 6 to under 12 at 50% off)."
+        },
+        {
+          "url": "https://www.shangri-la.com/hefei/shangrila/about/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms Two Deluxe Rooms Inter-Connecting family room option and hotel email hefei@shangri-la.com."
+        },
+        {
+          "url": "https://www.shangri-la.com/en/hefei/shangrila/rooms-suites/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms complimentary on-site parking for registered guests."
+        },
+        {
+          "url": "https://www.shangri-la.com/corporate/terms-conditions/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms corporate credit/debit card guarantee requirement and 1-night late cancellation/no-show charge policy."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "accessible_rooms",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.jiaxing.jiaxing-marriott",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "jiaxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "嘉兴万豪酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Jiaxing Marriott Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "嘉兴万豪酒店（Marriott 代码 HGHJX，南湖区秦逸路 418 号，电话 +86 573-8206-8888）官网明确标准入住 15:00、退房 12:00、最低入住年龄 18 岁，提供住客免费自助停车，禁止携带宠物（服务犬除外）；配备行政酒廊（含下午茶与欢乐时光，向白金及以上会员及行政房宾客开放）、全房型允许加折叠床以及完善无障碍客房（含无障碍淋浴/浴缸扶手、低位插座与猫眼、轮椅高度座便器）。机场/高铁接驳、外卡卡种列表、押金、免费行李寄存、早餐价格及连通房未在万豪官网公开页详述，须提前致电核实。",
+      "summary_en": "Jiaxing Marriott Hotel (Marriott code HGHJX, No. 418 Qinyi Road, Nanhu District; +86 573-8206-8888) publishes 15:00 check-in, 12:00 check-out, minimum check-in age 18, complimentary on-site self-parking, and no pets allowed (service animals may be permitted). Official pages confirm an Executive Lounge (afternoon tea and happy hour for Bonvoy Platinum+ or executive-room guests), rollaway beds permitted in all rooms, and mobility-accessible rooms with roll-in/transfer showers, grab rails, lowered outlets/viewports, and wheelchair-height toilets. Airport/HSR shuttle availability, individual foreign card networks, deposit rules, luggage storage, breakfast rates, and connecting rooms are not itemized on public Marriott pages and require confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "标准入住时间 15:00 起、退房 12:00 前，主登记人须年满 18 岁并携有效护照；自驾宾客可享酒店免费自助停车。",
+        "酒店邻近嘉兴高铁站，但万豪官网未明示是否提供高铁站或杭州萧山机场（HGH）专车接驳，抵店前请致电 +86 573-8206-8888 确认接送或改乘出租车/网约车。",
+        "有家庭加床需求的旅客可利用官网「所有房型均允许加折叠床」政策，预订时提前向酒店核实折叠床及婴儿床收费标准与早餐包含情况。",
+        "行动不便旅客可直接在 Marriott.com 选择无障碍客房（含无障碍淋浴、扶手及低位设施）；白金及以上精英会员或行政房住客可享行政酒廊礼遇。"
+      ],
+      "actionable_steps_en": [
+        "Arrive for 15:00 check-in (check-out 12:00) with a valid passport (minimum check-in age 18); complimentary on-site self-parking is included for registered guests.",
+        "Although positioned near Jiaxing HSR station, Marriott's public site does not confirm hotel-operated airport or station shuttles—call +86 573-8206-8888 to confirm transfer options or plan a local taxi.",
+        "Rollaway beds are permitted in all rooms per Marriott's rooms page; confirm exact rollaway/crib surcharges, breakfast pricing, connecting rooms, and luggage storage directly before arrival.",
+        "Book mobility-accessible rooms online if needed, and verify Executive Lounge access via executive-tier rates or Marriott Bonvoy Platinum/Titanium/Ambassador status."
+      ],
+      "pitfalls_or_warnings": [
+        "部分第三方平台标注 14:00 入住，但万豪官方英文页标准入住时间为 15:00，请以官方确认单为准。",
+        "万豪公开概况页未逐一列明受理的外卡品牌、前台押金金额、早餐细则、免费行李寄存与机场/高铁接驳，抵店前务必致电 +86 573-8206-8888 核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_jx_marriott",
+        "hotel_name_zh": "嘉兴万豪酒店",
+        "hotel_name_en": "Jiaxing Marriott Hotel",
+        "brand_group": "Marriott International (Marriott Hotels)",
+        "official_url": "https://www.marriott.com/en-us/hotels/hghjx-jiaxing-marriott-hotel/overview/",
+        "address_zh": "浙江省嘉兴市南湖区秦逸路418号",
+        "address_en": "No. 418 Qinyi Road, Nanhu District, Jiaxing, Zhejiang, 314001, China",
+        "phone": "+86 573-8206-8888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": "Near Jiaxing high-speed railway station (per Marriott overview)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Marriott official overview notes proximity to Jiaxing HSR station but does not confirm or deny a hotel-operated airport/station shuttle; verify via +86 573-8206-8888."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Individual accepted foreign card networks are not itemized on the public Marriott overview; confirm Visa/Mastercard/Amex acceptance directly."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "Marriott official rooms page confirms rollaway beds are permitted in all rooms (subject to room-specific pricing and availability); confirm rollaway/crib fees directly.",
+        "breakfast_policy": null,
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Mobility-accessible guest rooms",
+            "Roll-in or transfer showers",
+            "Bathtub grab rails and seats",
+            "Lowered electrical outlets and viewports",
+            "Wheelchair-height toilets"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Executive Lounge",
+          "access_notes": "Offers afternoon tea, happy hour, and snacks; complimentary for Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members (plus one guest) or executive-level room/suite bookings."
+        },
+        "parking_policy": "Complimentary on-site self-parking for registered guests.",
+        "pet_policy": "Pets are not allowed (service animals may be permitted).",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/hghjx-jiaxing-marriott-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms HGHJX check-in 15:00, check-out 12:00, minimum check-in age 18, complimentary on-site self-parking, no pets, Executive Lounge, proximity to Jiaxing HSR station, and mobility-accessible room features."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/hghjx-jiaxing-marriott-hotel/rooms/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms rollaway beds are permitted in all rooms subject to policy and pricing."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/hghjx-jiaxing-marriott-hotel/reviews/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms official address No. 418 Qinyi Road, Nanhu District, Jiaxing, Zhejiang, 314001 and phone +86 573-8206-8888."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "connecting_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.jiaxing.wuzhen-waterside-resort",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "jiaxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "乌镇枕水度假酒店（西栅景区内）｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Wuzhen Waterside Resort (Inside Xizha) — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "【重要防骗纠偏】网传仿冒域名 wuzhenwatersideresort.cn 系广州第三方代理假官网（客服 +8620-86009099），请务必通过乌镇旅游官方预订网 https://www.ewuzhen.com/（官方热线 +86-573-88731088）直订核验！官方条款确认：保证入住 15:00 后、退房 12:00 前，所有住客均须先至西栅游客服务中心大前台凭「一人一证」（护照原件）办理登记、缴纳住宿押金及人脸识别（住宿期内免重复购西栅门票自由进出）；服务中心提供行李托运至酒店及寄存、收费停车场（7 座及以下 24 小时封顶 20 元）与宠物寄养（景区内严禁携带宠物）；常规房型多含双早且不可加床。无酒店机场/高铁班车（桐乡高铁站乘 K282 转 K350，东西栅间设免费景区班车）；外卡卡种、英语服务及无障碍/连通房未在官网明示，须行前致电核实。",
+      "summary_en": "[CRITICAL SCAM WARNING] The lookalike domain wuzhenwatersideresort.cn is a fake Guangzhou third-party booking proxy (+8620-86009099); book and verify ONLY through Wuzhen Tourism's official portal https://www.ewuzhen.com/ (hotline +86-573-88731088). Official ewuzhen.com terms confirm: guaranteed check-in after 15:00, check-out before 12:00, mandatory first-stop check-in at the Xizha Visitor Service Center Main Front Desk with one valid passport/ID per guest plus refundable accommodation deposit and face-recognition enrollment (allowing unlimited Xizha re-entry during the stay), luggage forwarding/storage at the Visitor Center, paid parking (≤7 seats max CNY 20/24h), standard rooms usually including breakfast for two and disallowing extra beds, and strict pet prohibition inside the scenic zone (pet boarding at Visitor Center). No hotel airport/HSR shuttle is operated (public bus K282 + K350 from Tongxiang HSR Station; free scenic shuttle between East & West zones). Foreign card networks, English front-desk service, accessible rooms, and connecting rooms are not verified on ewuzhen.com and require pre-arrival confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据乌镇旅游股份有限公司官方预订网（ewuzhen.com）公开条款，具体房型是否含西栅门票及早晚餐以官方订单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接致电官方热线 +86-573-88731088 确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "仅通过乌镇旅游官方预订网 https://www.ewuzhen.com/ 或官方热线 +86-573-88731088 预订与核实房单，切勿访问或拨打假冒代理站 wuzhenwatersideresort.cn（+8620-86009099）。",
+        "抵达乌镇后请先前往「西栅景区游客服务中心大前台」（切勿直接拖箱进石板街），携带全部住客（含儿童）有效护照原件按「一人一证」登记、缴纳可退住宿押金并办理人脸识别（便于住宿期内自由进出西栅），同时在服务中心前台办理行李托运至酒店或寄存。",
+        "无酒店专属机场/高铁班车：高铁至桐乡站可乘 K282 公交（5 元，约 50–60 分钟）到乌镇汽车站转 K350（2 元，约 15 分钟）至西栅；杭州萧山/上海浦东机场有直达乌镇班车（约 2 小时）；东西栅景区之间提供免费接驳班车（约 07:40–17:40，每 20 分钟一班）。",
+        "自驾停放于西栅游客服务中心收费停车场（7 座及以下 6 小时内 10 元、每增 3 小时加 5 元、24 小时封顶 20 元）；严禁携宠物入园（可在游客中心寄养）。境外旅客务必行前致电 +86-573-88731088 核实外卡刷卡押金方式及英语接待安排。"
+      ],
+      "actionable_steps_en": [
+        "Book and confirm ONLY via Wuzhen Tourism's official portal (https://www.ewuzhen.com/) or hotline +86-573-88731088; NEVER use or pay the fake proxy site wuzhenwatersideresort.cn (+8620-86009099).",
+        "Upon arrival, report first to the Xizha Visitor Service Center Main Front Desk (do not haul suitcases down cobblestone alleys) with original passports for EVERY guest to register, pay the refundable room deposit, enroll for re-entry access, and arrange luggage forwarding to the resort.",
+        "For transit without a hotel shuttle: from Tongxiang HSR Station take bus K282 (CNY 5, ~50–60 min) to Wuzhen Bus Station, then K350 (CNY 2, ~15 min) to Xizha; direct coaches also connect Hangzhou (HGH) and Shanghai Pudong (PVG) airports (~2 hrs); a free scenic shuttle links East and West zones (approx. 07:40–17:40, every ~20 min).",
+        "Self-drivers park at Xizha Visitor Center paid lot (≤7 seats: CNY 10 for ≤6h, +CNY 5/3h, max CNY 20/24h); pets are barred from the scenic zone (boarding available at Visitor Center). Foreign guests should call +86-573-88731088 ahead to confirm foreign card acceptance, deposit amount, and English service."
+      ],
+      "pitfalls_or_warnings": [
+        "【高危防骗警告】网传仿冒链接 https://www.wuzhenwatersideresort.cn/ 并非酒店官网，而是标注「旅游服务商」的广州第三方订房代理（热线 +8620-86009099），存在加价与非官方条款风险；另 wuzhen.com.cn 存在 HTTPS 证书链校验失败，请认准 https://www.ewuzhen.com/。",
+        "西栅景区内住宿须在西栅游客服务中心大前台先办入住并缴纳住宿押金；常规房型多不支持加床，且全景区禁止携带宠物进入。",
+        "部分非官方页面曾标注支持外卡与英语服务，官方中文站 ewuzhen.com 并未列明外卡卡种或英语前台，境外旅客务必备好支付宝/微信支付或现金并提前致电确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_jx_wuzhen_waterside_resort",
+        "hotel_name_zh": "乌镇枕水度假酒店（西栅景区内）",
+        "hotel_name_en": "Wuzhen Waterside Resort (Inside Xizha)",
+        "brand_group": "Wuzhen Tourism Co., Ltd. (乌镇旅游股份有限公司)",
+        "official_url": "https://www.ewuzhen.com/",
+        "address_zh": "浙江省嘉兴市桐乡市乌镇西栅景区女红街118号（须先至西栅游客服务中心大前台办理入住）",
+        "address_en": "No. 118 Nühong Street, Wuzhen West Scenic Zone (Xizha), Tongxiang, Jiaxing, Zhejiang, China (check in first at Xizha Visitor Service Center Main Front Desk)",
+        "phone": "+86-573-88731088",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Nearest HSR: Tongxiang Railway Station (public bus K282 CNY 5 / ~50–60 min to Wuzhen Bus Station, then K350 CNY 2 / ~15 min to Xizha); direct coaches from Hangzhou Xiaoshan (HGH) and Shanghai Pudong (PVG) airports (~2 hrs). Free scenic shuttle bus connects East and West Scenic Zones (approx. 07:40–17:40, every ~20 min).",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "No hotel-operated airport or HSR shuttle is offered; guests use regional airport coaches, public buses K282+K350, or taxis. A complimentary scenic shuttle connects East and West Scenic Zones."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Official ewuzhen.com pages do not specify accepted foreign credit card brands (Visa/Mastercard/Amex); verify card/deposit payment methods via +86-573-88731088 before arrival."
+        },
+        "deposit_preauth_policy": "An accommodation security deposit is required at check-in at the Xizha Visitor Service Center front desk (one valid ID/passport per guest) and is refunded in full at check-out if no damage or extra charges occur; exact deposit amount and foreign-card pre-auth support are not published and must be confirmed directly.",
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "Guests staying at inside-scenic-zone hotels can arrange luggage forwarding to the hotel or luggage storage at the Xizha Visitor Service Center front desk (confirm whether complimentary and any size limits upon check-in).",
+        "family_extra_bed_policy": "Most standard rooms inside Wuzhen scenic zone hotels do not allow extra beds (subject to individual room-type rules shown at booking on ewuzhen.com).",
+        "breakfast_policy": "Standard rooms (e.g., Twin/King rooms) generally include breakfast for two guests; confirm exact inclusion and child breakfast fees on the specific official ewuzhen.com room or package booking.",
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "Paid public parking at Xizha Visitor Service Center: vehicles ≤7 seats CNY 10 for ≤6h, +CNY 5 per additional 3h, capped at CNY 20 per 24h; vehicles >7 seats CNY 20 for ≤12h, CNY 30 for >12h (subject to posted scenic-zone rates).",
+        "pet_policy": "Pets are strictly prohibited inside the Wuzhen Scenic Zone; pet boarding service is available at the Xizha Visitor Service Center.",
+        "english_service_signal": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ewuzhen.com/",
+          "publisher": "Wuzhen Tourism Co., Ltd. (乌镇旅游股份有限公司)",
+          "tier": "S1",
+          "excerpt": "Official Wuzhen Scenic Zone direct booking portal operated by Wuzhen Tourism Co., Ltd. (浙ICP备09047744号-1), publishing official customer service and reservation hotline 0573-88731088."
+        },
+        {
+          "url": "https://m.ewuzhen.com/hotel/roomDetail?goodsCode=HT-202002-9016&hotelId=215867699329286146&roomCode=HTRM-202006-2252",
+          "publisher": "Wuzhen Tourism Co., Ltd. (乌镇旅游股份有限公司)",
+          "tier": "S1",
+          "excerpt": "Official Wuzhen Waterside Resort booking page confirming 15:00+ guaranteed check-in, 12:00 check-out, check-in at Xizha Visitor Service Center front desk (one ID per guest + facial recognition re-entry), luggage forwarding/storage, standard 2-person breakfast, paid parking tariffs (≤7 seats max CNY 20/24h), and pet prohibition inside Xizha with Visitor Center pet boarding."
+        },
+        {
+          "url": "https://www.ewuzhen.com/strategy/detail/201912229586870",
+          "publisher": "Wuzhen Tourism Co., Ltd. (乌镇旅游股份有限公司)",
+          "tier": "S1",
+          "excerpt": "Official Xizha arrival guide confirming Xizha Visitor Center entrance, HGH/PVG airport coaches (~2h), Tongxiang HSR Station bus K282 (CNY 5) + K350 to Xizha, free East-West scenic zone shuttle, and Xizha ticket CNY 150 (09:00–22:00)."
+        },
+        {
+          "url": "https://www.ewuzhen.com/topicpage/WucunThemePackage.html",
+          "publisher": "Wuzhen Tourism Co., Ltd. (乌镇旅游股份有限公司)",
+          "tier": "S1",
+          "excerpt": "Official Wuzhen Tourism accommodation terms confirming mandatory one-ID-per-guest registration and refundable accommodation security deposit at check-in."
+        }
+      ],
+      "conflicts": [
+        "【严重假官网冲突】主知识库 official_url（https://www.wuzhenwatersideresort.cn/）为广州第三方订房代理网站（客服热线 +8620-86009099，页脚标示「旅游服务商」），非乌镇旅游官方站点；本卡已改用乌镇旅游股份有限公司官方直订网 https://www.ewuzhen.com/（热线 +86-573-88731088）。",
+        "乌镇景区另一官方域名 https://www.wuzhen.com.cn/ 存在 HTTPS TLS 证书链验证失败（unable to get local issuer certificate），故仅引用 TLS 校验正常的 https://www.ewuzhen.com/。",
+        "主知识库因依赖假代理站而标注 foreign_cards: true 及 english_service: true，官方站 ewuzhen.com 未明示此两项，均已重置为 null 待行前电话复核。"
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "accessible_rooms",
+        "connecting_rooms",
+        "executive_lounge",
+        "english_service_signal"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.nantong.holiday-inn-nantong-oasis",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "nantong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南通绿洲国际假日酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Holiday Inn Nantong Oasis International — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "南通绿洲国际假日酒店（IHG 代码 NTGOC，崇川区北大街 199 号，电话 +86-513-68588888）IHG 官网明确标准入住 14:00、退房 12:00、最低入住年龄 18 岁，不提供南通兴东机场（NTG）酒店班车及免费本地班车，提供住客免费自助停车（0 CNY/天，可停轿车与大巴等），禁止携带宠物；明确受理 American Express、Visa、MasterCard 及中国银联；配备完善 ADA 无障碍客房与公共无障碍通道、连通房、按需婴儿床及假日品牌儿童食宿欢乐尽享权益与西式自助早餐餐厅。现场押金金额、免费行李寄存、行政酒廊与加床收费未在 IHG 官网明示，须行前核实。",
+      "summary_en": "Holiday Inn Nantong Oasis International (IHG code NTGOC, No. 199 North Street, Chongchuan District; +86-513-68588888) confirms via official IHG pages: 14:00 check-in, 12:00 check-out, minimum check-in age 18, no hotel-operated NTG airport shuttle or complimentary local area shuttle, complimentary on-site self-parking (0 CNY/day), and no pets allowed. Accepted cards include American Express, Visa, MasterCard, and China UnionPay. Verified facilities include designated ADA-accessible rooms and public ramps/lifts, connecting rooms, infant cribs on request, and Coffee Shop Western buffet plus Holiday Inn Kids Stay & Eat Free standards. Deposit amount, free luggage storage, rollaway bed fees, and executive lounge status are not itemized on official IHG pages and require confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不提供南通兴东国际机场（NTG）酒店班车及免费本地班车，抵通后建议直接打车/网约车前往崇川区北大街 199 号，或从国铁南通站乘地铁 2 号线至长岸站/北大街站。",
+        "标准入住时间 14:00 起、退房 12:00 前，主登记人须年满 18 岁；前台明确支持 American Express、Visa、MasterCard 及中国银联结算。",
+        "家庭旅客可在预订时申请连通房及婴儿床（IHG 官网注明可能收取少量费用），并向酒店核实假日品牌「儿童食宿欢乐尽享」适用年龄与早餐包含情况。",
+        "行动不便旅客可提前预订含扶手、高座便器与无障碍步入式淋浴的专用无障碍客房；抵店前请致电 +86-513-68588888 确认杂费押金标准、免费行李寄存及加床安排。"
+      ],
+      "actionable_steps_en": [
+        "Plan taxi, ride-hailing, or metro arrival to No. 199 North Street (Beidajie), Chongchuan District, as IHG confirms neither an NTG airport shuttle nor a complimentary local shuttle is operated.",
+        "Arrive for 14:00 check-in (check-out 12:00) with valid passports (minimum check-in age 18); American Express, Visa, MasterCard, and China UnionPay are accepted.",
+        "Families can request connecting rooms and infant cribs (nominal fee may apply) during booking and confirm Holiday Inn Kids Stay & Eat Free and breakfast inclusions directly.",
+        "Book designated accessible rooms (roll-in showers with transfer seats, grab bars, tall toilets, ADA lifts/ramps) in advance and confirm deposit rules, luggage storage, and rollaway fees via +86-513-68588888."
+      ],
+      "pitfalls_or_warnings": [
+        "IHG 官网明确不提供兴东机场酒店班车及本地免费班车，切勿被部分第三方渠道的外部付费接机展示误导为酒店免费班车。",
+        "婴儿床按需提供但官网提示可能产生费用；行政酒廊及免费行李寄存未在 IHG 官方页确认，须行前致电核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_nantong_holiday_inn_oasis",
+        "hotel_name_zh": "南通绿洲国际假日酒店",
+        "hotel_name_en": "Holiday Inn Nantong Oasis International",
+        "brand_group": "IHG Hotels & Resorts (Holiday Inn)",
+        "official_url": "https://www.ihg.com/holidayinn/hotels/us/en/nantong/ntgoc/hoteldetail",
+        "address_zh": "江苏省南通市崇川区北大街199号",
+        "address_en": "No. 199 North Street (Beidajie), Chongchuan District, Nantong, Jiangsu, China",
+        "phone": "+86-513-68588888",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Nantong Xingdong International Airport (NTG) — no hotel-operated airport shuttle or complimentary local area shuttle",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "IHG official directions and amenities pages confirm neither a hotel-operated NTG airport shuttle nor a complimentary local area shuttle is provided; taxis or external transfers can be arranged."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay"
+          ],
+          "notes": "IHG official amenities page confirms acceptance of American Express, Visa, MasterCard, and China UnionPay."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "IHG official rooms page confirms infant cribs are available upon request (nominal fee may apply) and Holiday Inn brand standards feature Kids Stay & Eat Free eligibility; confirm rollaway/extra-bed availability and exact crib fees directly.",
+        "breakfast_policy": "Western buffet dining is served at the on-site Coffee Shop (alongside Hao He Court Chinese Restaurant and Brazilian Restaurant); breakfast inclusion depends on the booked rate plan and Holiday Inn Kids Stay & Eat Free terms (standalone walk-in fee not listed on overview).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Designated accessible guest rooms with grab bars, tall toilets, and accessible clear turning spaces",
+            "Roll-in showers with built-in transfer seats",
+            "Accessible registration desk and public restrooms",
+            "ADA-compliant lifts and ramp access to property, restaurants, bars, and leisure facilities"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "Complimentary on-site self-parking for registered hotel guests (0 CNY/day; accommodates cars, buses, trucks, trailers, and RVs).",
+        "pet_policy": "Pets are not allowed.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/holidayinn/hotels/us/en/nantong/ntgoc/hoteldetail",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms NTGOC address No. 199 North Street, complimentary self-parking, no pets allowed, no local shuttle, and Holiday Inn Kids Stay & Eat Free program."
+        },
+        {
+          "url": "https://www.ihg.com/holidayinn/hotels/us/en/nantong/ntgoc/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms check-in 14:00, check-out 12:00, minimum check-in age 18, front desk +86-513-68588888, accepted credit cards (Amex, Visa, MasterCard, China UnionPay), complimentary 0 CNY/day parking, and ADA-compliant public accessibility features."
+        },
+        {
+          "url": "https://www.ihg.com/holidayinn/hotels/us/en/nantong/ntgoc/hoteldetail/directions",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms no hotel-operated airport shuttle for Nantong Xingdong Airport (NTG) and no complimentary local area shuttle."
+        },
+        {
+          "url": "https://www.ihg.com/holidayinn/hotels/us/en/nantong/ntgoc/hoteldetail/rooms",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms accessible rooms (grab bars, tall toilets, turning spaces, roll-in showers with transfer seats), connecting rooms on request, and infant cribs on request."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "executive_lounge"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.nantong.intercontinental-nantong",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "nantong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南通滨江洲际酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "InterContinental Nantong — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "南通滨江洲际酒店（IHG 代码 NTGHA，崇川区跃龙南路 508 号，电话 +86-513-80565555）IHG 官网明确标准入住 15:00、退房 12:00、最低入住年龄 18 岁，不提供南通兴东机场（NTG）酒店班车及本地班车，提供住客免费每日自助停车及地库极氪充电桩；明确支持 American Express、Visa、MasterCard、Diners Club、JCB 及中国银联；配备洲际行政俱乐部酒廊、西市公社全日制餐厅自助早餐、ADA 无障碍客房与电梯、连通房以及按需婴儿床与收费折叠加床。前台押金具体标准、免费行李寄存与宠物条款未在 IHG 官网明确，须提前致电核实。",
+      "summary_en": "InterContinental Nantong (IHG code NTGHA, No. 508 Yuelong South Road, Chongchuan District; +86-513-80565555) confirms via official IHG pages: 15:00 check-in, 12:00 check-out, minimum check-in age 18, no hotel-operated NTG airport shuttle or local area shuttle, and complimentary daily self-parking with basement ZEEKR EV charging. Accepted cards include American Express, China UnionPay, Diners Club, JCB, MasterCard, and Visa. Verified amenities include Club InterContinental Lounge, buffet breakfast at West Commune All Day Dining Restaurant, ADA-compliant accessible rooms and public lifts, connecting rooms, cribs on request, and paid rollaway beds. Incidental deposit details, complimentary luggage storage, and pet policy are not published on official IHG pages and require confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店不提供南通兴东机场（NTG）及本地免费班车，抵通后请直接打车或预约网约车前往崇川区跃龙南路 508 号（近狼山滨江）。",
+        "标准入住时间 15:00 起、退房 12:00 前，主登记人须年满 18 岁并携有效护照；前台受理 Visa、MasterCard、American Express、Diners Club、JCB 及银联，外卡覆盖面非常全面。",
+        "预订洲际行政俱乐部房型或套房可享 Club InterContinental 行政酒廊礼遇；家庭宾客可在预订时申请连通房、婴儿床或付费折叠加床，并在西市公社全日制餐厅享用自助早餐。",
+        "自驾旅客可免费停放并可使用地库极氪充电桩；行前请致电 +86-513-80565555 复核前台杂费押金标准、免费行李寄存、加床费用与宠物政策。"
+      ],
+      "actionable_steps_en": [
+        "Arrange taxi or ride-hailing directly to No. 508 Yuelong South Road, Chongchuan District, as IHG confirms neither an NTG airport shuttle nor a local area shuttle is operated.",
+        "Arrive for 15:00 check-in (check-out 12:00) with valid passports (minimum check-in age 18); Visa, MasterCard, American Express, Diners Club, JCB, and China UnionPay are all accepted.",
+        "Book Club InterContinental rooms/suites for lounge access, and request connecting rooms, cribs, paid rollaway beds, or ADA-compliant accessible rooms when reserving.",
+        "Use complimentary daily self-parking (with basement EV charging) if driving, and call +86-513-80565555 ahead to verify incidental deposit rules, complimentary luggage storage, rollaway fees, and pet policy."
+      ],
+      "pitfalls_or_warnings": [
+        "酒店明确不提供兴东机场（NTG）或本地接驳班车，且距老城区/地铁有一定车程，外出以打车或网约车为主。",
+        "IHG 官方页未明示具体宠物条款、免费行李寄存与前台押金金额，以及折叠加床具体收费，请勿轻信 OTA 摘要而忽略电话复核。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_nantong_intercontinental",
+        "hotel_name_zh": "南通滨江洲际酒店",
+        "hotel_name_en": "InterContinental Nantong",
+        "brand_group": "IHG Hotels & Resorts (InterContinental Hotels & Resorts)",
+        "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/nantong/ntgha/hoteldetail",
+        "address_zh": "江苏省南通市崇川区跃龙南路508号",
+        "address_en": "No. 508 Yuelong South Road, Chongchuan District, Nantong, Jiangsu, 226004, China",
+        "phone": "+86-513-80565555",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Nantong Xingdong International Airport (NTG) — no hotel-operated airport shuttle or local area shuttle",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "IHG official directions page explicitly confirms neither a hotel-operated NTG airport shuttle nor a local area shuttle is provided."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "Diners Club",
+            "JCB",
+            "China UnionPay"
+          ],
+          "notes": "IHG official amenities page confirms acceptance of American Express, China UnionPay, Diners Club, JCB, MasterCard, and Visa."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "IHG official rooms page confirms cribs and rollaway/extra beds are available upon request (rollaway beds carry an additional fee; confirm exact fees and room-type eligibility directly).",
+        "breakfast_policy": "Buffet breakfast is served at West Commune All Day Dining Restaurant; inclusion depends on the booked rate plan or Club InterContinental access (standalone walk-in fee not listed on public overview).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Wheelchair-accessible ADA-compliant guest rooms and access routes",
+            "Bathroom grab bars, handrails, tall toilets, and adequate turning space",
+            "Accessible public areas and elevators"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Club InterContinental Lounge",
+          "access_notes": "Accessible for Club InterContinental room/suite guests and qualifying IHG One Rewards elite members."
+        },
+        "parking_policy": "Complimentary daily on-site self-parking for guests, including basement EV charging stations (ZEEKR Power-charging piles).",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/nantong/ntgha/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms NTGHA check-in 15:00, check-out 12:00, minimum check-in age 18, phone +86-513-80565555, accepted cards (Amex, China UnionPay, Diners Club, JCB, MasterCard, Visa), accessible facilities, and connecting rooms."
+        },
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/nantong/ntgha/hoteldetail/directions",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms no hotel-operated NTG airport shuttle or local area shuttle, plus complimentary daily on-site self-parking with basement EV charging (ZEEKR piles)."
+        },
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/nantong/ntgha/hoteldetail/rooms",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms Club InterContinental lounge & Club Suites, West Commune All Day Dining Restaurant, ADA-compliant accessible rooms, connecting rooms, cribs on request, and paid rollaway beds."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.nanjing.jinling-hotel-nanjing",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "low",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南京金陵饭店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Jinling Hotel Nanjing — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "【重要防骗纠偏与低置信说明】网传仿冒域名 m.jinlingnanjing.cn 系广州第三方代理假官网（客服 +8620-86009099），而旧单店域名 jinlinghotel.com 当前 HTTPS 证书验证失败，故本卡仅采信可验证 HTTPS 的官方权威来源：金陵连锁酒店集团官方预订网 https://www.jinlinghotels.com/（集团客服 400-828-9966）、上海证券交易所上市公司「金陵饭店 601007」官方档案及江苏省政协官网公告，核实饭店地址为南京市鼓楼区汉中路 2 号（新街口广场，邮编 210005）、公司总机 +86-25-84711888。因当前无公开 HTTPS 单店政策页披露入离时间、机场接驳、外卡卡种、押金、行李寄存、加床、早餐、无障碍/连通房、行政酒廊、停车、宠物及英语接待细则，上述未公开实操条款请行前直接致电官方总机确认。",
+      "summary_en": "[CRITICAL SCAM WARNING & LOW-CONFIDENCE NOTICE] The lookalike domain m.jinlingnanjing.cn is a fake Guangzhou third-party booking proxy (+8620-86009099), and the legacy standalone domain jinlinghotel.com currently fails HTTPS TLS validation. This card relies strictly on live HTTPS official sources: Jinling Hotels & Resorts group portal https://www.jinlinghotels.com/ (group hotline 400-828-9966), Shanghai Stock Exchange listing profile for Jinling Hotel Corp. (601007), and a Jiangsu Provincial CPPCC official notice—confirming the address No. 2 Hanzhong Road (Xinjiekou Square), Gulou District, Nanjing 210005 and corporate switchboard +86-25-84711888. Because no live HTTPS standalone property policy page publishes arrival/ops rules, all unverified operational fields (check-in/out times, shuttle, foreign cards, deposit, luggage storage, extra beds, breakfast, accessible/connecting rooms, lounge, parking, pets, and English desk) are not published officially and must be confirmed directly with the hotel.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据金陵连锁酒店集团官网（jinlinghotels.com）、上交所（sse.com.cn 601007）及江苏省政务公开页可核验事实"
+        ],
+        "limitations": [
+          "酒店缺乏有效 HTTPS 独立物业政策页，所有未在官方渠道公开的到店实操条款须行前直接致电官方总机 +86-25-84711888 或集团客服 400-828-9966 逐项确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预订与查询请认准金陵连锁酒店集团官方平台 https://www.jinlinghotels.com/（客服 400-828-9966）或直接拨打上交所披露的南京金陵饭店总机 +86-25-84711888，严禁通过假冒代理站 m.jinlingnanjing.cn 或 +8620-86009099 下单付款。",
+        "抵店地址为「江苏省南京市鼓楼区汉中路 2 号（新街口广场）」；行前务必致电 +86-25-84711888 确认实际预订楼座（老楼金陵楼 / 新楼亚太商务楼）及标准入离时间、最低入住年龄。",
+        "境外旅客出发前请直接电话确认外卡刷卡受理范围（Visa/Mastercard/Amex）、现场押金预授权标准、英语前台值班情况，以及南京禄口机场（NKG）/南京南站接驳与停车政策。",
+        "如有家庭同行或无障碍需求，请一并致电确认加床/婴儿床费用、早餐政策、免费行李寄存、无障碍客房、连通房、行政酒廊权益与宠物规定。"
+      ],
+      "actionable_steps_en": [
+        "Verify bookings ONLY through the official Jinling Hotels & Resorts group portal (https://www.jinlinghotels.com/, hotline 400-828-9966) or the SSE-verified corporate switchboard +86-25-84711888; NEVER book or pay via the fake proxy site m.jinlingnanjing.cn (+8620-86009099).",
+        "Confirm your exact tower assignment at No. 2 Hanzhong Road (Xinjiekou Square), Gulou District, Nanjing, along with check-in/out times and minimum check-in age directly by phone before travel.",
+        "Foreign guests must confirm accepted international credit cards (Visa/Mastercard/Amex), deposit/pre-auth rules, English front-desk coverage, and airport/HSR transfer or parking options via +86-25-84711888.",
+        "Reconfirm luggage storage, extra beds/cribs, breakfast rates, accessible and connecting rooms, executive lounge access, and pet rules directly with the hotel before arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "【高危防骗警告】网传仿冒链接 https://m.jinlingnanjing.cn/ 并非南京金陵饭店官网，而是标注「旅游服务商」的广州第三方订房代理（热线 +8620-86009099），切勿拨打或在线支付押金。",
+        "旧域名 https://www.jinlinghotel.com/ 存在 HTTPS TLS 证书校验失败（CURL ERR 60），请使用有效 HTTPS 的集团官网 https://www.jinlinghotels.com/ 或直接致电 +86-25-84711888 / 400-828-9966。",
+        "仿冒代理站标注的外卡受理与英语前台信息缺乏有效官方证据，外宾行前务必直接电话核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_nj_jinling_hotel",
+        "hotel_name_zh": "南京金陵饭店",
+        "hotel_name_en": "Jinling Hotel Nanjing",
+        "brand_group": "Jinling Hotels & Resorts (金陵饭店股份有限公司, SSE: 601007)",
+        "official_url": "https://www.jinlinghotels.com/",
+        "address_zh": "江苏省南京市鼓楼区汉中路2号（新街口广场）",
+        "address_en": "No. 2 Hanzhong Road (Xinjiekou Square), Gulou District, Nanjing, Jiangsu, 210005, China",
+        "phone": "+86-25-84711888",
+        "check_in_time": null,
+        "check_out_time": null,
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": null,
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": null
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Not publicly itemized on live HTTPS official sources; an unofficial lookalike booking proxy exists (m.jinlingnanjing.cn). Confirm Visa/Mastercard/Amex acceptance directly via +86-25-84711888 or 400-828-9966."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": null,
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": null
+      },
+      "sources": [
+        {
+          "url": "https://www.jinlinghotels.com/",
+          "publisher": "Jinling Hotels & Resorts (金陵酒店管理有限公司)",
+          "tier": "S1",
+          "excerpt": "Live HTTPS official Jinling Hotels & Resorts group direct booking portal for Jinling Hotel flagship and affiliated brands; headquarters at No. 2 Hanzhong Road, Xinjiekou, Nanjing 210005, customer service center 400-828-9966."
+        },
+        {
+          "url": "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=601007",
+          "publisher": "Shanghai Stock Exchange (上海证券交易所)",
+          "tier": "S1",
+          "excerpt": "Official SSE listed-company profile for Jinling Hotel Corporation, Ltd. (stock code 601007), confirming registered address No. 2 Hanzhong Road, Nanjing (210005) and corporate switchboard 025-84711888."
+        },
+        {
+          "url": "https://www.jszx.gov.cn/ntzgg/202001/t20200107_27767.html",
+          "publisher": "Jiangsu Provincial Committee of the CPPCC (江苏省政协办公厅)",
+          "tier": "S1",
+          "excerpt": "Official Jiangsu government public notice explicitly designating Jinling Hotel (No. 2 Hanzhong Road, Nanjing) as an official reception hotel for Hong Kong/Macao and special-invitee delegates."
+        }
+      ],
+      "conflicts": [
+        "【严重假官网冲突】主知识库 official_url（https://m.jinlingnanjing.cn/）为广州第三方订房代理（热线 +8620-86009099，标示「旅游服务商」），非南京金陵饭店官网；严禁引用或下单。",
+        "历史单店域名 https://www.jinlinghotel.com/ 存在 HTTPS TLS 证书校验失败（CURL ERR 60），无法作为有效 HTTPS S1 来源；本卡改用金陵连锁酒店集团官网 https://www.jinlinghotels.com/、上交所 601007 档案及江苏省政协官网公告。",
+        "主知识库将 foreign_cards: true 与 english_service: true 归因于假代理站 m.jinlingnanjing.cn，本卡已全部清空为 null 并列入待复核清单。"
+      ],
+      "needs_recheck_fields": [
+        "check_in_time",
+        "check_out_time",
+        "min_check_in_age",
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "accessible_rooms",
+        "connecting_rooms",
+        "executive_lounge",
+        "parking_policy",
+        "pet_policy",
+        "english_service_signal"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.shaoxing.crowne-plaza-shaoxing",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "shaoxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "绍兴世茂皇冠假日酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Crowne Plaza Shaoxing — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "【重要代码纠偏】易混淆的 IHG 代码 rnxsb 实为远离老城的「绍兴滨海新区皇冠假日酒店」，位于越城区胜利东路 379 号梅龙湖畔的「绍兴世茂皇冠假日酒店」正确 IHG 官方代码为 hghsx（电话 +86-575-89108888）！IHG 官网（hghsx）明确入住 15:00、退房 12:00、最低入住年龄 18 岁，不提供杭州萧山机场（HGH）班车及本地班车，提供地下 B2 层免费自助停车（约 307 个车位含无障碍车位）；明确支持 American Express、Visa、MasterCard 及中国银联；配备行政酒廊、Crowne Café 湖景自助早餐、ADA 无障碍客房及公共无障碍设施、连通房，并明示双床房不可加床。押金金额、免费行李寄存与宠物条款未在 IHG 官网明示，须行前核实。",
+      "summary_en": "[CRITICAL CODE FIX] The easily confused IHG code rnxsb actually points to Crowne Plaza Shaoxing Binhai New Area (far from downtown); the correct official IHG code for Crowne Plaza Shaoxing at 379 Shengli Road East (Meilong Lake) is hghsx (+86-575-89108888). Official IHG pages for hghsx confirm: 15:00 check-in, 12:00 check-out, minimum check-in age 18, no airport shuttle (HGH) or local shuttle, and complimentary basement B2 self-parking (~307 controlled-access spaces including accessible spaces). Accepted cards include American Express, Visa, MasterCard, and China UnionPay. Verified facilities include a Club floor lounge, Crowne Café buffet breakfast, designated accessible rooms/parking/restrooms/restaurants, connecting rooms, and an explicit rule that extra beds are NOT available for twin-bed rooms. Deposit amount, free luggage storage, and pet policy are not confirmed on official IHG pages and require verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 IHG 官网或 App 预订时务必核对物业代码为「hghsx」、地址为「越城区胜利东路 379 号」、电话「+86-575-89108888」，切勿误订代码 rnxsb 的绍兴滨海新区皇冠假日酒店（电话 88778888，位置远离老城）。",
+        "酒店不提供杭州萧山机场（HGH）及本地班车，抵绍后请直接乘高铁至绍兴北站/绍兴站再打车，或从萧山机场直接打车/网约车抵店。",
+        "标准入住 15:00 起、退房 12:00 前，主登记人须年满 18 岁；前台明确支持 Visa、MasterCard、American Express 及中国银联；自驾住客可免费停放 B2 层门禁地库（含无障碍车位）。",
+        "家庭出行请注意：IHG 官网明确「双床房不可加床」，且婴儿床可能受房型限制；如需加床、连通房、无障碍客房或行政酒廊礼遇，请优先选择大床房型并提前致电 +86-575-89108888 确认押金、行李寄存与宠物规则。"
+      ],
+      "actionable_steps_en": [
+        "When booking on IHG.com or the IHG app, verify property code hghsx, address No. 379 Shengli Road East, Yuecheng District, and phone +86-575-89108888—do NOT accidentally book rnxsb (Crowne Plaza Shaoxing Binhai New Area).",
+        "Plan rail plus taxi or direct taxi/ride-hailing from Hangzhou Xiaoshan Airport (HGH), as IHG confirms neither an airport shuttle nor a local shuttle is offered.",
+        "Arrive for 15:00 check-in (check-out 12:00) with valid passports (minimum check-in age 18); Visa, MasterCard, American Express, and China UnionPay are accepted, and basement B2 self-parking is complimentary.",
+        "Note IHG explicitly states extra beds are NOT available in twin-bed rooms and cribs may be restricted by room type; request connecting/accessible rooms or Club lounge access early and call +86-575-89108888 to confirm deposits, luggage storage, and pet rules."
+      ],
+      "pitfalls_or_warnings": [
+        "【高危订错酒店警告】易混淆的 IHG 代码 rnxsb 对应「绍兴滨海新区皇冠假日酒店（新城大道 888 号）」，距离迪荡梅龙湖与鲁迅故里甚远；胜利东路 379 号「绍兴世茂皇冠假日酒店」的正确官方代码为 hghsx！",
+        "不提供杭州萧山机场（HGH）或本地免费班车；双床房明确不可加床，带大童家庭切勿盲目订双床房指望加床。",
+        "IHG 官网未明示具体宠物政策、免费行李寄存与前台押金金额，抵店前请致电 +86-575-89108888 复核。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_sx_crowne_plaza",
+        "hotel_name_zh": "绍兴世茂皇冠假日酒店",
+        "hotel_name_en": "Crowne Plaza Shaoxing",
+        "brand_group": "IHG Hotels & Resorts (Crowne Plaza Hotels & Resorts)",
+        "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/shaoxing/hghsx/hoteldetail",
+        "address_zh": "浙江省绍兴市越城区胜利东路379号（近迪荡新城梅龙湖）",
+        "address_en": "No. 379 Shengli Road East, Yuecheng District, Shaoxing, Zhejiang, 312000, China",
+        "phone": "+86-575-89108888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Hangzhou Xiaoshan International Airport (HGH) — no hotel-operated airport shuttle or local area shuttle",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "IHG official amenities page for hghsx confirms neither an airport shuttle to/from HGH nor a local area shuttle is available."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay"
+          ],
+          "notes": "IHG official amenities page for hghsx confirms acceptance of American Express, Visa, MasterCard, and China UnionPay."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "IHG official rooms page for hghsx explicitly notes that extra beds are NOT available for twin-bed rooms, and infant cribs/cots may be restricted depending on room type; confirm King-room rollaway availability and fees directly.",
+        "breakfast_policy": "Daily buffet breakfast is served at Crowne Café (all-day lakeside dining restaurant); inclusion depends on booked rate plan (standalone walk-in fee not published on overview).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Designated accessible guest rooms",
+            "Wheelchair-accessible paths, elevators, and ADA-compliant features",
+            "Designated accessible underground parking spaces",
+            "Accessible public restrooms and restaurants"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Club Floor Lounge",
+          "access_notes": "Dedicated Club floor lounge available on-site for Club-level room/suite guests and qualifying IHG One Rewards elite members."
+        },
+        "parking_policy": "Complimentary daily on-site self-parking on basement level B2 (controlled access, approx. 307 spaces including designated accessible spaces).",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/shaoxing/hghsx/hoteldetail",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Official IHG homepage for Crowne Plaza Shaoxing (property code hghsx, 379 Shengli Road East, Yuecheng District)."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/shaoxing/hghsx/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms hghsx check-in 15:00, check-out 12:00, minimum check-in age 18, front desk +86-575-89108888, accepted cards (Amex/Visa/MasterCard/UnionPay), complimentary B2 parking (~307 spaces with accessible spaces), no HGH airport or local shuttle, accessible rooms/public areas, and connecting rooms."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/shaoxing/hghsx/hoteldetail/rooms",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms extra beds are NOT available for twin-bed rooms and infant crib restrictions depend on room type."
+        },
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/shaoxing/hghsx/hoteldetail/photos-tours",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms dedicated Club floor lounge and Crowne Café lakeside dining venue."
+        }
+      ],
+      "conflicts": [
+        "【严重物业代码错误】主知识库 official_url 指向 IHG 代码 rnxsb（https://www.ihg.com/crowneplaza/hotels/us/en/shaoxing/rnxsb/hoteldetail），经核实 rnxsb 为「绍兴滨海新区皇冠假日酒店（电话 +86-575-88778888）」，并非越城区胜利东路 379 号「绍兴世茂皇冠假日酒店」；正确 IHG 官方代码为 hghsx（https://www.ihg.com/crowneplaza/hotels/us/en/shaoxing/hghsx/hoteldetail，电话 +86-575-89108888）。"
+      ],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.wenzhou.wenzhou-marriott",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "wenzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "温州万豪酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Wenzhou Marriott Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "温州万豪酒店（Marriott 代码 WNZMC，鹿城区瓯江路 4427 号滨江 CBD，电话 +86 577 8989 9999）官网明确标准入住 15:00、退房 12:00、最低入住年龄 16 岁，提供住客免费自助停车，禁止携带宠物（服务犬除外）；配备 M Club 行政酒廊、Goji Kitchen & Bar 餐厅早餐、全房型允许加折叠床及无障碍客房（含低位插座、防滑扶手、步入式淋浴）。特别提醒切勿与温州机场万豪酒店（WNZAP，近龙湾机场、付费停车、有免费机场班车）混淆。本酒店是否提供机场接驳、具体外卡卡种、押金、免费行李寄存与连通房未在官网明示，须行前致电核实。",
+      "summary_en": "Wenzhou Marriott Hotel (Marriott code WNZMC, No. 4427 Oujiang Road, Lucheng District; +86 577 8989 9999) publishes 15:00 check-in, 12:00 check-out, minimum check-in age 16, complimentary on-site self-parking, and no pets allowed (service animals exempt). Official pages confirm an M Club Lounge, dining/breakfast at Goji Kitchen & Bar, rollaway beds permitted in all rooms, and mobility-accessible rooms (lowered outlets, non-slip grab rails, roll-in showers). Do NOT confuse city-center WNZMC with Wenzhou Airport Marriott Hotel (WNZAP, near WNZ Airport with complimentary airport shuttle and paid parking). Airport transfer options for WNZMC, accepted card networks, deposit amounts, luggage storage, and connecting rooms are not published on official pages and require verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预订与打车务必核对物业代码为「WNZMC」、地址「鹿城区瓯江路 4427 号」、电话「+86 577 8989 9999」，切勿与温州龙湾机场旁的「温州机场万豪酒店（WNZAP，电话 88918888）」混淆。",
+        "标准入住时间 15:00 起、退房 12:00 前，住客享免费自助停车；虽万豪官网标注最低入住年龄为 16 岁，未成年境外旅客仍建议提前确认当地公安涉外住宿登记要求。",
+        "万豪旅享家白金及以上精英会员或行政楼层住客可使用 M Club 行政酒廊；早餐由 Goji Kitchen & Bar 供应，所有房型均允许按规加折叠床（具体费用与婴儿床安排请提前电话核实）。",
+        "行动不便旅客可在 Marriott.com 预订含低位插座、防滑扶手与无障碍淋浴的房型；抵店前请致电 +86 577 8989 9999 复核外卡卡种、押金预授权、免费行李寄存、连通房及往返龙湾机场交通方案。"
+      ],
+      "actionable_steps_en": [
+        "Verify property code WNZMC, address No. 4427 Oujiang Road, Lucheng District, and phone +86 577 8989 9999 when booking or riding a taxi—do NOT confuse it with Wenzhou Airport Marriott Hotel (WNZAP, +86 577 8891 8888).",
+        "Plan around 15:00 check-in and 12:00 check-out with complimentary on-site self-parking; although Marriott lists minimum check-in age as 16, foreign travelers aged 16–17 should confirm local passport-registration rules in advance.",
+        "Use the M Club Lounge with executive-level bookings or Marriott Bonvoy Platinum+ status, and confirm Goji Kitchen & Bar breakfast inclusions plus rollaway bed/crib fees directly.",
+        "Book mobility-accessible rooms online if needed, and call +86 577 8989 9999 before arrival to confirm airport transfer options, accepted foreign card brands, deposit amount, luggage storage, and connecting rooms."
+      ],
+      "pitfalls_or_warnings": [
+        "【高危混淆提示】温州共有两家万豪酒店：市区滨江「温州万豪酒店（WNZMC，瓯江路 4427 号，免费停车，未公示免费机场班车）」与机场旁「温州机场万豪酒店（WNZAP，有免费机场班车、付费停车）」——预订、接机与打车务必核对代码与地址！",
+        "万豪官网未列明 WNZMC 的机场接驳政策、具体外卡卡种、押金金额、免费行李寄存与连通房，请行前直接致电核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_wz_marriott",
+        "hotel_name_zh": "温州万豪酒店",
+        "hotel_name_en": "Wenzhou Marriott Hotel",
+        "brand_group": "Marriott International (Marriott Hotels)",
+        "official_url": "https://www.marriott.com/en-us/hotels/wnzmc-wenzhou-marriott-hotel/overview/",
+        "address_zh": "浙江省温州市鹿城区瓯江路4427号",
+        "address_en": "No. 4427 Oujiang Road, Lucheng District, Wenzhou, Zhejiang, 325000, China",
+        "phone": "+86 577 8989 9999",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 16,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": "Located in Binjiang CBD, Lucheng District (distinct from Wenzhou Airport Marriott Hotel WNZAP near WNZ Airport)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Marriott official pages for WNZMC do not list a complimentary airport shuttle; do not confuse WNZMC with Wenzhou Airport Marriott Hotel (WNZAP), which operates a complimentary airport shuttle near WNZ Airport."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Individual accepted foreign card networks are not itemized on the public Marriott overview; confirm Visa/Mastercard/Amex acceptance via +86 577 8989 9999."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": "Marriott official rooms page confirms rollaway beds are permitted in all rooms (subject to room-specific pricing and availability); confirm rollaway/crib fees directly.",
+        "breakfast_policy": "Breakfast is available on-site at Goji Kitchen & Bar (inclusion depends on booked rate plan or M Club/elite benefits; standalone walk-in price not published on public overview).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Mobility-accessible guest rooms",
+            "Lowered electrical outlets",
+            "Non-slip grab rails",
+            "Roll-in showers (depending on room type)"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "M Club Lounge",
+          "access_notes": "Available for executive/club-level room guests and qualifying Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members."
+        },
+        "parking_policy": "Complimentary on-site self-parking for registered guests.",
+        "pet_policy": "Pets are not allowed (service animals exempt).",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/wnzmc-wenzhou-marriott-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms WNZMC check-in 15:00, check-out 12:00, minimum check-in age 16, phone +86 577 8989 9999, complimentary on-site self-parking, no pets (service animals exempt), M Club Lounge, and mobility-accessible rooms."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/wnzmc-wenzhou-marriott-hotel/rooms/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms rollaway beds are permitted in all rooms subject to policy and pricing."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/wnzmc-wenzhou-marriott-hotel/dining/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms Goji Kitchen & Bar dining and breakfast options on-site."
+        },
+        {
+          "url": "https://www.marriott.com/ja/dining/restaurant-bar/wnzmc-wenzhou-marriott-hotel/6760618-the-lounge.mi",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms official address No. 4427 Oujiang Road, Lucheng District, Wenzhou, Zhejiang, 325000."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.wenzhou.shangri-la-wenzhou",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "wenzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "温州香格里拉大酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Shangri-La Wenzhou — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "温州香格里拉大酒店（鹿城区香源路 1 号，总机 +86 577 8998 8888 / 预订 +86 577 8998 8866）官网明确标准入住 14:00、退房 12:00（豪华阁宾客延迟退房至 16:00），距温州龙湾国际机场约 30 分钟车程，提供可预约的付费酒店礼车接送（含奔驰 S300、别克商务车，单程机场参考价 CNY 550 起）；配备 O Café 瓯咖啡自助早餐、豪华阁贵宾廊、双豪华连通房（2 Deluxe Rooms Interconnecting）、行李协助/寄存服务、院内停车楼及行动不便人士无障碍设施。最低入住年龄、具体外卡卡种、押金金额、停车是否免费、加床/婴儿床费用及宠物政策未在官网明示，须行前核实。",
+      "summary_en": "Shangri-La Wenzhou (1 Xiangyuan Road, Lucheng District; main +86 577 8998 8888 / reservations +86 577 8998 8866) publishes 14:00 check-in and 12:00 check-out (Horizon Club late check-out to 16:00), sitting ~30 min from Wenzhou Longwan Airport (WNZ) with pre-bookable paid hotel limousines (e.g., Mercedes-Benz S300, Buick Van; one-way airport transfer starting around CNY 550). Official pages confirm O Café buffet breakfast, Horizon Club Lounge, 2 Deluxe Rooms Interconnecting, luggage assistance/storage services, on-site parking garage, and facilities for the physically challenged. Minimum check-in age, foreign card brands, front-desk deposit, whether parking and luggage storage are complimentary, extra-bed/crib charges, accessible room count, and pet rules are not published on official pages and require verification.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如需预约温州龙湾国际机场（约 30 分钟车程）或高铁站酒店礼车（奔驰 S300 / 别克商务车，单程机场约 CNY 550 起），请在线预订时注明航班信息或提前致电 +86 577 8998 8866 / 电邮 reservations.slwz@shangri-la.com 确认最新报价。",
+        "标准入住 14:00 起、退房 12:00 前；预订豪华阁客房可享豪华阁贵宾廊礼遇及延长退房至 16:00。",
+        "同行家庭可优先查询官网「2 Deluxe Rooms Interconnecting」双豪华连通房；早餐由 O Café 供应（会员直订含早价可一并打包），到店可咨询前台行李协助及寄存是否免费。",
+        "香格里拉集团条款要求有效信用卡/借记卡担保预订，抵店前请电邮 wenzhou@shangri-la.com 或致电 +86 577 8998 8888 核实外卡卡种、现场押金、停车是否免费、加床/婴儿床收费及宠物条款。"
+      ],
+      "actionable_steps_en": [
+        "Pre-book hotel limousine transfers from Wenzhou Longwan Airport (WNZ, ~30-min drive; Mercedes-Benz S300 or Buick Van starting around CNY 550 one-way) online or via +86 577 8998 8866 / reservations.slwz@shangri-la.com.",
+        "Plan around 14:00 check-in and 12:00 check-out; Horizon Club guests enjoy Horizon Club Lounge access and late check-out until 16:00.",
+        "Families can request official 2 Deluxe Rooms Interconnecting configurations and bundle O Café buffet breakfast via direct member rates.",
+        "Confirm accepted foreign card brands, on-site incidental deposit, whether on-site parking and luggage storage are free, extra-bed/crib fees, accessible room inventory, and pet policy via wenzhou@shangri-la.com or +86 577 8998 8888."
+      ],
+      "pitfalls_or_warnings": [
+        "无免费机场班车；酒店礼车为付费专车（单程参考 CNY 550 起），若预算敏感可改乘市区出租车或网约车。",
+        "官网仅确认设有停车场及行李寄存服务，但未明确标注是否免费，且未列出具体外卡卡种、加床费、宠物规则与专用无障碍客房数量。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_wz_shangrila",
+        "hotel_name_zh": "温州香格里拉大酒店",
+        "hotel_name_en": "Shangri-La Wenzhou",
+        "brand_group": "Shangri-La Group",
+        "official_url": "https://www.shangri-la.com/wenzhou/shangrila/",
+        "address_zh": "浙江省温州市鹿城区香源路1号",
+        "address_en": "1 Xiangyuan Road, Lucheng District, Wenzhou, Zhejiang, 325000, China",
+        "phone": "+86 577 8998 8888",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Wenzhou Longwan International Airport (WNZ, approx. 30-min drive) and local railway stations",
+          "advance_booking_notice": "Pre-book online or contact reservations (+86 577 8998 8866 / reservations.slwz@shangri-la.com) in advance",
+          "fee_summary": "Hotel limousine (e.g., Mercedes-Benz S300, Buick Van) one-way airport transfer rates start around CNY 550; confirm latest tariff on booking",
+          "notes": "No complimentary airport shuttle bus; paid hotel limousine and taxi booking assistance available."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Shangri-La corporate terms require a valid credit/debit card guarantee, but individual international card networks are not itemized on the Wenzhou property pages."
+        },
+        "deposit_preauth_policy": "Per Shangri-La corporate terms, a valid credit/debit card is required to guarantee reservations (late cancellation/no-show incurs 1 night charge); on-site front-desk incidental deposit amount is not published on the Wenzhou property page and should be confirmed directly.",
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "Official Shangri-La Wenzhou services page lists luggage assistance, storage services, safety deposit boxes, and express check-in/out (whether complimentary and storage duration limits are not explicitly specified).",
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Buffet breakfast is served at O Café (international, Chinese, Western, and local Ou specialties) and can be bundled via member-exclusive direct rates (standalone walk-in fee and child pricing not itemized on official overview).",
+        "accessible_rooms": {
+          "available": null,
+          "features": [
+            "Facilities for the physically challenged / wheelchair-accessible adaptations listed on official about page; dedicated accessible guest room inventory not explicitly specified"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Horizon Club Lounge",
+          "access_notes": "Horizon Club guests receive Horizon Club Lounge privileges and late check-out until 16:00."
+        },
+        "parking_policy": "On-site parking / parking garage facilities are available for guests (complimentary status and EV charging details are not explicitly confirmed on official shangri-la.com pages; verify on arrival).",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/wenzhou/shangrila/about/map-directions/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms check-in 14:00, check-out 12:00, Horizon Club late check-out to 16:00, ~30-min drive to Wenzhou Longwan Airport, and pre-bookable hotel limousine transfers."
+        },
+        {
+          "url": "https://www.shangri-la.com/wenzhou/shangrila/about/map-directions/hotel-limousine/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms limousine fleet options (Mercedes-Benz S300, Buick Van) with one-way airport transfer rates starting around CNY 550."
+        },
+        {
+          "url": "https://www.shangri-la.com/jp/wenzhou/shangrila/about/map-directions/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms hotel main phone (86 577) 8998 8888, reservations/limousine line (86 577) 8998 8866, and email reservations.slwz@shangri-la.com."
+        },
+        {
+          "url": "https://www.shangri-la.com/wenzhou/shangrila/about/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms facilities for the physically challenged, express check-in/out, luggage assistance and storage services, safety deposit boxes, on-site parking, and transportation assistance."
+        },
+        {
+          "url": "https://www.shangri-la.com/wenzhou/shangrila/dining/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms O Café international/local breakfast buffet, Shang Palace Chinese restaurant, and Lobby Lounge."
+        },
+        {
+          "url": "https://www.shangri-la.com/jp/wenzhou/shangrila/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms 2 Deluxe Rooms Interconnecting room option among 409 guest rooms and suites."
+        },
+        {
+          "url": "https://www.shangri-la.com/corporate/terms-conditions/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms corporate card guarantee requirement and 1-night late cancellation/no-show charge policy."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "accessible_rooms",
+        "parking_policy",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.xuzhou.hyatt-regency-xuzhou",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "xuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "徐州苏宁凯悦酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hyatt Regency Xuzhou — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "徐州苏宁凯悦酒店（Hyatt 代码 XUZRX，鼓楼区淮海东路 29 号苏宁广场 A 塔楼，电话 +86 516 8366 1234）凯悦官方 FactSheet 明确入住 14:00、退房 12:00（支持快速入住退房），楼下直连苏宁广场商场，距徐州站 1.5 公里、徐州东站（高铁）10.3 公里（约 35 分钟车程）、徐州观音国际机场 41.0 公里（约 40–45 分钟车程），提供酒店礼车服务、24 小时礼宾及地下停车场；42 层设有 Market Café 咖啡厅全天候餐饮。最低入住年龄、礼车收费、停车费、外卡卡种、押金、免费行李寄存、加床、无障碍/连通房、嘉宾轩酒廊及宠物政策未在官方公开资料明示，须电邮 xuzhou.regency@hyatt.com 核实。",
+      "summary_en": "Hyatt Regency Xuzhou (Hyatt code XUZRX, Tower A, Suning Plaza, 29 East Huaihai Road, Gulou District; +86 516 8366 1234) confirms via Hyatt's official FactSheet: 14:00 check-in and 12:00 check-out (with express check-in/checkout), direct mall access to Suning Plaza, underground on-site parking, 24-hour concierge, hotel limousine service, and 42F Market Café all-day dining. Verified official hub distances are 1.5 km to Xuzhou Railway Station, 10.3 km (~35 min drive) to Xuzhou East HSR Station, and 41.0 km (~40–45 min drive) to Xuzhou Guanyin Airport (XUZ). Minimum check-in age, limousine and parking fees, accepted foreign card brands, deposits, luggage storage, extra beds, accessible/connecting rooms, Regency Club details, and pet rules are not published in indexed official Hyatt documents and require direct confirmation via xuzhou.regency@hyatt.com.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据凯悦集团官方资料（hyatt.com XUZRXFactSheet.pdf 等），具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如需预约酒店礼车往返徐州观音机场（41.0 公里，约 40–45 分钟）或徐州东站（10.3 公里，约 35 分钟），请提前致电 +86 516 8366 1234 或发邮件至 xuzhou.regency@hyatt.com 确认车型与报价；乘坐地铁抵店可直达苏宁广场下方彭城广场站。",
+        "标准入住 14:00 起、退房 12:00 前，支持快速入住与快速退房；请注意酒店大堂与 Market Café 位于高空 42 层，需在苏宁广场 A 塔楼转换酒店专属高速电梯。",
+        "自驾宾客可使用苏宁广场地下停车场，但官方资料未明示住客是否免停车费及地库限高，入场前请向前台核实停车减免流程。",
+        "抵店前请邮件确认外卡受理卡种、现场押金/是否无现金政策、免费行李寄存、加床/婴儿床费用、嘉宾轩酒廊开放情况、无障碍/连通房与宠物规则。"
+      ],
+      "actionable_steps_en": [
+        "Contact the 24-hour concierge (+86 516 8366 1234 or xuzhou.regency@hyatt.com) in advance to quote hotel limousine transfers from Xuzhou Guanyin Airport (41.0 km, ~40–45 min) or Xuzhou East HSR Station (10.3 km, ~35 min), or arrive via Pengcheng Square Metro directly below Suning Plaza.",
+        "Plan around 14:00 check-in and 12:00 check-out (express check-in/checkout offered); follow signs in Suning Plaza Tower A to the dedicated elevators up to the 42nd-floor lobby and Market Café.",
+        "Verify whether underground parking is validated free for registered guests and confirm garage height clearance before driving in.",
+        "Email xuzhou.regency@hyatt.com ahead of arrival to confirm accepted international credit cards, deposit/cashless rules, complimentary luggage storage, extra beds/cribs, Regency Club access, accessible/connecting rooms, and pet policy."
+      ],
+      "pitfalls_or_warnings": [
+        "凯悦公开 FactSheet 未明示外卡卡种、押金预授权、免费停车与否、礼车价格、嘉宾轩酒廊、无障碍客房、连通房与宠物政策，切勿依据第三方 OTA 页面默认适用。",
+        "酒店大堂位于高楼 42 层且与大型购物中心苏宁广场相连，首次拖箱抵店建议让出租车停靠 A 塔楼酒店专属落客区。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_xz_hyatt_regency",
+        "hotel_name_zh": "徐州苏宁凯悦酒店",
+        "hotel_name_en": "Hyatt Regency Xuzhou",
+        "brand_group": "Hyatt Hotels Corporation (Hyatt Regency)",
+        "official_url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/xuzrx/documents/en_us/home/XUZRXFactSheet.pdf",
+        "address_zh": "江苏省徐州市鼓楼区淮海东路29号苏宁广场A塔楼",
+        "address_en": "Tower A, Suning Plaza, 29 East Huaihai Road, Gulou District, Xuzhou, Jiangsu, 221005, China",
+        "phone": "+86 516 8366 1234",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Xuzhou Guanyin International Airport (XUZ, 41.0 km / ~40–45 min drive); Xuzhou East Railway Station (CRH/HSR, 10.3 km / ~35 min drive); Xuzhou Railway Station (1.5 km)",
+          "advance_booking_notice": "Arrange in advance via 24-hour concierge (+86 516 8366 1234 or xuzhou.regency@hyatt.com)",
+          "fee_summary": null,
+          "notes": "Official Hyatt FactSheet confirms limousine service is available through the hotel (tariffs not itemized; no complimentary airport shuttle stated)."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Accepted international card brands and cashless/deposit terms are not itemized in the indexed official Hyatt FactSheet; confirm directly via xuzhou.regency@hyatt.com."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "All-day dining with live Chinese and international chef stations is served at Market Café (42nd floor); breakfast inclusion depends on booked rate plan or World of Hyatt status (standalone walk-in fee not published in FactSheet).",
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "Underground on-site parking is available (whether complimentary for hotel guests and garage height restrictions are not itemized in indexed official FactSheet; verify upon arrival).",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/xuzrx/documents/en_us/home/XUZRXFactSheet.pdf",
+          "publisher": "Hyatt Hotels Corporation",
+          "tier": "S1",
+          "excerpt": "Official Hyatt Regency Xuzhou FactSheet confirming check-in 14:00, check-out 12:00 (express check-in/checkout), phone +86 516 8366 1234, email xuzhou.regency@hyatt.com, underground parking, 24-hour concierge, limousine service, Market Café (42F), and distances to Xuzhou Station (1.5 km), Xuzhou East HSR (10.3 km / ~35 min), and Xuzhou Guanyin Airport (41.0 km)."
+        },
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/xuzrx/documents/en_us/home/XUZRXFloorPlan.pdf",
+          "publisher": "Hyatt Hotels Corporation",
+          "tier": "S1",
+          "excerpt": "Official Hyatt floor plan confirming property address 29 East Huaihai Road, Gulou District, Xuzhou, Jiangsu, 221005 and phone +86 516 8366 1234."
+        },
+        {
+          "url": "https://newsroom.hyatt.com/news-releases?item=123743",
+          "publisher": "Hyatt Hotels Corporation",
+          "tier": "S1",
+          "excerpt": "Official Hyatt opening release confirming the hotel occupies floors 43–59 atop Suning Plaza Tower A with direct mall access."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "airport_hsr_shuttle.fee_summary",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "accessible_rooms",
+        "connecting_rooms",
+        "executive_lounge",
+        "parking_policy",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.yiwu.yiwu-marriott",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "yiwu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "义乌万豪酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Yiwu Marriott Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "义乌万豪酒店（Marriott 代码 YIWMC，福田路 188 号，电话 +86 579-8155-8888）官网明确标准入住 14:00、退房 12:00，提供住客免费自助停车（含新能源充电桩及无障碍/厢式车位），禁止携带宠物（服务犬免费免证接待）；提供院内付费专车/礼车/商务车及本地付费班车（官网列示 CNY 200.00）；配备行政酒廊（含下午茶与晚间餐点）、连通房（按需申请）及公共无障碍通道/电梯。最低入住年龄、具体外卡卡种、押金金额、免费行李寄存、加床/婴儿床收费及专用无障碍客房物理参数未在官网明示，须行前致电核实。",
+      "summary_en": "Yiwu Marriott Hotel (Marriott code YIWMC, 188 Futian Road, Yiwu; +86 579-8155-8888) confirms via official Marriott pages: 14:00 check-in, 12:00 check-out, complimentary on-site self-parking (with EV charging and accessible/van-accessible spaces), no pets allowed (service animals welcome without fee or documentation), and on-property private car/limousine/van service plus a paid local shuttle (CNY 200.00). Official pages confirm an Executive Lounge (afternoon tea and evening offerings), connecting rooms on request, and accessible public areas/parking/elevators. Minimum check-in age, individual foreign card networks, deposit amounts, luggage storage, extra-bed/crib rules, and accessible guest room specs are not itemized on public Marriott pages and require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打车或导航请使用完整门牌「义乌市福田路 188 号」（毗邻国际商贸城）；如需付费本地班车（官网参考 CNY 200）或酒店私家车/礼车接送机，请提前致电 +86 579-8155-8888 预约并确认目的地报价。",
+        "标准入住时间 14:00 起、退房 12:00 前；自驾客商可享免费自助停车及充电桩，且设有无障碍与大型厢式车位。",
+        "符合万豪旅享家白金及以上精英会籍或预订行政房型的客商可使用行政酒廊（享欧陆早、下午茶及晚间简餐）；按万豪家庭礼遇，住店会员携最多 2 名 12 岁及以下儿童于指定餐厅用餐享免费早餐（具体含早细则以房单为准）。",
+        "如需连通房、无障碍客房物理参数确认、加床/婴儿床，以及外卡受理卡种与前台押金标准，请在春秋季义乌采购旺季或义博会前尽早致电 +86 579-8155-8888 核实。"
+      ],
+      "actionable_steps_en": [
+        "Use the full official address (188 Futian Road, Yiwu) for taxis/navigation; call +86 579-8155-8888 in advance to reserve the paid local shuttle (CNY 200.00 listed) or private car/limousine/van transfers.",
+        "Plan around 14:00 check-in and 12:00 check-out; complimentary on-site self-parking includes EV charging stations and accessible/van-accessible spaces.",
+        "Use the Executive Lounge with executive-level bookings or Marriott Bonvoy Platinum+ status, and verify breakfast inclusions (under Marriott Bonvoy family terms, up to two children aged 12 and under dine free with an in-house member at designated outlets).",
+        "Confirm minimum check-in age, accepted international credit card networks, deposit amount, luggage storage, extra beds/cribs, and accessible guest room features directly via +86 579-8155-8888, especially during Yiwu Fair peak weeks."
+      ],
+      "pitfalls_or_warnings": [
+        "部分渠道仅标注「福田街道福田路」而缺门牌号；万豪官网（YIWMC）确认为「188 Futian Road, Yiwu, Zhejiang, 322000」。",
+        "官网列明本地班车为收费服务（CNY 200.00），不提供免费机场班车；另勿轻信非万豪官方的独立 .cn 代理站点，请认准 marriott.com（YIWMC）。",
+        "万豪公开概况页未明示具体最低入住年龄、外卡卡种列表、押金、免费行李寄存、加床/婴儿床与无障碍客房具体配置，行前请电话复核。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_yw_marriott",
+        "hotel_name_zh": "义乌万豪酒店",
+        "hotel_name_en": "Yiwu Marriott Hotel",
+        "brand_group": "Marriott International (Marriott Hotels)",
+        "official_url": "https://www.marriott.com/en-us/hotels/yiwmc-yiwu-marriott-hotel/overview/",
+        "address_zh": "浙江省金华市义乌市福田街道福田路188号",
+        "address_en": "188 Futian Road, Yiwu, Zhejiang, 322000, China",
+        "phone": "+86 579-8155-8888",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Local area / Yiwu International Trade City, Yiwu Airport (YIW), and Yiwu Railway Station (confirm exact transfer routes upon booking)",
+          "advance_booking_notice": "Contact hotel front desk/concierge (+86 579-8155-8888) in advance",
+          "fee_summary": "Local shuttle fee listed at CNY 200.00; private car/limousine/van tariffs quoted upon request",
+          "notes": "Marriott official overview confirms private car/limousine/van service on-property and a paid local shuttle (CNY 200.00); no complimentary airport shuttle is listed."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Individual accepted foreign card networks are not itemized on the public Marriott overview; confirm Visa/Mastercard/Amex acceptance via +86 579-8155-8888."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "On-site restaurants serve daily dining/breakfast depending on booked rate plan; under Marriott Bonvoy family terms, up to two children aged 12 and under dining with an in-house member enjoy complimentary breakfast at designated outlets (confirm walk-in adult fee directly).",
+        "accessible_rooms": {
+          "available": null,
+          "features": [
+            "Accessible on-site self-parking and van-accessible parking",
+            "Property elevators and accessible public routes from public entrances",
+            "Service animals welcome without fee or documentation",
+            "Contact hotel (+86 579-8155-8888) to verify accessible guest room physical features"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Executive Lounge",
+          "access_notes": "On-site Executive Lounge offering continental breakfast, afternoon tea, and evening selections for eligible Marriott Bonvoy Platinum/Titanium/Ambassador members and executive-level room guests."
+        },
+        "parking_policy": "Complimentary on-site self-parking for guests, including EV charging stations and accessible/van-accessible parking spaces.",
+        "pet_policy": "Pets are not allowed; service animals are welcome without fee or documentation.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/yiwmc-yiwu-marriott-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms YIWMC address 188 Futian Road (322000), phone +86 579-8155-8888, check-in 14:00, check-out 12:00, complimentary self-parking with EV charging and accessible/van-accessible spaces, no pets (service animals welcome), private car/limousine/van service, paid local shuttle (CNY 200.00), connecting rooms on request, and accessible public routes/elevators."
+        },
+        {
+          "url": "https://www.marriott.com/ja/dining/restaurant-bar/yiwmc-yiwu-marriott-hotel/7153713-executive-lounge.mi",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms on-site Executive Lounge offering continental breakfast, afternoon tea, and evening offerings for eligible elite and club-level guests."
+        }
+      ],
+      "conflicts": [
+        "主知识库地址「福田街道福田路」缺少门牌号；Marriott 官网（YIWMC）确认为「188 Futian Road, Yiwu, Zhejiang, 322000」。"
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "accessible_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.yiwu.shangri-la-yiwu",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "yiwu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "义乌香格里拉大酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Shangri-La Yiwu — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "义乌香格里拉大酒店（福田路 6 号、8 号，电话 +86 579 8151 8888）官网明确标准入住 14:00、退房 12:00，距义乌机场约 12 公里，提供可预约的付费酒店礼车接送（覆盖义乌机场/义乌火车站以及杭州萧山、上海浦东跨城机场接送，预约分机 6608 或 dm.slyw@shangri-la.com）；配备 MIX 全日自助餐厅、豪华阁行政房及专属礼遇、豪华连通房及残障人士无障碍设施。最低入住年龄、礼车具体报价、外卡卡种、现场押金、免费行李寄存、加床/婴儿床费用、停车政策及宠物规定未在官网明示，须行前核实。",
+      "summary_en": "Shangri-La Yiwu (No. 6 & 8 Futian Road, Yiwu; +86 579 8151 8888) publishes 14:00 check-in and 12:00 check-out, sits ~12 km east of Yiwu Airport (YIW), and provides advance-bookable hotel limousine transfers covering Yiwu Airport, Yiwu Railway Station, Hangzhou Xiaoshan Airport (HGH), and Shanghai Pudong Airport (PVG) via ext. 6608 or dm.slyw@shangri-la.com. Official pages confirm MIX buffet dining (with breakfast-inclusive direct packages), Horizon Club rooms/privileges, Inter-Connecting Deluxe Rooms, and facilities for disabled guests. Minimum check-in age, limousine tariffs, accepted foreign card brands, on-site deposit, complimentary luggage storage, extra-bed/crib fees, accessible room count, parking policy, and pet rules are not published on official pages and require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如需预约义乌机场（约 12 公里）、义乌站或跨城杭州萧山（HGH）/上海浦东（PVG）机场酒店礼车接送，请在在线预订时提交航班/车次信息，或提前拨打 +86 579 8151 8888 转 6608 / 电邮 dm.slyw@shangri-la.com 询价锁车。",
+        "标准入住 14:00 起、退房 12:00 前；商务客商可预订豪华阁行政客房（Horizon Executive Room）享豪华阁礼遇，多人同行或家庭可直订「Inter-Connecting Deluxe Rooms」豪华连通房。",
+        "酒店 MIX 餐厅供应自助餐（官网部分直订套餐含每日自助早餐）；采购旺季及义博会期间房态紧张，请提前确认是否含早。",
+        "抵店前请电邮 yiwu@shangri-la.com 或致电 +86 579 8151 8888 核实外卡受理卡种、前台杂费押金、停车是否免费、免费行李寄存、加床/婴儿床费用及宠物规定。"
+      ],
+      "actionable_steps_en": [
+        "Book hotel limousine transfers for Yiwu Airport (~12 km), Yiwu Railway Station, or intercity pickups from Hangzhou Xiaoshan (HGH) and Shanghai Pudong (PVG) airports by submitting flight/train details online or contacting ext. 6608 / dm.slyw@shangri-la.com.",
+        "Plan for 14:00 check-in and 12:00 check-out; book Horizon Executive Rooms for Horizon Club privileges or Inter-Connecting Deluxe Rooms for families/colleagues.",
+        "Check whether your official direct package includes daily buffet breakfast at MIX (standalone walk-in pricing is not published on overview).",
+        "Confirm accepted foreign card brands, on-site incidental deposit, parking policy, complimentary luggage storage, extra-bed/crib fees, accessible room inventory, and pet policy via yiwu@shangri-la.com or +86 579 8151 8888."
+      ],
+      "pitfalls_or_warnings": [
+        "不提供免费机场班车；酒店礼车可覆盖义乌、杭州、上海浦东等枢纽，但官网未公开具体车费，务须行前书面确认报价。",
+        "官网仅确认设有残障人士无障碍设施，未列明专用无障碍客房数量；停车费、外卡卡种、免费行李寄存、加床与宠物政策均未在官网公开页明示。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_yw_shangri_la",
+        "hotel_name_zh": "义乌香格里拉大酒店",
+        "hotel_name_en": "Shangri-La Yiwu",
+        "brand_group": "Shangri-La Group",
+        "official_url": "https://www.shangri-la.com/yiwu/shangrila/",
+        "address_zh": "浙江省金华市义乌市福田街道福田路6号、8号",
+        "address_en": "No. 6 & 8 Futian Road, Futian Subdistrict, Yiwu, Zhejiang, 322000, China",
+        "phone": "+86 579 8151 8888",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Yiwu Airport (YIW, ~12 km west), Yiwu Railway Station, Hangzhou Xiaoshan International Airport (HGH), and Shanghai Pudong International Airport (PVG)",
+          "advance_booking_notice": "Book online with flight/train details and arrival time, or contact +86 579 8151 8888 ext. 6608 / dm.slyw@shangri-la.com in advance",
+          "fee_summary": null,
+          "notes": "Paid hotel limousine transfers, car rental, and taxi booking are available via the hotel; complimentary airport shuttle bus is not offered."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Shangri-La corporate terms require a valid credit/debit card guarantee, but individual foreign card networks are not itemized on the Yiwu property pages."
+        },
+        "deposit_preauth_policy": "Per Shangri-La corporate terms, a valid credit/debit card is required to guarantee reservations (late cancellation/no-show incurs 1 night charge); on-site front-desk incidental deposit amount is not published on the Yiwu property page and should be confirmed directly.",
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "All-day buffet dining is offered at MIX (with selected official packages explicitly including daily buffet breakfast; standalone walk-in fee and child pricing not published on overview).",
+        "accessible_rooms": {
+          "available": null,
+          "features": [
+            "Facilities for disabled guests listed on official services-facilities page; dedicated accessible guest room inventory not explicitly specified"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Horizon Club Lounge",
+          "access_notes": "Horizon Club rooms and suites (e.g., Horizon Executive Room) grant Horizon Club privileges and personalized services; confirm current lounge operating hours and late check-out availability directly."
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/yiwu/shangrila/about/map-directions/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms check-in 14:00, check-out 12:00, main phone (86 579) 8151 8888, limousine ext. 6608, dm.slyw@shangri-la.com, yiwu@shangri-la.com, and Yiwu Airport distance (~12 km west)."
+        },
+        {
+          "url": "https://www.shangri-la.com/jp/yiwu/shangrila/about/map-directions/Hotel-Limousine",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms hotel limousine transfers for Yiwu Airport, Yiwu Railway Station, Hangzhou Xiaoshan Airport (HGH), and Shanghai Pudong Airport (PVG)."
+        },
+        {
+          "url": "https://www.shangri-la.com/yiwu/shangrila/about/services-facilities/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms facilities for disabled guests, car rental, and taxi booking assistance."
+        },
+        {
+          "url": "https://www.shangri-la.com/yiwu/shangrila/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms Inter-Connecting Deluxe Rooms, Horizon Club rooms/suites, serviced apartments, and daily buffet breakfast packages."
+        },
+        {
+          "url": "https://www.shangri-la.com/en/yiwu/shangrila/rooms-suites/horizon-club/horizon-executive-room/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms Horizon Executive Room with Horizon Club privileges and personalized services."
+        },
+        {
+          "url": "https://www.shangri-la.com/yiwu/shangrila/dining/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms on-site dining venues including MIX (buffet), ZUI XI HU · YUE XIU WOK, Brown Sugar, and Lobby Lounge."
+        },
+        {
+          "url": "https://www.shangri-la.com/corporate/terms-conditions/",
+          "publisher": "Shangri-La Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "Confirms corporate credit/debit card guarantee requirement and 1-night late cancellation/no-show charge policy."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "airport_hsr_shuttle.fee_summary",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "accessible_rooms",
+        "parking_policy",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.zhenjiang.zhenjiang-marriott",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "zhenjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "镇江苏宁万豪酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Zhenjiang Marriott Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "镇江苏宁万豪酒店（Marriott 代码 CZXZM，京口区中山东路 301 号苏宁广场东塔高层，原镇江苏宁凯悦酒店于 2025 年换牌万豪，电话 +86 511-88851234）官网明确标准入住 15:00、退房 12:00、最低入住年龄 18 岁，禁止携带宠物（服务犬免费免证接待）；配备 M Club 行政酒廊、可在线选择的无障碍客房及带充电桩的院内停车场（官网标示费率 CNY 5/小时、CNY 100/天、CNY 700/周，住客享专属停车礼遇）。机场/高铁接驳、具体外卡卡种、押金金额、免费行李寄存、加床、早餐及连通房未在万豪官网公开页详述，须行前致电核实。",
+      "summary_en": "Zhenjiang Marriott Hotel (Marriott code CZXZM, 301 Zhongshan East Road atop 76-story Suning Plaza East Tower—rebranded from Hyatt Regency Zhenjiang in 2025; +86 511-88851234) publishes 15:00 check-in, 12:00 check-out, minimum check-in age 18, and no pets allowed (service animals welcome without fee or documentation). Official pages confirm an M Club Lounge, selectable accessible rooms, and on-site parking with EV charging (posted Marriott tariff CNY 5/hr, CNY 100/day, CNY 700/week, with exclusive parking privileges for registered guests). Airport/HSR shuttle service, individual foreign card networks, deposit amount, luggage storage, extra beds, breakfast pricing, and connecting rooms are not published on public Marriott pages and require confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【换牌提醒】本物业已于 2025 年由「镇江苏宁凯悦酒店」正式换牌为「镇江苏宁万豪酒店（Marriott 代码 CZXZM）」，请勿再通过凯悦 App 查找或按旧名导航，认准正门地址「京口区中山东路 301 号苏宁广场东塔」。",
+        "标准入住 15:00 起、退房 12:00 前，主登记人须年满 18 岁并出示有效护照原件。",
+        "自驾宾客请注意：万豪官网公示停车场费率为 CNY 5/小时、CNY 100/天，同时注明「住客享专属停车礼遇」并配 EV 充电桩——办理入住时请向前台确认是否可免费减免停车费。",
+        "白金及以上万豪旅享家精英会员或行政房宾客可使用 M Club 行政酒廊；如需无障碍客房可在 Marriott.com 勾选，并提前致电 +86 511-88851234 确认机场/高铁接驳、外卡卡种、押金、早餐、连通房与加床政策。"
+      ],
+      "actionable_steps_en": [
+        "Note the 2025 rebrand: this landmark skyscraper atop 301 Zhongshan East Road (Suning Plaza East Tower) formerly operated as Hyatt Regency Zhenjiang—book and verify ONLY under Marriott code CZXZM.",
+        "Plan around 15:00 check-in and 12:00 check-out with valid passports (minimum check-in age 18).",
+        "If driving, confirm how the registered-guest parking privilege applies at check-in, as Marriott's public site lists on-site parking rates at CNY 5/hr and CNY 100/day (EV charging stations on-site).",
+        "Use the M Club Lounge with executive-level bookings or Marriott Bonvoy elite status, select accessible rooms online if needed, and call +86 511-88851234 to confirm airport/HSR transfers, foreign card brands, deposit amount, luggage storage, breakfast, connecting rooms, and extra beds."
+      ],
+      "pitfalls_or_warnings": [
+        "【品牌变更提醒】旧版英文攻略仍称「Hyatt Regency Zhenjiang（镇江苏宁凯悦）」，该酒店已于 2025 年换牌为万豪（CZXZM），凯悦会籍不再适用。",
+        "万豪官网标示车场费率 CNY 5/小时、CNY 100/天（住客享专属停车礼遇），与部分第三方平台标注「免费停车」存在差异，自驾客务必在入住登记时向礼宾/前台核实减免方式。",
+        "官网未披露机场/高铁接驳、具体外卡卡种、押金、免费行李寄存、早餐、加床与连通房细节，抵店前请致电核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_zhenjiang_marriott_hotel",
+        "hotel_name_zh": "镇江苏宁万豪酒店",
+        "hotel_name_en": "Zhenjiang Marriott Hotel",
+        "brand_group": "Marriott International (Marriott Hotels; rebranded from Hyatt Regency Zhenjiang in 2025)",
+        "official_url": "https://www.marriott.com/en-us/hotels/czxzm-zhenjiang-marriott-hotel/overview/",
+        "address_zh": "江苏省镇江市京口区中山东路301号（苏宁广场东塔高层）",
+        "address_en": "301 Zhongshan East Road (East Tower, Suning Plaza), Jingkou District, Zhenjiang, Jiangsu, 212000, China",
+        "phone": "+86 511-88851234",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": null,
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Marriott official pages do not state whether a hotel-operated airport or HSR shuttle is provided; confirm transfer options via +86 511-88851234."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Individual accepted foreign card networks are not itemized on the public Marriott overview; confirm Visa/Mastercard/Amex acceptance via +86 511-88851234."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": null,
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Accessible guest rooms selectable during booking via Marriott.com",
+            "Service animals welcome without fee or documentation"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "M Club Lounge",
+          "access_notes": "On-site M Club Lounge for eligible executive-level room guests and qualifying Marriott Bonvoy elite members."
+        },
+        "parking_policy": "On-site parking with EV charging stations; posted Marriott overview tariff is CNY 5.00 hourly / CNY 100.00 daily / CNY 700.00 weekly, with exclusive parking privileges for registered guests (confirm complimentary validation at check-in).",
+        "pet_policy": "Pets are not allowed; service animals are welcome without fee or documentation.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/czxzm-zhenjiang-marriott-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms CZXZM address 301 Zhongshan East Road (212000, atop 76-story Suning Plaza tower), phone +86 511-88851234, check-in 15:00, check-out 12:00, minimum check-in age 18, no pets (service animals welcome), M Club Lounge, and on-site parking with EV charging (CNY 5/hr, CNY 100/day, CNY 700/week; registered guests enjoy exclusive parking privileges)."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/czxzm-zhenjiang-marriott-hotel/rooms/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms selectable accessible guest room types and M Club Lounge room tiers."
+        }
+      ],
+      "conflicts": [
+        "本物业原为「镇江苏宁凯悦酒店（Hyatt Regency Zhenjiang）」，已于 2025 年换牌万豪（CZXZM），旧攻略与凯悦体系信息均已失效。",
+        "部分第三方订房平台将本酒店停车标为完全免费，而 Marriott 官网明确标示车场费率 CNY 5/小时、CNY 100/天且住客享专属停车礼遇，须到店核实实际减免规则。"
+      ],
+      "needs_recheck_fields": [
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "connecting_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.zhenjiang.sheraton-zhenjiang",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "zhenjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "镇江康华汇利喜来登酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Sheraton Zhenjiang Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "镇江康华汇利喜来登酒店（原名镇江富力喜来登酒店，Marriott 代码 CZXSI，润州区北府路 88 号，电话 +86 511-89999999）官网明确标准入住 15:00、退房 12:00、最低入住年龄 18 岁，住客享免费自助停车（含无障碍及厢式车位），禁止携带宠物（服务犬除外）；紧邻镇江站与镇江南站方向交通便利，无免费机场班车但院内可预约专车/礼车/商务车接送；配备喜来登行政酒廊（Sheraton Club Lounge）、盛宴标帜餐厅（Feast）全日自助餐饮及无障碍客房与公共/泳池/商务中心无障碍入口。专车费用、外卡卡种列表、押金、免费行李寄存、加床与连通房未在官网明示，须行前致电核实。",
+      "summary_en": "Sheraton Zhenjiang Hotel (locally 镇江康华汇利喜来登酒店, formerly R&F Sheraton; Marriott code CZXSI, No. 88 Beifu Road, Runzhou District; +86 511-89999999) confirms via official Marriott pages: 15:00 check-in, 12:00 check-out, minimum check-in age 18, complimentary on-site self-parking (including accessible and van-accessible spaces), no pets allowed (service animals excepted), and on-property private car/limousine/van arrangements (no complimentary airport shuttle listed; very close to Zhenjiang Railway Station). Verified amenities include Sheraton Club Lounge, Feast Signature Restaurant (all-day buffet/à la carte), and ADA/accessible rooms plus accessible parking, public routes, pool, and business center entrances. Private car tariffs, accepted card networks, deposit amounts, luggage storage, extra beds/cribs, and connecting rooms are not itemized on public pages and require confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官网公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打车或导航请认准「镇江市润州区北府路 88 号」（万达广场旁、紧邻市中心镇江站）；本地中文名已由早期「镇江富力喜来登」更新为「镇江康华汇利喜来登」，万豪官网英文名仍为 Sheraton Zhenjiang Hotel（代码 CZXSI）。",
+        "标准入住 15:00 起、退房 12:00 前，主登记人须年满 18 岁；如需预约酒店专车/礼车/商务车往返机场或高铁镇江南站，请提前致电 +86 511-89999999 询价安排。",
+        "白金及以上万豪旅享家精英会员或行政房住客可免费进入喜来登行政酒廊（Sheraton Club Lounge）；酒店设有盛宴标帜餐厅（Feast）及雅日餐厅（Miyabi），按万豪家庭礼遇住店会员携最多 2 名 12 岁及以下儿童于指定餐厅享免费早餐（具体含早细则以房单为准）。",
+        "行动不便旅客可通过 Marriott.com 或致电 +86 511-89999999 核实并预订无障碍房型（含无障碍车位、公共通道及泳池/商务中心无障碍入口）；行前请一并确认外卡卡种、押金、免费行李寄存、连通房与加床政策。"
+      ],
+      "actionable_steps_en": [
+        "Navigate to No. 88 Beifu Road, Runzhou District (next to Wanda Plaza and steps from Zhenjiang Railway Station); note the local Chinese name updated from R&F Sheraton to 镇江康华汇利喜来登酒店 while Marriott's English name remains Sheraton Zhenjiang Hotel (code CZXSI).",
+        "Arrive for 15:00 check-in (check-out 12:00) with valid passports (minimum check-in age 18); call +86 511-89999999 in advance to quote on-property private car/limousine/van transfers if arriving from regional airports.",
+        "Enjoy Sheraton Club Lounge access with executive-level bookings or Marriott Bonvoy Platinum+ status, and confirm breakfast inclusions at Feast Signature Restaurant (up to two children aged 12 and under dine free with an in-house member at designated outlets).",
+        "Verify accessible room details (elevators, accessible/van parking, accessible pool and business center entrances) as well as foreign card networks, deposit amount, luggage storage, connecting rooms, and extra beds via +86 511-89999999."
+      ],
+      "pitfalls_or_warnings": [
+        "本地中文名已由「镇江富力喜来登酒店」变更为「镇江康华汇利喜来登酒店」，部分第三方老旧页面仍保留旧名或旧地址，请以润州区北府路 88 号及万豪代码 CZXSI 为准。",
+        "无免费机场班车，酒店专车/礼车为付费预约服务；具体外卡卡种、押金金额、免费行李寄存、加床与连通房未在公开官网页明示，须行前致电核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_zhenjiang_sheraton_hotel",
+        "hotel_name_zh": "镇江康华汇利喜来登酒店",
+        "hotel_name_en": "Sheraton Zhenjiang Hotel",
+        "brand_group": "Marriott International (Sheraton Hotels & Resorts)",
+        "official_url": "https://www.marriott.com/en-us/hotels/czxsi-sheraton-zhenjiang-hotel/overview/",
+        "address_zh": "江苏省镇江市润州区北府路88号",
+        "address_en": "No. 88 Beifu Road, Runzhou District, Zhenjiang, Jiangsu, 212004, China",
+        "phone": "+86 511-89999999",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Near Zhenjiang Railway Station, Zhenjiang South Railway Station, and Zhenjiang Bus Station (no complimentary airport shuttle listed)",
+          "advance_booking_notice": "Arrange private car/limousine/van service in advance via +86 511-89999999",
+          "fee_summary": null,
+          "notes": "Marriott official overview confirms private car/limousine/van service can be arranged on-property; no complimentary airport shuttle is listed."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Individual accepted foreign card networks are not itemized on the public Marriott overview; confirm Visa/Mastercard/Amex acceptance via +86 511-89999999."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": null,
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "All-day dining buffet and à la carte are served at Feast Signature Restaurant (alongside Miyabi Japanese restaurant); under Marriott Bonvoy family terms, up to two children aged 12 and under dining with an in-house member enjoy complimentary breakfast at designated outlets (confirm rate-plan inclusion and walk-in adult fee on booking).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Elevators and accessible public routes from entrance",
+            "Accessible on-site parking and van-accessible parking",
+            "Accessible entrance to on-site pool and business center",
+            "ADA/accessible guest room types verifiable and bookable via Marriott or +86 511-89999999"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Sheraton Club Lounge",
+          "access_notes": "Complimentary access with food/beverage and Wi-Fi for Marriott Bonvoy Platinum Elite members and above, or guests booking executive/Club-level rooms."
+        },
+        "parking_policy": "Complimentary on-site self-parking for registered guests, including accessible and van-accessible spaces.",
+        "pet_policy": "Pets are not allowed (service animals excepted).",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/czxsi-sheraton-zhenjiang-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms CZXSI address No. 88 Beifu Road (212004), phone +86 511-89999999, check-in 15:00, check-out 12:00, minimum check-in age 18, complimentary self-parking, no pets (service animals excepted), on-property car/limousine/van service, Sheraton Club Lounge, Feast Signature Restaurant, and ADA/accessible facilities."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/czxsi-sheraton-zhenjiang-hotel/rooms/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms Sheraton Club Lounge executive-level room categories and accessible room options."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/czxsi-sheraton-zhenjiang-hotel/dining/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Confirms on-site dining venues including Feast Signature Restaurant and Miyabi Japanese restaurant."
+        },
+        {
+          "url": "https://www.marriott.com.cn/hotels/czxsi-sheraton-zhenjiang-hotel/overview/",
+          "publisher": "Marriott International (China)",
+          "tier": "S1",
+          "excerpt": "Official Chinese Marriott portal confirming Sheraton Zhenjiang Hotel (CZXSI) Club Lounge and property details."
+        }
+      ],
+      "conflicts": [
+        "本地中文名已由早期「镇江富力喜来登酒店」更新为「镇江康华汇利喜来登酒店」，部分旧攻略或第三方网站仍显示旧名，请以润州区北府路 88 号与万豪官方代码 CZXSI 为准。"
+      ],
+      "needs_recheck_fields": [
+        "airport_hsr_shuttle.fee_summary",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "connecting_rooms"
+      ]
+    }
+  ]
+}

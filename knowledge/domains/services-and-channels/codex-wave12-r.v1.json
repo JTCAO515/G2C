@@ -1,0 +1,1051 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave12-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r13.services_channels.sh-passport-registration",
+      "domain": "services_channels",
+      "subtopic": "overseas_registration",
+      "tags": [
+        "随申办",
+        "Suishenban",
+        "一网通办",
+        "Government Online-Offline Shanghai",
+        "外国人护照"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海随申办护照注册，境外手机号输不进加号",
+      "title_en": "Overseas phone format for Shanghai Suishenban passport registration",
+      "summary_zh": "上海官方答复明确护照注册不要求中国手机号。其俄罗斯护照示例在不带区号选择的注册栏省略 +7，填写号码其余部分。创建账号和实名认证是两个环节。",
+      "summary_en": "Shanghai says passport registration does not require a Chinese mobile number. In the Russian passport example, the field without a country selector takes the number without +7. Account creation and identity verification are separate steps.",
+      "applicability": {
+        "who": "护照用户",
+        "when": "上海政务平台注册页不接受加号",
+        "conditions": [
+          "以随申办护照注册表和官方俄罗斯号码示例为限"
+        ],
+        "limitations": [
+          "不能推广到其他应用或有区号下拉框的页面。企业服务可能另需短信，注册不等于业务办妥。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选外国人护照。若格式仍不匹配，可向客服 eshimin@mail.sh.cn 说明界面问题。该邮箱不是替代注册账号的入口。",
+        "「我用境外号码和护照注册。这里需要本国号码部分，还是含区号的完整号码？」"
+      ],
+      "actionable_steps_en": [
+        "Select foreign passport. Ask eshimin@mail.sh.cn about persistent form errors. That is support, not a registration inbox.",
+        "“I’m registering with a foreign number and passport. Does this field take the national number or the full international format?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能推广到其他应用或有区号下拉框的页面。企业服务可能另需短信，注册不等于业务办妥。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "service": "Suishenban",
+        "mainland_mobile_required_for_passport_registration": false,
+        "example": "Russian field omits +7",
+        "support": "eshimin@mail.sh.cn",
+        "identity_check_separate": true
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Others/20261027/5e98d6ca1745487db8bb8e3be66ea0c9.html",
+          "publisher": "上海市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "2026年10月市政府对俄罗斯护照案例答复，护照注册可使用境外手机号，示例省略+7，另列客服邮箱和企业业务提示。"
+        },
+        {
+          "url": "https://zwdtuser.sh.gov.cn/uc/register/register.html?kind=0",
+          "publisher": "上海一网通办",
+          "tier": "S1",
+          "excerpt": "个人用户注册页区分创建用户和实名认证，列外国人护照证件类型。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r13.services_channels.sh-maas-overseas",
+      "domain": "services_channels",
+      "subtopic": "overseas_registration",
+      "tags": [
+        "随申行",
+        "SH MaaS",
+        "Suishenxing",
+        "上海交通",
+        "Hub Connect"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海查机场联络线，海外应用商店找哪一个随申行",
+      "title_en": "Find Shanghai’s transport app using an overseas phone number",
+      "summary_zh": "上海交通应用随申行在海外 App Store 搜 SH MaaS。官方列出境外手机号注册或通过支持的第三方应用授权登录。英文界面可从 Hub Connect 查看机场和火车站交通信息。",
+      "summary_en": "For Shanghai transport search SH MaaS in the overseas App Store. The city lists overseas mobile registration or supported third-party app authorization. Check airport and railway transport information in Hub Connect.",
+      "applicability": {
+        "who": "只有境外号码的上海访客",
+        "when": "想查换乘，找到了同名相近的政务平台",
+        "conditions": [
+          "仅指交通应用随申行英文版"
+        ],
+        "limitations": [
+          "注册不表示已开通扣款或能使用全部服务。不要照搬随申办政务注册的号码格式。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对应用名称，使用页面列出的境外号码或正式授权方式，切到英语。",
+        "「我想查机场联络线，能帮我找到随申行里的枢纽通吗？」"
+      ],
+      "actionable_steps_en": [
+        "Verify the app name, use one of the listed registration methods and switch to English.",
+        "“Could you show me Hub Connect in SH MaaS for the airport rail link?”"
+      ],
+      "pitfalls_or_warnings": [
+        "注册不表示已开通扣款或能使用全部服务。不要照搬随申办政务注册的号码格式。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "app": "SH MaaS",
+        "login_options": [
+          "overseas mobile",
+          "supported third-party authorization"
+        ],
+        "feature": "Hub Connect"
+      },
+      "sources": [
+        {
+          "url": "https://wsb.sh.gov.cn/ywdt/gzjx/20250130/2171a3eef88b4644bef4c4f2743fa481.html",
+          "publisher": "上海市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "上海市外办发布英文版应用搜索名，支持境外号码或第三方授权注册登录。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250128/fb9efae118334c7b896d23e92cce3552.html",
+          "publisher": "上海市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "上海市英文交通指南列英文应用、境外号码注册、第三方授权和枢纽实时信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r13.services_channels.sh-maas-family",
+      "domain": "services_channels",
+      "subtopic": "shared_travel_access",
+      "tags": [
+        "随申行",
+        "SH MaaS",
+        "随申码",
+        "Shanghai QR Code",
+        "同行码",
+        "co-passenger"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海同行人没有本地手机号，一部手机能给几人刷码",
+      "title_en": "Using one Shanghai transport phone for companions",
+      "summary_zh": "随申行英文版的公共交通随申码可以加最多两名同行人。一部可用的手机可以给本人及两名同行人依次刷码。",
+      "summary_en": "The Shanghai QR Code in the English SH MaaS app supports up to two companions. One working phone can scan separately for the user and both companions.",
+      "applicability": {
+        "who": "多人同行且只有一部手机能使用交通码的旅客",
+        "when": "上海搭乘适用公共交通时",
+        "conditions": [
+          "先确认交通码可用、线路支持同行功能"
+        ],
+        "limitations": [
+          "不是一张码供全组同时通过。不能推断同行人免票或用于铁路实名购票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在随申行查看同行码选项，按界面为每位乘客分别刷码。",
+        "「我们一共四个人，只有一部手机。多出来的一位能在哪里买单程票？」"
+      ],
+      "actionable_steps_en": [
+        "Check companion codes in SH MaaS and scan separately for each passenger.",
+        "“There are four of us and one phone. Where can the additional passenger buy a separate ticket?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不是一张码供全组同时通过。不能推断同行人免票或用于铁路实名购票。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "app": "SH MaaS",
+        "max_companions": 2,
+        "total_with_owner": 3,
+        "scan_mode": "sequential"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250128/fb9efae118334c7b896d23e92cce3552.html",
+          "publisher": "上海市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "上海英文官方指引允许在公共交通码里添加最多两名同行乘客，依次刷码。"
+        },
+        {
+          "url": "https://wsb.sh.gov.cn/ywdt/gzjx/20250130/2171a3eef88b4644bef4c4f2743fa481.html",
+          "publisher": "上海市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "英文版随申行支持境外号码注册，同行码适用于公共交通场景。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r13.services_channels.customs-individual-email",
+      "domain": "services_channels",
+      "subtopic": "email_registration",
+      "tags": [
+        "海关政务服务",
+        "中国电子口岸",
+        "自然人用户账号",
+        "China Customs",
+        "邮箱验证"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "海关自然人账号只有 +86 选项，境外旅客如何验证",
+      "title_en": "China Customs personal registration with only a +86 field",
+      "summary_zh": "海关自然人用户账号注册页在手机栏旁提供「邮箱」验证选项，供没有境内手机号的人使用。按页面完成图形和邮箱验证，仍须如实填写本人身份资料。",
+      "summary_en": "The China Customs personal registration form offers 邮箱 beside the phone field for people without a mainland number. Follow the visual and email verification steps and provide accurate personal identity details.",
+      "applicability": {
+        "who": "需要海关自然人账号的境外旅客",
+        "when": "注册页只显示 +86",
+        "conditions": [
+          "限海关自然人用户注册页，不适用于企业账号或移民入境卡"
+        ],
+        "limitations": [
+          "邮箱验证不能代替实名认证，不保证后续缴款或其他业务免手机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认页面标题为「自然人用户账号注册」，选择邮箱，在官方页面本人输入验证码。",
+        "「我没有境内手机号。邮箱验证完成后，这项业务还要做哪些身份核验？」"
+      ],
+      "actionable_steps_en": [
+        "Confirm the page title 自然人用户账号注册 and choose email. Enter your code only on the official form.",
+        "“I have no mainland number. Which identity checks remain for this service after email verification?”"
+      ],
+      "pitfalls_or_warnings": [
+        "邮箱验证不能代替实名认证，不保证后续缴款或其他业务免手机。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "account": "natural person",
+        "alternative": "邮箱",
+        "remaining_checks": "identity and service-specific requirements"
+      },
+      "sources": [
+        {
+          "url": "https://online.customs.gov.cn/userserver/user/prsn/register/show",
+          "publisher": "海关总署·自然人用户注册",
+          "tier": "S1",
+          "excerpt": "海关自然人注册表手机栏明确无境内手机号可点邮箱验证。页面区分邮箱验证码、个人信息验证和后续实名认证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r13.services_channels.jingshan-no-sms",
+      "domain": "services_channels",
+      "subtopic": "in_person_ticketing",
+      "tags": [
+        "景山公园",
+        "Jingshan Park",
+        "畅游公园",
+        "Changyou Gongyuan",
+        "综合服务窗口"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京景山公园接受护照，为什么网上首购仍卡在手机号",
+      "title_en": "Jingshan Park accepts passports but online phone binding failed",
+      "summary_zh": "北京市公园管理中心 2025 年答复区分护照购票和首次线上绑定。没有大陆号码时，可携有效护照到景山公园入口综合服务窗口购买，答复明确该渠道无需预先实名预约或提供手机号。",
+      "summary_en": "Beijing’s July 2025 park authority reply distinguishes passport eligibility from first-time online phone binding. Take a valid passport to the comprehensive service window at Jingshan Park’s entrance. The reply says this route requires no advance real-name reservation or phone number.",
+      "applicability": {
+        "who": "首次在畅游公园购票的境外游客",
+        "when": "没有大陆手机号或网上无法收码",
+        "conditions": [
+          "景山公园答复，先看当日官方售票安排"
+        ],
+        "limitations": [
+          "仍需出示有效证件。不能保证当日余票，不能外推到需预约的其他场馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "直接询问门区综合服务窗口。公告列可用人民币现金、北京通卡 BEIJING PASS 或指定外卡。",
+        "「我只有境外号码和护照，请问今天能在这里现场购票吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask for the comprehensive service window. The notice lists RMB cash, BEIJING PASS and eligible foreign cards.",
+        "“I have only a foreign number and a passport. Can I buy admission here today?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仍需出示有效证件。不能保证当日余票，不能外推到需预约的其他场馆。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "reply_date": "2025-07-22",
+        "venue": "Jingshan Park",
+        "onsite_phone_required": false,
+        "onsite_valid_id_required": true
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/12345hotline/faqs/all/202507/t20250722_4155057.html",
+          "publisher": "北京市公园管理中心·首都之窗英文网",
+          "tier": "S1",
+          "excerpt": "北京市公园管理中心针对景山购票答复区分首次线上绑定及门区综合窗口购票，现场持有效证件无需提供手机号。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r13.services_channels.nmc-email-child-booking",
+      "domain": "services_channels",
+      "subtopic": "email_registration",
+      "tags": [
+        "中国国家博物馆",
+        "国博",
+        "NMC",
+        "National Museum of China",
+        "minor reservation"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国博邮箱预约带孩子，十四岁能独自用确认消息进馆吗",
+      "title_en": "National Museum of China email booking with a 14-year-old",
+      "summary_zh": "可从国博官方国际版尝试邮箱和护照预约。馆方规定 14 岁及以下须由同行成年人预约，并与预约人一起入馆。每单最多 5 人，入馆核对预约证件原件和确认信息。",
+      "summary_en": "Use the museum’s official international booking route with email and passport details. Children aged 14 or younger must be booked by an accompanying adult and enter with that person. The limit is five per booking. Bring original booking IDs and confirmation.",
+      "applicability": {
+        "who": "没有内地手机号、携儿童到北京国博的家庭",
+        "when": "选择预约人或打算分开入馆",
+        "conditions": [
+          "官方国际版预约，不含其他场馆或活动"
+        ],
+        "limitations": [
+          "不能只转发邮件让孩子单独入馆。开放日及余量以馆方为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预约前核对随行成人、每人证件和时段，保留系统确认信息。",
+        "「孩子十四岁，我们用邮箱预约。请帮我核对谁必须和孩子一起入馆。」"
+      ],
+      "actionable_steps_en": [
+        "Check the accompanying adult, each ID and the slot. Save the confirmation.",
+        "“Our child is 14 and we used email. Who needs to enter with the child?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能只转发邮件让孩子单独入馆。开放日及余量以馆方为准。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "venue": "National Museum of China",
+        "adult_booking_age_max_inclusive": 14,
+        "max_people_per_order": 5,
+        "enter_with_booking_adult": true
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/12345hotline/faqs/all/202506/t20250619_4117006.html",
+          "publisher": "北京市政府英文网12345问答",
+          "tier": "S1",
+          "excerpt": "首都之窗英文问答列国家博物馆国际版以邮箱和护照号预约。"
+        },
+        {
+          "url": "https://en.chnmuseum.cn/visit_692/admission_695/202508/t20250807_272333.html",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "馆方英文预约指南规定14岁及以下由随行成年人预约并同行，单笔最多5人，原件及确认信息验入。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r13.services_channels.beijing-square-web-vs-mini",
+      "domain": "services_channels",
+      "subtopic": "reservation_channel",
+      "tags": [
+        "天安门广场预约参观",
+        "Tiananmen Square",
+        "个人预约",
+        "Personal Reservation",
+        "升旗"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天安门广场网站不收境外号码，又想看升旗",
+      "title_en": "Foreign number rejected on Beijing’s Tian’anmen Square reservation site",
+      "summary_zh": "北京 12345 针对升旗预约的答复建议从微信「天安门广场预约参观 → 个人预约」查所需时段。没有微信可按官方规则授权他人代约，仍要填每位访客真实姓名和护照资料。",
+      "summary_en": "Beijing’s 12345 reply points visitors to 个人预约 in the official 天安门广场预约参观 WeChat mini program. Without WeChat the guide permits an authorized booking for others, using each visitor’s real name and passport details.",
+      "applicability": {
+        "who": "广场预约网站不接受其境外号码的旅客",
+        "when": "希望预约升旗时段",
+        "conditions": [
+          "按2025年北京官方答复，核实当前时段及政策"
+        ],
+        "limitations": [
+          "指定场馆同日预约便利针对上午、下午，不能当作升旗资格或用虚假预约替代。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查广场对应时段。仅在官方入口由受托人按规则填报。",
+        "「我只有境外号码，想预约升旗时段。同行人可以在官方小程序里把我加上吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the appropriate square slot first. Use only the official channel for an authorized submission.",
+        "“I only have an overseas number and want the flag-raising slot. Can my companion add me in the official mini program?”"
+      ],
+      "pitfalls_or_warnings": [
+        "指定场馆同日预约便利针对上午、下午，不能当作升旗资格或用虚假预约替代。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "service": "Tian’anmen Square",
+        "mini_program_zh": "天安门广场预约参观",
+        "menu_zh": "个人预约",
+        "museum_booking_proves_flag_raising": false
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/12345hotline/faqs/all/202506/t20250619_4117006.html",
+          "publisher": "北京市政府英文网12345问答",
+          "tier": "S1",
+          "excerpt": "北京12345英文答复区分网站不支持非中国号码、微信个人预约和无微信的授权预约。指定场馆预约便利仅限上午下午。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r13.services_channels.nlc-passport-in-person",
+      "domain": "services_channels",
+      "subtopic": "library_registration",
+      "tags": [
+        "国家图书馆",
+        "国图",
+        "National Library of China",
+        "NLC",
+        "读者卡"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京国家图书馆，没有大陆手机号能找谁办读者卡",
+      "title_en": "National Library of China reader card with a foreign passport",
+      "summary_zh": "年满 16 岁的外籍人士可本人持有效护照原件到馆填表办读者卡。总馆北区二层或南区二层紫竹厅有综合咨询台。馆方自助办理说明针对二代身份证。",
+      "summary_en": "Foreign visitors aged 16 or older can apply in person with an original valid passport. Use the general desk on floor 2 of the North Area or Zizhu Hall on floor 2 of the South Area. The self-service instructions specify a mainland second-generation ID.",
+      "applicability": {
+        "who": "16岁及以上外籍读者",
+        "when": "不便网上注册或自助机不识别证件",
+        "conditions": [
+          "北京国家图书馆总馆首次办卡"
+        ],
+        "limitations": [
+          "不支持异地或他人代办。现场联系方式要求须问馆方，不保证开通外借。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本人持原件到综合咨询台填写申请表，确认可登记的联系方式和读者权益。",
+        "「我没有中国手机号，可以用护照在这里申请读者卡吗？联系方式能留什么？」"
+      ],
+      "actionable_steps_en": [
+        "Bring the original to the desk, complete the form and confirm acceptable contact details and privileges.",
+        "“I have no Chinese mobile number. Can I apply here with my passport and what contact details can I leave?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不支持异地或他人代办。现场联系方式要求须问馆方，不保证开通外借。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "minimum_age": 16,
+        "original_passport": true,
+        "in_person": true,
+        "proxy_allowed": false,
+        "phone_requirement_at_desk": null
+      },
+      "sources": [
+        {
+          "url": "https://www.nlc.cn/web/dzzn/dsb_zkxz/index.shtml",
+          "publisher": "国家图书馆",
+          "tier": "S1",
+          "excerpt": "读者卡须知列16岁及以上外籍人士本人持护照原件现场申请，区分二代身份证自助办卡及人工咨询台。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r13.services_channels.zhejiang-library-passport",
+      "domain": "services_channels",
+      "subtopic": "library_registration",
+      "tags": [
+        "浙江图书馆",
+        "Zhejiang Library",
+        "读者注册",
+        "之江馆",
+        "读者证"
+      ],
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杭州浙江图书馆，持外国护照现场办证先问清押金",
+      "title_en": "Zhejiang Library in Hangzhou with a foreign passport and no local login",
+      "summary_zh": "浙江图书馆 2026 年 7 月规则列出外籍护照到馆注册，押金 100 元。该馆同日退押金须知明确将外籍护照办的读者证列为无法退还押金的类别。付款前请先确认。",
+      "summary_en": "Zhejiang Library’s July 2026 rules list in-person registration with a foreign passport and a CNY 100 deposit. The refund notice on the same date excludes cards opened with foreign passports from deposit refunds. Confirm before paying.",
+      "applicability": {
+        "who": "仅持外国护照且不便在线实名的成年访客",
+        "when": "决定是否现场注册",
+        "conditions": [
+          "浙江图书馆，区分普通外国护照与外国人永久居留身份证"
+        ],
+        "limitations": [
+          "不能承诺注销就退押金或现场免填联系方式。每人只能有一个读者账号。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "可向馆方 0571-87988700 核实证件类别、联系方式及押金待遇。",
+        "「我只有外国护照和海外电话，办证要留什么联系方式？这类证件的押金能退吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask the library at 0571-87988700 about the ID category, contact requirements and deposit terms.",
+        "“I have a foreign passport and overseas phone. What contact details are needed? Is this deposit refundable for my ID type?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能承诺注销就退押金或现场免填联系方式。每人只能有一个读者账号。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "guide_date": "2026-07-21",
+        "foreign_passport_in_person": true,
+        "deposit_cny": 100,
+        "passport_card_refundable_under_notice": false,
+        "phone": "0571-87988700"
+      },
+      "sources": [
+        {
+          "url": "https://www.zjlib.cn/service/articleDetail-1951092153812246529-2079449425555918850",
+          "publisher": "浙江图书馆",
+          "tier": "S1",
+          "excerpt": "2026年7月读者注册规则分别列外籍护照到馆缴押金100元、外籍永居证等现场方式及一人一账号。"
+        },
+        {
+          "url": "https://www.zjlib.cn/service/articleDetail-1951092153812246529-2079449722739134465",
+          "publisher": "浙江图书馆",
+          "tier": "S1",
+          "excerpt": "同日退押金须知把外籍护照办证列为无法退押金类别，列咨询电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r13.services_channels.gzlib-permanent-id-vs-passport",
+      "domain": "services_channels",
+      "subtopic": "library_registration",
+      "tags": [
+        "广州图书馆",
+        "Guangzhou Library",
+        "五星卡",
+        "foreign permanent resident ID",
+        "读者证"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州图书馆，换了五星卡要不要重新办读者证",
+      "title_en": "Guangzhou Library after a foreign permanent residence card change",
+      "summary_zh": "广州市文旅局说明，以外国人永居证为证号的有效读者可持新旧两款永居证使用服务台和自助服务。原来使用普通护照登记的读者，应先让服务台核对原账号。",
+      "summary_en": "Guangzhou says active readers whose library number is based on a foreign permanent residence card can use either card generation for desk and self-service functions. If you originally registered by passport, ask the desk to check the existing account.",
+      "applicability": {
+        "who": "已有广州图书馆读者记录的外籍读者",
+        "when": "换领新版外国人永居证，旧登录方式不可用",
+        "conditions": [
+          "2024年文旅部门答复，以永居证为证号且账号有效"
+        ],
+        "limitations": [
+          "不推断护照账号自动迁移、海外手机号一定可用或可免核身份。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先说明原登记证件和当前证件类型。无本地号码时，请服务台确认如何更新联系方式。",
+        "「以前办卡用的是护照。现在换成永居证，能先核对原读者档案吗？」"
+      ],
+      "actionable_steps_en": [
+        "Explain which ID you originally used and what you hold now. Ask how to update contact details without a local number.",
+        "“I registered by passport before. Can you check the original record before I switch to my residence card?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断护照账号自动迁移、海外手机号一定可用或可免核身份。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "authority_date": "2024-06-14",
+        "required_existing_identity": "permanent residence card as reader number",
+        "accepted_generations": [
+          "old",
+          "new"
+        ],
+        "passport_auto_migration_confirmed": false
+      },
+      "sources": [
+        {
+          "url": "https://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_9704580.html",
+          "publisher": "广州市文化广电旅游局",
+          "tier": "S1",
+          "excerpt": "市文旅局说明广州图书馆可持护照办证，永居证作为证号的有效读者可使用新旧两款永居证办理自助及服务台业务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r13.services_channels.rail-account-already-used",
+      "domain": "services_channels",
+      "subtopic": "account_recovery",
+      "tags": [
+        "中国铁路12306",
+        "Railway 12306",
+        "证件号码已被注册",
+        "Forgot password",
+        "已核验邮箱"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "12306 提示护照号已注册，但旧手机号收不到短信",
+      "title_en": "12306 says the passport was registered and the old phone is unavailable",
+      "summary_zh": "先判断是不是自己以前的账号。本人注册的可按「忘记密码」页面尝试已核验邮箱。若确非本人注册，按铁路 App 提示或由本人持该注册证件原件到车站售票窗口处理。",
+      "summary_en": "First determine whether the existing account is yours. For your own account try a previously verified email through Forgot Password. If someone else registered the document, follow the railway app prompts or take the original registered ID to a station ticket window in person.",
+      "applicability": {
+        "who": "护照号码已占用的铁路旅客",
+        "when": "无法登录且原手机号不可用",
+        "conditions": [
+          "12306官网账户冲突与找回流程"
+        ],
+        "limitations": [
+          "未经核验的新邮箱不能直接替代旧绑定。窗口可能涉及注销占用账号，先确认影响，不能自动更改车票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若仍有在途订单，向工作人员说明，分开确认账号和已出票记录。",
+        "「我的护照被提示已经注册，原号码不能用了。可以先核对是不是我的旧账号吗？」"
+      ],
+      "actionable_steps_en": [
+        "Mention any upcoming trips. Ask staff to check the account and issued tickets separately.",
+        "“My passport appears registered and my old number is unavailable. Could we first check whether this is my previous account?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未经核验的新邮箱不能直接替代旧绑定。窗口可能涉及注销占用账号，先确认影响，不能自动更改车票。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "service": "12306",
+        "self_recovery": "previously verified email if offered",
+        "conflict_desk": "station ticket counter",
+        "original_registered_id": true
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/onlineBooking.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "铁路网站忘记密码可按页面提示使用已核验邮箱等渠道，身份重复时说明本人原件窗口处理。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/register.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "账号注册问答第6项区分本人注册和非本人注册，后者通过App提示或本人持证到站核查。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r13.services_channels.west-kowloon-passport-fallback",
+      "domain": "services_channels",
+      "subtopic": "in_person_ticketing",
+      "tags": [
+        "香港西九龙站",
+        "West Kowloon",
+        "港铁高铁",
+        "High Speed Rail",
+        "electronic passport"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "没有大陆手机号，香港西九龙买往返高铁票怎么办",
+      "title_en": "Buying a return high-speed rail journey at West Kowloon without a mainland SIM",
+      "summary_zh": "港铁建议因手机号或网络问题无法用 12306 的旅客考虑从香港售票渠道购买往返票。西九龙车站售票机列明电子护照原件，人工柜台要求乘客有效身份证件。",
+      "summary_en": "If phone or network issues block 12306, MTR suggests considering Hong Kong channels for both directions. West Kowloon ticket machines list original electronic passports. Staffed ticket counters require the passenger’s valid ID.",
+      "applicability": {
+        "who": "从香港西九龙出发的跨境旅客",
+        "when": "海外号码不能完成网上购票",
+        "conditions": [
+          "限香港售票渠道，机器必须支持所持证件"
+        ],
+        "limitations": [
+          "普通非电子护照勿假设可用机器。柜台联系方式要求、余票和出入境资格另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带本人有效证件，机器不能读就去人工售票柜台确认往返行程。",
+        "「我的海外号码无法在线购票。可以在香港柜台买去程和回程吗？需要留哪些联系资料？」"
+      ],
+      "actionable_steps_en": [
+        "Bring your valid document. If it cannot be read, ask the staffed desk about both legs.",
+        "“My overseas number isn’t working online. Can I buy both legs here and what contact details do you require?”"
+      ],
+      "pitfalls_or_warnings": [
+        "普通非电子护照勿假设可用机器。柜台联系方式要求、余票和出入境资格另核。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "station": "Hong Kong West Kowloon",
+        "machine_passport": "original electronic passport",
+        "counter": "valid passenger ID",
+        "ticketing_route": "Hong Kong channels"
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/main/cross-boundary-ticket-purchase.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "港铁跨境购票问答列车站人工柜台有效证件要求，西九龙售票机可用电子护照原件。"
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/latest-news/ticketing-via-12306.html/e-ticket.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "港铁提示因号码或网络问题不能使用12306时可考虑香港渠道购买往返车票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r13.services_channels.hsr-family-contact",
+      "domain": "services_channels",
+      "subtopic": "ticket_contact",
+      "tags": [
+        "港铁高铁",
+        "MTR High Speed Rail",
+        "家庭购票",
+        "contact number",
+        "乘车人名单"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "跨境高铁一家人只有一个可用号码，哪些人计入上限",
+      "title_en": "One accepted contact number for a family on cross-boundary high-speed rail",
+      "summary_zh": "港铁购票 FAQ 说明，购票联系号码最多供五名计入限额的乘客登记。未满 18 岁和已满 60 岁不计入限额。乘客各自的身份资料仍须按规则登记核验。",
+      "summary_en": "MTR’s ticketing FAQ allows up to five counted passengers on one accepted contact number. Those under 18 or aged 60 and above are excluded from the count. Each passenger still needs the appropriate identity registration.",
+      "applicability": {
+        "who": "跨境高铁同行家庭",
+        "when": "有一个售票渠道认可且可正常核验的家庭联系号码",
+        "conditions": [
+          "仅为乘车人联系方式规则，非多个实名用户账号共用注册手机号"
+        ],
+        "limitations": [
+          "不代表任意国际区号都支持。儿童免票也要提供身份资料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问渠道是否接受该号码，再分别核对成年人和儿童证件资料。",
+        "「我们只有一个可用联系号码，能否帮我核对哪些人计入人数限制？」"
+      ],
+      "actionable_steps_en": [
+        "Check that the channel accepts your number, then verify each adult’s and child’s documents.",
+        "“We have one usable contact number. Which family members count toward the limit?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不代表任意国际区号都支持。儿童免票也要提供身份资料。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "passenger contact at ticket purchase",
+        "counted_limit": 5,
+        "age_excluded_below": 18,
+        "age_excluded_from": 60,
+        "individual_id_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/main/cross-boundary-ticket-purchase.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "港铁FAQ同一手机号码上限5人，不满18或已满60岁不计入，号码完成核验后无需每次重复。"
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/latest-news/ticketing-via-12306-purchase-ticket.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "英文12306乘客名单说明每位乘客需实名核验，免费乘车儿童也要提供身份资料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r13.services_channels.cx-verified-sign-in",
+      "domain": "services_channels",
+      "subtopic": "account_recovery",
+      "tags": [
+        "国泰会员",
+        "Cathay membership",
+        "Asia Miles",
+        "登录ID",
+        "sign-in ID"
+      ],
+      "cities": [
+        "hongkong",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国泰有我的邮箱，为什么不能用它登录会员账号",
+      "title_en": "Cathay sends email but the address fails as a membership login",
+      "summary_zh": "国泰会员以邮箱或手机号登录，须先验证并设为登录 ID。有订票邮件不代表完成这一步。可用本人会员号尝试登录，之后关联并验证邮箱。",
+      "summary_en": "Cathay requires a verified email or phone number set as a sign-in ID. A booking email alone does not establish that. Try your membership number and then link and verify the email for future sign-ins.",
+      "applicability": {
+        "who": "持国泰会员号、无大陆手机的旅客",
+        "when": "能收邮件但会员登录报错",
+        "conditions": [
+          "国泰会员登录，不涉及改变客票身份"
+        ],
+        "limitations": [
+          "会员号仍需正常认证，不能据此保证账户找回或自动修改订单联系人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先检查登录标识。若只是本次航班通知邮箱不对，进入该订单的管理预订。",
+        "「我可以收到订票邮件。能确认这个邮箱是否已验证并设为会员登录 ID 吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the account sign-in ID first. For this trip’s notifications, open the relevant booking separately.",
+        "“Booking emails arrive. Can you confirm whether this email is verified and set as my member sign-in ID?”"
+      ],
+      "pitfalls_or_warnings": [
+        "会员号仍需正常认证，不能据此保证账户找回或自动修改订单联系人。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "account": "Cathay membership",
+        "email_sign_in_requires": [
+          "verified",
+          "set as sign-in ID"
+        ],
+        "alternative_identifier": "membership number"
+      },
+      "sources": [
+        {
+          "url": "https://www.cathaypacific.com/cx/en_CN/faqs/cathay-membership-programme/sign-in-account-security/sign-in/why-cant-i-use-my-mobile-phone-number-or-email-address-to-sign-in.html",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "国泰中国内地帮助说明邮箱或手机号需验证并设为登录ID，失败可用会员号登录后关联验证。"
+        },
+        {
+          "url": "https://www.cathaypacific.com/cx/en_ID/faqs/manage-your-booking/manage-booking/how-do-i-change-my-contact-information.html",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "订单联系方式在Manage Booking里另行更新。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r13.services_channels.cx-contact-versus-travel-document",
+      "domain": "services_channels",
+      "subtopic": "identity_update",
+      "tags": [
+        "国泰航空",
+        "Cathay Pacific",
+        "Manage Booking",
+        "护照资料",
+        "Contact information",
+        "旅行证件"
+      ],
+      "cities": [
+        "hongkong",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国泰航班换了护照，只改预订邮箱还要做什么",
+      "title_en": "New passport for a Cathay flight after changing the contact email",
+      "summary_zh": "国泰管理预订中，To-do list → Contact information 用于改订单邮箱或手机号。已提交的旅行证件资料要单独检查，在出发前且尚未值机时可在线修订。已值机后该修改功能不可用。",
+      "summary_en": "In Cathay Manage Booking, To-do list → Contact information edits the booking email or phone. Review submitted travel document details separately. Online amendments are available before departure and before check-in. After check-in that edit is unavailable.",
+      "applicability": {
+        "who": "使用国泰管理预订的旅客",
+        "when": "更换护照、旧号码停用或通知邮箱变动",
+        "conditions": [
+          "适用可在国泰管理的预订及已提交的旅行证件字段"
+        ],
+        "limitations": [
+          "不意味着能更换乘机人、改姓名或自动更新签证与入境资料。已值机需向航司确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如没有本地手机，可先核实订单联系人邮箱，再核对护照资料和当前值机状态。",
+        "「我已经值机，发现预订还是旧护照资料。请问应到哪个柜台核验？」"
+      ],
+      "actionable_steps_en": [
+        "If you lack a local phone, check the booking email, passport details and check-in status separately.",
+        "“I’ve already checked in and the old passport details still show. Which counter should verify the change?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不意味着能更换乘机人、改姓名或自动更新签证与入境资料。已值机需向航司确认。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "carrier": "CX",
+        "contact_menu": "To-do list → Contact information",
+        "travel_document_edit_after_checkin": false,
+        "passenger_change_included": false
+      },
+      "sources": [
+        {
+          "url": "https://www.cathaypacific.com/cx/en_ID/faqs/manage-your-booking/manage-booking/how-do-i-change-my-contact-information.html",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "Manage Booking 的 To-do list 中 Contact information 可更新订单手机号及邮箱。"
+        },
+        {
+          "url": "https://www.cathaypacific.com/cx/en_GB/faqs/manage-your-booking/manage-booking/what-should-i-do-if-my-travel-document-details-previously-provided-have-changed-or-are-incorrect.html",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "已提供的旅行证件资料可在出发前通过管理预订修订，完成值机后不可在线修改。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

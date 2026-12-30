@@ -189,9 +189,9 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
         cls.catalog = get_tier1_catalog()
         cls.planner = DualTrackPlanner(catalog=cls.catalog)
 
-    def test_real_tier1_catalog_loads_all_100_city_packs_1920_places_cached_and_versioned(self) -> None:
+    def test_real_tier1_catalog_loads_all_100_city_packs_2525_places_cached_and_versioned(self) -> None:
         self.assertEqual(len(self.catalog.city_keys), 98)
-        self.assertEqual(self.catalog.place_count, 1920)
+        self.assertEqual(self.catalog.place_count, 2525)
         self.assertTrue(self.catalog.catalog_version.startswith('g2c-tier1-catalog.1+'))
         # Read-only cache hit returns the exact same immutable catalog instance
         self.assertIs(get_tier1_catalog(), self.catalog)
@@ -242,18 +242,18 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
                 for ent in res.verified_entities:
                     self.assertTrue(ent.belongs_to_city(city_key))
 
-        # Sparse hotel-only official packs (e.g. Hohhot CN_150100, Xining CN_630100) stay in catalog
-        # while routing multi-day itineraries to metered tier2_amap rather than failing empty-attraction plans.
-        for sparse_ck in ('CN_150100', 'CN_630100'):
-            self.assertIn(sparse_ck, self.catalog.city_keys)
-            self.assertFalse(self.catalog.has_curated_itinerary_coverage(sparse_ck, min_visits=1))
-            sparse_req = DualTrackPlanRequest(
-                plan_id=f'sparse-route-{sparse_ck}',
-                mode='single_city',
-                legs=(DualTrackLegRequest(leg_no=1, city_key=sparse_ck, days=(1, 2)),),
-                pace='relaxed',
-            )
-            self.assertEqual(self.planner.select_track(sparse_req), 'tier2_amap')
+        # Wave-3 enrichment promoted former sparse packs (Hohhot CN_150100, Xining CN_630100) into
+        # curated Tier-1 coverage; non-catalog cities (e.g. Zibo CN_370300) still route to metered tier2_amap.
+        for promoted_ck in ('CN_150100', 'CN_630100'):
+            self.assertIn(promoted_ck, self.catalog.city_keys)
+            self.assertTrue(self.catalog.has_curated_itinerary_coverage(promoted_ck, min_visits=1))
+        uncurated_req = DualTrackPlanRequest(
+            plan_id='uncurated-route-zibo',
+            mode='single_city',
+            legs=(DualTrackLegRequest(leg_no=1, city_key='CN_370300', days=(1, 2)),),
+            pace='relaxed',
+        )
+        self.assertEqual(self.planner.select_track(uncurated_req), 'tier2_amap')
 
         # P1-1: Shared-prefecture packs (dujiangyan->Chengdu CN_510100, yangshuo->Guilin CN_450300)
         # carry ZERO physical duplicates in packed multi-day itineraries and preserve verified GCJ-02 coords.
@@ -1877,7 +1877,7 @@ class R1AdversarialHardeningTests(unittest.TestCase):
             for raw in json.loads(pack_path.read_text(encoding='utf-8')).get('places', ()):
                 if raw.get('category') == 'experience' and raw.get('booking') == 'required':
                     json_exp_req.add(raw['id'])
-        self.assertEqual(len(json_exp_req), 43)
+        self.assertEqual(len(json_exp_req), 62)
         for pid in json_exp_req:
             rec = self.catalog.get(pid)
             assert rec is not None
@@ -1887,7 +1887,7 @@ class R1AdversarialHardeningTests(unittest.TestCase):
             r for r in (self.catalog.get(e.canonical_id) for e in self.catalog.registry._entities.values())
             if r is not None and r.category == 'service' and r.official_booking.needs_passport
         ]
-        self.assertEqual(len(svc_pass), 100)
+        self.assertEqual(len(svc_pass), 151)
 
         hongyadong = self.catalog.get('pl_cq_hongyadong')
         jingshan = self.catalog.get('pl_bj_jingshan')

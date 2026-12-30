@@ -689,6 +689,238 @@
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
       }
+    },
+    {
+      "id": "pl_zhangye_zhangye_w25a_alley",
+      "city": "zhangye",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "山丹艾黎纪念馆",
+      "name_en": "Shandan Rewi Alley Memorial Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "甘肃省张掖市山丹县新城区艾黎大道732号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "山丹县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.shandan.gov.cn/gysd/whly/bwg/202601/t20260121_1500499.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "山丹新城区介绍路易·艾黎事迹的纪念馆。",
+      "intro_short_en": "A biographical museum about Rewi Alley in Shandan’s new district.",
+      "intro_long_zh": "山丹新城区介绍路易·艾黎事迹的纪念馆。以《艾黎精神永放光芒》为基本陈列，覆盖其青年时代和上海岁月。",
+      "intro_long_en": "A biographical museum about Rewi Alley in Shandan’s new district. The core exhibition traces his early years and his time in Shanghai.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zhangye_zhangye_w25a_wall",
+      "city": "zhangye",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "山丹汉明长城博物馆",
+      "name_en": "Shandan Han and Ming Great Wall Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山丹县老军乡硖口村",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "山丹县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.shandan.gov.cn/gysd/whly/bwg/202601/t20260121_1500487.html",
+        "https://www.zhangye.gov.cn/zyszfxxgk/fdzdgknr_5657/ggqsydwxxgk/ggwh/202606/t20260615_1553439.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "硖口村的室内长城展陈点。",
+      "intro_short_en": "A Great Wall museum in Xiakou village.",
+      "intro_long_zh": "硖口村的室内长城展陈点。可了解长城夯筑工具和戍边生活，馆外长城遗址通行条件另查。",
+      "intro_long_en": "A Great Wall museum in Xiakou village. Learn about earth-ramming tools and frontier life. Check access to outdoor ruins separately.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zhangye_zhangye_w25r_policequery",
+      "city": "zhangye",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "张掖市政务服务大厅公安局出入境电话查询窗口",
+      "name_en": "Zhangye Government Service Hall Exit-Entry Telephone Directory Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "张掖市甘州区杏林南路统办三号楼二楼政务服务大厅公安局出入境窗口42至45号",
+      "address_en": "Desks 42–45, Floor 2, Joint Office Building 3, Xinglin South Road, Ganzhou District, Zhangye",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zwfw.gansu.gov.cn/szgs/bszn/index.do?taskCode=11620700013926005N3622009062000&taskHandleItem=11620700013926005N362200906200001"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "公安窗口可查询全省出入境电话，督查科另管监督投诉。",
+      "intro_short_en": "Ask for provincial exit-entry phone numbers. Oversight complaints go to a separate office.",
+      "intro_long_zh": "甘州区市政务大厅公安窗口提供全省出入境电话查询。可拨0936-8360252核实具体业务受理地点。",
+      "intro_long_en": "The police desk provides exit-entry contact numbers for Gansu. Call 0936-8360252 to confirm where your specific application is accepted.",
+      "services_zh": "提供全省出入境查询电话。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zhangye_zhangye_w25s_old_street_gifts",
+      "city": "zhangye",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "“这就是张掖”文创旗舰店",
+      "name_en": "This Is Zhangye Flagship Gift Shop",
+      "aliases_zh": [
+        "这就是张掖文创旗舰店"
+      ],
+      "aliases_en": [],
+      "address_zh": "张掖市张掖老街“这就是张掖”文创旗舰店",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhangye.gov.cn/chzy/zyly/mstc/xbwccp/202602/t20260227_1512377_ghb.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "运营方或市政府公开介绍有地点及商品信息，非实时门店目录。请行前复核。",
+      "subcategory": "heritage_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "张掖老街的文创展销店，可问刺绣、剪纸和夜光杯。",
+      "intro_short_en": "An Old Street shop featuring embroidery, paper cuts and luminous cups.",
+      "intro_long_zh": "张掖老街的文创展销店，可问刺绣、剪纸和夜光杯。政府文创栏目记录马蹄寺石窟主题设计，按完整店名找店。",
+      "intro_long_en": "An Old Street shop featuring embroidery, paper cuts and luminous cups. Look for the full shop name. The city also describes Mati Temple grotto designs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zhangye_zhangye_w25s_zhangbo",
+      "city": "zhangye",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "张博文创店（张掖市博物馆）",
+      "name_en": "Zhangbo Gift Shop in Zhangye Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "张掖市甘州区县府街南段张掖市博物馆内",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhangye.gov.cn/chzy/zyly/mstc/xbwccp/202512/t20251205_1485194.html",
+        "https://www.zhangye.gov.cn/zyszfxxgk/fdzdgknr_5657/ggqsydwxxgk/ggwh/202212/t20221228_961669.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "运营方或市政府公开介绍有地点及商品信息，非实时门店目录。请行前复核。",
+      "subcategory": "museum_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "县府街南段市博物馆内，曾推出魁星点斗玩偶。",
+      "intro_short_en": "Museum shop on southern Xianfu Street known for a Kuixing plush figure.",
+      "intro_long_zh": "县府街南段市博物馆内，曾推出魁星点斗玩偶。博物馆毗邻大佛寺文化广场，先确认当日入馆安排。",
+      "intro_long_en": "Museum shop on southern Xianfu Street known for a Kuixing plush figure. The museum is near the Great Buddha Temple cultural square. Check access before going.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
     }
   ]
 }

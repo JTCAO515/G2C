@@ -7,14 +7,14 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/food-and-allergens.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `936f8e8e5e38338f1aa20d9aea227a17339fdc908830bbdea84ad8cabf6ead03`
-- **Entries**: 139 (9 packs · 101 official_fact · 38 community_experience · S1=101, S2=0, S3=38)
+- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
+- **Domain SHA-256**: `0e4a9dcd2ddf46e5328ff6f259f9ea849fc38b88dfd1790a1d032bad651a815a`
+- **Entries**: 311 (22 packs · 273 official_fact · 38 community_experience · S1=273, S2=0, S3=38)
 - **Latest checked**: 2026-12-30
 
 > **Scope & compliance notice**: Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120.
 
-## Entries (139)
+## Entries (311)
 
 ### Beijing · What else is in chaogan besides liver? (北京炒肝只有肝吗？)
 - **ID**: `cdx_f.food-and-allergens.beijing-chaogan` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -403,6 +403,2549 @@
   - Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item.
 - **Sources**:
   - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/food/sandwich/turkey-bacon-english-muffin/
+
+### Shang Palace, Shangri-La Changchun · Chicken satay and its side (长春香格里拉香宫（西安大路569号）｜沙爹鸡肉串的配食)
+- **ID**: `cdx_f10.food_and_allergens.changchun-satay-pair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: changchun
+- **Summary (EN)**: The Changchun listing pairs chicken satay with shrimp slices. It does not specify whether the satay sauce contains peanuts. Check the side, sauce and frying oil separately.
+- **Summary (ZH)**: 长春香宫的中英文菜单都写鸡肉串配虾片。沙爹一词未交代这份酱的花生配方，所以要把虾片、酱料和炸油分别问清。
+- **Actionable steps**:
+  - Ask “What are the shrimp slices made from? Are there peanuts in the satay sauce, and is the frying oil shared?”
+  - Show staff in Chinese: "虾片是什么原料？沙爹酱有花生吗？炸油是否共用？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 虾片的具体原料和花生使用均须按现场标签确认。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 长春香格里拉香宫（西安大路569号）: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shang-palace/251128_Shang_Palace_2025_new_menu.pdf
+  - [S1] 长春香格里拉: https://www.shangri-la.com/cn/changchun/shangrila/dining/restaurants/shang-palace/
+
+### Huogongdian, Changsha · Where does liquor enter the stinky tofu process? (长沙火宫殿｜火宫殿臭豆腐的酒在蘸水里吗？)
+- **ID**: `cdx_f10.food_and_allergens.changsha-tofu-brine` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: changsha
+- **Summary (EN)**: Huogongdian’s archived method adds liquor to the brine before fermentation. The tofu is later soaked and fried. Declining the tableside sauce would not change the earlier soak.
+- **Summary (ZH)**: 长沙火宫殿档案的制卤环节在发酵前加入曲酒，豆腐随后浸卤、炸制。去掉桌上的辣汁无法改变之前的卤制过程。
+- **Actionable steps**:
+  - Ask “Was liquor used in the brine for this batch? At what stage was it added?”
+  - Show staff in Chinese: "今天这批臭豆腐用的卤水加过曲酒吗？从哪一步开始用的？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 只说明传统工艺，不能给出现售产品酒精浓度。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/1d4ee9a486224861bab1199e81d1c4a2
+
+### Shang Palace, Shangri-La Dalian · Butter pastry and barbecue pork (大连香格里拉香宫（人民路66号）｜黄油酥皮叉烧包)
+- **ID**: `cdx_f10.food_and_allergens.dalian-butter-char-siu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: dalian
+- **Summary (EN)**: The Chinese name puts butter in the pastry. The English description identifies the barbecued meat as pork. Removing the filling would not address butter in the crust.
+- **Summary (ZH)**: 这款点心的中文明确把黄油写在酥皮上，英文说明叉烧为猪肉。只换或去掉肉馅不能解决酥皮的黄油问题。
+- **Actionable steps**:
+  - Ask “Is the pastry made with dairy butter? Are other dim sum options made without butter and pork?”
+  - Show staff in Chinese: "这款酥皮用的是乳制黄油吗？有其他不加黄油和猪肉的点心吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 具体油脂配方要查当批原料，不能代替标签。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 大连香格里拉香宫（人民路66号）: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/dalian_shangrila/dining/restaurants/Shang-Palace/Shang-Palace-Menu-D.pdf
+  - [S1] 大连香格里拉: https://www.shangri-la.com/cn/dalian/shangrila/dining/restaurants/shang-palace/
+
+### Shang Palace, Shangri-La Dalian · Huadiao in a steamed crab option (大连香格里拉香宫（人民路66号）｜珍宝蟹的花雕芙蓉蒸)
+- **ID**: `cdx_f10.food_and_allergens.dalian-crab-huadiao` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: dalian
+- **Summary (EN)**: The Dalian menu offers Dungeness crab stir-fried with ginger and scallion or steamed with Huadiao. The transliteration refers to wine in this option. Ask separately about cooking wine in the stir-fry.
+- **Summary (ZH)**: 大连香宫把珍宝蟹的姜葱炒和花雕芙蓉蒸列为不同做法。英文蒸法保留 Huadiao 音译，不能仅看 steamed 就认为没有用酒。
+- **Actionable steps**:
+  - Ask “Does the steamed option use Huadiao wine? Is wine added to the marinade or wok for the other option?”
+  - Show staff in Chinese: "花雕芙蓉蒸用花雕酒吗？姜葱炒的腌料和锅里也会加酒吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未确认另一做法无酒或成菜残留量。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 大连香格里拉香宫（人民路66号）: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/dalian_shangrila/dining/restaurants/Shang-Palace/Shang-Palace-Menu-B.pdf
+  - [S1] 大连香格里拉: https://www.shangri-la.com/cn/dalian/shangrila/dining/restaurants/shang-palace/
+
+### Shang Palace, Shangri-La Harbin · Butter lettuce with two shrimp ingredients (哈尔滨香格里拉香宫（友谊路555号）｜奶油生菜里的虾酱与虾干)
+- **ID**: `cdx_f10.food_and_allergens.harbin-butter-lettuce` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: harbin
+- **Summary (EN)**: The listing names butter lettuce, dried shrimp and shrimp sauce. The word butter in the lettuce name does not settle which cooking fat was used. The two shrimp components are explicit.
+- **Summary (ZH)**: 店方把“奶油生菜”译为 butter lettuce，并明确写了虾干和虾酱。英文里的 butter 跟着菜名出现，不能单凭这个词判断是否用了乳制黄油。
+- **Actionable steps**:
+  - Ask “Does it use shrimp sauce as well as dried shrimp? What fat do you cook it in?”
+  - Show staff in Chinese: "这道菜除了虾干还有虾酱，对吗？炒制用的是乳制黄油还是其他油？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 只捡去虾干无法排除酱料中的虾；乳成分另核。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 哈尔滨香格里拉香宫（友谊路555号）: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/harbin_shangrila/dining/restaurants/shang-palace/260812_SHAR_ShangPalaceMenu.pdf
+  - [S1] 哈尔滨香格里拉: https://www.shangri-la.com/cn/harbin/shangrila/dining/restaurants/shang-palace/
+
+### Shang Palace, Shangri-La Harbin · Symbols on the potato noodles (哈尔滨香格里拉香宫（友谊路555号）｜麻酱拉皮的三个标记)
+- **ID**: `cdx_f10.food_and_allergens.harbin-potato-noodle-icons` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: harbin
+- **Summary (EN)**: The potato noodles with cucumber and sesame sauce carry G, N and V. This page defines them as gluten, nuts and vegetarian. It does not identify the specific nut or source of gluten.
+- **Summary (ZH)**: 英文将拉皮写成土豆粉条配黄瓜和芝麻酱。该项标 G、N、V，按本页图例分别是含麸质、含果仁、素食。仅从土豆或芝麻不能知道具体来源。
+- **Actionable steps**:
+  - Ask “Which nuts are used? Is the gluten-containing ingredient in the noodles or dressing?”
+  - Show staff in Chinese: "请帮我查一下麻酱拉皮的果仁是哪一种，含麸质的配料在粉条里还是调味汁里？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不把 N 自动解释为花生或芝麻。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 哈尔滨香格里拉香宫（友谊路555号）: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/harbin_shangrila/dining/restaurants/shang-palace/260812_SHAR_ShangPalaceMenu.pdf
+  - [S1] 哈尔滨香格里拉: https://www.shangri-la.com/cn/harbin/shangrila/dining/restaurants/shang-palace/
+
+### Dian Xiang Guan, Jinmao Purelax Lijiang · Peanuts on the pepper lamb chops (丽江金茂隐逸酒店滇香馆｜红河椒香手抓羊排)
+- **ID**: `cdx_f10.food_and_allergens.honghe-lamb-chops` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: The short English title emphasizes lamb chops and pepper. The N icon is broad, but both ingredient lines specify chopped peanuts. Check the seasoning before placing an order.
+- **Summary (ZH)**: 丽江滇香馆的英文标题突出羊排与椒香，中文旁有 N 标记。真正点明种类的是两种语言的配料行，均列花生碎。
+- **Actionable steps**:
+  - Ask “Are the peanuts already mixed into the chilli, ginger and garlic? Can you check the seasoning for another dish?”
+  - Show staff in Chinese: "花生碎已经和辣椒、姜蒜拌好了吗？能不能核实另一款的调料？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未核实可否另调或共用调料容器。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 丽江金茂隐逸酒店滇香馆: https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf
+  - [S1] 丽江金茂隐逸酒店: https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining
+
+### Hehua, Jiangjin, Chongqing · Jiangjin rice candy and a change of fat (重庆江津荷花牌｜荷花牌米花糖的旧配方与换油)
+- **ID**: `cdx_f10.food_and_allergens.jiangjin-oil-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: chongqing
+- **Summary (EN)**: The Hehua profile describes rendered lard in earlier Jiangjin rice candy and a later switch to palm oil by the company. Neither historical statement identifies the fat in a specific packet today.
+- **Summary (ZH)**: 重庆江津荷花牌档案说，早期江津米花糖使用熟猪油，后来企业试验用棕榈油替代。两种说法有历史先后，米花糖的英文简称无法识别你手上是哪一版。
+- **Actionable steps**:
+  - Ask “May I check the manufacturer and ingredients on this pack? Does this batch use lard?”
+  - Show staff in Chinese: "能看一下我手上这包米花糖的配料和生产商吗？这批还有猪油吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不按历史换油记录承诺现售各款或其他江津品牌无猪油。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f18829066a5d4fd2a39c8fe4df7c4948
+
+### Dian Xiang Guan, Jinmao Purelax Lijiang · What the menu means by dairy cake (丽江金茂隐逸酒店滇香馆｜腊肉夹乳饼里的 dairy cake)
+- **ID**: `cdx_f10.food_and_allergens.lijiang-rubing` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: In this truffle and cured meat dish, the English “dairy cake” is 乳饼. The Chinese note describes a cheese made by the Bai people in Dali. It does not name the source animal for the milk.
+- **Summary (ZH)**: 丽江滇香馆把黑松露诺邓腊肉夹乳饼中的乳饼写作 dairy cake，同页中文注释说明是云南大理白族制作的一种奶酪。这里的 cake 不能按普通糕点理解。
+- **Actionable steps**:
+  - Ask “Which milk is used for the cheese? Is it already layered and steamed with the cured meat?”
+  - Show staff in Chinese: "这里的乳饼用的是什么奶？腊肉和乳饼已经叠好一起蒸了吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未列奶源物种，不按云南地区其他菜品推定羊奶。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 丽江金茂隐逸酒店滇香馆: https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf
+  - [S1] 丽江金茂隐逸酒店: https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining
+
+### Shang Palace, Shangri-La Wuhan · Conflicting bun and shrimp dumpling labels (武汉香格里拉香宫（建设大道700号）｜港式蜜汁叉烧包的英文为何写虾饺？)
+- **ID**: `cdx_f10.food_and_allergens.wuhan-bun-mismatch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: On page 12 the Chinese name says barbecue pork buns with a pork icon, while the English line describes shrimp dumplings. Red rice shrimp dumplings appear separately on page 13. Check the order with staff before choosing.
+- **Summary (ZH)**: 这份菜单第12页的六件点心中文写叉烧包，旁有含猪肉标识，英文却指向红米虾饺。第13页另有红米脆皮虾饺。不能靠其中一行判定实际出品。
+- **Actionable steps**:
+  - Ask “Could you check which six-piece dish this is and whether it contains pork or shrimp?”
+  - Show staff in Chinese: "请核对第12页这份六件点心的出品和内馅。到底是叉烧包还是虾饺？猪肉和虾分别有没有？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未确认是排版问题、翻译问题还是实际配方差异。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉香格里拉香宫（建设大道700号）: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/wuhan_shangrila/dining/restaurants/shang-palace/240510_Shang-Palace-Meun.pdf
+  - [S1] 武汉香格里拉: https://www.shangri-la.com/cn/wuhan/shangrila/dining/restaurants/shang-palace/
+
+### Shang Palace, Shangri-La Wuhan · Chicken soup with fish maw and a pork icon (武汉香格里拉香宫（建设大道700号）｜松茸花胶炖竹丝鸡的两层提示)
+- **ID**: `cdx_f10.food_and_allergens.wuhan-chicken-fish-maw` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: This Wuhan chicken soup lists fish maw, the English counterpart to 花胶. A pork icon adds a separate warning without identifying which component uses pork.
+- **Summary (ZH)**: 武汉香宫这款鸡汤的英文明确有 fish maw，对应花胶。旁边还有含猪肉图标，汤名没有说明猪肉具体用在哪一步。
+- **Actionable steps**:
+  - Ask “Is the fish maw simmered in the same broth? Which ingredient accounts for the pork icon?”
+  - Show staff in Chinese: "花胶和鸡汤一起炖吗？猪肉标记对应哪种原料？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能把猪肉标识具体化为猪骨、火腿或猪油。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉香格里拉香宫（建设大道700号）: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/wuhan_shangrila/dining/restaurants/shang-palace/240510_Shang-Palace-Meun.pdf
+  - [S1] 武汉香格里拉: https://www.shangri-la.com/cn/wuhan/shangrila/dining/restaurants/shang-palace/
+
+### Shang Palace, Shangri-La Wuhan · Pork icon on the durian pastry (武汉香格里拉香宫（建设大道700号）｜荷塘莲藕榴莲酥的猪肉标识)
+- **ID**: `cdx_f10.food_and_allergens.wuhan-durian-pork-icon` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: Both names highlight lotus root and durian. The pork symbol beside the pastry adds information that neither title gives. Ask which part of the pastry it concerns.
+- **Summary (ZH)**: 英文名只突出莲藕和榴莲，中文品名也未写肉，但菜单在这份酥点旁标了含猪肉。要确认的是酥皮和馅料分别用了什么。
+- **Actionable steps**:
+  - Ask “Does the symbol refer to lard in the pastry or pork in the filling?”
+  - Show staff in Chinese: "这个猪肉标记是指酥皮用了猪油，还是馅里有猪肉？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 图标不能证明是哪种猪肉原料。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉香格里拉香宫（建设大道700号）: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/wuhan_shangrila/dining/restaurants/shang-palace/240510_Shang-Palace-Meun.pdf
+  - [S1] 武汉香格里拉: https://www.shangri-la.com/cn/wuhan/shangrila/dining/restaurants/shang-palace/
+
+### Shang Palace, Shangri-La Wuhan · Broth on the vegetable page (武汉香格里拉香宫（建设大道700号）｜时蔬的 Broth 图标)
+- **ID**: `cdx_f10.food_and_allergens.wuhan-greens-broth` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: On the seasonal vegetable page, Broth carries the pork icon. The plain sauté, garlic and boiled options carry vegetarian symbols. The menu does not say which pork component the broth uses.
+- **Summary (ZH)**: 武汉这份菜单的时蔬页把上汤译为 Broth，旁边是含猪肉标记。清炒、蒜蓉及白灼旁另有素食标记。上汤的具体猪肉成分没有展开。
+- **Actionable steps**:
+  - Ask “What pork ingredient is in the broth? Can you stir-fry the greens with vegetable oil only?”
+  - Show staff in Chinese: "上汤里用的是猪骨、猪油还是其他猪肉原料？清炒可以只用植物油吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能把猪肉图标具体化为猪油，更不能据素食图标认证纯素。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉香格里拉香宫（建设大道700号）: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/wuhan_shangrila/dining/restaurants/shang-palace/240510_Shang-Palace-Meun.pdf
+  - [S1] 武汉香格里拉: https://www.shangri-la.com/cn/wuhan/shangrila/dining/restaurants/shang-palace/
+
+### Shang Palace, Shangri-La Wuhan · Cashews in the prawn dish (武汉香格里拉香宫（建设大道700号）｜宫爆汁大明虾的果仁)
+- **ID**: `cdx_f10.food_and_allergens.wuhan-prawns-cashews` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: The English description of the Bohai prawns explicitly lists cashews. The Chinese name highlights the sauce and prawns. The chilli icon alone misses the nut information.
+- **Summary (ZH)**: 中文菜名“四川宫爆汁炒渤海湾大明虾”没写出果仁种类，英文明确点名腰果。该项旁有辣椒图标，不能只靠图标排除果仁。
+- **Actionable steps**:
+  - Ask “Are the cashews in the sauce or added at the end? Is the wok shared?”
+  - Show staff in Chinese: "请查这份大明虾的腰果是拌进酱里还是最后撒的？共用炒锅吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不要把其他宫保菜常见果仁套用到这道菜。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉香格里拉香宫（建设大道700号）: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/wuhan_shangrila/dining/restaurants/shang-palace/240510_Shang-Palace-Meun.pdf
+  - [S1] 武汉香格里拉: https://www.shangri-la.com/cn/wuhan/shangrila/dining/restaurants/shang-palace/
+
+### Defuxiang, Shaanxi · What is in Shaanxi oil tea? (陕西德富祥｜德富祥油茶)
+- **ID**: `cdx_f10.food_and_allergens.xian-youcha` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: xian
+- **Summary (EN)**: The gloss “oil tea” misses the dry ingredients in Defuxiang’s archive. It lists wheat flour, peanuts, walnuts, 杏仁 and sesame. Check the exact mix on sale.
+- **Summary (ZH)**: 如把油茶直译为 oil tea，容易漏掉干料。德富祥档案的原料举例有小麦粉、花生仁、核桃仁、杏仁和芝麻。无法凭饮品外观区分。
+- **Actionable steps**:
+  - Ask “May I see this mix’s label? Are peanuts and walnuts ground in or added separately?”
+  - Show staff in Chinese: "可以看这款油茶粉的包装吗？花生和核桃是磨在粉里还是另加的？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 历史品牌资料不覆盖全部规格或桂林油茶。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/28b5cebb6da54824a8f5749d4a5c2975
+
+### Lao Cai Ji, Zhengzhou · Cooking wine in the dumpling filling (郑州老蔡记｜蔡记蒸饺的料酒加在哪一步？)
+- **ID**: `cdx_f10.food_and_allergens.zhengzhou-dumpling-wine` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: zhengzhou
+- **Summary (EN)**: The Zhengzhou Lao Cai Ji archive places cooking wine in the minced filling before wrapping and steaming. Skipping a dipping sauce does not address that step.
+- **Summary (ZH)**: 郑州老蔡记的传统做法把料酒与剁好的后腿肉等拌成汤馅，再包制蒸熟。英文只说 steamed dumplings 时，无法看出酒在馅里。
+- **Actionable steps**:
+  - Ask “Does today’s filling use cooking wine? Is there a separately prepared filling without wine?”
+  - Show staff in Chinese: "今天这款馅里拌了料酒吗？有没有单独调的无酒馅？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未测成品酒精，也没有核实其他馅料做法。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/65226b2823624371bf4cc1e9dbee98be
+
+### Shang Palace, Changchun · What is under the steamed crab? (长春香格里拉香宫｜农家肉饼蒸膏蟹的肉饼用什么肉？)
+- **ID**: `cdx_f13.food_and_allergens.changchun-crab-patty` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: changchun
+- **Summary (EN)**: At the Changchun restaurant the English listing identifies minced pork and water chestnut. The Chinese description says juices from the steamed crab seep into the patty. The components cook together.
+- **Summary (ZH)**: 长春店中文写手打肉饼，英文明确列猪肉末和马蹄。中文介绍还说蒸蟹的汁会进入肉饼，不能把它当作两份分开制作的菜。
+- **Actionable steps**:
+  - Ask “Are the crab and pork patty steamed together? Can the crab be made separately from the start?”
+  - Show staff in Chinese: "蟹和猪肉饼已经一起蒸了吗？能否另做一份完全不配肉饼的？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未证实可以分蒸或替换，不外推同品牌其他香宫。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 长春香格里拉香宫: https://www.shangri-la.com/cn/changchun/shangrila/dining/restaurants/shang-palace/
+  - [S1] Shangri-La Changchun: https://www.shangri-la.com/changchun/shangrila/dining/restaurants/shang-palace/
+
+### Shang Palace, Shangri-La Changchun · Toast in the chocolate ice cream dessert (长春香格里拉香宫（西安大路569号）｜朱古力冰淇凌漏奶的英文里还有什么？)
+- **ID**: `cdx_f13.food_and_allergens.changchun-iced-toast` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: changchun
+- **Summary (EN)**: The English description lists fried toast, ice cream and milk. This is more than a drink. Ask staff what flour the toast contains if you avoid wheat.
+- **Summary (ZH)**: 长春香宫手工点心菜单中，这道甜品的英文说明列有炸吐司、冰淇淋和牛奶。不能按饮料理解，避麦需向店员核实吐司用粉。
+- **Actionable steps**:
+  - Ask “Does this dessert include fried toast? Could you check the flour and whether the coating contains egg?”
+  - Show staff in Chinese: "这款漏奶甜品里有炸吐司吗？能看面包配料表，确认面粉种类、是否含小麦及裹液是否含蛋吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 粉种及蛋液是待核问题。英文未写巧克力也不能推断没有。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 长春香格里拉香宫（西安大路569号）: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shang-palace/251128_Shang_Palace_2025_new_menu.pdf
+  - [S1] 长春香格里拉香宫: https://www.shangri-la.com/cn/changchun/shangrila/dining/restaurants/shang-palace/
+
+### Shang Palace, Shangri-La Changchun · Sauce on poached seasonal greens (长春香格里拉香宫（西安大路569号）｜白灼时令蔬菜的英文多写了什么？)
+- **ID**: `cdx_f13.food_and_allergens.changchun-seasonal-greens` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: changchun
+- **Summary (EN)**: The Changchun dim sum menu pairs poached seasonal vegetables with homemade soy sauce. Poaching describes the cooking method. Ask about the finish and check any base sauce labels for wheat.
+- **Summary (ZH)**: 长春香宫的手工点心菜单把白灼时令蔬菜配文写为自制豉油。白灼描述烹调方式，没有交代最后的调味。英文没有列酱料内的全部成分。
+- **Actionable steps**:
+  - Ask “Is homemade soy sauce poured over the vegetables? Can it be left off? Could I check the original soy sauce container?”
+  - Show staff in Chinese: "白灼蔬菜会淋自制豉油吗？可以先不淋吗？能看调汁用的酱油原包装吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未核实酱料品牌、是否含小麦或能否单独盛放。不能套用其他酿造企业的档案。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 长春香格里拉香宫（西安大路569号）: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/changchun_shangrila/dining/restaurants/shang-palace/251128_Shang_Palace_2025_new_menu.pdf
+  - [S1] 长春香格里拉香宫: https://www.shangri-la.com/cn/changchun/shangrila/dining/restaurants/shang-palace/
+
+### Shang Palace, Dalian · What is in the second lobster preparation? (大连香格里拉香宫｜乾坤双味小红龙的芙蓉底是什么？)
+- **ID**: `cdx_f13.food_and_allergens.dalian-dual-lobster` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: dalian
+- **Summary (EN)**: Shang Palace Dalian pairs typhoon-shelter style lobster with a second preparation. Its English description specifies egg white in the lobster base. Check how the two portions are cooked and plated.
+- **Summary (ZH)**: 大连香宫中文列避风塘风味和龙虾汤芙蓉底。英文把后者的蛋清写了出来。即使只想吃避风塘那一部分，也要先问同盘摆放和备餐方式。
+- **Actionable steps**:
+  - Ask “Is the base made with egg white? Could you make just the other style and check its coating?”
+  - Show staff in Chinese: "芙蓉底是不是用蛋清做的？能只做避风塘那款，并核对它的裹粉吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未确认另一种做法的裹粉或能否单点。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 大连香格里拉香宫: https://www.shangri-la.com/cn/dalian/shangrila/dining/restaurants/shang-palace/
+  - [S1] Shangri-La Dalian: https://www.shangri-la.com/dalian/shangrila/dining/restaurants/shang-palace/
+
+### Duyichu, Beijing · The pleated shaomai wrapper (北京前门都一处｜烧麦花边皮是米皮吗？)
+- **ID**: `cdx_f13.food_and_allergens.duyichu-wrapper` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: beijing
+- **Summary (EN)**: The Qianmen Duyichu archive describes high-gluten wheat flour for the dough and flour dusting during pleating. Switching fillings alone does not change the wrapper.
+- **Summary (ZH)**: 北京前门都一处的工艺写明烧卖皮首选高筋粉，还说明小麦选料及压花时撒面叠皮。改换馅料不改变所用的面皮。
+- **Actionable steps**:
+  - Ask “Do the wrapper and the dusting flour both use wheat? Could you check the flour bag?”
+  - Show staff in Chinese: "这笼烧麦的皮和压花时撒的粉都是小麦粉吗？可以核对粉袋吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 档案没有给出眼前批次撒粉的具体粉种或其他门店的配方。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/2353fbb174d2440d93e867813c10a3e8
+
+### Guishunzhai, Tianjin · Jingbajian beyond the five-kernel filling (天津桂顺斋｜京八件换馅能避开花生油吗？)
+- **ID**: `cdx_f13.food_and_allergens.guishunzhai-assortment` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: tianjin
+- **Summary (EN)**: Guishunzhai lists peanut oil, sesame oil, soybean oil, flour and egg for its pastry assortment. It describes fillings separately. Choosing red bean or date paste does not establish which oil was used in an individual piece.
+- **Summary (ZH)**: 天津桂顺斋档案把花生油、香油、大豆油、面粉和蛋列在京八件整体配方的主要原料中。八类馅料另列。换成豆沙或枣泥不能证明所用油脂发生变化。
+- **Actionable steps**:
+  - Ask “Can you check the dough and filling for each flavor? Where is peanut oil used, and does the dough contain egg?”
+  - Show staff in Chinese: "能按单个口味核对面皮和馅料吗？花生油具体用在哪里？面皮有没有蛋？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 档案未逐款说明花生油在饼皮还是馅、也没说每一块均有花生油。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/31a8c7e1b7e74830b1bdc00670c3fab1
+
+### Huang Tian Yuan, Suzhou · Color cues in rice cakes (苏州黄天源｜黄色糕团只是南瓜上色吗？)
+- **ID**: `cdx_f13.food_and_allergens.huangtianyuan-colors` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: suzhou
+- **Summary (EN)**: A 2015 Suzhou profile mentions egg yolk and pumpkin in yellow cakes, and sesame and bean paste in black ones. Use color to decide what to ask, not to identify a current recipe.
+- **Summary (ZH)**: 苏州官方2015年介绍的黄天源糕团中，黄色举例包括鸡蛋黄和南瓜，黑色举例有芝麻和豆沙。颜色可以提示追问方向，无法识别眼前这一批。
+- **Actionable steps**:
+  - Ask “Does today’s yellow cake use yolk? Does the black one use bean paste, sesame or both?”
+  - Show staff in Chinese: "今天这款黄糕加蛋黄了吗？黑色这款是豆沙、芝麻还是两种都有？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 历史介绍不能证明当前任何特定颜色一定含有或不含某成分。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 苏州市公共信用信息中心: https://credit.suzhou.gov.cn/news/show/20662.html
+
+### Kaorouwan, Beijing · Marinade before the grill (北京烤肉宛｜炙子烤肉不蘸汁，肉片预先调味了吗？)
+- **ID**: `cdx_f13.food_and_allergens.kaorouwan-marinade` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: beijing
+- **Summary (EN)**: Kaorouwan’s documented method marinates the sliced meat before grilling. Cooking it yourself or skipping a table dip leaves the marinade unresolved. The archive does not give its full composition.
+- **Summary (ZH)**: 烤肉宛的工艺将调烤肉汁、腌肉列为烤制前的环节。即使自己在炙子上烤，也要在拿肉前问腌料。档案没有展开汁料成分。
+- **Actionable steps**:
+  - Ask “Is the meat pre-marinated? Could you check the marinade for cooking wine, soy sauce or sesame?”
+  - Show staff in Chinese: "肉端上来之前腌过了吗？烤肉汁里有料酒、酱油或芝麻吗？能查原料吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 所问酒、酱油及芝麻均未被资料证实；不保证能提供未腌肉。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/71673dbb4a794fa6925e128015704770
+
+### Dengta, Qingdao · Wheat in Dengta soy sauce (青岛灯塔｜灯塔酱油中的小麦是在哪一步加入的？)
+- **ID**: `cdx_f13.food_and_allergens.qingdao-dengta-wheat` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: qingdao
+- **Summary (EN)**: The Qingdao Dengta profile describes mixing processed soybeans with roasted wheat flour before starter production. If the menu just says soy sauce, identify the actual bottle and formulation.
+- **Summary (ZH)**: 青岛灯塔的档案工艺是把处理过的脱脂大豆和焙炒破碎的熟小麦粉混合后制曲。菜单可能只写酱油，需先确认后厨用的品牌与规格。
+- **Actionable steps**:
+  - Ask “Which soy sauce do you use? Can I check the bottle for wheat and allergen statements? Is it in the marinade too?”
+  - Show staff in Chinese: "厨房用的是哪款酱油？能看瓶身配料里的小麦和过敏提示吗？腌料里也用了它吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能据品牌工艺推断每个产品或餐馆都用同一款，更不能推算成品麸质含量。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/e76f8369564142b7afd377d0050546d5
+
+### Shaguoju, Beijing · What does white meat mean in this casserole? (北京砂锅居｜砂锅白肉的 white meat 是禽肉吗？)
+- **ID**: `cdx_f13.food_and_allergens.shaguoju-white-meat` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: beijing
+- **Summary (EN)**: At Shaguoju in Beijing, the city’s English guide identifies the casserole as boiled pork. A literal translation of 白肉 as white meat can misleadingly suggest poultry.
+- **Summary (ZH)**: 北京砂锅居的白肉与禽肉无关。老字号资料把白煮猪肉与招牌白肉联系起来，市政府英文餐饮页直接写的是砂锅煮猪肉。
+- **Actionable steps**:
+  - Ask “Is this pork? If I choose another dish, will it use the same meat stock?”
+  - Show staff in Chinese: "砂锅白肉是猪肉吧？如果换别的菜，汤底也会用这锅肉汤吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅核该店招牌菜，不外推其他餐厅所有叫白肉的菜。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/af40b7b3a5144ab2ac3191aff44623b1
+  - [S1] 北京市政府英文网站: https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908367.html
+
+### Shanghai Lao Fan Dian · Frying oil versus glaze on river shrimp (上海老饭店｜油爆鲜河虾的炸油和收汁如何分开查？)
+- **ID**: `cdx_f13.food_and_allergens.shanghai-river-shrimp-sauce` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai Lao Fan Dian’s account describes peanut oil for frying, Shaoxing wine and soy sauce in the glaze, and sesame oil at the finish. It also describes later seasoning changes. Verify the current preparation stage by stage.
+- **Summary (ZH)**: 上海老饭店的工艺示例先用花生油爆虾，再以绍酒、姜汁、酱油等调汁，最后还用麻油。档案又介绍了改用多种酱油与糖类的版本，当前做法要分步问。
+- **Actionable steps**:
+  - Ask “What oil is used for frying today? Does the glaze use Shaoxing wine? Is sesame oil added at the end?”
+  - Show staff in Chinese: "今天爆虾用什么油？调汁放绍酒吗？最后还会淋麻油吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 品牌改良说明不确认今日炸油及酒精残留，不能用去汁代替核实炸油。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/333e2763c37040669cb7022d1893106c
+
+### Shanghai Lao Fan Dian · Braised sea cucumber beyond the seafood (上海老饭店｜虾籽大乌参看不到肉也要问哪几步？)
+- **ID**: `cdx_f13.food_and_allergens.shanghai-sea-cucumber-soak` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: shanghai
+- **Summary (EN)**: The restaurant’s documented method soaks sea cucumber in a meat braising liquid and uses lard to make scallion oil. Meat stock, Shaoxing wine and dried shrimp roe also appear. Skipping the final oil leaves the earlier soak unresolved.
+- **Summary (ZH)**: 上海老饭店的虾籽大乌参工艺先把乌参浸在红烧肉卤中，另以猪油做葱油。后续还列肉清汤、绍酒和干虾籽。只去表面葱油无法改变前面的浸泡。
+- **Actionable steps**:
+  - Ask “Has the sea cucumber already soaked in the meat braising liquid? Is the scallion oil made with lard?”
+  - Show staff in Chinese: "乌参是不是已经浸过红烧肉卤？葱油是用猪油熬的吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅限上海老饭店所载工艺，不套用到其他海参菜。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/333e2763c37040669cb7022d1893106c
+
+### Shao Wan Sheng, Shanghai · Yellow rice wine in preserved mud snails (上海邵万生｜邵万生黄泥螺的卤汁与黄酒)
+- **ID**: `cdx_f13.food_and_allergens.shaowansheng-snails` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: shanghai
+- **Summary (EN)**: Shao Wan Sheng’s archived process uses salt, yellow rice wine and a proprietary brine. The short name 黄泥螺 does not spell out the wine. Check the exact pack or deli batch.
+- **Summary (ZH)**: 邵万生老字号档案列食盐、黄酒和秘制卤汁。黄泥螺的简称本身没有写“醉”，但传统制作已经用酒。若购买包装款，需看对应标签。
+- **Actionable steps**:
+  - Ask “Was this batch cured with yellow rice wine? Could you check the brine ingredients for this jar?”
+  - Show staff in Chinese: "这批黄泥螺在腌制时用了黄酒吗？能核对这瓶卤汁的配料吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能据历史工艺推算成品酒精含量，未核实任何无酒版本。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/fcdb8f05af3d47beae29fa903a688a59
+
+### Summer Palace, Shenyang · Boston lobster preparation choices (沈阳香格里拉夏宫｜波士顿龙虾的芝士和汤底选项)
+- **ID**: `cdx_f13.food_and_allergens.shenyang-lobster-sauce` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenyang
+- **Summary (EN)**: Summer Palace in Shenyang lists a cheese and noodle preparation and a separate shelled lobster option steamed with shrimp soup. Check the cooking method as well as the main seafood.
+- **Summary (ZH)**: 沈阳夏宫菜单把芝士伊面焗和去壳虾汤蒸列为不同的龙虾做法，英文也分别列芝士和虾汤。点龙虾时需要指定做法，不能只说不要芝士。
+- **Actionable steps**:
+  - Ask “Are baked lobster with cheese noodles and shelled lobster steamed with shrimp soup separate options? Do the other methods use butter, milk or shrimp broth?”
+  - Show staff in Chinese: "请问芝士伊面焗和虾汤蒸是分开的选项吗？其他做法用黄油、奶或虾汤吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未说明其他做法是否无奶或不含虾类调味。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 沈阳香格里拉夏宫: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/shenyang_shangrila/dining/restaurants/summer-palace/20260314_Sp-menu.pdf
+  - [S1] 沈阳香格里拉: https://www.shangri-la.com/cn/shenyang/shangrila/dining/restaurants/summer-palace/
+
+### Cai Zhi Zhai, Suzhou · Clear candy and hidden fillings (苏州采芝斋｜采芝斋脆糖外壳透明，能排除果仁吗？)
+- **ID**: `cdx_f13.food_and_allergens.suzhou-filled-candy` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: suzhou
+- **Summary (EN)**: Suzhou Cai Zhi Zhai describes clear, nut-filled and center-filled varieties in its brittle candy family. The category name alone does not tell you what is inside an individual piece.
+- **Summary (ZH)**: 苏州采芝斋档案将脆性糖分成透明型、填果仁型和夹心型。这个分类说明“脆糖”一词不足以确定内馅，不能仅按外壳颜色或礼盒名选择。
+- **Actionable steps**:
+  - Ask “Could we check each wrapper for nut fillings, other centers and any shared-line notices?”
+  - Show staff in Chinese: "能按这盒里各小袋核一下吗？哪些是填果仁的，夹心又是什么？有没有共线提示？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 指苏州采芝斋，不代替上海同名品牌或当前礼盒的标签。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f79621b8d4e94d06864b35e829dfb997
+
+### Xian De Lai, Shanghai · Pork chop and rice cakes (上海鲜得来｜排骨年糕只去辣酱油够吗？)
+- **ID**: `cdx_f13.food_and_allergens.xiandelai-soy-stages` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: shanghai
+- **Summary (EN)**: The archived method soaks the chop in a mixture before frying and adds spicy sauce at plating. The rice cakes are simmered separately in a liquid containing soy sauce. Skipping the finishing sauce changes only one step.
+- **Summary (ZH)**: 鲜得来的档案分三处写调味。大排先浸浆后炸，装盘浇辣酱油。年糕虽然以大米制成，另在含酱油的汤料里煮软。
+- **Actionable steps**:
+  - Ask “What flour or starch is in the coating? Were the rice cakes cooked with soy sauce? Could you check both sauce labels?”
+  - Show staff in Chinese: "排骨浆料用什么粉？年糕已经用酱油汤煮过了吗？能查两种酱料的标签吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未列浆料粉种及酱料小麦信息，须按门店当天用料核对。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/7d76e6bb6b924f1b984c58fdd1a6ec80
+
+### Pret Hong Kong · Airport cookie and pastry selections (香港 Pret 官方指南｜机场专页两款点心)
+- **ID**: `cdx_f14.food_and_allergens.airport-pastry-p18` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: The page specific to Airport Kitchen and gates 25 and 6 flags milk, egg, wheat and soy for both Queen of Pastries and King of Cookies. The cookie selection additionally names oats and spelt.
+- **Summary (ZH)**: 香港指南机场厨房、25号和6号登机口专页中，两款精选点心均列奶、蛋、小麦和大豆，King of Cookies 另列燕麦和斯佩耳特小麦。
+- **Actionable steps**:
+  - Ask “Which airport assortment is this? May I check the labels for individual pieces?”
+  - Show staff in Chinese: "這盒屬於機場專頁哪一款？可以查單件標籤嗎？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能把组合标示套给每块点心或其他门店。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 香港 Pret 官方指南: https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf
+  - [S1] Pret Hong Kong: https://www.pret.hk/en-HK/allergen-guide
+
+### Starbucks China · Ham and cheese ciabatta (星巴克中国｜火腿芝士恰巴特去芝士)
+- **ID**: `cdx_f14.food_and_allergens.ciabatta-egg` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The slow-roasted ham ciabatta includes an egg patty as well as Gouda. Removing the cheese leaves the egg to address.
+- **Summary (ZH)**: 慢烤火腿芝士恰巴特还夹鸡蛋饼。即使能去高达芝士，也没去掉鸡蛋饼。
+- **Actionable steps**:
+  - Ask “Is it preassembled? Can you check the bread and the egg patty separately?”
+  - Show staff in Chinese: "这款是预先组装的吗？面包和鸡蛋饼的配料能分开查吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能由面包品名推断是否用蛋。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/food/sandwich/slow-roasted-ham-cheese-ciabatta/
+
+### Starbucks China · Caramel Espresso Frappuccino (星巴克中国｜焦糖浓缩咖啡星冰乐去淋酱)
+- **ID**: `cdx_f14.food_and_allergens.espresso-drizzle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The espresso goes into a caramel coffee blend. Caramel drizzle goes over whipped cream. Skipping the drizzle does not establish a sugar-free base.
+- **Summary (ZH)**: 标准做法把浓缩咖啡加入焦糖咖啡星冰乐，另在打发稀奶油上淋焦糖风味酱。不淋酱不代表杯内改成无糖。
+- **Actionable steps**:
+  - Ask “Can you change the caramel base separately from the drizzle?”
+  - Show staff in Chinese: "顶部不淋焦糖酱，杯内的焦糖基底也能调整吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未公布改配后的糖量。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/beverages/frappuccino-blended-beverage/caramel-espresso-frappuccino/
+
+### Starbucks China · JD delivery customization (星巴克中国｜京东外卖改奶与糖浆)
+- **ID**: `cdx_f14.food_and_allergens.jd-options` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The JD delivery announcement describes separate temperature, extraction, milk and syrup options. Changing extraction alone does not confirm a milk or syrup change.
+- **Summary (ZH)**: 品牌发布的京东外卖功能介绍分别列温度、萃取、奶类和风味糖浆。只改萃取方式不能证明已替换奶类或糖浆。
+- **Actionable steps**:
+  - Ask “Can I set the milk and syrup separately for this drink on JD?”
+  - Show staff in Chinese: "这杯在京东下单能分别选奶类和风味糖浆吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 属渠道上线说明，不代表每杯每店都有全部选项。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/about/news/support-jd-mod/
+
+### IKEA China · KORVMOJ veggie hot dog (宜家中国｜素热狗的面包与酱)
+- **ID**: `cdx_f14.food_and_allergens.korvmoj` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: IKEA China describes carrots, lentils and kale in KORVMOJ. Check the bun and condiments separately before treating the assembled order as vegan.
+- **Summary (ZH)**: 宜家中国介绍胡萝卜、小扁豆及羽衣甘蓝制作的 KORVMOJ 素热狗。资料没有逐项列出现场搭配的面包和各款酱。
+- **Actionable steps**:
+  - Ask “Is this KORVMOJ? Do the bun or sauces contain egg or dairy, and can they be served separately?”
+  - Show staff in Chinese: "是这款素肠吗？面包和酱里有蛋奶吗，能分装吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不保证当地门店可换配。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/this-is-ikea/sustainable-everyday/su4-shi2-zhi1-mei3-pub96f89ed1
+
+### Pret Hong Kong · Matcha latte bases (香港 Pret 官方指南｜抹茶饮品换奶怎样读表)
+- **ID**: `cdx_f14.food_and_allergens.matcha-bases-p15` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: The milk matcha flags dairy, the soya version flags soy, and the tiger nut oat version lists oats under cereals containing gluten. Check the exact row after a switch.
+- **Summary (ZH)**: 抹茶牛奶行勾乳，豆奶版勾大豆，虎坚果燕麦奶版在含麸质谷物栏列燕麦。应以最终基底对应的行核对。
+- **Actionable steps**:
+  - Ask “Can we check the carton actually used and the mixing equipment?”
+  - Show staff in Chinese: "能幫我核對實際使用的奶盒和沖調設備嗎？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 门店指南提醒共用设备，不能保证换奶后无过敏原。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+  - 香港 Pret 指南明确提醒，按纯素配方制作的产品也不适合牛奶或鸡蛋过敏者。
+  - Pret Hong Kong says its vegan products are unsuitable for people with milk or egg allergies.
+- **Sources**:
+  - [S1] 香港 Pret 官方指南: https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf
+  - [S1] Pret Hong Kong: https://www.pret.hk/en-HK/allergen-guide
+
+### McDonald’s China · Spicy chicken burger without sauce (麦当劳中国｜麦辣鸡腿堡去酱后的营养值)
+- **ID**: `cdx_f14.food_and_allergens.mcspicy-nutrients` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The mainland burger includes salad dressing. Its six nutrient values refer to a standard serving, not the customized burger or a full allergen panel.
+- **Summary (ZH)**: 官网列生菜、鸡腿肉和沙拉酱。六项营养值按标准单份测算，不能直接当作去酱版数据或过敏原清单。
+- **Actionable steps**:
+  - Ask “Is there a nutrition sheet for the modified burger and an ingredient list for the coating?”
+  - Show staff in Chinese: "去酱版有单独的营养资料吗？裹粉用料能查吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未核实存在定制版数据。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 麦当劳中国: https://www.mcdonalds.com.cn/product/spicy-chicken-filet
+
+### Starbucks China · Mocha Java Chip Frappuccino (星巴克中国｜摩卡可可碎片去奶油)
+- **ID**: `cdx_f14.food_and_allergens.mocha-chip` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Mocha sauce appears in the blend and on top. Removing whipped cream leaves the sauce in the drink and the chocolate pieces to check.
+- **Summary (ZH)**: 标准说明在杯内和顶部都列摩卡酱，顶部另有稀奶油。去奶油不会自动去掉杯内的酱或可可碎片。
+- **Actionable steps**:
+  - Ask “Can you check dairy ingredients in the blended sauce and chips separately?”
+  - Show staff in Chinese: "能分别查一下杯内摩卡酱和可可碎片的乳成分吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未确认酱料含乳与否或能否分开去除。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/beverages/frappuccino-blended-beverage/mocha-java-chip-frappuccino/
+
+### Pret Hong Kong · Protein pots and egg (香港 Pret 官方指南｜蛋菠菜杯与鸡肉毛豆杯)
+- **ID**: `cdx_f14.food_and_allergens.protein-pot-p8` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Egg & Spinach is vegetarian and flags egg. Chicken Soya Bean also flags egg, alongside wheat and soy.
+- **Summary (ZH)**: 蛋菠菜杯标蛋且列为素食，鸡肉毛豆杯也标蛋，另列小麦和大豆。看到鸡肉不代表没有蛋。
+- **Actionable steps**:
+  - Ask “Where is egg used in the chicken and soya bean pot? Can I see the package?”
+  - Show staff in Chinese: "雞肉毛豆杯裡的蛋用在哪裡？可以看包裝嗎？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不承诺拆分预装餐杯。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 香港 Pret 官方指南: https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf
+  - [S1] Pret Hong Kong: https://www.pret.hk/en-HK/allergen-guide
+
+### Pret Hong Kong · Salmon and chicken protein plates (香港 Pret 官方指南｜两款蛋白餐盒的坚果栏)
+- **ID**: `cdx_f14.food_and_allergens.salad-plate-p8` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: The Roasted Salmon Fillet Protein Plate and Chicken & Greens Protein Plate both flag tree nuts. Switching to chicken does not avoid that allergen.
+- **Summary (ZH)**: 烤三文鱼蛋白餐盒与鸡肉蔬菜蛋白餐盒在木本坚果栏都打勾。换主蛋白不能避开这项。
+- **Actionable steps**:
+  - Ask “Which component contains nuts in each box? Can we check today’s labels?”
+  - Show staff in Chinese: "請問兩款的果仁在哪一部分？可以核對今天的配料貼紙嗎？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 矩阵不指明哪一种果仁，不能猜是配酱。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 香港 Pret 官方指南: https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf
+  - [S1] Pret Hong Kong: https://www.pret.hk/en-HK/allergen-guide
+
+### Pret Hong Kong · Soba sauce versus Dijon (香港 Pret 官方指南｜冷面汁和第戎酱)
+- **ID**: `cdx_f14.food_and_allergens.soba-vs-dijon-p8` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Both sauces list wheat and soy. Soba sauce also flags fish. Dijon is marked vegan but still flags wheat and soy.
+- **Summary (ZH)**: 香港表中两款都列小麦和大豆，冷面汁还勾鱼类。第戎酱有纯素标记，换它并不解决小麦或大豆限制。
+- **Actionable steps**:
+  - Ask “Can you check fish, wheat and soy for the two dressings separately?”
+  - 可以分開查冷麵汁（Soba Noodle Sauce）和地庄醬（Dijon Dressing）的魚類、小麥和大豆欄嗎？
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 只比较酱料行，不涵盖整碗。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+  - 香港 Pret 指南明确提醒，按纯素配方制作的产品也不适合牛奶或鸡蛋过敏者。
+  - Pret Hong Kong says its vegan products are unsuitable for people with milk or egg allergies.
+- **Sources**:
+  - [S1] 香港 Pret 官方指南: https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf
+  - [S1] Pret Hong Kong: https://www.pret.hk/en-HK/allergen-guide
+
+### Pret Hong Kong · Hazelnut shot and plant milk (香港 Pret 官方指南｜榛子糖浆另查木本坚果)
+- **ID**: `cdx_f14.food_and_allergens.syrup-nut-p16` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: The Hazelnut Shot is marked vegan and flags tree nuts. A plant milk selection does not change a separate syrup order.
+- **Summary (ZH)**: 榛子糖浆在木本坚果栏打勾，也标纯素。换植物奶不会自动去掉另加的榛子糖浆。
+- **Actionable steps**:
+  - Ask “Could you check the syrup label for nuts and whether pumps are shared?”
+  - Show staff in Chinese: "請核對糖漿瓶身的果仁提示和泵頭是否共用，可以嗎？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能将纯素标记当作无坚果。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+  - 香港 Pret 指南明确提醒，按纯素配方制作的产品也不适合牛奶或鸡蛋过敏者。
+  - Pret Hong Kong says its vegan products are unsuitable for people with milk or egg allergies.
+- **Sources**:
+  - [S1] 香港 Pret 官方指南: https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf
+  - [S1] Pret Hong Kong: https://www.pret.hk/en-HK/allergen-guide
+
+### Hong Kong International Airport · Two airside food courts (香港国际机场｜香港机场预点餐的南北取餐区)
+- **ID**: `cdx_f15.food_and_allergens.hkia-preorder` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Duddell’s is in the south food court and Tasty Congee in the north, both in restricted T1 departures L7. Both listings offer pre-ordering through My HKG or a mobile browser.
+- **Summary (ZH)**: 机场列 Duddell’s 在一号客运大楼离港层 L7 南侧，Tasty Congee 在同层北侧，均为禁区。两页都有 My HKG 或手机浏览器预点餐说明。
+- **Actionable steps**:
+  - Ask “I am landside. Which side is the selected outlet on?”
+  - Show staff in Chinese: "我還在非禁區，請問訂單指定的是南邊還是北邊的店？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 预点不授予通行权限，营业及订单状态另查。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 香港国际机场: https://www.hongkongairport.com/en/shop-dine/dining/duddells
+  - [S1] 香港国际机场: https://www.hongkongairport.com/en/shop-dine/dining/tasty-congee-noodle-wantun-shop
+
+### Hong Kong Airlines · Codeshares and rescheduling (香港航空｜香港航空联运与改期规则)
+- **ID**: `cdx_f15.food_and_allergens.hx-codeshare` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Special meals are for eligible HX-operated flights, excluding special, charter, interline and codeshare flights. A changed or rescheduled ticket cancels the confirmed meal. Reapply if eligible.
+- **Summary (ZH)**: 该服务限香港航空营运，排除特殊、包机、联运及代码共享航班。客票更改或重排后已确认特餐取消，须按新航班重新申请。
+- **Actionable steps**:
+  - Ask “Is the new leg a codeshare, and do I need a fresh request?”
+  - Show staff in Chinese: "改期後這一段是否屬於代碼共享？特餐需要重新申請嗎？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 不凭售票方推断实际承运。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 香港航空: https://content.hongkongairlines.com/en_HK/fly-with-us/inflight-services/Special_Meals_Service
+  - [S1] 香港航空: https://content.hongkongairlines.com/zh_HK/fly-with-us/inflight-services/Special_Meals_Service
+
+### Hong Kong Airlines · Infant and child meal codes (香港航空｜香港航空婴儿与儿童餐代码)
+- **ID**: `cdx_f15.food_and_allergens.hx-infant` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Hong Kong Airlines lists only BBML for infants travelling without a seat and describes that meal as suitable for ages 6 months to 2 years. CHML is for children aged 2–12 and is unavailable to infants. Apply at least 24 hours ahead and confirm age, route and cabin with the airline.
+- **Summary (ZH)**: 香港航空对不占座婴儿仅列 BBML，官网将这款餐描述为适合6个月至2岁。CHML 适合2至12岁儿童，不提供给婴儿。请至少提前24小时申请，按月龄、航线和舱位向航司核实。
+- **Actionable steps**:
+  - Ask “Can you check the baby and child meals separately?”
+  - Show staff in Chinese: "能分別查一下嬰兒餐和兒童餐的確認狀態嗎？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 不外推给其他航司或未核票种。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 香港航空: https://content.hongkongairlines.com/en_HK/fly-with-us/inflight-services/Special_Meals_Service
+  - [S1] 香港航空: https://content.hongkongairlines.com/zh_HK/fly-with-us/inflight-services/Special_Meals_Service
+
+### Hong Kong Airlines · Form versus agent deadlines (香港航空｜香港航空申请表和客服的时限)
+- **ID**: `cdx_f15.food_and_allergens.hx-online` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Contact Hong Kong Airlines or your travel agent at least 24 hours before departure. The form is for departures more than 72 hours away. After online check-in contact airline customer service directly.
+- **Summary (ZH)**: 香港航空一般可在起飞至少24小时前经客服或旅行社申请。英文页的申请表要求距出发超过72小时。已经网上值机应联系香港航空客服。
+- **Actionable steps**:
+  - Ask “Can customer service check my request after online check-in?”
+  - Show staff in Chinese: "已辦網上預辦登機，請問客服能確認我的特別餐膳申請嗎？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 只限符合条件的香港航空营运航班。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 香港航空: https://content.hongkongairlines.com/en_HK/fly-with-us/inflight-services/Special_Meals_Service
+  - [S1] 香港航空: https://content.hongkongairlines.com/zh_HK/fly-with-us/inflight-services/Special_Meals_Service
+
+### China Eastern · Premium cabin entrée selection (中国东方航空｜东航头等公务舱正餐预选)
+- **ID**: `cdx_f15.food_and_allergens.mu-premium` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: This entrée service is for first or business class on China Eastern-operated flights with tickets bought through its site or app. Book one main meal per person from one month to 48 hours before departure. Use 95530 or the special meal channel for child or baby meals.
+- **Summary (ZH)**: 此页面限东航官网或 App 购买的东航客票及东航承运的头等、公务舱。从计划起飞前一个月至48小时前预订，一人一份正餐。儿童和婴儿等特餐另走95530或官网对应入口。
+- **Actionable steps**:
+  - Ask “Is my ticket eligible for entrée selection, and where do I request a child meal?”
+  - Show staff in Chinese: "我的票符合正餐预选吗？儿童餐在哪个入口申请？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 航班变更后原预选失效，不套用到所有特殊餐。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 中国东方航空: https://eb.ceair.com/Food/booking_meal.aspx
+
+### Railway 12306 · Food and delivery receipts (铁路12306｜餐费与配送费的开票入口)
+- **ID**: `cdx_f15.food_and_allergens.rail-preorder-receipts` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Request invoicing at checkout. The merchant issues the food invoice and the platform emails a retrieval code for its delivery invoice. Train-operated meals have no delivery fee. Ask onboard delivery staff for their invoice.
+- **Summary (ZH)**: 12306预订时选择开票并填资料。社会商家开餐食票据，配送费由平台开电子发票，提取码发至邮箱。列车自营餐无配送费，餐费票据向列车配送人员索取。
+- **Actionable steps**:
+  - Ask “Is it train-operated or from a vendor? Where can I retrieve the delivery invoice?”
+  - Show staff in Chinese: "请问这份餐是列车自营还是沿线商家？配送费票据怎么取？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 与铁路电子客票分开，不保证发票语言。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 铁路12306: https://kyfw.12306.cn/otn/gonggao/excater.html
+
+### Sichuan Airlines · Changed flight versus canceling a meal (四川航空｜川航改签后重订与主动退餐)
+- **ID**: `cdx_f15.food_and_allergens.sichuan-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: A ticket change cancels the original request. Rebook in the Sichuan Airlines app if eligible. For a meal-only cancellation, use My Orders more than 48 hours ahead or contact 95378 or online support.
+- **Summary (ZH)**: 行程变更或改签会自动取消原特餐。新票符合条件可在川航 App 重订。单独退餐需在计划起飞前48小时以外到我的订单办理，无法操作联系95378或在线客服。
+- **Actionable steps**:
+  - Ask “Is the meal confirmed again on my new ticket?”
+  - Show staff in Chinese: "新票上的特餐已重新确认了吗？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 成都重庆晚订例外不能套用于退订。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 四川航空: https://serviceapp.sichuanair.com/views/staticinfo/staticb3cb3c438bc847e48d98414d75b24d9a.html
+
+### Sichuan Airlines · Separate legs and Beijing time (四川航空｜川航联程的配餐如何分段)
+- **ID**: `cdx_f15.food_and_allergens.sichuan-connection` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Select each Sichuan-operated leg separately. Convert overseas departure dates and times to Beijing time. Snack-only and no-meal legs do not qualify.
+- **Summary (ZH)**: 川航实际承运联程逐段计算、逐段点选。境外起飞须换算北京日期和时间，只有小食品、干点或不配餐的航班不提供特餐。
+- **Actionable steps**:
+  - Ask “Could you check each leg’s catering using Beijing time?”
+  - Show staff in Chinese: "请按北京时间帮我核对两段各自的配餐标准好吗？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 不能按总飞行时长推定两段都有餐。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 四川航空: https://serviceapp.sichuanair.com/views/staticinfo/staticb3cb3c438bc847e48d98414d75b24d9a.html
+
+### Sichuan Airlines · Combining meal services (四川航空｜川航付费餐与特餐能叠加吗？)
+- **ID**: `cdx_f15.food_and_allergens.sichuan-stack` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: One meal per passenger per flight. Green flight, meal replacement, paid orders and special meals cannot be combined. A confirmed special meal replaces the standard one. Infants are excluded from this service.
+- **Summary (ZH)**: 川航每位旅客每个航班限一份。绿色飞行、更换餐食、付费点餐、特殊餐食不能叠加。特餐办成后不保留标配，婴儿旅客不适用此服务。
+- **Actionable steps**:
+  - Ask “How should I handle my paid order before requesting a special meal?”
+  - Show staff in Chinese: "我已有付费餐，改特餐前需要怎么处理原订单？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 未说明付费餐必能退款。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 四川航空: https://serviceapp.sichuanair.com/views/staticinfo/staticb3cb3c438bc847e48d98414d75b24d9a.html
+
+### Sichuan Airlines · Chengdu and Chongqing timing (四川航空｜川航线上关闭后还能申请吗？)
+- **ID**: `cdx_f15.food_and_allergens.sichuan-window` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Online booking opens ten days before scheduled departure and closes 48 hours ahead on eligible Sichuan-operated meal flights. From Chengdu CTU or TFU and Chongqing, contact 95378 or online support up to the 24-hour cutoff.
+- **Summary (ZH)**: 符合正餐标准的川航实际承运航班，计划起飞前10日开放，线上提前48小时截止。成都双流、天府及重庆出港可联系95378或在线客服，延至提前24小时。
+- **Actionable steps**:
+  - Ask “Could you check special meal availability from Tianfu?”
+  - Show staff in Chinese: "这是天府出港，能人工核实特餐余量吗？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 仅出港例外，不按到达地判断。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 四川航空: https://serviceapp.sichuanair.com/views/staticinfo/staticb3cb3c438bc847e48d98414d75b24d9a.html
+
+### Shenzhen Airlines · Check-in blocks meal booking (深圳航空｜深航值机后申请特餐)
+- **ID**: `cdx_f15.food_and_allergens.zh-checkin` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: This agreement covers special meals for religious or medical needs on eligible Shenzhen Airlines flights. Requests, changes and cancellations require at least 24 hours’ notice. If already checked in, ask the airline about reversing check-in and any effect on the seat before requesting a meal.
+- **Summary (ZH)**: 深航符合条件的票，预订、修改、取消均须至少提前24小时。已值机不能订，协议要求先取消值机。先向航司确认可否操作及对座位的影响。
+- **Actionable steps**:
+  - Ask “What would reversing check-in mean for my seat and meal deadline?”
+  - Show staff in Chinese: "请先解释取消值机对座位的影响，我还来得及申请特餐吗？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 不能代撤值机，不能保证保留座位。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 深圳航空: https://mobile.shenzhenair.com/file/tscs.html
+
+### Shenzhen Airlines · Duration and intermediate stops (深圳航空｜深航两小时和经停航班)
+- **ID**: `cdx_f15.food_and_allergens.zh-duration` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: This Shenzhen Airlines service covers special meals for religious or medical needs. Flights must be marketed and operated by Shenzhen Airlines, last more than two hours and span a meal period. Flights with an intermediate stop are excluded.
+- **Summary (ZH)**: 深航这项特餐服务面向因宗教信仰或医疗原因有需要的旅客。航班须挂深航航班号、由深航实际承运、飞行超过两小时且跨过早午晚餐时段之一。经停航班暂不支持。
+- **Actionable steps**:
+  - Ask “Is this a through flight with a stop, and do duration and meal period qualify?”
+  - Show staff in Chinese: "这是经停航班吗？实际飞行时间和餐段符合吗？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 整两小时不满足超过两小时。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 深圳航空: https://mobile.shenzhenair.com/file/tscs.html
+
+### Shenzhen Airlines · Which add-on keeps the original meal? (深圳航空｜深航哪种加购保留原餐？)
+- **ID**: `cdx_f15.food_and_allergens.zh-retain` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: In the Shenzhen Airlines app or WeChat mini program, 云享星厨 is an extra paid meal that keeps the original. 心享升级 and special meals replace it. Green dining opts out of food.
+- **Summary (ZH)**: 深航 App 或微信小程序列云享星厨为付费加购，保留原餐。心享升级和特殊餐不保留原餐，绿色餐食是取消用餐。
+- **Actionable steps**:
+  - Ask “Is this an extra or replacement, and will the original remain?”
+  - Show staff in Chinese: "请确认我选的是加购还是替换，原餐还保留吗？"
+  - Special requests do not guarantee protection from cross-contact.
+- **Pitfalls / warnings**:
+  - 仅解释产品分类，不表示任一本班可选。
+  - 配餐环境可能存在交叉接触，不能保证过敏原隔离。
+  - Special requests do not guarantee protection from cross-contact.
+- **Sources**:
+  - [S1] 深圳航空: https://www.shenzhenair.com/szair_B2C/specialmeal/meal_init.action
+
+### Shang Garden, Futian Shangri-La, Shenzhen · What wraps the greens? (深圳福田香格里拉香乐园｜马兰头松子百叶卷的百叶)
+- **ID**: `cdx_f17.food_and_allergens.bean-roll-p14` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenzhen
+- **Summary (EN)**: Here the English description identifies bean curd skin, greens and pine nuts. It does not describe beef tripe or identify the dressing.
+- **Summary (ZH)**: 深圳香乐园英文把此处百叶写作豆皮，卷中还列马兰头和松子。不能误当牛百叶，也不能只看蔬菜就忽略松子。
+- **Actionable steps**:
+  - Ask “Is the wrapper made from tofu? Are the pine nuts already mixed in, and what dressing is used?”
+  - Show staff in Chinese: "百叶是豆制品吗？松子已经和马兰头拌好了吗？调味汁用什么？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能由菜名推出整卷纯素。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 深圳福田香格里拉香乐园: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/shenzhen_futianshangrila/dining/restaurants/shang-garden/260121_SLFT_SGMenu.pdf
+  - [S1] 深圳福田香格里拉香乐园: https://www.shangri-la.com/cn/shenzhen/futianshangrila/dining/restaurants/shang-garden/
+
+### Shang Garden, Futian Shangri-La, Shenzhen · Fish head with other seafood (深圳福田香格里拉香乐园｜鱼头佛跳墙只含鱼吗？)
+- **ID**: `cdx_f17.food_and_allergens.buddha-fish` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenzhen
+- **Summary (EN)**: The hotel pairs silver carp head with sea cucumber and abalone. Check the braising liquid even if only the fish will be served.
+- **Summary (ZH)**: 香乐园的介绍把鲢鱼头与葱烧海参、鲍鱼搭配。若能吃鱼但避开鲍鱼，不能只认鱼头二字。
+- **Actionable steps**:
+  - Ask “Do you cook the fish with abalone, and is there abalone sauce in the liquid?”
+  - Show staff in Chinese: "鱼头与鲍鱼同锅吗？酱汁中还有鲍汁吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未核实是否用鲍汁或能分锅。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 深圳福田香格里拉香乐园: https://www.shangri-la.com/cn/shenzhen/futianshangrila/dining/restaurants/shang-garden/
+
+### Diao Mei Clay Pot Rice Noodles · Diao Mei toppings (刁妹砂锅米线｜刁妹米线换风味还是换配菜)
+- **ID**: `cdx_f17.food_and_allergens.diaomei-toppings` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chongqing
+- **Summary (EN)**: Flavour options are separate from toppings including squid, beef and intestine. Choosing beef does not establish separation of stock or ladles.
+- **Summary (ZH)**: 资料将红油、椒麻和香油风味与肥肠、牛肉、鱿鱼等可选配菜分开列。去掉鱿鱼不说明汤底或汤勺与海鲜分开。
+- **Actionable steps**:
+  - Ask “Can I choose beef only? Are the broth and ladles also used for squid orders?”
+  - Show staff in Chinese: "能只加牛肉吗？汤底和汤勺是否也用于鱿鱼米线？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未确认可单独起锅。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 重庆市九龙坡区政府: https://www.cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html
+
+### Shang Garden, Futian Shangri-La, Shenzhen · Two components in the ginger dessert (深圳福田香格里拉香乐园｜姜汁甜品有哪两种丸子？)
+- **ID**: `cdx_f17.food_and_allergens.ginger-dessert-p32` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenzhen
+- **Summary (EN)**: Shang Garden lists black sesame glutinous dumplings alongside lotus root starch pearls in ginger syrup. Leaving out a garnish does not address the dumplings.
+- **Summary (ZH)**: 香乐园的红糖姜汁甜品同时列黑芝麻汤圆和藕粉丸子。只要求不加表面芝麻，仍没有处理汤圆本身。
+- **Actionable steps**:
+  - Ask “Can I order just the lotus starch pearls? Are the pot and ladle shared with sesame dumplings?”
+  - Show staff in Chinese: "能单点藕粉丸子吗？和芝麻汤圆是不是同锅煮、共用勺？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不保证能分做或汤汁无接触。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 深圳福田香格里拉香乐园: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/shenzhen_futianshangrila/dining/restaurants/shang-garden/260121_SLFT_SGMenu.pdf
+  - [S1] 深圳福田香格里拉香乐园: https://www.shangri-la.com/cn/shenzhen/futianshangrila/dining/restaurants/shang-garden/
+
+### Shang Garden, Futian Shangri-La, Shenzhen · Huaiyang meatball broth (深圳福田香格里拉香乐园｜清炖淮扬狮子头的清汤)
+- **ID**: `cdx_f17.food_and_allergens.lion-head-stock` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenzhen
+- **Summary (EN)**: Shang Garden identifies pork belly in the meatball and clear chicken stock underneath. A translation of meatball alone misses the poultry.
+- **Summary (ZH)**: 深圳福田香乐园写明用五花肉制作，底汤是清鸡汤。只翻译成肉丸会遗漏汤底的禽类。
+- **Actionable steps**:
+  - Ask “Has the meatball been cooked in chicken stock already? Can it be prepared separately before braising?”
+  - Show staff in Chinese: "狮子头是用鸡汤炖好的吗？能否在炖之前单独处理？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能仅靠不盛汤去除烹制时接触。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 深圳福田香格里拉香乐园: https://www.shangri-la.com/cn/shenzhen/futianshangrila/dining/restaurants/shang-garden/
+
+### Liyun Rouyan (Chengtian Lane) · Liyun rouyan components (丽云肉燕（承天巷）｜丽云肉燕的皮和馅)
+- **ID**: `cdx_f17.food_and_allergens.liyun-wrapper` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: quanzhou
+- **Summary (EN)**: The profile names pork in the filling and separately sourced wrappers from Fuzhou. It describes a raw takeaway product. Ask for the wrapper supplier’s label.
+- **Summary (ZH)**: 泉州介绍的肉馅用猪肉，燕皮从福州采购。问外皮时要另外看供应方资料。该店介绍为只卖生肉燕。
+- **Actionable steps**:
+  - Ask “Can I see the wrapper supplier’s ingredients, including starch and any meat?”
+  - Show staff in Chinese: "燕皮供应商的配料表能看吗？里面用什么粉、什么肉？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能用肉馅说明替代皮的标签。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 泉州市政府美食专题: https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126962.htm
+
+### Shang Garden, Futian Shangri-La, Shenzhen · Plain wok-fry versus Puning bean paste (深圳福田香格里拉香乐园｜时蔬页生炒与普宁豆酱)
+- **ID**: `cdx_f17.food_and_allergens.puning-lettuce-p27` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shenzhen
+- **Summary (EN)**: The menu distinguishes wok-fried lettuce hearts from lettuce with Puning bean paste. The shorter entry does not disclose every seasoning. Ask about stock and sauces.
+- **Summary (ZH)**: 时蔬栏分别有生炒生菜心和普宁豆酱炒油麦菜。后者英文也明列豆酱。前者没有列全调料，需另问油、汤和酱。
+- **Actionable steps**:
+  - Ask “I avoid bean paste. Can you check the oil, stock and sauces for the lettuce hearts?”
+  - Show staff in Chinese: "我想避开豆酱。生炒生菜心用什么油、汤和酱？可以分别核对吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 没有指定供应商或独立炒锅的证明。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 深圳福田香格里拉香乐园: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/shenzhen_futianshangrila/dining/restaurants/shang-garden/260121_SLFT_SGMenu.pdf
+  - [S1] 深圳福田香格里拉香乐园: https://www.shangri-la.com/cn/shenzhen/futianshangrila/dining/restaurants/shang-garden/
+
+### Qin Ti Hua · Qin Ti Hua broth color (秦蹄花｜秦蹄花奶白汤色能说明加奶吗？)
+- **ID**: `cdx_f17.food_and_allergens.qin-white-soup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chengdu
+- **Summary (EN)**: The guide describes a milky color and a separate dipping sauce. It does not establish whether milk is added to either.
+- **Summary (ZH)**: 资料用奶白形容蹄花汤色，另提秘制蘸碟，未列牛奶成分。汤底与蘸碟要分开查，不能由颜色判断。
+- **Actionable steps**:
+  - Ask “Is milky just the color? Could you check the broth and dip for dairy ingredients?”
+  - Show staff in Chinese: "奶白只是颜色吗？请查汤底和蘸碟里有没有奶粉、奶油或其他乳制品好吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能据此确认含奶或无奶。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 重庆市九龙坡区政府·新都餐饮指南: https://www.cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html
+
+### Qingyazhai (Laodong Road) · Hotpot dipping mixture (清雅斋饭庄（劳动路店）｜清雅斋涮锅蘸料)
+- **ID**: `cdx_f17.food_and_allergens.qingyazhai-dip` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: xian
+- **Summary (EN)**: Qingyazhai’s brand archive lists sesame paste, chive blossom and chilli in the dip. It does not establish the current recipe at the Laodong Road branch. Ask whether sesame is already mixed in, even for a mild order.
+- **Summary (ZH)**: 商务部品牌档案介绍清雅斋涮料有麻酱、韭花和秦椒，未核实劳动路店当前配方。需避芝麻时先问麻酱是否已预调，不辣不代表无芝麻。
+- **Actionable steps**:
+  - Ask “Is sesame paste already mixed in? Can you offer unmixed components?”
+  - Show staff in Chinese: "蘸料已经加麻酱调好了吗？可以分别拿没拌过的原料吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 历史做法不证明劳动路店今天可拆分。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/1dcf1c6892814226b15feeca9fb9281c
+
+### Hao Cheng Cai (Tumen Street) · Quanzhou thick beef soup (好成财牛排（涂门街店）｜点牛肉羹时为什么要问下锅前的调味)
+- **ID**: `cdx_f17.food_and_allergens.quanzhou-thick-soup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: quanzhou
+- **Summary (EN)**: The city guide describes a regional method using cooking wine before adding sweet potato starch and boiling. It does not verify today’s batch at Hao Cheng Cai.
+- **Summary (ZH)**: 泉州专题在介绍好成财时列举一种当地牛肉羹做法，料酒在牛肉入水前调入，然后加地瓜粉。这是地方示例，不能直接认定涂门街当批做法。
+- **Actionable steps**:
+  - Ask “Was wine used before boiling? Is sweet potato starch mixed with another flour?”
+  - Show staff in Chinese: "今天的牛肉羹里，牛肉下锅前用过料酒吗？地瓜粉有混别的粉吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不要将做法套给同店牛排。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 泉州市政府美食专题: https://quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126951.htm
+
+### Yu Zaoyang (Shipingqiao) · Shipingqiao spicy tilapia (渔遭殃（石坪桥店）｜石坪桥渔遭殃的鱼能临上桌去辣吗？)
+- **ID**: `cdx_f17.food_and_allergens.tilapia-stage` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chongqing
+- **Summary (EN)**: The Shipingqiao method coats tilapia with starch, fries it in rapeseed oil and then simmers it in spicy broth. Removing visible chilli comes too late.
+- **Summary (ZH)**: 该店介绍为鱼块裹薄淀粉，以菜籽油炸后入麻辣汤底焖煮。调味在盛盘之前，去掉表面辣椒不能逆转这一步。
+- **Actionable steps**:
+  - Ask “Has it gone into the spicy broth yet? Can it be split before that step? Which starch is used?”
+  - Show staff in Chinese: "鱼已经下麻辣汤了吗？能在这一步前分开做吗？淀粉是哪种？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未列淀粉种类及定制承诺。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 重庆市九龙坡区政府: https://www.cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html
+
+### Tu Ji Ye’er Ba · Tu Ji leaf cakes (涂记叶儿粑｜涂记叶儿粑绿色能判断馅吗？)
+- **ID**: `cdx_f17.food_and_allergens.tu-filling` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chengdu
+- **Summary (EN)**: Tu Ji lists mugwort and vegetable juice cakes and mentions sweet and savory fillings. The wrapper color does not identify the filling or fat.
+- **Summary (ZH)**: 正东街涂记列艾草汁和蔬菜汁叶儿粑，并描述甜咸馅。没有注明哪种外皮固定对应哪种馅，也没列油脂。
+- **Actionable steps**:
+  - Ask “Which juice is used? What filling and cooking fat are inside?”
+  - Show staff in Chinese: "这只是艾草汁还是蔬菜汁的？里面是甜馅还是咸馅？用什么油？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅作点单识别，当批内馅未核。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 重庆市九龙坡区政府·新都餐饮指南: https://www.cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html
+
+### Wu Dao Zhen Potatoes · Fried or boiled potatoes (巫道珍土豆（巫嬢土豆）｜巫嬢土豆可问哪种做法)
+- **ID**: `cdx_f17.food_and_allergens.wu-potato-boil` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chengdu
+- **Summary (EN)**: The Gongyuan Road guide distinguishes fried and boiled potatoes. Ask whether the boiled version receives an oil dressing after cooking.
+- **Summary (ZH)**: 公园路巫道珍土豆的资料分别列油炸耙土豆和煮土豆。想少油可先询问煮的版本，再问拌料是否另放。
+- **Actionable steps**:
+  - Ask “May I order boiled potatoes? What oil is added afterward? Can the dressing come separately?”
+  - Show staff in Chinese: "请问能点煮土豆吗？煮好后拌什么油？调料能另放吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 煮不代表全程无油或纯素。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 重庆市九龙坡区政府·新都餐饮指南: https://www.cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html
+
+### Chen Ji Steamed Beef · Chen Ji steamed beef (陈记蒸牛肉总店｜陈记蒸牛肉的粉)
+- **ID**: `cdx_f17.food_and_allergens.xindu-beef-coating` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chengdu
+- **Summary (EN)**: The Xindu description identifies rice powder carrying meat juices. It does not give the full seasoning or flour blend.
+- **Summary (ZH)**: 新都指南写到粉蒸牛肉用米粉吸收肉汁。这里的粉是蒸肉用料。调味料和米粉是否混入其他粉类，资料未展开。
+- **Actionable steps**:
+  - Ask “Is this pure rice powder? Could you check the seasoning and powder for wheat?”
+  - Show staff in Chinese: "蒸肉米粉是纯米做的吗？可以查一下调料和粉包里有没有小麦吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅限圣谕亭巷陈记的介绍，不代表无麸质。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 重庆市九龙坡区政府·新都餐饮指南: https://www.cqjlp.gov.cn/zwxx/qxdt/202606/t20260618_15763966.html
+
+### GB 7718–2011 · After-opening refrigeration (国家卫生健康委｜常温保存与开封后冷藏)
+- **ID**: `cdx_f18.food_and_allergens.chill-after-opening` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The phrase permits ambient storage before opening and calls for refrigeration afterward. The printed shelf life assumes the stated storage conditions. Look for any separate after-opening limit.
+- **Summary (ZH)**: 附录C.5列“常温保存，开封后需冷藏”为一种标签示例。保质期以标明的储存条件为前提。开封后遵循后半句及具体期限。
+- **Actionable steps**:
+  - Ask “Is there a use-within period after opening as well as refrigeration?”
+  - Show staff in Chinese: "开封后除了冷藏，还标了几天内用完吗？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 示例不能推出所有产品开封后的天数。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf
+
+### GB 7718–2011 · Nested sauce ingredients (国家卫生健康委｜复合配料什么时候可能不展开)
+- **ID**: `cdx_f18.food_and_allergens.compound-sauce` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: GB 7718–2011 section 4.1.3.1.3 covers compound ingredients, excluding compound food additives. Components are normally listed in parentheses. This exception requires a national, industry or local standard and a share strictly below 25% of the food.
+- **Summary (ZH)**: GB 7718—2011第4.1.3.1.3条针对复合配料，不包括复合食品添加剂。通常须在括号中列出原始配料。已有国家、行业或地方标准且加入量小于食品总量25%时可不展开。
+- **Actionable steps**:
+  - Ask “Can we check the original sauce label and allergen notice?”
+  - Show staff in Chinese: "能查一下这款复合酱的原包装和过敏提示吗？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 不据此判断具体商品是否合规。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf
+
+### GB 7718–2011 / GB 7718–2025 · When the new date format applies (国家卫生健康委｜新版一定同时印两个日期吗？)
+- **ID**: `cdx_f18.food_and_allergens.date-label-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Starting 16 March 2027 the new general rule lists production and expiry dates. A shelf life of at least six months or a largest surface of at most 20 square centimetres allows duration and expiry instead. The 2011 general rule uses production date and shelf life.
+- **Summary (ZH)**: GB 7718—2025自2027年3月16日实施。一般列生产日期和保质期到期日；保质期至少6个月，或包装最大表面不大于20平方厘米的情形可仅列保质期和到期日。2011版一般列生产日期和保质期。
+- **Actionable steps**:
+  - Ask “Can you show me the duration and the end date?”
+  - Show staff in Chinese: "能帮我找标的是期限还是到期日吗？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 2026年不能一概要求所有产品使用新格式；另有豁免类别。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf
+  - [S1] 广东省疾控局（国家标准原文）: https://cdcp.gd.gov.cn/attachment/0/593/593527/4773893.pdf
+
+### GB 7718–2011 · Date order on a wrapper (国家卫生健康委｜日期到底日月年还是年月日)
+- **ID**: `cdx_f18.food_and_allergens.date-order` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The 2011 rule uses year-month-day. Other sequences must be identified. 见袋口 points you to the bag opening, not to a particular date format.
+- **Summary (ZH)**: 2011版4.1.7以年月日为顺序，采用其他顺序时应注明。遇到“见袋口”先找所指位置及日期格式。
+- **Actionable steps**:
+  - Ask “Where is the date order explained on the bag?”
+  - Show staff in Chinese: "这个日期的排列顺序写在哪里？能帮我找袋口的说明吗？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 残缺喷码不猜年份。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf
+
+### GB 7718–2011 · Drained weight (国家卫生健康委｜固形物和整罐净含量)
+- **ID**: `cdx_f18.food_and_allergens.drained` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: When solids are the main ingredient in a liquid pack, look for 沥干物 or 固形物. This can be a weight or mass percentage in addition to net content.
+- **Summary (ZH)**: 2011版4.1.5.6针对有固液两相且固体是主要配料的食品，净含量之外另看沥干物或固形物，可标质量或质量分数。
+- **Actionable steps**:
+  - Ask “Is this total net content or drained weight?”
+  - Show staff in Chinese: "这罐标的是连汁净含量还是沥干重量？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 仅当分数和质量基准相同才换算。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf
+
+### GB 7718–2011 · Production versus best-before date (国家卫生健康委｜生产日期与保质期至)
+- **ID**: `cdx_f18.food_and_allergens.made-vs-until` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Under GB 7718–2011 the production date may be final packing or filling. 保质期12个月 is a duration. 保质期至 introduces an end date.
+- **Summary (ZH)**: GB 7718—2011 中生产日期可指形成最终销售单元的包装或灌装日期。“保质期12个月”是时长，“保质期至”后面才是具体截止日期。
+- **Actionable steps**:
+  - Ask “Is this the production date or the end of the shelf life?”
+  - Show staff in Chinese: "这个印码对应生产日期还是保质期到期日？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 没有引导词和完整日期不推断是否过期。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf
+
+### GB 7718–2011 · Grams versus millilitres (国家卫生健康委｜包装写克能当毫升吗？)
+- **ID**: `cdx_f18.food_and_allergens.mass-volume` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Liquids and semi-solid or viscous foods may show mass or volume under the 2011 standard. Solids use mass. Grams and millilitres measure different things.
+- **Summary (ZH)**: 2011版允许液态和半固态或黏性食品按质量或体积表示，固态按质量。克和千克是质量，毫升和升是体积。
+- **Actionable steps**:
+  - Ask “Is this marked by weight or volume? Is a volume given too?”
+  - Show staff in Chinese: "这瓶按重量卖还是按容量卖？有厂家标出的毫升数吗？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 不进行没有换算依据的单位替换。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf
+
+### GB 7718–2011 · Assorted gift boxes (国家卫生健康委｜混装礼盒看哪个日期)
+- **ID**: `cdx_f18.food_and_allergens.mixed-pack` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: A 2011-format assortment can list individual dates. A combined shelf life tracks the earliest expiry. The outer production date can refer to the earliest production or to formation of the sales unit.
+- **Summary (ZH)**: 按2011版4.1.7.2，内件已有日期的组合包装可逐件列日期；统一列时保质期按最早到期件算，生产日期可以是最早生产日或组合销售单元形成日。
+- **Actionable steps**:
+  - Ask “Can we check the individual packs for the earliest end date?”
+  - Show staff in Chinese: "能看每个小袋的日期吗？哪袋先到期？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 不能按最后一个生产日给全部单品延长。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf
+
+### GB 28050–2011 · Serving size versus bottle volume (国家卫生健康委｜每份与每100毫升)
+- **ID**: `cdx_f18.food_and_allergens.portion-basis` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Check the column heading and serving size. For the full bottle multiply the stated nutrient amount by total volume divided by the volume used for the column.
+- **Summary (ZH)**: 2011版6.1允许按每100克、每100毫升或每份可食部等列示；按份时要找份量。按同一单位用整包装量除以标示基准再乘含量。
+- **Actionable steps**:
+  - Ask “Is this per serving or per 100 ml? How many servings are in a bottle?”
+  - Show staff in Chinese: "这列是每份还是每100毫升？一瓶等于几份？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 不可把每100毫升直接当成一瓶。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201111/714fdca49f15450580fc03a2ee3163f9/files/1732844863395_24655.pdf
+
+### GB 28050–2011 · Sodium and NRV (国家卫生健康委｜钠的毫克数和NRV%)
+- **ID**: `cdx_f18.food_and_allergens.sodium-nrv` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The 2011 sodium reference is 2,000 mg. The percentage compares sodium in the labeled portion with that reference. It is not the percentage of the food made of salt.
+- **Summary (ZH)**: 2011版钠以毫克列示，营养素参考值为2000毫克。NRV%是标示基准量中的钠占参考值的比例，不是食品中盐的重量百分比。
+- **Actionable steps**:
+  - Ask “What quantity of food do the sodium number and percentage describe?”
+  - Show staff in Chinese: "这个钠含量和百分比对应多少克食品？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 参考值不是个人饮食建议。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201111/714fdca49f15450580fc03a2ee3163f9/files/1732844863395_24655.pdf
+
+### GB 7718–2011 · Storage vocabulary (国家卫生健康委｜冷藏、冷冻和阴凉干燥)
+- **ID**: `cdx_f18.food_and_allergens.storage-vocab` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: 冷藏 means refrigerate, 冷冻 means freeze, 避光 means protect from light, and 阴凉干燥处 means a cool dry place. Instructions may appear without a heading.
+- **Summary (ZH)**: 2011版附录C.5分别举冷藏、冷冻、避光、阴凉干燥处等例子，贮存说明可以不另加标题。先找完整动词和温度。
+- **Actionable steps**:
+  - Ask “Where are the storage method and temperature range?”
+  - Show staff in Chinese: "请帮我找这包要求的贮存方式和温度范围好吗？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 不要自行补温度或判断已经受热的食品仍能吃。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf
+
+### GB 28050–2011 / GB 28050–2025 · Missing sugars row (国家卫生健康委｜没单列糖是否等于无糖？)
+- **ID**: `cdx_f18.food_and_allergens.sugar-row-change` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The 2011 baseline includes energy, protein, fat, carbohydrates and sodium. The 2025 edition adds saturated fat and sugars to the usual mandatory list from 16 March 2027. A missing row is not a zero value.
+- **Summary (ZH)**: GB 28050—2011的一般必列项是能量、蛋白质、脂肪、碳水化合物和钠。2027年3月16日实施的2025版一般必列项另有饱和脂肪和糖。
+- **Actionable steps**:
+  - Ask “Is a sugars value available, and which label version is this?”
+  - Show staff in Chinese: "有这款产品的糖含量资料吗？能核对营养表版本吗？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 豁免或营养声称情形另核，不能把所有碳水当糖。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201111/714fdca49f15450580fc03a2ee3163f9/files/1732844863395_24655.pdf
+  - [S1] 个旧市人民政府（国家标准附件）: https://www.hhgj.gov.cn/info/13461/674071.htm
+
+### SAMR transition guidance · Transition and existing stock (国家市场监管总局｜实施日后旧包装能否继续卖？)
+- **ID**: `cdx_f18.food_and_allergens.transition-stock` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Early adoption can be disclosed during transition. From 16 March 2027, earlier production may remain on sale until expiry only if labeling does not breach prohibitions, according to SAMR answer 35. Check production date rather than purchase date.
+- **Summary (ZH)**: 实施日是2027年3月16日。过渡期允许提前实施并公开情况。市场监管总局第35问限定，实施前生产且标识不违反禁止性规定的食品可卖到保质期到期日，违反禁止性规定的不能继续销售。
+- **Actionable steps**:
+  - Ask “When was this made, and which labeling rules were used?”
+  - Show staff in Chinese: "请问这是哪天生产的，采用哪版标签？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 仅作读标说明，不判断单件合法性。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家市场监管总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spscs/art/2026/art_9a2980ad60f7459aab4d6f5b9902767b.html
+  - [S1] 国家市场监管总局: https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2025/art_4edcff1e8d894890a012aac1e974c1ff.html
+  - [S1] 上海市市场监督管理局: https://fw.scjgj.sh.gov.cn/shaic/consult%21viewDetail.action?cid=2c984b5f9f124106019f180d12430023
+
+### GB 28050–2011 · Zero reporting thresholds (国家卫生健康委｜营养表的0是否绝对为零)
+- **ID**: `cdx_f18.food_and_allergens.zero-rounding` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Under the 2011 table, up to 0.5 g sugars or 5 mg sodium per 100 g or 100 ml is reported as zero for that nutrient. A per-serving display still has to meet that basis.
+- **Summary (ZH)**: 2011版表1及注b规定按每100克或100毫升看零界限。糖不高于0.5克、钠不高于5毫克时相应标为0；按份列示也要满足这个基准。
+- **Actionable steps**:
+  - Ask “Which basis applies to the zero value? Can I see the ingredients too?”
+  - Show staff in Chinese: "这个零值是按哪个基准标示的？能看配料表吗？"
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Pitfalls / warnings**:
+  - 不将营养值用于排除过敏原。
+  - 标签不能单独排除交叉接触，需按实物批次核实。
+  - Check the actual batch. Labels alone cannot rule out cross-contact.
+- **Sources**:
+  - [S1] 国家卫生健康委: https://www.nhc.gov.cn/sps/c100088/201111/714fdca49f15450580fc03a2ee3163f9/files/1732844863395_24655.pdf
+
+### Guangzhou menu terms · Matching Cantonese menu terms (广州市商务局｜Char Siu 和 Wonton 怎么指给店员)
+- **ID**: `cdx_f19.food_and_allergens.cantonese-transliteration` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: guangzhou
+- **Summary (EN)**: Guangzhou’s official examples match Char Siu to 叉烧 and Wonton to 馄饨. These identify names, not the wonton filling or broth.
+- **Summary (ZH)**: 广州商务局列举规范译名，Char Siu 对应叉烧，Wonton 对应馄饨。两个词只能帮助定位菜品，不能据此判断馄饨内馅或汤底。
+- **Actionable steps**:
+  - Ask “Could you point to the wonton entry? What is the filling, and is char siu added to the soup?”
+  - Show staff in Chinese: "请帮我指一下馄饨这行。里面是什么馅？汤里另外加叉烧吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不代表所有广州餐厅采用同一译法。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 广州市商务局: https://sw.gz.gov.cn/xxgk/jyta/content/post_10945049.html
+
+### Beijing menu guide · What clear noodles actually describes (北京市人民政府外事办公室｜Clear Noodles 不说明粉种)
+- **ID**: `cdx_f19.food_and_allergens.clear-noodles` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: beijing
+- **Summary (EN)**: Beijing’s translation guide renders 川北凉粉 as clear noodles with chilli sauce. That wording gives no starch source, even if a second translation calls it rice noodles.
+- **Summary (ZH)**: 北京外办以川北凉粉为例，英译描述透明粉条及辣椒汁，没有指定制粉原料。遇到其他语种再译成“米粉”，也要回到中文核对。
+- **Actionable steps**:
+  - Ask “Which starch is used? Could you check the chilli dressing separately?”
+  - Show staff in Chinese: "这份凉粉是用哪种淀粉做的？辣椒汁能另外查配料吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 翻译示例不是具体店配方。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 北京市人民政府外事办公室: https://wb.beijing.gov.cn/home/gjjwzx/gjjwyyhj/jsjz/202407/t20240705_3739318.html
+
+### Comet Cafe · Teriyaki pork chop rice and Japanese curry seafood rice (香港迪士尼乐园彗星餐厅｜照烧猪排饭与咖喱海鲜饭如何区分)
+- **ID**: `cdx_f19.food_and_allergens.comet-two-menus` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Both the Japanese and English Comet Cafe pages give two separate examples at the rice station, teriyaki pork chop with scrambled eggs and rice, and baked Japanese curry seafood rice. Check today’s full dish name and ingredients before paying.
+- **Summary (ZH)**: 香港迪士尼彗星餐厅日文及英文页均把照烧猪排配炒蛋饭和日式焗咖喱海鲜饭列为两个套餐示例。不要把猪排当成咖喱饭的配料说明。付款前核对当天餐台、完整菜名和配料。
+- **Actionable steps**:
+  - Ask “Which seafood is in today’s curry? Is the teriyaki pork chop with scrambled eggs a separate combo? Can you check the ingredients and shared equipment?”
+  - Show staff in Chinese: "今天的日式咖喱套餐里有哪些海鲜？照烧猪排和炒蛋是另一款吗？能核实配料和共用器具吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 两页均为菜例，当日餐牌、配料及共用设备须另核。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 香港迪士尼乐园彗星餐厅: https://www.hongkongdisneyland.com/ja/dining/hong-kong-disneyland-park/comet-cafe/
+  - [S1] Hong Kong Disneyland: https://www.hongkongdisneyland.com/en/dining/hong-kong-disneyland-park/comet-cafe/
+
+### Starbucks China · Keeping vanilla while changing sweetness (星巴克中国｜真味无糖香草拿铁能留香草吗？)
+- **ID**: `cdx_f19.food_and_allergens.flavour-sugar` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The mainland description separates flavour from sweetness and gives vanilla latte as an example. No additional sugar does not establish zero total sugars in a milk drink.
+- **Summary (ZH)**: 中国品牌说明将风味与加糖分开，举不额外加糖的香草风味拿铁为例。奶咖的“不另外加糖”不能直接换成整杯总糖零克。
+- **Actionable steps**:
+  - Ask “Can I keep the vanilla flavour and skip added sugar on this particular latte?”
+  - Show staff in Chinese: "想保留香草风味但不另加糖，这杯能把风味和糖浆分开选吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 以当店可选系列为准，不能覆盖所有限定品。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/about/news/starbucks-jay-chou-fantasy-summer-experience/
+
+### Hong Kong Disneyland · App language and booking functions (香港迪士尼乐园｜韩日文点餐与酒店订位)
+- **ID**: `cdx_f19.food_and_allergens.hkdl-app-language` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: The Hong Kong app lists English, both Chinese scripts, Japanese and Korean. Food preordering and hotel table reservations are separate. A special request with a table booking is not a confirmed meal.
+- **Summary (ZH)**: 香港园区应用列简繁中、英、日、韩界面。餐饮预点和酒店餐厅订位是两个功能。订位时提出要求不代表已经点餐或获准改配。
+- **Actionable steps**:
+  - Ask “Is this a food order or a hotel table reservation? Was the change accepted?”
+  - Show staff in Chinese: "我现在操作的是预点餐还是酒店餐厅订位？改配请求确认了吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不保证每个跳转页面同语言或每家支持预点。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 香港迪士尼乐园: https://www.hongkongdisneyland.com/ko/mobile-app/
+
+### Starbucks China · Iced latte or caramel macchiato (星巴克中国｜冰拿铁与冰焦糖玛奇朵的甜味)
+- **ID**: `cdx_f19.food_and_allergens.latte-mark` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The iced latte description treats flavour syrup as optional. The macchiato lists syrup and its iced version also has caramel on top. Ask about both steps.
+- **Summary (ZH)**: 中国站的冰拿铁说明可另加风味糖浆。焦糖玛奇朵标准描述有风味糖浆，冰款顶部另有焦糖线。仅要求不画焦糖线不能确认杯内没有加糖。
+- **Actionable steps**:
+  - Ask “Can I omit the syrup in the drink and the caramel on top separately?”
+  - Show staff in Chinese: "杯内糖浆和表面焦糖线可以分别取消吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未承诺门店接受全部调整。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/coffee-blog/explore-starbucks-cold-coffee/
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/beverages/espresso/caramel-macchiato/
+
+### Joy Longjiang · Russian photo and speech tools (黑龙江省文化和旅游厅｜俄语读菜单与语音追问)
+- **ID**: `cdx_f19.food_and_allergens.longjiang-photo` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: harbin
+- **Summary (EN)**: In Harbin, the provincial guide describes Joy Longjiang with Russian, Korean and Japanese interfaces. Use image translation on a menu and voice translation for follow-up questions.
+- **Summary (ZH)**: 在哈尔滨可按省文旅厅介绍尝试 Joy Longjiang 应用。界面包括俄语、韩语和日语，可拍照识别菜单，也可使用语音翻译继续问店家。
+- **Actionable steps**:
+  - Ask “The translation only shows the name. Could you point to the sauce and ingredients?”
+  - Show staff in Chinese: "翻译出来只有菜名，能指一下酱汁和配料说明吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不代表本店有俄语员工、俄文菜单或离线功能。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 黑龙江省文化和旅游厅: https://wlt.hlj.gov.cn/wlt/c115703/202612/c00_32002079.shtml
+
+### Starbucks China · Matcha blend and cream (星巴克中国｜抹茶星冰乐换奶还要问哪一层)
+- **ID**: `cdx_f19.food_and_allergens.matcha-cream` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The mainland description includes milk and cream in the blend. Changing milk or asking for no topping does not settle the cream in the blender.
+- **Summary (ZH)**: 中国站写牛奶、冰块和稀奶油参与搅拌。只说换奶或去顶层奶油，不能确认搅拌杯内的稀奶油也会去掉。
+- **Actionable steps**:
+  - Ask “Can both milk and blended cream be changed? Is the blender shared?”
+  - Show staff in Chinese: "可以同时换掉牛奶和搅拌用的稀奶油吗？搅拌杯会共用吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未确认能同时改两项。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/beverages/frappuccino-blended-beverage/green-tea-cream-frappuccino/
+
+### Hong Kong CFS · Tapioca pearls and sweetness (香港食物安全中心｜香港不加糖珍珠奶茶的配料)
+- **ID**: `cdx_f19.food_and_allergens.pearl-studies` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Hong Kong’s Centre for Food Safety tested pearls separately in no-added-sugar bubble tea. Pearls can contribute sugars. Check the base and the topping separately.
+- **Summary (ZH)**: 香港食安中心对调制茶饮的研究把不加糖珍珠奶茶中的珍珠单独检验，指出珍珠可贡献糖。先区分茶底是否另加糖和小料本身是否带糖。
+- **Actionable steps**:
+  - Ask “Are the pearls sweetened? Can you omit or separate them?”
+  - Show staff in Chinese: "珍珠本身有糖嗎？能走珍珠或另外放嗎？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 2018年样本不能代表今日某店含量或去小料政策。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 香港食物安全中心: https://www.cfs.gov.hk/tc_chi/programme/programme_rafs/programme_rafs_n_01_26_abstract.html
+
+### Starbucks China · Honey in grapefruit tea (星巴克中国｜蜂蜜红茶只点少糖能去蜂蜜吗？)
+- **ID**: `cdx_f19.food_and_allergens.pomelo-honey` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The iced grapefruit black tea description lists fruit juice, pulp and honey. It does not say whether honey is pre-mixed or removable.
+- **Summary (ZH)**: 冰摇柚柚蜂蜜红茶的介绍同时写了红茶、柚汁、果粒和蜂蜜。页面未说明蜂蜜是否预混或可单独去掉。
+- **Actionable steps**:
+  - Ask “I avoid honey. Is it mixed into the fruit base or can you leave it out separately?”
+  - Show staff in Chinese: "我不吃蜂蜜。果酱或果汁里已经加蜂蜜了吗？能单独不放吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不得推定具体用糖克数。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/beverages/teavana/honey-ruby-grapefruit-tea/
+
+### Starbucks China · Size-specific sweetness options (星巴克中国｜太妃榛果中杯星冰乐的甜度档)
+- **ID**: `cdx_f19.food_and_allergens.toffee-size` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The published 2025 mainland Tall Toffee Nut Frappuccino had standard, less sweet and no added sugar settings. The latte also listed an extra reduced option and a sweetener choice. Confirm any returning version.
+- **Summary (ZH)**: 中国2025年发布版本的中杯太妃榛果星冰乐只有标准甜、少甜和不另外加糖，没有少少甜。同期太妃榛果拿铁另列少少甜和代糖选项。
+- **Actionable steps**:
+  - Ask “Which sweetness options are available for this size today?”
+  - Show staff in Chinese: "今天这款中杯星冰乐还有哪些甜度？能做少少甜吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅对照已公开的限定款菜单设计，不声称现售。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/about/news/empress-dowager-returns/
+
+### Xintiandi, Shanghai · Korean guide versus restaurant menus (上海市文化和旅游局｜新天地韩语地图与店内菜单)
+- **ID**: `cdx_f19.food_and_allergens.xintiandi-korean` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shanghai
+- **Summary (EN)**: The district distributed a Korean guide at sites including the former Korean Provisional Government location. Alipay or WeChat scans access a map. Only some eateries were reported to have multilingual menus.
+- **Summary (ZH)**: 街道曾在大韩民国临时政府旧址等点位投放韩语版《趣游新天地旅行指南》，也介绍支付宝、微信扫码取电子地图。部分餐饮店提供多语菜单，指南收录不代表每店都有韩文全菜单。
+- **Actionable steps**:
+  - Ask “Is there a Korean menu? Is the dish I saw in the guide available today?”
+  - Show staff in Chinese: "请问有韩文菜单吗？这张地图里看到的菜今天可以点吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 2025年介绍不保证当日仍有纸本。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 上海市文化和旅游局: https://whlyj.sh.gov.cn/gqfc/20250415/204dd0ea9034451da56e65acc39f1df9.html
+
+### Zhang Fei Beef · Dark coating on Zhang Fei beef (阆中张飞牛肉｜张飞牛肉的深色表面)
+- **ID**: `cdx_f20.food_and_allergens.langzhong-beef` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: langzhong
+- **Summary (EN)**: The archive describes curing with Sichuan pepper and salt. The company announced in 2003 that it had removed the historical dark coating called baicaoshuang. Check the label for the specific product.
+- **Summary (ZH)**: 档案描述花椒、盐等腌制，另述早年上烟涂百草霜，并注明企业2003年已声明去掉表面百草霜。不能照搬旧工艺判断今天的颜色。
+- **Actionable steps**:
+  - Ask “Which variety is this and what seasoning is on the surface? May I see the label?”
+  - Show staff in Chinese: "这包是哪个口味？表面用了什么调料？能看配料表吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未核实具体包装。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f0b8f439619f4f0ab9e0da0f2f5eb621
+
+### Baoning vinegar · Bran in historical vinegar making (四川保宁醋｜保宁醋只用大米吗？)
+- **ID**: `cdx_f20.food_and_allergens.langzhong-bran` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: langzhong
+- **Summary (EN)**: The Baoning account names wheat bran and rice together. A short rice vinegar translation cannot replace checking the bottle used in the dressing.
+- **Summary (ZH)**: 阆中保宁醋历史介绍提到麦麸与大米同用，不能把英文简称 rice vinegar 当完整配方。应看店里实际调汁用醋。
+- **Actionable steps**:
+  - Ask “Is wheat bran listed on this vinegar? Has it already gone into the dressing?”
+  - Show staff in Chinese: "这瓶醋的配料有麦麸吗？凉菜调汁已经放醋了吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不推断任何成品检测结果。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/3a01a4541a7c496c8244b249936ef6ac
+
+### Baoning, Langzhong · Steamed bun dough (阆中保宁蒸馍｜白糖蒸馍的粉和发酵)
+- **ID**: `cdx_f20.food_and_allergens.langzhong-bun` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: langzhong
+- **Summary (EN)**: Baoning’s archived dough uses wheat flour and a water-based starter with repeated fermentation. White color does not establish a rice base.
+- **Summary (ZH)**: 保宁蒸馍档案列小麦面粉，用水酵母和面并多次发酵。白色和松软口感都不是米制品证据。
+- **Actionable steps**:
+  - Ask “Is wheat flour used? Can I see the original pack?”
+  - Show staff in Chinese: "这款蒸馍用小麦面粉吗？有原包装吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 只指阆中保宁品牌，不按旧文估算保存期。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/deb63d5fe5af49e8985c5099e27aa0dd
+
+### Fuchun, Yangzhou · Kuilongzhu blend (扬州富春茶社｜魁龙珠是单纯花茶吗？)
+- **ID**: `cdx_f20.food_and_allergens.yangzhou-kuilongzhu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: yangzhou
+- **Summary (EN)**: The Fuchun profile combines Kuizhen, Longjing and zhulan flowers used to scent the tea. Floral aroma does not mean an all-flower infusion.
+- **Summary (ZH)**: 富春档案记魁龙珠由安徽魁针、浙江龙井与珠兰配制，珠兰用于窨茶。不能据花香认定只有花、没有茶叶。
+- **Actionable steps**:
+  - Ask “Which tea leaves are in the pot? Do you offer a leaf-free herbal infusion?”
+  - Show staff in Chinese: "这壶用了哪几种茶叶？有没有只泡花草、不用茶叶的选择？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未核实咖啡因数值。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/4cbac9b1689b44498c33653f95dcbb35
+
+### Fuchun, Yangzhou · Three diced fillings (扬州富春茶社｜三丁包里是哪三丁？)
+- **ID**: `cdx_f20.food_and_allergens.yangzhou-sanding` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: yangzhou
+- **Summary (EN)**: The Fuchun filling combines diced chicken, pork and bamboo shoots. Bamboo is only one part of the traditional mix.
+- **Summary (ZH)**: 富春茶社传统三丁包以鸡肉丁、猪肉丁和鲜笋丁为馅。竹笋只是其中一项，英文 three diced 不足以说明肉源。
+- **Actionable steps**:
+  - Ask “Are chicken, pork and bamboo shoots mixed together in this batch?”
+  - Show staff in Chinese: "这批三丁馅是鸡肉、猪肉和笋一起拌的吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅限品牌历史配方。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/4cbac9b1689b44498c33653f95dcbb35
+
+### Fuchun, Yangzhou · Scalded bean curd strips (扬州富春茶社｜烫干丝与虾米麻油)
+- **ID**: `cdx_f20.food_and_allergens.yangzhou-scalded-tofu` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: yangzhou
+- **Summary (EN)**: Fuchun’s archived scalded tofu strips include sesame oil, sanfu qiuyou, ginger and dried shrimp. Scalding describes one step before seasoning.
+- **Summary (ZH)**: 富春烫干丝的工艺写小磨麻油、三伏秋油、姜丝和虾米。烫是处理方式，佐料另算。
+- **Actionable steps**:
+  - Ask “Could you set a portion aside before adding sesame oil and dried shrimp?”
+  - Show staff in Chinese: "干丝烫好后能不能先留一份，不拌麻油和虾米？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不等于南京其他品牌煮干丝的配方。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/4cbac9b1689b44498c33653f95dcbb35
+
+### Jindalai, Yanji · Buckwheat noodle blend (延吉金达莱｜荞麦冷面是否纯荞麦)
+- **ID**: `cdx_f20.food_and_allergens.yanji-flour` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: yanji
+- **Summary (EN)**: The archive lists buckwheat plus wheat, sweet potato, potato and acorn flours. Changing toppings leaves the noodle blend unchanged.
+- **Summary (ZH)**: 金达莱档案以荞麦为主，另列小麦粉、地瓜粉、土豆粉、橡子粉。换配菜不能改变面条配方。
+- **Actionable steps**:
+  - Ask “Does this batch use wheat? May I see the flour label?”
+  - Show staff in Chinese: "今天这批冷面粉里有小麦吗？可以看粉料袋吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不适用于延吉所有冷面店。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/c5ee58fecd384a388308ada6b530047c
+
+### Yanji regional guide · Two rice drinks (吉林省文旅厅延吉线路｜米露与奶油米酒)
+- **ID**: `cdx_f20.food_and_allergens.yanji-rice-drinks` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: yanji
+- **Summary (EN)**: The guide’s milu adds milk and honey to filtered fermented rice. Creamy rice wine adds cream and condensed milk to rice wine. Check both dairy and alcohol separately.
+- **Summary (ZH)**: 延吉米露示例在发酵糯米过滤后加牛奶、蜂蜜；奶油米酒示例以米酒加淡奶油、炼乳。米露名称不能排除乳品，资料也没给其酒精检测。
+- **Actionable steps**:
+  - Ask “Does this milu contain milk and honey? Is alcohol content documented on a package?”
+  - Show staff in Chinese: "米露有加奶和蜂蜜吗？有没有确认过酒精含量的包装？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能把发酵自动换算成酒精度。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 吉林省文化和旅游厅: https://whhlyt.jl.gov.cn/ztzl/jlslyxlhxj/gdxl/ybz/yjs/202506/t20250625_9264370.html
+
+### Yanji regional guide · Soy powder on shaved ice (吉林省文旅厅延吉线路｜雪冰的粉和条状配料)
+- **ID**: `cdx_f20.food_and_allergens.yanji-snow-ice` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: yanji
+- **Summary (EN)**: The example pairs shaved ice with soybean powder, rice cake strips and fruit. The ice base is unspecified. Removing fruit does not remove soy powder.
+- **Summary (ZH)**: 延吉线路举例在冰沙上搭配黄豆粉、打糕条和水果。撤掉果粒不处理黄豆粉，冰沙本身用水还是奶也没有说明。
+- **Actionable steps**:
+  - Ask “Is that soybean powder? Is the base milk or water? Can it be prepared separately?”
+  - Show staff in Chinese: "粉是黄豆粉吗？冰底用水还是奶？能在撒粉前另做吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不从雪冰外观判断配方。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 吉林省文化和旅游厅: https://whhlyt.jl.gov.cn/ztzl/jlslyxlhxj/gdxl/ybz/yjs/202506/t20250625_9264370.html
+
+### Yanji regional guide · Soy soup variations (吉林省文旅厅延吉线路｜三种酱汤怎么问汤底)
+- **ID**: `cdx_f20.food_and_allergens.yanji-soy-soups` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: yanji
+- **Summary (EN)**: The guide mentions meat and seafood in its doenjang soup example, fermented soybeans in 臭酱汤, and tofu, onion and rice rinsing water in 姊妹酱汤. None is a complete store recipe.
+- **Summary (ZH)**: 延吉线路的大酱汤示例包含肉类、海鲜与豆腐，臭酱汤提到黄豆发酵，姊妹酱汤另列洋葱、豆腐和淘米水。后两者也未列完整汤方。
+- **Actionable steps**:
+  - Ask “What stocks do the three soups use? Any dried fish, seafood or meat stock?”
+  - Show staff in Chinese: "这三款分别用什么汤底？有没有鱼干、海鲜或肉汤？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅为地方示例。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 吉林省文化和旅游厅: https://whhlyt.jl.gov.cn/ztzl/jlslyxlhxj/gdxl/ybz/yjs/202506/t20250625_9264370.html
+
+### Hengshun · Zhenjiang aromatic vinegar (镇江恒顺｜恒顺香醋的糯米和麸皮)
+- **ID**: `cdx_f20.food_and_allergens.zhenjiang-vinegar` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: zhenjiang
+- **Summary (EN)**: Hengshun’s process starts with glutinous rice and adds bran and rice husk material during fermentation. The passage does not specify the grain source of the bran.
+- **Summary (ZH)**: 恒顺档案以糯米为主要原料，制醅时还要往酒液加麸皮和稻糠。该段没有明确麸皮的谷物品种，需按具体型号核实。
+- **Actionable steps**:
+  - Ask “Which grain is the bran from? Is it identified on the bottle?”
+  - Show staff in Chinese: "请查这款香醋的麸皮来源，瓶身有没有具体谷物提示？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不把保宁醋资料套给恒顺。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/63ca59f94a0e44629c30f3234f2019df
+
+### Yanchun, Zhenjiang · Three names for a local dish (镇江宴春｜水晶肴蹄与肴肉是不是两种菜)
+- **ID**: `cdx_f20.food_and_allergens.zhenjiang-yaorou` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: zhenjiang
+- **Summary (EN)**: The regional guide gives three names for the same local speciality. Yanchun lists 水晶肴蹄. Ask about the actual cut and stock rather than choosing by the word crystal.
+- **Summary (ZH)**: 江苏地方美食资料将镇江肴肉、水晶肴肉、水晶肴蹄列为别名。宴春也把水晶肴蹄列为代表产品。若避肉，换叫法没有解决原料问题。
+- **Actionable steps**:
+  - Ask “Is this the same dish as yaorou? What are the meat and jelly made from?”
+  - Show staff in Chinese: "这份水晶肴蹄和肴肉是同一种吗？肉和冻各用什么做的？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 只用地方页的别名信息，不将传说当配方。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/0440494eede6423c968779c512fe9148
+  - [S1] 江苏与台湾: https://www.jsstb.gov.cn/ms/201211/t20121114_3368012.htm
+
+### Starbucks China · Avocado and Chicken Bagel (星巴克中国｜牛油果鸡肉焙果)
+- **ID**: `cdx_f21.food_and_allergens.avocado-bagel-cheddar` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The listed smoked chicken breast comes with avocado spread and cheddar. Removing the spread would still leave the cheese to check.
+- **Summary (ZH)**: 该款把牛油果酱与车达芝士配在熏煮鸡胸肉旁。酱的完整配方未列，去酱不能代替查芝士。
+- **Actionable steps**:
+  - Ask “Are the spread and cheddar added separately? May I see the bagel and spread ingredients?”
+  - Show staff in Chinese: "酱和车达芝士是分开加的吗？能看焙果和酱的配料吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未核实焙果体配料或门店可否拆分。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/food/sandwich/avocado-and-chicken-bagel/
+
+### Starbucks China · Caesar Chicken Wrap (星巴克中国｜凯撒鸡肉卷)
+- **ID**: `cdx_f21.food_and_allergens.caesar-chicken-bacon` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shanghai, hangzhou, nanjing
+- **Summary (EN)**: The China menu limits this wrap to Jiangsu, Zhejiang and Shanghai. It lists smoked chicken and bacon without specifying the bacon meat or dressing recipe.
+- **Summary (ZH)**: 星巴克中国将这款卷限定在江浙沪门店。烟熏鸡肉之外还列培根，未写明培根肉源及酱料配方。
+- **Actionable steps**:
+  - Ask “What meat is the bacon made from? Could we check the chicken and dressing separately?”
+  - Show staff in Chinese: "培根是什么肉？鸡肉和酱能分开核对吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不保证区内每店供应或可拆除培根。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/food/sandwich/caesar-chicken-wrap/
+
+### IKEA China · Dill sauces for salmon (宜家中国｜莳萝柠檬沙司与三文鱼调料)
+- **ID**: `cdx_f21.food_and_allergens.dill-salmon-sauces` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The premixed lemon and dill sauce 604.792.77 can be a dip or a bake-in sauce. Salmon condiment 200.288.90 is a sweet mustard sauce also suggested for salad.
+- **Summary (ZH)**: 604.792.77 是预拌的莳萝柠檬沙司，可蘸食或焗烤。200.288.90 是甜味芥末酱，也能用来拌沙拉。
+- **Actionable steps**:
+  - Ask “Which sauce goes with this fish? Is it baked on or served separately?”
+  - Show staff in Chinese: "这份鱼用哪款酱？是焗烤前淋上去的还是另放的？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 搭配鱼类未证明调味品含鱼，不能排除任一酱的未列成分。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/p/laeckergom-lai-ke-gu-mu-shi-luo-ning-meng-sha-si-fu-he-diao-wei-liao-60479277/
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/p/sas-senap-dill-san-wen-yu-diao-liao-20028890/
+
+### IKEA China · HUVUDROLL frozen meatballs (宜家中国｜HUVUDROLL 冷冻肉丸)
+- **ID**: `cdx_f21.food_and_allergens.huvudroll-meat-codes` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: Article 806.176.78 uses beef and pork. The chicken version is 505.147.66. Both suggest cream sauce, so check the number rather than the serving photo.
+- **Summary (ZH)**: 806.176.78 的调味肉料包括牛肉和猪肉。505.147.66 是同系列鸡肉丸，两款都可配奶油沙司，别靠配菜图片辨肉。
+- **Actionable steps**:
+  - Ask “Which article is this? Can you point out every meat listed on the bag?”
+  - Show staff in Chinese: "这是哪个货号？能把这袋的所有肉类配料指给我看吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 零售袋装信息不能替代餐厅当日批次或清真认证。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/p/huvudroll-rou-wan-leng-dong-80617678/
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/p/huvudroll-ji-rou-wan-leng-dong-50514766/
+
+### Starbucks China · Pastrami Sandwich (星巴克中国｜帕斯雀牛肉三明治)
+- **ID**: `cdx_f21.food_and_allergens.pastrami-chia` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shanghai, hangzhou, nanjing
+- **Summary (EN)**: The Jiangsu, Zhejiang and Shanghai listing puts chia seeds on the bread and mozzarella in the filling. Changing the filling leaves the bread to check.
+- **Summary (ZH)**: 官网的江浙沪版本在面包表面铺奇亚籽，馅料有马苏里拉芝士。只改牛肉馅仍要检查面包。
+- **Actionable steps**:
+  - Ask “Which seeds are on the bread? Do you have a version without them?”
+  - Show staff in Chinese: "面包上铺的是什么籽？有未铺籽的版本吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 其他地区、无籽面包及换面包服务均未确认。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/food/sandwich/pastrami-sandwich/
+
+### Pret Hong Kong · Classic Super Club (香港 Pret｜Classic Super Club 三明治)
+- **ID**: `cdx_f21.food_and_allergens.pret-classic-super-club` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hongkong
+- **Summary (EN)**: Pret Hong Kong lists chicken, mayonnaise and smoked bacon. The whole sandwich contains sesame, soya, egg, mustard and wheat among other ingredients. The brand warns of a high risk of cross-contact and gives no layer-by-layer breakdown.
+- **Summary (ZH)**: 香港 Pret 列鸡肉、美乃滋和烟熏培根。整款声明含芝麻、大豆、蛋、芥末、小麦等，未按层标示。品牌明确提示交叉接触风险高。
+- **Actionable steps**:
+  - Ask “Can you check sesame and mustard separately for the bread and mayo?”
+  - Show staff in Chinese: "能查面包和美乃滋各自的芝麻、芥末标示吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 品牌提示交叉接触风险，不能由去酱推定成品适用。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 香港 Pret: https://www.pret.hk/en-HK/products/HK002497/classic-super-club
+
+### Starbucks China · Coffee Tiramisu Cake (星巴克中国｜星巴克咖啡提拉米苏蛋糕)
+- **ID**: `cdx_f21.food_and_allergens.tiramisu-marsala` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The recipe lists Marsala wine, mascarpone and coffee, with soaked ladyfingers. Do not treat the wine as a removable garnish.
+- **Summary (ZH)**: 产品说明列玛莎拉白葡萄酒、马斯卡波尼芝士及咖啡。手指饼干浸泡其中，不能把酒当作可去的表面装饰。
+- **Actionable steps**:
+  - Ask “Is wine used in the soak? Is there a dessert made without any alcohol?”
+  - Show staff in Chinese: "这款有用酒浸泡吗？有没有制作时完全不用酒的甜点？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未列酒精残留量，不能凭加热推断。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/food/cake-dessert/italian-tiramisu/
+
+### IKEA China · HUVUDROLL vegetable balls (宜家中国｜HUVUDROLL 蔬菜丸)
+- **ID**: `cdx_f21.food_and_allergens.vegetable-balls-chickpea` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: IKEA China describes 604.885.83 as free of animal ingredients. The product description lists chickpeas, corn and cabbage. The designer’s notes also mention green peas. Check the package if avoiding legumes.
+- **Summary (ZH)**: 宜家中国称604.885.83蔬菜丸不含动物成分。商品介绍列鹰嘴豆、玉米、甘蓝等，设计师介绍还列绿豌豆。避开豆类时要核对实物。
+- **Actionable steps**:
+  - Ask “Can we check the legumes and production-line warnings on this bag?”
+  - Show staff in Chinese: "能看这袋蔬菜丸的豆类成分和生产线提示吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不推及植物蛋白肉丸、餐厅配菜或共线情况。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 宜家中国: https://www.ikea.cn/cn/zh/p/huvudroll-shu-cai-wan-leng-dong-60488583/
+
+### Starbucks China · Whole Wheat Walnut Muffin (星巴克中国｜全麦核桃麦芬)
+- **ID**: `cdx_f21.food_and_allergens.whole-wheat-mixed-nuts` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nationwide
+- **Summary (EN)**: The name singles out walnuts but the description mentions several nuts. It does not identify every variety.
+- **Summary (ZH)**: 名称点出核桃，正文却说用多种坚果，未逐一列名。需要按实物查全表。
+- **Actionable steps**:
+  - Ask “Could I check the nut list and any shared-line warning for this batch?”
+  - Show staff in Chinese: "能看这批的坚果明细和共线提示吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能由核桃推定其他坚果的有无。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 星巴克中国: https://www.starbucks.com.cn/menu/food/bakery/whole-wheat-walnut-muffin/
+
+### Anan, Quanzhou · Honglai pickled mustard noodles (泉州阿南｜洪濑酸菜面)
+- **ID**: `cdx_f23.food_and_allergens.anan-soup-choice` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: quanzhou
+- **Summary (EN)**: Anan's profile lists beef broth or bone broth beneath the pickled greens. The species used for the bones is not specified.
+- **Summary (ZH)**: 阿南的酸菜是配料线索，资料列出的汤底是牛肉汤或骨头汤。骨头的动物来源未细分。
+- **Actionable steps**:
+  - Ask “Without meat slices is it still beef or bone broth? Is there a separate vegetarian stock?”
+  - Show staff in Chinese: "不加肉片的话汤还是牛肉汤或骨头汤吗？另有素汤吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能证明有素汤或两款汤当天均可选。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 泉州市政府美食专题: https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3127022.htm
+
+### Penglai, Yantai · Mackerel dumplings (烟台蓬莱｜鲅鱼水饺)
+- **ID**: `cdx_f23.food_and_allergens.bayu-dumpling-filling` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: yantai
+- **Summary (EN)**: A local Penglai recipe mixes mackerel with pork leg and chives. The fish name alone does not describe the entire filling.
+- **Summary (ZH)**: 蓬莱地方做法把鲅鱼肉与猪腿肉、韭菜拌馅。仅凭英文鱼名无法确定馅里全是鱼。
+- **Actionable steps**:
+  - Ask “Is there pork leg or lard in the filling? Is this batch already mixed?”
+  - Show staff in Chinese: "馅里有猪腿肉或猪油吗？这批是已经拌好的吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 资料推荐的饭店与周边门店当日馅料均须另核。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 烟台市文化和旅游局: https://whlyj.yantai.gov.cn/col/col42217/art/2026/art_e1f7ebd417204952890010fe7d3313ea.html
+
+### Penglai, Yantai · Salted fish with corn cakes (烟台蓬莱｜咸鱼饼子)
+- **ID**: `cdx_f23.food_and_allergens.corn-cakes-fish-pot` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: yantai
+- **Summary (EN)**: In the Penglai example the corn cakes cook against the pot holding salted fish and other seafood. Part of each cake soaks up the liquid before plating.
+- **Summary (ZH)**: 蓬莱示例把玉米饼贴在焖咸鱼和小海鲜的锅边，部分饼会浸到汤汁。把饼分盘不改变此前接触。
+- **Actionable steps**:
+  - Ask “Are the cakes cooked separately or against the fish pot where they touch the broth?”
+  - Show staff in Chinese: "饼子是单独烙的，还是贴在鱼锅里，会沾到汤吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不推定每店都有单独烙制的版本。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 烟台市文化和旅游局: https://whlyj.yantai.gov.cn/col/col42217/art/2026/art_e1f7ebd417204952890010fe7d3313ea.html
+
+### Wuchang, Wuhan · Duoduo beef rice noodles (武汉武昌｜多多牛肉粉)
+- **ID**: `cdx_f23.food_and_allergens.duoduo-buffalo` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: The Simetang profile specifies water buffalo for the meat and long bones for the broth. It does not identify the animal used for the bones.
+- **Summary (ZH)**: 武汉四美塘的介绍指明肉用水牛肉，汤底用筒子骨熬。文中未交代骨头来自哪种动物。
+- **Actionable steps**:
+  - Ask “Is the sliced meat water buffalo? Which animal do the broth bones come from?”
+  - Show staff in Chinese: "肉片用的是水牛肉吗？熬汤的筒子骨是哪种动物的？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能由肉片推出骨汤来源。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉市商务局（大成武昌）: https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml
+
+### Wuchang, Wuhan · Gengshi pistachio dessert soup (武汉武昌｜耿氏开心果糊)
+- **ID**: `cdx_f23.food_and_allergens.geng-pistachio-paste` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: Gengshi's pistachio dessert has a separate crushed nut topping. The black sesame version uses ground sesame in the base. Check the base and topping independently.
+- **Summary (ZH)**: 粮道街耿氏的开心果糊另撒坚果碎。对照款黑芝麻糊用研磨的黑芝麻，不能把两款都理解为白糊加装饰。
+- **Actionable steps**:
+  - Ask “Which nuts are in the pistachio base and the topping? Do the two desserts share a grinder?”
+  - Show staff in Chinese: "开心果糊底料和碎坚果各用了哪些坚果？两款共用磨具吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 碎坚果品种、开心果糊底料明细与器具共享均未说明。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉市商务局（大成武昌）: https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml
+
+### Tumen, Quanzhou · Gongtang candy (泉州涂门｜泉州贡糖)
+- **ID**: `cdx_f23.food_and_allergens.gongtang-sesame` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: quanzhou
+- **Summary (EN)**: In this local description, niuzidou and xiaoliuqiu refer to peanuts. Black sesame is mixed in, with malt sugar or cane sugar used for sweetness.
+- **Summary (ZH)**: 当地贡糖介绍中的“钮子豆”“小琉球”指花生。文中示例另掺黑芝麻，麦芽糖和蔗糖是甜味来源的不同选项。
+- **Actionable steps**:
+  - Ask “Are those beans peanuts? Is black sesame already pounded into the mix?”
+  - Show staff in Chinese: "这款的豆是花生吗？黑芝麻已经一起捶进去了吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不推定所有麦芽贡糖和杏仁糕糖的配方。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 泉州市政府美食专题: https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126955.htm
+
+### Pangong, Quanzhou · Pangong lumian (泉州泮宫｜泮宫卤面)
+- **ID**: `cdx_f23.food_and_allergens.pangong-lumian-seafood` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: quanzhou
+- **Summary (EN)**: The thick broth recipe lists squid tentacles, oysters and shrimp with bone stock, shacha and a house sauce. The word gravy can hide several seafood ingredients.
+- **Summary (ZH)**: 泮宫介绍以大骨汤作底，列鱿鱼须、海蛎、虾，还加沙茶与秘制酱汁。不能只把卤翻成肉汁就忽略海味。
+- **Actionable steps**:
+  - Ask “Have shrimp and oysters been cooked in the gravy? May I check the shacha and house sauce labels separately?”
+  - Show staff in Chinese: "卤里已经煮过虾和海蛎吗？能另查沙茶和秘制汁的包装吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未给出沙茶或秘制汁的完整配方。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 泉州市政府美食专题: https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126960.htm
+
+### Penglai, Yantai · Penglai thin noodles (烟台蓬莱｜蓬莱小面)
+- **ID**: `cdx_f23.food_and_allergens.penglai-noodle-gravy` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: yantai
+- **Summary (EN)**: The traditional gravy uses red sea bream. Newer examples mention scallops, oysters and sea urchin. Check the gravy even if you skip toppings.
+- **Summary (ZH)**: 传统卤汁用真鲷提鲜，文旅资料也提及加入扇贝、海蛎子或海胆的版本。点清面也要查卤。
+- **Actionable steps**:
+  - Ask “What's in today's gravy? Does it include scallops or oysters?”
+  - Show staff in Chinese: "今天的卤用什么熬的？有扇贝或海蛎子吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未说明每一碗都含全部海味。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 烟台市文化和旅游局: https://whlyj.yantai.gov.cn/col/col42217/art/2026/art_e1f7ebd417204952890010fe7d3313ea.html
+
+### Wuchang, Wuhan · Griddled squid at Chen Dayan (武汉武昌｜粮道街陈大焱铁板鱿鱼)
+- **ID**: `cdx_f23.food_and_allergens.squid-body-tentacles` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: The guide contrasts thick, juicy squid body pieces with chewier tentacles. Sauce is brushed on repeatedly during grilling.
+- **Summary (ZH)**: 鱿鱼板指厚的片状部分，文中形容多汁弹牙；须是触腕部分，偏脆韧。制作时反复刷酱翻烤。
+- **Actionable steps**:
+  - Ask “Could you grill the squid body without the tentacles or any sauce? Are the grill and brush shared?”
+  - Show staff in Chinese: "我要鱿鱼板，不要须。能做一份完全不刷酱的吗？烤盘和刷子共用吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 酱料配方与共用刷具情况不明。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉市商务局（大成武昌）: https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml
+
+### Lin Fish Balls · Awen stuffed fish balls (泉州林氏鱼丸｜阿文包心鱼丸)
+- **ID**: `cdx_f23.food_and_allergens.stuffed-ball-pork` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: quanzhou
+- **Summary (EN)**: The stuffed version wraps pork in fish paste. The profile also mentions some fish balls made with pork mixed into the paste. Check both layers.
+- **Summary (ZH)**: 林氏档案中的包心款用鱼泥包猪肉馅。另有在鱼丸料中混少量猪肉的做法，去馅仍要问外皮。
+- **Actionable steps**:
+  - Ask “Is pork mixed into the fish paste too? What is in the filling and broth?”
+  - Show staff in Chinese: "外层鱼泥也搀猪肉吗？里面的馅和碗里的汤分别是什么？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不得假设每款都有馅或各季鱼种相同。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 泉州市政府美食专题: https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126954.htm
+
+### Jing’an, Shanghai · Wangjiasha crab xiaolongbao (上海静安｜王家沙蟹粉小笼)
+- **ID**: `cdx_f23.food_and_allergens.wang-crab-stock` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shanghai
+- **Summary (EN)**: The Jing’an profile describes crab meat and stock in the xiaolongbao. It lists a separate glutinous crab rice ball without establishing an identical broth.
+- **Summary (ZH)**: 静安资料列蟹粉小笼以现拆蟹粉和高汤调制。另列蟹粉汤团，外层糯，不能把小笼的汤料说明直接转给汤团。
+- **Actionable steps**:
+  - Ask “What stock is used in the xiaolongbao? Do the rice balls use the same filling and broth?”
+  - Show staff in Chinese: "小笼的高汤是什么熬的？汤团的馅料和汤汁相同吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 只适用王家沙该介绍，不推测高汤肉源。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 上海市静安区政府: https://www.jingan.gov.cn/rmtzx/003001/20240117/da4f639c-fd94-48e3-ac96-fe68ff1203f3.html?type=2
+
+### Penglai, Yantai · Yiluxian fish (烟台蓬莱｜一卤鲜)
+- **ID**: `cdx_f23.food_and_allergens.yiluxian-wine` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: yantai
+- **Summary (EN)**: In this local example fish is salted and partially dried. Cooking wine goes on the pieces before steaming, so ask about both stages.
+- **Summary (ZH)**: 当地的一卤鲜是腌晒至半干的鱼。文中切块后另淋料酒再蒸，酒不只应在腌制阶段询问。
+- **Actionable steps**:
+  - Ask “Was wine used in curing? Is cooking wine added before steaming?”
+  - Show staff in Chinese: "腌鱼时用过酒吗？上锅前还要加料酒吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未给出成品酒精量，不认定加热后无酒精。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 烟台市文化和旅游局: https://whlyj.yantai.gov.cn/col/col42217/art/2026/art_e1f7ebd417204952890010fe7d3313ea.html
+
+### Nanjing · Baiweizhai Peace Noodles (南京｜鸡鸣寺百味斋平安素面)
+- **ID**: `cdx_f24.food_and_allergens.baiweizhai-peace` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nanjing
+- **Summary (EN)**: The Nanjing profile lists soybean sprouts, shiitake, daylily, lotus root and wood ear on Ping’an vegetarian noodles at Baiweizhai in Huomeng Building, Jiming Temple. Check the broth and dough separately.
+- **Summary (ZH)**: 南京地方志介绍鸡鸣寺豁蒙楼百味斋平安素面，浇头列黄豆芽、香菇、黄花菜、莲藕和木耳等。汤底及面团用料要另外确认。
+- **Actionable steps**:
+  - Ask “I avoid soy. Are the soybean sprouts cooked into the topping? Are there soy ingredients in the broth?”
+  - Show staff in Chinese: "我需要避开大豆，黄豆芽是预先炒在浇头里的吗？汤里还放了豆制品吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 寺院场景与素面名不能排除大豆。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 南京市地方志工作办公室: https://dfz.nanjing.gov.cn/gzdt/202412/t20241203_5024586.html
+
+### Fuyang, Hangzhou · Dongwushan fried rings (杭州富阳｜东坞山炸响铃)
+- **ID**: `cdx_f24.food_and_allergens.dongwushan-rings` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: hangzhou
+- **Summary (EN)**: Fuyang describes fried rings and mock roast goose among vegetarian products based on Dongwushan tofu skin. A menu elsewhere needs a separate filling check.
+- **Summary (ZH)**: 富阳资料把炸响铃和素烧鹅都列入东坞山豆腐皮开发的素食产品。只说明这一系列，不能凭炸响铃三字判断其他餐馆的馅。
+- **Actionable steps**:
+  - Ask “Is this the vegetarian Dongwushan tofu-skin version? What is inside and what oil is used?”
+  - Show staff in Chinese: "这是东坞山豆腐皮的素食款吗？里面包了什么，用什么油炸？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未提供所有同名菜的馅、油或共锅资料。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 杭州政协网: https://www.hzzx.gov.cn/cshz/content/2024-06/07/content_8741200.htm
+
+### Gongdelin, Shanghai · Gongdelin seasonal vegetarian pastries (上海功德林｜功德林净素点心)
+- **ID**: `cdx_f24.food_and_allergens.gongdelin-festival` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai's guide pairs qingtuan with Qingming, zongzi with the Dragon Boat Festival, Suzhou-style vegetarian mooncakes with Mid-Autumn, and Chongyang cake with Double Ninth. Check seasonal stock and the specific label.
+- **Summary (ZH)**: 上海文旅介绍把青团对应清明、粽子对应端午，净素苏式月饼对应中秋，重阳糕对应重阳。想买伴手礼应核对节令与具体包装。
+- **Actionable steps**:
+  - Ask “Which vegetarian pastries are available today? Can I see this box's ingredients and shared-line warnings?”
+  - Show staff in Chinese: "今天有哪款净素点心？可以看这盒的配料和共线提示吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未确认全年供应或每款配料，不作过敏原认证。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 上海市文化和旅游局: https://whlyj.sh.gov.cn/wbzx/20261202/c798791b86a6432b94605ea42f91a84f.html
+
+### Wuchang, Wuhan · Lihua sweet fried sujiao (武汉武昌｜丽华早点酥饺)
+- **ID**: `cdx_f24.food_and_allergens.lihua-sujiao` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: Lihua’s version uses wet-milled glutinous rice flour, is fried and rolled in sugar. Do not infer a savoury meat filling from the dumpling name.
+- **Summary (ZH)**: 丽华早点的酥饺用吊浆糯米粉，炸后滚糖粉。这里的酥饺不是据名字就能认作咸肉馅的水饺。
+- **Actionable steps**:
+  - Ask “Is this the sugar-coated sujiao? Is there a filling, and what oil is it fried in?”
+  - Show staff in Chinese: "这是滚糖粉的酥饺吗？有馅吗？炸油用哪种？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 内馅、用油及共锅情况仍需确认。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉市商务局（大成武昌）: https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml
+
+### Wuchang, Wuhan · Li Ji rice noodles in fish broth (武汉武昌｜李记鲜鱼糊汤粉)
+- **ID**: `cdx_f24.food_and_allergens.liji-fish-rice-noodles` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: At Li Ji the profile describes slow-cooked fish broth over thin rice noodles, garnished with dried shrimp and scallions. Ask about the broth and garnish separately.
+- **Summary (ZH)**: 大成路李记的示例用喜头鱼慢炖做鱼糊，浇在细粉上，还点缀虾米和葱花。鱼与虾要分开问。
+- **Actionable steps**:
+  - Ask “Are dried shrimp cooked in the broth or only sprinkled on top? Is the ladle shared?”
+  - Show staff in Chinese: "鱼糊里也煮过虾米吗，还是只在最后撒？用的是同一把勺吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未核实共用汤勺或能否去虾米。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉市商务局（大成武昌）: https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml
+
+### Nanjing · Linggu Shanfang vegetarian noodles (南京｜灵谷山房素面)
+- **ID**: `cdx_f24.food_and_allergens.linggu-vegetarian-stock` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nanjing
+- **Summary (EN)**: The guide says the broth uses mushrooms and vegetables without added MSG seasoning or chicken bouillon powder. Toppings include mock chicken, greens and shiitake.
+- **Summary (ZH)**: 南京地方志称灵谷山房以多种菌菇蔬菜调汤，不用味精和鸡精。浇头有素鸡、青菜和香菇，素鸡配料未列。
+- **Actionable steps**:
+  - Ask “Is today's broth still made with mushrooms and vegetables? What is the mock chicken made from?”
+  - Show staff in Chinese: "今天还用菌菇蔬菜汤吗？素鸡用什么做的？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅为文中做法，不能理解为无天然谷氨酸或素鸡成分已知。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 南京市地方志工作办公室: https://dfz.nanjing.gov.cn/gzdt/202412/t20241203_5024586.html
+
+### Nanjing · Liuchangxing mixed vegetable noodles (南京｜刘长兴素什锦面)
+- **ID**: `cdx_f24.food_and_allergens.liuchangxing-celery` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nanjing
+- **Summary (EN)**: The listed mixed topping includes celery, pickled melon strips, bamboo shoots, soybean sprouts and dried tofu strips. Ask about the mix before it is ladled over the noodles.
+- **Summary (ZH)**: 刘长兴的浇头示例除黄豆芽和香干丝，还列蒲芹、酱瓜丝、笋丝等。问忌口时要说清是什锦浇头。
+- **Actionable steps**:
+  - Ask “Does the mixed topping include celery and dried tofu? Is it premixed today?”
+  - Show staff in Chinese: "素什锦里放蒲芹和香干丝吗？今天是整锅拌好的吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 只适用刘长兴示例，不套用绿柳居同名浇头。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 南京市地方志工作办公室: https://dfz.nanjing.gov.cn/gzdt/202412/t20241203_5024586.html
+
+### Nanjing · Nanjing pidu noodles (南京｜南京皮肚面)
+- **ID**: `cdx_f24.food_and_allergens.pidu-soup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: nanjing
+- **Summary (EN)**: One documented broth uses bones and mature chicken. Choices include pork liver, shredded meat, fried egg and vegetables. Vegetable toppings alone do not make this broth vegetarian.
+- **Summary (ZH)**: 资料示例以大骨和老鸡煨汤，可加猪肝、肉丝、煎蛋或蔬菜等。只选青菜不能把已有的汤底改成素汤。
+- **Actionable steps**:
+  - Ask “If I skip the pidu and meat, is the stock still chicken and bone broth? Is separate vegetable stock available?”
+  - Show staff in Chinese: "去掉皮肚和肉以后，汤还是老鸡大骨汤吗？有单独素汤吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 地方示例未指明大骨种类或保证素汤可选。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 南京市地方志工作办公室: https://dfz.nanjing.gov.cn/gzdt/202412/t20241203_5024586.html
+
+### Wuchang, Wuhan · Wugu Mianwo rice fritter (武汉武昌｜四美塘五谷面窝)
+- **ID**: `cdx_f24.food_and_allergens.simetang-mianwo` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: This Simetang fritter batter mixes rice, soybeans and other grains with ginger and spring onion. Check the full grain list.
+- **Summary (ZH)**: 武汉的五谷面窝介绍用粳米、黄豆和其他杂粮制浆，再加生姜、小葱。米浆不等于只含大米。
+- **Actionable steps**:
+  - Ask “Besides rice and soybeans, which grains are in the batter? Is spring onion already mixed in?”
+  - Show staff in Chinese: "除了粳米和黄豆，还有哪些杂粮？小葱已经拌进浆里了吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未列全部谷物与炸油，不能判断无麸质或净素。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉市商务局（大成武昌）: https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml
+
+### Qishan, Shenzhen · Suiyuan mock chicken (深圳齐善｜随缘素鸡)
+- **ID**: `cdx_f24.food_and_allergens.suiyuan-mock-chicken` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
+- **Cities**: shenzhen
+- **Summary (EN)**: The brand archive lists dried bean curd sticks, bean flour, starch called chengmian and soy sauce. The mixture is steamed in a chicken mould. Check the actual packet for the grain source.
+- **Summary (ZH)**: 品牌传统做法列干腐竹、自制豆粉、澄面、豉油等，混成浆料后用鸡形模具蒸煮。外形不能说明配方只有豆制品。
+- **Actionable steps**:
+  - Ask “Can I see this batch’s starch and soy sauce ingredients and wheat statement?”
+  - Show staff in Chinese: "可以看这批随缘素鸡的澄面、豉油配料和小麦提示吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 历史工艺不代表手上包装，不凭澄面一词断言这一批的麸质含量。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/07831aef2f6341a8abb3544d7a75c340
+
+### Wuchang, Wuhan · Xiaoqiu dumplings in broth (武汉武昌｜小秋原汤水饺)
+- **ID**: `cdx_f24.food_and_allergens.xiaoqiu-lard` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: The profile describes long-simmered bone stock finished with house lard. Skipping the finishing fat would still leave the broth to check.
+- **Summary (ZH)**: 大成路小秋水饺的介绍写到久熬骨汤后再加自制猪油。即使能免最后那勺，汤底仍要查。
+- **Actionable steps**:
+  - Ask “What bones are used? Is the lard added in the bowl or already mixed into the stock?”
+  - Show staff in Chinese: "骨汤是哪种骨？猪油是在碗里另加还是已经入汤？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未说明猪油可否免加，也未指明骨种或馅料。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉市商务局（大成武昌）: https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml
+
+### Wuchang, Wuhan · Yan Ji jiguan dumpling (武汉武昌｜严记鸡冠饺)
+- **ID**: `cdx_f24.food_and_allergens.yan-jiguan` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: Yan Ji’s fried dumpling has a crisp exterior, soft inner layer and meat filling. The profile identifies neither a meat species nor rooster comb as an ingredient.
+- **Summary (ZH)**: 四美塘严记鸡冠饺外皮酥脆、内层松软，包肉馅。文章没有说明肉种，也没有把鸡冠列作配料。
+- **Actionable steps**:
+  - Ask “Which meat is in today's jiguan dumplings? What else uses that fryer?”
+  - Show staff in Chinese: "请问今天的鸡冠饺是哪种肉馅？炸锅还炸别的东西吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能推定肉源或炸锅隔离。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉市商务局（大成武昌）: https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml
+
+### Ningbo · Cicheng walnut soup with fermented rice (宁波｜慈城酒糟核桃羹)
+- **ID**: `cdx_f27.food_and_allergens.cicheng-walnut` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: ningbo
+- **Summary (EN)**: This Cicheng version ferments cooked sticky rice with red yeast rice to make the lees, then adds walnuts to the soup. Check the base even before the walnuts go on.
+- **Summary (ZH)**: 慈城示例把熟糯米与红曲米混合发酵制酒糟，羹中再加核桃肉。即使未撒核桃也要确认羹底是否用了酒糟。
+- **Actionable steps**:
+  - Ask “Does the red soup use fermented red rice lees? Have walnuts already been mixed in?”
+  - Show staff in Chinese: "红色的羹底用红曲酒糟了吗？核桃已经拌进去了吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未给酒精含量或无核桃版本资料。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 浙江省政协: https://www.zjzx.gov.cn/zxyw/content_98102
+
+### Datong · Datong fried millet cakes (大同｜大同炸油糕)
+- **ID**: `cdx_f27.food_and_allergens.datong-yougao` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: datong
+- **Summary (EN)**: Datong describes a festive fried cake made with yellow millet. A translation such as rice cake cannot establish sticky rice or identify the frying fat.
+- **Summary (ZH)**: 大同市介绍将黄米列作油糕原料，并说明这是当地节庆等场合的炸制食品。叫米糕不能直接认作糯稻米，也看不出炸油来源。
+- **Actionable steps**:
+  - Ask “Is the shell yellow millet or a flour blend? What filling and frying oil do you use?”
+  - Show staff in Chinese: "今天的糕皮用黄米还是混合粉？馅和炸油各是什么？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不推定单一谷物、无麸质或使用植物油。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 大同市政府: https://www.dt.gov.cn/dtszf/whzctm/202508/88b4b50498c245559e5b492af38b85ec.shtml
+
+### Jing’an, Shanghai · Eight-treasure rice (上海静安｜八宝饭)
+- **ID**: `cdx_f27.food_and_allergens.eight-treasure-lard` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: shanghai
+- **Summary (EN)**: The Shanghai example mixes white glutinous rice with lard and puts walnuts, dates and raisins on top. Removing the nuts would not change the fat in the rice.
+- **Summary (ZH)**: 静安区报道的上海年饭例用猪油拌白糯米，表面点缀核桃仁、红枣、葡萄干等。移除表面核桃不改变米饭用油。
+- **Actionable steps**:
+  - Ask “What fat is mixed into the rice? Are the nuts only on top or inside as well?”
+  - Show staff in Chinese: "白糯米里拌的什么油？果仁只在表面还是里面也有？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 年饭做法示例不代表品牌全系列。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 上海市静安区政府: https://www.jingan.gov.cn/rmtzx/003008/003008004/20250108/f510d447-eb46-4e12-8f53-bec75f27a339.html
+
+### Fuling, Chongqing · Fuling oil-fried fermented rice (重庆涪陵｜涪陵油醪糟)
+- **ID**: `cdx_f27.food_and_allergens.fuling-oil-laozao` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chongqing
+- **Summary (EN)**: In the Fuling account steamed sticky rice is fermented, then fried in lard with peanuts, walnuts and black sesame. Removing a garnish does not undo this step.
+- **Summary (ZH)**: 涪陵地方志所记传统做法先发酵蒸熟的糯米，再把花生、核桃、黑芝麻碎和醪糟等放入猪油同炒。坚果并非只在最后撒上。
+- **Actionable steps**:
+  - Ask “Was the base fried in lard with peanuts and walnuts already mixed in?”
+  - Show staff in Chinese: "底料用猪油炒过吗？花生和核桃是不是早就一起炒进去了？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能推及新配方或推算酒精量。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 重庆市地方志办公室: https://dfz.cq.gov.cn/zqlswh/rwby_417819/202404/t20240410_13119557.html
+
+### Gulou, Fuzhou · Fuzhou taro paste (福州鼓楼｜太极芋泥与八宝芋泥)
+- **ID**: `cdx_f27.food_and_allergens.fuzhou-yuni` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: fuzhou
+- **Summary (EN)**: The Gulou account mixes mashed taro with lard, melon seeds and candied winter melon. It names Taiji and Eight-Treasure styles and notes the dessert may look cold while served hot.
+- **Summary (ZH)**: 鼓楼介绍以槟榔芋煮熟捣泥，加熟猪油、瓜子仁、冬瓜糖等。资料列太极芋泥和八宝芋泥，并提醒外观看似冷食，实际可能很热。
+- **Actionable steps**:
+  - Ask “Is lard mixed into this taro paste? Has it just been heated?”
+  - Show staff in Chinese: "这款芋泥里拌了猪油吗？是刚蒸热的吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能确定酒店的具体配方或上桌温度。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 福州市鼓楼区政府: https://www.gl.gov.cn/xjwz/rw/czgl/201601/t20160104_1841017.htm
+
+### Historic Huangting snacks, Wuxi · Plum blossom cakes (无锡皇亭旧时小吃｜梅花糕)
+- **ID**: `cdx_f27.food_and_allergens.huangting-plum-cake` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuxi
+- **Summary (EN)**: A historical Wuxi account lists meat, vegetables with lard, bean paste and sugar with lard. The flower name does not identify the filling or fat.
+- **Summary (ZH)**: 无锡皇亭回忆文章列过鲜肉、菜猪油、豆沙和猪油白糖四种馅。英文花名看不出荤素，尤其要问蔬菜和糖馅的油脂。
+- **Actionable steps**:
+  - Ask “What fat is in today's vegetable and sugar fillings? How is the bean paste cooked?”
+  - Show staff in Chinese: "今天的菜馅和白糖馅用什么油？豆沙是怎么炒的？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 旧摊回忆不能证明今天的营业地点或馅料。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 无锡市党史方志办公室: https://daj.wuxi.gov.cn/doc/2013/03/18/2424896.shtml
+
+### Historic Huangting snacks, Wuxi · Huangting tofu balls (无锡皇亭旧时小吃｜豆腐圆)
+- **ID**: `cdx_f27.food_and_allergens.huangting-tofu-ball` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuxi
+- **Summary (EN)**: In this historical version seasoned meat balls are coated with hot soy milk and served with a spicy dipping sauce. Changing the dip does not change the centre.
+- **Summary (ZH)**: 皇亭旧例的豆腐圆先将调味肉馅搓成圆，再浇浓豆浆裹住肉圆，食用时另蘸辣酱油。改蘸料并不改内馅。
+- **Actionable steps**:
+  - Ask “Is this solid tofu or meat coated with soy milk? Is the dip served separately?”
+  - Show staff in Chinese: "这里的豆腐圆是豆腐做的实心丸，还是豆浆裹肉？蘸料另放吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未指明肉种，也不代表所有现代豆腐圆。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 无锡市党史方志办公室: https://daj.wuxi.gov.cn/doc/2013/03/18/2424896.shtml
+
+### Kashgar · Maren candy or qiegao (喀什｜麻仁糖与切糕)
+- **ID**: `cdx_f27.food_and_allergens.kashgar-cut-cake` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: kashgar
+- **Summary (EN)**: In Kashgar the profile also calls maren candy qiegao and mentions walnut, almond and sesame varieties. Corn and wheat flour belong to its historical account. Check the block in front of you.
+- **Summary (ZH)**: 喀什资料把麻仁糖也称切糕，列举核桃、巴旦木、芝麻等不同品种。早期做法提到玉米、小麦面粉，不能由旧配方判定今天的糖块。
+- **Actionable steps**:
+  - Ask “Which nuts or sesame are in this block? Does it use wheat flour now? Is the knife shared?”
+  - Show staff in Chinese: "这块用哪些坚果或芝麻？现在还加小麦粉吗？切刀共用吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能把不同品种合成一张现售配料表。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 喀什地区行政公署: https://www.kashi.gov.cn/ksdqxzgs/c106710/202111/993af35c7c9049b0bde57bcb0171ff05.shtml
+
+### Hongying, Kunshan · Kunshan fermented rice wine pastry (苏州昆山红英糕团店｜酒酿饼)
+- **ID**: `cdx_f27.food_and_allergens.kunshan-jiuniangbing` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: suzhou
+- **Summary (EN)**: In the spring 2026 Hongying account rice wine goes into the dough. The rose and bean paste filling uses lard, and nuts were mentioned for that season. Changing the filling leaves the dough to check.
+- **Summary (ZH)**: 2026年春昆山红英糕团店的报道中，自酿米酒拌在面团里。玫瑰豆沙馅用猪油提香，当季另提坚果。换馅还要问饼皮。
+- **Actionable steps**:
+  - Ask “Does this batch use rice wine in the dough? Is there lard or any nut in the bean paste?”
+  - Show staff in Chinese: "这批面团也加米酒吗？豆沙里有没有猪油和坚果？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅为清明前后报道中的配方，不代表现售或下一季配方。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 苏州市政府（昆山市政府供稿）: https://www.suzhou.gov.cn/szsrmzf/wtly/202603/d639b50febe449f280165009b6f5ee57.shtml
+
+### Lanzhou · Milk and egg laozao (兰州｜牛奶鸡蛋醪糟)
+- **ID**: `cdx_f27.food_and_allergens.lanzhou-egg-laozao` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lanzhou
+- **Summary (EN)**: One Lanzhou night market account mentions sesame and peanut toppings on milk and egg laozao. Another mentions nuts and dried fruit. Ask about the actual mix.
+- **Summary (ZH)**: 兰州夜市示例在牛奶鸡蛋醪糟上撒芝麻、花生。另一篇文旅介绍还提到坚果、果干，配料不固定。
+- **Actionable steps**:
+  - Ask “Are sesame and peanuts sprinkled on separately or premixed with fruit? May I see the topping bins and spoons?”
+  - Show staff in Chinese: "芝麻花生是最后撒的，还是和果干预拌？能看配料盒和勺子吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未列完整坚果种类或酒精残留量。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 丝绸之路（敦煌）国际文化博览会·甘肃文旅: https://www.gswbj.gov.cn/a/2026/01/09/27207.html
+  - [S1] 丝绸之路（敦煌）国际文化博览会·甘肃文旅: https://www.gswbj.gov.cn/a/2026/06/10/28550.html
+
+### Ningbo · Ningbo sesame tangyuan (宁波｜黑芝麻汤圆)
+- **ID**: `cdx_f27.food_and_allergens.ningbo-sesame-tangyuan` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: ningbo
+- **Summary (EN)**: This Ningbo example wraps black sesame, pork leaf fat and sugar in glutinous rice dough. Changing the cooking liquid would not change the filling.
+- **Summary (ZH)**: 宁波传统例外层是糯米粉，黑芝麻、猪板油和白砂糖调在馅里。因此换成清水煮不一定符合避猪油要求。
+- **Actionable steps**:
+  - Ask “Does the sesame filling use pork fat? Can you check the source of fat in this batch?”
+  - Show staff in Chinese: "黑芝麻馅用猪板油调的吗？能查这包馅料的油脂来源吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 地方例不能代替速冻品牌包装或其他馅。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 浙江省政协: https://www.zjzx.gov.cn/zxyw/content_98102
+
+### Wansheng, Chongqing · Miao ciba (重庆万盛｜苗族糍粑)
+- **ID**: `cdx_f27.food_and_allergens.wansheng-miao-ciba` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chongqing
+- **Summary (EN)**: In this Wansheng account, pounded sticky rice encloses a filling prepared with peanuts, diced pork, dried radish and sugar. Soybean flour coats the finished cakes. Versions vary by occasion.
+- **Summary (ZH)**: 万盛这份做法把糯米蒸熟捶打，馅料制作提到花生、猪肉丁、萝卜干和糖，蒸后外裹黄豆粉。不同场合口味会变。
+- **Actionable steps**:
+  - Ask “Is that soybean flour outside? Are peanuts, pork or other fillings inside?”
+  - Show staff in Chinese: "外面是黄豆粉吗？里面包的是花生、猪肉还是其他馅？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不推及所有苗族糍粑。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 重庆市地方志办公室: https://dfz.cq.gov.cn/zqlswh/rwby_417819/202407/t20240717_13379708.html
+
+### Wuhan · Wuhan nuomiji (武汉｜武汉糯米鸡)
+- **ID**: `cdx_f27.food_and_allergens.wuhan-nuomiji-p13` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: The Wuhan guide names these fried sticky rice balls after their dimpled, chicken-skin-like surface. It lists mushrooms, bamboo shoots, dried tofu and egg among the ingredients. Confirm meat separately.
+- **Summary (ZH)**: 武汉指南说名称来自表面似鸡皮的金黄凹凸，英译为油炸糯米团。示例列糯米、香菇、笋、干子、鸡蛋等，不能凭名称或清单遗漏判断鸡肉有无。
+- **Actionable steps**:
+  - Ask “Does this Wuhan nuomiji contain chicken or other meat? Is there egg?”
+  - Show staff in Chinese: "这份武汉糯米鸡有鸡肉或其他肉吗？用了鸡蛋吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能套用广式荷叶糯米鸡或凭不完全清单认定素食。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉市政府双语小吃指南: https://www.wuhan.gov.cn/wwwz/ywwz_1/H_1/NWP/202506/P020250626403473866731.pdf
+
+### Wuhan · Sanxian doupi (武汉｜三鲜豆皮)
+- **ID**: `cdx_f27.food_and_allergens.wuhan-sanxian-doupi-p4` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: wuhan
+- **Summary (EN)**: Wuhan’s guide translates doupi as glutinous rice cakes. It lists mung beans and sticky rice alongside egg, pork, mushrooms, dried tofu and bamboo shoots.
+- **Summary (ZH)**: 武汉双语指南将三鲜豆皮译作武汉式糯米糕，原料列糯米、绿豆、鸡蛋、猪肉、香菇、香干和笋等。仅看豆皮或米糕均会漏项。
+- **Actionable steps**:
+  - Ask “Does this doupi contain egg and pork? Is the filling premixed?”
+  - Show staff in Chinese: "这份三鲜豆皮用鸡蛋和猪肉吗？馅是预先拌好的吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 市级菜例，不能据此认定特定门店每款配方。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 武汉市政府双语小吃指南: https://www.wuhan.gov.cn/wwwz/ywwz_1/H_1/NWP/202506/P020250626403473866731.pdf
 
 ### What is under the mushrooms in a Dianchi stone hot pot? (滇池沿岸的菌子火锅，汤底也是菌汤吗？)
 - **ID**: `cdx_f3.food_and_allergens.dianchi-mushroom-hotpot` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -1390,6 +3933,278 @@
   - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
 - **Sources**:
   - [S1] 商务部老字号数字博物馆: https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/b01b60b1b7ef49a1abacc7be55382916
+
+### Dian Xiang Guan, Jinmao Purelax Lijiang · Does the blueberry foie gras mention rum? (丽江金茂隐逸酒店滇香馆｜丽江蓝莓酱朗姆鹅肝)
+- **ID**: `cdx_f9.food_and_allergens.blueberry-foie-gras-rum` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: The English title mentions blueberry sauce, while the Chinese title also says 朗姆 (rum). The ingredient lines do not clarify whether rum or a flavoring is used. Ask before ordering.
+- **Summary (ZH)**: 这道鹅肝的英文菜名只提丽江蓝莓酱，中文菜名另有“朗姆”。两种配料行都没写清是否用了酒，不能确定是酒、风味原料还是菜单省略。
+- **Actionable steps**:
+  - Ask “Is the rum wording referring to actual rum or flavoring? Is alcohol used in the marinade or blueberry sauce?”
+  - Show staff in Chinese: "菜名里的朗姆是朗姆酒还是风味原料？鹅肝腌制和蓝莓酱都加酒了吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 没有酒精检测或无酒版本信息。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 丽江金茂隐逸酒店滇香馆: https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf
+  - [S1] 丽江金茂隐逸酒店: https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining
+
+### Shang Palace, Shangri-La Chengdu · Rice wine in the prawn marinade (成都香格里拉香宫｜香糟罗氏虾)
+- **ID**: `cdx_f9.food_and_allergens.chengdu-marinated-prawns` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chengdu
+- **Summary (EN)**: At Shang Palace Chengdu, the English caption describes a rice-wine marinade. Ask about the marinade before ordering. Leaving sauce off the plate may not address earlier preparation.
+- **Summary (ZH)**: 成都香宫把香糟罗氏虾的英文做法写成米酒汁腌制。若需要完全避酒，先问腌料，不能只要求不浇汁。
+- **Actionable steps**:
+  - Ask “Have these prawns already been marinated with wine? Is there a dish prepared without alcohol from the start?”
+  - Show staff in Chinese: "这批虾已经用酒腌过了吗？有没有从备料起就不加酒的菜？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 无法判断成品酒精含量或是否能临时重做。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 成都香格里拉香宫: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/chengdu_shangrila/Voucher/SLCD/SLCD-ShangPalace/new-images2612/260917shangpalacemenu.pdf
+  - [S1] 成都香格里拉: https://www.shangri-la.com/cn/chengdu/shangrila/dining/restaurants/shang-palace/
+
+### Shang Palace, Shangri-La Chengdu · What does 瑶柱 mean in this fried rice? (成都香格里拉香宫｜瑶柱蛋白香炒饭)
+- **ID**: `cdx_f9.food_and_allergens.chengdu-scallop-rice` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chengdu
+- **Summary (EN)**: The Chengdu menu identifies scallop and egg white in the fried rice. 蛋白 names egg white in this dish, not a general protein claim.
+- **Summary (ZH)**: 成都香宫的英文把瑶柱写为扇贝，把蛋白写为蛋清。这款饭同时列两者，不能把“蛋白”当作营养宣传。
+- **Actionable steps**:
+  - Ask “Are the scallop and egg white mixed into the rice? Can you check how the plain rice is made?”
+  - Show staff in Chinese: "这份炒饭的瑶柱和蛋清都已经拌进去了吗？可以另查白饭的做法吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅限本款炒饭，不推定同栏其他饭的用料。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 成都香格里拉香宫: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/chengdu_shangrila/Voucher/SLCD/SLCD-ShangPalace/new-images2612/260917shangpalacemenu.pdf
+  - [S1] 成都香格里拉: https://www.shangri-la.com/cn/chengdu/shangrila/dining/restaurants/shang-palace/
+
+### Shang Palace, Shangri-La Chengdu · Minced meat in the sea cucumber (成都香格里拉香宫｜干烧臊子烩海参)
+- **ID**: `cdx_f9.food_and_allergens.chengdu-sea-cucumber-mince` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chengdu
+- **Summary (EN)**: The English line specifies minced pork alongside the sea cucumber. Here the Chinese word 臊子 points to a component whose meat source is clearer in English.
+- **Summary (ZH)**: 成都香宫的这款海参中文用“臊子”，英文说明是猪肉末。只看到海参这一主料容易漏掉肉末。
+- **Actionable steps**:
+  - Ask “Is the mince in this sea cucumber dish pork? Is the sauce cooked with it?”
+  - Show staff in Chinese: "请问这道海参的臊子是猪肉吗？酱汁也和臊子一起烧了吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不据此推断别家臊子都用猪肉。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 成都香格里拉香宫: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/chengdu_shangrila/Voucher/SLCD/SLCD-ShangPalace/new-images2612/260917shangpalacemenu.pdf
+  - [S1] 成都香格里拉: https://www.shangri-la.com/cn/chengdu/shangrila/dining/restaurants/shang-palace/
+
+### Yu Yue Xuan, Hyatt Regency Chongqing · Seafood maoxuewang beyond the seafood (重庆富力凯悦酒店渝悦轩｜川椒海鲜毛血旺)
+- **ID**: `cdx_f9.food_and_allergens.chongqing-seafood-maoxuewang` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: chongqing
+- **Summary (EN)**: At Yu Yue Xuan in Chongqing, the English description also names duck blood and beef tripe along with chilli, garlic and Sichuan pepper. Seafood is only part of the dish.
+- **Summary (ZH)**: 重庆富力凯悦的中文名突出海鲜和川椒，英文介绍另列鸭血、牛肚、辣椒、蒜和花椒。不能把“海鲜”理解成只含水产。
+- **Actionable steps**:
+  - Ask “Does this seafood dish include duck blood and beef tripe? What other meats are in the stock?”
+  - Show staff in Chinese: "这款海鲜毛血旺里有鸭血、牛肚吗？底汤里还有什么肉类？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅限重庆渝悦轩，不能外推其他门店同名菜。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 重庆富力凯悦酒店渝悦轩: https://www.hyatt.com/hyatt-regency/zh-CN/chong-hyatt-regency-chongqing/dining
+  - [S1] Hyatt Regency Chongqing: https://www.hyatt.com/hyatt-regency/en-US/chong-hyatt-regency-chongqing/dining
+
+### Dian Xiang Guan, Jinmao Purelax Lijiang · Sweet ham buns versus savory mushroom buns (丽江金茂隐逸酒店滇香馆｜云腿破酥包与菌香破酥包)
+- **ID**: `cdx_f9.food_and_allergens.crispy-bun-comparison` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: The sweet ham bun lists ham, peanuts and sesame. The savory mushroom bun lists minced meat. Both carry P, which this menu defines as containing pork. Switching to mushroom does not establish a vegetarian option.
+- **Summary (ZH)**: 滇香馆的甜云腿破酥包列火腿、花生和芝麻。咸菌香破酥包列肉末，且两款都标 P，按菜单图例指含猪肉。
+- **Actionable steps**:
+  - Ask “Can you check the two fillings separately? Do the buns share boards or steamers?”
+  - Show staff in Chinese: "甜包和咸包能分开核对馅料吗？两款共用案板或蒸笼吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未确认咸款是否与花生、芝麻交叉接触。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 丽江金茂隐逸酒店滇香馆: https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf
+  - [S1] 丽江金茂隐逸酒店: https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining
+
+### Hi Fire, Jinmao Purelax Lijiang · Does the mushroom name indicate chicken fat? (丽江金茂隐逸酒店悦·火塘｜鸡油菌)
+- **ID**: `cdx_f9.food_and_allergens.hi-fire-chanterelle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: Hi Fire lists 鸡油菌 in its mushroom section as chanterelle. The characters for chicken fat are part of the name here. They tell you nothing about cooking fat or stock.
+- **Summary (ZH)**: 悦·火塘将鸡油菌列在蘑菇栏，英文对应 chanterelle mushroom。“鸡油”在这里是菌名的一部分。菜单没有因此说明锅底或处理用油。
+- **Actionable steps**:
+  - Ask “Was any animal fat used to prepare the chanterelles? Can you check the broth separately?”
+  - Show staff in Chinese: "这份鸡油菌有没有用动物油处理过？锅底能另查用料吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不涉及菌种鉴定、食用安全或野外采集。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 丽江金茂隐逸酒店悦·火塘: https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/hi-fire/Hi-Fire-Menu.pdf
+  - [S1] 丽江金茂隐逸酒店: https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining
+
+### Hi Fire, Jinmao Purelax Lijiang · Which oil is in the dipping sauce? (丽江金茂隐逸酒店悦·火塘｜香油花生酱与香油芝麻酱)
+- **ID**: `cdx_f9.food_and_allergens.hi-fire-dips` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: At Hi Fire, both Chinese names use 香油. English pairs peanut paste with peanut oil and sesame paste with sesame oil. Confirm the actual oil in each before ordering.
+- **Summary (ZH)**: 悦·火塘中文两款蘸酱都写“香油”。英文分别写花生酱配花生油、芝麻酱配芝麻油。油的来源要按实际调制核对。
+- **Actionable steps**:
+  - Ask “Does the peanut dip use peanut or sesame oil? Do the two dips share a spoon?”
+  - Show staff in Chinese: "香油花生酱里加的是花生油还是芝麻油？两款酱共用勺子吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不把香油统一译成一种油，也不能保证两种酱独立制作。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 丽江金茂隐逸酒店悦·火塘: https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/hi-fire/Hi-Fire-Menu.pdf
+  - [S1] 丽江金茂隐逸酒店: https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining
+
+### Dian Xiang Guan, Jinmao Purelax Lijiang · Black sesame in the mustard shrimp (丽江金茂隐逸酒店滇香馆｜芥味虾球)
+- **ID**: `cdx_f9.food_and_allergens.mustard-shrimp-sesame` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: The short English name highlights mustard and shrimp. Both ingredient lines also name black sesame and mayonnaise. Ask to check the mayonnaise formulation if egg matters.
+- **Summary (ZH)**: 滇香馆英文短标题指芥味虾，下面的双语配料另列黑芝麻和蛋黄酱。是否用了特定蛋类原料要进一步查酱料说明。
+- **Actionable steps**:
+  - Ask “Is black sesame already mixed into the sauce? Could I see the mayonnaise ingredient label?”
+  - Show staff in Chinese: "黑芝麻已经拌进酱里了吗？能看一下蛋黄酱的原料标签吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 酱料标签及能否改配未确认。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 丽江金茂隐逸酒店滇香馆: https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf
+  - [S1] 丽江金茂隐逸酒店: https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining
+
+### Dian Xiang Guan, Jinmao Purelax Lijiang · Conflicting nut names in the Nuodeng pork dish (丽江金茂隐逸酒店滇香馆｜诺邓腊肉芥兰桃仁)
+- **ID**: `cdx_f9.food_and_allergens.nuodeng-nut-conflict` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: The Chinese title and ingredient line say 桃仁. The English lines say peanuts. These descriptions disagree. Neither resolves which kernels are actually used at Dian Xiang Guan.
+- **Summary (ZH)**: 丽江滇香馆中文菜名和配料写桃仁，英文标题和配料却写 peanuts。无法据此判断实物到底用了哪一种或两者都有。
+- **Actionable steps**:
+  - Ask “The two versions disagree. Can the kitchen check the package and tell me which kernels are used and whether they are mixed?”
+  - Show staff in Chinese: "中文写桃仁，英文写花生，请厨房看一下原料包装，确认用的是哪种果仁，有没有混用？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不要自行把桃仁判成核桃、桃核或花生。无法核实就先不点。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 丽江金茂隐逸酒店滇香馆: https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf
+  - [S1] 丽江金茂隐逸酒店: https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining
+
+### Dian Xiang Guan, Jinmao Purelax Lijiang · What is missing from the tea-braised pork title? (丽江金茂隐逸酒店滇香馆｜鲍鱼黑蒜普洱茶红烧肉)
+- **ID**: `cdx_f9.food_and_allergens.puer-pork-wine` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: The legend uses A for alcohol. The tea-braised pork shows P and S, yet its ingredient line lists aged Huadiao wine. Absence of A is not enough to rule out wine.
+- **Summary (ZH)**: 这份菜单图例中 A 指含酒精。此菜名旁只见 P 和 S，配料却明确写了陈年花雕酒。普洱茶并不是唯一列出的调味液。
+- **Actionable steps**:
+  - Ask “The ingredients mention Huadiao wine. Has this batch already been cooked with it?”
+  - Show staff in Chinese: "配料写了花雕酒，请问这批肉已经用酒烧过了吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 未从烹饪方式估计成品酒精残留。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 丽江金茂隐逸酒店滇香馆: https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf
+  - [S1] 丽江金茂隐逸酒店: https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining
+
+### Dian Xiang Guan, Jinmao Purelax Lijiang · Minced meat missing from the English ingredient line (丽江金茂隐逸酒店滇香馆｜藜麦椒麻豆腐)
+- **ID**: `cdx_f9.food_and_allergens.quinoa-tofu-mince` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: The English list for the quinoa tofu stops after the spicy sauce. The Chinese line adds minced meat, without identifying its source. Treat the dish as containing meat unless the kitchen verifies another preparation.
+- **Summary (ZH)**: 滇香馆英文把重点放在豆腐、藜麦、辣椒和酱料。中文配料末尾还列肉末，未注明肉类品种。
+- **Actionable steps**:
+  - Ask “What meat is minced into the tofu? Is meat also mixed into the sauce?”
+  - Show staff in Chinese: "这份豆腐的肉末是什么肉？辣酱里也拌了肉末吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 仅限这份菜单。没有核实能否改成素食。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 丽江金茂隐逸酒店滇香馆: https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf
+  - [S1] 丽江金茂隐逸酒店: https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining
+
+### Dian Xiang Guan, Jinmao Purelax Lijiang · Choosing the cooking method for seasonal greens (丽江金茂隐逸酒店滇香馆｜时令时蔬的做法)
+- **ID**: `cdx_f9.food_and_allergens.seasonal-veg-method` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: lijiang
+- **Summary (EN)**: Dian Xiang Guan puts plain stir-frying and the soy sauce option under vegetarian, but minced garlic under non-vegetarian. The Chinese list separately mentions scallop XO sauce and pork cracklings. It does not say which ingredient explains the garlic classification.
+- **Summary (ZH)**: 滇香馆把清炒、彩椒豉油放在全素栏，蒜蓉炒列在非全素栏。非全素栏还列干贝 XO 酱和猪油渣等不同做法。不能由此断定蒜蓉炒具体用了什么。
+- **Actionable steps**:
+  - Ask “Could you use the vegetarian plain stir-fry option without animal fat or stock? Why is the garlic option listed as non-vegetarian?”
+  - Show staff in Chinese: "请按全素栏清炒，不加动物油或高汤，可以吗？蒜蓉炒为什么在非全素栏？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不据分类断言蒜蓉炒必含猪油、干贝，或把全素栏视为认证。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 丽江金茂隐逸酒店滇香馆: https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf
+  - [S1] 丽江金茂隐逸酒店: https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining
+
+### Tian Xiang Ge, Shangri-La Xian · Bean curd strips with two meats (西安香格里拉天香阁｜扬州大煮干丝)
+- **ID**: `cdx_f9.food_and_allergens.xian-bean-curd-strips` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: xian
+- **Summary (EN)**: The Xi’an menu adds shredded chicken and ham to the English description of the bean curd strips. The Chinese title leaves both out. Verify the broth separately.
+- **Summary (ZH)**: 天香阁英文菜名在豆干丝之外还列鸡丝和火腿。中文“扬州大煮干丝”没有展开这两样，汤底也要单独问。
+- **Actionable steps**:
+  - Ask “Does this contain chicken and ham? Is there a tofu dish prepared without meat broth?”
+  - Show staff in Chinese: "干丝里有鸡丝和火腿吗？另有不用肉汤煮的豆腐菜吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 汤底和火腿肉源都需确认。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 西安香格里拉天香阁: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/xian_shangrila/dining/restaurants/tian-xiang-ge/TianxianggeMenu.pdf
+  - [S1] 西安香格里拉: https://www.shangri-la.com/cn/xian/shangrila/dining/restaurants/tian-xiang-ge/
+
+### Tian Xiang Ge, Shangri-La Xian · What fills the morels? (西安香格里拉天香阁｜碧绿百花酿羊肚菌)
+- **ID**: `cdx_f9.food_and_allergens.xian-stuffed-morels` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: xian
+- **Summary (EN)**: Tian Xiang Ge’s English menu names mashed shrimp and vegetables with the morels. The Chinese description 百花 does not spell out the shrimp. Ask about the stuffing.
+- **Summary (ZH)**: 西安天香阁这道羊肚菌的英文列了虾泥和蔬菜。“百花”在这个菜名里没有直接写出虾，点餐要问酿馅。
+- **Actionable steps**:
+  - Ask “Are these morels stuffed with shrimp paste? Are other mushroom dishes made without shrimp?”
+  - Show staff in Chinese: "这道羊肚菌里面酿的是虾泥吗？有不放虾的其他菌菇菜吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能把所有带百花二字的菜品视为同一配方。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 西安香格里拉天香阁: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/xian_shangrila/dining/restaurants/tian-xiang-ge/TianxianggeMenu.pdf
+  - [S1] 西安香格里拉: https://www.shangri-la.com/cn/xian/shangrila/dining/restaurants/tian-xiang-ge/
+
+### Tian Xiang Ge, Shangri-La Xian · What is in the Ziyang steamed pot? (西安香格里拉天香阁｜紫阳蒸盆子)
+- **ID**: `cdx_f9.food_and_allergens.xian-ziyang-steam-pot` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
+- **Cities**: xian
+- **Summary (EN)**: The soup section at Tian Xiang Ge names chicken, pork ribs, vegetables and egg dumpling in its English description of 紫阳蒸盆子. The Chinese title gives the place and vessel rather than these components.
+- **Summary (ZH)**: 西安天香阁把紫阳蒸盆子列在汤品中，英文写有鸡、猪排骨、蔬菜和蛋饺。地名和器皿名没有交代这些配料。
+- **Actionable steps**:
+  - Ask “Are the pork ribs and egg dumplings steamed together with the soup?”
+  - Show staff in Chinese: "请问紫阳蒸盆子的猪排骨和蛋饺跟汤一起蒸吗？"
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Pitfalls / warnings**:
+  - 不能由英文菜名推断蛋饺内馅或所有蒸盆子的做法。
+  - 共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。
+  - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
+- **Sources**:
+  - [S1] 西安香格里拉天香阁: https://sitecore-cd.shangri-la.com/-/media/Shangri-La/xian_shangrila/dining/restaurants/tian-xiang-ge/TianxianggeMenu.pdf
+  - [S1] 西安香格里拉: https://www.shangri-la.com/cn/xian/shangrila/dining/restaurants/tian-xiang-ge/
 
 ### Lower-Risk Fallback Dining & Preparedness for Severe Food Allergies in China (严重食物过敏赴华低风险兜底就餐策略：国际酒店厨房、可控单人锅、大型商超与应急准备)
 - **ID**: `food_allergens.cuisine.allergy-emergency-and-safer-fallbacks` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-06-27

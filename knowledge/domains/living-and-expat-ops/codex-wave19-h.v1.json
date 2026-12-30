@@ -1,0 +1,771 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave19-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h20.living_and_expat_ops.tc-angsana-hot-spring-reserve-car",
+      "domain": "living_and_expat_ops",
+      "subtopic": "reserve_car",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "腾冲玛御谷悦椿酒店与温泉村｜晚班到店要先订车",
+      "title_en": "Angsana Tengchong Hot Spring Village — Arranging a car for a late arrival",
+      "summary_zh": "常规入住15:00，离店12:00。分店建议自驾、打车，租车需提前联系服务中心 +86 875 8999 888。",
+      "summary_en": "Check-in is at 15:00 and check-out at noon. The hotel suggests driving or taking a taxi. Call +86 875 8999 888 in advance for a rental.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "腾冲玛御谷悦椿酒店与温泉村，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未列免费接机或跨夜保留承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先报航班及实际日期，确认保留房间。",
+        "另问车费、会合处和末班可约时间。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the room hold with your flight and arrival date.",
+        "Ask separately about rates, pickup point and last booking time."
+      ],
+      "pitfalls_or_warnings": [
+        "未列免费接机或跨夜保留承诺。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_tc_angsana_hot_spring",
+        "name_zh": "腾冲玛御谷悦椿酒店与温泉村",
+        "name_en": "Angsana Tengchong Hot Spring Village",
+        "scope": "property",
+        "car_rental": "book ahead by phone",
+        "check_in": "15:00",
+        "check_out": "12:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.angsana.com/cn/china/tengchong",
+          "publisher": "Angsana",
+          "tier": "S1",
+          "excerpt": "常规入住离店时刻及服务中心提前约车方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "car_rental",
+        "check_in",
+        "check_out"
+      ]
+    },
+    {
+      "id": "cdx_h20.living_and_expat_ops.tc-lost-stone-hyatt-courtyard-layout",
+      "domain": "living_and_expat_ops",
+      "subtopic": "courtyard_layout",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "腾冲石头纪温泉度假酒店｜夜间照护先核实庭院分隔",
+      "title_en": "The Lost Stone Villas & Spa Tengchong (Unbound Collection by Hyatt) — A courtyard between the bedroom and living room",
+      "summary_zh": "云峰山景区内的146平方米一卧大床温泉别墅用庭院分隔客厅与卧室，设两间卫生间和一间淋浴间。",
+      "summary_en": "In the Yunfeng Mountain scenic area, the 146 m² one-bedroom king villa with hot spring pool has two toilet rooms and a shower room. A courtyard separates the bedroom and living room.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "腾冲石头纪温泉度假酒店（凯悦臻选·隈研吾设计），以相符房型和订单为限"
+        ],
+        "limitations": [
+          "网页无障碍筛选项不能证明该户型全程无台阶。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预订前说明夜间照护位置。",
+        "确认卧室到卫浴的门槛和夜间入园会合点。"
+      ],
+      "actionable_steps_en": [
+        "Describe where the carer will be at night.",
+        "Check bathroom thresholds and agree on an after-hours meeting point."
+      ],
+      "pitfalls_or_warnings": [
+        "网页无障碍筛选项不能证明该户型全程无台阶。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_tc_lost_stone_hyatt",
+        "name_zh": "腾冲石头纪温泉度假酒店（凯悦臻选·隈研吾设计）",
+        "name_en": "The Lost Stone Villas & Spa Tengchong (Unbound Collection by Hyatt)",
+        "scope": "property",
+        "layout": "146 m² 1 Bedroom Villa with 1 King Bed and Hot Spring Pool",
+        "toilet_rooms": 2,
+        "shower_rooms": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/unbound-collection/en-US/tczub-the-lost-stone-villas-and-spa/rooms",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "一卧大床户型描述庭院、卧室与起居室分隔及卫浴数量。"
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/zh-CN/tczub-the-lost-stone-villas-and-spa",
+          "publisher": "凯悦",
+          "tier": "S1",
+          "excerpt": "酒店在腾冲滇滩镇云峰山景区内。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "layout",
+        "toilet_rooms",
+        "shower_rooms"
+      ]
+    },
+    {
+      "id": "cdx_h20.living_and_expat_ops.rkz-hilton-hotel-peace-airport",
+      "domain": "living_and_expat_ops",
+      "subtopic": "peace_airport",
+      "cities": [
+        "shigatse"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "日喀则希尔顿酒店｜和平机场落地后需另找车",
+      "title_en": "Hilton Shigatse — Getting from Peace Airport with bulky equipment",
+      "summary_zh": "酒店列日喀则和平机场班车不可用。自驾可免费自助停车，未提供代客泊车。",
+      "summary_en": "The hotel lists no shuttle from Shigatse Peace Airport. Self-parking is complimentary and valet parking is unavailable.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "日喀则希尔顿酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "免费停车不说明车位无障碍，也不代表有夜间接机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向承运方核对轮椅装载空间。",
+        "约好下车点，晚到另向前台确认留房。"
+      ],
+      "actionable_steps_en": [
+        "Check wheelchair space with your transport provider.",
+        "Arrange drop-off and confirm late room retention separately."
+      ],
+      "pitfalls_or_warnings": [
+        "免费停车不说明车位无障碍，也不代表有夜间接机。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_rkz_hilton_hotel",
+        "name_zh": "日喀则希尔顿酒店",
+        "name_en": "Hilton Shigatse",
+        "scope": "property",
+        "airport_shuttle": false,
+        "airport": "Shigatse Peace Airport",
+        "valet": false,
+        "self_parking": "free"
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/rkzrchi-hilton-shigatse/hotel-info/",
+          "tier": "S1",
+          "publisher": "Hilton",
+          "excerpt": "和平机场班车无，自助停车免费，无代泊。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_shuttle",
+        "airport",
+        "valet",
+        "self_parking"
+      ]
+    },
+    {
+      "id": "cdx_h20.living_and_expat_ops.yn-fairfield-yining-shower-transfer",
+      "domain": "living_and_expat_ops",
+      "subtopic": "shower_transfer",
+      "cities": [
+        "yining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "伊宁万豪万枫酒店｜轮椅洗浴要选具体淋浴配置",
+      "title_en": "Fairfield by Marriott Yining — Requesting the right shower setup",
+      "summary_zh": "酒店列出无障碍主入口及通往餐厅的无障碍路线。客房设施清单同时列轮椅可进入式和移位式淋浴、浴室防滑扶手。",
+      "summary_en": "An accessible main entrance and restaurant route are listed. Room features include roll-in and transfer showers and bathroom grab rails.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "伊宁万豪万枫酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "两种淋浴不能视为每间房同时具备。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明是否需坐轮椅进入淋浴区。",
+        "让酒店把匹配的淋浴类型写进房型确认。"
+      ],
+      "actionable_steps_en": [
+        "Specify if you need to wheel into the shower.",
+        "Get the shower configuration confirmed for your room."
+      ],
+      "pitfalls_or_warnings": [
+        "两种淋浴不能视为每间房同时具备。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yn_fairfield_yining",
+        "name_zh": "伊宁万豪万枫酒店",
+        "name_en": "Fairfield by Marriott Yining",
+        "scope": "property",
+        "shower_types": [
+          "roll-in",
+          "transfer"
+        ],
+        "bathroom_grab_rails": true,
+        "accessible_route": "restaurants"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/yinfi-fairfield-yining/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "无障碍路线与客房辅助设施分别列项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shower_types",
+        "bathroom_grab_rails",
+        "accessible_route"
+      ]
+    },
+    {
+      "id": "cdx_h20.living_and_expat_ops.yn-intercontinental-yining-desk-access",
+      "domain": "living_and_expat_ops",
+      "subtopic": "desk_access",
+      "cities": [
+        "yining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "伊宁绿发洲际酒店｜先锁定两间无障碍房中的具体房型",
+      "title_en": "InterContinental Yining — Checking availability before a group arrives",
+      "summary_zh": "酒店列出两间无障碍房，登记台及公共卫生间列入无障碍设施。15:00开始办理入住，最低办理年龄18岁。",
+      "summary_en": "Two accessible rooms are listed, along with accessible reception and public toilets. Check-in starts at 15:00 and the minimum check-in age is 18.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "伊宁绿发洲际酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "两间是公布配置量，不能据此确认空房或深夜可办。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐间确认床型和卫浴。",
+        "报办理人的年龄及预计抵达时间。"
+      ],
+      "actionable_steps_en": [
+        "Confirm bed and bathroom details per room.",
+        "Give the lead guest’s age and arrival time."
+      ],
+      "pitfalls_or_warnings": [
+        "两间是公布配置量，不能据此确认空房或深夜可办。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yn_intercontinental_yining",
+        "name_zh": "伊宁绿发洲际酒店",
+        "name_en": "InterContinental Yining",
+        "scope": "property",
+        "accessible_rooms": 2,
+        "check_in": "15:00",
+        "min_check_in_age": 18,
+        "accessible_public": [
+          "registration desk",
+          "restrooms"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/yining/yinng/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "登记年龄和起始时间、无障碍房间数量及公共设施。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "accessible_rooms",
+        "check_in",
+        "min_check_in_age",
+        "accessible_public"
+      ]
+    },
+    {
+      "id": "cdx_h20.living_and_expat_ops.ls-st-regis-van-space",
+      "domain": "living_and_expat_ops",
+      "subtopic": "van_space",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "拉萨瑞吉度假酒店｜升降车停车与进房洗浴",
+      "title_en": "The St. Regis Lhasa Resort — Van parking and bathroom access",
+      "summary_zh": "分店列有无障碍厢式车停车位、无障碍正门和通往餐厅的无障碍路线，浴室清单包括可推轮椅进入的淋浴和浴缸扶手。",
+      "summary_en": "The property lists accessible van parking, main entrance and restaurant access, plus roll-in showers and bathtub rails among room features.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "拉萨瑞吉度假酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "车位标识未给高度及升降板净宽。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报车高及侧向放板宽度。",
+        "单独核实所订房间淋浴。"
+      ],
+      "actionable_steps_en": [
+        "Check vehicle clearance and ramp deployment space.",
+        "Confirm the shower in the assigned room separately."
+      ],
+      "pitfalls_or_warnings": [
+        "车位标识未给高度及升降板净宽。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_ls_st_regis",
+        "name_zh": "拉萨瑞吉度假酒店",
+        "name_en": "The St. Regis Lhasa Resort",
+        "scope": "property",
+        "van_parking": true,
+        "roll_in_shower": true,
+        "bathtub_grab_rails": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/lxaxr-the-st-regis-lhasa-resort/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "厢式车停车、入口和浴室适配项目。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "van_parking",
+        "roll_in_shower",
+        "bathtub_grab_rails"
+      ]
+    },
+    {
+      "id": "cdx_h20.living_and_expat_ops.gy-renaissance-guiyang-reach-controls",
+      "domain": "living_and_expat_ops",
+      "subtopic": "reach_controls",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "贵阳万丽酒店｜坐姿看门镜与插电",
+      "title_en": "Renaissance Guiyang Hotel — Reaching controls while seated",
+      "summary_zh": "分店列低位门镜、门闩及插座，另列可调高度手持花洒。",
+      "summary_en": "The hotel lists lowered viewports, deadbolts and outlets, plus a height-adjustable hand shower.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "贵阳万丽酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "没有精确安装高度或床旁位置数据。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明坐姿可及高度。",
+        "让门店确认这些设施是否在同一间房。"
+      ],
+      "actionable_steps_en": [
+        "Give your seated reach height.",
+        "Check whether one room has all the requested fittings."
+      ],
+      "pitfalls_or_warnings": [
+        "没有精确安装高度或床旁位置数据。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_gy_renaissance_guiyang",
+        "name_zh": "贵阳万丽酒店",
+        "name_en": "Renaissance Guiyang Hotel",
+        "scope": "property",
+        "lowered": [
+          "viewports",
+          "deadbolts",
+          "outlets"
+        ],
+        "adjustable_shower": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/kwebr-renaissance-guiyang-hotel/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "房门及插座低位选项和手持花洒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "lowered",
+        "adjustable_shower"
+      ]
+    },
+    {
+      "id": "cdx_h20.living_and_expat_ops.gy-sheraton-guiyang-self-closing",
+      "domain": "living_and_expat_ops",
+      "subtopic": "self_closing",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "贵阳喜来登贵航酒店｜手部用力不便时先问房门",
+      "title_en": "Sheraton Guiyang Hotel — Opening the room door with limited grip",
+      "summary_zh": "房门列杠杆式把手、低位门闩和自动闭门设计；另列主入口及健身中心入口无障碍。",
+      "summary_en": "Lever handles, lowered deadbolts and self-closing doors are listed, as are accessible entrances to the hotel and gym.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "贵阳喜来登贵航酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "自动闭门不能推断可感应开门。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告知是否需要帮忙开门。",
+        "核实关门阻力和从前台到房间的协助。"
+      ],
+      "actionable_steps_en": [
+        "Explain if you need help opening doors.",
+        "Check closing resistance and assistance from reception."
+      ],
+      "pitfalls_or_warnings": [
+        "自动闭门不能推断可感应开门。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_gy_sheraton_guiyang",
+        "name_zh": "贵阳喜来登贵航酒店",
+        "name_en": "Sheraton Guiyang Hotel",
+        "scope": "property",
+        "handles": "lever",
+        "door": "self-closing",
+        "deadbolt": "lowered"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/kwesi-sheraton-guiyang-hotel/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "低位门闩、杠杆把手、客房门自动回闭。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "handles",
+        "door",
+        "deadbolt"
+      ]
+    },
+    {
+      "id": "cdx_h20.living_and_expat_ops.yc-sheraton-pool-entry",
+      "domain": "living_and_expat_ops",
+      "subtopic": "pool_entry",
+      "cities": [
+        "yinchuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "银川喜来登酒店｜到泳池边与下水分开确认",
+      "title_en": "Sheraton Yinchuan — Pool access and getting into the water",
+      "summary_zh": "分店列有无障碍泳池入口，另列自助升降设备或坡道入水。",
+      "summary_en": "The pool entrance is listed as accessible. The hotel separately specifies a self-operated lift or a sloped entry into the water.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "银川喜来登酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "官网给出二选一表述，不能承诺两样都有。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向酒店核实是哪种入水设备。",
+        "确认当日开放与操作协助。"
+      ],
+      "actionable_steps_en": [
+        "Ask which entry method is installed.",
+        "Check availability and help with its use that day."
+      ],
+      "pitfalls_or_warnings": [
+        "官网给出二选一表述，不能承诺两样都有。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yc_sheraton",
+        "name_zh": "银川喜来登酒店",
+        "name_en": "Sheraton Yinchuan",
+        "scope": "property",
+        "pool_entrance": true,
+        "water_entry": "self-operated lift OR sloped entry"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/incsi-sheraton-yinchuan/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "泳池入口与下水辅助分列，后者使用或的表述。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pool_entrance",
+        "water_entry"
+      ]
+    },
+    {
+      "id": "cdx_h20.living_and_expat_ops.ly-marriott-luoyang-transfer-chair",
+      "domain": "living_and_expat_ops",
+      "subtopic": "transfer_chair",
+      "cities": [
+        "luoyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "洛阳万豪酒店｜淋浴移位前核实椅位",
+      "title_en": "Luoyang Marriott Hotel — Checking the shower transfer setup",
+      "summary_zh": "分店列移位式淋浴、可调高度手持花洒和浴缸扶手，另有无障碍停车位。",
+      "summary_en": "Transfer showers, height-adjustable handheld shower heads, bath rails and accessible parking are listed.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "洛阳万豪酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "移位式淋浴不证明轮椅能直接推入。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明不能离开轮椅，确认房间是否有可直接推入的淋浴。",
+        "请酒店核实门槛、净宽和坐姿可及的花洒高度，未确认前不要按可直接推入预订。"
+      ],
+      "actionable_steps_en": [
+        "Explain that you cannot transfer and ask if the room has a roll-in shower.",
+        "Confirm the threshold, clear width and shower head reach before booking for wheelchair access."
+      ],
+      "pitfalls_or_warnings": [
+        "移位式淋浴不证明轮椅能直接推入。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_ly_marriott_luoyang",
+        "name_zh": "洛阳万豪酒店",
+        "name_en": "Luoyang Marriott Hotel",
+        "scope": "property",
+        "shower": "transfer",
+        "adjustable_hand_shower": true,
+        "accessible_parking": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/lyamc-luoyang-marriott-hotel/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "停车及卫浴清单中有移位式淋浴和可调花洒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shower",
+        "adjustable_hand_shower",
+        "accessible_parking"
+      ]
+    },
+    {
+      "id": "cdx_h20.living_and_expat_ops.nn-marriott-door-signal",
+      "domain": "living_and_expat_ops",
+      "subtopic": "door_signal",
+      "cities": [
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南宁鑫伟万豪酒店｜听不见敲门时的可视提示",
+      "title_en": "Nanning Marriott Hotel — Visual cues for visitors at the door",
+      "summary_zh": "分店列有闪光敲门提醒、低位门镜及低位门内安全扣。",
+      "summary_en": "The hotel lists flashing door knockers, lowered peepholes and lowered night guards.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "南宁鑫伟万豪酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "敲门提示不能替代火警设备确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预订时指定需要闪光提醒。",
+        "到房测试提示，另问紧急通知方式。"
+      ],
+      "actionable_steps_en": [
+        "Request a visual knock alert when booking.",
+        "Test it on arrival and check emergency notifications separately."
+      ],
+      "pitfalls_or_warnings": [
+        "敲门提示不能替代火警设备确认。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_nn_marriott",
+        "name_zh": "南宁鑫伟万豪酒店",
+        "name_en": "Nanning Marriott Hotel",
+        "scope": "property",
+        "knock": "flashing",
+        "lowered": [
+          "viewports",
+          "night guards"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/nngmc-nanning-marriott-hotel/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "客房敲门闪光提醒与低位门镜、安全扣。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "knock",
+        "lowered"
+      ]
+    },
+    {
+      "id": "cdx_h20.living_and_expat_ops.nn-na-lotus-spa-path",
+      "domain": "living_and_expat_ops",
+      "subtopic": "spa_path",
+      "cities": [
+        "nanning"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南宁龙光那莲豪华精选酒店｜从正门到水疗入口的可达范围",
+      "title_en": "Na Lotus Hotel, a Luxury Collection Hotel, Nanning — From the public entrance to the spa",
+      "summary_zh": "酒店列无障碍停车位，从公共入口有通向水疗、健身及泳池入口的无障碍路线。",
+      "summary_en": "The hotel lists accessible parking and accessible routes from the public entrance to the spa, fitness centre and pool entrances.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "南宁龙光那莲豪华精选酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "入口可达不说明室内设备或入水适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问停车位到门厅的路线。",
+        "单独确认更衣间和治疗床旁的移位空间。"
+      ],
+      "actionable_steps_en": [
+        "Check the route from parking to the lobby.",
+        "Confirm changing and transfer space inside the spa."
+      ],
+      "pitfalls_or_warnings": [
+        "入口可达不说明室内设备或入水适用。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_nn_na_lotus",
+        "name_zh": "南宁龙光那莲豪华精选酒店",
+        "name_en": "Na Lotus Hotel, a Luxury Collection Hotel, Nanning",
+        "scope": "property",
+        "parking_access": true,
+        "routes_from_public_entrance": [
+          "spa",
+          "fitness centre",
+          "pool"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/nnglc-na-lotus-hotel-a-luxury-collection-hotel-nanning/overview/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "停车和公共入口至各设施入口的路线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "parking_access",
+        "routes_from_public_entrance"
+      ]
+    }
+  ]
+}

@@ -8,21 +8,946 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
-  "domain_sha256": "4f79f3e42d9053221e851d063e52454178ff210dc1b00bac71cdd9f6e0954ac0",
-  "pack_count": 6,
-  "entry_count": 71,
+  "corpus_sha256": "dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94",
+  "domain_sha256": "2eb2b5bca782287958ad79bff097b57b1e7e10eaca6048a7a0b992f80c313b3a",
+  "pack_count": 8,
+  "entry_count": 97,
   "latest_checked_on": "2026-12-30",
   "evidence_counts": {
-    "official_fact": 64,
+    "official_fact": 90,
     "community_experience": 7
   },
   "source_tier_counts": {
-    "S1": 61,
+    "S1": 87,
     "S2": 3,
     "S3": 7
   },
   "entries": [
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.cchf-checkin",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "exhibitor_credential",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州定制家居展展商到哪里领整队证件",
+      "title_en": "Where CCHF 2027 exhibitors collect team badges",
+      "summary_zh": "特装、统装展商都须在2027年3月22日18:00前完成参展人员实名登记并取得报到通知单。现场到1号馆东面序厅的展商报到处，由工作人员核实费用及实名人数后领证签收。",
+      "summary_en": "For custom and unified booths, complete staff registration and obtain the check-in notice before March 22, 2027 at 18:00. Go to exhibitor check-in in the east foyer of Hall 1 for payment and roster verification and sign for the badges.",
+      "applicability": {
+        "who": "参展企业负责报到的人员",
+        "when": "第16届广州定制家居展 CCHF（2027-03-27至2027-03-30）展前、现场或撤展对应阶段",
+        "conditions": [
+          "特装或统装参展企业，不适用普通采购商"
+        ],
+        "limitations": [
+          "通知单用于报到，不保证临时加人或凭公司名片领证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在展商管理系统分别进入「证件申请」和「展商报到」，签名保存通知单。",
+        "报到出示电子通知单截图，按实名人数核对证件并签收。"
+      ],
+      "actionable_steps_en": [
+        "Use 证件申请 for staff and 展商报到 for the notice. Sign and save it.",
+        "Show the electronic notice screenshot, check the badge count against the registered roster and sign."
+      ],
+      "pitfalls_or_warnings": [
+        "通知单用于报到，不保证临时加人或凭公司名片领证。"
+      ],
+      "structured_facts": {
+        "show": "第16届广州定制家居展 CCHF",
+        "start": "2027-03-27",
+        "end": "2027-03-30",
+        "venue": "广州保利世贸博览馆",
+        "cutoff_before": "2027-03-22T18:00:00+08:00",
+        "counter": "1号馆东面序厅",
+        "allocation": "实名登记人数"
+      },
+      "sources": [
+        {
+          "url": "https://chfgz.com/visitor/login",
+          "publisher": "广州定制家居展观众预登记与当届问答",
+          "tier": "S1",
+          "excerpt": "当届问答列明第16届地址和3月27至30日展期。"
+        },
+        {
+          "url": "https://chfgz.com/exhibition/guide/special",
+          "publisher": "广州定制家居展第16届特装展商指南",
+          "tier": "S1",
+          "excerpt": "特装指南列人员登记、报到通知单及东面序厅。"
+        },
+        {
+          "url": "https://chfgz.com/exhibition/guide/unify",
+          "publisher": "广州定制家居展第16届统装展商指南",
+          "tier": "S1",
+          "excerpt": "统装指南对应报到流程一致。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.cchf-deposit-refund",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "contractor_deposit",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州定制家居展特装施工押金，清走展品后还需什么",
+      "title_en": "Reclaiming a custom booth deposit after CCHF 2027",
+      "summary_zh": "撤展结束前还须清走展台垃圾，由主场承建商确认并出具清洁证明。带证明到主场承建商现场服务点办退押手续。指南写明4月30日前安排退款。",
+      "summary_en": "Remove stand waste before move-out ends. Obtain clearance proof from the official contractor and apply at its on-site service point. The guide says refunds will be arranged before April 30.",
+      "applicability": {
+        "who": "承担特装施工保证金的展商或搭建方",
+        "when": "第16届广州定制家居展 CCHF（2027-03-27至2027-03-30）展前、现场或撤展对应阶段",
+        "conditions": [
+          "仅第16届特装展台施工保证金"
+        ],
+        "limitations": [
+          "未清理垃圾不予退还。安排退款日期不是银行到账日期，不适用访客票或车证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "展品撤离后清理垃圾，在离场前拿到清洁证明。",
+        "到主场承建商现场服务点办手续并核对退款记录。"
+      ],
+      "actionable_steps_en": [
+        "After removing exhibits, clear waste and get the cleanliness certificate before leaving.",
+        "Apply at the official contractor’s desk and check the refund record."
+      ],
+      "pitfalls_or_warnings": [
+        "未清理垃圾不予退还。安排退款日期不是银行到账日期，不适用访客票或车证。"
+      ],
+      "structured_facts": {
+        "show": "第16届广州定制家居展 CCHF",
+        "start": "2027-03-27",
+        "end": "2027-03-30",
+        "venue": "广州保利世贸博览馆",
+        "proof": "主场承建商清洁证明",
+        "refund_arranged_before": "2027-04-30",
+        "unremoved_waste": "不退还施工保证金"
+      },
+      "sources": [
+        {
+          "url": "https://chfgz.com/visitor/login",
+          "publisher": "广州定制家居展观众预登记与当届问答",
+          "tier": "S1",
+          "excerpt": "当届问答列明第16届地址和3月27至30日展期。"
+        },
+        {
+          "url": "https://chfgz.com/exhibition/guide/special",
+          "publisher": "广州定制家居展第16届特装展商指南",
+          "tier": "S1",
+          "excerpt": "特装撤展须知列清洁证明、退押地点、4月30日前安排及未清运后果。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.cchf-lost",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "badge_replacement",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州定制家居展展商证丢了，能暂用同事的吗",
+      "title_en": "Lost an exhibitor badge at CCHF Guangzhou 2027?",
+      "summary_zh": "第16届展会要求展商凭身份证及展商证件进出。证件遗失时，携有效证件到主办单位服务处办理补办。展商证不得转让、变卖或涂改。",
+      "summary_en": "The organizer requires ID and an exhibitor badge. Take valid identification to the organizer’s service desk for replacement. Badges must not be transferred, sold or altered.",
+      "applicability": {
+        "who": "实名登记的特装或统装展商工作人员",
+        "when": "第16届广州定制家居展 CCHF（2027-03-27至2027-03-30）展前、现场或撤展对应阶段",
+        "conditions": [
+          "本人遗失展商证，需要恢复入场"
+        ],
+        "limitations": [
+          "海外证件的具体核验方式须问主办方。未公布补办费、用时或临时通行证安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向主办单位服务处说明姓名、公司和遗失情况，确认可接受的证件。",
+        "本人持有效证件走补办流程，获准前不要使用他人展商证。"
+      ],
+      "actionable_steps_en": [
+        "Tell the organizer’s service desk what happened and confirm accepted identification.",
+        "Apply in person with valid ID. Do not use a colleague’s badge while waiting."
+      ],
+      "pitfalls_or_warnings": [
+        "海外证件的具体核验方式须问主办方。未公布补办费、用时或临时通行证安排。"
+      ],
+      "structured_facts": {
+        "show": "第16届广州定制家居展 CCHF",
+        "start": "2027-03-27",
+        "end": "2027-03-30",
+        "venue": "广州保利世贸博览馆",
+        "replacement_desk": "主办单位服务处",
+        "bring": "有效证件",
+        "fee_cny": null,
+        "temporary_badge_confirmed": null
+      },
+      "sources": [
+        {
+          "url": "https://chfgz.com/visitor/login",
+          "publisher": "广州定制家居展观众预登记与当届问答",
+          "tier": "S1",
+          "excerpt": "当届问答列明第16届地址和3月27至30日展期。"
+        },
+        {
+          "url": "https://chfgz.com/exhibition/guide/special",
+          "publisher": "广州定制家居展第16届特装展商指南",
+          "tier": "S1",
+          "excerpt": "展商证丢失凭有效证件到主办单位服务处补办，禁止转借变卖涂改。"
+        },
+        {
+          "url": "https://chfgz.com/exhibition/guide/unify",
+          "publisher": "广州定制家居展第16届统装展商指南",
+          "tier": "S1",
+          "excerpt": "统装指南列同样的补办和证件限制。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.cchf-release",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "exhibit_release",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州定制家居展结束，打包好的家具样品怎么出馆",
+      "title_en": "Taking display samples out after CCHF Guangzhou 2027",
+      "summary_zh": "特装和统装展商均须等主办方公布撤展时间，打包后在服务点领放行条、填写并交展馆保安检查，再撤出展品。",
+      "summary_en": "Custom and unified booth exhibitors must wait for the announced move-out time. Pack exhibits, collect and complete the release slip at a service point and present it for security inspection before removal.",
+      "applicability": {
+        "who": "需在广州展后接收展商陈列样品的采购商",
+        "when": "第16届广州定制家居展 CCHF（2027-03-27至2027-03-30）展前、现场或撤展对应阶段",
+        "conditions": [
+          "样品作为展品管理，由展商负责撤出"
+        ],
+        "limitations": [
+          "供应商同意或已付货款不能代替出馆流程。未确认展外寄递或出境资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向展商核对样品属性和撤展通知。",
+        "等展商完成放行条和保安查验后再交接。"
+      ],
+      "actionable_steps_en": [
+        "Check with the exhibitor whether the sample is an exhibit and confirm move-out instructions.",
+        "Arrange collection only after the exhibitor completes the slip and security check."
+      ],
+      "pitfalls_or_warnings": [
+        "供应商同意或已付货款不能代替出馆流程。未确认展外寄递或出境资格。"
+      ],
+      "structured_facts": {
+        "show": "第16届广州定制家居展 CCHF",
+        "start": "2027-03-27",
+        "end": "2027-03-30",
+        "venue": "广州保利世贸博览馆",
+        "release_document": "放行条",
+        "issuer": "服务点领取",
+        "check": "展馆保安",
+        "moveout_clock": null
+      },
+      "sources": [
+        {
+          "url": "https://chfgz.com/visitor/login",
+          "publisher": "广州定制家居展观众预登记与当届问答",
+          "tier": "S1",
+          "excerpt": "当届问答列明第16届地址和3月27至30日展期。"
+        },
+        {
+          "url": "https://chfgz.com/exhibition/guide/special",
+          "publisher": "广州定制家居展第16届特装展商指南",
+          "tier": "S1",
+          "excerpt": "撤展流程要求主办方发布时点后填放行条经安保核验。"
+        },
+        {
+          "url": "https://chfgz.com/exhibition/guide/unify",
+          "publisher": "广州定制家居展第16届统装展商指南",
+          "tier": "S1",
+          "excerpt": "统装展商撤出展品同样需要放行条。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.cchf-visitor",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "visitor_entry",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "2027 广州定制家居展，海外买家怎样找电子票",
+      "title_en": "Electronic admission for overseas buyers at CCHF Guangzhou 2027",
+      "summary_zh": "第16届于3月27–30日在海珠区新港东路996号保利世贸博览馆举行。专业观众在线提前登记可免费参观。官网有海外人员登记入口，完成登记后从「我的门票」调取电子票二维码。",
+      "summary_en": "The 16th CCHF runs March 27–30 at Poly World Trade Center Expo, 996 Xingang East Road. Trade visitors can pre-register for free. Use the overseas registration link, then retrieve the QR ticket under 我的门票.",
+      "applicability": {
+        "who": "境外家居采购商",
+        "when": "第16届广州定制家居展 CCHF（2027-03-27至2027-03-30）展前、现场或撤展对应阶段",
+        "conditions": [
+          "作为专业观众参加广州定制家居展"
+        ],
+        "limitations": [
+          "未确认所有国际号码均能接收验证码，不能保证邀请截图、其他展会证件或无登记临时入场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从观众服务选海外人员登记，按页面完成手机号验证和信息登记。",
+        "出发前查「我的门票」，按自己账户的二维码入场。"
+      ],
+      "actionable_steps_en": [
+        "Choose overseas registration under visitor services. Follow the phone verification and registration prompts.",
+        "Check 我的门票 before leaving and use your own QR ticket at the entrance."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认所有国际号码均能接收验证码，不能保证邀请截图、其他展会证件或无登记临时入场。"
+      ],
+      "structured_facts": {
+        "show": "第16届广州定制家居展 CCHF",
+        "start": "2027-03-27",
+        "end": "2027-03-30",
+        "venue": "广州保利世贸博览馆",
+        "address": "广州市海珠区新港东路996号",
+        "ticket_path": "观众服务 → 海外人员登记 → 我的门票",
+        "advance_trade_admission": "免费"
+      },
+      "sources": [
+        {
+          "url": "https://chfgz.com/visitor/login",
+          "publisher": "广州定制家居展观众预登记与当届问答",
+          "tier": "S1",
+          "excerpt": "当届问答列明第16届地址和3月27至30日展期。"
+        },
+        {
+          "url": "https://chfgz.com/visitor/login?lang=en",
+          "publisher": "广州定制家居展海外人员登记入口",
+          "tier": "S1",
+          "excerpt": "海外人员登记页列登录、信息登记及电子票流程。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.cchf-work-pass",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "temporary_access",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州定制家居展搭展位与摆展品，短期工作人员办哪种证",
+      "title_en": "Picking the right setup credential at CCHF Guangzhou 2027",
+      "summary_zh": "特装空地的展位搭建施工证由搭建商凭特装图纸审核批复通知向主场承建商办理。展品布展施工证由主办方制作，须在2027年3月22日18:00前登记人员实名信息。",
+      "summary_en": "For a custom space-only stand, the builder takes drawing approval to the official contractor for a construction pass. Exhibit installers instead need organizer-issued credentials with real-name registration before March 22 at 18:00.",
+      "applicability": {
+        "who": "负责特装项目的参展企业及短期工作人员",
+        "when": "第16届广州定制家居展 CCHF（2027-03-27至2027-03-30）展前、现场或撤展对应阶段",
+        "conditions": [
+          "仅限特装指南中搭建与展品布展两种岗位"
+        ],
+        "limitations": [
+          "临时到场不代表免登记。未确认普通访客有临时施工权或外籍施工证材料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按搭建展台或布置展品分开造册。",
+        "搭建方找主场承建商，展品布展人员由展商通过管理系统「证件申请」申报。"
+      ],
+      "actionable_steps_en": [
+        "Separate stand builders from staff installing exhibits.",
+        "Builders use the official contractor. The exhibitor registers installation staff under 证件申请."
+      ],
+      "pitfalls_or_warnings": [
+        "临时到场不代表免登记。未确认普通访客有临时施工权或外籍施工证材料。"
+      ],
+      "structured_facts": {
+        "show": "第16届广州定制家居展 CCHF",
+        "start": "2027-03-27",
+        "end": "2027-03-30",
+        "venue": "广州保利世贸博览馆",
+        "builder": "主场承建商核对图纸批复",
+        "installer": "主办机构制作",
+        "installer_deadline_before": "2027-03-22T18:00:00+08:00"
+      },
+      "sources": [
+        {
+          "url": "https://chfgz.com/visitor/login",
+          "publisher": "广州定制家居展观众预登记与当届问答",
+          "tier": "S1",
+          "excerpt": "当届问答列明第16届地址和3月27至30日展期。"
+        },
+        {
+          "url": "https://chfgz.com/exhibition/guide/special",
+          "publisher": "广州定制家居展第16届特装展商指南",
+          "tier": "S1",
+          "excerpt": "施工人员证区分特装展台搭建与展品布展两种办理渠道。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-badge-role",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "temporary_access",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "SEMICON China 展商能给临时到访客户办展商胸牌吗",
+      "title_en": "Can a SEMICON China 2027 booth give a visiting client a staff badge?",
+      "summary_zh": "每9平方米参展面积可申领6张展商胸牌，限合资格展位人员。不得为参观观众申领展商证。不在展位工作的公司员工可申请观众胸牌。搭建工作人员证只在进撤馆期间有效。",
+      "summary_en": "Each nine square meters allows six exhibitor badges for eligible personnel. Exhibitors cannot register visitors as staff. Employees not working the booth can apply as visitors. Setup badges are limited to move-in and move-out.",
+      "applicability": {
+        "who": "安排短期来访客户、员工及安装人员的展商",
+        "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
+        "conditions": [
+          "按人员实际职责登记"
+        ],
+        "limitations": [
+          "不得从剩余配额推导临时入馆权限。未确认存在通用临时买家证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将展位员工、客户和搭建工人分开登记。",
+        "让客户走观众登记，开展期间不要使用搭建证代替。"
+      ],
+      "actionable_steps_en": [
+        "Separate booth staff, client visitors and setup workers on the roster.",
+        "Direct clients to visitor registration. Setup credentials do not cover show hours."
+      ],
+      "pitfalls_or_warnings": [
+        "不得从剩余配额推导临时入馆权限。未确认存在通用临时买家证。"
+      ],
+      "structured_facts": {
+        "show": "SEMICON China 2027",
+        "start": "2027-03-24",
+        "end": "2027-03-26",
+        "venue": "上海新国际博览中心",
+        "badge_per_9_sqm": 6,
+        "visitor_as_exhibitor_allowed": false,
+        "worker_pass_valid": "进撤馆期间",
+        "generic_temporary_visitor_pass": null
+      },
+      "sources": [
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第一章",
+          "tier": "S1",
+          "excerpt": "当届手册第一章列展期、地点及展商进撤场时段。"
+        },
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第六章",
+          "tier": "S1",
+          "excerpt": "6.2及6.3区分配额、访客、展位员工及搭建工作人员证件。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-foreign-pickup",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "visitor_entry",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "SEMICON China 2027 境外观众登记早，胸卡会寄到酒店吗",
+      "title_en": "Will SEMICON China 2027 mail an overseas visitor badge to a hotel?",
+      "summary_zh": "2027年3月24–26日在上海新国际博览中心举行。主办方在3月5日前预登记寄卡说明中特别列出，国际及港澳台观众凭注册 ID 到现场领取。",
+      "summary_en": "The March 24–26 show is at Shanghai New International Expo Centre. The advance mailing notice for registration before March 5 specifically directs overseas visitors, including those from Hong Kong, Macao and Taiwan, to collect on site with their registration ID.",
+      "applicability": {
+        "who": "境外半导体行业专业观众",
+        "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
+        "conditions": [
+          "年满18周岁，已在该届完成观众预登记"
+        ],
+        "limitations": [
+          "大陆酒店地址不能保证改为邮寄。未确认特定外国护照柜台、免排队或临时通行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留个人注册 ID，赴上海新国际博览中心办理现场领证。",
+        "领取观众胸牌并按要求佩戴，不使用展商邀请函代替。"
+      ],
+      "actionable_steps_en": [
+        "Save your registration ID for on-site collection at SNIEC.",
+        "Collect and wear the visitor badge. Do not use an exhibitor invitation as admission."
+      ],
+      "pitfalls_or_warnings": [
+        "大陆酒店地址不能保证改为邮寄。未确认特定外国护照柜台、免排队或临时通行。"
+      ],
+      "structured_facts": {
+        "show": "SEMICON China 2027",
+        "start": "2027-03-24",
+        "end": "2027-03-26",
+        "venue": "上海新国际博览中心",
+        "advance_mail_before": "2027-03-05",
+        "international_method": "凭注册ID现场领取",
+        "minimum_age": 18
+      },
+      "sources": [
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第一章",
+          "tier": "S1",
+          "excerpt": "当届手册第一章列展期、地点及展商进撤场时段。"
+        },
+        {
+          "url": "https://www.semiconchina.org/zh/28",
+          "publisher": "SEMI China 2027 观众预登记",
+          "tier": "S1",
+          "excerpt": "2027观众预登记特别注明国际及港澳台观众现场凭ID领卡。"
+        },
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第六章",
+          "tier": "S1",
+          "excerpt": "胸牌章节限定合格观众，未满18岁不准入馆。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-north-lobby",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "exhibitor_credential",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "SEMICON China 2027 展位工作人员，何时到哪领证",
+      "title_en": "Where booth staff collect SEMICON China 2027 credentials",
+      "summary_zh": "参展商报到日为3月22日10时后至23日，凭名片到2号入口厅（北入口厅）登记柜台领取展商胸牌。展期参展商凭胸牌可从08:00进馆，观众开放时间为09:00。",
+      "summary_en": "On exhibitor check-in days, after 10:00 on March 22 and on March 23, bring a business card to registration at Entrance Hall 2, the North Lobby. During show days badged exhibitors enter from 08:00 and visitor opening is 09:00.",
+      "applicability": {
+        "who": "已登记在展位工作的参展商人员",
+        "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
+        "conditions": [
+          "限上海站展商及员工，非受邀买家"
+        ],
+        "limitations": [
+          "名片用于领证，不能代替佩戴展商证。未核实展商证补办费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对参展身份，按报到日安排前往北入口厅。",
+        "领卡后在馆内佩戴，向买家另约观众开放后的时间。"
+      ],
+      "actionable_steps_en": [
+        "Check your exhibitor role and plan for the North Lobby on check-in days.",
+        "Wear the badge and schedule buyer meetings after visitor opening."
+      ],
+      "pitfalls_or_warnings": [
+        "名片用于领证，不能代替佩戴展商证。未核实展商证补办费用。"
+      ],
+      "structured_facts": {
+        "show": "SEMICON China 2027",
+        "start": "2027-03-24",
+        "end": "2027-03-26",
+        "venue": "上海新国际博览中心",
+        "desk": "2号入口厅北入口厅登记柜台",
+        "credential": "名片领展商胸牌",
+        "exhibitor_entry": "08:00",
+        "visitor_open": "09:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第一章",
+          "tier": "S1",
+          "excerpt": "当届手册第一章列展期、地点及展商进撤场时段。"
+        },
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921150900_595.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第二章",
+          "tier": "S1",
+          "excerpt": "手册第二章报到日指定北入口厅凭名片领牌。"
+        },
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第六章",
+          "tier": "S1",
+          "excerpt": "展商胸牌不得以名片替代。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-release-pass",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "exhibit_release",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "SEMICON China 闭展后16:10能直接提走展示设备吗",
+      "title_en": "Can equipment leave SEMICON China 2027 at 16:10 on closing day?",
+      "summary_zh": "3月26日16:00才开始撤展。展品出门单由指定主场运输商统一发放，当天16:30后在各馆门厅服务柜台由主场运输商盖章才能使用。",
+      "summary_en": "Move-out starts at 16:00 on March 26. The designated forwarder issues merchandise passes. A pass needs its stamp at the respective hall lobby service desk after 16:30 before it can be used.",
+      "applicability": {
+        "who": "安排撤展提货的境外参展商及采购商",
+        "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
+        "conditions": [
+          "展品或受控器材，已确认监管属性"
+        ],
+        "limitations": [
+          "馆内放行不替代海关或物流手续，未确认普通快递代取资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "约车前先核对末日撤展时间及展品所需单证。",
+        "让展商在各馆门厅按时办理盖章，完成必要核验后再交运。"
+      ],
+      "actionable_steps_en": [
+        "Check the move-out schedule and exhibit paperwork before booking transport.",
+        "Have the exhibitor obtain the required stamp in the hall lobby and complete checks before dispatch."
+      ],
+      "pitfalls_or_warnings": [
+        "馆内放行不替代海关或物流手续，未确认普通快递代取资格。"
+      ],
+      "structured_facts": {
+        "show": "SEMICON China 2027",
+        "start": "2027-03-24",
+        "end": "2027-03-26",
+        "venue": "上海新国际博览中心",
+        "date": "2027-03-26",
+        "moveout_start": "16:00",
+        "stamp_after": "16:30",
+        "desk": "各馆门厅服务柜台",
+        "stamp_by": "指定主场运输商"
+      },
+      "sources": [
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第一章",
+          "tier": "S1",
+          "excerpt": "当届手册第一章列展期、地点及展商进撤场时段。"
+        },
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921150900_595.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第二章",
+          "tier": "S1",
+          "excerpt": "第二章展品出门单条目核实门厅服务点、运输商与盖章时点。"
+        },
+        {
+          "url": "https://www.semiconchina.org/zh/35",
+          "publisher": "SEMI China 2027 现场搭建时间与加班",
+          "tier": "S1",
+          "excerpt": "当届撤馆时间16时开始，主办方保留调整可能。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-return-crating",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "sample_logistics",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "SEMICON China 展后样机退运，纸箱能重复用吗",
+      "title_en": "Repacking samples for return shipment after SEMICON China 2027",
+      "summary_zh": "主办方运输手册对展后退运出境的展品明确提示勿用纸箱。建议准备可重复使用、防水的包装箱，用螺栓固定并在底部加枕木，方便拆装及叉车操作。",
+      "summary_en": "The fair’s freight guide advises against cardboard for exhibits being shipped back overseas. It recommends reusable, waterproof cases secured with bolts and supported on skids for handling.",
+      "applicability": {
+        "who": "需要退运境外展示样品的商务来宾",
+        "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
+        "conditions": [
+          "按当届主场展品物流运输，非普通旅行纪念品"
+        ],
+        "limitations": [
+          "包装建议不代替承运人验收、海关放行或具体货物的出口核验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "发货前确认回运包装方案，要求运输商核实箱体及装卸条件。",
+        "进馆时留好可复用包装，回运前再核对运输及放行手续。"
+      ],
+      "actionable_steps_en": [
+        "Agree on outbound and return packaging with the forwarder before dispatch.",
+        "Retain reusable packing at move-in and verify freight and release paperwork before return."
+      ],
+      "pitfalls_or_warnings": [
+        "包装建议不代替承运人验收、海关放行或具体货物的出口核验。"
+      ],
+      "structured_facts": {
+        "show": "SEMICON China 2027",
+        "start": "2027-03-24",
+        "end": "2027-03-26",
+        "venue": "上海新国际博览中心",
+        "return_packaging": "退运出境勿使用纸箱",
+        "recommended": [
+          "可复用",
+          "防水",
+          "螺栓固定",
+          "底部加枕木"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第一章",
+          "tier": "S1",
+          "excerpt": "当届手册第一章列展期、地点及展商进撤场时段。"
+        },
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921104454_428.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第四章",
+          "tier": "S1",
+          "excerpt": "第四章第17项区分回运外包装材质和便于重复使用装卸的建议。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-setup-deposit",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "contractor_deposit",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "SEMICON China 2027 光地54平方米，押金属于哪档",
+      "title_en": "Construction deposit for exactly 54 m² at SEMICON China 2027",
+      "summary_zh": "光地施工押金按展位面积计算。54平方米及以下为5,000元，超过54平方米为10,000元。N1–N5与E6–E7、T0–T6分属不同主场搭建商。",
+      "summary_en": "For raw space the construction deposit is CNY 5,000 up to and including 54 m² and CNY 10,000 above that. N1–N5 have a different official contractor from E6–E7 and T0–T6.",
+      "applicability": {
+        "who": "负责光地展位的参展团队",
+        "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
+        "conditions": [
+          "限当届光地施工押金，不是观众入场费"
+        ],
+        "limitations": [
+          "未按规定清除废弃物可能被扣全额押金，未核实退款到账日。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按面积及馆号向主场搭建商核实线上交付入口。",
+        "3 月 26 日 24:00 前完成拆除并清运全部材料和废弃物。"
+      ],
+      "actionable_steps_en": [
+        "Check booth area and hall with the official contractor before using its payment channel.",
+        "Complete dismantling and remove construction materials and waste before midnight on March 26."
+      ],
+      "pitfalls_or_warnings": [
+        "未按规定清除废弃物可能被扣全额押金，未核实退款到账日。"
+      ],
+      "structured_facts": {
+        "show": "SEMICON China 2027",
+        "start": "2027-03-24",
+        "end": "2027-03-26",
+        "venue": "上海新国际博览中心",
+        "through_54_sqm_cny": 5000,
+        "above_54_sqm_cny": 10000,
+        "clearance_before": "2027-03-26 24:00",
+        "scope": "光地施工保证金"
+      },
+      "sources": [
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第一章",
+          "tier": "S1",
+          "excerpt": "当届手册第一章列展期、地点及展商进撤场时段。"
+        },
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921150900_595.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第二章",
+          "tier": "S1",
+          "excerpt": "光地押金管理按面积分档并按馆号分配主场搭建商。"
+        },
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第六章",
+          "tier": "S1",
+          "excerpt": "第六章列两档金额。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-temporary-import",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "sample_logistics",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "SEMICON China 临时进口样机能展后留给国内买家吗",
+      "title_en": "Can a temporarily imported demo stay with a local buyer after SEMICON China?",
+      "summary_zh": "当届运输手册要求临时进口展品受海关监管并在展后退运出境，不能按该方案入境再改作完税进口。计划留在国内须在发货前向指定运输商确认能否按到港直接完税进口办理。",
+      "summary_en": "The 2027 freight manual requires temporary exhibits to be re-exported. It does not allow conversion under this arrangement after arrival. If the item should stay in China, ask the designated forwarder before shipping about importing it on a duty-paid basis at arrival.",
+      "applicability": {
+        "who": "洽谈向境内客户交付海外样机的参展商",
+        "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
+        "conditions": [
+          "按SEMICON China 2027官方展品运输方案实际申报"
+        ],
+        "limitations": [
+          "仅述当届手册，不能泛化到其他进口业务。未确认任何具体产品准入、许可证或交易结果。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "发运前说明最终去向，向上海安普特核实进口方式及买家作为实际收货人的文件要求。",
+        "已临时进口的货物按要求安排回运，未获许可不得出售、遗弃或自行搬走。"
+      ],
+      "actionable_steps_en": [
+        "Before shipping, tell APT the intended disposition and confirm the import route and actual buyer’s consignee documents.",
+        "Arrange re-export for temporary exhibits. Do not sell, abandon or remove them without authorization."
+      ],
+      "pitfalls_or_warnings": [
+        "仅述当届手册，不能泛化到其他进口业务。未确认任何具体产品准入、许可证或交易结果。"
+      ],
+      "structured_facts": {
+        "show": "SEMICON China 2027",
+        "start": "2027-03-24",
+        "end": "2027-03-26",
+        "venue": "上海新国际博览中心",
+        "manual": "2027第四章第15、16项",
+        "temporary_exhibit": "展后退运",
+        "permanent_intent": "发运前个案核实到港完税进口",
+        "forwarder": "上海安普特物流有限公司"
+      },
+      "sources": [
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第一章",
+          "tier": "S1",
+          "excerpt": "当届手册第一章列展期、地点及展商进撤场时段。"
+        },
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921104454_428.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第四章",
+          "tier": "S1",
+          "excerpt": "临时与永久进口分列，须事先联系指定物流核对，监管展品展后回运。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s11.sourcing_and_trade_fairs.semi-truck-clock",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "vehicle_pass",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "SEMICON China 卸货区车证掉了，押金如何计算",
+      "title_en": "Losing a vehicle pass or timing card at SEMICON China 2027",
+      "summary_zh": "卸货区车证服务费每辆50元，押金300元。车证损坏或遗失赔50元，计时 IC 卡遗失扣全部押金。装卸限1.5小时，超时每半小时收100元，不满半小时按半小时计。",
+      "summary_en": "The loading-zone pass service fee is CNY 50 per vehicle and the deposit is CNY 300. A damaged or lost pass costs CNY 50. Losing the timing IC card forfeits the deposit. After 90 minutes each started half hour costs CNY 100.",
+      "applicability": {
+        "who": "在上海新国际博览中心安排展品货车的参展方",
+        "when": "SEMICON China 2027（2027-03-24至2027-03-26）展前、现场或撤展对应阶段",
+        "conditions": [
+          "适用当届装卸区车辆，最终价格以场馆为准"
+        ],
+        "limitations": [
+          "不是社会车辆停车费，轮候证与卸货区车证另分，价目可能调整。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前办妥货运车辆轮候证和卸货区车证，保存计时卡与押金收据。",
+        "按时离场，凭卸货区车证、计时卡及押金收据办理退押。"
+      ],
+      "actionable_steps_en": [
+        "Arrange the queuing and loading permits in advance. Keep the timing card and deposit receipt.",
+        "Leave on time and present the loading pass, timing card and deposit receipt for the refund."
+      ],
+      "pitfalls_or_warnings": [
+        "不是社会车辆停车费，轮候证与卸货区车证另分，价目可能调整。"
+      ],
+      "structured_facts": {
+        "show": "SEMICON China 2027",
+        "start": "2027-03-24",
+        "end": "2027-03-26",
+        "venue": "上海新国际博览中心",
+        "service_cny": 50,
+        "deposit_cny": 300,
+        "pass_loss_cny": 50,
+        "timing_card_loss": "全扣押金",
+        "minutes": 90,
+        "per_started_half_hour_cny": 100
+      },
+      "sources": [
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第一章",
+          "tier": "S1",
+          "excerpt": "当届手册第一章列展期、地点及展商进撤场时段。"
+        },
+        {
+          "url": "https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921150900_595.pdf",
+          "publisher": "SEMICON China 2027 参展商手册第二章",
+          "tier": "S1",
+          "excerpt": "第二章运输车辆条目列两种证件、退押所需三件、遗失后果和计时标准。"
+        }
+      ]
+    },
     {
       "id": "cdx_s2.sourcing_and_trade_fairs.canton-damaged-card",
       "domain": "sourcing_and_trade_fairs",
@@ -757,6 +1682,651 @@
           "publisher": "海关总署（商务部公告库）",
           "tier": "S1",
           "excerpt": "第四条要求运营人如实申报并提交材料。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.entity-branch",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "entity_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "商贸城签单先辨分公司与子公司",
+      "title_en": "Is the market seller a branch or a subsidiary?",
+      "summary_zh": "按中国公司法，子公司有法人资格，依法独立承担民事责任。分公司没有法人资格，其民事责任由公司承担。",
+      "summary_en": "Under China’s Company Law a subsidiary has legal personality and bears civil liability independently. A branch has no separate legal personality and its company bears its civil liability.",
+      "applicability": {
+        "who": "在商贸市场向中国公司订货的采购商",
+        "when": "核对市场采购合同主体时",
+        "conditions": [
+          "卖家称与另一公司同属集团，拟按中国公司法核主体"
+        ],
+        "limitations": [
+          "集团标志不证明担保、代理关系或款项归属。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照登记名称分辨分支关系",
+        "将实际订约方写进订单，另核担保或授权"
+      ],
+      "actionable_steps_en": [
+        "Check the registered relationship",
+        "Record the contracting party and verify any guarantee or authority separately"
+      ],
+      "pitfalls_or_warnings": [
+        "集团标志不证明担保、代理关系或款项归属。"
+      ],
+      "structured_facts": {
+        "basis": "公司法第13条",
+        "subsidiary": "独立承担民事责任",
+        "branch": "由公司承担民事责任"
+      },
+      "sources": [
+        {
+          "url": "https://www.jiangyan.gov.cn/zwzl/yhyshjzt/zcjjd/art/2024/art_7bcd87b98c2848d8bd798ab99f7c3e35.html",
+          "publisher": "泰州市姜堰区人民政府",
+          "tier": "S1",
+          "excerpt": "公司法第十三条区分具有法人资格的子公司与民事责任归属于公司的分公司。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.entity-licence",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "entity_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "电子营业执照能核对合同哪些信息",
+      "title_en": "Match a draft order to a Chinese electronic business licence",
+      "summary_zh": "登记机关颁发的电子营业执照与纸质执照法律效力相同。可核公司名称、住所、法定代表人、注册资本和经营范围。",
+      "summary_en": "An electronic business licence issued by the registration authority has the same legal effect as paper. Compare company name, domicile, legal representative, registered capital and business scope.",
+      "applicability": {
+        "who": "核查中国公司执照的买家",
+        "when": "核对中国公司身份时",
+        "conditions": [
+          "对方展示公司登记机关签发的电子营业执照"
+        ],
+        "limitations": [
+          "聊天截图的真实性仍需独立核实，执照也不能证明摊位人员有签约权。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请对方展示可核验的登记机关电子执照",
+        "逐项比对合同抬头、住所和法定代表人，另核签字人权限"
+      ],
+      "actionable_steps_en": [
+        "Request a verifiable authority-issued electronic licence",
+        "Match the name, domicile and representative, then check the signer’s authority"
+      ],
+      "pitfalls_or_warnings": [
+        "聊天截图的真实性仍需独立核实，执照也不能证明摊位人员有签约权。"
+      ],
+      "structured_facts": {
+        "basis": "公司法第33条",
+        "fields": [
+          "名称",
+          "住所",
+          "法定代表人",
+          "注册资本",
+          "经营范围"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.jiangyan.gov.cn/zwzl/yhyshjzt/zcjjd/art/2024/art_7bcd87b98c2848d8bd798ab99f7c3e35.html",
+          "publisher": "泰州市姜堰区人民政府",
+          "tier": "S1",
+          "excerpt": "公司法第三十三条列公司执照记载事项，登记机关发给的电子执照与纸质同效。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.entity-mandate",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "entity_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "翻译代签采购单先核书面授权范围",
+      "title_en": "Check a market interpreter’s written mandate",
+      "summary_zh": "授权委托书应载明代理人姓名或名称、代理事项、权限和期限，由被代理人签名或者盖章。核对代签是否在授权内。",
+      "summary_en": "For a written mandate under China’s Civil Code, check the agent’s identity, task, powers and term. The principal signs or seals it. Check that signing this order falls within scope.",
+      "applicability": {
+        "who": "让市场代理代签的采购商",
+        "when": "办理书面授权时",
+        "conditions": [
+          "适用中国民法典且委托代理授权采用书面形式"
+        ],
+        "limitations": [
+          "本条未要求一切代理均书面，也不能据此认定翻译有权代签或收款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对委托人签名或盖章及代理人身份",
+        "逐项比对拟签事项、权限和期限"
+      ],
+      "actionable_steps_en": [
+        "Check the principal’s signature or seal and the agent’s identity",
+        "Compare the order to the authorised task, powers and dates"
+      ],
+      "pitfalls_or_warnings": [
+        "本条未要求一切代理均书面，也不能据此认定翻译有权代签或收款。"
+      ],
+      "structured_facts": {
+        "basis": "民法典第165条",
+        "mandate": [
+          "代理人",
+          "代理事项",
+          "权限",
+          "期限"
+        ],
+        "execution": "被代理人签名或盖章"
+      },
+      "sources": [
+        {
+          "url": "https://www.court.gov.cn/zixun/xiangqing/233181.html",
+          "publisher": "最高人民法院",
+          "tier": "S1",
+          "excerpt": "民法典第一百六十五条列明书面委托代理的事项、权限、期限和签名或盖章要求。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.hometextile-registration",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "hometextile_service",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "春季家纺展当天登记能进吗",
+      "title_en": "Same-day registration at Shanghai’s spring home textiles fair",
+      "summary_zh": "主办方要求至少提前一天预登记。现场登记只管次日。领证流程还列现场填表、出示名片，不能指望末日临时补登。",
+      "summary_en": "For 10–12 March 2027, pre-register at least one day ahead. On-site registration works only for the following day. The badge instructions also list a form and business card. Daily quotas apply.",
+      "applicability": {
+        "who": "上海春季家纺展专业观众",
+        "when": "2027年3月10日至12日春季展前及展期",
+        "conditions": [
+          "2027年3月10日至12日国家会展中心（上海）场次"
+        ],
+        "limitations": [
+          "仅限年满18岁的专业观众，受每日名额限制；末日现场登记无本届次日可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到访前完成预登记并带名片",
+        "当天未登记先核次日名额与闭展日"
+      ],
+      "actionable_steps_en": [
+        "Pre-register and bring a business card",
+        "Check remaining dates and quota before relying on next-day entry"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限年满18岁的专业观众，受每日名额限制；末日现场登记无本届次日可用。"
+      ],
+      "structured_facts": {
+        "dates": [
+          "2027-03-10",
+          "2027-03-12"
+        ],
+        "advance_days": 1,
+        "onsite": "次日",
+        "age_min": 18
+      },
+      "sources": [
+        {
+          "url": "https://intertextile-shanghai-hometextiles-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html",
+          "publisher": "Messe Frankfurt · Intertextile Shanghai Home Textiles Spring",
+          "tier": "S1",
+          "excerpt": "2027年3月10至12日春季家纺展要求至少提前一天登记，现场登记仅次日有效，按日限额。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.sample-hidden",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "sample_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大货和样品有同一隐蔽问题怎么核",
+      "title_en": "When an order reproduces a hidden defect in the sample",
+      "summary_zh": "凭样品买卖应封存样品，可对质量作说明。买方不知样品存在隐蔽瑕疵时，即便大货相同，仍应符合同种物通常标准。",
+      "summary_en": "Under China’s Civil Code, preserve the sample under seal and document its quality. If a hidden defect was unknown to the buyer, matching the sample still requires the usual standard for such goods.",
+      "applicability": {
+        "who": "按市场样品采购大货的买家",
+        "when": "封样和验货时",
+        "conditions": [
+          "适用中国民法典凭样品买卖条款，买受人不知道样品的隐蔽瑕疵"
+        ],
+        "limitations": [
+          "仅指未知隐蔽瑕疵，不预判检测、责任或退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存封样及质量说明",
+        "记录发现时间和检测依据，向卖家提出具体差异"
+      ],
+      "actionable_steps_en": [
+        "Preserve the sealed sample and description",
+        "Record discovery and testing evidence and notify the seller"
+      ],
+      "pitfalls_or_warnings": [
+        "仅指未知隐蔽瑕疵，不预判检测、责任或退款。"
+      ],
+      "structured_facts": {
+        "basis": "民法典第635、636条",
+        "condition": "买方不知样品隐蔽瑕疵",
+        "benchmark": "同种物通常标准"
+      },
+      "sources": [
+        {
+          "url": "https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm",
+          "publisher": "中央网信办",
+          "tier": "S1",
+          "excerpt": "民法典第六百三十五、六百三十六条规定凭样品买卖的封样、质量一致和未知隐蔽瑕疵例外。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.sample-trial",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "sample_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "试用样机到期前要不要表态",
+      "title_en": "Silence at the end of a trial sale",
+      "summary_zh": "试用期内买方可购买或拒购，到期未表示视为购买。试用期内已付部分价款等情形也视为同意购买。",
+      "summary_en": "In a trial sale under China’s Civil Code the buyer can accept or decline during the trial. Silence at expiry counts as purchase, and paying part of the price during the trial also counts as acceptance.",
+      "applicability": {
+        "who": "在商贸市场以试用买卖取得样机的买家",
+        "when": "试用期届满前",
+        "conditions": [
+          "适用中国民法典且双方明确为试用买卖"
+        ],
+        "limitations": [
+          "普通赠样、租赁、展示机借用不能直接套用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实交易类型、期限和款项性质",
+        "期满前明确通知决定并保存送达记录"
+      ],
+      "actionable_steps_en": [
+        "Confirm the arrangement, deadline and payment type",
+        "Communicate a clear decision before expiry and retain delivery evidence"
+      ],
+      "pitfalls_or_warnings": [
+        "普通赠样、租赁、展示机借用不能直接套用。"
+      ],
+      "structured_facts": {
+        "basis": "民法典第638条",
+        "expiry_silence": "视为购买",
+        "part_price": "试用期内已付部分价款视为同意购买"
+      },
+      "sources": [
+        {
+          "url": "https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm",
+          "publisher": "中央网信办",
+          "tier": "S1",
+          "excerpt": "民法典第六百三十八条规定试用买卖期满未表态和试用期间支付部分价款等情形。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.sample-warehouse",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "sample_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "集货仓验货单与采购合同标准不同",
+      "title_en": "When a consolidation warehouse uses a different inspection standard",
+      "summary_zh": "卖方按买方指示向第三人交货，两套检验标准不一致时，以买卖双方约定的检验标准为准。仓库另签的清单要提前对齐。",
+      "summary_en": "Under China’s Civil Code, where delivery to a third party was directed by the buyer, the buyer–seller inspection standard prevails over a conflicting buyer–warehouse standard.",
+      "applicability": {
+        "who": "安排市场商户送货到集货仓的买方",
+        "when": "集货仓代收前",
+        "conditions": [
+          "适用中国民法典，卖方依买家指示交给第三人，两份检验标准不一致"
+        ],
+        "limitations": [
+          "只处理两套检验标准冲突，不判断仓库自己的服务责任。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对采购合同检验条款",
+        "发货前把一致的标准交给收货仓并留存确认"
+      ],
+      "actionable_steps_en": [
+        "Check the purchase inspection terms",
+        "Give the warehouse a matching checklist and retain confirmation before dispatch"
+      ],
+      "pitfalls_or_warnings": [
+        "只处理两套检验标准冲突，不判断仓库自己的服务责任。"
+      ],
+      "structured_facts": {
+        "basis": "民法典第624条",
+        "trigger": "买方指示交第三人且标准冲突",
+        "benchmark": "买卖双方约定"
+      },
+      "sources": [
+        {
+          "url": "https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm",
+          "publisher": "中央网信办",
+          "tier": "S1",
+          "excerpt": "民法典第六百二十四条明确按买家指示向第三人交货时，买卖双方标准与另约标准冲突的处理。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.ups-agent",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "UPS 正式报关时两种委托文件怎么分",
+      "title_en": "Two agency documents for a UPS formal goods shipment",
+      "summary_zh": "UPS D类清单列代理报关委托书。若收发货公司委托进出口代理公司进出口，还列代理协议。另备运单、清关信息确认函或报关单草单、商业发票、装箱单和合同或协议。",
+      "summary_en": "The UPS China category D list includes a customs declaration authorisation and a separate agreement when a trading agent handles import or export. Also prepare the waybill, clearance confirmation or draft declaration, invoice, packing list and contract or agreement.",
+      "applicability": {
+        "who": "通过进出口代理公司发运商业样品的企业买家",
+        "when": "企业正式申报前",
+        "conditions": [
+          "承运商已确认按UPS中国D类普通货物正式申报，收发货公司委托进出口代理"
+        ],
+        "limitations": [
+          "承运商材料清单用于备件核实，实际申报类别和增补材料由承运商及海关确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向发货方核实报关代理与进出口代理分别是谁",
+        "对照D类清单分别备授权、协议和贸易单据"
+      ],
+      "actionable_steps_en": [
+        "Identify the declarant and import/export agent separately",
+        "Check the authorisation, agent agreement and trade documents against the category D list"
+      ],
+      "pitfalls_or_warnings": [
+        "承运商材料清单用于备件核实，实际申报类别和增补材料由承运商及海关确认。"
+      ],
+      "structured_facts": {
+        "carrier": "UPS",
+        "category": "D",
+        "broker": "代理报关委托书",
+        "trade_agent": "委托进出口代理公司时另列代理协议"
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/assets/resources/webcontent/zh_CN/Requirement_doc_for_ABCD_and_luggage.pdf",
+          "publisher": "UPS 中国大陆",
+          "tier": "S1",
+          "excerpt": "UPS第6页普通货物D类清单列清关确认函或报关单草单、发票、装箱单、合同、报关委托书及适用的代理协议。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.ups-multipiece",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "UPS 样品分箱时标签和纸质发票怎么放",
+      "title_en": "Labels and paper invoices for a multi-piece UPS shipment",
+      "summary_zh": "每个包裹都贴自己的寄件标签。寄给同一收件人的这票多件包裹，只在其中一件放商业发票一式三份。",
+      "summary_en": "Label every parcel. For one multi-piece shipment to the same recipient, include three paper copies of the commercial invoice with just one parcel.",
+      "applicability": {
+        "who": "将一票样品分箱寄给同一收件人的采购商",
+        "when": "打印UPS纸质发票和标签时",
+        "conditions": [
+          "按UPS纸质商业发票流程，多个包裹同一票、同一个收件人"
+        ],
+        "limitations": [
+          "独立运单、不同收件人和无纸化流程须另核，目的地额外单证仍适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认同票同收件人及纸质流程",
+        "逐箱贴标并记下随附三份商业发票的箱号"
+      ],
+      "actionable_steps_en": [
+        "Confirm a single shipment, one recipient and paper handling",
+        "Label each parcel and note which carries all three copies"
+      ],
+      "pitfalls_or_warnings": [
+        "独立运单、不同收件人和无纸化流程须另核，目的地额外单证仍适用。"
+      ],
+      "structured_facts": {
+        "labels": "每个包裹",
+        "invoice_copies": 3,
+        "invoice_parcels": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/cn/zh/support/international-tools-resources/international-forms-certificates",
+          "publisher": "UPS 中国大陆",
+          "tier": "S1",
+          "excerpt": "同一收件人的多个包裹各贴寄件标签，纸质商业发票一式三份放其中一个包裹。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.ups-swatch",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "ups_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "免费布样只放装箱单够吗",
+      "title_en": "Can a packing list cover free fabric samples?",
+      "summary_zh": "UPS将无商业价值文件列为发票例外。实物样品作为货物寄送须备商业或形式发票，装箱单不能替代。",
+      "summary_en": "UPS exempts documents of no commercial value. Physical swatches shipped as goods need a commercial or pro forma invoice. A packing list cannot replace it.",
+      "applicability": {
+        "who": "从市场向海外寄实物样卡的采购商",
+        "when": "样品交寄前",
+        "conditions": [
+          "按UPS货物包裹办理的跨境寄件"
+        ],
+        "limitations": [
+          "仅不具商业价值的文件有该豁免。免费实物是否可收及目的地要求另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按实物说明品名和用途并核实可寄性",
+        "备妥发票，另查目的地单证"
+      ],
+      "actionable_steps_en": [
+        "Describe the actual goods and use and check acceptance",
+        "Prepare the invoice and check destination requirements"
+      ],
+      "pitfalls_or_warnings": [
+        "仅不具商业价值的文件有该豁免。免费实物是否可收及目的地要求另核。"
+      ],
+      "structured_facts": {
+        "carrier": "UPS",
+        "goods": [
+          "商业发票或形式发票"
+        ],
+        "excluded_substitute": "装箱单"
+      },
+      "sources": [
+        {
+          "url": "https://www.ups.com/cn/zh/support/international-tools-resources/international-forms-certificates",
+          "publisher": "UPS 中国大陆",
+          "tier": "S1",
+          "excerpt": "UPS国际文件页区分无商业价值文件与包裹，装箱单不能替代商业或形式发票。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.yarn-delegation",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "yarn_service",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "秋季纱线展团员要不要自己登记",
+      "title_en": "Individual registration for a Yarn Expo Autumn group",
+      "summary_zh": "主办方要求所有参会者至少提前一天在线预登记，现场出示有效旅行证件。团体胸卡和快速通道由采购团另行确认。",
+      "summary_en": "All participants must pre-register online at least one day ahead and present valid travel documents on site. Check group badge and fast-track arrangements separately with the Yarn Expo team.",
+      "applicability": {
+        "who": "赴上海秋季纱线展的海外采购团",
+        "when": "2027年9月1日至3日秋季展前及展期",
+        "conditions": [
+          "2027年9月1日至3日，国家会展中心（上海）"
+        ],
+        "limitations": [
+          "采购团页面列出预制胸卡及快速入场机会，未免除个人登记或证件要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐人确认在线登记状态",
+        "带有效旅行证件，向组团方确认领证方式"
+      ],
+      "actionable_steps_en": [
+        "Check online registration for each participant",
+        "Bring valid travel documents and confirm badge collection with the group"
+      ],
+      "pitfalls_or_warnings": [
+        "采购团页面列出预制胸卡及快速入场机会，未免除个人登记或证件要求。"
+      ],
+      "structured_facts": {
+        "dates": [
+          "2027-09-01",
+          "2027-09-03"
+        ],
+        "advance_days": 1,
+        "document": "有效旅行证件",
+        "scope": "全体参加者"
+      },
+      "sources": [
+        {
+          "url": "https://yarn-expo-autumn.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html",
+          "publisher": "Messe Frankfurt · Yarn Expo Autumn",
+          "tier": "S1",
+          "excerpt": "2027年9月1至3日上海秋季纱线展要求所有参加者至少提前一天网上登记并出示有效旅行证件。采购团安排另询。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_s21.sourcing_and_trade_fairs.yiwu-face",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "yiwu_service",
+      "cities": [
+        "yiwu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "义博会刷脸失败后去哪个通道",
+      "title_en": "Failed face check at Yiwu Fair",
+      "summary_zh": "可持本人采购商证改走人工通道，由工作人员扫码核对信息。现场流程强调本人证件及人像相符，不能借证。",
+      "summary_en": "Take your own buyer badge to the staffed lane for a scan and identity check. A mismatch can prevent entry. Confirm photo requirements on the live registration form.",
+      "applicability": {
+        "who": "持本人义博会采购商证的境外访客",
+        "when": "义博会入场前，使用官方现行流程时",
+        "conditions": [
+          "义博会现场使用该报到流程且人脸识别失败"
+        ],
+        "limitations": [
+          "同页对上传照片与自动采像说明不一致，按当届报名界面核实。未给当届日期，不适用商贸城日常入场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "准备本人证件和采购商证",
+        "请工作人员在人工通道扫码比对"
+      ],
+      "actionable_steps_en": [
+        "Have your identity document and buyer badge ready",
+        "Ask staff in the manual lane to scan the badge"
+      ],
+      "pitfalls_or_warnings": [
+        "同页对上传照片与自动采像说明不一致，按当届报名界面核实。未给当届日期，不适用商贸城日常入场。"
+      ],
+      "structured_facts": {
+        "event": "义博会",
+        "fallback": "人工通道扫码比对",
+        "photo": "同页提示不同，查当届报名界面"
+      },
+      "sources": [
+        {
+          "url": "https://www.yiwufair.com/attend/djyh/cgsbdlc/jwksbdlc/",
+          "publisher": "义博会主办服务网站（义乌中国小商品城展览股份有限公司）",
+          "tier": "S1",
+          "excerpt": "境外采购商人脸识别失败后可持证走人工通道，工作人员扫码比对。照片上传与自动采像说明并列。"
         }
       ]
     },

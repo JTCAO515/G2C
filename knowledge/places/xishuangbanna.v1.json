@@ -1054,6 +1054,102 @@
       }
     },
     {
+      "id": "pl_xsbn_xishuangbanna_w25a_jino",
+      "city": "xishuangbanna",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "景洪市基诺山基诺族博物馆",
+      "name_en": "Jino Mountain Jino Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "景洪市基诺山基诺族乡巴亚村委会巴坡村小组",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://dct.yn.gov.cn/zfxxgk/fdzdgknr/ggwhfw/202307/P020251102459392069157.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "巴坡村小组的基诺族博物馆，办公点与馆址分开。",
+      "intro_short_en": "A Jino museum in Bapo, separate from its administrative office.",
+      "intro_long_zh": "巴坡村小组的基诺族博物馆，办公点与馆址分开。云南2022年度备案表说明办公区距馆约三公里，一般需预约，请核实见面地点。",
+      "intro_long_en": "A Jino museum in Bapo, separate from its administrative office. The 2022 Yunnan register places the office about 3 km away and advises booking. Confirm where to meet.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_xsbn_xishuangbanna_w7r_mohan_jinhua",
+      "city": "xishuangbanna",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "磨憨站“丝路·金花”服务台",
+      "name_en": "Silk Road Jinhua Passenger Desk at Mohan Station",
+      "aliases_zh": [
+        "磨憨站丝路金花客运服务台"
+      ],
+      "aliases_en": [],
+      "address_zh": "中老铁路磨憨站内",
+      "address_en": "Mohan railway station, China–Laos Railway",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mot.gov.cn/zhuanti/zt_klxf/klxf_jtqy/klxf_jtqyxjjt/202508/t20250805_4174013.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "磨憨站的多语种客运服务台，可问乘车和站内服务。",
+      "intro_short_en": "Multilingual passenger assistance at Mohan railway station.",
+      "intro_long_zh": "磨憨站的多语种客运服务台，可问乘车和站内服务。与货运的“云鹏·畅流国际”区分。进站条件和当班语言需核实，勿把客运服务台当边检窗口。",
+      "intro_long_en": "Multilingual passenger assistance at Mohan railway station. The Yunpeng desk handles freight. Check access and available languages. Immigration decisions are outside the passenger desk’s role.",
+      "services_zh": "磨憨站的多语种客运服务台，可问乘车和站内服务。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_xsbn_xtbg_botanical_garden",
       "city": "xishuangbanna",
       "category": "attraction",

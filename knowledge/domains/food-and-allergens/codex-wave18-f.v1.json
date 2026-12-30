@@ -1,0 +1,1026 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave18-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f19.food_and_allergens.longjiang-photo",
+      "tags": [
+        "黑龙江省文化和旅游厅",
+        "Joy Longjiang",
+        "俄语读菜单与语音追问",
+        "Russian photo and speech tools"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_translation",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "黑龙江省文化和旅游厅｜俄语读菜单与语音追问",
+      "title_en": "Joy Longjiang · Russian photo and speech tools",
+      "summary_zh": "在哈尔滨可按省文旅厅介绍尝试 Joy Longjiang 应用。界面包括俄语、韩语和日语，可拍照识别菜单，也可使用语音翻译继续问店家。",
+      "summary_en": "In Harbin, the provincial guide describes Joy Longjiang with Russian, Korean and Japanese interfaces. Use image translation on a menu and voice translation for follow-up questions.",
+      "applicability": {
+        "who": "在黑龙江需要拍照和语音翻译的访客",
+        "when": "下单前",
+        "conditions": [
+          "黑龙江省文化和旅游厅 · 俄语读菜单与语音追问",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "不代表本店有俄语员工、俄文菜单或离线功能。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“翻译出来只有菜名，能指一下酱汁和配料说明吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “The translation only shows the name. Could you point to the sauce and ingredients?”",
+        "Show staff in Chinese: \"翻译出来只有菜名，能指一下酱汁和配料说明吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不代表本店有俄语员工、俄文菜单或离线功能。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "黑龙江省文化和旅游厅",
+        "venue_or_area_en": "Joy Longjiang",
+        "source_scope": "translation",
+        "item_zh": "俄语读菜单与语音追问",
+        "item_en": "Russian photo and speech tools",
+        "documented_components_zh": [
+          "应用支持俄语及菜单图片识别",
+          "可用语音继续沟通，机翻不保证配方准确"
+        ],
+        "show_staff_zh": "翻译出来只有菜名，能指一下酱汁和配料说明吗？",
+        "staff_question_en": "The translation only shows the name. Could you point to the sauce and ingredients?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "翻译出来只有菜名，能指一下酱汁和配料说明吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c115703/202612/c00_32002079.shtml",
+          "tier": "S1",
+          "publisher": "黑龙江省文化和旅游厅",
+          "excerpt": "应用支持俄语及菜单图片识别，可用语音继续沟通，机翻不保证配方准确。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f19.food_and_allergens.xintiandi-korean",
+      "tags": [
+        "上海市文化和旅游局",
+        "Xintiandi, Shanghai",
+        "新天地韩语地图与店内菜单",
+        "Korean guide versus restaurant menus"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_translation",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海市文化和旅游局｜新天地韩语地图与店内菜单",
+      "title_en": "Xintiandi, Shanghai · Korean guide versus restaurant menus",
+      "summary_zh": "街道曾在大韩民国临时政府旧址等点位投放韩语版《趣游新天地旅行指南》，也介绍支付宝、微信扫码取电子地图。部分餐饮店提供多语菜单，指南收录不代表每店都有韩文全菜单。",
+      "summary_en": "The district distributed a Korean guide at sites including the former Korean Provisional Government location. Alipay or WeChat scans access a map. Only some eateries were reported to have multilingual menus.",
+      "applicability": {
+        "who": "使用新天地韩文指南与餐厅菜单的游客",
+        "when": "下单前",
+        "conditions": [
+          "上海市文化和旅游局 · 新天地韩语地图与店内菜单",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "2025年介绍不保证当日仍有纸本。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问有韩文菜单吗？这张地图里看到的菜今天可以点吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is there a Korean menu? Is the dish I saw in the guide available today?”",
+        "Show staff in Chinese: \"请问有韩文菜单吗？这张地图里看到的菜今天可以点吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "2025年介绍不保证当日仍有纸本。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海市文化和旅游局",
+        "venue_or_area_en": "Xintiandi, Shanghai",
+        "source_scope": "translation",
+        "item_zh": "新天地韩语地图与店内菜单",
+        "item_en": "Korean guide versus restaurant menus",
+        "documented_components_zh": [
+          "韩语指南及扫码地图是导览工具",
+          "部分餐厅有多语菜单，覆盖逐店核对"
+        ],
+        "show_staff_zh": "请问有韩文菜单吗？这张地图里看到的菜今天可以点吗？",
+        "staff_question_en": "Is there a Korean menu? Is the dish I saw in the guide available today?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请问有韩文菜单吗",
+          "这张地图里看到的菜今天可以点吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.sh.gov.cn/gqfc/20250415/204dd0ea9034451da56e65acc39f1df9.html",
+          "tier": "S1",
+          "publisher": "上海市文化和旅游局",
+          "excerpt": "韩语指南及扫码地图是导览工具，部分餐厅有多语菜单，覆盖逐店核对。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f19.food_and_allergens.hkdl-app-language",
+      "tags": [
+        "香港迪士尼乐园",
+        "Hong Kong Disneyland",
+        "韩日文点餐与酒店订位",
+        "App language and booking functions"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_translation",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼乐园｜韩日文点餐与酒店订位",
+      "title_en": "Hong Kong Disneyland · App language and booking functions",
+      "summary_zh": "香港园区应用列简繁中、英、日、韩界面。餐饮预点和酒店餐厅订位是两个功能。订位时提出要求不代表已经点餐或获准改配。",
+      "summary_en": "The Hong Kong app lists English, both Chinese scripts, Japanese and Korean. Food preordering and hotel table reservations are separate. A special request with a table booking is not a confirmed meal.",
+      "applicability": {
+        "who": "使用香港迪士尼应用预点餐或预约酒店餐厅的游客",
+        "when": "下单前",
+        "conditions": [
+          "香港迪士尼乐园 · 韩日文点餐与酒店订位",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "不保证每个跳转页面同语言或每家支持预点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我现在操作的是预点餐还是酒店餐厅订位？改配请求确认了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this a food order or a hotel table reservation? Was the change accepted?”",
+        "Show staff in Chinese: \"我现在操作的是预点餐还是酒店餐厅订位？改配请求确认了吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每个跳转页面同语言或每家支持预点。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼乐园",
+        "venue_or_area_en": "Hong Kong Disneyland",
+        "source_scope": "translation",
+        "item_zh": "韩日文点餐与酒店订位",
+        "item_en": "App language and booking functions",
+        "documented_components_zh": [
+          "官方列日韩语界面",
+          "餐饮预点和酒店订位分开"
+        ],
+        "show_staff_zh": "我现在操作的是预点餐还是酒店餐厅订位？改配请求确认了吗？",
+        "staff_question_en": "Is this a food order or a hotel table reservation? Was the change accepted?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "我现在操作的是预点餐还是酒店餐厅订位",
+          "改配请求确认了吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/ko/mobile-app/",
+          "tier": "S1",
+          "publisher": "香港迪士尼乐园",
+          "excerpt": "官方列日韩语界面，餐饮预点和酒店订位分开。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f19.food_and_allergens.comet-two-menus",
+      "tags": [
+        "香港迪士尼乐园彗星餐厅",
+        "Comet Cafe",
+        "照烧猪排炒蛋饭",
+        "日式咖喱海鲜饭",
+        "Japanese curry seafood rice"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_translation",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼乐园彗星餐厅｜照烧猪排饭与咖喱海鲜饭如何区分",
+      "title_en": "Comet Cafe · Teriyaki pork chop rice and Japanese curry seafood rice",
+      "summary_zh": "香港迪士尼彗星餐厅日文及英文页均把照烧猪排配炒蛋饭和日式焗咖喱海鲜饭列为两个套餐示例。不要把猪排当成咖喱饭的配料说明。付款前核对当天餐台、完整菜名和配料。",
+      "summary_en": "Both the Japanese and English Comet Cafe pages give two separate examples at the rice station, teriyaki pork chop with scrambled eggs and rice, and baked Japanese curry seafood rice. Check today’s full dish name and ingredients before paying.",
+      "applicability": {
+        "who": "对照香港迪士尼彗星餐厅多语菜单的食客",
+        "when": "点餐付款前",
+        "conditions": [
+          "仅限香港迪士尼彗星餐厅所引日文及英文示例。"
+        ],
+        "limitations": [
+          "两页均为菜例，当日餐牌、配料及共用设备须另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天的日式咖喱套餐里有哪些海鲜？照烧猪排和炒蛋是另一款吗？能核实配料和共用器具吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which seafood is in today’s curry? Is the teriyaki pork chop with scrambled eggs a separate combo? Can you check the ingredients and shared equipment?”",
+        "Show staff in Chinese: \"今天的日式咖喱套餐里有哪些海鲜？照烧猪排和炒蛋是另一款吗？能核实配料和共用器具吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "两页均为菜例，当日餐牌、配料及共用设备须另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼乐园彗星餐厅",
+        "venue_or_area_en": "Comet Cafe",
+        "source_scope": "translation",
+        "item_zh": "照烧猪排炒蛋饭与日式焗咖喱海鲜饭",
+        "item_en": "Teriyaki pork chop and scrambled eggs with rice or baked Japanese curry seafood rice",
+        "documented_components_zh": [
+          "日文和英文页面均列照烧猪排配炒蛋饭和日式焗咖喱海鲜饭两个示例",
+          "当天菜单、具体海鲜与交叉接触须另问"
+        ],
+        "show_staff_zh": "今天的日式咖喱套餐里有哪些海鲜？照烧猪排和炒蛋是另一款吗？能核实配料和共用器具吗？",
+        "staff_question_en": "Which seafood is in today’s curry? Is the teriyaki pork chop with scrambled eggs a separate combo? Can you check the ingredients and shared equipment?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天的日式咖喱套餐里有哪些海鲜",
+          "照烧猪排和炒蛋是另一款吗",
+          "能核实配料和共用器具吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/ja/dining/hong-kong-disneyland-park/comet-cafe/",
+          "tier": "S1",
+          "publisher": "香港迪士尼乐园彗星餐厅",
+          "excerpt": "日文饭类餐台说明将照烧猪排配炒蛋饭和日式焗咖喱海鲜饭作为两个示例，菜单可变。"
+        },
+        {
+          "url": "https://www.hongkongdisneyland.com/en/dining/hong-kong-disneyland-park/comet-cafe/",
+          "tier": "S1",
+          "publisher": "Hong Kong Disneyland",
+          "excerpt": "英文餐厅页列两处餐台及照烧猪排、咖喱海鲜等示例，菜单可变。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f19.food_and_allergens.clear-noodles",
+      "tags": [
+        "北京市人民政府外事办公室",
+        "Beijing menu guide",
+        "Clear Noodles 不说明粉种",
+        "What clear noodles actually describes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_translation",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京市人民政府外事办公室｜Clear Noodles 不说明粉种",
+      "title_en": "Beijing menu guide · What clear noodles actually describes",
+      "summary_zh": "北京外办以川北凉粉为例，英译描述透明粉条及辣椒汁，没有指定制粉原料。遇到其他语种再译成“米粉”，也要回到中文核对。",
+      "summary_en": "Beijing’s translation guide renders 川北凉粉 as clear noodles with chilli sauce. That wording gives no starch source, even if a second translation calls it rice noodles.",
+      "applicability": {
+        "who": "需从菜单译文核实凉粉用料的食客",
+        "when": "下单前",
+        "conditions": [
+          "北京市人民政府外事办公室 · Clear Noodles 不说明粉种",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "翻译示例不是具体店配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这份凉粉是用哪种淀粉做的？辣椒汁能另外查配料吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which starch is used? Could you check the chilli dressing separately?”",
+        "Show staff in Chinese: \"这份凉粉是用哪种淀粉做的？辣椒汁能另外查配料吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "翻译示例不是具体店配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京市人民政府外事办公室",
+        "venue_or_area_en": "Beijing menu guide",
+        "source_scope": "translation",
+        "item_zh": "Clear Noodles 不说明粉种",
+        "item_en": "What clear noodles actually describes",
+        "documented_components_zh": [
+          "官方示例提辣椒汁",
+          "透明不能证明用米或无小麦"
+        ],
+        "show_staff_zh": "这份凉粉是用哪种淀粉做的？辣椒汁能另外查配料吗？",
+        "staff_question_en": "Which starch is used? Could you check the chilli dressing separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这份凉粉是用哪种淀粉做的",
+          "辣椒汁能另外查配料吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://wb.beijing.gov.cn/home/gjjwzx/gjjwyyhj/jsjz/202407/t20240705_3739318.html",
+          "tier": "S1",
+          "publisher": "北京市人民政府外事办公室",
+          "excerpt": "官方示例提辣椒汁，透明不能证明用米或无小麦。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f19.food_and_allergens.cantonese-transliteration",
+      "tags": [
+        "广州市商务局",
+        "Guangzhou menu terms",
+        "Char Siu 和 Wonton 怎么指给店员",
+        "Matching Cantonese menu terms"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_translation",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "广州市商务局｜Char Siu 和 Wonton 怎么指给店员",
+      "title_en": "Guangzhou menu terms · Matching Cantonese menu terms",
+      "summary_zh": "广州商务局列举规范译名，Char Siu 对应叉烧，Wonton 对应馄饨。两个词只能帮助定位菜品，不能据此判断馄饨内馅或汤底。",
+      "summary_en": "Guangzhou’s official examples match Char Siu to 叉烧 and Wonton to 馄饨. These identify names, not the wonton filling or broth.",
+      "applicability": {
+        "who": "用粤菜英文译名询问馄饨和叉烧的食客",
+        "when": "下单前",
+        "conditions": [
+          "广州市商务局 · Char Siu 和 Wonton 怎么指给店员",
+          "仅限所引场馆及对应服务"
+        ],
+        "limitations": [
+          "不代表所有广州餐厅采用同一译法。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请帮我指一下馄饨这行。里面是什么馅？汤里另外加叉烧吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Could you point to the wonton entry? What is the filling, and is char siu added to the soup?”",
+        "Show staff in Chinese: \"请帮我指一下馄饨这行。里面是什么馅？汤里另外加叉烧吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不代表所有广州餐厅采用同一译法。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "广州市商务局",
+        "venue_or_area_en": "Guangzhou menu terms",
+        "source_scope": "translation",
+        "item_zh": "Char Siu 和 Wonton 怎么指给店员",
+        "item_en": "Matching Cantonese menu terms",
+        "documented_components_zh": [
+          "两个菜单术语分别对应叉烧、馄饨",
+          "内馅和汤底需另核"
+        ],
+        "show_staff_zh": "请帮我指一下馄饨这行。里面是什么馅？汤里另外加叉烧吗？",
+        "staff_question_en": "Could you point to the wonton entry? What is the filling, and is char siu added to the soup?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请帮我指一下馄饨这行。里面是什么馅",
+          "汤里另外加叉烧吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://sw.gz.gov.cn/xxgk/jyta/content/post_10945049.html",
+          "tier": "S1",
+          "publisher": "广州市商务局",
+          "excerpt": "两个菜单术语分别对应叉烧、馄饨，内馅和汤底需另核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f19.food_and_allergens.flavour-sugar",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "真味无糖香草拿铁能留香草吗？",
+        "Keeping vanilla while changing sweetness"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_beverage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜真味无糖香草拿铁能留香草吗？",
+      "title_en": "Starbucks China · Keeping vanilla while changing sweetness",
+      "summary_zh": "中国品牌说明将风味与加糖分开，举不额外加糖的香草风味拿铁为例。奶咖的“不另外加糖”不能直接换成整杯总糖零克。",
+      "summary_en": "The mainland description separates flavour from sweetness and gives vanilla latte as an example. No additional sugar does not establish zero total sugars in a milk drink.",
+      "applicability": {
+        "who": "使用多语菜单的饮品顾客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 真味无糖香草拿铁能留香草吗？",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "以当店可选系列为准，不能覆盖所有限定品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“想保留香草风味但不另加糖，这杯能把风味和糖浆分开选吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I keep the vanilla flavour and skip added sugar on this particular latte?”",
+        "Show staff in Chinese: \"想保留香草风味但不另加糖，这杯能把风味和糖浆分开选吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "以当店可选系列为准，不能覆盖所有限定品。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "beverage",
+        "item_zh": "真味无糖香草拿铁能留香草吗？",
+        "item_en": "Keeping vanilla while changing sweetness",
+        "documented_components_zh": [
+          "该系列风味与糖分可分开",
+          "不另外加糖不等于整杯零糖"
+        ],
+        "show_staff_zh": "想保留香草风味但不另加糖，这杯能把风味和糖浆分开选吗？",
+        "staff_question_en": "Can I keep the vanilla flavour and skip added sugar on this particular latte?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "想保留香草风味但不另加糖，这杯能把风味和糖浆分开选吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/about/news/starbucks-jay-chou-fantasy-summer-experience/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "该系列风味与糖分可分开，不另外加糖不等于整杯零糖。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f19.food_and_allergens.toffee-size",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "太妃榛果中杯星冰乐的甜度档",
+        "Size-specific sweetness options"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_beverage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜太妃榛果中杯星冰乐的甜度档",
+      "title_en": "Starbucks China · Size-specific sweetness options",
+      "summary_zh": "中国2025年发布版本的中杯太妃榛果星冰乐只有标准甜、少甜和不另外加糖，没有少少甜。同期太妃榛果拿铁另列少少甜和代糖选项。",
+      "summary_en": "The published 2025 mainland Tall Toffee Nut Frappuccino had standard, less sweet and no added sugar settings. The latte also listed an extra reduced option and a sweetener choice. Confirm any returning version.",
+      "applicability": {
+        "who": "使用多语菜单的饮品顾客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 太妃榛果中杯星冰乐的甜度档",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "仅对照已公开的限定款菜单设计，不声称现售。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天这款中杯星冰乐还有哪些甜度？能做少少甜吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which sweetness options are available for this size today?”",
+        "Show staff in Chinese: \"今天这款中杯星冰乐还有哪些甜度？能做少少甜吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅对照已公开的限定款菜单设计，不声称现售。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "beverage",
+        "item_zh": "太妃榛果中杯星冰乐的甜度档",
+        "item_en": "Size-specific sweetness options",
+        "documented_components_zh": [
+          "该版中杯星冰乐没有少少甜",
+          "拿铁选项不同，须核当前版本"
+        ],
+        "show_staff_zh": "今天这款中杯星冰乐还有哪些甜度？能做少少甜吗？",
+        "staff_question_en": "Which sweetness options are available for this size today?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天这款中杯星冰乐还有哪些甜度",
+          "能做少少甜吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/about/news/empress-dowager-returns/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "该版中杯星冰乐没有少少甜，拿铁选项不同，须核当前版本。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f19.food_and_allergens.matcha-cream",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "抹茶星冰乐换奶还要问哪一层",
+        "Matcha blend and cream"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_beverage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜抹茶星冰乐换奶还要问哪一层",
+      "title_en": "Starbucks China · Matcha blend and cream",
+      "summary_zh": "中国站写牛奶、冰块和稀奶油参与搅拌。只说换奶或去顶层奶油，不能确认搅拌杯内的稀奶油也会去掉。",
+      "summary_en": "The mainland description includes milk and cream in the blend. Changing milk or asking for no topping does not settle the cream in the blender.",
+      "applicability": {
+        "who": "使用多语菜单的饮品顾客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 抹茶星冰乐换奶还要问哪一层",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "未确认能同时改两项。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“可以同时换掉牛奶和搅拌用的稀奶油吗？搅拌杯会共用吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can both milk and blended cream be changed? Is the blender shared?”",
+        "Show staff in Chinese: \"可以同时换掉牛奶和搅拌用的稀奶油吗？搅拌杯会共用吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认能同时改两项。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "beverage",
+        "item_zh": "抹茶星冰乐换奶还要问哪一层",
+        "item_en": "Matcha blend and cream",
+        "documented_components_zh": [
+          "牛奶和稀奶油都参与搅拌",
+          "替换范围及共杯需核对"
+        ],
+        "show_staff_zh": "可以同时换掉牛奶和搅拌用的稀奶油吗？搅拌杯会共用吗？",
+        "staff_question_en": "Can both milk and blended cream be changed? Is the blender shared?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "可以同时换掉牛奶和搅拌用的稀奶油吗",
+          "搅拌杯会共用吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/beverages/frappuccino-blended-beverage/green-tea-cream-frappuccino/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "牛奶和稀奶油都参与搅拌，替换范围及共杯需核对。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f19.food_and_allergens.pomelo-honey",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "蜂蜜红茶只点少糖能去蜂蜜吗？",
+        "Honey in grapefruit tea"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_beverage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜蜂蜜红茶只点少糖能去蜂蜜吗？",
+      "title_en": "Starbucks China · Honey in grapefruit tea",
+      "summary_zh": "冰摇柚柚蜂蜜红茶的介绍同时写了红茶、柚汁、果粒和蜂蜜。页面未说明蜂蜜是否预混或可单独去掉。",
+      "summary_en": "The iced grapefruit black tea description lists fruit juice, pulp and honey. It does not say whether honey is pre-mixed or removable.",
+      "applicability": {
+        "who": "使用多语菜单的饮品顾客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 蜂蜜红茶只点少糖能去蜂蜜吗？",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "不得推定具体用糖克数。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我不吃蜂蜜。果酱或果汁里已经加蜂蜜了吗？能单独不放吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “I avoid honey. Is it mixed into the fruit base or can you leave it out separately?”",
+        "Show staff in Chinese: \"我不吃蜂蜜。果酱或果汁里已经加蜂蜜了吗？能单独不放吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不得推定具体用糖克数。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "beverage",
+        "item_zh": "蜂蜜红茶只点少糖能去蜂蜜吗？",
+        "item_en": "Honey in grapefruit tea",
+        "documented_components_zh": [
+          "官网提蜂蜜和果汁等",
+          "少糖不能证明蜂蜜已去"
+        ],
+        "show_staff_zh": "我不吃蜂蜜。果酱或果汁里已经加蜂蜜了吗？能单独不放吗？",
+        "staff_question_en": "I avoid honey. Is it mixed into the fruit base or can you leave it out separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "我不吃蜂蜜。果酱或果汁里已经加蜂蜜了吗",
+          "能单独不放吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/beverages/teavana/honey-ruby-grapefruit-tea/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "官网提蜂蜜和果汁等，少糖不能证明蜂蜜已去。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f19.food_and_allergens.latte-mark",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "冰拿铁与冰焦糖玛奇朵的甜味",
+        "Iced latte or caramel macchiato"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_beverage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜冰拿铁与冰焦糖玛奇朵的甜味",
+      "title_en": "Starbucks China · Iced latte or caramel macchiato",
+      "summary_zh": "中国站的冰拿铁说明可另加风味糖浆。焦糖玛奇朵标准描述有风味糖浆，冰款顶部另有焦糖线。仅要求不画焦糖线不能确认杯内没有加糖。",
+      "summary_en": "The iced latte description treats flavour syrup as optional. The macchiato lists syrup and its iced version also has caramel on top. Ask about both steps.",
+      "applicability": {
+        "who": "使用多语菜单的饮品顾客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 冰拿铁与冰焦糖玛奇朵的甜味",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "未承诺门店接受全部调整。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“杯内糖浆和表面焦糖线可以分别取消吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I omit the syrup in the drink and the caramel on top separately?”",
+        "Show staff in Chinese: \"杯内糖浆和表面焦糖线可以分别取消吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未承诺门店接受全部调整。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "beverage",
+        "item_zh": "冰拿铁与冰焦糖玛奇朵的甜味",
+        "item_en": "Iced latte or caramel macchiato",
+        "documented_components_zh": [
+          "冰拿铁可加风味糖浆",
+          "冰焦糖玛奇朵杯内糖浆与表面焦糖需分开问"
+        ],
+        "show_staff_zh": "杯内糖浆和表面焦糖线可以分别取消吗？",
+        "staff_question_en": "Can I omit the syrup in the drink and the caramel on top separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "杯内糖浆和表面焦糖线可以分别取消吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/coffee-blog/explore-starbucks-cold-coffee/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "冰拿铁可加风味糖浆，冰焦糖玛奇朵杯内糖浆与表面焦糖需分开问。"
+        },
+        {
+          "url": "https://www.starbucks.com.cn/menu/beverages/espresso/caramel-macchiato/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "焦糖玛奇朵标准描述另有风味糖浆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f19.food_and_allergens.pearl-studies",
+      "tags": [
+        "香港食物安全中心",
+        "Hong Kong CFS",
+        "香港不加糖珍珠奶茶的配料",
+        "Tapioca pearls and sweetness"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_sample_study",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港食物安全中心｜香港不加糖珍珠奶茶的配料",
+      "title_en": "Hong Kong CFS · Tapioca pearls and sweetness",
+      "summary_zh": "香港食安中心对调制茶饮的研究把不加糖珍珠奶茶中的珍珠单独检验，指出珍珠可贡献糖。先区分茶底是否另加糖和小料本身是否带糖。",
+      "summary_en": "Hong Kong’s Centre for Food Safety tested pearls separately in no-added-sugar bubble tea. Pearls can contribute sugars. Check the base and the topping separately.",
+      "applicability": {
+        "who": "使用多语菜单的饮品顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港食物安全中心 · 香港不加糖珍珠奶茶的配料",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "2018年样本不能代表今日某店含量或去小料政策。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“珍珠本身有糖嗎？能走珍珠或另外放嗎？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the pearls sweetened? Can you omit or separate them?”",
+        "Show staff in Chinese: \"珍珠本身有糖嗎？能走珍珠或另外放嗎？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "2018年样本不能代表今日某店含量或去小料政策。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港食物安全中心",
+        "venue_or_area_en": "Hong Kong CFS",
+        "source_scope": "sample_study",
+        "item_zh": "香港不加糖珍珠奶茶的配料",
+        "item_en": "Tapioca pearls and sweetness",
+        "documented_components_zh": [
+          "研究单独检测过珍珠，珍珠可带糖",
+          "茶底不加糖不能证明整杯无糖"
+        ],
+        "show_staff_zh": "珍珠本身有糖嗎？能走珍珠或另外放嗎？",
+        "staff_question_en": "Are the pearls sweetened? Can you omit or separate them?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "珍珠本身有糖嗎",
+          "能走珍珠或另外放嗎"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.cfs.gov.hk/tc_chi/programme/programme_rafs/programme_rafs_n_01_26_abstract.html",
+          "tier": "S1",
+          "publisher": "香港食物安全中心",
+          "excerpt": "研究单独检测过珍珠，珍珠可带糖，茶底不加糖不能证明整杯无糖。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

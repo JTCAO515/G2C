@@ -247,6 +247,627 @@
       }
     },
     {
+      "id": "pl_nn_nanning_department_store",
+      "city": "nanning",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "南宁百货大楼（离境退税特色商圈核心商场）",
+      "name_en": "Nanning Department Store (Tax-Refund Hub)",
+      "aliases_zh": [
+        "南宁百货",
+        "南百朝阳店"
+      ],
+      "aliases_en": [
+        "Nanning Baihuo Dalou",
+        "Nanning Department Store Chaoyang"
+      ],
+      "address_zh": "广西壮族自治区南宁市兴宁区朝阳商圈（南宁百货大楼）",
+      "address_en": "Chaoyang Core Commercial Area, Xingning District, Nanning, Guangxi",
+      "address_source": null,
+      "district_zh": "兴宁区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202508/t20250804_961564.html",
+          "https://ex.chinadaily.com.cn/exchange/partners/114/rss/channel/cn/columns/07pz5d/stories/WS6a2e4f01a310d709c2fb7e65.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202508/t20250804_961564.html",
+        "https://ex.chinadaily.com.cn/exchange/partners/114/rss/channel/cn/columns/07pz5d/stories/WS6a2e4f01a310d709c2fb7e65.html",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南宁老牌核心百货与离境退税特色商圈主力商场",
+      "intro_short_en": "Flagship historic department store anchoring Nanning's tax-refund retail zone.",
+      "intro_long_zh": "作为南宁老牌核心商业地标，南宁百货大楼被广西商务厅与文旅厅列为南宁离境退税特色商圈核心载体之一，联动全市“即买即退”及多语种《广西离境退税操作指南》投放，便利来自东盟及全球的境外旅客购物退税。",
+      "intro_long_en": "A historic commercial anchor in Chaoyang District, Nanning Department Store is designated by Guangxi authorities as a core departure tax-refund shopping hub, supporting Nanning's instant-refund network and multilingual tax-free guides in English, Vietnamese, and Thai.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanning_department_store); 文化和旅游部2025-08报道及中国日报网2026-06广西离境退税推介报道核实南宁百货大楼离境退税核心商圈定位"
+      }
+    },
+    {
+      "id": "pl_nn_nanning_fantawild_asian_legend",
+      "city": "nanning",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "南宁方特东盟神画主题乐园",
+      "name_en": "Nanning Fantawild Asian Legend Theme Park",
+      "aliases_zh": [
+        "方特东盟神画",
+        "南宁方特"
+      ],
+      "aliases_en": [
+        "Fantawild Asian Legend Nanning"
+      ],
+      "address_zh": "广西壮族自治区南宁市青秀区青环路片区（南宁方特东盟神画主题乐园）",
+      "address_en": "Qinghuan Road Area, Qingxiu District, Nanning, Guangxi",
+      "address_source": null,
+      "district_zh": "青秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gxzx.gov.cn/szdt/621409.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "以东盟文化为主题的科技乐园，主打东南亚沉浸歌舞夜游",
+      "intro_short_en": "ASEAN-themed cultural tech park with immersive Southeast Asian night shows.",
+      "intro_long_zh": "坐落于南宁青秀区，是融合东南亚历史文化与现代游乐科技的特色主题乐园，主打“一日游遍东南亚”沉浸式歌舞演艺与夜游体验，并结合重大节庆推出主题无人机灯光秀表演，为广西文旅发展大会重点考察夜游项目之一。",
+      "intro_long_en": "Located in Nanning's Qingxiu District, Fantawild Asian Legend showcases Southeast Asian heritage through high-tech themed attractions, 'Tour Southeast Asia in a Day' immersive evening performances, and festive drone light shows.",
+      "booking": "recommended",
+      "booking_channel_zh": "方特旅游官方App/小程序或园区售票处购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanning_fantawild_asian_legend); 广西政协网转载广西日报2023-11广西文旅发展大会官方报道核实沉浸式东南亚歌舞夜游与无人机灯光秀"
+      }
+    },
+    {
+      "id": "pl_nn_nanning_guangxi_culture_art_center",
+      "city": "nanning",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广西文化艺术中心",
+      "name_en": "Guangxi Culture and Art Center",
+      "aliases_zh": [
+        "广西文化艺术中心大剧院"
+      ],
+      "aliases_en": [
+        "Guangxi Cultural & Art Center Grand Theatre"
+      ],
+      "address_zh": "广西壮族自治区南宁市良庆区五象新区（广西文化艺术中心）",
+      "address_en": "Wuxiang New District, Liangqing District, Nanning, Guangxi",
+      "address_source": null,
+      "district_zh": "良庆区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/qg/202605/t20260514_965828.html",
+        "https://zwgk.mct.gov.cn/zfxxgkml/wysy/202403/t20240304_951536.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "广西顶级艺术演艺地标，汇聚彩调剧舞剧与国家艺术基金展演",
+      "intro_short_en": "Guangxi's premier arts center staging regional opera, dance, and national showcases.",
+      "intro_long_zh": "位于南宁市良庆区五象新区，设有大剧院与多功能厅，是广西承接国家级高水平舞台艺术演出的核心地标。2024至2026年先后承办纪念西南剧展80周年全国话剧展演及国家艺术基金优秀剧目展演，呈现彩调剧《新刘三姐》、舞剧、音乐剧等精品。",
+      "intro_long_en": "Located in Liangqing's Wuxiang New District, Guangxi Culture and Art Center features a Grand Theatre and Multi-Function Hall hosting major national showcases, including Guangxi Caidiao opera New Liu Sanjie, musicals, plays, and touring dance dramas.",
+      "booking": "required",
+      "booking_channel_zh": "广西文化艺术中心官方公众号及保利票务渠道实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanning_guangxi_culture_art_center); 文化和旅游部2024-03官方通知及2026-05国家艺术基金展演报道核实大剧院与多功能厅及重点演出"
+      }
+    },
+    {
+      "id": "pl_nn_nanning_gxmu_first_hospital_intl",
+      "city": "nanning",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "广西医科大学第一附属医院国际诊疗部",
+      "name_en": "First Affiliated Hospital of GXMU Int'l Medical Dept",
+      "aliases_zh": [
+        "广西医科大一附院国际诊疗部",
+        "广医一附院涉外门诊"
+      ],
+      "aliases_en": [
+        "GXMU First Affiliated Hospital International Medical Department"
+      ],
+      "address_zh": "广西壮族自治区南宁市青秀区双拥路6号",
+      "address_en": "No. 6 Shuangyong Road, Qingxiu District, Nanning, Guangxi",
+      "address_source": "official",
+      "district_zh": "青秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.gxmuyfy.cn/about/aboutznbm/11709.html",
+          "https://www.news.cn/politics/20250106/fe2132f60317418a86307274a99b631d/c.html"
+        ]
+      },
+      "official_url": "https://www.gxmuyfy.cn/about/aboutznbm/11709.html",
+      "sources": [
+        "https://www.gxmuyfy.cn/about/aboutyyjj/68.html",
+        "https://www.gxmuyfy.cn/about/aboutznbm/11709.html",
+        "https://www.news.cn/politics/20250106/fe2132f60317418a86307274a99b631d/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；官网提供ENGLISH切换入口，具体出诊排班请通过医院官方平台核实，危重症优先拨打120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "广西首家三甲公立医院国际诊疗部涉外导航（急救120）",
+      "intro_short_en": "Guangxi's first Grade-3A public hospital international dept; dial 120 in crisis.",
+      "intro_long_zh": "广西医科大学第一附属医院创建于1934年，位于青秀区双拥路6号，是广西首家三级甲等综合医院及中国—东盟医院合作联盟主席单位。该院2019年底成立国际诊疗部，长期承接驻邕东盟外交官与境外患者门诊、急诊、体检及跨境住院衔接；急救请直拨120。",
+      "intro_long_en": "Founded in 1934 at 6 Shuangyong Road in Qingxiu District, the First Affiliated Hospital of GXMU is Guangxi's first Grade-3A public general hospital and chair of the China-ASEAN Hospital Cooperation Alliance. Its International Medical Department (est. 2019) coordinates care for diplomats and overseas visitors. Dial 120 in emergencies.",
+      "services_zh": "广西首家三甲公立医院国际诊疗部门急诊与跨境就医导航（双拥路6号）；急救请直拨120",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanning_gxmu_first_hospital_intl); 广西医科大一附院官网医院简介与国际诊疗部专页直接核实广西首家三甲、双拥路6号地址及东盟涉外医疗服务，新华社2025-01报道交叉印证；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_nn_nanning_hangyang_city",
+      "city": "nanning",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "南宁会展·航洋城",
+      "name_en": "Nanning Convention & Exhibition Hangyang City",
+      "aliases_zh": [
+        "会展航洋城",
+        "航洋购物中心",
+        "南宁航洋城"
+      ],
+      "aliases_en": [
+        "Hangyang City Nanning",
+        "Hangyang Shopping Center"
+      ],
+      "address_zh": "广西壮族自治区南宁市青秀区民族大道南宁国际会展中心旁（近地铁1号线会展中心站）",
+      "address_en": "Adjacent to Nanning Int'l Convention & Exhibition Center on Minzu Ave (Metro Line 1), Qingxiu District, Nanning",
+      "address_source": null,
+      "district_zh": "青秀区",
+      "nearest_metro": {
+        "station_zh": "会展中心站",
+        "station_en": "Convention & Exhibition Center",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://cn.chinadaily.com.cn/a/202507/21/WS687dc8eca310028a84abed20.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202507/21/WS687dc8eca310028a84abed20.html",
+        "https://www.gxexpogp.cn/html/cgfw/",
+        "https://qxqfy.gxcourt.gov.cn/article/detail/2022/07/id/6823478.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与南宁万象城为各自独立的大型综合体。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东盟博览会会址旁核心大型购物中心，地铁1号线直达",
+      "intro_short_en": "Major Qingxiu shopping mall next to the China-ASEAN Expo center on Metro Line 1.",
+      "intro_long_zh": "坐落于南宁市青秀区民族大道南宁国际会展中心旁，毗邻地铁1号线会展中心站与东盟商务区。作为青秀区人流密集的大型综合购物中心，除多元零售与餐饮业态外，常年承接泰王国商务部泰拳路演等中国—东盟国际文化经贸交流活动。",
+      "intro_long_en": "Located along Minzu Avenue right beside the China-ASEAN Expo permanent venue and Metro Line 1's Convention & Exhibition Center Station, Hangyang City is a bustling Qingxiu shopping and dining hub that regularly hosts China-ASEAN cultural showcases.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanning_hangyang_city); 广西国际博览集团官网、青秀区法院官网及中国日报网2025-07报道核实民族大道会展中心旁区位、地铁1号线接驳及中泰交流活动"
+      }
+    },
+    {
+      "id": "pl_nn_nanning_shanshan_outlets",
+      "city": "nanning",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "南宁杉杉奥特莱斯商业广场（离境退税商店）",
+      "name_en": "Nanning Shanshan Outlets (Tax-Refund Outlet Mall)",
+      "aliases_zh": [
+        "南宁杉杉奥莱"
+      ],
+      "aliases_en": [
+        "Shanshan Outlets Nanning"
+      ],
+      "address_zh": "广西壮族自治区南宁市江南区沙井片区（南宁杉杉奥特莱斯商业广场）",
+      "address_en": "Shajing Area, Jiangnan District, Nanning, Guangxi",
+      "address_source": null,
+      "district_zh": "江南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://guangxi.chinatax.gov.cn/baise/gzdt_15440/gzdt_15441/202610/t20261013_441155.html",
+          "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zhl/yhysgj/gzdt/tszs/202610/t481870.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://guangxi.chinatax.gov.cn/baise/gzdt_15440/gzdt_15441/202610/t20261013_441155.html",
+        "https://shanghai.chinatax.gov.cn/xwdt/ztzl/zhl/yhysgj/gzdt/tszs/202610/t481870.html",
+        "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS65aa2f12a310af3247ffc994.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "完全独立于南宁万象城商圈；具体营业时段与参与退税专柜以现场客服中心公示为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "江南区200+大牌奥特莱斯，支持离境退税与全国异地互认",
+      "intro_short_en": "200+ brand outlet plaza supporting departure tax refunds & nationwide port checks.",
+      "intro_long_zh": "坐落于南宁市江南区的大型奥特莱斯商业广场，汇集200余家国际国内知名品牌。经广西税务部门2026年10月通报确认，境外旅客在此购物开具退税申请单后可办理集中退付“即买即退”，并可选择全国任一具备资质的口岸核验离境。",
+      "intro_long_en": "Located in Nanning's Jiangnan District, Nanning Shanshan Outlets houses 200+ global and domestic brands and participates in Guangxi's departure tax-refund program, allowing overseas shoppers to claim instant refunds and clear customs at any qualified port nationwide.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanning_shanshan_outlets); 广西税务局与上海税务局2026-10官方报道核实退税商店、集中退付及全国异地互认，中国日报网核实200+全球大牌业态"
+      }
+    },
+    {
+      "id": "pl_nn_nanning_theatre",
+      "city": "nanning",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "南宁剧场",
+      "name_en": "Nanning Theatre",
+      "aliases_zh": [
+        "南宁剧院"
+      ],
+      "aliases_en": [
+        "Nanning Grand Theater"
+      ],
+      "address_zh": "广西壮族自治区南宁市江南区星光大道片区（南宁剧场）",
+      "address_en": "Xingguang Avenue Area, Jiangnan District, Nanning, Guangxi",
+      "address_source": null,
+      "district_zh": "江南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zwgk.mct.gov.cn/zfxxgkml/wysy/202403/t20240304_951536.html",
+        "https://gx.chinadaily.com.cn/a/202606/08/WS6a268541a310942cc49b0991.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "江南区老牌专业舞台剧场，上演全国话剧与广西原创剧目",
+      "intro_short_en": "Historic Jiangnan District stage hosting national drama showcases & Guangxi musicals.",
+      "intro_long_zh": "位于南宁市江南区星光大道片区，是南宁历史悠久的核心大型专业演出剧场，入选文化和旅游部纪念西南剧展80周年暨第八届全国话剧优秀剧目展演指定大型剧场，近年上演广西重点原创音乐剧《黑旗令》等精品剧目。",
+      "intro_long_en": "A longstanding performing arts venue in Nanning's Jiangnan District, Nanning Theatre was designated by China's Ministry of Culture and Tourism for the 8th National Drama Showcase and regularly stages original Guangxi musicals such as Hei Qi Ling and touring plays.",
+      "booking": "required",
+      "booking_channel_zh": "南宁剧场及广西演出有限责任公司官方票务渠道购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanning_theatre); 文旅部2024-03官方名单及中国日报网2026-06原创音乐剧《黑旗令》预演报道核实"
+      }
+    },
+    {
+      "id": "pl_nn_nanning_w25s_nikon_keli",
+      "city": "nanning",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康南宁特约维修店（南宁市科力家电维修有限责任公司）",
+      "name_en": "Nikon authorised repair shop in Nanning",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南宁市江南区星光大道3-6号金秋大厦一楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "江南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "camera_service",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "金秋大厦一楼，尼康名录列科力家电维修。",
+      "intro_short_en": "Nikon lists Keli on the ground floor of Jinqiu Building.",
+      "intro_long_zh": "金秋大厦一楼，尼康名录列科力家电维修。按星光大道门牌找店，带镜头前先问型号是否受理。",
+      "intro_long_en": "Nikon lists Keli on the ground floor of Jinqiu Building. Use the Xingguang Avenue number and check lens eligibility first.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_nn_nanning_w7s_lv_qingxiu",
+      "city": "nanning",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "路易威登南宁万象城店",
+      "name_en": "Louis Vuitton Nanning Mixc Store",
+      "aliases_zh": [
+        "路易威登（中国）商业销售有限公司南宁青秀区店"
+      ],
+      "aliases_en": [],
+      "address_zh": "南宁市青秀区民族大道136号南宁华润中心万象城一层DL101、L120、L123",
+      "address_en": "Shop DL101/L120/L123, 1/F, Nanning Mixc, No. 136 Minzu Avenue, Qingxiu District, Nanning",
+      "address_source": "official",
+      "district_zh": "青秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://eu.louisvuitton.com/eng-e1/point-of-sale/china/louis-vuitton-nanning-mixc-store",
+        "https://www.louisvuitton.cn/zhs-cn/legal-privacy",
+        "https://sg.louisvuitton.com/eng-sg/stores/china",
+        "https://guangxi.chinatax.gov.cn/nanning/tzgg/sjtzgg/202601/t20260108_427704.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "退税表与店取条款分开核对，税务表按第27项主体。",
+      "subcategory": "store_pickup",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "青秀区路易威登店可按订单取货，位于万象城一层。",
+      "intro_short_en": "The Qingxiu pickup store is on level 1 of Nanning MixC.",
+      "intro_long_zh": "青秀区路易威登店可按订单取货，位于万象城一层。退税名单列有南宁青秀区店。官网自提凭到货通知找门店，网单能否开退税单另问销售方。",
+      "intro_long_en": "The Qingxiu pickup store is on level 1 of Nanning MixC. Use the ready notice to find the shop. Its tax listing does not establish eligibility for a web order.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_nn_nanning_w7s_ysl_mixc",
+      "city": "nanning",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "圣罗兰南宁万象城店（L156）",
+      "name_en": "Saint Laurent · Nanning - MixC",
+      "aliases_zh": [
+        "圣罗兰（上海）贸易有限公司南宁第一分公司"
+      ],
+      "aliases_en": [],
+      "address_zh": "南宁市青秀区民族大道136号南宁万象城L1层156号商铺",
+      "address_en": "L1-156, The MixC, No. 136 Minzu Avenue, Qingxiu District, Nanning",
+      "address_source": "official",
+      "district_zh": "青秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://guangxi.chinatax.gov.cn/nanning/tzgg/sjtzgg/202601/t20260108_427704.html",
+        "https://www.ysl.com/en-us/stores/nanning-mixc-38009",
+        "https://guangxi.chinatax.gov.cn/zcwj/zxwj/202608/t20260807_438100.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "只取名单第50项与品牌店铺地址共同支持的铺号，非实时核验。",
+      "subcategory": "tax_refund_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "圣罗兰南宁第一分公司列名地址为万象城一层156号。",
+      "intro_short_en": "Find Saint Laurent at L1-156 in Nanning MixC.",
+      "intro_long_zh": "圣罗兰南宁第一分公司列名地址为万象城一层156号。税务名单按销售主体列名。先核对圣罗兰（上海）贸易有限公司南宁第一分公司，再问本单开单地点。",
+      "intro_long_en": "Find Saint Laurent at L1-156 in Nanning MixC. Check that the seller matches the Nanning No. 1 branch on the dated list. Ask where to get a form for this purchase.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_nn_nanning_w7s_zegna_mixc",
+      "city": "nanning",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "杰尼亚南宁万象城店",
+      "name_en": "ZEGNA · Nanning MixC L173",
+      "aliases_zh": [
+        "杰尼亚（中国）商业有限公司南宁万象城店"
+      ],
+      "aliases_en": [],
+      "address_zh": "南宁市青秀区民族大道136号南宁华润中心万象城一层L173号商铺",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "青秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://guangxi.chinatax.gov.cn/nanning/tzgg/sjtzgg/202601/t20260108_427704.html",
+        "https://www.zegna.com/us-zh/store-locator/store-detail/china-mainland/nanning/l173-floor-1-nanning-mixc-no-136-minzu-avenue-qingxiu-district-nanning.P0W/",
+        "https://guangxi.chinatax.gov.cn/zcwj/zxwj/202608/t20260807_438100.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文显示由品牌、官方商场名与单元构成，未声明注册英文名称。",
+      "subcategory": "tax_refund_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "杰尼亚万象城店位于一层L173，退税名单按该店列名。",
+      "intro_short_en": "Look for ZEGNA at L173 on level 1 of Nanning MixC.",
+      "intro_long_zh": "杰尼亚万象城店位于一层L173，退税名单按该店列名。核对销售凭证上的店名与商铺。若需要预付，先问是否由集中退付点受理。",
+      "intro_long_en": "Look for ZEGNA at L173 on level 1 of Nanning MixC. Match the seller to the shop on your receipt. Ask whether an advance requires a separate central desk.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_nn_nanning_wuxu_tax_refund",
+      "city": "nanning",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "南宁吴圩国际机场口岸离境退税服务",
+      "name_en": "Nanning Wuxu Int'l Airport Departure Tax Refund",
+      "aliases_zh": [
+        "吴圩机场离境退税代理点",
+        "南宁机场离境退税口岸"
+      ],
+      "aliases_en": [
+        "NNG Departure Tax Refund Port & Agency Desk"
+      ],
+      "address_zh": "广西壮族自治区南宁市江南区吴圩镇南宁吴圩国际机场离境口岸海关核验与退税代理点",
+      "address_en": "Outbound Customs Verification & Tax Refund Agency Desk, Nanning Wuxu Int'l Airport, Jiangnan District, Nanning",
+      "address_source": null,
+      "district_zh": "江南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://guangxi.chinatax.gov.cn/xxgk/tzgg/202611/t20261121_443595.html",
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202508/t20250804_961564.html"
+        ]
+      },
+      "official_url": "https://guangxi.chinatax.gov.cn/xxgk/tzgg/202611/t20261121_443595.html",
+      "sources": [
+        "https://guangxi.chinatax.gov.cn/xxgk/tzgg/202611/t20261121_443595.html",
+        "https://guangxi.chinatax.gov.cn/baise/gzdt_15440/gzdt_15441/202610/t20261013_441155.html",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202508/t20250804_961564.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "广西税务咨询电话0771-12366。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "吴圩机场离境退税口岸（中行代理），支持多语种与全国互认",
+      "intro_short_en": "NNG tax-refund port (BOC agency) with multilingual guides & nationwide verification.",
+      "intro_long_zh": "经广西税务局2026年第7号通告联合评定，中国银行广西分行为南宁吴圩国际机场口岸境外旅客购物离境退税代理机构。口岸配套无纸化退税、小额抽检与全国“即买即退”异地口岸互认核验，并提供英语、越南语、泰语等多语种操作指南。",
+      "intro_long_en": "Designated by Guangxi Tax Bureau Notice No. 7 (2026), Bank of China Guangxi Branch operates the departure tax-refund agency desk at Nanning Wuxu Airport, supporting paperless refunds, nationwide refund-upon-purchase port verification, and English/Vietnamese/Thai guides.",
+      "services_zh": "中国银行代理离境退税退付、海关核验、无纸化退税与“即买即退”全国异地互认、英/越/泰多语种指南",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nanning_wuxu_tax_refund); 广西税务局2026年第7号通告、2026-10无纸化及全国异地互认报道与文旅部多语种指南报道核实"
+      }
+    },
+    {
       "id": "pl_nn_qingxiu_mountain",
       "city": "nanning",
       "category": "attraction",

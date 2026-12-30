@@ -1,0 +1,776 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave23-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s24.payments_tax_shopping.sz-child",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sz_service",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳地铁用外卡给孩子买票去哪办",
+      "title_en": "Buying a child’s Shenzhen Metro ticket by international card",
+      "summary_zh": "深圳地铁2026年9月公告列车站客服中心和自助票务处理机两处可用国际银行卡办理儿童购票。先确认儿童票资格。",
+      "summary_en": "Shenzhen Metro’s September 2026 guidance lists station customer service centres and self-service ticket processors for child tickets paid by international card. Check eligibility first.",
+      "applicability": {
+        "who": "在深圳地铁为儿童购票的访客",
+        "when": "用对应卡或钱包付款、核对扣款或申请退款时",
+        "conditions": [
+          "持公告列明的受支持国际银行卡，需单独办理儿童票"
+        ],
+        "limitations": [
+          "不推断儿童减免资格，不能套到公交。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向站员说明同行儿童情况",
+        "到客服中心或自助票务处理机办理"
+      ],
+      "actionable_steps_en": [
+        "Ask staff which child fare applies",
+        "Use customer service or a self-service ticket processor"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断儿童减免资格，不能套到公交。"
+      ],
+      "structured_facts": {
+        "notice": "2026-09-14",
+        "channels": [
+          "车站客服中心",
+          "自助票务处理机"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/ydmh/jtzx/zyhy_1510/content/post_12980904.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "深圳地铁2026年9月公告列客服中心及自助票务处理机可持国际银行卡办理儿童购票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "notice",
+        "channels"
+      ],
+      "tags": [
+        "深圳地铁",
+        "儿童购票",
+        "child ticket"
+      ]
+    },
+    {
+      "id": "cdx_s24.payments_tax_shopping.sz-business",
+      "domain": "payments_tax_shopping",
+      "subtopic": "sz_service",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳11号线商务车厢还要找哪台机器",
+      "title_en": "International cards at Shenzhen Line 11 business class",
+      "summary_zh": "自2026年9月10日全闸机支持后，11号线商务车厢核准机也可用国际银行卡。直接拍卡需具备非接触支付并已开小额免密。",
+      "summary_en": "The September 2026 network update also covers Line 11 business-class validators. Tapping requires contactless and small-value payments without PIN enabled on the supported card.",
+      "applicability": {
+        "who": "深圳地铁11号线国际卡乘客",
+        "when": "用对应卡或钱包付款、核对扣款或申请退款时",
+        "conditions": [
+          "依据2026年9月14日公告，涵盖银联、Visa、Mastercard、美国运通和JCB"
+        ],
+        "limitations": [
+          "普通进站不证明已核准商务车厢，具体异常到车站处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实卡片功能",
+        "找商务车厢核准机拍卡，异常请站员协助"
+      ],
+      "actionable_steps_en": [
+        "Check card capabilities",
+        "Tap at the business-class validator and ask staff about errors"
+      ],
+      "pitfalls_or_warnings": [
+        "普通进站不证明已核准商务车厢，具体异常到车站处理。"
+      ],
+      "structured_facts": {
+        "network_start": "2026-09-10",
+        "device": "商务车厢核准机",
+        "features": [
+          "非接触",
+          "小额免密"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/ydmh/jtzx/zyhy_1510/content/post_12980904.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "从9月10日全闸支持到11号线商务车厢核准机，直接拍卡需非接触及小额免密。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "network_start",
+        "device",
+        "features"
+      ],
+      "tags": [
+        "11号线",
+        "商务车厢核准机",
+        "business class"
+      ]
+    },
+    {
+      "id": "cdx_s24.payments_tax_shopping.kmb-party",
+      "domain": "payments_tax_shopping",
+      "subtopic": "kmb_service",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港九巴能用一张信用卡连续给同伴付吗",
+      "title_en": "Paying for companions on KMB",
+      "summary_zh": "九巴说明同一电子支付方式支付多份车资要间隔五分钟。要依次即时付，可分别用不同信用卡或电子钱包。",
+      "summary_en": "KMB specifies a five-minute gap between fares with the same e-payment method. Different cards or wallets can be used one after another.",
+      "applicability": {
+        "who": "香港九巴同行乘客",
+        "when": "用对应卡或钱包付款、核对扣款或申请退款时",
+        "conditions": [
+          "按九巴非八达通电子支付说明代付多人车资"
+        ],
+        "limitations": [
+          "不外推至港铁、其他巴士或八达通，现场规则可能调整。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "准备各自可用的支付工具",
+        "查看读卡器确认每笔结果"
+      ],
+      "actionable_steps_en": [
+        "Prepare separate accepted payment methods",
+        "Check the reader after each payment"
+      ],
+      "pitfalls_or_warnings": [
+        "不外推至港铁、其他巴士或八达通，现场规则可能调整。"
+      ],
+      "structured_facts": {
+        "operator": "KMB",
+        "same_method_gap_minutes": 5,
+        "alternative": "不同信用卡或钱包"
+      },
+      "sources": [
+        {
+          "url": "https://www.kmb.hk/storage/en.payment.html",
+          "publisher": "Kowloon Motor Bus 九龙巴士",
+          "tier": "S1",
+          "excerpt": "同一电子支付工具支付多份车资须间隔五分钟，可分别用不同卡或钱包。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "operator",
+        "same_method_gap_minutes",
+        "alternative"
+      ],
+      "tags": [
+        "九巴",
+        "KMB",
+        "e-payment"
+      ]
+    },
+    {
+      "id": "cdx_s24.payments_tax_shopping.kmb-section",
+      "domain": "payments_tax_shopping",
+      "subtopic": "kmb_service",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "九巴上车扣了全程，分段优惠在哪里办",
+      "title_en": "KMB section fare adjustment after alighting",
+      "summary_zh": "指定站分段优惠先在车上付全程，下车后到站点读卡器用原信用卡或同一移动设备再拍。",
+      "summary_en": "Pay the full fare on boarding. At a designated stop with a section fare reader, tap the same card or mobile device again after alighting.",
+      "applicability": {
+        "who": "香港九巴分段优惠乘客",
+        "when": "用对应卡或钱包付款、核对扣款或申请退款时",
+        "conditions": [
+          "限设相应读卡器的指定车站和可用分段优惠"
+        ],
+        "limitations": [
+          "不能推定每条线或每站均可操作。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认下车站有分段优惠读卡器",
+        "保留原卡或设备到站再拍"
+      ],
+      "actionable_steps_en": [
+        "Confirm that the stop has a section fare reader",
+        "Keep the original card or device ready to tap there"
+      ],
+      "pitfalls_or_warnings": [
+        "不能推定每条线或每站均可操作。"
+      ],
+      "structured_facts": {
+        "initial": "上车付全程",
+        "adjustment": "指定站点下车后同卡或设备再拍"
+      },
+      "sources": [
+        {
+          "url": "https://www.kmb.hk/storage/en.payment.html",
+          "publisher": "Kowloon Motor Bus 九龙巴士",
+          "tier": "S1",
+          "excerpt": "指定分段优惠站设读卡器，上车付全费，下车后在指定站再用同卡或设备。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "initial",
+        "adjustment"
+      ],
+      "tags": [
+        "九巴",
+        "分段收费",
+        "section fare"
+      ]
+    },
+    {
+      "id": "cdx_s24.payments_tax_shopping.kmb-interchange",
+      "domain": "payments_tax_shopping",
+      "subtopic": "kmb_service",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "九巴转乘时第二程换钱包会怎样",
+      "title_en": "Switching payment methods on a KMB connection",
+      "summary_zh": "指定转乘需沿用同一信用卡或电子支付账户。两程换支付工具，第二程不享这项优惠。",
+      "summary_en": "On eligible KMB and Long Win A-route connections, use the same credit card or e-payment account. Switching payment methods removes the second-leg discount.",
+      "applicability": {
+        "who": "转乘九巴指定线路的访客",
+        "when": "用对应卡或钱包付款、核对扣款或申请退款时",
+        "conditions": [
+          "部分九巴线路及龙运A线参与的指定转乘"
+        ],
+        "limitations": [
+          "须另查具体路线及时间，未证实同一资金来源的不同工具可互换。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对具体换乘组合",
+        "保留第一程工具用于第二程"
+      ],
+      "actionable_steps_en": [
+        "Check the connection against the scheme",
+        "Use the original payment method for the second leg"
+      ],
+      "pitfalls_or_warnings": [
+        "须另查具体路线及时间，未证实同一资金来源的不同工具可互换。"
+      ],
+      "structured_facts": {
+        "scope": "指定九巴和龙运A线组合",
+        "condition": "同一信用卡或电子支付账户",
+        "effect": "换工具失去次程优惠"
+      },
+      "sources": [
+        {
+          "url": "https://www.kmb.hk/storage/en.payment.html",
+          "publisher": "Kowloon Motor Bus 九龙巴士",
+          "tier": "S1",
+          "excerpt": "部分九巴及龙运A线指定转乘要求相同信用卡或电子支付账户，切换会失去次程优惠。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "condition",
+        "effect"
+      ],
+      "tags": [
+        "KMB",
+        "龙运A线",
+        "interchange"
+      ]
+    },
+    {
+      "id": "cdx_s24.payments_tax_shopping.citybus-pin",
+      "domain": "payments_tax_shopping",
+      "subtopic": "citybus_service",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "城巴借记卡要输密码，车上付不了怎么办",
+      "title_en": "PIN-dependent debit cards on Citybus",
+      "summary_zh": "部分需PIN确认的借记卡无法用于离线公交支付。反复失败可改用八达通或现金，向支付服务方反馈，并向发卡行核卡片条件。",
+      "summary_en": "Some debit cards that require a PIN cannot handle offline transit payments. After repeated declines use Octopus or cash, notify the payment provider and check with the issuer.",
+      "applicability": {
+        "who": "香港城巴刷境外借记卡失败的乘客",
+        "when": "用对应卡或钱包付款、核对扣款或申请退款时",
+        "conditions": [
+          "使用城巴离线电子支付读卡器"
+        ],
+        "limitations": [
+          "未必因卡种，是否要求PIN询发卡行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "换用八达通或现金完成车资支付",
+        "向发卡行核对离线受理条件"
+      ],
+      "actionable_steps_en": [
+        "Pay with Octopus or cash",
+        "Check offline eligibility with the issuer"
+      ],
+      "pitfalls_or_warnings": [
+        "未必因卡种，是否要求PIN询发卡行。"
+      ],
+      "structured_facts": {
+        "operator": "Citybus",
+        "possible_cause": "离线无法输入PIN",
+        "alternatives": [
+          "八达通",
+          "现金"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.citybus.com.hk/en/uploadedFiles/app_promote/eps/EPS-ENG-1.html",
+          "publisher": "Citybus 城巴",
+          "tier": "S1",
+          "excerpt": "需输入PIN的部分借记卡无法做离线公交支付，反复拒绝后可改八达通或现金并通知支付方。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "operator",
+        "possible_cause",
+        "alternatives"
+      ],
+      "tags": [
+        "城巴",
+        "Citybus",
+        "offline transit"
+      ]
+    },
+    {
+      "id": "cdx_s24.payments_tax_shopping.mastercard-timing",
+      "domain": "payments_tax_shopping",
+      "subtopic": "mastercard_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "万事达卡汇率该查哪一天",
+      "title_en": "Which date matters for Mastercard conversion?",
+      "summary_zh": "通常按银行授权的日期和时间。授权时无法应用则按交易处理时点。官网试算含输入的银行费用，仅作参考。",
+      "summary_en": "Mastercard generally uses authorisation time. If it cannot apply a rate then, processing time applies. Its calculator is indicative and includes the bank fee entered.",
+      "applicability": {
+        "who": "比较万事达卡小票与账单的旅客",
+        "when": "用对应卡或钱包付款、核对扣款或申请退款时",
+        "conditions": [
+          "涉及Mastercard提供货币换算的交易"
+        ],
+        "limitations": [
+          "商户或ATM自行换汇不适用，银行可能采用不同汇率或收费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查小票是否由商户换汇",
+        "核对授权和处理时间，再向银行查实际费率"
+      ],
+      "actionable_steps_en": [
+        "Check whether the merchant converted the transaction",
+        "Compare authorisation and processing times and ask the issuer about fees"
+      ],
+      "pitfalls_or_warnings": [
+        "商户或ATM自行换汇不适用，银行可能采用不同汇率或收费。"
+      ],
+      "structured_facts": {
+        "usual": "授权时点",
+        "fallback": "交易处理时点",
+        "exclusion": "商户或ATM换汇"
+      },
+      "sources": [
+        {
+          "url": "https://www.mastercard.com/us/en/personal/get-support/currency-exchange-rate-converter.html",
+          "publisher": "Mastercard",
+          "tier": "S1",
+          "excerpt": "换算通常取授权时点，无法于授权时用汇率则按处理时点，商户自行换算另计。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "usual",
+        "fallback",
+        "exclusion"
+      ],
+      "tags": [
+        "Mastercard",
+        "万事达卡",
+        "换汇"
+      ]
+    },
+    {
+      "id": "cdx_s24.payments_tax_shopping.monzo-contactless",
+      "domain": "payments_tax_shopping",
+      "subtopic": "monzo_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "英国 Monzo 连买小件后为什么要插卡",
+      "title_en": "Monzo UK asks for a PIN after small purchases",
+      "summary_zh": "累计非接触上限因设置而异，在 App 的 Limits 查看。达到累计上限可能需插卡输 PIN，异常模式也可触发核验。",
+      "summary_en": "Cumulative contactless limits vary by account. Check Limits in the app. Reaching a limit or unusual activity may trigger a PIN check.",
+      "applicability": {
+        "who": "在华小额购物的英国Monzo持卡人",
+        "when": "用对应卡或钱包付款、核对扣款或申请退款时",
+        "conditions": [
+          "使用实体卡非接触付款且终端支持该卡"
+        ],
+        "limitations": [
+          "英国账户设置不代表中国终端限额。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查 Limits 和银行通知",
+        "在受支持终端本人按提示完成芯片及PIN核验"
+      ],
+      "actionable_steps_en": [
+        "Check Limits and bank notifications",
+        "Follow chip and PIN prompts privately at a compatible terminal"
+      ],
+      "pitfalls_or_warnings": [
+        "英国账户设置不代表中国终端限额。"
+      ],
+      "structured_facts": {
+        "region": "英国",
+        "path": "Limits",
+        "triggers": [
+          "累计限额",
+          "异常交易模式"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://monzo.com/help/account-and-profile/contactless-limit",
+          "publisher": "Monzo UK",
+          "tier": "S1",
+          "excerpt": "账户可有不同累计拍卡额度，Limits可查，累计上限或异常活动可触发PIN。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "region",
+        "path",
+        "triggers"
+      ],
+      "tags": [
+        "Monzo UK",
+        "contactless",
+        "Limits"
+      ]
+    },
+    {
+      "id": "cdx_s24.payments_tax_shopping.monzo-decline",
+      "domain": "payments_tax_shopping",
+      "subtopic": "monzo_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Monzo 英国卡店员说失败，App 却扣了钱",
+      "title_en": "Merchant decline but Monzo UK shows a charge",
+      "summary_zh": "先问商户能否冲回。未解决时银行建议留七天等自动冲回，保留失败凭据和沟通记录，仍未解决在 App 提争议。",
+      "summary_en": "Ask the merchant to reverse the payment. If unresolved, Monzo advises allowing seven days for automatic return. Keep failure evidence and correspondence for an in-app dispute. Report suspected fraud immediately.",
+      "applicability": {
+        "who": "英国Monzo持卡人",
+        "when": "用对应卡或钱包付款、核对扣款或申请退款时",
+        "conditions": [
+          "本人消费，店内终端拒付但银行App显示通过"
+        ],
+        "limitations": [
+          "疑似诈骗立即联系银行，不能等待普通冲回。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "留拒付小票并联系商家",
+        "核原交易，未冲回再用 App 争议入口"
+      ],
+      "actionable_steps_en": [
+        "Keep the decline slip and contact the shop",
+        "Check the transaction and dispute in the app if unresolved"
+      ],
+      "pitfalls_or_warnings": [
+        "疑似诈骗立即联系银行，不能等待普通冲回。"
+      ],
+      "structured_facts": {
+        "region": "英国",
+        "wait": "7天，非保证",
+        "evidence": [
+          "失败凭证",
+          "沟通记录"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://monzo.com/help/payments-troubleshooting/card-payment-declined-still-been-charged",
+          "publisher": "Monzo UK",
+          "tier": "S1",
+          "excerpt": "商户拒付而App记账，先问冲回，通常留七天，保留拒付和商家沟通证据。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "region",
+        "wait",
+        "evidence"
+      ],
+      "tags": [
+        "Monzo UK",
+        "declined but charged"
+      ]
+    },
+    {
+      "id": "cdx_s24.payments_tax_shopping.monzo-proof",
+      "domain": "payments_tax_shopping",
+      "subtopic": "monzo_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Monzo 英国账户查已退货的款项要交什么",
+      "title_en": "Proof for a missing Monzo UK shop refund",
+      "summary_zh": "普通退款从商户发出后通常最多七个工作日。超期备原票、商户退款确认及适用的取消证明。商户不协助可在原交易内求助。",
+      "summary_en": "Ordinary refunds usually take up to seven working days after dispatch. Keep the receipt, merchant confirmation and cancellation proof where applicable. Hotel or rental deposits may take up to 30 days.",
+      "applicability": {
+        "who": "英国Monzo用户在华退货后追查退款",
+        "when": "用对应卡或钱包付款、核对扣款或申请退款时",
+        "conditions": [
+          "商家确认已发起退款，原交易为卡支付"
+        ],
+        "limitations": [
+          "酒店或租车押金可能需30天，不把一般购物时间用于押金。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 Home 找原交易，点 Something wrong? Get help",
+        "在 Help me get this money back 下点 Get Help"
+      ],
+      "actionable_steps_en": [
+        "Open the payment from Home and select Something wrong? Get help",
+        "Choose Get Help under Help me get this money back"
+      ],
+      "pitfalls_or_warnings": [
+        "酒店或租车押金可能需30天，不把一般购物时间用于押金。"
+      ],
+      "structured_facts": {
+        "region": "英国",
+        "typical": "商户发出后最多7个工作日",
+        "deposit": "可能30天",
+        "route": "Home → 原交易 → Something wrong? Get help → Help me get this money back"
+      },
+      "sources": [
+        {
+          "url": "https://monzo.com/help/payments-troubleshooting/refund-how-long",
+          "publisher": "Monzo UK",
+          "tier": "S1",
+          "excerpt": "商户发出退款起通常最多七个工作日，押金可能三十天，须备原票、退款证明及适用的取消证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "region",
+        "typical",
+        "deposit",
+        "route"
+      ],
+      "tags": [
+        "Monzo UK",
+        "Something wrong",
+        "Get Help"
+      ]
+    },
+    {
+      "id": "cdx_s24.payments_tax_shopping.monzo-es-arn",
+      "domain": "payments_tax_shopping",
+      "subtopic": "monzo_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Monzo 西班牙换过卡，退款查哪串号",
+      "title_en": "Tracing a Monzo Spain refund after card replacement",
+      "summary_zh": "退款进入账户，换卡、卡到期或注销卡片不改变该路径。商户提交超过七个工作日仍未见，可向商户索取23位ARN，再在 App 联系银行。",
+      "summary_en": "The refund goes to the account even after card replacement, expiry or cancellation. After more than seven working days from submission, ask the merchant for the 23-digit ARN and contact Monzo in-app.",
+      "applicability": {
+        "who": "使用西班牙版Monzo的在华购物者",
+        "when": "用对应卡或钱包付款、核对扣款或申请退款时",
+        "conditions": [
+          "商家已提交卡退款且账户仍在使用"
+        ],
+        "limitations": [
+          "只限西班牙版帮助页所述账户，不能外推销户处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看 Monzo 交易动态",
+        "向商户索取ARN并经银行App提交"
+      ],
+      "actionable_steps_en": [
+        "Check the Monzo feed",
+        "Request the ARN and use official in-app support"
+      ],
+      "pitfalls_or_warnings": [
+        "只限西班牙版帮助页所述账户，不能外推销户处理。"
+      ],
+      "structured_facts": {
+        "region": "西班牙",
+        "reference": "23位ARN",
+        "threshold": "提交超过7个工作日"
+      },
+      "sources": [
+        {
+          "url": "https://monzo.com/en-es/help/using-monzo/help-refund-cards",
+          "publisher": "Monzo España",
+          "tier": "S1",
+          "excerpt": "西班牙版说明过期或已换卡仍回到账户，超过七个工作日可索23位ARN后在App联系。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "region",
+        "reference",
+        "threshold"
+      ],
+      "tags": [
+        "Monzo España",
+        "ARN",
+        "Acquirer Reference Number"
+      ]
+    },
+    {
+      "id": "cdx_s24.payments_tax_shopping.wise-review",
+      "domain": "payments_tax_shopping",
+      "subtopic": "wise_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Wise 已报告退款问题，到哪跟进",
+      "title_en": "Tracking a Wise card dispute after reporting it",
+      "summary_zh": "Wise先审查资料，再决定向Visa或Mastercard提交。每笔付款只可向卡组织提出一次，应备齐资料。进度可在争议原交易查看。",
+      "summary_en": "Wise reviews the details before taking a case to Visa or Mastercard. It can submit a payment to the network only once. Open the disputed transaction for status.",
+      "applicability": {
+        "who": "用Wise卡在华购物后商户失联的旅客",
+        "when": "用对应卡或钱包付款、核对扣款或申请退款时",
+        "conditions": [
+          "本人卡付款退款争议，已尝试联系商户"
+        ],
+        "limitations": [
+          "提交卡组织与银行审核是不同环节，不保证胜诉。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "整理商家失联或不处理的记录",
+        "回原交易看状态及补件要求"
+      ],
+      "actionable_steps_en": [
+        "Collect evidence of attempts to reach the seller",
+        "Open the disputed payment for updates and requests"
+      ],
+      "pitfalls_or_warnings": [
+        "提交卡组织与银行审核是不同环节，不保证胜诉。"
+      ],
+      "structured_facts": {
+        "path": "争议原交易",
+        "review": "Wise先审",
+        "network_submissions_per_payment": 1
+      },
+      "sources": [
+        {
+          "url": "https://wise.com/help/articles/4ajsQqVRam5WpQliOkfo6K/what-happens-when-you-report-a-wise-card-payment",
+          "publisher": "Wise",
+          "tier": "S1",
+          "excerpt": "联系不上卖家或未获退款协助可报告，Wise审查后向卡组织提交，每笔一次，原交易可查看进度。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "path",
+        "review",
+        "network_submissions_per_payment"
+      ],
+      "tags": [
+        "Wise",
+        "card dispute",
+        "付款争议"
+      ]
+    }
+  ]
+}

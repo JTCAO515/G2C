@@ -1,0 +1,1375 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "kb40-hotels-southwest",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "hotel_ops_w3.anshun.doubletree-by-hilton-anshun",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "安顺百灵希尔顿逸林酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "DoubleTree by Hilton Anshun — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "安顺百灵希尔顿逸林酒店（Hilton 代码 AVAHSDI）官网明确标准入住 15:00、退房 12:00，总机 +86 851 3366 9666（邮箱 AVAHS_GM@hilton.com）；明确不提供安顺黄果树机场（约 7–10 公里）或贵阳龙洞堡机场（约 120 公里）班车。官网确认提供免费自助停车（无代客泊车，EV 充电约 2 公里外）、行政酒廊、OPEN 全日餐厅（每房限 1 名身高 1.0 米以下儿童免费早餐）及部分无障碍设施，同时明确禁止携带宠物、不提供婴儿床且不支持在线确认连通房。具体外卡卡种、最低入住年龄、前台押金、免费行李寄存、加床费用与成人早餐门市价未在官网索引页明示，须到店前致电核实。",
+      "summary_en": "DoubleTree by Hilton Anshun (Hilton code AVAHSDI) publishes 15:00 check-in, 12:00 check-out, direct phone +86 851 3366 9666 (AVAHS_GM@hilton.com), and explicitly confirms no airport shuttle to Anshun Huangguoshu Airport (AVA, ~7–10 km) or Guiyang Airport (KWE, ~120 km). Verified official Hilton pages confirm complimentary on-site self-parking (no valet; EV charging ~2 km away), an Executive Lounge, on-site dining at OPEN and Jiyuan (complimentary breakfast for one child under 1.0 m per room), select accessible features (with limited full mobility modifications), no pets allowed, no cribs, and no Confirmed Connecting Rooms online. Individual foreign card networks, minimum check-in age, incidental deposit, free luggage storage, rollaway bed fees, and standalone adult breakfast pricing are not itemized on indexed Hilton pages and require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官方公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵离交通请提前自行安排出租车或网约车：希尔顿官网明确不提供安顺黄果树机场（约 7–10 公里）及贵阳机场（约 120 公里）班车；如乘高铁抵达安顺西站，也建议提前联系前台 +86 851 3366 9666 或邮件 AVAHS_GM@hilton.com 询问接站包车协助。",
+        "按标准入住 15:00、退房 12:00 规划行程；预订行政房或具备希尔顿荣誉客会高阶会籍的旅客可向酒店核对行政酒廊开放时段与礼遇。",
+        "携带婴幼儿或多人同行的家庭请特别留意：官网明确标注不提供婴儿床（cribs not available）且不开放线上确认连通房（Confirmed Connecting Rooms not available），如有加床或相邻房需求请务必提前邮件/致电酒店确认。",
+        "到店前向酒店确认 Visa/Mastercard/Amex 外卡刷卡及预授权押金标准、免费行李寄存以及无障碍客房具体改造配置（官网提示部分全套无障碍设施有限）。"
+      ],
+      "actionable_steps_en": [
+        "Arrange independent taxi or ride-hailing transfers: official Hilton location pages explicitly state no airport shuttle is offered for Anshun Huangguoshu Airport (~7–10 km) or Guiyang Airport (~120 km); if arriving via Anshun West HSR Station, contact +86 851 3366 9666 or AVAHS_GM@hilton.com for transfer advice.",
+        "Plan around 15:00 check-in and 12:00 check-out; guests booking Executive rooms or holding eligible Hilton Honors status should confirm Executive Lounge hours directly.",
+        "Families and groups should note that Hilton officially lists cribs as not available and Confirmed Connecting Rooms as not available online; email AVAHS_GM@hilton.com in advance to check rollaway beds or adjacent room requests.",
+        "Reconfirm accepted international credit cards (Visa/Mastercard/Amex), check-in incidental deposit, complimentary luggage storage, and exact accessible room specifications before arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "官网明确不提供安顺黄果树机场与贵阳机场班车，且无代客泊车；高铁站接驳亦未公示，切勿默认含接送机。",
+        "官网明确标注不提供婴儿床（Cribs: Not available）且不提供在线确认连通房（Confirmed Connecting Rooms: Not available），亲子及多人家庭须提前联系酒店替代安排。",
+        "官网无障碍声明特别提示：虽设有无障碍电梯、健身设施及部分客房无障碍配件，但全套改造无障碍客房、专用无障碍车位及全域无障碍通道可能不完备，行动不便旅客务必提前致电核对房型细节。",
+        "严格禁宠（Pets not allowed）；单店官网索引页未逐一列明外卡卡种、押金数额与最低入住年龄，须提前致电 +86 851 3366 9666 核验。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_anshun_doubletree_hilton",
+        "hotel_name_zh": "安顺百灵希尔顿逸林酒店",
+        "hotel_name_en": "DoubleTree by Hilton Anshun",
+        "brand_group": "Hilton (DoubleTree by Hilton)",
+        "official_url": "https://www.hilton.com/en/hotels/avahsdi-doubletree-anshun/",
+        "address_zh": "贵州省安顺市西秀区虹山湖路42号",
+        "address_en": "42 Hong Shan Hu Road, Xixiu District, Anshun, Guizhou, China",
+        "phone": "+86 851 3366 9666",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Anshun Huangguoshu Airport (AVA, approx. 7–10 km); Guiyang Longdongbao International Airport (KWE, approx. 120 km); local railway station within approx. 7 km",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official Hilton hotel-location page explicitly confirms airport shuttle is not available for Anshun Huangguoshu Airport or Guiyang Airport; HSR station shuttle is not listed on the official site."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Individual international card brands are not itemized on indexed hilton.com property info pages; confirm Visa/Mastercard/Amex acceptance directly via +86 851 3366 9666 or AVAHS_GM@hilton.com."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "Not explicitly published on indexed Hilton property pages; confirm directly with the front desk (+86 851 3366 9666).",
+        "family_extra_bed_policy": "Official Hilton hotel-info page confirms cribs are not available; complimentary breakfast applies to one child under 1.0 meter per room. Rollaway/extra bed availability and fees are not published on indexed Hilton pages and require direct confirmation.",
+        "breakfast_policy": "On-site dining includes OPEN (all-day dining) and Jiyuan Chinese Restaurant; official Hilton page confirms complimentary breakfast for children under 1.0 meter in height (limited to one child per room). Adult buffet price and exact breakfast hours are not published on indexed Hilton pages.",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Accessible guest room options (e.g., King Guestroom accessibility configurations)",
+            "Accessible elevators and accessible exercise facility",
+            "Select in-room features: lowered beds, light switches, thermostats, roll-in showers, and rubber shower mats",
+            "Official Hilton disclaimer notes fully modified accessible rooms, dedicated accessible parking spaces, and continuous accessible routes across all areas may be limited"
+          ]
+        },
+        "connecting_rooms": false,
+        "executive_lounge": {
+          "available": true,
+          "name": "Executive Lounge",
+          "access_notes": "Confirmed available on official Hilton property pages for executive-level rooms and eligible Hilton Honors members; confirm exact lounge hours directly."
+        },
+        "parking_policy": "Complimentary on-site self-parking available; valet parking is not available; EV charging is nearby (approx. 2 km).",
+        "pet_policy": "Pets are not allowed.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/avahsdi-doubletree-anshun/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Official property overview confirming DoubleTree by Hilton Hotel Anshun (AVAHSDI), Hongshan Lake location, indoor pool, fitness center, OPEN all-day dining, Jiyuan Chinese Restaurant, complimentary breakfast for one child under 1.0 m per room, and select accessibility features with mobility caveats."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/avahsdi-doubletree-anshun/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Official hotel-info page confirming check-in 3:00 PM, check-out 12:00 PM, phone +86 851 3366 9666, email AVAHS_GM@hilton.com, pets not allowed, cribs not available, Confirmed Connecting Rooms not available, smoking rooms available, and Executive Lounge."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/avahsdi-doubletree-anshun/hotel-location/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Official hotel-location page confirming 42 Hong Shan Hu Rd, Xixiu District, complimentary on-site self-parking, no valet parking, EV charging 2 km away, no airport shuttle for Anshun Huangguoshu Airport (~7–10 km) or Guiyang Airport (~120 km), and local rail station within 7 km."
+        },
+        {
+          "url": "https://stories.hilton.com/destination-spotlight/rooms-with-a-view-doubletree-by-hilton-hotel-anshun",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Hilton destination spotlight confirming Hongshan Lake views, OPEN all-day dining, lobby lounge, indoor pool, and proximity to Huangguoshu Waterfall and Loong Palace."
+        }
+      ],
+      "conflicts": [
+        "Main KB marks foreigner_signals.foreign_cards as true, whereas indexed hilton.com property pages do not explicitly enumerate accepted foreign card networks (Visa/Mastercard/Amex); kept null pending direct front-desk confirmation."
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.guiyang.kempinski-hotel-guiyang",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "贵阳凯宾斯基大酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Kempinski Hotel Guiyang — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "贵阳凯宾斯基大酒店英文官网明确标准入住 14:00、退房 12:00（提前入住/延迟退房视房态收费安排），总机 +86 851 8599 9999；明确支持 Visa、Mastercard、American Express、JCB、UnionPay、支付宝、现金及银行转账。距贵阳龙洞堡国际机场 12 公里（车程约 15 分钟），礼宾部可提前预约付费豪华轿车接机；距贵阳站 3 公里（车程约 5 分钟）、甲秀楼 1.5 公里（步行约 10 分钟）。提供 2 楼 Elements 全日餐厅早餐（周一至五 06:30–10:30，周末 06:30–11:00）、47–53 层行政楼层与 Club 53 行政酒廊、连通房及无障碍豪华房（无台阶通道、宽门框、步入式淋浴及扶手），全楼室内禁烟。最低入住年龄、前台押金、免费行李寄存、单订加床价、停车及宠物政策未在官网明示，须到店前核实。",
+      "summary_en": "Kempinski Hotel Guiyang publishes 14:00 check-in and 12:00 noon check-out (early/late access subject to availability for a fee), phone +86 851 8599 9999, and explicitly accepts Visa, Mastercard, American Express, JCB, UnionPay, Alipay, cash, and direct bank transfers. Sitting 12 km (~15 min drive) from Guiyang Longdongbao International Airport (KWE) and 3 km from Guiyang Train Station, its concierge arranges advance-booked private limousine airport transfers. Official pages confirm breakfast at Elements (Floor 2: Mon–Fri 06:30–10:30, Sat–Sun 06:30–11:00), Executive Floors (47–53) with Club 53 Executive Lounge, connecting rooms, accessible Deluxe Rooms (step-free access, wide doorways, roll-in showers, grab rails), and an entirely non-smoking interior. Minimum check-in age, check-in deposit, complimentary luggage storage, standalone extra-bed fee, parking, and pet policy are omitted on official pages and require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团及政府官方公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预订官网请使用标准英文主页 https://www.kempinski.com/en/hotel-guiyang（勿沿用法律声明子页 /imprint）；如需龙洞堡机场（12 公里，约 15 分钟车程）礼宾专车接机，请提前致电 +86 851 8599 9999 预约车型并确认报价。",
+        "标准入住 14:00、退房 12:00；抵离外币刷卡可直接使用 Visa、Mastercard、American Express、JCB 或银联卡，亦支持支付宝与现金结算。",
+        "2 楼 Elements 餐厅早餐时段为周一至周五 06:30–10:30、周六日 06:30–11:00；预订 47–53 层行政客房可享行政楼层礼遇及 Club 53 行政酒廊下午茶与行政会议室使用权。",
+        "亲子家庭可关注官网有效期内（截至 2027-02-28）的 Family Escape Offer（含 1 张免费加床及 2 大 1 小 12 岁以下早餐），如需连通房或无障碍豪华房请在预订时注明并致电酒店锁定房态。"
+      ],
+      "actionable_steps_en": [
+        "Use the canonical English property page (https://www.kempinski.com/en/hotel-guiyang) rather than the /imprint legal notice; call +86 851 8599 9999 in advance to book private airport limousine transfers from Guiyang Longdongbao Airport (12 km, ~15 min drive) and confirm rates.",
+        "Plan around 14:00 check-in and 12:00 check-out; Visa, Mastercard, American Express, JCB, UnionPay, Alipay, cash, and bank transfers are officially accepted.",
+        "Breakfast at Elements (Floor 2) runs 06:30–10:30 Mon–Fri and 06:30–11:00 Sat–Sun; Executive Rooms on floors 47–53 include Executive Floor privileges and Club 53 Executive Lounge access.",
+        "Families may check the official Family Escape Offer (valid through 28 Feb 2027, including one complimentary extra bed and breakfast for 2 adults + 1 child under 12), and request connecting rooms or accessible Deluxe Rooms directly before arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "全酒店室内（含所有客房与公共区域）严格禁烟，仅设室外指定吸烟区；室内违规吸烟可能产生罚款。",
+        "礼宾豪华轿车接机须提前预约且官网未公开车费；贵阳北高铁站接驳亦未列明，建议提前询价或打车前往。",
+        "官网未公开停车政策、宠物政策、前台杂费押金金额、免费行李寄存条款及非套餐单订加床/成人早餐门市价，须到店前致电 +86 851 8599 9999 核实。",
+        "凯宾斯基官网不同子页邮编略有差异（/imprint 标注 550001，/location 标注 550002），邮寄或导航请以“贵州省贵阳市南明区护国路68号”为准。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_gy_kempinski_guiyang",
+        "hotel_name_zh": "贵阳凯宾斯基大酒店",
+        "hotel_name_en": "Kempinski Hotel Guiyang",
+        "brand_group": "Kempinski Hotels",
+        "official_url": "https://www.kempinski.com/en/hotel-guiyang",
+        "address_zh": "贵州省贵阳市南明区护国路68号",
+        "address_en": "68 Huguo Road, Nanming District, Guiyang 550002, Guizhou, China",
+        "phone": "+86 851 8599 9999",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Guiyang Longdongbao International Airport (KWE, 12 km / approx. 15 min drive); Guiyang Train Station (3 km / approx. 5 min drive); Longdongbao Bus Station (10 km / approx. 15 min drive); Jinyang Bus Station (25 km / approx. 30 min drive)",
+          "advance_booking_notice": "Prior notice required through the Concierge team (+86 851 8599 9999)",
+          "fee_summary": null,
+          "notes": "Official Location & Prepare Your Stay pages confirm Concierge arranges private first-class limousine transfers between KWE Airport and the hotel with prior notice; HSR (Guiyang North) transfer options and pricing are not published."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "JCB",
+            "UnionPay"
+          ],
+          "notes": "Official Prepare Your Stay FAQ explicitly confirms Visa, Mastercard, American Express, JCB, UnionPay, Alipay, cash, and direct bank transfers."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "Not explicitly published on Kempinski Hotel Guiyang official pages; confirm directly with Concierge (+86 851 8599 9999).",
+        "family_extra_bed_policy": "Standard standalone extra-bed/crib rates are not published on official property pages; however, the official Family Escape Offer (valid until 28 Feb 2027, subject to availability) includes one complimentary extra bed, themed kids amenities, and daily breakfast for 2 adults + 1 child under 12. Confirm non-package extra-bed/crib fees directly.",
+        "breakfast_policy": "Served daily at Elements (Floor 2, international & regional Chinese buffet and à la carte): Mon–Fri 06:30–10:30, Sat–Sun 06:30–11:00. Standalone walk-in adult/child pricing is not published on official pages (Family Escape Offer includes breakfast for 2 adults + 1 child under 12).",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Accessible Deluxe Rooms",
+            "Step-free access",
+            "Wide doorways",
+            "Roll-in showers",
+            "Grab rails",
+            "Elevator access throughout the hotel"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Club 53 (Executive Lounge)",
+          "access_notes": "Executive Rooms span floors 47–53 (7 executive floors per Guiyang municipal English portal) with Executive Floor benefits, executive meeting room access, and Club 53 Executive Lounge featuring French windows and afternoon tea."
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.kempinski.com/en/hotel-guiyang",
+          "publisher": "Kempinski Hotels",
+          "tier": "S1",
+          "excerpt": "Canonical English property overview confirming 366 rooms and suites in central Guiyang and direct telephone +86 851 8599 9999."
+        },
+        {
+          "url": "https://www.kempinski.com/en/hotel-guiyang/overview/hotel-information/prepare-your-stay",
+          "publisher": "Kempinski Hotels",
+          "tier": "S1",
+          "excerpt": "Official FAQ confirming check-in 14:00, check-out 12:00 noon, concierge private airport limousine transfers from Guiyang Longdongbao International Airport, complimentary Wi-Fi, and accepted payments: Visa, Mastercard, American Express, JCB, UnionPay, Alipay, cash, and direct bank transfers."
+        },
+        {
+          "url": "https://www.kempinski.com/en/hotel-guiyang/overview/hotel-information/location",
+          "publisher": "Kempinski Hotels",
+          "tier": "S1",
+          "excerpt": "Official location page confirming 68 Huguo Road (550002 Guiyang), phone +86 851 8599 9999, airport limousine transfers with prior notice, and hub distances (KWE Airport 12 km / 15 min, Guiyang Train Station 3 km / 5 min, Jiaxiu Tower 1.5 km / 10 min walk)."
+        },
+        {
+          "url": "https://www.kempinski.com/en/hotel-guiyang/rooms-suites",
+          "publisher": "Kempinski Hotels",
+          "tier": "S1",
+          "excerpt": "Official rooms FAQ confirming accessible Deluxe Rooms (step-free access, wide doorways, roll-in showers, grab rails, hotel-wide elevators), early/late check-in/out for a fee subject to availability, and 100% non-smoking indoor policy."
+        },
+        {
+          "url": "https://www.kempinski.com/en/hotel-guiyang/rooms-suites/rooms/executive-deluxe",
+          "publisher": "Kempinski Hotels",
+          "tier": "S1",
+          "excerpt": "Official Executive Deluxe room page confirming Executive Rooms on floors 47–53, Executive Lounge Club 53 with afternoon tea, executive meeting room access, and connecting room(s) available."
+        },
+        {
+          "url": "https://www.kempinski.com/en/hotel-guiyang/restaurants-bars/elements",
+          "publisher": "Kempinski Hotels",
+          "tier": "S1",
+          "excerpt": "Official Elements restaurant page (Floor 2) confirming international and regional Chinese buffet/à la carte breakfast hours: Mon–Fri 06:30–10:30, Sat–Sun 06:30–11:00."
+        },
+        {
+          "url": "https://www.kempinski.com/en/hotel-guiyang/overview/offers/family-escape-offer",
+          "publisher": "Kempinski Hotels",
+          "tier": "S1",
+          "excerpt": "Official Family Escape Offer (valid until 28 February 2027) including one complimentary extra bed, themed kids amenities, and daily breakfast for 2 adults + 1 child under 12."
+        },
+        {
+          "url": "https://english.guiyang.gov.cn/2024-02/01/c_356004.htm",
+          "publisher": "Guiyang Municipal Government English Portal",
+          "tier": "S1",
+          "excerpt": "Official municipal guide confirming Kempinski Hotel Guiyang as a 5-star hotel with 366 rooms/suites, seven executive floors, 15-minute drive from Longdongbao Airport, and walking proximity to Jiaxiu Tower."
+        }
+      ],
+      "conflicts": [
+        "Main KB official_url points to legal imprint subpage (https://www.kempinski.com/en/hotel-guiyang/imprint); normalized to canonical English property root https://www.kempinski.com/en/hotel-guiyang.",
+        "Kempinski official subpages list differing postal codes: /imprint prints 550001 while /overview/hotel-information/location prints 550002 (street address 68 Huguo Road, Nanming District is consistent across both)."
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "airport_hsr_shuttle.fee_summary",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "parking_policy",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.guiyang.renaissance-guiyang-hotel",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "贵阳万丽酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Renaissance Guiyang Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "贵阳万丽酒店（万豪代码 KWEBR）官网明确标准入住 14:00、退房 12:00、最低入住年龄 18 岁，总机 +86 851-8555-8888；确认支持主要信用卡（Visa、Mastercard）及非接触式移动支付。酒店地处观山湖区林城东路 8 号，毗邻贵阳北站与贵阳东站，提供免费场内停车（含长期停车与电动汽车充电桩）、顶层行政酒廊（Club Lounge）、BLD 餐厅自助早餐及带步入式淋浴/低位开关等配置的无障碍客房，明确禁止携带宠物（服务动物除外）。是否提供酒店机场/高铁接驳车、Amex/银联等其余卡种、押金数额、免费行李寄存、连通房及加床政策未在万豪官网索引页明示，须到店前致电核实。",
+      "summary_en": "Renaissance Guiyang Hotel (Marriott code KWEBR) publishes 14:00 check-in, 12:00 check-out, minimum check-in age 18, phone +86 851-8555-8888, and accepts major credit cards (Visa, Mastercard) plus contactless mobile payments. Located at 8 Lincheng East Road in Guanshanhu near Guiyang North and Guiyang East Railway Stations, official Marriott pages confirm complimentary on-site parking (including long-term parking and EV charging), a top-floor Club Lounge, daily breakfast dining at BLD Restaurant, mobility-accessible rooms (roll-in showers or tubs, lowered outlets/viewports/deadbolts), and a no-pets policy (service animals exempt). Hotel-operated airport/HSR shuttle availability, Amex/other card brands, incidental deposit, free luggage storage, connecting rooms, and extra-bed/crib policies are not explicitly stated on indexed Marriott pages and require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官方公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵离衔接：酒店邻近贵阳北站与贵阳东站（老城外观山湖新区），但万豪官网未明确列出酒店班车或礼宾接机报价；如需龙洞堡机场（KWE）或贵阳北站接送，请提前致电 +86 851-8555-8888 向礼宾台确认，或直接打车/乘地铁前往。",
+        "办理入住须年满 18 周岁，标准入住 14:00、退房 12:00；可使用 Visa、Mastercard 或非接触式移动支付，若计划使用 American Express/JCB/银联或确认杂费预授权数额，请提前致电前台核实。",
+        "预订 Club 行政房型或具备万豪旅享家白金/钛金/大使会籍的宾客，可在顶层 Club Lounge 享用行政酒廊礼遇；日常早餐可于 BLD 餐厅享用（预订时请确认房价是否含早）。",
+        "需无障碍客房（含步入式淋浴/低位插座与猫眼）或连通房/加床的旅客，请注意无障碍房型数量有限，应在万豪官网下单时直接勾选房型并致电 +86 851-8555-8888 锁定需求。"
+      ],
+      "actionable_steps_en": [
+        "Plan transfers ahead: although located close to Guiyang North and Guiyang East HSR Stations in Guanshanhu, Marriott's official overview does not specify hotel-run airport/HSR shuttles—call Concierge (+86 851-8555-8888) for car arrangements or use taxi/metro.",
+        "Minimum check-in age is 18, with 14:00 check-in and 12:00 check-out; Visa, Mastercard, and contactless mobile payments are confirmed on Marriott.com (reconfirm Amex/JCB/UnionPay and incidental deposit directly).",
+        "Guests in Club-level rooms/suites or Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members enjoy top-floor Club Lounge access; check whether your rate includes daily buffet breakfast at BLD Restaurant.",
+        "Mobility-accessible room inventory is limited per room type—select accessible categories during Marriott.com booking and call +86 851-8555-8888 to verify connecting room, crib/rollaway, and luggage storage terms."
+      ],
+      "pitfalls_or_warnings": [
+        "酒店位于观山湖新区（近贵阳北站与省博物馆），距老城甲秀楼商圈较远；万豪官网未公开机场/高铁班车服务，勿默认含免费接送。",
+        "严禁携带宠物（服务动物除外）；最低办理入住年龄为 18 岁。",
+        "万豪官网索引页仅明确 Visa/Mastercard 及非接触移动支付，未逐一列明 Amex/JCB/银联、杂费押金金额、免费行李寄存、连通房及加床/婴儿床费用，须提前致电 +86 851-8555-8888 复核。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_gy_renaissance_guiyang",
+        "hotel_name_zh": "贵阳万丽酒店",
+        "hotel_name_en": "Renaissance Guiyang Hotel",
+        "brand_group": "Marriott International (Renaissance Hotels)",
+        "official_url": "https://www.marriott.com/en-us/hotels/kwebr-renaissance-guiyang-hotel/overview/",
+        "address_zh": "贵州省贵阳市观山湖区林城东路8号",
+        "address_en": "No. 8 Lincheng East Road, Guanshanhu District, Guiyang, Guizhou, China",
+        "phone": "+86 851-8555-8888",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": "Near Guiyang North Railway Station and Guiyang East Railway Station; served by Guiyang Longdongbao International Airport (KWE)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Marriott official pages confirm proximity to Guiyang North & Guiyang East Railway Stations and Concierge desk service, but do not explicitly confirm whether hotel-operated airport/HSR shuttle or paid limousine transfers are offered."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Marriott official overview confirms major credit cards (Visa and Mastercard) and contactless mobile payments; confirm American Express, JCB, or UnionPay directly with the front desk."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "Concierge desk is confirmed on Marriott official overview, but complimentary luggage storage terms are not explicitly published on indexed Marriott pages; confirm directly (+86 851-8555-8888).",
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Daily breakfast is available via on-site dining including BLD Restaurant buffet (verified on Marriott dining page); standalone adult/child breakfast pricing and exact hours are not published on indexed Marriott pages.",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Mobility-accessible rooms (limited inventory per room type)",
+            "Roll-in showers or accessible bathtubs",
+            "Lowered electrical outlets",
+            "Lowered viewports and deadbolts",
+            "Accessible bathroom features"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Club Lounge",
+          "access_notes": "Top-floor Club Lounge accessible to guests staying in Club-level rooms/suites (Club Double, Club King, Club Suites) and eligible Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members."
+        },
+        "parking_policy": "Complimentary on-site parking available, including long-term parking and electric car charging stations.",
+        "pet_policy": "Pets are not allowed (service animals exempt).",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/kwebr-renaissance-guiyang-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Official Marriott overview confirming check-in 2:00 PM, check-out 12:00 PM, minimum check-in age 18, phone +86 851-8555-8888, complimentary on-site & long-term parking with EV charging, no pets (service animals exempt), major credit cards (Visa/Mastercard) & contactless mobile payments, Concierge desk, Club Lounge, proximity to Guiyang North & East Railway Stations, and mobility-accessible room features."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/kwebr-renaissance-guiyang-hotel/rooms/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Official rooms page confirming Club-level rooms/suites with top-floor Club Lounge access and limited-inventory accessible room selection."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/kwebr-renaissance-guiyang-hotel/dining/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Official dining page confirming BLD Restaurant buffet breakfast and on-site dining venues."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "connecting_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.guiyang.sheraton-guiyang-hotel",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "guiyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "贵阳喜来登贵航酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Sheraton Guiyang Hotel — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "贵阳喜来登贵航酒店（万豪代码 KWESI）官网明确标准入住 14:00、退房 12:00、最低入住年龄 18 岁，总机 +86 851-85888280；酒店位于南明区中华南路 49 号，距贵阳龙洞堡国际机场车程约 15 分钟、距贵阳火车站约 5 分钟，酒店可协调私家车/豪华轿车/商务车接送服务。官网确认提供贵航大厦地下免费停车（含电动汽车充电桩）、行政酒廊（含下午茶与欢乐时光）、Cilantro 全日餐厅付费国际自助早餐、完善无障碍客房及公共无障碍通道、接受标准信用卡（含 Visa）与非接触式移动支付，且禁止携带宠物。车费标准与预约时限、Mastercard/Amex 等其余外卡卡种、押金数额、免费行李寄存、连通房及加床费用未在官网索引页明示，须到店前核实。",
+      "summary_en": "Sheraton Guiyang Hotel (Marriott code KWESI) publishes 14:00 check-in, 12:00 check-out, minimum check-in age 18, and phone +86 851-85888280. Located at 49 Zhong Hua Nan Road in central Nanming (~15 min drive from Guiyang Longdongbao Airport, ~5 min from Guiyang Railway Station), Marriott's official pages confirm on-property private car/limousine/van service coordination, complimentary underground parking (Guihang Building) with EV charging, an Executive Lounge (afternoon tea and happy hour), fee-based international buffet breakfast at Cilantro, mobility-accessible rooms and routes, standard credit cards (including Visa) & contactless mobile payments, and no pets allowed. Transfer rates/lead times, Mastercard/Amex acceptance, incidental deposit, complimentary luggage storage, connecting rooms, and extra-bed/crib terms are not published on indexed Marriott pages and require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据酒店/集团官方公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵离衔接：距龙洞堡机场车程约 15 分钟、贵阳火车站约 5 分钟，如需酒店协调豪华轿车或商务车接送机/接高铁，请提前致电 +86 851-85888280 询价并确认提前预约时限；亦可乘地铁 1 号线直达贵阳北站。",
+        "办理入住须年满 18 岁，标准入住 14:00、退房 12:00；官网明确支持 Visa 及非接触式移动支付，若持 Mastercard/Amex/JCB/银联或需确认前台押金数额，请提前向酒店核实。",
+        "预订行政尊贵房（Executive Prestige）等行政房型或符合资格的万豪旅享家高阶会员可享行政酒廊礼遇（含下午茶与欢乐时光）；普通房型如需早餐可于 Cilantro 全日餐厅另购或在预订时选择含早价。",
+        "行动不便旅客可在万豪官网勾选无障碍客房（配置步入/转移式淋浴、浴缸扶手、低位门栓与猫眼、杠杆式门把手及大堂至会议区/健身中心无障碍通道），因房量有限请提前致电确认。"
+      ],
+      "actionable_steps_en": [
+        "For transfers from Guiyang Longdongbao Airport (~15 min drive) or Guiyang/Guiyang North train stations, call +86 851-85888280 in advance to confirm private car/limousine/van rates and booking notice, or use Metro Line 1 directly to Guiyang North HSR Station.",
+        "Minimum check-in age is 18, with 14:00 check-in and 12:00 check-out; Visa and contactless mobile payments are confirmed on Marriott.com (reconfirm Mastercard/Amex/UnionPay and incidental deposit directly).",
+        "Executive/Executive Prestige rooms and eligible Marriott Bonvoy elite tiers include Executive Lounge privileges (afternoon tea and happy hour); non-inclusive rates can purchase international buffet breakfast at Cilantro.",
+        "Reserve limited-inventory accessible rooms directly on Marriott.com (featuring roll-in/transfer showers, grab rails, lowered deadbolts/viewports, lever handles, and accessible public routes) and confirm connecting rooms, extra beds, and luggage storage directly."
+      ],
+      "pitfalls_or_warnings": [
+        "官网仅列明酒店可协调付费专车/礼车/商务车，并未提供免费定时机场班车，且未公开车费与预约提前量，须提前致电 +86 851-85888280 确认。",
+        "严禁携带宠物（Pets not allowed）；最低入住年龄为 18 周岁。",
+        "万豪官网索引页仅明确 Visa 与标准信用卡/非接触支付，未逐一列明 Mastercard/Amex/JCB、押金数额、免费行李寄存、连通房及加床/婴儿床费用，须到店前核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_gy_sheraton_guiyang",
+        "hotel_name_zh": "贵阳喜来登贵航酒店",
+        "hotel_name_en": "Sheraton Guiyang Hotel",
+        "brand_group": "Marriott International (Sheraton Hotels & Resorts)",
+        "official_url": "https://www.marriott.com/en-us/hotels/kwesi-sheraton-guiyang-hotel/overview/",
+        "address_zh": "贵州省贵阳市南明区中华南路49号",
+        "address_en": "49 Zhong Hua Nan Road, Nanming District, Guiyang, Guizhou 550002, China",
+        "phone": "+86 851-85888280",
+        "check_in_time": "14:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Guiyang Longdongbao International Airport (KWE, approx. 15 min drive); Guiyang Railway Station (approx. 5 min drive); Guiyang North Railway Station and local metro/bus hubs nearby",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Marriott official overview confirms private car/limousine/van services can be coordinated on-property; complimentary scheduled airport shuttle is not offered. Confirm vehicle pricing and advance booking window directly (+86 851-85888280)."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Marriott official overview confirms standard credit cards (including Visa) and contactless mobile payments; confirm Mastercard, American Express, JCB, and UnionPay directly with the front desk."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "Not explicitly published on indexed Marriott property pages; confirm directly with the front desk (+86 851-85888280).",
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Cilantro all-day dining restaurant serves an international breakfast buffet for a fee (unless included in room package or Executive Lounge access); standalone walk-in price, child pricing, and service hours are not published on indexed Marriott pages.",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Accessible guest rooms (limited inventory per room type)",
+            "Roll-in or transfer showers",
+            "Bathtub grab rails",
+            "Lowered deadbolts and viewports",
+            "Lever door handles and self-closing guest room doors",
+            "Elevators and accessible routes from main entrance to meeting spaces and fitness center"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": true,
+          "name": "Executive Lounge",
+          "access_notes": "Available to guests booked in Executive / Executive Prestige rooms and suites and eligible Marriott Bonvoy elite members; includes afternoon tea and happy hour perks per official Marriott pages."
+        },
+        "parking_policy": "Complimentary on-site parking at Guihang Building Underground Parking, including electric car charging stations.",
+        "pet_policy": "Pets are not allowed.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/kwesi-sheraton-guiyang-hotel/overview/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Official Marriott overview confirming 49 Zhong Hua Nan Road (550002), check-in 2:00 PM, check-out 12:00 PM, minimum check-in age 18, complimentary Guihang Building underground parking with EV charging, no pets allowed, on-property private car/limousine/van service, ~15 min drive to KWE Airport, ~5 min to main train station, standard credit cards (Visa) & contactless payments, Executive Lounge, and detailed guest-room & public-area accessibility features."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/kwesi-sheraton-guiyang-hotel/rooms/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Official rooms page confirming 344 contemporary rooms and suites, Executive Prestige rooms/suites with Executive Lounge afternoon tea & happy hour access, and limited-inventory accessible room categories."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/kwesi-sheraton-guiyang-hotel/dining/",
+          "publisher": "Marriott International",
+          "tier": "S1",
+          "excerpt": "Official dining page confirming phone +86 851-85888280, Cilantro all-day dining international buffet breakfast (fee-based), and Celestial Court Chinese restaurant."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_hsr_shuttle.advance_booking_notice",
+        "airport_hsr_shuttle.fee_summary",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "connecting_rooms"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.kunming.green-lake-hotel-kunming",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "low",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "昆明中维翠湖宾馆｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Green Lake Hotel Kunming — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "【重要防诈与官网缺位警示】昆明中维翠湖宾馆目前无独立在营的有效 HTTPS 官方网站：网传仿冒域名 m.zhongweigreenlake.cn/en 实为广州第三方代理订房站（标注“旅游服务商”及非酒店热线 +8620-86009099），旧域名 greenlakehotel.com 已离线，worldwidehotel.cn 存在无效/自签名 SSL 证书。经国家外汇管理局云南省分局 2024 年官方公示《云南省辖内外币代兑机构名单》（safe.gov.cn）及云南政务外事公告（ynxc.gov.cn、yidaiyilu.gov.cn、ynrd.gov.cn）核实：该宾馆官方登记地址为云南省昆明市翠湖南路 6 号（ZHONGWEI GREEN LAKE HOTEL, KUNMING），真实总机电话为 +86-871-65158888，具备外币代兑机构资质并于 2026 年持续承办国际经贸外事会议。所有未在官方来源明示的到店条款（入离时间、接驳、外卡卡种、押金、行李寄存、加床、早餐、无障碍、连通房、行政酒廊、停车、宠物及英语前台值班）均留空待直电核验。",
+      "summary_en": "[IMPORTANT SCAM-PROXY WARNING] Green Lake Hotel Kunming currently has NO standalone live HTTPS property website: the lookalike domain m.zhongweigreenlake.cn/en is an unofficial Guangzhou third-party booking proxy displaying a non-hotel hotline (+8620-86009099), legacy greenlakehotel.com is offline, and worldwidehotel.cn serves a broken/self-signed SSL certificate. Strictly verified via live HTTPS Chinese government records—SAFE Yunnan Branch's 2024 Authorized Foreign Currency Exchange List (safe.gov.cn) and Yunnan official foreign-affairs/conference notices (ynxc.gov.cn, yidaiyilu.gov.cn, ynrd.gov.cn)—the hotel's official address is No. 6 South Green Lake Road (Cuihu South Road), Kunming, its genuine switchboard is +86-871-65158888, it operates an authorized foreign currency exchange desk, and it actively hosted international diplomatic/trade conferences in 2026. All operational terms (check-in/out, transfers, foreign credit card networks, deposits, luggage storage, extra beds, breakfast, accessibility, connecting rooms, lounge, parking, pets, and 24/7 English front desk) lack live official hotel publication and must be confirmed directly via +86-871-65158888.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据中国政府/外汇管理局等 官方公示记录，因酒店暂无独立有效 HTTPS 官网，全部实操条款须直接致电酒店核验"
+        ],
+        "limitations": [
+          "酒店缺乏独立在营官方网页，所有未在官方来源明示的运营细则须拨打真实总机 +86-871-65158888 逐项确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【严防山寨代理站】切勿通过 m.zhongweigreenlake.cn 或 zhongweigreenlake.cn 提交信用卡信息、预付款或拨打广州代理热线 +8620-86009099；请直接拨打国家外汇管理局官方公示的昆明真实总机 +86-871-65158888 核实直订渠道与房态。",
+        "预订或抵店前，请直接致电 +86-871-65158888 逐项确认：标准入住/退房时间、外籍护照登记要求、英语前台当班情况、Visa/Mastercard/Amex 实体卡刷卡可行性及前台押金金额。",
+        "如需在店兑换外币，宾馆为国家外汇管理局云南省分局公示的合法外币代兑机构，但请提前致电确认当期外币代兑币种、额度及办理时段。",
+        "往返昆明长水国际机场（KMG）或昆明站/昆明南高铁站前，请直接向酒店总机核实是否提供付费接送车及预约方式，并同步确认早餐费用、免费行李寄存、加床、无障碍房与停车政策。"
+      ],
+      "actionable_steps_en": [
+        "[AVOID FAKE PROXY] Do NOT book, enter card details, or call the Guangzhou third-party proxy hotline (+8620-86009099) on m.zhongweigreenlake.cn or zhongweigreenlake.cn; contact the genuine Kunming hotel switchboard +86-871-65158888 (verified in SAFE Yunnan Branch official filings).",
+        "Before arrival, call +86-871-65158888 to confirm check-in/check-out times, foreign passport registration, English-speaking front desk shifts, Visa/Mastercard/Amex card terminal availability, and incidental deposit requirements.",
+        "Although SAFE Yunnan lists the hotel as an official authorized foreign currency exchange point, confirm current exchange hours, supported currencies, and passport documentation requirements directly before relying on it.",
+        "Confirm Kunming Changshui Airport (KMG) or HSR station car transfer options, breakfast inclusions/fees, complimentary luggage storage, extra beds/cribs, accessible or connecting rooms, parking, and pet policies directly with the hotel."
+      ],
+      "pitfalls_or_warnings": [
+        "【高风险警告】主库原登记网址 m.zhongweigreenlake.cn/en（及 zhongweigreenlake.cn）并非酒店官网，而是标注“旅游服务商”的广州第三方代理订房网站，其联系电话 +8620-86009099 亦非昆明中维翠湖宾馆总机，存在误导订房及售后纠纷风险；旧域名 greenlakehotel.com 已离线，worldwidehotel.cn 存在无效/自签名 SSL 证书。务必认准昆明本地官方登记电话 +86-871-65158888。",
+        "因缺乏独立在营 HTTPS 官方网站，入住/退房时间、外卡网络（Visa/Mastercard/Amex）、押金、接送机、早餐、加床、无障碍客房、连通房、行政酒廊、停车与宠物政策均无 官方公开细则，切勿轻信非官方代理站或第三方搬运文案。",
+        "假代理站页面标注的外卡支持与英语前台信息不可采信，须在出行前致电 +86-871-65158888 人工确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_km_green_lake_hotel",
+        "hotel_name_zh": "昆明中维翠湖宾馆",
+        "hotel_name_en": "Green Lake Hotel Kunming",
+        "brand_group": "Independent / China Tobacco Zhongwei Hospitality (中维酒店)",
+        "official_url": null,
+        "address_zh": "云南省昆明市五华区翠湖南路6号",
+        "address_en": "No. 6 South Green Lake Road (Cuihu South Road), Wuhua District, Kunming, Yunnan 650031, China",
+        "phone": "+86-871-65158888",
+        "check_in_time": null,
+        "check_out_time": null,
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": null,
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "No standalone live official property website publishes Kunming Changshui Airport (KMG) or HSR station transfer details; confirm directly via the SAFE-verified hotel switchboard +86-871-65158888."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "SAFE Yunnan Branch (2024) confirms Zhongwei Green Lake Hotel Kunming operates an authorized foreign currency exchange desk (外币代兑机构), but accepted foreign credit card networks are not published on any live official site. Verify Visa/Mastercard/Amex acceptance directly via +86-871-65158888; do NOT rely on claims from the fake proxy domain m.zhongweigreenlake.cn."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "Not published on any live official source; confirm directly via +86-871-65158888.",
+        "family_extra_bed_policy": null,
+        "breakfast_policy": null,
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": null
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/yunnan/file/file/20240327/6b36566060194c688626eedda9574ac5.pdf",
+          "publisher": "State Administration of Foreign Exchange (SAFE), Yunnan Branch",
+          "tier": "S1",
+          "excerpt": "2024 Official List of Authorized Foreign Currency Exchange Points in Yunnan Province (Entry #7) confirming Chinese name 翠湖宾馆, English name ZHONGWEI GREEN LAKE HOTEL, KUNMING, address No. 6 South Green Lake Road (云南省昆明市翠湖南路6号), genuine switchboard phone 0871-65158888, and authorized foreign currency exchange status."
+        },
+        {
+          "url": "https://www.ynxc.gov.cn/html/2026/gjcb_0603/3034435.html",
+          "publisher": "Yunnan Provincial Publicity Portal (ynxc.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official June 2026 report confirming active international conference reception at Kunming Green Lake Hotel Golden Hall (昆明翠湖宾馆金色大厅), which hosted the 2026 Vietnam Lao Cai Province Investment, Trade and Tourism Promotion Conference on 28 May 2026."
+        },
+        {
+          "url": "https://www.yidaiyilu.gov.cn/p/0OA9H242.html",
+          "publisher": "Belt and Road Portal (yidaiyilu.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official national portal cross-confirming the May 2026 Vietnam Lao Cai Province international trade and tourism promotion event hosted at Kunming Green Lake Hotel Golden Hall."
+        },
+        {
+          "url": "https://www.ynrd.gov.cn/html/2007/yaowenzixun_0829/314.html",
+          "publisher": "Standing Committee of the Yunnan Provincial People's Congress (ynrd.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official provincial legislative record documenting foreign-affairs hospitality at Kunming Green Lake Hotel (hosting a visiting U.S. House Armed Services Committee delegation)."
+        }
+      ],
+      "conflicts": [
+        "CRITICAL: Main KB official_url (https://m.zhongweigreenlake.cn/en) is a FAKE Guangzhou third-party booking proxy carrying hotline +8620-86009099 and disclaimer '旅游服务商', NOT an official hotel site; legacy greenlakehotel.com is offline and worldwidehotel.cn has a broken/self-signed SSL certificate. Set official_url to null and excluded m.zhongweigreenlake.cn from S1 sources.",
+        "Main KB marks foreigner_signals.foreign_cards and english_service as true citing only the fake proxy URL m.zhongweigreenlake.cn/en; reset to null pending direct confirmation via the SAFE-verified Kunming hotel phone +86-871-65158888."
+      ],
+      "needs_recheck_fields": [
+        "official_url",
+        "check_in_time",
+        "check_out_time",
+        "min_check_in_age",
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "accessible_rooms",
+        "connecting_rooms",
+        "executive_lounge",
+        "parking_policy",
+        "pet_policy",
+        "english_service_signal"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.shigatse.hilton-shigatse",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "shigatse"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "日喀则希尔顿酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hilton Shigatse — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "日喀则希尔顿酒店（Hilton 代码 RKZRCHI）官网明确标准入住 15:00、退房 12:00、最低入住年龄 18 岁，门牌地址桑珠孜区上海中路 12 号，总机 +86 892 885 5888；明确支持 Visa、MasterCard、American Express、China UnionPay、Diner's Club 与 JCB。官网确认不提供日喀则和平机场（约 52 公里）班车；提供免费室内/安保自助停车（无代客泊车、无 EV 充电、无多次进出特权）、可携宠物（限中小型 35 公斤以内，不可退费用 380 元且配宠物床垫/食盆/笼具等）、确认连通房、无障碍客房（含步入式淋浴）、行政酒廊及 1 楼 ZANG 全日餐厅付费自助早餐（工作日 07:30–10:00、周末 07:30–10:30），非吸烟房吸烟罚款 600 元。重要提示：希尔顿标准官网页未明示客房弥散供氧规格及入藏函细则，外籍旅客赴藏须经有资质旅行社办妥入藏函（且需核查 2026-08-28 国家移民管理局日喀则电子边境通行证暂停签发公告对边境行程的影响），并在入住前致电核实供氧与押金细则。",
+      "summary_en": "Hilton Shigatse (Hilton code RKZRCHI) publishes 15:00 check-in, 12:00 check-out, minimum check-in age 18, exact address 12 Mid Shanghai Road, phone +86 892 885 5888, and accepts Visa, MasterCard, American Express, China UnionPay, Diner's Club, and JCB. Official Hilton pages confirm no airport shuttle from Shigatse Peace Airport (~52 km), complimentary covered/secured on-site self-parking (no valet, EV charging, or in/out privileges), pet-friendly stays up to 35 kg (CNY 380 non-refundable fee with pet gear), Confirmed Connecting Rooms, accessible guest rooms (roll-in showers), Executive Lounge, and fee-based buffet breakfast at ZANG All Day Dining (07:30–10:00 weekdays, 07:30–10:30 weekends), plus a CNY 600 smoking penalty in non-smoking rooms. Crucial caveats: indexed hilton.com pages do not detail in-room oxygen specs or Tibet Travel Permit procedures; foreign nationals must travel on a licensed agency itinerary with valid Tibet Travel Permits (and check NIA's 28 Aug 2026 suspension of Shigatse electronic border permits for border-area routes) and confirm in-room oxygen, incidental deposit, luggage storage, and extra beds directly.",
+      "applicability": {
+        "who": "持有效入藏函并随团入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "入藏行程报备、预订前核验、抵离衔接与高海拔入住期间",
+        "conditions": [
+          "仅依据希尔顿官网及国家移民管理局公开公告，外籍旅客赴西藏自治区须遵循最新入藏及边境通行管理规定"
+        ],
+        "limitations": [
+          "官网未明示客房供氧参数、杂费押金、免费行李寄存及加床/婴儿床费用，相关细则须在到店前直接向酒店与承接旅行社双重确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【入藏与边境合规】外籍旅客不得在西藏自由行，必须在出发前通过西藏本地有资质涉外旅行社办妥与行程单完全一致的入藏函（Tibet Travel Permit）及涉外车辆安排；若行程涉及日喀则边境管理区（如珠峰大本营、吉隆方向），务必核实国家移民管理局 2026 年第 5 号公告（2026-08-28 暂停签发日喀则市电子边境管理区通行证）的最新恢复状态及纸质/旅行社报批要求。",
+        "【抵离交通】希尔顿官网明确不提供日喀则和平机场（距酒店约 52 公里）班车；距拉萨动车约 2.5 小时、扎什伦布寺约 2 公里，抵离请统一通过承接旅行社安排专车接送。",
+        "【高海拔供氧核实】日喀则城区海拔约 3,836 米，希尔顿官网标准信息页未公开客房弥散/鼻吸供氧具体规格与开启时段；入住前请务必致电 +86 892 885 5888 核实所订房型的供氧配置与收费，并牢记供氧设施不可替代渐进海拔适应与专业医疗救助（若出现严重高反请立即联系前台/导游就医或拨打 120）。",
+        "【入住与付费】办理入住须年满 18 周岁，标准入住 15:00、退房 12:00；刷卡支持 Visa、MasterCard、American Express、银联、Diner's Club 与 JCB。如需连通房或无障碍房可直接通过希尔顿官网预订，非吸烟房严格禁烟（违规罚款 600 元人民币）。"
+      ],
+      "actionable_steps_en": [
+        "[TIBET PERMIT & BORDER COMPLIANCE] Foreign nationals cannot travel independently in Tibet/Xizang: secure a Tibet Travel Permit matching your exact itinerary through a licensed Tibet travel agency before booking, and verify current border-area access (e.g., Everest Base Camp / Gyirong) given NIA Notice No. 5 of 2026 (28 Aug 2026 suspension of electronic Border Administration Area Permits for Shigatse City after the Gyirong Port mudslide).",
+        "[TRANSFERS] Official Hilton pages confirm no airport shuttle from Shigatse Peace Airport (~52 km; ~2.5 hours by train from Lhasa); coordinate all airport/rail transfers through your licensed Tibet tour operator.",
+        "[HIGH-ALTITUDE OXYGEN CHECK] Shigatse sits near 3,836 m elevation, yet standard hilton.com property pages do not explicitly publish in-room diffused/nasal oxygen specifications or operating hours—call +86 892 885 5888 before arrival to confirm oxygen equipment in your booked room category, and never treat in-room oxygen as a substitute for gradual acclimatization or medical care.",
+        "[CHECK-IN & PAYMENTS] Minimum check-in age is 18 (15:00 check-in / 12:00 check-out); Visa, MasterCard, American Express, China UnionPay, Diner's Club, and JCB are officially accepted. Confirmed Connecting Rooms and King Accessible Rooms are bookable on Hilton.com; avoid smoking in non-smoking rooms (CNY 600 penalty)."
+      ],
+      "pitfalls_or_warnings": [
+        "【入藏与边境管制警示】外籍旅客赴日喀则必须持有有效护照及旅行社代办且行程一致的入藏函（Tibet Travel Permit），切勿绕过旅行社私自订房改线；此外，国家移民管理局 2026 年 8 月 28 日发布第 5 号公告因吉隆口岸泥石流暂停签发日喀则市电子边境管理区通行证（恢复时间另行公告），赴边境景区前必须向旅行社核实最新通行许可。",
+        "【高海拔供氧核实警示】主库提及酒店配备弥散供氧与加湿设施，但希尔顿官网索引页并未明示供氧设备参数、时段及是否免费；高反症状加重时切勿仅依赖室内供氧，须立即求助前台/导游就医或拨打 120。",
+        "官方明确不提供日喀则和平机场（约 52 公里）接送班车；场内免费自助停车不提供代客泊车、EV 充电及多次进出权限。",
+        "非吸烟客房内吸烟将收取 600 元人民币罚款；携宠入住须支付 380 元不可退宠物费且限重 35 公斤以内。",
+        "前台杂费押金数额、免费行李寄存、加床/婴儿床政策及自助早餐门市价未在希尔顿官网索引页明示，须到店前致电 +86 892 885 5888 确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_rkz_hilton_hotel",
+        "hotel_name_zh": "日喀则希尔顿酒店",
+        "hotel_name_en": "Hilton Shigatse",
+        "brand_group": "Hilton (Hilton Hotels & Resorts)",
+        "official_url": "https://www.hilton.com/en/hotels/rkzrchi-hilton-shigatse/",
+        "address_zh": "西藏自治区日喀则市桑珠孜区上海中路12号",
+        "address_en": "12 Mid Shanghai Road, Samzhubze District, Shigatse, Tibet 857000, China",
+        "phone": "+86 892 885 5888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Shigatse Peace Airport (RKZ, approx. 52 km); approx. 2.5 hours by train from Lhasa; Tashilhunpo Monastery approx. 2 km; approx. 300 km drive to Mount Everest",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official Hilton hotel-info & hotel-location pages explicitly confirm Shigatse Peace Airport shuttle is not available. Foreign travelers must coordinate private transfers via their licensed Tibet travel agency."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay",
+            "Diner's Club",
+            "JCB"
+          ],
+          "notes": "Official Hilton hotel-info page explicitly lists Visa, MasterCard, American Express, China UnionPay, Diner's Club, and JCB."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "Not explicitly published on indexed Hilton Shigatse pages; confirm directly with the hotel (+86 892 885 5888).",
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Buffet breakfast is available daily for a fee at ZANG All Day Dining (also cited as Zangyuan All Day Dining, 1st floor; 07:30–10:00 Mon–Fri, 07:30–10:30 Sat–Sun) unless included in room package or Executive Lounge/Hilton Honors privileges. Standalone walk-in fee and child pricing are not published on indexed Hilton pages.",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "King Guestroom Accessible",
+            "Accessible bathrooms with roll-in showers",
+            "Wheelchair-accessible bathroom vanities",
+            "Accessible parking garage options"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": true,
+          "name": "Executive Lounge",
+          "access_notes": "Confirmed available on-site on official Hilton pages for Executive rooms/suites (e.g., Twin/King Executive Rooms with Balcony) and eligible Hilton Honors elite members; confirm lounge operating hours directly."
+        },
+        "parking_policy": "Complimentary on-site self-parking (covered and secured options available); valet parking, EV charging, and in/out privileges are not available.",
+        "pet_policy": "Pets allowed (medium size, max weight 35 kg) with a non-refundable fee of CNY 380; provided amenities include pet beds, mats, water/food bowls, cat cages/dog crates, toys, deodorizer, and litter boxes.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/rkzrchi-hilton-shigatse/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Official Hilton Shigatse overview (RKZRCHI) confirming Executive Lounge, Confirmed Connecting Rooms, accessible room inventory, and standard Hilton international booking."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/rkzrchi-hilton-shigatse/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Official hotel-info page confirming check-in 3:00 PM, check-out 12:00 PM, minimum registration age 18, phone +86 892 885 5888, Visa/MasterCard/Amex/China UnionPay/Diner's Club/JCB acceptance, complimentary covered/secured self-parking (no valet/EV/in-out), no airport shuttle, pet-friendly policy (max 35 kg, CNY 380 non-refundable fee with pet gear), CNY 600 non-smoking room smoking fee, Confirmed Connecting Rooms, Executive Lounge, and fee-based buffet breakfast."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/rkzrchi-hilton-shigatse/hotel-location/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Official hotel-location page confirming 12 Mid Shanghai Road, Sangzhuzi District, Shigatse 857000, ~52 km from Shigatse Peace Airport (no airport shuttle), ~2.5 hours by train from Lhasa, 2 km to Tashilhunpo Monastery, and ~300 km to Mount Everest."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/rkzrchi-hilton-shigatse/dining/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Official dining page confirming ZANG / Zangyuan All Day Dining Restaurant (1st floor) daily breakfast hours (07:30–10:00 weekdays, 07:30–10:30 weekends)."
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+          "publisher": "National Immigration Administration (PRC)",
+          "tier": "S1",
+          "excerpt": "NIA Announcement No. 5 of 2026 (28 August 2026) suspending issuance of electronic Border Administration Area Permits for Shigatse City, Xizang Autonomous Region following the 26 August 2026 mudslide near Gyirong Port until further notice."
+        }
+      ],
+      "conflicts": [
+        "Main KB address omits the street number ('上海中路' / 'Middle Shanghai Rd'), whereas official Hilton hotel-location page specifies '12 Mid Shanghai Road, Samzhubze District, Shigatse, 857000, China'.",
+        "Main KB notes in-room diffused oxygen and humidifiers, whereas indexed hilton.com property pages do not explicitly publish oxygen equipment specifications or operating hours; reconfirm directly with the hotel (+86 892 885 5888) before arrival.",
+        "Main KB cites NIA Notice No. 5 of 2026 (https://en.nia.gov.cn/n147418/n147468/c221388/content.html) under Tibet Travel Permit notes; note that this specific NIA notice concerns the 28 Aug 2026 suspension of electronic Border Administration Area Permits for Shigatse City due to the Gyirong Port mudslide (separate from agency-arranged Tibet Travel Permits)."
+      ],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.tengchong.angsana-tengchong",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "腾冲玛御谷悦椿酒店与温泉村｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Angsana Tengchong Hot Spring Village — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "腾冲玛御谷悦椿酒店标准英文官网（angsana.com/china/tengchong）明确标准入住 15:00、退房 12:00（12:00–18:00 延迟退房收当日最优房价 50%，18:00 后收 100%），服务中心电话 +86 875 8999 888（邮箱 Reservations-TengChong@banyantree.com / tengchong@angsana.com）。酒店距腾冲驼峰机场（TCZ）26 公里（车程约 30–35 分钟），可提前致电服务中心预约专车接送；全部 174 间客房/套房均配室内私汤泡池或温泉浴缸，但室外悦椿温泉村与悦榕 Spa 需另行付费。Market Place 餐厅每日 08:00–10:30 供应早餐，额外加早官方定价 216 元/人；常规取消需提前 3 天，春节/五一/国庆/暑期（7月15日–8月15日）/银杏季（11月10日–12月10日）旺季免费取消窗口延长至提前 14 天，逾期限取消、未到店或提前退房均收取全额房费。具体外卡卡种、前台杂费押金、免费行李寄存、单订加床价、无障碍/连通房、停车与宠物政策未在官网明示，须到店前核实。",
+      "summary_en": "Angsana Tengchong's canonical English site (angsana.com/china/tengchong) publishes 15:00 check-in and 12:00 noon check-out (late check-out 12:00–18:00 incurs 50% of BAR; after 18:00 incurs 100% of BAR), phone +86 875 8999 888, and emails Reservations-TengChong@banyantree.com / tengchong@angsana.com. Located 26 km (~30–35 min drive) from Tengchong Tuofeng Airport (TCZ), advance car bookings are available via the Service Center. All 174 rooms/suites include private in-room hot spring tubs or pools, whereas the outdoor Angsana Hot Spring Village and Banyan Tree Spa incur an additional charge. Breakfast at Market Place runs 08:00–10:30 daily (extra breakfast CNY 216/person). Free cancellation requires 3 days' notice (extended to 14 days during Chinese New Year, Labour Day, National Day, Summer Holiday Jul 15–Aug 15, and Ginkgo Season Nov 10–Dec 10), with 100% total-stay penalty for late cancellation, no-show, or early departure. Accepted foreign card networks, front-desk incidental deposit, free luggage storage, standalone extra-bed fees, accessible/connecting rooms, executive lounge, parking, and pet rules are omitted on-site and require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据悦榕/悦椿官方公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目须在到店前直接向酒店礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预订请使用标准英文官网 https://www.angsana.com/china/tengchong（含 10% 服务费及 6% 增值税）；腾冲暂未通高铁，若经腾冲驼峰机场（TCZ，26 公里、约 30–35 分钟车程）抵离，请提前致电 +86 875 8999 888 或邮件 Reservations-TengChong@banyantree.com 预约专车并确认车费。",
+        "务必核对取消窗口：平时需在抵店前至少 3 天免费取消；春节、五一、国庆、暑期（7月15日–8月15日）及腾冲银杏季（11月10日–12月10日）旺季须提前至少 14 天取消，否则或提前退房/未到店将扣除全部已确认房晚的全额房费。",
+        "标准入住 15:00、退房 12:00（12:00–18:00 延退收 50% 当日最优价，18:00 后收 100%）；早餐每日 08:00–10:30 于 Market Place 供应，若房价不含早，官网标明额外加早费为人民币 216 元/人。",
+        "注意温泉权益区分：174 间客房均自带室内私汤浴缸或温泉泡池，但室外“悦椿温泉村”公共汤池及悦榕 Spa 需另付费（预订套餐前请确认是否包含温泉村门票）；同时提前致电核实 Visa/Mastercard/Amex 刷卡、押金、无障碍房、停车与宠物规则。"
+      ],
+      "actionable_steps_en": [
+        "Use the canonical English site (https://www.angsana.com/china/tengchong; rates quote in CNY inclusive of 10% service charge & 6% VAT). Tengchong has no HSR station—call +86 875 8999 888 or email Reservations-TengChong@banyantree.com in advance to arrange paid car pickup from Tengchong Tuofeng Airport (TCZ, 26 km / 30–35 min drive).",
+        "Watch cancellation deadlines closely: free cancellation requires at least 3 days' notice normally, and 14 days' notice during peak periods (Chinese New Year, Labour Day, National Day, Summer Holiday Jul 15–Aug 15, and Ginkgo Season Nov 10–Dec 10); late cancellations, no-shows, and early departures incur 100% of the full confirmed stay.",
+        "Plan around 15:00 check-in and 12:00 noon check-out (late check-out costs 50% BAR between 12:00–18:00 and 100% BAR after 18:00); breakfast at Market Place runs 08:00–10:30 daily, with extra breakfast priced at CNY 216 per person.",
+        "Confirm hot-spring inclusions: all 174 rooms feature private in-room hot spring tubs or pools, whereas outdoor Angsana Hot Spring Village and Banyan Tree Spa access costs extra unless bundled in a package. Call +86 875 8999 888 to confirm Visa/Mastercard/Amex cards, incidental deposit, parking, pets, and accessible/connecting rooms."
+      ],
+      "pitfalls_or_warnings": [
+        "【旺季取消与早退扣全款】官方条款明确：常规 3 天内、旺季（含暑期 7/15–8/15 及银杏季 11/10–12/10 及法定大假）14 天内取消、未到店（no-show）或提前退房（early departure）均扣收全部已确认晚数的 100% 房费。",
+        "【室外温泉村另行收费】官方 FAQ 明确说明：虽全房型含房内私汤，但室外悦椿温泉村（Angsana Hot Spring Village）与悦榕 Spa 均需额外付费，预订净房时切勿误以为自动免费畅泡室外汤池。",
+        "延迟退房收费刚性：12:00–18:00 按当日最优房价（BAR）50% 计费，18:00 后按 100% 计费。",
+        "官网未明示具体接受的外卡卡种（Visa/Mastercard/Amex）、前台押金金额、免费行李寄存、单订加床/婴儿床费用、无障碍/连通房、停车及宠物政策，须到店前致电 +86 875 8999 888 确认。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_tc_angsana_hot_spring",
+        "hotel_name_zh": "腾冲玛御谷悦椿酒店与温泉村",
+        "hotel_name_en": "Angsana Tengchong Hot Spring Village",
+        "brand_group": "Banyan Group (Angsana)",
+        "official_url": "https://www.angsana.com/china/tengchong",
+        "address_zh": "云南省保山市腾冲市北海乡玛御谷温泉小镇",
+        "address_en": "Mayugu Hot Spring Resort, Beihai Town, Tengchong City, Yunnan Province 679100, China",
+        "phone": "+86 875 8999 888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Tengchong Tuofeng Airport (TCZ, 26 km / 30–35 min drive); Heshun Ancient Town 20 km (~30 min drive); Beihai Wetland 15 km (~15–20 min drive)",
+          "advance_booking_notice": "Book a car in advance by calling Service Center at +86 875 8999 888 or emailing Reservations-TengChong@banyantree.com",
+          "fee_summary": null,
+          "notes": "Official FAQ confirms guests can book a car in advance via Service Center (+86 875 8999 888) or drive/taxi; Tengchong has no HSR station. Transfer pricing is not published on-page."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Official pages quote rates in CNY (including 10% service charge and 6% VAT) via SynXis booking engine, but do not enumerate specific accepted foreign card networks on-page; confirm Visa/Mastercard/Amex acceptance via +86 875 8999 888."
+        },
+        "deposit_preauth_policy": "Official accommodation terms enforce 100% total-stay room charge for cancellations within 3 days of arrival (or within 14 days during peak periods: Chinese New Year, Labour Day, National Day, Summer Holiday Jul 15–Aug 15, and Ginkgo Season Nov 10–Dec 10), no-shows, or early departures. On-site check-in incidental deposit/pre-authorization amount is not published and requires direct confirmation.",
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "Not explicitly published on official Angsana Tengchong pages; confirm directly via +86 875 8999 888.",
+        "family_extra_bed_policy": "Official site lists dedicated 71 sqm Mountain/Valley View Hot Spring Family Rooms and 76 sqm Hot Spring Pool Family Rooms plus a supervised Kids Club, but does not publish standalone rollaway/extra bed or crib fees; confirm directly via Reservations-TengChong@banyantree.com.",
+        "breakfast_policy": "Breakfast is served daily 08:00–10:30 at Market Place (International cuisine); official terms price extra breakfast at CNY 216 per person when not included in the room rate/package. Child breakfast pricing is not published on-page.",
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": null,
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.angsana.com/china/tengchong",
+          "publisher": "Banyan Group (Angsana)",
+          "tier": "S1",
+          "excerpt": "Canonical English overview confirming 174 hot-spring rooms/suites, check-in 3:00 PM, check-out 12:00 PM, Service Center phone +86 875 8999 888, email Reservations-TengChong@banyantree.com, advance car booking, in-room private hot springs, and extra-charge access to outdoor Angsana Hot Spring Village and Banyan Tree Spa."
+        },
+        {
+          "url": "https://www.angsana.com/china/tengchong/accommodation",
+          "publisher": "Banyan Group (Angsana)",
+          "tier": "S1",
+          "excerpt": "Official Terms & Conditions confirming CNY rates (incl. 10% service charge & 6% VAT), 15:00 check-in / 12:00 check-out, late check-out fees (50% BAR 12:00–18:00; 100% BAR after 18:00), extra breakfast CNY 216/person, 3-day standard / 14-day peak cancellation policy, and 100% full-stay no-show/early-departure penalty."
+        },
+        {
+          "url": "https://www.angsana.com/china/tengchong/dining",
+          "publisher": "Banyan Group (Angsana)",
+          "tier": "S1",
+          "excerpt": "Official dining page confirming Market Place International restaurant breakfast hours 08:00–10:30, lunch & dinner 12:30–21:00 (last order 20:30), Rice Bowl Southeast Asian restaurant, and Lobby Lounge 10:00–22:00."
+        },
+        {
+          "url": "https://www.angsana.com/china/tengchong/facilities",
+          "publisher": "Banyan Group (Angsana)",
+          "tier": "S1",
+          "excerpt": "Official facilities page confirming complimentary Wi-Fi, Fitness Centre, Hot Springs, In-Room Dining, supervised Kids Club, and Yoga."
+        },
+        {
+          "url": "https://www.angsana.com/china/tengchong/location",
+          "publisher": "Banyan Group (Angsana)",
+          "tier": "S1",
+          "excerpt": "Official location page confirming address Mayugu Hot Spring Resort, Beihai Town, Tengchong 679100, email tengchong@angsana.com, and Tengchong Tuofeng Airport (TCZ) 26 km / 30–35 min drive."
+        }
+      ],
+      "conflicts": [
+        "Main KB official_url uses Chinese-locale path (https://www.angsana.com/cn/china/tengchong); normalized to canonical English S1 URL https://www.angsana.com/china/tengchong.",
+        "Main KB marks foreigner_signals.foreign_cards as true, whereas official angsana.com property pages do not enumerate individual foreign card networks (Visa/Mastercard/Amex); kept null pending direct hotel confirmation."
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "airport_hsr_shuttle.fee_summary",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "accessible_rooms",
+        "connecting_rooms",
+        "executive_lounge",
+        "parking_policy",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.tengchong.lost-stone-villas-and-spa",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "tengchong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "腾冲石头纪温泉度假酒店（凯悦臻选·隈研吾设计）｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "The Lost Stone Villas & Spa (Unbound Collection by Hyatt) — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "腾冲石头纪温泉度假酒店（凯悦臻选代码 TCZUB，全英文官网已规范至 en-US 路径）明确标准入住 15:00、退房 12:00，总机 +86 875 589 8888；全度假村共 50 栋 146 平方米以上独立庭院温泉别墅，均配私汤泡池与简易厨房。酒店地处滇滩镇云峰山景区偏远山谷，距腾冲驼峰机场（TCZ）约 66.1 公里，凯悦官网确认提供机场接机与租车服务，且场内免费提供代客泊车及自助停车；同时提供无障碍别墅房型及二楼 Cloud Clubhouse 早餐（石锅野生菌/鲜花米线、西式早餐套餐等）。接机收费与预约提前量、具体外卡卡种、最低入住年龄、前台押金、免费行李寄存、加床、早餐门市价、连通/多卧需求及宠物政策未在凯悦官网索引页明示，须到店前致电核实。",
+      "summary_en": "The Lost Stone Villas & Spa (The Unbound Collection by Hyatt, code TCZUB; normalized to canonical en-US Hyatt URL) publishes 15:00 check-in, 12:00 check-out, and phone +86 875 589 8888 across its 50 standalone hot-spring garden villas (starting at 146 sqm, each with private courtyard soaking pool and compact kitchen). Situated in secluded Yunfeng Mountain Scenic Area ~66.1 km from Tengchong Tuofeng Airport (TCZ), official Hyatt pages confirm resort airport pickup and vehicle rental services, complimentary on-site valet and self-parking, accessible villa units, and breakfast at The Cloud Clubhouse (stone-pot wild mushroom/flower rice noodles, Western breakfast sets, local Pu'er tea & Baoshan coffee). Airport transfer rates/lead times, accepted foreign card brands, minimum check-in age, incidental deposit, free luggage storage, extra-bed/crib terms, standalone breakfast fee, connecting options, executive lounge, and pet policies are not itemized on indexed Hyatt pages and require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/建筑温泉度假客",
+        "when": "预订前核验、偏远景区抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据凯悦官方公开条款，具体别墅房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已须行前直接向酒店确认，须在到店前直接向度假村礼宾/前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【偏远山谷接驳必提前约】度假村深处滇滩镇云峰山景区，距腾冲驼峰机场（TCZ）约 66.1 公里（约 41 英里），腾冲无高铁站且山区夜间打车不便；务必在抵店前致电 +86 875 589 8888 预约酒店机场接机或租车服务并确认车费、车型与航班衔接窗口。",
+        "预订建议使用凯悦标准英文页 https://www.hyatt.com/unbound-collection/en-US/tczub-the-lost-stone-villas-and-spa；标准入住 15:00、退房 12:00，自驾前往可享场内免费代客泊车或免费自助停车。",
+        "餐饮规划：二楼 Cloud Clubhouse 供应特色石锅野生菌/鲜花米线及西式早餐，园区周边另设 Veggie Restaurant（道家素食）与 Lisu 民族风味餐厅；因远离市区，建议预订前核实房价是否含早并提前预约晚餐。",
+        "如需无障碍别墅、多卧家庭别墅或核验 Visa/Mastercard/Amex 刷卡、押金、加床、免费行李寄存及宠物政策，请于抵店前直接致电 +86 875 589 8888 确认。"
+      ],
+      "actionable_steps_en": [
+        "[BOOK REMOTE TRANSFER EARLY] Located deep inside Yunfeng Mountain Scenic Area ~66.1 km from Tengchong Tuofeng Airport (TCZ, with no HSR in Tengchong), call +86 875 589 8888 well ahead of arrival to confirm resort airport pickup or rental car rates, vehicle size, and advance booking notice.",
+        "Use the canonical English Hyatt URL (https://www.hyatt.com/unbound-collection/en-US/tczub-the-lost-stone-villas-and-spa); plan for 15:00 check-in and 12:00 check-out, with complimentary valet and self-parking if self-driving.",
+        "Verify whether your rate includes breakfast at The Cloud Clubhouse (2nd floor, serving Yunnan stone-pot rice noodles and Western breakfast sets) and plan dinner venues in advance given the secluded mountain location.",
+        "Call +86 875 589 8888 to confirm accessible villa terrain/step-free details, Visa/Mastercard/Amex card acceptance, check-in deposit, extra beds/cribs, complimentary luggage storage, and pet rules before arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "【偏远山谷交通与餐饮提醒】酒店距腾冲驼峰机场达 66.1 公里，且周边远离市区商圈，切勿临时指望机场即时打车或步行外出觅食；接机与用餐务必提前与度假村确认。",
+        "凯悦官网虽列明提供机场接机与无障碍别墅，但未公开接机费率、提前预约时限、山地坡道细节及具体外卡卡种（Visa/Mastercard/Amex）。",
+        "全独栋别墅布局（50 栋），官网未公开宠物政策、押金标准、免费行李寄存、加床/儿童年龄收费及行政酒廊信息，须抵店前致电 +86 875 589 8888 逐一核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_tc_lost_stone_hyatt",
+        "hotel_name_zh": "腾冲石头纪温泉度假酒店（凯悦臻选·隈研吾设计）",
+        "hotel_name_en": "The Lost Stone Villas & Spa (Unbound Collection by Hyatt)",
+        "brand_group": "Hyatt Hotels Corporation (The Unbound Collection by Hyatt)",
+        "official_url": "https://www.hyatt.com/unbound-collection/en-US/tczub-the-lost-stone-villas-and-spa",
+        "address_zh": "云南省保山市腾冲市滇滩镇云峰山景区内不老谷",
+        "address_en": "Yunfeng Mountain Scenic Area, Diantan Town, Tengchong, Baoshan, Yunnan 679104, China",
+        "phone": "+86 875 589 8888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": true,
+          "type": "paid_limousine_or_car",
+          "hubs_and_terminals": "Yunnan Tengchong Tuofeng Airport (TCZ, approx. 66.1 km / 41 miles)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official Hyatt parking-and-transportation page confirms the resort provides airport pickup and vehicle rental services for its secluded mountain location (~66.1 km from TCZ Airport); confirm fees and advance booking window directly (+86 875 589 8888)."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Indexed Hyatt property pages do not enumerate individual foreign card networks (Visa/Mastercard/Amex); confirm directly with the resort (+86 875 589 8888)."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "Not explicitly published on indexed Hyatt property pages; confirm directly with the resort (+86 875 589 8888).",
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Breakfast is served at The Cloud Clubhouse (2nd floor, offering stone-pot wild mushroom/flower rice noodles, Western breakfast sets, Yunfeng ancient-tree Pu'er tea, and Baoshan Arabica coffee); standalone walk-in price, child pricing, and service hours are not published on indexed Hyatt pages.",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Accessible villa units designed for guests with disabilities or changing physical abilities (confirm step-free pathways and bathroom specs directly given mountainous terrain)"
+          ]
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "Complimentary on-site valet parking and self-parking are both available for guests.",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/unbound-collection/en-US/tczub-the-lost-stone-villas-and-spa",
+          "publisher": "Hyatt Hotels Corporation",
+          "tier": "S1",
+          "excerpt": "Canonical English Unbound Collection by Hyatt overview confirming address in Yunfeng Mountain Scenic Area, Diantan Town, Baoshan 679104, phone +86 875 589 8888, Kengo Kuma design, 50 independent garden villas (146+ sqm with private hot-spring pools), free parking, and accessible room availability."
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/en-US/tczub-the-lost-stone-villas-and-spa/rooms",
+          "publisher": "Hyatt Hotels Corporation",
+          "tier": "S1",
+          "excerpt": "Official rooms page confirming 3:00 PM check-in, 12:00 PM check-out, 50 standalone hot-spring villas with private courtyards and compact kitchens, and accessible villa options."
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/en-US/tczub-the-lost-stone-villas-and-spa/parking-and-transportation",
+          "publisher": "Hyatt Hotels Corporation",
+          "tier": "S1",
+          "excerpt": "Official parking and transportation page confirming complimentary on-site valet and self-parking, 66.1 km distance from Yunnan Tengchong Tuofeng Airport (TCZ), and resort airport pickup and vehicle rental services."
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/en-US/tczub-the-lost-stone-villas-and-spa/dining",
+          "publisher": "Hyatt Hotels Corporation",
+          "tier": "S1",
+          "excerpt": "Official dining page confirming The Cloud Clubhouse (2nd floor breakfast with stone-pot wild mushroom/flower rice noodles and Western sets, plus local feasts), The Veggie Restaurant, LiSu Ethnic Restaurant, and HeShun Collection Old Museum dining."
+        }
+      ],
+      "conflicts": [
+        "Main KB official_url uses Chinese locale (https://www.hyatt.com/unbound-collection/zh-CN/tczub-the-lost-stone-villas-and-spa); normalized to canonical English S1 URL https://www.hyatt.com/unbound-collection/en-US/tczub-the-lost-stone-villas-and-spa.",
+        "Main KB marks foreigner_signals.foreign_cards as true, whereas indexed hyatt.com property pages do not explicitly enumerate accepted foreign card networks; kept null pending direct resort confirmation."
+      ],
+      "needs_recheck_fields": [
+        "min_check_in_age",
+        "airport_hsr_shuttle.advance_booking_notice",
+        "airport_hsr_shuttle.fee_summary",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "connecting_rooms",
+        "executive_lounge",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.zunyi.days-inn-zunyi-conference-site",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "戴斯精选温德姆酒店（遵义会址店）｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Days Inn by Wyndham Zunyi Conference Site — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "戴斯精选温德姆酒店（遵义会址店，温德姆物业号 58458）官方英文主页确认地址为遵义市红花岗区解放路 55 号（邮编 563000），总机 +86-851-27633333，距遵义新舟机场（ZYI）44 公里、步行可达遵义会议会址与红军街。官网确认配备 24/7 多语种前台、免费高速 Wi-Fi、免费场内停车、洗衣设施、健身中心、商务中心及场内西餐厅（07:00–21:00 供应中西早午晚餐）与中餐厅（10:00–14:00、16:00–21:00）。因温德姆静态网页未公开具体入住/退房时间、机场/高铁接驳、外卡卡种、押金、免费行李寄存、加床、早餐价格、无障碍/连通房及宠物政策（仅在实时订房弹窗加载），上述未公示项须到店前直接致电核验。",
+      "summary_en": "Days Inn by Wyndham Zunyi Conference Site (Wyndham property #58458) confirms on its canonical English page address 55 Jiefang Road, Zunyi 563000, phone +86-851-27633333, and 44 km distance from Zunyi Xinzhou Airport (ZYI) within walking distance of the Zunyi Conference Site and Red Army Street. Verified official amenities include a 24/7 multilingual front desk, free high-speed WiFi, free on-site parking, laundry facilities, fitness center, business center, Western Restaurant (07:00–21:00 serving breakfast, lunch, and dinner), and Chinese Restaurant (lunch 10:00–14:00, dinner 16:00–21:00). Because Wyndham's static public HTML omits exact check-in/check-out times, airport/HSR shuttle availability, accepted foreign credit card networks, deposit rules, luggage storage, extra beds/cribs, breakfast pricing, accessible/connecting rooms, and pet policies, those details are not published online and must be confirmed directly before arrival.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据温德姆官方公开页面文本，静态页未渲染的政策弹窗项须直电核实"
+        ],
+        "limitations": [
+          "官网静态页未公开入离时间、刷卡卡种、接驳、押金及房型条件等细则，均须行前直接向酒店确认，须致电 +86-851-27633333 确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预订请认准温德姆规范直链 https://www.wyndhamhotels.com/days-inn/zunyi-china/days-inn-zunyi-conference-site，并在预订页或致电 +86-851-27633333 确认具体入住/退房时间与取消条款。",
+        "抵离衔接：酒店距遵义新舟机场（ZYI）44 公里，官网未列明机场或遵义高铁站班车；建议提前预留打车/网约车时间，并向 24/7 多语种前台询问到店交通指引。",
+        "餐饮安排：场内西餐厅 07:00–21:00 供应中西早午晚餐（面食、点心、现烤面包与果汁），中餐厅 10:00–14:00 及 16:00–21:00 供应湘川黔菜；下单前请确认所选房价是否含早及单买早餐费用。",
+        "因温德姆静态页未公开外卡支持与押金政策，境外旅客出发前务必致电 +86-851-27633333 核实 Visa/Mastercard/Amex 实体卡刷卡可行性、押金数额、免费行李寄存、无障碍客房、加床及宠物规定。"
+      ],
+      "actionable_steps_en": [
+        "Book via the canonical Wyndham URL (https://www.wyndhamhotels.com/days-inn/zunyi-china/days-inn-zunyi-conference-site) and verify exact check-in/check-out times and cancellation rules inside the live booking flow or by calling +86-851-27633333.",
+        "Plan airport/rail transfers independently: the hotel sits 44 km from Zunyi Xinzhou Airport (ZYI) and does not publish an airport or Zunyi HSR shuttle; contact the 24/7 multilingual front desk for local taxi guidance.",
+        "On-site dining includes Western Restaurant (07:00–21:00 for breakfast, lunch, and dinner) and Chinese Restaurant (10:00–14:00 & 16:00–21:00); verify whether breakfast is included in your rate.",
+        "Before arrival, call +86-851-27633333 to confirm Visa/Mastercard/Amex acceptance, incidental deposit, complimentary luggage storage, accessible or connecting rooms, cribs/rollaways, and pet policies."
+      ],
+      "pitfalls_or_warnings": [
+        "温德姆公开静态页面未呈现入住/退房时间、宠物政策、无障碍房型、外卡卡种及押金金额，切勿轻信第三方 OTA 页面抄录时间，务必在温德姆实时订房页或致电 +86-851-27633333 核实。",
+        "酒店距遵义新舟机场（ZYI）达 44 公里且官网未标明机场/高铁接驳车，赶早晚航班请提前安排专车或出租车。",
+        "主库原登记链接尾缀 /overview 会自动跳转至规范根路径（无 /overview）。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_zunyi_days_inn_conference_site",
+        "hotel_name_zh": "戴斯精选温德姆酒店（遵义会址店）",
+        "hotel_name_en": "Days Inn by Wyndham Zunyi Conference Site",
+        "brand_group": "Wyndham Hotels & Resorts (Days Inn by Wyndham)",
+        "official_url": "https://www.wyndhamhotels.com/days-inn/zunyi-china/days-inn-zunyi-conference-site",
+        "address_zh": "贵州省遵义市红花岗区解放路55号",
+        "address_en": "55 Jiefang Road, Honghuagang District, Zunyi, Guizhou 563000, China",
+        "phone": "+86-851-27633333",
+        "check_in_time": null,
+        "check_out_time": null,
+        "min_check_in_age": null,
+        "airport_hsr_shuttle": {
+          "offered": null,
+          "type": null,
+          "hubs_and_terminals": "Zunyi Xinzhou Airport (ZYI, 44 km)",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official Wyndham overview confirms 44 km distance from Zunyi Xinzhou Airport (ZYI) and central business district location walking distance from Zunyi Conference Site, but does not state whether an airport or Zunyi HSR shuttle is offered."
+        },
+        "foreign_cards_accepted": {
+          "visa": null,
+          "mastercard": null,
+          "amex": null,
+          "other_cards": null,
+          "notes": "Accepted foreign card networks are not itemized in Wyndham's static public HTML; confirm Visa/Mastercard/Amex acceptance directly via +86-851-27633333."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "Official overview confirms a 24/7 multilingual front desk, but does not explicitly state complimentary luggage storage terms; confirm directly (+86-851-27633333).",
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "On-site Western Restaurant operates 07:00–21:00 serving Chinese and Western dishes for breakfast, lunch, and dinner (noodles, dim sum, freshly baked bread, juices); Chinese Restaurant serves lunch 10:00–14:00 and dinner 16:00–21:00. Standalone breakfast fee and rate inclusion rules are not published on the static overview page.",
+        "accessible_rooms": {
+          "available": null,
+          "features": []
+        },
+        "connecting_rooms": null,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "Free parking is available on-site for guests.",
+        "pet_policy": null,
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.wyndhamhotels.com/days-inn/zunyi-china/days-inn-zunyi-conference-site",
+          "publisher": "Wyndham Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "Canonical Wyndham property page (ID 58458) confirming address 55 Jiefang Road, Zunyi 563000, phone +86-851-27633333, 44 km from Zunyi Xinzhou Airport (ZYI), 24/7 multilingual front desk, free high-speed WiFi, free on-site parking, laundry facilities, fitness center, business center, Western Restaurant (07:00–21:00 breakfast/lunch/dinner), and Chinese Restaurant (10:00–14:00, 16:00–21:00)."
+        }
+      ],
+      "conflicts": [
+        "Main KB official_url appends /overview (https://www.wyndhamhotels.com/days-inn/zunyi-china/days-inn-zunyi-conference-site/overview), which redirects to canonical URL https://www.wyndhamhotels.com/days-inn/zunyi-china/days-inn-zunyi-conference-site.",
+        "Wyndham static public HTML omits check-in/check-out times, pet policy, shuttle availability, accessible rooms, and accepted foreign card networks (policy modals populate dynamically); omitted fields are kept null pending direct hotel confirmation."
+      ],
+      "needs_recheck_fields": [
+        "check_in_time",
+        "check_out_time",
+        "min_check_in_age",
+        "airport_hsr_shuttle",
+        "foreign_cards_accepted",
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "accessible_rooms",
+        "connecting_rooms",
+        "executive_lounge",
+        "pet_policy"
+      ]
+    },
+    {
+      "id": "hotel_ops_w3.zunyi.hilton-garden-inn-guizhou-maotai-town",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotel_arrival_ops",
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "贵州茅台镇联裕希尔顿花园酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）",
+      "title_en": "Hilton Garden Inn Guizhou Maotai Town — Foreign Guest Arrival & Ops Card",
+      "summary_zh": "贵州茅台镇联裕希尔顿花园酒店（Hilton 代码 WMTMTGI）官网明确标准入住 15:00、退房 12:00、最低入住年龄 18 岁，总机 +86 851 2233 5888（邮箱 WMTMT_GM@hilton.com），地址为遵义市仁怀市茅台镇河滨路 98 号（邮编 564501）；明确支持 Visa、MasterCard、American Express、China UnionPay、Diner's Club 与 JCB。官网确认距遵义茅台机场（WMT）约 13–16 公里且不提供酒店机场班车；提供免费场内自助停车、确认连通房、无障碍客房/套房、全天候餐厅付费自助早餐（The Garden Grille）、24 小时健身中心与数字房卡，全酒店 100% 禁烟（非吸烟房吸烟最高罚 500 元）且禁止携带宠物。前台杂费押金、免费行李寄存、加床/婴儿床费用及早餐门市价/时段未在官网索引页明示，须到店前核实。",
+      "summary_en": "Hilton Garden Inn Guizhou Maotai Town (Hilton code WMTMTGI) publishes 15:00 check-in, 12:00 check-out, minimum check-in age 18, phone +86 851 2233 5888 (WMTMT_GM@hilton.com), address No. 98 Hebin Road, Renhuai City, Zunyi 564501, and accepts Visa, MasterCard, American Express, China UnionPay, Diner's Club, and JCB. Official Hilton pages confirm no hotel-operated airport shuttle from Zunyi Maotai Airport (WMT, ~13–16 km), free on-site self-parking, Confirmed Connecting Rooms, accessible rooms/suites, fee-based buffet breakfast at the on-site restaurant (Garden Grille), 24-hour fitness center, Digital Key, no pets allowed, and a 100% non-smoking policy (up to CNY 500 smoking fee). Incidental deposit, complimentary luggage storage, extra-bed/crib policies, standalone breakfast pricing/hours, and lounge availability are omitted on indexed Hilton pages and require direct confirmation.",
+      "applicability": {
+        "who": "入住该酒店的境外旅客及同行家庭/商务客",
+        "when": "预订前核验、抵离衔接与前台办理入住期间",
+        "conditions": [
+          "仅依据希尔顿官方公开条款，具体房型权益以预订确认单为准"
+        ],
+        "limitations": [
+          "官网未公开明确细则的项目已须行前直接向酒店确认，须在到店前直接向酒店前台确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【抵离交通与门牌防误】希尔顿官网明确不提供遵义茅台机场（WMT，约 13–16 公里）酒店班车，且茅台镇无高铁站，请提前安排机场出租车或包车；上车务必向司机出示完整中文地址“仁怀市茅台镇河滨路98号（希尔顿花园酒店）”，切勿与附近约 500 米外的独立物业“茅台国际大酒店”混淆。",
+        "办理入住须年满 18 周岁，标准入住 15:00、退房 12:00；刷卡支持 Visa、MasterCard、American Express、中国银联、Diner's Club 与 JCB，并支持希尔顿数字房卡（Digital Key）。",
+        "多人家庭或团体可在希尔顿官网直接预订确认连通房（Confirmed Connecting Rooms），亦有无障碍客房及套房可选；全酒店 100% 禁烟（非吸烟房内吸烟最高收取 500 元罚款）且严禁携带宠物。",
+        "场内餐厅提供付费自助早餐（步行约 10 分钟可达中国酒文化城），到店前请致电 +86 851 2233 5888 或邮件 WMTMT_GM@hilton.com 核实早餐单买价/时段、前台杂费押金、免费行李寄存及加床/婴儿床政策。"
+      ],
+      "actionable_steps_en": [
+        "[TRANSFERS & ADDRESS PRECISION] Hilton confirms no airport shuttle from Zunyi Maotai Airport (WMT, ~13–16 km), and Maotai Town has no HSR station—arrange a taxi or private car and show drivers the exact address '仁怀市茅台镇河滨路98号' (No. 98 Hebin Road) to avoid being dropped at the separate Maotai International Hotel nearby.",
+        "Minimum check-in age is 18, with 15:00 check-in and 12:00 check-out; Visa, MasterCard, American Express, China UnionPay, Diner's Club, and JCB are officially accepted, and Digital Key is supported.",
+        "Book Confirmed Connecting Rooms or accessible room/suite configurations directly on Hilton.com; note this is a 100% non-smoking property (up to CNY 500 penalty) and pets are not allowed.",
+        "Call +86 851 2233 5888 or email WMTMT_GM@hilton.com before arrival to confirm standalone buffet breakfast price/hours, front-desk incidental deposit, complimentary luggage storage, and crib/rollaway availability."
+      ],
+      "pitfalls_or_warnings": [
+        "【严防走错同名酒店】“茅台镇河滨路98号”为本酒店（希尔顿花园）确切地址，切勿与附近另一独立物业“茅台国际大酒店”混淆，打车/导航务必核对酒店全称。",
+        "官网明确不提供遵义茅台机场（WMT）接送班车，且仁怀茅台镇距遵义市区高铁站较远，行程务必预留充足陆路交通时间。",
+        "全酒店 100% 禁烟（非吸烟房吸烟最高罚 500 元人民币），且禁止携带宠物。",
+        "前台杂费押金、免费行李寄存、加床/婴儿床费用及早餐单买价格/时段未在希尔顿官网索引页明示，须到店前致电 +86 851 2233 5888 核实。"
+      ],
+      "structured_facts": {
+        "main_place_id": "pl_zunyi_hilton_garden_inn_maotai",
+        "hotel_name_zh": "贵州茅台镇联裕希尔顿花园酒店",
+        "hotel_name_en": "Hilton Garden Inn Guizhou Maotai Town",
+        "brand_group": "Hilton (Hilton Garden Inn)",
+        "official_url": "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/",
+        "address_zh": "贵州省遵义市仁怀市茅台镇河滨路98号",
+        "address_en": "No. 98 Hebin Road, Maotai Town, Renhuai City, Zunyi, Guizhou 564501, China",
+        "phone": "+86 851 2233 5888",
+        "check_in_time": "15:00",
+        "check_out_time": "12:00",
+        "min_check_in_age": 18,
+        "airport_hsr_shuttle": {
+          "offered": false,
+          "type": "not_offered",
+          "hubs_and_terminals": "Zunyi Maotai Airport (WMT, approx. 13–16 km); Renhuai city center approx. 12 km; National Liquor Culture Museum approx. 10 min walk",
+          "advance_booking_notice": null,
+          "fee_summary": null,
+          "notes": "Official Hilton pages confirm no hotel-operated airport shuttle from Zunyi Maotai Airport (WMT, ~13–16 km); arrange local taxi or private car transfer. Maotai Town has no HSR station."
+        },
+        "foreign_cards_accepted": {
+          "visa": true,
+          "mastercard": true,
+          "amex": true,
+          "other_cards": [
+            "China UnionPay",
+            "Diner's Club",
+            "JCB"
+          ],
+          "notes": "Official Hilton hotel-info page explicitly lists Visa, MasterCard, American Express, China UnionPay, Diner's Club, and JCB."
+        },
+        "deposit_preauth_policy": null,
+        "free_luggage_storage": null,
+        "luggage_storage_notes": "Not explicitly published on indexed Hilton pages; confirm directly with the front desk (+86 851 2233 5888).",
+        "family_extra_bed_policy": null,
+        "breakfast_policy": "Buffet breakfast is available daily for an additional fee at the on-site restaurant (The Garden Grille, serving Asian and international favorites); standalone walk-in fee, child pricing, and exact service hours are not published on indexed Hilton pages.",
+        "accessible_rooms": {
+          "available": true,
+          "features": [
+            "Accessible guest rooms and suites available (confirm specific roll-in shower/grab-rail configurations directly with the hotel before arrival)"
+          ]
+        },
+        "connecting_rooms": true,
+        "executive_lounge": {
+          "available": null,
+          "name": null,
+          "access_notes": null
+        },
+        "parking_policy": "Free on-site self-parking is available for guests.",
+        "pet_policy": "Pets are not allowed.",
+        "english_service_signal": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Official overview confirming check-in 3:00 PM, check-out 12:00 PM, phone +86 851 2233 5888, email WMTMT_GM@hilton.com, free WiFi, free on-site self-parking, 24-hour fitness center, on-site restaurant, Digital Key, accessible rooms/suites, no pets, no airport shuttle, and 100% non-smoking policy (up to CNY 500 smoking fee)."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Official hotel-info page confirming minimum check-in age 18, accepted credit cards (Visa, MasterCard, American Express, China UnionPay, Diner's Club, JCB), fee-based buffet breakfast, and on-site Garden Grille dining."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/hotel-location/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Official hotel-location page confirming address No. 98 Hebin Road, Renhuai City, Zunyi, Guizhou 564501, Zunyi Maotai Airport (WMT) ~13–16 km, Renhuai city center ~12 km, and 10-minute walk to National Liquor Culture Museum."
+        },
+        {
+          "url": "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/rooms/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "Official rooms page confirming Confirmed Connecting Rooms, accessible room/suite configurations, and non-smoking guest rooms."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_preauth_policy",
+        "free_luggage_storage",
+        "family_extra_bed_policy",
+        "breakfast_policy",
+        "executive_lounge"
+      ]
+    }
+  ]
+}

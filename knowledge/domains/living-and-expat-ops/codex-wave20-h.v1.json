@@ -1,0 +1,783 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave20-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h21.living_and_expat_ops.hlb-manzhouli-shangrila-limousine-lead",
+      "domain": "living_and_expat_ops",
+      "subtopic": "limousine_lead",
+      "cities": [
+        "hulunbuir"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "满洲里香格里拉大酒店｜夜航接机至少提前一天",
+      "title_en": "Shangri-La Manzhouli — Allow a day for airport pickup",
+      "summary_zh": "酒店礼宾车至少提前一天预订，线上提供航班详情和预计到达时间，也可致电 +86 470 396 8888。官网另列机场出租车约30元。",
+      "summary_en": "Book the hotel limousine at least one day ahead. Give flight details and ETA online or call +86 470 396 8888. The hotel estimates an airport taxi at CNY 30.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "满洲里香格里拉大酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "出租车是估价，不能当礼宾车报价或深夜供车保证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预约时报行李件数，问明车费。",
+        "延误后重确认会合及保留房间。"
+      ],
+      "actionable_steps_en": [
+        "Declare bags and ask for a quote.",
+        "Reconfirm pickup and room retention after delays."
+      ],
+      "pitfalls_or_warnings": [
+        "出租车是估价，不能当礼宾车报价或深夜供车保证。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hlb_manzhouli_shangrila",
+        "name_zh": "满洲里香格里拉大酒店",
+        "name_en": "Shangri-La Manzhouli",
+        "scope": "property",
+        "advance_days_min": 1,
+        "taxi_estimate_cny": 30
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/manzhouli/shangrila/about/map-directions/",
+          "tier": "S1",
+          "publisher": "Shangri-La",
+          "excerpt": "酒店车需提前一天，另列出租车估价。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "advance_days_min",
+        "taxi_estimate_cny"
+      ]
+    },
+    {
+      "id": "cdx_h21.living_and_expat_ops.jzg-hotel-indigo-one-way-exception",
+      "domain": "living_and_expat_ops",
+      "subtopic": "one_way_exception",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "九寨英迪格酒店｜没有班车，哪些订单可单次接机",
+      "title_en": "Hotel Indigo Jiuzhai — When a booking includes a one-way pickup",
+      "summary_zh": "常规本地及机场班车均不可用。按会员价订房可从九寨黄龙机场免费接到酒店一次，须提前一天预约、出示有效航班凭证，不能换成接站或其他交通。",
+      "summary_en": "No regular local or airport shuttle is listed. A member-rate booking includes one free pickup from Jiuzhai Huanglong Airport to the hotel. Reserve one day ahead and present valid flight documentation. No other transport can be substituted.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "九寨英迪格酒店会员价订单，核实实际房价类型及接机预约。"
+        ],
+        "limitations": [
+          "不含送机、接站或落地临时叫车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对订单是否为会员价并确认接机资格。",
+        "提交航班信息并确认会合时间及行李容量。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the booking is at the member rate and confirm pickup eligibility.",
+        "Provide flight details and confirm meeting time and baggage space."
+      ],
+      "pitfalls_or_warnings": [
+        "不含送机、接站或落地临时叫车。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_jzg_hotel_indigo",
+        "name_zh": "九寨英迪格酒店",
+        "name_en": "Hotel Indigo Jiuzhai",
+        "scope": "property",
+        "channel": "member-rate booking",
+        "free_pickups": 1,
+        "route": "JZH to hotel",
+        "advance_days": 1,
+        "flight_proof": true,
+        "substitutable": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/jiuzhaigou/lnljh/hoteldetail/directions",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "会员价订单可预约一次九寨黄龙机场至酒店的免费接机。需提前一天预约、出示有效航班凭证，不能改换交通项目。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "free_pickups",
+        "route",
+        "advance_days",
+        "flight_proof",
+        "substitutable"
+      ]
+    },
+    {
+      "id": "cdx_h21.living_and_expat_ops.jzg-rissai-valley-private-car-scope",
+      "domain": "living_and_expat_ops",
+      "subtopic": "private_car_scope",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "日赛谷丽思卡尔顿隐世酒店｜有私车项目，三座机场均无班车",
+      "title_en": "Rissai Valley, a Ritz-Carlton Reserve — Private vehicle options versus airport shuttles",
+      "summary_zh": "日赛谷列九寨黄龙、成都双流和天府均无酒店班车。其他交通栏列私车、礼宾车或厢式车服务。",
+      "summary_en": "The reserve lists no shuttle from Jiuzhai Huanglong, Chengdu Shuangliu or Tianfu airports. Private car and limousine or van services appear separately.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "日赛谷丽思卡尔顿隐世酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "列有厢式车不证明三机场均可接或免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报机场及箱子大小。",
+        "请酒店确认接送范围和具体报价再订车。"
+      ],
+      "actionable_steps_en": [
+        "Give airport and bag dimensions.",
+        "Get route coverage and price confirmed before booking."
+      ],
+      "pitfalls_or_warnings": [
+        "列有厢式车不证明三机场均可接或免费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_jzg_rissai_valley",
+        "name_zh": "日赛谷丽思卡尔顿隐世酒店",
+        "name_en": "Rissai Valley, a Ritz-Carlton Reserve",
+        "scope": "property",
+        "no_shuttle": [
+          "JZH",
+          "CTU",
+          "TFU"
+        ],
+        "separate_vehicle_options": [
+          "private car",
+          "limousine/van"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ritzcarlton.com/en/hotels/jzhrz-rissai-valley-a-ritz-carlton-reserve/overview/",
+          "tier": "S1",
+          "publisher": "The Ritz-Carlton",
+          "excerpt": "三个机场各列无班车，另列私车与厢式车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "no_shuttle",
+        "separate_vehicle_options"
+      ]
+    },
+    {
+      "id": "cdx_h21.living_and_expat_ops.xg-banyan-tree-ringha-ringha-evening",
+      "domain": "living_and_expat_ops",
+      "subtopic": "ringha_evening",
+      "cities": [
+        "shangrila"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香格里拉仁安悦榕庄｜仁安到店时间要按落地点估",
+      "title_en": "Banyan Tree Ringha — Planning a late arrival at Ringha",
+      "summary_zh": "酒店给出的车程估计为迪庆机场约23公里32分钟，高铁站约26公里40分钟。从丽江悦榕庄到仁安约190公里、3小时。",
+      "summary_en": "The resort estimates 23 km or 32 minutes from DIG airport, 26 km or 40 minutes from the high-speed station and 190 km or three hours from Banyan Tree Lijiang.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "香格里拉仁安悦榕庄，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "估值不含等车，不代表班次或夜间房态。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预约时注明是机场、车站还是跨店。",
+        "按取行李后的实际出发时间更新到店时间。"
+      ],
+      "actionable_steps_en": [
+        "Name the exact origin for the driver.",
+        "Update the ETA after collecting bags."
+      ],
+      "pitfalls_or_warnings": [
+        "估值不含等车，不代表班次或夜间房态。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xg_banyan_tree_ringha",
+        "name_zh": "香格里拉仁安悦榕庄",
+        "name_en": "Banyan Tree Ringha",
+        "scope": "property",
+        "drive_estimate_minutes": {
+          "DIG": 32,
+          "rail": 40,
+          "lijiang_resort": 180
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.banyantree.com/china/ringha/location",
+          "publisher": "Banyan Tree",
+          "tier": "S1",
+          "excerpt": "酒店交通页分别列机场、高铁站与丽江酒店车程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "drive_estimate_minutes"
+      ]
+    },
+    {
+      "id": "cdx_h21.living_and_expat_ops.lj-banyan-tree-roof-box",
+      "domain": "living_and_expat_ops",
+      "subtopic": "roof_box",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "丽江悦榕庄｜载行李顶箱的车辆能否进场",
+      "title_en": "Banyan Tree Lijiang — Parking a vehicle with a rooftop cargo box",
+      "summary_zh": "酒店列住客可在店内停车，停车区未设车高或尺寸限制。三义机场距酒店列36公里。",
+      "summary_en": "On-site guest parking is listed with no height or size restrictions in the parking area. Lijiang Sanyi Airport is listed at 36 km.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "丽江悦榕庄，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "停车区说明不能外推到沿途、门廊或停车费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报装箱后总高，另核附近道路和落客区。",
+        "晚到前确认车位和入口。"
+      ],
+      "actionable_steps_en": [
+        "Check approach roads and drop-off clearance with the loaded height.",
+        "Confirm overnight access and space."
+      ],
+      "pitfalls_or_warnings": [
+        "停车区说明不能外推到沿途、门廊或停车费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_lj_banyan_tree",
+        "name_zh": "丽江悦榕庄",
+        "name_en": "Banyan Tree Lijiang",
+        "scope": "property",
+        "parking_size_limit": "none listed by hotel for parking area",
+        "airport_distance_km": 36
+      },
+      "sources": [
+        {
+          "url": "https://www.banyantree.com/china/lijiang",
+          "publisher": "Banyan Tree",
+          "tier": "S1",
+          "excerpt": "酒店问答确认停车区无高度或尺寸限制及机场距离。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "parking_size_limit",
+        "airport_distance_km"
+      ]
+    },
+    {
+      "id": "cdx_h21.living_and_expat_ops.dl-hotel-indigo-erhai-rv-unload",
+      "domain": "living_and_expat_ops",
+      "subtopic": "rv_unload",
+      "cities": [
+        "dali"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "大理洱海天域英迪格酒店｜房车载行李到店怎样卸车",
+      "title_en": "Hotel Indigo Dali Erhai — Unloading an RV at Dali Erhai",
+      "summary_zh": "酒店列无本地及DLU机场班车，允许巴士和房车停放。住客汽车在地面层可免费停车，停车区至入口地势平坦。房车收费另问。",
+      "summary_en": "No local or DLU airport shuttle is listed. Buses and RVs are allowed. Guest cars may park free at ground level and the route to the entrance is flat. Check RV fees separately.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "大理洱海天域英迪格酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不保证大型车免费停放或可在车内过夜。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前报车长和总高。",
+        "确认房车适用的区域及车费再卸箱。"
+      ],
+      "actionable_steps_en": [
+        "Give vehicle length and height.",
+        "Check which bay and fee apply to the RV before unloading."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证大型车免费停放或可在车内过夜。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_dl_hotel_indigo_erhai",
+        "name_zh": "大理洱海天域英迪格酒店",
+        "name_en": "Hotel Indigo Dali Erhai",
+        "scope": "property",
+        "additional_vehicles": [
+          "RV",
+          "bus"
+        ],
+        "parking_to_entrance": "flat",
+        "local_shuttle": false,
+        "airport_shuttle": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/dali/dlude/hoteldetail/directions",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "本地与机场班车均无，停车栏另列房车、巴士及住客停车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "additional_vehicles",
+        "parking_to_entrance",
+        "local_shuttle",
+        "airport_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h21.living_and_expat_ops.xsbn-crowne-plaza-parkview-ramp-drop",
+      "domain": "living_and_expat_ops",
+      "subtopic": "ramp_drop",
+      "cities": [
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西双版纳融创皇冠假日度假酒店｜带轮椅与箱子从哪里下车",
+      "title_en": "Crowne Plaza Resort Xishuangbanna Parkview — Dropping off a wheelchair user with bags",
+      "summary_zh": "酒店列嘎洒机场与本地班车均不可用，停车落客点邻近入口，到酒店及餐厅有坡道。",
+      "summary_en": "No local or Gasa Airport shuttle is listed. The parking drop-off is adjacent to the entrance, with ramp access to the property and restaurant.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "西双版纳融创皇冠假日度假酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "坡道信息不证明夜间有人搬运或客房无障碍。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "另约合适车辆。",
+        "要求在入口旁落客，提前确认行李协助。"
+      ],
+      "actionable_steps_en": [
+        "Arrange suitable transport separately.",
+        "Request entrance-side drop-off and check baggage assistance."
+      ],
+      "pitfalls_or_warnings": [
+        "坡道信息不证明夜间有人搬运或客房无障碍。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xsbn_crowne_plaza_parkview",
+        "name_zh": "西双版纳融创皇冠假日度假酒店",
+        "name_en": "Crowne Plaza Resort Xishuangbanna Parkview",
+        "scope": "property",
+        "shuttles_unavailable": [
+          "local",
+          "JHG"
+        ],
+        "drop_off": "adjacent to entrance",
+        "ramps": [
+          "property",
+          "restaurant"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/jinghong/jhgxb/hoteldetail/directions",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "无班车，列邻近入口落客点与坡道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shuttles_unavailable",
+        "drop_off",
+        "ramps"
+      ]
+    },
+    {
+      "id": "cdx_h21.living_and_expat_ops.khg-hgi-nanhu-uncovered-parking",
+      "domain": "living_and_expat_ops",
+      "subtopic": "uncovered_parking",
+      "cities": [
+        "kashgar"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "喀什古城南湖希尔顿花园酒店｜带大件装备到喀什先安排卸车",
+      "title_en": "Hilton Garden Inn Kashgar Ancient City Nanhu — Unloading gear before parking in Kashgar",
+      "summary_zh": "机场班车栏列喀什不可用。自助停车免费，未提供有顶停车、安保停车或代客泊车。",
+      "summary_en": "The Kashi airport shuttle is unavailable. Self-parking is free, with no covered, secured or valet parking listed as available.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "喀什古城南湖希尔顿花园酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "停车服务不能替代行李保管。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "接机另约，确认车辆能放下装备。",
+        "卸车前先问前台是否接收大件。"
+      ],
+      "actionable_steps_en": [
+        "Arrange a vehicle with space for the equipment.",
+        "Ask the desk about oversized bags before unloading."
+      ],
+      "pitfalls_or_warnings": [
+        "停车服务不能替代行李保管。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_khg_hgi_nanhu",
+        "name_zh": "喀什古城南湖希尔顿花园酒店",
+        "name_en": "Hilton Garden Inn Kashgar Ancient City Nanhu",
+        "scope": "property",
+        "airport_shuttle": false,
+        "covered": false,
+        "secured_parking": false,
+        "valet": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/khgchgi-hilton-garden-inn-kashgar-ancient-city-nanhu/hotel-info/",
+          "tier": "S1",
+          "publisher": "Hilton",
+          "excerpt": "班车及停车设施栏区分免费自停与覆盖、安保和代泊。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_shuttle",
+        "covered",
+        "secured_parking",
+        "valet"
+      ]
+    },
+    {
+      "id": "cdx_h21.living_and_expat_ops.yj-doubletree-yanji-alternate-airport",
+      "domain": "living_and_expat_ops",
+      "subtopic": "alternate_airport",
+      "cities": [
+        "yanji"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "延吉希尔顿逸林酒店｜改降长春后不能沿用接机假设",
+      "title_en": "DoubleTree by Hilton Yanji — Replanning after diversion to Changchun",
+      "summary_zh": "酒店机场班车栏对延吉、长春都列不可用。自助停车免费，不提供代客泊车。",
+      "summary_en": "The hotel lists no airport shuttle from either Yanji or Changchun. Self-parking is free and valet parking is unavailable.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "延吉希尔顿逸林酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不能替航空公司承诺转运或补偿。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向承运方确认改降后的交通。",
+        "将新的抵达日期发给门店核实留房。"
+      ],
+      "actionable_steps_en": [
+        "Check onward transport with the carrier.",
+        "Send the revised arrival date to the hotel to confirm room retention."
+      ],
+      "pitfalls_or_warnings": [
+        "不能替航空公司承诺转运或补偿。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yj_doubletree_yanji",
+        "name_zh": "延吉希尔顿逸林酒店",
+        "name_en": "DoubleTree by Hilton Yanji",
+        "scope": "property",
+        "unavailable_shuttles": [
+          "Yanji",
+          "Changchun"
+        ],
+        "self_parking": "free",
+        "valet": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/ynjdidi-doubletree-yanji/hotel-info/",
+          "tier": "S1",
+          "publisher": "Hilton",
+          "excerpt": "两个出发城市分别列无班车，免费自停。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "unavailable_shuttles",
+        "self_parking",
+        "valet"
+      ]
+    },
+    {
+      "id": "cdx_h21.living_and_expat_ops.djy-crowne-plaza-charging-bay",
+      "domain": "living_and_expat_ops",
+      "subtopic": "charging_bay",
+      "cities": [
+        "dujiangyan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "都江堰皇冠假日酒店｜自驾接人再回酒店能否重复进场",
+      "title_en": "Crowne Plaza Dujiangyan — Leaving and returning to collect passengers",
+      "summary_zh": "酒店列无双流机场班车及本地班车。指定区域免费自停，可进出，列六个特斯拉超充桩，入口旁可落客。",
+      "summary_en": "There is no local or Shuangliu Airport shuttle. Designated self-parking is free with in/out privileges. The hotel lists six Tesla Superchargers and entrance-side drop-off.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "都江堰皇冠假日酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "停车免费不能推出充电免费或有空桩。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认重入凭证及车型兼容性。",
+        "先在入口旁卸行李，再查可用充电位。"
+      ],
+      "actionable_steps_en": [
+        "Check re-entry credentials and compatibility.",
+        "Drop bags near the entrance before finding a charger."
+      ],
+      "pitfalls_or_warnings": [
+        "停车免费不能推出充电免费或有空桩。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_djy_crowne_plaza",
+        "name_zh": "都江堰皇冠假日酒店",
+        "name_en": "Crowne Plaza Dujiangyan",
+        "scope": "property",
+        "parking_reentry": true,
+        "tesla_superchargers": 6,
+        "drop_off": "beside entrance",
+        "airport_no_shuttle": "CTU"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/dujiangyan,-chengdu/ctudu/hoteldetail/directions",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "停车含进出权益、特斯拉超充及落客点，班车分列无。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "parking_reentry",
+        "tesla_superchargers",
+        "drop_off",
+        "airport_no_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h21.living_and_expat_ops.lantau-before-room",
+      "domain": "living_and_expat_ops",
+      "subtopic": "lantau_before_room",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港迪士尼度假区｜房间未好时先放行李",
+      "title_en": "Hong Kong Disneyland Resort before check-in",
+      "summary_zh": "度假区酒店通常约15:00办理入住，早到可以先把行李交给礼宾。免费班车连接三间酒店与迪士尼公共运输交汇处，往乐园还需步行。",
+      "summary_en": "Resort hotels normally check guests in around 15:00. Early arrivals can leave bags with the concierge. Free shuttles link the three hotels to the public transport interchange, a short walk from the park.",
+      "applicability": {
+        "who": "香港迪士尼度假区酒店住客",
+        "when": "提前抵达",
+        "conditions": [
+          "度假区三间酒店与交汇处之间"
+        ],
+        "limitations": [
+          "不含机场接送或提前拿房保证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向所订酒店礼宾确认取件时间。",
+        "从酒店乘免费班车到公共运输交汇处，再步行到乐园。"
+      ],
+      "actionable_steps_en": [
+        "Ask your hotel concierge about retrieval times.",
+        "Take the free shuttle from the hotel to the interchange, then walk to the park."
+      ],
+      "pitfalls_or_warnings": [
+        "不含机场接送或提前拿房保证。"
+      ],
+      "structured_facts": {
+        "guest_hotels": 3,
+        "early_baggage": "concierge",
+        "shuttle_endpoint": "PTI",
+        "check_in_approx": "15:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/stay-in-the-magic/",
+          "publisher": "Hong Kong Disneyland Resort",
+          "tier": "S1",
+          "excerpt": "约下午三时办入住，早到可交礼宾，三酒店与公共运输交汇处有免费接驳。"
+        },
+        {
+          "url": "https://www.hongkongdisneyland.com/guest-services/travel-information/",
+          "publisher": "Hong Kong Disneyland Resort",
+          "tier": "S1",
+          "excerpt": "交汇处至乐园仍有步行段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "guest_hotels",
+        "early_baggage",
+        "shuttle_endpoint",
+        "check_in_approx"
+      ]
+    },
+    {
+      "id": "cdx_h21.living_and_expat_ops.lantau-wheeled",
+      "domain": "living_and_expat_ops",
+      "subtopic": "lantau_wheeled",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港迪士尼退房后｜带轮行李别拖到园内柜",
+      "title_en": "After checkout at Hong Kong Disneyland with a rolling case",
+      "summary_zh": "乐园禁带任何尺寸的带轮行李。港铁迪士尼站附近 Park Promenade 的寄存处按件按日收150港元，大小不限。寄存处及园内柜仅乐园运营期间可用，柜内不可过夜。",
+      "summary_en": "Wheeled luggage of any size is barred from the park. Luggage Valet on Park Promenade near the MTR station takes all sizes for HKD 150 per piece per day. Both services follow park hours and lockers cannot be used overnight.",
+      "applicability": {
+        "who": "退房后携带拉杆箱的旅客",
+        "when": "游园前及闭园前",
+        "conditions": [
+          "只限香港园区及其指定行李服务"
+        ],
+        "limitations": [
+          "不承诺闭园后取件，园内柜不等同酒店礼宾。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "退房后先去站旁寄存处。",
+        "按当日闭园时间安排取件。"
+      ],
+      "actionable_steps_en": [
+        "Use Luggage Valet near the station first.",
+        "Collect before park closing."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺闭园后取件，园内柜不等同酒店礼宾。"
+      ],
+      "structured_facts": {
+        "wheeled_luggage_in_park": false,
+        "valet_hkd_piece_day": 150,
+        "locker_overnight": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/guest-services/luggage-valet-and-storage-lockers/",
+          "publisher": "Hong Kong Disneyland Resort",
+          "tier": "S1",
+          "excerpt": "站旁寄存按件按日收费，柜子不可过夜，均跟随乐园开放时间。"
+        },
+        {
+          "url": "https://www.hongkongdisneyland.com/park-rules/",
+          "publisher": "Hong Kong Disneyland Resort",
+          "tier": "S1",
+          "excerpt": "园规禁带任何尺寸的带轮行李。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "wheeled_luggage_in_park",
+        "valet_hkd_piece_day",
+        "locker_overnight"
+      ]
+    }
+  ]
+}

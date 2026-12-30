@@ -1,0 +1,752 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave16-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t17.transport.yta_counter",
+      "domain": "transport",
+      "subtopic": "airport_bags",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "烟台落地少一箱先查实际承运人",
+      "title_en": "Which desk handles a missing bag at Yantai?",
+      "summary_zh": "烟台T2一层提取厅3号转盘对面按实际承运人分工。国航、深航、山航一组，其他航班由机场处理，各组按所负责航班首末到港服务。",
+      "summary_en": "At T2 arrivals, level 1, opposite belt 3, Air China, Shenzhen Airlines and Shandong Airlines form one group. The airport handles other operators. Hours follow each group’s arrivals.",
+      "applicability": {
+        "who": "到达后转车旅客",
+        "when": "发现少收时",
+        "conditions": [
+          "烟台T2一层提取厅3号转盘对面按实际承运人分工"
+        ],
+        "limitations": [
+          "不按售票平台分配，不保证赶上后段车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看实际承运人",
+        "离开提取厅前带行李牌报查"
+      ],
+      "actionable_steps_en": [
+        "Check who flew the leg",
+        "Show the bag tag before leaving reclaim"
+      ],
+      "pitfalls_or_warnings": [
+        "不按售票平台分配，不保证赶上后段车"
+      ],
+      "structured_facts": {
+        "scope": "烟台T2一层提取厅3号转盘对面按实际承运人分工",
+        "rule": "国航、深航、山航一组，其他航班由机场处理，各组按所负责航班首末到港服务"
+      },
+      "sources": [
+        {
+          "url": "https://www.ytairport.com.cn/index/Article/info.html?cate=16&id=950",
+          "publisher": "烟台蓬莱国际机场",
+          "tier": "S1",
+          "excerpt": "烟台T2一层提取厅3号转盘对面按实际承运人分工。国航、深航、山航一组，其他航班由机场处理，各组按所负责航班首末到港服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "烟台蓬莱国际机场",
+        "YNT",
+        "行李查询"
+      ]
+    },
+    {
+      "id": "cdx_t17.transport.yta_clock",
+      "domain": "transport",
+      "subtopic": "airport_bags",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "烟台取寄存行李按出港截载倒推",
+      "title_en": "Collect stored bags before Yantai closes check-in",
+      "summary_zh": "烟台T2三层A岛旁预安检处或大件行李托运处办理寄存。服务从首班出港起飞前一小时至末班出港值机截止，凭寄存凭证提取。",
+      "summary_en": "At Yantai T2 level 3 use pre-screening beside A or oversized baggage. Storage runs from one hour before the first departure until check-in closes for the last departure. Bring the storage receipt.",
+      "applicability": {
+        "who": "离开机场后折返者",
+        "when": "预约返程车前",
+        "conditions": [
+          "烟台T2三层A岛旁预安检处或大件行李托运处办理寄存"
+        ],
+        "limitations": [
+          "末班到达不能延长取件时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "存好凭证",
+        "查当日末班出港截载，安排更早返程"
+      ],
+      "actionable_steps_en": [
+        "Keep the receipt",
+        "Confirm the last departure cutoff and return earlier"
+      ],
+      "pitfalls_or_warnings": [
+        "末班到达不能延长取件时间"
+      ],
+      "structured_facts": {
+        "scope": "烟台T2三层A岛旁预安检处或大件行李托运处办理寄存",
+        "rule": "服务从首班出港起飞前一小时至末班出港值机截止，凭寄存凭证提取"
+      },
+      "sources": [
+        {
+          "url": "https://www.ytairport.com.cn/index/Article/info.html?cate=16&id=950",
+          "publisher": "烟台蓬莱国际机场",
+          "tier": "S1",
+          "excerpt": "烟台T2三层A岛旁预安检处或大件行李托运处办理寄存。服务从首班出港起飞前一小时至末班出港值机截止，凭寄存凭证提取。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "YNT",
+        "行李寄存",
+        "烟台机场"
+      ]
+    },
+    {
+      "id": "cdx_t17.transport.yta_contents",
+      "domain": "transport",
+      "subtopic": "airport_bags",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "烟台转车前能把充电宝锁进寄存箱吗",
+      "title_en": "Packing for Yantai airport storage",
+      "summary_zh": "烟台机场寄存须本人有效证件登记并安检。充电宝、现金和金银首饰不能夹存，易碎或鲜活品须事先声明。",
+      "summary_en": "Present your own valid ID for registration and have the bag screened. Remove power banks, cash and gold or silver jewellery. Declare fragile or perishable items first.",
+      "applicability": {
+        "who": "拟寄存者",
+        "when": "交箱前",
+        "conditions": [
+          "烟台机场寄存须本人有效证件登记并安检"
+        ],
+        "limitations": [
+          "申报不保证收存"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先整理箱内物品",
+        "向柜台申报后再封箱"
+      ],
+      "actionable_steps_en": [
+        "Sort the contents",
+        "Declare special items before sealing"
+      ],
+      "pitfalls_or_warnings": [
+        "申报不保证收存"
+      ],
+      "structured_facts": {
+        "scope": "烟台机场寄存须本人有效证件登记并安检",
+        "rule": "充电宝、现金和金银首饰不能夹存，易碎或鲜活品须事先声明"
+      },
+      "sources": [
+        {
+          "url": "https://www.ytairport.com.cn/index/Article/info.html?cate=16&id=950",
+          "publisher": "烟台蓬莱国际机场",
+          "tier": "S1",
+          "excerpt": "烟台机场寄存须本人有效证件登记并安检。充电宝、现金和金银首饰不能夹存，易碎或鲜活品须事先声明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "烟台机场",
+        "寄存安检"
+      ]
+    },
+    {
+      "id": "cdx_t17.transport.yta_bus",
+      "domain": "transport",
+      "subtopic": "airport_bags",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "烟台西、烟台南、蓬莱站上机场巴士前核对哪班",
+      "title_en": "Which Yantai station matches the airport coach?",
+      "summary_zh": "市交通部门公布过烟台西定制班、烟台南直达和蓬莱站中途停靠的不同方案。机场明确班次站点动态更新，出发前查烟台交运机场巴士，当天以在售站点为准。",
+      "summary_en": "The city described a custom coach at Yantai West, direct service at Yantai South and an intermediate stop at Penglai. Stops change. Check the exact boarding point in 烟台交运机场巴士 before booking.",
+      "applicability": {
+        "who": "携行李换乘者",
+        "when": "选铁路下车站时",
+        "conditions": [
+          "市交通部门公布过烟台西定制班、烟台南直达和蓬莱站中途停靠的不同方案"
+        ],
+        "limitations": [
+          "旧公告不证明今天有车或能免费接驳"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核车票全站名",
+        "匹配当日机场方向上车点，无班次另选地面交通"
+      ],
+      "actionable_steps_en": [
+        "Read the full rail station name",
+        "Match today’s airport-bound pickup or arrange other transport"
+      ],
+      "pitfalls_or_warnings": [
+        "旧公告不证明今天有车或能免费接驳"
+      ],
+      "structured_facts": {
+        "scope": "市交通部门公布过烟台西定制班、烟台南直达和蓬莱站中途停靠的不同方案",
+        "rule": "机场明确班次站点动态更新，出发前查烟台交运机场巴士，当天以在售站点为准"
+      },
+      "sources": [
+        {
+          "url": "https://www.yantai.gov.cn/art/2025/1/2/art_50727_3233559.html",
+          "publisher": "烟台市人民政府",
+          "tier": "S1",
+          "excerpt": "市交通部门公布过烟台西定制班、烟台南直达和蓬莱站中途停靠的不同方案。"
+        },
+        {
+          "url": "https://www.ytairport.com.cn/index/Page/index.html?cate=9",
+          "publisher": "烟台蓬莱国际机场",
+          "tier": "S1",
+          "excerpt": "机场明确班次站点动态更新，出发前查烟台交运机场巴士，当天以在售站点为准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "烟台西站",
+        "烟台南站",
+        "烟台交运机场巴士"
+      ]
+    },
+    {
+      "id": "cdx_t17.transport.cz_clock",
+      "domain": "transport",
+      "subtopic": "airport_bags",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "常州打包后赶国内值机要看两个截止点",
+      "title_en": "Two deadlines after packing at Changzhou",
+      "summary_zh": "常州奔牛国内出港按计划起飞前25分钟停止值机。非延误时登机口按预计起飞前15分钟关闭，国际出港按计划起飞前33分钟截止乘机手续。",
+      "summary_en": "Domestic check-in closes 25 minutes before scheduled departure. Unless delayed, the gate closes 15 minutes before estimated departure. International check-in closes 33 minutes before scheduled departure.",
+      "applicability": {
+        "who": "出港旅客",
+        "when": "计算打包排队时间时",
+        "conditions": [
+          "常州奔牛国内出港按计划起飞前25分钟停止值机"
+        ],
+        "limitations": [
+          "延误另核现场通知，关门时间不可当作到机场时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按航段算值机截止",
+        "留出安检和步行，误时马上问航司"
+      ],
+      "actionable_steps_en": [
+        "Calculate check-in by sector",
+        "Allow for screening and walking. Contact the airline if late"
+      ],
+      "pitfalls_or_warnings": [
+        "延误另核现场通知，关门时间不可当作到机场时间"
+      ],
+      "structured_facts": {
+        "scope": "常州奔牛国内出港按计划起飞前25分钟停止值机",
+        "rule": "非延误时登机口按预计起飞前15分钟关闭，国际出港按计划起飞前33分钟截止乘机手续"
+      },
+      "sources": [
+        {
+          "url": "https://czjc.changzhou.gov.cn/html/czjc/2026/JPICKQHA_1215/45400.html",
+          "publisher": "常州奔牛国际机场",
+          "tier": "S1",
+          "excerpt": "常州奔牛国内出港按计划起飞前25分钟停止值机。非延误时登机口按预计起飞前15分钟关闭，国际出港按计划起飞前33分钟截止乘机手续。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "常州奔牛国际机场",
+        "CZX"
+      ]
+    },
+    {
+      "id": "cdx_t17.transport.cz_hold",
+      "domain": "transport",
+      "subtopic": "airport_bags",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "常州安检拦下的物品能留到回程吗",
+      "title_en": "Security hold options at Changzhou",
+      "summary_zh": "常州机场安检对限制随身携带物品提供30天免费暂存或代办快递。排除管控物品、危险品及执行更高安检标准的特殊情况。",
+      "summary_en": "For eligible cabin-restricted items, Changzhou security offers 30 days of free storage or help arranging courier delivery. Controlled or dangerous items and heightened screening are exceptions.",
+      "applicability": {
+        "who": "安检遇限带品者",
+        "when": "决定是否返回值机区时",
+        "conditions": [
+          "常州机场安检对限制随身携带物品提供30天免费暂存或代办快递"
+        ],
+        "limitations": [
+          "不保证快递免费或可寄所有物品"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请安检判断类别",
+        "确认领取方式和期限再离开"
+      ],
+      "actionable_steps_en": [
+        "Ask security to classify the item",
+        "Confirm the collection procedure and deadline"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证快递免费或可寄所有物品"
+      ],
+      "structured_facts": {
+        "scope": "常州机场安检对限制随身携带物品提供30天免费暂存或代办快递",
+        "rule": "排除管控物品、危险品及执行更高安检标准的特殊情况"
+      },
+      "sources": [
+        {
+          "url": "https://czjc.changzhou.gov.cn/html/czjc/2026/JPICKQHA_1215/45400.html",
+          "publisher": "常州奔牛国际机场",
+          "tier": "S1",
+          "excerpt": "常州机场安检对限制随身携带物品提供30天免费暂存或代办快递。排除管控物品、危险品及执行更高安检标准的特殊情况。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "奔牛机场",
+        "安检暂存"
+      ]
+    },
+    {
+      "id": "cdx_t17.transport.tsn_clock",
+      "domain": "transport",
+      "subtopic": "airport_bags",
+      "cities": [
+        "tianjin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "天津晚到柜台能否延后收箱",
+      "title_en": "Does Tianjin’s late desk extend bag drop?",
+      "summary_zh": "天津滨海国内出港截载覆盖旅客和行李，2026年2月2日起按计划起飞前30分钟执行。T2曾设H10晚到柜台提供协助，现场确认开放情况。",
+      "summary_en": "For domestic departures at Tianjin Binhai, acceptance of passengers and bags closes 30 minutes before scheduled departure under the February 2026 change. Ask if the late desk at T2 H10 is staffed today.",
+      "applicability": {
+        "who": "国内出港旅客",
+        "when": "带托运行李晚到时",
+        "conditions": [
+          "天津滨海国内出港截载覆盖旅客和行李，2026年2月2日起按计划起飞前30分钟执行"
+        ],
+        "limitations": [
+          "晚到协助不延长截载，国际航班另查"
+        ]
+      },
+      "actionable_steps_zh": [
+        "立即向值机人员出示行程",
+        "已截载则向承运人查后续客票处理"
+      ],
+      "actionable_steps_en": [
+        "Show the itinerary to check-in staff now",
+        "If closed, ask the carrier about ticket options"
+      ],
+      "pitfalls_or_warnings": [
+        "晚到协助不延长截载，国际航班另查"
+      ],
+      "structured_facts": {
+        "scope": "天津滨海国内出港截载覆盖旅客和行李，2026年2月2日起按计划起飞前30分钟执行",
+        "rule": "T2曾设H10晚到柜台提供协助，现场确认开放情况"
+      },
+      "sources": [
+        {
+          "url": "https://www.tj.gov.cn/zmhd/hygqx/202601/t20260128_7233205.html",
+          "publisher": "天津市人民政府",
+          "tier": "S1",
+          "excerpt": "天津滨海国内出港截载覆盖旅客和行李，2026年2月2日起按计划起飞前30分钟执行。"
+        },
+        {
+          "url": "https://www.tj.gov.cn/sy/tjxw/202602/t20260203_7237913.html",
+          "publisher": "天津市人民政府",
+          "tier": "S1",
+          "excerpt": "T2曾设H10晚到柜台提供协助，现场确认开放情况。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "天津滨海国际机场",
+        "TSN",
+        "H10"
+      ]
+    },
+    {
+      "id": "cdx_t17.transport.jnw_clock",
+      "domain": "transport",
+      "subtopic": "rail_bags",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "济南西取件错过检票后当天怎么办",
+      "title_en": "Missed the gate after collecting a bag at Jinan West?",
+      "summary_zh": "济南西黄色寄存柜在东广场彩虹岗旁。车站在开车前停止检票。普通票未改过且有运力时，开车后应在原乘车日24时前办理改签。改至当日其他列车免改签费，改至原乘车日之后预售期内的列车收改签费。",
+      "summary_en": "Yellow lockers are outside by Rainbow Post on East Square. Gates close early. On an unchanged standard ticket with capacity, change before midnight on the original day to another train that day without a change fee, or pay one for a later date in the booking window.",
+      "applicability": {
+        "who": "普通国铁票旅客",
+        "when": "取件回来原车已开",
+        "conditions": [
+          "济南西黄色寄存柜在东广场彩虹岗旁"
+        ],
+        "limitations": [
+          "票价差另算，不保证有票，特殊票另查"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看本站停检公告",
+        "取件后立即查12306或售票窗口"
+      ],
+      "actionable_steps_en": [
+        "Check the local gate cutoff",
+        "Check 12306 or a ticket window immediately"
+      ],
+      "pitfalls_or_warnings": [
+        "票价差另算，不保证有票，特殊票另查"
+      ],
+      "structured_facts": {
+        "scope": "济南西黄色寄存柜在东广场彩虹岗旁",
+        "rule": "车站在开车前停止检票。普通票未改过且有运力时，开车后应在原乘车日24时前办理改签。改至当日其他列车免改签费，改至原乘车日之后预售期内的列车收改签费。"
+      },
+      "sources": [
+        {
+          "url": "https://jnjtj.jinan.gov.cn/col/col15131/art/2026/art_eb5d158c86c5474c81b551b7e99eec59.html",
+          "publisher": "济南市交通运输局",
+          "tier": "S1",
+          "excerpt": "济南西黄色寄存柜在东广场彩虹岗旁。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "原车开出后当日24时前办理，改至当日其他车次免改签费，改至原乘车日之后预售期内车次收改签费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "济南西站",
+        "东广场",
+        "改签"
+      ]
+    },
+    {
+      "id": "cdx_t17.transport.cash_rebook",
+      "domain": "transport",
+      "subtopic": "rail_bags",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "取行李耽搁后现金火车票由谁改",
+      "title_en": "Changing a cash rail ticket through a friend",
+      "summary_zh": "现金支付的国铁票只能在车站售票窗口办理改签。代办须出示代办人有效身份证件和旅客购票所用有效身份证件。",
+      "summary_en": "Cash-paid China Railway tickets can only be changed at a station ticket window. A representative needs their valid ID and the traveller’s valid ID used for purchase.",
+      "applicability": {
+        "who": "普通票现金购票旅客",
+        "when": "赶不上车需代办时",
+        "conditions": [
+          "现金支付的国铁票只能在车站售票窗口办理改签"
+        ],
+        "limitations": [
+          "限可改签票，不能凭订单号保证受理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实剩余时间和运力",
+        "持对应证件找窗口"
+      ],
+      "actionable_steps_en": [
+        "Check time and seat availability",
+        "Take the required documents to the window"
+      ],
+      "pitfalls_or_warnings": [
+        "限可改签票，不能凭订单号保证受理"
+      ],
+      "structured_facts": {
+        "scope": "现金支付的国铁票只能在车站售票窗口办理改签",
+        "rule": "代办须出示代办人有效身份证件和旅客购票所用有效身份证件"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "现金支付的国铁票只能在车站售票窗口办理改签。代办须出示代办人有效身份证件和旅客购票所用有效身份证件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "中国铁路",
+        "12306",
+        "现金购票"
+      ]
+    },
+    {
+      "id": "cdx_t17.transport.rail_redirect",
+      "domain": "transport",
+      "subtopic": "rail_bags",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "改到站后已装车的铁路行李如何续运",
+      "title_en": "Redirecting bags already loaded on a train",
+      "summary_zh": "普通改到站须开车前48小时以上并同步变更或取消托运，行李变更限一次且新到站须办理行李。已装运再改到站原行李运费不退，另收原到站至新到站运费。",
+      "summary_en": "For a standard destination change at least 48 hours ahead, update or cancel checked baggage too. One baggage change is allowed to a handling station. Once shipped, the old freight charge stands and the onward leg costs extra.",
+      "applicability": {
+        "who": "持国铁正式行李票者",
+        "when": "变更客票到站时",
+        "conditions": [
+          "普通改到站须开车前48小时以上并同步变更或取消托运，行李变更限一次且新到站须办理行李"
+        ],
+        "limitations": [
+          "不适用柜存或快递"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查新站有无行包业务",
+        "拿行李票核对装运状态再改"
+      ],
+      "actionable_steps_en": [
+        "Check baggage handling at the new station",
+        "Confirm dispatch status with the baggage ticket"
+      ],
+      "pitfalls_or_warnings": [
+        "不适用柜存或快递"
+      ],
+      "structured_facts": {
+        "scope": "普通改到站须开车前48小时以上并同步变更或取消托运，行李变更限一次且新到站须办理行李",
+        "rule": "已装运再改到站原行李运费不退，另收原到站至新到站运费"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "普通改到站须开车前48小时以上并同步变更或取消托运，行李变更限一次且新到站须办理行李。已装运再改到站原行李运费不退，另收原到站至新到站运费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国铁托运",
+        "变更到站"
+      ]
+    },
+    {
+      "id": "cdx_t17.transport.rail_overdue",
+      "domain": "transport",
+      "subtopic": "rail_bags",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "铁路行李已逾期但人要继续走",
+      "title_en": "Onward travel when rail baggage is overdue",
+      "summary_zh": "行李已逾期且需继续旅行，凭新购车票及原行李票号申请免费转运到新到站。铁路开新行李票，免费转运后不再支付逾期违约金。",
+      "summary_en": "If baggage is overdue and you must continue, show the new rail ticket and original baggage ticket number to request free forwarding and a new baggage ticket. Free forwarding excludes a late-delivery penalty payment.",
+      "applicability": {
+        "who": "正式铁路托运人",
+        "when": "超过运到期限需续程",
+        "conditions": [
+          "行李已逾期且需继续旅行，凭新购车票及原行李票号申请免费转运到新到站"
+        ],
+        "limitations": [
+          "未过运到期限不能直接套用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实运到期限",
+        "要求办理转运并保留新行李票"
+      ],
+      "actionable_steps_en": [
+        "Confirm the delivery deadline",
+        "Request forwarding and retain the new receipt"
+      ],
+      "pitfalls_or_warnings": [
+        "未过运到期限不能直接套用"
+      ],
+      "structured_facts": {
+        "scope": "行李已逾期且需继续旅行，凭新购车票及原行李票号申请免费转运到新到站",
+        "rule": "铁路开新行李票，免费转运后不再支付逾期违约金"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "行李已逾期且需继续旅行，凭新购车票及原行李票号申请免费转运到新到站。铁路开新行李票，免费转运后不再支付逾期违约金。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国铁行李票",
+        "逾期行李"
+      ]
+    },
+    {
+      "id": "cdx_t17.transport.rail_collect",
+      "domain": "transport",
+      "subtopic": "rail_bags",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "改走别站后请人代领铁路行李",
+      "title_en": "Collecting rail baggage for a traveller at another station",
+      "summary_zh": "铁路托运行李代领须出示旅客购票所用有效身份证件和代领人的有效身份证件。短少异状应领取时提出，检查有损失时由铁路编制行包记录交旅客。",
+      "summary_en": "The collector needs both their valid ID and the traveller’s valid ID used at purchase. Report shortages or irregularities at collection and obtain the railway’s baggage record if loss is found.",
+      "applicability": {
+        "who": "铁路托运行李代领人",
+        "when": "收货时",
+        "conditions": [
+          "铁路托运行李代领须出示旅客购票所用有效身份证件和代领人的有效身份证件"
+        ],
+        "limitations": [
+          "普通寄存柜另办，行包记录不等于获赔"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先联系行包房确认证件",
+        "当场验货并保留记录"
+      ],
+      "actionable_steps_en": [
+        "Confirm documents with the baggage office",
+        "Inspect on collection and keep the record"
+      ],
+      "pitfalls_or_warnings": [
+        "普通寄存柜另办，行包记录不等于获赔"
+      ],
+      "structured_facts": {
+        "scope": "铁路托运行李代领须出示旅客购票所用有效身份证件和代领人的有效身份证件",
+        "rule": "短少异状应领取时提出，检查有损失时由铁路编制行包记录交旅客"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "铁路托运行李代领须出示旅客购票所用有效身份证件和代领人的有效身份证件。短少异状应领取时提出，检查有损失时由铁路编制行包记录交旅客。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "行包房",
+        "代领行李"
+      ]
+    }
+  ]
+}

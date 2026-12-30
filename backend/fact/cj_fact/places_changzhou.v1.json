@@ -3,6 +3,277 @@
   "city": "changzhou",
   "places": [
     {
+      "id": "pl_czh_changzhou_benniu_tax_refund",
+      "city": "changzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "常州奔牛国际机场离境退税口岸服务",
+      "name_en": "Changzhou Benniu Int'l Airport Departure Tax Refund",
+      "aliases_zh": [
+        "奔牛机场离境退税口岸",
+        "常州机场离境退税"
+      ],
+      "aliases_en": [
+        "CZX Departure Tax Refund Service"
+      ],
+      "address_zh": "江苏省常州市新北区常州奔牛国际机场国际出发离境退税区",
+      "address_en": "Int'l Departures Tax Refund Zone, Changzhou Benniu Int'l Airport, Xinbei District, Changzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "新北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://czjc.changzhou.gov.cn/html/czjc/2025/LFIJKLOF_0612/45022.html",
+          "https://wsb.changzhou.gov.cn/html/wsb/2026/AIAJQMPI_0820/9370.html"
+        ]
+      },
+      "official_url": "https://czjc.changzhou.gov.cn/html/czjc/2025/LFIJKLOF_0612/45022.html",
+      "sources": [
+        "https://czjc.changzhou.gov.cn/html/czjc/2025/LFIJKLOF_0612/45022.html",
+        "https://wsb.changzhou.gov.cn/html/wsb/2026/AIAJQMPI_0820/9370.html",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "窗口开放时段随国际航班时刻动态调整。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "常州奔牛国际机场境外旅客离境退税口岸验核服务",
+      "intro_short_en": "Departure tax-refund verification service at Changzhou Benniu Airport (CZX).",
+      "intro_long_zh": "常州奔牛国际机场官方公示《境外旅客离境退税指南》，衔接江南环球港等市内备案退税商店（起退点降至200元），为符合条件的境外旅客离境提供海关验核与退税办理指引；机场亦针对外籍团组优化出入境通道服务。",
+      "intro_long_en": "Changzhou Benniu International Airport publishes an official departure tax-refund guide linking city tax-free stores such as Jiangnan Global Harbor (200 CNY threshold) with outbound airport verification for eligible overseas travelers.",
+      "services_zh": "境外旅客购物离境退税海关验核与办理指引（起退点200元，须持护照与未启用商品）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changzhou_benniu_tax_refund); 常州奔牛国际机场官网2025-06离境退税指南公告及常州外事网2026-08报道核实口岸退税服务与200元起退点"
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_first_peoples_hospital",
+      "city": "changzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "常州市第一人民医院（涉外与急诊就医导航）",
+      "name_en": "Changzhou First People's Hospital (Foreigner & ER Guide)",
+      "aliases_zh": [
+        "常州一院",
+        "苏州大学附属第三医院"
+      ],
+      "aliases_en": [
+        "The First People's Hospital of Changzhou",
+        "Third Affiliated Hospital of Soochow University"
+      ],
+      "address_zh": "江苏省常州市天宁区局前街185号",
+      "address_en": "No. 185 Juqian Street, Tianning District, Changzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "天宁区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jsnews.jschina.com.cn/cz/a/202207/t20220728_3044501.shtml",
+          "https://lxszs.jsut.edu.cn/6360/list.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://zfcg.changzhou.gov.cn/html/ns/class_fscg_zbgg/253802242579057.html",
+        "https://lxszs.jsut.edu.cn/6360/list.htm",
+        "https://jsnews.jschina.com.cn/cz/a/202207/t20220728_3044501.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；高新院区尚在建设阶段，当前主院区以局前街185号为准；危急情况请优先拨打120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "常州主力三甲公立综合医院涉外就医导航（急救120）",
+      "intro_short_en": "Changzhou's primary Grade-3A public hospital for foreign visitors; dial 120 in crisis.",
+      "intro_long_zh": "常州市第一人民医院为集医、教、研为一体的三级甲等综合性公立医院，位于天宁区局前街185号，总机0519-68870000。市政协调研显示该院承接常州主要公立医院近七成境外人员就诊量，是外籍人士首选就医导航点；紧急情况请直拨120。",
+      "intro_long_en": "Located at 185 Juqian Street in Tianning District (tel: 0519-68870000), Changzhou First People's Hospital is a Grade-3A public general hospital handling roughly 69% of foreign patient visits among Changzhou's major public hospitals. Dial 120 for emergencies.",
+      "services_zh": "国家三甲公立医院涉外及急诊就医地址与总机导航（0519-68870000）；急救直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changzhou_first_peoples_hospital); 常州市政府采购网2026-12公告核实三级甲等资质，江苏理工留学生就医指南核实局前街185号与0519-68870000，中国江苏网核实69.2%涉外占比；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_grand_theatre",
+      "city": "changzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "常州大剧院（常州保利大剧院）",
+      "name_en": "Changzhou Grand Theatre (Poly Grand Theatre)",
+      "aliases_zh": [
+        "常州保利大剧院"
+      ],
+      "aliases_en": [
+        "Changzhou Poly Grand Theatre"
+      ],
+      "address_zh": "江苏省常州市新北区市民广场片区（常州大剧院）",
+      "address_en": "Civic Square Area, Xinbei District, Changzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "新北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wglj.changzhou.gov.cn/index.php?c=phone&a=show&id=91952&catid=12252",
+        "https://scjgj.changzhou.gov.cn/content/suitable/show?id=24585&catid=14543"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "市场监管局报道页脚地址属监管局自身，故未套用该门牌号，按片区如实标注。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "常州核心专业大剧院，汇聚国内外重磅舞剧话剧与音乐会",
+      "intro_short_en": "Changzhou's premier performing arts venue staging dance dramas, plays, and concerts.",
+      "intro_long_zh": "由常州市保利大剧院管理有限公司运营，是常州举办高雅艺术演出的核心地标。剧场常态化推出周年庆与“艺彩江南”演出季，承接舞剧《牡丹亭》等国家级重点巡演及艺术工作坊，并以行业首创的观演礼仪手势操闻名。",
+      "intro_long_en": "Operated by Changzhou Poly Grand Theatre Management, this flagship arts hub hosts touring dance dramas such as The Peony Pavilion, plays, concerts, and public arts workshops, and is known nationally for pioneering standardized audience-etiquette service.",
+      "booking": "required",
+      "booking_channel_zh": "常州大剧院官方公众号/保利票务官方渠道实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changzhou_grand_theatre); 常州市文旅局与市场监管局2026年官方报道核实运营方、演艺剧目与礼仪服务标准；未核剧院精确门牌故留片区"
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_jiangnan_global_harbor",
+      "city": "changzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "江南环球港（常州首家综合体离境退税商店）",
+      "name_en": "Jiangnan Global Harbor (Changzhou's First Tax-Refund Mall)",
+      "aliases_zh": [
+        "常州江南环球港",
+        "环球港"
+      ],
+      "aliases_en": [
+        "Global Harbor Changzhou",
+        "Changzhou Jiangnan Global Harbor"
+      ],
+      "address_zh": "江苏省常州市新北区通江中路596-598号、衡山路58号",
+      "address_en": "No. 596-598 Middle Tongjiang Road & No. 58 Hengshan Road, Xinbei District, Changzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "新北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://wsb.changzhou.gov.cn/html/wsb/2026/AIAJQMPI_0820/9370.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://wsb.changzhou.gov.cn/html/wsb/2026/AIAJQMPI_0820/9370.html",
+        "https://wglj.changzhou.gov.cn/index.php?c=phone&a=show&id=81403&catid=12251",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "营业时间以商场当日官方公告为准；具体退税专柜名单可通过全国离境退税综合信息服务平台查询。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "常州首家综合体离境退税商店与国家3A级文旅商圈",
+      "intro_short_en": "Changzhou's first departure tax-refund mega-mall and 3A-rated leisure complex.",
+      "intro_long_zh": "位于常州新北区通江中路596-598号、衡山路58号的江南环球港为国家AAA级旅游景区及常州首家综合体离境退税商店，起退点降至200元，结合常州重点商户境外银行卡受理体系，便于境外游客一站式购物与休闲。",
+      "intro_long_en": "Located at 596-598 Middle Tongjiang Rd and 58 Hengshan Rd in Xinbei District, Jiangnan Global Harbor is a 3A-rated commercial-tourism complex and Changzhou's first departure tax-refund mall (200 CNY threshold), offering foreign-card-friendly shopping and dining.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changzhou_jiangnan_global_harbor); 常州外事网2026-08报道核实全市首家综合体离境退税商店及200元起退点，常州文旅局2026-10名录核实AAA等级与精确门牌地址"
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_longcheng_comb_museum",
+      "city": "changzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "常州市龙城梳篦博物馆（常州梳篦厂非遗展销基地）",
+      "name_en": "Changzhou Longcheng Comb Museum & Craft Hall",
+      "aliases_zh": [
+        "常州梳篦厂",
+        "常州梳篦博物馆",
+        "宫梳名篦展示馆"
+      ],
+      "aliases_en": [
+        "Changzhou Comb Factory Heritage Hall",
+        "Longcheng Comb Museum"
+      ],
+      "address_zh": "江苏省常州市钟楼区勤业路17号（常州梳篦厂有限公司内）",
+      "address_en": "No. 17 Qinye Road (inside Changzhou Comb Factory Co., Ltd.), Zhonglou District, Changzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "钟楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://mus.museum.cn/museum/07546d28-f461-4ccb-8f56-5eb5592d9914",
+      "sources": [
+        "https://mus.museum.cn/museum/07546d28-f461-4ccb-8f56-5eb5592d9914",
+        "https://dag.changzhou.gov.cn/html/daj/2015/JCQQKMNE_0423/14299.html",
+        "https://www.xhby.net/content/s665576bae4b088b84a0c2b1a.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "中国博物馆协会全国博物馆名录公示咨询热线13601505786，每周一闭馆，免费入馆。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中华老字号常州梳篦厂内国家级非遗展馆与手作展销地",
+      "intro_short_en": "Time-honored Changzhou comb factory housing a national heritage museum & craft hall.",
+      "intro_long_zh": "设于中华老字号常州梳篦厂有限公司内（钟楼区勤业路17号），为国家AA级旅游景区。分历史文化与工艺制作两区，呈现1600余年“宫梳名篦”文化及73道篦箕、28道木梳工序，支持游客动手体验与选购原厂非遗梳篦。",
+      "intro_long_en": "Housed inside the China Time-Honored Changzhou Comb Factory at 17 Qinye Rd, this AA-rated craft venue showcases 1,600 years of national intangible heritage—featuring 73 fine-tooth comb steps and 28 wooden comb steps—with hands-on workshops and authentic factory craft retail.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changzhou_longcheng_comb_museum); 全国博物馆平台与常州市档案馆核实勤业路17号地址、常州梳篦厂中华老字号资质、国家级非遗与73/28道工序"
+      }
+    },
+    {
       "id": "pl_czh_changzhou_marriott",
       "city": "changzhou",
       "category": "hotel",
@@ -77,6 +348,53 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_mixc",
+      "city": "changzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "常州万象城",
+      "name_en": "The MixC Changzhou",
+      "aliases_zh": [
+        "华润常州万象城"
+      ],
+      "aliases_en": [
+        "Changzhou MixC"
+      ],
+      "address_zh": "江苏省常州市天宁区茶山街道中吴大道与和平中路交会处",
+      "address_en": "Intersection of Zhongwu Avenue & Middle Heping Road, Chashan Subdistrict, Tianning District, Changzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "天宁区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cztn.gov.cn/html/cztn/2024/KPJEPPKQ_0531/188546.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "天宁区政府官网核实交会处区位，未公示唯一门牌号与固定营业时段。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "天宁区15万方潮流购物中心，汇集超350家品牌与屋顶茶园",
+      "intro_short_en": "Modern 150,000-sqm mall with 350+ brands, city first-stores, and rooftop tea garden.",
+      "intro_long_zh": "2024年5月30日开业，坐落于天宁区中吴大道与和平中路交会处，商业面积约15万平方米。汇聚超350家品牌（含超100家常州首店）及HOKA、SAUCONY、KAILAS等独家户外运动组合，并以古贡茶文化打造千平空中屋顶茶园。",
+      "intro_long_en": "Opened on May 30, 2024 at Zhongwu Ave and Middle Heping Rd in Tianning District, this 150,000-sqm flagship mall brings together over 350 brands—including 100+ Changzhou first-stores and major outdoor labels—alongside a 1,000-sqm rooftop tea garden inspired by local tea heritage.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changzhou_mixc); 常州市天宁区人民政府官网2024-05开业通报核实区位、15万方规模、350+品牌与屋顶茶园"
       }
     },
     {
@@ -157,6 +475,61 @@
       }
     },
     {
+      "id": "pl_czh_changzhou_oriental_salt_lake",
+      "city": "changzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "东方盐湖城·道天下景区（含《逍遥游》实景演出）",
+      "name_en": "Oriental Salt Lake Resort (Dao Tianxia & Live Show)",
+      "aliases_zh": [
+        "茅山东方盐湖城",
+        "东方盐湖城"
+      ],
+      "aliases_en": [
+        "Maoshan Oriental Salt Lake Resort"
+      ],
+      "address_zh": "江苏省常州市金坛区薛埠镇访仙路9号",
+      "address_en": "No. 9 Fangxian Road, Xuebu Town, Jintan District, Changzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "金坛区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wglj.changzhou.gov.cn/index.php?c=phone&a=show&id=81403&catid=12251",
+        "https://www.changzhou.gov.cn/ns_news/138176835112501",
+        "https://wglj.changzhou.gov.cn/content/suitable/show?id=91661&catid=12251"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "景区设有银龄服务站、女性仙侠服务站及儿童防丢手环服务，具体票价与演出时段以景区当日公告为准。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "金坛茅山4A级仙侠国风演艺小镇与3D水幕秀《逍遥游》",
+      "intro_short_en": "4A Taoist-culture resort at Mt. Maoshan featuring the Xiaoyaoyou water-screen show.",
+      "intro_long_zh": "位于常州金坛区薛埠镇访仙路9号，为国家4A级旅游景区，入选江苏省文旅消费热力观察优秀案例。景区融合道家文化、金坛刻纸与巨村舞龙等非遗活态演艺，夜间《逍遥游》3D山水实景水幕秀累计吸引近150万人次观看。",
+      "intro_long_en": "Situated at 9 Fangxian Rd in Jintan District, this 4A cultural resort blends Taoist heritage, Jintan paper-cutting, and street performances with Xiaoyaoyou, an evening 3D water-screen outdoor spectacle seen by nearly 1.5 million visitors.",
+      "booking": "recommended",
+      "booking_channel_zh": "东方盐湖城官方公众号或景区游客中心购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changzhou_oriental_salt_lake); 常州市政府及市文旅局2026年三篇官方页面核实4A等级、访仙路9号地址、省级案例与《逍遥游》演出"
+      }
+    },
+    {
       "id": "pl_czh_changzhou_station",
       "city": "changzhou",
       "category": "hub",
@@ -231,6 +604,152 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_tourism_shuttle_hub",
+      "city": "changzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "常州客运中心“常享游”旅游直通车集散服务",
+      "name_en": "Changzhou Coach Hub & Changxiangyou Tourist Shuttle",
+      "aliases_zh": [
+        "常州旅游直通车集散点",
+        "常州汽车站城市候机楼与直通车"
+      ],
+      "aliases_en": [
+        "Changzhou Tourist Distribution Shuttle Hub"
+      ],
+      "address_zh": "江苏省常州市天宁区常州客运中心（常州火车站地下出站口设直连引导标识）",
+      "address_en": "Changzhou Coach Center (direct signage from Changzhou Railway Station underground exit), Tianning District, Changzhou",
+      "address_source": null,
+      "district_zh": "天宁区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://rd.changzhou.gov.cn/html/rd/2024/OPAMJQAB_1030/34411.html",
+        "https://jtj.changzhou.gov.cn/index.php?c=phone&a=show&id=221970&catid=14594"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "文旅咨询及投诉联动“文旅+12345”热线。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "火车站直连客运集散枢纽，开通4条主力景区旅游直通车",
+      "intro_short_en": "Official shuttle hub by Changzhou Station linking 4 major suburban scenic routes.",
+      "intro_long_zh": "依托常州客运中心（常州汽车站，含城市候机楼）与全域旅游智慧平台“常享游”运行，常州火车站地下出站口设有大字专属引导标识线。旺季开通溧阳、金坛、太湖湾、舜山4条旅游直通车，串联天目湖山水园、东方盐湖城等主力景区。",
+      "intro_long_en": "Operating from Changzhou Coach Center (connected via wayfinding from Changzhou Railway Station's underground exit) alongside the Changxiangyou tourism platform, four seasonal direct tourist shuttle routes link Tianmu Lake, Oriental Salt Lake Resort, Taihu Bay, and Shunshan.",
+      "services_zh": "“常享游”景区旅游直通车集散换乘（溧阳/金坛/太湖湾/舜山线）、城市候机楼指引、文旅+12345咨询",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_changzhou_tourism_shuttle_hub); 常州市人大网与常州市交通运输局官方页面核实常州客运中心直通车起点、火车站地下引导标识与4条景区专线"
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_w15t_czx_dispatch",
+      "city": "changzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "常州机场顺丰智能自助寄件柜",
+      "name_en": "Changzhou Airport SF Self-service Shipping Kiosk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "常州国际机场候机大厅安检入口处智能自助寄件柜",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://czjc.changzhou.gov.cn/html/czjc/2023/CJOMKLOK_0814/43887.html",
+      "sources": [
+        "https://czjc.changzhou.gov.cn/html/czjc/2023/CJOMKLOK_0814/43887.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可扫码咨询符合寄递要求的物品寄出服务。",
+      "intro_short_en": "Check shipping eligibility at the self-service kiosk near security.",
+      "intro_long_zh": "可扫码咨询符合寄递要求的物品寄出服务。寄件与短时存包不同。受限物品须经安检人员及承运方确认是否可寄。",
+      "intro_long_en": "Check shipping eligibility at the self-service kiosk near security. This is for shipping, not temporary storage. Staff must confirm whether an item can be mailed.",
+      "services_zh": "可扫码咨询符合寄递要求的物品寄出服务。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_czh_changzhou_w15t_czx_lost",
+      "city": "changzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "常州国际机场失物招领问询处",
+      "name_en": "Changzhou Airport Lost Property Enquiry Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "常州国际机场航站楼出发厅二楼安检外问询处",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://czjc.changzhou.gov.cn/html/czjc/2019/NQJKKLPM_0919/6406.html",
+      "sources": [
+        "https://czjc.changzhou.gov.cn/html/czjc/2019/NQJKKLPM_0919/6406.html",
+        "https://czjc.changzhou.gov.cn/html/czjc/2026/JPICKQHA_1215/45400.html",
+        "https://czjc.changzhou.gov.cn/html/czjc/2025/KHCHKLPA_0623/45034.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "二楼问询处可报失或核对已移交物品。",
+      "intro_short_en": "Ask the level 2 departures information desk about lost property before security.",
+      "intro_long_zh": "二楼问询处可报失或核对已移交物品。先核实是否移交，准备说明特征与遗失地点。未用旧通告推定今日具体开放时间。",
+      "intro_long_en": "Ask the level 2 departures information desk about lost property before security. Describe the item and where it was lost. Confirm current staffing and handover first.",
+      "services_zh": "二楼问询处可报失或核对已移交物品。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
       }
     },
     {

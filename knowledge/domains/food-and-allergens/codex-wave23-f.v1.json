@@ -1,0 +1,1016 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave23-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f24.food_and_allergens.baiweizhai-peace",
+      "tags": [
+        "南京",
+        "Nanjing",
+        "鸡鸣寺百味斋平安素面",
+        "Baiweizhai Peace Noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "南京｜鸡鸣寺百味斋平安素面",
+      "title_en": "Nanjing · Baiweizhai Peace Noodles",
+      "summary_zh": "南京地方志介绍鸡鸣寺豁蒙楼百味斋平安素面，浇头列黄豆芽、香菇、黄花菜、莲藕和木耳等。汤底及面团用料要另外确认。",
+      "summary_en": "The Nanjing profile lists soybean sprouts, shiitake, daylily, lotus root and wood ear on Ping’an vegetarian noodles at Baiweizhai in Huomeng Building, Jiming Temple. Check the broth and dough separately.",
+      "applicability": {
+        "who": "核实早餐或素食成分的旅客",
+        "when": "下单前",
+        "conditions": [
+          "南京 · 鸡鸣寺百味斋平安素面",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "寺院场景与素面名不能排除大豆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我需要避开大豆，黄豆芽是预先炒在浇头里的吗？汤里还放了豆制品吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “I avoid soy. Are the soybean sprouts cooked into the topping? Are there soy ingredients in the broth?”",
+        "Show staff in Chinese: \"我需要避开大豆，黄豆芽是预先炒在浇头里的吗？汤里还放了豆制品吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "寺院场景与素面名不能排除大豆。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "南京",
+        "venue_or_area_en": "Nanjing",
+        "source_scope": "published_dish",
+        "item_zh": "鸡鸣寺百味斋平安素面",
+        "item_en": "Baiweizhai Peace Noodles",
+        "documented_components_zh": [
+          "鸡鸣寺豁蒙楼百味斋平安素面浇头列黄豆芽",
+          "还列香菇和莲藕等，汤底细节未给"
+        ],
+        "show_staff_zh": "我需要避开大豆，黄豆芽是预先炒在浇头里的吗？汤里还放了豆制品吗？",
+        "staff_question_en": "I avoid soy. Are the soybean sprouts cooked into the topping? Are there soy ingredients in the broth?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "我需要避开大豆，黄豆芽是预先炒在浇头里的吗",
+          "汤里还放了豆制品吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://dfz.nanjing.gov.cn/gzdt/202412/t20241203_5024586.html",
+          "tier": "S1",
+          "publisher": "南京市地方志工作办公室",
+          "excerpt": "鸡鸣寺豁蒙楼百味斋平安素面浇头列黄豆芽，还列香菇和莲藕等，汤底细节未给。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f24.food_and_allergens.linggu-vegetarian-stock",
+      "tags": [
+        "南京",
+        "Nanjing",
+        "灵谷山房素面",
+        "Linggu Shanfang vegetarian noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "南京｜灵谷山房素面",
+      "title_en": "Nanjing · Linggu Shanfang vegetarian noodles",
+      "summary_zh": "南京地方志称灵谷山房以多种菌菇蔬菜调汤，不用味精和鸡精。浇头有素鸡、青菜和香菇，素鸡配料未列。",
+      "summary_en": "The guide says the broth uses mushrooms and vegetables without added MSG seasoning or chicken bouillon powder. Toppings include mock chicken, greens and shiitake.",
+      "applicability": {
+        "who": "核实早餐或素食成分的旅客",
+        "when": "下单前",
+        "conditions": [
+          "南京 · 灵谷山房素面",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "仅为文中做法，不能理解为无天然谷氨酸或素鸡成分已知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天还用菌菇蔬菜汤吗？素鸡用什么做的？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is today's broth still made with mushrooms and vegetables? What is the mock chicken made from?”",
+        "Show staff in Chinese: \"今天还用菌菇蔬菜汤吗？素鸡用什么做的？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅为文中做法，不能理解为无天然谷氨酸或素鸡成分已知。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "南京",
+        "venue_or_area_en": "Nanjing",
+        "source_scope": "published_dish",
+        "item_zh": "灵谷山房素面",
+        "item_en": "Linggu Shanfang vegetarian noodles",
+        "documented_components_zh": [
+          "示例汤用菌菇蔬菜，不用味精和鸡精",
+          "另有素鸡、青菜和香菇浇头"
+        ],
+        "show_staff_zh": "今天还用菌菇蔬菜汤吗？素鸡用什么做的？",
+        "staff_question_en": "Is today's broth still made with mushrooms and vegetables? What is the mock chicken made from?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天还用菌菇蔬菜汤吗",
+          "素鸡用什么做的"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://dfz.nanjing.gov.cn/gzdt/202412/t20241203_5024586.html",
+          "tier": "S1",
+          "publisher": "南京市地方志工作办公室",
+          "excerpt": "示例汤用菌菇蔬菜，不用味精和鸡精，另有素鸡、青菜和香菇浇头。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f24.food_and_allergens.liuchangxing-celery",
+      "tags": [
+        "南京",
+        "Nanjing",
+        "刘长兴素什锦面",
+        "Liuchangxing mixed vegetable noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "南京｜刘长兴素什锦面",
+      "title_en": "Nanjing · Liuchangxing mixed vegetable noodles",
+      "summary_zh": "刘长兴的浇头示例除黄豆芽和香干丝，还列蒲芹、酱瓜丝、笋丝等。问忌口时要说清是什锦浇头。",
+      "summary_en": "The listed mixed topping includes celery, pickled melon strips, bamboo shoots, soybean sprouts and dried tofu strips. Ask about the mix before it is ladled over the noodles.",
+      "applicability": {
+        "who": "核实早餐或素食成分的旅客",
+        "when": "下单前",
+        "conditions": [
+          "南京 · 刘长兴素什锦面",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "只适用刘长兴示例，不套用绿柳居同名浇头。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“素什锦里放蒲芹和香干丝吗？今天是整锅拌好的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the mixed topping include celery and dried tofu? Is it premixed today?”",
+        "Show staff in Chinese: \"素什锦里放蒲芹和香干丝吗？今天是整锅拌好的吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "只适用刘长兴示例，不套用绿柳居同名浇头。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "南京",
+        "venue_or_area_en": "Nanjing",
+        "source_scope": "published_dish",
+        "item_zh": "刘长兴素什锦面",
+        "item_en": "Liuchangxing mixed vegetable noodles",
+        "documented_components_zh": [
+          "浇头包括蒲芹和酱瓜丝",
+          "另列黄豆芽和香干丝"
+        ],
+        "show_staff_zh": "素什锦里放蒲芹和香干丝吗？今天是整锅拌好的吗？",
+        "staff_question_en": "Does the mixed topping include celery and dried tofu? Is it premixed today?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "素什锦里放蒲芹和香干丝吗",
+          "今天是整锅拌好的吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://dfz.nanjing.gov.cn/gzdt/202412/t20241203_5024586.html",
+          "tier": "S1",
+          "publisher": "南京市地方志工作办公室",
+          "excerpt": "浇头包括蒲芹和酱瓜丝，另列黄豆芽和香干丝。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f24.food_and_allergens.pidu-soup",
+      "tags": [
+        "南京",
+        "Nanjing",
+        "南京皮肚面",
+        "Nanjing pidu noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "南京｜南京皮肚面",
+      "title_en": "Nanjing · Nanjing pidu noodles",
+      "summary_zh": "资料示例以大骨和老鸡煨汤，可加猪肝、肉丝、煎蛋或蔬菜等。只选青菜不能把已有的汤底改成素汤。",
+      "summary_en": "One documented broth uses bones and mature chicken. Choices include pork liver, shredded meat, fried egg and vegetables. Vegetable toppings alone do not make this broth vegetarian.",
+      "applicability": {
+        "who": "核实早餐或素食成分的旅客",
+        "when": "下单前",
+        "conditions": [
+          "南京 · 南京皮肚面",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "地方示例未指明大骨种类或保证素汤可选。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“去掉皮肚和肉以后，汤还是老鸡大骨汤吗？有单独素汤吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “If I skip the pidu and meat, is the stock still chicken and bone broth? Is separate vegetable stock available?”",
+        "Show staff in Chinese: \"去掉皮肚和肉以后，汤还是老鸡大骨汤吗？有单独素汤吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "地方示例未指明大骨种类或保证素汤可选。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "南京",
+        "venue_or_area_en": "Nanjing",
+        "source_scope": "published_dish",
+        "item_zh": "南京皮肚面",
+        "item_en": "Nanjing pidu noodles",
+        "documented_components_zh": [
+          "示例汤以大骨老鸡煨制",
+          "可选配料包括猪肝、煎蛋和蔬菜"
+        ],
+        "show_staff_zh": "去掉皮肚和肉以后，汤还是老鸡大骨汤吗？有单独素汤吗？",
+        "staff_question_en": "If I skip the pidu and meat, is the stock still chicken and bone broth? Is separate vegetable stock available?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "去掉皮肚和肉以后，汤还是老鸡大骨汤吗",
+          "有单独素汤吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://dfz.nanjing.gov.cn/gzdt/202412/t20241203_5024586.html",
+          "tier": "S1",
+          "publisher": "南京市地方志工作办公室",
+          "excerpt": "示例汤以大骨老鸡煨制，可选配料包括猪肝、煎蛋和蔬菜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f24.food_and_allergens.suiyuan-mock-chicken",
+      "tags": [
+        "深圳齐善",
+        "Qishan, Shenzhen",
+        "随缘素鸡",
+        "Suiyuan mock chicken"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_heritage",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳齐善｜随缘素鸡",
+      "title_en": "Qishan, Shenzhen · Suiyuan mock chicken",
+      "summary_zh": "品牌传统做法列干腐竹、自制豆粉、澄面、豉油等，混成浆料后用鸡形模具蒸煮。外形不能说明配方只有豆制品。",
+      "summary_en": "The brand archive lists dried bean curd sticks, bean flour, starch called chengmian and soy sauce. The mixture is steamed in a chicken mould. Check the actual packet for the grain source.",
+      "applicability": {
+        "who": "核实早餐或素食成分的旅客",
+        "when": "下单前",
+        "conditions": [
+          "深圳齐善 · 随缘素鸡",
+          "限品牌档案所载做法，须核实当店配方"
+        ],
+        "limitations": [
+          "历史工艺不代表手上包装，不凭澄面一词断言这一批的麸质含量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“可以看这批随缘素鸡的澄面、豉油配料和小麦提示吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I see this batch’s starch and soy sauce ingredients and wheat statement?”",
+        "Show staff in Chinese: \"可以看这批随缘素鸡的澄面、豉油配料和小麦提示吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "历史工艺不代表手上包装，不凭澄面一词断言这一批的麸质含量。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "深圳齐善",
+        "venue_or_area_en": "Qishan, Shenzhen",
+        "source_scope": "heritage",
+        "item_zh": "随缘素鸡",
+        "item_en": "Suiyuan mock chicken",
+        "documented_components_zh": [
+          "档案列腐竹豆粉以及澄面豉油",
+          "混浆后入鸡形模具蒸煮"
+        ],
+        "show_staff_zh": "可以看这批随缘素鸡的澄面、豉油配料和小麦提示吗？",
+        "staff_question_en": "Can I see this batch’s starch and soy sauce ingredients and wheat statement?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "可以看这批随缘素鸡的澄面、豉油配料和小麦提示吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/07831aef2f6341a8abb3544d7a75c340",
+          "tier": "S1",
+          "publisher": "商务部老字号数字博物馆",
+          "excerpt": "档案列腐竹豆粉以及澄面豉油，混浆后入鸡形模具蒸煮。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f24.food_and_allergens.dongwushan-rings",
+      "tags": [
+        "杭州富阳",
+        "Fuyang, Hangzhou",
+        "东坞山炸响铃",
+        "Dongwushan fried rings"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "杭州富阳｜东坞山炸响铃",
+      "title_en": "Fuyang, Hangzhou · Dongwushan fried rings",
+      "summary_zh": "富阳资料把炸响铃和素烧鹅都列入东坞山豆腐皮开发的素食产品。只说明这一系列，不能凭炸响铃三字判断其他餐馆的馅。",
+      "summary_en": "Fuyang describes fried rings and mock roast goose among vegetarian products based on Dongwushan tofu skin. A menu elsewhere needs a separate filling check.",
+      "applicability": {
+        "who": "核实早餐或素食成分的旅客",
+        "when": "下单前",
+        "conditions": [
+          "杭州富阳 · 东坞山炸响铃",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "未提供所有同名菜的馅、油或共锅资料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是东坞山豆腐皮的素食款吗？里面包了什么，用什么油炸？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this the vegetarian Dongwushan tofu-skin version? What is inside and what oil is used?”",
+        "Show staff in Chinese: \"这是东坞山豆腐皮的素食款吗？里面包了什么，用什么油炸？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未提供所有同名菜的馅、油或共锅资料。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "杭州富阳",
+        "venue_or_area_en": "Fuyang, Hangzhou",
+        "source_scope": "regional_example",
+        "item_zh": "东坞山炸响铃",
+        "item_en": "Dongwushan fried rings",
+        "documented_components_zh": [
+          "东坞山系列以豆腐皮为主材",
+          "列炸响铃及素烧鹅两款素食产品"
+        ],
+        "show_staff_zh": "这是东坞山豆腐皮的素食款吗？里面包了什么，用什么油炸？",
+        "staff_question_en": "Is this the vegetarian Dongwushan tofu-skin version? What is inside and what oil is used?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这是东坞山豆腐皮的素食款吗",
+          "里面包了什么，用什么油炸"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2024-06/07/content_8741200.htm",
+          "tier": "S1",
+          "publisher": "杭州政协网",
+          "excerpt": "东坞山系列以豆腐皮为主材，列炸响铃及素烧鹅两款素食产品。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f24.food_and_allergens.gongdelin-festival",
+      "tags": [
+        "上海功德林",
+        "Gongdelin, Shanghai",
+        "功德林净素点心",
+        "Gongdelin seasonal vegetarian pastries"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海功德林｜功德林净素点心",
+      "title_en": "Gongdelin, Shanghai · Gongdelin seasonal vegetarian pastries",
+      "summary_zh": "上海文旅介绍把青团对应清明、粽子对应端午，净素苏式月饼对应中秋，重阳糕对应重阳。想买伴手礼应核对节令与具体包装。",
+      "summary_en": "Shanghai's guide pairs qingtuan with Qingming, zongzi with the Dragon Boat Festival, Suzhou-style vegetarian mooncakes with Mid-Autumn, and Chongyang cake with Double Ninth. Check seasonal stock and the specific label.",
+      "applicability": {
+        "who": "核实早餐或素食成分的旅客",
+        "when": "下单前",
+        "conditions": [
+          "上海功德林 · 功德林净素点心",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "未确认全年供应或每款配料，不作过敏原认证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天有哪款净素点心？可以看这盒的配料和共线提示吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which vegetarian pastries are available today? Can I see this box's ingredients and shared-line warnings?”",
+        "Show staff in Chinese: \"今天有哪款净素点心？可以看这盒的配料和共线提示吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认全年供应或每款配料，不作过敏原认证。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海功德林",
+        "venue_or_area_en": "Gongdelin, Shanghai",
+        "source_scope": "published_dish",
+        "item_zh": "功德林净素点心",
+        "item_en": "Gongdelin seasonal vegetarian pastries",
+        "documented_components_zh": [
+          "清明青团、端午粽子",
+          "中秋净素苏式月饼和重阳糕分属不同节令"
+        ],
+        "show_staff_zh": "今天有哪款净素点心？可以看这盒的配料和共线提示吗？",
+        "staff_question_en": "Which vegetarian pastries are available today? Can I see this box's ingredients and shared-line warnings?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天有哪款净素点心",
+          "可以看这盒的配料和共线提示吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.sh.gov.cn/wbzx/20261202/c798791b86a6432b94605ea42f91a84f.html",
+          "tier": "S1",
+          "publisher": "上海市文化和旅游局",
+          "excerpt": "清明青团、端午粽子，中秋净素苏式月饼和重阳糕分属不同节令。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f24.food_and_allergens.simetang-mianwo",
+      "tags": [
+        "武汉武昌",
+        "Wuchang, Wuhan",
+        "四美塘五谷面窝",
+        "Wugu Mianwo rice fritter"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉武昌｜四美塘五谷面窝",
+      "title_en": "Wuchang, Wuhan · Wugu Mianwo rice fritter",
+      "summary_zh": "武汉的五谷面窝介绍用粳米、黄豆和其他杂粮制浆，再加生姜、小葱。米浆不等于只含大米。",
+      "summary_en": "This Simetang fritter batter mixes rice, soybeans and other grains with ginger and spring onion. Check the full grain list.",
+      "applicability": {
+        "who": "核实早餐或素食成分的旅客",
+        "when": "下单前",
+        "conditions": [
+          "武汉武昌 · 四美塘五谷面窝",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "未列全部谷物与炸油，不能判断无麸质或净素。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“除了粳米和黄豆，还有哪些杂粮？小葱已经拌进浆里了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Besides rice and soybeans, which grains are in the batter? Is spring onion already mixed in?”",
+        "Show staff in Chinese: \"除了粳米和黄豆，还有哪些杂粮？小葱已经拌进浆里了吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未列全部谷物与炸油，不能判断无麸质或净素。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉武昌",
+        "venue_or_area_en": "Wuchang, Wuhan",
+        "source_scope": "published_dish",
+        "item_zh": "四美塘五谷面窝",
+        "item_en": "Wugu Mianwo rice fritter",
+        "documented_components_zh": [
+          "米浆列粳米和黄豆，另加杂粮",
+          "另有生姜小葱"
+        ],
+        "show_staff_zh": "除了粳米和黄豆，还有哪些杂粮？小葱已经拌进浆里了吗？",
+        "staff_question_en": "Besides rice and soybeans, which grains are in the batter? Is spring onion already mixed in?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "除了粳米和黄豆，还有哪些杂粮",
+          "小葱已经拌进浆里了吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+          "tier": "S1",
+          "publisher": "武汉市商务局（大成武昌）",
+          "excerpt": "米浆列粳米和黄豆，另加杂粮，另有生姜小葱。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f24.food_and_allergens.yan-jiguan",
+      "tags": [
+        "武汉武昌",
+        "Wuchang, Wuhan",
+        "严记鸡冠饺",
+        "Yan Ji jiguan dumpling"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉武昌｜严记鸡冠饺",
+      "title_en": "Wuchang, Wuhan · Yan Ji jiguan dumpling",
+      "summary_zh": "四美塘严记鸡冠饺外皮酥脆、内层松软，包肉馅。文章没有说明肉种，也没有把鸡冠列作配料。",
+      "summary_en": "Yan Ji’s fried dumpling has a crisp exterior, soft inner layer and meat filling. The profile identifies neither a meat species nor rooster comb as an ingredient.",
+      "applicability": {
+        "who": "核实早餐或素食成分的旅客",
+        "when": "下单前",
+        "conditions": [
+          "武汉武昌 · 严记鸡冠饺",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "不能推定肉源或炸锅隔离。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问今天的鸡冠饺是哪种肉馅？炸锅还炸别的东西吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which meat is in today's jiguan dumplings? What else uses that fryer?”",
+        "Show staff in Chinese: \"请问今天的鸡冠饺是哪种肉馅？炸锅还炸别的东西吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能推定肉源或炸锅隔离。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉武昌",
+        "venue_or_area_en": "Wuchang, Wuhan",
+        "source_scope": "published_dish",
+        "item_zh": "严记鸡冠饺",
+        "item_en": "Yan Ji jiguan dumpling",
+        "documented_components_zh": [
+          "严记示例为炸制面皮包肉馅",
+          "资料未列肉种，不能据鸡冠认定鸡肉"
+        ],
+        "show_staff_zh": "请问今天的鸡冠饺是哪种肉馅？炸锅还炸别的东西吗？",
+        "staff_question_en": "Which meat is in today's jiguan dumplings? What else uses that fryer?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请问今天的鸡冠饺是哪种肉馅",
+          "炸锅还炸别的东西吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+          "tier": "S1",
+          "publisher": "武汉市商务局（大成武昌）",
+          "excerpt": "严记示例为炸制面皮包肉馅，资料未列肉种，不能据鸡冠认定鸡肉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f24.food_and_allergens.xiaoqiu-lard",
+      "tags": [
+        "武汉武昌",
+        "Wuchang, Wuhan",
+        "小秋原汤水饺",
+        "Xiaoqiu dumplings in broth"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉武昌｜小秋原汤水饺",
+      "title_en": "Wuchang, Wuhan · Xiaoqiu dumplings in broth",
+      "summary_zh": "大成路小秋水饺的介绍写到久熬骨汤后再加自制猪油。即使能免最后那勺，汤底仍要查。",
+      "summary_en": "The profile describes long-simmered bone stock finished with house lard. Skipping the finishing fat would still leave the broth to check.",
+      "applicability": {
+        "who": "核实早餐或素食成分的旅客",
+        "when": "下单前",
+        "conditions": [
+          "武汉武昌 · 小秋原汤水饺",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "未说明猪油可否免加，也未指明骨种或馅料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“骨汤是哪种骨？猪油是在碗里另加还是已经入汤？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What bones are used? Is the lard added in the bowl or already mixed into the stock?”",
+        "Show staff in Chinese: \"骨汤是哪种骨？猪油是在碗里另加还是已经入汤？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未说明猪油可否免加，也未指明骨种或馅料。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉武昌",
+        "venue_or_area_en": "Wuchang, Wuhan",
+        "source_scope": "published_dish",
+        "item_zh": "小秋原汤水饺",
+        "item_en": "Xiaoqiu dumplings in broth",
+        "documented_components_zh": [
+          "先熬骨头汤",
+          "另加自制猪油"
+        ],
+        "show_staff_zh": "骨汤是哪种骨？猪油是在碗里另加还是已经入汤？",
+        "staff_question_en": "What bones are used? Is the lard added in the bowl or already mixed into the stock?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "骨汤是哪种骨",
+          "猪油是在碗里另加还是已经入汤"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+          "tier": "S1",
+          "publisher": "武汉市商务局（大成武昌）",
+          "excerpt": "先熬骨头汤，另加自制猪油。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f24.food_and_allergens.liji-fish-rice-noodles",
+      "tags": [
+        "武汉武昌",
+        "Wuchang, Wuhan",
+        "李记鲜鱼糊汤粉",
+        "Li Ji rice noodles in fish broth"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉武昌｜李记鲜鱼糊汤粉",
+      "title_en": "Wuchang, Wuhan · Li Ji rice noodles in fish broth",
+      "summary_zh": "大成路李记的示例用喜头鱼慢炖做鱼糊，浇在细粉上，还点缀虾米和葱花。鱼与虾要分开问。",
+      "summary_en": "At Li Ji the profile describes slow-cooked fish broth over thin rice noodles, garnished with dried shrimp and scallions. Ask about the broth and garnish separately.",
+      "applicability": {
+        "who": "核实早餐或素食成分的旅客",
+        "when": "下单前",
+        "conditions": [
+          "武汉武昌 · 李记鲜鱼糊汤粉",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "未核实共用汤勺或能否去虾米。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“鱼糊里也煮过虾米吗，还是只在最后撒？用的是同一把勺吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are dried shrimp cooked in the broth or only sprinkled on top? Is the ladle shared?”",
+        "Show staff in Chinese: \"鱼糊里也煮过虾米吗，还是只在最后撒？用的是同一把勺吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实共用汤勺或能否去虾米。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉武昌",
+        "venue_or_area_en": "Wuchang, Wuhan",
+        "source_scope": "published_dish",
+        "item_zh": "李记鲜鱼糊汤粉",
+        "item_en": "Li Ji rice noodles in fish broth",
+        "documented_components_zh": [
+          "喜头鱼慢炖做鱼糊",
+          "细粉上另点缀虾米葱花"
+        ],
+        "show_staff_zh": "鱼糊里也煮过虾米吗，还是只在最后撒？用的是同一把勺吗？",
+        "staff_question_en": "Are dried shrimp cooked in the broth or only sprinkled on top? Is the ladle shared?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "鱼糊里也煮过虾米吗，还是只在最后撒",
+          "用的是同一把勺吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+          "tier": "S1",
+          "publisher": "武汉市商务局（大成武昌）",
+          "excerpt": "喜头鱼慢炖做鱼糊，细粉上另点缀虾米葱花。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f24.food_and_allergens.lihua-sujiao",
+      "tags": [
+        "武汉武昌",
+        "Wuchang, Wuhan",
+        "丽华早点酥饺",
+        "Lihua sweet fried sujiao"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉武昌｜丽华早点酥饺",
+      "title_en": "Wuchang, Wuhan · Lihua sweet fried sujiao",
+      "summary_zh": "丽华早点的酥饺用吊浆糯米粉，炸后滚糖粉。这里的酥饺不是据名字就能认作咸肉馅的水饺。",
+      "summary_en": "Lihua’s version uses wet-milled glutinous rice flour, is fried and rolled in sugar. Do not infer a savoury meat filling from the dumpling name.",
+      "applicability": {
+        "who": "核实早餐或素食成分的旅客",
+        "when": "下单前",
+        "conditions": [
+          "武汉武昌 · 丽华早点酥饺",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "内馅、用油及共锅情况仍需确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是滚糖粉的酥饺吗？有馅吗？炸油用哪种？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this the sugar-coated sujiao? Is there a filling, and what oil is it fried in?”",
+        "Show staff in Chinese: \"这是滚糖粉的酥饺吗？有馅吗？炸油用哪种？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "内馅、用油及共锅情况仍需确认。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉武昌",
+        "venue_or_area_en": "Wuchang, Wuhan",
+        "source_scope": "published_dish",
+        "item_zh": "丽华早点酥饺",
+        "item_en": "Lihua sweet fried sujiao",
+        "documented_components_zh": [
+          "吊浆糯米粉制作",
+          "油炸后滚糖粉"
+        ],
+        "show_staff_zh": "这是滚糖粉的酥饺吗？有馅吗？炸油用哪种？",
+        "staff_question_en": "Is this the sugar-coated sujiao? Is there a filling, and what oil is it fried in?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这是滚糖粉的酥饺吗",
+          "有馅吗",
+          "炸油用哪种"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+          "tier": "S1",
+          "publisher": "武汉市商务局（大成武昌）",
+          "excerpt": "吊浆糯米粉制作，油炸后滚糖粉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1397 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave8-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f9.food_and_allergens.chengdu-marinated-prawns",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "成都香格里拉香宫｜香糟罗氏虾",
+      "title_en": "Shang Palace, Shangri-La Chengdu · Rice wine in the prawn marinade",
+      "summary_zh": "成都香宫把香糟罗氏虾的英文做法写成米酒汁腌制。若需要完全避酒，先问腌料，不能只要求不浇汁。",
+      "summary_en": "At Shang Palace Chengdu, the English caption describes a rice-wine marinade. Ask about the marinade before ordering. Leaving sauce off the plate may not address earlier preparation.",
+      "applicability": {
+        "who": "避开酒类调味的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "成都香格里拉香宫 · 香糟罗氏虾",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "无法判断成品酒精含量或是否能临时重做。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这批虾已经用酒腌过了吗？有没有从备料起就不加酒的菜？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Have these prawns already been marinated with wine? Is there a dish prepared without alcohol from the start?”",
+        "Show staff in Chinese: \"这批虾已经用酒腌过了吗？有没有从备料起就不加酒的菜？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "无法判断成品酒精含量或是否能临时重做。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "成都香格里拉香宫",
+        "venue_or_area_en": "Shang Palace, Shangri-La Chengdu",
+        "source_scope": "bilingual_menu",
+        "item_zh": "香糟罗氏虾",
+        "item_en": "Prawns in rice wine sauce",
+        "documented_components_zh": [
+          "英文明确米酒腌汁",
+          "未说明残留量"
+        ],
+        "show_staff_zh": "这批虾已经用酒腌过了吗？有没有从备料起就不加酒的菜？",
+        "staff_question_en": "Have these prawns already been marinated with wine? Is there a dish prepared without alcohol from the start?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这批虾已经用酒腌过了吗",
+          "有没有从备料起就不加酒的菜"
+        ],
+        "pdf_page": 5,
+        "source_place_id": "pl_cdx_chengdu_w7f_shang_palace",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/chengdu_shangrila/Voucher/SLCD/SLCD-ShangPalace/new-images2612/260917shangpalacemenu.pdf",
+          "tier": "S1",
+          "publisher": "成都香格里拉香宫",
+          "excerpt": "菜单第5页，冷菜罗氏虾英文将调味说明为米酒汁腌制。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/chengdu/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "成都香格里拉",
+          "excerpt": "成都香宫餐厅页列“浏览我们的菜谱”，链接此菜单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.chengdu-sea-cucumber-mince",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "成都香格里拉香宫｜干烧臊子烩海参",
+      "title_en": "Shang Palace, Shangri-La Chengdu · Minced meat in the sea cucumber",
+      "summary_zh": "成都香宫的这款海参中文用“臊子”，英文说明是猪肉末。只看到海参这一主料容易漏掉肉末。",
+      "summary_en": "The English line specifies minced pork alongside the sea cucumber. Here the Chinese word 臊子 points to a component whose meat source is clearer in English.",
+      "applicability": {
+        "who": "吃海鲜但避猪肉的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "成都香格里拉香宫 · 干烧臊子烩海参",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "不据此推断别家臊子都用猪肉。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问这道海参的臊子是猪肉吗？酱汁也和臊子一起烧了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the mince in this sea cucumber dish pork? Is the sauce cooked with it?”",
+        "Show staff in Chinese: \"请问这道海参的臊子是猪肉吗？酱汁也和臊子一起烧了吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不据此推断别家臊子都用猪肉。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "成都香格里拉香宫",
+        "venue_or_area_en": "Shang Palace, Shangri-La Chengdu",
+        "source_scope": "bilingual_menu",
+        "item_zh": "干烧臊子烩海参",
+        "item_en": "Sea cucumber with minced pork",
+        "documented_components_zh": [
+          "英文列海参和猪肉末"
+        ],
+        "show_staff_zh": "请问这道海参的臊子是猪肉吗？酱汁也和臊子一起烧了吗？",
+        "staff_question_en": "Is the mince in this sea cucumber dish pork? Is the sauce cooked with it?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请问这道海参的臊子是猪肉吗",
+          "酱汁也和臊子一起烧了吗"
+        ],
+        "pdf_page": 10,
+        "source_place_id": "pl_cdx_chengdu_w7f_shang_palace",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/chengdu_shangrila/Voucher/SLCD/SLCD-ShangPalace/new-images2612/260917shangpalacemenu.pdf",
+          "tier": "S1",
+          "publisher": "成都香格里拉香宫",
+          "excerpt": "菜单第10页，招牌川菜栏的海参英文标明用猪肉末。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/chengdu/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "成都香格里拉",
+          "excerpt": "成都香宫餐厅页列“浏览我们的菜谱”，链接此菜单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.chengdu-scallop-rice",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "成都香格里拉香宫｜瑶柱蛋白香炒饭",
+      "title_en": "Shang Palace, Shangri-La Chengdu · What does 瑶柱 mean in this fried rice?",
+      "summary_zh": "成都香宫的英文把瑶柱写为扇贝，把蛋白写为蛋清。这款饭同时列两者，不能把“蛋白”当作营养宣传。",
+      "summary_en": "The Chengdu menu identifies scallop and egg white in the fried rice. 蛋白 names egg white in this dish, not a general protein claim.",
+      "applicability": {
+        "who": "避开贝类或鸡蛋的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "成都香格里拉香宫 · 瑶柱蛋白香炒饭",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "仅限本款炒饭，不推定同栏其他饭的用料。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这份炒饭的瑶柱和蛋清都已经拌进去了吗？可以另查白饭的做法吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the scallop and egg white mixed into the rice? Can you check how the plain rice is made?”",
+        "Show staff in Chinese: \"这份炒饭的瑶柱和蛋清都已经拌进去了吗？可以另查白饭的做法吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限本款炒饭，不推定同栏其他饭的用料。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "成都香格里拉香宫",
+        "venue_or_area_en": "Shang Palace, Shangri-La Chengdu",
+        "source_scope": "bilingual_menu",
+        "item_zh": "瑶柱蛋白香炒饭",
+        "item_en": "Scallop and egg white fried rice",
+        "documented_components_zh": [
+          "瑶柱对应扇贝",
+          "蛋白对应蛋清"
+        ],
+        "show_staff_zh": "这份炒饭的瑶柱和蛋清都已经拌进去了吗？可以另查白饭的做法吗？",
+        "staff_question_en": "Are the scallop and egg white mixed into the rice? Can you check how the plain rice is made?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这份炒饭的瑶柱和蛋清都已经拌进去了吗",
+          "可以另查白饭的做法吗"
+        ],
+        "pdf_page": 13,
+        "source_place_id": "pl_cdx_chengdu_w7f_shang_palace",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/chengdu_shangrila/Voucher/SLCD/SLCD-ShangPalace/new-images2612/260917shangpalacemenu.pdf",
+          "tier": "S1",
+          "publisher": "成都香格里拉香宫",
+          "excerpt": "菜单第13页，主食栏该炒饭英文同时列扇贝及蛋清。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/chengdu/shangrila/dining/restaurants/shang-palace/",
+          "tier": "S1",
+          "publisher": "成都香格里拉",
+          "excerpt": "成都香宫餐厅页列“浏览我们的菜谱”，链接此菜单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.xian-stuffed-morels",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "西安香格里拉天香阁｜碧绿百花酿羊肚菌",
+      "title_en": "Tian Xiang Ge, Shangri-La Xian · What fills the morels?",
+      "summary_zh": "西安天香阁这道羊肚菌的英文列了虾泥和蔬菜。“百花”在这个菜名里没有直接写出虾，点餐要问酿馅。",
+      "summary_en": "Tian Xiang Ge’s English menu names mashed shrimp and vegetables with the morels. The Chinese description 百花 does not spell out the shrimp. Ask about the stuffing.",
+      "applicability": {
+        "who": "不吃虾的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "西安香格里拉天香阁 · 碧绿百花酿羊肚菌",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "不能把所有带百花二字的菜品视为同一配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这道羊肚菌里面酿的是虾泥吗？有不放虾的其他菌菇菜吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are these morels stuffed with shrimp paste? Are other mushroom dishes made without shrimp?”",
+        "Show staff in Chinese: \"这道羊肚菌里面酿的是虾泥吗？有不放虾的其他菌菇菜吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把所有带百花二字的菜品视为同一配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "西安香格里拉天香阁",
+        "venue_or_area_en": "Tian Xiang Ge, Shangri-La Xian",
+        "source_scope": "bilingual_menu",
+        "item_zh": "碧绿百花酿羊肚菌",
+        "item_en": "Morels with mashed shrimp",
+        "documented_components_zh": [
+          "英文列虾泥、羊肚菌及蔬菜"
+        ],
+        "show_staff_zh": "这道羊肚菌里面酿的是虾泥吗？有不放虾的其他菌菇菜吗？",
+        "staff_question_en": "Are these morels stuffed with shrimp paste? Are other mushroom dishes made without shrimp?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这道羊肚菌里面酿的是虾泥吗",
+          "有不放虾的其他菌菇菜吗"
+        ],
+        "pdf_page": 1,
+        "source_place_id": "pl_cdx_xian_w7f_tian_xiang_ge",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/xian_shangrila/dining/restaurants/tian-xiang-ge/TianxianggeMenu.pdf",
+          "tier": "S1",
+          "publisher": "西安香格里拉天香阁",
+          "excerpt": "菜单第1页，经典热炒中百花酿羊肚菌的英文列出虾泥。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/xian/shangrila/dining/restaurants/tian-xiang-ge/",
+          "tier": "S1",
+          "publisher": "西安香格里拉",
+          "excerpt": "天香阁餐厅页面提供所引菜谱入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.xian-bean-curd-strips",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "西安香格里拉天香阁｜扬州大煮干丝",
+      "title_en": "Tian Xiang Ge, Shangri-La Xian · Bean curd strips with two meats",
+      "summary_zh": "天香阁英文菜名在豆干丝之外还列鸡丝和火腿。中文“扬州大煮干丝”没有展开这两样，汤底也要单独问。",
+      "summary_en": "The Xi’an menu adds shredded chicken and ham to the English description of the bean curd strips. The Chinese title leaves both out. Verify the broth separately.",
+      "applicability": {
+        "who": "想点豆制品素菜的顾客",
+        "when": "点餐前",
+        "conditions": [
+          "西安香格里拉天香阁 · 扬州大煮干丝",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "汤底和火腿肉源都需确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“干丝里有鸡丝和火腿吗？另有不用肉汤煮的豆腐菜吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this contain chicken and ham? Is there a tofu dish prepared without meat broth?”",
+        "Show staff in Chinese: \"干丝里有鸡丝和火腿吗？另有不用肉汤煮的豆腐菜吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "汤底和火腿肉源都需确认。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "西安香格里拉天香阁",
+        "venue_or_area_en": "Tian Xiang Ge, Shangri-La Xian",
+        "source_scope": "bilingual_menu",
+        "item_zh": "扬州大煮干丝",
+        "item_en": "Bean curd strips with chicken and ham",
+        "documented_components_zh": [
+          "英文列鸡丝和火腿",
+          "汤底未列"
+        ],
+        "show_staff_zh": "干丝里有鸡丝和火腿吗？另有不用肉汤煮的豆腐菜吗？",
+        "staff_question_en": "Does this contain chicken and ham? Is there a tofu dish prepared without meat broth?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "干丝里有鸡丝和火腿吗",
+          "另有不用肉汤煮的豆腐菜吗"
+        ],
+        "pdf_page": 1,
+        "source_place_id": "pl_cdx_xian_w7f_tian_xiang_ge",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/xian_shangrila/dining/restaurants/tian-xiang-ge/TianxianggeMenu.pdf",
+          "tier": "S1",
+          "publisher": "西安香格里拉天香阁",
+          "excerpt": "菜单第1页，扬州大煮干丝的英文说明含鸡丝与火腿。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/xian/shangrila/dining/restaurants/tian-xiang-ge/",
+          "tier": "S1",
+          "publisher": "西安香格里拉",
+          "excerpt": "天香阁餐厅页面提供所引菜谱入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.xian-ziyang-steam-pot",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "西安香格里拉天香阁｜紫阳蒸盆子",
+      "title_en": "Tian Xiang Ge, Shangri-La Xian · What is in the Ziyang steamed pot?",
+      "summary_zh": "西安天香阁把紫阳蒸盆子列在汤品中，英文写有鸡、猪排骨、蔬菜和蛋饺。地名和器皿名没有交代这些配料。",
+      "summary_en": "The soup section at Tian Xiang Ge names chicken, pork ribs, vegetables and egg dumpling in its English description of 紫阳蒸盆子. The Chinese title gives the place and vessel rather than these components.",
+      "applicability": {
+        "who": "避开猪肉或蛋类的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "西安香格里拉天香阁 · 紫阳蒸盆子",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "不能由英文菜名推断蛋饺内馅或所有蒸盆子的做法。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问紫阳蒸盆子的猪排骨和蛋饺跟汤一起蒸吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the pork ribs and egg dumplings steamed together with the soup?”",
+        "Show staff in Chinese: \"请问紫阳蒸盆子的猪排骨和蛋饺跟汤一起蒸吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能由英文菜名推断蛋饺内馅或所有蒸盆子的做法。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "西安香格里拉天香阁",
+        "venue_or_area_en": "Tian Xiang Ge, Shangri-La Xian",
+        "source_scope": "bilingual_menu",
+        "item_zh": "紫阳蒸盆子",
+        "item_en": "Ziyang pot with chicken, pork ribs and egg dumpling",
+        "documented_components_zh": [
+          "英文列鸡、猪排骨、蔬菜、蛋饺"
+        ],
+        "show_staff_zh": "请问紫阳蒸盆子的猪排骨和蛋饺跟汤一起蒸吗？",
+        "staff_question_en": "Are the pork ribs and egg dumplings steamed together with the soup?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请问紫阳蒸盆子的猪排骨和蛋饺跟汤一起蒸吗"
+        ],
+        "pdf_page": 1,
+        "source_place_id": "pl_cdx_xian_w7f_tian_xiang_ge",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/xian_shangrila/dining/restaurants/tian-xiang-ge/TianxianggeMenu.pdf",
+          "tier": "S1",
+          "publisher": "西安香格里拉天香阁",
+          "excerpt": "菜单第1页，精品靓汤栏紫阳蒸盆子的英文列鸡、猪排骨、蔬菜和蛋饺。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/xian/shangrila/dining/restaurants/tian-xiang-ge/",
+          "tier": "S1",
+          "publisher": "西安香格里拉",
+          "excerpt": "天香阁餐厅页面提供所引菜谱入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.chongqing-seafood-maoxuewang",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "重庆富力凯悦酒店渝悦轩｜川椒海鲜毛血旺",
+      "title_en": "Yu Yue Xuan, Hyatt Regency Chongqing · Seafood maoxuewang beyond the seafood",
+      "summary_zh": "重庆富力凯悦的中文名突出海鲜和川椒，英文介绍另列鸭血、牛肚、辣椒、蒜和花椒。不能把“海鲜”理解成只含水产。",
+      "summary_en": "At Yu Yue Xuan in Chongqing, the English description also names duck blood and beef tripe along with chilli, garlic and Sichuan pepper. Seafood is only part of the dish.",
+      "applicability": {
+        "who": "可吃海鲜但避开血制品或内脏的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "重庆富力凯悦酒店渝悦轩 · 川椒海鲜毛血旺",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "仅限重庆渝悦轩，不能外推其他门店同名菜。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款海鲜毛血旺里有鸭血、牛肚吗？底汤里还有什么肉类？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does this seafood dish include duck blood and beef tripe? What other meats are in the stock?”",
+        "Show staff in Chinese: \"这款海鲜毛血旺里有鸭血、牛肚吗？底汤里还有什么肉类？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限重庆渝悦轩，不能外推其他门店同名菜。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "重庆富力凯悦酒店渝悦轩",
+        "venue_or_area_en": "Yu Yue Xuan, Hyatt Regency Chongqing",
+        "source_scope": "bilingual_menu",
+        "item_zh": "川椒海鲜毛血旺",
+        "item_en": "Sichuan pepper seafood maoxuewang",
+        "documented_components_zh": [
+          "英文另列鸭血和牛肚",
+          "汤底配方未列"
+        ],
+        "show_staff_zh": "这款海鲜毛血旺里有鸭血、牛肚吗？底汤里还有什么肉类？",
+        "staff_question_en": "Does this seafood dish include duck blood and beef tripe? What other meats are in the stock?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款海鲜毛血旺里有鸭血、牛肚吗",
+          "底汤里还有什么肉类"
+        ],
+        "source_place_id": "pl_cdx_chongqing_w7f_yu_yue_xuan",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/zh-CN/chong-hyatt-regency-chongqing/dining",
+          "tier": "S1",
+          "publisher": "重庆富力凯悦酒店渝悦轩",
+          "excerpt": "渝悦轩招牌菜中文列川椒海鲜毛血旺。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/chong-hyatt-regency-chongqing/dining",
+          "tier": "S1",
+          "publisher": "Hyatt Regency Chongqing",
+          "excerpt": "英文餐厅介绍相应菜品列鸭血、牛肚及香辛料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.hi-fire-dips",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江金茂隐逸酒店悦·火塘｜香油花生酱与香油芝麻酱",
+      "title_en": "Hi Fire, Jinmao Purelax Lijiang · Which oil is in the dipping sauce?",
+      "summary_zh": "悦·火塘中文两款蘸酱都写“香油”。英文分别写花生酱配花生油、芝麻酱配芝麻油。油的来源要按实际调制核对。",
+      "summary_en": "At Hi Fire, both Chinese names use 香油. English pairs peanut paste with peanut oil and sesame paste with sesame oil. Confirm the actual oil in each before ordering.",
+      "applicability": {
+        "who": "需要分清花生和芝麻的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "丽江金茂隐逸酒店悦·火塘 · 香油花生酱与香油芝麻酱",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "不把香油统一译成一种油，也不能保证两种酱独立制作。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“香油花生酱里加的是花生油还是芝麻油？两款酱共用勺子吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Does the peanut dip use peanut or sesame oil? Do the two dips share a spoon?”",
+        "Show staff in Chinese: \"香油花生酱里加的是花生油还是芝麻油？两款酱共用勺子吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不把香油统一译成一种油，也不能保证两种酱独立制作。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江金茂隐逸酒店悦·火塘",
+        "venue_or_area_en": "Hi Fire, Jinmao Purelax Lijiang",
+        "source_scope": "bilingual_menu",
+        "item_zh": "香油花生酱与香油芝麻酱",
+        "item_en": "Peanut and sesame dipping sauces",
+        "documented_components_zh": [
+          "两款中文均用香油",
+          "英文分别列花生油与芝麻油"
+        ],
+        "show_staff_zh": "香油花生酱里加的是花生油还是芝麻油？两款酱共用勺子吗？",
+        "staff_question_en": "Does the peanut dip use peanut or sesame oil? Do the two dips share a spoon?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "香油花生酱里加的是花生油还是芝麻油",
+          "两款酱共用勺子吗"
+        ],
+        "pdf_page": 6,
+        "document_discrepancy": "中文用同一油名，英文分别写两种油；实际油种须现场核对。",
+        "source_place_id": "pl_cdx_lijiang_w7f_hi_fire",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/hi-fire/Hi-Fire-Menu.pdf",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店悦·火塘",
+          "excerpt": "菜单第6页，蘸水栏中英对照列出两种不同油名。"
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店",
+          "excerpt": "丽江酒店餐饮页的悦·火塘菜单链接。"
+        }
+      ],
+      "conflicts": [
+        "中文用同一油名，英文分别写两种油；实际油种须现场核对。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.hi-fire-chanterelle",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江金茂隐逸酒店悦·火塘｜鸡油菌",
+      "title_en": "Hi Fire, Jinmao Purelax Lijiang · Does the mushroom name indicate chicken fat?",
+      "summary_zh": "悦·火塘将鸡油菌列在蘑菇栏，英文对应 chanterelle mushroom。“鸡油”在这里是菌名的一部分。菜单没有因此说明锅底或处理用油。",
+      "summary_en": "Hi Fire lists 鸡油菌 in its mushroom section as chanterelle. The characters for chicken fat are part of the name here. They tell you nothing about cooking fat or stock.",
+      "applicability": {
+        "who": "吃素且在翻译火锅配菜的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "丽江金茂隐逸酒店悦·火塘 · 鸡油菌",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "不涉及菌种鉴定、食用安全或野外采集。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这份鸡油菌有没有用动物油处理过？锅底能另查用料吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Was any animal fat used to prepare the chanterelles? Can you check the broth separately?”",
+        "Show staff in Chinese: \"这份鸡油菌有没有用动物油处理过？锅底能另查用料吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不涉及菌种鉴定、食用安全或野外采集。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江金茂隐逸酒店悦·火塘",
+        "venue_or_area_en": "Hi Fire, Jinmao Purelax Lijiang",
+        "source_scope": "bilingual_menu",
+        "item_zh": "鸡油菌",
+        "item_en": "Chanterelle mushroom",
+        "documented_components_zh": [
+          "蘑菇栏英文为chanterelle",
+          "未说明处理油脂或锅底"
+        ],
+        "show_staff_zh": "这份鸡油菌有没有用动物油处理过？锅底能另查用料吗？",
+        "staff_question_en": "Was any animal fat used to prepare the chanterelles? Can you check the broth separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这份鸡油菌有没有用动物油处理过",
+          "锅底能另查用料吗"
+        ],
+        "pdf_page": 5,
+        "source_place_id": "pl_cdx_lijiang_w7f_hi_fire",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/hi-fire/Hi-Fire-Menu.pdf",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店悦·火塘",
+          "excerpt": "菜单第5页，蘑菇类条目把鸡油菌对应为 chanterelle mushroom。"
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店",
+          "excerpt": "丽江酒店餐饮页的悦·火塘菜单链接。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.nuodeng-nut-conflict",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江金茂隐逸酒店滇香馆｜诺邓腊肉芥兰桃仁",
+      "title_en": "Dian Xiang Guan, Jinmao Purelax Lijiang · Conflicting nut names in the Nuodeng pork dish",
+      "summary_zh": "丽江滇香馆中文菜名和配料写桃仁，英文标题和配料却写 peanuts。无法据此判断实物到底用了哪一种或两者都有。",
+      "summary_en": "The Chinese title and ingredient line say 桃仁. The English lines say peanuts. These descriptions disagree. Neither resolves which kernels are actually used at Dian Xiang Guan.",
+      "applicability": {
+        "who": "需要严格区分花生与其他果仁的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "丽江金茂隐逸酒店滇香馆 · 诺邓腊肉芥兰桃仁",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "不要自行把桃仁判成核桃、桃核或花生。无法核实就先不点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“中文写桃仁，英文写花生，请厨房看一下原料包装，确认用的是哪种果仁，有没有混用？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “The two versions disagree. Can the kitchen check the package and tell me which kernels are used and whether they are mixed?”",
+        "Show staff in Chinese: \"中文写桃仁，英文写花生，请厨房看一下原料包装，确认用的是哪种果仁，有没有混用？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不要自行把桃仁判成核桃、桃核或花生。无法核实就先不点。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江金茂隐逸酒店滇香馆",
+        "venue_or_area_en": "Dian Xiang Guan, Jinmao Purelax Lijiang",
+        "source_scope": "bilingual_menu",
+        "item_zh": "诺邓腊肉芥兰桃仁",
+        "item_en": "Nuodeng pork with greens and kernels",
+        "documented_components_zh": [
+          "中文写桃仁",
+          "英文写peanuts",
+          "实际果仁未确认"
+        ],
+        "show_staff_zh": "中文写桃仁，英文写花生，请厨房看一下原料包装，确认用的是哪种果仁，有没有混用？",
+        "staff_question_en": "The two versions disagree. Can the kitchen check the package and tell me which kernels are used and whether they are mixed?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "中文写桃仁，英文写花生，请厨房看一下原料包装，确认用的是哪种果仁，有没有混用"
+        ],
+        "pdf_page": 11,
+        "document_discrepancy": "中文桃仁与英文 peanuts 不一致，实物未确认。",
+        "source_place_id": "pl_cdx_lijiang_w7f_dian_xiang_guan",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店滇香馆",
+          "excerpt": "菜单第11页，第11页两种语言的果仁名称不一致。"
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店",
+          "excerpt": "丽江酒店餐饮页的滇香馆中餐厅菜单链接。"
+        }
+      ],
+      "conflicts": [
+        "中文桃仁与英文 peanuts 不一致，实物未确认。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.quinoa-tofu-mince",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江金茂隐逸酒店滇香馆｜藜麦椒麻豆腐",
+      "title_en": "Dian Xiang Guan, Jinmao Purelax Lijiang · Minced meat missing from the English ingredient line",
+      "summary_zh": "滇香馆英文把重点放在豆腐、藜麦、辣椒和酱料。中文配料末尾还列肉末，未注明肉类品种。",
+      "summary_en": "The English list for the quinoa tofu stops after the spicy sauce. The Chinese line adds minced meat, without identifying its source. Treat the dish as containing meat unless the kitchen verifies another preparation.",
+      "applicability": {
+        "who": "吃素且按英文点餐的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "丽江金茂隐逸酒店滇香馆 · 藜麦椒麻豆腐",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "仅限这份菜单。没有核实能否改成素食。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这份豆腐的肉末是什么肉？辣酱里也拌了肉末吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What meat is minced into the tofu? Is meat also mixed into the sauce?”",
+        "Show staff in Chinese: \"这份豆腐的肉末是什么肉？辣酱里也拌了肉末吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限这份菜单。没有核实能否改成素食。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江金茂隐逸酒店滇香馆",
+        "venue_or_area_en": "Dian Xiang Guan, Jinmao Purelax Lijiang",
+        "source_scope": "bilingual_menu",
+        "item_zh": "藜麦椒麻豆腐",
+        "item_en": "Quinoa tofu with pepper",
+        "documented_components_zh": [
+          "中文另列肉末",
+          "英文配料未列",
+          "肉源未明确"
+        ],
+        "show_staff_zh": "这份豆腐的肉末是什么肉？辣酱里也拌了肉末吗？",
+        "staff_question_en": "What meat is minced into the tofu? Is meat also mixed into the sauce?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这份豆腐的肉末是什么肉",
+          "辣酱里也拌了肉末吗"
+        ],
+        "pdf_page": 11,
+        "document_discrepancy": "中英文配料行覆盖不一致，中文另列肉末。",
+        "source_place_id": "pl_cdx_lijiang_w7f_dian_xiang_guan",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店滇香馆",
+          "excerpt": "菜单第11页，藜麦椒麻豆腐中文配料另有肉末，英文配料行未列。"
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店",
+          "excerpt": "丽江酒店餐饮页的滇香馆中餐厅菜单链接。"
+        }
+      ],
+      "conflicts": [
+        "中英文配料行覆盖不一致，中文另列肉末。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.seasonal-veg-method",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江金茂隐逸酒店滇香馆｜时令时蔬的做法",
+      "title_en": "Dian Xiang Guan, Jinmao Purelax Lijiang · Choosing the cooking method for seasonal greens",
+      "summary_zh": "滇香馆把清炒、彩椒豉油放在全素栏，蒜蓉炒列在非全素栏。非全素栏还列干贝 XO 酱和猪油渣等不同做法。不能由此断定蒜蓉炒具体用了什么。",
+      "summary_en": "Dian Xiang Guan puts plain stir-frying and the soy sauce option under vegetarian, but minced garlic under non-vegetarian. The Chinese list separately mentions scallop XO sauce and pork cracklings. It does not say which ingredient explains the garlic classification.",
+      "applicability": {
+        "who": "避动物油或海鲜酱的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "丽江金茂隐逸酒店滇香馆 · 时令时蔬的做法",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "不据分类断言蒜蓉炒必含猪油、干贝，或把全素栏视为认证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请按全素栏清炒，不加动物油或高汤，可以吗？蒜蓉炒为什么在非全素栏？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Could you use the vegetarian plain stir-fry option without animal fat or stock? Why is the garlic option listed as non-vegetarian?”",
+        "Show staff in Chinese: \"请按全素栏清炒，不加动物油或高汤，可以吗？蒜蓉炒为什么在非全素栏？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不据分类断言蒜蓉炒必含猪油、干贝，或把全素栏视为认证。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江金茂隐逸酒店滇香馆",
+        "venue_or_area_en": "Dian Xiang Guan, Jinmao Purelax Lijiang",
+        "source_scope": "bilingual_menu",
+        "item_zh": "时令时蔬的做法",
+        "item_en": "Seasonal vegetables, choice of cooking method",
+        "documented_components_zh": [
+          "全素栏列清炒和彩椒豉油",
+          "蒜蓉炒列非全素",
+          "干贝XO及猪油渣为不同选项"
+        ],
+        "show_staff_zh": "请按全素栏清炒，不加动物油或高汤，可以吗？蒜蓉炒为什么在非全素栏？",
+        "staff_question_en": "Could you use the vegetarian plain stir-fry option without animal fat or stock? Why is the garlic option listed as non-vegetarian?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请按全素栏清炒，不加动物油或高汤，可以吗",
+          "蒜蓉炒为什么在非全素栏"
+        ],
+        "pdf_page": 11,
+        "source_place_id": "pl_cdx_lijiang_w7f_dian_xiang_guan",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店滇香馆",
+          "excerpt": "菜单第11页，时蔬页中英文分类均将蒜蓉做法列入非全素，中文另有干贝及猪油渣做法。"
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店",
+          "excerpt": "丽江酒店餐饮页的滇香馆中餐厅菜单链接。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.blueberry-foie-gras-rum",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江金茂隐逸酒店滇香馆｜丽江蓝莓酱朗姆鹅肝",
+      "title_en": "Dian Xiang Guan, Jinmao Purelax Lijiang · Does the blueberry foie gras mention rum?",
+      "summary_zh": "这道鹅肝的英文菜名只提丽江蓝莓酱，中文菜名另有“朗姆”。两种配料行都没写清是否用了酒，不能确定是酒、风味原料还是菜单省略。",
+      "summary_en": "The English title mentions blueberry sauce, while the Chinese title also says 朗姆 (rum). The ingredient lines do not clarify whether rum or a flavoring is used. Ask before ordering.",
+      "applicability": {
+        "who": "避开酒精调味的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "丽江金茂隐逸酒店滇香馆 · 丽江蓝莓酱朗姆鹅肝",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "没有酒精检测或无酒版本信息。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“菜名里的朗姆是朗姆酒还是风味原料？鹅肝腌制和蓝莓酱都加酒了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the rum wording referring to actual rum or flavoring? Is alcohol used in the marinade or blueberry sauce?”",
+        "Show staff in Chinese: \"菜名里的朗姆是朗姆酒还是风味原料？鹅肝腌制和蓝莓酱都加酒了吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "没有酒精检测或无酒版本信息。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江金茂隐逸酒店滇香馆",
+        "venue_or_area_en": "Dian Xiang Guan, Jinmao Purelax Lijiang",
+        "source_scope": "bilingual_menu",
+        "item_zh": "丽江蓝莓酱朗姆鹅肝",
+        "item_en": "Foie gras with Lijiang blueberry sauce",
+        "documented_components_zh": [
+          "中文名列朗姆",
+          "英文名未列",
+          "配料行未说明实际用酒"
+        ],
+        "show_staff_zh": "菜名里的朗姆是朗姆酒还是风味原料？鹅肝腌制和蓝莓酱都加酒了吗？",
+        "staff_question_en": "Is the rum wording referring to actual rum or flavoring? Is alcohol used in the marinade or blueberry sauce?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "菜名里的朗姆是朗姆酒还是风味原料",
+          "鹅肝腌制和蓝莓酱都加酒了吗"
+        ],
+        "pdf_page": 3,
+        "document_discrepancy": "中文菜名提朗姆，英文名和配料说明不完整，实际用酒未知。",
+        "source_place_id": "pl_cdx_lijiang_w7f_dian_xiang_guan",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店滇香馆",
+          "excerpt": "菜单第3页，这款鹅肝中文有朗姆字样，英文菜名和配料行没有相同说明。"
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店",
+          "excerpt": "丽江酒店餐饮页的滇香馆中餐厅菜单链接。"
+        }
+      ],
+      "conflicts": [
+        "中文菜名提朗姆，英文名和配料说明不完整，实际用酒未知。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.puer-pork-wine",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江金茂隐逸酒店滇香馆｜鲍鱼黑蒜普洱茶红烧肉",
+      "title_en": "Dian Xiang Guan, Jinmao Purelax Lijiang · What is missing from the tea-braised pork title?",
+      "summary_zh": "这份菜单图例中 A 指含酒精。此菜名旁只见 P 和 S，配料却明确写了陈年花雕酒。普洱茶并不是唯一列出的调味液。",
+      "summary_en": "The legend uses A for alcohol. The tea-braised pork shows P and S, yet its ingredient line lists aged Huadiao wine. Absence of A is not enough to rule out wine.",
+      "applicability": {
+        "who": "避酒且在看菜单字母图例的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "丽江金茂隐逸酒店滇香馆 · 鲍鱼黑蒜普洱茶红烧肉",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "未从烹饪方式估计成品酒精残留。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“配料写了花雕酒，请问这批肉已经用酒烧过了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “The ingredients mention Huadiao wine. Has this batch already been cooked with it?”",
+        "Show staff in Chinese: \"配料写了花雕酒，请问这批肉已经用酒烧过了吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未从烹饪方式估计成品酒精残留。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江金茂隐逸酒店滇香馆",
+        "venue_or_area_en": "Dian Xiang Guan, Jinmao Purelax Lijiang",
+        "source_scope": "bilingual_menu",
+        "item_zh": "鲍鱼黑蒜普洱茶红烧肉",
+        "item_en": "Braised pork with abalone, black garlic and Pu’er tea",
+        "documented_components_zh": [
+          "标签列P和S",
+          "配料列陈年花雕酒",
+          "图例A指酒精"
+        ],
+        "show_staff_zh": "配料写了花雕酒，请问这批肉已经用酒烧过了吗？",
+        "staff_question_en": "The ingredients mention Huadiao wine. Has this batch already been cooked with it?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "配料写了花雕酒，请问这批肉已经用酒烧过了吗"
+        ],
+        "pdf_page": 2,
+        "document_discrepancy": "该菜未标A而配料列出花雕酒。",
+        "source_place_id": "pl_cdx_lijiang_w7f_dian_xiang_guan",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店滇香馆",
+          "excerpt": "菜单第2页，配料列花雕酒，菜旁仅标猪肉与贝类代码。"
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店",
+          "excerpt": "丽江酒店餐饮页的滇香馆中餐厅菜单链接。"
+        }
+      ],
+      "conflicts": [
+        "该菜未标A而配料列出花雕酒。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.crispy-bun-comparison",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江金茂隐逸酒店滇香馆｜云腿破酥包与菌香破酥包",
+      "title_en": "Dian Xiang Guan, Jinmao Purelax Lijiang · Sweet ham buns versus savory mushroom buns",
+      "summary_zh": "滇香馆的甜云腿破酥包列火腿、花生和芝麻。咸菌香破酥包列肉末，且两款都标 P，按菜单图例指含猪肉。",
+      "summary_en": "The sweet ham bun lists ham, peanuts and sesame. The savory mushroom bun lists minced meat. Both carry P, which this menu defines as containing pork. Switching to mushroom does not establish a vegetarian option.",
+      "applicability": {
+        "who": "合点包子时分别避开花生、芝麻或肉类的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "丽江金茂隐逸酒店滇香馆 · 云腿破酥包与菌香破酥包",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "未确认咸款是否与花生、芝麻交叉接触。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“甜包和咸包能分开核对馅料吗？两款共用案板或蒸笼吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you check the two fillings separately? Do the buns share boards or steamers?”",
+        "Show staff in Chinese: \"甜包和咸包能分开核对馅料吗？两款共用案板或蒸笼吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认咸款是否与花生、芝麻交叉接触。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江金茂隐逸酒店滇香馆",
+        "venue_or_area_en": "Dian Xiang Guan, Jinmao Purelax Lijiang",
+        "source_scope": "bilingual_menu",
+        "item_zh": "云腿破酥包与菌香破酥包",
+        "item_en": "Ham buns and mushroom buns",
+        "documented_components_zh": [
+          "甜款列火腿、花生、芝麻",
+          "咸款列肉末",
+          "两款均标P"
+        ],
+        "show_staff_zh": "甜包和咸包能分开核对馅料吗？两款共用案板或蒸笼吗？",
+        "staff_question_en": "Can you check the two fillings separately? Do the buns share boards or steamers?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "甜包和咸包能分开核对馅料吗",
+          "两款共用案板或蒸笼吗"
+        ],
+        "pdf_page": 14,
+        "source_place_id": "pl_cdx_lijiang_w7f_dian_xiang_guan",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店滇香馆",
+          "excerpt": "菜单第14页，甜点栏两款破酥包分别列馅料和猪肉标记。"
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店",
+          "excerpt": "丽江酒店餐饮页的滇香馆中餐厅菜单链接。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f9.food_and_allergens.mustard-shrimp-sesame",
+      "domain": "food_and_allergens",
+      "subtopic": "bilingual_menu",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "丽江金茂隐逸酒店滇香馆｜芥味虾球",
+      "title_en": "Dian Xiang Guan, Jinmao Purelax Lijiang · Black sesame in the mustard shrimp",
+      "summary_zh": "滇香馆英文短标题指芥味虾，下面的双语配料另列黑芝麻和蛋黄酱。是否用了特定蛋类原料要进一步查酱料说明。",
+      "summary_en": "The short English name highlights mustard and shrimp. Both ingredient lines also name black sesame and mayonnaise. Ask to check the mayonnaise formulation if egg matters.",
+      "applicability": {
+        "who": "能吃虾但避芝麻或需要核实鸡蛋的旅客",
+        "when": "点餐前",
+        "conditions": [
+          "丽江金茂隐逸酒店滇香馆 · 芥味虾球",
+          "仅限所引门店菜单版本，不适用于同品牌其他门店或当日改版"
+        ],
+        "limitations": [
+          "酱料标签及能否改配未确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“黑芝麻已经拌进酱里了吗？能看一下蛋黄酱的原料标签吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is black sesame already mixed into the sauce? Could I see the mayonnaise ingredient label?”",
+        "Show staff in Chinese: \"黑芝麻已经拌进酱里了吗？能看一下蛋黄酱的原料标签吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "酱料标签及能否改配未确认。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "丽江金茂隐逸酒店滇香馆",
+        "venue_or_area_en": "Dian Xiang Guan, Jinmao Purelax Lijiang",
+        "source_scope": "bilingual_menu",
+        "item_zh": "芥味虾球",
+        "item_en": "Mustard shrimp",
+        "documented_components_zh": [
+          "中英配料另列黑芝麻和蛋黄酱"
+        ],
+        "show_staff_zh": "黑芝麻已经拌进酱里了吗？能看一下蛋黄酱的原料标签吗？",
+        "staff_question_en": "Is black sesame already mixed into the sauce? Could I see the mayonnaise ingredient label?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "黑芝麻已经拌进酱里了吗",
+          "能看一下蛋黄酱的原料标签吗"
+        ],
+        "pdf_page": 2,
+        "source_place_id": "pl_cdx_lijiang_w7f_dian_xiang_guan",
+        "menu_scope_en": "Use only for this restaurant and the cited menu version. Confirm the current recipe."
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/unbound/ljggh/documents/en_us/dining/chinese-restaurant/Chinese-Restaurant-Menu.pdf",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店滇香馆",
+          "excerpt": "菜单第2页，芥味虾球中英配料行列虾、蛋黄酱、芥末、黑芝麻。"
+        },
+        {
+          "url": "https://www.hyatt.com/unbound-collection/zh-CN/ljggh-jinmao-purelax-lijiang/dining",
+          "tier": "S1",
+          "publisher": "丽江金茂隐逸酒店",
+          "excerpt": "丽江酒店餐饮页的滇香馆中餐厅菜单链接。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

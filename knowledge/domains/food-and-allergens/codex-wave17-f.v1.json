@@ -1,0 +1,1219 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave17-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f18.food_and_allergens.made-vs-until",
+      "tags": [
+        "国家卫生健康委",
+        "GB 7718–2011",
+        "生产日期与保质期至",
+        "Production versus best-before date"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜生产日期与保质期至",
+      "title_en": "GB 7718–2011 · Production versus best-before date",
+      "summary_zh": "GB 7718—2011 中生产日期可指形成最终销售单元的包装或灌装日期。“保质期12个月”是时长，“保质期至”后面才是具体截止日期。",
+      "summary_en": "Under GB 7718–2011 the production date may be final packing or filling. 保质期12个月 is a duration. 保质期至 introduces an end date.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 生产日期与保质期至",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "没有引导词和完整日期不推断是否过期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这个印码对应生产日期还是保质期到期日？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this the production date or the end of the shelf life?”",
+        "Show staff in Chinese: \"这个印码对应生产日期还是保质期到期日？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "没有引导词和完整日期不推断是否过期。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 7718–2011",
+        "source_scope": "pack_label",
+        "item_zh": "生产日期与保质期至",
+        "item_en": "Production versus best-before date",
+        "documented_components_zh": [
+          "生产日期可能是最终包装日期",
+          "保质期可写期限或截止日期"
+        ],
+        "show_staff_zh": "这个印码对应生产日期还是保质期到期日？",
+        "staff_question_en": "Is this the production date or the end of the shelf life?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这个印码对应生产日期还是保质期到期日"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "GB 7718—2011"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "生产日期可能是最终包装日期，保质期可写期限或截止日期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.date-order",
+      "tags": [
+        "国家卫生健康委",
+        "GB 7718–2011",
+        "日期到底日月年还是年月日",
+        "Date order on a wrapper"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜日期到底日月年还是年月日",
+      "title_en": "GB 7718–2011 · Date order on a wrapper",
+      "summary_zh": "2011版4.1.7以年月日为顺序，采用其他顺序时应注明。遇到“见袋口”先找所指位置及日期格式。",
+      "summary_en": "The 2011 rule uses year-month-day. Other sequences must be identified. 见袋口 points you to the bag opening, not to a particular date format.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 日期到底日月年还是年月日",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "残缺喷码不猜年份。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这个日期的排列顺序写在哪里？能帮我找袋口的说明吗？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Where is the date order explained on the bag?”",
+        "Show staff in Chinese: \"这个日期的排列顺序写在哪里？能帮我找袋口的说明吗？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "残缺喷码不猜年份。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 7718–2011",
+        "source_scope": "pack_label",
+        "item_zh": "日期到底日月年还是年月日",
+        "item_en": "Date order on a wrapper",
+        "documented_components_zh": [
+          "默认年月日，其他顺序须注明",
+          "位置提示只指定查找部位"
+        ],
+        "show_staff_zh": "这个日期的排列顺序写在哪里？能帮我找袋口的说明吗？",
+        "staff_question_en": "Where is the date order explained on the bag?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这个日期的排列顺序写在哪里",
+          "能帮我找袋口的说明吗"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "GB 7718—2011"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "默认年月日，其他顺序须注明，位置提示只指定查找部位。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.mixed-pack",
+      "tags": [
+        "国家卫生健康委",
+        "GB 7718–2011",
+        "混装礼盒看哪个日期",
+        "Assorted gift boxes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜混装礼盒看哪个日期",
+      "title_en": "GB 7718–2011 · Assorted gift boxes",
+      "summary_zh": "按2011版4.1.7.2，内件已有日期的组合包装可逐件列日期；统一列时保质期按最早到期件算，生产日期可以是最早生产日或组合销售单元形成日。",
+      "summary_en": "A 2011-format assortment can list individual dates. A combined shelf life tracks the earliest expiry. The outer production date can refer to the earliest production or to formation of the sales unit.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 混装礼盒看哪个日期",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "不能按最后一个生产日给全部单品延长。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能看每个小袋的日期吗？哪袋先到期？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can we check the individual packs for the earliest end date?”",
+        "Show staff in Chinese: \"能看每个小袋的日期吗？哪袋先到期？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "不能按最后一个生产日给全部单品延长。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 7718–2011",
+        "source_scope": "pack_label",
+        "item_zh": "混装礼盒看哪个日期",
+        "item_en": "Assorted gift boxes",
+        "documented_components_zh": [
+          "可分别列各件日期",
+          "统一标示按最早到期件，外盒生产日可能是组装日"
+        ],
+        "show_staff_zh": "能看每个小袋的日期吗？哪袋先到期？",
+        "staff_question_en": "Can we check the individual packs for the earliest end date?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能看每个小袋的日期吗",
+          "哪袋先到期"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "GB 7718—2011"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "可分别列各件日期，统一标示按最早到期件，外盒生产日可能是组装日。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.chill-after-opening",
+      "tags": [
+        "国家卫生健康委",
+        "GB 7718–2011",
+        "常温保存与开封后冷藏",
+        "After-opening refrigeration"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜常温保存与开封后冷藏",
+      "title_en": "GB 7718–2011 · After-opening refrigeration",
+      "summary_zh": "附录C.5列“常温保存，开封后需冷藏”为一种标签示例。保质期以标明的储存条件为前提。开封后遵循后半句及具体期限。",
+      "summary_en": "The phrase permits ambient storage before opening and calls for refrigeration afterward. The printed shelf life assumes the stated storage conditions. Look for any separate after-opening limit.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 常温保存与开封后冷藏",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "示例不能推出所有产品开封后的天数。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“开封后除了冷藏，还标了几天内用完吗？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is there a use-within period after opening as well as refrigeration?”",
+        "Show staff in Chinese: \"开封后除了冷藏，还标了几天内用完吗？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "示例不能推出所有产品开封后的天数。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 7718–2011",
+        "source_scope": "pack_label",
+        "item_zh": "常温保存与开封后冷藏",
+        "item_en": "After-opening refrigeration",
+        "documented_components_zh": [
+          "常温与开封后冷藏分阶段",
+          "保质期取决于标示条件"
+        ],
+        "show_staff_zh": "开封后除了冷藏，还标了几天内用完吗？",
+        "staff_question_en": "Is there a use-within period after opening as well as refrigeration?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "开封后除了冷藏，还标了几天内用完吗"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "GB 7718—2011"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "常温与开封后冷藏分阶段，保质期取决于标示条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.storage-vocab",
+      "tags": [
+        "国家卫生健康委",
+        "GB 7718–2011",
+        "冷藏、冷冻和阴凉干燥",
+        "Storage vocabulary"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜冷藏、冷冻和阴凉干燥",
+      "title_en": "GB 7718–2011 · Storage vocabulary",
+      "summary_zh": "2011版附录C.5分别举冷藏、冷冻、避光、阴凉干燥处等例子，贮存说明可以不另加标题。先找完整动词和温度。",
+      "summary_en": "冷藏 means refrigerate, 冷冻 means freeze, 避光 means protect from light, and 阴凉干燥处 means a cool dry place. Instructions may appear without a heading.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 冷藏、冷冻和阴凉干燥",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "不要自行补温度或判断已经受热的食品仍能吃。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请帮我找这包要求的贮存方式和温度范围好吗？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Where are the storage method and temperature range?”",
+        "Show staff in Chinese: \"请帮我找这包要求的贮存方式和温度范围好吗？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "不要自行补温度或判断已经受热的食品仍能吃。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 7718–2011",
+        "source_scope": "pack_label",
+        "item_zh": "冷藏、冷冻和阴凉干燥",
+        "item_en": "Storage vocabulary",
+        "documented_components_zh": [
+          "冷藏和冷冻不同",
+          "阴凉干燥、避光也可独立出现，无须只找标题"
+        ],
+        "show_staff_zh": "请帮我找这包要求的贮存方式和温度范围好吗？",
+        "staff_question_en": "Where are the storage method and temperature range?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请帮我找这包要求的贮存方式和温度范围好吗"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "GB 7718—2011"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "冷藏和冷冻不同，阴凉干燥、避光也可独立出现，无须只找标题。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.drained",
+      "tags": [
+        "国家卫生健康委",
+        "GB 7718–2011",
+        "固形物和整罐净含量",
+        "Drained weight"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜固形物和整罐净含量",
+      "title_en": "GB 7718–2011 · Drained weight",
+      "summary_zh": "2011版4.1.5.6针对有固液两相且固体是主要配料的食品，净含量之外另看沥干物或固形物，可标质量或质量分数。",
+      "summary_en": "When solids are the main ingredient in a liquid pack, look for 沥干物 or 固形物. This can be a weight or mass percentage in addition to net content.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 固形物和整罐净含量",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "仅当分数和质量基准相同才换算。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这罐标的是连汁净含量还是沥干重量？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this total net content or drained weight?”",
+        "Show staff in Chinese: \"这罐标的是连汁净含量还是沥干重量？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "仅当分数和质量基准相同才换算。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 7718–2011",
+        "source_scope": "pack_label",
+        "item_zh": "固形物和整罐净含量",
+        "item_en": "Drained weight",
+        "documented_components_zh": [
+          "净含量不等于沥干物",
+          "质量分数乘净质量可得标示固形物量"
+        ],
+        "show_staff_zh": "这罐标的是连汁净含量还是沥干重量？",
+        "staff_question_en": "Is this total net content or drained weight?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这罐标的是连汁净含量还是沥干重量"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "GB 7718—2011"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "净含量不等于沥干物，质量分数乘净质量可得标示固形物量。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.mass-volume",
+      "tags": [
+        "国家卫生健康委",
+        "GB 7718–2011",
+        "包装写克能当毫升吗？",
+        "Grams versus millilitres"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜包装写克能当毫升吗？",
+      "title_en": "GB 7718–2011 · Grams versus millilitres",
+      "summary_zh": "2011版允许液态和半固态或黏性食品按质量或体积表示，固态按质量。克和千克是质量，毫升和升是体积。",
+      "summary_en": "Liquids and semi-solid or viscous foods may show mass or volume under the 2011 standard. Solids use mass. Grams and millilitres measure different things.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 包装写克能当毫升吗？",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "不进行没有换算依据的单位替换。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这瓶按重量卖还是按容量卖？有厂家标出的毫升数吗？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this marked by weight or volume? Is a volume given too?”",
+        "Show staff in Chinese: \"这瓶按重量卖还是按容量卖？有厂家标出的毫升数吗？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "不进行没有换算依据的单位替换。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 7718–2011",
+        "source_scope": "pack_label",
+        "item_zh": "包装写克能当毫升吗？",
+        "item_en": "Grams versus millilitres",
+        "documented_components_zh": [
+          "液态可用质量或体积",
+          "无密度不能直接把克等同毫升"
+        ],
+        "show_staff_zh": "这瓶按重量卖还是按容量卖？有厂家标出的毫升数吗？",
+        "staff_question_en": "Is this marked by weight or volume? Is a volume given too?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这瓶按重量卖还是按容量卖",
+          "有厂家标出的毫升数吗"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "GB 7718—2011"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "液态可用质量或体积，无密度不能直接把克等同毫升。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.portion-basis",
+      "tags": [
+        "国家卫生健康委",
+        "GB 28050–2011",
+        "每份与每100毫升",
+        "Serving size versus bottle volume"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜每份与每100毫升",
+      "title_en": "GB 28050–2011 · Serving size versus bottle volume",
+      "summary_zh": "2011版6.1允许按每100克、每100毫升或每份可食部等列示；按份时要找份量。按同一单位用整包装量除以标示基准再乘含量。",
+      "summary_en": "Check the column heading and serving size. For the full bottle multiply the stated nutrient amount by total volume divided by the volume used for the column.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 每份与每100毫升",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "不可把每100毫升直接当成一瓶。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这列是每份还是每100毫升？一瓶等于几份？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this per serving or per 100 ml? How many servings are in a bottle?”",
+        "Show staff in Chinese: \"这列是每份还是每100毫升？一瓶等于几份？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "不可把每100毫升直接当成一瓶。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 28050–2011",
+        "source_scope": "pack_label",
+        "item_zh": "每份与每100毫升",
+        "item_en": "Serving size versus bottle volume",
+        "documented_components_zh": [
+          "每份须有对应份量",
+          "整瓶按总量与基准之比换算"
+        ],
+        "show_staff_zh": "这列是每份还是每100毫升？一瓶等于几份？",
+        "staff_question_en": "Is this per serving or per 100 ml? How many servings are in a bottle?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这列是每份还是每100毫升",
+          "一瓶等于几份"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "GB 28050—2011"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201111/714fdca49f15450580fc03a2ee3163f9/files/1732844863395_24655.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "每份须有对应份量，整瓶按总量与基准之比换算。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.sodium-nrv",
+      "tags": [
+        "国家卫生健康委",
+        "GB 28050–2011",
+        "钠的毫克数和NRV%",
+        "Sodium and NRV"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜钠的毫克数和NRV%",
+      "title_en": "GB 28050–2011 · Sodium and NRV",
+      "summary_zh": "2011版钠以毫克列示，营养素参考值为2000毫克。NRV%是标示基准量中的钠占参考值的比例，不是食品中盐的重量百分比。",
+      "summary_en": "The 2011 sodium reference is 2,000 mg. The percentage compares sodium in the labeled portion with that reference. It is not the percentage of the food made of salt.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 钠的毫克数和NRV%",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "参考值不是个人饮食建议。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这个钠含量和百分比对应多少克食品？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What quantity of food do the sodium number and percentage describe?”",
+        "Show staff in Chinese: \"这个钠含量和百分比对应多少克食品？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "参考值不是个人饮食建议。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 28050–2011",
+        "source_scope": "pack_label",
+        "item_zh": "钠的毫克数和NRV%",
+        "item_en": "Sodium and NRV",
+        "documented_components_zh": [
+          "钠以毫克列出，参考值2000毫克",
+          "NRV%不是食盐质量分数"
+        ],
+        "show_staff_zh": "这个钠含量和百分比对应多少克食品？",
+        "staff_question_en": "What quantity of food do the sodium number and percentage describe?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这个钠含量和百分比对应多少克食品"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "GB 28050—2011"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201111/714fdca49f15450580fc03a2ee3163f9/files/1732844863395_24655.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "钠以毫克列出，参考值2000毫克，NRV%不是食盐质量分数。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.zero-rounding",
+      "tags": [
+        "国家卫生健康委",
+        "GB 28050–2011",
+        "营养表的0是否绝对为零",
+        "Zero reporting thresholds"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜营养表的0是否绝对为零",
+      "title_en": "GB 28050–2011 · Zero reporting thresholds",
+      "summary_zh": "2011版表1及注b规定按每100克或100毫升看零界限。糖不高于0.5克、钠不高于5毫克时相应标为0；按份列示也要满足这个基准。",
+      "summary_en": "Under the 2011 table, up to 0.5 g sugars or 5 mg sodium per 100 g or 100 ml is reported as zero for that nutrient. A per-serving display still has to meet that basis.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 营养表的0是否绝对为零",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "不将营养值用于排除过敏原。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这个零值是按哪个基准标示的？能看配料表吗？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which basis applies to the zero value? Can I see the ingredients too?”",
+        "Show staff in Chinese: \"这个零值是按哪个基准标示的？能看配料表吗？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "不将营养值用于排除过敏原。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 28050–2011",
+        "source_scope": "pack_label",
+        "item_zh": "营养表的0是否绝对为零",
+        "item_en": "Zero reporting thresholds",
+        "documented_components_zh": [
+          "零界限按100克或100毫升",
+          "糖与钠阈值不同，标零不等于绝对不存在"
+        ],
+        "show_staff_zh": "这个零值是按哪个基准标示的？能看配料表吗？",
+        "staff_question_en": "Which basis applies to the zero value? Can I see the ingredients too?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这个零值是按哪个基准标示的",
+          "能看配料表吗"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "GB 28050—2011"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201111/714fdca49f15450580fc03a2ee3163f9/files/1732844863395_24655.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "零界限按100克或100毫升，糖与钠阈值不同，标零不等于绝对不存在。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.compound-sauce",
+      "tags": [
+        "国家卫生健康委",
+        "GB 7718–2011",
+        "复合配料什么时候可能不展开",
+        "Nested sauce ingredients"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜复合配料什么时候可能不展开",
+      "title_en": "GB 7718–2011 · Nested sauce ingredients",
+      "summary_zh": "GB 7718—2011第4.1.3.1.3条针对复合配料，不包括复合食品添加剂。通常须在括号中列出原始配料。已有国家、行业或地方标准且加入量小于食品总量25%时可不展开。",
+      "summary_en": "GB 7718–2011 section 4.1.3.1.3 covers compound ingredients, excluding compound food additives. Components are normally listed in parentheses. This exception requires a national, industry or local standard and a share strictly below 25% of the food.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 复合配料什么时候可能不展开",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "不据此判断具体商品是否合规。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能查一下这款复合酱的原包装和过敏提示吗？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can we check the original sauce label and allergen notice?”",
+        "Show staff in Chinese: \"能查一下这款复合酱的原包装和过敏提示吗？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "不据此判断具体商品是否合规。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 7718–2011",
+        "source_scope": "pack_label",
+        "item_zh": "复合配料什么时候可能不展开",
+        "item_en": "Nested sauce ingredients",
+        "documented_components_zh": [
+          "须有相应标准且用量小于25%才适用该项例外",
+          "没展开不等于没有特定成分"
+        ],
+        "show_staff_zh": "能查一下这款复合酱的原包装和过敏提示吗？",
+        "staff_question_en": "Can we check the original sauce label and allergen notice?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能查一下这款复合酱的原包装和过敏提示吗"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "GB 7718—2011"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "须有相应标准且用量小于25%才适用该项例外，没展开不等于没有特定成分。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.date-label-change",
+      "tags": [
+        "国家卫生健康委",
+        "GB 7718–2011",
+        "新版一定同时印两个日期吗？",
+        "When the new date format applies",
+        "GB 7718–2025"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜新版一定同时印两个日期吗？",
+      "title_en": "GB 7718–2011 / GB 7718–2025 · When the new date format applies",
+      "summary_zh": "GB 7718—2025自2027年3月16日实施。一般列生产日期和保质期到期日；保质期至少6个月，或包装最大表面不大于20平方厘米的情形可仅列保质期和到期日。2011版一般列生产日期和保质期。",
+      "summary_en": "Starting 16 March 2027 the new general rule lists production and expiry dates. A shelf life of at least six months or a largest surface of at most 20 square centimetres allows duration and expiry instead. The 2011 general rule uses production date and shelf life.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 新版一定同时印两个日期吗？",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "2026年不能一概要求所有产品使用新格式；另有豁免类别。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能帮我找标的是期限还是到期日吗？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you show me the duration and the end date?”",
+        "Show staff in Chinese: \"能帮我找标的是期限还是到期日吗？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "2026年不能一概要求所有产品使用新格式；另有豁免类别。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 7718–2011 / GB 7718–2025",
+        "source_scope": "pack_label",
+        "item_zh": "新版一定同时印两个日期吗？",
+        "item_en": "When the new date format applies",
+        "documented_components_zh": [
+          "新版2027年3月16日实施",
+          "六个月及以上或最大表面不超过20平方厘米有日期例外"
+        ],
+        "show_staff_zh": "能帮我找标的是期限还是到期日吗？",
+        "staff_question_en": "Can you show me the duration and the end date?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能帮我找标的是期限还是到期日吗"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "中国大陆预包装食品新旧标签过渡",
+        "effective_from": "2027-03-16"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201105/d436870f8e624dc582f66819b8b34850/files/1732844519076_86167.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "2011版4.1.7规定一般日期项目为生产日期和保质期。"
+        },
+        {
+          "url": "https://cdcp.gd.gov.cn/attachment/0/593/593527/4773893.pdf",
+          "tier": "S1",
+          "publisher": "广东省疾控局（国家标准原文）",
+          "excerpt": "2025版封面及4.7列实施日、到期日标示及六个月和小包装例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.sugar-row-change",
+      "tags": [
+        "国家卫生健康委",
+        "GB 28050–2011",
+        "没单列糖是否等于无糖？",
+        "Missing sugars row",
+        "GB 28050–2025"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家卫生健康委｜没单列糖是否等于无糖？",
+      "title_en": "GB 28050–2011 / GB 28050–2025 · Missing sugars row",
+      "summary_zh": "GB 28050—2011的一般必列项是能量、蛋白质、脂肪、碳水化合物和钠。2027年3月16日实施的2025版一般必列项另有饱和脂肪和糖。",
+      "summary_en": "The 2011 baseline includes energy, protein, fat, carbohydrates and sodium. The 2025 edition adds saturated fat and sugars to the usual mandatory list from 16 March 2027. A missing row is not a zero value.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家卫生健康委 · 没单列糖是否等于无糖？",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "豁免或营养声称情形另核，不能把所有碳水当糖。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“有这款产品的糖含量资料吗？能核对营养表版本吗？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is a sugars value available, and which label version is this?”",
+        "Show staff in Chinese: \"有这款产品的糖含量资料吗？能核对营养表版本吗？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "豁免或营养声称情形另核，不能把所有碳水当糖。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家卫生健康委",
+        "venue_or_area_en": "GB 28050–2011 / GB 28050–2025",
+        "source_scope": "pack_label",
+        "item_zh": "没单列糖是否等于无糖？",
+        "item_en": "Missing sugars row",
+        "documented_components_zh": [
+          "旧版基本项未单列糖",
+          "新版增加糖和饱和脂肪，2027年3月16日起实施"
+        ],
+        "show_staff_zh": "有这款产品的糖含量资料吗？能核对营养表版本吗？",
+        "staff_question_en": "Is a sugars value available, and which label version is this?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "有这款产品的糖含量资料吗",
+          "能核对营养表版本吗"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "中国大陆预包装食品新旧标签过渡",
+        "effective_from": "2027-03-16"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/201111/714fdca49f15450580fc03a2ee3163f9/files/1732844863395_24655.pdf",
+          "tier": "S1",
+          "publisher": "国家卫生健康委",
+          "excerpt": "2011版第2.4及4.1项列四类核心营养素及能量。"
+        },
+        {
+          "url": "https://www.hhgj.gov.cn/info/13461/674071.htm",
+          "tier": "S1",
+          "publisher": "个旧市人民政府（国家标准附件）",
+          "excerpt": "个旧市政府所附2025版PDF封面和4.1项注明实施日及新增糖、饱和脂肪。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f18.food_and_allergens.transition-stock",
+      "tags": [
+        "国家市场监管总局",
+        "SAMR transition guidance",
+        "实施日后旧包装能否继续卖？",
+        "Transition and existing stock"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_pack_label",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "国家市场监管总局｜实施日后旧包装能否继续卖？",
+      "title_en": "SAMR transition guidance · Transition and existing stock",
+      "summary_zh": "实施日是2027年3月16日。过渡期允许提前实施并公开情况。市场监管总局第35问限定，实施前生产且标识不违反禁止性规定的食品可卖到保质期到期日，违反禁止性规定的不能继续销售。",
+      "summary_en": "Early adoption can be disclosed during transition. From 16 March 2027, earlier production may remain on sale until expiry only if labeling does not breach prohibitions, according to SAMR answer 35. Check production date rather than purchase date.",
+      "applicability": {
+        "who": "看中文食品标签的旅行者",
+        "when": "购买或拆包前",
+        "conditions": [
+          "国家市场监管总局 · 实施日后旧包装能否继续卖？",
+          "中国大陆预包装食品，核对产品类别和适用日期"
+        ],
+        "limitations": [
+          "仅作读标说明，不判断单件合法性。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问这是哪天生产的，采用哪版标签？”",
+        "标签不能单独排除交叉接触，需按实物批次核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “When was this made, and which labeling rules were used?”",
+        "Show staff in Chinese: \"请问这是哪天生产的，采用哪版标签？\"",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "pitfalls_or_warnings": [
+        "仅作读标说明，不判断单件合法性。",
+        "标签不能单独排除交叉接触，需按实物批次核实。",
+        "Check the actual batch. Labels alone cannot rule out cross-contact."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "国家市场监管总局",
+        "venue_or_area_en": "SAMR transition guidance",
+        "source_scope": "pack_label",
+        "item_zh": "实施日后旧包装能否继续卖？",
+        "item_en": "Transition and existing stock",
+        "documented_components_zh": [
+          "看2027年3月16日之前或之后生产",
+          "旧品须不违反禁止性标识规定才可售至保质期"
+        ],
+        "show_staff_zh": "请问这是哪天生产的，采用哪版标签？",
+        "staff_question_en": "When was this made, and which labeling rules were used?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "请问这是哪天生产的，采用哪版标签"
+        ],
+        "when_zh": "购买或拆包前",
+        "standard_scope": "中国大陆预包装食品新旧标签过渡",
+        "effective_from": "2027-03-16"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/spscs/art/2026/art_9a2980ad60f7459aab4d6f5b9902767b.html",
+          "tier": "S1",
+          "publisher": "国家市场监管总局",
+          "excerpt": "看2027年3月16日之前或之后生产，旧品须不违反禁止性标识规定才可售至保质期。"
+        },
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2025/art_4edcff1e8d894890a012aac1e974c1ff.html",
+          "tier": "S1",
+          "publisher": "国家市场监管总局",
+          "excerpt": "市场监管总局令第100号，2027年3月16日起施行。"
+        },
+        {
+          "url": "https://fw.scjgj.sh.gov.cn/shaic/consult%21viewDetail.action?cid=2c984b5f9f124106019f180d12430023",
+          "tier": "S1",
+          "publisher": "上海市市场监督管理局",
+          "excerpt": "上海市市场监管局答复说明过渡期可提前实施并公开情况。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

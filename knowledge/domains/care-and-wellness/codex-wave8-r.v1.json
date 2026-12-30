@@ -1,0 +1,1027 @@
+{
+  "version": 1,
+  "domain": "care_and_wellness",
+  "pack_id": "codex-wave8-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r9.care_and_wellness.srrsh-new-passport",
+      "domain": "care_and_wellness",
+      "subtopic": "patient_identity",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杭州邵逸夫医院，换护照后去哪里更新旧档",
+      "title_en": "Update a passport number at Sir Run Run Shaw Hospital",
+      "summary_zh": "院方门诊指南把姓名、证件号等修改列在门诊楼一楼综合服务中心的病案复印服务项下。自助机列有修改手机号功能，不能据此推断可以改护照号。",
+      "summary_en": "The outpatient guide lists name and ID number changes under records services at the first-floor comprehensive service center. The kiosk lists phone number changes. It does not confirm passport number updates.",
+      "applicability": {
+        "who": "换发护照、已有邵逸夫医院档案的旅客",
+        "when": "想沿用旧病历号",
+        "conditions": [
+          "按2024年12月门诊指南，到院前确认院区"
+        ],
+        "limitations": [
+          "未列外籍换证材料清单，不能保证只凭新护照合并档案。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先说明已有病历号，请工作人员确认新旧证件或关联证明要求。",
+        "「我的护照换号了，想沿用原来的病历号。请问在哪里核验，需要哪些证明？」"
+      ],
+      "actionable_steps_en": [
+        "Tell staff you have an existing record and ask what evidence links your old and new IDs.",
+        "“My passport number changed. Where can I verify the change and keep my existing patient number? What proof is required?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未列外籍换证材料清单，不能保证只凭新护照合并档案。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "浙江大学医学院附属邵逸夫医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "guide_date": "2024-12-08",
+        "desk_zh": "门诊楼一楼综合服务中心",
+        "service_zh": "病案复印",
+        "listed_kiosk_edit": "phone number"
+      },
+      "sources": [
+        {
+          "url": "https://www.srrsh.com/articleInfo/137",
+          "publisher": "浙江大学医学院附属邵逸夫医院",
+          "tier": "S1",
+          "excerpt": "2024年门诊概况第三、四节。自助机可改手机号，证件号、姓名等信息更改列在门诊楼一楼综合服务中心病案复印项。"
+        },
+        {
+          "url": "https://www.srrsh.com/abouts",
+          "publisher": "浙江大学医学院附属邵逸夫医院",
+          "tier": "S1",
+          "excerpt": "院方概况列明公立综合性三级甲等医院。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.srrsh-receipt-vs-stamp",
+      "domain": "care_and_wellness",
+      "subtopic": "billing_documents",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "邵逸夫医院钱塘院区，发票打印、证明审核与退费在哪办",
+      "title_en": "Printing, document review and refunds at the Qiantang campus",
+      "summary_zh": "钱塘院区门诊各楼层自助机可打印发票、病历等门诊文书。需审核盖章的医疗诊断证明找门诊楼一楼综合服务中心医学审核业务，退费问结算业务。",
+      "summary_en": "The Qiantang outpatient kiosks on all floors list invoices and visit records. For review and stamping of an existing medical certificate, ask the first-floor service center’s review desk. Refund enquiries go to settlement there.",
+      "applicability": {
+        "who": "在杭州钱塘院区办理门诊文书的旅客",
+        "when": "需同时准备多类资料",
+        "conditions": [
+          "2024年12月指南，钱塘院区下沙路368号"
+        ],
+        "limitations": [
+          "打印不能代替审核，不保证能出英文版、盖章或获退费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先区分需要发票、病历副本还是已有证明的审核。",
+        "「发票已经打印了。我还需要审核这份证明，并咨询退费。能帮我指一下两个窗口吗？」"
+      ],
+      "actionable_steps_en": [
+        "Sort the request into invoice, record copy or review of an existing certificate.",
+        "“I’ve printed the invoice. Could you point out the desk for certificate review and the one for refunds?”"
+      ],
+      "pitfalls_or_warnings": [
+        "打印不能代替审核，不保证能出英文版、盖章或获退费。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "浙江大学医学院附属邵逸夫医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "campus": "Qiantang",
+        "guide_date": "2024-12-08",
+        "outpatient_printing": "kiosks on all floors",
+        "review_and_billing_floor": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.srrsh.com/articleInfo/137",
+          "publisher": "浙江大学医学院附属邵逸夫医院",
+          "tier": "S1",
+          "excerpt": "门诊指南自助机功能及综合服务中心表，列钱塘各楼层文书打印、证明审核盖章及结算退费分工。"
+        },
+        {
+          "url": "https://www.srrsh.com/abouts",
+          "publisher": "浙江大学医学院附属邵逸夫医院",
+          "tier": "S1",
+          "excerpt": "院方概况列明公立综合性三级甲等医院。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.xa-insurer-file-request",
+      "domain": "care_and_wellness",
+      "subtopic": "insurance_documentation",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "陕西省人民医院，保险公司自己来调病历要带什么",
+      "title_en": "When an insurer requests records at Shaanxi Provincial People’s Hospital",
+      "summary_zh": "保险机构经办人申请复印在世患者病历时，须知列有保险合同复印件、经办人有效身份证件、工作证、单位介绍信，以及患者本人或代理人同意的法定证明材料。",
+      "summary_en": "An insurer requesting a living patient’s records needs a policy copy, the representative’s valid ID and work badge, an introduction letter from the organization and legal proof of consent from the patient or representative.",
+      "applicability": {
+        "who": "保险机构拟直接调取病历的患者",
+        "when": "保险方要求授权时",
+        "conditions": [
+          "陕西省人民医院2026年3月保险机构申请类别"
+        ],
+        "limitations": [
+          "不适用于普通亲属代办。境外机构材料的形式和受理条件另核，不能据此保证理赔。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请病案中心确认申请主体和境外文件要求，先核对授权的具体资料范围。",
+        "「来办的是保险公司职员。除了保单副本，还要哪种介绍信和同意证明？」"
+      ],
+      "actionable_steps_en": [
+        "Confirm the applicant category and foreign documentation requirements with Medical Records. Check the scope of consent.",
+        "“The insurer’s employee will apply. Besides the policy copy, what employer letter and proof of consent do you require?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于普通亲属代办。境外机构材料的形式和受理条件另核，不能据此保证理赔。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "陕西省人民医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "applicant": "insurer",
+        "patient": "living",
+        "guide_date": "2026-03-20",
+        "consent_proof_required": true,
+        "representative_papers": [
+          "ID",
+          "work badge",
+          "introduction letter"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.spph-sx.com/info/2699/67541.htm",
+          "publisher": "陕西省人民医院",
+          "tier": "S1",
+          "excerpt": "2026年3月须知第五部分保险机构专栏，列保险合同副本、经办人证件与单位材料及同意证明。"
+        },
+        {
+          "url": "https://www.spph-sx.com/yygk/yyjs.htm",
+          "publisher": "陕西省人民医院",
+          "tier": "S1",
+          "excerpt": "医院介绍明确为陕西省政府直属综合三级甲等公立医院。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.xa-invoice-send-vs-download",
+      "domain": "care_and_wellness",
+      "subtopic": "billing_documents",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "陕西省人民医院电子票夹，发票发给别人后自己还能看到吗",
+      "title_en": "Keep your own invoice file before transferring an electronic receipt in Xi’an",
+      "summary_zh": "在院方所示电子票夹中，使用「发送电子票据」且对方接收后，该票据会移出自己的票夹。若只是自己存档，可点「票据下载」或「发送至邮箱」取得 PDF。",
+      "summary_en": "In the wallet shown by Shaanxi Provincial People’s Hospital, once a recipient accepts a transferred receipt, it leaves your wallet. To keep your own file use 票据下载 or 发送至邮箱 for a PDF.",
+      "applicability": {
+        "who": "已进入该院电子票夹的旅客",
+        "when": "要自己留档或向报销方交件前",
+        "conditions": [
+          "2026年3月院方指南，限所示票夹的票据发送功能"
+        ],
+        "limitations": [
+          "发送票据与下载文件用途不同，不能保证转移后可撤回或继续在原票夹查看。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认对方需要文件还是票据转移，需要自留则先下载核对。",
+        "「我只想把 PDF 留在自己邮箱里，哪个按钮不会把票据转给别人？」"
+      ],
+      "actionable_steps_en": [
+        "Check whether the recipient needs a file or a receipt transfer. Download and check your own copy first.",
+        "“I only need the PDF in my own inbox. Which option keeps the receipt in my wallet?”"
+      ],
+      "pitfalls_or_warnings": [
+        "发送票据与下载文件用途不同，不能保证转移后可撤回或继续在原票夹查看。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "陕西省人民医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "guide_date": "2026-03-11",
+        "wallet_removal_trigger": "recipient accepts receipt transfer",
+        "self_copy_actions_zh": [
+          "票据下载",
+          "发送至邮箱"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.spph-sx.com/info/2699/53391.htm",
+          "publisher": "陕西省人民医院",
+          "tier": "S1",
+          "excerpt": "陕西省人民医院电子发票指南渠道一。发送票据被接收后原票夹移除，另有票据下载和发至邮箱保存PDF。"
+        },
+        {
+          "url": "https://www.spph-sx.com/yygk/yyjs.htm",
+          "publisher": "陕西省人民医院",
+          "tier": "S1",
+          "excerpt": "医院介绍明确为陕西省政府直属综合三级甲等公立医院。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.nj-day-ticket-refund",
+      "domain": "care_and_wellness",
+      "subtopic": "outpatient_cancellation",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "江苏省中医院，紫东和江宁下午退现场号别套用本部时间",
+      "title_en": "Same-day cancellation cutoffs at Jiangsu Province Hospital of Chinese Medicine",
+      "summary_zh": "2024 年院方分院区指南列，未就诊的当日现场号到人工收费窗口退。上午号均须 12:00 前，下午号本部 17:00 前，紫东和江宁 16:00 前。",
+      "summary_en": "The 2024 campus guide directs unused walk-in registrations to a staffed cashier. Morning cutoff is before noon. Afternoon cutoffs are before 17:00 at the main campus and before 16:00 at Zidong and Jiangning.",
+      "applicability": {
+        "who": "在南京现场挂号尚未就诊的旅客",
+        "when": "当天不能赴诊想退现场号",
+        "conditions": [
+          "只引用现场挂号分院区规则，当天先核最新通知"
+        ],
+        "limitations": [
+          "另一页通用时限未区分上述分院区。不要按线上预约退号流程处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认凭条上的院区和上下午，尽早到对应人工收费窗口。",
+        "「这是今天现场挂的号，还没就诊。这里下午的截止时间是哪一个？」"
+      ],
+      "actionable_steps_en": [
+        "Check campus and session on the slip and go promptly to the appropriate staffed cashier.",
+        "“This is an unused walk-in registration from today. Which afternoon cutoff applies here?”"
+      ],
+      "pitfalls_or_warnings": [
+        "另一页通用时限未区分上述分院区。不要按线上预约退号流程处理。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "江苏省中医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "guide_date": "2024-09-23",
+        "channel": "walk-in unused",
+        "morning_before": "12:00",
+        "afternoon_before": {
+          "main": "17:00",
+          "zidong": "16:00",
+          "jiangning": "16:00"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.jshtcm.com/gzb/treatment_w/detail/1841.html",
+          "publisher": "江苏省中医院",
+          "tier": "S1",
+          "excerpt": "现场挂号须知列当天上午与下午未用现场号的人工退号时限，区分本部、紫东与江宁。"
+        },
+        {
+          "url": "https://www.jshtcm.com/gzb/treatment_w/detail/1839.html",
+          "publisher": "江苏省中医院",
+          "tier": "S1",
+          "excerpt": "另一指南概述下午17时及本部退号，不能覆盖院区专门时间。"
+        },
+        {
+          "url": "https://www.jshtcm.com/single/detail/686.html",
+          "publisher": "江苏省中医院",
+          "tier": "S1",
+          "excerpt": "医院简介列明综合性三级甲等中医院及公立医院相关资质。"
+        }
+      ],
+      "conflicts": [
+        "同日通用页未细分现场号院区，采用看诊前须知中的分院区时间，出发前复核。"
+      ],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.sz-sunday-booking-routes",
+      "domain": "care_and_wellness",
+      "subtopic": "weekend_services",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港大深圳医院周日预约，英语电话和国际中心都接听吗",
+      "title_en": "Sunday booking options at HKU–Shenzhen Hospital",
+      "summary_zh": "普通门诊英语预约线周日及公众假期不服务。国际医疗中心深圳线 0755-86913388 列周末 08:00–12:30、14:00–17:30，公众假期除外。国际中心香港线周末不服务。",
+      "summary_en": "The general outpatient English booking line excludes Sundays and public holidays. The International Medical Center’s Shenzhen line, 0755-86913388, lists weekends 08:00–12:30 and 14:00–17:30 except public holidays. Its Hong Kong line excludes weekends.",
+      "applicability": {
+        "who": "希望周日预约的外国护照持有人",
+        "when": "非公众假期周日联系医院",
+        "conditions": [
+          "先区分普通门诊与国际中心"
+        ],
+        "limitations": [
+          "国际中心电话不能推定可代约普通门诊。当天号源和机器对护照的支持须核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通门诊可询问门诊楼一至四楼的自助机或收费窗口。院方注明产科不适用该收费窗口预约方式。",
+        "「我想预约普通门诊，今天英语线没接通。用护照可以在哪个人工窗口预约？」"
+      ],
+      "actionable_steps_en": [
+        "For general outpatient bookings, ask about kiosks or cashier counters on floors 1–4. The listed cashier booking route excludes obstetrics.",
+        "“I need a general outpatient booking. The English line is unavailable today. Which staffed counter can take a passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "国际中心电话不能推定可代约普通门诊。当天号源和机器对护照的支持须核实。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "香港大学深圳医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "general_english_sunday": false,
+        "imc_shenzhen_weekend": [
+          "08:00–12:30",
+          "14:00–17:30"
+        ],
+        "imc_hong_kong_weekend": false,
+        "public_holidays_excluded": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/en/PatientInfo/BookingService/BookingGuidelines/",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "Booking Guidelines 区分普通门诊英语线、国际医疗中心深圳及香港电话时间，列现场柜台和自助机时段。"
+        },
+        {
+          "url": "https://www.hku-szh.org/en/PatientInfo/PatientInfo/OutpatientProcedures/content/post_1993834.html",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "外籍护照预约指南列现场渠道，并说明不能保证当日有号。"
+        },
+        {
+          "url": "https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html",
+          "publisher": "深圳市卫生健康委员会",
+          "tier": "S1",
+          "excerpt": "深圳市卫健委直属机构介绍确认市政府投资的公立医院及国家三级甲等资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.sz-outpatient-print-evening",
+      "domain": "care_and_wellness",
+      "subtopic": "weekend_services",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港大深圳医院周日晚七点，门诊报告还可以去哪里打印",
+      "title_en": "Printing an outpatient report at 7 pm on Sunday in Shenzhen",
+      "summary_zh": "港大深圳医院列门诊医技楼一至四楼自助机每天 07:30–18:30，一楼中庭门诊便民服务中心每天 07:30–19:30。门诊停诊期间，指南另指住院 B 栋负一楼便民中心。",
+      "summary_en": "HKU–Shenzhen Hospital lists daily kiosk hours of 07:30–18:30 on floors 1–4 of the outpatient medical technology building. Its ground-floor atrium service desk lists 07:30–19:30. During outpatient closure the guide directs patients to inpatient building B, B1.",
+      "applicability": {
+        "who": "已有该院门诊报告的旅客",
+        "when": "普通周日晚间自助机已停止服务",
+        "conditions": [
+          "按2026年8月门诊报告打印指南，先核当日停诊公告"
+        ],
+        "limitations": [
+          "不推断住院便民中心全天开放，某些科内报告须回科室护士站。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "准备病人号，先问便民中心能否打印该类报告，核对有效证件要求。",
+        "「自助机已经关闭了。这份报告能在一楼打印吗？还是要到原科室领取？」"
+      ],
+      "actionable_steps_en": [
+        "Have the patient number ready. Check the report type and ID requirements with the service desk.",
+        "“The kiosk has closed. Can this report be printed on floor 1, or must I collect it from the department?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断住院便民中心全天开放，某些科内报告须回科室护士站。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "香港大学深圳医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "guide_date": "2026-08-03",
+        "kiosk_end": "18:30",
+        "desk_end": "19:30",
+        "outpatient_closed_location": "inpatient building B, B1"
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/jyzn/jyxz/mjzjyxz/content/post_781641.html",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "2026年8月门诊结果查询页区分自助终端、门诊便民中心和停诊时住院便民中心打印位置，个别报告需回科室。"
+        },
+        {
+          "url": "https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html",
+          "publisher": "深圳市卫生健康委员会",
+          "tier": "S1",
+          "excerpt": "深圳市卫健委直属机构介绍确认市政府投资的公立医院及国家三级甲等资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.sz-wechat-report-age",
+      "domain": "care_and_wellness",
+      "subtopic": "medical_records",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港大深圳医院微信看不到旧报告，是否已被删除",
+      "title_en": "An older HKU–Shenzhen outpatient report is missing in WeChat",
+      "summary_zh": "院方微信自助查询仅显示 180 天内的检查、检验报告。超过范围查不到，不能据此判断资料已经删除。院内可按证件类型、日期和项目通过自助终端查询。",
+      "summary_en": "WeChat self-service covers test and examination reports within 180 days. An older report missing there does not establish deletion. On-site kiosks let you select a document type, date and item.",
+      "applicability": {
+        "who": "需要找回本人门诊检查资料的旅客",
+        "when": "微信页面未显示报告",
+        "conditions": [
+          "2026年8月门诊查询指南，仅限检查及检验报告"
+        ],
+        "limitations": [
+          "未公布所有历史资料的保管期限，未证实每类护照都能用终端。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 hkuszh 公众号进「智慧医院」，核对所选就诊人，再到门诊服务「查看报告」。",
+        "「这是半年前的报告，微信没显示。能按病人号和日期帮我查应在哪里申请吗？」"
+      ],
+      "actionable_steps_en": [
+        "In the hkuszh WeChat account, open 智慧医院, verify the selected patient and use 查看报告 under outpatient services.",
+        "“This older report is missing from WeChat. Could you use my patient number and date to check where to request it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未公布所有历史资料的保管期限，未证实每类护照都能用终端。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "香港大学深圳医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "wechat_lookback_days": 180,
+        "channel": "hkuszh",
+        "record_retention_days": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/jyzn/jyxz/mjzjyxz/content/post_781641.html",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "门诊报告指引列微信查看180天范围、选择患者和自助机按日期查询路径，部分科室资料另领。"
+        },
+        {
+          "url": "https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html",
+          "publisher": "深圳市卫生健康委员会",
+          "tier": "S1",
+          "excerpt": "深圳市卫健委直属机构介绍确认市政府投资的公立医院及国家三级甲等资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.sh-child-special-campuses",
+      "domain": "care_and_wellness",
+      "subtopic": "weekend_services",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海市儿童医院特诊部，周末去北京西路还是泸定路",
+      "title_en": "Shanghai Children’s Hospital special clinic campus and weekend enquiries",
+      "summary_zh": "特诊部列门诊时段为周一至周日 08:00–11:00、13:00–16:00。北京西路院区门诊预约 62793211，泸定路院区门诊预约 52976386。先确认院区和当日安排。",
+      "summary_en": "The special clinic lists outpatient sessions daily from 08:00 to 11:00 and 13:00 to 16:00. Shanghai local booking numbers are 62793211 for Beijing West Road and 52976386 for Luding Road. Confirm your campus and date.",
+      "applicability": {
+        "who": "在上海为孩子联系特诊部的家长",
+        "when": "安排周末预约或核对院区",
+        "conditions": [
+          "上海市儿童医院特诊部，电话按官网上海本地号码列出"
+        ],
+        "limitations": [
+          "门诊时段不能当作电话接听时间，节假日、号源及语言另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京西路院区在静安区北京西路1400弄24号，泸定路院区在普陀区泸定路355号。",
+        "「我们想约周末特诊部，请帮忙确认院区、日期和报到窗口。」"
+      ],
+      "actionable_steps_en": [
+        "The addresses are No. 24, Lane 1400, Beijing West Road in Jing’an and 355 Luding Road in Putuo.",
+        "“We’d like a weekend special clinic appointment. Could you confirm the campus, date and check-in counter?”"
+      ],
+      "pitfalls_or_warnings": [
+        "门诊时段不能当作电话接听时间，节假日、号源及语言另核。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "上海市儿童医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "published_outpatient_sessions": [
+          "08:00–11:00",
+          "13:00–16:00"
+        ],
+        "shanghai_local_numbers": {
+          "beijing_west_road": "62793211",
+          "luding_road": "52976386"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.shchildren.com.cn/ks/qt/ks_tzb/contents/537/3120.html",
+          "publisher": "上海市儿童医院",
+          "tier": "S1",
+          "excerpt": "上海市儿童医院特诊部列两院区不同预约号码、泸定路院区住院部号码及门诊分时段。"
+        },
+        {
+          "url": "https://www.shchildren.com.cn/contents/419/2605.html",
+          "publisher": "上海市儿童医院",
+          "tier": "S1",
+          "excerpt": "院方介绍列明三级甲等儿童医院、上海交通大学医学院附属儿童医院及公立医院发展定位。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.sh-child-tpa",
+      "domain": "care_and_wellness",
+      "subtopic": "insurance_documentation",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海市儿童医院特诊部，保险管理公司在名单里就能免付吗",
+      "title_en": "Does a listed TPA mean my child’s bill is settled at Shanghai Children’s Hospital?",
+      "summary_zh": "该院特诊部公布保险公司和第三方管理机构（TPA）合作信息。免付现金流程在预约和就诊后还有财务确认，随后才由特诊部与保险机构直接结算。",
+      "summary_en": "The special clinic at Shanghai Children’s Hospital lists insurers and third-party administrators (TPAs). Its cashless process includes financial confirmation after the appointment and visit, before the clinic settles with the insurer.",
+      "applicability": {
+        "who": "使用儿童保险或TPA服务的外籍家庭",
+        "when": "特诊部拟走免付现金流程",
+        "conditions": [
+          "仅限该院特诊部实际认可的合作安排"
+        ],
+        "limitations": [
+          "名单不能证明孩子本次所有费用均在保障范围内，先核实剩余应付部分。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对孩子所属计划、保险方及实际管理机构名称，请特诊部确认财务手续。",
+        "「名单上是我们的保险管理公司。财务确认完成了吗？还有哪些费用需要我们自己结算？」"
+      ],
+      "actionable_steps_en": [
+        "Check the child’s plan, insurer and administrator. Ask the special clinic what financial verification is needed.",
+        "“Our administrator is listed. Is financial confirmation complete, and do we have a balance to pay?”"
+      ],
+      "pitfalls_or_warnings": [
+        "名单不能证明孩子本次所有费用均在保障范围内，先核实剩余应付部分。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "上海市儿童医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "department_zh": "特诊部",
+        "tpa": "third-party administrator",
+        "sequence": [
+          "appointment",
+          "visit",
+          "financial confirmation",
+          "direct settlement"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.shchildren.com.cn/ks/qt/ks_tzb/contents/537/3120.html",
+          "publisher": "上海市儿童医院",
+          "tier": "S1",
+          "excerpt": "特诊部免付现金服务页列保险及TPA合作，预约就诊后须财务确认再与保险机构直接结算。"
+        },
+        {
+          "url": "https://www.shchildren.com.cn/contents/419/2605.html",
+          "publisher": "上海市儿童医院",
+          "tier": "S1",
+          "excerpt": "院方介绍列明三级甲等儿童医院、上海交通大学医学院附属儿童医院及公立医院发展定位。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.pumch-incomplete-registration",
+      "domain": "care_and_wellness",
+      "subtopic": "patient_identity",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京协和 App 提示身份信息不全，要重新建档吗",
+      "title_en": "Incomplete patient details in the PUMCH app",
+      "summary_zh": "北京协和医院列出本人有效护照原件作为首次建档证件之一。若挂号时 App 已有档案但提示信息不全，先在「就诊人管理」补录资料，补全后再挂号。",
+      "summary_en": "Peking Union Medical College Hospital lists a valid original passport for first registration. If an existing profile shows incomplete details, open 就诊人管理 in the hospital app, complete the information and then book.",
+      "applicability": {
+        "who": "持外国护照、使用北京协和医院 App 的旅客",
+        "when": "挂号前被提示身份资料缺失",
+        "conditions": [
+          "适用于补录缺项或首次建档"
+        ],
+        "limitations": [
+          "补录缺项不能替代更改已确认的姓名或护照号码，不能保证每类护照可在线操作。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对所选就诊人。App 不能补录时，带有效护照原件到人工收费窗口询问核验方式。",
+        "「我原来有档案，现在显示资料不全。可以核对缺少哪一项吗？」"
+      ],
+      "actionable_steps_en": [
+        "Verify the selected patient. If the app cannot complete the profile, bring the original passport and ask at a staffed cashier.",
+        "“I already have a profile but it says details are missing. Could you check which field I need to complete?”"
+      ],
+      "pitfalls_or_warnings": [
+        "补录缺项不能替代更改已确认的姓名或护照号码，不能保证每类护照可在线操作。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "北京协和医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "first_registration_document": "original valid passport",
+        "app_menu_zh": "就诊人管理",
+        "scope": "missing information on existing profile"
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/medical_notice.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "注册建档与挂号提示列本人护照原件、App就诊人管理补录，及建档后按挂号信息报到。"
+        },
+        {
+          "url": "https://www.pumch.cn/detail/45735.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "院方机构介绍明确为三级甲等综合医院、全国公立医院高质量发展试点医院。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.pumch-dongdan-copy-noon",
+      "domain": "care_and_wellness",
+      "subtopic": "medical_records",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京协和东单，午间想再打一份门诊病历",
+      "title_en": "A second outpatient record copy at lunchtime at PUMCH Dongdan",
+      "summary_zh": "东单院区三个月内门诊病历首次可凭患者身份证或就医凭证在自助机打印。已经打印过再要副本，或病历超过三个月，走病案窗口。工作日 12:00–13:30 指引为外科楼 10 号窗口。",
+      "summary_en": "At Dongdan, the first print of an outpatient record within three months can use a kiosk with patient ID or a hospital visit credential. For extra copies or records over three months use Medical Records. Weekdays 12:00–13:30 the guide directs visitors to Surgery Building window 10.",
+      "applicability": {
+        "who": "需要门诊病历副本的旅客",
+        "when": "首次已打印或距就诊已超过三个月",
+        "conditions": [
+          "只按北京协和东单院区门诊病历流程"
+        ],
+        "limitations": [
+          "不能把检验报告自助打印期限套到门诊病历，也不保证节假日服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本人带有效证件原件。一般工作日病案窗口在门诊楼一层，午间按上述分流并核对现场公告。",
+        "「我已经打过一份门诊病历，想再复印一份。中午是到外科楼十号窗口吗？」"
+      ],
+      "actionable_steps_en": [
+        "Bring original valid ID. The normal weekday records desk is on outpatient floor 1. Confirm the lunchtime arrangement on arrival.",
+        "“I’ve printed my outpatient record once and need another copy. Is Surgery Building window 10 handling copies over lunch?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能把检验报告自助打印期限套到门诊病历，也不保证节假日服务。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "北京协和医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "campus": "Dongdan",
+        "first_kiosk_print_months": 3,
+        "repeat_kiosk_print": false,
+        "weekday_lunch_local": "12:00–13:30",
+        "lunch_desk_zh": "外科楼10号窗口"
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/medical_notice.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "第9节列东单门诊病历首次打印与再复制件的窗口要求，工作日中午转外科楼10号窗口。"
+        },
+        {
+          "url": "https://www.pumch.cn/detail/45735.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "院方机构介绍明确为三级甲等综合医院、全国公立医院高质量发展试点医院。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.pumch-weekend-booking-line",
+      "domain": "care_and_wellness",
+      "subtopic": "weekend_services",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京协和国际医疗部，周末有门诊为什么预约专线没接",
+      "title_en": "Weekend clinic versus booking line at PUMCH International Medical Services",
+      "summary_zh": "北京协和国际医疗部页面列周六、周日门诊 08:00–12:00，预约专线则为周一至周五 08:00–17:00。外籍患者可通过协和官方 App 国际医疗部英文界面尝试预约。",
+      "summary_en": "PUMCH International Medical Services lists Saturday and Sunday clinic hours of 08:00–12:00. Its booking lines run Monday to Friday 08:00–17:00. International visitors can try the IMS English section of the official PUMCH app.",
+      "applicability": {
+        "who": "需要协和国际医疗部常规预约的外籍访客",
+        "when": "周末无法通过预约电话联系",
+        "conditions": [
+          "仅适用国际医疗部，日期安排看院方更新"
+        ],
+        "limitations": [
+          "普通预约电话与门诊时段不同，不保证即时回电、当天有号或节假日开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请朋友协助时，可让对方从官方 App「我 → 就诊人管理 → 添加就诊人」添加实际患者，再按院方要求预约。",
+        "「我希望约周末国际门诊。请确认预约渠道和实际报到时段。」"
+      ],
+      "actionable_steps_en": [
+        "A friend helping you can use 我 → 就诊人管理 → 添加就诊人 to add the actual patient in the official app before booking.",
+        "“I’d like an IMS weekend appointment. Could you confirm how to book and when to check in?”"
+      ],
+      "pitfalls_or_warnings": [
+        "普通预约电话与门诊时段不同，不保证即时回电、当天有号或节假日开放。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "北京协和医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "department": "IMS",
+        "published_weekend_clinic": "08:00–12:00",
+        "booking_line": "Mon–Fri 08:00–17:00",
+        "english_app": true
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/department_ims/reservation/1.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "外籍患者指南分别公布周末门诊、电话预约时间与英文 App 路径，中方朋友可在就诊人管理中添加就诊人。"
+        },
+        {
+          "url": "https://www.pumch.cn/detail/45735.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "院方机构介绍明确为三级甲等综合医院、全国公立医院高质量发展试点医院。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.pumch-insurance-reconciliation",
+      "domain": "care_and_wellness",
+      "subtopic": "insurance_documentation",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京协和国际医疗部办了直付，保险公司后来又要收钱",
+      "title_en": "Why an insurer may contact you after PUMCH direct billing",
+      "summary_zh": "协和国际医疗部的商保问答说明，保险公司审核后，可能要求患者返还不在保障范围内的费用，部分由驻院代表经办。无法直付时则需先自行支付，再向保险方申报。",
+      "summary_en": "The IMS insurance FAQ says an insurer may seek repayment of uncovered charges after review, sometimes through its hospital representative. Without direct billing the patient pays first and then files a claim with the insurer.",
+      "applicability": {
+        "who": "使用北京协和国际医疗部商保的患者",
+        "when": "直付后出现补缴通知或保险不支持直付",
+        "conditions": [
+          "依据2018年院方问答，个案以现行合同与经核实的机构答复为准"
+        ],
+        "limitations": [
+          "旧说明不能证明任何催款通知真实，也不能证明本次欠费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过原保险合同上的客服独立核对具体项目、理赔范围及收取授权。未直付先问理赔所需材料。",
+        "「能给我列出不在保障范围内的项目，并确认谁被授权办理结算吗？」"
+      ],
+      "actionable_steps_en": [
+        "Use the insurer contact on your policy to verify the charges, coverage and collection authority. If paying first, ask which documents to keep.",
+        "“Could you itemize what was outside coverage and confirm who is authorized to collect it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "旧说明不能证明任何催款通知真实，也不能证明本次欠费。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "北京协和医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "guide_year": 2018,
+        "uncovered_amount_possible": true,
+        "non_direct_route": "pay then claim",
+        "request_authenticity_verified": false
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/department_ims/detail/18680.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "商保常见问题说明未直付需先垫付，直付后仍有范围外费用返还可能，部分由驻院代表经办。"
+        },
+        {
+          "url": "https://www.pumch.cn/detail/45735.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "院方机构介绍明确为三级甲等综合医院、全国公立医院高质量发展试点医院。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r9.care_and_wellness.nj-booked-night-cancel",
+      "domain": "care_and_wellness",
+      "subtopic": "outpatient_cancellation",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "江苏省中医院，网上预约前一晚错过退号怎么办",
+      "title_en": "Missed online cancellation at Jiangsu Province Hospital of Chinese Medicine",
+      "summary_zh": "江苏省中医院 2024 年指南要求预约号在就诊前一日 23:30 前通过原预约渠道取消，费用原路退。错过后，尽早在本人预约时段内到本部人工收费窗口询问，当节次结束后不再办理。",
+      "summary_en": "The hospital’s 2024 guide gives a 23:30 cutoff the previous day for cancellation through the original booking channel and refund to the original payment method. If missed, ask the main campus cashier during your reserved slot before that session ends.",
+      "applicability": {
+        "who": "通过江苏省中医院平台预约本部的旅客",
+        "when": "前一晚未能取消预约号",
+        "conditions": [
+          "限本部预约号，非当日现场挂号"
+        ],
+        "limitations": [
+          "以院方当日规则为准。不可假设电话能退或过时仍可退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本部指南列上午号12:00前、下午号17:00前。不要等到最后一刻，按预约具体时段尽早去窗口。",
+        "「我错过网上取消时间，但预约时段还没结束。能帮我核实是否可以在这里退号吗？」"
+      ],
+      "actionable_steps_en": [
+        "The main campus lists before noon for morning sessions and before 17:00 for afternoon sessions. Go within your reserved slot and check the current cutoff.",
+        "“I missed online cancellation but my slot is still running. Can you check whether the desk can cancel it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "以院方当日规则为准。不可假设电话能退或过时仍可退款。"
+      ],
+      "structured_facts": {
+        "hospital_zh": "江苏省中医院",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅限公立三甲医院办事与沟通指引，不提供诊疗建议。",
+        "guide_date": "2024-09-23",
+        "booking_type": "advance reservation",
+        "online_before_previous_day": "23:30",
+        "fallback": "main campus staffed cashier during reserved slot"
+      },
+      "sources": [
+        {
+          "url": "https://www.jshtcm.com/gzb/treatment_w/detail/1839.html",
+          "publisher": "江苏省中医院",
+          "tier": "S1",
+          "excerpt": "就诊各项服务须知区分预约号原渠道退号、逾时当节次内本部人工窗口及线上多次退号影响。"
+        },
+        {
+          "url": "https://www.jshtcm.com/single/detail/686.html",
+          "publisher": "江苏省中医院",
+          "tier": "S1",
+          "excerpt": "医院简介列明综合性三级甲等中医院及公立医院相关资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    }
+  ]
+}

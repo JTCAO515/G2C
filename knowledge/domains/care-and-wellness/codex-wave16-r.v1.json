@@ -1,0 +1,877 @@
+{
+  "version": 1,
+  "domain": "care_and_wellness",
+  "pack_id": "codex-wave16-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r17.care_and_wellness.ns-admission-desk",
+      "domain": "care_and_wellness",
+      "subtopic": "hospital_administration",
+      "tags": [
+        "中山一院南沙",
+        "入院登记",
+        "Nansha"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "中山一院南沙特诊入院，自助机不能读护照去哪问",
+      "title_en": "Special admission help at SYSU First Hospital Nansha",
+      "summary_zh": "南沙院区自助入院指引列入院通知书和身份证。需协助时特诊患者联系国际医疗中心10楼，普通住院去临床诊疗中心一楼东侧住院收费处。",
+      "summary_en": "For help with registration the Nansha guide directs special-service admissions to International Medical Center floor 10. Regular inpatient billing is east on floor 1 of the clinical center.",
+      "applicability": {
+        "who": "已有入院通知的旅客",
+        "when": "中山一院南沙特诊入院，自助机不能读护照去哪问",
+        "conditions": [
+          "按院方实际标注的服务类别"
+        ],
+        "limitations": [
+          "不按国籍划分特诊，不保证机器支持护照。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带通知书与本人有效证件，先核类别。",
+        "「通知书写特诊，护照不能自助读，在哪里登记？」"
+      ],
+      "actionable_steps_en": [
+        "Have the notice and valid ID ready and confirm the category.",
+        "“My notice says special service. Where can I register with a passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不按国籍划分特诊，不保证机器支持护照。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "special": "IMC 10F",
+        "regular": "clinical center 1F east"
+      },
+      "sources": [
+        {
+          "url": "https://nansha.fahsysu.org.cn/basic/28973",
+          "publisher": "中山大学附属第一医院南沙院区",
+          "tier": "S1",
+          "excerpt": "住院登记页区分特诊、普通与急诊入院协助地点。"
+        },
+        {
+          "url": "https://www.fahsysu.org.cn/basic/20879",
+          "publisher": "中山大学附属第一医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立属性。"
+        },
+        {
+          "url": "https://gcp.fahsysu.org.cn/sites/1h.gcp.sysucloud1.sysu.edu.cn/files/2024-07/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E9%99%84%E5%B1%9E%E7%AC%AC%E4%B8%80%E5%8C%BB%E9%99%A2%E5%9B%BD%E5%AE%B6%E8%8D%AF%E7%89%A9%E4%B8%B4%E5%BA%8A%E8%AF%95%E9%AA%8C%E6%9C%BA%E6%9E%84%E4%BB%8B%E7%BB%8D-2024%E5%B9%B47%E6%9C%88.pdf",
+          "publisher": "中山大学附属第一医院",
+          "tier": "S1",
+          "excerpt": "院方机构介绍载三级甲等资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r17.care_and_wellness.ns-family-link",
+      "domain": "care_and_wellness",
+      "subtopic": "registration",
+      "tags": [
+        "中山一院南沙",
+        "亲属添加",
+        "family profiles"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南沙中山一院小程序，家长实名后能直接加孩子吗",
+      "title_en": "Adding relatives to a Nansha hospital profile",
+      "summary_zh": "本人注册南沙院区小程序后可加最多五名亲属。须先凭亲属有效证件在机器或窗口实名。外国护照可向临床诊疗中心一楼人工窗口询问。",
+      "summary_en": "The Nansha mini program allows up to five relatives after registration. Verify each relative’s valid ID first. For a foreign passport use the floor 1 staffed registration desk.",
+      "applicability": {
+        "who": "同行家属",
+        "when": "南沙中山一院小程序，家长实名后能直接加孩子吗",
+        "conditions": [
+          "仅限中山一院南沙院区小程序"
+        ],
+        "limitations": [
+          "家长账号验证不能替代孩子本人身份。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对所选就诊人和原登记证件。",
+        "「孩子有自己的护照，可以先核验再加到我的账号吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the selected patient and registered ID before linking.",
+        "“Can you verify my child’s passport before I link the profile?”"
+      ],
+      "pitfalls_or_warnings": [
+        "家长账号验证不能替代孩子本人身份。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "family_limit": "5",
+        "verification": "each relative"
+      },
+      "sources": [
+        {
+          "url": "https://nansha.fahsysu.org.cn/basic/28961",
+          "publisher": "中山大学附属第一医院南沙院区",
+          "tier": "S1",
+          "excerpt": "小程序最多添加五名亲属，亲属证件需先实名认证。"
+        },
+        {
+          "url": "https://www.fahsysu.org.cn/basic/20879",
+          "publisher": "中山大学附属第一医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立属性。"
+        },
+        {
+          "url": "https://gcp.fahsysu.org.cn/sites/1h.gcp.sysucloud1.sysu.edu.cn/files/2024-07/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E9%99%84%E5%B1%9E%E7%AC%AC%E4%B8%80%E5%8C%BB%E9%99%A2%E5%9B%BD%E5%AE%B6%E8%8D%AF%E7%89%A9%E4%B8%B4%E5%BA%8A%E8%AF%95%E9%AA%8C%E6%9C%BA%E6%9E%84%E4%BB%8B%E7%BB%8D-2024%E5%B9%B47%E6%9C%88.pdf",
+          "publisher": "中山大学附属第一医院",
+          "tier": "S1",
+          "excerpt": "院方机构介绍载三级甲等资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r17.care_and_wellness.ns-checkin-stalled",
+      "domain": "care_and_wellness",
+      "subtopic": "appointment_help",
+      "tags": [
+        "中山一院南沙",
+        "报到",
+        "排队叫号"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南沙中山一院机器报到失败或错过叫号",
+      "title_en": "Failed check-in or missed call at Nansha",
+      "summary_zh": "报到不成功可持挂号凭证到就诊科室护士站。完成后可用小程序排队叫号或自助机候诊等待查询看进度，过号要重新排序。",
+      "summary_en": "Take the registration slip to the department nursing station if check-in fails. Once checked in, view the queue in the mini program or kiosk. A missed turn requires requeuing.",
+      "applicability": {
+        "who": "有挂号凭证的门诊旅客",
+        "when": "南沙中山一院机器报到失败或错过叫号",
+        "conditions": [
+          "中山一院南沙院区已预约"
+        ],
+        "limitations": [
+          "付款成功不代表已报到，不能保证恢复原顺序。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核报到状态，过号请现场重排。",
+        "「我没看到叫号，能查是不是报到失败了吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check status before asking staff to requeue you.",
+        "“Could you check whether my check-in failed or I missed my turn?”"
+      ],
+      "pitfalls_or_warnings": [
+        "付款成功不代表已报到，不能保证恢复原顺序。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "failure": "department nursing station",
+        "missed_turn": "requeue"
+      },
+      "sources": [
+        {
+          "url": "https://nansha.fahsysu.org.cn/basic/28963",
+          "publisher": "中山大学附属第一医院南沙院区",
+          "tier": "S1",
+          "excerpt": "自助报到失败凭挂号凭证去护士站。"
+        },
+        {
+          "url": "https://nansha.fahsysu.org.cn/basic/28964",
+          "publisher": "中山大学附属第一医院南沙院区",
+          "tier": "S1",
+          "excerpt": "候诊查询和过号重排规则。"
+        },
+        {
+          "url": "https://www.fahsysu.org.cn/basic/20879",
+          "publisher": "中山大学附属第一医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立属性。"
+        },
+        {
+          "url": "https://gcp.fahsysu.org.cn/sites/1h.gcp.sysucloud1.sysu.edu.cn/files/2024-07/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E9%99%84%E5%B1%9E%E7%AC%AC%E4%B8%80%E5%8C%BB%E9%99%A2%E5%9B%BD%E5%AE%B6%E8%8D%AF%E7%89%A9%E4%B8%B4%E5%BA%8A%E8%AF%95%E9%AA%8C%E6%9C%BA%E6%9E%84%E4%BB%8B%E7%BB%8D-2024%E5%B9%B47%E6%9C%88.pdf",
+          "publisher": "中山大学附属第一医院",
+          "tier": "S1",
+          "excerpt": "院方机构介绍载三级甲等资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r17.care_and_wellness.ns-results-number",
+      "domain": "care_and_wellness",
+      "subtopic": "record_collection",
+      "tags": [
+        "中山一院南沙",
+        "门诊号",
+        "报告打印"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南沙中山一院没芯片卡怎么打印检验结果",
+      "title_en": "Nansha lab results without a chip card",
+      "summary_zh": "临床诊疗中心负一至四楼自助机可录入门诊号打印半年内检验结果。一楼西侧机器列有全天自助服务。",
+      "summary_en": "Use the outpatient number at clinical center kiosks on B1 through floor 4 for lab results within six months. The west floor 1 kiosk is listed for round-the-clock self-service.",
+      "applicability": {
+        "who": "已知本人门诊号的患者",
+        "when": "南沙中山一院没芯片卡怎么打印检验结果",
+        "conditions": [
+          "中山一院南沙院区检验结果"
+        ],
+        "limitations": [
+          "不等于人工窗口全天开放或半年外资料已删除。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "只输入本人门诊号，确认日期和报告类别。",
+        "「我只有门诊号，能打印四个月前的检验结果吗？」"
+      ],
+      "actionable_steps_en": [
+        "Use your own visit number and check date and report type.",
+        "“Can I print a four-month-old result with my outpatient number?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不等于人工窗口全天开放或半年外资料已删除。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "limit_months": "6",
+        "after_hours_kiosk": "1F west"
+      },
+      "sources": [
+        {
+          "url": "https://nansha.fahsysu.org.cn/basic/28970",
+          "publisher": "中山大学附属第一医院南沙院区",
+          "tier": "S1",
+          "excerpt": "半年内检验结果可输入门诊号自助打印，一楼西侧另有全天设备说明。"
+        },
+        {
+          "url": "https://www.fahsysu.org.cn/basic/20879",
+          "publisher": "中山大学附属第一医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立属性。"
+        },
+        {
+          "url": "https://gcp.fahsysu.org.cn/sites/1h.gcp.sysucloud1.sysu.edu.cn/files/2024-07/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E9%99%84%E5%B1%9E%E7%AC%AC%E4%B8%80%E5%8C%BB%E9%99%A2%E5%9B%BD%E5%AE%B6%E8%8D%AF%E7%89%A9%E4%B8%B4%E5%BA%8A%E8%AF%95%E9%AA%8C%E6%9C%BA%E6%9E%84%E4%BB%8B%E7%BB%8D-2024%E5%B9%B47%E6%9C%88.pdf",
+          "publisher": "中山大学附属第一医院",
+          "tier": "S1",
+          "excerpt": "院方机构介绍载三级甲等资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r17.care_and_wellness.ns-certificate-stamp",
+      "domain": "care_and_wellness",
+      "subtopic": "record_collection",
+      "tags": [
+        "中山一院南沙",
+        "证明盖章",
+        "咨询导医台"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南沙中山一院已有证明，复印和审核盖章在哪里",
+      "title_en": "Copying versus stamping a certificate in Nansha",
+      "summary_zh": "门急诊开具的疾病诊断证明书须连同相应病历给临床诊疗中心一楼咨询导医台审核盖章。普通复印点在一楼东侧医疗服务中心对面。",
+      "summary_en": "Take the issued certificate and related outpatient or emergency record to the floor 1 information desk for review and stamping. General copying is opposite the service center on the east side.",
+      "applicability": {
+        "who": "已有证明书的旅客",
+        "when": "南沙中山一院已有证明，复印和审核盖章在哪里",
+        "conditions": [
+          "中山一院南沙院区门急诊文书"
+        ],
+        "limitations": [
+          "复印件不自动带审核效力，未承诺翻译。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备好已有证明与相应病历并核对用途。",
+        "「这份证明已经开好，请问带病历在哪审核？」"
+      ],
+      "actionable_steps_en": [
+        "Bring both records and explain the intended use.",
+        "“I have the certificate and record. Where can I request review?”"
+      ],
+      "pitfalls_or_warnings": [
+        "复印件不自动带审核效力，未承诺翻译。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "review": "1F information desk",
+        "copy": "1F east"
+      },
+      "sources": [
+        {
+          "url": "https://nansha.fahsysu.org.cn/basic/28971",
+          "publisher": "中山大学附属第一医院南沙院区",
+          "tier": "S1",
+          "excerpt": "诊断证明审核盖章列门急诊病历和已开证明。"
+        },
+        {
+          "url": "https://nansha.fahsysu.org.cn/basic/28975",
+          "publisher": "中山大学附属第一医院南沙院区",
+          "tier": "S1",
+          "excerpt": "导医台及普通复印服务位置。"
+        },
+        {
+          "url": "https://www.fahsysu.org.cn/basic/20879",
+          "publisher": "中山大学附属第一医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立属性。"
+        },
+        {
+          "url": "https://gcp.fahsysu.org.cn/sites/1h.gcp.sysucloud1.sysu.edu.cn/files/2024-07/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E9%99%84%E5%B1%9E%E7%AC%AC%E4%B8%80%E5%8C%BB%E9%99%A2%E5%9B%BD%E5%AE%B6%E8%8D%AF%E7%89%A9%E4%B8%B4%E5%BA%8A%E8%AF%95%E9%AA%8C%E6%9C%BA%E6%9E%84%E4%BB%8B%E7%BB%8D-2024%E5%B9%B47%E6%9C%88.pdf",
+          "publisher": "中山大学附属第一医院",
+          "tier": "S1",
+          "excerpt": "院方机构介绍载三级甲等资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r17.care_and_wellness.ns-access-with-baby",
+      "domain": "care_and_wellness",
+      "subtopic": "service_navigation",
+      "tags": [
+        "中山一院南沙",
+        "母婴室",
+        "共享轮椅"
+      ],
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南沙中山一院带婴儿和长者，便民设施怎么找",
+      "title_en": "Finding family facilities at SYSU Nansha",
+      "summary_zh": "母婴室在临床诊疗中心负一楼儿科门诊。共享轮椅点在一楼大厅外东侧、负一楼户外电梯旁。",
+      "summary_en": "The nursing room is by pediatric outpatients on B1. Shared wheelchair points are east outside the floor 1 lobby and by the outdoor lift on B1.",
+      "applicability": {
+        "who": "同行家属",
+        "when": "南沙中山一院带婴儿和长者，便民设施怎么找",
+        "conditions": [
+          "限南沙院区临床诊疗中心"
+        ],
+        "limitations": [
+          "不推断轮椅有库存或免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问一楼大厅咨询导医台当日使用条件。",
+        "「请指一下母婴室和最近的轮椅点。」"
+      ],
+      "actionable_steps_en": [
+        "Check availability and terms at the floor 1 information desk.",
+        "“Could you point out the nursing room and nearest wheelchair point?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推断轮椅有库存或免费。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "nursing_room": "B1",
+        "wheelchair": "1F east or B1 outdoor lift"
+      },
+      "sources": [
+        {
+          "url": "https://nansha.fahsysu.org.cn/basic/28975",
+          "publisher": "中山大学附属第一医院南沙院区",
+          "tier": "S1",
+          "excerpt": "临床诊疗中心便民位置清单，母婴室、轮椅及咨询台。"
+        },
+        {
+          "url": "https://www.fahsysu.org.cn/basic/20879",
+          "publisher": "中山大学附属第一医院",
+          "tier": "S1",
+          "excerpt": "院方介绍公立属性。"
+        },
+        {
+          "url": "https://gcp.fahsysu.org.cn/sites/1h.gcp.sysucloud1.sysu.edu.cn/files/2024-07/%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E9%99%84%E5%B1%9E%E7%AC%AC%E4%B8%80%E5%8C%BB%E9%99%A2%E5%9B%BD%E5%AE%B6%E8%8D%AF%E7%89%A9%E4%B8%B4%E5%BA%8A%E8%AF%95%E9%AA%8C%E6%9C%BA%E6%9E%84%E4%BB%8B%E7%BB%8D-2024%E5%B9%B47%E6%9C%88.pdf",
+          "publisher": "中山大学附属第一医院",
+          "tier": "S1",
+          "excerpt": "院方机构介绍载三级甲等资质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r17.care_and_wellness.tj-proxy-saturday",
+      "domain": "care_and_wellness",
+      "subtopic": "病案代办",
+      "tags": [
+        "同济医院",
+        "光谷院区",
+        "汉口院区",
+        "medical records"
+      ],
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉同济光谷出院后周六委托到汉口复印",
+      "title_en": "Saturday collection by a representative at Tongji in Hankou",
+      "summary_zh": "同济汉口、光谷、中法新城三处病案人工窗口互通。普通周六可去汉口303栋4单元2楼，时段为8:00–12:00和14:30–17:30。",
+      "summary_en": "Records from Hankou, Optics Valley and Sino-French New City can be requested at any of their three desks. On ordinary Saturdays use Floor 2, Unit 4, Building 303 in Hankou, 08:00–12:00 or 14:30–17:30.",
+      "applicability": {
+        "who": "三院区病案代理申请人",
+        "when": "武汉同济光谷出院后周六委托到汉口复印",
+        "conditions": [
+          "备好患者与代理人双方有效身份证件原件"
+        ],
+        "limitations": [
+          "节假日另行通知，不推定免委托书或已归档。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "代办人带上患者和本人双方的有效身份证件原件。先拨027-83663320确认授权材料及病案是否已可复印。",
+        "「我代患者办理，还需哪种授权书？」"
+      ],
+      "actionable_steps_en": [
+        "Bring the patient's and representative's original, valid IDs. Call 027-83663320 first to check the authorization requirements and whether the records are ready.",
+        "“What authorization do I need to bring as the patient's representative?”"
+      ],
+      "pitfalls_or_warnings": [
+        "节假日另行通知，不推定免委托书或已归档。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "saturday_desk": "汉口303栋4单元2楼",
+        "originals": "患者及代办人有效身份证件"
+      },
+      "sources": [
+        {
+          "url": "https://www.tjh.com.cn/MedicalService/HospitalizationNotice.html",
+          "publisher": "武汉同济医院",
+          "tier": "S1",
+          "excerpt": "三院区病案窗口互通，汉口周六开，代办须带双方有效证件原件。"
+        },
+        {
+          "url": "https://wjw.hubei.gov.cn/zfxxgk/zc/gkwj/ywh/202604/t20260414_5914204.shtml",
+          "publisher": "湖北省卫生健康委",
+          "tier": "S1",
+          "excerpt": "2026年省卫健委公布同济医院三级甲等复评通过。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r17.care_and_wellness.tj-sunday-machine",
+      "domain": "care_and_wellness",
+      "subtopic": "病案自助",
+      "tags": [
+        "武汉同济",
+        "汉口",
+        "病案打印",
+        "records kiosk"
+      ],
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉同济周日到哪里自助打印病案",
+      "title_en": "Using the Hankou records kiosk on a Sunday",
+      "summary_zh": "周日和法定节假日公布的自助时段为8:00–17:30，地点在汉口院区303栋4单元2楼。汉口人工病案窗口常规仅周一至周六。",
+      "summary_en": "The Sunday and public holiday kiosk runs 08:00–17:30 on Floor 2, Unit 4, Building 303 in Hankou. The regular staffed schedule is Monday to Saturday.",
+      "applicability": {
+        "who": "打算周日或法定假日取病案的旅客",
+        "when": "武汉同济周日到哪里自助打印病案",
+        "conditions": [
+          "病案已可打印且设备能完成本人核验"
+        ],
+        "limitations": [
+          "未确认护照识别或跨院区自助互通，人工节假日另行通知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前在人工时段向027-83663320核实证件和病案状态。",
+        "「请问周日这台机器支持我的护照吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check ID support and record readiness with 027-83663320 during staffed hours.",
+        "“Will the Sunday kiosk accept my passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认护照识别或跨院区自助互通，人工节假日另行通知。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "kiosk_day": "周日及法定节假日",
+        "hours": "08:00–17:30"
+      },
+      "sources": [
+        {
+          "url": "https://www.tjh.com.cn/MedicalService/HospitalizationNotice.html",
+          "publisher": "武汉同济医院",
+          "tier": "S1",
+          "excerpt": "汉口303栋4单元二层病案自助机在周日和法定节假日开放。"
+        },
+        {
+          "url": "https://wjw.hubei.gov.cn/zfxxgk/zc/gkwj/ywh/202604/t20260414_5914204.shtml",
+          "publisher": "湖北省卫生健康委",
+          "tier": "S1",
+          "excerpt": "2026年省卫健委公布同济医院三级甲等复评通过。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r17.care_and_wellness.tj-repeat-bills",
+      "domain": "care_and_wellness",
+      "subtopic": "出院结算",
+      "tags": [
+        "武汉同济",
+        "掌上同济",
+        "住院清单",
+        "itemized bill"
+      ],
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉同济住院清单打印过一次后再取副本",
+      "title_en": "Getting another copy of a Tongji inpatient bill and breakdown",
+      "summary_zh": "出院结算后院内设备提供一次打印。手机端可下载电子票据与费用清单，按需重印本人或已绑定常用就诊人的材料。",
+      "summary_en": "After discharge settlement the machine offers one print. Download the invoice and charge breakdown on mobile for yourself or a linked patient and print again as needed.",
+      "applicability": {
+        "who": "已经结清住院费用者",
+        "when": "武汉同济住院清单打印过一次后再取副本",
+        "conditions": [
+          "可进入院方官方账号或应用且关联就诊信息"
+        ],
+        "limitations": [
+          "移动端路径来自院方操作指南，界面可能调整，保险是否接受另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "掌上同济内进入智慧医疗、电子发票、住院电子发票，逐份核对。",
+        "「能帮我找到这次住院的电子清单吗？」"
+      ],
+      "actionable_steps_en": [
+        "In 掌上同济 open 智慧医疗 → 电子发票 → 住院电子发票 and check both documents.",
+        "“Can you help me find the breakdown for this admission?”"
+      ],
+      "pitfalls_or_warnings": [
+        "移动端路径来自院方操作指南，界面可能调整，保险是否接受另核。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "machine_print": "一次",
+        "mobile_documents": "电子票据、费用清单"
+      },
+      "sources": [
+        {
+          "url": "https://www.tjh.com.cn/TjhNews/20220922_49062.html",
+          "publisher": "武汉同济医院",
+          "tier": "S1",
+          "excerpt": "结算后电子票据和清单可在手机端再次打印，自助机仅提供一次。"
+        },
+        {
+          "url": "https://wjw.hubei.gov.cn/zfxxgk/zc/gkwj/ywh/202604/t20260414_5914204.shtml",
+          "publisher": "湖北省卫生健康委",
+          "tier": "S1",
+          "excerpt": "2026年省卫健委公布同济医院三级甲等复评通过。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r17.care_and_wellness.hku-permit-copy",
+      "domain": "care_and_wellness",
+      "subtopic": "病案自取",
+      "tags": [
+        "香港大学深圳医院",
+        "港澳居民居住证",
+        "HKU-SZH",
+        "病案复印"
+      ],
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港澳居民在港大深圳医院申请病案后如何取件",
+      "title_en": "Collecting HKU-Shenzhen Hospital copies with a residence permit",
+      "summary_zh": "港澳居民可用港澳居民居住证在医院微信公众号的智慧医院、便民服务、病案复印申请。上传材料、人脸核验、选内容份数及取件方式并预付。",
+      "summary_en": "Hong Kong and Macao residents can upload their mainland residence permit in the hospital WeChat account under 智慧医院 → 便民服务 → 病案复印. Complete face verification, select copies and collection, then prepay.",
+      "applicability": {
+        "who": "持港澳居民居住证的港澳居民",
+        "when": "港澳居民在港大深圳医院申请病案后如何取件",
+        "conditions": [
+          "申请出院后病历复印"
+        ],
+        "limitations": [
+          "外籍证件走窗口，勿推断可寄境外或出院即取。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "院方说明，通过微信申请病历复印并选择快递，视为了解并放弃复印时在场的权利。提交前先核对收件范围及本人是否同意。",
+        "可选顺丰到付或凭自取码到住院部B栋负一楼住院便民服务中心，工作日8:00–12:00、13:30–17:30，节假日除外。",
+        "「我的自取码可以用了吗？」"
+      ],
+      "actionable_steps_en": [
+        "The hospital says requesting both copies and courier delivery through WeChat means agreeing to waive the right to be present when the records are copied. Confirm the delivery area and decide whether you agree before submitting.",
+        "Choose SF Express freight collect or bring the pickup code to the inpatient service centre on B1 of Block B, weekdays 08:00–12:00 and 13:30–17:30 except public holidays.",
+        "“Is my pickup code ready to use?”"
+      ],
+      "pitfalls_or_warnings": [
+        "外籍证件走窗口，勿推断可寄境外或出院即取。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "permit": "港澳居民居住证",
+        "collection": "顺丰到付或凭码自取"
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/jyzn/jyxz/cryjyxz/content/post_776793.html",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "复印须知列港澳居民居住证、人脸验证、快递到付与凭码自取。特别说明第②项列微信申请复印并选择快递的在场权约定。"
+        },
+        {
+          "url": "https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html",
+          "publisher": "深圳市卫生健康委",
+          "tier": "S1",
+          "excerpt": "深圳市卫健委直属机构介绍确认公立三甲。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r17.care_and_wellness.hku-language-request",
+      "domain": "care_and_wellness",
+      "subtopic": "沟通协助",
+      "tags": [
+        "香港大学深圳医院",
+        "HKU-SZH",
+        "语言协助",
+        "recording"
+      ],
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港大深圳医院听不懂说明时怎样请求协助",
+      "title_en": "Asking for language help at HKU-Shenzhen Hospital",
+      "summary_zh": "可直接要求工作人员再说明并提出语言需求。院方表示会尽力协助，院内禁止拍照、摄像和录音。",
+      "summary_en": "Ask staff for a clearer explanation and name the language you need. The hospital offers help where possible and prohibits photography and audio or video recording on site.",
+      "applicability": {
+        "who": "在院内听不懂工作人员说明的访客",
+        "when": "港大深圳医院听不懂说明时怎样请求协助",
+        "conditions": [
+          "院内服务沟通"
+        ],
+        "limitations": [
+          "未承诺特定语种或即时专职口译。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请工作人员写下后续办事窗口，避免录制现场。",
+        "「我没听懂，可以请人用韩语再解释一下吗？」"
+      ],
+      "actionable_steps_en": [
+        "Ask staff to write down the next desk instead of recording the conversation.",
+        "“Could someone explain this again in Korean?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未承诺特定语种或即时专职口译。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "support": "尽力协助",
+        "restricted": "拍照摄像录音"
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/jyzn/jyxz/cryjyxz/content/post_781644.html",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "院方会尽力协助其他语言需求，院内不得拍照或录音。"
+        },
+        {
+          "url": "https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html",
+          "publisher": "深圳市卫生健康委",
+          "tier": "S1",
+          "excerpt": "深圳市卫健委直属机构介绍确认公立三甲。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r17.care_and_wellness.hku-lost-inside",
+      "domain": "care_and_wellness",
+      "subtopic": "院内财物",
+      "tags": [
+        "港大深圳医院",
+        "HKU-SZH",
+        "失物",
+        "lost property"
+      ],
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港大深圳医院住院期间物品不见了",
+      "title_en": "Reporting belongings missing inside HKU-Shenzhen Hospital",
+      "summary_zh": "可请院方协助寻找，必要时请其协助向辖区派出所报案。院方须知载明个人财物由本人或家属保管，院方不承担遗失或损坏责任。",
+      "summary_en": "Ask staff to help search and, if necessary, report the loss to the local police station. Hospital guidance assigns safekeeping to patients or family and disclaims responsibility for loss or damage.",
+      "applicability": {
+        "who": "住院患者及家属",
+        "when": "港大深圳医院住院期间物品不见了",
+        "conditions": [
+          "院内发生财物遗失"
+        ],
+        "limitations": [
+          "协寻不代表已经立案、找回或承诺赔偿。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员说明最后见到物品的位置和时间，特殊情况无法保管也可请求协助。",
+        "「我的背包在病区不见了，能协助我报案吗？」"
+      ],
+      "actionable_steps_en": [
+        "Tell staff where and when you last saw it. Ask for help if you cannot keep belongings safe yourself.",
+        "“My backpack disappeared on the ward. Can you help me report it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "协寻不代表已经立案、找回或承诺赔偿。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "help": "协寻、必要时协助向辖区派出所报案",
+        "custody": "本人或家属"
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/jyzn/jyxz/cryjyxz/content/post_781644.html",
+          "publisher": "香港大学深圳医院",
+          "tier": "S1",
+          "excerpt": "特殊情况可联系员工协助保管，遗失可请协寻，必要时协助报警，院方声明不承担遗失损坏责任。"
+        },
+        {
+          "url": "https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html",
+          "publisher": "深圳市卫生健康委",
+          "tier": "S1",
+          "excerpt": "深圳市卫健委直属机构介绍确认公立三甲。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    }
+  ]
+}

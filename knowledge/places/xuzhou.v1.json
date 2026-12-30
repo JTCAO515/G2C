@@ -495,6 +495,57 @@
       }
     },
     {
+      "id": "pl_xz_xuzhou_central_hospital",
+      "city": "xuzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "徐州市中心医院（东南大学附属徐州市中心医院）",
+      "name_en": "Xuzhou Central Hospital (Grade-3A Public Hospital)",
+      "aliases_zh": [
+        "徐州中心医院",
+        "徐州市第四人民医院"
+      ],
+      "aliases_en": [
+        "Affiliated Xuzhou Central Hospital of Southeast University"
+      ],
+      "address_zh": "江苏省徐州市泉山区解放南路199号（本部）；徐州市太行路29号（新城院区）",
+      "address_en": "Main Campus: No. 199 Jiefang South Rd, Quanshan District; Xincheng Campus: No. 29 Taihang Rd, Xuzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "泉山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xzch.cn/html/yyjs.html",
+      "sources": [
+        "https://www.xzch.cn/html/yyjs.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；官网2026年9月21日更新页核实两院区门牌及24小时热线，危重症优先拨打120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "徐州国家A+三甲公立综合医院两院区导航（急救直拨120）",
+      "intro_short_en": "Grade-3A A+ rated public hospital in Xuzhou (24h line 0516-96120; ER 120).",
+      "intro_long_zh": "徐州市中心医院始建于1953年，为省级区域医疗中心建设单位及国家三级公立医院绩效监测A+等次三甲公立综合医院。设本部（泉山区解放南路199号）及新城院区（太行路29号，咨询0516-80812300），全院24小时服务电话0516-96120；危急重症请直拨120。",
+      "intro_long_en": "Founded in 1953, Xuzhou Central Hospital is a Grade-3A public hospital rated A+ in China's 2024 national tertiary hospital monitoring. It operates its Main Campus (199 Jiefang South Rd) and Xincheng Campus (29 Taihang Rd, 0516-80812300) with a 24-hour service line at 0516-96120. Dial 120 immediately for emergencies.",
+      "services_zh": "国家A+三级甲等公立综合医院本部与新城院区就医导航及24小时服务热线（0516-96120）；急救直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xuzhou_central_hospital); 徐州市中心医院官网2026年9月更新的医院概况页直接核实三甲资质、A+评级、精确门牌地址与0516-96120服务热线；严守非诊疗红线"
+      }
+    },
+    {
       "id": "pl_xz_xuzhou_east_station",
       "city": "xuzhou",
       "category": "hub",
@@ -563,6 +614,267 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_xuzhou_east_station_leifeng_desk",
+      "city": "xuzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "徐州东站“顺心”雷锋服务台（旅客咨询与重点帮扶站）",
+      "name_en": "Xuzhou East Station 'Shunxin' Leifeng Passenger Service Desk",
+      "aliases_zh": [
+        "徐州东站雷锋服务台",
+        "徐州东站顺心服务台"
+      ],
+      "aliases_en": [
+        "Xuzhou East Railway Station Passenger Service Desk"
+      ],
+      "address_zh": "江苏省徐州市经济技术开发区徐州东站候车厅（“顺心”雷锋服务台）",
+      "address_en": "Waiting Concourse, Xuzhou East Railway Station, Xuzhou Economic & Technological Development Zone",
+      "address_source": null,
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/20250305/c645fb3165c34ddea28c9c113add2d50/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体工作时段随高铁运营时间执行。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "徐州东站候车厅官方铁路咨询、行李搬运与重点旅客帮扶台",
+      "intro_short_en": "Official HSR service desk inside Xuzhou East Station for travel & mobility help.",
+      "intro_long_zh": "位于徐州东站候车大厅内的铁路官方“顺心”雷锋服务台，常态化为抵离及换乘高铁的旅客提供路线指引、出行问题解答、行李搬运协助以及老幼病残孕等特殊旅客上下车接送帮扶服务，是徐州高铁枢纽核心便民窗口。",
+      "intro_long_en": "Located inside Xuzhou East Railway Station's waiting concourse, the official 'Shunxin' Leifeng Service Desk assists HSR passengers with station navigation, travel inquiries, luggage handling support, and boarding/alighting assistance for elderly or mobility-impaired travelers.",
+      "services_zh": "高铁站内出行咨询解答、乘车指引、行李搬运协助与特殊旅客上下车重点帮扶",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_xuzhou_east_station_leifeng_desk); 新华网2025年3月5日官方专题报道（S2）直接核实徐州东站候车厅“顺心”雷锋服务台及其指引、行李搬运与重点旅客帮扶职能"
+      }
+    },
+    {
+      "id": "pl_xz_xuzhou_fantawild_park",
+      "city": "xuzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "徐州方特乐园（含《大风歌》汉风主题演艺）",
+      "name_en": "Xuzhou Fantawild Park (Han-Culture Theme Park)",
+      "aliases_zh": [
+        "徐州方特",
+        "徐州方特汉风主题乐园"
+      ],
+      "aliases_en": [
+        "Fantawild Xuzhou"
+      ],
+      "address_zh": "江苏省徐州市铜山区张集镇（徐州方特乐园）",
+      "address_en": "Zhangji Town, Tongshan District, Xuzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "铜山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zgjssw.gov.cn/shixianchuanzhen/xuzhou/202607/t20260710_8582749.shtml",
+        "https://www.zgjssw.gov.cn/shixianchuanzhen/xuzhou/202610/t20261008_8595003.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "两汉文化高科技主题乐园，主打全息实景《大风歌》演艺",
+      "intro_short_en": "High-tech Han-dynasty theme park featuring the holographic Da Feng Ge show.",
+      "intro_long_zh": "坐落于徐州市铜山区张集镇的大型文化科技主题乐园，深度融合徐州两汉文化基因与现代游乐体验。园区重点打造《大风歌》汉风主题演艺，综合运用幻影成像、全息光影与真人表演全景再现汉代史诗，节假日并推汉服巡游与夜场光影秀。",
+      "intro_long_en": "Located in Zhangji Town, Tongshan District, Xuzhou Fantawild blends Xuzhou's Han-dynasty heritage with modern rides and theater tech. Its signature production Da Feng Ge pairs holographic lighting with live performers to stage the Han founding epic, complemented by festive Hanfu parades and night shows.",
+      "booking": "recommended",
+      "booking_channel_zh": "方特旅游官方App或微信小程序实名预约购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xuzhou_fantawild_park); 江苏省委新闻网2026年7月及10月报道核实《大风歌》全息汉风演艺与国庆长假持续运营状态"
+      }
+    },
+    {
+      "id": "pl_xz_xuzhou_golden_eagle_mall",
+      "city": "xuzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "徐州金鹰国际购物中心（离境退税“即买即退”商店）",
+      "name_en": "Golden Eagle International Xuzhou (Instant Tax Refund)",
+      "aliases_zh": [
+        "徐州金鹰国际",
+        "金鹰国际彭城广场店"
+      ],
+      "aliases_en": [
+        "Xuzhou Golden Eagle Shopping Center"
+      ],
+      "address_zh": "江苏省徐州市鼓楼区彭城广场商圈（徐州金鹰国际购物中心）",
+      "address_en": "Pengcheng Square Commercial Area, Gulou District, Xuzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://jiangsu.chinatax.gov.cn/art/2026/7/24/art_9244_1765175.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://jiangsu.chinatax.gov.cn/art/2026/7/24/art_9244_1765175.html",
+        "https://www.zgjssw.gov.cn/shixianchuanzhen/xuzhou/202607/t20260722_8584603.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体营业时间与专柜退税细则以商场客服中心公示为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "彭城广场核心主力商场，徐州离境退税“即买即退”标杆店",
+      "intro_short_en": "Flagship Pengcheng Square mall upgraded to Xuzhou's instant tax-refund hub.",
+      "intro_long_zh": "位于徐州彭城广场核心商圈，近年大规模调改引入国际轻奢与区域首店，首店占比达33%。2026年已正式升级为徐州离境退税“即买即退”商店，并获徐州市税务局配套多语种境外旅客退税指引，支持境外人士便捷退税购物。",
+      "intro_long_en": "Anchored in Xuzhou's Pengcheng Square commercial core, Golden Eagle International has revamped 167 brands with a 33% first-store ratio. Upgraded in 2026 to an instant departure tax-refund ('refund-upon-purchase') mall, it is supported by multi-language tax-free guides (EN/FR/JP/KR/RU/DE/AR) from Xuzhou Tax Bureau.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xuzhou_golden_eagle_mall); 江苏省税务局2026年7月24日人大建议协办意见核实升级即买即退及多语种指引，江苏省委新闻网2026年7月报道核实首店占比33%"
+      }
+    },
+    {
+      "id": "pl_xz_xuzhou_guanyin_airport_tax_refund",
+      "city": "xuzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "徐州观音国际机场离境退税口岸核验指引",
+      "name_en": "Xuzhou Guanyin Airport Departure Tax-Refund Verification",
+      "aliases_zh": [
+        "观音机场离境退税口岸",
+        "XUZ离境退税核验"
+      ],
+      "aliases_en": [
+        "XUZ Airport Departure Tax Refund Desk"
+      ],
+      "address_zh": "江苏省徐州市睢宁县双沟镇徐州观音国际机场国际出发离境退税验核区",
+      "address_en": "Int'l Departures Tax-Refund Verification Zone, Xuzhou Guanyin Int'l Airport, Suining County, Xuzhou",
+      "address_source": null,
+      "district_zh": "睢宁县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.xzairport.com/news_show.aspx?id=615",
+          "https://jiangsu.chinatax.gov.cn/art/2026/7/24/art_9244_1765175.html"
+        ]
+      },
+      "official_url": "https://www.xzairport.com/news_show.aspx?id=615",
+      "sources": [
+        "https://www.xzairport.com/news_show.aspx?id=615",
+        "https://jiangsu.chinatax.gov.cn/art/2026/7/24/art_9244_1765175.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体窗口随国际航线时刻开放。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "徐州观音国际机场离境退税海关核验与出境退税咨询指引",
+      "intro_short_en": "Departure tax-refund customs verification guidance at Xuzhou Guanyin Airport.",
+      "intro_long_zh": "徐州观音国际机场官方发布境外旅客离境退税指南，配合徐州市离境退税商店（含金鹰国际“即买即退”、杉杉奥莱等）为出境旅客提供口岸离境退税海关验核衔接服务。机场官方咨询热线0516-83068113，请提前携带护照、申请单、发票及退税物品到场。",
+      "intro_long_en": "Xuzhou Guanyin International Airport publishes official departure tax-refund guidance supporting overseas shoppers from Xuzhou's registered tax-free malls (including Golden Eagle and Shanshan Outlets). Bring your passport, refund forms, invoices, and unused goods before check-in; airport inquiry hotline: 0516-83068113.",
+      "services_zh": "境外旅客离境退税口岸海关验核与出境退税咨询指引（机场热线0516-83068113）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xuzhou_guanyin_airport_tax_refund); 徐州观音国际机场官网2025年6月离境退税指南公告及江苏省税务局2026年7月公文交叉核实"
+      }
+    },
+    {
+      "id": "pl_xz_xuzhou_mazhuang_sachet_craft",
+      "city": "xuzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "徐州马庄非遗香包文化大院（王秀英香包工作室）",
+      "name_en": "Mazhuang Intangible Heritage Sachet Courtyard, Xuzhou",
+      "aliases_zh": [
+        "王秀英香包工作室",
+        "马庄村香包非遗工坊"
+      ],
+      "aliases_en": [
+        "Wang Xiuying Sachet Studio",
+        "Xuzhou Sachet Craft Center"
+      ],
+      "address_zh": "江苏省徐州市贾汪区马庄村（王秀英香包工作室与香包文化大院）",
+      "address_en": "Mazhuang Village (Wang Xiuying Sachet Studio), Jiawang District, Xuzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "贾汪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zgjssw.gov.cn/shixianchuanzhen/xuzhou/202502/t20250212_8455594.shtml",
+        "https://www.jsxc.gov.cn/llsk/yjcg/202602/t20260213_90334.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "境外旅客携带内置干燥中草药的香包出境时，请提前确认目的地国家动植物检验检疫入境规定。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家级非遗徐州香包核心传习与手工中草药香包直营工坊",
+      "intro_short_en": "National intangible-heritage workshop selling handmade Xuzhou herbal sachets.",
+      "intro_long_zh": "位于徐州市贾汪区马庄村，以国家级非遗徐州香包省级代表性传承人王秀英工作室为核心，集非遗传习展示、手工刺绣体验与正宗香包直营销售于一体。所制香包针脚细密、内置传统中草药，以代表作“针棒”及吉祥绣品闻名全国。",
+      "intro_long_en": "Located in Mazhuang Village in Jiawang District, this heritage craft hub centers on master inheritor Wang Xiuying's studio for Xuzhou Sachet—a National Intangible Cultural Heritage craft. Visitors can watch fine traditional needlework and purchase authentic handmade herbal sachets directly from village artisans.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xuzhou_mazhuang_sachet_craft); 江苏省委新闻网2025年2月及江苏宣传网2026年2月报道核实马庄村王秀英香包工作室与国家级非遗传承实况"
       }
     },
     {
@@ -641,6 +953,112 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_xuzhou_pengcheng_fenghua_show",
+      "city": "xuzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《彭城风华》云龙湖大型湖岛实景演出",
+      "name_en": "Pengcheng Fenghua Lake-Island Live Show (Yunlong Lake)",
+      "aliases_zh": [
+        "彭城风华夜游演出",
+        "云龙湖彭城风华"
+      ],
+      "aliases_en": [
+        "Splendor of Pengcheng Live Boat Show"
+      ],
+      "address_zh": "江苏省徐州市泉山区云龙湖景区（《彭城风华》游船码头与游客中心）",
+      "address_en": "Yunlong Lake Scenic Area (Pengcheng Fenghua Pier & Visitor Center), Quanshan District, Xuzhou",
+      "address_source": null,
+      "district_zh": "泉山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zgjssw.gov.cn/shixianchuanzhen/xuzhou/202607/t20260710_8582749.shtml",
+        "https://www.zgjssw.gov.cn/shixianchuanzhen/xuzhou/202504/t20250423_8479057.shtml",
+        "https://www.news.cn/travel/20230417/9898344e684d44899de629a4da50d015/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "演出受季节与雷雨大风天气影响，出行前请核实当日开演排期。",
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "乘舟穿行3.3公里云龙湖实景剧场，沉浸体验苏轼彭城往事",
+      "intro_short_en": "Immersive 3.3-km Yunlong Lake boat-theatre show tracing Su Shi's Xuzhou era.",
+      "intro_long_zh": "以北宋文豪苏轼任徐州知州时的历史与诗词为蓝本打造的大型湖岛行浸式夜游实景演出，2023年首演至今累计演出超千场、接待逾40万人次。观众“以船为席”沿3.3公里湖泊环线畅游70至80分钟，白天彭城风华游客中心另免费开放宋风雅集。",
+      "intro_long_en": "China's landmark lake-island live show set on Yunlong Lake, staged over 1,000 times for 400,000+ viewers since 2023. Seated aboard sightseeing boats gliding along a 3.3-km illuminated water loop for 70–80 minutes, audiences relive Song poet-governor Su Shi's legacy in Xuzhou; its daytime visitor center also hosts free Song-style markets.",
+      "booking": "required",
+      "booking_channel_zh": "《彭城风华》官方小程序及授权票务渠道预约实名登船票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xuzhou_pengcheng_fenghua_show); 江苏省委新闻网2026年7月报道及新华网核实3.3公里航线、80分钟航程、千场累计演出与2026年3月新演季运营数据"
+      }
+    },
+    {
+      "id": "pl_xz_xuzhou_shanshan_outlets",
+      "city": "xuzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "徐州杉杉奥特莱斯广场（离境退税商店）",
+      "name_en": "Xuzhou Shanshan Outlets Plaza (Tax-Refund Outlet)",
+      "aliases_zh": [
+        "徐州杉杉奥莱",
+        "杉杉奥特莱斯徐州店"
+      ],
+      "aliases_en": [
+        "Shanshan Outlets Xuzhou"
+      ],
+      "address_zh": "江苏省徐州市泉山区云龙湖西侧商圈（徐州杉杉奥特莱斯广场）",
+      "address_en": "West of Yunlong Lake Area, Quanshan District, Xuzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "泉山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://jiangsu.chinatax.gov.cn/art/2026/7/24/art_9244_1765175.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://jiangsu.chinatax.gov.cn/art/2026/7/24/art_9244_1765175.html",
+        "https://www.zgjssw.gov.cn/shixianchuanzhen/xuzhou/202607/t20260722_8584603.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体退税专柜名单以商场服务台当日指引为准。",
+      "subcategory": "outlet",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "苏皖鲁豫交界区大型品牌奥莱，已正式开展离境退税业务",
+      "intro_short_en": "Major regional outlet plaza in Xuzhou officially offering departure tax refund.",
+      "intro_long_zh": "徐州杉杉奥特莱斯广场为徐州首店集聚重点商业体，入驻品牌首店占比达23%，外地消费者占比约45%，常年结合市集与民俗演艺打造复合消费场景。商场已完成离境退税备案，并于2026年5月实现离境退税开单突破。",
+      "intro_long_en": "A premier regional outlet destination serving the Jiangsu-Anhui-Shandong-Henan borderlands, Xuzhou Shanshan Outlets hosts a 23% regional first-store ratio and seasonal cultural markets. Officially registered as a departure tax-refund retailer, it completed its first overseas tax-refund invoices in May 2026.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_xuzhou_shanshan_outlets); 江苏省税务局2026年7月公文核实2026年5月离境退税开单突破，江苏省委新闻网2026年7月报道核实首店占比与客流运营状态"
       }
     },
     {

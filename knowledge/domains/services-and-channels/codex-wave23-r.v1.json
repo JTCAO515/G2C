@@ -1,0 +1,755 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave23-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r24.services_channels.cm-outside-city",
+      "domain": "services_channels",
+      "subtopic": "跨区补卡",
+      "tags": [
+        "跨区补卡",
+        "中国移动用户",
+        "宁夏移动",
+        "10086"
+      ],
+      "cities": [
+        "yinchuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "到银川后外省移动号怎样找跨区补卡网点",
+      "title_en": "Finding cross-region China Mobile help in Yinchuan",
+      "summary_zh": "宁夏移动列有跨区补卡及停复机服务。中国移动跨区补卡查询按省市区检索，结果栏有网点、电话、地址和营业时间。",
+      "summary_en": "Ningxia Mobile lists cross-region SIM replacement and suspension or restoration. The China Mobile replacement locator has province and city filters and fields for phones, addresses and hours.",
+      "applicability": {
+        "who": "中国移动用户",
+        "when": "到银川后外省移动号怎样找跨区补卡网点",
+        "conditions": [
+          "宁夏移动列有跨区补卡及停复机服务"
+        ],
+        "limitations": [
+          "未验证实时网点结果或护照补卡资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选宁夏和所在市，向10086确认号码归属地及护照能否受理。",
+        "「这是外省护照实名号码，哪家厅能处理？」"
+      ],
+      "actionable_steps_en": [
+        "Choose Ningxia and your city. Check home province and passport eligibility with 10086.",
+        "“Which branch can handle a passport-registered line from another province?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未验证实时网点结果或护照补卡资格。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "补卡专页选宁夏和市区找跨区网点",
+        "procedure": "10086核实外省护照能否办理"
+      },
+      "sources": [
+        {
+          "url": "https://www.nx.10086.cn/support/focus/crossregion/index.html",
+          "publisher": "宁夏移动",
+          "tier": "S1",
+          "excerpt": "宁夏移动列跨区补卡和停复机及10086。"
+        },
+        {
+          "url": "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
+          "publisher": "中国移动",
+          "tier": "S1",
+          "excerpt": "补卡专页按省市区列网点电话地址时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r24.services_channels.cn-repeat-check",
+      "domain": "services_channels",
+      "subtopic": "实名复核",
+      "tags": [
+        "实名复核",
+        "内地电话卡用户",
+        "二次核验",
+        "重新实名"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "已实名的内地卡为何还要求再次核验",
+      "title_en": "Why a registered mainland SIM can require a second identity check",
+      "summary_zh": "针对运营商监测识别的涉诈异常电话卡，法律要求重新实名核验，措施按风险有别。未按规定核验或未通过可被限制或暂停功能。",
+      "summary_en": "For lines flagged for unusual fraud-related activity, mainland law requires fresh identity checks based on risk. Failure to complete or pass them can lead to restrictions or suspension.",
+      "applicability": {
+        "who": "内地电话卡用户",
+        "when": "已实名的内地卡为何还要求再次核验",
+        "conditions": [
+          "针对运营商监测识别的涉诈异常电话卡，法律要求重新实名核验，措施按风险有别"
+        ],
+        "limitations": [
+          "不能仅凭换手机断定涉诈或承诺复机，不点击不明链接。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过本人的运营商官方渠道核实通知和证件要求。",
+        "「我已实名，能核实本次复核需要哪些材料吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the notice and required ID directly with your carrier.",
+        "“I registered before. What do I need for this review?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能仅凭换手机断定涉诈或承诺复机，不点击不明链接。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "运营商对监测识别的涉诈异常电话卡用户应按风险等级重新实名核验",
+        "procedure": "未按规定核验或不通过可能限停，不凭换机定性"
+      },
+      "sources": [
+        {
+          "url": "https://fgw.sh.gov.cn/cmsres/1a/1a2adbc00bf8403dac4c2204400497d3/058c25164cbed39af050b2baf7d9cbe0.pdf",
+          "publisher": "上海市发展改革委公开《中华人民共和国反电信网络诈骗法》",
+          "tier": "S1",
+          "excerpt": "第十一条规定监测识别的涉诈异常卡重新实名，未按规定核验或未通过可限制暂停功能。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r24.services_channels.cn-review-route",
+      "domain": "services_channels",
+      "subtopic": "通信申诉",
+      "tags": [
+        "通信申诉",
+        "内地电话卡用户",
+        "暂停服务",
+        "实名异议"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "内地卡因异常核验停用，认为误判时找谁",
+      "title_en": "Requesting review of a fraud-related mainland line restriction",
+      "summary_zh": "反电信网络诈骗法第十一条相关限停措施应告知原因、救济渠道和资料要求。可向作出决定或采取措施的部门、单位申诉。",
+      "summary_en": "For restrictions under Article 11 the reason, review route and required documents must be communicated. Appeal to the body that decided or imposed the measure.",
+      "applicability": {
+        "who": "内地电话卡用户",
+        "when": "内地卡因异常核验停用，认为误判时找谁",
+        "conditions": [
+          "反电信网络诈骗法第十一条相关限停措施应告知原因、救济渠道和资料要求"
+        ],
+        "limitations": [
+          "未规定本次审核耗时，不能套用欠费或一般故障。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按告知渠道提交，核查通过后应即时解除有关措施。",
+        "「请告知决定单位、申诉渠道和材料清单。」"
+      ],
+      "actionable_steps_en": [
+        "Use the stated channel. The measure should be lifted immediately upon successful review.",
+        "“Who imposed the restriction and where can I submit the required evidence?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未规定本次审核耗时，不能套用欠费或一般故障。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "向决定或采取措施的单位申诉",
+        "procedure": "应告知原因、救济渠道和材料，不承诺时长"
+      },
+      "sources": [
+        {
+          "url": "https://fgw.sh.gov.cn/cmsres/1a/1a2adbc00bf8403dac4c2204400497d3/058c25164cbed39af050b2baf7d9cbe0.pdf",
+          "publisher": "上海市发展改革委公开《中华人民共和国反电信网络诈骗法》",
+          "tier": "S1",
+          "excerpt": "第三十二条列明特定涉诈异常处置的告知事项和申诉对象，通过后即时解除。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r24.services_channels.hk-visitor",
+      "domain": "services_channels",
+      "subtopic": "储值卡实名",
+      "tags": [
+        "储值卡实名",
+        "访港旅客",
+        "OFCA",
+        "3香港"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "访港旅客没有香港身份证怎样登记3香港储值卡",
+      "title_en": "Registering a 3HK prepaid SIM without an HKID",
+      "summary_zh": "无香港身份证者用本人可接受的有效旅行证件原件，提供姓名、出生日期、证件号码和副本。",
+      "summary_en": "Without an HKID, use your own accepted original travel document. Provide name, date of birth, document number and copy to 3HK.",
+      "applicability": {
+        "who": "访港旅客",
+        "when": "访港旅客没有香港身份证怎样登记3香港储值卡",
+        "conditions": [
+          "无香港身份证者用本人可接受的有效旅行证件原件，提供姓名、出生日期、证件号码和副本"
+        ],
+        "limitations": [
+          "仅香港本地卡，不可虚假声明或套用到内地卡。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按要求声明没有香港身份证且没有用其他证件登记，若不符合先问运营商。",
+        "「我持外国护照，该如何完成访客声明？」"
+      ],
+      "actionable_steps_en": [
+        "Declare no HKID and no other document used for registration only if true. Otherwise ask the operator.",
+        "“How do I complete the declaration with a foreign passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅香港本地卡，不可虚假声明或套用到内地卡。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "本人的可接受旅行证件原件及资料副本",
+        "procedure": "无香港身份证且未用其他证件登记的声明"
+      },
+      "sources": [
+        {
+          "url": "https://www.ofca.gov.hk/en/consumer_focus/guide/hot_topics/sim_registration/index.html",
+          "publisher": "香港通讯事务管理局办公室",
+          "tier": "S1",
+          "excerpt": "无香港身份证须提供有效证件原件及两项声明。"
+        },
+        {
+          "url": "https://web.three.com.hk/prepaid/realnameregistration/index-en.html",
+          "publisher": "3香港",
+          "tier": "S1",
+          "excerpt": "可接受访客旅行证件，登记姓名生日证件号和副本。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r24.services_channels.hk-simreg",
+      "domain": "services_channels",
+      "subtopic": "实名抽查",
+      "tags": [
+        "实名抽查",
+        "香港储值卡用户",
+        "#SIMREG",
+        "OFCA"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港储值卡已实名又收到资料复核怎么办",
+      "title_en": "A follow-up verification notice on a registered Hong Kong SIM",
+      "summary_zh": "香港通讯办说明运营商会抽查登记资料，相关短信使用#SIMREG。资料异常而未按要求确认，储值卡会被取消登记而无法使用。",
+      "summary_en": "Hong Kong operators sample registered data and use #SIMREG for related notices. Unresolved irregularities can lead to deregistration and loss of prepaid service.",
+      "applicability": {
+        "who": "香港储值卡用户",
+        "when": "香港储值卡已实名又收到资料复核怎么办",
+        "conditions": [
+          "香港通讯办说明运营商会抽查登记资料，相关短信使用#SIMREG"
+        ],
+        "limitations": [
+          "发件名本身不保证链接安全。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "独立打开运营商官网核对复核要求，别把证件交给陌生人。",
+        "「请通过官方渠道帮我确认是否需要复核。」"
+      ],
+      "actionable_steps_en": [
+        "Use the operator's official site to check what is required. Keep ID private.",
+        "“Could you confirm through your official service whether review is needed?”"
+      ],
+      "pitfalls_or_warnings": [
+        "发件名本身不保证链接安全。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "运营商会抽查，相关通知用#SIMREG",
+        "procedure": "异常未确认可取消登记停用，应独立核实"
+      },
+      "sources": [
+        {
+          "url": "https://www.ofca.gov.hk/en/consumer_focus/guide/hot_topics/sim_registration/index.html",
+          "publisher": "香港通讯事务管理局办公室",
+          "tier": "S1",
+          "excerpt": "运营商对实名资料抽查，异常未确认可取消登记，相关短信使用指定发件人名称。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r24.services_channels.hk-iccid-window",
+      "domain": "services_channels",
+      "subtopic": "登记超时",
+      "tags": [
+        "登记超时",
+        "3香港储值卡用户",
+        "ICCID",
+        "SIMREG"
+      ],
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "3香港用卡号发起实名后还差哪一步",
+      "title_en": "Finishing registration after using a 3HK SIM serial number",
+      "summary_zh": "3香港的ICCID登记指引适用于启用后没收到短信或香港服务受限。插卡前记下89852开头的ICCID，连接移动网络按官网操作。",
+      "summary_en": "3HK offers its ICCID guide for missing activation SMS or restricted Hong Kong service. Note the ICCID starting 89852 before insertion and follow the guide using mobile data.",
+      "applicability": {
+        "who": "3香港储值卡用户",
+        "when": "3香港用卡号发起实名后还差哪一步",
+        "conditions": [
+          "3香港的ICCID登记指引适用于启用后没收到短信或香港服务受限"
+        ],
+        "limitations": [
+          "不是免短信方案，无法确认时找运营商，不向聊天提供卡号。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提交后须在48小时内完成官方#SIMREG短信验证，逾时登记取消。",
+        "「登记提交了，怎样确认验证是否完成？」"
+      ],
+      "actionable_steps_en": [
+        "Complete official #SIMREG message verification within 48 hours of submission or registration is cancelled.",
+        "“How can I check whether verification is complete?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不是免短信方案，无法确认时找运营商，不向聊天提供卡号。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "未收启用短信有ICCID指引",
+        "procedure": "提交后48小时内仍需短信确认，逾时取消"
+      },
+      "sources": [
+        {
+          "url": "https://web.three.com.hk/prepaid/realnameregistration/index-en.html",
+          "publisher": "3香港",
+          "tier": "S1",
+          "excerpt": "启用后未收到短信或香港服务受限有ICCID路径，提交后48小时内短信确认，否则取消。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r24.services_channels.singtel-prepaid",
+      "domain": "services_channels",
+      "subtopic": "境外预付卡",
+      "tags": [
+        "境外预付卡",
+        "新加坡Singtel用户",
+        "prepaid eSIM",
+        "安装邮件"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新加坡Singtel预付eSIM误删和换机有何不同",
+      "title_en": "Singtel prepaid eSIM on the same phone versus a new phone",
+      "summary_zh": "在华仍用新加坡Singtel预付eSIM，同机删除后可回原安装邮件按说明重装。更换设备需申请新eSIM，原配置不能转至第二台。",
+      "summary_en": "For travellers using Singapore Singtel prepaid service in China, use the installation email to reinstall on the same device. A second device requires a new eSIM.",
+      "applicability": {
+        "who": "新加坡Singtel用户",
+        "when": "新加坡Singtel预付eSIM误删和换机有何不同",
+        "conditions": [
+          "在华仍用新加坡Singtel预付eSIM，同机删除后可回原安装邮件按说明重装"
+        ],
+        "limitations": [
+          "不保证在内地可远程补发或激活，限新加坡预付产品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "恢复出厂设置前留意保留eSIM选项。",
+        "「我仍在用同一台手机，可以按原邮件重装吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the option to retain the eSIM during a factory reset.",
+        "“I'm still on the same phone. Can I follow the original email?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证在内地可远程补发或激活，限新加坡预付产品。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "原机按原安装邮件重装",
+        "procedure": "新机需申请新eSIM"
+      },
+      "sources": [
+        {
+          "url": "https://www.singtel.com/personal/support/prepaid-cards/esim",
+          "publisher": "Singtel",
+          "tier": "S1",
+          "excerpt": "同机误删可查安装邮件，新设备应申请新eSIM，重置可选择保留。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r24.services_channels.airalo-transfer",
+      "domain": "services_channels",
+      "subtopic": "套餐归属",
+      "tags": [
+        "套餐归属",
+        "Airalo用户",
+        "旅行eSIM",
+        "换机"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Airalo账号登录新机后剩余流量在哪里",
+      "title_en": "Where remaining Airalo data stays after a phone change",
+      "summary_zh": "Airalo套餐绑定最初添加的设备。新机登录同一账号也不能把剩余套餐转过去，旧机损坏亦不能迁移。",
+      "summary_en": "Airalo packages remain assigned to the original device even after signing in elsewhere. They cannot transfer to a new phone even if the old one breaks.",
+      "applicability": {
+        "who": "Airalo用户",
+        "when": "Airalo账号登录新机后剩余流量在哪里",
+        "conditions": [
+          "Airalo套餐绑定最初添加的设备"
+        ],
+        "limitations": [
+          "不保证热点可用或退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "旧机可用且支持热点时可尝试分享连接，新机独立使用需单独设置。",
+        "「能核对套餐原来分配给哪台设备吗？」"
+      ],
+      "actionable_steps_en": [
+        "If supported, share a hotspot from the old device. Set up the new phone separately for independent use.",
+        "“Can you confirm the device assigned to this package?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证热点可用或退款。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "套餐留原设备，同账号不迁移",
+        "procedure": "旧机支持时可用热点分享"
+      },
+      "sources": [
+        {
+          "url": "https://www.airalo.com/help/using-managing-esims/ZSEEHBT5HW6F/mogu-li-da-prebacim-esim-na-novi-ure%C4%91aj/FRF9Q6019PU4",
+          "publisher": "Airalo",
+          "tier": "S1",
+          "excerpt": "套餐绑定原设备，同账号不能迁移，新设备另设，旧设备支持热点可分享。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r24.services_channels.airalo-reinstall",
+      "domain": "services_channels",
+      "subtopic": "配置恢复",
+      "tags": [
+        "配置恢复",
+        "Airalo用户",
+        "Packages",
+        "My eSIMs"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同一台手机误删Airalo后找不到重装按钮",
+      "title_en": "Finding the Airalo recovery option on the same handset",
+      "summary_zh": "新版Airalo在Packages找Set up your device或标有Setup needed的套餐重新设置。显示My eSIMs的模式可尝试Deleted your eSIM?选项。",
+      "summary_en": "In the new Airalo use Packages and Set up your device or a package marked Setup needed. In the My eSIMs interface look for Deleted your eSIM?",
+      "applicability": {
+        "who": "Airalo用户",
+        "when": "同一台手机误删Airalo后找不到重装按钮",
+        "conditions": [
+          "新版Airalo在Packages找Set up your device或标有Setup needed的套餐重新设置"
+        ],
+        "limitations": [
+          "同机恢复与跨机迁移不同，不能保证旧模式可恢复。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在后者确认删除后等系统检查套餐，不支持则看替换提示或联系官方支持。",
+        "「请确认这份套餐是否支持原机重装。」"
+      ],
+      "actionable_steps_en": [
+        "In the latter flow wait for the plan check, then follow replacement or support prompts if needed.",
+        "“Does this plan support reinstalling on this phone?”"
+      ],
+      "pitfalls_or_warnings": [
+        "同机恢复与跨机迁移不同，不能保证旧模式可恢复。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "My eSIMs查删除选项后由系统判断",
+        "procedure": "Packages模式可重新设置，不等于换机"
+      },
+      "sources": [
+        {
+          "url": "https://www.airalo.com/help/using-managing-esims/ZSEEHBT5HW6F/puwede-ba-akong-mag-reinstall-ng-esim/54MPGHA4TCY1",
+          "publisher": "Airalo",
+          "tier": "S1",
+          "excerpt": "新模式在Packages重新设置，原模式按套餐检查是否能重装。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r24.services_channels.wise-approval",
+      "domain": "services_channels",
+      "subtopic": "新设备确认",
+      "tags": [
+        "新设备确认",
+        "Wise用户",
+        "浏览器",
+        "确认邮件"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Wise在同一台手机上为什么又发设备确认邮件",
+      "title_en": "Why Wise asks again in the same phone's browser",
+      "summary_zh": "Wise把同一手机的浏览器和应用视为不同设备。本人刚尝试登录时查看注册邮箱的设备确认信。",
+      "summary_en": "Wise treats a mobile browser and the app as different devices. Check your registered email for confirmation if you just initiated the login.",
+      "applicability": {
+        "who": "Wise用户",
+        "when": "Wise在同一台手机上为什么又发设备确认邮件",
+        "conditions": [
+          "Wise把同一手机的浏览器和应用视为不同设备"
+        ],
+        "limitations": [
+          "不能批准陌生请求或转发验证信息。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "5分钟未到可重发并查垃圾邮件和过滤规则。非本人操作应立即重设密码并联系Wise。",
+        "「我没有发起这次登录，请协助保护账号。」"
+      ],
+      "actionable_steps_en": [
+        "After five minutes resend and check junk and filters. For unexpected requests reset your password immediately and contact Wise.",
+        "“I didn't initiate this login. Please help secure my account.”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能批准陌生请求或转发验证信息。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "同机浏览器与应用分开识别",
+        "procedure": "五分钟后可重发并查垃圾邮件和过滤"
+      },
+      "sources": [
+        {
+          "url": "https://wise.com/help/articles/6BKMUwOzYOCO24BANwWVvL/logging-in-from-a-new-device",
+          "publisher": "Wise",
+          "tier": "S1",
+          "excerpt": "同台手机浏览器与应用分开核验，邮件5分钟未到可重发。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r24.services_channels.wise-new-number",
+      "domain": "services_channels",
+      "subtopic": "设备丢失",
+      "tags": [
+        "设备丢失",
+        "Wise用户",
+        "I’ve got a new device",
+        "手机换号"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "换机后Wise要求去旧设备确认但原号码也停了",
+      "title_en": "Wise asks for the old phone when the number is gone too",
+      "summary_zh": "看到Check your other device时选I've got a new device。如号码仍有效可按页面选短信；也无法用原号码时选I don’t have any of this。",
+      "summary_en": "At Check your other device choose I've got a new device. Use the SMS option if offered for an active number. Without access to the number choose I don’t have any of this.",
+      "applicability": {
+        "who": "Wise用户",
+        "when": "换机后Wise要求去旧设备确认但原号码也停了",
+        "conditions": [
+          "看到Check your other device时选I've got a new device"
+        ],
+        "limitations": [
+          "不收自拍或验证码，不承诺自拍资格或到账时限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "仅合资格用户可按提示自拍，否则从该流程换号或联系Wise。",
+        "「我不能使用旧号码，请告知官方身份恢复方式。」"
+      ],
+      "actionable_steps_en": [
+        "Use selfie verification only if offered. Otherwise follow the number-change or contact route.",
+        "“I lost access to the old number. Which official recovery method is available?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不收自拍或验证码，不承诺自拍资格或到账时限。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "选择新设备及无可用方式的官方流程",
+        "procedure": "自拍看资格，否则换号或联系Wise"
+      },
+      "sources": [
+        {
+          "url": "https://wise.com/help/articles/6BKMUwOzYOCO24BANwWVvL/logging-in-from-a-new-device",
+          "publisher": "Wise",
+          "tier": "S1",
+          "excerpt": "旧设备不可用时可选新设备，号码失效后仅合资格者可自拍，另有换号或联系。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r24.services_channels.wise-push",
+      "domain": "services_channels",
+      "subtopic": "通知改绑",
+      "tags": [
+        "通知改绑",
+        "Wise用户",
+        "两步验证",
+        "Wise app"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Wise能登录但确认通知仍去旧机",
+      "title_en": "Moving Wise approval notifications after signing in",
+      "summary_zh": "能登录但通知仍到旧机，进入设置、安全与隐私、两步验证。确认另有可用验证方式后，移除旧Wise应用方式，再在新机启用。",
+      "summary_en": "If signed in but notifications still reach the old phone, open Settings → Security and privacy → 2-step verification. Check that another method is active before removing the old Wise app method and enabling it on the new device.",
+      "applicability": {
+        "who": "Wise用户",
+        "when": "Wise能登录但确认通知仍去旧机",
+        "conditions": [
+          "能登录本人账户但通知仍送到旧机，进入设置、安全与隐私、两步验证，在验证方式中移除旧Wise应用方式，再于新机重新启用"
+        ],
+        "limitations": [
+          "仅限已获授权的本人设置，不能移除短信选项或关闭全部核验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "至少保留一个验证方式，启用时可能需要注册号码短信。",
+        "「我能登录，但新机还没收到确认通知。」"
+      ],
+      "actionable_steps_en": [
+        "Keep at least one method active. Setup may require an SMS to your registered number.",
+        "“I can sign in but approval alerts still miss the new phone.”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限已获授权的本人设置，不能移除短信选项或关闭全部核验。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "两步验证中移除旧应用方式并在新机重启用",
+        "procedure": "至少保留一项，可能需要注册号码短信"
+      },
+      "sources": [
+        {
+          "url": "https://wise.com/help/articles/2932125/how-do-i-add-change-or-remove-my-step-verification-settings",
+          "publisher": "Wise",
+          "tier": "S1",
+          "excerpt": "已登录可移除旧Wise应用方式再在新机启用，可能短信，至少保留一项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

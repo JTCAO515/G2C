@@ -7,12 +7,215 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/sourcing-and-trade-fairs.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `4f79f3e42d9053221e851d063e52454178ff210dc1b00bac71cdd9f6e0954ac0`
-- **Entries**: 71 (6 packs · 64 official_fact · 7 community_experience · S1=61, S2=3, S3=7)
+- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
+- **Domain SHA-256**: `2eb2b5bca782287958ad79bff097b57b1e7e10eaca6048a7a0b992f80c313b3a`
+- **Entries**: 97 (8 packs · 90 official_fact · 7 community_experience · S1=87, S2=3, S3=7)
 - **Latest checked**: 2026-12-30
 
-## Entries (71)
+## Entries (97)
+
+### Where CCHF 2027 exhibitors collect team badges (广州定制家居展展商到哪里领整队证件)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.cchf-checkin` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: For custom and unified booths, complete staff registration and obtain the check-in notice before March 22, 2027 at 18:00. Go to exhibitor check-in in the east foyer of Hall 1 for payment and roster verification and sign for the badges.
+- **Summary (ZH)**: 特装、统装展商都须在2027年3月22日18:00前完成参展人员实名登记并取得报到通知单。现场到1号馆东面序厅的展商报到处，由工作人员核实费用及实名人数后领证签收。
+- **Actionable steps**:
+  - Use 证件申请 for staff and 展商报到 for the notice. Sign and save it.
+  - Show the electronic notice screenshot, check the badge count against the registered roster and sign.
+- **Pitfalls / warnings**:
+  - 通知单用于报到，不保证临时加人或凭公司名片领证。
+- **Sources**:
+  - [S1] 广州定制家居展观众预登记与当届问答: https://chfgz.com/visitor/login
+  - [S1] 广州定制家居展第16届特装展商指南: https://chfgz.com/exhibition/guide/special
+  - [S1] 广州定制家居展第16届统装展商指南: https://chfgz.com/exhibition/guide/unify
+
+### Reclaiming a custom booth deposit after CCHF 2027 (广州定制家居展特装施工押金，清走展品后还需什么)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.cchf-deposit-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Remove stand waste before move-out ends. Obtain clearance proof from the official contractor and apply at its on-site service point. The guide says refunds will be arranged before April 30.
+- **Summary (ZH)**: 撤展结束前还须清走展台垃圾，由主场承建商确认并出具清洁证明。带证明到主场承建商现场服务点办退押手续。指南写明4月30日前安排退款。
+- **Actionable steps**:
+  - After removing exhibits, clear waste and get the cleanliness certificate before leaving.
+  - Apply at the official contractor’s desk and check the refund record.
+- **Pitfalls / warnings**:
+  - 未清理垃圾不予退还。安排退款日期不是银行到账日期，不适用访客票或车证。
+- **Sources**:
+  - [S1] 广州定制家居展观众预登记与当届问答: https://chfgz.com/visitor/login
+  - [S1] 广州定制家居展第16届特装展商指南: https://chfgz.com/exhibition/guide/special
+
+### Lost an exhibitor badge at CCHF Guangzhou 2027? (广州定制家居展展商证丢了，能暂用同事的吗)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.cchf-lost` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: The organizer requires ID and an exhibitor badge. Take valid identification to the organizer’s service desk for replacement. Badges must not be transferred, sold or altered.
+- **Summary (ZH)**: 第16届展会要求展商凭身份证及展商证件进出。证件遗失时，携有效证件到主办单位服务处办理补办。展商证不得转让、变卖或涂改。
+- **Actionable steps**:
+  - Tell the organizer’s service desk what happened and confirm accepted identification.
+  - Apply in person with valid ID. Do not use a colleague’s badge while waiting.
+- **Pitfalls / warnings**:
+  - 海外证件的具体核验方式须问主办方。未公布补办费、用时或临时通行证安排。
+- **Sources**:
+  - [S1] 广州定制家居展观众预登记与当届问答: https://chfgz.com/visitor/login
+  - [S1] 广州定制家居展第16届特装展商指南: https://chfgz.com/exhibition/guide/special
+  - [S1] 广州定制家居展第16届统装展商指南: https://chfgz.com/exhibition/guide/unify
+
+### Taking display samples out after CCHF Guangzhou 2027 (广州定制家居展结束，打包好的家具样品怎么出馆)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.cchf-release` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: Custom and unified booth exhibitors must wait for the announced move-out time. Pack exhibits, collect and complete the release slip at a service point and present it for security inspection before removal.
+- **Summary (ZH)**: 特装和统装展商均须等主办方公布撤展时间，打包后在服务点领放行条、填写并交展馆保安检查，再撤出展品。
+- **Actionable steps**:
+  - Check with the exhibitor whether the sample is an exhibit and confirm move-out instructions.
+  - Arrange collection only after the exhibitor completes the slip and security check.
+- **Pitfalls / warnings**:
+  - 供应商同意或已付货款不能代替出馆流程。未确认展外寄递或出境资格。
+- **Sources**:
+  - [S1] 广州定制家居展观众预登记与当届问答: https://chfgz.com/visitor/login
+  - [S1] 广州定制家居展第16届特装展商指南: https://chfgz.com/exhibition/guide/special
+  - [S1] 广州定制家居展第16届统装展商指南: https://chfgz.com/exhibition/guide/unify
+
+### Electronic admission for overseas buyers at CCHF Guangzhou 2027 (2027 广州定制家居展，海外买家怎样找电子票)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.cchf-visitor` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: The 16th CCHF runs March 27–30 at Poly World Trade Center Expo, 996 Xingang East Road. Trade visitors can pre-register for free. Use the overseas registration link, then retrieve the QR ticket under 我的门票.
+- **Summary (ZH)**: 第16届于3月27–30日在海珠区新港东路996号保利世贸博览馆举行。专业观众在线提前登记可免费参观。官网有海外人员登记入口，完成登记后从「我的门票」调取电子票二维码。
+- **Actionable steps**:
+  - Choose overseas registration under visitor services. Follow the phone verification and registration prompts.
+  - Check 我的门票 before leaving and use your own QR ticket at the entrance.
+- **Pitfalls / warnings**:
+  - 未确认所有国际号码均能接收验证码，不能保证邀请截图、其他展会证件或无登记临时入场。
+- **Sources**:
+  - [S1] 广州定制家居展观众预登记与当届问答: https://chfgz.com/visitor/login
+  - [S1] 广州定制家居展海外人员登记入口: https://chfgz.com/visitor/login?lang=en
+
+### Picking the right setup credential at CCHF Guangzhou 2027 (广州定制家居展搭展位与摆展品，短期工作人员办哪种证)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.cchf-work-pass` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: For a custom space-only stand, the builder takes drawing approval to the official contractor for a construction pass. Exhibit installers instead need organizer-issued credentials with real-name registration before March 22 at 18:00.
+- **Summary (ZH)**: 特装空地的展位搭建施工证由搭建商凭特装图纸审核批复通知向主场承建商办理。展品布展施工证由主办方制作，须在2027年3月22日18:00前登记人员实名信息。
+- **Actionable steps**:
+  - Separate stand builders from staff installing exhibits.
+  - Builders use the official contractor. The exhibitor registers installation staff under 证件申请.
+- **Pitfalls / warnings**:
+  - 临时到场不代表免登记。未确认普通访客有临时施工权或外籍施工证材料。
+- **Sources**:
+  - [S1] 广州定制家居展观众预登记与当届问答: https://chfgz.com/visitor/login
+  - [S1] 广州定制家居展第16届特装展商指南: https://chfgz.com/exhibition/guide/special
+
+### Can a SEMICON China 2027 booth give a visiting client a staff badge? (SEMICON China 展商能给临时到访客户办展商胸牌吗)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.semi-badge-role` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Each nine square meters allows six exhibitor badges for eligible personnel. Exhibitors cannot register visitors as staff. Employees not working the booth can apply as visitors. Setup badges are limited to move-in and move-out.
+- **Summary (ZH)**: 每9平方米参展面积可申领6张展商胸牌，限合资格展位人员。不得为参观观众申领展商证。不在展位工作的公司员工可申请观众胸牌。搭建工作人员证只在进撤馆期间有效。
+- **Actionable steps**:
+  - Separate booth staff, client visitors and setup workers on the roster.
+  - Direct clients to visitor registration. Setup credentials do not cover show hours.
+- **Pitfalls / warnings**:
+  - 不得从剩余配额推导临时入馆权限。未确认存在通用临时买家证。
+- **Sources**:
+  - [S1] SEMICON China 2027 参展商手册第一章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf
+  - [S1] SEMICON China 2027 参展商手册第六章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf
+
+### Will SEMICON China 2027 mail an overseas visitor badge to a hotel? (SEMICON China 2027 境外观众登记早，胸卡会寄到酒店吗)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.semi-foreign-pickup` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The March 24–26 show is at Shanghai New International Expo Centre. The advance mailing notice for registration before March 5 specifically directs overseas visitors, including those from Hong Kong, Macao and Taiwan, to collect on site with their registration ID.
+- **Summary (ZH)**: 2027年3月24–26日在上海新国际博览中心举行。主办方在3月5日前预登记寄卡说明中特别列出，国际及港澳台观众凭注册 ID 到现场领取。
+- **Actionable steps**:
+  - Save your registration ID for on-site collection at SNIEC.
+  - Collect and wear the visitor badge. Do not use an exhibitor invitation as admission.
+- **Pitfalls / warnings**:
+  - 大陆酒店地址不能保证改为邮寄。未确认特定外国护照柜台、免排队或临时通行。
+- **Sources**:
+  - [S1] SEMICON China 2027 参展商手册第一章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf
+  - [S1] SEMI China 2027 观众预登记: https://www.semiconchina.org/zh/28
+  - [S1] SEMICON China 2027 参展商手册第六章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf
+
+### Where booth staff collect SEMICON China 2027 credentials (SEMICON China 2027 展位工作人员，何时到哪领证)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.semi-north-lobby` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: On exhibitor check-in days, after 10:00 on March 22 and on March 23, bring a business card to registration at Entrance Hall 2, the North Lobby. During show days badged exhibitors enter from 08:00 and visitor opening is 09:00.
+- **Summary (ZH)**: 参展商报到日为3月22日10时后至23日，凭名片到2号入口厅（北入口厅）登记柜台领取展商胸牌。展期参展商凭胸牌可从08:00进馆，观众开放时间为09:00。
+- **Actionable steps**:
+  - Check your exhibitor role and plan for the North Lobby on check-in days.
+  - Wear the badge and schedule buyer meetings after visitor opening.
+- **Pitfalls / warnings**:
+  - 名片用于领证，不能代替佩戴展商证。未核实展商证补办费用。
+- **Sources**:
+  - [S1] SEMICON China 2027 参展商手册第一章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf
+  - [S1] SEMICON China 2027 参展商手册第二章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921150900_595.pdf
+  - [S1] SEMICON China 2027 参展商手册第六章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf
+
+### Can equipment leave SEMICON China 2027 at 16:10 on closing day? (SEMICON China 闭展后16:10能直接提走展示设备吗)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.semi-release-pass` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Move-out starts at 16:00 on March 26. The designated forwarder issues merchandise passes. A pass needs its stamp at the respective hall lobby service desk after 16:30 before it can be used.
+- **Summary (ZH)**: 3月26日16:00才开始撤展。展品出门单由指定主场运输商统一发放，当天16:30后在各馆门厅服务柜台由主场运输商盖章才能使用。
+- **Actionable steps**:
+  - Check the move-out schedule and exhibit paperwork before booking transport.
+  - Have the exhibitor obtain the required stamp in the hall lobby and complete checks before dispatch.
+- **Pitfalls / warnings**:
+  - 馆内放行不替代海关或物流手续，未确认普通快递代取资格。
+- **Sources**:
+  - [S1] SEMICON China 2027 参展商手册第一章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf
+  - [S1] SEMICON China 2027 参展商手册第二章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921150900_595.pdf
+  - [S1] SEMI China 2027 现场搭建时间与加班: https://www.semiconchina.org/zh/35
+
+### Repacking samples for return shipment after SEMICON China 2027 (SEMICON China 展后样机退运，纸箱能重复用吗)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.semi-return-crating` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The fair’s freight guide advises against cardboard for exhibits being shipped back overseas. It recommends reusable, waterproof cases secured with bolts and supported on skids for handling.
+- **Summary (ZH)**: 主办方运输手册对展后退运出境的展品明确提示勿用纸箱。建议准备可重复使用、防水的包装箱，用螺栓固定并在底部加枕木，方便拆装及叉车操作。
+- **Actionable steps**:
+  - Agree on outbound and return packaging with the forwarder before dispatch.
+  - Retain reusable packing at move-in and verify freight and release paperwork before return.
+- **Pitfalls / warnings**:
+  - 包装建议不代替承运人验收、海关放行或具体货物的出口核验。
+- **Sources**:
+  - [S1] SEMICON China 2027 参展商手册第一章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf
+  - [S1] SEMICON China 2027 参展商手册第四章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921104454_428.pdf
+
+### Construction deposit for exactly 54 m² at SEMICON China 2027 (SEMICON China 2027 光地54平方米，押金属于哪档)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.semi-setup-deposit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: For raw space the construction deposit is CNY 5,000 up to and including 54 m² and CNY 10,000 above that. N1–N5 have a different official contractor from E6–E7 and T0–T6.
+- **Summary (ZH)**: 光地施工押金按展位面积计算。54平方米及以下为5,000元，超过54平方米为10,000元。N1–N5与E6–E7、T0–T6分属不同主场搭建商。
+- **Actionable steps**:
+  - Check booth area and hall with the official contractor before using its payment channel.
+  - Complete dismantling and remove construction materials and waste before midnight on March 26.
+- **Pitfalls / warnings**:
+  - 未按规定清除废弃物可能被扣全额押金，未核实退款到账日。
+- **Sources**:
+  - [S1] SEMICON China 2027 参展商手册第一章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf
+  - [S1] SEMICON China 2027 参展商手册第二章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921150900_595.pdf
+  - [S1] SEMICON China 2027 参展商手册第六章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921135935_589.pdf
+
+### Can a temporarily imported demo stay with a local buyer after SEMICON China? (SEMICON China 临时进口样机能展后留给国内买家吗)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.semi-temporary-import` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The 2027 freight manual requires temporary exhibits to be re-exported. It does not allow conversion under this arrangement after arrival. If the item should stay in China, ask the designated forwarder before shipping about importing it on a duty-paid basis at arrival.
+- **Summary (ZH)**: 当届运输手册要求临时进口展品受海关监管并在展后退运出境，不能按该方案入境再改作完税进口。计划留在国内须在发货前向指定运输商确认能否按到港直接完税进口办理。
+- **Actionable steps**:
+  - Before shipping, tell APT the intended disposition and confirm the import route and actual buyer’s consignee documents.
+  - Arrange re-export for temporary exhibits. Do not sell, abandon or remove them without authorization.
+- **Pitfalls / warnings**:
+  - 仅述当届手册，不能泛化到其他进口业务。未确认任何具体产品准入、许可证或交易结果。
+- **Sources**:
+  - [S1] SEMICON China 2027 参展商手册第一章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf
+  - [S1] SEMICON China 2027 参展商手册第四章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921104454_428.pdf
+
+### Losing a vehicle pass or timing card at SEMICON China 2027 (SEMICON China 卸货区车证掉了，押金如何计算)
+- **ID**: `cdx_s11.sourcing_and_trade_fairs.semi-truck-clock` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: The loading-zone pass service fee is CNY 50 per vehicle and the deposit is CNY 300. A damaged or lost pass costs CNY 50. Losing the timing IC card forfeits the deposit. After 90 minutes each started half hour costs CNY 100.
+- **Summary (ZH)**: 卸货区车证服务费每辆50元，押金300元。车证损坏或遗失赔50元，计时 IC 卡遗失扣全部押金。装卸限1.5小时，超时每半小时收100元，不满半小时按半小时计。
+- **Actionable steps**:
+  - Arrange the queuing and loading permits in advance. Keep the timing card and deposit receipt.
+  - Leave on time and present the loading pass, timing card and deposit receipt for the refund.
+- **Pitfalls / warnings**:
+  - 不是社会车辆停车费，轮候证与卸货区车证另分，价目可能调整。
+- **Sources**:
+  - [S1] SEMICON China 2027 参展商手册第一章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921143242_44.pdf
+  - [S1] SEMICON China 2027 参展商手册第二章: https://www.semiconchina.org/Semicon_China_Manager/upload/kindeditor/file/20160921/20160921150900_595.pdf
 
 ### Damaged, lost or forgotten Canton Fair card? (广交会旧卡损坏和遗失，补办有什么差别)
 - **ID**: `cdx_s2.sourcing_and_trade_fairs.canton-damaged-card` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-01-28
@@ -177,6 +380,162 @@
 - **Sources**:
   - [S1] 海关总署政务服务平台: https://online.customs.gov.cn/static/pages/guides/000629017002/000629017002.html
   - [S1] 海关总署（商务部公告库）: https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2018/art_ab63d612cedb4119a3622ca74c690327.html
+
+### Is the market seller a branch or a subsidiary? (商贸城签单先辨分公司与子公司)
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.entity-branch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Under China’s Company Law a subsidiary has legal personality and bears civil liability independently. A branch has no separate legal personality and its company bears its civil liability.
+- **Summary (ZH)**: 按中国公司法，子公司有法人资格，依法独立承担民事责任。分公司没有法人资格，其民事责任由公司承担。
+- **Actionable steps**:
+  - Check the registered relationship
+  - Record the contracting party and verify any guarantee or authority separately
+- **Pitfalls / warnings**:
+  - 集团标志不证明担保、代理关系或款项归属。
+- **Sources**:
+  - [S1] 泰州市姜堰区人民政府: https://www.jiangyan.gov.cn/zwzl/yhyshjzt/zcjjd/art/2024/art_7bcd87b98c2848d8bd798ab99f7c3e35.html
+
+### Match a draft order to a Chinese electronic business licence (电子营业执照能核对合同哪些信息)
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.entity-licence` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: An electronic business licence issued by the registration authority has the same legal effect as paper. Compare company name, domicile, legal representative, registered capital and business scope.
+- **Summary (ZH)**: 登记机关颁发的电子营业执照与纸质执照法律效力相同。可核公司名称、住所、法定代表人、注册资本和经营范围。
+- **Actionable steps**:
+  - Request a verifiable authority-issued electronic licence
+  - Match the name, domicile and representative, then check the signer’s authority
+- **Pitfalls / warnings**:
+  - 聊天截图的真实性仍需独立核实，执照也不能证明摊位人员有签约权。
+- **Sources**:
+  - [S1] 泰州市姜堰区人民政府: https://www.jiangyan.gov.cn/zwzl/yhyshjzt/zcjjd/art/2024/art_7bcd87b98c2848d8bd798ab99f7c3e35.html
+
+### Check a market interpreter’s written mandate (翻译代签采购单先核书面授权范围)
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.entity-mandate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For a written mandate under China’s Civil Code, check the agent’s identity, task, powers and term. The principal signs or seals it. Check that signing this order falls within scope.
+- **Summary (ZH)**: 授权委托书应载明代理人姓名或名称、代理事项、权限和期限，由被代理人签名或者盖章。核对代签是否在授权内。
+- **Actionable steps**:
+  - Check the principal’s signature or seal and the agent’s identity
+  - Compare the order to the authorised task, powers and dates
+- **Pitfalls / warnings**:
+  - 本条未要求一切代理均书面，也不能据此认定翻译有权代签或收款。
+- **Sources**:
+  - [S1] 最高人民法院: https://www.court.gov.cn/zixun/xiangqing/233181.html
+
+### Same-day registration at Shanghai’s spring home textiles fair (春季家纺展当天登记能进吗)
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.hometextile-registration` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: For 10–12 March 2027, pre-register at least one day ahead. On-site registration works only for the following day. The badge instructions also list a form and business card. Daily quotas apply.
+- **Summary (ZH)**: 主办方要求至少提前一天预登记。现场登记只管次日。领证流程还列现场填表、出示名片，不能指望末日临时补登。
+- **Actionable steps**:
+  - Pre-register and bring a business card
+  - Check remaining dates and quota before relying on next-day entry
+- **Pitfalls / warnings**:
+  - 仅限年满18岁的专业观众，受每日名额限制；末日现场登记无本届次日可用。
+- **Sources**:
+  - [S1] Messe Frankfurt · Intertextile Shanghai Home Textiles Spring: https://intertextile-shanghai-hometextiles-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html
+
+### When an order reproduces a hidden defect in the sample (大货和样品有同一隐蔽问题怎么核)
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.sample-hidden` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Under China’s Civil Code, preserve the sample under seal and document its quality. If a hidden defect was unknown to the buyer, matching the sample still requires the usual standard for such goods.
+- **Summary (ZH)**: 凭样品买卖应封存样品，可对质量作说明。买方不知样品存在隐蔽瑕疵时，即便大货相同，仍应符合同种物通常标准。
+- **Actionable steps**:
+  - Preserve the sealed sample and description
+  - Record discovery and testing evidence and notify the seller
+- **Pitfalls / warnings**:
+  - 仅指未知隐蔽瑕疵，不预判检测、责任或退款。
+- **Sources**:
+  - [S1] 中央网信办: https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm
+
+### Silence at the end of a trial sale (试用样机到期前要不要表态)
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.sample-trial` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: In a trial sale under China’s Civil Code the buyer can accept or decline during the trial. Silence at expiry counts as purchase, and paying part of the price during the trial also counts as acceptance.
+- **Summary (ZH)**: 试用期内买方可购买或拒购，到期未表示视为购买。试用期内已付部分价款等情形也视为同意购买。
+- **Actionable steps**:
+  - Confirm the arrangement, deadline and payment type
+  - Communicate a clear decision before expiry and retain delivery evidence
+- **Pitfalls / warnings**:
+  - 普通赠样、租赁、展示机借用不能直接套用。
+- **Sources**:
+  - [S1] 中央网信办: https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm
+
+### When a consolidation warehouse uses a different inspection standard (集货仓验货单与采购合同标准不同)
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.sample-warehouse` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Under China’s Civil Code, where delivery to a third party was directed by the buyer, the buyer–seller inspection standard prevails over a conflicting buyer–warehouse standard.
+- **Summary (ZH)**: 卖方按买方指示向第三人交货，两套检验标准不一致时，以买卖双方约定的检验标准为准。仓库另签的清单要提前对齐。
+- **Actionable steps**:
+  - Check the purchase inspection terms
+  - Give the warehouse a matching checklist and retain confirmation before dispatch
+- **Pitfalls / warnings**:
+  - 只处理两套检验标准冲突，不判断仓库自己的服务责任。
+- **Sources**:
+  - [S1] 中央网信办: https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm
+
+### Two agency documents for a UPS formal goods shipment (UPS 正式报关时两种委托文件怎么分)
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.ups-agent` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The UPS China category D list includes a customs declaration authorisation and a separate agreement when a trading agent handles import or export. Also prepare the waybill, clearance confirmation or draft declaration, invoice, packing list and contract or agreement.
+- **Summary (ZH)**: UPS D类清单列代理报关委托书。若收发货公司委托进出口代理公司进出口，还列代理协议。另备运单、清关信息确认函或报关单草单、商业发票、装箱单和合同或协议。
+- **Actionable steps**:
+  - Identify the declarant and import/export agent separately
+  - Check the authorisation, agent agreement and trade documents against the category D list
+- **Pitfalls / warnings**:
+  - 承运商材料清单用于备件核实，实际申报类别和增补材料由承运商及海关确认。
+- **Sources**:
+  - [S1] UPS 中国大陆: https://www.ups.com/assets/resources/webcontent/zh_CN/Requirement_doc_for_ABCD_and_luggage.pdf
+
+### Labels and paper invoices for a multi-piece UPS shipment (UPS 样品分箱时标签和纸质发票怎么放)
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.ups-multipiece` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Label every parcel. For one multi-piece shipment to the same recipient, include three paper copies of the commercial invoice with just one parcel.
+- **Summary (ZH)**: 每个包裹都贴自己的寄件标签。寄给同一收件人的这票多件包裹，只在其中一件放商业发票一式三份。
+- **Actionable steps**:
+  - Confirm a single shipment, one recipient and paper handling
+  - Label each parcel and note which carries all three copies
+- **Pitfalls / warnings**:
+  - 独立运单、不同收件人和无纸化流程须另核，目的地额外单证仍适用。
+- **Sources**:
+  - [S1] UPS 中国大陆: https://www.ups.com/cn/zh/support/international-tools-resources/international-forms-certificates
+
+### Can a packing list cover free fabric samples? (免费布样只放装箱单够吗)
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.ups-swatch` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: UPS exempts documents of no commercial value. Physical swatches shipped as goods need a commercial or pro forma invoice. A packing list cannot replace it.
+- **Summary (ZH)**: UPS将无商业价值文件列为发票例外。实物样品作为货物寄送须备商业或形式发票，装箱单不能替代。
+- **Actionable steps**:
+  - Describe the actual goods and use and check acceptance
+  - Prepare the invoice and check destination requirements
+- **Pitfalls / warnings**:
+  - 仅不具商业价值的文件有该豁免。免费实物是否可收及目的地要求另核。
+- **Sources**:
+  - [S1] UPS 中国大陆: https://www.ups.com/cn/zh/support/international-tools-resources/international-forms-certificates
+
+### Individual registration for a Yarn Expo Autumn group (秋季纱线展团员要不要自己登记)
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.yarn-delegation` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: All participants must pre-register online at least one day ahead and present valid travel documents on site. Check group badge and fast-track arrangements separately with the Yarn Expo team.
+- **Summary (ZH)**: 主办方要求所有参会者至少提前一天在线预登记，现场出示有效旅行证件。团体胸卡和快速通道由采购团另行确认。
+- **Actionable steps**:
+  - Check online registration for each participant
+  - Bring valid travel documents and confirm badge collection with the group
+- **Pitfalls / warnings**:
+  - 采购团页面列出预制胸卡及快速入场机会，未免除个人登记或证件要求。
+- **Sources**:
+  - [S1] Messe Frankfurt · Yarn Expo Autumn: https://yarn-expo-autumn.hk.messefrankfurt.com/shanghai/en/planning-preparation/visiting.html
+
+### Failed face check at Yiwu Fair (义博会刷脸失败后去哪个通道)
+- **ID**: `cdx_s21.sourcing_and_trade_fairs.yiwu-face` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yiwu
+- **Summary (EN)**: Take your own buyer badge to the staffed lane for a scan and identity check. A mismatch can prevent entry. Confirm photo requirements on the live registration form.
+- **Summary (ZH)**: 可持本人采购商证改走人工通道，由工作人员扫码核对信息。现场流程强调本人证件及人像相符，不能借证。
+- **Actionable steps**:
+  - Have your identity document and buyer badge ready
+  - Ask staff in the manual lane to scan the badge
+- **Pitfalls / warnings**:
+  - 同页对上传照片与自动采像说明不一致，按当届报名界面核实。未给当届日期，不适用商贸城日常入场。
+- **Sources**:
+  - [S1] 义博会主办服务网站（义乌中国小商品城展览股份有限公司）: https://www.yiwufair.com/attend/djyh/cgsbdlc/jwksbdlc/
 
 ### Does a CHINA AID 2027 invitation count as a badge and where should we meet? (2027 上海 CHINA AID 邀请券是入场证吗，在哪碰头)
 - **ID**: `cdx_s7.sourcing_and_trade_fairs.aid-invitation-badge` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29

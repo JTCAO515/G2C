@@ -553,6 +553,475 @@
       }
     },
     {
+      "id": "pl_nantong_nantong_dieshiqiao_home_textile",
+      "city": "nantong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "中国叠石桥国际家纺城",
+      "name_en": "China Dieshiqiao International Home Textile City",
+      "aliases_zh": [
+        "叠石桥家纺城",
+        "海门叠石桥国际家纺城"
+      ],
+      "aliases_en": [
+        "Dieshiqiao Home Textile Hub"
+      ],
+      "address_zh": "江苏省南通市海门区叠石桥家纺产业园区",
+      "address_en": "Dieshiqiao Home Textile Industrial Park, Haimen District, Nantong, Jiangsu",
+      "address_source": null,
+      "district_zh": "海门区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.citydsq.com/"
+        ]
+      },
+      "official_url": "https://www.citydsq.com/",
+      "sources": [
+        "https://www.citydsq.com/",
+        "https://tzb.nantong.gov.cn/nttzb/fggzdt/content/4e1b64e0-d7bb-4fa1-b6fd-f9c68e9ff726.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海门2400亿级国际家纺产业中心，产品远销130多国",
+      "intro_short_en": "Global home textile hub in Haimen serving 130+ countries with bedding & silk.",
+      "intro_long_zh": "位于南通海门区的中国叠石桥国际家纺城是享誉全球的家纺集散地，依托全区超9万家家纺经营主体与突破2400亿元的全产业链交易额，床品、真丝套件、被芯与布艺产品远销全球130多个国家和地区，官网提供多语种商品展示。",
+      "intro_long_en": "Located in Haimen District, China Dieshiqiao International Home Textile City anchors a RMB 240-billion home textile ecosystem of over 90,000 businesses exporting bedding, silk sets, duvets, and linens to 130+ countries, backed by a multilingual official directory.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nantong_dieshiqiao_home_textile); 叠石桥国际家纺城多语种官网及南通市政府统战部2026年9月S1页面核实；未核门牌与营业时间留空"
+      }
+    },
+    {
+      "id": "pl_nantong_nantong_forest_safari_park",
+      "city": "nantong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "南通森林野生动物园（森迪旅游度假区）",
+      "name_en": "Nantong Forest Safari Park (Sendi Resort)",
+      "aliases_zh": [
+        "南通森迪野生动物园",
+        "南通森迪旅游度假区"
+      ],
+      "aliases_en": [
+        "Nantong Sendi Safari Park"
+      ],
+      "address_zh": "江苏省南通市崇川区幸福街道通刘路299号",
+      "address_en": "No. 299 Tongliu Road, Xingfu Subdistrict, Chongchuan District, Nantong, Jiangsu",
+      "address_source": "official",
+      "district_zh": "崇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.sendijt.com/web/about/16.html",
+      "sources": [
+        "https://www.sendijt.com/web/about/16.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南通大型生态野生动物主题乐园与亲子度假区",
+      "intro_short_en": "Large wildlife safari park and family resort complex in Chongchuan, Nantong.",
+      "intro_long_zh": "南通森林野生动物园位于崇川区幸福街道通刘路299号，隶属江苏森迪文旅集团旗下南通森迪旅游度假区。景区集野生动物观赏互动、南通冰雪海洋乐园、森迪戏水萌鳐湾与部落树屋主题住宿于一体，适合亲子家庭安排全日行程。",
+      "intro_long_en": "Located at 299 Tongliu Road in Chongchuan's Xingfu Subdistrict, Nantong Forest Safari Park anchors Sendi Tourism Resort alongside an ice-and-ocean park, water play zones, and treehouse stays—making it a flagship full-day family entertainment destination in Nantong.",
+      "booking": "recommended",
+      "booking_channel_zh": "森迪文旅官方渠道在线订票（客服电话0513-69883333）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nantong_forest_safari_park); 江苏森迪文旅集团官网S1核实通刘路299号地址、客服电话与度假区业态；未核实时票价留 null"
+      }
+    },
+    {
+      "id": "pl_nantong_nantong_gengsu_theatre",
+      "city": "nantong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "南通更俗剧院",
+      "name_en": "Nantong Gengsu Theatre",
+      "aliases_zh": [
+        "更俗剧院"
+      ],
+      "aliases_en": [
+        "Gengsu Theater Nantong"
+      ],
+      "address_zh": "江苏省南通市崇川区桃坞路46号",
+      "address_en": "No. 46 Taowu Road, Chongchuan District, Nantong, Jiangsu",
+      "address_source": "official",
+      "district_zh": "崇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nantong.gov.cn/2025-01/16/c_1064885.htm"
+        ]
+      },
+      "official_url": "https://www.ntgsjy.cn/",
+      "sources": [
+        "https://www.ntgsjy.cn/",
+        "https://en.nantong.gov.cn/2025-01/16/c_1064885.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南通桃坞路历史名院，常演话剧、非遗木偶戏与儿童剧",
+      "intro_short_en": "Historic Taowu Road theatre staging drama, traditional puppetry & films.",
+      "intro_long_zh": "南通更俗剧院位于崇川区桃坞路46号，是承载南通近代演艺文脉的标志性老牌剧院。剧院至今持续常态化运营，既承接《四世同堂》等经典话剧、儿童剧及如皋木偶戏等地方非遗戏曲演出，也提供现代院线电影放映服务（订票热线0513-85512832）。",
+      "intro_long_en": "Located at 46 Taowu Road in Chongchuan District, historic Nantong Gengsu Theatre remains an active hub for performing arts and cinema. Its regular schedule features classic Chinese dramas, family theatre, traditional puppetry shows, and film screenings (box office: 0513-85512832).",
+      "booking": "recommended",
+      "booking_channel_zh": "南通更俗剧院官网指引渠道（订票热线0513-85512832）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nantong_gengsu_theatre); 南通更俗剧院官网2026年12月在营记录与南通市政府英文网S1双重核实地址、电话与演出业态"
+      }
+    },
+    {
+      "id": "pl_nantong_nantong_golden_eagle_center",
+      "city": "nantong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "南通金鹰中心店（崇川核心商圈）",
+      "name_en": "Nantong Golden Eagle Center (Chongchuan CBD)",
+      "aliases_zh": [
+        "金鹰南通中心店",
+        "南通金鹰世界"
+      ],
+      "aliases_en": [
+        "Golden Eagle International Shopping Center Nantong"
+      ],
+      "address_zh": "江苏省南通市崇川区核心商圈（金鹰中心店）",
+      "address_en": "Chongchuan Core Commercial Area (Golden Eagle Center), Nantong, Jiangsu",
+      "address_source": null,
+      "district_zh": "崇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://jiangsu.chinatax.gov.cn/art/2025/4/14/art_8268_498855.html",
+          "https://service.doc.jiangsu.gov.cn/ljtsyjs/index.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://zt.nantong.gov.cn/zt2025/tkms/content/a8e56237-9336-46cd-88f5-2d01db285b8a.html",
+        "https://jiangsu.chinatax.gov.cn/art/2025/4/14/art_8268_498855.html",
+        "https://service.doc.jiangsu.gov.cn/ljtsyjs/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "2026年8月23日南通市政府官网报道核实金鹰中心店实时运营与奥乐齐开业；江苏省税务局与政务服务网S1核实南通纳入江苏离境退税网络。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南通崇川核心高端商圈与国际首店聚集购物中心",
+      "intro_short_en": "Major Chongchuan shopping mall hosting international retail debuts in Nantong.",
+      "intro_long_zh": "金鹰中心店位于南通市崇川区核心商圈，是当地引领首店经济与品质消费的代表性综合购物中心。2026年8月德国零售品牌ALDI奥乐齐同步进驻崇川金鹰中心店与大有境店；南通亦位列江苏省离境退税覆盖城市，境外旅客可经江苏官方平台查询最新退税商店。",
+      "intro_long_en": "Situated in Chongchuan's central business area, Golden Eagle Center is one of Nantong's flagship shopping complexes for international retail debuts—welcoming ALDI in August 2026. As Nantong is part of Jiangsu's departure tax-refund network, overseas shoppers can verify eligible counters via Jiangsu's official portal.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nantong_golden_eagle_center); 南通市政府2026年8月报道、江苏省税务局及江苏政务服务网离境退税专窗S1核实；未核门牌与营业时间留空"
+      }
+    },
+    {
+      "id": "pl_nantong_nantong_grand_theatre",
+      "city": "nantong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "南通大剧院",
+      "name_en": "Nantong Grand Theatre",
+      "aliases_zh": [
+        "紫琅湖大剧院"
+      ],
+      "aliases_en": [
+        "Nantong Grand Theater"
+      ],
+      "address_zh": "江苏省南通市崇川区紫琅湖片区（南通大剧院）",
+      "address_en": "Zilang Lake Area (Nantong Grand Theatre), Chongchuan District, Nantong, Jiangsu",
+      "address_source": null,
+      "district_zh": "崇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nantong.gov.cn/2025-01/16/c_1064885.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://en.nantong.gov.cn/2025-01/16/c_1064885.htm",
+        "https://www.xhby.net/content/s6af003f5e4b079b9eba7e486.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "2025年英文政府网演出排期与2026年11月新华报业网报道核实运营。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "紫琅湖畔现代化城市文化地标与高雅艺术演艺殿堂",
+      "intro_short_en": "Landmark Zilang Lake grand theatre staging ballet, concerts, and drama.",
+      "intro_long_zh": "南通大剧院坐落于南通市崇川区紫琅湖畔、南通美术馆旁，是南通市级标志性现代公共文化场馆，亦为南通马拉松等大型国际城市文体盛会起终点地标。剧院常年引进《天鹅湖》等国内外经典芭蕾舞剧、交响音乐会、戏剧与节庆文艺晚会。",
+      "intro_long_en": "Standing beside Zilang Lake next to Nantong Art Museum in Chongchuan District, Nantong Grand Theatre is the city's flagship modern performing arts landmark and a civic hub for international events. Its calendar spans classical ballet such as Swan Lake, symphonies, drama, and festival galas.",
+      "booking": "recommended",
+      "booking_channel_zh": "南通大剧院官方微信公众号及合作实名票务平台购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nantong_grand_theatre); 南通市政府英文网2025年报道及新华报业网2026年11月报道核实；未核门牌与实时票价留空"
+      }
+    },
+    {
+      "id": "pl_nantong_nantong_metro_luggage_lockers",
+      "city": "nantong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "南通轨道交通1号线智能行李寄存柜（南通西站/友谊桥/文峰站）",
+      "name_en": "Nantong Metro Line 1 Smart Luggage Lockers",
+      "aliases_zh": [
+        "南通地铁行李寄存柜",
+        "南通西站地铁寄存柜"
+      ],
+      "aliases_en": [
+        "Nantong Rail Transit Self-Service Luggage Lockers"
+      ],
+      "address_zh": "江苏省南通市轨道交通1号线南通西站、友谊桥站、文峰站站内智能寄存区",
+      "address_en": "Nantong Metro Line 1 Stations: Nantong West Railway Station, Youyiqiao & Wenfeng, Nantong, Jiangsu",
+      "address_source": null,
+      "district_zh": "崇川区",
+      "nearest_metro": {
+        "station_zh": "南通西站",
+        "station_en": "Nantong West Railway Station",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ntrailway.com/html/ntrt/default/xinwenzhongxin/gongsidongtai/1815295150868410369.html",
+      "sources": [
+        "https://www.ntrailway.com/html/ntrt/default/xinwenzhongxin/gongsidongtai/1815295150868410369.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luggage",
+      "hours_zh": "与南通轨道交通1号线各车站运营时间同步",
+      "hours_source": null,
+      "intro_short_zh": "南通地铁1号线三座枢纽站大中小三规格智能寄存柜",
+      "intro_short_en": "Official smart luggage lockers at 3 Nantong Metro Line 1 stations (up to 29-inch).",
+      "intro_long_zh": "南通轨道交通在1号线南通西站、友谊桥站、文峰站投放智能行李寄存柜，设小、中、大三种规格（最大可存29寸行李箱）。官方公示参考费率：小柜3元/小时（24小时15元封顶）、中柜5元/小时（25元封顶）、大柜6元/小时（30元封顶），热线0513-962111。",
+      "intro_long_en": "Nantong Rail Transit operates self-service smart luggage lockers at Line 1's Nantong West Station, Youyiqiao, and Wenfeng stations, fitting bags up to 29 inches. Official rates: Small RMB 3/h (24h cap 15), Medium RMB 5/h (cap 25), Large RMB 6/h (cap 30); open during Metro hours (hotline 0513-962111).",
+      "services_zh": "地铁1号线三站大中小规格智能行李寄存（最大29寸箱，3-6元/时、15-30元/24h封顶）",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nantong_metro_luggage_lockers); 南通轨道交通官网S1公告直接核实三站点、尺寸上限、全套计费标准与运营时段同步规则"
+      }
+    },
+    {
+      "id": "pl_nantong_nantong_shen_embroidery_art_hall",
+      "city": "nantong",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "南通沈寿艺术馆（国家级非遗南通仿真绣工艺馆）",
+      "name_en": "Nantong Shen Shou Art Hall (National ICH Shen Embroidery)",
+      "aliases_zh": [
+        "南通沈绣博物馆",
+        "沈寿艺术馆"
+      ],
+      "aliases_en": [
+        "Nantong Shen Embroidery Museum"
+      ],
+      "address_zh": "江苏省南通市崇川区濠河片区（南通市沈寿艺术馆）",
+      "address_en": "Haohe Area (Nantong Shen Shou Art Hall), Chongchuan District, Nantong, Jiangsu",
+      "address_source": null,
+      "district_zh": "崇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ihchina.cn/project_details/13980.html",
+      "sources": [
+        "https://www.ihchina.cn/project_details/13980.html",
+        "https://dx.nantong.gov.cn/ntswdx/ntsq/content/7fb222b3-cf10-43eb-8743-b58ac518c58e.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家级非遗“沈绣（仿真绣）”保护单位与艺术工艺馆",
+      "intro_short_en": "Official heritage hall preserving National ICH Shen realistic embroidery.",
+      "intro_long_zh": "南通市沈寿艺术馆是国家级非物质文化遗产代表性项目“苏绣（南通仿真绣）”的法定保护单位。南通仿真绣又称“沈绣”，由近代刺绣大师沈寿在南通主持女工传习所时融汇西洋美术光影技法创立，2008年入选国家级非遗扩展名录。",
+      "intro_long_en": "Nantong Shen Shou Art Hall is the official custodian of National ICH Shen Embroidery (Nantong Realistic Embroidery), listed in 2008. Founded by master embroiderer Shen Shou in Nantong by blending Western painting light-and-shade techniques with traditional Su embroidery, it showcases fine needlework heritage.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nantong_shen_embroidery_art_hall); 中国非遗网国家级名录专页与南通市委党校市情页S1核实；未核门牌与实时营业时间留空"
+      }
+    },
+    {
+      "id": "pl_nantong_nantong_university_hospital",
+      "city": "nantong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "南通大学附属医院（三甲及国际紧急救援网络医院导航）",
+      "name_en": "Affiliated Hospital of Nantong Univ (Grade-3A Navigation)",
+      "aliases_zh": [
+        "通大附院",
+        "南通医学院附属医院"
+      ],
+      "aliases_en": [
+        "Affiliated Hospital of Nantong University"
+      ],
+      "address_zh": "江苏省南通市崇川区西寺路20号（西院区）/ 青年东路688号（东院区）",
+      "address_en": "No. 20 Xisi Rd (West Campus) & No. 688 Qingnian East Rd (East Campus), Chongchuan District, Nantong, Jiangsu",
+      "address_source": "official",
+      "district_zh": "崇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ahnmc.com/yygk.asp"
+        ]
+      },
+      "official_url": "https://www.ahnmc.com/yygk.asp",
+      "sources": [
+        "https://www.ahnmc.com/yygk.asp",
+        "https://www.ahnmc.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "三甲公立及国际紧急救援网络医院导航（急救120）",
+      "intro_short_en": "Grade-3A hospital & International SOS network member in Nantong; dial 120.",
+      "intro_long_zh": "南通大学附属医院创建于1911年，1994年首批获评三级甲等综合性医院，1998年确定为国际紧急救援中心网络医院。医院设西院区（西寺路20号）与2024年投用的东院区（青年东路688号），共开放床位3300余张，服务电话0513-81512345；急救直拨120。",
+      "intro_long_en": "Founded in 1911, the Affiliated Hospital of Nantong University earned Grade-3A status in 1994 and joined the International Emergency Rescue Center network in 1998. Operating West (20 Xisi Rd) and East (688 Qingnian East Rd, opened 2024) campuses with 3,300+ beds (tel: 0513-81512345). Dial 120 in emergencies.",
+      "services_zh": "三级甲等综合医院及国际紧急救援网络医院东西院区导航（0513-81512345）；急救请直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_nantong_university_hospital); 南通大学附属医院官网S1直接核实三甲等级、国际紧急救援网络资质、双院区门牌地址与服务热线；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_nantong_nantong_w21s_yaohan_watch",
+      "city": "nantong",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "盛时表行（南通八佰伴）",
+      "name_en": "Prime Time Yaohan Department Store Nantong",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南通市人民中路29-47号南通八佰伴首层",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.rolex.com/zh-hans/rolex-dealers/shanghaixinyuwatchclockgroupltd-1718/rswi_11701-nantong-chinesemainland"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "watch_retailer",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "八佰伴首层的劳力士特约零售商，可问检修。",
+      "intro_short_en": "Rolex retailer on Yaohan’s ground floor with service enquiries.",
+      "intro_long_zh": "八佰伴首层的劳力士特约零售商，可问检修。先说明表款和购买地，核对送检流程。",
+      "intro_long_en": "Rolex retailer on Yaohan’s ground floor with service enquiries. Check service arrangements for your model and purchase region.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_nantong_railway_station",
       "city": "nantong",
       "category": "hub",

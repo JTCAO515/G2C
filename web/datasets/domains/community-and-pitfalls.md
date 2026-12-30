@@ -7,7 +7,7 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/community-and-pitfalls.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
+- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
 - **Domain SHA-256**: `ffe69cbba814781943e86858f23db5f9a1373b6fbf7b2ebad6b4cd61f4564b3c`
 - **Entries**: 81 (5 packs · 35 official_fact · 46 community_experience · S1=34, S2=1, S3=46)
 - **Latest checked**: 2026-12-29

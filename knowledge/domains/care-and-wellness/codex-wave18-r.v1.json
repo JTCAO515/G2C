@@ -1,0 +1,793 @@
+{
+  "version": 1,
+  "domain": "care_and_wellness",
+  "pack_id": "codex-wave18-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r19.care_and_wellness.pumch-detail",
+      "domain": "care_and_wellness",
+      "subtopic": "费用明细",
+      "tags": [
+        "费用明细",
+        "北京协和医院患者",
+        "费用清单",
+        "itemized charges"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京协和出院前核对每日费用",
+      "title_en": "Checking daily charges before discharge at PUMCH",
+      "summary_zh": "住院期间可在病房护士站或住院处窗口查日清单和总费用。结算时可要求打印含项目名称、单价、数量与金额的清单。",
+      "summary_en": "At PUMCH ask the ward nurses' station or admission office for daily and total charges. Request printed items, unit prices, quantities and amounts at settlement.",
+      "applicability": {
+        "who": "北京协和医院患者",
+        "when": "北京协和出院前核对每日费用",
+        "conditions": [
+          "住院期间可在病房护士站或住院处窗口查日清单和总费用"
+        ],
+        "limitations": [
+          "按病种及DRG属于清单规则例外，勿承诺每项均可拆分。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如按病种或DRG结算，先确认可提供的明细。",
+        "「我想核对昨天的清单和累计费用。」"
+      ],
+      "actionable_steps_en": [
+        "Check available detail for disease-based or DRG billing.",
+        "“Could I check yesterday's breakdown and the running total?”"
+      ],
+      "pitfalls_or_warnings": [
+        "按病种及DRG属于清单规则例外，勿承诺每项均可拆分。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "护士站或住院处窗口查日清单与总费用",
+        "procedure": "结算可申请打印，病种和DRG例外"
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/research/gudie.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "院方概况确认三级甲等。"
+        },
+        {
+          "url": "https://www.pumch.cn/detail/14945.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "列出住院每日及总费用查询点，结算清单含单价等，病种与DRG例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r19.care_and_wellness.pumch-lab-again",
+      "domain": "care_and_wellness",
+      "subtopic": "化验单副本",
+      "tags": [
+        "化验单副本",
+        "北京协和医院患者",
+        "化验结果",
+        "lab copy"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京协和化验单给了单位后再拿一份",
+      "title_en": "Obtaining a second lab sheet at PUMCH",
+      "summary_zh": "北京协和化验报告只可免费打印一次。已拿过一份，再要副本可到门诊楼一层病案科窗口缴费复印。门诊问答写半年内可自助打印，门诊须知第10项则写一年以内，不应把半年当作唯一截止时间。",
+      "summary_en": "PUMCH offers one free report print. For another copy, use the paid Medical Records desk on the first floor of the outpatient building. The FAQ describes six months, while the outpatient guide lists kiosk printing for up to one year. Confirm older reports with the hospital.",
+      "applicability": {
+        "who": "北京协和医院患者",
+        "when": "北京协和化验单给了单位后再拿一份",
+        "conditions": [
+          "已取得北京协和门诊化验报告并需复印副本"
+        ],
+        "limitations": [
+          "未确认自助机支持护照或超期资料流程。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明首次打印日期并确认外籍证件要求。",
+        "「我已经打印过一次，用护照复印还需什么？」"
+      ],
+      "actionable_steps_en": [
+        "Tell the desk you printed once and check ID requirements.",
+        "“I've used my first print. What else do I need with a passport?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认自助机支持护照或超期资料流程。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "首次免费一次，问答列半年，门诊须知列自助打印一年以内",
+        "procedure": "第二份在门诊楼一层病案科付费复印"
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/research/gudie.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "院方列明三甲。"
+        },
+        {
+          "url": "https://www.pumch.cn/patientQA.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "半年内化验单自助免费一次，再次到病案科付费复印。"
+        },
+        {
+          "url": "https://www.pumch.cn/medical_notice.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "门诊须知第10项列院内自助机可打印一年以内检查报告，免费一次，复制件另至病案科。"
+        }
+      ],
+      "conflicts": [
+        "门诊问答和门诊须知第10项自助打印期限口径不同。两者均只支持免费打印一次，不能据此推定报告保管期限。"
+      ],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r19.care_and_wellness.pumch-invoice-loss",
+      "domain": "care_and_wellness",
+      "subtopic": "遗失票据",
+      "tags": [
+        "遗失票据",
+        "北京协和医院患者",
+        "发票",
+        "缴费明细单"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京协和遗失发票与补打明细有何区别",
+      "title_en": "A missing invoice versus a second payment list at PUMCH",
+      "summary_zh": "北京协和医院自2024年10月1日起全面使用医疗收费电子票据。丢失打印件时可先在医院App或微信公众号查找原电子票据，也可询问自助机打印。人工窗口不再提供原有纸质医疗票据。缴费明细是另一份文件。",
+      "summary_en": "Since October 1, 2024, PUMCH has used electronic medical receipts. If you lose a printout, check the hospital app or official WeChat account for the original electronic receipt, or ask about kiosk printing. Staffed counters no longer issue the former paper receipts. An itemized payment list is separate.",
+      "applicability": {
+        "who": "北京协和医院患者",
+        "when": "北京协和遗失发票与补打明细有何区别",
+        "conditions": [
+          "先核对结算日期及遗失的是电子票打印件还是旧式纸质票据"
+        ],
+        "limitations": [
+          "不把明细当发票，不推定电子票下载受同样限制。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在北京协和医院App点「我 → 电子票据」，选择就诊人和缴费记录，预览下载。也可从医院公众号的个人中心查询电子票据。",
+        "如需补打缴费明细，原门诊问答列收费窗口及患者身份证原件。持护照者先核实可接受的证件和就诊记录关联方式。旧纸票另问院方。"
+      ],
+      "actionable_steps_en": [
+        "In the PUMCH app open 我 → 电子票据, select the patient and payment, and download the receipt. You can also check the hospital’s official WeChat account under 个人中心.",
+        "For a separate payment list, the FAQ specifies an original ID card at a cashier. Ask how to verify your passport and link the visit. Check older paper invoices separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不把明细当发票，不推定电子票下载受同样限制。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "2024年10月1日起医疗收费电子票据，遗失打印件先查原电子票据",
+        "procedure": "补明细列身份证原件，护照需先核"
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/research/gudie.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "院方列明三甲。"
+        },
+        {
+          "url": "https://www.pumch.cn/patientQA.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "收费窗口可打印发票，遗失不补，明细单补打列患者身份证原件。"
+        },
+        {
+          "url": "https://www.pumch.cn/department_ims/detail/39883.html",
+          "publisher": "北京协和医院",
+          "tier": "S1",
+          "excerpt": "2025年2月13日通知，自2024年10月1日起全面电子票据，可在公众号、App及自助机获取，人工窗口停止原纸票。"
+        }
+      ],
+      "conflicts": [
+        "原门诊问答的窗口打印和遗失不补表述不能套用于电子票据。按院方电子票据专门通知区分新旧渠道。"
+      ],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r19.care_and_wellness.jp-form-split",
+      "domain": "care_and_wellness",
+      "subtopic": "海外疗养费",
+      "tags": [
+        "海外疗养费",
+        "日本协会健保参保人",
+        "協会けんぽ",
+        "様式B"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "日本协会健保跨月住院与门诊怎样分表",
+      "title_en": "Splitting Kyokai Kenpo documents across months and settings",
+      "summary_zh": "日本協会けんぽ的海外疗养费证明须按月、患者、机构、住院或门诊分别准备。不可由患者自行填写。",
+      "summary_en": "Japan's Kyokai Kenpo requires separate certification per month, patient, institution and inpatient or outpatient setting. Patients cannot complete it themselves.",
+      "applicability": {
+        "who": "日本协会健保参保人",
+        "when": "日本协会健保跨月住院与门诊怎样分表",
+        "conditions": [
+          "日本協会けんぽ的海外疗养费证明须按月、患者、机构、住院或门诊分别准备"
+        ],
+        "limitations": [
+          "仅限该制度，不能自行补签或代填。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请经治医生填写签名并检查B表币种。",
+        "「请把两个月的证明分开写，并注明人民币。」"
+      ],
+      "actionable_steps_en": [
+        "Ask the treating doctor to complete and sign each form and specify currency on Form B.",
+        "“Please separate the months and state CNY on each statement.”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限该制度，不能自行补签或代填。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "按月及住院门诊分开，患者与机构也分别计算",
+        "procedure": "经治医生填写签字，不能自填"
+      },
+      "sources": [
+        {
+          "url": "https://www.kyoukaikenpo.or.jp/benefit/overseas_medical_expenses/",
+          "publisher": "全国健康保険協会（協会けんぽ）",
+          "tier": "S1",
+          "excerpt": "按月、患者、机构及住院门诊分别证明，担当医生填写签字，B表注明货币。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r19.care_and_wellness.jp-translation",
+      "domain": "care_and_wellness",
+      "subtopic": "日文翻译",
+      "tags": [
+        "日文翻译",
+        "日本协会健保参保人",
+        "協会けんぽ",
+        "領収書"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "日本协会健保能否用中国医院自己的表格",
+      "title_en": "Using Chinese hospital forms for Kyokai Kenpo",
+      "summary_zh": "医院自有格式须包含规定的同等项目和内容，并附日译。收据交原件和日译，译者签名并写明地址和电话。",
+      "summary_en": "Hospital forms with equivalent fields and content can be used with Japanese translations. Supply original receipts with translations signed by the translator with address and phone number.",
+      "applicability": {
+        "who": "日本协会健保参保人",
+        "when": "日本协会健保能否用中国医院自己的表格",
+        "conditions": [
+          "医院自有格式须包含规定的同等项目和内容，并附日译"
+        ],
+        "limitations": [
+          "未保证自动翻译、特定译者或电子截图获认可。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐项核对，先问院方能否补全缺项。",
+        "「这张证明能按要求补全项目吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check for missing fields and ask the hospital to complete them.",
+        "“Can the missing items be added to this certificate?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未保证自动翻译、特定译者或电子截图获认可。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "等同字段与内容可用院方格式并附日译",
+        "procedure": "收据原件及日译，译者签名地址电话"
+      },
+      "sources": [
+        {
+          "url": "https://www.kyoukaikenpo.or.jp/benefit/overseas_medical_expenses/",
+          "publisher": "全国健康保険協会（協会けんぽ）",
+          "tier": "S1",
+          "excerpt": "收据原件及日译，译者签名和联系方式，字段相同的自制格式也需日译。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r19.care_and_wellness.jp-repeat-proof",
+      "domain": "care_and_wellness",
+      "subtopic": "海外申请",
+      "tags": [
+        "海外申请",
+        "日本协会健保参保人",
+        "協会けんぽ",
+        "电子客票"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "日本协会健保再次申报时缺护照章怎么办",
+      "title_en": "Proving a trip again without passport stamps for Kyokai Kenpo",
+      "summary_zh": "每次申请均须附境外停留证明及就诊者同意书。官方列举机票复印件，含电子票存根。",
+      "summary_en": "Each Kyokai Kenpo application needs evidence of the stay abroad and the patient's consent form. Ticket copies including e-ticket records are listed.",
+      "applicability": {
+        "who": "日本协会健保参保人",
+        "when": "日本协会健保再次申报时缺护照章怎么办",
+        "conditions": [
+          "每次申请均须附境外停留证明及就诊者同意书"
+        ],
+        "limitations": [
+          "不保证单张票据必然足够，不要求在聊天中上传证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留对应日期的票据，附同意书供联系医院核验。",
+        "「请帮我找出这次行程的电子客票存根。」"
+      ],
+      "actionable_steps_en": [
+        "Retain matching dates and include consent for possible hospital enquiries.",
+        "“Could you help me locate the e-ticket record for this trip?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证单张票据必然足够，不要求在聊天中上传证件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "境外停留证明可核对电子客票存根",
+        "procedure": "每次申请都附停留证明和本人同意书"
+      },
+      "sources": [
+        {
+          "url": "https://www.kyoukaikenpo.or.jp/benefit/overseas_medical_expenses/",
+          "publisher": "全国健康保険協会（協会けんぽ）",
+          "tier": "S1",
+          "excerpt": "每次附境外停留证明及同意书，列电子机票等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r19.care_and_wellness.osaka-originals",
+      "domain": "care_and_wellness",
+      "subtopic": "海外疗养费",
+      "tags": [
+        "海外疗养费",
+        "大阪市国保参保人",
+        "大阪市",
+        "Form A",
+        "Form B"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大阪市国保离开中国医院前要拿哪些原件",
+      "title_en": "Originals to collect in China for Osaka City NHI",
+      "summary_zh": "大阪市国民健康保险申请海外疗养费，Form A请医生填写，Form B由医生或医院事务局长填写。两表与全额支付收据均需原件。",
+      "summary_en": "For Osaka City NHI have the doctor complete Form A and the doctor or hospital administrative director complete Form B. Collect both originals and the original receipt for full payment.",
+      "applicability": {
+        "who": "大阪市国保参保人",
+        "when": "大阪市国保离开中国医院前要拿哪些原件",
+        "conditions": [
+          "大阪市国民健康保险申请海外疗养费，Form A请医生填写，Form B由医生或医院事务局长填写"
+        ],
+        "limitations": [
+          "仅大阪市国保，不能套用其他保险制度。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "外文资料附日译并列译者姓名地址，另备出行证明及调查同意书。",
+        "「能帮我准备两份表和全额收据原件吗？」"
+      ],
+      "actionable_steps_en": [
+        "Add Japanese translations with translator name and address, trip evidence and inquiry consent.",
+        "“Could I get both original forms and the receipt for full payment?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅大阪市国保，不能套用其他保险制度。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "A表由医生填，B表由医生或医院事务局长填",
+        "procedure": "两表和全额收据均需原件"
+      },
+      "sources": [
+        {
+          "url": "https://www.city.osaka.lg.jp/fukushi/page/0000369686.html",
+          "publisher": "大阪市国民健康保険",
+          "tier": "S1",
+          "excerpt": "大阪市要求A表医生填，B表医生或医院事务局长填，两表和全额收据原件，译文署译者姓名地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r19.care_and_wellness.aig-split",
+      "domain": "care_and_wellness",
+      "subtopic": "旅行理赔",
+      "tags": [
+        "旅行理赔",
+        "香港AIG投保人",
+        "海外医疗",
+        "覆诊"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港AIG如何分开填内地医疗与回港覆诊",
+      "title_en": "Splitting mainland and Hong Kong expenses on AIG HK's travel form",
+      "summary_zh": "适用AIG香港旅行索偿表第2A部分时，海外费用注明币种，香港覆诊费另填。收据及报告原件须反映诊断和发病或受伤日期。",
+      "summary_en": "For AIG HK travel form 2A, state currency for overseas expenses and list Hong Kong follow-up costs separately. Original receipts and reports should document diagnosis and onset date.",
+      "applicability": {
+        "who": "香港AIG投保人",
+        "when": "香港AIG如何分开填内地医疗与回港覆诊",
+        "conditions": [
+          "适用AIG香港旅行索偿表第2A部分时，海外费用注明币种，香港覆诊费另填"
+        ],
+        "limitations": [
+          "以个人保单地域定义为准，不保证覆诊赔付。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按表核对专科等项目的转介信。",
+        "「请确认报告里有发生日期，能否另提供转介文件？」"
+      ],
+      "actionable_steps_en": [
+        "Check referral letter requirements for specialist services.",
+        "“Does the report show the onset date and is referral documentation available?”"
+      ],
+      "pitfalls_or_warnings": [
+        "以个人保单地域定义为准，不保证覆诊赔付。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "海外注明币种与回港覆诊分列",
+        "procedure": "专科等项目留转介信并备收据和报告"
+      },
+      "sources": [
+        {
+          "url": "https://www.aig.com.hk/content/dam/aig/apac/hong-kong/documents/forms/travel_claim_form_hk_202602.pdf",
+          "publisher": "AIG Hong Kong",
+          "tier": "S1",
+          "excerpt": "旅行索偿表2A分别列海外医疗金额币种、香港覆诊金额，医疗费需收据与报告及适用转介信。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r19.care_and_wellness.aig-cash",
+      "domain": "care_and_wellness",
+      "subtopic": "住院津贴",
+      "tags": [
+        "住院津贴",
+        "香港AIG投保人",
+        "Hospital Income",
+        "Loss of Income"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港AIG住院津贴和收入损失为何需要不同证明",
+      "title_en": "AIG HK documentation for hospital income and lost earnings",
+      "summary_zh": "香港AIG旅行索偿表对住院现金或收入损失列明医生出具的诊断及住院日数证明、出院总结。",
+      "summary_en": "AIG HK's travel checklist for hospital income or lost earnings asks for a medical certificate showing diagnosis and hospital days plus a discharge summary.",
+      "applicability": {
+        "who": "香港AIG投保人",
+        "when": "香港AIG住院津贴和收入损失为何需要不同证明",
+        "conditions": [
+          "香港AIG旅行索偿表对住院现金或收入损失列明医生出具的诊断及住院日数证明、出院总结"
+        ],
+        "limitations": [
+          "仅对应索偿项目，不确认保单有该责任。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "收入损失另请单位证明雇佣关系及病假期间薪金额。",
+        "「证明上能注明住院天数吗？」"
+      ],
+      "actionable_steps_en": [
+        "For lost earnings add an employer letter confirming employment and pay during sick leave.",
+        "“Could the certificate specify the length of stay?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅对应索偿项目，不确认保单有该责任。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "还要诊断和住院日数证明",
+        "procedure": "收入损失另附雇主证明在职及病假薪额"
+      },
+      "sources": [
+        {
+          "url": "https://www.aig.com.hk/content/dam/aig/apac/hong-kong/documents/forms/travel_claim_form_hk_202602.pdf",
+          "publisher": "AIG Hong Kong",
+          "tier": "S1",
+          "excerpt": "住院现金及紧急入息援助列诊断与住院天数证明及出院总结，收入损失另附雇主信。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r19.care_and_wellness.aig-return",
+      "domain": "care_and_wellness",
+      "subtopic": "收据原件",
+      "tags": [
+        "收据原件",
+        "香港AIG投保人",
+        "certified true copy",
+        "旅行索偿"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港AIG交了收据后还想给另一家使用",
+      "title_en": "Requesting receipts back from AIG HK for another claim",
+      "summary_zh": "AIG香港说明旅行理赔一般要原件，依票据和项目而异。要返还须在提交表格时注明，官网写明评估后提供核证副本。",
+      "summary_en": "AIG HK generally needs originals depending on receipt and claim type. Indicate a return request on the claim form. The FAQ describes a certified true copy after assessment.",
+      "applicability": {
+        "who": "香港AIG投保人",
+        "when": "香港AIG交了收据后还想给另一家使用",
+        "conditions": [
+          "AIG香港说明旅行理赔一般要原件，依票据和项目而异"
+        ],
+        "limitations": [
+          "不可承诺退回纸质原件或重复赔付。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向第二家确认是否接受核证副本。",
+        "「请记录返还请求，能确认最终寄回的文件类型吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check if the other insurer accepts certified copies.",
+        "“Please note my return request. Which document will I receive?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不可承诺退回纸质原件或重复赔付。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "在索偿表注明返还请求",
+        "procedure": "官网说明评估后给核证副本"
+      },
+      "sources": [
+        {
+          "url": "https://www.aig.com.hk/campaign-pages/travel-claims-procedure",
+          "publisher": "AIG Hong Kong",
+          "tier": "S1",
+          "excerpt": "通常要求原件，申请返还需在索偿表注明，评估后提供核证副本。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r19.care_and_wellness.income-reimbursed",
+      "domain": "care_and_wellness",
+      "subtopic": "二次申请",
+      "tags": [
+        "二次申请",
+        "新加坡Income投保人",
+        "travel claim",
+        "雇主报销"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新加坡Income旅行险遇单位已承担部分费用",
+      "title_en": "Income Singapore travel claims after an employer has paid part",
+      "summary_zh": "适用Income旅行险理赔页时，保险事故后30天内申报。已获雇主或其他保险报销，另附报销函或结清凭据副本。",
+      "summary_en": "Under Income Singapore’s travel claims instructions file within 30 days of the insured incident. Include a copy of the previous employer or insurer reimbursement letter or discharge voucher.",
+      "applicability": {
+        "who": "新加坡Income投保人",
+        "when": "新加坡Income旅行险遇单位已承担部分费用",
+        "conditions": [
+          "适用Income旅行险理赔页时，保险事故后30天内申报"
+        ],
+        "limitations": [
+          "仅适用该理赔页，不推定可重复获赔或从回国起算。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备新加坡往返日期证明、最终账单收据和记载起始时间、原因及情况的医生说明。",
+        "「能提供单位已报销部分的书面证明吗？」"
+      ],
+      "actionable_steps_en": [
+        "Include Singapore departure and return evidence, final bills, receipts and a doctor's memo with onset, cause and details.",
+        "“Could I get written confirmation of the amount already reimbursed?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用该理赔页，不推定可重复获赔或从回国起算。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "前次报销函或结清凭据副本",
+        "procedure": "保险事故后30天内申报"
+      },
+      "sources": [
+        {
+          "url": "https://www.income.com.sg/claims/travel-claims",
+          "publisher": "Income Insurance Singapore",
+          "tier": "S1",
+          "excerpt": "医疗费清单列最终票据、就诊证明、行程证据及已有报销函或结清凭据，事故后30天申报。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r19.care_and_wellness.blue-report",
+      "domain": "care_and_wellness",
+      "subtopic": "医疗报告",
+      "tags": [
+        "医疗报告",
+        "香港蓝十字旅行险投保人",
+        "Blue Cross",
+        "医疗书面证明"
+      ],
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港蓝十字旅行险离院前核对报告内容",
+      "title_en": "Checking a report before leaving hospital for Blue Cross HK",
+      "summary_zh": "蓝十字旅行索偿表列医院账单或医疗收据原件，另需合资格专业人士的报告或书面确认，涵盖诊断、开始日期、症状、服务摘要及处方等。",
+      "summary_en": "The Blue Cross HK travel form lists original invoices or receipts and a qualified professional’s report or confirmation including diagnosis, onset dates, symptoms, services and prescriptions where applicable.",
+      "applicability": {
+        "who": "香港蓝十字旅行险投保人",
+        "when": "香港蓝十字旅行险离院前核对报告内容",
+        "conditions": [
+          "蓝十字旅行索偿表列医院账单或医疗收据原件，另需合资格专业人士的报告或书面确认，涵盖诊断、开始日期、症状、服务摘要及处方等"
+        ],
+        "limitations": [
+          "不能用付款截图替代所列文件，未核实译文要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "住院者核对入院日期、时间与住院时长。",
+        "「报告里能同时列出入院时间和住院时长吗？」"
+      ],
+      "actionable_steps_en": [
+        "For admissions check date, time and duration.",
+        "“Could you include both admission time and length of stay?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能用付款截图替代所列文件，未核实译文要求。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "仅提供非诊疗办事信息，实际审核及保险结论由相关机构确认。",
+        "scope": "除账单或收据原件另备诊断、起始日期与服务等书面资料",
+        "procedure": "住院还核对日期时间及时长"
+      },
+      "sources": [
+        {
+          "url": "https://ap.bluecross.com.hk/shared/forms/Travel_Insurance_Claims_Form.pdf",
+          "publisher": "香港蓝十字保险",
+          "tier": "S1",
+          "excerpt": "海外医疗所需账单或收据原件，医疗报告列起始日期、症状、服务摘要、处方、住院时间等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

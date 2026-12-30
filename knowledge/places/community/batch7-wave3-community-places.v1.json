@@ -1,0 +1,25 @@
+{
+  "version": "g2c-places-community.1",
+  "batch": "batch7-wave3",
+  "generated_on": "2026-12-30",
+  "policy": "Non-qualifying or cross-source duplicate Wave-3 entries isolated from canonical server library without relaxing placelib.py.",
+  "count": 1,
+  "places": [
+    {
+      "id": "pl_yt_yantai_tourist_distribution_center",
+      "draft_id": "pl_w3_yantai_tourist_distribution_center",
+      "city": "yantai",
+      "category": "service",
+      "name_zh": "烟台旅游集散中心（烟台汽车总站/烟台站北广场）",
+      "name_en": "Yantai Tourist Distribution Center (Bus & Rail Hub)",
+      "reason": "duplicate_of_codex_r7_split_branches",
+      "canonical_replacements": [
+        "pl_yt_yantai_w25t_main_coach_center",
+        "pl_yt_yantai_w25t_north_tour_coach"
+      ],
+      "sources": [
+        "https://whlyj.yantai.gov.cn/art/2025/1/6/art_42223_2904428.html"
+      ]
+    }
+  ]
+}

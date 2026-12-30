@@ -1,0 +1,887 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave17-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h18.living_and_expat_ops.bj-live-photo",
+      "domain": "living_and_expat_ops",
+      "subtopic": "bj_live_photo",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "在北京租公寓，只有护照扫描件能办吗",
+      "title_en": "Beijing rental with just a passport scan",
+      "summary_zh": "北京市英文指南的线上材料还列实时免冠照片及产权证或租约中显示地址的页面。地方入口可从北京公安出入境公众号的资讯指南进入网上住宿登记办理。",
+      "summary_en": "Beijing’s guide also lists a live bareheaded photo and the address page of a property certificate or lease. In 北京公安出入境 on WeChat use 资讯指南 then 网上住宿登记办理.",
+      "applicability": {
+        "who": "外籍住客或留宿人",
+        "when": "截至2026-12-30，旅馆以外住所入住后24小时内",
+        "conditions": [
+          "北京地方线上流程"
+        ],
+        "limitations": [
+          "不将本地材料清单套用至全国所有平台。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入住后24小时内按官方页面准备材料。",
+        "传不了实时照片就联系实际住所派出所现场办理。"
+      ],
+      "actionable_steps_en": [
+        "Use the official form within 24 hours.",
+        "If live capture fails contact the police station for the actual address promptly."
+      ],
+      "pitfalls_or_warnings": [
+        "不将本地材料清单套用至全国所有平台。"
+      ],
+      "structured_facts": {
+        "portal": "北京公安出入境",
+        "menu": [
+          "资讯指南",
+          "网上住宿登记办理"
+        ],
+        "live_photo": true,
+        "address_page": true,
+        "as_of": "2026-12-30",
+        "deadline_hours_after_move_in": 24,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/applicationfordocuments/202107/t20210719_2439278.html",
+          "publisher": "北京市政府国际版",
+          "tier": "S1",
+          "excerpt": "北京指引列免冠实时照片、证件资料页、地址证明页和公众号路径。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网办指引规定24小时，12367可咨询，居住地派出所或公安出入境服务窗口可协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "portal",
+        "menu",
+        "live_photo",
+        "address_page",
+        "as_of",
+        "deadline_hours_after_move_in"
+      ]
+    },
+    {
+      "id": "cdx_h18.living_and_expat_ops.bj-proxy",
+      "domain": "living_and_expat_ops",
+      "subtopic": "bj_proxy",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京朋友代跑派出所还要带什么",
+      "title_en": "A friend registering for you in Beijing",
+      "summary_zh": "北京现场指引要求有效护照、外国人永久居留身份证或其他认可旅行证件，并备产权证或租约等居住证明。代理人还要出示自己的有效证件。",
+      "summary_en": "Beijing lists a valid passport, foreign permanent resident ID or another accepted travel document plus proof such as a lease or title. A representative also shows their own valid ID.",
+      "applicability": {
+        "who": "外籍住客或留宿人",
+        "when": "截至2026-12-30，旅馆以外住所入住后24小时内",
+        "conditions": [
+          "北京旅馆外住宿线下代理"
+        ],
+        "limitations": [
+          "私人约定不能替代窗口核验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按住址核对管辖所及代办材料。",
+        "如窗口不便，24小时内查北京国际版办事页网上入口。"
+      ],
+      "actionable_steps_en": [
+        "Check jurisdiction and representation requirements.",
+        "Use the official Beijing online route within 24 hours if an office visit is impractical."
+      ],
+      "pitfalls_or_warnings": [
+        "私人约定不能替代窗口核验。"
+      ],
+      "structured_facts": {
+        "route": "residential police station",
+        "representative_id": true,
+        "residence_evidence": true,
+        "as_of": "2026-12-30",
+        "deadline_hours_after_move_in": 24,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/applicationfordocuments/202107/t20210719_2439278.html",
+          "publisher": "北京市政府国际版",
+          "tier": "S1",
+          "excerpt": "现场材料和受托人的身份证明分列。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网办指引规定24小时，12367可咨询，居住地派出所或公安出入境服务窗口可协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "route",
+        "representative_id",
+        "residence_evidence",
+        "as_of",
+        "deadline_hours_after_move_in"
+      ]
+    },
+    {
+      "id": "cdx_h18.living_and_expat_ops.daxing-weekend",
+      "domain": "living_and_expat_ops",
+      "subtopic": "daxing_weekend",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "周末在北京大兴借住，城镇窗口都一样吗",
+      "title_en": "Weekend registration in Daxing District",
+      "summary_zh": "北京指南列大兴城区派出所周一至周日09:00–12:00、14:00–17:30，农村派出所为工作日08:30–12:00、14:00–17:00。",
+      "summary_en": "The Beijing guide lists urban Daxing stations daily 09:00–12:00 and 14:00–17:30. Rural offices are listed weekdays 08:30–12:00 and 14:00–17:00.",
+      "applicability": {
+        "who": "外籍住客或留宿人",
+        "when": "截至2026-12-30，旅馆以外住所入住后24小时内",
+        "conditions": [
+          "仅北京大兴辖区公示办事时段"
+        ],
+        "limitations": [
+          "办公时间不能延长24小时要求；不指派出所全部警务时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按实际街镇确认窗口和节假日安排。",
+        "不能等到开门时，及时用官方网上登记并向12367咨询。",
+        "入住后24小时内办理。"
+      ],
+      "actionable_steps_en": [
+        "Confirm jurisdiction and holiday hours.",
+        "If the window is closed, use official online registration and contact 12367 without waiting past 24 hours."
+      ],
+      "pitfalls_or_warnings": [
+        "办公时间不能延长24小时要求；不指派出所全部警务时间。"
+      ],
+      "structured_facts": {
+        "district": "Daxing",
+        "urban": "daily 09:00-12:00 14:00-17:30",
+        "rural": "weekdays 08:30-12:00 14:00-17:00",
+        "as_of": "2026-12-30",
+        "deadline_hours_after_move_in": 24,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/applicationfordocuments/202107/t20210719_2439278.html",
+          "publisher": "北京市政府国际版",
+          "tier": "S1",
+          "excerpt": "大兴办事地点按城区和农村分列时段。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网办指引规定24小时，12367可咨询，居住地派出所或公安出入境服务窗口可协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "district",
+        "urban",
+        "rural",
+        "as_of",
+        "deadline_hours_after_move_in"
+      ]
+    },
+    {
+      "id": "cdx_h18.living_and_expat_ops.sh-window-docs",
+      "domain": "living_and_expat_ops",
+      "subtopic": "sh_window_docs",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海窗口还要照旧清单带房产证明吗",
+      "title_en": "Checking an older Shanghai counter checklist",
+      "summary_zh": "上海2025年4月1日起修订的办法第六条列公安窗口交验住客有效身份证件，委托或留宿人办理另交验其有效证件。修订后该款不再列居住证明，线上仍按系统提示。",
+      "summary_en": "Shanghai’s amended Article 6, effective 1 April 2025, lists the guest’s valid ID at police counters and the representative’s or host’s ID when applicable. Residence proof is no longer listed in that clause. Online submissions follow the system prompts.",
+      "applicability": {
+        "who": "外籍住客或留宿人",
+        "when": "截至2026-12-30，旅馆以外住所入住后24小时内",
+        "conditions": [
+          "上海公安窗口，修订决定有效至2030-03-31"
+        ],
+        "limitations": [
+          "不表示免核实真实住址或全国网办都免上传。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先联系住所派出所或社区事务中心派驻公安窗口。",
+        "24小时内申报，按实际渠道补件。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the local police counter or police desk at the community service centre.",
+        "Register within 24 hours and follow that channel’s document prompts."
+      ],
+      "pitfalls_or_warnings": [
+        "不表示免核实真实住址或全国网办都免上传。"
+      ],
+      "structured_facts": {
+        "amendment_effective": "2025-04-01",
+        "valid_through": "2030-03-31",
+        "counter_guest_id": true,
+        "proxy_id": true,
+        "as_of": "2026-12-30",
+        "deadline_hours_after_move_in": 24,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/202508bmgfxwj/20250425/11c6e8a0d7cc47d5bf973f4046b47fba.html",
+          "publisher": "上海市公安局",
+          "tier": "S1",
+          "excerpt": "修订文本第五六条列公安窗口及自助申报两条路径和相应材料。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网办指引规定24小时，12367可咨询，居住地派出所或公安出入境服务窗口可协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "amendment_effective",
+        "valid_through",
+        "counter_guest_id",
+        "proxy_id",
+        "as_of",
+        "deadline_hours_after_move_in"
+      ]
+    },
+    {
+      "id": "cdx_h18.living_and_expat_ops.sh-window-supplement",
+      "domain": "living_and_expat_ops",
+      "subtopic": "sh_window_supplement",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "在上海窗口被要求补材料怎么办",
+      "title_en": "Missing paperwork at a Shanghai registration counter",
+      "summary_zh": "按上海修订办法第八条，公安窗口核验真实有效且材料齐全时当场受理出表；材料不合要求应先予登记并当场告知需补内容。线上须等审核通过才可下载表。",
+      "summary_en": "Under Shanghai Article 8, police counters issue the form after successful checks with complete materials. For deficient materials they first make a record and tell you what to supplement. Online downloads require approval.",
+      "applicability": {
+        "who": "外籍住客或留宿人",
+        "when": "截至2026-12-30，旅馆以外住所入住后24小时内",
+        "conditions": [
+          "上海线下公安办事窗口"
+        ],
+        "limitations": [
+          "先予登记不是已拿到最终表，不能推断网上也按此程序。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不要因缺件拖过24小时，及时找属地窗口。",
+        "记下补件清单并确认最后结果。"
+      ],
+      "actionable_steps_en": [
+        "Go to the local counter within 24 hours even if something is missing.",
+        "Record the requested additions and check final acceptance."
+      ],
+      "pitfalls_or_warnings": [
+        "先予登记不是已拿到最终表，不能推断网上也按此程序。"
+      ],
+      "structured_facts": {
+        "article": 8,
+        "counter_incomplete": "record then specify supplements",
+        "online_download": "after approval",
+        "as_of": "2026-12-30",
+        "deadline_hours_after_move_in": 24,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/202508bmgfxwj/20250425/11c6e8a0d7cc47d5bf973f4046b47fba.html",
+          "publisher": "上海市公安局",
+          "tier": "S1",
+          "excerpt": "第八条区分窗口补件、当场出表和网上审核。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网办指引规定24小时，12367可咨询，居住地派出所或公安出入境服务窗口可协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "article",
+        "counter_incomplete",
+        "online_download",
+        "as_of",
+        "deadline_hours_after_move_in"
+      ]
+    },
+    {
+      "id": "cdx_h18.living_and_expat_ops.sh-rural-clock",
+      "domain": "living_and_expat_ops",
+      "subtopic": "sh_rural_clock",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海郊区借住能否等72小时",
+      "title_en": "Rural stays in Shanghai and the 72-hour exception",
+      "summary_zh": "上海办法第四条的农村72小时例外列明香港、澳门及台湾居民。外籍旅客住上海农村亲友家仍按入住后24小时办理。",
+      "summary_en": "Shanghai’s rural 72-hour exception names Hong Kong, Macao and Taiwan residents. A foreign national staying with friends in rural Shanghai still uses the 24-hour deadline.",
+      "applicability": {
+        "who": "外籍住客或留宿人",
+        "when": "截至2026-12-30，旅馆以外住所入住后24小时内",
+        "conditions": [
+          "上海农村非旅馆住所的外籍人员"
+        ],
+        "limitations": [
+          "不把针对特定居民的例外推广至外籍护照旅客。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本人或留宿人及时从一网通办查境外人员住宿登记。",
+        "未办成马上联系住所地公安窗口。"
+      ],
+      "actionable_steps_en": [
+        "Use Shanghai’s 一网通办 accommodation service with the host.",
+        "If unsuccessful contact the local police counter promptly."
+      ],
+      "pitfalls_or_warnings": [
+        "不把针对特定居民的例外推广至外籍护照旅客。"
+      ],
+      "structured_facts": {
+        "article": 4,
+        "rural_exception_groups": [
+          "Hong Kong",
+          "Macao",
+          "Taiwan"
+        ],
+        "foreign_deadline_hours": 24,
+        "as_of": "2026-12-30",
+        "deadline_hours_after_move_in": 24,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/202508bmgfxwj/20250425/11c6e8a0d7cc47d5bf973f4046b47fba.html",
+          "publisher": "上海市公安局",
+          "tier": "S1",
+          "excerpt": "现行上海办法第四条明确农村时限例外的人员范围。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网办指引规定24小时，12367可咨询，居住地派出所或公安出入境服务窗口可协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "article",
+        "rural_exception_groups",
+        "foreign_deadline_hours",
+        "as_of",
+        "deadline_hours_after_move_in"
+      ]
+    },
+    {
+      "id": "cdx_h18.living_and_expat_ops.sh-city-counter",
+      "domain": "living_and_expat_ops",
+      "subtopic": "sh_city_counter",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海随申办入口和公安窗口怎样选",
+      "title_en": "Using Suishenban or a Shanghai police desk",
+      "summary_zh": "上海一网通办列随申办 App、微信或支付宝小程序内的办事、按部门、市公安局；也列浦东民生路1500号三楼6至12号窗口及属地公安窗口。",
+      "summary_en": "Shanghai lists the Suishenban app and mini programs under 办事, 按部门, 市公安局. It also lists counters 6–12 on floor 3 at 1500 Minsheng Road, Pudong, plus local police desks.",
+      "applicability": {
+        "who": "外籍住客或留宿人",
+        "when": "截至2026-12-30，旅馆以外住所入住后24小时内",
+        "conditions": [
+          "上海一网通办境外人员住宿登记办事项"
+        ],
+        "limitations": [
+          "全天提交不等于即时审核；不是只能跑浦东。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先用实际住址向管辖所确认就近受理点。",
+        "24小时内办理，线上全天可提交，窗口节假日安排另问。"
+      ],
+      "actionable_steps_en": [
+        "Verify the nearest appropriate counter with local police.",
+        "File within 24 hours. Online filing is available around the clock. Recheck holiday schedules."
+      ],
+      "pitfalls_or_warnings": [
+        "全天提交不等于即时审核；不是只能跑浦东。"
+      ],
+      "structured_facts": {
+        "online": "随申办",
+        "counter": "民生路1500号三楼6–12号",
+        "online_submission_24h": true,
+        "as_of": "2026-12-30",
+        "deadline_hours_after_move_in": 24,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zwdt.sh.gov.cn/govPortals/bsfw/item/bde0d8e6-e171-4b8f-88a5-83fa78ebb36e",
+          "publisher": "上海市一网通办",
+          "tier": "S1",
+          "excerpt": "办理流程列随申办路径、属地公安窗口及浦东受理大厅，网上全天。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网办指引规定24小时，12367可咨询，居住地派出所或公安出入境服务窗口可协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "online",
+        "counter",
+        "online_submission_24h",
+        "as_of",
+        "deadline_hours_after_move_in"
+      ]
+    },
+    {
+      "id": "cdx_h18.living_and_expat_ops.nj-local",
+      "domain": "living_and_expat_ops",
+      "subtopic": "nj_local",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "住南京朋友家，找不到公安微信菜单怎么办",
+      "title_en": "Nanjing alternatives if the police WeChat menu is missing",
+      "summary_zh": "南京市英文到达清单列南京公安微信微服务、我的南京 App 出入境政务服务，也可在实际住地派出所综合窗口办理。",
+      "summary_en": "Nanjing’s arrival checklist lists Nanjing Public Security’s WeChat microservices, the exit-entry section of My Nanjing and the residential police station’s comprehensive counter.",
+      "applicability": {
+        "who": "外籍住客或留宿人",
+        "when": "截至2026-12-30，旅馆以外住所入住后24小时内",
+        "conditions": [
+          "南京实际非旅馆住宿"
+        ],
+        "limitations": [
+          "不保证每个账号能使用本地应用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先让留宿人协助查当前入口。",
+        "不成功及时到属地窗口，入住后24小时内完成。"
+      ],
+      "actionable_steps_en": [
+        "Ask the host to check the live menu.",
+        "If unsuccessful visit the local counter within 24 hours of moving in."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证每个账号能使用本地应用。"
+      ],
+      "structured_facts": {
+        "channels": [
+          "南京公安",
+          "我的南京",
+          "属地派出所综合窗口"
+        ],
+        "as_of": "2026-12-30",
+        "deadline_hours_after_move_in": 24,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://english.nanjing.gov.cn/LivinginNanjing/ArrivalChecklist/",
+          "publisher": "南京市政府英文网",
+          "tier": "S1",
+          "excerpt": "到达清单分列公安微信、我的南京及现场综合窗口。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网办指引规定24小时，12367可咨询，居住地派出所或公安出入境服务窗口可协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channels",
+        "as_of",
+        "deadline_hours_after_move_in"
+      ]
+    },
+    {
+      "id": "cdx_h18.living_and_expat_ops.suzhou-private",
+      "domain": "living_and_expat_ops",
+      "subtopic": "suzhou_private",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州换到单位宿舍，原租房记录能直接沿用吗",
+      "title_en": "Moving from a Suzhou rental to a dormitory",
+      "summary_zh": "苏州市公安局2026年10月21日指引把单位宿舍、人才公寓等非旅馆住所列入网办范围。原地址的记录不等于新宿舍已办，同址再次登记的自办条件不能直接套用。",
+      "summary_en": "Suzhou Police included non-hotel employer dormitories and talent apartments in its 21 October 2026 guidance. A prior rental record does not register a new dormitory or establish same-address self-filing.",
+      "applicability": {
+        "who": "外籍住客或留宿人",
+        "when": "截至2026-12-30，旅馆以外住所入住后24小时内",
+        "conditions": [
+          "苏州非旅馆性质宿舍或人才公寓"
+        ],
+        "limitations": [
+          "先核实是否属于旅馆管理，不凭楼名判断。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "由接待单位协助在移民局12367外国人服务中核实实际地址及办理人。",
+        "24小时内查询本次记录，未成功到属地派出所。"
+      ],
+      "actionable_steps_en": [
+        "Ask the receiving organisation to help identify the host and actual address in NIA 12367.",
+        "Verify this filing within 24 hours or go promptly to local police."
+      ],
+      "pitfalls_or_warnings": [
+        "先核实是否属于旅馆管理，不凭楼名判断。"
+      ],
+      "structured_facts": {
+        "local_guidance": "2026-10-21",
+        "scope": [
+          "单位宿舍",
+          "人才公寓"
+        ],
+        "prior_address_not_portable": true,
+        "as_of": "2026-12-30",
+        "deadline_hours_after_move_in": 24,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://gonganju.suzhou.gov.cn/gaj/lxxd/202610/21f738c91eb247f49548178e10a79b4f.shtml",
+          "publisher": "苏州市公安局",
+          "tier": "S1",
+          "excerpt": "苏州公安列明宿舍和人才公寓，首次由留宿人协助，同址再办条件另列。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网办指引规定24小时，12367可咨询，居住地派出所或公安出入境服务窗口可协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local_guidance",
+        "scope",
+        "prior_address_not_portable",
+        "as_of",
+        "deadline_hours_after_move_in"
+      ]
+    },
+    {
+      "id": "cdx_h18.living_and_expat_ops.suzhou-channel-change",
+      "domain": "living_and_expat_ops",
+      "subtopic": "suzhou_channel_change",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "旧版苏周到指引找不到时向哪核对",
+      "title_en": "When old Suzhou app directions no longer match",
+      "summary_zh": "2025年2月苏州公安曾列苏周到政务办事及苏州公安微警务的出入境服务。2026年10月21日公安答复明确可用国家移民管理局政务平台，成功电子记录与纸质登记表同效。",
+      "summary_en": "A February 2025 local guide listed Su Zhou Dao and Suzhou Police WeChat services. On 21 October 2026 Suzhou Police confirmed the NIA route and that successful electronic records have the same effect as paper registration.",
+      "applicability": {
+        "who": "外籍住客或留宿人",
+        "when": "截至2026-12-30，旅馆以外住所入住后24小时内",
+        "conditions": [
+          "苏州旅馆外登记"
+        ],
+        "limitations": [
+          "旧渠道仅作辨识，不认定仍可用或已关停。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "旧菜单失效时直接查移民局12367的住宿登记模块。",
+        "查验本次记录，若不成功及时找属地派出所，勿超过24小时。"
+      ],
+      "actionable_steps_en": [
+        "Use the NIA 12367 accommodation module if older menus differ.",
+        "Verify the record or go to local police within 24 hours."
+      ],
+      "pitfalls_or_warnings": [
+        "旧渠道仅作辨识，不认定仍可用或已关停。"
+      ],
+      "structured_facts": {
+        "legacy_guide": "2025-02-10",
+        "current_guidance": "2026-10-21",
+        "verified_option": "移民局12367",
+        "as_of": "2026-12-30",
+        "deadline_hours_after_move_in": 24,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://gonganju.suzhou.gov.cn/gaj/lxxd/202610/21f738c91eb247f49548178e10a79b4f.shtml",
+          "publisher": "苏州市公安局",
+          "tier": "S1",
+          "excerpt": "新答复列国家网办入口和电子记录效力。"
+        },
+        {
+          "url": "https://gonganju.suzhou.gov.cn/gaj/zxft/202502/65ca40243ef04830a5eb465cfee6c869.shtml",
+          "publisher": "苏州市公安局",
+          "tier": "S1",
+          "excerpt": "2025年警务访谈介绍当时本地微信和苏周到菜单。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网办指引规定24小时，12367可咨询，居住地派出所或公安出入境服务窗口可协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "legacy_guide",
+        "current_guidance",
+        "verified_option",
+        "as_of",
+        "deadline_hours_after_move_in"
+      ]
+    },
+    {
+      "id": "cdx_h18.living_and_expat_ops.shekou-delegation",
+      "domain": "living_and_expat_ops",
+      "subtopic": "shekou_delegation",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "住深圳蛇口，社区中心能否办理住宿登记",
+      "title_en": "Who can use the Shekou registration centre",
+      "summary_zh": "南山区政府资料列蛇口境外人员管理服务中心受蛇口与深圳湾派出所委托办理临时住宿登记。所列咨询电话0755-26678381，地址为南水路与石云路交会处二楼。",
+      "summary_en": "Nanshan’s guide identifies Shekou Management and Service Center for Expats as a delegated registration point for Shekou and Shenzhen Bay police stations. It lists 0755-26678381 and level 2 at Nanshui and Shiyun roads.",
+      "applicability": {
+        "who": "外籍住客或留宿人",
+        "when": "截至2026-12-30，旅馆以外住所入住后24小时内",
+        "conditions": [
+          "深圳蛇口或深圳湾辖区，须先复核委托受理范围"
+        ],
+        "limitations": [
+          "不是全深圳通办承诺；时限按现行入住起算，不用旧英文页的入境字样。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先打电话核当前受理辖区、地址和材料。",
+        "不能受理时用移民局12367或实际住址派出所，24小时内办。"
+      ],
+      "actionable_steps_en": [
+        "Confirm current jurisdiction, address and documents by phone.",
+        "If unavailable, use NIA 12367 or residential police within 24 hours."
+      ],
+      "pitfalls_or_warnings": [
+        "不是全深圳通办承诺；时限按现行入住起算，不用旧英文页的入境字样。"
+      ],
+      "structured_facts": {
+        "eligibility_recheck": true,
+        "listed_contact": "0755-26678381",
+        "stations": [
+          "蛇口",
+          "深圳湾"
+        ],
+        "as_of": "2026-12-30",
+        "deadline_hours_after_move_in": 24,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.szns.gov.cn/english/living/residence/intlservicecenters/content/post_9531410.html",
+          "publisher": "深圳市南山区政府",
+          "tier": "S1",
+          "excerpt": "中心介绍列出两所委托、二楼地点和服务电话。"
+        },
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zcjd/content/post_13040123.html",
+          "publisher": "深圳市政府",
+          "tier": "S1",
+          "excerpt": "住宿登记按入住后24小时及网办规则办理。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网办指引规定24小时，12367可咨询，居住地派出所或公安出入境服务窗口可协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "eligibility_recheck",
+        "listed_contact",
+        "stations",
+        "as_of",
+        "deadline_hours_after_move_in"
+      ]
+    },
+    {
+      "id": "cdx_h18.living_and_expat_ops.gz-short-let",
+      "domain": "living_and_expat_ops",
+      "subtopic": "gz_short_let",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州私人短租从免费借住变为付租，如何填住所性质",
+      "title_en": "Changing from guest to renter in Guangzhou",
+      "summary_zh": "广州公安刊载的全国网办公告保留线下渠道。国家平台留宿人表单将借住和租住分开，并要求实际入住日和计划时长，不能把平台下单日当入住日。",
+      "summary_en": "Guangzhou Police publishes the nationwide online option and retains in-person service. The NIA host form separates hosted and rented stays and asks for actual check-in date and planned duration rather than booking date.",
+      "applicability": {
+        "who": "外籍住客或留宿人",
+        "when": "截至2026-12-30，旅馆以外住所入住后24小时内",
+        "conditions": [
+          "广州非旅馆住所，全国平台留宿人表单"
+        ],
+        "limitations": [
+          "不推断同址收费变化必然重登或自动免登。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若为新的非旅馆短租，让留宿人按实际租住填写。",
+        "同址收费关系改变是否另办先问12367，换址则及时向新属地确认，入住24小时内办理。"
+      ],
+      "actionable_steps_en": [
+        "For a new private rental ask the host to report its actual status.",
+        "Ask 12367 about a status change at the same address. For a move check with new local police within 24 hours."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断同址收费变化必然重登或自动免登。"
+      ],
+      "structured_facts": {
+        "host_fields": [
+          "借住",
+          "租住",
+          "入住日期",
+          "住宿时长"
+        ],
+        "national_rollout": "2026-09-21",
+        "as_of": "2026-12-30",
+        "deadline_hours_after_move_in": 24,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://gaj.gz.gov.cn/zwfw/ywtd/crjimmigration/crjzx/content/post_11035896.html",
+          "publisher": "广州市公安局",
+          "tier": "S1",
+          "excerpt": "广州公安转载第7号公告列明网办与线下并行。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbbszy/wgrcrj/wgrzsdj/20260310/t20260310_1002.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "留宿人代办填写入住年、月、日、计划时长以及借住或租住。"
+        },
+        {
+          "url": "https://s.nia.gov.cn/mps/mbzcjd/202609/t20260921_1014.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "全国网办指引规定24小时，12367可咨询，居住地派出所或公安出入境服务窗口可协助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "host_fields",
+        "national_rollout",
+        "as_of",
+        "deadline_hours_after_move_in"
+      ]
+    }
+  ]
+}

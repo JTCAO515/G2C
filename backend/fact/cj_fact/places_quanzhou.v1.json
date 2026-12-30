@@ -716,6 +716,170 @@
       }
     },
     {
+      "id": "pl_qz_quanzhou_first_hospital",
+      "city": "quanzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "泉州市第一医院（福建医科大学附属泉州第一医院）",
+      "name_en": "Quanzhou First Hospital (Grade-3A Public Hospital)",
+      "aliases_zh": [
+        "泉州第一医院",
+        "泉州市第一医院城东院区",
+        "泉州市第一医院东街院区"
+      ],
+      "aliases_en": [
+        "First Hospital of Quanzhou"
+      ],
+      "address_zh": "福建省泉州市丰泽区安吉南路1028号（城东院区）；鲤城区东街250号（东街院区）；丰泽区田淮街51号（刺桐院区）",
+      "address_en": "Chengdong: No. 1028 Anji South Rd, Fengze; Dongjie: No. 250 Dongjie St, Licheng; Citong: No. 51 Tianhuai St, Quanzhou",
+      "address_source": "official",
+      "district_zh": "丰泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://health.quanzhou.gov.cn/xxgk/zsdw/zsdwmc/202601/t20260121_3259155.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；卫健委2026年1月专页核实三院区地址、咨询电话（城东0595-28072110、东街0595-22277650）及急诊电话，危重症优先拨打120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泉州三甲公立综合医院三院区就医导航（急救直拨120）",
+      "intro_short_en": "Grade-3A public hospital across 3 Quanzhou campuses; dial 120 in emergencies.",
+      "intro_long_zh": "创建于1936年的三级甲等公立综合医院，设城东（丰泽区安吉南路1028号，急诊0595-28073120）、东街（鲤城区东街250号，紧邻古城，急诊0595-22277300）及刺桐（丰泽区田淮街51号）三大院区，为中国胸痛中心与高级卒中中心；紧急情况请直拨120。",
+      "intro_long_en": "Founded in 1936, Quanzhou First Hospital is a Grade-3A public hospital operating three campuses: Chengdong (1028 Anji South Rd, ER 0595-28073120), Dongjie near the Old Town (250 Dongjie St, ER 0595-22277300), and Citong (51 Tianhuai St). Bring your passport to register; dial 120 immediately for life-threatening emergencies.",
+      "services_zh": "三级甲等公立医院城东/东街/刺桐三院区门急诊导航与咨询电话；危急重症请直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_quanzhou_first_hospital); 泉州市卫健委2026年1月21日直属单位公示页核实三级甲等资质、三院区精确门牌与急诊电话；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_jjn_tax_refund_inbound",
+      "city": "quanzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "泉州晋江国际机场离境退税口岸与入境游客综合服务站",
+      "name_en": "Quanzhou Jinjiang Airport Tax Refund & Inbound Desk",
+      "aliases_zh": [
+        "晋江机场入境游客综合服务站",
+        "晋江机场离境退税与行李寄存"
+      ],
+      "aliases_en": [
+        "JJN Airport Departure Tax Refund & Inbound Service Station"
+      ],
+      "address_zh": "福建省泉州市晋江市泉州晋江国际机场国际出发离境退税验核区、入境游客综合服务站及航站楼行李寄存点",
+      "address_en": "Int'l Departures Tax-Refund Zone, Inbound Visitor Service Station & Luggage Desks, Quanzhou Jinjiang Int'l Airport",
+      "address_source": null,
+      "district_zh": "晋江市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://quanzhou.gov.cn/lyb/lyxw/202607/t20260713_3308729.htm",
+          "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/ltyfzc/lsy/202507/t20250723_6970202.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://quanzhou.gov.cn/lyb/lyxw/202607/t20260713_3308729.htm",
+        "https://gzw.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/jyta/zxyyta/202505/t20250506_3166284.htm",
+        "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/ltyfzc/lsy/202507/t20250723_6970202.htm",
+        "https://www.quanzhou.gov.cn/zfb/xxgk/zfxxgkzl/qzdt/qzyw/201605/t20160513_275022.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "寄存收费标准以机场现场公示为准。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "晋江机场离境退税核验、一站式入境服务站与2处行李寄存点",
+      "intro_short_en": "JJN airport departure tax refund, one-stop inbound desk & 2 luggage points.",
+      "intro_long_zh": "泉州晋江国际机场为240小时过境免签与福建离境退税互认口岸。机场专设入境游客综合服务站，提供旅游咨询、景点预约、外币兑换、手机卡申办等“一站式”服务；国际出发设海关离境退税验核窗口，航站楼内另配2处行李短期寄存与打包服务点。",
+      "intro_long_en": "A 240-hour visa-free transit and Fujian cross-port tax-refund gateway, Quanzhou Jinjiang Airport operates a one-stop Inbound Visitor Service Station (travel advice, attraction booking, currency exchange, SIM cards, hours matched to int'l flights), departures customs tax-refund verification, and 2 baggage packing/storage desks.",
+      "services_zh": "离境退税海关验核与福建口岸互认、入境游客旅游咨询/换汇/办卡一站式服务、航站楼2处行李寄存与打包",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_quanzhou_jjn_tax_refund_inbound); 泉州市政府2026年7月入境旅游报道、泉州国资委2025年5月提案答复及福建省商务厅口岸互认文件交叉核实"
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_liyuan_classical_theatre",
+      "city": "quanzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "梨园古典剧院（福建省梨园戏传承中心）",
+      "name_en": "Liyuan Classical Theatre (Fujian Liyuan Opera Center)",
+      "aliases_zh": [
+        "泉州梨园古典剧院",
+        "福建省梨园戏实验剧团"
+      ],
+      "aliases_en": [
+        "Quanzhou Liyuan Opera Theatre"
+      ],
+      "address_zh": "福建省泉州市鲤城区古城片区（梨园古典剧院）",
+      "address_en": "Historic Downtown Area, Licheng District, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cbtb.quanzhou.gov.cn/xwdt/bjdt/202609/t20260930_3332779.htm",
+        "https://www.quanzhou.gov.cn/lyb/lswh/dfxj/201609/t20160913_372253.htm",
+        "https://www.ihchina.cn/project_details/13140.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "泉州文旅局2026年10月演出表参考票价20/50/80/100元，具体以当月排期为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "800年“古南戏活化石”梨园戏常设剧场，非遗名剧轮番上演",
+      "intro_short_en": "Home theatre of 800-year-old Liyuan Opera, 'living fossil' of Song-Yuan drama.",
+      "intro_long_zh": "福建省梨园戏传承中心专属演艺剧场。梨园戏发源于宋元时期的泉州，距今已有800余年历史，保留“十八步科母”等古典南戏舞台规制与泉音古腔，被誉为“古南戏活化石”。剧院常态化上演《董生与李氏》《陈仲子》《王魁》等传统及新编佳作。",
+      "intro_long_en": "Permanent home of the Fujian Liyuan Opera Inheritance Center. Originating in Song-Yuan Quanzhou over 800 years ago and hailed as a 'living fossil of ancient Southern Opera,' Liyuan Opera preserves classical gestures, Quanzhou dialect vocals, and Tang-style pipa accompaniment in regular stagings such as Dongsheng and Lady Li.",
+      "booking": "recommended",
+      "booking_channel_zh": "福建省梨园戏传承中心官方公众号及泉州文旅公告渠道购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_quanzhou_liyuan_classical_theatre); 泉州文旅局2026年9月30日官方演出日程表、泉州市政府网及中国非遗网交叉核实梨园戏非遗地位与剧场常态演出"
+      }
+    },
+    {
       "id": "pl_qz_quanzhou_maritime_museum",
       "city": "quanzhou",
       "category": "attraction",
@@ -790,6 +954,109 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_nanyin_art_center",
+      "city": "quanzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "泉州南音艺苑（泉州市南音传承中心）",
+      "name_en": "Quanzhou Nanyin Art Center (UNESCO Heritage Music)",
+      "aliases_zh": [
+        "南音艺苑",
+        "泉州南音乐团"
+      ],
+      "aliases_en": [
+        "Nanyin Art Center Quanzhou"
+      ],
+      "address_zh": "福建省泉州市鲤城区古城片区（南音艺苑）",
+      "address_en": "Historic Downtown Area, Licheng District, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cbtb.quanzhou.gov.cn/xwdt/bjdt/202609/t20260930_3332779.htm",
+        "https://www.fj.gov.cn/xwdt/mszx/202610/t20261007_7221326.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "泉州文旅局2026年10月日程表参考票价为公益专场20元、雅韵专场50元、假日专场109/129元，具体以当月公告为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "世界非遗泉州南音常态化演艺厅，每周上演公益与雅韵专场",
+      "intro_short_en": "Dedicated performance hall for UNESCO-listed Quanzhou Nanyin classical music.",
+      "intro_long_zh": "由泉州市南音传承中心驻场运营的泉州南音专业演艺场所。南音被誉为中国音乐活化石，艺苑每周常态化推出《传统雅韵》《邂逅丝韵》《唐风宋韵》及公益专场等约70分钟的视听演出，是沉浸聆听闽南千年丝竹雅乐的必访剧场。",
+      "intro_long_en": "Operated by the Quanzhou Nanyin Inheritance Center, Nanyin Art Center stages regular 70-minute concerts of UNESCO-listed Nanyin—China's 'living fossil' of court and folk music. Programs range from affordable public matinees to themed evening recitals celebrating Tang-Song musical heritage.",
+      "booking": "recommended",
+      "booking_channel_zh": "泉州市南音传承中心官方票务渠道及泉州文旅公告渠道购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_quanzhou_nanyin_art_center); 泉州文旅局2026年9月30日官方公益演艺日程表与福建省政府网2026年10月报道核实常态专场、70分钟时长及票价区间"
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_shunmei_ceramic_world",
+      "city": "quanzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "德化顺美陶瓷文化世界（德化白瓷生活馆与观光工厂）",
+      "name_en": "Dehua Shunmei Ceramic Culture World (Blanc-de-Chine)",
+      "aliases_zh": [
+        "顺美陶瓷文化生活馆",
+        "德化顺美陶瓷"
+      ],
+      "aliases_en": [
+        "Shunmei Ceramic Culture World Dehua"
+      ],
+      "address_zh": "福建省泉州市德化县顺美陶瓷文化世界",
+      "address_en": "Shunmei Ceramic Culture World, Dehua County, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "德化县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://gxt.fujian.gov.cn/zwgk/xw/hydt/snhydt/202609/t20260929_7219754.htm",
+        "https://www.dehua.gov.cn/cydh/gwtj/tcsp/202008/t20200814_2405452.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "德化县政府网核实20000平方米文化生活馆规模，福建省工信厅2026年9月文旅+工业线路核实4A及金牌观光工厂资质；参观与DIY体验预约以现场公示为准。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "德化白瓷非遗生活馆与观光工厂，直购“中国白”瓷器",
+      "intro_short_en": "Dehua Blanc-de-Chine ceramic hall, factory tour, and official retail space.",
+      "intro_long_zh": "位于泉州“世界陶瓷之都”德化县，集陶瓷文化体验、观光工厂与直营展销于一体，获评国家4A级旅游景区与省级金牌观光工厂。馆内陈列逾10万件陶瓷藏品，设有世界陶瓷馆、海丝陶瓷历史博物馆、生活馆及DIY陶艺坊，曾为北京冬奥会特许生产陶瓷版吉祥物。",
+      "intro_long_en": "Located in Dehua, China's famed Blanc-de-Chine porcelain capital, Shunmei Ceramic Culture World combines a 4A attraction, viewing factory, and official retail hall. Displaying over 100,000 ceramic works alongside a Maritime Silk Road porcelain museum and DIY pottery studio, it notably produced licensed ceramic mascots for the 2022 Beijing Winter Olympics.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_quanzhou_shunmei_ceramic_world); 福建省工信厅2026年9月报道与德化县人民政府官网交叉核实馆藏、DIY与冬奥特许生产商信息"
       }
     },
     {
@@ -949,6 +1216,915 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w15a_fengze_heritage",
+      "city": "quanzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "丰泽区非物质文化遗产馆",
+      "name_en": "Fengze District Intangible Heritage Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "泉州市丰泽区兰台路257号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "丰泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://qzfz.gov.cn/zwgk/zdgkxx/ggwhty/ggwhtyss/202404/t20240403_3023237.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "兰台路的区级非遗馆设在丰泽区文化馆内。",
+      "intro_short_en": "Fengze’s heritage hall sits inside its district cultural centre.",
+      "intro_long_zh": "兰台路的区级非遗馆设在丰泽区文化馆内。按区文化馆地址集合，具体展演和参与条件须提前确认。",
+      "intro_long_en": "Fengze’s heritage hall sits inside its district cultural centre. Meet at the district cultural centre. Confirm any performances and participation rules independently.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w15a_qiaoxiang",
+      "city": "quanzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "泉州非物质文化遗产馆",
+      "name_en": "Quanzhou Intangible Cultural Heritage Hall",
+      "aliases_zh": [
+        "泉州市非物质文化遗产馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "泉州市丰泽区侨乡体育馆内东侧",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "丰泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.quanzhou.gov.cn/zfb/xxgk/ztxxgk/ggwhty/whssml/202307/t20230704_2900255.htm",
+        "https://qzfz.gov.cn/zwgk/zdgkxx/ggwhty/ggwhtyss/202404/t20240403_3023237.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在侨乡体育馆内东侧，设工坊和互动舞台。",
+      "intro_short_en": "Workshops and an interactive stage inside Qiaoxiang Gymnasium.",
+      "intro_long_zh": "在侨乡体育馆内东侧，设工坊和互动舞台。展陈包括木偶头雕刻和南音。兰台路的是丰泽区馆，核对全名再出发。",
+      "intro_long_en": "Workshops and an interactive stage inside Qiaoxiang Gymnasium. Exhibits include puppet carving and Nanyin. The district hall on Lantai Road is a separate site.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w15f_haochengcai",
+      "city": "quanzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "好成财牛排（涂门街店）",
+      "name_en": "Hao Cheng Cai (Tumen Street)",
+      "aliases_zh": [
+        "好成财牛排"
+      ],
+      "aliases_en": [
+        "Hao Cheng Cai"
+      ],
+      "address_zh": "鲤城区涂门街221号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126951.htm",
+      "sources": [
+        "https://quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126951.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "这里的牛排是泉州中式牛排，也可询问牛肉羹。",
+      "intro_short_en": "The city guide describes Quanzhou-style beef ribs and a thick beef soup.",
+      "intro_long_zh": "这里的牛排是泉州中式牛排，也可询问牛肉羹。此为公开资料所列地点与品项，出发前请核对门店和当日供应。",
+      "intro_long_en": "The city guide describes Quanzhou-style beef ribs and a thick beef soup. Confirm the current location and availability before visiting.",
+      "cuisine_zh": "泉州牛肉小吃",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w15f_lanshi",
+      "city": "quanzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "蓝氏钟楼肉粽（东街店）",
+      "name_en": "Lan Shi Zhonglou Rice Dumplings",
+      "aliases_zh": [
+        "蓝氏钟楼肉粽"
+      ],
+      "aliases_en": [],
+      "address_zh": "鲤城区东街19-21号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126949.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126949.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泉州官方美食资料介绍这家以大个闽南肉粽见长。",
+      "intro_short_en": "The city’s food guide features large southern Fujian meat zongzi at this shop.",
+      "intro_long_zh": "泉州官方美食资料介绍这家以大个闽南肉粽见长。此为公开资料所列地点与品项，出发前请核对门店和当日供应。",
+      "intro_long_en": "The city’s food guide features large southern Fujian meat zongzi at this shop. Confirm the current location and availability before visiting.",
+      "cuisine_zh": "闽南肉粽",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w15f_liyun",
+      "city": "quanzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "丽云肉燕（承天巷）",
+      "name_en": "Liyun Rouyan (Chengtian Lane)",
+      "aliases_zh": [
+        "丽云肉燕"
+      ],
+      "aliases_en": [
+        "Liyun Rouyan"
+      ],
+      "address_zh": "鲤城区承天巷72号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126962.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126962.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "specialty_food",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "官方介绍为只卖生肉燕、不设堂食的制作店。",
+      "intro_short_en": "The official profile describes raw rouyan for takeaway, without dine-in service.",
+      "intro_long_zh": "官方介绍为只卖生肉燕、不设堂食的制作店。此为公开资料所列地点与品项，出发前请核对门店和当日供应。",
+      "intro_long_en": "The official profile describes raw rouyan for takeaway, without dine-in service. Confirm the current location and availability before visiting.",
+      "cuisine_zh": "生肉燕外带",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w21a_dehua",
+      "city": "quanzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "德化陶瓷博物馆",
+      "name_en": "Dehua Ceramics Museum",
+      "aliases_zh": [
+        "德化县陶瓷博物馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "德化县浔中镇学府路17号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "德化县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.dehua.gov.cn/ztzl/jczwgkbzhgfh/sdlybzzy/ggwhfw/202405/t20240528_3041537.htm",
+        "https://www.dehua.gov.cn/hdjl/cjwt/whtyhlyj_63110/202309/t20230928_2944810.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "浔中镇展示德化制瓷工艺与历史的专业馆。",
+      "intro_short_en": "A museum of ceramic techniques and history in Xunzhong, Dehua.",
+      "intro_long_zh": "浔中镇展示德化制瓷工艺与历史的专业馆。县政府名录另写德化县陶瓷博物馆，两个名称对应同一学府路馆址。",
+      "intro_long_en": "A museum of ceramic techniques and history in Xunzhong, Dehua. The county also lists it as 德化县陶瓷博物馆 at the same Xuefu Road address.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w21a_jinjiang",
+      "city": "quanzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "晋江市博物馆",
+      "name_en": "Jinjiang City Museum",
+      "aliases_zh": [
+        "晋江博物馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "晋江市世纪大道382号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "晋江市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jinjiang.gov.cn/xxgk/zdxxgk/ggwhty/ggwhtyss/202012/t20201211_2477096.htm",
+        "https://www.jinjiang.gov.cn/wsbs/bmfw/ggss/201210/t20121031_1401089.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "世纪大道上可凭海丝主题锻铜墙雕辨认的博物馆。",
+      "intro_short_en": "A museum with a Maritime Silk Road copper relief on Century Avenue.",
+      "intro_long_zh": "世纪大道上可凭海丝主题锻铜墙雕辨认的博物馆。当地名录把图书馆也列在同一门牌，约见时说明博物馆正面。",
+      "intro_long_en": "A museum with a Maritime Silk Road copper relief on Century Avenue. The library shares its street number. Specify the museum facade when meeting someone.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w21a_jinjiang_theatre",
+      "city": "quanzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "晋江戏剧中心",
+      "name_en": "Jinjiang Theatre Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "晋江市世纪大道晋江戏剧中心",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "晋江市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jinjiang.gov.cn/xxgk/zdxxgk/ggwhty/ggwhtyss/202012/t20201211_2477096.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "晋江高甲柯派与掌中木偶机构同址的戏剧中心。",
+      "intro_short_en": "The Jinjiang home of Ke-school Gaojia opera and hand puppet arts organisations.",
+      "intro_long_zh": "晋江高甲柯派与掌中木偶机构同址的戏剧中心。名录只定位到戏剧中心，到场前还要核对当晚演出在哪个厅。",
+      "intro_long_en": "The Jinjiang home of Ke-school Gaojia opera and hand puppet arts organisations. The directory locates the centre. Check the actual hall on your performance ticket.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w21a_koxinga",
+      "city": "quanzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "南安市郑成功纪念馆",
+      "name_en": "Nan’an Zheng Chenggong Memorial Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南安市石井镇鳌峰山",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "南安市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.quanzhou.gov.cn/zfb/xxgk/ztxxgk/ggwhty/whssml/201811/t20181109_788393.htm",
+        "https://www.nanan.gov.cn/zwgk/zfxxgkzdgz/ly/202507/t20250708_3187671.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "石井镇鳌峰山的郑成功主题纪念馆。",
+      "intro_short_en": "A Zheng Chenggong memorial on Aofeng Hill in Shijing.",
+      "intro_long_zh": "石井镇鳌峰山的郑成功主题纪念馆。出发时说全镇名，南安市博物馆在柳新路，属于另一地点。",
+      "intro_long_en": "A Zheng Chenggong memorial on Aofeng Hill in Shijing. Mention Shijing explicitly. Nan’an City Museum on Liuxin Road is a different stop.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w21f_anan",
+      "city": "quanzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "阿南酸菜面（美食街）",
+      "name_en": "Anan Pickled Greens Noodles",
+      "aliases_zh": [
+        "阿南酸菜面"
+      ],
+      "aliases_en": [],
+      "address_zh": "丰泽区美食街28号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "丰泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3127022.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3127022.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "介绍列牛肉汤或骨头汤，另有二十余种可选配料。",
+      "intro_short_en": "The guide lists beef or bone broth and over twenty toppings.",
+      "intro_long_zh": "介绍列牛肉汤或骨头汤，另有二十余种可选配料。骨头来源未注明。避肉先问汤底和当日供应。",
+      "intro_long_en": "The guide lists beef or bone broth and over twenty toppings. The source of the bones is unspecified. Check the broth and availability before ordering.",
+      "cuisine_zh": "洪濑酸菜面",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w21f_guoji",
+      "city": "quanzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "郭记涂门贡糖（百源路）",
+      "name_en": "Guoji Tumen Candy on Baiyuan Road",
+      "aliases_zh": [
+        "郭记涂门贡糖"
+      ],
+      "aliases_en": [],
+      "address_zh": "鲤城区百源路23号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126955.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126955.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "specialty_food",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "郭记的花生卷偏酥，花生贡糖偏脆，别和另一家涂门贡糖混淆。",
+      "intro_short_en": "Guoji on Baiyuan Road sells flaky peanut rolls and crunchy peanut candy.",
+      "intro_long_zh": "郭记的花生卷偏酥，花生贡糖偏脆，别和另一家涂门贡糖混淆。资料所列地点与品项，出发前请复核门店和当日供应。",
+      "intro_long_en": "The guide contrasts flaky peanut rolls with crunchy peanut candy. Guoji is at 23 Baiyuan Road in the guide. Tumen Candy is listed separately at 169 Nanjun Road. Check current availability.",
+      "cuisine_zh": "闽南贡糖",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w21f_pangong",
+      "city": "quanzhou",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "泮宫卤面（兰台路）",
+      "name_en": "Pangong Braised Noodles on Lantai Road",
+      "aliases_zh": [
+        "泮宫卤面"
+      ],
+      "aliases_en": [],
+      "address_zh": "丰泽区兰台路115号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "丰泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126960.htm",
+      "sources": [
+        "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126960.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "品牌有多家分店，介绍的卤面以浓汤配特制面条和海味。",
+      "intro_short_en": "The guide lists multiple branches and describes thick broth, noodles and seafood.",
+      "intro_long_zh": "品牌有多家分店，介绍的卤面以浓汤配特制面条和海味。资料所列地点与品项，出发前请复核门店和当日供应。",
+      "intro_long_en": "The guide lists multiple branches and describes thick broth, noodles and seafood. Confirm the current location and availability before visiting.",
+      "cuisine_zh": "泉州卤面",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w21r_foreignwork",
+      "city": "quanzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "泉州市政务服务中心国际服务站外国人来华工作许可专窗",
+      "name_en": "Quanzhou International Service Station Work Permit Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "泉州市丰泽区海星街100号东海大厦A栋市政务服务中心三层国际服务站",
+      "address_en": "International Service Station, Floor 3, Block A, Donghai Building, 100 Haixing Street, Fengze, Quanzhou",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://xzfwzx.quanzhou.gov.cn/zwgk/gzdt/202506/t20250626_3183371.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://kj.quanzhou.gov.cn/xxgk/tzgg/202605/t20260518_3292554.htm",
+        "https://xzfwzx.quanzhou.gov.cn/zwgk/gzdt/202506/t20250626_3183371.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "来华工作许可线上申请后，在专窗核验原件并领取纸质决定书。",
+      "intro_short_en": "Work permit counter for original checks and paper decisions after online submission.",
+      "intro_long_zh": "来华工作许可线上申请后，在专窗核验原件并领取纸质决定书。专窗电话0595-22570075。中心设英文导向牌，服务站有翻译设备。",
+      "intro_long_en": "Work permit counter for original checks and paper decisions after online submission. Call 0595-22570075. The centre has English signs and the station has translation devices.",
+      "services_zh": "来华工作许可线上申请后，在专窗核验原件并领取纸质决定书。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w7t_maritime_silk_road_locker",
+      "city": "quanzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "泉州海丝新城旅游集散中心行李寄存柜",
+      "name_en": "Haishi Xincheng Tourist Distribution Center Lockers, Quanzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "泉州动车站海丝新城旅游集散服务中心内",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://gzw.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/jyta/zxyyta/202505/t20250506_3166284.htm",
+      "sources": [
+        "https://gzw.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/jyta/zxyyta/202505/t20250506_3166284.htm",
+        "https://cbtb.quanzhou.gov.cn/zwgk/zdgk/rddbjy/202411/t20241122_3108662.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泉州站海丝新城旅游集散中心内设行李寄存柜。",
+      "intro_short_en": "Look for luggage lockers inside Haishi Xincheng tourist center at Quanzhou Station.",
+      "intro_long_zh": "泉州站海丝新城旅游集散中心内设行李寄存柜。对应泉州站片区的旅游集散中心，另有综合交通枢纽站寄存柜。未确认楼层、收费或具体柜型。",
+      "intro_long_en": "Look for luggage lockers inside Haishi Xincheng tourist center at Quanzhou Station. Use the tourist center name when asking. The transport hub also has lockers. Confirm cabinet size and terms on site.",
+      "services_zh": "泉州站海丝新城旅游集散中心内设行李寄存柜。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_w7t_zhongshan_yiguan",
+      "city": "quanzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "泉州中山驿馆行李寄存点",
+      "name_en": "Luggage Storage at Zhongshan Yiguan, Quanzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "泉州市中山中路37、39号中山驿馆",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://gzw.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/jyta/zxyyta/202505/t20250506_3166284.htm",
+      "sources": [
+        "https://gzw.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/jyta/zxyyta/202505/t20250506_3166284.htm",
+        "https://www.qzlc.gov.cn/xxgk/gzdt/lcxw/202303/t20230303_2853155.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中山驿馆的行李寄存点可供古城游客暂存箱包。",
+      "intro_short_en": "Visitors can ask to store bags at Zhongshan Yiguan in the old city.",
+      "intro_long_zh": "中山驿馆的行李寄存点可供古城游客暂存箱包。面向古城游客，先核对当日开放、领取时限和剩余容量。",
+      "intro_long_en": "Visitors can ask to store bags at Zhongshan Yiguan in the old city. Look for 中山驿馆 at 37 and 39 Zhongshan Middle Road. Verify space and the latest pickup time.",
+      "services_zh": "中山驿馆的行李寄存点可供古城游客暂存箱包。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_xijie_visitor_center",
+      "city": "quanzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "泉州西街游客中心（古城旅游咨询与免费行李寄存点）",
+      "name_en": "Quanzhou West Street Visitor Center & Free Luggage",
+      "aliases_zh": [
+        "西街游客中心",
+        "泉州古城游客服务中心"
+      ],
+      "aliases_en": [
+        "Quanzhou Old Town West Street Visitor Center"
+      ],
+      "address_zh": "福建省泉州市鲤城区西街（西街游客中心）",
+      "address_en": "West Street (Xijie Visitor Center), Licheng District, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://quanzhou.gov.cn/lyb/lyxw/202607/t20260713_3308729.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://jtj.quanzhou.gov.cn/zfxxgkzl/xxgkml/rddbjy/zxta/202507/t20250729_3194424.htm",
+        "https://gzw.quanzhou.gov.cn/xxgk/zfxxgk/fdzdgknr/jyta/zxyyta/202505/t20250506_3166284.htm",
+        "https://quanzhou.gov.cn/lyb/lyxw/202607/t20260713_3308729.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "免费寄存具体开放时段以现场公告为准。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泉州古城核心官方游客中心，提供咨询导览与免费行李寄存",
+      "intro_short_en": "Official Quanzhou Old Town visitor center offering travel help & free bag storage.",
+      "intro_long_zh": "西街游客中心建筑面积656平方米，由泉州文旅集团负责运营保障，常态化面向海内外游客提供古城世遗点咨询接待、文化展示及免费行李寄存服务。周边古城街区同步布设近50个“一键通”旅友小屋及多语种标识，助力境外游客轻松游览。",
+      "intro_long_en": "Spanning 656 sqm and run by Quanzhou Culture and Tourism Group, the West Street Visitor Center offers regular World Heritage travel consultation, cultural displays, and complimentary luggage storage—complemented by nearly 50 nearby Old Town 'One-Tap' tourist kiosks providing live translation and currency-exchange guidance.",
+      "services_zh": "古城官方旅游咨询接待、世遗文化展示与国企专设免费行李寄存服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_quanzhou_xijie_visitor_center); 泉州市交通局与市国资委2025年5-7月两份政协提案答复核实656平方米规模、咨询接待及文旅集团免费行李寄存服务"
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_yuanhe_1916_craft",
+      "city": "quanzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "源和1916创意产业园（中华老字号源和堂旧址）",
+      "name_en": "Yuanhe 1916 Creative Park (Yuanhetang Heritage Site)",
+      "aliases_zh": [
+        "源和堂旧址",
+        "泉州源和1916文创园"
+      ],
+      "aliases_en": [
+        "Yuanhe 1916 Quanzhou",
+        "Yuanhetang Preserved Fruit Heritage"
+      ],
+      "address_zh": "福建省泉州市鲤城区新门街（源和1916创意产业园）",
+      "address_en": "Xinmen Street, Licheng District, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://gxt.fujian.gov.cn/zwgk/xw/hydt/snhydt/202609/t20260929_7219754.htm",
+        "https://quanzhou.gov.cn/lyb/mfms/mjgy/201609/t20160922_376081.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "园区开放式游览，内设各商户、展馆及老字号伴手礼门店营业时间各异，以现场公示为准。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "百年源和堂蜜饯厂旧址改造的国家工业遗产文创消费园",
+      "intro_short_en": "National industrial-heritage creative & retail park at 1916 Yuanhetang site.",
+      "intro_long_zh": "坐落于泉州鲤城区新门街，前身为1916年创办的知名老字号源和堂蜜饯厂及周边老厂区，占地188亩，入选国家4A级旅游景区与第三批国家工业遗产。园区完整保留红砖烟囱、腌制池等老厂房，集聚200余家文创、书店、展馆与手作零售空间。",
+      "intro_long_en": "Set along Xinmen Street in Licheng District, Yuanhe 1916 occupies the historic 1916 Yuanhetang preserved-fruit factory and adjacent red-brick plants. Designated a 4A attraction and National Industrial Heritage site, it preserves vintage brick chimneys and brining vats while hosting over 200 creative studios, galleries, bookshops, and craft stores.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_quanzhou_yuanhe_1916_craft); 福建省工信厅2026年9月报道及泉州市政府源和堂蜜饯非遗介绍核实4A、国家工业遗产与200余家文创机构规模"
+      }
+    },
+    {
+      "id": "pl_qz_quanzhou_zhongmin_baihui",
+      "city": "quanzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "中闽百汇（泉州首批离境退税“即买即退”商场）",
+      "name_en": "Zhongmin Baihui Quanzhou (Instant Tax-Refund Mall)",
+      "aliases_zh": [
+        "中闽百汇泉州门店",
+        "中闽百汇百货"
+      ],
+      "aliases_en": [
+        "Zhongmin Baihui Department Store Quanzhou"
+      ],
+      "address_zh": "福建省泉州市鲤城区中心商圈（中闽百汇零售门店）",
+      "address_en": "Central Commercial Area, Licheng District, Quanzhou, Fujian",
+      "address_source": null,
+      "district_zh": "鲤城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://qzlc.gov.cn/zwgk/qzbm/swj/gzdt/202506/t20250617_3180651.htm",
+          "https://qz.fjsen.com/2025-12/18/content_32099927.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://qzlc.gov.cn/zwgk/qzbm/swj/gzdt/202506/t20250617_3180651.htm",
+        "https://qz.fjsen.com/2025-12/18/content_32099927.htm",
+        "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/ltyfzc/lsy/202507/t20250723_6970202.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体分店退税专柜覆盖范围与营业时间以门店客服台公示为准；鲤城区离境退税商店已扩容至30家，可通过“一部手机游泉州”查询云地图。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泉州鲤城老牌百货商超，率先开通离境退税“即买即退”",
+      "intro_short_en": "Established Quanzhou Licheng department store with instant tax refunds.",
+      "intro_long_zh": "中闽百汇（中国）零售集团有限公司是泉州古城核心商圈代表性综合百货与商超，2025年6月入选福建省首批离境退税商店并率先在泉州鲤城开通“即买即退”服务。境外旅客消费满额并办信用卡预授权，10至20分钟即可现场申领人民币退税款。",
+      "intro_long_en": "Zhongmin Baihui is an established department-store and retail anchor in Quanzhou's historic Licheng district. Named to Fujian's first batch of departure tax-refund retailers in June 2025, it pioneered Quanzhou's refund-upon-purchase service, enabling eligible overseas visitors to claim RMB tax refunds on-site with credit-card pre-authorization.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_quanzhou_zhongmin_baihui); 鲤城区政府商务局2025年6月公告、东南网泉州频道2025年12月报道与福建省商务厅口岸互认文件核实即买即退资质"
       }
     },
     {

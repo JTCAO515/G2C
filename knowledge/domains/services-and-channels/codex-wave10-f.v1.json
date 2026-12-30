@@ -1,0 +1,1151 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave10-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f11.services_channels.rail-cutoff",
+      "domain": "services_channels",
+      "subtopic": "food_order_rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "铁路12306餐饮·特产预订平台｜餐食截止时间看哪一站",
+      "title_en": "Railway 12306 food ordering · Which stop sets the ordering deadline?",
+      "summary_zh": "沿线社会商家按列车在配送站的正点发车时间计算，默认最后60分钟内不接受订餐和退单。商家另有规定则按平台上商家的时限。",
+      "summary_en": "For outside vendors, the default cutoff for both orders and cancellations is the last 60 minutes before scheduled departure from the delivery stop. The merchant’s displayed cutoff takes precedence.",
+      "applicability": {
+        "who": "使用铁路12306餐饮·特产预订平台所述服务的境外旅客",
+        "when": "选配送站时",
+        "conditions": [
+          "铁路12306餐饮·特产预订平台 · 餐食截止时间看哪一站",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "不改按乘车站或实时晚点计算，不外推列车自营餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问这家店按哪个配送站计算？订餐和退单分别几点截止？”",
+        "不改按乘车站或实时晚点计算，不外推列车自营餐。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which delivery stop applies, and what are the order and cancellation cutoffs?”",
+        "Show staff in Chinese: \"请问这家店按哪个配送站计算？订餐和退单分别几点截止？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不改按乘车站或实时晚点计算，不外推列车自营餐。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "铁路12306餐饮·特产预订平台",
+        "venue_or_area_en": "Railway 12306 food ordering",
+        "source_scope": "rail",
+        "item_zh": "餐食截止时间看哪一站",
+        "item_en": "Which stop sets the ordering deadline?",
+        "documented_components_zh": [
+          "看配送站正点发车，默认最后60分钟不受理",
+          "服从商家另列的订退时限"
+        ],
+        "show_staff_zh": "请问这家店按哪个配送站计算？订餐和退单分别几点截止？",
+        "staff_question_en": "Which delivery stop applies, and what are the order and cancellation cutoffs?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "选配送站时",
+        "default_cutoff_minutes": 60
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/excater.html",
+          "tier": "S1",
+          "publisher": "铁路12306餐饮·特产预订平台",
+          "excerpt": "预订须知第2项列社会商家选站和订退单时限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.rail-standing",
+      "domain": "services_channels",
+      "subtopic": "food_order_rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "铁路12306餐饮·特产预订平台｜无座票怎么取餐",
+      "title_en": "Railway 12306 food ordering · Standing-ticket handoff",
+      "summary_zh": "无座订餐填车次、车厢号、联系人手机号。到票面车厢等候或联系列车配送人员，凭订单手机号后五位领取。有座配送则在指定坐席凭车票或手机号核验。",
+      "summary_en": "For a standing ticket, enter the train, carriage and contact phone. Wait in the ticketed carriage or contact onboard delivery staff. Use the last five digits of the order phone number. Seated delivery checks a ticket or phone at the seat.",
+      "applicability": {
+        "who": "使用铁路12306餐饮·特产预订平台所述服务的境外旅客",
+        "when": "填写无座订单及等餐时",
+        "conditions": [
+          "铁路12306餐饮·特产预订平台 · 无座票怎么取餐",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "只向核实过的配送人员出示所需信息，未核实所有境外号码可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我是无座票，在票面车厢哪里等送餐员？”",
+        "只向核实过的配送人员出示所需信息，未核实所有境外号码可用。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Where in my ticketed carriage should I wait with a standing ticket?”",
+        "Show staff in Chinese: \"我是无座票，在票面车厢哪里等送餐员？\""
+      ],
+      "pitfalls_or_warnings": [
+        "只向核实过的配送人员出示所需信息，未核实所有境外号码可用。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "铁路12306餐饮·特产预订平台",
+        "venue_or_area_en": "Railway 12306 food ordering",
+        "source_scope": "rail",
+        "item_zh": "无座票怎么取餐",
+        "item_en": "Standing-ticket handoff",
+        "documented_components_zh": [
+          "在票面车厢等或联系车上配送人员",
+          "凭订单手机号后五位核验"
+        ],
+        "show_staff_zh": "我是无座票，在票面车厢哪里等送餐员？",
+        "staff_question_en": "Where in my ticketed carriage should I wait with a standing ticket?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "填写无座订单及等餐时",
+        "phone_suffix_digits": 5
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/excater.html",
+          "tier": "S1",
+          "publisher": "铁路12306餐饮·特产预订平台",
+          "excerpt": "预订须知第3和7项列无座所需字段、等候位置与后五位。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.rail-ticket-change",
+      "domain": "services_channels",
+      "subtopic": "food_order_rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "铁路12306餐饮·特产预订平台｜改签车票后如何退餐",
+      "title_en": "Railway 12306 food ordering · Meal orders after ticket changes",
+      "summary_zh": "车票和餐食是独立订单，餐食不能改签。网上改票可按提醒跳转自行退餐。窗口改票后也须在时限内自行在线退餐，成功后原路全退。",
+      "summary_en": "Meal orders do not transfer with a ticket change. Follow the online cancellation reminder or open the order yourself. Even after changing tickets at a station counter, cancel the meal online within the deadline for a full refund to the original payment account.",
+      "applicability": {
+        "who": "使用铁路12306餐饮·特产预订平台所述服务的境外旅客",
+        "when": "改签、退票或变更到站后",
+        "conditions": [
+          "铁路12306餐饮·特产预订平台 · 改签车票后如何退餐",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "车站窗口及代售点不办理餐食订退，新车次须重新查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我已经在窗口改票，网上哪个入口能退原来的餐？”",
+        "车站窗口及代售点不办理餐食订退，新车次须重新查。"
+      ],
+      "actionable_steps_en": [
+        "Ask “I changed my ticket at the station. Where do I cancel the original meal online?”",
+        "Show staff in Chinese: \"我已经在窗口改票，网上哪个入口能退原来的餐？\""
+      ],
+      "pitfalls_or_warnings": [
+        "车站窗口及代售点不办理餐食订退，新车次须重新查。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "铁路12306餐饮·特产预订平台",
+        "venue_or_area_en": "Railway 12306 food ordering",
+        "source_scope": "rail",
+        "item_zh": "改签车票后如何退餐",
+        "item_en": "Meal orders after ticket changes",
+        "documented_components_zh": [
+          "餐食不随车票改签",
+          "窗口改票后仍需自行线上限时退餐，成功原路全退"
+        ],
+        "show_staff_zh": "我已经在窗口改票，网上哪个入口能退原来的餐？",
+        "staff_question_en": "I changed my ticket at the station. Where do I cancel the original meal online?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "改签、退票或变更到站后"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/excater.html",
+          "tier": "S1",
+          "publisher": "铁路12306餐饮·特产预订平台",
+          "excerpt": "预订须知第3、4项说明票餐分离及退单方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.rail-pending",
+      "domain": "services_channels",
+      "subtopic": "food_order_rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "铁路12306餐饮·特产预订平台｜扣款后商家一直没确认",
+      "title_en": "Railway 12306 food ordering · Paid but not accepted",
+      "summary_zh": "商家营业时，已付款的12306商家订单须在10分钟内确认或拒单，逾时未确认平台自动拒单。拒单发短信，已付款项原路全退。",
+      "summary_en": "During business hours, merchants have 10 minutes to accept or reject a paid order. The platform rejects unconfirmed orders after that window. Rejection triggers an SMS and a full refund to the original account.",
+      "applicability": {
+        "who": "使用铁路12306餐饮·特产预订平台所述服务的境外旅客",
+        "when": "商家营业时间内付款后",
+        "conditions": [
+          "铁路12306餐饮·特产预订平台 · 扣款后商家一直没确认",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "扣款或短信缺失不能单独证明接单或拒单，到账时间未核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“没有收到短信，能帮我看是已接单、待确认还是已拒单吗？”",
+        "扣款或短信缺失不能单独证明接单或拒单，到账时间未核。"
+      ],
+      "actionable_steps_en": [
+        "Ask “I got no SMS. Can you check whether the order is accepted, pending or rejected?”",
+        "Show staff in Chinese: \"没有收到短信，能帮我看是已接单、待确认还是已拒单吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "扣款或短信缺失不能单独证明接单或拒单，到账时间未核。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "铁路12306餐饮·特产预订平台",
+        "venue_or_area_en": "Railway 12306 food ordering",
+        "source_scope": "rail",
+        "item_zh": "扣款后商家一直没确认",
+        "item_en": "Paid but not accepted",
+        "documented_components_zh": [
+          "营业时间内10分钟未确认则自动拒单",
+          "拒单短信通知并原路全退，须查实际状态"
+        ],
+        "show_staff_zh": "没有收到短信，能帮我看是已接单、待确认还是已拒单吗？",
+        "staff_question_en": "I got no SMS. Can you check whether the order is accepted, pending or rejected?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "商家营业时间内付款后",
+        "acceptance_window_minutes": 10
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/excater.html",
+          "tier": "S1",
+          "publisher": "铁路12306餐饮·特产预订平台",
+          "excerpt": "预订须知第6项区分付款、确认、拒单及原路退款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.rail-delayed",
+      "domain": "services_channels",
+      "subtopic": "food_order_rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "铁路12306餐饮·特产预订平台｜晚点半小时是否自动退餐",
+      "title_en": "Railway 12306 food ordering · Delays at the delivery station",
+      "summary_zh": "协议列明当日停运、取消配送站办客或在配送站晚点超过30分钟时，平台退单并发短信，原路全退。先查配送站及餐单状态。",
+      "summary_en": "On the travel day, a canceled train, a skipped passenger stop at the delivery station or a delay there of more than 30 minutes triggers platform cancellation, an SMS and a full refund to the original account. Check the actual order.",
+      "applicability": {
+        "who": "使用铁路12306餐饮·特产预订平台所述服务的境外旅客",
+        "when": "乘车当日列车延误时",
+        "conditions": [
+          "铁路12306餐饮·特产预订平台 · 晚点半小时是否自动退餐",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "本车当前站刚好晚30分钟不能单独证明已退单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请帮我核对配送站晚点多久，餐单是否已退？”",
+        "本车当前站刚好晚30分钟不能单独证明已退单。"
+      ],
+      "actionable_steps_en": [
+        "Ask “How late is the train at the delivery stop, and has the meal been canceled?”",
+        "Show staff in Chinese: \"请帮我核对配送站晚点多久，餐单是否已退？\""
+      ],
+      "pitfalls_or_warnings": [
+        "本车当前站刚好晚30分钟不能单独证明已退单。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "铁路12306餐饮·特产预订平台",
+        "venue_or_area_en": "Railway 12306 food ordering",
+        "source_scope": "rail",
+        "item_zh": "晚点半小时是否自动退餐",
+        "item_en": "Delays at the delivery station",
+        "documented_components_zh": [
+          "当日看配送站晚点超过30分钟",
+          "触发后平台退单、短信通知、原路全退"
+        ],
+        "show_staff_zh": "请帮我核对配送站晚点多久，餐单是否已退？",
+        "staff_question_en": "How late is the train at the delivery stop, and has the meal been canceled?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "乘车当日列车延误时",
+        "delay_minutes_strictly_above": 30
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/excater.html",
+          "tier": "S1",
+          "publisher": "铁路12306餐饮·特产预订平台",
+          "excerpt": "预订须知第10项给出当日配送站的晚点阈值。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.rail-dispute",
+      "domain": "services_channels",
+      "subtopic": "food_order_rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "铁路12306餐饮·特产预订平台｜封条完整但送错餐找谁",
+      "title_en": "Railway 12306 food ordering · Wrong meal or delivery damage?",
+      "summary_zh": "封条完好且商家错发，联系商家。订单未完成由商家退单，已完成则线下处理赔付。配送造成包装和餐食均损坏时，配送人员用应用拍照上传确认后退单。可向12306客服中心或平台投诉。",
+      "summary_en": "Check at handoff. For an intact package with a merchant mix-up, the merchant cancels an unfinished order or handles compensation directly for a completed one. For delivery damage to both packaging and food, delivery staff document it in their app. The platform and 12306 customer service accept complaints.",
+      "applicability": {
+        "who": "使用铁路12306餐饮·特产预订平台所述服务的境外旅客",
+        "when": "在列车当面交接时",
+        "conditions": [
+          "铁路12306餐饮·特产预订平台 · 封条完整但送错餐找谁",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "此处适用餐食，未推及特产的拒收流程。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请一起核对封条和订单。这个问题该联系商家还是由配送人员拍照处理？”",
+        "此处适用餐食，未推及特产的拒收流程。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can we check the seal and order? Should I contact the merchant or should the delivery team document the damage?”",
+        "Show staff in Chinese: \"请一起核对封条和订单。这个问题该联系商家还是由配送人员拍照处理？\""
+      ],
+      "pitfalls_or_warnings": [
+        "此处适用餐食，未推及特产的拒收流程。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "铁路12306餐饮·特产预订平台",
+        "venue_or_area_en": "Railway 12306 food ordering",
+        "source_scope": "rail",
+        "item_zh": "封条完整但送错餐找谁",
+        "item_en": "Wrong meal or delivery damage?",
+        "documented_components_zh": [
+          "完好封条错餐找商家，已完成订单线下处理赔付",
+          "配送致包装和餐食损坏由配送员拍照上传，另有12306投诉入口"
+        ],
+        "show_staff_zh": "请一起核对封条和订单。这个问题该联系商家还是由配送人员拍照处理？",
+        "staff_question_en": "Can we check the seal and order? Should I contact the merchant or should the delivery team document the damage?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "在列车当面交接时"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/excater.html",
+          "tier": "S1",
+          "publisher": "铁路12306餐饮·特产预订平台",
+          "excerpt": "协议第三部分的投诉渠道和预订须知第7、9项区分交接与赔付责任。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.szx-gate",
+      "domain": "services_channels",
+      "subtopic": "food_order_airport",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳宝安国际机场｜深圳机场能送到哪个登机口？",
+      "title_en": "Shenzhen Bao’an International Airport · Satellite concourse delivery",
+      "summary_zh": "深圳机场2025年9月公告介绍美团卫星厅送餐，参与店铺的订单由机器人送到卫星厅登机口。不能按“深圳机场”四个字推定主楼也覆盖。",
+      "summary_en": "The airport’s September 2025 announcement describes Meituan orders from participating shops delivered by robot to gates in the satellite concourse. It does not establish coverage throughout the main terminal.",
+      "applicability": {
+        "who": "使用深圳宝安国际机场所述服务的境外旅客",
+        "when": "候机时下单前",
+        "conditions": [
+          "深圳宝安国际机场 · 深圳机场能送到哪个登机口？",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "按新登机口查应用范围。公告不保证当前可选或登机前必达。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我现在这个登机口属于卫星厅吗？换登机口后能否改送？”",
+        "按新登机口查应用范围。公告不保证当前可选或登机前必达。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is my gate in the satellite concourse? Can delivery be redirected after a gate change?”",
+        "Show staff in Chinese: \"我现在这个登机口属于卫星厅吗？换登机口后能否改送？\""
+      ],
+      "pitfalls_or_warnings": [
+        "按新登机口查应用范围。公告不保证当前可选或登机前必达。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "深圳宝安国际机场",
+        "venue_or_area_en": "Shenzhen Bao’an International Airport",
+        "source_scope": "airport",
+        "item_zh": "深圳机场能送到哪个登机口？",
+        "item_en": "Satellite concourse delivery",
+        "documented_components_zh": [
+          "美团参与商户、卫星厅登机口",
+          "主楼覆盖、改送及当日时效均需复核"
+        ],
+        "show_staff_zh": "我现在这个登机口属于卫星厅吗？换登机口后能否改送？",
+        "staff_question_en": "Is my gate in the satellite concourse? Can delivery be redirected after a gate change?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "候机时下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairport/kgxw/202603/89407302d6714164abf2d497ff2a012d.shtml",
+          "tier": "S1",
+          "publisher": "深圳宝安国际机场",
+          "excerpt": "机场公告列卫星厅门店、美团App下单及机器人送至卫星厅登机口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.hbc-locker",
+      "domain": "services_channels",
+      "subtopic": "food_order_locker",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "深圳市人民政府（龙华区）｜深圳北站附近的空投柜在站内吗？",
+      "title_en": "Shenzhen North area · Huilong North Tower pickup versus train delivery",
+      "summary_zh": "龙华区2026年9月公告列出深圳北站附近的美团汇隆中心北塔无人机空投柜。美团也把 HBC 汇隆中心列为站周边降落点。不是铁路送到座位的服务。",
+      "summary_en": "A September 2026 district notice lists the Huilong Center North Tower drone locker near Shenzhen North. Meituan identifies HBC Huilong Center as a nearby delivery point. This is separate from train-seat delivery.",
+      "applicability": {
+        "who": "使用深圳市人民政府（龙华区）所述服务的境外旅客",
+        "when": "选择无人机取餐点时",
+        "conditions": [
+          "深圳市人民政府（龙华区） · 深圳北站附近的空投柜在站内吗？",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "公告未承诺站内连通、取件口令或营业状态。不要为取餐越过管控区域。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“订单选的是汇隆中心北塔空投柜吗？我在候车区，能先确认去取餐是否需要出站吗？”",
+        "公告未承诺站内连通、取件口令或营业状态。不要为取餐越过管控区域。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the order for the North Tower locker? Can you check whether I would have to leave the station to reach it?”",
+        "Show staff in Chinese: \"订单选的是汇隆中心北塔空投柜吗？我在候车区，能先确认去取餐是否需要出站吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "公告未承诺站内连通、取件口令或营业状态。不要为取餐越过管控区域。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "深圳市人民政府（龙华区）",
+        "venue_or_area_en": "Shenzhen North area",
+        "source_scope": "locker",
+        "item_zh": "深圳北站附近的空投柜在站内吗？",
+        "item_en": "Huilong North Tower pickup versus train delivery",
+        "documented_components_zh": [
+          "取餐点为站周边汇隆中心北塔空投柜",
+          "不能当站内或列车送座，先核路线与是否需出站"
+        ],
+        "show_staff_zh": "订单选的是汇隆中心北塔空投柜吗？我在候车区，能先确认去取餐是否需要出站吗？",
+        "staff_question_en": "Is the order for the North Tower locker? Can you check whether I would have to leave the station to reach it?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "选择无人机取餐点时"
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12976422.html",
+          "tier": "S1",
+          "publisher": "深圳市人民政府（龙华区）",
+          "excerpt": "龙华区公告列深圳北站附近汇隆中心北塔空投柜。"
+        },
+        {
+          "url": "https://www.meituan.com/news/NN240202068002105",
+          "tier": "S1",
+          "publisher": "美团",
+          "excerpt": "运营方列 HBC 汇隆中心为深圳北站周边无人机配送点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.sz-park-locker",
+      "domain": "services_channels",
+      "subtopic": "food_order_park",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "美团｜深圳中心公园与人才公园的取餐点",
+      "title_en": "Meituan in Shenzhen · Two parks, two locker locations",
+      "summary_zh": "美团分别介绍过福田深圳中心公园 C2 区和南山深圳人才公园的无人机配送。选择这种配送时去订单指定空投柜取餐，不能只在备注写野餐垫位置。",
+      "summary_en": "Meituan described drone service at Shenzhen Central Park area C2 in Futian and Talent Park in Nanshan. Choose the correct park and walk to the locker shown in the order. A picnic spot note is not a substitute.",
+      "applicability": {
+        "who": "使用美团所述服务的境外旅客",
+        "when": "公园内选择无人机配送时",
+        "conditions": [
+          "美团 · 深圳中心公园与人才公园的取餐点",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "两份均为开通报道，现行航线、停运及柜位须实时核对。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我在福田中心公园，不是南山人才公园。请问订单指定的取餐柜在哪里？”",
+        "两份均为开通报道，现行航线、停运及柜位须实时核对。"
+      ],
+      "actionable_steps_en": [
+        "Ask “I am in Central Park in Futian, not Talent Park. Where is my order’s designated locker?”",
+        "Show staff in Chinese: \"我在福田中心公园，不是南山人才公园。请问订单指定的取餐柜在哪里？\""
+      ],
+      "pitfalls_or_warnings": [
+        "两份均为开通报道，现行航线、停运及柜位须实时核对。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "美团",
+        "venue_or_area_en": "Meituan in Shenzhen",
+        "source_scope": "park",
+        "item_zh": "深圳中心公园与人才公园的取餐点",
+        "item_en": "Two parks, two locker locations",
+        "documented_components_zh": [
+          "中心公园公告指福田C2区，人才公园在南山",
+          "按订单指定空投柜自取"
+        ],
+        "show_staff_zh": "我在福田中心公园，不是南山人才公园。请问订单指定的取餐柜在哪里？",
+        "staff_question_en": "I am in Central Park in Futian, not Talent Park. Where is my order’s designated locker?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "公园内选择无人机配送时"
+      },
+      "sources": [
+        {
+          "url": "https://www.meituan.com/news/NN240430057006260",
+          "tier": "S1",
+          "publisher": "美团",
+          "excerpt": "美团2024年中心公园公告列C2区及到指定柜取餐。"
+        },
+        {
+          "url": "https://www.meituan.com/news/NN230904058001287",
+          "tier": "S1",
+          "publisher": "美团",
+          "excerpt": "美团2023年人才公园公告列南山及空投柜自取。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.sms-roaming",
+      "domain": "services_channels",
+      "subtopic": "food_order_app",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海市政府英文网站｜没有大陆手机号能用美团注册吗？",
+      "title_en": "International Services Shanghai · Overseas numbers and SMS verification",
+      "summary_zh": "上海官方指南展示美团“登录/注册”输入手机号、点“获取短信验证码”，再在应用内输入六位验证码。深圳龙华英文指南说明多类应用可先用境外号码注册，但未保证特定号段或订单。",
+      "summary_en": "Shanghai’s guide shows Meituan sign-up using a phone number and a six-digit SMS code. Longhua’s visitor guide notes that many apps can initially use overseas numbers. Neither guarantees acceptance of a specific number for registration or delivery.",
+      "applicability": {
+        "who": "使用上海市政府英文网站所述服务的境外旅客",
+        "when": "首次尝试短信注册时",
+        "conditions": [
+          "上海市政府英文网站 · 没有大陆手机号能用美团注册吗？",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "仅在本人官方应用输入验证码。能注册也不代表骑手能打通。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我只能上网，收不到短信。请问这家店可以柜台点单吗？”",
+        "仅在本人官方应用输入验证码。能注册也不代表骑手能打通。"
+      ],
+      "actionable_steps_en": [
+        "Ask “I have data but cannot receive SMS. Can I order at the counter here?”",
+        "Show staff in Chinese: \"我只能上网，收不到短信。请问这家店可以柜台点单吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅在本人官方应用输入验证码。能注册也不代表骑手能打通。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海市政府英文网站",
+        "venue_or_area_en": "International Services Shanghai",
+        "source_scope": "app",
+        "item_zh": "没有大陆手机号能用美团注册吗？",
+        "item_en": "Overseas numbers and SMS verification",
+        "documented_components_zh": [
+          "美团所述注册流程需短信六位码",
+          "纯数据且无可收码号码不能完成这一步，不等于所有境外号都被禁"
+        ],
+        "show_staff_zh": "我只能上网，收不到短信。请问这家店可以柜台点单吗？",
+        "staff_question_en": "I have data but cannot receive SMS. Can I order at the counter here?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "首次尝试短信注册时"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-MobileandInternet-Popularapps/20260826/bcc05ccb6de7460e89dc3294b5fbb755.html",
+          "tier": "S1",
+          "publisher": "上海市政府英文网站",
+          "excerpt": "上海政府英文指南列美团注册及获取短信验证码步骤。"
+        },
+        {
+          "url": "https://www.szlhq.gov.cn/english/licc/newsevents/newsevent/content/post_12692962.html",
+          "tier": "S1",
+          "publisher": "深圳市龙华区国际服务",
+          "excerpt": "龙华区国际服务介绍境外号初始注册与本地号码联系便利的区别。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.taobao-hotel-notes",
+      "domain": "services_channels",
+      "subtopic": "food_order_app",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海市政府英文网站｜酒店名、房号和骑手备注分别填哪里？",
+      "title_en": "International Services Shanghai · Taobao Flash Shopping hotel address fields",
+      "summary_zh": "上海英文指南的淘宝闪购段要求填写详细地址、联系人姓名和电话，地址应具体到道路、楼栋和楼层或房号。另可在订单备注里分别说明给商户及骑手的要求。",
+      "summary_en": "Shanghai’s Taobao Flash Shopping guide calls for a contact name, phone number and detailed address including street, building and floor or unit. Use 订单备注 for restaurant or rider instructions. First ask which handoff location the hotel permits.",
+      "applicability": {
+        "who": "使用上海市政府英文网站所述服务的境外旅客",
+        "when": "上海酒店通过淘宝闪购下单前",
+        "conditions": [
+          "上海市政府英文网站 · 酒店名、房号和骑手备注分别填哪里？",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "确认酒店规定再写交接点，不随意填写他人号码或公开房号。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“酒店允许骑手上楼吗？如果不行，前台附近的指定交接点叫什么？”",
+        "确认酒店规定再写交接点，不随意填写他人号码或公开房号。"
+      ],
+      "actionable_steps_en": [
+        "Ask “May couriers go upstairs? If not, what is the designated pickup point near reception?”",
+        "Show staff in Chinese: \"酒店允许骑手上楼吗？如果不行，前台附近的指定交接点叫什么？\""
+      ],
+      "pitfalls_or_warnings": [
+        "确认酒店规定再写交接点，不随意填写他人号码或公开房号。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海市政府英文网站",
+        "venue_or_area_en": "International Services Shanghai",
+        "source_scope": "app",
+        "item_zh": "酒店名、房号和骑手备注分别填哪里？",
+        "item_en": "Taobao Flash Shopping hotel address fields",
+        "documented_components_zh": [
+          "淘宝闪购需详细地址及联系人姓名电话",
+          "备注用于交接要求，不能替代地址或保证前台代收"
+        ],
+        "show_staff_zh": "酒店允许骑手上楼吗？如果不行，前台附近的指定交接点叫什么？",
+        "staff_question_en": "May couriers go upstairs? If not, what is the designated pickup point near reception?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "上海酒店通过淘宝闪购下单前"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-MobileandInternet-Popularapps/20260826/bcc05ccb6de7460e89dc3294b5fbb755.html",
+          "tier": "S1",
+          "publisher": "上海市政府英文网站",
+          "excerpt": "上海指南淘宝闪购段分别列地址、联系人和订单备注字段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.starbucks-now-cancel",
+      "domain": "services_channels",
+      "subtopic": "food_order_pickup",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国啡快｜啡快已付款还能改饮品吗？",
+      "title_en": "Starbucks Now China · Editing versus canceling a pickup order",
+      "summary_zh": "啡快付款提交后不能直接改内容。啡快首页进入历史订单查看详情，在取单门店开始制作前可线上申请取消。取消成功后原路退回，开始制作后不能取消。",
+      "summary_en": "Paid and submitted Starbucks Now orders cannot be edited. Check 啡快 → 历史订单. Request cancellation online before the store starts preparation. Successful cancellation refunds the original account. Once preparation starts, cancellation closes.",
+      "applicability": {
+        "who": "使用星巴克中国啡快所述服务的境外旅客",
+        "when": "啡快付款并提交后",
+        "conditions": [
+          "星巴克中国啡快 · 啡快已付款还能改饮品吗？",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "只看啡快订单状态，不能套用专星送接单节点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请问这笔啡快订单开始制作了吗？还能在线申请取消吗？”",
+        "只看啡快订单状态，不能套用专星送接单节点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Has preparation started on my pickup order? Can I still request cancellation online?”",
+        "Show staff in Chinese: \"请问这笔啡快订单开始制作了吗？还能在线申请取消吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "只看啡快订单状态，不能套用专星送接单节点。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国啡快",
+        "venue_or_area_en": "Starbucks Now China",
+        "source_scope": "pickup",
+        "item_zh": "啡快已付款还能改饮品吗？",
+        "item_en": "Editing versus canceling a pickup order",
+        "documented_components_zh": [
+          "付款提交后不能改内容",
+          "制作前可线上申请取消，成功原路退，制作后不可取消"
+        ],
+        "show_staff_zh": "请问这笔啡快订单开始制作了吗？还能在线申请取消吗？",
+        "staff_question_en": "Has preparation started on my pickup order? Can I still request cancellation online?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "啡快付款并提交后"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/help/starbucks-now/",
+          "tier": "S1",
+          "publisher": "星巴克中国啡快",
+          "excerpt": "啡快FAQ第1至4问说明历史订单、修改限制和制作前取消。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.starbucks-now-proxy",
+      "domain": "services_channels",
+      "subtopic": "food_order_pickup",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国啡快｜赶不上啡快取餐能请朋友代拿吗？",
+      "title_en": "Starbucks Now China · A friend collecting a Starbucks Now order",
+      "summary_zh": "啡快 FAQ 允许本人来不及时请他人代领。当日无人领取，产品报废，订单按完成处理，不退价款。先问门店要核对什么取餐凭证。",
+      "summary_en": "The Starbucks Now FAQ allows another person to collect if you cannot make it. If nobody collects that day, the product is discarded and the order is treated as completed without a refund. Ask what pickup proof the store needs.",
+      "applicability": {
+        "who": "使用星巴克中国啡快所述服务的境外旅客",
+        "when": "无法按原计划到店时",
+        "conditions": [
+          "星巴克中国啡快 · 赶不上啡快取餐能请朋友代拿吗？",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "不承诺留到当天任何时间，不向朋友提供登录验证码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我今天赶不过去，朋友代领需要给店员看什么？”",
+        "不承诺留到当天任何时间，不向朋友提供登录验证码。"
+      ],
+      "actionable_steps_en": [
+        "Ask “I cannot make it today. What should a friend show staff to collect the order?”",
+        "Show staff in Chinese: \"我今天赶不过去，朋友代领需要给店员看什么？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺留到当天任何时间，不向朋友提供登录验证码。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国啡快",
+        "venue_or_area_en": "Starbucks Now China",
+        "source_scope": "pickup",
+        "item_zh": "赶不上啡快取餐能请朋友代拿吗？",
+        "item_en": "A friend collecting a Starbucks Now order",
+        "documented_components_zh": [
+          "啡快可请他人代领",
+          "当天无人取按完成处理且不退款，具体凭证问店员"
+        ],
+        "show_staff_zh": "我今天赶不过去，朋友代领需要给店员看什么？",
+        "staff_question_en": "I cannot make it today. What should a friend show staff to collect the order?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "无法按原计划到店时"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/help/starbucks-now/",
+          "tier": "S1",
+          "publisher": "星巴克中国啡快",
+          "excerpt": "啡快FAQ第5问列明代取及当日未取的处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.delivers-hotel-phone",
+      "domain": "services_channels",
+      "subtopic": "food_order_delivery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国专星送｜专星送酒店地址或联系电话填错了",
+      "title_en": "Starbucks Delivers China · Wrong hotel address or contact number",
+      "summary_zh": "专星送门店确认接单后，非质量原因不能修改或取消。若地址或电话填错，制作开始后不能改，可待配送员接单后联系协商。楼宇准入限制可能影响到达时间。",
+      "summary_en": "Once the Starbucks Delivers store accepts, ordinary changes and cancellation are unavailable. For a wrong address or phone after preparation starts, contact the courier once assigned to discuss a handoff. Building restrictions can delay delivery.",
+      "applicability": {
+        "who": "使用星巴克中国专星送所述服务的境外旅客",
+        "when": "专星送订单已确认时",
+        "conditions": [
+          "星巴克中国专星送 · 专星送酒店地址或联系电话填错了",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "协商不保证改地址成功。预计时间不是送达承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“酒店不让上楼。您接单后能否在酒店指定交接点碰面？”",
+        "协商不保证改地址成功。预计时间不是送达承诺。"
+      ],
+      "actionable_steps_en": [
+        "Ask “The hotel restricts access. Once assigned, could you meet me at the designated handoff point?”",
+        "Show staff in Chinese: \"酒店不让上楼。您接单后能否在酒店指定交接点碰面？\""
+      ],
+      "pitfalls_or_warnings": [
+        "协商不保证改地址成功。预计时间不是送达承诺。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国专星送",
+        "venue_or_area_en": "Starbucks Delivers China",
+        "source_scope": "delivery",
+        "item_zh": "专星送酒店地址或联系电话填错了",
+        "item_en": "Wrong hotel address or contact number",
+        "documented_components_zh": [
+          "门店确认后非质量原因不能取消修改",
+          "骑手接单后可协商交接，楼宇限制影响时效"
+        ],
+        "show_staff_zh": "酒店不让上楼。您接单后能否在酒店指定交接点碰面？",
+        "staff_question_en": "The hotel restricts access. Once assigned, could you meet me at the designated handoff point?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "专星送订单已确认时"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/help/starbucks-delivers/",
+          "tier": "S1",
+          "publisher": "星巴克中国专星送",
+          "excerpt": "专星送FAQ第2.1至2.3问列确认、地址电话错误及配送限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.delivers-seal",
+      "domain": "services_channels",
+      "subtopic": "food_order_delivery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国专星送｜专星送封口破损或少送怎么办？",
+      "title_en": "Starbucks Delivers China · An opened bag versus a missing drink",
+      "summary_zh": "外包装破损或有开启痕迹，按专星送指引当场拒收并联系星巴克 App 在线客服。封条完好但漏发、错发或有质量问题，则上传照片待核实处理。",
+      "summary_en": "For damaged or visibly opened packaging, the Starbucks Delivers FAQ says to refuse it at handoff and contact in-app support. For missing, wrong or faulty products under an intact seal, upload photos for review.",
+      "applicability": {
+        "who": "使用星巴克中国专星送所述服务的境外旅客",
+        "when": "外送交接与核对时",
+        "conditions": [
+          "星巴克中国专星送 · 专星送封口破损或少送怎么办？",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "仅适用专星送 FAQ，不代表所有平台自动退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“请确认封条情况，我要通过星巴克应用联系在线客服，应该上传哪些照片？”",
+        "仅适用专星送 FAQ，不代表所有平台自动退款。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can we check the seal? What photos should I send through Starbucks app support?”",
+        "Show staff in Chinese: \"请确认封条情况，我要通过星巴克应用联系在线客服，应该上传哪些照片？\""
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用专星送 FAQ，不代表所有平台自动退款。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国专星送",
+        "venue_or_area_en": "Starbucks Delivers China",
+        "source_scope": "delivery",
+        "item_zh": "专星送封口破损或少送怎么办？",
+        "item_en": "An opened bag versus a missing drink",
+        "documented_components_zh": [
+          "破损或已打开须当场拒收并联系App客服",
+          "封条完整但漏发则上传照片待确认"
+        ],
+        "show_staff_zh": "请确认封条情况，我要通过星巴克应用联系在线客服，应该上传哪些照片？",
+        "staff_question_en": "Can we check the seal? What photos should I send through Starbucks app support?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "外送交接与核对时"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/help/starbucks-delivers/",
+          "tier": "S1",
+          "publisher": "星巴克中国专星送",
+          "excerpt": "专星送 FAQ 第2.4问按外袋状态列不同求助方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f11.services_channels.mcd-pickup-delay",
+      "domain": "services_channels",
+      "subtopic": "food_order_pickup",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "麦当劳中国｜麦当劳取餐超过30分钟会自动退钱吗？",
+      "title_en": "McDonald’s China · Late pickup at McDonald’s China",
+      "summary_zh": "麦当劳中国建议制作完成后30分钟内取餐。合理取货时间依产品状态或与餐厅沟通情况确定。逾期被视作放弃时餐品报废，除法定原因外不支持无理由退款。",
+      "summary_en": "McDonald’s China recommends pickup within 30 minutes of completion. The reasonable collection period depends on product condition or communication with the restaurant. Abandoned food is discarded, with no ordinary change-of-mind refund, subject to statutory exceptions.",
+      "applicability": {
+        "who": "使用麦当劳中国所述服务的境外旅客",
+        "when": "官方平台到店取餐迟到时",
+        "conditions": [
+          "麦当劳中国 · 麦当劳取餐超过30分钟会自动退钱吗？",
+          "仅限所引平台、产品和办理场景"
+        ],
+        "limitations": [
+          "不是付款后固定30分钟强制报废，也不保证保留。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我取餐要迟到，可以帮我确认餐品做好了没有、还能否领取吗？”",
+        "不是付款后固定30分钟强制报废，也不保证保留。"
+      ],
+      "actionable_steps_en": [
+        "Ask “I am running late. Is the order ready, and can I still collect it?”",
+        "Show staff in Chinese: \"我取餐要迟到，可以帮我确认餐品做好了没有、还能否领取吗？\""
+      ],
+      "pitfalls_or_warnings": [
+        "不是付款后固定30分钟强制报废，也不保证保留。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "麦当劳中国",
+        "venue_or_area_en": "McDonald’s China",
+        "source_scope": "pickup",
+        "item_zh": "麦当劳取餐超过30分钟会自动退钱吗？",
+        "item_en": "Late pickup at McDonald’s China",
+        "documented_components_zh": [
+          "30分钟从制作完成算，是建议",
+          "合理取餐时间看餐品和沟通，放弃取货不自动退钱"
+        ],
+        "show_staff_zh": "我取餐要迟到，可以帮我确认餐品做好了没有、还能否领取吗？",
+        "staff_question_en": "I am running late. Is the order ready, and can I still collect it?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "官方平台到店取餐迟到时",
+        "recommended_minutes_after_preparation": 30
+      },
+      "sources": [
+        {
+          "url": "https://www.mcdonalds.com.cn/page/McDonalds-Internet-Site-Terms-and-Conditions/",
+          "tier": "S1",
+          "publisher": "麦当劳中国",
+          "excerpt": "大陆官方平台使用条款2.4说明建议取餐时间、合理时间和超时处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,861 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave9-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r10.services_channels.pkx-pickup-appointment",
+      "domain": "services_channels",
+      "subtopic": "airport_lost_property",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京大兴机场失物，今天起飞还能直接取吗",
+      "title_en": "Same-day collection of lost property at Beijing Daxing",
+      "summary_zh": "大兴机场二层迎候大厅西侧失物招领处列全天服务，但领取须至少提前24小时致电 010-96158 预约。网上只公示七天，超过七天可电话查询。",
+      "summary_en": "Daxing’s lost-property desk on the west side of the level 2 greeting hall lists 24-hour service, but collection requires calling 010-96158 at least 24 hours ahead. Call about items no longer visible after seven days online.",
+      "applicability": {
+        "who": "离境前要取已登记失物的旅客",
+        "when": "当日未预约或预约被驳回",
+        "conditions": [
+          "限大兴机场航站楼失物"
+        ],
+        "limitations": [
+          "线上被驳回不再提供第二次线上预约。预约成功仍须现场核对归属。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本人带有效证件原件。代领人带本人证件原件、物主证件复印件和物主亲签委托书原件、复印件或照片。",
+        "「我今天离境，没提前预约。能核对物品状态，并告诉我最早可代领的时间吗？」"
+      ],
+      "actionable_steps_en": [
+        "Bring original ID. A proxy needs their original ID, a copy of yours and your signed authorization as an original, copy or photo.",
+        "“I fly today and have no appointment. Can you check the item and the earliest time a representative can collect it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "线上被驳回不再提供第二次线上预约。预约成功仍须现场核对归属。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "airport": "PKX",
+        "advance_call_hours": 24,
+        "public_listing_days": 7,
+        "phone": "010-96158",
+        "second_online_request_after_rejection": false
+      },
+      "sources": [
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcyd/202410/t20241012_3918044.html",
+          "publisher": "北京市重点站区管理委员会",
+          "tier": "S1",
+          "excerpt": "大兴机场航站楼指南区分24小时服务与领取提前预约，列线上公示期限、代领材料和驳回限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r10.services_channels.ctu-t1-t2-transfer",
+      "domain": "services_channels",
+      "subtopic": "airport_lost_property",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都双流换航站楼丢电脑包，离开后找哪边",
+      "title_en": "Which Chengdu Shuangliu desk holds a missing laptop bag",
+      "summary_zh": "双流 T1 失物处在 B 安检区北侧，028-85206200。T2 在 P 值机岛后侧，028-85207230。先核实哪处收到，再预约取件。",
+      "summary_en": "At Shuangliu, T1 is north of security area B, 028-85206200. T2 is behind check-in island P, 028-85207230. Confirm which desk received the bag before arranging collection.",
+      "applicability": {
+        "who": "成都双流航站楼旅客",
+        "when": "离境后需请人代取",
+        "conditions": [
+          "仅限双流机场，不是天府机场"
+        ],
+        "limitations": [
+          "机场明确不接收充电宝等部分物品，不能保证所有内容物同处保管。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "代领人带本人身份证或护照原件、失主证件原件或复印件、失主亲签委托书原件或复印件。",
+        "「我换过航站楼。请核对电脑包在哪个柜台，包里的东西是否都已登记？」"
+      ],
+      "actionable_steps_en": [
+        "The collector brings their original ID or passport, your original ID or copy and your hand-signed authorization or a copy.",
+        "“I changed terminals. Which desk has my bag and which contents were recorded?”"
+      ],
+      "pitfalls_or_warnings": [
+        "机场明确不接收充电宝等部分物品，不能保证所有内容物同处保管。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "airport": "CTU",
+        "T1": "028-85206200",
+        "T2": "028-85207230",
+        "power_banks_accepted": false
+      },
+      "sources": [
+        {
+          "url": "https://www.cdairport.com/guide3.aspx?cid=17&t=16",
+          "publisher": "成都双流国际机场",
+          "tier": "S1",
+          "excerpt": "双流T1和T2分列服务地点、号码、亲签委托书及不接收物品。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r10.services_channels.czx-letter-contents",
+      "domain": "services_channels",
+      "subtopic": "airport_lost_property",
+      "cities": [
+        "changzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "常州机场遗失文件夹，代领委托书要写哪些内容",
+      "title_en": "Authorization details for a folder left at Changzhou Airport",
+      "summary_zh": "常州机场2019年指南列出发厅二楼问询处，电话 0519-83266000。委托书应列丢失日期、航班号、遗失地点、失主和代领人证件号、代领人电话与失主签名。",
+      "summary_en": "Changzhou Airport’s 2019 guide identifies the second-floor departures desk, 0519-83266000. Authorization lists date of loss, flight number, location, both ID numbers, collector’s phone and owner’s signature.",
+      "applicability": {
+        "who": "授权朋友领回文件夹的失主",
+        "when": "物品可能含证件",
+        "conditions": [
+          "旧版常州机场指南，先核当前受理点"
+        ],
+        "limitations": [
+          "有效身份证件定期移交机场公安，不能假定证件与普通文件夹仍在一起。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先电话描述外观和地点，确认材料及证件是否已移交。",
+        "「文件夹里有证件。能确认哪些还在问询处，哪些转给机场公安了吗？」"
+      ],
+      "actionable_steps_en": [
+        "Call with a description and location. Check current paperwork and any transfer of documents.",
+        "“The folder contained ID. What remains at the desk and what has gone to airport police?”"
+      ],
+      "pitfalls_or_warnings": [
+        "有效身份证件定期移交机场公安，不能假定证件与普通文件夹仍在一起。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "airport": "CZX",
+        "published_year": 2019,
+        "phone": "0519-83266000",
+        "authorization_fields": [
+          "loss date",
+          "flight",
+          "location",
+          "owner ID number",
+          "collector ID number",
+          "collector phone",
+          "owner signature"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://czjc.changzhou.gov.cn/html/czjc/2019/NQJKKLPM_0919/6406.html",
+          "publisher": "常州国际机场",
+          "tier": "S1",
+          "excerpt": "2019年失物招领须知列二楼出发厅问询处、委托书字段及证件移送。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r10.services_channels.mfm-personal-papers",
+      "domain": "services_channels",
+      "subtopic": "airport_lost_property",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门机场遗失带个人资料的文件，网上清单没有怎么办",
+      "title_en": "Personal paperwork missing from the Macau Airport list",
+      "summary_zh": "澳门机场网页只列部分低值失物。载有个人资料的文件交澳门治安警察局，可联系机场警务处 +853 8898 1353。若留在飞机上，直接向对应航司查询。",
+      "summary_en": "Macau Airport lists low-value items online. Documents containing personal information go to the Public Security Police. Contact airport police at +853 8898 1353. Ask the airline directly about cabin items.",
+      "applicability": {
+        "who": "在澳门机场遗失个人文件的旅客",
+        "when": "文件未出现在低值物品清单",
+        "conditions": [
+          "限澳门机场及机场警务处"
+        ],
+        "limitations": [
+          "不要把公共清单的保管期套用到个人文件，清单没有不能证明未拾获。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提供时间、地点及可核验特征，先问警务处是否已收到并预约。",
+        "「遗失文件含个人资料。已转机场警务处吗？若是在飞机上捡到，该联系谁？」"
+      ],
+      "actionable_steps_en": [
+        "Describe the time, place and identifying features. Check receipt and arrange a visit first.",
+        "“The papers contain personal information. Did airport police receive them? Who handles items found on board?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不要把公共清单的保管期套用到个人文件，清单没有不能证明未拾获。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "airport": "MFM",
+        "police": "+85388981353",
+        "personal_documents": "PSP",
+        "onboard": "airline"
+      },
+      "sources": [
+        {
+          "url": "https://www.macau-airport.com/en/passenger-guide/lost-found",
+          "publisher": "澳门国际机场",
+          "tier": "S1",
+          "excerpt": "澳门机场将载个人资料文件移交治安警察局，列机场警务联系方式，机上物品由航空公司受询。"
+        },
+        {
+          "url": "https://www.gov.mo/zh-hant/services/ps-1490/ps-1490b/",
+          "publisher": "澳门特区政府·治安警察局",
+          "tier": "S1",
+          "excerpt": "机场内拾获的物品在机场警务处认领，先联系办理单位。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r10.services_channels.macau-adult-authority",
+      "domain": "services_channels",
+      "subtopic": "proxy_collection",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门治安警察局已收到设备，发授权照片能代取吗",
+      "title_en": "Can a friend collect a device from Macau police with a photo of authorization",
+      "summary_zh": "澳门治安警察局的代领手续须预约并在办公时间办理。代领人须满18岁，带本人有效身份证明正本。授权须提交正本，仅发照片不符合所列要求。",
+      "summary_en": "Macau police proxy collection requires an appointment during office hours. The representative must be at least 18 and show original valid ID. An original authorization is required. A photo alone does not meet the listed requirements.",
+      "applicability": {
+        "who": "由朋友代领警方保管失物的物主",
+        "when": "人已离澳",
+        "conditions": [
+          "限治安警察局认领流程，未成年物主由法定代理人授权"
+        ],
+        "limitations": [
+          "机场内拾获到机场警务处领，其他物品先核接待单位。不同证件版式先询问。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方清单备代领人声明、授权正本、物主证件正反面同页A4副本，注明「僅用作代領拾獲物之用」并由物主亲签，另备归属证明。",
+        "「我人在外地，能先确认接待单位、授权书原件和预约时间吗？」"
+      ],
+      "actionable_steps_en": [
+        "Prepare the proxy declaration, original authorization, ownership evidence and a signed A4 copy of both sides of the owner’s ID marked 僅用作代領拾獲物之用.",
+        "“I’m away. Can you confirm the receiving office, original paperwork and appointment?”"
+      ],
+      "pitfalls_or_warnings": [
+        "机场内拾获到机场警务处领，其他物品先核接待单位。不同证件版式先询问。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "minimum_proxy_age": 18,
+        "appointment": true,
+        "office_hours_only": true,
+        "original_authorization": true,
+        "proxy_declaration": "mod.DGR M125"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.mo/zh-hant/services/ps-1490/ps-1490b/",
+          "publisher": "澳门特区政府·治安警察局",
+          "tier": "S1",
+          "excerpt": "治安警察局认领服务要求成年代领人预约，持证件正本、声明、签署的证件副本及授权正本。未成年人另有规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r10.services_channels.cx-codeshare-cabin",
+      "domain": "services_channels",
+      "subtopic": "airport_lost_property",
+      "cities": [
+        "hongkong",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国泰票号的共享航班，文件落在机舱该找谁",
+      "title_en": "Cabin loss on a Cathay codeshare booked under a CX number",
+      "summary_zh": "国泰指引要求共享航班机上失物联系实际承运航司。国泰实际承运时，仍在机场可立即找当地行李服务人员或到达厅行李服务柜台，离场后联系行李服务。",
+      "summary_en": "For codeshare cabin losses Cathay directs passengers to the operating airline. If Cathay operated the flight, speak to local baggage staff or the arrivals baggage desk while there, or call Baggage Services after leaving.",
+      "applicability": {
+        "who": "持国泰代码共享或国泰承运机票的旅客",
+        "when": "座椅袋或客舱行李架遗落文件",
+        "conditions": [
+          "核对具体航段的实际承运人"
+        ],
+        "limitations": [
+          "不能凭销售代码认定保管方，也不适用于候机楼公共区。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看机票上 Operated by 一栏，准备航班日期、座位和物品描述。",
+        "「票面是 CX，但实际由另一家飞。可以指引我联系实际承运人的失物部门吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check “Operated by” for that segment. Note the flight date, seat and description.",
+        "“The flight has a CX code but another airline operated it. Can you direct me to its lost-property team?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能凭销售代码认定保管方，也不适用于候机楼公共区。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "marketing_carrier": "CX",
+        "deciding_field": "operating carrier",
+        "item_location": "cabin"
+      },
+      "sources": [
+        {
+          "url": "https://www.cathaypacific.com/cx/en_HK/faqs/baggage/delayed-or-damaged-baggage/who-should-i-contact-if-i-left-my-possessions-on-the-aircraft.html",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "国泰香港官网客舱遗留物问答区分当地行李服务柜台与代码共享航班的实际承运人。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r10.services_channels.west-kowloon-lost-desk",
+      "domain": "services_channels",
+      "subtopic": "rail_lost_property",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港西九龙站失物办公室，两个官网楼层不一致怎么办",
+      "title_en": "Conflicting lost-property directions at Hong Kong West Kowloon",
+      "summary_zh": "港铁高铁两份设施页对失物办公室楼层、电话和时间说法不同。两页都确认 B1 询问处可解答车站设施问题。先请站员核实当前失物办公室，再去登记或领取。",
+      "summary_en": "Two official high-speed rail pages disagree on the lost-property office floor, phone and hours. Both list a B1 information counter for station facility enquiries. Ask there for current directions before reporting or collecting.",
+      "applicability": {
+        "who": "香港西九龙站内丢失物品的旅客",
+        "when": "临近离站，导航结果冲突",
+        "conditions": [
+          "仅限车站范围，不涵盖车厢失物"
+        ],
+        "limitations": [
+          "B1询问处用于问路，不保证在那里领到物品，也不能用行李寄存点替代。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向最近站员说明失物留在站内，询问无需越过管制区域的路线。",
+        "「网页写的楼层不同，请问今天失物办公室在哪里，现在哪个窗口受理？」"
+      ],
+      "actionable_steps_en": [
+        "Tell staff the item was lost in the station. Ask for an authorized route to the office.",
+        "“The websites show different floors. Where is the lost-property office today and which counter is taking reports?”"
+      ],
+      "pitfalls_or_warnings": [
+        "B1询问处用于问路，不保证在那里领到物品，也不能用行李寄存点替代。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "verified_information_counter": "B1",
+        "claim_desk_floor": null,
+        "claim_desk_hours": null,
+        "claim_phone": null
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/services-facilities/station-facilities.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "车站设施页面列失物办公室在B2，同时确认B1询问处可解答设施问题。"
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/guide/station-facilities.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "另一官方指南列失物办公室在B1，确认B1询问处与地面行李寄存属不同服务。"
+        }
+      ],
+      "conflicts": [
+        "港铁高铁两个站内设施页分别列B1、B2，并给出不同时间和电话。仅使用交叉一致的B1询问处作为确认入口。"
+      ],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    },
+    {
+      "id": "cdx_r10.services_channels.citybus-deck-report",
+      "domain": "services_channels",
+      "subtopic": "bus_lost_property",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港城巴离车后报失，记得座位但没有车牌",
+      "title_en": "Report a Citybus loss using the deck and seating area",
+      "summary_zh": "城巴 Report Lost 表单可描述路线、方向、下车站、日期、24小时制时间和楼层前中后位置。尽量填写准确，车号不确定时不要猜填。同一事件只交一次。",
+      "summary_en": "Citybus’s Report Lost form records route, direction, alighting stop, date, 24-hour time and the front, middle or rear of each deck. Enter accurate details and avoid guessing a registration. Submit one report per incident.",
+      "applicability": {
+        "who": "香港城巴乘客",
+        "when": "离境后发现物品留在车上",
+        "conditions": [
+          "先确认运营方为城巴"
+        ],
+        "limitations": [
+          "未确认缺少车号时表单一定受理。信息不完整可能影响跟进。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从城巴官方表单选择楼层位置和物品类型，填写失主联络方式。",
+        "「我坐上层后排，知道下车站但没有车牌。还可以提供哪些行程信息？」"
+      ],
+      "actionable_steps_en": [
+        "Use the official form to select the deck area and item type and enter owner contact details.",
+        "“I was at the back upstairs. I know the stop but not the plate. What other trip details can help?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认缺少车号时表单一定受理。信息不完整可能影响跟进。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "operator": "Citybus",
+        "form": "Report Lost",
+        "time_format": "24-hour",
+        "repeated_submission": false
+      },
+      "sources": [
+        {
+          "url": "https://www.citybus.com.hk/onlineform/en/report-lost",
+          "publisher": "香港城巴",
+          "tier": "S1",
+          "excerpt": "城巴Report Lost表单列日期时间、路线方向、下车站、楼层和前中后位置，要求同案只提交一次。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r10.services_channels.kmb-terminus-handover",
+      "domain": "services_channels",
+      "subtopic": "bus_lost_property",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港九巴失物隔天还在总站吗",
+      "title_en": "Is yesterday’s KMB lost property still at the terminus",
+      "summary_zh": "九巴工作人员会把拾获物交总站主管登记，当天无人领取的送失物组。可在 APP1933 或九巴官网聊天机器人选择 Lost property on bus 查询。",
+      "summary_en": "KMB staff pass found items to the terminus supervisor. Uncollected items go to the Lost Property Section after the day of discovery. Use the APP1933 or KMB website chatbot and select Lost property on bus.",
+      "applicability": {
+        "who": "搭乘香港九巴的旅客",
+        "when": "已过当天，准备去总站或离港后查询",
+        "conditions": [
+          "限九巴官方流程"
+        ],
+        "limitations": [
+          "未确认前不要假设原总站仍在保管。指定总站自取柜须先确认和核对收费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提供路线、日期时间、物品特征和联系方式，先问实际领取点。",
+        "「昨天落在九巴上的外套转到失物组了吗？能安排到指定总站的柜子取吗？」"
+      ],
+      "actionable_steps_en": [
+        "Give the route, date, time, item description and contact details. Verify the pickup location.",
+        "“Has my coat gone to the Lost Property Section? Can it be collected from a designated terminus locker?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未确认前不要假设原总站仍在保管。指定总站自取柜须先确认和核对收费。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "operator": "KMB",
+        "initial_custody": "terminus supervisor",
+        "later_custody": "Lost Property Section",
+        "channel": "APP1933 or KMB chatbot"
+      },
+      "sources": [
+        {
+          "url": "https://www.kmb.hk/storage/en.lostandfind.html",
+          "publisher": "九龙巴士",
+          "tier": "S1",
+          "excerpt": "九巴列总站主管登记保管，当天未取交失物组。APP1933或官网聊天机器人可登记路线、日期时间和特征。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r10.services_channels.hkia-no-sms-network",
+      "domain": "services_channels",
+      "subtopic": "connectivity_recovery",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场收不到短信，怎样先联网联系航司",
+      "title_en": "Connect at Hong Kong Airport without an SMS",
+      "summary_zh": "香港机场旅客大楼多数座位及公共区提供免登记 Wi-Fi。选择 #HKAirport Free WiFi 或 #HKAirport Hi-Speed WiFi，查看机场接入条款并按提示继续。",
+      "summary_en": "Most public and seating areas at Hong Kong Airport have registration-free Wi-Fi. Choose #HKAirport Free WiFi or #HKAirport Hi-Speed WiFi, review the airport terms and continue.",
+      "applicability": {
+        "who": "无法接收手机短信的香港机场旅客",
+        "when": "需要重新联系航司或打开订单",
+        "conditions": [
+          "仅限香港机场公告列明的旅客大楼服务"
+        ],
+        "limitations": [
+          "免登记仅限机场网络，不能免除航司账户验证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找不到 Free WiFi 时查找 Wi-Fi.HK via HKAirport。连接失败可关闭再开启设备 Wi-Fi。",
+        "「我收不到短信。请帮我确认机场公布的网络名称，哪个入口可以查看接入条款？」"
+      ],
+      "actionable_steps_en": [
+        "If the Free WiFi name is absent, look for Wi-Fi.HK via HKAirport. Toggle Wi-Fi off and on if connection fails.",
+        "“I can’t get texts. Can you confirm the official network name and where to review its terms?”"
+      ],
+      "pitfalls_or_warnings": [
+        "免登记仅限机场网络，不能免除航司账户验证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "airport": "HKG",
+        "registration": false,
+        "ssids": [
+          "#HKAirport Free WiFi",
+          "#HKAirport Hi-Speed WiFi",
+          "Wi-Fi.HK via HKAirport"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/wifi-and-internet-access",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "机场旅客设施说明列免费无线网络、免登记、同意条款、不可见时的备用网络及开关重连。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r10.services_channels.iphone-trusted-device-lost",
+      "domain": "services_channels",
+      "subtopic": "device_recovery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "临登机丢了唯一收码的 iPhone，怎样标为丢失",
+      "title_en": "Mark your only trusted iPhone as lost before boarding",
+      "summary_zh": "使用本人 Apple 账户进入 icloud.com/find。该查找入口不要求验证码，若出现验证码画面可点 Find Devices。选择自己的设备并标记丢失。须事先启用「查找」，设备开机联网后才能进入丢失模式。",
+      "summary_en": "Sign in to icloud.com/find with your Apple Account. This Find Devices route does not require a verification code. If prompted for one, choose Find Devices. Select your device and mark it lost. Find My must already be enabled, and Lost Mode takes effect when powered on and connected.",
+      "applicability": {
+        "who": "丢失本人 iPhone 或 iPad 的旅客",
+        "when": "受信任设备不在手边且官方服务可访问",
+        "conditions": [
+          "仅限本人账户查找功能"
+        ],
+        "limitations": [
+          "不能用此入口代替完整账户登录。不要因陌生人发来的找回通知移除设备或提供密码、验证码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "可留备用联系方式。怀疑被盗时保留设备在「查找」列表中，移除会解除激活锁。",
+        "「我会自己登录查找。请问这里有官方失物登记处吗？」"
+      ],
+      "actionable_steps_en": [
+        "Leave a reachable contact if appropriate. If theft is suspected, keep the device in Find My. Removing it removes Activation Lock.",
+        "“I’ll sign in to Find My myself. Is there an official lost-property desk here?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能用此入口代替完整账户登录。不要因陌生人发来的找回通知移除设备或提供密码、验证码。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "route": "icloud.com/find",
+        "verification_code_for_find_devices": false,
+        "find_my_previously_enabled": true,
+        "lost_mode_requires_online": true
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-us/101593",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "Apple说明查找设备网页无需验证码，可选择Find Devices。事前未开启查找则无法标记丢失，联网后才显示丢失模式。"
+        },
+        {
+          "url": "https://support.apple.com/en-gb/120837",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "被盗说明提醒不要从查找列表移除设备，以免移除激活锁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r10.services_channels.apple-signin-no-code",
+      "domain": "services_channels",
+      "subtopic": "account_recovery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "离境前登录 Apple 账户，可信号码能接电话但收不到短信",
+      "title_en": "Apple Account sign-in when the trusted number can receive calls only",
+      "summary_zh": "完整登录时，在验证码页面选「没有收到验证码」或无法访问设备的选项，向已绑定的受信任号码请求语音电话。若永久无法使用任何可信号码和设备，按官方提示进入账户恢复。",
+      "summary_en": "For full sign-in, use the missing-code or unavailable-device option on the verification screen and request a voice call to a trusted number. If you permanently lose access to all trusted numbers and devices, follow Apple’s account recovery prompts.",
+      "applicability": {
+        "who": "本人 Apple 账户持有人",
+        "when": "短信无法到达，需完整登录",
+        "conditions": [
+          "必须用本人可信号码或正式恢复流程"
+        ],
+        "limitations": [
+          "账户恢复可能耗时数日或更久，客服不能加速。查找设备入口不能替代完整验证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先区分暂时无信号和永久失去访问。能接电话时核对受信任号码，永久失效才按「无法使用此号码」继续。",
+        "「我的可信号码还能接电话。请问在哪里选择官方语音验证？」"
+      ],
+      "actionable_steps_en": [
+        "Distinguish temporary loss of service from permanent loss. Check the trusted number for a call, or choose Can’t use this number if access is lost.",
+        "“My trusted number still takes calls. Where do I select voice verification?”"
+      ],
+      "pitfalls_or_warnings": [
+        "账户恢复可能耗时数日或更久，客服不能加速。查找设备入口不能替代完整验证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "voice_option": "trusted number",
+        "recovery_duration": "days or longer",
+        "support_acceleration": false
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-gb/102606",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "无可信设备时可向受信任号码发短信或语音，永久失去访问可按无法使用此号码进入恢复，不能催快。"
+        },
+        {
+          "url": "https://support.apple.com/en-us/101593",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "查找设备的登录规则限查找功能。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r10.services_channels.android-find-hub-guest",
+      "domain": "services_channels",
+      "subtopic": "device_recovery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Android 落在接驳车上，借朋友手机怎样用自己的账号查找",
+      "title_en": "Use a friend’s Android device to look for your own missing phone",
+      "summary_zh": "在朋友的 Find Hub 选择访客登录，由失主本人完成登录并选中自己的设备。定位可能仅为最后已知位置。附近可尝试响铃，标记丢失可锁定符合条件的设备。",
+      "summary_en": "In Find Hub on a friend’s Android phone, choose Sign in as guest. The owner signs in and selects their own device. A displayed location can be the last known one. Try playing sound nearby or marking the eligible device as lost to lock it.",
+      "applicability": {
+        "who": "本人设备已接入 Google 查找服务的旅客",
+        "when": "能合法访问官方服务并完成本人验证时",
+        "conditions": [
+          "远程保护要求设备有电、联网、已登录Google账户、启用Find Hub且在Google Play可见"
+        ],
+        "limitations": [
+          "在中国境内不保证服务可达或定位实时。不要依据旧位置追车或对质。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "失主自行完成认证。若无法连接，同时向车辆运营方登记失物。",
+        "「显示的可能是旧位置。能请车队按我的乘车时间查失物记录吗？」"
+      ],
+      "actionable_steps_en": [
+        "Authenticate personally. If the service is unavailable, report the loss to the transport operator.",
+        "“This could be an old location. Could the operator check lost property against my trip time?”"
+      ],
+      "pitfalls_or_warnings": [
+        "在中国境内不保证服务可达或定位实时。不要依据旧位置追车或对质。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "product": "Google Find Hub",
+        "mode": "Sign in as guest",
+        "remote_lock_needs": [
+          "power",
+          "network",
+          "Google Account",
+          "Find Hub enabled",
+          "Google Play visibility"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://support.google.com/android/answer/6160491?hl=en-12",
+          "publisher": "Google Android Help",
+          "tier": "S1",
+          "excerpt": "Google支持页说明借用设备时由失主以访客登录，位置可能为最后已知，响铃与标记丢失有不同作用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r10.services_channels.galaxy-power-saving",
+      "domain": "services_channels",
+      "subtopic": "device_recovery",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "三星 Galaxy 平板落在车里，电量快耗尽怎么办",
+      "title_en": "A missing Galaxy tablet is almost out of power",
+      "summary_zh": "三星 Find 或 SmartThings Find 可对符合条件的本人设备请求 Extend battery life，远程开启最高省电模式。若近在身边，可用 Ring 让静音设备也响铃一分钟。",
+      "summary_en": "Samsung Find or SmartThings Find offers Extend battery life to activate maximum power saving on eligible devices you own. If nearby, Ring sounds for one minute even in mute mode.",
+      "applicability": {
+        "who": "已预设三星账户和远程控制的 Galaxy 设备失主",
+        "when": "离境前遗失设备且电量偏低",
+        "conditions": [
+          "按三星美国支持页所列功能，需兼容设备、开机、稳定网络及本人账户权限"
+        ],
+        "limitations": [
+          "地区或机型功能不同，关机后最多只有最后已知位置，不保证续航、定位或境内可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "本人进入三星官方查找服务确认设备，按距离和电量选择省电或响铃。",
+        "「这是我的平板，我会自己操作响铃。能否请工作人员帮我在交接处听一下？」"
+      ],
+      "actionable_steps_en": [
+        "Use Samsung’s official service yourself, verify the device and choose power saving or ringing according to proximity.",
+        "“This is my tablet. I’ll trigger the ring myself. Could staff listen for it at the handover desk?”"
+      ],
+      "pitfalls_or_warnings": [
+        "地区或机型功能不同，关机后最多只有最后已知位置，不保证续航、定位或境内可用。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "services": [
+          "Samsung Find",
+          "SmartThings Find"
+        ],
+        "owner_action": "Extend battery life",
+        "ring_seconds": 60,
+        "powered_off_location": "last known only"
+      },
+      "sources": [
+        {
+          "url": "https://www.samsung.com/us/support/answer/ANS10003600/",
+          "publisher": "Samsung US Support",
+          "tier": "S1",
+          "excerpt": "三星说明开机联网、预设账户及远控要求，可请求延长续航或响铃。关机只能看最后已知位置。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "applicability.conditions",
+        "structured_facts"
+      ]
+    }
+  ]
+}

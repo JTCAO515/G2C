@@ -1,0 +1,771 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave18-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s19.services_channels.airalo-start",
+      "domain": "services_channels",
+      "subtopic": "airalo_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Airalo 提前装，会提前开始计时吗",
+      "title_en": "Which Airalo event starts the plan?",
+      "summary_zh": "新版 Packages 在覆盖区连上支持网络时开始。逐单安装的 My eSIMs 版取决于具体套餐，安装或连网都可能是触发点。",
+      "summary_en": "Packages in the new app start on a supported network in coverage. With individual installations under My eSIMs, the package can start at installation or connection.",
+      "applicability": {
+        "who": "计划来华或在华使用Airalo的境外旅客",
+        "when": "选购、激活、换机或处理售后时",
+        "conditions": [
+          "选定支持中国的具体套餐"
+        ],
+        "limitations": [
+          "不要把一种界面规则套给全部产品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先识别菜单版本。",
+        "找 Package Details 下的 Validity Policy 再决定安装时间。"
+      ],
+      "actionable_steps_en": [
+        "Identify the app layout.",
+        "Check Validity Policy under Package Details before installing."
+      ],
+      "pitfalls_or_warnings": [
+        "不要把一种界面规则套给全部产品。"
+      ],
+      "structured_facts": {
+        "feature": "Validity Policy",
+        "new": "覆盖网络",
+        "individual": [
+          "安装",
+          "覆盖网络"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.airalo.com/help/using-managing-esims/ZSEEHBT5HW6F/%D0%BA%D0%B0%D0%BA-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%BE%D0%BD%D0%B8%D1%80%D0%B0%D1%82-%D0%BA%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0%D1%82%D0%B0-%D0%B4%D0%B0%D0%BD%D0%BD%D0%B8-%D0%B8-%D1%81%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D0%B5-%D0%BD%D0%B0-%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%D0%B8-%D0%BD%D0%B0-esim/8KC1GEAUTAL0",
+          "publisher": "Airalo 套餐有效期帮助",
+          "tier": "S1",
+          "excerpt": "帮助页区分Packages与My eSIMs两套有效期策略。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feature",
+        "new",
+        "individual"
+      ],
+      "tags": [
+        "Airalo",
+        "eSIM",
+        "Validity Policy"
+      ]
+    },
+    {
+      "id": "cdx_s19.services_channels.airalo-pause",
+      "domain": "services_channels",
+      "subtopic": "airalo_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "途中停用几天能让Airalo延期吗",
+      "title_en": "Can disabling Airalo pause the validity clock?",
+      "summary_zh": "停用可阻止该线路后台用量，但不会暂停已开始的有效期。逐单版通常不能重装，新版可从 Packages 再次设置。",
+      "summary_en": "Disabling can stop background usage, but the validity clock continues. Individual profiles generally cannot be reinstalled. The new app supports setup again through Packages.",
+      "applicability": {
+        "who": "计划来华或在华使用Airalo的境外旅客",
+        "when": "选购、激活、换机或处理售后时",
+        "conditions": [
+          "已开始计时的Airalo旅行套餐"
+        ],
+        "limitations": [
+          "不要把删除当作退款或续期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不用时优先暂时停用。",
+        "想删除前先确认版本和后续恢复方式。"
+      ],
+      "actionable_steps_en": [
+        "Temporarily disable the line when unused.",
+        "Confirm version and recovery before deleting."
+      ],
+      "pitfalls_or_warnings": [
+        "不要把删除当作退款或续期。"
+      ],
+      "structured_facts": {
+        "feature": "eSIM reinstall",
+        "pause_validity": false
+      },
+      "sources": [
+        {
+          "url": "https://www.airalo.com/help/using-managing-esims/ZSEEHBT5HW6F/puwede-ba-akong-mag-reinstall-ng-esim/54MPGHA4TCY1",
+          "publisher": "Airalo 重新安装帮助",
+          "tier": "S1",
+          "excerpt": "新版可再次设置，逐单版多不能重装，停用不暂停有效期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feature",
+        "pause_validity"
+      ],
+      "tags": [
+        "Airalo",
+        "eSIM",
+        "eSIM reinstall"
+      ]
+    },
+    {
+      "id": "cdx_s19.services_channels.airalo-withdraw",
+      "domain": "services_channels",
+      "subtopic": "airalo_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Airalo 买错目的地，14天内都能撤回吗",
+      "title_en": "Airalo’s withdrawal window after buying the wrong destination",
+      "summary_zh": "直接向Airalo购买的消费者撤回权到购买后14天或激活之日中较早者结束。已开始使用的不能按这项撤回。第三方订单找销售方。",
+      "summary_en": "For direct consumer purchases the withdrawal window ends at activation or 14 days after purchase, whichever comes first. Used service cannot qualify under this provision. Reseller orders go to the seller.",
+      "applicability": {
+        "who": "计划来华或在华使用Airalo的境外旅客",
+        "when": "选购、激活、换机或处理售后时",
+        "conditions": [
+          "普通消费者直接订单，按适用条款"
+        ],
+        "limitations": [
+          "激活后故障须另走故障处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核购买渠道、时间和激活状态。",
+        "从账户退款入口或客服聊天提出。"
+      ],
+      "actionable_steps_en": [
+        "Check seller, date and activation.",
+        "Use the account refund option if present or support chat."
+      ],
+      "pitfalls_or_warnings": [
+        "激活后故障须另走故障处理。"
+      ],
+      "structured_facts": {
+        "feature": "withdrawal",
+        "max_days": 14,
+        "cutoff": "激活与14天取早"
+      },
+      "sources": [
+        {
+          "url": "https://www.airalo.com/legal/terms-of-use",
+          "publisher": "Airalo 服务及退款条款",
+          "tier": "S1",
+          "excerpt": "Airalo消费者撤回、订阅与退款条款按不同业务触发。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feature",
+        "max_days",
+        "cutoff"
+      ],
+      "tags": [
+        "Airalo",
+        "eSIM",
+        "withdrawal"
+      ]
+    },
+    {
+      "id": "cdx_s19.services_channels.airalo-fault",
+      "domain": "services_channels",
+      "subtopic": "airalo_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Airalo 已激活却因服务商问题不能用，何时申报",
+      "title_en": "Reporting an Airalo service fault after activation",
+      "summary_zh": "因Airalo自身错误或服务下线无法使用时，问题发生30天内提交退款请求并配合排查。条款还要求收到请求后10天内未能恢复使用。",
+      "summary_en": "For provider error or retirement submit a refund request within 30 days of the issue and cooperate with troubleshooting. The terms also require failure to restore service within ten days after receiving the request.",
+      "applicability": {
+        "who": "计划来华或在华使用Airalo的境外旅客",
+        "when": "选购、激活、换机或处理售后时",
+        "conditions": [
+          "Airalo直接购买的已激活服务且符合列明原因"
+        ],
+        "limitations": [
+          "设备故障不自动认定服务商过失。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记录故障日期和官方工单。",
+        "如用过部分额度，仅按未用部分审核退款。"
+      ],
+      "actionable_steps_en": [
+        "Keep the date and support record.",
+        "If partially used, only unused credit is considered for a refund."
+      ],
+      "pitfalls_or_warnings": [
+        "设备故障不自动认定服务商过失。"
+      ],
+      "structured_facts": {
+        "feature": "provider fault",
+        "request_days": 30,
+        "restoration_window_days": 10
+      },
+      "sources": [
+        {
+          "url": "https://www.airalo.com/legal/terms-of-use",
+          "publisher": "Airalo 服务及退款条款",
+          "tier": "S1",
+          "excerpt": "Airalo消费者撤回、订阅与退款条款按不同业务触发。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feature",
+        "request_days",
+        "restoration_window_days"
+      ],
+      "tags": [
+        "Airalo",
+        "eSIM",
+        "provider fault"
+      ]
+    },
+    {
+      "id": "cdx_s19.services_channels.airalo-renew",
+      "domain": "services_channels",
+      "subtopic": "airalo_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "离华后怎样停掉Airalo订阅下次扣款",
+      "title_en": "Stopping the next Airalo renewal",
+      "summary_zh": "订阅续费日至少24小时前取消以避免下一期扣款。取消后已付款的当期流量可用到期末，App显示结束日。",
+      "summary_en": "Cancel at least 24 hours before renewal to avoid the next charge. The paid term continues until its displayed end date.",
+      "applicability": {
+        "who": "计划来华或在华使用Airalo的境外旅客",
+        "when": "选购、激活、换机或处理售后时",
+        "conditions": [
+          "仅适用自动续费订阅"
+        ],
+        "limitations": [
+          "一次性包另查，取消不自动退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 Manage plan 选择 Cancel subscription，或联系官方支持。",
+        "查看结束日和续费通知，不用删卡代替取消。"
+      ],
+      "actionable_steps_en": [
+        "Use Manage plan then Cancel subscription, or contact support.",
+        "Verify the end date. Removing the profile is not the cancellation process."
+      ],
+      "pitfalls_or_warnings": [
+        "一次性包另查，取消不自动退款。"
+      ],
+      "structured_facts": {
+        "feature": "Manage plan",
+        "lead_hours": 24,
+        "current_term": "保留至已付期限结束"
+      },
+      "sources": [
+        {
+          "url": "https://www.airalo.com/legal/terms-of-use",
+          "publisher": "Airalo 服务及退款条款",
+          "tier": "S1",
+          "excerpt": "Airalo消费者撤回、订阅与退款条款按不同业务触发。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feature",
+        "lead_hours",
+        "current_term"
+      ],
+      "tags": [
+        "Airalo",
+        "eSIM",
+        "Manage plan"
+      ]
+    },
+    {
+      "id": "cdx_s19.services_channels.ubigi-smartstart",
+      "domain": "services_channels",
+      "subtopic": "ubigi_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Ubigi 中国25GB包能提前半年以上买吗",
+      "title_en": "Buying Ubigi China 25 GB far ahead",
+      "summary_zh": "这款30天单次套餐采用Smartstart，抵达覆盖目的地自动开始。购买六个月内未激活会自动失效。",
+      "summary_en": "This one-off 30-day plan starts upon arrival in a covered destination. Without activation within six months of purchase it expires.",
+      "applicability": {
+        "who": "计划来华或在华使用Ubigi的境外旅客",
+        "when": "选购、激活、换机或处理售后时",
+        "conditions": [
+          "Ubigi China 25GB/30天单次包"
+        ],
+        "limitations": [
+          "六个月不是可用流量期，不扩大到其他包。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认设备支持eSIM且无锁。",
+        "将行程与购入日期比较，延期时重查激活期限。"
+      ],
+      "actionable_steps_en": [
+        "Confirm an unlocked compatible device.",
+        "Compare the itinerary with the purchase date and recheck the activation deadline after changes."
+      ],
+      "pitfalls_or_warnings": [
+        "六个月不是可用流量期，不扩大到其他包。"
+      ],
+      "structured_facts": {
+        "feature": "Smartstart",
+        "gb": 25,
+        "active_days": 30,
+        "unused_months": 6
+      },
+      "sources": [
+        {
+          "url": "https://cellulardata.ubigi.com/rates-and-coverage/china-data-plans/china-25gb-30-days/?wmc-currency=EUR",
+          "publisher": "Ubigi 中国25GB/30天单次套餐页",
+          "tier": "S1",
+          "excerpt": "中国25GB单次套餐Smartstart及六个月未激活失效规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feature",
+        "gb",
+        "active_days",
+        "unused_months"
+      ],
+      "tags": [
+        "Ubigi",
+        "eSIM",
+        "Smartstart"
+      ]
+    },
+    {
+      "id": "cdx_s19.services_channels.ubigi-recharge",
+      "domain": "services_channels",
+      "subtopic": "ubigi_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Ubigi 账户充错套餐能转给同伴吗",
+      "title_en": "Moving a mistaken Ubigi recharge to a companion",
+      "summary_zh": "账户充值套餐不可更换或转给其他账户，开始使用后通常不可退。经核实由Ubigi导致的激活技术问题可申请审核。",
+      "summary_en": "Recharges cannot be exchanged or transferred between accounts. Used service generally cannot be refunded. Verified provider activation problems may qualify for review.",
+      "applicability": {
+        "who": "计划来华或在华使用Ubigi的境外旅客",
+        "when": "选购、激活、换机或处理售后时",
+        "conditions": [
+          "Ubigi账户App或网页充值"
+        ],
+        "limitations": [
+          "不套用预载二维码未激活的有效期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "自购买或技术问题发生起14个工作日内通过官方表单附付款凭证。",
+        "获批按原方式处理，指引列10个工作日。"
+      ],
+      "actionable_steps_en": [
+        "Submit a receipt via the official form within 14 business days of purchase or technical issue.",
+        "Approved refunds use the original method with a ten-business-day processing period."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用预载二维码未激活的有效期。"
+      ],
+      "structured_facts": {
+        "feature": "account recharge",
+        "request_workdays": 14,
+        "processing_workdays": 10
+      },
+      "sources": [
+        {
+          "url": "https://cellulardata.ubigi.com/help-center/assistance/i-did-not-use-my-plan-can-i-get-a-refund/?wmc-currency=JPY",
+          "publisher": "Ubigi 退款帮助",
+          "tier": "S1",
+          "excerpt": "未使用、技术例外、充值申请期限和付款凭证要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feature",
+        "request_workdays",
+        "processing_workdays"
+      ],
+      "tags": [
+        "Ubigi",
+        "eSIM",
+        "account recharge"
+      ]
+    },
+    {
+      "id": "cdx_s19.services_channels.ubigi-device",
+      "domain": "services_channels",
+      "subtopic": "ubigi_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "换手机与转让Ubigi套餐有什么不同",
+      "title_en": "Moving a Ubigi profile from Android to iPhone",
+      "summary_zh": "Ubigi 同账户从安卓转到 iPhone，须先在旧机联网时移除该配置，再在新机登录原账户安装。移除配置不会删除账户。官方说明删除后重装最多5次，反复迁移前先核实剩余次数。",
+      "summary_en": "To move an Ubigi profile from Android to iPhone, remove the profile while the old device is online, then install it on the iPhone under the same account. Removal keeps the account. Ubigi limits reinstallation after deletion to five times. Check your remaining allowance before another move.",
+      "applicability": {
+        "who": "计划来华或在华使用Ubigi的境外旅客",
+        "when": "选购、激活、换机或处理售后时",
+        "conditions": [
+          "旧安卓在手且目标iPhone支持该服务"
+        ],
+        "limitations": [
+          "不适用于手机丢失、其他厂商或转到他人账户。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "移除前确认能登录原账户、两台设备可用且另有网络。若曾多次重装或不清楚次数，先向Ubigi确认。",
+        "新机登录原账户后查找 Install your eSIM。没有安装入口时联系官方客服，不要反复删除配置。"
+      ],
+      "actionable_steps_en": [
+        "Before removal, confirm account access and an alternative connection. If unsure about prior reinstalls, check with Ubigi first.",
+        "Sign in with the original account on the iPhone and look for Install your eSIM. If missing, contact support instead of repeatedly deleting the profile."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于手机丢失、其他厂商或转到他人账户。"
+      ],
+      "structured_facts": {
+        "feature": "Android to iPhone",
+        "account": "原账户",
+        "missing_button": "联系客服",
+        "max_reinstalls_after_deletion": 5
+      },
+      "sources": [
+        {
+          "url": "https://cellulardata.ubigi.com/help-center/faq/ubigi-esim-service/transfer-esim-profile-from-android-device-to-iphone/",
+          "publisher": "Ubigi Android 转 iPhone 帮助",
+          "tier": "S1",
+          "excerpt": "安卓转iPhone要在旧机联网时删除配置，使用同一账户。删除后最多重装五次，无入口联系官方客服。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feature",
+        "account",
+        "missing_button",
+        "max_reinstalls_after_deletion"
+      ],
+      "tags": [
+        "Ubigi",
+        "eSIM",
+        "Android to iPhone"
+      ]
+    },
+    {
+      "id": "cdx_s19.services_channels.holafly-lock",
+      "domain": "services_channels",
+      "subtopic": "holafly_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Holafly 提示设备锁定，退款前还要扫码测试吗",
+      "title_en": "Holafly device incompatibility before scanning",
+      "summary_zh": "设备不兼容或锁定的退款路径要求购买未超过六个月、未扫描二维码、未使用数据，并提供核实故障的截图和信息。",
+      "summary_en": "The incompatibility or lock refund route requires purchase within six months, no QR scan or data use, and evidence of the issue.",
+      "applicability": {
+        "who": "计划来华或在华使用Holafly的境外旅客",
+        "when": "选购、激活、换机或处理售后时",
+        "conditions": [
+          "Holafly普通旅行eSIM兼容性退款"
+        ],
+        "limitations": [
+          "已扫码即便没用流量也不能保证符合该项。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "怀疑不兼容时先查机型、锁定和扫码记录。",
+        "仅通过官方客服提供所需证明。"
+      ],
+      "actionable_steps_en": [
+        "Check model, lock status and scan history first.",
+        "Supply necessary evidence only through official support."
+      ],
+      "pitfalls_or_warnings": [
+        "已扫码即便没用流量也不能保证符合该项。"
+      ],
+      "structured_facts": {
+        "feature": "incompatible device",
+        "max_months": 6,
+        "unscanned": true,
+        "no_data_used": true
+      },
+      "sources": [
+        {
+          "url": "https://esim.holafly.com/refund-policy/",
+          "publisher": "Holafly 退款政策",
+          "tier": "S1",
+          "excerpt": "Holafly政策将行程变化、设备问题和连接失败分开列明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feature",
+        "max_months",
+        "unscanned",
+        "no_data_used"
+      ],
+      "tags": [
+        "Holafly",
+        "eSIM",
+        "incompatible device"
+      ]
+    },
+    {
+      "id": "cdx_s19.services_channels.holafly-network",
+      "domain": "services_channels",
+      "subtopic": "holafly_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "行程取消和到了中国连接失败，Holafly 退款路径一样吗",
+      "title_en": "Holafly cancellation versus loss of service in China",
+      "summary_zh": "行程改变申请全退要求官网或App购买、未激活且购买不超过六个月。已激活或使用需个案处理，服务商或目的地网络问题应在旅途中先报客服。",
+      "summary_en": "For changed plans the full-refund criteria include direct web or app purchase, no activation and purchase within six months. For provider or destination network faults contact support during the trip.",
+      "applicability": {
+        "who": "计划来华或在华使用Holafly的境外旅客",
+        "when": "选购、激活、换机或处理售后时",
+        "conditions": [
+          "普通旅行套餐，非订阅"
+        ],
+        "limitations": [
+          "回国后首次报障不保证退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过官方聊天或help@holafly.com报告问题。",
+        "留存处理记录，已用量会影响是否全退或部分退。"
+      ],
+      "actionable_steps_en": [
+        "Report via official chat or help@holafly.com.",
+        "Keep the support record. Usage can affect the refund amount."
+      ],
+      "pitfalls_or_warnings": [
+        "回国后首次报障不保证退款。"
+      ],
+      "structured_facts": {
+        "feature": "service withdrawal",
+        "direct_purchase_months": 6,
+        "network_problem": "旅途中联系支持"
+      },
+      "sources": [
+        {
+          "url": "https://esim.holafly.com/refund-policy/",
+          "publisher": "Holafly 退款政策",
+          "tier": "S1",
+          "excerpt": "Holafly政策将行程变化、设备问题和连接失败分开列明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feature",
+        "direct_purchase_months",
+        "network_problem"
+      ],
+      "tags": [
+        "Holafly",
+        "eSIM",
+        "service withdrawal"
+      ]
+    },
+    {
+      "id": "cdx_s19.services_channels.holafly-hotspot",
+      "domain": "services_channels",
+      "subtopic": "holafly_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Holafly 中国七天不限量，电脑也能无限共享吗",
+      "title_en": "Hotspot allowance on the Holafly China daily plan",
+      "summary_zh": "该产品页按购买天数每一天提供1GB共享额度，可在整段行程内灵活用。七天合计7GB，不限每日分配，不代表热点无限。",
+      "summary_en": "The page allows 1 GB of shared data per purchased day, usable flexibly across the trip. Seven days means 7 GB in total, without a daily split. The hotspot is not unlimited.",
+      "applicability": {
+        "who": "计划来华或在华使用Holafly的境外旅客",
+        "when": "选购、激活、换机或处理售后时",
+        "conditions": [
+          "中国单目的地按天套餐"
+        ],
+        "limitations": [
+          "不推及港澳联包或其他订阅，按购买时版本核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查订单是否该中国单地套餐。",
+        "按整段共享量规划电脑和同行人使用。"
+      ],
+      "actionable_steps_en": [
+        "Check that the order is the China-only daily product.",
+        "Budget the shared pool across all connected devices."
+      ],
+      "pitfalls_or_warnings": [
+        "不推及港澳联包或其他订阅，按购买时版本核实。"
+      ],
+      "structured_facts": {
+        "feature": "tethering",
+        "shared_gb_per_purchased_day": 1,
+        "daily_split": false
+      },
+      "sources": [
+        {
+          "url": "https://esim.holafly.com/esim-china/",
+          "publisher": "Holafly 中国按天套餐说明",
+          "tier": "S1",
+          "excerpt": "中国目的地按天产品页面列计时与共享额度。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feature",
+        "shared_gb_per_purchased_day",
+        "daily_split"
+      ],
+      "tags": [
+        "Holafly",
+        "eSIM",
+        "tethering"
+      ]
+    },
+    {
+      "id": "cdx_s19.services_channels.pixel-two-profiles",
+      "domain": "services_channels",
+      "subtopic": "pixel_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Pixel 可装eSIM就能同时开两张吗",
+      "title_en": "Can every Pixel with eSIM run two eSIMs together?",
+      "summary_zh": "Google列双eSIM同时启用须Pixel 7、7 Pro或更新兼容型号，且运营商允许。部分设备能用的组合是一张实体卡加一张eSIM。",
+      "summary_en": "Google lists Pixel 7, 7 Pro or later compatible models and carrier permission for two active eSIM profiles. Some devices instead support a physical SIM with an eSIM.",
+      "applicability": {
+        "who": "计划来华或在华使用Google Pixel的境外旅客",
+        "when": "选购、激活、换机或处理售后时",
+        "conditions": [
+          "Google Pixel双卡双待"
+        ],
+        "limitations": [
+          "不承诺每个地区型号都有实体卡槽或两线通话同时可用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对具体型号和运营商。",
+        "需要保留本国号码时，购买前确认能否与旅行配置同时启用。"
+      ],
+      "actionable_steps_en": [
+        "Check the exact model and operator.",
+        "Confirm simultaneous support before buying if your home line must stay active."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺每个地区型号都有实体卡槽或两线通话同时可用。"
+      ],
+      "structured_facts": {
+        "feature": "dual eSIM",
+        "minimum_family": "Pixel 7 / 7 Pro及后续兼容型号",
+        "carrier_permission": true
+      },
+      "sources": [
+        {
+          "url": "https://support.google.com/pixelphone/answer/9449293/how-to-use-dual-sims-on-your-google-pixel-phone",
+          "publisher": "Google Pixel 官方支持",
+          "tier": "S1",
+          "excerpt": "谷歌双卡说明区分两张eSIM同时启用的机型及运营商条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "feature",
+        "minimum_family",
+        "carrier_permission"
+      ],
+      "tags": [
+        "Google Pixel",
+        "eSIM",
+        "dual eSIM"
+      ]
+    }
+  ]
+}

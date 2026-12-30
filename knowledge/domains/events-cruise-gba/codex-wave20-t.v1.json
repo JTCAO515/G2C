@@ -1,0 +1,762 @@
+{
+  "version": 1,
+  "domain": "events_cruise_gba",
+  "pack_id": "codex-wave20-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t21.events_cruise_gba.rci_cutoff",
+      "domain": "events_cruise_gba",
+      "subtopic": "embarkation",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "皇家加勒比网页关闭后还能否办理登船",
+      "title_en": "Royal Caribbean after website check-in closes",
+      "summary_zh": "皇家加勒比网页可至开航前48小时办理，App窗口至开航日早8时，最终通过App或码头完成。通用要求最迟在计划开航前90分钟办完，迟到不可登船，各港另有限制。",
+      "summary_en": "Royal Caribbean lists website access until 48 hours before sailing and app access until 8 am on sailing day. Complete check-in via app or terminal at least 90 minutes before scheduled sailing. Late guests cannot sail. Local cutoffs can differ.",
+      "applicability": {
+        "who": "适用皇家加勒比国际FAQ旅客",
+        "when": "开航前两天内",
+        "conditions": [
+          "皇家加勒比网页可至开航前48小时办理，App窗口至开航日早8时，最终通过App或码头完成"
+        ],
+        "limitations": [
+          "核个人船票与港口更早时限，不视为到场时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核预约到港时段",
+        "带SetSail Pass提前到场"
+      ],
+      "actionable_steps_en": [
+        "Confirm arrival slot",
+        "Bring the SetSail Pass early"
+      ],
+      "pitfalls_or_warnings": [
+        "核个人船票与港口更早时限，不视为到场时间"
+      ],
+      "structured_facts": {
+        "scope": "皇家加勒比网页可至开航前48小时办理，App窗口至开航日早8时，最终通过App或码头完成",
+        "rule": "通用要求最迟在计划开航前90分钟办完，迟到不可登船，各港另有限制"
+      },
+      "sources": [
+        {
+          "url": "https://www.royalcaribbean.com/faq/questions/online-checkin-boarding-pass-completion",
+          "publisher": "Royal Caribbean International",
+          "tier": "S1",
+          "excerpt": "皇家加勒比网页可至开航前48小时办理，App窗口至开航日早8时，最终通过App或码头完成。通用要求最迟在计划开航前90分钟办完，迟到不可登船，各港另有限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "Royal Caribbean",
+        "SetSail Pass"
+      ]
+    },
+    {
+      "id": "cdx_t21.events_cruise_gba.rci_miss",
+      "domain": "events_cruise_gba",
+      "subtopic": "embarkation",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "误了母港出发能否自行追到下一港",
+      "title_en": "Joining Royal Caribbean at the next port",
+      "summary_zh": "皇家加勒比要求先与Emergency Travel Team讨论所有方案，具备适当文件也仅在特定情况下可能下一港登船。仅符合有关旅行保障的情形才可能报销追船开支，否则相关费用自理。",
+      "summary_en": "Consult the Emergency Travel Team first. Next-port joining is possible only in specific cases with proper documents. Expect to pay catch-up costs unless applicable protection covers the event.",
+      "applicability": {
+        "who": "因交通延误误船者",
+        "when": "准备另买追船交通时",
+        "conditions": [
+          "皇家加勒比要求先与Emergency Travel Team讨论所有方案，具备适当文件也仅在特定情况下可能下一港登船"
+        ],
+        "limitations": [
+          "不代判证件、保险或下一港准入"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留延误通知",
+        "获确认再安排追船"
+      ],
+      "actionable_steps_en": [
+        "Keep delay evidence",
+        "Confirm permission before booking onward travel"
+      ],
+      "pitfalls_or_warnings": [
+        "不代判证件、保险或下一港准入"
+      ],
+      "structured_facts": {
+        "scope": "皇家加勒比要求先与Emergency Travel Team讨论所有方案，具备适当文件也仅在特定情况下可能下一港登船",
+        "rule": "仅符合有关旅行保障的情形才可能报销追船开支，否则相关费用自理"
+      },
+      "sources": [
+        {
+          "url": "https://www.royalcaribbean.com/faq/questions/miss-departure-time",
+          "publisher": "Royal Caribbean International",
+          "tier": "S1",
+          "excerpt": "皇家加勒比要求先与Emergency Travel Team讨论所有方案，具备适当文件也仅在特定情况下可能下一港登船。仅符合有关旅行保障的情形才可能报销追船开支，否则相关费用自理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "皇家加勒比",
+        "Emergency Travel Team"
+      ]
+    },
+    {
+      "id": "cdx_t21.events_cruise_gba.rci_excursion",
+      "domain": "events_cruise_gba",
+      "subtopic": "embarkation",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "皇家加勒比含火车岸游不能只看抵港前两天",
+      "title_en": "Royal Caribbean train excursion cancellation clock",
+      "summary_zh": "皇家加勒比普通岸游通常可在抵港前至少48小时免罚改退。含航班、火车、特殊活动、过夜、酒店或Private Journeys须开航前至少30天取消方可免罚，另有限制。",
+      "summary_en": "Ordinary tours generally allow penalty-free changes or cancellation at least 48 hours before port arrival. Flights, rail, special events, overnight or hotel stays and Private Journeys require cancellation at least 30 days before sailing to avoid penalties.",
+      "applicability": {
+        "who": "船公司岸游购买者",
+        "when": "主动取消时",
+        "conditions": [
+          "皇家加勒比普通岸游通常可在抵港前至少48小时免罚改退"
+        ],
+        "limitations": [
+          "仅适用相应岸游，另核订单"
+        ]
+      },
+      "actionable_steps_zh": [
+        "开航前查MyRoyal Cruise",
+        "船上找岸游台或宾客服务"
+      ],
+      "actionable_steps_en": [
+        "Use MyRoyal Cruise before sailing",
+        "On board ask Shore Excursions or Guest Relations"
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用相应岸游，另核订单"
+      ],
+      "structured_facts": {
+        "scope": "皇家加勒比普通岸游通常可在抵港前至少48小时免罚改退",
+        "rule": "含航班、火车、特殊活动、过夜、酒店或Private Journeys须开航前至少30天取消方可免罚，另有限制"
+      },
+      "sources": [
+        {
+          "url": "https://www.royalcaribbean.com/faq/questions/book-shore-excursion-pre-cruise-onboard",
+          "publisher": "Royal Caribbean International",
+          "tier": "S1",
+          "excerpt": "皇家加勒比普通岸游通常可在抵港前至少48小时免罚改退。含航班、火车、特殊活动、过夜、酒店或Private Journeys须开航前至少30天取消方可免罚，另有限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "Royal Caribbean",
+        "Private Journeys",
+        "岸上游"
+      ]
+    },
+    {
+      "id": "cdx_t21.events_cruise_gba.rci_return",
+      "domain": "events_cruise_gba",
+      "subtopic": "embarkation",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "皇家加勒比官方团耽误返船由谁安排",
+      "title_en": "Delayed return from a Royal Caribbean excursion",
+      "summary_zh": "皇家加勒比经船公司预订的岸游延误时船会等，严重延误无法等则船公司免费安排返船。自行出行不享受等待安排，须自行准时返回。",
+      "summary_en": "For tours booked through Royal Caribbean the ship waits or, for significant delays preventing a wait, the line arranges return to the ship at no cost. Independent guests must return on time without that protection.",
+      "applicability": {
+        "who": "靠港上岸者",
+        "when": "预估晚归时",
+        "conditions": [
+          "皇家加勒比经船公司预订的岸游延误时船会等，严重延误无法等则船公司免费安排返船"
+        ],
+        "limitations": [
+          "不涵盖任意第三方团"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核预订方",
+        "通知带队人员并听从船方安排"
+      ],
+      "actionable_steps_en": [
+        "Verify the seller",
+        "Contact the guide and follow ship instructions"
+      ],
+      "pitfalls_or_warnings": [
+        "不涵盖任意第三方团"
+      ],
+      "structured_facts": {
+        "scope": "皇家加勒比经船公司预订的岸游延误时船会等，严重延误无法等则船公司免费安排返船",
+        "rule": "自行出行不享受等待安排，须自行准时返回"
+      },
+      "sources": [
+        {
+          "url": "https://www.royalcaribbean.com/int/en/faq/questions/will-the-ship-wait-for-guests-on-a-shore-excursion",
+          "publisher": "Royal Caribbean International",
+          "tier": "S1",
+          "excerpt": "皇家加勒比经船公司预订的岸游延误时船会等，严重延误无法等则船公司免费安排返船。自行出行不享受等待安排，须自行准时返回。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "皇家加勒比",
+        "Shore Excursions"
+      ]
+    },
+    {
+      "id": "cdx_t21.events_cruise_gba.rci_port",
+      "domain": "events_cruise_gba",
+      "subtopic": "embarkation",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "皇家加勒比跳港后船费和岸游分别处理",
+      "title_en": "A missed Royal Caribbean call and two separate refunds",
+      "summary_zh": "皇家加勒比行程可因情况调整，港口和时间变动本身不保证退还船费。澳洲站说明若船舶跳港导致相应船方岸游取消则退该岸游费。",
+      "summary_en": "Itineraries can change without a guaranteed fare refund. Royal Caribbean Australia says an excursion cancelled because the ship misses the port is refunded.",
+      "applicability": {
+        "who": "适用皇家加勒比澳洲岸游FAQ旅客",
+        "when": "原停靠取消",
+        "conditions": [
+          "皇家加勒比行程可因情况调整，港口和时间变动本身不保证退还船费"
+        ],
+        "limitations": [
+          "不外推第三方预订或所有销售市场"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分船费和岸游订单",
+        "向原销售方查取消原因"
+      ],
+      "actionable_steps_en": [
+        "Separate the charges",
+        "Confirm cancellation reason with the seller"
+      ],
+      "pitfalls_or_warnings": [
+        "不外推第三方预订或所有销售市场"
+      ],
+      "structured_facts": {
+        "scope": "皇家加勒比行程可因情况调整，港口和时间变动本身不保证退还船费",
+        "rule": "澳洲站说明若船舶跳港导致相应船方岸游取消则退该岸游费"
+      },
+      "sources": [
+        {
+          "url": "https://www.royalcaribbean.com/faq/questions/itinerary-change-updates",
+          "publisher": "Royal Caribbean International",
+          "tier": "S1",
+          "excerpt": "皇家加勒比行程可因情况调整，港口和时间变动本身不保证退还船费。"
+        },
+        {
+          "url": "https://www.royalcaribbean.com/aus/en/faq/questions/do-i-receive-a-refund-for-my-shore-excursion-if-the-ship-misses-a-port",
+          "publisher": "Royal Caribbean Australia",
+          "tier": "S1",
+          "excerpt": "澳洲站说明若船舶跳港导致相应船方岸游取消则退该岸游费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "皇家加勒比",
+        "Port of call",
+        "岸游退款"
+      ]
+    },
+    {
+      "id": "cdx_t21.events_cruise_gba.rci_terminal",
+      "domain": "events_cruise_gba",
+      "subtopic": "embarkation",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "换航次后上海和香港的皇家加勒比登船单怎么核",
+      "title_en": "Royal Caribbean terminal check after a sailing change",
+      "summary_zh": "皇家加勒比上海指南列宝山区宝杨路1号港区内吴淞口，须核航次文件及现场指引。香港指南列启德邮轮码头33 Shing Fung Road，亦须查船票对应客运楼。",
+      "summary_en": "Royal Caribbean lists Wusongkou at 1 Baoyang Road, Baoshan in Shanghai and Kai Tak at 33 Shing Fung Road in Hong Kong. Verify your departure terminal in current documents and follow port signs.",
+      "applicability": {
+        "who": "改港或换航次旅客",
+        "when": "预订送港车前",
+        "conditions": [
+          "皇家加勒比上海指南列宝山区宝杨路1号港区内吴淞口，须核航次文件及现场指引"
+        ],
+        "limitations": [
+          "不将原靠港点当新出发楼"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核最新始发港",
+        "再核具体客运楼"
+      ],
+      "actionable_steps_en": [
+        "Confirm the new embarkation city",
+        "Check the specific building"
+      ],
+      "pitfalls_or_warnings": [
+        "不将原靠港点当新出发楼"
+      ],
+      "structured_facts": {
+        "scope": "皇家加勒比上海指南列宝山区宝杨路1号港区内吴淞口，须核航次文件及现场指引",
+        "rule": "香港指南列启德邮轮码头33 Shing Fung Road，亦须查船票对应客运楼"
+      },
+      "sources": [
+        {
+          "url": "https://www.royalcaribbean.com/faq/questions/driving-directions-port-shanghai-china",
+          "publisher": "Royal Caribbean International",
+          "tier": "S1",
+          "excerpt": "皇家加勒比上海指南列宝山区宝杨路1号港区内吴淞口，须核航次文件及现场指引。"
+        },
+        {
+          "url": "https://www.royalcaribbean.com/faq/questions/driving-directions-port-hong-kong-china",
+          "publisher": "Royal Caribbean International",
+          "tier": "S1",
+          "excerpt": "香港指南列启德邮轮码头33 Shing Fung Road，亦须查船票对应客运楼。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "吴淞口",
+        "Kai Tak Cruise Terminal",
+        "Royal Caribbean"
+      ]
+    },
+    {
+      "id": "cdx_t21.events_cruise_gba.msc_time",
+      "domain": "events_cruise_gba",
+      "subtopic": "embarkation",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "MSC分时登船和游艇会截止有何不同",
+      "title_en": "MSC check-in slots and Yacht Club limits",
+      "summary_zh": "MSC普通旅客按船票分配时段到达，网上值船可视余位另选，太早可能在外等候。值船和登船在计划开航前2小时结束，游艇会可在运营时间内灵活到场也须遵守此限。",
+      "summary_en": "Use the assigned MSC slot or choose an available alternative online. Early arrivals may wait outside. Check-in and boarding close two hours before scheduled sailing, including the Yacht Club deadline despite flexible arrival.",
+      "applicability": {
+        "who": "适用MSC国际指南旅客",
+        "when": "安排抵港时",
+        "conditions": [
+          "MSC普通旅客按船票分配时段到达，网上值船可视余位另选，太早可能在外等候"
+        ],
+        "limitations": [
+          "不覆盖另有航次通知者"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核最新船票",
+        "按截止前留足手续时间"
+      ],
+      "actionable_steps_en": [
+        "Check updated documents",
+        "Allow processing time before closure"
+      ],
+      "pitfalls_or_warnings": [
+        "不覆盖另有航次通知者"
+      ],
+      "structured_facts": {
+        "scope": "MSC普通旅客按船票分配时段到达，网上值船可视余位另选，太早可能在外等候",
+        "rule": "值船和登船在计划开航前2小时结束，游艇会可在运营时间内灵活到场也须遵守此限"
+      },
+      "sources": [
+        {
+          "url": "https://www.msccruises.com/int/manage-booking/before-you-go/embarkation",
+          "publisher": "MSC Cruises",
+          "tier": "S1",
+          "excerpt": "MSC普通旅客按船票分配时段到达，网上值船可视余位另选，太早可能在外等候。值船和登船在计划开航前2小时结束，游艇会可在运营时间内灵活到场也须遵守此限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "MSC Cruises",
+        "MSC Yacht Club"
+      ]
+    },
+    {
+      "id": "cdx_t21.events_cruise_gba.msc_form",
+      "domain": "events_cruise_gba",
+      "subtopic": "embarkation",
+      "cities": [
+        "shanghai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "MSC手机登船码和证件分别在哪用",
+      "title_en": "MSC QR code versus travel documents",
+      "summary_zh": "MSC可出示纸质或电子登船表或个人二维码，值船人员还要核旅行文件。护照或所需身份证件及必要签证不可托运，安检后上船前仍扫表或码。",
+      "summary_en": "Show a paper or digital MSC embarkation form or personal QR code alongside required documents. Keep your passport or ID and any required visa out of checked bags. The form or code is scanned again after security.",
+      "applicability": {
+        "who": "MSC国际指南适用者",
+        "when": "交箱前",
+        "conditions": [
+          "MSC可出示纸质或电子登船表或个人二维码，值船人员还要核旅行文件"
+        ],
+        "limitations": [
+          "不认定旅客签证资格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "交箱前取出文件",
+        "留码到登船"
+      ],
+      "actionable_steps_en": [
+        "Remove documents before bag drop",
+        "Keep the code until boarding"
+      ],
+      "pitfalls_or_warnings": [
+        "不认定旅客签证资格"
+      ],
+      "structured_facts": {
+        "scope": "MSC可出示纸质或电子登船表或个人二维码，值船人员还要核旅行文件",
+        "rule": "护照或所需身份证件及必要签证不可托运，安检后上船前仍扫表或码"
+      },
+      "sources": [
+        {
+          "url": "https://www.msccruises.com/int/manage-booking/before-you-go/embarkation",
+          "publisher": "MSC Cruises",
+          "tier": "S1",
+          "excerpt": "MSC可出示纸质或电子登船表或个人二维码，值船人员还要核旅行文件。护照或所需身份证件及必要签证不可托运，安检后上船前仍扫表或码。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "MSC for Me",
+        "登船表"
+      ]
+    },
+    {
+      "id": "cdx_t21.events_cruise_gba.jet_kiosk",
+      "domain": "events_cruise_gba",
+      "subtopic": "embarkation",
+      "cities": [
+        "hong_kong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "上环喷射飞航临场买最近班与网订取票",
+      "title_en": "TurboJET walk-up versus collection at Sheung Wan",
+      "summary_zh": "喷射飞航普通自助机可取适用网页和App预订票，信德中心三楼东西桥均列有机器。三楼西桥Tap to Board机用于电子支付购买最早可售班次。",
+      "summary_en": "Standard machines on both bridges on level 3 of Shun Tak Centre collect eligible web or app bookings. The West Bridge Tap to Board machine sells the first available sailing by electronic payment.",
+      "applicability": {
+        "who": "上环普通取票或临购旅客",
+        "when": "购票前",
+        "conditions": [
+          "喷射飞航普通自助机可取适用网页和App预订票，信德中心三楼东西桥均列有机器"
+        ],
+        "limitations": [
+          "不把电子直接登船票当普通取票订单"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查是否需要取票",
+        "按取票或新购选机"
+      ],
+      "actionable_steps_en": [
+        "Read your ticket delivery method",
+        "Choose collection or new purchase"
+      ],
+      "pitfalls_or_warnings": [
+        "不把电子直接登船票当普通取票订单"
+      ],
+      "structured_facts": {
+        "scope": "喷射飞航普通自助机可取适用网页和App预订票，信德中心三楼东西桥均列有机器",
+        "rule": "三楼西桥Tap to Board机用于电子支付购买最早可售班次"
+      },
+      "sources": [
+        {
+          "url": "https://www2.turbojet.com.hk/ticketing/",
+          "publisher": "TurboJET",
+          "tier": "S1",
+          "excerpt": "喷射飞航普通自助机可取适用网页和App预订票，信德中心三楼东西桥均列有机器。三楼西桥Tap to Board机用于电子支付购买最早可售班次。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "TurboJET",
+        "Tap to Board",
+        "信德中心"
+      ]
+    },
+    {
+      "id": "cdx_t21.events_cruise_gba.hka_upstream",
+      "domain": "events_cruise_gba",
+      "subtopic": "embarkation",
+      "cities": [
+        "hong_kong",
+        "shenzhen",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "从内地乘船去香港机场上游值机该留多久",
+      "title_en": "Upstream check-in before a ferry to HKIA",
+      "summary_zh": "香港机场指引一般衔接计算含提前30分钟到内地码头，办理上游值机则须至少提前60分钟到柜台。须持有效船票、确认同日含午夜的机票及所需旅行文件，航司最低衔接另核。",
+      "summary_en": "HKIA’s general connection calculation includes arriving 30 minutes before sailing. For upstream check-in reach the counter at least 60 minutes early with ferry ticket, confirmed same-day air ticket including midnight departures and required documents. Verify airline connection time.",
+      "applicability": {
+        "who": "参与航司与适用码头旅客",
+        "when": "安排到达码头时间",
+        "conditions": [
+          "香港机场指引一般衔接计算含提前30分钟到内地码头，办理上游值机则须至少提前60分钟到柜台"
+        ],
+        "limitations": [
+          "非市区船及非所有航司通用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查码头航司组合",
+        "分别倒推船和飞机截止"
+      ],
+      "actionable_steps_en": [
+        "Verify port and airline pairing",
+        "Work back from both deadlines"
+      ],
+      "pitfalls_or_warnings": [
+        "非市区船及非所有航司通用"
+      ],
+      "structured_facts": {
+        "scope": "香港机场指引一般衔接计算含提前30分钟到内地码头，办理上游值机则须至少提前60分钟到柜台",
+        "rule": "须持有效船票、确认同日含午夜的机票及所需旅行文件，航司最低衔接另核"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "香港机场指引一般衔接计算含提前30分钟到内地码头，办理上游值机则须至少提前60分钟到柜台。须持有效船票、确认同日含午夜的机票及所需旅行文件，航司最低衔接另核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "香港国际机场",
+        "SkyPier",
+        "上游值机"
+      ]
+    },
+    {
+      "id": "cdx_t21.events_cruise_gba.hka_pair",
+      "domain": "events_cruise_gba",
+      "subtopic": "embarkation",
+      "cities": [
+        "hong_kong",
+        "shenzhen",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "加航从深圳两个码头上游值机有何区别",
+      "title_en": "Air Canada check-in at Shekou versus Fuyong",
+      "summary_zh": "香港机场上游值机表在加航一行勾选蛇口及广州南沙、琶洲。深圳福永对应格未标支持，不能由同城或航线目录推定能办。",
+      "summary_en": "HKIA lists Air Canada upstream check-in at Shekou, Nansha and Pazhou. The Fuyong cell is unmarked. Do not infer eligibility from a city name or ferry listing.",
+      "applicability": {
+        "who": "欲在深圳码头办加航手续者",
+        "when": "换码头前",
+        "conditions": [
+          "香港机场上游值机表在加航一行勾选蛇口及广州南沙、琶洲"
+        ],
+        "limitations": [
+          "表格可能调整，空白非永久停航"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查最新表格",
+        "联系加航和船公司确认"
+      ],
+      "actionable_steps_en": [
+        "Check the current table",
+        "Confirm with Air Canada and the ferry operator"
+      ],
+      "pitfalls_or_warnings": [
+        "表格可能调整，空白非永久停航"
+      ],
+      "structured_facts": {
+        "scope": "香港机场上游值机表在加航一行勾选蛇口及广州南沙、琶洲",
+        "rule": "深圳福永对应格未标支持，不能由同城或航线目录推定能办"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "香港机场上游值机表在加航一行勾选蛇口及广州南沙、琶洲。深圳福永对应格未标支持，不能由同城或航线目录推定能办。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "Air Canada",
+        "蛇口",
+        "福永",
+        "上游值机"
+      ]
+    },
+    {
+      "id": "cdx_t21.events_cruise_gba.hka_paper",
+      "domain": "events_cruise_gba",
+      "subtopic": "embarkation",
+      "cities": [
+        "hong_kong",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "从蛇口带自印登机牌抵达海天还要换吗",
+      "title_en": "Home-printed pass at SkyPier Terminal",
+      "summary_zh": "香港机场要求持自印登机牌的船转机旅客到海天航空公司值机柜台领取正式登机牌。旅客仅可在限制区停留，不能去非限制区取寄存行李。",
+      "summary_en": "Exchange a self-printed boarding pass at the SkyPier airline check-in counters. Ferry transfer passengers must stay in the restricted area and cannot collect bags stored landside.",
+      "applicability": {
+        "who": "跨境船接香港出港航班者",
+        "when": "抵达海天后",
+        "conditions": [
+          "香港机场要求持自印登机牌的船转机旅客到海天航空公司值机柜台领取正式登机牌"
+        ],
+        "limitations": [
+          "限海天船转机流程"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵达先找航司柜台",
+        "另行解决公共区寄存物"
+      ],
+      "actionable_steps_en": [
+        "Find the airline counter on arrival",
+        "Arrange separate handling of landside items"
+      ],
+      "pitfalls_or_warnings": [
+        "限海天船转机流程"
+      ],
+      "structured_facts": {
+        "scope": "香港机场要求持自印登机牌的船转机旅客到海天航空公司值机柜台领取正式登机牌",
+        "rule": "旅客仅可在限制区停留，不能去非限制区取寄存行李"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "香港机场要求持自印登机牌的船转机旅客到海天航空公司值机柜台领取正式登机牌。旅客仅可在限制区停留，不能去非限制区取寄存行李。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "海天中转大楼",
+        "SkyPier Terminal",
+        "boarding pass"
+      ]
+    }
+  ]
+}

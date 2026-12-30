@@ -413,6 +413,376 @@
       }
     },
     {
+      "id": "pl_st_shantou_central_hospital",
+      "city": "shantou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "汕头市中心医院（三级甲等公立医院导航）",
+      "name_en": "Shantou Central Hospital (Grade-3A Public Hospital)",
+      "aliases_zh": [
+        "中山大学附属汕头医院",
+        "汕头市中心医院外马院区"
+      ],
+      "aliases_en": [
+        "Shantou Affiliated Hospital of Sun Yat-sen University"
+      ],
+      "address_zh": "广东省汕头市金平区外马路片区（外马总院区）及澄海区东海岸新城塔岗围片区（东海岸新院区）",
+      "address_en": "Waima Rd Area (Jinping Main Campus) & Tagangwei, East Coast New Town (Chenghai Campus), Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "金平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://gdxk.southcn.com/st/dsj/content/post_483739.html",
+        "https://static.nfnews.com/content/202406/27/c9027213.html?enterColumnId=40633"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "粤东首家地市级三甲公立医院就医导航（急救直拨120）",
+      "intro_short_en": "Eastern Guangdong's first municipal Grade-3A hospital navigation; dial 120.",
+      "intro_long_zh": "汕头市中心医院于1994年评定为三级甲等医院，系粤东首家地市级三甲公立医院及广东省高水平医院、省级区域医疗中心建设单位，位于金平区外马路片区并建有东海岸易地重建新院区；危急情况请直拨120。",
+      "intro_long_en": "Accredited in 1994 as eastern Guangdong's first municipal Grade-3A public hospital, Shantou Central Hospital is a provincial regional medical center located along Waima Road in Jinping District with a newly built East Coast campus. Bring your passport to register; dial 120 in emergencies.",
+      "services_zh": "省级区域医疗中心与三级甲等公立医院门急诊就医导航（危急情况请直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_shantou_central_hospital); 南方网广东数据库（市委党史研究室史料）与南方+2024年6月报道核实粤东首家三甲、省级区域医疗中心及易地重建新院区；严守非诊疗红线与S2标注"
+      }
+    },
+    {
+      "id": "pl_st_shantou_chaobo_ich_center",
+      "city": "shantou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "潮汕历史文化博览中心（非遗展示馆与潮品市集空间）",
+      "name_en": "Chaoshan History & Culture Expo Center (ICH Craft Hall)",
+      "aliases_zh": [
+        "潮博中心",
+        "潮汕非物质文化遗产展示馆"
+      ],
+      "aliases_en": [
+        "Chaoshan Cultural Expo Center Shantou"
+      ],
+      "address_zh": "广东省汕头市濠江区南滨新城礐石风景名胜区笔架山下内海湾旁",
+      "address_en": "Nanbin New Town (foot of Bijia Hill by Inner Bay), Haojiang District, Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "濠江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://culture.southcn.com/node_cef89b1023/af348aeda9.shtml",
+        "https://stwm.shantou.gov.cn/stwm/tpxw/202611/b655b2d9adea49d39f94c02ab1adb624.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "位于内海湾南岸，适合与礐石或内海湾游船串联。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "何镜堂设计的潮博中心，集潮汕非遗展陈与潮品文创市集",
+      "intro_short_en": "He Jingtang-designed expo center housing Chaoshan ICH halls & craft fairs.",
+      "intro_long_zh": "潮汕历史文化博览中心坐落于汕头濠江区南滨新城内海湾畔，由何镜堂院士团队设计，总建筑面积70473平方米。馆内核心设潮汕非物质文化遗产展示馆等四大公益展馆，并常年承办潮绣、抽纱等非遗潮品文创展销市集。",
+      "intro_long_en": "Designed by academician He Jingtang along Haojiang's Nanbin waterfront, this 70,473-sqm landmark houses the Chaoshan Intangible Cultural Heritage Hall alongside three companion halls, and regularly hosts curated Chaoshan embroidery, drawnwork, and craft markets.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_shantou_chaobo_ich_center); 南方网广东印记（省地方志办出品）与汕头市妇联官网2026年10月展销市集报道核实70473㎡面积、何镜堂设计与非遗文创市集"
+      }
+    },
+    {
+      "id": "pl_st_shantou_fantawild_blue_mercury",
+      "city": "shantou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "汕头方特欢乐世界·蓝水星主题公园",
+      "name_en": "Shantou Fantawild Adventure (Blue Mercury Theme Park)",
+      "aliases_zh": [
+        "汕头蓝水星欢乐世界",
+        "蓝水星主题乐园"
+      ],
+      "aliases_en": [
+        "Blue Mercury Theme Park Shantou",
+        "Fantawild Shantou"
+      ],
+      "address_zh": "广东省汕头市龙湖区海湾大桥北岸片区（汕头方特欢乐世界·蓝水星）",
+      "address_en": "North Bank of Shantou Bay Bridge, Longhu District, Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "龙湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://gdxk.southcn.com/st/xwbd/content/post_744442.html",
+        "https://static.nfnews.com/content/202512/31/c12043057.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "日常及夜场开放时段随淡旺季变动。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "粤东国家4A级科幻主题乐园，节庆推出夜场烟花倒计时",
+      "intro_short_en": "Eastern Guangdong's 4A sci-fi theme park hosting seasonal night fireworks.",
+      "intro_long_zh": "汕头方特欢乐世界·蓝水星主题公园位于汕头海湾大桥北岸龙湖区，为粤东知名国家4A级高科技文化主题乐园，集大型游乐设施与节庆演艺于一体，跨年及假期常态推出夜场烟花瀑布与游园活动。",
+      "intro_long_en": "Located on the north bank of Shantou Bay Bridge in Longhu District, Shantou Fantawild Adventure (Blue Mercury) is a national 4A high-tech theme park combining thrill rides, family attractions, and festive night-session fireworks shows.",
+      "booking": "recommended",
+      "booking_channel_zh": "景区官方售票平台或现场窗口实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_shantou_fantawild_blue_mercury); 南方网广东数据库核实国家4A景区资质，南方+2025年12月31日跨年活动汇总核实2025-2026持续正常运营；标注S2"
+      }
+    },
+    {
+      "id": "pl_st_shantou_hsr_tourist_hub",
+      "city": "shantou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "汕头站东广场旅游集散中心与旅客综合服务",
+      "name_en": "Shantou HSR Station East Plaza Tourist Distribution Hub",
+      "aliases_zh": [
+        "汕头高铁站东广场旅游集散中心",
+        "汕头站综合交通枢纽游客服务"
+      ],
+      "aliases_en": [
+        "Shantou Railway Station Tourist Hub & Passenger Services"
+      ],
+      "address_zh": "广东省汕头市龙湖区汕头高铁站一期站房及东广场地下一层旅游集散中心",
+      "address_en": "Level B1 Tourist Distribution Center, East Plaza & Phase 1 Terminal, Shantou HSR Station, Longhu District, Shantou",
+      "address_source": null,
+      "district_zh": "龙湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://static.nfnews.com/content/202411/29/c10294408.html?enterColumnId=74",
+        "https://static.nfnews.com/content/202608/31/c12773003.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "枢纽地下二层为出租车/网约车东换乘大厅，地下三层为社会停车场（1小时内免费、24小时封顶28元）。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "汕头站东广场地下旅游集散中心、空铁联运与重点旅客服务",
+      "intro_short_en": "Shantou HSR East Plaza B1 tourist hub, airport-rail transfers & lost-and-found.",
+      "intro_long_zh": "新建汕头站一期站房及东广场枢纽于2024年9月启用，东广场地下一层中部设商业与旅游集散中心，整合旅游大巴、公交及机场快线，并开行每日28趟往返揭阳机场站空铁联运列车；站内同步提供重点旅客预约一对一帮扶、失物招领及书香驿站服务。",
+      "intro_long_en": "Opened Sept 2024 at Shantou HSR Station, the East Plaza B1 Tourist Distribution Center connects tour buses, city buses, and airport shuttles alongside 28 daily air-rail trains to Jieyang Airport Station, complemented by reserved passenger assistance, lost-and-found, and a cultural reading lounge.",
+      "services_zh": "东广场B1旅游集散与旅游大巴/机场快线接驳、空铁联运指引、重点旅客预约帮扶、失物招领",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_shantou_hsr_tourist_hub); 南方+2024年11月东广场启用报道及2026年8月暑运服务报道核实B1旅游集散中心、每日28趟空铁联运与重点旅客/失物招领服务；标注S2"
+      }
+    },
+    {
+      "id": "pl_st_shantou_huiru_theatre",
+      "city": "shantou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广东潮剧院·慧如剧场",
+      "name_en": "Guangdong Chaoju Opera Theatre (Huiru Theatre)",
+      "aliases_zh": [
+        "慧如剧场",
+        "谢慧如潮剧艺术中心"
+      ],
+      "aliases_en": [
+        "Huiru Theatre Shantou",
+        "Guangdong Teochew Opera Theatre"
+      ],
+      "address_zh": "广东省汕头市金平区潮护路与金湖路交会片区（广东潮剧院慧如剧场）",
+      "address_en": "Chaohu Rd & Jinhu Rd Area, Jinping District, Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "金平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://static.nfnews.com/content/202412/23/c10367375.html?enterColumnId=94",
+        "https://static.nfnews.com/content/202610/03/c12876523.html",
+        "https://swwb.shantou.gov.cn/wsqwj/0500/202606/e2e224ee613e4d26b504064743090e7a.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "广东潮剧院主力专业剧场，常演潮剧大戏与潮乐音乐会",
+      "intro_short_en": "Flagship theatre of Guangdong Chaoju Opera Troupe staging opera & Teochew music.",
+      "intro_long_zh": "慧如剧场隶属广东潮剧院，位于汕头市金平区，是海内外潮剧艺术展演与对外文化交流的核心专业剧场。近年来在此首演与中国戏曲学院合作创排的新编潮剧《蔡文姬》，并常态上演潮州大锣鼓与潮州弦诗乐专场音乐会。",
+      "intro_long_en": "Home stage of the Guangdong Chaoju Opera Theatre in Jinping District, Huiru Theatre is Shantou's premier professional venue for national-heritage Teochew opera and music—staging premieres such as 'Cai Wenji' alongside traditional Chaozhou gong-drum and string-music concerts.",
+      "booking": "required",
+      "booking_channel_zh": "广东潮剧院官方票务渠道按演出排期购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_shantou_huiru_theatre); 南方+2024年12月《蔡文姬》首演与2026年10月潮乐音乐会报道及汕头市委外办2026年6月官网调研核实"
+      }
+    },
+    {
+      "id": "pl_st_shantou_inner_bay_cultural_cruise",
+      "city": "shantou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "汕头内海湾“启勉”号与广礐文旅观光游船",
+      "name_en": "Shantou Inner Bay Qimian Cultural Sightseeing Cruise",
+      "aliases_zh": [
+        "启勉号观光游船",
+        "广礐文旅航班",
+        "汕头内海湾夜游船"
+      ],
+      "aliases_en": [
+        "Qimian Sightseeing Vessel Shantou",
+        "Shantou Inner Bay Night Cruise"
+      ],
+      "address_zh": "广东省汕头市金平区海滨路广场轮渡客运站（文旅观光游船登船区）",
+      "address_en": "Guangchang Ferry Terminal Cultural Cruise Pier, Haibin Rd, Jinping District, Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "金平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://static.nfnews.com/content/202510/17/c11826584.html?enterColumnId=78",
+        "https://static.nfnews.com/content/202510/03/c11788290.html?enterColumnId=7419",
+        "https://youth.shantou.gov.cn/youth/tqkd/202306/cbb9d14d76ac4958a29c8c38e278c8af.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体文旅专班开航时刻与票价以现场或官方小程序当日公示为准。",
+      "subcategory": "boat_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "内海湾“启勉”号文旅观光夜游船，边赏夕照边看非遗展演",
+      "intro_short_en": "Qimian Inner Bay sightseeing & night cruise with lion dance and gongfu tea.",
+      "intro_long_zh": "由汕头市交通运输集团轮渡有限公司在民生通勤渡轮之外打造的“启勉”号专班与“广礐文旅航班”，聚焦黄昏“海湾夕照”与夜间一湾两岸观光，节假日船上同步上演醒狮、工夫茶艺等潮汕非遗文化展演。",
+      "intro_long_en": "Distinct from the basic commuter ferry, Shantou Ferry Co.'s Qimian sightseeing vessel and cultural cruise sailings showcase Inner Bay sunsets and illuminated waterfronts while hosting onboard Chaoshan lion dances, gongfu tea ceremonies, and heritage showcases on select sailings.",
+      "booking": "recommended",
+      "booking_channel_zh": "汕头轮渡官方小程序或码头游船服务中心现场购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_shantou_inner_bay_cultural_cruise); 南方+2025年10月两篇报道与共青团汕头市委官网核实“启勉”号专班、广礐文旅航班与非遗演艺及与民生渡轮之区分"
+      }
+    },
+    {
+      "id": "pl_st_shantou_laochaoxing",
+      "city": "shantou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "老潮兴（潮式粿品省级非遗老字号）",
+      "name_en": "Laochaoxing (Intangible Heritage Chaoshan Pastry Brand)",
+      "aliases_zh": [
+        "汕头老潮兴",
+        "老潮兴潮汕粿品"
+      ],
+      "aliases_en": [
+        "Laochaoxing Traditional Chaoshan Kueh"
+      ],
+      "address_zh": "广东省汕头市金平区与龙湖区老潮兴官方直营门店片区",
+      "address_en": "Laochaoxing Official Direct Stores, Jinping & Longhu Districts, Shantou, Guangdong",
+      "address_source": null,
+      "district_zh": "金平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://static.nfapp.southcn.com/content/202401/26/c8544674.html?enterColumnId=1207",
+        "https://stgsl.shantou.gov.cn/stgsl/hwxx/202607/79d5df69140e45d1bfab0e16fb4ac2a7.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "侧重非遗粿品与礼盒零售。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "潮式粿品非遗代表性老字号，出口级潮汕糕点伴手礼",
+      "intro_short_en": "Heritage Chaoshan kueh & pastry brand with export-certified gift packs.",
+      "intro_long_zh": "汕头老潮兴传承百余年潮式粿品制作技艺，为知名非物质文化遗产老字号品牌，主打红桃粿、鼠粬粿等传统潮汕粿品，并通过汕头海关出口食品备案实现“同线同质同标”出海，深受海内外潮籍乡亲与游客青睐。",
+      "intro_long_en": "Preserving over a century of Chaoshan kueh craftsmanship as an intangible cultural heritage brand, Laochaoxing specializes in traditional peach-shaped rice cakes (Hongtao Kueh) and festive pastries, backed by Shantou Customs export certification for authentic take-home gifts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_shantou_laochaoxing); 南方+2024年海关出口专题与汕头市工商联官网2026年报道核实老潮兴省级非遗老字号身份"
+      }
+    },
+    {
       "id": "pl_st_shantou_marriott",
       "city": "shantou",
       "category": "hotel",
@@ -462,6 +832,60 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_st_shantou_mixc",
+      "city": "shantou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "汕头华润万象城（离境退税“即买即退”旗舰商场）",
+      "name_en": "The MixC Shantou (Departure Tax Refund Flagship Mall)",
+      "aliases_zh": [
+        "汕头万象城",
+        "华润大厦万象城"
+      ],
+      "aliases_en": [
+        "Shantou MixC",
+        "China Resources MixC Shantou"
+      ],
+      "address_zh": "广东省汕头市龙湖区长平路95号华润大厦万象城",
+      "address_en": "China Resources MixC, No. 95 Changping Road, Longhu District, Shantou, Guangdong",
+      "address_source": "official",
+      "district_zh": "龙湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://guangdong.chinatax.gov.cn/gdsw/ljts/2026-07/30/content_d7c96bb0f177437ab0cd055b3aa7e112.shtml",
+          "https://static.nfnews.com/content/202605/09/c12411523.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://guangdong.chinatax.gov.cn/gdsw/ljts/2026-07/30/content_d7c96bb0f177437ab0cd055b3aa7e112.shtml",
+        "https://static.nfnews.com/content/202605/09/c12411523.html",
+        "https://paper.people.com.cn/zgcsb/pc/content/202606/15/content_30163155.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "农业银行汕头分行协作推进场内即买即退服务。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "长平路旗舰商业综合体，汇聚汕头首批离境退税即买即退门店",
+      "intro_short_en": "Shantou's flagship MixC mall hosting six official departure tax-refund stores.",
+      "intro_long_zh": "位于汕头市龙湖区长平路95号，是粤东核心高端商业综合体。2026年5月汕头首家离境退税“即买即退”商店（小米之家）在此落地，截至2026年6月底场内已有大疆、优衣库、亨吉利帝舵等6家官方备案退税门店。",
+      "intro_long_en": "Located at No. 95 Changping Road in Longhu District, The MixC Shantou is eastern Guangdong's premier shopping mall. After launching Shantou's first instant tax-refund store (Xiaomi Home) in May 2026, it hosts six official tax-refund shops including DJI, Uniqlo, and Tudor; exit verification requires an eligible Guangdong/Shenzhen port.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_shantou_mixc); 广东省税务局2026-07-30官方名单附件核实长平路95号门牌、6家万象城退税店及广东7口岸范围，南方+2026-05-09核实小米/大疆即买即退首单"
       }
     },
     {

@@ -1,0 +1,958 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "codex-wave17-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.nanshan-lookouts",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "winter_descent",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "南山公园玻璃台和山顶下撤时间相同吗？",
+      "title_en": "Do the glass platform and summit clear together?",
+      "summary_zh": "冬季1、2号栈道上，玻璃观景台17:00、半山2号平台17:30、山顶主平台18:30清场。到点停止登高并下撤。",
+      "summary_en": "On winter trails 1 and 2 the glass platform clears at 17:00, mid-mountain platform 2 at 17:30 and the summit at 18:30. Stop climbing and descend at the relevant cutoff.",
+      "applicability": {
+        "who": "登山者",
+        "when": "本季至2027年4月30日",
+        "conditions": [
+          "西藏南山公园1、2号栈道"
+        ],
+        "limitations": [
+          "现场可提前清场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查所在平台。",
+        "预留下山时间，不在平台等日落。"
+      ],
+      "actionable_steps_en": [
+        "Identify the platform first.",
+        "Allow descent time and do not linger for sunset."
+      ],
+      "pitfalls_or_warnings": [
+        "现场可提前清场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "西藏南山公园",
+        "venue_en": "Tibet Nanshan Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "西藏南山公园1、2号栈道",
+        "notice_date": "2026-10-14",
+        "source_dates": [
+          {
+            "notice_date": "2026-10-14",
+            "page_date": "2026-10-15"
+          }
+        ],
+        "effective_through": "2027-04-30",
+        "glass": "17:00",
+        "mid": "17:30",
+        "summit": "18:30"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202610/t20261015_562721.html",
+          "publisher": "西藏南山公园管理服务有限公司（自治区文旅厅）",
+          "tier": "S1",
+          "excerpt": "请立即停止登高、沿步道有序下山返程"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "西藏南山公园",
+        "Tibet Nanshan Park"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.nanshan-boardwalks",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "early_clearance",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "西藏南山公园3至5号栈道冬季还能走到19时吗？",
+      "title_en": "Can I climb trails 3–5 until closing time?",
+      "summary_zh": "冬季09:00至19:00是公园整体时段，3至5号栈道17:30禁止上攀。大风、降雪时可提前清场或封步道。",
+      "summary_en": "Winter park hours are 09:00–19:00. Uphill movement on trails 3–5 stops at 17:30. Wind or snow can trigger earlier clearance or closures.",
+      "applicability": {
+        "who": "登山者",
+        "when": "冬季10月11日至次年4月30日",
+        "conditions": [
+          "南山公园3至5号栈道"
+        ],
+        "limitations": [
+          "禁攀时间不表示固定允许登至该刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查栈道编号和现场公告。",
+        "到管控节点下山，不等到闭园。"
+      ],
+      "actionable_steps_en": [
+        "Check trail numbers and current notices.",
+        "Descend at the applicable cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "禁攀时间不表示固定允许登至该刻。"
+      ],
+      "structured_facts": {
+        "venue_zh": "西藏南山公园",
+        "venue_en": "Tibet Nanshan Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "南山公园3至5号栈道",
+        "notice_date": "2026-10-14",
+        "source_dates": [
+          {
+            "notice_date": "2026-10-14",
+            "page_date": "2026-10-15"
+          }
+        ],
+        "climb_cutoff": "17:30",
+        "regular_winter_close": "19:00",
+        "effective_through": "2027-04-30"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202610/t20261015_562721.html",
+          "publisher": "西藏南山公园管理服务有限公司（自治区文旅厅）",
+          "tier": "S1",
+          "excerpt": "3、4、5号栈道全年17:30禁止向上攀登"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "西藏南山公园",
+        "Tibet Nanshan Park"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.wuqia-closure",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "winter_closure",
+      "cities": [
+        "wuqia"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "乌恰小尚亥草原冬歇能只去摄影吗？",
+      "title_en": "Can photographers visit Xiaoshanghai during winter closure?",
+      "summary_zh": "2026年10月8日起全域闭园，徒步、摄影和露营均在限制内。2027年重开将按气候及安全评估另行通知。",
+      "summary_en": "The area closed on 8 October 2026, including photography, hiking and camping. A 2027 reopening needs a separate notice following assessment.",
+      "applicability": {
+        "who": "个人或团体",
+        "when": "2026-10-08起至另行通知",
+        "conditions": [
+          "小尚亥草原全域"
+        ],
+        "limitations": [
+          "未公布复开日期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "移除闭园期行程。",
+        "改期前看县文旅局通知。"
+      ],
+      "actionable_steps_en": [
+        "Drop the stop during closure.",
+        "Check the county notice before rescheduling."
+      ],
+      "pitfalls_or_warnings": [
+        "未公布复开日期。"
+      ],
+      "structured_facts": {
+        "venue_zh": "小尚亥草原景区",
+        "venue_en": "Xiaoshanghai Grassland",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "小尚亥草原全域",
+        "notice_date": "2026-10-08",
+        "source_dates": [
+          {
+            "notice_date": "2026-10-08",
+            "page_date": "2026-10-08"
+          }
+        ],
+        "closure_from": "2026-10-08",
+        "reopen": null
+      },
+      "sources": [
+        {
+          "url": "https://www.xjwqx.gov.cn/xjwqx/c103097/202610/7aa04fd65a8e47dbb26a3d9cdde2022c.shtml",
+          "publisher": "乌恰县文化体育广播电视和旅游局",
+          "tier": "S1",
+          "excerpt": "2027年度景区开园时间"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "reopen"
+      ],
+      "tags": [
+        "小尚亥草原景区",
+        "Xiaoshanghai Grassland"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.kongtong-show",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "island_schedule",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "烟台崆峒胜境冬季看完瑶池秀还有船吗？",
+      "title_en": "Can I assume a return ferry after the Kongtong winter show?",
+      "summary_zh": "2026年11月10日起冬季安排，最早进岛10:20，《瑶池秀》暂列17:00，17:30闭园。未列末班离岛船。",
+      "summary_en": "The winter notice from 10 November 2026 lists first inbound sailing at 10:20, the show at 17:00 subject to local updates and park closing at 17:30. No final outbound sailing is stated.",
+      "applicability": {
+        "who": "冬游游客",
+        "when": "2026年11月10日起冬季模式",
+        "conditions": [
+          "崆峒胜境客船与瑶池秀"
+        ],
+        "limitations": [
+          "闭园不等于末班。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵岛先问返船及检票时间。",
+        "视返程余量决定是否看秀。"
+      ],
+      "actionable_steps_en": [
+        "Check return boarding and departure first.",
+        "Decide on the show only after confirming the return."
+      ],
+      "pitfalls_or_warnings": [
+        "闭园不等于末班。"
+      ],
+      "structured_facts": {
+        "venue_zh": "崆峒胜境",
+        "venue_en": "Kongtong Island",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "崆峒胜境客船与瑶池秀",
+        "notice_date": "2026-11-09",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-09",
+            "page_date": "2026-11-09"
+          }
+        ],
+        "first_in": "10:20",
+        "planned_show": "17:00",
+        "last_out": null
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.yantai.gov.cn/col/col42216/art/2026/art_ed8a251c3af24aada6aef823811d1603.html",
+          "publisher": "烟台崆峒胜境景区（烟台市文化和旅游局）",
+          "tier": "S1",
+          "excerpt": "最早进岛客船时间调整为10:20"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "last_out"
+      ],
+      "tags": [
+        "崆峒胜境",
+        "Kongtong Island"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.liugong-return",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ferry_cutoff",
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "刘公岛末班船进岛和出岛看哪列？",
+      "title_en": "Which way does the last Liugong Island ferry run?",
+      "summary_zh": "码头公司2026年5月11日表中，进岛末班16:00、出岛17:30。乘船规则要求留意岛内当日末班，特殊天气另查。",
+      "summary_en": "The operator’s 11 May 2026 table lists 16:00 inbound and 17:30 outbound. Check island postings on the day, particularly in bad weather.",
+      "applicability": {
+        "who": "个人游客",
+        "when": "仅当日仍沿用该表时",
+        "conditions": [
+          "威海刘公岛旅游船"
+        ],
+        "limitations": [
+          "这不是冬季实时承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前查刘公岛景区官微。",
+        "若误船到现场服务点求助，不假设加班船。"
+      ],
+      "actionable_steps_en": [
+        "Check the official 刘公岛景区 account.",
+        "If stranded ask pier staff for help. Do not assume an extra sailing."
+      ],
+      "pitfalls_or_warnings": [
+        "这不是冬季实时承诺。"
+      ],
+      "structured_facts": {
+        "venue_zh": "刘公岛",
+        "venue_en": "Liugong Island",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "威海刘公岛旅游船",
+        "notice_date": "2026-05-11",
+        "source_dates": [
+          {
+            "notice_date": "2026-05-11",
+            "page_date": "2026-05-11"
+          },
+          {
+            "notice_date": "2026-04-20",
+            "page_date": "2026-04-20"
+          }
+        ],
+        "table_in": "16:00",
+        "table_out": "17:30",
+        "extra_trip": null
+      },
+      "sources": [
+        {
+          "url": "https://qsyxxgk.weihai.gov.cn/art/2026/5/11/art_85585_2871001.html",
+          "publisher": "威海市旅游码头有限责任公司",
+          "tier": "S1",
+          "excerpt": "出岛末班船发船时间"
+        },
+        {
+          "url": "https://qsyxxgk.weihai.gov.cn/art/2026/4/20/art_85585_2871758.html",
+          "publisher": "威海市旅游码头有限责任公司",
+          "tier": "S1",
+          "excerpt": "以免错过末班船造成滞留岛内"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "extra_trip"
+      ],
+      "tags": [
+        "刘公岛",
+        "Liugong Island"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.tung-ping-chau",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "island_hike",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "周六下午才从马料水去东平洲，来得及环岛吗？",
+      "title_en": "Is a Saturday afternoon ferry enough for the Tung Ping Chau loop?",
+      "summary_zh": "周六表列15:30从马料水开船，航程约1小时40分，预计17:10才到东平洲。回程表列17:15开船，来不及完成建议5小时的6公里环岛径或建议2小时的2.5公里短线。",
+      "summary_en": "On Saturdays the 15:30 sailing from Ma Liu Shui takes about 1 hour 40 minutes, putting arrival near 17:10. The listed 17:15 return leaves too little time for either the 6 km loop (5 hours) or the 2.5 km short walk (2 hours).",
+      "applicability": {
+        "who": "当日往返徒步游客",
+        "when": "周六常规班表",
+        "conditions": [
+          "东平洲TP1街渡与环岛径"
+        ],
+        "limitations": [
+          "不保证临时加船。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "改查09:00出发班次。",
+        "另留航程和候船时间并查临时班表。"
+      ],
+      "actionable_steps_en": [
+        "Check the listed 09:00 departure instead.",
+        "Allow sailing and queue time and verify the current schedule."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证临时加船。"
+      ],
+      "structured_facts": {
+        "venue_zh": "东平洲",
+        "venue_en": "Tung Ping Chau",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "东平洲TP1街渡与环岛径",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "weekend_return": "17:15",
+        "loop_hours": 5,
+        "short_hours": 2,
+        "sailing_minutes_approx": 100
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/tc/transport_in_hong_kong/public_transport/ferries/kaito_services_map/service_details/index.html",
+          "publisher": "香港运输署",
+          "tier": "S1",
+          "excerpt": "馬料水—東平洲（TP 1）"
+        },
+        {
+          "url": "https://www.geopark.gov.hk/sites/default/files/web/inline-files/TungPingChau_routemap_202605.pdf#page=1",
+          "publisher": "香港地质公园",
+          "tier": "S1",
+          "excerpt": "Suggested visiting time: **5 小時 hrs**"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "东平洲",
+        "Tung Ping Chau"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.tung-lung",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "island_ferry",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东龙岛离岛两班末船能互换吗？",
+      "title_en": "Do the last two Tung Lung departures serve the same destination?",
+      "summary_zh": "普通周末及公众假期，东龙岛往西湾河SKW6末班列17:30，农历年初一、初二除外。往三家村SKW7由另一营办商经营，表列末班17:40。",
+      "summary_en": "The weekend and public holiday SKW6 service to Sai Wan Ho lists a final 17:30 sailing, except on the first two days of Lunar New Year. SKW7 to Sam Ka Tsuen is run separately and lists a 17:40 final departure.",
+      "applicability": {
+        "who": "散客",
+        "when": "常规周末及公众假期",
+        "conditions": [
+          "东龙岛SKW6及SKW7"
+        ],
+        "limitations": [
+          "票务互认未证实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "三家村线列东龙洲公众码头，购去程票时须一并购买回程票。",
+        "先问营办商是否可另行购票，不能假定原票互认或一定赶得上。"
+      ],
+      "actionable_steps_en": [
+        "SKW7 uses Tung Lung Chau Public Pier. The operator requires a return ticket to be bought with the outward ticket.",
+        "Ask the operator whether you can obtain a ticket. Do not rely on cross-acceptance or making the connection."
+      ],
+      "pitfalls_or_warnings": [
+        "票务互认未证实。"
+      ],
+      "structured_facts": {
+        "venue_zh": "东龙岛",
+        "venue_en": "Tung Lung Chau",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "东龙岛SKW6及SKW7",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "sai_wan_ho": "17:30",
+        "sam_ka_tsuen": "17:40",
+        "transferable": null,
+        "sai_wan_ho_excluded_lunar_days": [
+          1,
+          2
+        ],
+        "sam_ka_tsuen_return_bought_with_outbound": true
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/tc/transport_in_hong_kong/public_transport/ferries/kaito_services_map/service_details/index.html",
+          "publisher": "香港运输署",
+          "tier": "S1",
+          "excerpt": "三家村—東龍島（SKW 7）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "transferable"
+      ],
+      "tags": [
+        "东龙岛",
+        "Tung Lung Chau"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.qilian-zone",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "reserve_access",
+      "cities": [
+        "zhangye"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "祁连山保护区实验区等于自由徒步区吗？",
+      "title_en": "Is the Qilian experimental zone open to casual hiking?",
+      "summary_zh": "张掖公安公告明确，甘肃祁连山保护区实验区未经批准不得进入游览；缓冲区不能擅自穿越露营。",
+      "summary_en": "Zhangye’s notice requires approval for tourism in the experimental zone and bars unauthorised crossings or camping in the buffer zone.",
+      "applicability": {
+        "who": "自助游客",
+        "when": "按2026年10月公告",
+        "conditions": [
+          "甘肃祁连山国家级自然保护区"
+        ],
+        "limitations": [
+          "不外推整个山系。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按界碑和管理机构标识核实边界。",
+        "无法确认开放的路线不进入。"
+      ],
+      "actionable_steps_en": [
+        "Check official boundary markers.",
+        "Stay out unless access is confirmed."
+      ],
+      "pitfalls_or_warnings": [
+        "不外推整个山系。"
+      ],
+      "structured_facts": {
+        "venue_zh": "甘肃祁连山国家级自然保护区",
+        "venue_en": "Gansu Qilian Mountain National Nature Reserve",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "甘肃祁连山国家级自然保护区",
+        "notice_date": "2026-10-08",
+        "source_dates": [
+          {
+            "notice_date": "2026-10-08",
+            "page_date": "2026-10-08"
+          }
+        ],
+        "experimental_tourism_requires_approval": true,
+        "boundary": "现场界碑、界桩及标识"
+      },
+      "sources": [
+        {
+          "url": "https://www.zhangye.gov.cn/sgaj/gzdt/tzgg/202610/t20261008_1592704.html",
+          "publisher": "张掖市公安局",
+          "tier": "S1",
+          "excerpt": "实验区未经批准不得擅自进入从事参观、旅游等活动"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "甘肃祁连山国家级自然保护区",
+        "Gansu Qilian Mountain National Nature Reserve"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.cibagou-plan",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "reserve_approval",
+      "cities": [
+        "zayu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "慈巴沟有向导就能自由活动吗？",
+      "title_en": "Is hiring a guide enough for Cibagou?",
+      "summary_zh": "管理部门公告要求进入保护区须获批准。获准的登山或旅游等活动仍应提交计划、接受统一安排。",
+      "summary_en": "The reserve notice requires approval for entry. Even approved visits and climbs need an activity plan and coordinated arrangements.",
+      "applicability": {
+        "who": "已具备当地出行条件的旅客",
+        "when": "按2026年10月公告",
+        "conditions": [
+          "察隅慈巴沟保护区"
+        ],
+        "limitations": [
+          "管理要求不构成开放邀约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向管理机构核实是否允许。",
+        "未获确认不安排入沟，获批后按核准范围行动。"
+      ],
+      "actionable_steps_en": [
+        "Verify permission with the reserve authority.",
+        "Stay out unless approved and follow the authorised scope."
+      ],
+      "pitfalls_or_warnings": [
+        "管理要求不构成开放邀约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "西藏慈巴沟国家级自然保护区",
+        "venue_en": "Cibagou National Nature Reserve",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "察隅慈巴沟保护区",
+        "notice_date": "2026-10-04",
+        "source_dates": [
+          {
+            "notice_date": "2026-10-04",
+            "page_date": "2026-10-04"
+          }
+        ],
+        "approval_required": true,
+        "plan_required": true
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202610/t20261004_561482.html",
+          "publisher": "察隅县林业和草原局（西藏自治区文旅厅）",
+          "tier": "S1",
+          "excerpt": "应当向自然保护区管理机构提出活动计划"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "西藏慈巴沟国家级自然保护区",
+        "Cibagou National Nature Reserve"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.panda-last-ride",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "winter_vehicle",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都熊猫基地冬天17:10能再买观光车票吗？",
+      "title_en": "Can I buy a Chengdu Panda Base shuttle ticket at 17:10 in winter?",
+      "summary_zh": "11月至次年2月售票08:00至17:00，17:30停止运营。站点和场馆之间仍需步行。",
+      "summary_en": "From November through February sales run 08:00–17:00. Service ends at 17:30. Stops require walking from exhibits.",
+      "applicability": {
+        "who": "个人游客",
+        "when": "冬季常规运营日",
+        "conditions": [
+          "熊猫基地园内观光车"
+        ],
+        "limitations": [
+          "17:30不是各站保证上车时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按17点停售和步行时间规划。",
+        "如错过向站点人员确认离园安排，不推定有末班补车。"
+      ],
+      "actionable_steps_en": [
+        "Plan around the sales cutoff and walk.",
+        "If late, ask stop staff about exits. Extra rides are not confirmed."
+      ],
+      "pitfalls_or_warnings": [
+        "17:30不是各站保证上车时间。"
+      ],
+      "structured_facts": {
+        "venue_zh": "成都大熊猫繁育研究基地",
+        "venue_en": "Chengdu Research Base of Giant Panda Breeding",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "熊猫基地园内观光车",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "sales_end": "17:00",
+        "service_end": "17:30",
+        "extra_ride": null
+      },
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/cn/service/sightseeingbus/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "冬季（11月—次年2月）8:00—17:00，17:30停止运营"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "extra_ride"
+      ],
+      "tags": [
+        "成都大熊猫繁育研究基地",
+        "Chengdu Research Base of Giant Panda Breeding"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.panda-direction",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "missed_stop",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "熊猫基地错过天鹅湖站，坐到终点能原车返回吗？",
+      "title_en": "Can I stay on the Chengdu shuttle after missing Swan Lake?",
+      "summary_zh": "天鹅湖是西大门往南大门方向的单向站。坐过后下一站即南大门终点，不能留在车上等回程。再次乘车须重新排队验票，南往西方向不经天鹅湖。",
+      "summary_en": "Swan Lake is served only from West Gate toward South Gate. The next stop is the South Gate terminus. Get off and queue for ticket validation if riding again. The reverse service does not stop at Swan Lake.",
+      "applicability": {
+        "who": "在园乘客",
+        "when": "观光车运营期间",
+        "conditions": [
+          "基地单向站点与终点"
+        ],
+        "limitations": [
+          "不能承诺冬季停运前完成换乘。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看方向与下一站。",
+        "抵达终点后问剩余服务，不留车占座。"
+      ],
+      "actionable_steps_en": [
+        "Check direction and next stop.",
+        "At the terminus ask about remaining rides and rejoin the queue."
+      ],
+      "pitfalls_or_warnings": [
+        "不能承诺冬季停运前完成换乘。"
+      ],
+      "structured_facts": {
+        "venue_zh": "成都大熊猫繁育研究基地",
+        "venue_en": "Chengdu Research Base of Giant Panda Breeding",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "基地单向站点与终点",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "stop": "天鹅湖站",
+        "direction": "西往南",
+        "revalidate_at_terminus": true,
+        "next_stop": "南大门终点站",
+        "reverse_serves_stop": false
+      },
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/cn/service/sightseeingbus/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "错站可在下一站换乘"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "成都大熊猫繁育研究基地",
+        "Chengdu Research Base of Giant Panda Breeding"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.luquan-bus",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "last_bus",
+      "cities": [
+        "shijiazhuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-07",
+      "update_cadence": "event_driven",
+      "title_zh": "石家庄嗨游鹿泉一日通票能坐到晚上吗？",
+      "title_en": "Does Luquan’s sightseeing day pass run into the evening?",
+      "summary_zh": "2026年12月31日开通预告列1路09:00首班、17:00末班，2路09:30首班、17:30末班。通票不限次不等于不限时。",
+      "summary_en": "The launch notice for 31 December 2026 lists route 1 from 09:00 to a final departure at 17:00 and route 2 from 09:30 to 17:30. Unlimited rides do not extend hours.",
+      "applicability": {
+        "who": "个人通票游客",
+        "when": "2026-12-31起先核实际开通",
+        "conditions": [
+          "鹿泉1路和2路旅游公交"
+        ],
+        "limitations": [
+          "仅为首末班公布值，非各站时刻。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发日核实是否按计划开通。",
+        "下车前问本站最后可乘车次，错过后另查公共交通。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the service has started as announced.",
+        "Check the last pickup for your stop and look for other transit if late."
+      ],
+      "pitfalls_or_warnings": [
+        "仅为首末班公布值，非各站时刻。"
+      ],
+      "structured_facts": {
+        "venue_zh": "嗨游鹿泉",
+        "venue_en": "Luquan sightseeing bus",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "鹿泉1路和2路旅游公交",
+        "notice_date": "2026-12-28",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-28",
+            "page_date": "2026-12-28"
+          }
+        ],
+        "planned_from": "2026-12-31",
+        "last_departure": [
+          "17:00",
+          "17:30"
+        ],
+        "confirmed_running": null
+      },
+      "sources": [
+        {
+          "url": "https://wglj.sjz.gov.cn/columns/4bccb071-c987-46a8-9718-77801cb4eb16/202612/28/078380fb-ff4f-43a2-97e9-6c3c077d796e.html",
+          "publisher": "鹿泉发布（石家庄市文化广电和旅游局）",
+          "tier": "S1",
+          "excerpt": "嗨游鹿泉1路首班9:00、末班17:00"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "confirmed_running"
+      ],
+      "tags": [
+        "嗨游鹿泉",
+        "Luquan sightseeing bus"
+      ]
+    },
+    {
+      "id": "cdx_a18.winter_ski_and_outdoor.karola-viewpoint",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "protected_area",
+      "cities": [
+        "shigatse"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "卡若拉冰川能从观景区走上冰面拍照吗？",
+      "title_en": "May I walk onto the ice from the Karo La viewing area?",
+      "summary_zh": "江孜县管控片区只允许在公开指定观景区观赏，禁止进入未划为游览区域的冰川核心及冰缘地带，禁止冰面行走和露营。",
+      "summary_en": "In the Gyantse section, use only designated public viewpoints. Unauthorised core and ice-margin access, walking on ice and camping on it are prohibited.",
+      "applicability": {
+        "who": "普通游客",
+        "when": "2026年12月公告范围",
+        "conditions": [
+          "卡若拉冰川江孜县管控片区"
+        ],
+        "limitations": [
+          "不提供其他辖区通行判断。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对县方划定的观景区。",
+        "在开放边界内停留，不跟随非正式足迹。"
+      ],
+      "actionable_steps_en": [
+        "Identify the officially designated area.",
+        "Stay within open boundaries and ignore informal tracks."
+      ],
+      "pitfalls_or_warnings": [
+        "不提供其他辖区通行判断。"
+      ],
+      "structured_facts": {
+        "venue_zh": "卡若拉冰川",
+        "venue_en": "Karo La Glacier",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "卡若拉冰川江孜县管控片区",
+        "notice_date": "2026-12-08",
+        "source_dates": [
+          {
+            "notice_date": "2026-12-08",
+            "page_date": "2026-12-10"
+          }
+        ],
+        "ice_walk": false,
+        "viewing": "官方公开指定区域"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xwzx_69/tzgg/202612/t20261210_572762.html",
+          "publisher": "江孜县自然资源和林业草原局（西藏自治区文旅厅）",
+          "tier": "S1",
+          "excerpt": "仅由我县相关部门划定并对外公开的指定观景区允许观赏"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "卡若拉冰川",
+        "Karo La Glacier"
+      ]
+    }
+  ]
+}

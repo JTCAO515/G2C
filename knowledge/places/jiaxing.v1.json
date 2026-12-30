@@ -3,6 +3,422 @@
   "city": "jiaxing",
   "places": [
     {
+      "id": "pl_jx_jiaxing_first_hospital",
+      "city": "jiaxing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "嘉兴市第一医院（嘉兴大学附属医院·三甲急救导航）",
+      "name_en": "The First Hospital of Jiaxing (Grade-3A Navigation)",
+      "aliases_zh": [
+        "嘉兴大学附属医院",
+        "嘉兴一院"
+      ],
+      "aliases_en": [
+        "Affiliated Hospital of Jiaxing University"
+      ],
+      "address_zh": "浙江省嘉兴市南湖区中环南路1882号",
+      "address_en": "No. 1882 Zhonghuan South Road, Nanhu District, Jiaxing, Zhejiang",
+      "address_source": "official",
+      "district_zh": "南湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://stbrain.kjt.zj.gov.cn/WebContent/AdvSearch/carrierinfo.aspx?pid=3e9db91a-fe31-49c4-9f84-4372db98d690",
+        "https://tz.zjol.com.cn/tzxw/202106/t20210621_22702123.shtml",
+        "https://cs.zjol.com.cn/zjbd/jx16506/201908/t20190822_10857018.shtml",
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2778/site/attach/0/1ce0c57e34a74dfeaece83d1225b37ef.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "嘉兴市属三甲公立综合医院应急与就医导航（急救120）",
+      "intro_short_en": "Grade-3A First Hospital of Jiaxing navigation; dial 120 in emergencies.",
+      "intro_long_zh": "嘉兴市第一医院（嘉兴大学附属医院）位于南湖区中环南路1882号，入选浙江省第四周期首批通过评审的三级甲等综合性医院名单，集医疗、急救、教学与科研于一体。外籍旅客挂号就诊须持护照原件，遇紧急医疗情况请优先拨打120急救电话。",
+      "intro_long_en": "Located at 1882 Zhonghuan South Road in Nanhu District, the First Hospital of Jiaxing (Affiliated Hospital of Jiaxing University) is a verified Grade-3A public general hospital under Zhejiang's 4th-cycle accreditation providing comprehensive medical and emergency care. Bring your passport for registration; dial 120 in any emergency.",
+      "services_zh": "嘉兴市属三级甲等综合医院急救与常规就医导航；危急重症请直拨120急救电话",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jiaxing_first_hospital); 浙江省科技厅政务平台、嘉兴市教育局2024文件PDF及浙江在线三甲名单交叉核实地址与三甲资质；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_jx_jiaxing_g60_highway_service_hub",
+      "city": "jiaxing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "G60沪昆高速嘉兴文旅综合服务区（沪浙门户驿站）",
+      "name_en": "G60 Jiaxing Expressway Cultural & Tourist Service Hub",
+      "aliases_zh": [
+        "嘉兴服务区",
+        "沪昆高速嘉兴服务区"
+      ],
+      "aliases_en": [
+        "Jiaxing Service Area G60"
+      ],
+      "address_zh": "浙江省嘉兴市G60沪昆高速公路109K处（嘉兴服务区）",
+      "address_en": "KM 109, G60 Shanghai–Kunming Expressway (Jiaxing Service Area), Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "秀洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zjnews.zjol.com.cn/yc/qmt/202510/t20251002_31266397.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "G60沪昆高速109K沪浙门户综合旅游服务与补给驿站",
+      "intro_short_en": "Flagship G60 Expressway gateway service hub with 58 shops & tourist amenities.",
+      "intro_long_zh": "嘉兴服务区位于G60沪昆高速公路109K处，是上海方向进入浙江的重要公路旅游门户。经升级改造后汇集58家门店、42个业态，融合公共休息服务、旅游资讯传播、连锁咖啡餐饮与嘉兴特色手信购物，为跨省自驾与大巴旅客提供商场级中转休整体验。",
+      "intro_long_en": "Located at KM 109 of the G60 Shanghai–Kunming Expressway at Zhejiang's gateway from Shanghai, Jiaxing Service Area has been transformed into a tourist-friendly complex housing 58 outlets across 42 business formats—combining traveler rest facilities, tourist information, dining, and local specialties.",
+      "services_zh": "跨省公路旅客休息补给、旅游资讯服务、餐饮零售及嘉兴特产选购一站式驿站",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_jiaxing_g60_highway_service_hub); 浙江在线2025年10月实地报道核实G60 109K位置及58家门店公共服务功能"
+      }
+    },
+    {
+      "id": "pl_jx_jiaxing_haining_leather_city",
+      "city": "jiaxing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "海宁中国皮革城",
+      "name_en": "Haining China Leather City",
+      "aliases_zh": [
+        "海宁皮革城"
+      ],
+      "aliases_en": [
+        "China Leather City Haining"
+      ],
+      "address_zh": "浙江省嘉兴市海宁市皮革专业市场商圈（海宁中国皮革城）",
+      "address_en": "Haining China Leather City Commercial Area, Haining, Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "海宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.chinaleather.com/",
+      "sources": [
+        "https://www.chinaleather.com/",
+        "https://www.xinhuanet.com/enterprise/20211201/63f7ec7fc5d544ef86326c0d6dcb758c/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "全国知名皮革专业购物市场与国家4A级商贸旅游景区",
+      "intro_short_en": "China's premier leather fashion market and National 4A shopping attraction.",
+      "intro_long_zh": "海宁中国皮革城坐落于嘉兴海宁市，是全国最具影响力的皮革专业市场与国家4A级旅游景区。市场集皮革服装、裘皮大衣、箱包皮具展销与时尚休闲于一体，免景区大门票开放，适合秋冬季采购皮具服饰及体验“中国皮革之都”商贸文化。",
+      "intro_long_en": "Located in Haining, Jiaxing, Haining China Leather City is China's most influential leather fashion trading hub and a National 4A shopping-tourism landmark. Open without an entry ticket, its multi-building complex offers leather outerwear, bags, and accessories for both retail and wholesale visitors.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jiaxing_haining_leather_city); 海宁中国皮革城官网与新华网核实国家4A级景区与皮革专业市场定位；未核单一门牌号与营业时间留空"
+      }
+    },
+    {
+      "id": "pl_jx_jiaxing_haining_shadow_puppetry",
+      "city": "jiaxing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "海宁南关厢皮影戏演艺中心与非遗潮空间",
+      "name_en": "Haining Nanguanxiang Shadow Puppetry Theatre & ICH Hub",
+      "aliases_zh": [
+        "海宁皮影戏演艺馆",
+        "海宁非遗潮空间"
+      ],
+      "aliases_en": [
+        "Haining Shadow Play Performing Center"
+      ],
+      "address_zh": "浙江省嘉兴市海宁市硖石街道南关厢历史文化街区",
+      "address_en": "Nanguanxiang Historic Cultural Block, Xiashi Subdistrict, Haining, Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "海宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/character_detail/8809.html",
+        "https://www.xinhuanet.com/politics/2022-08/12/c_1128908700.htm",
+        "https://zjnews.zjol.com.cn/zjnews/202402/t20240215_26650819.shtml",
+        "https://zjnews.zjol.com.cn/zjnews/202510/t20251027_31306292.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "江南唯一国家级非遗海宁皮影戏演艺与手作体验空间",
+      "intro_short_en": "Jiangnan's sole national-ICH shadow puppetry theatre & craft space in Haining.",
+      "intro_long_zh": "海宁皮影戏自南宋传入，2006年列入国家级非遗名录，是江南地区唯一的国家级皮影戏流派。位于海宁硖石街道南关厢历史文化街区的皮影戏演艺中心及“海宁非遗潮空间”，常年呈现海宁皮影戏艺术团传统与新编剧目，并由非遗传承人现场指导皮影制作与文创体验。",
+      "intro_long_en": "Dating to the Southern Song dynasty and listed as National ICH in 2006, Haining Shadow Puppetry is Jiangnan's only national-level shadow-play tradition. At Nanguanxiang Historic Block in Xiashi Subdistrict, its performing center and ICH Trendy Space stage classic and new plays alongside hands-on puppet making.",
+      "booking": "recommended",
+      "booking_channel_zh": "海宁皮影戏艺术团/海宁文旅官方渠道查询演出排期与体验预约",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jiaxing_haining_shadow_puppetry); 中国非遗网、新华网及浙江在线2024-2025两篇报道交叉核实；未核门牌与票价留 null"
+      }
+    },
+    {
+      "id": "pl_jx_jiaxing_huixin_tax_refund_store",
+      "city": "jiaxing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "嘉兴汇信优选商店（经开区首笔离境退税即买即退试点）",
+      "name_en": "Jiaxing Huixin Select Store (Instant Tax-Refund Pilot)",
+      "aliases_zh": [
+        "信易达汇信优选门店",
+        "嘉兴即买即退试点商店"
+      ],
+      "aliases_en": [
+        "Huixin Select Store Jiaxing"
+      ],
+      "address_zh": "浙江省嘉兴市嘉兴经济技术开发区（嘉兴市信易达实业有限公司汇信优选商店）",
+      "address_en": "Jiaxing Economic & Technological Development Zone (Huixin Select Store, Jiaxing Xinyida), Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "南湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://zjnews.zjol.com.cn/zjnews/202506/t20250610_31045891.shtml",
+          "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html"
+        ]
+      },
+      "official_url": "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html",
+      "sources": [
+        "https://zjnews.zjol.com.cn/zjnews/202506/t20250610_31045891.shtml",
+        "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "嘉兴经开区首笔离境退税“即买即退”落地商店",
+      "intro_short_en": "First refund-upon-purchase departure tax-free pilot shop in Jiaxing EDZ.",
+      "intro_long_zh": "由汇信集团下属嘉兴市信易达实业有限公司运营的汇信优选商店，主营自有品牌MODS箱包及服装、家具、日用品等外贸优品。2025年6月该店成功开出嘉兴经开区首笔离境退税“即买即退”业务，境外旅客收银台刷卡预授权数分钟即可领取退税款。",
+      "intro_long_en": "Operated by Jiaxing Xinyida under Huixin Group, Huixin Select Store stocks export-quality luggage (including MODS suitcases), apparel, and daily goods. In June 2025 it completed Jiaxing EDZ's first instant departure tax-refund transaction, issuing on-site refunds via passport and credit-card pre-authorization.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jiaxing_huixin_tax_refund_store); 浙江在线2025年6月报道、国家税务总局9号公告及商务部全国离境退税平台核实；未核门牌号留空"
+      }
+    },
+    {
+      "id": "pl_jx_jiaxing_nanhu_tiandi",
+      "city": "jiaxing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "嘉兴南湖天地",
+      "name_en": "Jiaxing Nanhu Tiandi",
+      "aliases_zh": [
+        "南湖天地商业街区"
+      ],
+      "aliases_en": [
+        "Nanhu Tiandi Waterfront Retail District"
+      ],
+      "address_zh": "浙江省嘉兴市南湖区南湖东岸商圈（经万年桥联通会景园）",
+      "address_en": "East Bank of Nanhu Lake (linked to Huijing Garden via Wannian Bridge), Nanhu District, Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "南湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.crmixclifestyle.com.hk/gsxw/2021-06-22/1974377.html",
+      "sources": [
+        "https://zjnews.zjol.com.cn/zjnews/202410/t20241031_30614704.shtml",
+        "https://zjnews.zjol.com.cn/zjnews/jxnews/202107/t20210712_22785543.shtml",
+        "https://www.crmixclifestyle.com.hk/gsxw/2021-06-22/1974377.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南湖东岸21万方“街区+Mall”时尚商业与首店地标",
+      "intro_short_en": "210,000-sqm waterfront street-and-mall retail district on Nanhu Lake's east bank.",
+      "intro_long_zh": "嘉兴南湖天地坐落于市中心南湖东岸，总面积21万平方米，布局四大主题板块，主打“街区+Mall”漫步式商业形态。街区持续引入浙江首店、浙北首店与嘉兴首店及香氛、潮饮等潮流品牌，并借横跨海盐塘的万年桥直连南湖会景园慢行步道。",
+      "intro_long_en": "Stretching across 210,000 sqm along Nanhu Lake's east bank, Jiaxing Nanhu Tiandi pairs four open-air retail quarters with mall amenities, regularly introducing regional first-store fashion, fragrance, and lifestyle brands. Pedestrians can stroll directly to Huijing Garden via Wannian Bridge.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jiaxing_nanhu_tiandi); 浙江日报/浙江在线2024年10月报道、万年桥专题及华润万象生活官网核实21万方体量与四大板块"
+      }
+    },
+    {
+      "id": "pl_jx_jiaxing_railway_station_service",
+      "city": "jiaxing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "嘉兴火车站综合旅客服务与换乘中心（森林火车站）",
+      "name_en": "Jiaxing Railway Station Passenger & Transit Service Center",
+      "aliases_zh": [
+        "嘉兴站旅客服务中心",
+        "嘉兴森林火车站"
+      ],
+      "aliases_en": [
+        "Jiaxing Forest Railway Station Transit Hub"
+      ],
+      "address_zh": "浙江省嘉兴市南湖区嘉兴火车站南北广场及地下综合换乘大厅",
+      "address_en": "North/South Squares & Underground Transit Hall, Jiaxing Railway Station, Nanhu District, Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "南湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zjnews.zjol.com.cn/202106/t20210625_22718842.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "聚焦旅客综合换乘与问询服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "全下沉式森林火车站综合旅客问询与换乘服务空间",
+      "intro_short_en": "Sunken 'Forest Train Station' offering central passenger info and transit.",
+      "intro_long_zh": "嘉兴火车站改建为中国首个全下沉式“森林中的火车站”，占地约6.3万平方米，绿地面积约35.4万平方米。地面一层完整按1:1复原1921年老站房与城市公园广场，地下多层集中整合候车大厅、售票咨询、商业配套与城市换乘服务。",
+      "intro_long_en": "Rebuilt as China's first fully sunken 'train station in the forest,' central Jiaxing Railway Station places its waiting halls, ticketing, passenger services, and transit transfers underground while preserving 354,000 sqm of parkland and a 1:1 replica of the historic 1921 station house above ground.",
+      "services_zh": "全下沉式地下候车与售票咨询、城市公交及换乘指引、百年老站房历史导览",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_jiaxing_railway_station_service); 浙江日报/浙江在线核实全下沉式站房格局与旅客综合功能；与嘉兴南站、桐乡站完全区分"
+      }
+    },
+    {
+      "id": "pl_jx_jiaxing_xiuhu_concert_hall",
+      "city": "jiaxing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "嘉兴市文化艺术中心·秀湖音乐厅",
+      "name_en": "Jiaxing Culture & Art Center – Xiuhu Concert Hall",
+      "aliases_zh": [
+        "秀湖音乐厅",
+        "嘉兴市文化艺术中心"
+      ],
+      "aliases_en": [
+        "Xiuhu Concert Hall Jiaxing"
+      ],
+      "address_zh": "浙江省嘉兴市秀洲区秀湖片区（嘉兴市文化艺术中心）",
+      "address_en": "Xiuhu Lake Area, Xiuzhou District, Jiaxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "秀洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zjnews.zjol.com.cn/zjnews/202607/t20260719_31796106.shtml",
+        "https://tidenews.com.cn/news.html?id=3504776"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "秀洲核心演艺音乐厅，承办中国儿童戏剧节主会场",
+      "intro_short_en": "Xiuzhou's flagship concert hall hosting the 15th China Children's Theatre Festival.",
+      "intro_long_zh": "秀湖音乐厅坐落于嘉兴市秀洲区秀湖之畔的嘉兴市文化艺术中心，是嘉兴重要的高雅艺术与戏剧演出场馆。2026年7月，创办十五载的国家级盛会“中国儿童戏剧节”首次走出北京，将主会场及开幕大戏《夜莺》落地于此，常年推出音乐会与精品剧目。",
+      "intro_long_en": "Set beside Xiuhu Lake inside Jiaxing Culture & Art Center in Xiuzhou District, Xiuhu Concert Hall is a premier regional performance venue. In July 2026, it hosted the opening of the 15th China Children's Theatre Festival—the national festival's first main venue outside Beijing—alongside year-round concerts and plays.",
+      "booking": "recommended",
+      "booking_channel_zh": "秀湖音乐厅官方微信公众号及合作实名票务渠道购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_jiaxing_xiuhu_concert_hall); 浙江在线2026年7月报道及潮新闻核实；未核门牌号与实时票价留空"
+      }
+    },
+    {
       "id": "pl_jx_marriott",
       "city": "jiaxing",
       "category": "hotel",

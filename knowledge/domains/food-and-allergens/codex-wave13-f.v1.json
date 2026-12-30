@@ -1,0 +1,1078 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave13-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f14.food_and_allergens.mocha-chip",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "摩卡可可碎片去奶油",
+        "Mocha Java Chip Frappuccino"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_brand_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜摩卡可可碎片去奶油",
+      "title_en": "Starbucks China · Mocha Java Chip Frappuccino",
+      "summary_zh": "标准说明在杯内和顶部都列摩卡酱，顶部另有稀奶油。去奶油不会自动去掉杯内的酱或可可碎片。",
+      "summary_en": "Mocha sauce appears in the blend and on top. Removing whipped cream leaves the sauce in the drink and the chocolate pieces to check.",
+      "applicability": {
+        "who": "需要核对改配和过敏原的顾客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 摩卡可可碎片去奶油",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "未确认酱料含乳与否或能否分开去除。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能分别查一下杯内摩卡酱和可可碎片的乳成分吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you check dairy ingredients in the blended sauce and chips separately?”",
+        "Show staff in Chinese: \"能分别查一下杯内摩卡酱和可可碎片的乳成分吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认酱料含乳与否或能否分开去除。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "brand_menu",
+        "item_zh": "摩卡可可碎片去奶油",
+        "item_en": "Mocha Java Chip Frappuccino",
+        "documented_components_zh": [
+          "摩卡酱有杯内和顶部两处",
+          "去奶油仍需问酱和碎片"
+        ],
+        "show_staff_zh": "能分别查一下杯内摩卡酱和可可碎片的乳成分吗？",
+        "staff_question_en": "Can you check dairy ingredients in the blended sauce and chips separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能分别查一下杯内摩卡酱和可可碎片的乳成分吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/beverages/frappuccino-blended-beverage/mocha-java-chip-frappuccino/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "摩卡酱有杯内和顶部两处，去奶油仍需问酱和碎片。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f14.food_and_allergens.espresso-drizzle",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "焦糖浓缩咖啡星冰乐去淋酱",
+        "Caramel Espresso Frappuccino"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_brand_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜焦糖浓缩咖啡星冰乐去淋酱",
+      "title_en": "Starbucks China · Caramel Espresso Frappuccino",
+      "summary_zh": "标准做法把浓缩咖啡加入焦糖咖啡星冰乐，另在打发稀奶油上淋焦糖风味酱。不淋酱不代表杯内改成无糖。",
+      "summary_en": "The espresso goes into a caramel coffee blend. Caramel drizzle goes over whipped cream. Skipping the drizzle does not establish a sugar-free base.",
+      "applicability": {
+        "who": "需要核对改配和过敏原的顾客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 焦糖浓缩咖啡星冰乐去淋酱",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "未公布改配后的糖量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“顶部不淋焦糖酱，杯内的焦糖基底也能调整吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you change the caramel base separately from the drizzle?”",
+        "Show staff in Chinese: \"顶部不淋焦糖酱，杯内的焦糖基底也能调整吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未公布改配后的糖量。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "brand_menu",
+        "item_zh": "焦糖浓缩咖啡星冰乐去淋酱",
+        "item_en": "Caramel Espresso Frappuccino",
+        "documented_components_zh": [
+          "焦糖咖啡基底与顶层淋酱分开",
+          "去淋酱不能推出无糖"
+        ],
+        "show_staff_zh": "顶部不淋焦糖酱，杯内的焦糖基底也能调整吗？",
+        "staff_question_en": "Can you change the caramel base separately from the drizzle?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "顶部不淋焦糖酱，杯内的焦糖基底也能调整吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/beverages/frappuccino-blended-beverage/caramel-espresso-frappuccino/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "焦糖咖啡基底与顶层淋酱分开，去淋酱不能推出无糖。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f14.food_and_allergens.ciabatta-egg",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "火腿芝士恰巴特去芝士",
+        "Ham and cheese ciabatta"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_brand_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜火腿芝士恰巴特去芝士",
+      "title_en": "Starbucks China · Ham and cheese ciabatta",
+      "summary_zh": "慢烤火腿芝士恰巴特还夹鸡蛋饼。即使能去高达芝士，也没去掉鸡蛋饼。",
+      "summary_en": "The slow-roasted ham ciabatta includes an egg patty as well as Gouda. Removing the cheese leaves the egg to address.",
+      "applicability": {
+        "who": "需要核对改配和过敏原的顾客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 火腿芝士恰巴特去芝士",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "不能由面包品名推断是否用蛋。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款是预先组装的吗？面包和鸡蛋饼的配料能分开查吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is it preassembled? Can you check the bread and the egg patty separately?”",
+        "Show staff in Chinese: \"这款是预先组装的吗？面包和鸡蛋饼的配料能分开查吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能由面包品名推断是否用蛋。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "brand_menu",
+        "item_zh": "火腿芝士恰巴特去芝士",
+        "item_en": "Ham and cheese ciabatta",
+        "documented_components_zh": [
+          "官网列高达芝士及鸡蛋饼",
+          "改配及面包配料待问"
+        ],
+        "show_staff_zh": "这款是预先组装的吗？面包和鸡蛋饼的配料能分开查吗？",
+        "staff_question_en": "Is it preassembled? Can you check the bread and the egg patty separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款是预先组装的吗",
+          "面包和鸡蛋饼的配料能分开查吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/food/sandwich/slow-roasted-ham-cheese-ciabatta/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "官网列高达芝士及鸡蛋饼，改配及面包配料待问。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f14.food_and_allergens.mcspicy-nutrients",
+      "tags": [
+        "麦当劳中国",
+        "McDonald’s China",
+        "麦辣鸡腿堡去酱后的营养值",
+        "Spicy chicken burger without sauce"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_brand_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "麦当劳中国｜麦辣鸡腿堡去酱后的营养值",
+      "title_en": "McDonald’s China · Spicy chicken burger without sauce",
+      "summary_zh": "官网列生菜、鸡腿肉和沙拉酱。六项营养值按标准单份测算，不能直接当作去酱版数据或过敏原清单。",
+      "summary_en": "The mainland burger includes salad dressing. Its six nutrient values refer to a standard serving, not the customized burger or a full allergen panel.",
+      "applicability": {
+        "who": "需要核对改配和过敏原的顾客",
+        "when": "下单前",
+        "conditions": [
+          "麦当劳中国 · 麦辣鸡腿堡去酱后的营养值",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "未核实存在定制版数据。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“去酱版有单独的营养资料吗？裹粉用料能查吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is there a nutrition sheet for the modified burger and an ingredient list for the coating?”",
+        "Show staff in Chinese: \"去酱版有单独的营养资料吗？裹粉用料能查吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实存在定制版数据。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "麦当劳中国",
+        "venue_or_area_en": "McDonald’s China",
+        "source_scope": "brand_menu",
+        "item_zh": "麦辣鸡腿堡去酱后的营养值",
+        "item_en": "Spicy chicken burger without sauce",
+        "documented_components_zh": [
+          "六项数据是标准配方单份值",
+          "改配数值及裹粉过敏原需另核"
+        ],
+        "show_staff_zh": "去酱版有单独的营养资料吗？裹粉用料能查吗？",
+        "staff_question_en": "Is there a nutrition sheet for the modified burger and an ingredient list for the coating?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "去酱版有单独的营养资料吗",
+          "裹粉用料能查吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.mcdonalds.com.cn/product/spicy-chicken-filet",
+          "tier": "S1",
+          "publisher": "麦当劳中国",
+          "excerpt": "六项数据是标准配方单份值，改配数值及裹粉过敏原需另核。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f14.food_and_allergens.korvmoj",
+      "tags": [
+        "宜家中国",
+        "IKEA China",
+        "素热狗的面包与酱",
+        "KORVMOJ veggie hot dog"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_brand_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "宜家中国｜素热狗的面包与酱",
+      "title_en": "IKEA China · KORVMOJ veggie hot dog",
+      "summary_zh": "宜家中国介绍胡萝卜、小扁豆及羽衣甘蓝制作的 KORVMOJ 素热狗。资料没有逐项列出现场搭配的面包和各款酱。",
+      "summary_en": "IKEA China describes carrots, lentils and kale in KORVMOJ. Check the bun and condiments separately before treating the assembled order as vegan.",
+      "applicability": {
+        "who": "需要核对改配和过敏原的顾客",
+        "when": "下单前",
+        "conditions": [
+          "宜家中国 · 素热狗的面包与酱",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "不保证当地门店可换配。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“是这款素肠吗？面包和酱里有蛋奶吗，能分装吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this KORVMOJ? Do the bun or sauces contain egg or dairy, and can they be served separately?”",
+        "Show staff in Chinese: \"是这款素肠吗？面包和酱里有蛋奶吗，能分装吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证当地门店可换配。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "宜家中国",
+        "venue_or_area_en": "IKEA China",
+        "source_scope": "brand_menu",
+        "item_zh": "素热狗的面包与酱",
+        "item_en": "KORVMOJ veggie hot dog",
+        "documented_components_zh": [
+          "官网列胡萝卜、小扁豆、羽衣甘蓝",
+          "素肠描述不覆盖现场面包及酱料"
+        ],
+        "show_staff_zh": "是这款素肠吗？面包和酱里有蛋奶吗，能分装吗？",
+        "staff_question_en": "Is this KORVMOJ? Do the bun or sauces contain egg or dairy, and can they be served separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "是这款素肠吗",
+          "面包和酱里有蛋奶吗，能分装吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/this-is-ikea/sustainable-everyday/su4-shi2-zhi1-mei3-pub96f89ed1",
+          "tier": "S1",
+          "publisher": "宜家中国",
+          "excerpt": "官网列胡萝卜、小扁豆、羽衣甘蓝，素肠描述不覆盖现场面包及酱料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f14.food_and_allergens.jd-options",
+      "tags": [
+        "星巴克中国",
+        "Starbucks China",
+        "京东外卖改奶与糖浆",
+        "JD delivery customization"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_brand_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克中国｜京东外卖改奶与糖浆",
+      "title_en": "Starbucks China · JD delivery customization",
+      "summary_zh": "品牌发布的京东外卖功能介绍分别列温度、萃取、奶类和风味糖浆。只改萃取方式不能证明已替换奶类或糖浆。",
+      "summary_en": "The JD delivery announcement describes separate temperature, extraction, milk and syrup options. Changing extraction alone does not confirm a milk or syrup change.",
+      "applicability": {
+        "who": "需要核对改配和过敏原的顾客",
+        "when": "下单前",
+        "conditions": [
+          "星巴克中国 · 京东外卖改奶与糖浆",
+          "仅限中国大陆官网所列产品"
+        ],
+        "limitations": [
+          "属渠道上线说明，不代表每杯每店都有全部选项。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这杯在京东下单能分别选奶类和风味糖浆吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can I set the milk and syrup separately for this drink on JD?”",
+        "Show staff in Chinese: \"这杯在京东下单能分别选奶类和风味糖浆吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "属渠道上线说明，不代表每杯每店都有全部选项。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "星巴克中国",
+        "venue_or_area_en": "Starbucks China",
+        "source_scope": "brand_menu",
+        "item_zh": "京东外卖改奶与糖浆",
+        "item_en": "JD delivery customization",
+        "documented_components_zh": [
+          "官方功能说明分别列奶类、萃取和风味糖浆",
+          "具体单品按下单页核实"
+        ],
+        "show_staff_zh": "这杯在京东下单能分别选奶类和风味糖浆吗？",
+        "staff_question_en": "Can I set the milk and syrup separately for this drink on JD?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这杯在京东下单能分别选奶类和风味糖浆吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/about/news/support-jd-mod/",
+          "tier": "S1",
+          "publisher": "星巴克中国",
+          "excerpt": "官方功能说明分别列奶类、萃取和风味糖浆，具体单品按下单页核实。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f14.food_and_allergens.soba-vs-dijon-p8",
+      "tags": [
+        "香港 Pret 官方指南",
+        "Pret Hong Kong",
+        "冷面汁和第戎酱",
+        "Soba sauce versus Dijon"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_allergen_matrix",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Pret 官方指南｜冷面汁和第戎酱",
+      "title_en": "Pret Hong Kong · Soba sauce versus Dijon",
+      "summary_zh": "香港表中两款都列小麦和大豆，冷面汁还勾鱼类。第戎酱有纯素标记，换它并不解决小麦或大豆限制。",
+      "summary_en": "Both sauces list wheat and soy. Soba sauce also flags fish. Dijon is marked vegan but still flags wheat and soy.",
+      "applicability": {
+        "who": "需要核对改配和过敏原的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港 Pret 官方指南 · 冷面汁和第戎酱",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "只比较酱料行，不涵盖整碗。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“可以分開查冷麵汁（Soba Noodle Sauce）和地庄醬（Dijon Dressing）的魚類、小麥和大豆欄嗎？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can you check fish, wheat and soy for the two dressings separately?”",
+        "可以分開查冷麵汁（Soba Noodle Sauce）和地庄醬（Dijon Dressing）的魚類、小麥和大豆欄嗎？",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "只比较酱料行，不涵盖整碗。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.",
+        "香港 Pret 指南明确提醒，按纯素配方制作的产品也不适合牛奶或鸡蛋过敏者。",
+        "Pret Hong Kong says its vegan products are unsuitable for people with milk or egg allergies."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Pret 官方指南",
+        "venue_or_area_en": "Pret Hong Kong",
+        "source_scope": "allergen_matrix",
+        "item_zh": "冷面汁和第戎酱",
+        "item_en": "Soba sauce versus Dijon",
+        "documented_components_zh": [
+          "两款均标小麦与大豆",
+          "冷面汁另标鱼类，第戎酱标纯素",
+          "共用设备不能排除交叉接触"
+        ],
+        "show_staff_zh": "可以分開查冷麵汁（Soba Noodle Sauce）和地庄醬（Dijon Dressing）的魚類、小麥和大豆欄嗎？",
+        "staff_question_en": "Can you check fish, wheat and soy for the two dressings separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "可以分開查冷麵汁（Soba Noodle Sauce）和地庄醬（Dijon Dressing）的魚類、小麥和大豆欄嗎"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 8,
+        "guide_version": "HK November 2026 V1",
+        "store_shared_equipment": true
+      },
+      "sources": [
+        {
+          "url": "https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf",
+          "tier": "S1",
+          "publisher": "香港 Pret 官方指南",
+          "excerpt": "PDF 第8页。两款均标小麦与大豆，冷面汁另标鱼类，第戎酱标纯素。第2页及表格页脚另有纯素产品不适合奶或蛋过敏者的提示。"
+        },
+        {
+          "url": "https://www.pret.hk/en-HK/allergen-guide",
+          "tier": "S1",
+          "publisher": "Pret Hong Kong",
+          "excerpt": "香港门店提醒厨房和咖啡柜台不能保证无过敏原；指南说明设备共用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f14.food_and_allergens.salad-plate-p8",
+      "tags": [
+        "香港 Pret 官方指南",
+        "Pret Hong Kong",
+        "两款蛋白餐盒的坚果栏",
+        "Salmon and chicken protein plates",
+        "Roasted Salmon Fillet Protein Plate",
+        "Chicken & Greens Protein Plate"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_allergen_matrix",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Pret 官方指南｜两款蛋白餐盒的坚果栏",
+      "title_en": "Pret Hong Kong · Salmon and chicken protein plates",
+      "summary_zh": "烤三文鱼蛋白餐盒与鸡肉蔬菜蛋白餐盒在木本坚果栏都打勾。换主蛋白不能避开这项。",
+      "summary_en": "The Roasted Salmon Fillet Protein Plate and Chicken & Greens Protein Plate both flag tree nuts. Switching to chicken does not avoid that allergen.",
+      "applicability": {
+        "who": "需要核对改配和过敏原的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港 Pret 官方指南 · 两款蛋白餐盒的坚果栏",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "矩阵不指明哪一种果仁，不能猜是配酱。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“請問兩款的果仁在哪一部分？可以核對今天的配料貼紙嗎？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which component contains nuts in each box? Can we check today’s labels?”",
+        "Show staff in Chinese: \"請問兩款的果仁在哪一部分？可以核對今天的配料貼紙嗎？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "矩阵不指明哪一种果仁，不能猜是配酱。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Pret 官方指南",
+        "venue_or_area_en": "Pret Hong Kong",
+        "source_scope": "allergen_matrix",
+        "item_zh": "两款蛋白餐盒的坚果栏",
+        "item_en": "Salmon and chicken protein plates",
+        "documented_components_zh": [
+          "两款都勾木本坚果",
+          "换鸡肉仍需核实具体成分",
+          "共用设备不能排除交叉接触"
+        ],
+        "show_staff_zh": "請問兩款的果仁在哪一部分？可以核對今天的配料貼紙嗎？",
+        "staff_question_en": "Which component contains nuts in each box? Can we check today’s labels?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "請問兩款的果仁在哪一部分",
+          "可以核對今天的配料貼紙嗎"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 8,
+        "guide_version": "HK November 2026 V1",
+        "store_shared_equipment": true
+      },
+      "sources": [
+        {
+          "url": "https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf",
+          "tier": "S1",
+          "publisher": "香港 Pret 官方指南",
+          "excerpt": "PDF 第8页。烤三文鱼及鸡肉蔬菜两款蛋白餐盒都勾木本坚果，换鸡肉仍需核实具体成分。"
+        },
+        {
+          "url": "https://www.pret.hk/en-HK/allergen-guide",
+          "tier": "S1",
+          "publisher": "Pret Hong Kong",
+          "excerpt": "香港门店提醒厨房和咖啡柜台不能保证无过敏原；指南说明设备共用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f14.food_and_allergens.protein-pot-p8",
+      "tags": [
+        "香港 Pret 官方指南",
+        "Pret Hong Kong",
+        "蛋菠菜杯与鸡肉毛豆杯",
+        "Protein pots and egg"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_allergen_matrix",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Pret 官方指南｜蛋菠菜杯与鸡肉毛豆杯",
+      "title_en": "Pret Hong Kong · Protein pots and egg",
+      "summary_zh": "蛋菠菜杯标蛋且列为素食，鸡肉毛豆杯也标蛋，另列小麦和大豆。看到鸡肉不代表没有蛋。",
+      "summary_en": "Egg & Spinach is vegetarian and flags egg. Chicken Soya Bean also flags egg, alongside wheat and soy.",
+      "applicability": {
+        "who": "需要核对改配和过敏原的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港 Pret 官方指南 · 蛋菠菜杯与鸡肉毛豆杯",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "不承诺拆分预装餐杯。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“雞肉毛豆杯裡的蛋用在哪裡？可以看包裝嗎？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Where is egg used in the chicken and soya bean pot? Can I see the package?”",
+        "Show staff in Chinese: \"雞肉毛豆杯裡的蛋用在哪裡？可以看包裝嗎？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺拆分预装餐杯。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Pret 官方指南",
+        "venue_or_area_en": "Pret Hong Kong",
+        "source_scope": "allergen_matrix",
+        "item_zh": "蛋菠菜杯与鸡肉毛豆杯",
+        "item_en": "Protein pots and egg",
+        "documented_components_zh": [
+          "两款均标蛋",
+          "鸡肉毛豆款另标小麦及大豆",
+          "共用设备不能排除交叉接触"
+        ],
+        "show_staff_zh": "雞肉毛豆杯裡的蛋用在哪裡？可以看包裝嗎？",
+        "staff_question_en": "Where is egg used in the chicken and soya bean pot? Can I see the package?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "雞肉毛豆杯裡的蛋用在哪裡",
+          "可以看包裝嗎"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 8,
+        "guide_version": "HK November 2026 V1",
+        "store_shared_equipment": true
+      },
+      "sources": [
+        {
+          "url": "https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf",
+          "tier": "S1",
+          "publisher": "香港 Pret 官方指南",
+          "excerpt": "PDF 第8页。两款均标蛋，鸡肉毛豆款另标小麦及大豆。"
+        },
+        {
+          "url": "https://www.pret.hk/en-HK/allergen-guide",
+          "tier": "S1",
+          "publisher": "Pret Hong Kong",
+          "excerpt": "香港门店提醒厨房和咖啡柜台不能保证无过敏原；指南说明设备共用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f14.food_and_allergens.syrup-nut-p16",
+      "tags": [
+        "香港 Pret 官方指南",
+        "Pret Hong Kong",
+        "榛子糖浆另查木本坚果",
+        "Hazelnut shot and plant milk"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_allergen_matrix",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Pret 官方指南｜榛子糖浆另查木本坚果",
+      "title_en": "Pret Hong Kong · Hazelnut shot and plant milk",
+      "summary_zh": "榛子糖浆在木本坚果栏打勾，也标纯素。换植物奶不会自动去掉另加的榛子糖浆。",
+      "summary_en": "The Hazelnut Shot is marked vegan and flags tree nuts. A plant milk selection does not change a separate syrup order.",
+      "applicability": {
+        "who": "需要核对改配和过敏原的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港 Pret 官方指南 · 榛子糖浆另查木本坚果",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "不能将纯素标记当作无坚果。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“請核對糖漿瓶身的果仁提示和泵頭是否共用，可以嗎？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Could you check the syrup label for nuts and whether pumps are shared?”",
+        "Show staff in Chinese: \"請核對糖漿瓶身的果仁提示和泵頭是否共用，可以嗎？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能将纯素标记当作无坚果。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.",
+        "香港 Pret 指南明确提醒，按纯素配方制作的产品也不适合牛奶或鸡蛋过敏者。",
+        "Pret Hong Kong says its vegan products are unsuitable for people with milk or egg allergies."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Pret 官方指南",
+        "venue_or_area_en": "Pret Hong Kong",
+        "source_scope": "allergen_matrix",
+        "item_zh": "榛子糖浆另查木本坚果",
+        "item_en": "Hazelnut shot and plant milk",
+        "documented_components_zh": [
+          "榛子糖浆标纯素也标木本坚果",
+          "需独立核对糖浆和器具",
+          "共用设备不能排除交叉接触"
+        ],
+        "show_staff_zh": "請核對糖漿瓶身的果仁提示和泵頭是否共用，可以嗎？",
+        "staff_question_en": "Could you check the syrup label for nuts and whether pumps are shared?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "請核對糖漿瓶身的果仁提示和泵頭是否共用，可以嗎"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 16,
+        "guide_version": "HK November 2026 V1",
+        "store_shared_equipment": true
+      },
+      "sources": [
+        {
+          "url": "https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf",
+          "tier": "S1",
+          "publisher": "香港 Pret 官方指南",
+          "excerpt": "PDF 第16页。榛子糖浆标纯素也标木本坚果，需独立核对糖浆和器具。第2页及表格页脚另有纯素产品不适合奶或蛋过敏者的提示。"
+        },
+        {
+          "url": "https://www.pret.hk/en-HK/allergen-guide",
+          "tier": "S1",
+          "publisher": "Pret Hong Kong",
+          "excerpt": "香港门店提醒厨房和咖啡柜台不能保证无过敏原；指南说明设备共用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f14.food_and_allergens.matcha-bases-p15",
+      "tags": [
+        "香港 Pret 官方指南",
+        "Pret Hong Kong",
+        "抹茶饮品换奶怎样读表",
+        "Matcha latte bases"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_allergen_matrix",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Pret 官方指南｜抹茶饮品换奶怎样读表",
+      "title_en": "Pret Hong Kong · Matcha latte bases",
+      "summary_zh": "抹茶牛奶行勾乳，豆奶版勾大豆，虎坚果燕麦奶版在含麸质谷物栏列燕麦。应以最终基底对应的行核对。",
+      "summary_en": "The milk matcha flags dairy, the soya version flags soy, and the tiger nut oat version lists oats under cereals containing gluten. Check the exact row after a switch.",
+      "applicability": {
+        "who": "需要核对改配和过敏原的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港 Pret 官方指南 · 抹茶饮品换奶怎样读表",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "门店指南提醒共用设备，不能保证换奶后无过敏原。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“能幫我核對實際使用的奶盒和沖調設備嗎？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can we check the carton actually used and the mixing equipment?”",
+        "Show staff in Chinese: \"能幫我核對實際使用的奶盒和沖調設備嗎？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "门店指南提醒共用设备，不能保证换奶后无过敏原。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.",
+        "香港 Pret 指南明确提醒，按纯素配方制作的产品也不适合牛奶或鸡蛋过敏者。",
+        "Pret Hong Kong says its vegan products are unsuitable for people with milk or egg allergies."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Pret 官方指南",
+        "venue_or_area_en": "Pret Hong Kong",
+        "source_scope": "allergen_matrix",
+        "item_zh": "抹茶饮品换奶怎样读表",
+        "item_en": "Matcha latte bases",
+        "documented_components_zh": [
+          "牛奶版标乳、豆奶版标大豆",
+          "虎坚果燕麦版在谷物栏列燕麦",
+          "共用设备不能排除交叉接触"
+        ],
+        "show_staff_zh": "能幫我核對實際使用的奶盒和沖調設備嗎？",
+        "staff_question_en": "Can we check the carton actually used and the mixing equipment?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能幫我核對實際使用的奶盒和沖調設備嗎"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 15,
+        "guide_version": "HK November 2026 V1",
+        "store_shared_equipment": true
+      },
+      "sources": [
+        {
+          "url": "https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf",
+          "tier": "S1",
+          "publisher": "香港 Pret 官方指南",
+          "excerpt": "PDF 第15页。牛奶版标乳、豆奶版标大豆，虎坚果燕麦版在谷物栏列燕麦。第2页及表格页脚另有纯素产品不适合奶或蛋过敏者的提示。"
+        },
+        {
+          "url": "https://www.pret.hk/en-HK/allergen-guide",
+          "tier": "S1",
+          "publisher": "Pret Hong Kong",
+          "excerpt": "香港门店提醒厨房和咖啡柜台不能保证无过敏原；指南说明设备共用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f14.food_and_allergens.airport-pastry-p18",
+      "tags": [
+        "香港 Pret 官方指南",
+        "Pret Hong Kong",
+        "机场专页两款点心",
+        "Airport cookie and pastry selections"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_allergen_matrix",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Pret 官方指南｜机场专页两款点心",
+      "title_en": "Pret Hong Kong · Airport cookie and pastry selections",
+      "summary_zh": "香港指南机场厨房、25号和6号登机口专页中，两款精选点心均列奶、蛋、小麦和大豆，King of Cookies 另列燕麦和斯佩耳特小麦。",
+      "summary_en": "The page specific to Airport Kitchen and gates 25 and 6 flags milk, egg, wheat and soy for both Queen of Pastries and King of Cookies. The cookie selection additionally names oats and spelt.",
+      "applicability": {
+        "who": "需要核对改配和过敏原的顾客",
+        "when": "下单前",
+        "conditions": [
+          "香港 Pret 官方指南 · 机场专页两款点心",
+          "仅限香港版本及所列服务"
+        ],
+        "limitations": [
+          "不能把组合标示套给每块点心或其他门店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“這盒屬於機場專頁哪一款？可以查單件標籤嗎？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which airport assortment is this? May I check the labels for individual pieces?”",
+        "Show staff in Chinese: \"這盒屬於機場專頁哪一款？可以查單件標籤嗎？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把组合标示套给每块点心或其他门店。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Pret 官方指南",
+        "venue_or_area_en": "Pret Hong Kong",
+        "source_scope": "allergen_matrix",
+        "item_zh": "机场专页两款点心",
+        "item_en": "Airport cookie and pastry selections",
+        "documented_components_zh": [
+          "机场限定页两款均列乳蛋、小麦、大豆",
+          "曲奇另列燕麦和斯佩耳特小麦",
+          "共用设备不能排除交叉接触"
+        ],
+        "show_staff_zh": "這盒屬於機場專頁哪一款？可以查單件標籤嗎？",
+        "staff_question_en": "Which airport assortment is this? May I check the labels for individual pieces?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "這盒屬於機場專頁哪一款",
+          "可以查單件標籤嗎"
+        ],
+        "when_zh": "下单前",
+        "pdf_page": 18,
+        "guide_version": "HK November 2026 V1",
+        "store_shared_equipment": true
+      },
+      "sources": [
+        {
+          "url": "https://assets.ctfassets.net/4zu8gvmtwqss/3mkWug21cMViDpVt0dDRW7/c0985dc498b9a291f2afb6e361d66785/Allergen_Guide_HK_Christmas_Launch_Nov_2026_-_website_-_v2_chips.pdf",
+          "tier": "S1",
+          "publisher": "香港 Pret 官方指南",
+          "excerpt": "PDF 第18页。机场限定页两款均列乳蛋、小麦、大豆，曲奇另列燕麦和斯佩耳特小麦。"
+        },
+        {
+          "url": "https://www.pret.hk/en-HK/allergen-guide",
+          "tier": "S1",
+          "publisher": "Pret Hong Kong",
+          "excerpt": "香港门店提醒厨房和咖啡柜台不能保证无过敏原；指南说明设备共用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

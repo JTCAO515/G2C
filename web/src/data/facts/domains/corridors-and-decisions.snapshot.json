@@ -8,21 +8,796 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
-  "domain_sha256": "c6a57dea82d228f39f28e1dd10dd8a0793b40356a416a896b7e12c3aec5167e3",
-  "pack_count": 6,
-  "entry_count": 95,
+  "corpus_sha256": "dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94",
+  "domain_sha256": "f90451d217247b97abff0b2f429d4b3b868fa8d613a45cff0a8722050bcc4464",
+  "pack_count": 7,
+  "entry_count": 107,
   "latest_checked_on": "2026-12-30",
   "evidence_counts": {
-    "official_fact": 76,
+    "official_fact": 88,
     "community_experience": 19
   },
   "source_tier_counts": {
-    "S1": 68,
+    "S1": 80,
     "S2": 8,
     "S3": 19
   },
   "entries": [
+    {
+      "id": "cdx_a27.corridors_decisions.boat-rental",
+      "domain": "corridors_decisions",
+      "subtopic": "boat-rental",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港水上活动中心租艇与旅程遇黄雨的区别",
+      "title_en": "Boat hire versus outings under amber rain in Hong Kong",
+      "summary_zh": "上午7时黄雨警告下，租艇项目仍按中心报到规则，由职员视当地天气决定。旅程包括课程内的旅程取消。先确认交通及安全情况再行动。",
+      "summary_en": "With amber rain at 07:00, hire follows the centre’s reporting procedure and staff decide based on local conditions. Outings including course excursions are cancelled. Check safe access with the centre first.",
+      "applicability": {
+        "who": "康文署水上活动中心参加者",
+        "when": "上午7时黄色暴雨生效",
+        "conditions": [
+          "香港水上活动中心租艇与旅程遇黄雨的区别"
+        ],
+        "limitations": [
+          "报到不保证下水，不在危险情况下赶路。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "上午7时黄雨警告下，租艇项目仍按中心报到规则，由职员视当地天气决定。",
+        "旅程包括课程内的旅程取消。先确认交通及安全情况再行动。"
+      ],
+      "actionable_steps_en": [
+        "With amber rain at 07:00, hire follows the centre’s reporting procedure and staff decide based on local conditions.",
+        "Outings including course excursions are cancelled. Check safe access with the centre first."
+      ],
+      "pitfalls_or_warnings": [
+        "报到不保证下水，不在危险情况下赶路。"
+      ],
+      "structured_facts": {
+        "venue_zh": "康文署水上活动中心",
+        "venue_en": "LCSD Water Sports Centres",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港水上活动中心租艇与旅程遇黄雨的区别",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "check": "07:00",
+        "outing": "cancelled",
+        "hire": "staff decision"
+      },
+      "sources": [
+        {
+          "url": "https://www.lcsd.gov.hk/en/watersport/common/doc/wsc_users_guide_c.pdf#page=1",
+          "publisher": "香港康乐及文化事务署",
+          "tier": "S1",
+          "excerpt": "仍需到中心報到，活動進行與否，由中心 職員視乎當地的天氣情況而定。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a27.corridors_decisions.camp-name",
+      "domain": "corridors_decisions",
+      "subtopic": "camp-name",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荃锦营地预报转差，能让朋友顶替吗？",
+      "title_en": "Can another camper take a Tsuen Kam booking?",
+      "summary_zh": "名额不能转让，申请人须在营地且姓名与入营证件相符。改日期、营位或申请人须取消原预约再申请，可网上或亲到服务处取消。晚于入营前一天18时取消可能停约90天。",
+      "summary_en": "Bookings cannot be transferred. The applicant must attend with matching ID. To change the date, pitch or applicant, cancel online or in person at the service office and reapply. Cancelling after 18:00 on the day before arrival may suspend booking privileges for 90 days.",
+      "applicability": {
+        "who": "营地申请人",
+        "when": "仅天气预报变化、仍未关闭",
+        "conditions": [
+          "荃锦营地预报转差，能让朋友顶替吗？"
+        ],
+        "limitations": [
+          "不承诺取消后立即抢回同一营位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "名额不能转让，申请人须在营地且姓名与入营证件相符。",
+        "个人改日期、营位或申请人须取消确认单再申请，可网上或亲到服务处取消。"
+      ],
+      "actionable_steps_en": [
+        "Bookings cannot be transferred. The applicant must attend with matching ID.",
+        "For a voluntary change of date, pitch or applicant, cancel online or at the service office and reapply."
+      ],
+      "pitfalls_or_warnings": [
+        "晚于入营前一天18时取消可能停约90天，取消后不保证能重新订到同一营位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "荃锦营地",
+        "venue_en": "Tsuen Kam Campsite",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "荃锦营地预报转差，能让朋友顶替吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "transfer": false,
+        "applicant_present": true,
+        "new_application": true
+      },
+      "sources": [
+        {
+          "url": "https://www.camping.gov.hk/tc/notes.php",
+          "publisher": "香港渔农自然护理署",
+          "tier": "S1",
+          "excerpt": "應取消已獲確認的預約，並重新遞交申請"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a27.corridors_decisions.camp-rebook",
+      "domain": "corridors_decisions",
+      "subtopic": "camp-rebook",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荃锦营地因风雨关闭后能直接顺延吗？",
+      "title_en": "Does a closed Tsuen Kam campsite roll a stay forward?",
+      "summary_zh": "红雨、黑雨或三号或以上风球触发当天余下时间关闭，按指示尽快离营。当天预约自动取消，须重新预约。营地在安全条件下于第二个历日重开，另核实际开放及余位。",
+      "summary_en": "Red or black rain or cyclone signal 3 or higher closes the campsite for the rest of the day. Leave promptly as instructed. All bookings for that day are cancelled. The site reopens on the second calendar day if safe. Check availability and book again.",
+      "applicability": {
+        "who": "已约露营者",
+        "when": "天气关闭时",
+        "conditions": [
+          "荃锦营地因风雨关闭后能直接顺延吗？"
+        ],
+        "limitations": [
+          "无自动顺延，不保证次日有位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按指示尽快离营，当天预约自动取消。",
+        "另核复开和余位，重新预约后再前往。"
+      ],
+      "actionable_steps_en": [
+        "Leave promptly as directed. Bookings for that day are cancelled.",
+        "Confirm reopening and availability and book again before returning."
+      ],
+      "pitfalls_or_warnings": [
+        "无自动顺延，不保证次日有位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "荃锦营地",
+        "venue_en": "Tsuen Kam Campsite",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "荃锦营地因风雨关闭后能直接顺延吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "auto_cancel": true,
+        "rollover": false
+      },
+      "sources": [
+        {
+          "url": "https://www.camping.gov.hk/tc/notes.php",
+          "publisher": "香港渔农自然护理署",
+          "tier": "S1",
+          "excerpt": "當天所有預約將自動取消，露營人士須重新預約"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a27.corridors_decisions.circus-switch",
+      "domain": "corridors_decisions",
+      "subtopic": "circus-switch",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "珠海长隆遇雨想把马戏换到明天",
+      "title_en": "Moving a Zhuhai Chimelong circus visit because of rain",
+      "summary_zh": "2022年11月7日起使用的常规马戏门票预订成功后不能直接改日期、使用人或场次。查有无官方调整。个人变更先核退票条件和新场余位，再退订重买。",
+      "summary_en": "Regular circus tickets for use from 7 November 2022 cannot be switched directly to another date, guest or showtime. Check show notices first. For a voluntary change verify refund terms and new availability before cancelling and rebooking.",
+      "applicability": {
+        "who": "马戏购票者",
+        "when": "天气预报变化但未官宣停演时",
+        "conditions": [
+          "珠海长隆遇雨想把马戏换到明天"
+        ],
+        "limitations": [
+          "不保证免手续费，不套用到特殊停演公告。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "2022年11月7日起使用的常规马戏门票预订成功后不能直接改日期、使用人或场次。",
+        "查有无官方调整。个人变更先核退票条件和新场余位，再退订重买。"
+      ],
+      "actionable_steps_en": [
+        "Regular circus tickets for use from 7 November 2022 cannot be switched directly to another date, guest or showtime.",
+        "Check show notices first. For a voluntary change verify refund terms and new availability before cancelling and rebooking."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证免手续费，不套用到特殊停演公告。"
+      ],
+      "structured_facts": {
+        "venue_zh": "珠海长隆",
+        "venue_en": "Chimelong Zhuhai",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "珠海长隆遇雨想把马戏换到明天",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "effective_from": "2022-11-07",
+        "direct_change": false,
+        "fee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/zh/question/?from=zh-acting-circus",
+          "publisher": "长隆旅游度假区",
+          "tier": "S1",
+          "excerpt": "如需更改使用人、使用日期或马戏场次等，建议退票后重新预订"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a27.corridors_decisions.coach-cancel",
+      "domain": "corridors_decisions",
+      "subtopic": "coach-cancel",
+      "cities": [
+        "hongkong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港澳快线暴雨时该等通知还是退改？",
+      "title_en": "HKMO Express coach cancellations in severe rain",
+      "summary_zh": "红黑暴雨、八号或以上风球等影响安全时，港澳快线可临时取消班次或站点。确认班车因此取消后，自当日起七个工作天内到原购票地或平台免费改签或退票。",
+      "summary_en": "Red or black rain and signal 8 or higher can trigger short-notice coach or stop cancellations. For an actual coach cancellation under this rule, use the original seller within seven working days from that day for a free change or refund.",
+      "applicability": {
+        "who": "港澳快线乘客",
+        "when": "天气影响安全时",
+        "conditions": [
+          "港澳快线暴雨时该等通知还是退改？"
+        ],
+        "limitations": [
+          "仅警告或停靠点变化不能推出整班取消，不适用于其他运营商。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "红黑暴雨、八号或以上风球等影响安全时，港澳快线可临时取消班次或站点。",
+        "确认班车因此取消后，自当日起七个工作天内到原购票地或平台免费改签或退票。"
+      ],
+      "actionable_steps_en": [
+        "Red or black rain and signal 8 or higher can trigger short-notice coach or stop cancellations.",
+        "For an actual coach cancellation under this rule, use the original seller within seven working days from that day for a free change or refund."
+      ],
+      "pitfalls_or_warnings": [
+        "仅警告或停靠点变化不能推出整班取消，不适用于其他运营商。"
+      ],
+      "structured_facts": {
+        "venue_zh": "港澳快线",
+        "venue_en": "HKMO Express",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "港澳快线暴雨时该等通知还是退改？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "working_days": 7,
+        "original_channel": true,
+        "cancelled_service_required": true
+      },
+      "sources": [
+        {
+          "url": "https://hkmoexpress.com/announcement/detail?newsId=2",
+          "publisher": "港澳快线",
+          "tier": "S1",
+          "excerpt": "持票人可於當日起七個工作天內到原購票地點/平台免費辦理改簽或退票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a27.corridors_decisions.concert-weather",
+      "domain": "corridors_decisions",
+      "subtopic": "concert-weather",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港乐开演前与演出途中出现恶劣天气怎么办？",
+      "title_en": "Storm warnings before and during an HK Phil concert",
+      "summary_zh": "若开演前三小时发出黑雨或八号及以上风球，港乐演出不按原计划举行，请查官网取消通知。演出中才发黑雨或八号风球，现场会宣布可选择离开或留下，演出继续。",
+      "summary_en": "If a black rain warning or signal 8 or higher is issued three hours before curtain, the concert will not proceed as scheduled. Check HK Phil’s cancellation notices. If black rain or signal 8 starts during the concert, patrons may leave or stay after an announcement. The performance continues.",
+      "applicability": {
+        "who": "港乐持票人",
+        "when": "天气警告生效时",
+        "conditions": [
+          "港乐开演前与演出途中出现恶劣天气怎么办？"
+        ],
+        "limitations": [
+          "不推断离席可退票、再次入场或获交通补偿。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "开演前三小时有黑雨或八号及以上风球时，查港乐官网取消通知。",
+        "演出中才发黑雨或八号风球，按现场宣布选择离开或留下。"
+      ],
+      "actionable_steps_en": [
+        "Check HK Phil’s cancellation notices if black rain or signal 8 or higher is issued three hours before curtain.",
+        "If black rain or signal 8 begins during the concert, follow the announcement and choose whether to leave or stay."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断离席可退票、再次入场或获交通补偿。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港管弦乐团",
+        "venue_en": "Hong Kong Philharmonic Orchestra",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "港乐开演前与演出途中出现恶劣天气怎么办？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "advance_check_hours": 3,
+        "during_show": "choice to leave or stay"
+      },
+      "sources": [
+        {
+          "url": "https://www.hkphil.org/what-s-on/tickets/special-announcement",
+          "publisher": "香港管弦乐团",
+          "tier": "S1",
+          "excerpt": "The HK Phil will post notifications of the cancellation on its website"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a27.corridors_decisions.cyclone-used",
+      "domain": "corridors_decisions",
+      "subtopic": "cyclone-used",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港故宫入馆后升八号风球，弹性票怎么办？",
+      "title_en": "Signal 8 after entering the Hong Kong Palace Museum",
+      "summary_zh": "开馆期间升八号或以上风球即闭馆。当天所有基本票及已使用的弹性时段票自受影响日起延长60日。保留原票，核对开放日后在有效期内凭原票入场。",
+      "summary_en": "The museum closes immediately on signal 8 or higher during opening hours. All basic tickets for the day and used flexible tickets gain 60 days from that date. Keep the ticket and check reopening before returning within validity.",
+      "applicability": {
+        "who": "已进馆访客",
+        "when": "八号或以上热带气旋信号",
+        "conditions": [
+          "香港故宫入馆后升八号风球，弹性票怎么办？"
+        ],
+        "limitations": [
+          "不推断未使用弹性票也获此延期，不含交通费处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "开馆期间升八号或以上风球即闭馆。当天所有基本票及已使用的弹性时段票自受影响日起延长60日。",
+        "保留原票，核对开放日后在有效期内凭原票入场。"
+      ],
+      "actionable_steps_en": [
+        "The museum closes immediately on signal 8 or higher during opening hours. All basic tickets for the day and used flexible tickets gain 60 days from that date.",
+        "Keep the ticket and check reopening before returning within validity."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断未使用弹性票也获此延期，不含交通费处理。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫入馆后升八号风球，弹性票怎么办？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "extra_days": 60,
+        "basic": "all for day",
+        "flexible": "used"
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/sc/visit/plan-your-visit",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "所有已使用的弹性时段门票有效期将由受天气影响当天起计延长60日"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a27.corridors_decisions.guangzhou-indoor",
+      "domain": "corridors_decisions",
+      "subtopic": "guangzhou-indoor",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州长隆入园后下雨，哪些备选在本园内？",
+      "title_en": "Which Guangzhou Chimelong rain options are inside my park?",
+      "summary_zh": "动物世界可先查考拉乐园和熊猫乐园，飞鸟乐园查夜行馆和奇妙精灵馆。欢乐世界另有四维影院等，雨停后在营业时间内再核室外设施。",
+      "summary_en": "Safari Park lists koalas and pandas indoors. Birds Park lists the nocturnal and magical creature exhibits. Paradise lists a 4D cinema. Confirm outdoor rides after rain during operating hours.",
+      "applicability": {
+        "who": "已入园亲子游客",
+        "when": "遇雨改线时",
+        "conditions": [
+          "广州长隆入园后下雨，哪些备选在本园内？"
+        ],
+        "limitations": [
+          "不承诺可跨园、项目在开或门票可改日。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "动物世界可先查考拉乐园和熊猫乐园，飞鸟乐园查夜行馆和奇妙精灵馆。",
+        "欢乐世界另有四维影院等，雨停后在营业时间内再核室外设施。"
+      ],
+      "actionable_steps_en": [
+        "Safari Park lists koalas and pandas indoors. Birds Park lists the nocturnal and magical creature exhibits.",
+        "Paradise lists a 4D cinema. Confirm outdoor rides after rain during operating hours."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺可跨园、项目在开或门票可改日。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州长隆旅游度假区",
+        "venue_en": "Chimelong Guangzhou",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "广州长隆入园后下雨，哪些备选在本园内？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "safari": [
+          "考拉乐园",
+          "熊猫乐园"
+        ],
+        "birds": [
+          "夜行馆",
+          "奇妙精灵馆"
+        ],
+        "paradise": "四维影院"
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/question/",
+          "publisher": "长隆旅游度假区",
+          "tier": "S1",
+          "excerpt": "飞鸟乐园（夜行馆、奇妙精灵馆）"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a27.corridors_decisions.hubei-closure",
+      "domain": "corridors_decisions",
+      "subtopic": "hubei-closure",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉周边暴雨闭园，酒店和门票怎么协商？",
+      "title_en": "A rain closure affecting a Wuhan day trip and hotel",
+      "summary_zh": "湖北文旅厅建议保留预警、闭园公告、订单及支付凭证，向酒店、平台或景区协商未发生费用退款或延期。协商不成可联系12345或12315请求协调。",
+      "summary_en": "Hubei’s tourism department recommends keeping warnings, closure notices, orders and receipts. Ask each provider about unused costs or postponement. If unresolved, seek coordination via 12345 or 12315.",
+      "applicability": {
+        "who": "武汉及湖北境内游客",
+        "when": "极端天气预警等导致行程取消",
+        "conditions": [
+          "武汉周边暴雨闭园，酒店和门票怎么协商？"
+        ],
+        "limitations": [
+          "仅转述主管部门办事建议，不认定个案或承诺全退。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "湖北文旅厅建议保留预警、闭园公告、订单及支付凭证，向酒店、平台或景区协商未发生费用退款或延期。",
+        "协商不成可联系12345或12315请求协调。"
+      ],
+      "actionable_steps_en": [
+        "Hubei’s tourism department recommends keeping warnings, closure notices, orders and receipts. Ask each provider about unused costs or postponement.",
+        "If unresolved, seek coordination via 12345 or 12315."
+      ],
+      "pitfalls_or_warnings": [
+        "仅转述主管部门办事建议，不认定个案或承诺全退。"
+      ],
+      "structured_facts": {
+        "venue_zh": "湖北省文旅行程",
+        "venue_en": "Travel in Hubei",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "武汉周边暴雨闭园，酒店和门票怎么协商？",
+        "notice_date": "2026-09-04",
+        "source_dates": [
+          {
+            "notice_date": "2026-09-04",
+            "page_date": "2026-09-04"
+          }
+        ],
+        "scope": "湖北省",
+        "coordination": [
+          "12345",
+          "12315"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hubei.gov.cn/hdjl/lxgs/202609/t20260904_6008044.shtml",
+          "publisher": "湖北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "保留气象预警、景区闭园公告、订单和支付凭证"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a27.corridors_decisions.pujiang-refund",
+      "domain": "corridors_decisions",
+      "subtopic": "pujiang-refund",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "雨天想退随申行十六铺游船票",
+      "title_en": "Rain and a Shiliupu cruise booked through Suishenxing",
+      "summary_zh": "随申行浦江游览日航、夜游退款条件为未使用、未激活、未过期。先核订单状态，预约二维码须以取票码和下单手机号兑换，不能仅凭未上船判断。",
+      "summary_en": "The Suishenxing FAQ requires day or night cruise tickets to be unused, unactivated and unexpired for refunds. Check order status. The boarding QR uses the pickup code and booking phone number. Missing the boat alone does not establish eligibility.",
+      "applicability": {
+        "who": "随申行购票人",
+        "when": "天气影响个人计划时",
+        "conditions": [
+          "雨天想退随申行十六铺游船票"
+        ],
+        "limitations": [
+          "未说明兑换是否即激活，也不替代船方临时停航规定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "随申行浦江游览日航、夜游退款条件为未使用、未激活、未过期。",
+        "先核订单状态，预约二维码须以取票码和下单手机号兑换，不能仅凭未上船判断。"
+      ],
+      "actionable_steps_en": [
+        "The Suishenxing FAQ requires day or night cruise tickets to be unused, unactivated and unexpired for refunds.",
+        "Check order status. The boarding QR uses the pickup code and booking phone number. Missing the boat alone does not establish eligibility."
+      ],
+      "pitfalls_or_warnings": [
+        "未说明兑换是否即激活，也不替代船方临时停航规定。"
+      ],
+      "structured_facts": {
+        "venue_zh": "十六铺浦江游览",
+        "venue_en": "Shiliupu Huangpu River cruises",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "雨天想退随申行十六铺游船票",
+        "notice_date": "2025-02-07",
+        "source_dates": [
+          {
+            "notice_date": "2025-02-07",
+            "page_date": "2025-02-07"
+          }
+        ],
+        "unused": true,
+        "unactivated": true,
+        "unexpired": true,
+        "exchange_is_activation": null
+      },
+      "sources": [
+        {
+          "url": "https://jtw.sh.gov.cn/zsk/20250207/41c7395639a94fee90bc53415e4d6b1d.html",
+          "publisher": "上海市交通委员会",
+          "tier": "S1",
+          "excerpt": "门票未使用、未激活、未过期可操作退款"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a27.corridors_decisions.rail-clearance",
+      "domain": "corridors_decisions",
+      "subtopic": "rail-clearance",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港铁路博物馆风球降级后还值得折返吗？",
+      "title_en": "Returning to Hong Kong Railway Museum after a cyclone downgrade",
+      "summary_zh": "八号或以上信号取消或降至三号或以下，距正常闭馆至少三小时且条件允许，才会在两小时内恢复。不足三小时则当天不再开放，核实后再出发。",
+      "summary_en": "After signal 8 or higher clears or drops to 3 or below, service resumes within two hours if conditions permit and at least three hours remain. With less than three hours left the museum stays closed for the day. Check before travelling.",
+      "applicability": {
+        "who": "大埔访客",
+        "when": "八号或以上风球解除后",
+        "conditions": [
+          "香港铁路博物馆风球降级后还值得折返吗？"
+        ],
+        "limitations": [
+          "不按香港故宫的开馆阈值计算。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "八号或以上信号取消或降至三号或以下，距正常闭馆至少三小时且条件允许，才会在两小时内恢复。",
+        "不足三小时则当天不再开放，核实后再出发。"
+      ],
+      "actionable_steps_en": [
+        "After signal 8 or higher clears or drops to 3 or below, service resumes within two hours if conditions permit and at least three hours remain.",
+        "With less than three hours left the museum stays closed for the day. Check before travelling."
+      ],
+      "pitfalls_or_warnings": [
+        "不按香港故宫的开馆阈值计算。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港铁路博物馆",
+        "venue_en": "Hong Kong Railway Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港铁路博物馆风球降级后还值得折返吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "minimum_remaining_hours": 3,
+        "conditional_restart_hours": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.heritagemuseum.gov.hk/en/branch_museum/railway.html",
+          "publisher": "香港文化博物馆",
+          "tier": "S1",
+          "excerpt": "If less than 3 hours remain until closing, the Museum will remain closed for the rest of the day."
+        }
+      ]
+    },
+    {
+      "id": "cdx_a27.corridors_decisions.rain-not-used",
+      "domain": "corridors_decisions",
+      "subtopic": "rain-not-used",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港故宫黑雨下的未用基本票",
+      "title_en": "Unused Hong Kong Palace Museum basic tickets during black rain",
+      "summary_zh": "黑雨在开馆前生效则暂不开，开馆后生效则馆内有限服务、户外暂停。未用即日基本票自受影响当日起延长60日，保留原票。弹性时段票不适用。",
+      "summary_en": "Black rain before opening delays access. After opening the museum offers limited indoor service and suspends outdoor activities. Keep the original unused basic ticket for that day. Validity extends 60 days from the affected date. Flexible tickets are excluded.",
+      "applicability": {
+        "who": "两类票持有人",
+        "when": "黑色暴雨警告生效时",
+        "conditions": [
+          "香港故宫黑雨下的未用基本票"
+        ],
+        "limitations": [
+          "不套用到已使用基本票或八号风球。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "黑雨在开馆前生效则暂不开，开馆后生效则馆内有限服务、户外暂停。",
+        "未用即日基本票自受影响当日起延长60日，保留原票。弹性时段票不适用。"
+      ],
+      "actionable_steps_en": [
+        "Black rain before opening delays access. After opening the museum offers limited indoor service and suspends outdoor activities.",
+        "Keep the original unused basic ticket for that day. Validity extends 60 days from the affected date. Flexible tickets are excluded."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用到已使用基本票或八号风球。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫黑雨下的未用基本票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "extra_days": 60,
+        "unused_only": true,
+        "flexible": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/sc/visit/plan-your-visit",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "未经使用的即日基本门票有效期将由受天气影响当天起计延长60日"
+        }
+      ]
+    },
     {
       "id": "cdx_a7.corridors_decisions.border-night-buses",
       "domain": "corridors_decisions",
@@ -3024,7 +3799,7 @@
         "在12306重新核对车次、停站和接驳时间。"
       ],
       "actionable_steps_en": [
-        "confirm your train, stops and onward connection in 12306."
+        "Confirm your train, stops and onward connection in 12306."
       ],
       "pitfalls_or_warnings": [
         "旧行程截图不能证明当前停站。"

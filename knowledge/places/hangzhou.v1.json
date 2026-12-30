@@ -1091,6 +1091,208 @@
       }
     },
     {
+      "id": "pl_hz_hangzhou_w11r_fahzu_yuhang",
+      "city": "hangzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "浙大一院余杭院区国际医疗中心",
+      "name_en": "FAHZU International Healthcare Center, Yuhang Campus",
+      "aliases_zh": [
+        "浙江大学医学院附属第一医院余杭院区国际医疗中心"
+      ],
+      "aliases_en": [],
+      "address_zh": "杭州市余杭区文一西路1367号，余杭院区总部一期1号楼",
+      "address_en": "Building 1, Headquarters Phase I, 1367 Wenyi West Road, Yuhang, Hangzhou",
+      "address_source": "official",
+      "district_zh": "余杭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://en.zy91.com/department/Medical_Care"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://en.zy91.com/department/Medical_Care",
+        "https://www.zy91.com/about/location_info/194/10",
+        "https://www.zy91.com/index.php/content/default2/153/10112"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国际医疗中心在余杭院区一期1号楼，可先英语预约。",
+      "intro_short_en": "Ask about an appointment in English at Yuhang Phase I, Building 1.",
+      "intro_long_zh": "国际医疗中心在余杭院区一期1号楼，可先英语预约。院方列英语团队和预约电话。英文表单为联系请求，需等院方确认院区和时段。",
+      "intro_long_en": "Ask about an appointment in English at Yuhang Phase I, Building 1. The center lists English-speaking staff. A submitted contact form still needs a reply confirming the campus and time.",
+      "services_zh": "国际医疗中心在余杭院区一期1号楼，可先英语预约。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hz_hangzhou_w11r_srrsh_qingchun",
+      "city": "hangzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "浙大邵逸夫医院庆春院区国际医疗中心",
+      "name_en": "Sir Run Run Shaw Hospital International Medical Center, Qingchun Campus",
+      "aliases_zh": [
+        "浙江大学医学院附属邵逸夫医院庆春院区国际医疗中心"
+      ],
+      "aliases_en": [],
+      "address_zh": "杭州市上城区庆春东路3号，邵逸夫医院6号楼11楼",
+      "address_en": "Floor 11, Building 6, 3 Qingchun East Road, Shangcheng, Hangzhou",
+      "address_source": "official",
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.srrsh.com/articleInfo/128"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.srrsh.com/articleInfo/128",
+        "https://www.srrsh.com/abouts",
+        "https://www.srrsh.com/articleInfo/137"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "庆春东路国际门诊可询问英语接待与延时预约。",
+      "intro_short_en": "Ask about English assistance and evening bookings at the Qingchun site.",
+      "intro_long_zh": "庆春东路国际门诊可询问英语接待与延时预约。2024年中心介绍列预约邮箱 isc@srrsh.com。先核夜间或周末日期，勿套用普通门诊时间。",
+      "intro_long_en": "Ask about English assistance and evening bookings at the Qingchun site. The 2024 guide gives isc@srrsh.com. Check the actual evening or weekend session before travelling.",
+      "services_zh": "庆春东路国际门诊可询问英语接待与延时预约。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hz_hangzhou_w15a_fan_museum",
+      "city": "hangzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "中国扇博物馆",
+      "name_en": "China Fan Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "杭州市拱墅区小河路450号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "拱墅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gongshu.gov.cn/col/col1229602407/art/2026/art_485cf2af008c490780daadcb310703ce.html",
+        "https://www.gongshu.gov.cn/col/col1228917/art/2026/art_3c3a7e447f18444eac1db6439a77399d.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "小河路450号的扇文化专题馆，藏有孔雀羽扇。",
+      "intro_short_en": "A fan collection on Xiaohe Road with peacock-feather fans.",
+      "intro_long_zh": "小河路450号的扇文化专题馆，藏有孔雀羽扇。中国伞博物馆另在小河路336号，做扇体验是否开课须另查。",
+      "intro_long_en": "A fan collection on Xiaohe Road with peacock-feather fans. The umbrella museum is at 336. Confirm any fan-making sessions separately.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hz_hangzhou_w15a_umbrella_museum",
+      "city": "hangzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "中国伞博物馆",
+      "name_en": "China Umbrella Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "杭州市拱墅区小河路336号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "拱墅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gongshu.gov.cn/col/col1229602407/art/2026/art_485cf2af008c490780daadcb310703ce.html",
+        "https://www.gongshu.gov.cn/col/col1228917/art/2026/art_3c3a7e447f18444eac1db6439a77399d.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "油纸伞专题收藏，和刀剪剑博物馆同门牌。",
+      "intro_short_en": "An umbrella collection sharing a street number with the blade museum.",
+      "intro_long_zh": "油纸伞专题收藏，和刀剪剑博物馆同门牌。告诉同行人要找中国伞博物馆，先查馆方当期展品及活动。",
+      "intro_long_en": "An umbrella collection sharing a street number with the blade museum. Specify 中国伞博物馆 when meeting and check the current display and activities.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_hz_hangzhou_westlake_66",
       "city": "hangzhou",
       "category": "shopping",

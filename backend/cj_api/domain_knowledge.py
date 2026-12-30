@@ -42,7 +42,7 @@ SHANGHAI_TZ = ZoneInfo('Asia/Shanghai')
 VALID_EVIDENCE_LEVELS: frozenset[str] = frozenset(('official_fact', 'community_experience'))
 MAX_QUERY_CHARS = 512
 MAX_QUERY_TERMS = 64
-MAX_LIMIT = 3000
+MAX_LIMIT = 5000
 
 _TIER_RANK: dict[str, int] = {'S1': 3, 'S2': 2, 'S3': 1}
 _CONFIDENCE_RANK: dict[str, int] = {'high': 3, 'medium': 2, 'low': 1}
@@ -209,6 +209,30 @@ _CITY_ALIASES: dict[str, str] = {
     'zhenjiang': 'zhenjiang', '镇江': 'zhenjiang',
     'changzhou': 'changzhou', '常州': 'changzhou',
     'nantong': 'nantong', '南通': 'nantong',
+    # Wave-3 / Codex R7 & KB40 newly covered cities (23)
+    'chizhou': 'chizhou', '池州': 'chizhou',
+    'ezhou': 'ezhou', '鄂州': 'ezhou',
+    'fenghuang': 'fenghuang', '凤凰': 'fenghuang',
+    'ganzhou': 'ganzhou', '赣州': 'ganzhou',
+    'hejing': 'hejing', '和静': 'hejing',
+    'hulunbuir': 'hulunbuir', '呼伦贝尔': 'hulunbuir',
+    'huzhou': 'huzhou', '湖州': 'huzhou',
+    'jieyang': 'jieyang', '揭阳': 'jieyang',
+    'jinhua': 'jinhua', '金华': 'jinhua',
+    'langzhong': 'langzhong', '阆中': 'langzhong',
+    'medog': 'medog', 'motuo': 'medog', '墨脱': 'medog',
+    'nagqu': 'nagqu', 'naqu': 'nagqu', '那曲': 'nagqu',
+    'shaoguan': 'shaoguan', '韶关': 'shaoguan',
+    'shigatse': 'shigatse', 'rikaze': 'shigatse', 'xigaze': 'shigatse', '日喀则': 'shigatse',
+    'tengchong': 'tengchong', '腾冲': 'tengchong',
+    'weifang': 'weifang', '潍坊': 'weifang',
+    'wuqia': 'wuqia', 'ulugqat': 'wuqia', '乌恰': 'wuqia',
+    'wuyuan': 'wuyuan', '婺源': 'wuyuan',
+    'xuzhou': 'xuzhou', '徐州': 'xuzhou',
+    'yangjiang': 'yangjiang', '阳江': 'yangjiang',
+    'yanji': 'yanji', '延吉': 'yanji',
+    'zayu': 'zayu', 'chayu': 'zayu', '察隅': 'zayu',
+    'zunyi': 'zunyi', '遵义': 'zunyi',
     'hong_kong': 'hong_kong', 'hongkong': 'hong_kong', 'hong kong': 'hong_kong',
     'hk': 'hong_kong', '香港': 'hong_kong',
     'macau': 'macau', 'macao': 'macau', 'mo': 'macau', '澳门': 'macau', '澳門': 'macau',
@@ -233,26 +257,32 @@ _REGION_CITY_SETS: dict[str, frozenset[str]] = {
         'hong_kong', 'macau', 'guangzhou', 'shenzhen', 'zhuhai',
         'foshan', 'dongguan', 'zhongshan', 'huizhou', 'jiangmen', 'zhaoqing',
     )),
-    'hubei': frozenset(('hubei', 'wuhan')),
-    '湖北': frozenset(('hubei', 'wuhan')),
+    'hubei': frozenset(('hubei', 'wuhan', 'ezhou')),
+    '湖北': frozenset(('hubei', 'wuhan', 'ezhou')),
     'yangtze_delta': frozenset((
         'shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wenzhou', 'zhoushan',
         'hefei', 'jiaxing', 'ningbo', 'shaoxing', 'tongxiang', 'wuzhen',
         'wuxi', 'yangzhou', 'zhenjiang', 'changzhou', 'nantong',
+        'chizhou', 'huzhou', 'jinhua', 'xuzhou',
     )),
     '长三角': frozenset((
         'shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wenzhou', 'zhoushan',
         'hefei', 'jiaxing', 'ningbo', 'shaoxing', 'tongxiang', 'wuzhen',
         'wuxi', 'yangzhou', 'zhenjiang', 'changzhou', 'nantong',
+        'chizhou', 'huzhou', 'jinhua', 'xuzhou',
     )),
     'xinjiang': frozenset((
         'urumqi', 'kashgar', 'altay', 'burqin', 'fukang',
         'horgos', 'alashankou', 'yili', 'yining', 'turpan',
+        'hejing', 'wuqia',
     )),
     '新疆': frozenset((
         'urumqi', 'kashgar', 'altay', 'burqin', 'fukang',
         'horgos', 'alashankou', 'yili', 'yining', 'turpan',
+        'hejing', 'wuqia',
     )),
+    'tibet': frozenset(('tibet', 'lhasa', 'shigatse', 'medog', 'nagqu', 'zayu')),
+    '西藏': frozenset(('tibet', 'lhasa', 'shigatse', 'medog', 'nagqu', 'zayu')),
     'qinghai': frozenset(('xining', 'haixi', 'chaka')),
     '青海': frozenset(('xining', 'haixi', 'chaka')),
     'gansu': frozenset((

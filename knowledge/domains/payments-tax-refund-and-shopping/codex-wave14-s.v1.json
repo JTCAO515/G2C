@@ -1,0 +1,798 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave14-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s15.payments_tax_shopping.pricing-unit",
+      "domain": "payments_tax_shopping",
+      "subtopic": "pricing_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "礼品价签只写数字，按盒还是按重量",
+      "title_en": "Is the gift price per box or by weight?",
+      "summary_zh": "商品要标品名、价格和计价单位。不同产地、等级或规格导致价差时应分别标示。",
+      "summary_en": "A price tag should identify the item, price and charging unit. Distinct prices for grades, origins or sizes need distinguishable labels.",
+      "applicability": {
+        "who": "中国大陆购物的境外游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "适用2022年7月1日起的明码标价规定"
+        ],
+        "limitations": [
+          "没有单位时不能自行按整袋、整盒或某个重量推算。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问「这个价格按什么单位算？」",
+        "确认选中规格和计费数量后再核总价。"
+      ],
+      "actionable_steps_en": [
+        "Ask which unit the price covers.",
+        "Check your chosen size and billable quantity before agreeing to the total."
+      ],
+      "pitfalls_or_warnings": [
+        "没有单位时不能自行按整袋、整盒或某个重量推算。"
+      ],
+      "structured_facts": {
+        "required": [
+          "品名",
+          "价格",
+          "计价单位"
+        ],
+        "rule": "第7条"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html",
+          "publisher": "市场监管总局令第56号",
+          "tier": "S1",
+          "excerpt": "第六至八、十一、十六至十八条列计价、比较与赠品标示要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "required",
+        "rule"
+      ],
+      "tags": [
+        "价签",
+        "计价单位",
+        "unit price"
+      ]
+    },
+    {
+      "id": "cdx_s15.payments_tax_shopping.pricing-addons",
+      "domain": "payments_tax_shopping",
+      "subtopic": "pricing_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "礼盒标价之外的配送、搬运费怎么核对",
+      "title_en": "Checking delivery charges added to a gift price",
+      "summary_zh": "有偿配送、搬运等附带服务须明示项目、内容和价格或计价办法。其他企业提供时应明显区分或说明。",
+      "summary_en": "Paid extras such as delivery or handling require a stated scope and price or calculation method. Third-party services should be identified separately.",
+      "applicability": {
+        "who": "中国大陆购物的境外游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "适用2022年7月1日起的明码标价规定"
+        ],
+        "limitations": [
+          "独立承运商可能另行报价，不能认定运输必然免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问清实际提供方和计费方式。",
+        "结账有未标费用时索要明细，核实后再决定。"
+      ],
+      "actionable_steps_en": [
+        "Ask who provides each extra and how it is priced.",
+        "Request a breakdown of unlisted charges before deciding."
+      ],
+      "pitfalls_or_warnings": [
+        "独立承运商可能另行报价，不能认定运输必然免费。"
+      ],
+      "structured_facts": {
+        "services": [
+          "配送",
+          "搬运"
+        ],
+        "rule": "第8、11条"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html",
+          "publisher": "市场监管总局令第56号",
+          "tier": "S1",
+          "excerpt": "第六至八、十一、十六至十八条列计价、比较与赠品标示要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "services",
+        "rule"
+      ],
+      "tags": [
+        "包装配送",
+        "附带服务",
+        "delivery fees"
+      ]
+    },
+    {
+      "id": "cdx_s15.payments_tax_shopping.pricing-comparison",
+      "domain": "payments_tax_shopping",
+      "subtopic": "pricing_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "划掉的原价就是这家店昨天的售价吗",
+      "title_en": "Is a crossed-out price yesterday’s selling price?",
+      "summary_zh": "未注明比较价详情时，比较价一般不得高于同一经营者该场所前七日最低成交价。期间没有交易时看此前最后成交价。对比厂商建议零售价则须明确标明。",
+      "summary_en": "An unexplained comparison price must not exceed the same seller’s lowest sale there in the previous seven days, or the last earlier sale if none. Comparisons against a recommended retail price must say so.",
+      "applicability": {
+        "who": "中国大陆购物的境外游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "适用2022年7月1日起的明码标价规定"
+        ],
+        "limitations": [
+          "没有卖家实际成交记录，不能判定优惠是否真实或是否最低价。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查比较价标签和促销条件。",
+        "向店员确认比较对象，别把建议零售价当作实际成交记录。"
+      ],
+      "actionable_steps_en": [
+        "Read the comparison label and offer conditions.",
+        "Ask about the baseline. A recommended price is not proof of a sale."
+      ],
+      "pitfalls_or_warnings": [
+        "没有卖家实际成交记录，不能判定优惠是否真实或是否最低价。"
+      ],
+      "structured_facts": {
+        "lookback_days": 7,
+        "no_sale": "此前最后成交价",
+        "rule": "第16条"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html",
+          "publisher": "市场监管总局令第56号",
+          "tier": "S1",
+          "excerpt": "第六至八、十一、十六至十八条列计价、比较与赠品标示要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "lookback_days",
+        "no_sale",
+        "rule"
+      ],
+      "tags": [
+        "划线价",
+        "厂商建议零售价",
+        "reference price"
+      ]
+    },
+    {
+      "id": "cdx_s15.payments_tax_shopping.pricing-gift",
+      "domain": "payments_tax_shopping",
+      "subtopic": "pricing_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "满额礼物写着价值多少，能当现金折扣算吗",
+      "title_en": "Is an advertised free gift worth a cash discount?",
+      "summary_zh": "赠品须标明品名和数量。若标价格或价值，依据是同一经营场所当时的销售价。",
+      "summary_en": "A promotion should identify the gift and quantity. A stated value is based on its current selling price at that same outlet.",
+      "applicability": {
+        "who": "中国大陆购物的境外游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "适用2022年7月1日起的明码标价规定"
+        ],
+        "limitations": [
+          "标示价值不等于可折现或二手市场价格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对赠品名称、数量和条件。",
+        "若要比较优惠，问同店当前售价及是否真有减价选项。"
+      ],
+      "actionable_steps_en": [
+        "Check the gift name, quantity and conditions.",
+        "Ask for the outlet’s current price and whether any actual discount option exists."
+      ],
+      "pitfalls_or_warnings": [
+        "标示价值不等于可折现或二手市场价格。"
+      ],
+      "structured_facts": {
+        "gift_labels": [
+          "品名",
+          "数量"
+        ],
+        "value": "同一经营场所当前销售价"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html",
+          "publisher": "市场监管总局令第56号",
+          "tier": "S1",
+          "excerpt": "第六至八、十一、十六至十八条列计价、比较与赠品标示要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "gift_labels",
+        "value"
+      ],
+      "tags": [
+        "赠品",
+        "promotional gift",
+        "赠品价值"
+      ]
+    },
+    {
+      "id": "cdx_s15.payments_tax_shopping.receipt-paid",
+      "domain": "payments_tax_shopping",
+      "subtopic": "receipt_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "礼物用了折扣，退货按发票还是实际付款",
+      "title_en": "Returning a discounted gift when the receipt differs",
+      "summary_zh": "通常按发票等凭证显示的价格一次退清。商家能证明实付价不同时按实际支付价格。",
+      "summary_en": "Where a return is due, the documented price is normally refunded in full. A different actual payment applies if the seller can demonstrate it.",
+      "applicability": {
+        "who": "中国大陆购物的境外游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "商家根据规定或约定应办理退货，实施条例自2024年7月1日起施行"
+        ],
+        "limitations": [
+          "单凭价格差异不能推断退货资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "留存购物凭证、优惠记录和实付记录。",
+        "请店方核对差异依据，再确认退款金额。"
+      ],
+      "actionable_steps_en": [
+        "Keep purchase proof, discounts and payment records.",
+        "Ask the seller to reconcile any discrepancy before confirming the amount."
+      ],
+      "pitfalls_or_warnings": [
+        "单凭价格差异不能推断退货资格。"
+      ],
+      "structured_facts": {
+        "default": "购货凭证显示金额",
+        "exception": "商家证明实际支付不同"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2024/art_0aea188276a44f0baf940ab95ee00e0a.html",
+          "publisher": "消费者权益保护法实施条例（市场监管总局）",
+          "tier": "S1",
+          "excerpt": "第十八条明确依法或依约退货时凭证金额和能证明实付差异的例外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "default",
+        "exception"
+      ],
+      "tags": [
+        "实付价",
+        "购物凭证",
+        "actual amount"
+      ]
+    },
+    {
+      "id": "cdx_s15.payments_tax_shopping.starbucks-buy",
+      "domain": "payments_tax_shopping",
+      "subtopic": "starbucks_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "外卡能买咖啡也能在门店买星礼卡吗",
+      "title_en": "Can I buy a mainland Starbucks gift card with a foreign card?",
+      "summary_zh": "大陆门店购星礼卡不接受境外银行发行的信用卡或借记卡直付。门店列有现金、微信及支付宝等方式。卡用于大陆指定门店。",
+      "summary_en": "Mainland stores exclude foreign-issued credit and debit cards for direct gift-card purchases. Listed alternatives include cash, WeChat and Alipay. Redemption is at participating mainland stores.",
+      "applicability": {
+        "who": "在中国大陆给亲友买礼物的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "大陆星巴克门店个人小额购卡"
+        ],
+        "limitations": [
+          "不套用饮品消费或境外星巴克产品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对受礼人所在地区和适用门店。",
+        "小额面对面购卡可问人民币现金，不默认钱包绑定外卡能过。"
+      ],
+      "actionable_steps_en": [
+        "Check where the recipient will redeem it.",
+        "Ask about RMB cash for a small in-person purchase. Do not assume a linked foreign card will work."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用饮品消费或境外星巴克产品。"
+      ],
+      "structured_facts": {
+        "direct_foreign_card": false,
+        "scope": "中国大陆指定门店"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/help/gift/",
+          "publisher": "星巴克中国星礼卡常见问题",
+          "tier": "S1",
+          "excerpt": "星礼卡问答区分门店与App购卡开票、支持的支付方式及余额保护条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "direct_foreign_card",
+        "scope"
+      ],
+      "tags": [
+        "星礼卡",
+        "Starbucks gift card"
+      ]
+    },
+    {
+      "id": "cdx_s15.payments_tax_shopping.starbucks-invoice",
+      "domain": "payments_tax_shopping",
+      "subtopic": "starbucks_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "星礼卡送人前，要留小票还是App订单",
+      "title_en": "Getting a Starbucks China gift-card invoice",
+      "summary_zh": "店内购卡或充值按小票指引申请电子发票。App购买电子卡或充值从星礼卡订单申请，电子发票寄至提供的邮箱。",
+      "summary_en": "Use receipt instructions for store purchases or reloads. For e-cards and reloads made in the app, request an invoice from the card order. It is sent by email.",
+      "applicability": {
+        "who": "在中国大陆给亲友买礼物的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "门店购卡、充值或官方App电子星礼卡订单"
+        ],
+        "limitations": [
+          "纸票邮寄需有效大陆地址，未确认海外寄送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存原渠道交易凭证。",
+        "需纸票可向400-820-6998咨询并提供有效大陆邮寄地址。"
+      ],
+      "actionable_steps_en": [
+        "Keep the original transaction record.",
+        "For paper invoicing contact 400-820-6998 with a valid mainland mailing address."
+      ],
+      "pitfalls_or_warnings": [
+        "纸票邮寄需有效大陆地址，未确认海外寄送。"
+      ],
+      "structured_facts": {
+        "in_store": "小票指引",
+        "in_app": "星礼卡订单",
+        "paper_address": "中国大陆"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/help/gift/",
+          "publisher": "星巴克中国星礼卡常见问题",
+          "tier": "S1",
+          "excerpt": "星礼卡问答区分门店与App购卡开票、支持的支付方式及余额保护条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "in_store",
+        "in_app",
+        "paper_address"
+      ],
+      "tags": [
+        "星礼卡发票",
+        "Starbucks China",
+        "充值"
+      ]
+    },
+    {
+      "id": "cdx_s15.payments_tax_shopping.starbucks-lost",
+      "domain": "payments_tax_shopping",
+      "subtopic": "starbucks_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "绑定过的实体星礼卡丢了还能保余额吗",
+      "title_en": "Lost a linked Starbucks China gift card?",
+      "summary_zh": "已绑定实体卡可申请余额保护。批准后余额转入账户中新生成的电子卡，原卡失效。申请非即时生效。",
+      "summary_en": "For a linked physical card request balance protection. On approval the remaining balance transfers to a new e-card and the old card stops working. Protection is not immediate.",
+      "applicability": {
+        "who": "在中国大陆给亲友买礼物的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "大陆实体星礼卡已绑定本人星享俱乐部账户后遗失"
+        ],
+        "limitations": [
+          "不记名卡不挂失，未绑定不保证余额可找回。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过官网登录绑定账户申请冻结转移，或找顾客服务。",
+        "核实批准状态，获批前损失由持卡人承担。"
+      ],
+      "actionable_steps_en": [
+        "Use the official site’s linked account or customer service to request protection.",
+        "Check approval. Earlier losses remain with the holder."
+      ],
+      "pitfalls_or_warnings": [
+        "不记名卡不挂失，未绑定不保证余额可找回。"
+      ],
+      "structured_facts": {
+        "requires": "遗失前绑定",
+        "approved": "余额转电子卡，原卡失效",
+        "instant": false
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/help/gift/",
+          "publisher": "星巴克中国星礼卡常见问题",
+          "tier": "S1",
+          "excerpt": "星礼卡问答区分门店与App购卡开票、支持的支付方式及余额保护条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "requires",
+        "approved",
+        "instant"
+      ],
+      "tags": [
+        "星礼卡遗失",
+        "余额保护",
+        "Starbucks Rewards"
+      ]
+    },
+    {
+      "id": "cdx_s15.payments_tax_shopping.gold-breakdown",
+      "domain": "payments_tax_shopping",
+      "subtopic": "gold_service",
+      "cities": [
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "一口价金饰和按克金饰怎么留下可比凭证",
+      "title_en": "Evidence for comparing flat-price and weight-based jewelry",
+      "summary_zh": "先区分整件定价和按克定价。把品名、材质纯度、克重、工费、总价落实到发票或收据，留好标签、证书与质保卡。",
+      "summary_en": "Separate per-piece and weight-based pricing. Ask for item name, material purity, weight, workmanship charges and total on the receipt. Keep the label, certificate and warranty card.",
+      "applicability": {
+        "who": "在新疆购买金饰的旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "按件或按克销售的金饰"
+        ],
+        "limitations": [
+          "折算仅供比较，不代表回购价、投资价值或金价行情。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对印记与标签，问清工费是否已含。",
+        "记录同纯度、同重量单位的最终总价后再比较。"
+      ],
+      "actionable_steps_en": [
+        "Compare markings and labels and ask whether labor is included.",
+        "Compare final prices on the same purity and weight basis."
+      ],
+      "pitfalls_or_warnings": [
+        "折算仅供比较，不代表回购价、投资价值或金价行情。"
+      ],
+      "structured_facts": {
+        "receipt": [
+          "名称",
+          "材质纯度",
+          "克重",
+          "工费",
+          "总价"
+        ],
+        "methods": [
+          "计件",
+          "计克"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://scjgj.xinjiang.gov.cn/xjaic/tzgg/202606/80a58cd97fa14468ba57b57683f1a7b3.shtml",
+          "publisher": "新疆维吾尔自治区市场监管局",
+          "tier": "S1",
+          "excerpt": "新疆市场监管部门提示核对一口价重量、工费、纯度及原始凭证。"
+        },
+        {
+          "url": "https://www.samr.gov.cn/xw/sj/art/2025/art_4d5688e376de4085b4214ddc375462a3.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "总局提示区分克重与一口价、核对印记及标识。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "receipt",
+        "methods"
+      ],
+      "tags": [
+        "一口价",
+        "工费",
+        "gold by weight"
+      ]
+    },
+    {
+      "id": "cdx_s15.payments_tax_shopping.dyson-evidence",
+      "domain": "payments_tax_shopping",
+      "subtopic": "dyson_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "卖家展示戴森注册截图，能当正品证明吗",
+      "title_en": "Does a Dyson registration screenshot authenticate a gift?",
+      "summary_zh": "戴森提醒非官方途径注册、声称享受保修或非正规凭证都不能保证真伪。售后会结合授权渠道和购买记录核实。",
+      "summary_en": "Dyson warns that unofficial registration, warranty promises or informal receipts do not authenticate an item. Service review considers authorized channels and purchase records.",
+      "applicability": {
+        "who": "在中国大陆给亲友买礼物的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "大陆销售渠道待核实的戴森产品"
+        ],
+        "limitations": [
+          "未凭序列号或报价判断真伪，也未确认海外维修。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向品牌核对销售渠道，索取正规购买记录。",
+        "核对包装印刷、标志和文件，不走陌生私信付款。"
+      ],
+      "actionable_steps_en": [
+        "Verify the sales channel with the brand and obtain purchase records.",
+        "Inspect printing, labels and documentation. Avoid private payment links."
+      ],
+      "pitfalls_or_warnings": [
+        "未凭序列号或报价判断真伪，也未确认海外维修。"
+      ],
+      "structured_facts": {
+        "checks": [
+          "授权渠道",
+          "购买记录",
+          "标志文件"
+        ],
+        "registration_alone_sufficient": false
+      },
+      "sources": [
+        {
+          "url": "https://www.dyson.cn/dyson-news-20260407",
+          "publisher": "戴森中国消费者提示",
+          "tier": "S1",
+          "excerpt": "戴森消费提示说明非官方注册、凭证与交易渠道风险。"
+        },
+        {
+          "url": "https://www.dyson.cn/dyson-news-20260602",
+          "publisher": "戴森中国售后说明",
+          "tier": "S1",
+          "excerpt": "品牌说明授权渠道和购买记录用于核实售后权益。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "checks",
+        "registration_alone_sufficient"
+      ],
+      "tags": [
+        "戴森",
+        "Dyson",
+        "授权渠道"
+      ]
+    },
+    {
+      "id": "cdx_s15.payments_tax_shopping.huawei-date",
+      "domain": "payments_tax_shopping",
+      "subtopic": "huawei_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "华为手机送人后保修日期对不上怎么办",
+      "title_en": "Checking a Huawei phone’s unexpected warranty date",
+      "summary_zh": "部分机型联网后建议等3–5天再查电子凭证。能证明实际售出或签收日期与凭证不同的，按实际日期起算。",
+      "summary_en": "For supported phones Huawei suggests checking again after 3–5 days online. Evidence of a different actual sale or delivery date can establish the starting date.",
+      "applicability": {
+        "who": "在中国大陆给亲友买礼物的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "大陆官方渠道普通非补贴手机，支持电子三包凭证"
+        ],
+        "limitations": [
+          "部分型号以联网使用日期预估，不据此判断是否二手。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "留存纸质或电子发票、签收记录。",
+        "凭证仍异常时到华为服务中心或通过950800核对。"
+      ],
+      "actionable_steps_en": [
+        "Keep invoices and delivery confirmation.",
+        "If dates still differ, check with a Huawei service center or 950800."
+      ],
+      "pitfalls_or_warnings": [
+        "部分型号以联网使用日期预估，不据此判断是否二手。"
+      ],
+      "structured_facts": {
+        "update_days": "3–5天后查询",
+        "proof": [
+          "发票",
+          "签收记录"
+        ],
+        "support": "950800"
+      },
+      "sources": [
+        {
+          "url": "https://consumer.huawei.com/cn/support/content/zh-cn15937870/",
+          "publisher": "华为中国终端服务",
+          "tier": "S1",
+          "excerpt": "电子凭证说明载明信息更新、凭证及客服渠道。"
+        },
+        {
+          "url": "https://consumer.huawei.com/cn/support/content/zh-cn15868840/",
+          "publisher": "华为手机产品服务政策",
+          "tier": "S1",
+          "excerpt": "手机服务政策规定有实际售出或签收证据时的日期处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "update_days",
+        "proof",
+        "support"
+      ],
+      "tags": [
+        "华为手机",
+        "电子三包凭证",
+        "Huawei"
+      ]
+    },
+    {
+      "id": "cdx_s15.payments_tax_shopping.huawei-fault",
+      "domain": "payments_tax_shopping",
+      "subtopic": "huawei_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大陆华为手机第十天出故障，能要求直接退款吗",
+      "title_en": "Huawei mainland phone fault on day ten",
+      "summary_zh": "大陆官方渠道线下售出日起、线上签收次日起，前七日符合条件可退换修。第八至十五日列同型号同规格换货或免费修理。",
+      "summary_en": "For eligible direct sales count from sale in store or the day after online receipt. The first seven days cover return, exchange or repair. Days 8–15 list like-for-like replacement or free repair.",
+      "applicability": {
+        "who": "在中国大陆给亲友买礼物的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "大陆官方渠道手机主机，经检测为非人为性能故障"
+        ],
+        "limitations": [
+          "不等同于无理由退换。授权第三方平台退换货找经销商，华为按政策提供保内维修。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核销售渠道、日期和故障类型。",
+        "向授权服务中心申请检测，按实际检测结论处理。"
+      ],
+      "actionable_steps_en": [
+        "Check seller, timing and fault type.",
+        "Request inspection from an authorized center before arranging service."
+      ],
+      "pitfalls_or_warnings": [
+        "不等同于无理由退换。授权第三方平台退换货找经销商，华为按政策提供保内维修。"
+      ],
+      "structured_facts": {
+        "first_week": [
+          "退",
+          "换",
+          "修"
+        ],
+        "days_8_15": [
+          "同型号同规格换货",
+          "免费修理"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://consumer.huawei.com/cn/support/content/zh-cn15868840/",
+          "publisher": "华为手机产品服务政策",
+          "tier": "S1",
+          "excerpt": "大陆手机政策区分自有与授权第三方渠道、七日与第八至十五日的非人为性能故障处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "first_week",
+        "days_8_15"
+      ],
+      "tags": [
+        "华为手机",
+        "经销商",
+        "Huawei service center"
+      ]
+    }
+  ]
+}

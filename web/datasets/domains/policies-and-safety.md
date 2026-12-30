@@ -7,14 +7,713 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/policies-and-safety.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `c16f8e9b685d86ff5775b1c280abccf45bd682880072270faf77ff31254455c4`
-- **Entries**: 104 (6 packs · 95 official_fact · 9 community_experience · S1=95, S2=0, S3=9)
+- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
+- **Domain SHA-256**: `01fe5d68f20ad035a8053cb44a0f12d7735d57f6f0e0a2a275e8437989e21066`
+- **Entries**: 156 (10 packs · 147 official_fact · 9 community_experience · S1=147, S2=0, S3=9)
 - **Latest checked**: 2026-12-30
 
 > **Scope & compliance notice**: Informational reference compiled from official notices — not formal legal or medical advice. Border admission is always at the discretion of immigration officers; emergencies: 110/120/119/12367.
 
-## Entries (104)
+## Entries (156)
+
+### Australian passport short of validity in Hong Kong or Macao (澳洲护照有效期短，在港澳能用急照加快续期吗)
+- **ID**: `cdx_r11.policies_safety.au-hk-validity` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong, macau
+- **Summary (EN)**: Australia’s Hong Kong consulate covers Macao too. Overlooking renewal or a six-month validity requirement generally does not qualify. For urgent travel after theft, loss or damage ask for an assessment.
+- **Summary (ZH)**: 澳大利亚驻港总领馆兼辖澳门。忘记续照或没检查目的地六个月有效期要求，通常不构成急照理由。急需出行且护照被盗、遗失或损坏可请馆方评估。
+- **Actionable steps**:
+  - Call +852 2827 8881. General consular hours are listed as weekdays 09:00–17:00. Passport applications require appointments.
+  - “Please check my eligibility. I’ll verify acceptance of a non-chip document with the transit and destination authorities.”
+- **Pitfalls / warnings**:
+  - 急照无电子芯片，部分国家不接受。不能推断能离境或过境。
+- **Sources**:
+  - [S1] 澳大利亚驻香港总领事馆: https://hongkong.consulate.gov.au/hkng/SRVAU_EmgPp.html
+  - [S1] 澳大利亚驻香港总领事馆: https://hongkong.consulate.gov.au/hkng/contact-us.html
+
+### The tour group is intact but its group visa is missing (全团仍同行但团体签证原件丢了，谁提供证明)
+- **ID**: `cdx_r11.policies_safety.cn-group-paper-lost` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For a lost, stolen or damaged group visa, China’s immigration guide lists a letter from the local receiving travel agency and a copy of the group visa for reissue. Ask the receiving agency to check its records.
+- **Summary (ZH)**: 团体签证遗失、被盗抢或损毁时，国家移民管理局补发指南列有当地接待旅行社的证明函件和团体签证复印件。由接待社先核实存档材料。
+- **Actionable steps**:
+  - Contact the local receiving agency and Exit-Entry. Explain whether any personal documents are missing too.
+  - “We’re staying together. It’s the group visa that is missing. Can you locate the copy on file and issue a supporting letter?”
+- **Pitfalls / warnings**:
+  - 复印件是申请材料，不能代替获准离境。无副本须由主管机关明确所需替代材料。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1791261/content.html
+
+### Leaving a mainland visa group early for urgent travel (持中国团体签证急需提前离团回国，什么材料能说明紧迫性)
+- **ID**: `cdx_r11.policies_safety.cn-group-separation-urgent` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: If you entered on a group visa and urgently need separate departure, request an explanation letter from the receiving travel agency. Present a transport ticket with confirmed date and seat to public security Exit-Entry for urgent examination.
+- **Summary (ZH)**: 持团体签证入境、急需办理分团离境的旅客，向接待旅行社索取说明函，并备日期和座位已确定的机、车或船票，向公安出入境申请及时受理审查。
+- **Actionable steps**:
+  - Have the receiving agency check the separation procedure and required documents with the authority first.
+  - “I have to leave early. What else should accompany the agency’s explanation and my confirmed ticket?”
+- **Pitfalls / warnings**:
+  - 加急受理不等于当日获准。不得自行脱团后再补手续。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1791261/content.html
+  - [S1] 国家移民管理局英文网: https://en.nia.gov.cn/n147423/n147478/n147715/c158249/content.html
+
+### Registering a foreign infant born in mainland China versus seeking a stay permit (在中国内地出生的外国婴儿，登记和申请停留证件材料有什么不同)
+- **ID**: `cdx_r11.policies_safety.cn-infant-stay-registration` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Within 60 days of birth, parents or an agent must register the foreign infant’s stay or residence with county-level or higher public security Exit-Entry where the parents stay or reside, with the birth certificate. For a stay permit also prepare the baby’s passport and both parents’ passports.
+- **Summary (ZH)**: 父母或代理人须在外国婴儿出生六十日内持出生证明，到父母停留居留地县级以上公安出入境机构办理停留或居留登记。需要继续停留并申请停留证件时，另备婴儿护照和父母双方护照。
+- **Actionable steps**:
+  - Ask about the registration deadline while awaiting the passport. Contact local Exit-Entry and the national mission separately.
+  - “The baby’s passport is pending. Which registration comes first and what must we add for the permit?”
+- **Pitfalls / warnings**:
+  - 不判定国籍，出生证明或领馆登记不能代替旅行证件。未获护照时及时询问登记手续。
+- **Sources**:
+  - [S1] 国家移民管理局·中华人民共和国出境入境管理法: https://www.nia.gov.cn/n794014/n1050181/n1050479/c1013311/content.html
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792656/content.html
+
+### Consulate kept the old passport during renewal in China (换新护照时领馆收走旧本，中国签证换发用什么证明)
+- **ID**: `cdx_r11.policies_safety.cn-old-book-retained` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: When renewal was due to impending expiry or full visa pages, submit the passport used for this entry when requesting a mainland visa change. If retained, provide a certificate from your country’s mission in China confirming collection of that passport.
+- **Summary (ZH)**: 因护照将到期或签证页用完换新本，申请内地普通签证换发时可提交本次入境用的护照。原件已被收回时，可用所属国驻华使领馆出具的收回证明。
+- **Actionable steps**:
+  - Ask the mission to identify the retained passport used for this entry. Confirm other documents with Exit-Entry.
+  - “The consulate retained my old passport. Can this letter support a visa change? How many entries remain?”
+- **Pitfalls / warnings**:
+  - 按原签证剩余有效入境次数办理，不自动增加次数、延长停留或保证获批。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1791261/content.html
+
+### Request temporary return of a passport held by Exit-Entry (护照由出入境收存，临时需要原件怎样申请)
+- **ID**: `cdx_r11.policies_safety.cn-temporary-retrieval` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: If public security Exit-Entry holds your passport during an application, you may request temporary return for a justified reason. Return it within the acceptance receipt’s validity so processing can continue.
+- **Summary (ZH)**: 签证证件申请期间护照由公安出入境收存，有正当理由可向该机关申请临时取回。取回后应在受理回执有效期内交还，以免影响办证。
+- **Actionable steps**:
+  - Explain the need to the original office. Check the receipt deadline, return location and any conflict with travel.
+  - “I need the original for a specific purpose. Can I temporarily retrieve it? What happens to my pending application if I leave soon?”
+- **Pitfalls / warnings**:
+  - 受理回执用于相应境内停居留证明，不能推断可凭其出境或带原件离境后再寄回。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741587/n1316094/n1355872/c1356497/content.html
+  - [S1] 国家移民管理局·中华人民共和国出境入境管理法: https://www.nia.gov.cn/n794014/n1050181/n1050479/c1013311/content.html
+
+### Can a parent apply for mainland visa reissue for a 15-year-old (孩子十五岁，中国签证补发能由家长代申请吗)
+- **ID**: `cdx_r11.policies_safety.cn-under16-proxy` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Mainland ordinary visa extension, change or reissue normally requires personal application. For a child under 16, relatives, inviters or qualified service agencies may submit on the child’s behalf. Verification still applies.
+- **Summary (ZH)**: 内地普通签证延期、换发或补发原则上本人办理。未满16周岁是允许亲属、邀请单位或个人、有关专门服务机构代申请的情形之一，仍须配合核查。
+- **Actionable steps**:
+  - Confirm relationship documents and attendance with Exit-Entry. Comply with interview notices.
+  - “Can I submit the visa reissue request for my 15-year-old? When must the child attend if interviewed?”
+- **Pitfalls / warnings**:
+  - 不等于免面谈，不适用于本国护照申请。已满16岁不能单靠这一年龄例外。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1791261/content.html
+
+### Estonian family seeking a first emergency document for an infant (爱沙尼亚家庭在中国出生的婴儿没有旧护照，能否问 ETD)
+- **ID**: `cdx_r11.policies_safety.ee-infant-etd` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing, nationwide
+- **Summary (EN)**: Estonia’s Beijing mission lists a child born abroad under one year old as a possible ETD case. The usual purpose is return to Estonia or a residence in another EU member state. Other destinations require exceptional consideration.
+- **Summary (ZH)**: 爱沙尼亚驻华使馆将境外出生且未满一岁的孩子列入可询问紧急旅行证件的情形。通常用于返爱沙尼亚或返回另一欧盟成员国的居住地，其他目的地须另审。
+- **Actionable steps**:
+  - Ask the mission what birth, identity and guardianship evidence it needs. For a foreign infant born in China, check local Exit-Entry registration separately.
+  - “Our child has never held a passport. Can we request an ETD for this return to our country of residence?”
+- **Pitfalls / warnings**:
+  - ETD 不能用于继续旅游，不能替代中国境内登记或过境地要求。
+- **Sources**:
+  - [S1] 爱沙尼亚驻华大使馆: https://beijing.mfa.ee/et/viisa-ja-konsulaarinfo/kui-vajad-voorsil-abi/
+  - [S1] 国家移民管理局·中华人民共和国出境入境管理法: https://www.nia.gov.cn/n794014/n1050181/n1050479/c1013311/content.html
+
+### Can a Croatian Putni list cover the rest of a tour (克罗地亚 Putni list 能否用来继续多国旅行)
+- **ID**: `cdx_r11.policies_safety.hr-putni-list` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing, nationwide
+- **Summary (EN)**: Croatians abroad without a valid passport or ID card can ask about a Putni list. It is for return to Croatia only and valid for at most 30 days. Check Chinese exit and transit requirements separately.
+- **Summary (ZH)**: 克罗地亚公民在国外没有有效护照或身份证时，可向克方询问 Putni list。它只供返回克罗地亚，最长有效 30 天。另向中方和经停地确认出境及转机文件。
+- **Actionable steps**:
+  - For a loss obtain a police record and prepare two 30 × 35 mm photos. Bring the old passport if expired or unusable.
+  - Beijing consular reception is listed for working days 09:00–12:00, subject to holidays. Enquiries: crocons.beijing@mvep.hr. Duty mobile: +86 185 1112 5463.
+- **Pitfalls / warnings**:
+  - 有效期不是额外停留期。领事接待时间和使馆总体办公时间不同。
+- **Sources**:
+  - [S1] 克罗地亚外交与欧洲事务部: https://mvep.gov.hr/konzularne-informacije-99074/nestanak-putovnice-ili-osobne-iskaznice/99099?big=0
+  - [S1] 克罗地亚驻华大使馆: https://mvep.gov.hr/veleposlanstvo-124958/kontakt-i-radno-vrijeme-124959/124959
+
+### Hong Kong resident losing an entry document before a Macao ferry (香港居民在澳门遗失入境证件，能在码头报失吗)
+- **ID**: `cdx_r11.policies_safety.mo-hk-resident-ferry` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: macau
+- **Summary (EN)**: For simple loss of a covered Hong Kong document, residents holding a valid ticket to leave Macao by ferry within three hours can request combined reporting and clearance at Outer Harbour or Taipa. The bridge checkpoint is another listed option.
+- **Summary (ZH)**: 香港居民单纯遗失适用香港入境证件，持有效船票且能在三小时内离澳，可向外港或氹仔客运码头边检站申请同时报失与出境。大桥口岸另有办理安排。
+- **Actionable steps**:
+  - If the ferry conditions are unmet, ask at the Public Security Police Immigration Building.
+  - “I’m a Hong Kong resident. Here is my ferry time. Can I report the loss and request clearance here?”
+- **Pitfalls / warnings**:
+  - 盗抢或同时丢失其他财物须先亲赴警方报案取证明。其他旅客不可套用。
+- **Sources**:
+  - [S1] 澳门特区政府·治安警察局: https://www.gov.mo/en/services/ps-1475/ps-1475a/
+  - [S1] 澳门特区政府·治安警察局: https://www.gov.mo/en/services/ps-1475/
+
+### Bag and passport stolen at night in Macao (在澳门夜间连包带护照被偷，先去哪里)
+- **ID**: `cdx_r11.policies_safety.mo-other-night-theft` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: macau
+- **Summary (EN)**: Under Macao’s other non-residents procedure, theft or additional property loss requires an in-person police report and report testimonial or complaint notification before applying for a departure document at the PSP Immigration Building. Simple entry-document loss can go directly there.
+- **Summary (ZH)**: 澳门「其他非居民」若遭盗抢或同时丢失其他财物，应先亲赴警方报案取报案证明或投诉通知，再向治安警察局出入境事务大楼申请离境文件。单独丢失入境证件可直接向该大楼办理。
+- **Actionable steps**:
+  - Before applying after hours, call +853 2872 5488 to confirm location and paperwork.
+  - “My passport and luggage were stolen together. I reported it. Which office can handle a departure document tonight?”
+- **Pitfalls / warnings**:
+  - 不能套用香港居民码头特例。逾期个案另处理，不能保证赶上航班。
+- **Sources**:
+  - [S1] 澳门特区政府·治安警察局: https://www.gov.mo/en/services/ps-1475/ps-1475b/
+  - [S1] 澳门特区政府·治安警察局: https://www.gov.mo/en/services/ps-1475/
+
+### Philippine traveller waiting for a return document in Macao (菲律宾旅客在澳门拿到离境文件，返程证件还在等)
+- **ID**: `cdx_r11.policies_safety.mo-ph-two-expiries` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: macau
+- **Summary (EN)**: For local replacement Macao directs Philippine passport holders to the Philippine consulate in Macao. Present the local departure document and the return document together on leaving. Depart before whichever expires first.
+- **Summary (ZH)**: 在澳门本地补证的菲律宾护照失主，可向菲律宾驻澳门总领馆问返程证件。澳门离境文件和返程证件各有有效期。取得两者后，须在较早到期日前离澳并同时出示。
+- **Actionable steps**:
+  - If issuance is delayed, request an extension before the departure document expires.
+  - “My return document is pending and the departure document expires soon. Where do I request an extension?”
+- **Pitfalls / warnings**:
+  - 澳门文件不能代替返程证件。第三地和航司接受情况另核。
+- **Sources**:
+  - [S1] 澳门特区政府·治安警察局: https://www.gov.mo/en/services/ps-1475/ps-1475b/
+
+### Dutch minor in China with parents in the Netherlands (荷兰未成年人独自在华，父母能从荷兰寄同意书扫描件吗)
+- **ID**: `cdx_r11.policies_safety.nl-teen-alone` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing, guangzhou, shanghai
+- **Summary (EN)**: Dutch applicants under 18 need parental or guardian consent. When those adults are in the Netherlands a scanned consent form is sufficient. Include each adult’s passport or ID copy. The minor can submit in person without the adults attending.
+- **Summary (ZH)**: 未满18岁申请荷方紧急旅行证件需父母或监护人同意。若他们在荷兰，同意表扫描件可用。还需各人的护照或身份证复印件。孩子可自行到场提交，父母或监护人不必到场。
+- **Actionable steps**:
+  - Use the mission email on the official page for review and wait for the in-person appointment.
+  - “Both parents are in the Netherlands. What should the child bring besides scanned consent and ID copies?”
+- **Pitfalls / warnings**:
+  - 馆方受理不代表未成年人可独立登机。单方面免签入境后换证的离境核验与再次入境不同。
+- **Sources**:
+  - [S1] 荷兰外交部 NetherlandsWorldwide: https://www.netherlandsworldwide.nl/passport-id-card/emergency-document/apply-china
+  - [S1] 中国驻荷兰大使馆: https://nl.china-embassy.gov.cn/ls/202612/t20261203_12072245.htm
+
+### Peruvian child in Fujian with a relative after passport loss (秘鲁儿童在福建丢护照，亲属陪办需要什么)
+- **ID**: `cdx_r11.policies_safety.pe-child-proxy` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai, hangzhou, nanjing, hefei, nanchang, fuzhou
+- **Summary (EN)**: Fujian falls under Peru’s Shanghai consulate. A child applying for a Salvoconducto attends with one parent or an authorized representative. The representative needs an instrument expressly authorizing this task and original ID.
+- **Summary (ZH)**: 福建属秘鲁驻上海总领馆领区。申请 Salvoconducto 时孩子须由父母一方或获授权代表陪同。代表须带明确授权该事项的委托文件及本人身份证明原件。
+- **Actionable steps**:
+  - Check the child’s DNI or number. If none, check the Peruvian birth record requirement. For unregistered births ask about a certified foreign birth record showing a Peruvian parent.
+  - “What must the relative’s authorization specify?” Shanghai main line +86 21 5298 5900, emergency +86 13636364049.
+- **Pitfalls / warnings**:
+  - 紧急证件供返回秘鲁或居住地，不能保证第三地接受或中方放行。
+- **Sources**:
+  - [S1] 秘鲁驻上海总领事馆: https://www.consulado.pe/es/shanghai/tramite/paginas/Salvoconducto.aspx
+  - [S1] 秘鲁驻上海总领事馆: https://www.consulado.pe/es/shanghai/Paginas/Preguntas-Frecuentes.aspx
+  - [S1] 秘鲁驻上海总领事馆: https://www.consulado.pe/es/shanghai/Paginas/Contactenos.aspx
+
+### Singaporean in Xi’an seeking the correct duty line (新加坡公民在西安紧急求助属于哪个领区)
+- **ID**: `cdx_r11.policies_safety.sg-shaanxi-duty` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: xian, chengdu, chongqing
+- **Summary (EN)**: Singapore’s Chengdu consulate covers Shaanxi, Sichuan and Chongqing. Urgent consular assistance uses +86 13908073562. General enquiries use +86 28 8652 7222.
+- **Summary (ZH)**: 新加坡驻成都总领馆负责陕西、四川、重庆。紧急领事协助拨 +86 13908073562。普通咨询拨 +86 28 8652 7222。
+- **Actionable steps**:
+  - Listed hours are weekdays 08:30–12:00 and 13:00–17:00. Check holiday closures.
+  - “I’m in Xi’an, Shaanxi. Who covers this area for urgent consular assistance?”
+- **Pitfalls / warnings**:
+  - 紧急电话不处理常规预约，也不替代本地救援。
+- **Sources**:
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/contact-details-of-missions-in-china/
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/consular-services/
+
+### Slovenian return passport for a registered residence abroad (斯洛文尼亚公民回登记居住国，先报失还是直接领证)
+- **ID**: `cdx_r11.policies_safety.si-return-residence` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing, nationwide
+- **Summary (EN)**: Report locally and present the certificate and statement to the Slovenian mission. For a return passport prepare the original loss certificate and a photo. It covers return to a registered permanent or temporary residence, not the rest of a holiday.
+- **Summary (ZH)**: 先向当地警方等主管机关报失，向斯洛文尼亚领事机关交证明、如实声明。申请返程护照另需报失证明原件和照片。用途限返回登记常住或临时居住地，不能用于继续余下旅游。
+- **Actionable steps**:
+  - Beijing lists +86 10 8532 1753 for consular matters. Phone hours are Tuesday and Thursday 14:00–16:00. Visits are listed Tuesday to Thursday 10:00–15:00. Check closures first.
+  - “I reside in another country. Can you check the return route and tell me which transit requirements to verify?”
+- **Pitfalls / warnings**:
+  - 免费报失不代表制证免费。向中国及转机国主管机关另核签证和通行条件。
+- **Sources**:
+  - [S1] 斯洛文尼亚驻北京大使馆: https://www.gov.si/en/representations/embassy-beijing/consular-information/
+
+### Passport loss certificate unreadable at a Beijing coach terminal (北京省际汽车站读不出护照报失证明)
+- **ID**: `cdx_r15.policies_safety.bj-coach-manual` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Beijing’s interprovincial coach rules list a passport loss certificate issued by local public security Exit-Entry. Staff manually enter valid documents that cannot be machine-read.
+- **Summary (ZH)**: 北京省际客运实名制办法将地方公安出入境管理部门开具的护照报失证明列为有效证件。有效证件不能机读时售票员手工录入。
+- **Actionable steps**:
+  - Present the certificate at a staffed window and check the printed details immediately.
+  - “Can you enter this valid certificate manually?”
+- **Pitfalls / warnings**:
+  - 不等于任意报案单，购票后仍须票证一致并接受安检。
+- **Sources**:
+  - [S1] 北京市交通委员会运输管理局: https://www.beijing.gov.cn/zhengce/gfxwj/sj/202503/t20250317_4036550.html
+
+### Keep the right originals for a Blue Cross travel document claim (补领旅行证件后，蓝十字索偿要留下哪些收据)
+- **ID**: `cdx_r15.policies_safety.bluecross-loss-evidence` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong, shenzhen, guangzhou
+- **Summary (EN)**: Blue Cross’s travel claim form distinguishes a local police report original or police statement copy from issuing authority invoices and original replacement receipts. Keep separate proof of extra travel and lodging for replacement.
+- **Summary (ZH)**: 蓝十字旅行险索偿表将当地警方报告正本或警方口供记录副本，与发证机关补领发票及收据正本分开列示。因补证额外产生的交通、住宿也应分别保留票据。
+- **Actionable steps**:
+  - Request itemized originals from the issuer, hotel and transport provider before leaving.
+  - “Could I get a separate receipt for document replacement?”
+- **Pitfalls / warnings**:
+  - 支付截图不能假定等效，不承诺赔付。
+- **Sources**:
+  - [S1] Blue Cross (Asia-Pacific) Insurance Limited: https://ap.bluecross.com.hk/shared/forms/Travel_Insurance_Claims_Form.pdf
+  - [S1] Blue Cross (Asia-Pacific) Insurance Limited: https://ap.bluecross.com.hk/shared/tncs/SmartGo_GBA_Travel_TnC.pdf
+
+### Replacing a lost mainland stay permit after getting a new passport (新护照已经到手，原来是停留证件丢了怎么办)
+- **ID**: `cdx_r15.policies_safety.cn-stay-permit-reissue` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For a missing, stolen or damaged stay permit, the specific supporting evidence is passport loss confirmation or a diplomatic note from your mission in China, together with a new valid passport or international travel document.
+- **Summary (ZH)**: 停留证件遗失、损毁或被盗抢，申请补发的专项材料是本人护照报失证明或本国驻华使领馆照会，另配新有效护照或其他国际旅行证件。
+- **Actionable steps**:
+  - Confirm the document category with public security Exit-Entry before applying.
+  - “Can the mission’s note accompany this passport for stay permit reissue?”
+- **Pitfalls / warnings**:
+  - 另有申请表、照片及核验手续，补发不保证延长原期限。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792656/content.html
+
+### Transferring a Hong Kong visitor endorsement for a child after loss (香港访客丢旧证后，未满十六岁转移签注谁签字)
+- **ID**: `cdx_r15.policies_safety.hk-child-endorsement` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong
+- **Summary (EN)**: A visitor replacing a travel document may apply to transfer the Hong Kong endorsement. A parent or legal guardian signs ID 405 for an applicant under 16. Loss of the old document requires a Hong Kong police loss memo.
+- **Summary (ZH)**: 香港访客更新旅行证件可询问转移签注。申请表 ID 405 由未满16岁申请人的父母或法定监护人签署。旧证遗失须提供香港警方报失证明。
+- **Actionable steps**:
+  - Prepare the new document and any available old document. Check supporting evidence for your reason.
+  - “My child is 15 and has a police loss memo. How do I file the transfer?”
+- **Pitfalls / warnings**:
+  - 不适用内地签证补发，不推定获准延长逗留。
+- **Sources**:
+  - [S1] 香港入境事务处: https://www.immd.gov.hk/eng/services/estoe.html
+
+### Check a Hainan Airlines domestic booking after passport replacement (换发新护照后乘海航国内航班，酒店登记回执够吗)
+- **ID**: `cdx_r15.policies_safety.hna-domestic-reissue` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Domestic security checks match the traveller, valid flight ID and boarding credentials. Hainan Airlines lists foreign passports and foreign permanent resident IDs among accepted documents. A hotel registration does not establish acceptance for flight.
+- **Summary (ZH)**: 国内航班安检核对旅客、有效乘机身份证件和乘机凭证信息。海航列有外籍旅客护照、外国人永久居留身份证等，不能从酒店已登记推定回执可登机。
+- **Actionable steps**:
+  - Check document type and booking details with Hainan Airlines and the departure airport before check-in.
+  - “Please compare my replacement document with the original booking.”
+- **Pitfalls / warnings**:
+  - 不承诺临时旅行证或报失回执可替代有效乘机证件。
+- **Sources**:
+  - [S1] 海南航空: https://www.hainanairlines.com/HUPortal/dyn/portal/DisplayPage?COUNTRY_SITE=CN&LANGUAGE=CN&PAGE=ACIG&SITE=CBHZCBHZ
+  - [S1] 交通运输部: https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633450.html
+
+### Booking ID lost aboard a mainland train (列车开动后才丢购票证件，出站前先办什么)
+- **ID**: `cdx_r15.policies_safety.rail-after-boarding-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: For ID loss on board or before exit, arrange a replacement fare ticket for exit. The crew checks seat use or the station checks for no recorded exit before issuing the passenger record.
+- **Summary (ZH)**: 在车上或出站前丢失购票身份证件，先找铁路人员办理补票，凭后补车票出站。车上须核实席位使用正常，车站须核实无出站检票记录，符合条件开客运记录。
+- **Actionable steps**:
+  - Keep the replacement ticket and any paper passenger record.
+  - “I lost my ID on board. Could you check seat use and issue the passenger record?”
+- **Pitfalls / warnings**:
+  - 不套用乘车前遗失或跨境车规则。
+- **Sources**:
+  - [S1] 中国铁路12306: https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html
+
+### Request a refund for a replacement rail fare (已经补过火车票，找回身份材料后怎样申请退款)
+- **ID**: `cdx_r15.policies_safety.rail-overlap-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Apply within 30 days of travel at a refund window at a stop of that train. Bring temporary ID proof from the issuing authority, the replacement ticket and any paper passenger record. Only the common segment qualifies for review.
+- **Summary (ZH)**: 自乘车日起30日内到该列车经停站退票窗口，携购票证件发证机构办理的临时身份证明和后补车票。如已开具纸质客运记录，还要携带该纸件。仅办理后补票与原票区间重叠部分，原票已有出站记录时后补票不退。
+- **Actionable steps**:
+  - Check the original exit record and accepted issuer proof first.
+  - “Could you check the overlapping segment and supporting documents?”
+- **Pitfalls / warnings**:
+  - 原票有出站记录时后补票不退，领馆新证能否替代临时证明需问铁路。
+- **Sources**:
+  - [S1] 中国铁路12306: https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html
+
+### Unreadable passport copy at a Shanghai hotel (上海酒店只有模糊的护照照片怎么办)
+- **ID**: `cdx_r15.policies_safety.sh-hotel-no-id` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Local police or Exit-Entry can verify identity and issue an overseas guest lodging verification form. The hotel assists when remote verification is available.
+- **Summary (ZH)**: 无法出示有效证件时，酒店所在地派出所或出入境部门可核查身份，核实后出具境外人员住宿核查单。可远程核验时酒店应协助。
+- **Actionable steps**:
+  - Ask reception to contact the competent authority and provide truthful information there.
+  - “Can you help me ask about the police lodging verification form?”
+- **Pitfalls / warnings**:
+  - 不能证实身份时不出具核查单，照片不能替代核验。
+- **Sources**:
+  - [S1] 上海市公安局: https://www.shanghai.gov.cn/gwk/search/content/GKXX-20250429111830516--5518
+
+### Checking into a Shanghai hotel with an Exit-Entry receipt (上海酒店能否用出入境签发的回执登记)
+- **ID**: `cdx_r15.policies_safety.sh-hotel-slip` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Shanghai hotels may register overseas guests using document details on an Exit-Entry visa or residence collection slip, acceptance receipt or passport loss certificate.
+- **Summary (ZH)**: 上海规定允许依据出入境部门出具的签证或居留许可取证凭单、受理回执或护照报失证明上记载的证件信息办理住宿登记。
+- **Actionable steps**:
+  - Show the original and ask staff to verify issuer and document details.
+  - “Can you check registration using the details on this Exit-Entry document?”
+- **Pitfalls / warnings**:
+  - 派出所一般报警回执不能直接当成这些凭证。
+- **Sources**:
+  - [S1] 上海市公安局: https://www.shanghai.gov.cn/gwk/search/content/GKXX-20250429111830516--5518
+
+### Staying with friends in Shanghai after document loss (住上海朋友家，丢证后怎样申报或补打住宿登记表)
+- **ID**: `cdx_r15.policies_safety.sh-private-lost-registration` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Foreigners can report the document loss to Exit-Entry and use the resulting certificate for private accommodation registration. A missing registration form can be requested again through the original filing channel.
+- **Summary (ZH)**: 外国人遗失出入境证件，可先向出入境部门报失，凭报失证明申报住宿登记。已办登记但表格丢失，可向原申报渠道申请补开或重印。
+- **Actionable steps**:
+  - A host filing at a police desk also brings valid personal ID.
+  - “I registered already. Can I reprint the missing form through the original channel?”
+- **Pitfalls / warnings**:
+  - 登记表不是护照报失证明，不替代出境文件。
+- **Sources**:
+  - [S1] 上海市公安局: https://www.shanghai.gov.cn/202508bmgfxwj/20250425/11c6e8a0d7cc47d5bf973f4046b47fba.html
+
+### SmartGo GBA with both temporary and regular replacement fees (蓝十字智易Go，临时和正式护照两笔都算吗)
+- **ID**: `cdx_r15.policies_safety.smartgo-dual-replacement` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hongkong, shenzhen, guangzhou, zhuhai
+- **Summary (EN)**: Under Blue Cross SmartGo GBA GBT/01/2024 section 5, only the higher of the temporary and regular document fees is considered. Extra travel and accommodation must be reasonable and solely for replacement at the nearest issuing body.
+- **Summary (ZH)**: 按蓝十字智易Go大湾区旅游保 GBT/01/2024 第5节，两种证都补办时，签发费按较高一项考虑，不相加。额外交通住宿限合理且专为到最近签发机构补证的支出。
+- **Actionable steps**:
+  - Report to police within 24 hours or as soon as practicable. Retain proof and check both receipts against the policy.
+  - “I have both receipts. What extra travel costs need explanation?”
+- **Pitfalls / warnings**:
+  - 受限额及除外条款约束，不能套用到其他产品。
+- **Sources**:
+  - [S1] Blue Cross (Asia-Pacific) Insurance Limited: https://ap.bluecross.com.hk/shared/tncs/SmartGo_GBA_Travel_TnC.pdf
+
+### Photo and receipt requirements for visa reissue in Shenzhen after passport replacement (取得新护照后在深圳补办签证，照片和回执怎么准备)
+- **ID**: `cdx_r15.policies_safety.sz-reissue-photo` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: For visitors needing visa reissue in Shenzhen, the guide lists an original new passport or travel document, a form with photo and a signed Guangdong foreign visa digital photo receipt.
+- **Summary (ZH)**: 原持中国签证且需补办者，深圳指南列明新护照或其他国际旅行证件原件、贴照申请表及本人签字的广东省外国人签证数字相片采集检测回执。
+- **Actionable steps**:
+  - Ask Shenzhen Exit-Entry about both records and requirements for the original visa type.
+  - “Which originals and copies do you need for the loss and accommodation records?”
+- **Pitfalls / warnings**:
+  - 中英文材料表第4项不一致，分别涉及护照报失证明及住宿登记材料，不能认定二选一。
+- **Sources**:
+  - [S1] 深圳市公安局: https://ga.sz.gov.cn/JMHD/YWZSK/CRJGL_ZS/content/post_11092902.html
+  - [S1] 深圳市政府英文网: https://www.sz.gov.cn/en_szgov/news/infocus/loss/
+
+### Language support for a Beijing public event form that rejects passports (北京政务活动页面不收护照时如何用外语求助)
+- **ID**: `cdx_r18.policies_safety.bj-admin-interpret` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Beijing's 12345 handles non-urgent public service issues. An October 2026 report describes eight languages around the clock, with dedicated English staff and three-way calls via BFSU for other languages.
+- **Summary (ZH)**: 北京12345受理非紧急政务诉求。市政府2026年10月介绍八语全天服务，英语有专席，其他语种可转北外多语言服务中心三方沟通。
+- **Actionable steps**:
+  - Describe the event and form error. Ask about another registration route.
+  - “The form rejects my passport. Could you help me reach the organiser?”
+- **Pitfalls / warnings**:
+  - 报道个案不承诺系统修改、名额、回电时限或紧急救援。
+- **Sources**:
+  - [S1] 北京市人民政府门户网站（新华社报道）: https://www.beijing.gov.cn/srpc/lt/ltsd/202610/t20261012_4898789.html
+  - [S1] 国务院办公厅（北京市政府转载）: https://www.beijing.gov.cn/zhengce/zhengcefagui/202205/t20220516_2711529.html
+
+### Requesting German on a Beijing emergency call at night (北京深夜打紧急热线能否要求德语)
+- **ID**: `cdx_r18.policies_safety.bj-night-language` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Call 119 immediately for a fire. Give the exact location and describe the fire. Beijing’s 2022 guidance listed free interpretation on 110, 119 and 120, with English available around the clock and German for eight hours a day. Ask for German, but do not rely on it overnight.
+- **Summary (ZH)**: 火情立即拨119，先报准确位置和火情。北京外办2022年资料列110、119、120免费电话翻译，英语每日24小时，德语当时每日8小时。可请求德语协助，但不能保证深夜有德语服务。
+- **Actionable steps**:
+  - Report the fire without waiting for an interpreter. Give the location first.
+  - “There is a fire at [district, street, number or landmark]. Can you connect a German or English interpreter?”
+- **Pitfalls / warnings**:
+  - 外办介绍未给德语当日班表，勿等待翻译再报警。
+- **Sources**:
+  - [S1] 北京市人民政府外事办公室: https://wb.beijing.gov.cn/home/wswm/yyhj/smjwy/202208/t20220822_2797226.html
+
+### When a public service complaint becomes dangerous (市政投诉突然变成人身险情怎么办)
+- **ID**: `cdx_r18.policies_safety.danger-transfer` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: 12345 handles routine public service requests. Call 110 for an immediate public hazard requiring police. Both lines may confer with you. If responsibility remains unclear the first line takes the request and police prioritize imminent danger.
+- **Summary (ZH)**: 12345处理非紧急政务诉求。公共设施已危及安全、需警方参与时拨110。职责交叉可三方沟通，协商仍不明由首接平台先受理，紧急险情由110先处置。
+- **Actionable steps**:
+  - Describe the new danger, people at risk and exact spot immediately.
+  - “Parts of the structure are now falling near pedestrians. Please alert police immediately.”
+- **Pitfalls / warnings**:
+  - 不保证三方通话或到场时间。
+- **Sources**:
+  - [S1] 国务院办公厅（北京市政府转载）: https://www.beijing.gov.cn/zhengce/zhengcefagui/202205/t20220516_2711529.html
+  - [S1] 湖北省公安厅: https://gat.hubei.gov.cn/bmdt/dtyw/202311/t20231116_4948107.shtml
+
+### When Spanish visitors in Beijing can call the duty consul (西班牙人在北京受困时何时找值班领事)
+- **ID**: `cdx_r18.policies_safety.es-beijing-emergency` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: beijing
+- **Summary (EN)**: Spanish citizens in Beijing facing danger or serious distress after accidents, violence, disasters or document loss may call +86 13911461886 at any hour.
+- **Summary (ZH)**: 西班牙公民在北京遇事故、暴力、自然灾害或失证致严重无助，可全天联系领事紧急电话 +86 13911461886。
+- **Actionable steps**:
+  - Give nationality, location and urgent need. Use regular channels for visa or notarial questions.
+  - “I have had an accident in Beijing and urgently need the Spanish consul.”
+- **Pitfalls / warnings**:
+  - 只限领事紧急协助，不能替代当地救援。
+- **Sources**:
+  - [S1] 西班牙驻北京总领事馆: https://www.exteriores.gob.es/Consulados/pekin/es/ServiciosConsulares/Paginas/index.aspx?scca=Emergencia+Consular&scco=China&scd=225&scs=Asistencia+en+caso+de+emergencia
+
+### What relatives can learn about a Spanish detainee in Shanghai (上海被拘西班牙人的亲属能直接问到详情吗)
+- **ID**: `cdx_r18.policies_safety.es-family-consent` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Spain's Shanghai consulate checks with the detainee first. It can disclose detention details to relatives or close contacts only with express authorization.
+- **Summary (ZH)**: 亲友问询时，西班牙驻上海总领馆先征询被拘者。只有本人明确授权才会告知有关情况。
+- **Actionable steps**:
+  - Ask the mission to seek consent and then explain communication and visiting options.
+  - “Please seek his consent before telling me how I can reach him.”
+- **Pitfalls / warnings**:
+  - 亲属关系不能代替明确授权，不索取私人资料。
+- **Sources**:
+  - [S1] 西班牙驻上海总领事馆: https://www.exteriores.gob.es/Consulados/shanghai/es/ServiciosConsulares/Paginas/index.aspx?scca=Emergencia+Consular&scco=China&scd=266&scs=Detenidos
+
+### Contacting Spain's consul after detention in Shanghai (西班牙公民在上海被拘后怎样联系领事)
+- **ID**: `cdx_r18.policies_safety.es-shanghai-detained` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai
+- **Summary (EN)**: Spanish nationals detained in Shanghai can request contact with their consul on +86 13916547726. A consular visit requires the detainee’s authorization.
+- **Summary (ZH)**: 在上海被拘的西班牙公民可要求拨 +86 13916547726 联系领事。本人授权后可安排领事探访。
+- **Actionable steps**:
+  - Ask for a list of lawyers for information. The consulate cannot recommend a particular one.
+  - “I wish to contact the Spanish consul and ask about a visit.”
+- **Pitfalls / warnings**:
+  - 不能承诺释放、探视时间或法律结果。
+- **Sources**:
+  - [S1] 西班牙驻上海总领事馆: https://www.exteriores.gob.es/Consulados/shanghai/es/ServiciosConsulares/Paginas/index.aspx?scca=Emergencia+Consular&scco=China&scd=266&scs=Detenidos
+  - [S1] 西班牙驻上海总领事馆: https://www.exteriores.gob.es/Consulados/shanghai/es/Consulado/Paginas/Horario%2C-Localizacion-y-Contacto.aspx
+
+### Calling the incident city after leaving Jinan (离开济南后怎样向事发地警方报案)
+- **ID**: `cdx_r18.policies_safety.jn-other-city` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: jinan
+- **Summary (EN)**: From another mainland city the Jinan guide directs callers to dial the incident city's area code followed by 110.
+- **Summary (ZH)**: 在中国境内异地拨打案发地110，济南应急指南建议先拨案发地电话区号，再拨110。
+- **Actionable steps**:
+  - Give the time, location, name and callback details. Use a bus stop or landmark if needed.
+  - “It happened near this station in Jinan. I am now in another city.”
+- **Pitfalls / warnings**:
+  - 不推断国际线路可用或能自动定位。
+- **Sources**:
+  - [S1] 济南市应急管理局: https://jnsafety.jinan.gov.cn/col34045/art/2024/art_34045_2923473.html
+
+### Registering a China trip with Singapore MFA before a storm (新加坡旅客担心台风时如何留下行程联系资料)
+- **ID**: `cdx_r18.policies_safety.sg-disaster-contact` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: The eRegister link on Singapore MFA's China page lets the ministry contact travellers in a disaster and assist if needed.
+- **Summary (ZH)**: 新加坡外交部中国旅行页的 eRegister 行程登记可方便外交部在自然灾害等紧急事件中联系旅客，必要时协助。
+- **Actionable steps**:
+  - Monitor local forecasts before and during travel and follow local instructions.
+  - “Where can I see official local forecasts and emergency notices?”
+- **Pitfalls / warnings**:
+  - 登记不等于报案、撤离预约或保证救援。
+- **Sources**:
+  - [S1] 新加坡外交部: https://www.mfa.gov.sg/travelling-overseas/travel-advisories-notices-and-visa-information/china/
+
+### Singapore duty contacts when crossing from Hunan to Hubei (新加坡旅客从长沙到武汉后领事值班归谁)
+- **ID**: `cdx_r18.policies_safety.sg-hunan-hubei` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: changsha, wuhan
+- **Summary (EN)**: Hunan is covered by Guangzhou on +86 13922296253. In Hubei contact the Beijing embassy on +86 13910755251 for an emergency.
+- **Summary (ZH)**: 湖南由广州总领馆负责，紧急电话 +86 13922296253。到湖北后对应北京使馆 +86 13910755251。
+- **Actionable steps**:
+  - Give your current location. The Singapore MFA Consular Response Centre is at +65 63798800.
+  - “We have reached Wuhan and need urgent Singapore consular help.”
+- **Pitfalls / warnings**:
+  - 非办公时段值班不受理普通咨询，不代替当地报警。
+- **Sources**:
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/contact-details-of-missions-in-china/
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/consular-services/
+
+### Singapore consular emergencies in Ganzhou at night (新加坡旅客在赣州夜间紧急求助)
+- **ID**: `cdx_r18.policies_safety.sg-jiangxi-night` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: ganzhou, nanchang, xiamen
+- **Summary (EN)**: Singapore's Xiamen mission covers Jiangxi and Fujian. Regular hours are Monday to Friday 08:30–12:30 and 13:30–17:00. Call +86 13806071221 for urgent consular help after hours.
+- **Summary (ZH)**: 福建和江西均属新加坡驻厦门总领馆。常规时间周一至周五8:30–12:30、13:30–17:00，非办公时间急需领事帮助拨 +86 13806071221。
+- **Actionable steps**:
+  - Give your location in Jiangxi. Keep routine enquiries for office hours.
+  - “I'm Singaporean and need the Xiamen duty officer for an emergency in Ganzhou.”
+- **Pitfalls / warnings**:
+  - 仅限紧急领事求助，不代表夜间开门。
+- **Sources**:
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/consular-services/
+  - [S1] 新加坡驻成都总领事馆: https://chengdu.mfa.gov.sg/contact-details-of-missions-in-china/
+
+### Reporting by text when speaking is unsafe (暂时不能安全讲话时怎样发报警短信)
+- **ID**: `cdx_r18.policies_safety.silent-report` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Call 110 if it is safe to speak. If you can safely text but not speak, send 12110 the exact location, time, what is happening and whether a call back is safe. SMS is a supplementary channel and delivery may be delayed.
+- **Summary (ZH)**: 能安全讲话时优先拨110。不能安全出声但能发短信时，可向12110简述地点、时间和正在发生的危险，并注明能否接电话。短信是辅助渠道，不保证及时送达。
+- **Actionable steps**:
+  - If safe, silence notifications. Replace the placeholders with accurate details and describe only what happened.
+  - “I’m at [city and exact address or landmark]. It’s [time]. [Describe what is happening.] It is unsafe for me to answer a call. Please text.”
+- **Pitfalls / warnings**:
+  - 不保证漫游短信送达、实时响应或外语识别。
+- **Sources**:
+  - [S1] 靖远县人民政府: https://www.jingyuan.gov.cn/zfxxgk/bmhxzxxgk/xzxxgk/bwz/fdzdgknr/yjxx/art/2023/art_3b0aa1760b8541c9b74da370e1e9c28a.html
+  - [S1] 晋城市人民政府: https://www.jcgov.gov.cn/dtxx/zxts/202303/t20230328_1771725.shtml
+
+### Requesting Russian assistance from Shenzhen police (深圳遇险时用俄语请求接警协助)
+- **ID**: `cdx_r18.policies_safety.sz-foreign-police` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shenzhen
+- **Summary (EN)**: Shenzhen police report English-speaking operators and video booths supporting real-time translation in English, French, Russian and Japanese among other languages.
+- **Summary (ZH)**: 深圳110接警中心公布的视频接警舱支持英、法、俄、日等语言实时翻译，也有英语接警人员。
+- **Actionable steps**:
+  - Call 110, give your location and danger, name your language and follow the operator's directions.
+  - “I speak Russian. I am being followed here. Please help me communicate.”
+- **Pitfalls / warnings**:
+  - 技术能力不等于每次都有人工俄语或自动开启视频。
+- **Sources**:
+  - [S1] 深圳市公安局: https://ga.sz.gov.cn/szsgajgkml/szsgajgkml/qt/gzdt/content/post_12681894.html
+
+### Checking a private stay registration in Guangzhou via Alipay (广州住朋友家后在支付宝哪里核对登记)
+- **ID**: `cdx_r21.policies_safety.gz-check-registration` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: guangzhou
+- **Summary (EN)**: In Alipay find 广州外国人服务平台 and its 移民管理 section. After registration and verification use 外国人服务 → 住宿登记 → 登记记录查询.
+- **Summary (ZH)**: 广州指引列支付宝「广州外国人服务平台」的移民管理专区。完成注册认证后，在外国人服务的住宿登记模块找登记记录查询。
+- **Actionable steps**:
+  - If missing ask 12367, local exit-entry staff or the local police station.
+  - “Can you check whether my registration went through?”
+- **Pitfalls / warnings**:
+  - 查询或咨询不算登记，非旅馆入住后24小时要求不因查询延长。
+- **Sources**:
+  - [S1] 广州市政务服务和数据管理局（市公安局供稿）: https://zsj.gz.gov.cn/zwfw/zwfwdt/zwfwxx/content/post_11095698.html
+
+### Helping a foreign child check an immigration application (外国孩子不会操作手机能否请亲友帮查办证进度)
+- **ID**: `cdx_r21.policies_safety.nia-help-child` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Chinese and foreign users of the NIA platform can use family and friend assistance to add a foreign child or older person who has trouble using mobile services as the applicant.
+- **Summary (ZH)**: 国家移民管理局政务服务平台支持中外用户通过亲友帮办，将操作不便的外国老人、儿童等添加为业务办理人。
+- **Actionable steps**:
+  - Complete the required checks to help book or check status and document details.
+  - “How can I add the child as the actual applicant?”
+- **Pitfalls / warnings**:
+  - 不表示免到场或免监护材料，不共享验证码。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741542/c1598761/content.html
+
+### Linking a permanent residence card and passport for service checks (永久居留证与护照需要关联证明时如何查询)
+- **ID**: `cdx_r21.policies_safety.nia-link-passport` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Foreign permanent residents can query their passport on the NIA platform and generate an electronically sealed file linking the passport and permanent residence ID.
+- **Summary (ZH)**: 在华永久居留外国人可在国家移民管理局政务服务平台查询本人所持护照信息，生成带移民局电子签章的电子文件，用于关联查询。
+- **Actionable steps**:
+  - Check acceptance with the telecom or other provider first.
+  - “I have the NIA sealed file. Which originals do you still require?”
+- **Pitfalls / warnings**:
+  - 不适用于普通短期签证持有人，不等于更新证件。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741542/c1598761/content.html
+
+### Checking a pending extension versus an issued document (在公安窗口申请延期后应查进度还是证件信息)
+- **ID**: `cdx_r21.policies_safety.nia-pending` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: nationwide
+- **Summary (EN)**: Use the NIA progress enquiry for your visa extension, replacement or stay or residence application at public security exit-entry. Use the visa document information enquiry to check issued details.
+- **Summary (ZH)**: 公安出入境已受理本人的签证延期、换补发或停居留证件申请，先查「办理进度」。已办妥要核对内容则查本人「签证证件信息」。
+- **Actionable steps**:
+  - Try the bilingual NIA 12367 app and ask the receiving office about unclear status.
+  - “Can you confirm whether processing is complete?”
+- **Pitfalls / warnings**:
+  - 仅针对公安出入境办理的本人业务，查到进度不代表获批。
+- **Sources**:
+  - [S1] 国家移民管理局: https://www.nia.gov.cn/n741440/n741542/c1598761/content.html
+  - [S1] 国家移民管理局: https://en.nia.gov.cn/n147413/c194788/content.html
+
+### What the Quanzhou international service desk handles (泉州国际服务站能办证还是只能指路)
+- **ID**: `cdx_r21.policies_safety.qz-one-stop` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: quanzhou
+- **Summary (EN)**: The international desk in the third-floor exit-entry hall of Quanzhou's municipal service centre lists immigration enquiries and intake plus a joint work and residence permit window. Insurance and foreign business registration receive guidance.
+- **Summary (ZH)**: 市政务服务中心三楼出入境大厅国际服务站公布出入境咨询受理、来华工作许可和居留许可一窗通办。医社保和外商企业设立等为帮办导办。
+- **Actionable steps**:
+  - State the service and verify eligibility and current intake.
+  - “Will you take the documents here or direct me elsewhere?”
+- **Pitfalls / warnings**:
+  - 启用报道不保证现场审批、五分钟办结或特定语种。
+- **Sources**:
+  - [S1] 福建省发展改革委: https://fgw.fj.gov.cn/ztzl/fjys/fjys/202507/t20250707_6962718.htm
+
+### Choosing Japanese assistance in Sanya (三亚想用日语咨询政务该先打电话还是到场)
+- **ID**: `cdx_r21.policies_safety.sy-remote-japanese` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: sanya
+- **Summary (EN)**: Sanya's 12345 lists English, Korean, Russian and Japanese desks. The municipal service centre's language zone lists English, Russian and Korean staff plus devices, without confirming a Japanese officer.
+- **Summary (ZH)**: 三亚12345公布英、韩、俄、日语专席。市政务服务中心外语服务专区列英语、俄语、韩语人员及翻译设备，未列日语专员。
+- **Actionable steps**:
+  - Call 12345 first for Japanese and confirm the correct desk.
+  - “Could the Japanese desk help me find the right counter?”
+- **Pitfalls / warnings**:
+  - 不承诺即时接通或线下日语。
+- **Sources**:
+  - [S1] 三亚市人民政府: https://www.sanya.gov.cn/sanyasite/syyw/202606/10d91de5c3b8412582759babdc395baa.shtml
+  - [S1] 三亚市政府英文网: https://english.sanya.gov.cn/syen/SanyaTourismEfforts/202502/6e5462e777b14ecdb68050898c6698d9.shtml
+
+### Adding missing facts to a Yangjiang 12345 case (阳江12345补上遗漏事实会重新计时吗)
+- **ID**: `cdx_r21.policies_safety.yj-amend` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yangjiang
+- **Summary (EN)**: A reminder during processing is logged on the existing ticket. Changes within three calendar days of office receipt keep the original deadline. Later changes or additions after closure start a new ticket and a new time limit.
+- **Summary (ZH)**: 办理中单纯催办只记原单。承办单位收单起3个自然日内修改或新增内容，追加工单沿用原时限。超过3个自然日或办结后再补，登记新工单重新计时。
+- **Actionable steps**:
+  - After three calendar days or after closure, new content starts a new ticket and clock.
+  - “I have new facts. Can you check the receipt date?”
+- **Pitfalls / warnings**:
+  - 自然日不能按工作日算，催办不保证加速。
+- **Sources**:
+  - [S1] 阳江市人民政府办公室: https://www.yangjiang.gov.cn/yj/zwgk/zfwj/sfbh/content/post_975008.html
+
+### Counting Yangjiang service days for routine citizen requests (阳江普通民生咨询与投诉的办理时间怎么数)
+- **ID**: `cdx_r21.policies_safety.yj-clock` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yangjiang
+- **Summary (EN)**: For ordinary citizen cases in Yangjiang, enquiries and praise get two working days, help and suggestions ten, complaints and reports fifteen from receipt by the responsible office.
+- **Summary (ZH)**: 阳江12345普通民生工单按承办单位收单计，咨询表扬2个、求助反映和意见建议10个、投诉举报15个工作日。
+- **Actionable steps**:
+  - Exclude the starting day. Check category, office receipt date and any extension.
+  - “When did the office receive it and how was it classified?”
+- **Pitfalls / warnings**:
+  - 不套用企业或紧急类，可能延期或退回转派，不代表退款时间。
+- **Sources**:
+  - [S1] 阳江市人民政府办公室: https://www.yangjiang.gov.cn/yj/zwgk/zfwj/sfbh/content/post_975008.html
+
+### Requesting another review after a Yangjiang case closes (阳江12345办结后不满意可以重办几次)
+- **ID**: `cdx_r21.policies_safety.yj-rate` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yangjiang
+- **Summary (EN)**: Yangjiang sends a rating text after closure. Rate within 24 hours. Validated dissatisfaction can send the case back once with the original time allowance.
+- **Summary (ZH)**: 办结后阳江12345推送评价短信，可在24小时内评价。经确认有效的不满意评价退回原单位重办一次，时限与原单一致。
+- **Actionable steps**:
+  - Explain omissions. Where legal or policy grounds were given and there is no new fact or reason, this route does not apply.
+  - “The reply missed this point. Can it be reviewed?”
+- **Pitfalls / warnings**:
+  - 不承诺评价即重办，建议表扬等亦不适用。
+- **Sources**:
+  - [S1] 阳江市人民政府办公室: https://www.yangjiang.gov.cn/yj/zwgk/zfwj/sfbh/content/post_975008.html
+
+### Can Yangjiang 12345 decide a dispute already in arbitration? (已经仲裁的合同争议能转阳江12345重判吗)
+- **ID**: `cdx_r21.policies_safety.yj-remit` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yangjiang
+- **Summary (EN)**: Yangjiang 12345 excludes cases already in or requiring arbitration or litigation. Matters beyond city powers or involving personal privacy are also excluded.
+- **Summary (ZH)**: 阳江12345不受理已进入或须经仲裁、诉讼等法定程序解决的事项。超出本市管辖或涉及个人隐私等亦有排除。
+- **Actionable steps**:
+  - Request an explanation or direction to the proper procedure.
+  - “If this is outside your remit, where should I go?”
+- **Pitfalls / warnings**:
+  - 不得用热线代替法定程序或承诺裁定。
+- **Sources**:
+  - [S1] 阳江市人民政府办公室: https://www.yangjiang.gov.cn/yj/zwgk/zfwj/sfbh/content/post_975008.html
+
+### Submitting a Yangjiang request without speaking by phone (阳江不方便打电话怎样提交政务诉求)
+- **ID**: `cdx_r21.policies_safety.yj-text` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: yangjiang
+- **Summary (EN)**: Yangjiang accepts requests around the clock by 12345, the 阳江12345 WeChat mini-program or the Yangjiang section of 粤省事.
+- **Summary (ZH)**: 阳江公布12345电话、阳江12345微信小程序「即接即办」及粤省事阳江专区等渠道，全天受理。
+- **Actionable steps**:
+  - Keep the case reference and use progress tracking.
+  - “Where can I track the request I just submitted?”
+- **Pitfalls / warnings**:
+  - 未确认护照登录或外语服务，受理不等于当场解决。
+- **Sources**:
+  - [S1] 阳江市人民政府办公室: https://www.yangjiang.gov.cn/yj/zwgk/zfwj/sfbh/content/post_975008.html
+
+### When to seek English help with a visitor dispute in Zhejiang (浙江12345英语专岗什么时候能问旅游消费纠纷)
+- **ID**: `cdx_r21.policies_safety.zj-english-desk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hangzhou, jinhua, ningbo, shaoxing
+- **Summary (EN)**: Zhejiang's provincial 12345 lists English desks on working days from 08:30 to 17:30 and reports handling tourism and rental disputes.
+- **Summary (ZH)**: 浙江省级12345英语专岗公布服务时段为工作日8:30–17:30，已有旅游消费及租房纠纷求助案例。
+- **Actionable steps**:
+  - Give city, business and request. Ask for English help.
+  - “I need to describe a tourism purchase dispute in English.”
+- **Pitfalls / warnings**:
+  - 不保证各市同等排班、周末英语或退款。
+- **Sources**:
+  - [S1] 金华市政府新闻办英文网: https://www.ezhejiang.gov.cn/jinhua/2026-09/02/c_1210624.htm
 
 ### Argentine visitor in Zhejiang without an original DNI after passport loss (阿根廷旅客在浙江丢护照，没带 DNI 原件怎么办)
 - **ID**: `cdx_r7.policies_safety.ar-shanghai-visitor-loss` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
@@ -1434,7 +2133,7 @@
 - **Summary (EN)**: China's National Immigration Administration grants 240-hour (10-day) visa-free transit to citizens of 57 countries (including the US, Canada, UK, most European states, Australia, New Zealand, Japan, South Korea, Singapore, Indonesia, Kyrgyzstan, and Vietnam). Eligible travelers must hold a valid passport and a confirmed onward ticket (date and seat/itinerary fixed) to a third country or region departing within 240 hours, entering through any of 65 open ports in 24 provinces and traveling across permitted areas. The 240-hour clock begins at 00:00 on the day following entry.
 - **Summary (ZH)**: 国家移民管理局现对包括美国、加拿大、英国、欧盟多国、俄罗斯、澳大利亚、新西兰、日韩、新加坡、印度尼西亚、吉尔吉斯斯坦、越南等在内的 57 国持有效国际旅行证件人员实施 240 小时（10 天）过境免签。旅客须持 240 小时内已确定日期及行程的前往第三国（地区）的联程客票，从 24 省 65 个开放口岸任一口岸免签入境，在规定允许停留区域内跨省停留活动，停留时间自入境次日零时起算。
 - **Actionable steps**:
-  - Confirm your nationality is on the latest NIA 57-country list and your route satisfies Origin Country/Region!= Next Destination Country/Region.
+  - Confirm your nationality is on the latest NIA 57-country list and your route satisfies Origin Country/Region != Next Destination Country/Region.
   - Book a confirmed onward ticket departing within 240 hours (counted from 00:00 the day after arrival) and print an English itinerary showing ticket number, dates, and airport/port codes.
   - Inform the airline check-in agent you are using China's 240-hour TWOV policy; on arrival, proceed to the port's Temporary Entry Permit counter before regular immigration.
 - **Pitfalls / warnings**:
@@ -1468,7 +2167,7 @@
 - **Summary (EN)**: The core legal requirement of China's 240-hour visa-free transit is transiting mainland China to a third country or region—meaning the country/region immediately before entering mainland China (A) must differ from the country/region immediately after leaving mainland China (B) (A->CN->B). Any A->CN->A round-trip (such as US->Beijing->US, HKG->Shanghai->HKG, or Tokyo->Beijing->Tokyo) is invalid and causes immediate airline check-in denial of boarding. Hong Kong, Macao, and Taiwan each count as separate regions from mainland China and from each other, so US->Beijing->HKG or HKG->Mainland->Macao satisfies the third-region test.
 - **Summary (ZH)**: 240 小时过境免签的法定前提是“经中国内地过境前往第三国或地区”，即紧邻入境中国内地前的始发国/地区（A）与紧邻离开中国内地后的下一目的地国/地区（B）必须不同（A->CN->B）。任何 `A->CN->A` 往返行程（例如 US->Beijing->US，或 HKG->Shanghai->HKG，或 Tokyo->Beijing->Tokyo）均不符合过境免签条件，始发地航司值机柜台将直接拒载。中国香港、中国澳门、中国台湾在过境免签规则中均独立视为不同“地区”，因此 `US->Beijing->HKG` 或 `HKG->Mainland->Macao` 满足第三地区要求。
 - **Actionable steps**:
-  - Before paying for flights, write down the immediate cross-border triad: Immediate Prior Country/Region (A) -> Mainland China (CN) -> Immediate Next Country/Region (B), and confirm A!= B.
+  - Before paying for flights, write down the immediate cross-border triad: Immediate Prior Country/Region (A) -> Mainland China (CN) -> Immediate Next Country/Region (B), and confirm A != B.
   - Audit itineraries involving Hong Kong or Macao carefully: avoid HKG -> Mainland -> HKG; instead structure as US -> Mainland -> HKG -> US or HKG -> Mainland -> Macao -> HKG.
   - Hold a fully ticketed, date-and-seat-confirmed onward ticket out of mainland China before arriving at your departure check-in counter.
 - **Pitfalls / warnings**:

@@ -54,6 +54,264 @@
       }
     },
     {
+      "id": "pl_cz_chaozhou_baihuatai_visitor_center",
+      "city": "chaozhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "潮州古城百花台游客服务中心",
+      "name_en": "Chaozhou Ancient City Baihuatai Visitor Service Center",
+      "aliases_zh": [
+        "百花台游客服务中心",
+        "潮州古城北片区游客中心"
+      ],
+      "aliases_en": [
+        "Baihuatai Tourist Center Chaozhou"
+      ],
+      "address_zh": "广东省潮州市湘桥区潮州古城北部核心区域（百花台游客服务中心）",
+      "address_en": "Northern Core Area of Chaozhou Ancient City (Baihuatai), Xiangqiao District, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://static.nfnews.com/content/202511/27/c11947758.html",
+        "https://gdxk.southcn.com/cz/xwbd/content/post_799307.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "如从东侧广济门进入古城，也可就近前往广济门内桂芳街牌坊左侧的潮州市古城游客服务中心免费领取地图并获取便民药箱/充电宝协助。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "2025年底启用的潮州古城一站式旅游咨询与票务服务中心",
+      "intro_short_en": "One-stop Chaozhou Ancient City visitor center for guidance, tickets & crafts.",
+      "intro_long_zh": "位于潮州古城北部核心区域，由潮州府城文旅投集团与潮州市中旅打造，于2025年11月试营业。中心内设旅游咨询、景区票务预订、非遗展示、文创展销及工夫茶/咖啡休憩区，为初抵古城的游客提供一站式服务。",
+      "intro_long_en": "Opened in late Nov 2025 by Chaozhou Cultural Tourism Investment Group and Chaozhou CTS in the northern Ancient City core, Baihuatai Visitor Service Center offers tourist orientation, attraction ticket booking, intangible heritage displays, and tea/coffee rest areas.",
+      "services_zh": "潮州古城旅游咨询、景区票务预订、路线导览、非遗展示与休憩服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_chaozhou_baihuatai_visitor_center); 南方+2025年11月27日试营业报道与南方网广东数据库古城游客中心报道核实；标注S2"
+      }
+    },
+    {
+      "id": "pl_cz_chaozhou_china_porcelain_hall",
+      "city": "chaozhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "潮州中国瓷都陈列馆",
+      "name_en": "China Porcelain Capital Exhibition Hall (Chaozhou)",
+      "aliases_zh": [
+        "中国瓷都陈列馆",
+        "枫溪中国瓷都陈列馆"
+      ],
+      "aliases_en": [
+        "Chaozhou Porcelain Exhibition Hall"
+      ],
+      "address_zh": "广东省潮州市潮安区枫溪陶瓷产区新风路片区（中国瓷都陈列馆）",
+      "address_en": "Xinfeng Road Area, Fengxi Ceramic District, Chao'an, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "潮安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.xinhuanet.com/politics/2018-01/18/c_1122280133.htm",
+        "https://culture.southcn.com/node_1180876c65/56f245f984.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "6000余件套潮瓷与62米瓷壁画《清明上河图》展陈殿堂",
+      "intro_short_en": "Showcase of 6,000+ Chaozhou porcelain works and a 62m relief ceramic mural.",
+      "intro_long_zh": "潮州中国瓷都陈列馆常年展出唐宋以来各时期潮州陶瓷精品6000多件（套），馆藏获“大世界基尼斯之最”的长62米、宽2.9米大型浮雕瓷壁画《清明上河图》、国礼《友谊》通花瓶姐妹瓶及当代陶瓷艺术大师与3D打印创新瓷作。",
+      "intro_long_en": "Displaying over 6,000 Chaozhou porcelain pieces spanning the Tang-Song eras to today, the China Porcelain Capital Exhibition Hall houses the record-setting 62m-by-2.9m relief ceramic mural 'Along the River During the Qingming Festival', state-gift openwork vases, and 3D-printed ceramics.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_chaozhou_china_porcelain_hall); 新华网及南方网《岭南文史》专题核实6000余件套展品、62米×2.9米瓷壁画及国礼瓷馆藏；标注S2"
+      }
+    },
+    {
+      "id": "pl_cz_chaozhou_dachao_guilai_show",
+      "city": "chaozhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "潮州影剧院（《大潮归来·入梦潮州》非遗沉浸剧）",
+      "name_en": "Chaozhou Cinema Theatre (Return of the Tide Immersive Show)",
+      "aliases_zh": [
+        "潮州古城影剧院",
+        "大潮归来入梦潮州"
+      ],
+      "aliases_en": [
+        "Dachao Guilai Immersive Show Chaozhou"
+      ],
+      "address_zh": "广东省潮州市湘桥区潮州古城片区（潮州影剧院）",
+      "address_en": "Chaozhou Ancient City Area, Xiangqiao District, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://static.nfnews.com/content/202510/02/c11786281.html?enterColumnId=15723"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "粤东首部非遗沉浸式舞台剧，全息呈现红头船与潮汕非遗",
+      "intro_short_en": "Eastern Guangdong's first immersive heritage drama with holographic red-head boat.",
+      "intro_long_zh": "2025年10月1日起在潮州影剧院上演的粤东首部非遗沉浸式舞台剧《大潮归来·入梦潮州》，以“出花园”成人礼为引，分五大篇章借助全息投影与动态红头船舞台，融合潮绣、潮剧、英歌舞、侨批、大锣鼓与工夫茶等非遗元素。",
+      "intro_long_en": "Premiered Oct 1, 2025 at Chaozhou Cinema Theatre, 'Return of the Tide: Dreaming of Chaozhou' is eastern Guangdong's first immersive heritage stage drama. Using holograms and a moving red-head junk entering the audience, its five acts weave Chaozhou opera, Yingge dance, embroidery, gongfu tea, and Qiaopi heritage.",
+      "booking": "recommended",
+      "booking_channel_zh": "剧场官方票务渠道预约场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_chaozhou_dachao_guilai_show); 南方+转潮州日报2025年10月2日报道核实潮州影剧院首演日期、五大篇章、全息投影红头船与非遗融合；标注S2"
+      }
+    },
+    {
+      "id": "pl_cz_chaozhou_fortune_center_nanfengli",
+      "city": "chaozhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "潮州财富中心（南风里省级特色商圈）",
+      "name_en": "Chaozhou Fortune Center (Nanfengli Shopping Complex)",
+      "aliases_zh": [
+        "南风里财富中心",
+        "潮州财富中心购物广场"
+      ],
+      "aliases_en": [
+        "Nanfengli Mall Chaozhou"
+      ],
+      "address_zh": "广东省潮州市潮安区新风路与潮汕路交界处（潮州财富中心·南风里）",
+      "address_en": "Intersection of Xinfeng Rd & Chaoshan Rd, Chao'an District, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "潮安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://static.nfnews.com/content/202611/03/c12961360.html",
+        "https://static.nfnews.com/content/202611/01/c12955388.html",
+        "https://guangdong.chinatax.gov.cn/gdsw/czsw_jcdt/2026-06/01/content_c9c1a0ab06b4435eb6c0e4272854c5a6.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "18万方省级特色商业综合体，常设老字号非遗市集",
+      "intro_short_en": "180,000-sqm provincial flagship mall hosting local heritage food fairs.",
+      "intro_long_zh": "潮州财富中心（南风里）位于新风路与潮汕路交界处，总商业体量约18万平方米，汇聚品牌零售、数码体验、潮流餐饮与B区森林瀑布主题空间，是潮州全城促消费主阵地并常联动举办本土老字号食品集市。",
+      "intro_long_en": "At the junction of Xinfeng and Chaoshan Roads, Chaozhou Fortune Center (Nanfengli) is a 180,000-sqm provincial-level commercial complex integrating retail, electronics, dining, and a Zone B forest-waterfall atrium, regularly hosting Chaozhou time-honored food and craft markets.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_chaozhou_fortune_center_nanfengli); 南方+2026年11月两篇报道与潮州市税务局2026年6月官网动态核实18万㎡体量、新风路与潮汕路交界位置及在营状态"
+      }
+    },
+    {
+      "id": "pl_cz_chaozhou_hanjiang_light_night_tour",
+      "city": "chaozhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "潮州“凤城之光”一江两岸灯光秀与古城花灯夜游",
+      "name_en": "Chaozhou Fengcheng Light Show & Hanjiang Riverfront Night Tour",
+      "aliases_zh": [
+        "广济桥凤城之光灯光秀",
+        "韩江一江两岸夜景夜游"
+      ],
+      "aliases_en": [
+        "Hanjiang Riverfront Light Show Chaozhou"
+      ],
+      "address_zh": "广东省潮州市湘桥区韩江两岸滨江长廊及古城墙夜景片区",
+      "address_en": "Hanjiang Riverside Promenade & Ancient City Wall Night Zone, Xiangqiao District, Chaozhou",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/gd/202202/t20220218_931091.htm",
+        "https://pc.nfnews.com/88/2081555.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "实时灯光秀场次与临时检修通知请出行当日留意潮州官方发布。",
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "韩江两岸“凤城之光”夜景灯光秀与古城非遗花灯夜游",
+      "intro_short_en": "Free evening Hanjiang riverfront light show and traditional lantern displays.",
+      "intro_long_zh": "潮州以韩江两岸与古城墙为画布打造“凤城之光”城市夜间光影工程，夜幕降临后水色灯影交融展现千年潮府韵味；元宵及重大节庆期间，古城墙一带还常态推出国家级非遗潮州花灯“百屏灯”等大型灯彩夜游。",
+      "intro_long_en": "Framing the Hanjiang riverfront and ancient city walls, Chaozhou's 'Light of Fengcheng' evening illumination transforms the historic skyline after dusk, complemented during festivals by large-scale displays of national-level intangible heritage Chaozhou lanterns along the ramparts.",
+      "booking": "none",
+      "booking_channel_zh": "韩江两岸滨江长廊免费观演，无需预约",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_chaozhou_hanjiang_light_night_tour); 文化和旅游部官网及南方+核实凤城之光一江两岸灯光秀与国家级非遗潮州花灯夜游；未在S1源硬定具体分钟表故hours_zh留null"
+      }
+    },
+    {
       "id": "pl_cz_chaozhou_museum",
       "city": "chaozhou",
       "category": "attraction",
@@ -124,6 +382,165 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cz_chaozhou_opera_grand_theatre",
+      "city": "chaozhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "潮州市文化艺术中心大剧院（潮剧精品展演剧场）",
+      "name_en": "Chaozhou Culture & Art Center Grand Theatre (Chaoju Opera)",
+      "aliases_zh": [
+        "潮州市文化艺术大剧院",
+        "潮州人民广场文化艺术中心"
+      ],
+      "aliases_en": [
+        "Chaozhou Cultural & Arts Center Theatre"
+      ],
+      "address_zh": "广东省潮州市湘桥区人民广场文化艺术中心（潮州市文化艺术中心大剧院）",
+      "address_en": "People's Square Culture & Art Center, Xiangqiao District, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://static.nfnews.com/content/202509/29/c11776213.html",
+        "https://static.nfnews.com/content/202602/28/c12199166.html?enterColumnId=85",
+        "https://news.southcn.com/node_54a44f01a2/9f727c4b0b.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "潮剧采用潮汕方言演唱，现场多配有中文字幕。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "潮州官方潮剧精品展演主剧场，同址毗邻市非遗展览馆",
+      "intro_short_en": "Chaozhou's municipal theatre staging classic Chaoju opera beside the ICH hall.",
+      "intro_long_zh": "位于潮州市人民广场文化艺术中心，是潮州市潮剧传承保护中心举办国庆、新春等精品潮剧惠民展演的主阵地，常态上演《一门三状元》《金鸡玉兔》等经典大戏；同址并设市非物质文化遗产展览馆，可一并欣赏627件非遗珍品。",
+      "intro_long_en": "At Chaozhou People's Square Culture & Art Center, this municipal grand theatre is the primary stage of the Chaozhou Opera Preservation Center, staging classic Chaoju operas during holidays and seasons. The complex also houses the municipal Intangible Cultural Heritage Hall with 627 exhibits.",
+      "booking": "recommended",
+      "booking_channel_zh": "关注潮州市潮剧传承保护中心或文化艺术中心当期演出领票/购票公告",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_chaozhou_opera_grand_theatre); 南方+2025年9月及2026年2月潮剧展演报道与南方网市非遗展览馆报道核实位置、剧目及同址非遗展陈；标注S2"
+      }
+    },
+    {
+      "id": "pl_cz_chaozhou_peoples_hospital",
+      "city": "chaozhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "潮州市人民医院（三级甲等综合医院导航）",
+      "name_en": "Chaozhou People's Hospital (Grade-3A Public Hospital)",
+      "aliases_zh": [
+        "汕头大学医学院附属潮州医院"
+      ],
+      "aliases_en": [
+        "Chaozhou Municipal People's Hospital"
+      ],
+      "address_zh": "广东省潮州市湘桥区城新路片区（潮州市人民医院）",
+      "address_en": "Chengxin Road Area, Xiangqiao District, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://static.nfnews.com/content/202412/07/c10319466.html",
+        "https://static.nfnews.com/content/202506/06/c11368813.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "潮州新晋三级甲等综合公立医院就医导航（急救120）",
+      "intro_short_en": "Chaozhou's newly accredited Grade-3A public hospital navigation; dial 120.",
+      "intro_long_zh": "潮州市人民医院位于湘桥区城新路片区，经广东省卫生健康委2024年12月6日正式发文确定为三级甲等综合医院（潮州首家按2022版新标准通过评审的三甲医院），并于2025年6月5日揭牌；危急情况请直拨120。",
+      "intro_long_en": "Located on Chengxin Road in Xiangqiao District, Chaozhou People's Hospital was accredited as a Grade-3A public general hospital by the Guangdong Health Commission in December 2024 (unveiled June 2025) under China's latest standards. Bring your passport for registration; dial 120 in emergencies.",
+      "services_zh": "三级甲等综合公立医院门急诊就医导航（急救请直拨120）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_chaozhou_peoples_hospital); 南方+2024年12月7日评审通过报道与2025年6月6日揭牌报道交叉核实三级甲等综合医院等级；严守非诊疗红线与S2标注"
+      }
+    },
+    {
+      "id": "pl_cz_chaozhou_tianchi_tea_tax_refund",
+      "city": "chaozhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "广东天池茶业（潮州首家离境退税“即买即退”单丛茶点）",
+      "name_en": "Guangdong Tianchi Tea (Chaozhou First Instant Tax-Refund Shop)",
+      "aliases_zh": [
+        "天池茶业凤凰单丛直营点",
+        "潮州天池茶业离境退税店"
+      ],
+      "aliases_en": [
+        "Tianchi Phoenix Dancong Tea Tax Refund Store"
+      ],
+      "address_zh": "广东省潮州市潮安区凤凰镇丰柏公路虎头村杨梅格路口往东50米后一巷2号",
+      "address_en": "No. 2 Houyi Lane (50m E of Yangmeige Junction), Hutou Village, Fengbai Rd, Fenghuang Town, Chao'an, Chaozhou",
+      "address_source": "official",
+      "district_zh": "潮安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://guangdong.chinatax.gov.cn/gdsw/czsw_yhssyshj2024_gzdt_sjdt/2025-12/26/content_0f31394eb1fb422bb376618288b72101.shtml",
+          "https://guangdong.chinatax.gov.cn/gdsw/ljts/2026-07/30/content_d7c96bb0f177437ab0cd055b3aa7e112.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://guangdong.chinatax.gov.cn/gdsw/czsw_yhssyshj2024_gzdt_sjdt/2025-12/26/content_0f31394eb1fb422bb376618288b72101.shtml",
+        "https://guangdong.chinatax.gov.cn/gdsw/czsw_yhssyshj2024_gzdt_sjdt/2026-03/12/content_a0c4a002b3884813b5f92c32ad6f342f.shtml",
+        "https://guangdong.chinatax.gov.cn/gdsw/ljts/2026-07/30/content_d7c96bb0f177437ab0cd055b3aa7e112.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "地址直接摘自广东省税务局2026年6月30日官方离境退税商店名录附件；市区另有奎元广场大润发与枫春路三度数码等备案退税商店。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "潮州首家离境退税“即买即退”凤凰单丛名茶直营店",
+      "intro_short_en": "Chaozhou's first instant tax-refund store for Phoenix Dancong oolong tea.",
+      "intro_long_zh": "位于凤凰单丛茶核心产区潮安区凤凰镇，入选广东省税务局2026年离境退税商店名单，并成为潮州首家“即买即退”试点商户。境外旅客可在此选购凤凰单丛名茶并开具退税单据，离境时经合资格口岸海关验核。",
+      "intro_long_en": "Located in Fenghuang Town—heartland of Phoenix Dancong oolong tea—Guangdong Tianchi Tea is listed on Guangdong Tax Bureau's 2026 official roster as Chaozhou's first refund-upon-purchase store. Note: clear customs at an eligible Guangzhou, Zhuhai, Zhongshan, or Shenzhen exit port.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_chaozhou_tianchi_tea_tax_refund); 广东省税务局与潮州市税务局三篇S1页面及2026-06-30官方名单附件直接核实地址、首家即买即退资质及广东7个退税口岸范围"
       }
     },
     {

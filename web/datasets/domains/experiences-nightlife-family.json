@@ -8,21 +8,1127 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
-  "domain_sha256": "08c508f22f88539a19e4c23567c059a01f3a2f3be89a1845387b70f80d332b62",
-  "pack_count": 7,
-  "entry_count": 93,
+  "corpus_sha256": "dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94",
+  "domain_sha256": "35f46670ef688ed01e57ba07c7a5f0033fe6a22ddc58b9db7c83f8e16b0b23db",
+  "pack_count": 12,
+  "entry_count": 159,
   "latest_checked_on": "2026-12-30",
   "evidence_counts": {
-    "official_fact": 77,
+    "official_fact": 143,
     "community_experience": 16
   },
   "source_tier_counts": {
-    "S1": 71,
+    "S1": 137,
     "S2": 6,
     "S3": 16
   },
   "entries": [
+    {
+      "id": "cdx_a13.experiences_nightlife_family.ccm-foyer",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "cloakroom",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门文化中心带孩子和外套，入场前找哪些设施？",
+      "title_en": "Where can I ask about coats and baby care at Macao Cultural Centre?",
+      "summary_zh": "中心大楼设衣帽间和育婴室，建议提前15分钟到达。中途照护孩子时带好票并听从回场安排。",
+      "summary_en": "The building has a cloakroom and nursing room. Arrive 15 minutes early as recommended. If leaving to care for a child, keep the ticket and follow staff instructions for readmission.",
+      "applicability": {
+        "who": "已确认符合当场条件的家庭",
+        "when": "入场前和中途暂离时",
+        "conditions": [
+          "澳门文化中心访客设施"
+        ],
+        "limitations": [
+          "未公布可收行李箱尺寸、收费或余位。育婴室不代表演出接待婴儿。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先询问衣帽间是否收存所带物件。",
+        "离席前问清育婴室位置和允许再入场的时机。"
+      ],
+      "actionable_steps_en": [
+        "Ask the cloakroom which items it can accept.",
+        "Confirm nursing-room directions and when re-entry is possible."
+      ],
+      "pitfalls_or_warnings": [
+        "未公布可收行李箱尺寸、收费或余位。育婴室不代表演出接待婴儿。"
+      ],
+      "structured_facts": {
+        "venue_zh": "澳门文化中心",
+        "venue_en": "Macao Cultural Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "澳门文化中心访客设施",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "facilities": [
+          "衣帽间",
+          "育婴室"
+        ],
+        "recommended_arrival_lead": 15,
+        "suitcase_limit": null,
+        "cloakroom_fee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.ccm.gov.mo/visitingInfo",
+          "publisher": "澳门文化中心",
+          "tier": "S1",
+          "excerpt": "包括衣帽間及育嬰室"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.galaxy-luggage",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "bag_limits",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "银河综艺馆小登机箱能按背包尺寸进场吗？",
+      "title_en": "Does the Galaxy Arena backpack limit allow small suitcases?",
+      "summary_zh": "任何尺寸行李箱和婴儿车均在禁止清单内。手袋、背包、公文包超过50×50×25厘米也不允许携入。",
+      "summary_en": "Galaxy Arena bars suitcases of any size and baby strollers. Bags, backpacks and briefcases over 50 × 50 × 25 cm are also prohibited.",
+      "applicability": {
+        "who": "携行李或婴儿车的观众",
+        "when": "出发前",
+        "conditions": [
+          "澳门银河综艺馆物品安检"
+        ],
+        "limitations": [
+          "尺寸内的包仍须安检，未确认现场寄存能力。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先区分箱子和普通背包，再量包的尺寸。",
+        "行李箱和童车提前另作存放安排。"
+      ],
+      "actionable_steps_en": [
+        "Identify the item type before measuring the bag.",
+        "Arrange separate storage for a suitcase or stroller before travelling."
+      ],
+      "pitfalls_or_warnings": [
+        "尺寸内的包仍须安检，未确认现场寄存能力。"
+      ],
+      "structured_facts": {
+        "venue_zh": "银河综艺馆",
+        "venue_en": "Galaxy Arena",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "澳门银河综艺馆物品安检",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "suitcase_any_size_allowed": false,
+        "stroller_allowed": false,
+        "bag_limit_cm": [
+          50,
+          50,
+          25
+        ],
+        "onsite_storage": null
+      },
+      "sources": [
+        {
+          "url": "https://www.galaxymacau.com/galaxy-arena-guest-rules-and-regulations/",
+          "publisher": "澳门银河",
+          "tier": "S1",
+          "excerpt": "Suitcase in any size."
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.galaxy-original",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "box_office_identity",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "澳门银河票房取票，没有购票人证件原件怎么办？",
+      "title_en": "Can I collect Galaxy Arena tickets without the purchaser’s original ID?",
+      "summary_zh": "选择银河票房取票时，购票人须出示身份证明原件，可能另查带照片的身份证明。选择二维码电子票的订单在购票账户“My Tickets”查看。",
+      "summary_en": "For Galaxy Ticketing box-office pickup the purchaser must present original ID and may need photo identification. Orders placed as QR tickets appear in My Tickets in the booking account.",
+      "applicability": {
+        "who": "银河官方订单持有人",
+        "when": "出票及取票前",
+        "conditions": [
+          "银河综艺馆官方票房取票与二维码电子票"
+        ],
+        "limitations": [
+          "未列明可用证件照片代验或保证可换取票方式。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实订单交付方式，票房开放时间按场次查。",
+        "缺原件先向官方确认，别把电子票当作自动补救。"
+      ],
+      "actionable_steps_en": [
+        "Check the delivery method and event-specific box office hours.",
+        "Without original ID, ask official support. Do not assume a counter order can switch to a QR ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "未列明可用证件照片代验或保证可换取票方式。"
+      ],
+      "structured_facts": {
+        "venue_zh": "银河综艺馆",
+        "venue_en": "Galaxy Arena",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "银河综艺馆官方票房取票与二维码电子票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "pickup_original_id": true,
+        "purchaser_at_counter": true,
+        "qr_order_section": "My Tickets",
+        "photo_substitute": null
+      },
+      "sources": [
+        {
+          "url": "https://www.galaxymacau.com/galaxy-arena-terms-and-conditions-sale/?noRedirect=1",
+          "publisher": "澳门银河",
+          "tier": "S1",
+          "excerpt": "purchaser must present the original identification document"
+        },
+        {
+          "url": "https://www.galaxymacau.com/ticketing-and-venue-ticket-sales/",
+          "publisher": "澳门银河",
+          "tier": "S1",
+          "excerpt": "Ticket office opening hours vary depending on individual events"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.galaxy-reentry",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "exit_scan",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "银河综艺馆临时出去，回场前还要扫票吗？",
+      "title_en": "How does a temporary exit affect Galaxy Arena readmission?",
+      "summary_zh": "有些活动不准再次入场。允许回场时也须离场前走指定出口或按规定扫码，返回时再核票。场次要求扫码而未正确完成时，不允许再入场，也不退款。",
+      "summary_en": "Some events prohibit re-entry. Where allowed, use the designated exit or scan procedure before leaving. Tickets are verified again on return. If a required re-entry scan is not completed correctly, readmission is refused without a refund.",
+      "applicability": {
+        "who": "计划短暂离场的持票人",
+        "when": "正常观演中途",
+        "conditions": [
+          "银河综艺馆暂离与再次入场"
+        ],
+        "limitations": [
+          "仅指非紧急离场，活动方可能另有限制。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离开前先问本场是否允许回场。",
+        "每人保管自己的票，按指示完成离场记录。"
+      ],
+      "actionable_steps_en": [
+        "Check permission before leaving.",
+        "Keep each ticket and follow the staff-directed exit procedure."
+      ],
+      "pitfalls_or_warnings": [
+        "仅指非紧急离场，活动方可能另有限制。"
+      ],
+      "structured_facts": {
+        "venue_zh": "银河综艺馆",
+        "venue_en": "Galaxy Arena",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "银河综艺馆暂离与再次入场",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "reentry_event_dependent": true,
+        "exit_process_required": true,
+        "verified_again": true,
+        "missed_required_scan": "No re-entry and no refund"
+      },
+      "sources": [
+        {
+          "url": "https://www.galaxymacau.com/galaxy-arena-guest-rules-and-regulations/",
+          "publisher": "澳门银河",
+          "tier": "S1",
+          "excerpt": "Re-entry may not be allowed for specific events."
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.galaxy-underage",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "age_and_proof",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "银河综艺馆儿童有票就能进吗？学生票要带什么？",
+      "title_en": "Does a Galaxy Arena ticket override age limits or student checks?",
+      "summary_zh": "无论年龄每人都要票，具体活动可另限年龄。优惠票可能核验身份和学生或年龄等资格。因低龄被拒，票务条款不予退款。",
+      "summary_en": "Every guest needs a ticket and individual events may impose age limits. Discount tickets can require ID and evidence of age or student status. Underage refusal does not qualify for a refund under the terms.",
+      "applicability": {
+        "who": "带未成年人或持优惠票的家庭",
+        "when": "购票前和验票时",
+        "conditions": [
+          "银河综艺馆限龄与优惠票核验"
+        ],
+        "limitations": [
+          "未发布适用于所有演出的统一最低年龄。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下单前查该活动年龄条件，再为每人准备票。",
+        "带符合要求的身份证明和优惠凭证。"
+      ],
+      "actionable_steps_en": [
+        "Check the event’s age rules before buying for each guest.",
+        "Bring accepted ID and supporting concession documents."
+      ],
+      "pitfalls_or_warnings": [
+        "未发布适用于所有演出的统一最低年龄。"
+      ],
+      "structured_facts": {
+        "venue_zh": "银河综艺馆",
+        "venue_en": "Galaxy Arena",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "银河综艺馆限龄与优惠票核验",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "one_ticket_each": true,
+        "universal_minimum_age": null,
+        "underage_refusal_refund": false
+      },
+      "sources": [
+        {
+          "url": "https://www.galaxymacau.com/galaxy-arena-guest-rules-and-regulations/",
+          "publisher": "澳门银河",
+          "tier": "S1",
+          "excerpt": "One ticket is required for each guest"
+        },
+        {
+          "url": "https://www.galaxymacau.com/galaxy-arena-terms-and-conditions-sale/?noRedirect=1",
+          "publisher": "澳门银河",
+          "tier": "S1",
+          "excerpt": "concession entitlement"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.henan-cinema-gates",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "cinema_checkin",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆晚到五分钟，飞行影院和球幕影院一样吗？",
+      "title_en": "Five minutes late in Zhengzhou: flying theatre or dome cinema?",
+      "summary_zh": "飞行影院在北塔负一层，提前10分钟检票，开场停检。球幕影院在中庭球体二层，提前15分钟检票，开场后10分钟停检。",
+      "summary_en": "The flying theatre on north tower B1 checks tickets from ten minutes before showtime until the start. The dome on level 2 of the atrium sphere checks from 15 minutes before until ten minutes after the start.",
+      "applicability": {
+        "who": "已购电影票的观众",
+        "when": "接近开场时",
+        "conditions": [
+          "河南省科技馆飞行及球幕影院"
+        ],
+        "limitations": [
+          "晚五分钟只有球幕尚在公告检票窗口，不能拿错场票互换。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看订单影院全名，再选中庭或北塔。",
+        "出示对应电影二维码，听从工作人员指引。"
+      ],
+      "actionable_steps_en": [
+        "Check the exact cinema before heading to the atrium or north tower.",
+        "Present the correct film QR code and follow staff directions."
+      ],
+      "pitfalls_or_warnings": [
+        "晚五分钟只有球幕尚在公告检票窗口，不能拿错场票互换。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆飞行及球幕影院",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "flying": {
+          "location": "北塔负一层",
+          "check_end_after_start_min": 0
+        },
+        "dome": {
+          "location": "中庭球体二层",
+          "check_end_after_start_min": 10
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/cinema/introduce/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "飞行影院提前10分钟检票，影片开场停止检票"
+        },
+        {
+          "url": "https://www.hstm.org.cn/cinema/index.html?id=148",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "影片开场后10分钟停止检票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.henan-cinema-order",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "cinema_purchase",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆约了入馆，家庭六人能一次订电影吗？",
+      "title_en": "Can six visitors book one Henan science museum film in one WeChat account?",
+      "summary_zh": "在线预约特效电影先要同日入馆预约。一个微信账号每场最多五张，每个证件同场限一张，儿童也须实名购票，开场停售。",
+      "summary_en": "An online film booking requires same-day museum admission first. A WeChat account can buy five tickets per screening, one per ID. Children need named tickets too. Sales stop at showtime.",
+      "applicability": {
+        "who": "普通线上订票的散客家庭",
+        "when": "选择影片前",
+        "conditions": [
+          "河南省科技馆特效影院常规线上订单"
+        ],
+        "limitations": [
+          "不把优待观众的现场窗口安排套用给所有人，也不保证六人有同场票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先逐人确认当日入馆资格和项目要求。",
+        "超过账号限额时先向馆方咨询，核对订单与场次。"
+      ],
+      "actionable_steps_en": [
+        "Check admission and attraction requirements for each person.",
+        "For a larger party ask the museum about permitted arrangements before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "不把优待观众的现场窗口安排套用给所有人，也不保证六人有同场票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆特效影院常规线上订单",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "same_day_museum_booking_first": true,
+        "account_limit_per_show": 5,
+        "document_limit_per_show": 1,
+        "paid_child_ticket": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/cinema/introduce/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "同一微信账号每场次限购5张电影票，同一证件号每个场次限购1张"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.hkphil-exchange",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "performance_exchange",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港乐票买错日子，可以去另一场地换同一节目吗？",
+      "title_en": "Can I exchange an HK Phil ticket for the same programme at another venue?",
+      "summary_zh": "城市售票网购入的港乐票可凭完整票券到售票点申请换至同场地同节目另一场，须有余票。可换同价或较高票档，较高票档须补差价，另有逐票手续费。",
+      "summary_en": "Take an intact URBTIX ticket to an outlet to request another performance of the same programme at the same venue, subject to availability. The same or higher tier is possible with a per-ticket fee and any price difference.",
+      "applicability": {
+        "who": "买错观演日期的持票人",
+        "when": "计划调整场次时",
+        "conditions": [
+          "港乐经城市售票网购买的完整门票"
+        ],
+        "limitations": [
+          "不能保证跨场地、降价换票或其他售票渠道也适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对同节目同场地有无另一场和可选票档。",
+        "持完整门票去城市售票网售票处确认余票和费用。"
+      ],
+      "actionable_steps_en": [
+        "Check for another date at the same venue and an eligible seat tier.",
+        "Take the intact ticket to an outlet to check availability and fees."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证跨场地、降价换票或其他售票渠道也适用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港管弦乐团",
+        "venue_en": "Hong Kong Philharmonic Orchestra",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "港乐经城市售票网购买的完整门票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "channel": "URBTIX",
+        "same_venue": true,
+        "same_programme": true,
+        "intact_ticket_required": true,
+        "eligible_tiers": [
+          "相同",
+          "更高"
+        ],
+        "subject_to_availability": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hkphil.org/what-s-on/tickets/order-now",
+          "publisher": "香港管弦乐团",
+          "tier": "S1",
+          "excerpt": "Visit any URBTIX outlet with your intact ticket"
+        },
+        {
+          "url": "https://www.hkphil.org/tc/what-s-on/tickets/order-now",
+          "publisher": "香港管弦乐团",
+          "tier": "S1",
+          "excerpt": "相同場地，同一音樂會節目的另一場次"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.hkphil-kiosk",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "self_service_collection",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港乐演出场地没有售票点，能临开场才买和取吗？",
+      "title_en": "What if my HK Phil venue has no ticket outlet or kiosk?",
+      "summary_zh": "演出场地没有城市售票网售票处或自助机时，港乐门票发售至演前一小时。网购、应用或电话订单可选城市售票网售票点或自助机领取，机器随所在场馆开放。",
+      "summary_en": "Where the venue lacks URBTIX counter or kiosk service, HK Phil lists a one-hour advance sales cutoff. Web, app or phone orders can use outlet or kiosk collection. Kiosks follow host venue hours.",
+      "applicability": {
+        "who": "选择城市售票网的个人观众",
+        "when": "购票和领取实体票前",
+        "conditions": [
+          "港乐城市售票网即时购票"
+        ],
+        "limitations": [
+          "停售时间并非已购票领取期限。不能保证每个表演场地均能现场打印。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认演出地址是否有对应服务，缺少服务时至少提前一小时购票。",
+        "选择取票点并另核开放时间，留出转场时间。"
+      ],
+      "actionable_steps_en": [
+        "Check the venue facilities and buy at least an hour ahead if service is unavailable.",
+        "Check collection hours and allow travel time."
+      ],
+      "pitfalls_or_warnings": [
+        "停售时间并非已购票领取期限。不能保证每个表演场地均能现场打印。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港管弦乐团",
+        "venue_en": "Hong Kong Philharmonic Orchestra",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "港乐城市售票网即时购票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "channel": "URBTIX",
+        "sales_lead_if_no_service_min": 60,
+        "collection_sites": [
+          "城市售票网售票处",
+          "自助售票机"
+        ],
+        "kiosk_follows_host_hours": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hkphil.org/tc/what-s-on/tickets/order-now",
+          "publisher": "香港管弦乐团",
+          "tier": "S1",
+          "excerpt": "自助售票機按場館開放時間提供服務"
+        },
+        {
+          "url": "https://www.hkphil.org/what-s-on/tickets/order-now",
+          "publisher": "香港管弦乐团",
+          "tier": "S1",
+          "excerpt": "collect their purchased tickets"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.hkphil-lost",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "lost_paper_ticket",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港乐城市售票网门票丢了，临开场才去票房来得及吗？",
+      "title_en": "Can I wait until showtime to report a lost HK Phil ticket?",
+      "summary_zh": "港乐要求城市售票网购票者遗失门票后向警方报失，并至少于演出前三个工作天联系城市售票网客服申请报失确认信。",
+      "summary_en": "For a lost URBTIX ticket, report the loss to police and apply to URBTIX customer service for a confirmation letter at least three working days before the concert.",
+      "applicability": {
+        "who": "遗失实体票的观众",
+        "when": "发现遗失时",
+        "conditions": [
+          "港乐经城市售票网购买的票券"
+        ],
+        "limitations": [
+          "少于三个工作天的申请不受理，不保证凭支付截图入场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按指引报失，核对剩余工作日。",
+        "尽早联系城市售票网客服办理确认信，另核进场手续。"
+      ],
+      "actionable_steps_en": [
+        "Report the loss and count remaining working days.",
+        "Contact URBTIX promptly for the letter and verify admission arrangements."
+      ],
+      "pitfalls_or_warnings": [
+        "少于三个工作天的申请不受理，不保证凭支付截图入场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港管弦乐团",
+        "venue_en": "Hong Kong Philharmonic Orchestra",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "港乐经城市售票网购买的票券",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "channel": "URBTIX",
+        "police_report": true,
+        "minimum_business_days": 3,
+        "letter": "报失确认信"
+      },
+      "sources": [
+        {
+          "url": "https://www.hkphil.org/tc/what-s-on/tickets/order-now",
+          "publisher": "香港管弦乐团",
+          "tier": "S1",
+          "excerpt": "少於表演日期前三個工作天的申請將不獲受理"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.hubei-child-ticket",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "child_admission",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "湖北省科技馆两岁孩子坐家长腿上能免影票吗？",
+      "title_en": "Can a two-year-old sit on a lap without a Hubei science museum cinema ticket?",
+      "summary_zh": "湖北省科技馆收费特效影院一人一票，明确包含1岁及以上儿童。儿童须由监护人陪同。馆方提示未满3岁谨慎选择。",
+      "summary_en": "The paid special-effects cinemas require one ticket each, explicitly including children aged one and older. A guardian must accompany children. The venue advises caution for under-threes.",
+      "applicability": {
+        "who": "携幼儿观影的家庭",
+        "when": "2026-08-01起",
+        "conditions": [
+          "湖北省科技馆特效影院亲子观影"
+        ],
+        "limitations": [
+          "不推断未满1岁免票或可入场，购票也不能替代项目适用条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查看具体影厅的观影提示，确认适合再按人购票。",
+        "开场前10分钟到检票处出示订单二维码。"
+      ],
+      "actionable_steps_en": [
+        "Check suitability for the specific cinema before buying seats.",
+        "Show the order code at the cinema checkpoint ten minutes before the film."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断未满1岁免票或可入场，购票也不能替代项目适用条件。"
+      ],
+      "structured_facts": {
+        "venue_zh": "湖北省科技馆",
+        "venue_en": "Hubei Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "湖北省科技馆特效影院亲子观影",
+        "notice_date": "2026-07-31",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-31",
+            "page_date": "2026-07-30"
+          }
+        ],
+        "effective_from": "2026-08-01",
+        "ticket_required_age_gte": 1,
+        "guardian_required": true,
+        "under_one_admission": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hbstm.org.cn/webart/WebArtInfo/3691/?p=72",
+          "publisher": "湖北省科技馆",
+          "tier": "S1",
+          "excerpt": "一人一票（包含1岁及以上未成年人）"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.hubei-film-change",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "film_cancellation",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "湖北省科技馆选错电影场次，可以直接改签吗？",
+      "title_en": "Can a Hubei science museum screening be rescheduled?",
+      "summary_zh": "影票限指定影院、影片和场次，不能改签。自愿退票须未使用，最迟在开场前5分钟按原渠道申请。因设备维护等导致停运、取消或调整放映，影院另办退票。",
+      "summary_en": "Tickets are tied to one cinema, film and session. No exchanges. For voluntary refunds, apply through the original channel at least five minutes before showtime with an unused ticket. The cinema handles cancellations or changes caused by maintenance separately.",
+      "applicability": {
+        "who": "已购错场或收到停映通知的游客",
+        "when": "2026-08-01起",
+        "conditions": [
+          "湖北省科技馆电影退票"
+        ],
+        "limitations": [
+          "已核销票及已过开场时间的未核销票不适用普通退票，不保证下一场余票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对是否为影院主动变更，保留通知。",
+        "个人选错场次尽早按原渠道退票，再核实其他可选场次。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the venue changed the session and keep its notice.",
+        "If you chose the wrong time, request the refund early and check other available shows."
+      ],
+      "pitfalls_or_warnings": [
+        "已核销票及已过开场时间的未核销票不适用普通退票，不保证下一场余票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "湖北省科技馆",
+        "venue_en": "Hubei Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "湖北省科技馆电影退票",
+        "notice_date": "2026-07-31",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-31",
+            "page_date": "2026-07-30"
+          }
+        ],
+        "effective_from": "2026-08-01",
+        "exchange": false,
+        "unused_refund_lead_minutes": 5,
+        "venue_disruption_refund": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hbstm.org.cn/webart/WebArtInfo/3691/?p=72",
+          "publisher": "湖北省科技馆",
+          "tier": "S1",
+          "excerpt": "于观影场次开始前5分钟在原购票渠道申请退票，不支持改签"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.hubei-film-gallery",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "film_access",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "武汉湖北省科技馆影票能进馆吗？儿童展厅也包含吗？",
+      "title_en": "Does a Hubei science museum film ticket cover the children’s gallery?",
+      "summary_zh": "2026年8月1日起，已购特效影票可在观影当天进馆参观，不用另约普通入馆票。儿童展厅仍需单独预约。",
+      "summary_en": "From 1 August 2026 a special-effects cinema ticket allows a museum visit on the same date without a separate general booking. The children’s gallery still needs its own reservation.",
+      "applicability": {
+        "who": "已购特效影票的个人观众",
+        "when": "2026-08-01起按该公告执行时",
+        "conditions": [
+          "湖北省科技馆特效影票与展区"
+        ],
+        "limitations": [
+          "这是武汉湖北省科技馆的规则，与郑州河南省科技馆不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "观影走特效影院入口，到对应影厅核销。",
+        "进展区按公告在团队通道出示购票二维码，儿童展厅先另约。"
+      ],
+      "actionable_steps_en": [
+        "Use 特效影院入口 for your film and validate at the correct cinema.",
+        "For the galleries show the purchase QR code at 团队通道 as directed. Reserve the children’s area separately."
+      ],
+      "pitfalls_or_warnings": [
+        "这是武汉湖北省科技馆的规则，与郑州河南省科技馆不同。"
+      ],
+      "structured_facts": {
+        "venue_zh": "湖北省科技馆",
+        "venue_en": "Hubei Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "湖北省科技馆特效影票与展区",
+        "notice_date": "2026-07-31",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-31",
+            "page_date": "2026-07-30"
+          }
+        ],
+        "effective_from": "2026-08-01",
+        "same_day_general_included": true,
+        "children_gallery_separate": true,
+        "gallery_qr_lane": "团队通道"
+      },
+      "sources": [
+        {
+          "url": "https://www.hbstm.org.cn/webart/WebArtInfo/3691/?p=72",
+          "publisher": "湖北省科技馆",
+          "tier": "S1",
+          "excerpt": "可在团队通道处出示购票二维码进入"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.huzhou-child",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "child_admission",
+      "cities": [
+        "huzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "湖州大剧院身高不足1.2米一定不能入场吗？",
+      "title_en": "Is 120 cm a strict minimum at Huzhou Grand Theatre?",
+      "summary_zh": "剧院的一般须知对低于1.2米的儿童用的是“不建议入场”，儿童剧除外。另有一人一票要求，儿童剧例外不能理解为免票。",
+      "summary_en": "The house guide discourages attendance below 120 cm, with children’s plays excepted from that advice. The one-ticket-per-person rule still applies.",
+      "applicability": {
+        "who": "带儿童的演出观众",
+        "when": "选场前",
+        "conditions": [
+          "湖州大剧院常规演出与儿童剧"
+        ],
+        "limitations": [
+          "具体节目可能另有限制，不能由一般建议保证入场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对是否属于儿童剧，向剧院确认具体身高和年龄要求。",
+        "按人数准备有效票券。"
+      ],
+      "actionable_steps_en": [
+        "Confirm whether it is a children’s play and check its age and height terms.",
+        "Prepare one valid ticket per person."
+      ],
+      "pitfalls_or_warnings": [
+        "具体节目可能另有限制，不能由一般建议保证入场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "湖州大剧院",
+        "venue_en": "Huzhou Grand Theatre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "湖州大剧院常规演出与儿童剧",
+        "notice_date": "2024-11-29",
+        "source_dates": [
+          {
+            "notice_date": "2024-11-29",
+            "page_date": "2024-11-29"
+          }
+        ],
+        "general_advice_below_cm": 120,
+        "children_play_exception": true,
+        "tickets_per_person": 1
+      },
+      "sources": [
+        {
+          "url": "https://hzdjy.huzhou.gov.cn/tpxw/20241129/i3967924.html",
+          "publisher": "湖州大剧院管理中心",
+          "tier": "S1",
+          "excerpt": "不建议1.2米以下儿童入场（儿童剧除外）"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.huzhou-interval",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "late_arrival",
+      "cities": [
+        "huzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "湖州大剧院迟到还能直接走到原座吗？",
+      "title_en": "Can latecomers go straight to their assigned seats in Huzhou?",
+      "summary_zh": "迟到者应等幕间进场并就近入座。中场休息或需暂离剧院时须带好票券。",
+      "summary_en": "Latecomers should wait for a break between acts and use a nearby seat. Keep the ticket during intermission or a temporary exit.",
+      "applicability": {
+        "who": "已持票观众",
+        "when": "开场后或准备离席时",
+        "conditions": [
+          "湖州大剧院暂离与迟到"
+        ],
+        "limitations": [
+          "未承诺无幕间的演出设补入点，持票不保证随时再进。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问引座员可入场的节点。",
+        "暂离时带票并确认如何回场。"
+      ],
+      "actionable_steps_en": [
+        "Ask the usher when late seating is possible.",
+        "Keep the ticket and confirm re-entry before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "未承诺无幕间的演出设补入点，持票不保证随时再进。"
+      ],
+      "structured_facts": {
+        "venue_zh": "湖州大剧院",
+        "venue_en": "Huzhou Grand Theatre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "湖州大剧院暂离与迟到",
+        "notice_date": "2024-11-29",
+        "source_dates": [
+          {
+            "notice_date": "2024-11-29",
+            "page_date": "2024-11-29"
+          }
+        ],
+        "late_admit": "幕间就近入座",
+        "carry_ticket_on_exit": true,
+        "reentry_guaranteed": null
+      },
+      "sources": [
+        {
+          "url": "https://hzdjy.huzhou.gov.cn/tpxw/20241129/i3967924.html",
+          "publisher": "湖州大剧院管理中心",
+          "tier": "S1",
+          "excerpt": "迟到观众请等待幕间进场，并就近入座"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a13.experiences_nightlife_family.ningxia-cinema-code",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "cinema_checkin",
+      "cities": [
+        "yinchuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宁夏科技馆看穹幕电影，孩子要约座吗？截图能验票吗？",
+      "title_en": "Can a child use a screenshot for a Ningxia dome screening?",
+      "summary_zh": "宁夏科技馆4D和穹幕影院一人一座，儿童须预约。馆方指引为开场前30分钟通过官微预约，开场前10分钟凭二维码观影，截图无效。",
+      "summary_en": "Ningxia’s 4D and dome cinemas require a booking for each seat, including children. Use the official WeChat account 30 minutes before the film and present the QR code 10 minutes before it starts. Screenshots are invalid.",
+      "applicability": {
+        "who": "已计划参观的家庭",
+        "when": "选定电影场次后",
+        "conditions": [
+          "银川宁夏科技馆4D及穹幕影院"
+        ],
+        "limitations": [
+          "入馆预约不保证有影片名额，排片须另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“宁夏科技馆”官微按场次为每个人约座。",
+        "验票时打开原预约码，别只存图片。"
+      ],
+      "actionable_steps_en": [
+        "Reserve each viewer’s seat in 宁夏科技馆 on WeChat.",
+        "Open the booking code itself at check-in."
+      ],
+      "pitfalls_or_warnings": [
+        "入馆预约不保证有影片名额，排片须另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "宁夏科技馆",
+        "venue_en": "Ningxia Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "银川宁夏科技馆4D及穹幕影院",
+        "notice_date": "2025-06-19",
+        "source_dates": [
+          {
+            "notice_date": "2025-06-19",
+            "page_date": "2025-06-19"
+          }
+        ],
+        "separate_child_reservation": true,
+        "screenshot_accepted": false,
+        "reservation_lead_minutes": 30,
+        "check_in_lead_minutes": 10
+      },
+      "sources": [
+        {
+          "url": "https://www.nxdzkj.org.cn/kxpjxb/xqmkxszxd/kpcg/202506/t20250617_1011284.html",
+          "publisher": "宁夏回族自治区科学技术协会",
+          "tier": "S1",
+          "excerpt": "二维码（截图无效）免费观影"
+        }
+      ]
+    },
     {
       "id": "cdx_a2.experiences_nightlife_family.bpac-ticket-collection",
       "domain": "experiences_nightlife_family",
@@ -789,6 +1895,1525 @@
           "publisher": "上海博物馆",
           "tier": "S1",
           "excerpt": "可通过我馆微信小程序用兑换码进行参观人实名兑换预约"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.east-audio",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "east-audio",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上博东馆英文智能语音机含特展吗？",
+      "title_en": "English audio equipment at Shanghai Museum East",
+      "summary_zh": "常设展外文智能语音机每套40元，特展另收费。可人工或自助免押租用，附耳机和挂绳。",
+      "summary_en": "Foreign-language audio sets for permanent displays cost CNY 40 each. Special exhibitions cost extra. Rent without a deposit at a staffed or self-service point. Headphones and a lanyard are included.",
+      "applicability": {
+        "who": "散客",
+        "when": "租智能语音导览时",
+        "conditions": [
+          "上博东馆英文智能语音机含特展吗？"
+        ],
+        "limitations": [
+          "不适用于AR眼镜或智慧导览柜。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "常设展外文智能语音机每套40元，特展另收费。",
+        "可人工或自助免押租用，附耳机和挂绳。"
+      ],
+      "actionable_steps_en": [
+        "Foreign-language audio sets for permanent displays cost CNY 40 each. Special exhibitions cost extra.",
+        "Rent without a deposit at a staffed or self-service point. Headphones and a lanyard are included."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于AR眼镜或智慧导览柜。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆东馆",
+        "venue_en": "Shanghai Museum East",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "上博东馆英文智能语音机含特展吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "foreign_cny": 40,
+        "deposit": false,
+        "special_extra": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "租借费：常设展 中文20元/套，外文40元/套，特展另行收费。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.east-smart",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "east-smart",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上博东馆智慧导览柜只带护照怎么办？",
+      "title_en": "Passport only at a Shanghai Museum East smart guide locker",
+      "summary_zh": "智慧导览柜自助免押租用列明凭身份证，护照适配未确认。可用上博微信公众号的东馆导览免费听常设展重点展品。",
+      "summary_en": "The smart guide locker lists a Chinese ID card for deposit-free rental. Passport support is unconfirmed. For selected permanent exhibits use the free East guide on the museum’s WeChat account.",
+      "applicability": {
+        "who": "护照游客",
+        "when": "无居民身份证时",
+        "conditions": [
+          "上博东馆智慧导览柜只带护照怎么办？"
+        ],
+        "limitations": [
+          "免费内容不覆盖全部展品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "智慧导览柜自助免押租用列明凭身份证，护照适配未确认。",
+        "可用上博微信公众号的东馆导览免费听常设展重点展品。"
+      ],
+      "actionable_steps_en": [
+        "The smart guide locker lists a Chinese ID card for deposit-free rental. Passport support is unconfirmed.",
+        "For selected permanent exhibits use the free East guide on the museum’s WeChat account."
+      ],
+      "pitfalls_or_warnings": [
+        "免费内容不覆盖全部展品。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆东馆",
+        "venue_en": "Shanghai Museum East",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "上博东馆智慧导览柜只带护照怎么办？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "locker_passport": null,
+        "wechat_highlights_free": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "通过智慧导览租借柜凭身份证自助租借，无需押金"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.group-account",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "group-account",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆首次团体预约要留几步？",
+      "title_en": "First-time organisational bookings in Henan",
+      "summary_zh": "首次用机构信息在官网注册并通过审核。每次最早提前7日在线申请并等确认，现场不受理。",
+      "summary_en": "Register the organisation on the official site and wait for approval. Apply online up to seven days ahead and await confirmation for each visit. No on-site group bookings.",
+      "applicability": {
+        "who": "机构领队",
+        "when": "首次申请",
+        "conditions": [
+          "河南省科技馆首次团体预约要留几步？"
+        ],
+        "limitations": [
+          "注册成功不等于入馆确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "首次用机构信息在官网注册并通过审核。",
+        "每次最早提前7日在线申请并等确认，现场不受理。"
+      ],
+      "actionable_steps_en": [
+        "Register the organisation on the official site and wait for approval.",
+        "Apply online up to seven days ahead and await confirmation for each visit. No on-site group bookings."
+      ],
+      "pitfalls_or_warnings": [
+        "注册成功不等于入馆确认。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆新馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆首次团体预约要留几步？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "advance_days": 7,
+        "walkup": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "所有团队均须通过线上预约，现场不接受预约"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.group-check",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "group-check",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆团队如何通过入口？",
+      "title_en": "How do Henan museum groups check in?",
+      "summary_zh": "河南省科技馆团队须按确认时段和通道整团入馆。一般入馆说明要求核验领队身份证并扫领队预约码。团队须知另要求领队携身份证原件及加盖公章的《团队参观承诺书》，通常从东1号门进馆。",
+      "summary_en": "Enter together at the confirmed time and entrance. General instructions require the leader’s ID and booking QR code. The group rules also require the original ID and a stamped group undertaking. Use East Gate 1 unless notified otherwise.",
+      "applicability": {
+        "who": "已确认团队",
+        "when": "检票前",
+        "conditions": [
+          "河南省科技馆团队如何通过入口？"
+        ],
+        "limitations": [
+          "外国领队替代证件未说明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按预约时段和馆方确认的通道集合，通常走东1号门。",
+        "领队携身份证原件、预约码和盖章的《团队参观承诺书》，按现场指引整团检票。"
+      ],
+      "actionable_steps_en": [
+        "Meet at the confirmed time and entrance, normally East Gate 1.",
+        "The leader should bring the original ID, booking code and stamped group undertaking. Enter together as directed."
+      ],
+      "pitfalls_or_warnings": [
+        "外国领队替代证件未说明。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆新馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆团队如何通过入口？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "group_entry": true,
+        "foreign_leader_id": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "核验领队身份证并扫领队预约二维码后整体有序进馆"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.hall-return",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "hall-return",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆童梦乐园没赶上如何取消？",
+      "title_en": "Missed a Tongmeng play session in Henan?",
+      "summary_zh": "展厅票请在参观日20:00前申请退票，逾期计失约。累计失约三次将有90天无法预约，勿套用电影退票时限。",
+      "summary_en": "Request a hall ticket refund before 20:00 on the visit date. A late request counts as a no-show. Three no-shows block reservations for 90 days. Film deadlines differ.",
+      "applicability": {
+        "who": "童梦乐园购票者",
+        "when": "未核销时",
+        "conditions": [
+          "河南省科技馆童梦乐园没赶上如何取消？"
+        ],
+        "limitations": [
+          "不能据此承诺现场换到下午场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "展厅票请在参观日20:00前申请退票，逾期计失约。",
+        "累计失约三次将有90天无法预约，勿套用电影退票时限。"
+      ],
+      "actionable_steps_en": [
+        "Request a hall ticket refund before 20:00 on the visit date. A late request counts as a no-show.",
+        "Three no-shows block reservations for 90 days. Film deadlines differ."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据此承诺现场换到下午场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆新馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆童梦乐园没赶上如何取消？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "deadline": "20:00",
+        "no_show_limit": 3,
+        "block_days": 90
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "展厅票请于参观日20:00前申请退票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.planet-group",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "planet-group",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天文馆团体门槛及登记",
+      "title_en": "Beijing Planetarium group registration",
+      "summary_zh": "团体票须30人起，至少提前3天完成预约登记。可在北京天文馆票务平台服务号的团体预约栏留言。",
+      "summary_en": "Group tickets start at 30 people. Complete registration at least three days in advance. Leave a request under group reservations on the planetarium ticketing service account.",
+      "applicability": {
+        "who": "组团游客",
+        "when": "计划参观时",
+        "conditions": [
+          "北京天文馆团体门槛及登记"
+        ],
+        "limitations": [
+          "留言不保证锁位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "团体票须30人起，至少提前3天完成预约登记。",
+        "可在北京天文馆票务平台服务号的团体预约栏留言。"
+      ],
+      "actionable_steps_en": [
+        "Group tickets start at 30 people. Complete registration at least three days in advance.",
+        "Leave a request under group reservations on the planetarium ticketing service account."
+      ],
+      "pitfalls_or_warnings": [
+        "留言不保证锁位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京天文馆",
+        "venue_en": "Beijing Planetarium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京天文馆团体门槛及登记",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          }
+        ],
+        "minimum": 30,
+        "lead_days": 3
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/xwzx/gndt/4028c1369dd5b6c5019dd807c1260019.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "团体票需30人（含）以上"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.planet-talk",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "planet-talk",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京天文馆公益讲座怎样报名？",
+      "title_en": "Booking a Beijing Planetarium public lecture",
+      "summary_zh": "免费公益讲座需要预约，首页进入活动报名再选公益活动。讲座不定期更新，先看公众号推送。",
+      "summary_en": "Reserve free talks through the homepage under Activity Registration and Public Activities. Check the official account for irregular programme updates.",
+      "applicability": {
+        "who": "讲座听众",
+        "when": "报名时",
+        "conditions": [
+          "北京天文馆公益讲座怎样报名？"
+        ],
+        "limitations": [
+          "不保证展厅票自动留座。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "免费公益讲座需要预约，首页进入活动报名再选公益活动。",
+        "讲座不定期更新，先看公众号推送。"
+      ],
+      "actionable_steps_en": [
+        "Reserve free talks through the homepage under Activity Registration and Public Activities.",
+        "Check the official account for irregular programme updates."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证展厅票自动留座。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京天文馆",
+        "venue_en": "Beijing Planetarium",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京天文馆公益讲座怎样报名？",
+        "notice_date": "2026-04-30",
+        "source_dates": [
+          {
+            "notice_date": "2026-04-30",
+            "page_date": "2026-04-30"
+          }
+        ],
+        "free": true,
+        "reservation": true
+      },
+      "sources": [
+        {
+          "url": "https://www.bjp.org.cn/xwzx/gndt/4028c1369dd5b6c5019dd807c1260019.shtml",
+          "publisher": "北京天文馆",
+          "tier": "S1",
+          "excerpt": "「首页」→「活动报名」→「公益活动」"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.team-device",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "team-device",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏博本馆团队助手接收器如何归还？",
+      "title_en": "Suzhou Museum group receiver deposits",
+      "summary_zh": "使用团队助手设备需押存身份凭证。参观结束归还接收器并领回凭证，遗失损坏照价赔偿。",
+      "summary_en": "Leave an identity credential on deposit for the group listening system. Return the receiver and reclaim your credential after the tour. Loss or damage requires compensation.",
+      "applicability": {
+        "who": "团队游客",
+        "when": "使用团队助手时",
+        "conditions": [
+          "苏博本馆团队助手接收器如何归还？"
+        ],
+        "limitations": [
+          "不指定必须押护照，也不套用AR机规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "使用团队助手设备需押存身份凭证。",
+        "参观结束归还接收器并领回凭证，遗失损坏照价赔偿。"
+      ],
+      "actionable_steps_en": [
+        "Leave an identity credential on deposit for the group listening system.",
+        "Return the receiver and reclaim your credential after the tour. Loss or damage requires compensation."
+      ],
+      "pitfalls_or_warnings": [
+        "不指定必须押护照，也不套用AR机规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏博本馆团队助手接收器如何归还？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "credential_deposit": true,
+        "passport_required": null
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "观众使用团队助手设备时需押存身份凭证"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.volunteer",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "volunteer",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏博本馆志愿讲解领设备能代排吗？",
+      "title_en": "Can one person queue for Suzhou Museum volunteer receivers?",
+      "summary_zh": "定时义务讲解需本人排队、登记个人信息。每人领取一台，不能代领。",
+      "summary_en": "For a scheduled volunteer tour, queue and register in person. Each person collects one device. Proxy collection is not allowed.",
+      "applicability": {
+        "who": "散客",
+        "when": "义务讲解前",
+        "conditions": [
+          "苏博本馆志愿讲解领设备能代排吗？"
+        ],
+        "limitations": [
+          "不承诺设备余量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "定时义务讲解需本人排队、登记个人信息。",
+        "每人领取一台，不能代领。"
+      ],
+      "actionable_steps_en": [
+        "For a scheduled volunteer tour, queue and register in person.",
+        "Each person collects one device. Proxy collection is not allowed."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺设备余量。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏博本馆志愿讲解领设备能代排吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "devices_per_person": 1,
+        "proxy": false
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "登记个人信息后，每人可领取一台设备，不得代领代排队"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.wet-confirm",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "wet-confirm",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港湿地探索确认书能当门票吗？",
+      "title_en": "Collecting tickets for a confirmed Wetland Adventure group",
+      "summary_zh": "确认团体获预留公园门票，无需另网上或传真预订。活动当天带确认书到公园票务处取票及付款。",
+      "summary_en": "Confirmed groups have reserved park tickets and need no separate online or fax reservation. Bring the confirmation to the park ticket office on the day to collect and pay.",
+      "applicability": {
+        "who": "已确认团体",
+        "when": "活动当天",
+        "conditions": [
+          "香港湿地探索确认书能当门票吗？"
+        ],
+        "limitations": [
+          "确认书不代表免入场费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认团体获预留公园门票，无需另网上或传真预订。",
+        "活动当天带确认书到公园票务处取票及付款。"
+      ],
+      "actionable_steps_en": [
+        "Confirmed groups have reserved park tickets and need no separate online or fax reservation.",
+        "Bring the confirmation to the park ticket office on the day to collect and pay."
+      ],
+      "pitfalls_or_warnings": [
+        "确认书不代表免入场费。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港湿地公园",
+        "venue_en": "Hong Kong Wetland Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港湿地探索确认书能当门票吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "reserved": true,
+        "pay_at": "ticket office"
+      },
+      "sources": [
+        {
+          "url": "https://wetlandpark.gov.hk/tc/education/wetland-adventure",
+          "publisher": "香港渔农自然护理署",
+          "tier": "S1",
+          "excerpt": "申請團體請在活動當天攜同該確認書到公園票務處取票及付款"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.wet-size",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "wet-size",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港湿地探索临时减员后还能成团吗？",
+      "title_en": "Wetland Adventure after a group shrinks",
+      "summary_zh": "湿地探索每团须15至40人，至少包括一名年满18岁的随行领队或职员。同一团体每天只安排一个导赏时段。人数不符可能取消已预约服务，及时向公园核实。",
+      "summary_en": "Each Wetland Adventure tour requires 15 to 40 people, including at least one accompanying leader or staff member aged 18 or over. Each organisation gets one slot per day. An existing booking may be cancelled if numbers fall outside the range. Check with the park.",
+      "applicability": {
+        "who": "团体负责人",
+        "when": "人数变化后",
+        "conditions": [
+          "香港湿地探索临时减员后还能成团吗？"
+        ],
+        "limitations": [
+          "不保证补位或拆团获批。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对总人数和年满18岁的随行领队或职员。",
+        "人数不足时及时联系公园，已预约服务也可能取消。"
+      ],
+      "actionable_steps_en": [
+        "Check the headcount and confirm at least one accompanying leader or staff member is 18 or over.",
+        "Contact the park promptly if numbers fall short. Confirmed tours may be cancelled."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证补位或拆团获批。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港湿地公园",
+        "venue_en": "Hong Kong Wetland Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港湿地探索临时减员后还能成团吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "min": 15,
+        "max": 40,
+        "slots_daily": 1
+      },
+      "sources": [
+        {
+          "url": "https://wetlandpark.gov.hk/tc/education/wetland-adventure",
+          "publisher": "香港渔农自然护理署",
+          "tier": "S1",
+          "excerpt": "每個團體每天只會獲安排一個導賞時段，而每個導賞團的參加人數最少為15人，最多為40人"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a23.experiences_nightlife_family.xianghu",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "xianghu",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "河南省科技馆象湖科学讲坛和参观预约",
+      "title_en": "Museum entry after a Xianghu lecture",
+      "summary_zh": "在票务预约的活动票栏预约讲坛，走指定通道。结束后可免预约进馆参观。",
+      "summary_en": "Book the lecture under activity tickets and use the assigned entrance. After the event you can visit without a separate admission reservation.",
+      "applicability": {
+        "who": "讲坛观众",
+        "when": "预订活动时",
+        "conditions": [
+          "河南省科技馆象湖科学讲坛和参观预约"
+        ],
+        "limitations": [
+          "不包含付费电影及其他展厅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在票务预约的活动票栏预约讲坛，走指定通道。",
+        "结束后可免预约进馆参观。"
+      ],
+      "actionable_steps_en": [
+        "Book the lecture under activity tickets and use the assigned entrance.",
+        "After the event you can visit without a separate admission reservation."
+      ],
+      "pitfalls_or_warnings": [
+        "不包含付费电影及其他展厅。"
+      ],
+      "structured_facts": {
+        "venue_zh": "河南省科技馆新馆",
+        "venue_en": "Henan Science and Technology Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "河南省科技馆象湖科学讲坛和参观预约",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "post_event_booking": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hstm.org.cn/audienceService/tickets/index.html",
+          "publisher": "河南省科技馆",
+          "tier": "S1",
+          "excerpt": "按指定入馆通道进馆，活动结束后可免预约进馆参观"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.bpac-counter",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "bpac-counter",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京艺术中心手机没电如何自取？",
+      "title_en": "Collecting Beijing Performing Arts Centre tickets without a working phone",
+      "summary_zh": "自取可向窗口提供订单号或订票人手机号。实名制观演还需出示购票所用身份证件原件和演出票。",
+      "summary_en": "Give the counter your order number or the booking phone number. For named shows present the original booking ID and show ticket together.",
+      "applicability": {
+        "who": "选择自取的购票人",
+        "when": "取票和入场时",
+        "conditions": [
+          "北京艺术中心手机没电如何自取？"
+        ],
+        "limitations": [
+          "订单号不代替实名证件，不承诺仅凭护照可用自助机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到窗口提供订单号或订票人手机号。",
+        "实名制演出请同时出示购票所用身份证件原件和演出票。"
+      ],
+      "actionable_steps_en": [
+        "Give the counter your order number or the booking phone number.",
+        "For named shows present the original booking ID and show ticket together."
+      ],
+      "pitfalls_or_warnings": [
+        "订单号不代替实名证件，不承诺仅凭护照可用自助机。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京艺术中心",
+        "venue_en": "Beijing Performing Arts Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京艺术中心手机没电如何自取？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "counter": [
+          "order number",
+          "booking phone"
+        ],
+        "named_original": true
+      },
+      "sources": [
+        {
+          "url": "https://bpac.chncpa.org/cjwt/",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "窗口（提供订单号或订票人手机号）"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.bpac-opera",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "bpac-opera",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京艺术中心歌剧院提前到达选哪个厅？",
+      "title_en": "Early arrival for opera in Beijing’s sub-centre",
+      "summary_zh": "歌剧院观众可走东厅或西厅。东厅检票口演前90分钟开放，西厅检票口10时开放。通用问答另列演前90分钟开始检票，提前抵达请向现场确认。",
+      "summary_en": "Opera guests may use either hall. The east checkpoint opens 90 minutes before curtain and the west one at 10:00. The general FAQ also lists ticket checks from 90 minutes before curtain. Confirm early access with staff.",
+      "applicability": {
+        "who": "歌剧院观众",
+        "when": "演出日提早到场",
+        "conditions": [
+          "北京艺术中心歌剧院提前到达选哪个厅？"
+        ],
+        "limitations": [
+          "不保证10时可以进入观众席。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核演出时间和所在厅。",
+        "西厅检票口10时开放，具体场次何时开始检票及入座请现场确认。"
+      ],
+      "actionable_steps_en": [
+        "Check the performance time and hall.",
+        "The west checkpoint opens at 10:00. Ask staff when ticket checks and seating begin for your performance."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证10时可以进入观众席。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京艺术中心",
+        "venue_en": "Beijing Performing Arts Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京艺术中心歌剧院提前到达选哪个厅？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "east_lead_min": 90,
+        "west_opens": "10:00"
+      },
+      "sources": [
+        {
+          "url": "https://bpac.chncpa.org/cjwt/",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "歌剧院观众自东、西厅进入均可"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.bpac-west",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "bpac-west",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京艺术中心西侧H区停车后怎样走？",
+      "title_en": "West garage access to Beijing Performing Arts Centre",
+      "summary_zh": "西侧B1的H区无法室内直达，可乘直梯上地面从室外进西厅。想全程室内可下B2到A区，该区直通戏剧场、小剧场和歌剧院方向。",
+      "summary_en": "West B1 zone H has no direct indoor connection. Take the lift to street level and enter West Hall from outside. For an indoor approach go down to B2 zone A for the drama, small theatre and opera venues.",
+      "applicability": {
+        "who": "自驾观众",
+        "when": "从共享停车场西侧入场时",
+        "conditions": [
+          "北京艺术中心西侧H区停车后怎样走？"
+        ],
+        "limitations": [
+          "不把G区演出日开放当成每天通道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "西侧B1的H区无法室内直达，可乘直梯上地面从室外进西厅。",
+        "想全程室内可下B2到A区，该区直通戏剧场、小剧场和歌剧院方向。"
+      ],
+      "actionable_steps_en": [
+        "West B1 zone H has no direct indoor connection. Take the lift to street level and enter West Hall from outside.",
+        "For an indoor approach go down to B2 zone A for the drama, small theatre and opera venues."
+      ],
+      "pitfalls_or_warnings": [
+        "不把G区演出日开放当成每天通道。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京艺术中心",
+        "venue_en": "Beijing Performing Arts Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京艺术中心西侧H区停车后怎样走？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "direct": "A/B2",
+        "outdoor": "H/B1 to West Hall"
+      },
+      "sources": [
+        {
+          "url": "https://bpac.chncpa.org/cjwt/",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "H区（西侧B1）：无法直接由室内进入北京艺术中心"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.express-date",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "express-date",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "单日单次环球优速通明天用，今晚能改吗？",
+      "title_en": "Changing a single-use Universal Express date the night before",
+      "summary_zh": "普通单日单次环球优速通单品在到访日前两天零时起至前夜23:59不能改期，仍可免费退款。到访当天不可退改。试运行产品和组合票另有规则。",
+      "summary_en": "For a regular standalone single-use Express pass, changes stop at midnight two days before the visit and refunds remain free through 23:59 the night before. No refund or change is available on the visit date. Trial and bundle rules differ.",
+      "applicability": {
+        "who": "普通单日单次优速通单品买家",
+        "when": "临近到访日",
+        "conditions": [
+          "单日单次环球优速通明天用，今晚能改吗？"
+        ],
+        "limitations": [
+          "不适用试运行优速通、入园票或组合产品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到访日前两天零时起至前夜23:59不能改期，条款仍列免费退款。",
+        "如要改日，先核实新日库存，到访日当天不能退改。"
+      ],
+      "actionable_steps_en": [
+        "From 00:00 two days ahead through 23:59 the night before, date changes stop but refunds are free.",
+        "Check new stock first. No refund or change is available on the visit date."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用试运行优速通、入园票或组合产品。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京环球影城",
+        "venue_en": "Universal Studios Beijing",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "单日单次环球优速通明天用，今晚能改吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "day_before_refund": true,
+        "day_before_change": false,
+        "day_of_refund": false
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/content/tc",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "游客可在新的指定到访日期尚有库存且产品等值的前提下"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.express-seat",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "express-seat",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "单日单次环球优速通包含哪些演出权益？",
+      "title_en": "Show access with Beijing’s single-use Universal Express",
+      "summary_zh": "仅指定项目有独立通道，所列演出各有一次优先就座机会。另备主题公园门票，停车也不包含。",
+      "summary_en": "Only listed attractions have this lane. Each listed show offers one priority seating opportunity. Arrange park admission and parking separately.",
+      "applicability": {
+        "who": "单日单次产品持有人",
+        "when": "选演出时",
+        "conditions": [
+          "单日单次环球优速通包含哪些演出权益？"
+        ],
+        "limitations": [
+          "不保证指定座位或全部演出通用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "仅指定项目有独立通道，所列演出各有一次优先就座机会。",
+        "另备主题公园门票，停车也不包含。"
+      ],
+      "actionable_steps_en": [
+        "Only listed attractions have this lane. Each listed show offers one priority seating opportunity.",
+        "Arrange park admission and parking separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证指定座位或全部演出通用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京环球影城",
+        "venue_en": "Universal Studios Beijing",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "单日单次环球优速通包含哪些演出权益？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "per_listed_show": 1,
+        "admission": false,
+        "parking": false
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/content/tc",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "不包括主题公园门票和停车服务"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.express-transfer",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "express-transfer",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球优速通可以把剩余项目给同行者吗？",
+      "title_en": "Can a friend use the rest of my Beijing Universal Express pass?",
+      "summary_zh": "优速通指定入园日，登记本人证件，不可转让。适用范围内当日使用，无需另约具体时刻。",
+      "summary_en": "Universal Express is tied to a date and your own ID. It cannot be transferred. Use eligible benefits that day without a separate time reservation.",
+      "applicability": {
+        "who": "优速通持有人",
+        "when": "同行临时换人时",
+        "conditions": [
+          "北京环球优速通可以把剩余项目给同行者吗？"
+        ],
+        "limitations": [
+          "不表示每个项目可重复使用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优速通指定入园日，登记本人证件，不可转让。",
+        "适用范围内当日使用，无需另约具体时刻。"
+      ],
+      "actionable_steps_en": [
+        "Universal Express is tied to a date and your own ID. It cannot be transferred.",
+        "Use eligible benefits that day without a separate time reservation."
+      ],
+      "pitfalls_or_warnings": [
+        "不表示每个项目可重复使用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京环球影城",
+        "venue_en": "Universal Studios Beijing",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京环球优速通可以把剩余项目给同行者吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "transfer": false,
+        "fixed_slot": false
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/contact/faq",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "需要指定入园日期，且需登记本人身份证件，不可转让"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.galaxy-minder",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "galaxy-minder",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "银河综艺馆陪护席和无障碍席可当普通连座买吗？",
+      "title_en": "Accessible and minder seats at Galaxy Arena",
+      "summary_zh": "无障碍席和陪护席指定给依靠轮椅行动的观众及其陪护。除自由入座场次外按票面指定座位入座。",
+      "summary_en": "Accessible and minder places are reserved for wheelchair users and their accompanying carers. Use the seat on your ticket unless the event specifies free seating.",
+      "applicability": {
+        "who": "选座观众",
+        "when": "购买分区座位时",
+        "conditions": [
+          "银河综艺馆陪护席和无障碍席可当普通连座买吗？"
+        ],
+        "limitations": [
+          "不推断普通观众可占用空出的陪护席。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "无障碍席和陪护席指定给依靠轮椅行动的观众及其陪护。",
+        "除自由入座场次外按票面指定座位入座。"
+      ],
+      "actionable_steps_en": [
+        "Accessible and minder places are reserved for wheelchair users and their accompanying carers.",
+        "Use the seat on your ticket unless the event specifies free seating."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断普通观众可占用空出的陪护席。"
+      ],
+      "structured_facts": {
+        "venue_zh": "银河综艺馆",
+        "venue_en": "Galaxy Arena",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "银河综艺馆陪护席和无障碍席可当普通连座买吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "minder_designated": true,
+        "exception": "free seating"
+      },
+      "sources": [
+        {
+          "url": "https://www.galaxymacau.com/galaxy-arena-guest-rules-and-regulations/",
+          "publisher": "澳门银河",
+          "tier": "S1",
+          "excerpt": "persons who depend on wheelchairs for mobility and their accompanying minders"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.manual-check",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "manual-check",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球不使用人像比对怎样入园？",
+      "title_en": "Manual entry checks at Universal Beijing",
+      "summary_zh": "涉及人像比对的特定门票，可到游客服务处选择不用该程序。出示身份证件，由工作人员人工核验入园资格。",
+      "summary_en": "For covered ticket products ask Guest Services to opt out of facial comparison. Show your identity document for manual eligibility verification.",
+      "applicability": {
+        "who": "特定票种持有人",
+        "when": "希望人工验票时",
+        "conditions": [
+          "北京环球不使用人像比对怎样入园？"
+        ],
+        "limitations": [
+          "仍需有效票证，不能免核验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "涉及人像比对的特定门票，可到游客服务处选择不用该程序。",
+        "出示身份证件，由工作人员人工核验入园资格。"
+      ],
+      "actionable_steps_en": [
+        "For covered ticket products ask Guest Services to opt out of facial comparison.",
+        "Show your identity document for manual eligibility verification."
+      ],
+      "pitfalls_or_warnings": [
+        "仍需有效票证，不能免核验。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京环球影城",
+        "venue_en": "Universal Studios Beijing",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京环球不使用人像比对怎样入园？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "manual_id": true,
+        "opt_out": "Guest Services"
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/photo-validation2",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "您可通过出示身份证件的方式入园，我们将人工核验您的入园资格"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.mplus-offline",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "mplus-offline",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "M+活动电子票打不开怎么办？",
+      "title_en": "When a phone cannot display an M+ event ticket",
+      "summary_zh": "正常检票可扫手机电子票或确认邮件，无需打印。到馆无法打开原票，前往地面层（G层）咨询处求助。",
+      "summary_en": "Staff can scan the mobile ticket or confirmation email. Printing is optional. If you cannot access the original at the museum, ask the Ground Floor Information Desk.",
+      "applicability": {
+        "who": "活动票观众",
+        "when": "现场无法调出原票时",
+        "conditions": [
+          "M+活动电子票打不开怎么办？"
+        ],
+        "limitations": [
+          "不承诺凭姓名放行或补发。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "正常检票可扫手机电子票或确认邮件，无需打印。",
+        "到馆无法打开原票，前往地面层（G层）咨询处求助。"
+      ],
+      "actionable_steps_en": [
+        "Staff can scan the mobile ticket or confirmation email. Printing is optional.",
+        "If you cannot access the original at the museum, ask the Ground Floor Information Desk."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺凭姓名放行或补发。"
+      ],
+      "structured_facts": {
+        "venue_zh": "M+博物馆",
+        "venue_en": "M+",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "M+活动电子票打不开怎么办？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "help": "Ground Floor Information Desk",
+        "confirmation_email": true
+      },
+      "sources": [
+        {
+          "url": "https://www.mplus.org.hk/en/frequently-asked-questions/",
+          "publisher": "M+",
+          "tier": "S1",
+          "excerpt": "If you cannot access the original e-ticket"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.mplus-seating",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "mplus-seating",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "M+活动主办方可以临时调整座位吗？",
+      "title_en": "Can M+ change assigned seats?",
+      "summary_zh": "活动舞台布置合理需要时，场方或活动伙伴可提供替代座。替代座价值不得低于票载价值，现场核对票面。",
+      "summary_en": "M+ or its event partners may substitute seats if reasonably required for staging. Check the ticket value. Replacement seats must be worth at least that amount.",
+      "applicability": {
+        "who": "指定座活动观众",
+        "when": "因舞台布置调座时",
+        "conditions": [
+          "M+活动主办方可以临时调整座位吗？"
+        ],
+        "limitations": [
+          "不允许自行换区或保证相同排数。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "活动舞台布置合理需要时，场方或活动伙伴可提供替代座。",
+        "替代座价值不得低于票载价值，现场核对票面。"
+      ],
+      "actionable_steps_en": [
+        "M+ or its event partners may substitute seats if reasonably required for staging.",
+        "Check the ticket value. Replacement seats must be worth at least that amount."
+      ],
+      "pitfalls_or_warnings": [
+        "不允许自行换区或保证相同排数。"
+      ],
+      "structured_facts": {
+        "venue_zh": "M+博物馆",
+        "venue_en": "M+",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "M+活动主办方可以临时调整座位吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "minimum_value": "original ticket",
+        "reason": "staging"
+      },
+      "sources": [
+        {
+          "url": "https://www.mplus.org.hk/en/terms-and-conditions/",
+          "publisher": "M+",
+          "tier": "S1",
+          "excerpt": "provided they are of no less value to that stated on the Ticket(s)"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.phil-return",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "phil-return",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港乐中途离席还能回原座吗？",
+      "title_en": "Returning after leaving an HK Phil concert",
+      "summary_zh": "迟到须等中场或适当停顿，港乐可拒绝迟到及中途离席者入场。离席前先向带位员确认回场安排。",
+      "summary_en": "Late arrivals wait for intermission or a suitable pause. HK Phil may deny late entry or readmission after leaving. Ask the usher about return arrangements before stepping out.",
+      "applicability": {
+        "who": "港乐观众",
+        "when": "演出进行中",
+        "conditions": [
+          "港乐中途离席还能回原座吗？"
+        ],
+        "limitations": [
+          "手持原票也不保证回场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "迟到须等中场或适当停顿，港乐可拒绝迟到及中途离席者入场。",
+        "离席前先向带位员确认回场安排。"
+      ],
+      "actionable_steps_en": [
+        "Late arrivals wait for intermission or a suitable pause. HK Phil may deny late entry or readmission after leaving.",
+        "Ask the usher about return arrangements before stepping out."
+      ],
+      "pitfalls_or_warnings": [
+        "手持原票也不保证回场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港管弦乐团",
+        "venue_en": "Hong Kong Philharmonic Orchestra",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "港乐中途离席还能回原座吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "guaranteed_return": false,
+        "late_pause": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hkphil.org/what-s-on/tickets/order-now",
+          "publisher": "香港管弦乐团",
+          "tier": "S1",
+          "excerpt": "The HK Phil reserves the right to refuse admission"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.phil-sub-swap",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "phil-sub-swap",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港乐电子套票换场的免费次数与期限",
+      "title_en": "HK Phil electronic subscription swaps",
+      "summary_zh": "每张电子套票可免费换一次，仅同节目同场地其他场次有余票时适用。至少在音乐会前五个工作日提交申请。",
+      "summary_en": "One free swap per subscription ticket is available for another performance of the same programme at the same venue if seats remain. Apply at least five working days before the concert.",
+      "applicability": {
+        "who": "电子套票订户",
+        "when": "希望更换场次时",
+        "conditions": [
+          "港乐电子套票换场的免费次数与期限"
+        ],
+        "limitations": [
+          "不套用城市售票网散票规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "每张电子套票可免费换一次，仅同节目同场地其他场次有余票时适用。",
+        "至少在音乐会前五个工作日提交申请。"
+      ],
+      "actionable_steps_en": [
+        "One free swap per subscription ticket is available for another performance of the same programme at the same venue if seats remain.",
+        "Apply at least five working days before the concert."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用城市售票网散票规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港管弦乐团",
+        "venue_en": "Hong Kong Philharmonic Orchestra",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "港乐电子套票换场的免费次数与期限",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "swaps": 1,
+        "working_days": 5
+      },
+      "sources": [
+        {
+          "url": "https://www.hkphil.org/what-s-on/tickets/ticketing-services/ticketing-service-for-subscription-electronic-tickets",
+          "publisher": "香港管弦乐团",
+          "tier": "S1",
+          "excerpt": "Each subscription ticket can be swapped once for free."
         }
       ]
     },
@@ -1752,6 +4377,1771 @@
           "publisher": "宋城演艺",
           "tier": "S1",
           "excerpt": "演出不对票入座，先到先得，座满即止"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.bpac-height-by-product",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "child_admission",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京艺术中心身高110厘米能看演出、艺术活动还是参观？",
+      "title_en": "Which Beijing Performing Arts Centre activities suit a 110 cm child?",
+      "summary_zh": "通常演出不接待1.2米及以下儿童，艺术活动不接待1米及以下儿童。110厘米符合艺术活动的一般身高条件，普通参观没有这两条身高限制。",
+      "summary_en": "Standard shows exclude children 120 cm or shorter. Arts activities exclude those 100 cm or shorter. At 110 cm the child clears the arts-activity height rule. These height limits do not apply to sightseeing.",
+      "applicability": {
+        "who": "带儿童的家庭",
+        "when": "选票前",
+        "conditions": [
+          "北京艺术中心演出、艺术活动与参观"
+        ],
+        "limitations": [
+          "有特别说明按场次执行，参观无身高限制不代表免预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认页面写的是演出、艺术活动还是参观。",
+        "核对儿童例外及预约方式后再决定。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the listing is 演出, 艺术活动 or 参观.",
+        "Check event exceptions and reservation requirements before deciding."
+      ],
+      "pitfalls_or_warnings": [
+        "有特别说明按场次执行，参观无身高限制不代表免预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京艺术中心",
+        "venue_en": "Beijing Performing Arts Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京艺术中心演出、艺术活动与参观",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "performance_excluded_lte_cm": 120,
+        "arts_activity_excluded_lte_cm": 100,
+        "sightseeing_same_rule": false
+      },
+      "sources": [
+        {
+          "url": "https://bpac.chncpa.org/cjwt/",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "观看艺术活动时，1米及以下儿童不可入场"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.bpac-unpaid-order",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "order_cancellation",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京艺术中心选错场次，未支付和已支付怎么办？",
+      "title_en": "Can I cancel a Beijing Performing Arts Centre order for the wrong date?",
+      "summary_zh": "按中心官网问答，未支付订单可自行取消，提交20分钟未付会自动取消。已支付成功的订单不可按此流程取消。",
+      "summary_en": "The centre’s FAQ permits cancellation of unpaid orders and automatic cancellation after 20 minutes without payment. The same process cannot cancel a successfully paid order.",
+      "applicability": {
+        "who": "使用官方“我的大剧院”下单的观众",
+        "when": "发现日期或场次选错时",
+        "conditions": [
+          "北京艺术中心常规演出票订单"
+        ],
+        "limitations": [
+          "不适用于另有公告的停演或延期处理，未保证重新下单仍有原座。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到“我的大剧院”里的“我的订单”核实支付状态。",
+        "未付先取消再重选，已付先向票务中心查询具体场次说明。"
+      ],
+      "actionable_steps_en": [
+        "Check 我的订单 under 我的大剧院 for payment status.",
+        "Cancel an unpaid order before reselecting. For a paid ticket, check the event terms with the box office."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于另有公告的停演或延期处理，未保证重新下单仍有原座。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京艺术中心",
+        "venue_en": "Beijing Performing Arts Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京艺术中心常规演出票订单",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "unpaid_timeout_minutes": 20,
+        "unpaid_self_cancel": true,
+        "paid_self_cancel": false
+      },
+      "sources": [
+        {
+          "url": "https://bpac.chncpa.org/cjwt/",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "订单提交后20分钟未支付的情况下系统自动取消"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.guangzhou-child-exception",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "show_specific_child_rule",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-17",
+      "update_cadence": "event_driven",
+      "title_zh": "广州大剧院2027年1月羊年音乐会，身高110厘米能进吗？",
+      "title_en": "Does a 110 cm child meet the January 2027 Year of the Goat concert limit?",
+      "summary_zh": "歌剧厅1月15、16日19:30的“音你而喜”专页写明，低于1米不能入场，所有观众含儿童一人一票、儿童全票。110厘米符合该场身高条件。",
+      "summary_en": "For the 19:30 音你而喜 concerts on 15 and 16 January 2027 at the Opera Hall, the event page excludes children below 100 cm. A 110 cm child meets the height condition and needs a full ticket.",
+      "applicability": {
+        "who": "儿童同行的观众",
+        "when": "2027-01-15及2027-01-16指定场次",
+        "conditions": [
+          "别看我只是一只羊2027「音你而喜」羊年音乐会"
+        ],
+        "limitations": [
+          "这两场按专页，不把1米标准推广到全院。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对日期、剧名与歌剧厅。",
+        "为孩子单独备票，提前半小时入场。"
+      ],
+      "actionable_steps_en": [
+        "Match the title, date and Opera Hall to the booking.",
+        "Arrange a separate ticket for the child and arrive 30 minutes early."
+      ],
+      "pitfalls_or_warnings": [
+        "这两场按专页，不把1米标准推广到全院。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州大剧院",
+        "venue_en": "Guangzhou Opera House",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "别看我只是一只羊2027「音你而喜」羊年音乐会",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "effective_from": "2027-01-15",
+        "effective_through": "2027-01-16",
+        "show_time": "19:30",
+        "min_height_cm": 100,
+        "child_full_ticket": true
+      },
+      "sources": [
+        {
+          "url": "https://www.gzdjy.org/piao/4/24250.html",
+          "publisher": "广州大剧院",
+          "tier": "S1",
+          "excerpt": "身高1米以下儿童无法入场"
+        },
+        {
+          "url": "https://www.gzdjy.org/index.html",
+          "publisher": "广州大剧院",
+          "tier": "S1",
+          "excerpt": "部分演出有特殊说明以页面展示为准"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.guangzhou-floor",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "seat_selection",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州大剧院歌剧厅能跨楼层和家人坐一起吗？",
+      "title_en": "Can my family change levels inside Guangzhou Opera House?",
+      "summary_zh": "观众只能进入票面楼层并对号入座。歌剧厅乐池及A区前两排无阶梯，二、三楼前排有栏杆，边后座也可能影响字幕视线。",
+      "summary_en": "Use the level and seat on your ticket. The orchestra pit and first two rows of section A are flat. Front railings on levels 2 and 3 or side and rear seating can affect sightlines, including surtitles.",
+      "applicability": {
+        "who": "同行购票或依靠字幕的观众",
+        "when": "选座前及检票时",
+        "conditions": [
+          "广州大剧院歌剧厅常规座位"
+        ],
+        "limitations": [
+          "视线提示不表示该场一定有外语字幕。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "付款前确认同行票位在同层并核对座号。",
+        "若依赖字幕，先向剧院确认字幕语种和座位视线。"
+      ],
+      "actionable_steps_en": [
+        "Choose the same level and check seat numbers before paying.",
+        "Check the language and sightline for that production with the theatre."
+      ],
+      "pitfalls_or_warnings": [
+        "视线提示不表示该场一定有外语字幕。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州大剧院",
+        "venue_en": "Guangzhou Opera House",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "广州大剧院歌剧厅常规座位",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "cross_level_entry": false,
+        "flat_rows": "乐池及A区1至2排",
+        "front_rail_levels": [
+          2,
+          3
+        ],
+        "surtitles_available": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gzdjy.org/index.html",
+          "publisher": "广州大剧院",
+          "tier": "S1",
+          "excerpt": "严禁跨层入场"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.guangzhou-online-cutoff",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_pickup",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-17",
+      "update_cadence": "event_driven",
+      "title_zh": "广州羊年音乐会选座后能一直留座到开演吗？",
+      "title_en": "How long are selected seats held for Guangzhou’s January 2027 family concert?",
+      "summary_zh": "2027年1月15、16日19:30羊年音乐会选座后须15分钟内完成支付，线上提前1小时停售。线下暂不能核销优惠券。",
+      "summary_en": "For the 19:30 concerts on 15 and 16 January 2027, pay within 15 minutes to retain selected seats. Online sales end one hour before the show. Coupons cannot be redeemed offline under the listing.",
+      "applicability": {
+        "who": "选择线上购票或现场自取的观众",
+        "when": "2027-01-15及2027-01-16指定场次",
+        "conditions": [
+          "别看我只是一只羊2027「音你而喜」羊年音乐会"
+        ],
+        "limitations": [
+          "线上停售、保留座位和取票是三件事。未公布自取证件清单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对支付倒计时与网上停售时刻，不能把选座当作购票成功。",
+        "选广州大剧院票务中心自取时，在订单填写取票人姓名及联系方式。"
+      ],
+      "actionable_steps_en": [
+        "Check both deadlines. Seat selection alone does not confirm a purchase.",
+        "For collection at the theatre ticket centre, enter the collector’s name and contact details in the order."
+      ],
+      "pitfalls_or_warnings": [
+        "线上停售、保留座位和取票是三件事。未公布自取证件清单。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州大剧院",
+        "venue_en": "Guangzhou Opera House",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "别看我只是一只羊2027「音你而喜」羊年音乐会",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "effective_from": "2027-01-15",
+        "effective_through": "2027-01-16",
+        "payment_minutes": 15,
+        "online_cutoff_minutes_before": 60,
+        "pickup_fields": [
+          "姓名",
+          "联系方式"
+        ],
+        "pickup_documents": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gzdjy.org/piao/4/24250.html",
+          "publisher": "广州大剧院",
+          "tier": "S1",
+          "excerpt": "选座购买请于15分钟内完成支付流程"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.guangzhou-stub",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "damaged_ticket",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "广州大剧院纸票副券丢了，能用付款记录补办吗？",
+      "title_en": "Can a payment record replace a lost Guangzhou Opera House ticket stub?",
+      "summary_zh": "剧院通用须知要求持演出票入场。个人原因丢失、损毁票券或遗失副券无法进场，常规规则不提供挂失补办。",
+      "summary_en": "The theatre requires the performance ticket. A ticket lost or damaged by the holder, or missing its stub, cannot be used for admission. Standard rules offer no replacement.",
+      "applicability": {
+        "who": "已购票的观众",
+        "when": "出发和验票前",
+        "conditions": [
+          "广州大剧院常规演出票"
+        ],
+        "limitations": [
+          "不能保证付款截图、订单号或身份证件可替代票券。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存完整纸票和副券，电子票要能打开。",
+        "发现票损先问票务中心，别只拿支付截图排队。"
+      ],
+      "actionable_steps_en": [
+        "Keep the ticket and stub intact, or make sure the electronic ticket opens.",
+        "Ask the box office about damage before queuing. Do not rely on a payment screenshot."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证付款截图、订单号或身份证件可替代票券。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州大剧院",
+        "venue_en": "Guangzhou Opera House",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "广州大剧院常规演出票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "missing_stub_admission": false,
+        "standard_replacement": false,
+        "proof": "演出门票"
+      },
+      "sources": [
+        {
+          "url": "https://www.gzdjy.org/index.html",
+          "publisher": "广州大剧院",
+          "tier": "S1",
+          "excerpt": "遗失副券均无法进场观演"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.hkcc-cloakroom",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "cloakroom",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港文化中心开场前，带大件物品去哪儿？",
+      "title_en": "Where can I leave bulky items before a Hong Kong Cultural Centre show?",
+      "summary_zh": "文化中心大堂设衣帽间，可查询大件物品寄存。场方建议提前10至15分钟到场，迟到须等待合适间隙或中场。",
+      "summary_en": "Ask at the cloakroom in the centre foyer about large items. The venue recommends arriving 10–15 minutes before the start. Latecomers wait for an appropriate break or interval.",
+      "applicability": {
+        "who": "携大件物品的观众",
+        "when": "开场前或已迟到时",
+        "conditions": [
+          "香港文化中心常规表演节目"
+        ],
+        "limitations": [
+          "未核实收费、箱子尺寸和余位。特别节目另看主办方迟到限制。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先去大堂衣帽间询问是否收存，额外预留排队时间。",
+        "错过开场请等引座员指引，别自行入席。"
+      ],
+      "actionable_steps_en": [
+        "Ask the foyer cloakroom whether it accepts your item. Allow extra queueing time.",
+        "If late, wait for an usher. Specific shows may have stricter rules."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实收费、箱子尺寸和余位。特别节目另看主办方迟到限制。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港文化中心",
+        "venue_en": "Hong Kong Cultural Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港文化中心常规表演节目",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "cloakroom": "大堂",
+        "suggested_early_minutes": [
+          10,
+          15
+        ],
+        "fee": null,
+        "size_limit": null
+      },
+      "sources": [
+        {
+          "url": "https://www.lcsd.gov.hk/en/hkcc/aboutus/attendingaperformance.html",
+          "publisher": "香港康乐及文化事务署（香港文化中心）",
+          "tier": "S1",
+          "excerpt": "Cloakroom located at the Foyer of the Centre"
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/sc/hkcc/aboutus/attendingaperformance.html",
+          "publisher": "香港康乐及文化事务署（香港文化中心）",
+          "tier": "S1",
+          "excerpt": "迟到的观众将在适当的时候或中场休息时获安排进场"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.hkcc-reentry",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "temporary_exit",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港文化中心演出中途出去，拿着票就能回来吗？",
+      "title_en": "Does my ticket guarantee re-entry at Hong Kong Cultural Centre?",
+      "summary_zh": "非紧急情况需要暂离时，应等节目段落结束再离席。是否安排再次入场由场地方决定，持票不保证立即返回。",
+      "summary_en": "For a routine exit wait for a suitable break. Venue management decides whether to readmit you, so a ticket does not guarantee immediate return.",
+      "applicability": {
+        "who": "考虑演出中途暂离的观众",
+        "when": "正常演出期间",
+        "conditions": [
+          "香港文化中心观众席暂离和再入场"
+        ],
+        "limitations": [
+          "不适用于紧急疏散，也不承诺具体节目一定有中场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "暂离前先向引座员确认能否再入及允许时机。",
+        "等合适段落再离席，回来按指定时间和指引入场。"
+      ],
+      "actionable_steps_en": [
+        "Ask an usher about readmission and timing before leaving.",
+        "Step out at a suitable break and follow staff directions when you return."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于紧急疏散，也不承诺具体节目一定有中场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港文化中心",
+        "venue_en": "Hong Kong Cultural Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港文化中心观众席暂离和再入场",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "automatic_reentry": false,
+        "decision_by": "场地管理方",
+        "guaranteed_interval": false
+      },
+      "sources": [
+        {
+          "url": "https://www.lcsd.gov.hk/en/hkcc/aboutus/attendingaperformance.html",
+          "publisher": "香港康乐及文化事务署（香港文化中心）",
+          "tier": "S1",
+          "excerpt": "Readmission is at the discretion of venue management."
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.jiangxi-counter-hours",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "box_office",
+      "cities": [
+        "nanchang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南昌江西艺术中心晚上还能现场买票吗？",
+      "title_en": "Can I buy at the Jiangxi Art Center counter in the evening?",
+      "summary_zh": "售票大厅与电话预订列出的服务时间相同。有演出日09:00至20:00，无演出日09:00至18:00。",
+      "summary_en": "The box office and telephone booking line list 09:00–20:00 on performance days and 09:00–18:00 on days without performances.",
+      "applicability": {
+        "who": "想在傍晚现场购票的散客",
+        "when": "前往现场之前",
+        "conditions": [
+          "江西艺术中心常规售票服务"
+        ],
+        "limitations": [
+          "看的是去买票当天是否有演出，不是所购演出的日期。服务时间不保证余票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查去窗口当天是否有演出。",
+        "去高新大道1978号江西艺术中心售票大厅，核对剧场和日期。"
+      ],
+      "actionable_steps_en": [
+        "Check whether anything is scheduled on the day you visit the counter.",
+        "Go to 江西艺术中心售票大厅 at 1978 Gaoxin Avenue and verify the hall and date."
+      ],
+      "pitfalls_or_warnings": [
+        "看的是去买票当天是否有演出，不是所购演出的日期。服务时间不保证余票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "江西艺术中心",
+        "venue_en": "Jiangxi Art Center",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "江西艺术中心常规售票服务",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "performance_day": [
+          "09:00",
+          "20:00"
+        ],
+        "nonperformance_day": [
+          "09:00",
+          "18:00"
+        ],
+        "counter": "高新大道1978号江西艺术中心售票大厅"
+      },
+      "sources": [
+        {
+          "url": "https://www.jxsac.cn/ycgp/1649796130658291712.html",
+          "publisher": "江西艺术中心剧院管理有限责任公司",
+          "tier": "S1",
+          "excerpt": "无演出日9:00-18:00　有演出日9:00-20:00"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.jiangxi-family-order",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_booking",
+      "cities": [
+        "nanchang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "江西艺术中心六人带孩子，能只给成人下单吗？",
+      "title_en": "Does every child need a ticket at Jiangxi Art Center?",
+      "summary_zh": "中心购票指南规定儿童也须凭票入场，每笔订单最多6张，常规票不支持退换。",
+      "summary_en": "Children need tickets. The general purchase guide limits each order to six tickets and does not offer standard returns or exchanges.",
+      "applicability": {
+        "who": "有儿童同行的观众",
+        "when": "购票前",
+        "conditions": [
+          "江西艺术中心普通演出票"
+        ],
+        "limitations": [
+          "未列统一身高、儿童折扣或最低年龄，须另查所选演出。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把儿童计入票数。超过6人时先向票房确认余位及连座安排。",
+        "付款前核对儿童限制、厅名和日期。"
+      ],
+      "actionable_steps_en": [
+        "Count the children. For more than six people ask the box office about availability and adjacent seats.",
+        "Verify the programme’s child restrictions, venue and date before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "未列统一身高、儿童折扣或最低年龄，须另查所选演出。"
+      ],
+      "structured_facts": {
+        "venue_zh": "江西艺术中心",
+        "venue_en": "Jiangxi Art Center",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "江西艺术中心普通演出票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "children_ticket_required": true,
+        "max_tickets_per_order": 6,
+        "child_height_cm": null,
+        "standard_exchange": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jxsac.cn/ycgp/1649796130658291712.html",
+          "publisher": "江西艺术中心剧院管理有限责任公司",
+          "tier": "S1",
+          "excerpt": "儿童一律凭票入场"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.ncpa-evening-counter",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_pickup",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国家大剧院18:30去窗口取明天的演出票可以吗？",
+      "title_en": "Can I collect tomorrow’s NCPA ticket at the counter at 18:30?",
+      "summary_zh": "官方订单页列现场取票09:00至19:30，但18:00至19:30售票窗口只取当日演出票。窗口可核验订单号、购票手机号等。",
+      "summary_en": "The official order page lists collection from 09:00 to 19:30. From 18:00 to 19:30 counters only issue tickets for that day. Counter verification options include the order number or booking phone number.",
+      "applicability": {
+        "who": "订单提示现场取票的观众",
+        "when": "计划提前取票时",
+        "conditions": [
+          "国家大剧院官方演出订单窗口取票"
+        ],
+        "limitations": [
+          "晚间限制明确针对售票窗口，未说明机器同期是否能取次日票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "非当日票尽量在18:00前到，核对订单所列取票点。",
+        "自助机可用取票二维码，刷身份证取票须购票时预留身份证信息。"
+      ],
+      "actionable_steps_en": [
+        "For a future date, arrive before 18:00 and check your collection location.",
+        "Use a collection QR code at the kiosk. ID-card collection requires the ID details to have been supplied at purchase."
+      ],
+      "pitfalls_or_warnings": [
+        "晚间限制明确针对售票窗口，未说明机器同期是否能取次日票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "国家大剧院",
+        "venue_en": "National Centre for the Performing Arts",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "国家大剧院官方演出订单窗口取票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "collection": [
+          "09:00",
+          "19:30"
+        ],
+        "counter_same_day_only": [
+          "18:00",
+          "19:30"
+        ],
+        "future_ticket_kiosk_evening": null
+      },
+      "sources": [
+        {
+          "url": "https://wticket.chncpa.org/orderDetail.html",
+          "publisher": "国家大剧院",
+          "tier": "S1",
+          "excerpt": "售票窗口18:00-19:30仅支持取当日演出票"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.ncpa-luggage",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "cloakroom",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国家大剧院看演出，大行李和饮料怎么处理？",
+      "title_en": "Can I take luggage or drinks into an NCPA performance?",
+      "summary_zh": "食品、饮料和大件行李不要带进剧场。剧院购票及观演须知明确不寄存食品和饮料。先向工作人员确认箱子能否接收，符合要求的物品可在衣帽间免费寄存，离场时取回。",
+      "summary_en": "Keep food, drinks and large bags out of the auditorium. The theatre’s visitor rules exclude food and drinks from storage. Ask staff if your case is accepted. The cloakroom is free for permitted items. Collect them when leaving.",
+      "applicability": {
+        "who": "携带普通行李的购票观众",
+        "when": "观演安检及离场时",
+        "conditions": [
+          "国家大剧院观演衣帽间"
+        ],
+        "limitations": [
+          "不把普通物品寄存指引延伸至禁限物，未确认尺寸上限、余位和过夜服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把取票、安检和寄存时间都算进去。",
+        "先问工作人员能否收存你的箱子，离场时取回。"
+      ],
+      "actionable_steps_en": [
+        "Allow time for collection, screening and storage.",
+        "Ask whether your case is accepted and collect it on departure."
+      ],
+      "pitfalls_or_warnings": [
+        "不把普通物品寄存指引延伸至禁限物，未确认尺寸上限、余位和过夜服务。"
+      ],
+      "structured_facts": {
+        "venue_zh": "国家大剧院",
+        "venue_en": "National Centre for the Performing Arts",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "国家大剧院观演衣帽间",
+        "notice_date": "2025-07-24",
+        "source_dates": [
+          {
+            "notice_date": "2025-07-24",
+            "page_date": "2025-07-24"
+          },
+          {
+            "notice_date": "2024-05-06",
+            "page_date": "2024-05-06"
+          }
+        ],
+        "location": "衣帽间",
+        "fee_for_permitted_items": false,
+        "collection": "离场时",
+        "size_limit": null,
+        "food_drink_storage": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chncpa.org/zxdtxlm/jyxw_2994/202507/t20250724_277706.shtml",
+          "publisher": "国家大剧院",
+          "tier": "S1",
+          "excerpt": "将其免费寄存在衣帽间，待离场时取出"
+        },
+        {
+          "url": "https://www.chncpa.org/gywm0118/bzzx/gkyc_398/202203/t20220314_241196.shtml",
+          "publisher": "国家大剧院",
+          "tier": "S1",
+          "excerpt": "购票及观演须知第四节明确不提供食品、饮料寄存。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.ncpa-visitor-ticket",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_scope",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国家大剧院参观票可以留到晚上看空间演出吗？",
+      "title_en": "Does an NCPA sightseeing ticket cover an evening performance in a public space?",
+      "summary_zh": "常规参观17:00截止。18:00后空间演出须持当日晚间演出票。补打参观票仍是参观凭证。",
+      "summary_en": "Regular sightseeing ends at 17:00. Space performances after 18:00 require an evening performance ticket for that date. Printing a visitor ticket does not change its scope.",
+      "applicability": {
+        "who": "已订参观票的游客",
+        "when": "常规参观日",
+        "conditions": [
+          "国家大剧院参观票和18:00后空间演出"
+        ],
+        "limitations": [
+          "不推定每天都有晚间演出或17:00至18:00可留场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "参观凭本人证件或购票二维码，需纸票可到大厅东售票处补打当日参观票。",
+        "另查当晚节目，核对演出票日期再到场。"
+      ],
+      "actionable_steps_en": [
+        "Use your ID or booking QR code. The east ticket counter in the lobby can print that day’s visitor ticket.",
+        "Check the evening programme and the date on the required performance ticket."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定每天都有晚间演出或17:00至18:00可留场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "国家大剧院",
+        "venue_en": "National Centre for the Performing Arts",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "国家大剧院参观票和18:00后空间演出",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "visit_ends": "17:00",
+        "after_18_requires_evening_ticket": true,
+        "visitor_print": "大厅东售票处"
+      },
+      "sources": [
+        {
+          "url": "https://www.chncpa.org/cgyl_278/cggp/?kfType=3",
+          "publisher": "国家大剧院",
+          "tier": "S1",
+          "excerpt": "18:00后空间演出需持当日晚间演出票入场"
+        }
+      ]
+    },
+    {
+      "id": "cdx_a9.experiences_nightlife_family.urbtix-claim-id",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_collection",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港城市售票网用虚拟卡订票，可以直接刷卡取票吗？",
+      "title_en": "Can I collect a URBTIX ticket by presenting a virtual card?",
+      "summary_zh": "官网和手机应用的实体取票指引排除虚拟卡直接验卡。按取票编号方式领取时，需要系统购票时生成的取票编号与密码。",
+      "summary_en": "For web and app bookings, virtual cards are excluded from card-based collection. If the order uses claim-ID collection, you need both the system-generated claim ID and its password.",
+      "applicability": {
+        "who": "选择领取实体票的观众",
+        "when": "到城市售票网柜台或自助机前",
+        "conditions": [
+          "香港城市售票网官网或应用订单"
+        ],
+        "limitations": [
+          "不推定每单可临时切换取票方式，不适用于其他平台。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查订单列出的取票方式，原实体信用卡验卡与编号取票分开。",
+        "在官方自助机或售票点按提示操作，勿在聊天中发送密码。"
+      ],
+      "actionable_steps_en": [
+        "Check your order for the chosen method, either the original physical credit card or claim credentials.",
+        "Use the official kiosk or outlet. Never share the collection password in chat."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定每单可临时切换取票方式，不适用于其他平台。"
+      ],
+      "structured_facts": {
+        "venue_zh": "城市售票网",
+        "venue_en": "URBTIX",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港城市售票网官网或应用订单",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "virtual_card_for_card_collection": false,
+        "claim_id_requires_password": true,
+        "pickup": [
+          "城市售票网售票点",
+          "自助取票机"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.lcsd.gov.hk/en/ticket/mobile_booking.html",
+          "publisher": "香港康乐及文化事务署",
+          "tier": "S1",
+          "excerpt": "except virtual card"
+        },
+        {
+          "url": "https://www2.lcsd.gov.hk/en/ticket/ticket.html",
+          "publisher": "香港康乐及文化事务署",
+          "tier": "S1",
+          "excerpt": "claim ID and password automatically generated by the system"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.garden-holiday-dinner",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_dinner",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼翠乐庭餐厅｜翠乐庭节日前夕晚餐",
+      "title_en": "Enchanted Garden · Holiday eve dinner",
+      "summary_zh": "翠乐庭2025年3月29日起的价表列周一至周四全段17:30至22:00，3至11岁438港元起。公众假期前夕同段508港元起，另加10%服务费。按日期确认。",
+      "summary_en": "The Enchanted Garden table effective 29 March 2025 lists full seating from 17:30 to 22:00. Ages 3–11 start at HK$438 Monday to Thursday and HK$508 on public holiday eves, plus 10% service. Verify the actual date and session.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "香港迪士尼翠乐庭餐厅 · 翠乐庭节日前夕晚餐",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "日期条件重叠须确认，普通工作日价格不能锁定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这天按普通周四还是公众假期前夕收费？订的是全段吗？”",
+        "日期条件重叠须确认，普通工作日价格不能锁定。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this priced as a regular Thursday or a public holiday eve? Is it a full seating?”",
+        "Show staff in Chinese: \"这天按普通周四还是公众假期前夕收费？订的是全段吗？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "日期条件重叠须确认，普通工作日价格不能锁定。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼翠乐庭餐厅",
+        "venue_or_area_en": "Enchanted Garden",
+        "source_scope": "dinner",
+        "item_zh": "翠乐庭节日前夕晚餐",
+        "item_en": "Holiday eve dinner",
+        "booking_conditions_zh": [
+          "周一至周四全段17:30至22:00，儿童438港元起",
+          "公众假期前夕儿童508港元起，均为3至11岁另加10%"
+        ],
+        "show_staff_zh": "这天按普通周四还是公众假期前夕收费？订的是全段吗？",
+        "staff_question_en": "Is this priced as a regular Thursday or a public holiday eve? Is it a full seating?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://secure.cdn1.wdpromedia.com/media/hkdl/dining/enchanted-garden-buffet-times-prices-en.pdf",
+          "publisher": "香港迪士尼乐园度假区",
+          "tier": "S1",
+          "excerpt": "周一至周四全段17:30至22:00，儿童438港元起，公众假期前夕儿童508港元起，均为3至11岁另加10%。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.hotel-breakfast-comparison",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_breakfast",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼云龙轩｜云龙轩和翠乐庭早餐",
+      "title_en": "Dragon Wind · Dragon Wind and Enchanted Garden breakfast",
+      "summary_zh": "2025年4月起的价表列两店3至11岁儿童价。云龙轩每日07:30至11:00，228港元起。翠乐庭07:30至09:00及09:30至11:00，248港元起。均另加10%服务费。09:15不在翠乐庭列出的场次内，按日期核实。",
+      "summary_en": "The April 2025 tables list child prices for ages 3–11. Dragon Wind runs 07:30–11:00 daily from HK$228. Enchanted Garden runs 07:30–09:00 and 09:30–11:00 from HK$248. Both add 10% service. At 09:15 Enchanted Garden is between sessions. Check the chosen date.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "香港迪士尼云龙轩 · 云龙轩和翠乐庭早餐",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "时段不保证随时可入座，未说明两岁以下收费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“九点一刻能入座吗？能确认场次和含服务费的儿童价吗？”",
+        "时段不保证随时可入座，未说明两岁以下收费。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Can we be seated at 09:15? Please confirm the session and child price including service.”",
+        "Show staff in Chinese: \"九点一刻能入座吗？能确认场次和含服务费的儿童价吗？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "时段不保证随时可入座，未说明两岁以下收费。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港迪士尼云龙轩",
+        "venue_or_area_en": "Dragon Wind",
+        "source_scope": "breakfast",
+        "item_zh": "云龙轩和翠乐庭早餐",
+        "item_en": "Dragon Wind and Enchanted Garden breakfast",
+        "booking_conditions_zh": [
+          "云龙轩每日07:30至11:00，3至11岁228港元起",
+          "翠乐庭分07:30至09:00和09:30至11:00，3至11岁248港元起，两者加10%"
+        ],
+        "show_staff_zh": "九点一刻能入座吗？能确认场次和含服务费的儿童价吗？",
+        "staff_question_en": "Can we be seated at 09:15? Please confirm the session and child price including service.",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://secure.cdn1.wdpromedia.com/media/hkdl/dining/dragon-wind-buffet-times-prices-en.pdf",
+          "publisher": "香港迪士尼乐园度假区",
+          "tier": "S1",
+          "excerpt": "云龙轩早餐每日07:30–11:00，3至11岁228港元起，另加10%。"
+        },
+        {
+          "url": "https://secure.cdn1.wdpromedia.com/media/hkdl/dining/enchanted-garden-buffet-times-prices-en.pdf",
+          "publisher": "香港迪士尼乐园度假区",
+          "tier": "S1",
+          "excerpt": "翠乐庭早餐分07:30–09:00和09:30–11:00，3至11岁HK$248起，加10%服务费。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.icafe-walk-in",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_member_rate",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "大连香格里拉 iCafé｜非住店会员儿童餐",
+      "title_en": "Shangri-La Dalian iCafé · Non-resident member dining",
+      "summary_zh": "非住店香格里拉会会员未满12岁儿童自助半价。早餐周一至周五06:00–10:00，周末至10:30。",
+      "summary_en": "At iCafé the Circle plan gives walk-in members’ children under 12 half-price buffets. Breakfast runs from 06:00 until 10:00 weekdays or 10:30 weekends.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "大连香格里拉 iCafé · 非住店会员儿童餐",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "未确认非会员、客房送餐或折扣叠加。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我们是非住店会员，孩子五岁，周六早餐如何核会员价？”",
+        "未确认非会员、客房送餐或折扣叠加。"
+      ],
+      "actionable_steps_en": [
+        "Ask “We're walk-in members with a five-year-old. How do you verify Saturday breakfast eligibility?”",
+        "Show staff in Chinese: \"我们是非住店会员，孩子五岁，周六早餐如何核会员价？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认非会员、客房送餐或折扣叠加。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "大连香格里拉 iCafé",
+        "venue_or_area_en": "Shangri-La Dalian iCafé",
+        "source_scope": "member_rate",
+        "item_zh": "非住店会员儿童餐",
+        "item_en": "Non-resident member dining",
+        "booking_conditions_zh": [
+          "非住店会员未满12岁儿童自助半价",
+          "早餐六点开始，周末10:30结束，平日10:00结束"
+        ],
+        "show_staff_zh": "我们是非住店会员，孩子五岁，周六早餐如何核会员价？",
+        "staff_question_en": "We're walk-in members with a five-year-old. How do you verify Saturday breakfast eligibility?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/dalian/shangrila/dining/restaurants/icafe/",
+          "publisher": "大连香格里拉 iCafé",
+          "tier": "S1",
+          "excerpt": "非住店会员未满12岁儿童自助半价，早餐六点开始，周末10:30结束，平日10:00结束。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.penguin-kitchen",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_family_dining",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "珠海长隆企鹅酒店｜帝企鹅自助餐厅与食街",
+      "title_en": "Chimelong Penguin Hotel · Emperor Penguin buffet and Food Street",
+      "summary_zh": "酒店一层帝企鹅自助餐厅早餐07:00–10:30、午餐10:30–14:00。乐乐大厨的儿童厨房在食街，食街午晚餐11:00–21:30。",
+      "summary_en": "On level one the buffet schedules breakfast 07:00–10:30 and lunch 10:30–14:00. The children's kitchen is listed at Food Street, serving lunch and dinner 11:00–21:30.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "珠海长隆企鹅酒店 · 帝企鹅自助餐厅与食街",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "未证实餐券互通或儿童厨房随早餐开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“儿童厨房是在食街吗？我的早餐券能用在哪个餐厅？”",
+        "未证实餐券互通或儿童厨房随早餐开放。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the children's kitchen at Food Street? Which restaurant takes my breakfast voucher?”",
+        "Show staff in Chinese: \"儿童厨房是在食街吗？我的早餐券能用在哪个餐厅？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "未证实餐券互通或儿童厨房随早餐开放。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "珠海长隆企鹅酒店",
+        "venue_or_area_en": "Chimelong Penguin Hotel",
+        "source_scope": "family_dining",
+        "item_zh": "帝企鹅自助餐厅与食街",
+        "item_en": "Emperor Penguin buffet and Food Street",
+        "booking_conditions_zh": [
+          "帝企鹅自助早餐10:30结束，午餐同时开始",
+          "儿童厨房列在食街，午晚餐11:00开始，两者均在一层"
+        ],
+        "show_staff_zh": "儿童厨房是在食街吗？我的早餐券能用在哪个餐厅？",
+        "staff_question_en": "Is the children's kitchen at Food Street? Which restaurant takes my breakfast voucher?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/zh/Penguinhotel/food/?positionIndex=446",
+          "publisher": "珠海长隆企鹅酒店",
+          "tier": "S1",
+          "excerpt": "帝企鹅自助早餐10:30结束，午餐同时开始，儿童厨房列在食街，午晚餐11:00开始，两者均在一层。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.scene-child-disagreement",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_child_offer",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京中国大饭店咖啡苑｜儿童单人自助晚餐",
+      "title_en": "China World Hotel Scene a Café · Child buffet dinner offer",
+      "summary_zh": "未满12岁单人优惠页列周三至周六晚餐。餐厅总页儿童价199元的晚餐只列周五、周六。周三、周四先按券名和日期确认再付款。",
+      "summary_en": "The offer for children under 12 lists Wednesday through Saturday dinners. The restaurant page lists the CNY 199 child rate for Friday and Saturday dinners only. Verify the exact voucher and date before paying for Wednesday or Thursday.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "北京中国大饭店咖啡苑 · 儿童单人自助晚餐",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "产品口径可能不同，不能擅自裁定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这张儿童单人券周四晚能用吗？”",
+        "产品口径可能不同，不能擅自裁定。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this child voucher valid for Thursday dinner?”",
+        "Show staff in Chinese: \"这张儿童单人券周四晚能用吗？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "产品口径可能不同，不能擅自裁定。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京中国大饭店咖啡苑",
+        "venue_or_area_en": "China World Hotel Scene a Café",
+        "source_scope": "child_offer",
+        "item_zh": "儿童单人自助晚餐",
+        "item_en": "Child buffet dinner offer",
+        "booking_conditions_zh": [
+          "单人优惠限未满12岁，列周三至周六晚餐",
+          "总页儿童价晚餐只列周五周六，周三周四须核"
+        ],
+        "show_staff_zh": "这张儿童单人券周四晚能用吗？",
+        "staff_question_en": "Is this child voucher valid for Thursday dinner?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前",
+        "document_discrepancy": "儿童单人优惠页列周三至周六晚餐，餐厅总页的儿童价格只列周五、周六。产品与日期须向餐厅确认。"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/beijing/chinaworld/offer-detail/dining/children-buffet/",
+          "publisher": "北京中国大饭店",
+          "tier": "S1",
+          "excerpt": "未满12岁儿童单人优惠，午餐周一至周日，晚餐周三至周六。"
+        },
+        {
+          "url": "https://www.shangri-la.com/cn/restaurants-bars/beijing/chinaworld/scene-a-cafe/",
+          "publisher": "北京中国大饭店",
+          "tier": "S1",
+          "excerpt": "总页儿童自助晚餐列周五至周六，节日及特殊活动另询。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.scene-family-set",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_family_buffet",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京中国大饭店咖啡苑｜两大一小自助",
+      "title_en": "China World Hotel Scene a Café · Buffet for two adults and a child",
+      "summary_zh": "两大一小995元，午餐每日，晚餐周五六。周末午餐11:30–14:30。节假日与特殊活动另询。",
+      "summary_en": "The CNY 995 family listing covers daily lunch but only Friday and Saturday dinners. Weekend lunch runs 11:30–14:30. Check holidays and event dates separately.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "北京中国大饭店咖啡苑 · 两大一小自助",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "不将单人券年龄条件套用家庭套餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这天两大一小套餐能用吗？小孩年龄怎么核？”",
+        "不将单人券年龄条件套用家庭套餐。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the family package valid that day? What age qualifies?”",
+        "Show staff in Chinese: \"这天两大一小套餐能用吗？小孩年龄怎么核？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "不将单人券年龄条件套用家庭套餐。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京中国大饭店咖啡苑",
+        "venue_or_area_en": "China World Hotel Scene a Café",
+        "source_scope": "family_buffet",
+        "item_zh": "两大一小自助",
+        "item_en": "Buffet for two adults and a child",
+        "booking_conditions_zh": [
+          "两大一小995元，午餐每日、晚餐周五周六",
+          "周末午餐11:30至14:30，节假日和特殊活动另问"
+        ],
+        "show_staff_zh": "这天两大一小套餐能用吗？小孩年龄怎么核？",
+        "staff_question_en": "Is the family package valid that day? What age qualifies?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/restaurants-bars/beijing/chinaworld/scene-a-cafe/",
+          "publisher": "北京中国大饭店",
+          "tier": "S1",
+          "excerpt": "两大一小995元，午餐每日、晚餐周五周六，周末午餐11:30至14:30，节假日和特殊活动另问。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.shang-market-weekend",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_buffet_schedule",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "北京首钢园香格里拉香景庭｜香景庭周末与假期",
+      "title_en": "Shang Market, Shougang Park · Weekend and holiday buffet",
+      "summary_zh": "周末及公众假期有午晚自助，要求提前预订。正常周末午餐12:00–15:00，晚餐17:30–21:00，假期另核。",
+      "summary_en": "Weekend and public holiday lunch and dinner buffets require advance booking. Normal weekend hours are 12:00–15:00 and 17:30–21:00. Verify holiday hours.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "北京首钢园香格里拉香景庭 · 香景庭周末与假期",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "不将周末价或时段自动套到工作日遇假期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这天是公众假期，午餐自助几点开始，能先订位吗？”",
+        "不将周末价或时段自动套到工作日遇假期。"
+      ],
+      "actionable_steps_en": [
+        "Ask “When does the holiday lunch buffet start? Can I reserve ahead?”",
+        "Show staff in Chinese: \"这天是公众假期，午餐自助几点开始，能先订位吗？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "不将周末价或时段自动套到工作日遇假期。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "北京首钢园香格里拉香景庭",
+        "venue_or_area_en": "Shang Market, Shougang Park",
+        "source_scope": "buffet_schedule",
+        "item_zh": "香景庭周末与假期",
+        "item_en": "Weekend and holiday buffet",
+        "booking_conditions_zh": [
+          "周末和公众假期有午晚自助，需提前订位",
+          "常规周末午餐12:00至15:00、晚餐17:30至21:00"
+        ],
+        "show_staff_zh": "这天是公众假期，午餐自助几点开始，能先订位吗？",
+        "staff_question_en": "When does the holiday lunch buffet start? Can I reserve ahead?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/restaurants-bars/beijing/shangrilashougangpark/shang-market/",
+          "publisher": "北京首钢园香格里拉香景庭",
+          "tier": "S1",
+          "excerpt": "周末和公众假期有午晚自助，需提前订位，常规周末午餐12:00至15:00、晚餐17:30至21:00。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.song-lunch-age",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_buffet_schedule",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨松北香格里拉 Café Song｜Café Song 午餐",
+      "title_en": "Café Song, Songbei Harbin · Lunch cutoff and child age",
+      "summary_zh": "午餐11:30开始，平日至14:00，周六日至14:30。会员儿童半价档不含已满12岁者。",
+      "summary_en": "Café Song lunch runs from 11:30 to 14:00 weekdays or 14:30 weekends. The Circle child half-price provision excludes children who have turned 12.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "哈尔滨松北香格里拉 Café Song · Café Song 午餐",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "餐期结束时间与最后入座时间需区分。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“孩子刚满十二岁，午餐怎么收费？周五最晚几点能入座？”",
+        "餐期结束时间与最后入座时间需区分。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Our child just turned twelve. What is the lunch rate and last seating on Friday?”",
+        "Show staff in Chinese: \"孩子刚满十二岁，午餐怎么收费？周五最晚几点能入座？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "餐期结束时间与最后入座时间需区分。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "哈尔滨松北香格里拉 Café Song",
+        "venue_or_area_en": "Café Song, Songbei Harbin",
+        "source_scope": "buffet_schedule",
+        "item_zh": "Café Song 午餐",
+        "item_en": "Lunch cutoff and child age",
+        "booking_conditions_zh": [
+          "午餐平日11:30至14:00，周末至14:30",
+          "会员儿童半价条件不含已满12岁"
+        ],
+        "show_staff_zh": "孩子刚满十二岁，午餐怎么收费？周五最晚几点能入座？",
+        "staff_question_en": "Our child just turned twelve. What is the lunch rate and last seating on Friday?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/restaurants-bars/harbin/songbeishangrila/cafe-song/",
+          "publisher": "哈尔滨松北香格里拉 Café Song",
+          "tier": "S1",
+          "excerpt": "午餐平日11:30至14:00，周末至14:30，会员儿童半价条件不含已满12岁。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.udatsu-children-p2",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_booking_terms",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Udatsu Sushi｜儿童入座与饮食限制",
+      "title_en": "Udatsu Sushi Hong Kong · Child admission and dietary restrictions",
+      "summary_zh": "餐厅欢迎五岁及以上儿童。预订时须说清限制，店方明确无法接待素食者或不能吃生鱼、贝甲类海鲜或米饭的客人。",
+      "summary_en": "Guests aged five and up are welcome. Disclose restrictions when booking. The venue says it cannot accommodate vegetarians or diners unable to eat raw fish, shellfish or rice.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "香港 Udatsu Sushi · 儿童入座与饮食限制",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "年龄符合不表示供应熟食儿童套餐。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "孩子满五岁符合年龄条件，但餐厅明确无法接待不能吃生鱼的客人。先改选能满足饮食限制的餐厅。",
+        "如需核实条款，可在订位前询问：“孩子五岁，不能吃生鱼。请确认你们的饮食限制。”"
+      ],
+      "actionable_steps_en": [
+        "A five-year-old meets the age requirement, but the restaurant says it cannot accommodate diners unable to eat raw fish. Consider a venue that can meet this restriction.",
+        "Before booking, ask “Our child is five and cannot eat raw fish. Please confirm your dietary policy.”"
+      ],
+      "pitfalls_or_warnings": [
+        "年龄符合不表示供应熟食儿童套餐。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Udatsu Sushi",
+        "venue_or_area_en": "Udatsu Sushi Hong Kong",
+        "source_scope": "booking_terms",
+        "item_zh": "儿童入座与饮食限制",
+        "item_en": "Child admission and dietary restrictions",
+        "booking_conditions_zh": [
+          "欢迎五岁及以上儿童",
+          "预订时告知限制，无法接待不吃生鱼者或素食者等"
+        ],
+        "show_staff_zh": "孩子五岁但不吃生鱼，能否在订位前确认餐食限制？",
+        "staff_question_en": "Our child is five but cannot eat raw fish. Can we confirm the restrictions before booking?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前",
+        "pdf_page": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf",
+          "publisher": "香港 Udatsu Sushi",
+          "tier": "S1",
+          "excerpt": "PDF 第2页。欢迎五岁及以上儿童，预订时告知限制，无法接待不吃生鱼者或素食者等。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.udatsu-hold-refund",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_booking_terms",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Udatsu Sushi｜信用卡预授权与退款",
+      "title_en": "Udatsu Sushi Hong Kong · Card hold versus refund",
+      "summary_zh": "1–6人订位须按套餐价50%做信用卡预授权。按时成功取消会撤销预授权；若已扣款再退，条款列每人150港元的Stripe处理费。",
+      "summary_en": "For 1–6 guests a card hold covers 50% of the course price. Timely successful cancellation voids the hold. For a charged deposit refunded to the cardholder the terms specify a Stripe fee of HK$150 per person.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "香港 Udatsu Sushi · 信用卡预授权与退款",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "未承诺银行入账时间，不套用到大团银行转账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这是预授权还是已经扣款？取消后是撤销还是退款？”",
+        "未承诺银行入账时间，不套用到大团银行转账。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is this a hold or a captured charge? Will it be voided or refunded?”",
+        "Show staff in Chinese: \"这是预授权还是已经扣款？取消后是撤销还是退款？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "未承诺银行入账时间，不套用到大团银行转账。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Udatsu Sushi",
+        "venue_or_area_en": "Udatsu Sushi Hong Kong",
+        "source_scope": "booking_terms",
+        "item_zh": "信用卡预授权与退款",
+        "item_en": "Card hold versus refund",
+        "booking_conditions_zh": [
+          "1至6人为套餐价50%信用卡预授权，按期成功取消撤销",
+          "已扣款再退给持卡人时列每人150港元处理费"
+        ],
+        "show_staff_zh": "这是预授权还是已经扣款？取消后是撤销还是退款？",
+        "staff_question_en": "Is this a hold or a captured charge? Will it be voided or refunded?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前"
+      },
+      "sources": [
+        {
+          "url": "https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf",
+          "publisher": "香港 Udatsu Sushi",
+          "tier": "S1",
+          "excerpt": "1至6人为套餐价50%信用卡预授权，按期成功取消撤销，已扣款再退给持卡人时列每人150港元处理费。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.udatsu-late-arrival-p2",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_booking_terms",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Udatsu Sushi｜迟到与漏餐",
+      "title_en": "Udatsu Sushi Hong Kong · Late arrival and missed courses",
+      "summary_zh": "餐叙按预约时间开始。迟到超过30分钟会跳过部分菜，达到60分钟不再提供服务并按规定扣信用卡预授权。",
+      "summary_en": "Service starts at booking time. More than 30 minutes late means skipped courses. At 60 minutes or more there is no service and the credit card hold is charged under the policy.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "香港 Udatsu Sushi · 迟到与漏餐",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "限该店有预授权的订单，未列具体漏菜内容。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我们可能迟到四十分钟，哪些菜会跳过？如果满一小时怎样处理？”",
+        "限该店有预授权的订单，未列具体漏菜内容。"
+      ],
+      "actionable_steps_en": [
+        "Ask “We may be forty minutes late. What will be skipped, and what happens at an hour?”",
+        "Show staff in Chinese: \"我们可能迟到四十分钟，哪些菜会跳过？如果满一小时怎样处理？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "限该店有预授权的订单，未列具体漏菜内容。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Udatsu Sushi",
+        "venue_or_area_en": "Udatsu Sushi Hong Kong",
+        "source_scope": "booking_terms",
+        "item_zh": "迟到与漏餐",
+        "item_en": "Late arrival and missed courses",
+        "booking_conditions_zh": [
+          "超过30分钟会跳过部分菜",
+          "满60分钟停止接待并按规定扣预授权"
+        ],
+        "show_staff_zh": "我们可能迟到四十分钟，哪些菜会跳过？如果满一小时怎样处理？",
+        "staff_question_en": "We may be forty minutes late. What will be skipped, and what happens at an hour?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前",
+        "pdf_page": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf",
+          "publisher": "香港 Udatsu Sushi",
+          "tier": "S1",
+          "excerpt": "PDF 第2页。超过30分钟会跳过部分菜，满60分钟停止接待并按规定扣预授权。"
+        }
+      ]
+    },
+    {
+      "id": "cdx_f25.experiences_nightlife_family.udatsu-party-size-p1",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_dining_booking_terms",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "香港 Udatsu Sushi｜人数与免费退改期限",
+      "title_en": "Udatsu Sushi Hong Kong · Party size and cancellation deadline",
+      "summary_zh": "1至6人仅官网预订，套餐价50%信用卡预授权，免罚退改须提前48小时。7人起直接联系餐厅，按50%银行转账订金并提供凭证，免罚退改须提前一周。改人数前核实新安排。",
+      "summary_en": "For 1–6 guests book on the website with a 50% card hold and give 48 hours’ notice for penalty-free changes or cancellation. For 7 or more contact the restaurant directly, pay a 50% deposit by bank transfer with proof and give one week’s notice. Confirm the new terms before changing the party size.",
+      "applicability": {
+        "who": "计划携儿童用餐或预订自助餐的旅客",
+        "when": "预订、付款或调整行程前",
+        "conditions": [
+          "香港 Udatsu Sushi · 人数与免费退改期限",
+          "仅限所列餐厅与产品，节日、预订日期和确认单条款另核"
+        ],
+        "limitations": [
+          "免罚不代表已扣款退款无手续费，按确认单核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“人数从六人改成七人，订位渠道和免罚截止点怎么变？”",
+        "免罚不代表已扣款退款无手续费，按确认单核实。"
+      ],
+      "actionable_steps_en": [
+        "Ask “We may go from six to seven. Which booking method and deadline apply?”",
+        "Show staff in Chinese: \"人数从六人改成七人，订位渠道和免罚截止点怎么变？\"",
+        "Check the date, party size and specific booking terms with the venue before committing."
+      ],
+      "pitfalls_or_warnings": [
+        "免罚不代表已扣款退款无手续费，按确认单核实。"
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "香港 Udatsu Sushi",
+        "venue_or_area_en": "Udatsu Sushi Hong Kong",
+        "source_scope": "booking_terms",
+        "item_zh": "人数与免费退改期限",
+        "item_en": "Party size and cancellation deadline",
+        "booking_conditions_zh": [
+          "1至6人官网预订，提前48小时免罚退改",
+          "7人起直接联系餐厅，须提前一周"
+        ],
+        "show_staff_zh": "人数从六人改成七人，订位渠道和免罚截止点怎么变？",
+        "staff_question_en": "We may go from six to seven. Which booking method and deadline apply?",
+        "official_only": true,
+        "partner_links": false,
+        "when_zh": "预订、付款或调整行程前",
+        "pdf_page": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.udatsu-sushi.com.hk/images/Udatsu%20Sushi%20Hong%20Kong%20Booking%20Policy.pdf",
+          "publisher": "香港 Udatsu Sushi",
+          "tier": "S1",
+          "excerpt": "PDF 第1页。1至6人官网预订，提前48小时免罚退改，7人起直接联系餐厅，须提前一周。"
         }
       ]
     },
@@ -4092,7 +8482,7 @@
       ],
       "actionable_steps_en": [
         "Reference key official tiers: China Railway 12306 (<6 free lap-child must be declared, 6–13 discount, 14+ adult); Shanghai Disney & Universal Beijing (<3 free, 3–11 child ticket); Chengdu Panda Base/Valley & Shanghai Natural History/Astronomy (<=6 yrs or <=1.3m free); Beijing CSTM Main Hall (<=8 yrs or <=1.3m free); Chimelong (<1.0m or <3 free, 1.0–1.5m or 3–11 child, transitioning to age verification from Jan 4, 2027).",
-        "Remember 'Free!= No Reservation': Shanghai Natural History Museum, Shanghai Astronomy Museum, Beijing CSTM, and Shanghai Disney still require advance 0-RMB passport registration for free toddlers.",
+        "Remember 'Free != No Reservation': Shanghai Natural History Museum, Shanghai Astronomy Museum, Beijing CSTM, and Shanghai Disney still require advance 0-RMB passport registration for free toddlers.",
         "Benefit for tall young kids: at age-based or 'age OR height' venues, showing your child's passport birthdate guarantees the age-eligible tier even if they exceed the Chinese height bar.",
         "Keep every family member's physical passport in your daypack every day—never leave kids' passports in the hotel safe."
       ],

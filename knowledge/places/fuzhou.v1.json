@@ -254,6 +254,332 @@
       }
     },
     {
+      "id": "pl_fz_fuzhou_dongbai_center",
+      "city": "fuzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "福州东百中心（离境退税“即买即退”试点商场）",
+      "name_en": "Fuzhou Dongbai Center (Instant Tax-Refund Mall)",
+      "aliases_zh": [
+        "东百中心",
+        "东百大厦"
+      ],
+      "aliases_en": [
+        "Dongbai Center Fuzhou",
+        "Fujian Dongbai Group Flagship"
+      ],
+      "address_zh": "福建省福州市鼓楼区东街口商圈（东百中心）",
+      "address_en": "Dongjiekou Commercial Area, Gulou District, Fuzhou, Fujian",
+      "address_source": null,
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/ltyfzc/lsy/202506/t20250616_6927564.htm",
+          "https://swj.fuzhou.gov.cn/zwgk/swgz/202506/t20250611_5031952.htm"
+        ]
+      },
+      "official_url": "https://www.dongbai.com/",
+      "sources": [
+        "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/ltyfzc/lsy/202506/t20250616_6927564.htm",
+        "https://swj.fuzhou.gov.cn/zwgk/swgz/202506/t20250611_5031952.htm",
+        "https://www.gl.gov.cn/xjwz/rw/gzgl/201904/t20190408_2799323.htm",
+        "https://www.dongbai.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体专柜退税资格与营业时间以商场客服台当日公告为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东街口旗舰商业综合体与福建首批“即买即退”退税商场",
+      "intro_short_en": "Flagship Dongjiekou mall offering Fujian's instant departure tax refund.",
+      "intro_long_zh": "坐落于鼓楼区东街口核心商圈的福建东百集团旗舰项目，由传统百货升级为精品百货与潮流商业综合体。作为福建首批离境退税“即买即退”试点商场，境外旅客持护照及信用卡办理预授权即可现场申领等额人民币预付金。",
+      "intro_long_en": "Flagship commercial complex of Fujian Dongbai Group in Gulou's Dongjiekou hub, upgraded from a heritage department store into a modern lifestyle mall. As a first-batch Fujian refund-upon-purchase store, eligible overseas visitors can claim instant RMB tax-refund advances with a passport and credit-card pre-authorization.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_fuzhou_dongbai_center); 福建省商务厅、福州市商务局、鼓楼区政府网与东百集团官网核实首批即买即退资质及东街口旗舰定位"
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_foc_tax_refund",
+      "city": "fuzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "福州长乐国际机场离境退税口岸核验与退付点",
+      "name_en": "Fuzhou Changle Airport Departure Tax-Refund Desk",
+      "aliases_zh": [
+        "长乐机场离境退税口岸",
+        "FOC离境退税核验点"
+      ],
+      "aliases_en": [
+        "FOC Airport Departure Tax Refund Verification"
+      ],
+      "address_zh": "福建省福州市长乐区福州长乐国际机场国际出发海关离境退税验核区及隔离区退税代理网点",
+      "address_en": "Int'l Departures Customs Verification & Restricted-Area Refund Counter, Fuzhou Changle Int'l Airport",
+      "address_source": null,
+      "district_zh": "长乐区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/ltyfzc/lsy/202507/t20250723_6970202.htm",
+          "https://www.fuzhou.gov.cn/zgfzzt/shfgfgg/zxdt/202507/t20250729_5054314.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/ltyfzc/lsy/202507/t20250723_6970202.htm",
+        "https://www.fuzhou.gov.cn/zgfzzt/shfgfgg/zxdt/202507/t20250729_5054314.htm",
+        "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/ltyfzc/lsy/202506/t20250616_6927564.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体柜台位置与开放时段随国际出港航班安排调整。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "长乐机场离境退税海关验核与福建全省“即买即退”互认口岸",
+      "intro_short_en": "FOC customs tax-refund verification supporting Fujian cross-port instant refund.",
+      "intro_long_zh": "福州长乐国际机场是福建省核心航空离境退税口岸。2025年7月起福建试行“即买即退”离境口岸互认，境外旅客在全省任一“即买即退”商店购物并申领预付金后，均可于17日内经长乐机场海关验核签章并交隔离区退税代理机构解除信用卡预授权办结退税。",
+      "intro_long_en": "Fuzhou Changle International Airport is a core Fujian departure tax-refund port. Under Fujian's July 2025 cross-port mutual recognition pilot, overseas travelers claiming instant tax refunds at any participating Fujian store can clear customs verification and finalize credit-card pre-authorization release at FOC's restricted-area agency within 17 days.",
+      "services_zh": "境外旅客离境退税海关验核签章、隔离区退税代理审核及福建全省“即买即退”口岸互认核销",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_fuzhou_foc_tax_refund); 福建省商务厅与福州市政府2025年6-7月公告核实长乐机场离境退税及全省5口岸“即买即退”互认政策"
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_fujian_grand_theatre",
+      "city": "fuzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "福建大剧院",
+      "name_en": "Fujian Grand Theatre",
+      "aliases_zh": [
+        "福建省歌舞剧院福建大剧院"
+      ],
+      "aliases_en": [
+        "Fujian Grand Theater Fuzhou"
+      ],
+      "address_zh": "福建省福州市鼓楼区古田路83号（五一广场）",
+      "address_en": "No. 83 Gutian Road (Wuyi Square), Gulou District, Fuzhou, Fujian",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.fujian.gov.cn/zwgk/tzgg/gggs/202206/t20220627_5940076.htm",
+        "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/zx/202610/t20261016_7226250.htm",
+        "https://fj.gov.cn/xwdt/fjyw/202502/t20250217_6715294.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "福建省文旅厅公告直接核实古田路83号五一广场地址；具体场次与票价以演出当日排期为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "五一广场省级核心大剧院，承办中国歌剧节与闽派精品演出",
+      "intro_short_en": "Provincial flagship theatre at Wuyi Square hosting opera festivals & concerts.",
+      "intro_long_zh": "位于福州市鼓楼区五一广场古田路83号，为福建省歌舞剧院依托的重要省级表演艺术场馆。常年承接中国歌剧节等国家级艺术盛会以及交响音乐会、歌剧舞剧与闽派地方艺术精品展演，是体验福州高雅演艺的首选殿堂。",
+      "intro_long_en": "Located at 83 Gutian Road on Wuyi Square in Gulou District, Fujian Grand Theatre is a flagship provincial performing arts center tied to the Fujian Song and Dance Theatre. It regularly hosts national showcases such as the China Opera Festival alongside symphonies, dance dramas, and Fujian regional stage productions.",
+      "booking": "recommended",
+      "booking_channel_zh": "福建大剧院官方票务渠道或演出主办方指定平台实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_fuzhou_fujian_grand_theatre); 福建省文旅厅公告核实古田路83号精确地址，福建省政府网2026年10月报道核实第六届中国歌剧节与省级演出动态"
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_minjiang_night_cruise",
+      "city": "fuzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "福州闽江夜游（台江码头/苍霞码头/烟台山码头）",
+      "name_en": "Fuzhou Minjiang River Night Cruise (Taijiang & Cangxia Piers)",
+      "aliases_zh": [
+        "闽江夜游",
+        "两江四岸游船"
+      ],
+      "aliases_en": [
+        "Minjiang Night Cruise Fuzhou"
+      ],
+      "address_zh": "福建省福州市台江区台江码头 / 苍霞码头 / 仓山区烟台山码头（以票面登船码头为准）",
+      "address_en": "Taijiang Pier or Cangxia Pier (Taijiang District) / Yantai Mountain Pier (Cangshan District), Fuzhou",
+      "address_source": null,
+      "district_zh": "台江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.fuzhou.gov.cn/zwgk/gzdt/tpxw/202510/t20251012_5148340.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体开航时刻与票价以当日码头公示为准。",
+      "subcategory": "boat_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "乘观光游船漫游15公里闽江夜景带，赏灯光秀与船上闽剧",
+      "intro_short_en": "15-km Minjiang River sightseeing night cruise with light shows and Min Opera.",
+      "intro_long_zh": "由福建八方海上客运与福州两江四岸客运共同运营的招牌水上文旅项目，入选交通运输部全国水路旅游客运精品航线典型案例。主力夜游航线贯穿约15公里闽江夜景景观带，途经闽江大桥、鳌峰大桥、海峡金融商务区等，部分航班融入闽剧与非遗演艺。",
+      "intro_long_en": "Recognized by China's Ministry of Transport as a national boutique waterway sightseeing route, Fuzhou's Minjiang River cruise departs from Taijiang, Cangxia, and Yantai Mountain piers. Its 15-km night itinerary showcases illuminated bridges and the riverfront skyline, with select sailings featuring Min Opera and intangible-heritage performances.",
+      "booking": "recommended",
+      "booking_channel_zh": "闽江游官方售票小程序或台江/苍霞/烟台山码头售票窗口购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_fuzhou_minjiang_night_cruise); 福州市人民政府官网2025年10月报道核实两家运营企业、15公里夜景带、登船码头与交通运输部精品航线资质"
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_provincial_hospital",
+      "city": "fuzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "福州大学附属省立医院（福建省立医院·含国际体检部）",
+      "name_en": "Fujian Provincial Hospital (incl. Int'l Exam Dept)",
+      "aliases_zh": [
+        "福建省立医院",
+        "福建省立医院国际体检部"
+      ],
+      "aliases_en": [
+        "Fujian Provincial Hospital Fuzhou",
+        "Fuzhou University Affiliated Provincial Hospital"
+      ],
+      "address_zh": "福建省福州市仓山区金榕南路516号福建省立医院南院（金山医院）门诊部三层（国际体检部，全院“一院两区”）",
+      "address_en": "3F Outpatient Bldg, South Campus (Jinshan Hospital), No. 516 Jinrong South Rd, Cangshan District, Fuzhou",
+      "address_source": "official",
+      "district_zh": "仓山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://cgtj.fjsl.com.cn/AboutUs.aspx"
+        ]
+      },
+      "official_url": "https://cgtj.fjsl.com.cn/AboutUs.aspx",
+      "sources": [
+        "https://med.fzu.edu.cn/fsyy/fzdxfsslyy.htm",
+        "https://cgtj.fjsl.com.cn/AboutUs.aspx"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航，严禁视作临床诊疗建议；加拿大体检另设预约电话0591-87566217/87566219；急诊急救请优先拨打120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "国际体检部：周一至周五 夏季08:00-12:00、14:30-17:30；冬季08:00-12:00、14:00-17:00（医院急诊24小时开放）",
+      "hours_source": null,
+      "intro_short_zh": "福建三甲公立综合医院与国际体检部导航（急救直拨120）",
+      "intro_short_en": "Grade-3A Fujian public hospital with international exam dept; dial 120 in crisis.",
+      "intro_long_zh": "福州大学附属省立医院（保留“福建省立医院”牌子）始建于1937年，为三级甲等公立综合医院及福建省急救中心依托单位。南院（金山医院，仓山区金榕南路516号）门诊部三层设国际体检部，为全国4家美国移民体检指定机构之一（咨询0591-88619601/88619602）；危急重症请直拨120。",
+      "intro_long_en": "Founded in 1937, Fuzhou University Affiliated Provincial Hospital (Fujian Provincial Hospital) is a Grade-3A public hospital hosting Fujian's Emergency Medical Center. Its South Campus (516 Jinrong South Rd, 3F) runs the International Medical Examination Dept (0591-88619601/88619602) for visa/emigration exams. Dial 120 for emergencies.",
+      "services_zh": "三级甲等公立医院综合门急诊导航与南院涉外国际体检部预约指引（0591-88619601）；急救直拨120",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_fuzhou_provincial_hospital); 福州大学医学院官网核实三甲资质与福建省急救中心依托单位，省立医院国际体检部官网核实金榕南路516号地址、冬夏季工作时间及电话；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_sasseur_outlets",
+      "city": "fuzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "福州砂之船奥特莱斯（离境退税“即买即退”试点）",
+      "name_en": "Sasseur Outlets Fuzhou (Instant Tax-Refund Outlet)",
+      "aliases_zh": [
+        "砂之船（福州）奥莱",
+        "福州砂之船商业"
+      ],
+      "aliases_en": [
+        "Sasseur Fuzhou Outlets"
+      ],
+      "address_zh": "福建省福州市闽侯县南通镇（福州砂之船奥特莱斯）",
+      "address_en": "Nantong Town, Minhou County, Fuzhou, Fujian",
+      "address_source": null,
+      "district_zh": "闽侯县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://swj.fuzhou.gov.cn/zwgk/swgz/202506/t20250611_5031952.htm",
+          "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/ltyfzc/lsy/202506/t20250616_6927564.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://swj.fuzhou.gov.cn/zwgk/swgz/202506/t20250611_5031952.htm",
+        "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/ltyfzc/lsy/202506/t20250616_6927564.htm",
+        "https://www.fuzhou.gov.cn/zgfzzt/shfgfgg/zxdt/202507/t20250729_5054314.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体参与退税的品牌专柜与营业时间以现场客服中心公示为准。",
+      "subcategory": "outlet",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "福州大型品牌奥特莱斯与首批“即买即退”离境退税商店",
+      "intro_short_en": "Major Fuzhou outlet mall participating in Fujian instant departure tax refund.",
+      "intro_long_zh": "福州砂之船奥特莱斯由福州砂之船商业管理有限公司运营，已列入福建省及福州市首批境外旅客购物离境退税“即买即退”商店名单。境外旅客在指定门店购物后可办理信用卡预授权并现场申领退税预付金，离境时经海关验核办结。",
+      "intro_long_en": "Operated by Fuzhou Sasseur Commercial Management, Sasseur Outlets Fuzhou is listed among Fujian's first batch of refund-upon-purchase stores. Eligible overseas shoppers can obtain instant RMB tax-refund advances with credit-card pre-authorization and complete customs verification upon departure within 17 days.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_fuzhou_sasseur_outlets); 福州市商务局、福建省商务厅与福州市政府口岸互认公告核实首批即买即退试点资质"
+      }
+    },
+    {
       "id": "pl_fz_fuzhou_south_station",
       "city": "fuzhou",
       "category": "hub",
@@ -417,6 +743,718 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_tourist_distribution_center",
+      "city": "fuzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "福州市旅游集散服务中心",
+      "name_en": "Fuzhou Municipal Tourist Distribution & Service Center",
+      "aliases_zh": [
+        "福州旅游集散中心",
+        "通湖路旅游集散服务中心"
+      ],
+      "aliases_en": [
+        "Fuzhou Tourist Distribution Center"
+      ],
+      "address_zh": "福建省福州市鼓楼区通湖路389号",
+      "address_en": "No. 389 Tonghu Road, Gulou District, Fuzhou, Fujian",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.fuzhou.gov.cn/zgfzzt/ggwhty/bhmlhssml/202012/t20201214_3801313.htm",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/fj/202311/t20231124_949913.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体服务时段请以现场公告为准。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "福州市文旅局公示的鼓楼区官方旅游集散与咨询服务中心",
+      "intro_short_en": "Official Fuzhou municipal tourist distribution & visitor consultation center.",
+      "intro_long_zh": "福州市旅游集散服务中心列入福州市文化和旅游局官方公共文化体育设施名录，位于鼓楼区通湖路389号，承担市区旅游咨询、线路集散与公共旅游服务职能；同时福州火车站南广场另设有海丝国际旅游中心，协同提供文旅综合集散与展示服务。",
+      "intro_long_en": "Listed in the Fuzhou Culture and Tourism Bureau's public facility directory at 389 Tonghu Road in Gulou District, Fuzhou Tourist Distribution Center provides official travel inquiries and tour-transfer services, complemented by the Maritime Silk Road International Tourism Center at Fuzhou Railway Station South Square.",
+      "services_zh": "官方旅游咨询、市区及周边景区线路集散指引与公共文旅服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_fuzhou_tourist_distribution_center); 福州市政府官网文旅设施名录核实通湖路389号官方地址，文旅部官网核实海丝国际旅游中心协同服务体系"
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w15a_fanghua",
+      "city": "fuzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "芳华剧院",
+      "name_en": "Fanghua Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福州市鼓楼区白马北路146号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.fujian.gov.cn/hdjl/wdxd/202009/t20200907_5381728.htm",
+        "https://wlt.fujian.gov.cn/jggk/zsdw/201911/t20191112_5090083.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "福建芳华越剧院所在的白马北路演出场馆。",
+      "intro_short_en": "A Yue opera venue on Baima North Road in Fuzhou.",
+      "intro_long_zh": "福建芳华越剧院所在的白马北路演出场馆。院团也在尹语小剧场演出。只看到院团名称时，先向主办方确认剧场。",
+      "intro_long_en": "A Yue opera venue on Baima North Road in Fuzhou. The troupe also performs at Yinyu Studio Theatre. Confirm the venue, not just the company name.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w15a_gulou_heritage",
+      "city": "fuzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "鼓楼区非物质文化互动体验厅",
+      "name_en": "Gulou Intangible Heritage Experience Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福州市鼓楼区三坊七巷安民巷12号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gl.gov.cn/xjwz/zwgkml/zdlyxxgk/ggwhty/ggwhtyss/202607/t20260721_5348790.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "安民巷的非遗互动厅，与鼓楼区文化馆同址。",
+      "intro_short_en": "An interactive heritage hall at the Gulou cultural centre address.",
+      "intro_long_zh": "安民巷的非遗互动厅，与鼓楼区文化馆同址。区名录将两者分列，进馆时问互动厅的接待安排。",
+      "intro_long_en": "An interactive heritage hall at the Gulou cultural centre address. The district lists them separately. Ask for the interactive hall’s own visitor arrangements.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w21r_airportt2",
+      "city": "fuzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "福州长乐国际机场T2商务中心失物认领点",
+      "name_en": "Fuzhou Changle Airport T2 Lost Property Business Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福州长乐国际机场T2航站楼一层29号门对面商务中心",
+      "address_en": "Business Centre opposite Door 29, Floor 1, Terminal 2, Fuzhou Changle Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.fuzhouairport.com.cn/lkfw/shwzhl/rlxzh/index.htm",
+        "https://www.fuzhouairport.com.cn/lkfw/shwzhl/zhlchxx/index.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "机场认领须知列T2一层商务中心，本人认领可出示护照。",
+      "intro_short_en": "The airport collection guide lists T2 and accepts a passport for personal collection.",
+      "intro_long_zh": "机场认领须知列T2一层商务中心，本人认领可出示护照。另一目录只写国内到达，先致电0591-28014107确认保管点和当日柜台。在出入机场的交通工具上遗失还要出示相关票据。",
+      "intro_long_en": "The airport collection guide lists T2 and accepts a passport for personal collection. A separate listing says domestic arrivals. Confirm custody and desk on 0591-28014107 first. For items lost in transport to or from the airport, also show the relevant ticket.",
+      "services_zh": "机场认领须知列T2一层商务中心，本人认领可出示护照。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w21r_cityentry",
+      "city": "fuzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "福州市政务服务中心出入境窗口",
+      "name_en": "Fuzhou Municipal Service Centre Exit-Entry Counters",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福州市台江区高桥路69号市政务服务中心二楼",
+      "address_en": "Floor 2, 69 Gaoqiao Road, Taijiang, Fuzhou",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://xzfwzx.fuzhou.gov.cn/zwgk/zxgk/",
+        "https://zx.fuzhou.gov.cn/zz/csfz/tpxw/202209/t20220920_4437264.htm",
+        "https://en.nia.gov.cn/n167/n262/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市级出入境窗口在交通出行主题服务层。",
+      "intro_short_en": "Municipal exit-entry desks are on the transport services floor.",
+      "intro_long_zh": "市级出入境窗口在交通出行主题服务层。以预约回执和现场分区为准，不与区级办证大厅混用。",
+      "intro_long_en": "Municipal exit-entry desks are on the transport services floor. Check the booking and floor directory. District halls are separate.",
+      "services_zh": "市级出入境窗口在交通出行主题服务层。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w21r_nanmendou",
+      "city": "fuzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "福州地铁南门兜站失而复得体验区",
+      "name_en": "Fuzhou Metro Nanmendou Lost Item Photo Point",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福州地铁2号线南门兜站内失而复得体验区",
+      "address_en": "Lost Item Photo Point, Nanmendou Station, Fuzhou Metro Line 2",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.fuzhou.gov.cn/zgfzhd/znhd/sjtysj/jtys/202504/t20250415_5004659.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "地铁站内可比对失物图片，确认线索后再问领取位置。",
+      "intro_short_en": "Compare item photos in the station and confirm collection separately.",
+      "intro_long_zh": "地铁站内可比对失物图片，确认线索后再问领取位置。可拨12345转福州地铁咨询，未证明实物存放在该站。",
+      "intro_long_en": "Compare item photos in the station and confirm collection separately. Ask 12345 for Fuzhou Metro. Actual storage at the station is unconfirmed.",
+      "services_zh": "地铁站内可比对失物图片，确认线索后再问领取位置。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w21r_pandu",
+      "city": "fuzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "福州地铁潘墩站失而复得体验区",
+      "name_en": "Fuzhou Metro Pandun Lost Item Photo Point",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福州地铁6号线潘墩站内失而复得体验区",
+      "address_en": "Lost Item Photo Point, Pandun Station, Fuzhou Metro Line 6",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.fuzhou.gov.cn/zgfzhd/znhd/sjtysj/jtys/202504/t20250415_5004659.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "6号线潘墩可核对失物图，也可通过e福州查找。",
+      "intro_short_en": "Check missing item photos at Pandun on Line 6 or search in the e-Fuzhou app.",
+      "intro_long_zh": "6号线潘墩可核对失物图，也可通过e福州查找。应用内进地铁专区的失物招领模块，认领另向运营方核实。",
+      "intro_long_en": "Check missing item photos at Pandun on Line 6 or search in the e-Fuzhou app. Use 地铁专区 then 失物招领. Confirm collection with the operator.",
+      "services_zh": "6号线潘墩可核对失物图，也可通过e福州查找。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w25h_yongtai_rail",
+      "city": "fuzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "永泰县旅游集散服务中心",
+      "name_en": "Yongtai Tourism Service Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福州市永泰县动车站架空层负一层",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlj.fuzhou.gov.cn/zwgk/ztzl/fzlyzn/wlml/202012/t20201214_3801313.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "永泰动车站找旅游集散服务，先确认负一层通道。",
+      "intro_short_en": "At Yongtai station check access to the lower-level tourism service point.",
+      "intro_long_zh": "福州文旅局2023年名录列永泰动车站架空层负一层。先向站方确认当前服务、通道及是否需要出闸。",
+      "intro_long_en": "The 2023 Fuzhou directory lists the centre on B1 of the raised structure at Yongtai railway station. Ask station staff about current service, the route and which side of the gates to use.",
+      "services_zh": "永泰动车站找旅游集散服务，先确认负一层通道。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w25s_nikon_xinyijie",
+      "city": "fuzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康福州特约维修店（福州信宜捷电子技术服务有限公司）",
+      "name_en": "Nikon authorised repair shop in Fuzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福州市晋安区新店镇福飞北路80号金银城广场4# 5#楼连体一层16店面",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "晋安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "camera_service",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "金银城广场4、5号楼连体一层16店面可问尼康售后。",
+      "intro_short_en": "Nikon service at unit 16 on the ground-floor link between buildings 4 and 5.",
+      "intro_long_zh": "金银城广场4、5号楼连体一层16店面可问尼康售后。名录列福州信宜捷，按福飞北路80号定位后核对楼栋。",
+      "intro_long_en": "Nikon service at unit 16 on the ground-floor link between buildings 4 and 5. Look for Xinyijie at 80 Fufei North Road and confirm the building numbers.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w7s_lv_gulou",
+      "city": "fuzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "路易威登福州鼓楼区店",
+      "name_en": "Louis Vuitton Fuzhou Mix-C Store",
+      "aliases_zh": [
+        "路易威登（中国）商业销售有限公司福州鼓楼区店"
+      ],
+      "aliases_en": [],
+      "address_zh": "福州市鼓楼区洪山园路5号福州万象城一层L114至L117",
+      "address_en": "Shop L114–L117, 1/F Mix-C Mall, No. 5 Hongshanyuan Road, Gulou, Fuzhou",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://eu.louisvuitton.com/eng-e1/point-of-sale/china/louis-vuitton-fuzhou-gulou-mixc-store",
+        "https://www.louisvuitton.cn/zhs-cn/legal-privacy"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "store_pickup",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "福州万象城路易威登店取点在洪山园路5号一层。",
+      "intro_short_en": "The Fuzhou Mix-C store is on level 1 at 5 Hongshanyuan Road.",
+      "intro_long_zh": "福州万象城路易威登店取点在洪山园路5号一层。核对 L114–L117。线上选该专卖店取货时，可在领取时向这家店索取发票和销售单据。",
+      "intro_long_en": "The Fuzhou Mix-C store is on level 1 at 5 Hongshanyuan Road. Look for L114–L117. For orders assigned to this store, ask here at pickup for the invoice and sales record.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w7t_binhai_locker",
+      "city": "fuzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "滨海快线福州火车站小铁自助行李寄存柜",
+      "name_en": "Xiaotie Lockers at Fuzhou Railway Station on Binhai Express",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "滨海快线福州火车站站内小铁自助行李寄存柜",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.fuzhou.gov.cn/zwgk/gzdt/rcyw/202602/t20260207_5282821.htm",
+      "sources": [
+        "https://www.fuzhou.gov.cn/zwgk/gzdt/rcyw/202602/t20260207_5282821.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可扫码查询寄存及寄往滨海快线机场站的柜到柜服务。",
+      "intro_short_en": "Scan at the Xiaotie lockers to check transfer to the Airport station lockers.",
+      "intro_long_zh": "可扫码查询寄存及寄往滨海快线机场站的柜到柜服务。选择寄送服务并成功下单后，到滨海快线机场站对应柜取件。先核对送达时间、费用和可用柜，非航司托运。",
+      "intro_long_en": "Scan at the Xiaotie lockers to check transfer to the Airport station lockers. For confirmed transfer orders, collect at the matching locker at Airport station. Check fees, space and delivery time. This is separate from airline bag drop.",
+      "services_zh": "可扫码查询寄存及寄往滨海快线机场站的柜到柜服务。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w7t_foc_business",
+      "city": "fuzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "福州长乐机场候机楼商务中心",
+      "name_en": "Fuzhou Changle Airport Terminal Business Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福州长乐机场候机楼一层8号门麦当劳斜对面",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.fuzhouairport.com.cn/lkfw/jchfw/xldb/index.htm",
+      "sources": [
+        "https://www.fuzhouairport.com.cn/lkfw/jchfw/xldb/index.htm",
+        "https://www.fuzhouairport.com.cn/lkfw/jchfw/fwshsh/index.htm",
+        "https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202609/t20260918_5373186.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "一层商务中心提供行李寄存、失物招领和打印。",
+      "intro_short_en": "The level 1 business center handles baggage storage, lost property and printing.",
+      "intro_long_zh": "一层商务中心提供行李寄存、失物招领和打印。机场指引列一层8号门麦当劳斜对面，未标航站楼。先问清所在楼、当日收费和取件时限。寄存不等于航空托运。",
+      "intro_long_en": "The level 1 business center handles baggage storage, lost property and printing. The airport lists a location diagonally opposite McDonald’s by door 8 without specifying the terminal. Verify the terminal, fee and collection deadline first. This is separate from airline bag drop.",
+      "services_zh": "一层商务中心提供行李寄存、失物招领和打印。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w7t_haixiaqing",
+      "city": "fuzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "福州站海峡情服务台",
+      "name_en": "Fuzhou Railway Station Haixiaqing Service Desk",
+      "aliases_zh": [
+        "福州站海峡情·王威服务台"
+      ],
+      "aliases_en": [],
+      "address_zh": "福州站站内海峡情服务台",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.fuzhou.gov.cn/zwgk/gzdt/rcyw/202601/t20260101_5265489.htm",
+      "sources": [
+        "https://www.fuzhou.gov.cn/zwgk/gzdt/rcyw/202601/t20260101_5265489.htm",
+        "https://zx.fuzhou.gov.cn/zz/csfz/tpxw/202401/t20240126_4768020.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "重点旅客可在站内登记求助，咨询人工验检票协助。",
+      "intro_short_en": "Priority passengers can register here for help with ticket and identity checks.",
+      "intro_long_zh": "重点旅客可在站内登记求助，咨询人工验检票协助。福州站内未提前预约的重点旅客可咨询登记。是否符合条件由站方核实，未进站可问南广场综合服务中心。",
+      "intro_long_en": "Priority passengers can register here for help with ticket and identity checks. At Fuzhou Station, eligibility is checked by staff. Before entry ask at the South Square service center.",
+      "services_zh": "重点旅客可在站内登记求助，咨询人工验检票协助。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_w7t_xm_city_counter",
+      "city": "fuzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "滨海快线福州火车站厦航城市值机台",
+      "name_en": "XiamenAir City Check-in Desk at Fuzhou Railway Station on Binhai Express",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "滨海快线福州火车站站内，空轨联运城市服务中心",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.fuzhou.gov.cn/zwgk/gzdt/rcyw/202602/t20260207_5282821.htm",
+      "sources": [
+        "https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202609/t20260918_5373186.htm",
+        "https://www.fuzhou.gov.cn/zwgk/gzdt/rcyw/202602/t20260207_5282821.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。2026年9月16日机场转场后，不沿用2月报道的F岛柜号。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "厦航值机台可咨询提前值机和行李预托运。",
+      "intro_short_en": "Ask the XiamenAir desk about advance check-in and preliminary bag handling.",
+      "intro_long_zh": "厦航值机台可咨询提前值机和行李预托运。先确认航班资格和时限。交运行李转运至长乐机场T2厦航保障区域，按当次指引领取并办妥托运，不能当作已直挂。",
+      "intro_long_en": "Ask the XiamenAir desk about advance check-in and preliminary bag handling. Confirm flight eligibility and deadlines. Bags go to XiamenAir’s handling area in Terminal 2 at Fuzhou Changle Airport. Confirm the collection counter and complete bag drop before security.",
+      "services_zh": "厦航值机台可咨询提前值机和行李预托运。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_youli_flagship",
+      "city": "fuzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "“福州有礼”城市伴手礼专营店（即买即退商店）",
+      "name_en": "Fuzhou Youli Official City Gift Stores (Tax-Refund)",
+      "aliases_zh": [
+        "福州有礼黄巷店",
+        "福州有礼下杭店"
+      ],
+      "aliases_en": [
+        "Fuzhou Gifts Official Flagship"
+      ],
+      "address_zh": "福建省福州市鼓楼区黄巷18号（黄巷店）；台江区下杭路176-178号（下杭店）；晋安区长乐北路154号（云上聚春园线下生活体验店）",
+      "address_en": "No. 18 Huangxiang Lane, Gulou; No. 176-178 Xiahang Rd, Taijiang; No. 154 Changle North Rd, Jin'an, Fuzhou",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://swj.fuzhou.gov.cn/zwgk/swgz/202508/t20250805_5057617.htm"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://swj.fuzhou.gov.cn/zwgk/swgz/202508/t20250805_5057617.htm",
+        "https://www.fuzhou.gov.cn/zgfzzt/shfgfgg/dxjy/202509/t20250915_5078410.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体商品退税起退点与各店营业时间以门店现场公示为准。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "福州官方培育的城市伴手礼旗舰店，支持离境退税即买即退",
+      "intro_short_en": "Fuzhou's municipal city-gift flagship stores supporting instant tax refunds.",
+      "intro_long_zh": "“福州有礼”是福州市培育建设的公共消费品牌，集中展销福州本土优质特色产品与城市旅游伴手礼。旗下黄巷店、下杭店及云上聚春园线下生活体验店三家门店已于2025年8月正式获批离境退税“即买即退”商店资质，便利境外游客选购退税。",
+      "intro_long_en": "Fuzhou Youli is the municipal public gift brand curated to showcase authentic Fuzhou local specialties and souvenirs. In August 2025, its Huangxiang Lane, Xiahang Road, and Jin'an experience stores were officially approved for departure tax refund-upon-purchase, allowing overseas visitors to shop local gifts with instant tax refunds.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_fuzhou_youli_flagship); 福州市商务局2025年8月公告直接核实三家门店精确门牌地址与即买即退商店资质"
       }
     },
     {

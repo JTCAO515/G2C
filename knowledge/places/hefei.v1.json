@@ -140,6 +140,524 @@
       }
     },
     {
+      "id": "pl_hf_hefei_anhui_baixi_city",
+      "city": "hefei",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "安徽百戏城（黄梅戏与地方戏曲演艺综合体）",
+      "name_en": "Anhui Baixi City (Huangmei & Regional Opera Complex)",
+      "aliases_zh": [
+        "百戏城",
+        "安徽百戏城地方戏剧场"
+      ],
+      "aliases_en": [
+        "Anhui Opera & Acrobatics City"
+      ],
+      "address_zh": "安徽省合肥市包河区滨湖新区（安徽百戏城）",
+      "address_en": "Binhu New District, Baohe District, Hefei, Anhui",
+      "address_source": null,
+      "district_zh": "包河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ah.gov.cn/zwyw/ztzl/tzxfxd/zxjz/565515271.html",
+        "https://jyt.ah.gov.cn/xwzx/gdjy/40793095.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体门牌与演出时间以百戏城官方排期为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "安徽省级戏曲演艺新地标，汇聚黄梅戏与全国地方戏展演",
+      "intro_short_en": "Anhui's flagship provincial opera complex hosting Huangmei & regional opera showcases.",
+      "intro_long_zh": "位于合肥滨湖新区的省级专业戏曲演艺综合体，内设地方戏剧场等演出空间，联动安徽演艺集团与安徽省黄梅戏剧院。2026年成为总台首届戏曲知音大会及“百戏入皖·星耀合肥”核心文化地标，常态化展演中外戏曲与音乐剧精品。",
+      "intro_long_en": "A flagship provincial performing arts complex in Hefei's Binhu New District, Anhui Baixi City features a dedicated regional opera theatre collaborating with Anhui Huangmei Opera Theatre to host national opera galas and musicals.",
+      "booking": "required",
+      "booking_channel_zh": "安徽百戏城及安徽演艺集团官方票务渠道购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_hefei_anhui_baixi_city); 安徽省人民政府2026-05百戏入皖报道及安徽省教育厅2026-06地方戏剧场演出报道核实"
+      }
+    },
+    {
+      "id": "pl_hf_hefei_department_store",
+      "city": "hefei",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "合肥百货大楼（合百集团老字号旗舰百货）",
+      "name_en": "Hefei Department Store (Heritage Flagship Store)",
+      "aliases_zh": [
+        "合百大楼",
+        "百大集团合肥百货大楼"
+      ],
+      "aliases_en": [
+        "Hefei Baihuo Dalou",
+        "Hefei Department Store Group Flagship"
+      ],
+      "address_zh": "安徽省合肥市庐阳区长江中路核心商圈（合肥百货大楼）",
+      "address_en": "Middle Changjiang Road Core Commercial Area, Luyang District, Hefei, Anhui",
+      "address_source": null,
+      "district_zh": "庐阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hfbh.com.cn/",
+      "sources": [
+        "https://www.hfbh.com.cn/",
+        "https://amr.ah.gov.cn/public/5248926/149699771.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "集团官方客服热线400-8800417（官网标注长江中路152号联合大厦为集团办公址，故商场本体按商圈表述不混用门牌）。",
+      "subcategory": "department_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "1959年开业的合肥老牌旗舰百货与安徽商业零售标杆",
+      "intro_short_en": "Historic 1959 flagship department store of Anhui's first listed retail group.",
+      "intro_long_zh": "合肥百货大楼于1959年8月建成开业，其母公司合肥百货大楼集团股份有限公司为合肥市属国企及安徽省首家商业零售上市公司，位居中国零售百强前列，并入选安徽省守合同重信用AAA级企业公示名单。",
+      "intro_long_en": "Opened in August 1959 along Middle Changjiang Road, Hefei Department Store anchors Anhui's first listed state-owned retail group (Hefei Department Store Group, ranked among China's top 100 retailers), offering classic department-store shopping in downtown Luyang.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_hefei_department_store); 合百集团官网及安徽省市场监督管理局官网核实1959年开业历史、省内首家零售上市国企地位与客服热线"
+      }
+    },
+    {
+      "id": "pl_hf_hefei_grand_theatre",
+      "city": "hefei",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "合肥大剧院",
+      "name_en": "Hefei Grand Theatre",
+      "aliases_zh": [
+        "合肥保利大剧院"
+      ],
+      "aliases_en": [
+        "Hefei Poly Grand Theatre"
+      ],
+      "address_zh": "安徽省合肥市蜀山区政务文化新区天鹅湖畔（合肥大剧院）",
+      "address_en": "Swan Lake Waterfront, Government & Cultural New District, Shushan District, Hefei, Anhui",
+      "address_source": null,
+      "district_zh": "蜀山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/fortune/20260120/315b05f7f5404fb3b9fd4bfc731fb015/c.html",
+        "https://www.news.cn/politics/20251025/a37ef3549ff048ce8eefa5131600ae69/c.html",
+        "https://www.news.cn/local/20251113/7c88fa7ccb8548b3a306d056990bcab6/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "2025-2026年“百戏入皖”期间曾推出戏票联动安徽景点惠民活动。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "天鹅湖畔演艺地标，承办黄梅戏庐剧京剧等百戏展演",
+      "intro_short_en": "Flagship Swan Lake performing arts venue staging Huangmei, Lu, and Peking opera.",
+      "intro_long_zh": "坐落于合肥天鹅湖畔，内设最多可容纳900人的音乐厅及大剧场等演出空间。作为“百戏入皖·星耀合肥”戏曲主题活动的核心舞台，常年展演黄梅戏、徽剧、庐剧、京剧与昆曲名家名剧，并首创“零门槛、零费用”市民欢唱团。",
+      "intro_long_en": "Set beside Swan Lake in Shushan District, Hefei Grand Theatre houses a 900-seat concert hall and main theatre staging Huangmei, Hui, Lu, Peking, and Kunqu opera showcases under the '100 Operas in Anhui' festival alongside open community chorus sessions.",
+      "booking": "required",
+      "booking_channel_zh": "合肥大剧院官方公众号或保利票务渠道实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_hefei_grand_theatre); 新华社2025-10至2026-01三篇报道核实天鹅湖畔区位、900座音乐厅、百戏入皖戏曲展演及市民欢唱团"
+      }
+    },
+    {
+      "id": "pl_hf_hefei_intime_center",
+      "city": "hefei",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "合肥银泰中心（离境退税即买即退商店）",
+      "name_en": "Hefei Intime Center (Instant Tax-Refund Mall)",
+      "aliases_zh": [
+        "银泰中心合肥",
+        "合肥银泰"
+      ],
+      "aliases_en": [
+        "Intime Center Hefei",
+        "Hefei Yintai Center"
+      ],
+      "address_zh": "安徽省合肥市庐阳区四牌楼长江中路核心商圈（合肥银泰中心）",
+      "address_en": "Sipaulou Middle Changjiang Road Core Commercial Area, Luyang District, Hefei, Anhui",
+      "address_source": null,
+      "district_zh": "庐阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://anhui.chinatax.gov.cn/art/2026/5/27/art_9627_1309183.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://anhui.chinatax.gov.cn/art/2026/5/27/art_9627_1309183.html",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体营业时间及参与“即买即退”的专柜清单以商场客服台及全国离境退税综合信息服务平台公示为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "合肥核心高端商场，支持境外旅客离境退税“即买即退”",
+      "intro_short_en": "Premier Hefei luxury mall offering instant refund-upon-purchase departure tax refunds.",
+      "intro_long_zh": "坐落于合肥市庐阳区核心商圈的合肥银泰中心为安徽省推进境外旅客购物离境退税“即买即退”的重点商场。符合条件的境外旅客在馆内购物付款后，可直接于现场办理退税手续并即时取得等额退税款。",
+      "intro_long_en": "Located in Hefei's core Luyang commercial district, Hefei Intime Center is Anhui's flagship mall for instant refund-upon-purchase departure tax refunds, enabling eligible overseas visitors to claim tax refunds on-site immediately after checkout.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_hefei_intime_center); 安徽省税务局2026-05报道核实合肥银泰中心离境退税“即买即退”实单落地与现场领款服务"
+      }
+    },
+    {
+      "id": "pl_hf_hefei_mixc",
+      "city": "hefei",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "合肥华润万象城",
+      "name_en": "The MixC Hefei",
+      "aliases_zh": [
+        "合肥万象城"
+      ],
+      "aliases_en": [
+        "Hefei MixC",
+        "China Resources MixC Hefei"
+      ],
+      "address_zh": "安徽省合肥市蜀山区政务文化新区天鹅湖南侧（潜山路与祁门路交口片区）",
+      "address_en": "South of Swan Lake (Qianshan Rd & Qimen Rd Area), Government & Cultural New District, Shushan District, Hefei",
+      "address_source": null,
+      "district_zh": "蜀山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/local/20240312/29e2a1aaccec4548a6c757dd5ca73b9a/c.html",
+        "https://www.news.cn/20240214/9f80bad59e624c3b8f25623b02426fde/c.html",
+        "https://www.xinhuanet.com/house/hf/zt/hfkfzt-001/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "天鹅湖南侧政务区核心大型购物中心与潮流消费地标",
+      "intro_short_en": "Major modern shopping mall south of Swan Lake with lifestyle retail & EV showrooms.",
+      "intro_long_zh": "位于合肥市蜀山区政务文化新区天鹅湖南侧（潜山路与祁门路交口片区），是华润置地在合肥打造的高端综合购物中心，集国际零售、餐饮美食与理想、蔚来、极氪等新能源旗舰体验空间于一体，毗邻天鹅湖商圈核心地标。",
+      "intro_long_en": "Situated south of Swan Lake in Shushan District near Qianshan and Qimen roads, China Resources MixC Hefei is a flagship modern mall blending fashion retail, diverse dining, and major smart-EV flagship showrooms next to Hefei's civic arts zone.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_hefei_mixc); 新华网两篇2024年报道及新华网政务区专题核实天鹅湖南侧区位、蜀山区归属与核心商贸业态"
+      }
+    },
+    {
+      "id": "pl_hf_hefei_sunac_land",
+      "city": "hefei",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "合肥融创乐园（含《淝水之战》实景秀）",
+      "name_en": "Hefei Sunac Land (with Battle of Feishui Live Show)",
+      "aliases_zh": [
+        "合肥融创文旅城乐园",
+        "融创乐园"
+      ],
+      "aliases_en": [
+        "Sunac Land Hefei"
+      ],
+      "address_zh": "安徽省合肥市包河区滨湖新区（合肥融创乐园）",
+      "address_en": "Binhu New District, Baohe District, Hefei, Anhui",
+      "address_source": null,
+      "district_zh": "包河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/ah/202009/t20200916_875112.htm",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/ah/202602/t20260212_964724.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "文旅部官网2020年4A评定公告及2026-02春节演艺联播核实。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "滨湖4A级大型主题乐园，上演全息古战争实景秀《淝水之战》",
+      "intro_short_en": "4A theme park in Binhu staging the holographic Battle of Feishui live stunt show.",
+      "intro_long_zh": "位于合肥滨湖新区的国家4A级旅游景区，集主题游乐设施与本土历史实景演艺于一体。园内常态化上演大型古战争实景秀《淝水之战》，融合光影AI特效、全息投影与真人特技再现1600年前历史战役，适合亲子与休闲游览。",
+      "intro_long_en": "Rated a National 4A tourist attraction in Hefei's Binhu New District, Hefei Sunac Land combines amusement rides with Battle of Feishui, an immersive outdoor historical spectacle fusing AI lighting, holograms, and live stunts to recreate a 1,600-year-old battle.",
+      "booking": "recommended",
+      "booking_channel_zh": "合肥融创乐园官方小程序或现场售票窗口购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_hefei_sunac_land); 中华人民共和国文化和旅游部官网核实国家4A级景区资质及2026年《淝水之战》实景演艺常态化运营"
+      }
+    },
+    {
+      "id": "pl_hf_hefei_ustc_first_hospital_intl",
+      "city": "hefei",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国科学技术大学附属第一医院（安徽省立医院）国际医疗部",
+      "name_en": "First Affiliated Hospital of USTC Int'l Medical Dept",
+      "aliases_zh": [
+        "安徽省立医院国际医疗部",
+        "中科大附一院国际医疗部"
+      ],
+      "aliases_en": [
+        "Anhui Provincial Hospital International Medical Department"
+      ],
+      "address_zh": "安徽省合肥市庐阳区庐江路17号（总院门诊楼4楼特需诊区 / 医学保健中心17-18楼）",
+      "address_en": "No. 17 Lujiang Road (4F Outpatient Special Clinic / 17-18F Medical Care Center), Luyang District, Hefei, Anhui",
+      "address_source": "official",
+      "district_zh": "庐阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ahslyy.com.cn/jyb/col1193/13720",
+          "https://oic.ustc.edu.cn/en/teacher-affair/medical-service/"
+        ]
+      },
+      "official_url": "https://www.ahslyy.com.cn/jyb/col1193/13720",
+      "sources": [
+        "https://www.ahslyy.com.cn/jyb/col1193/13720",
+        "https://www.ahslyy.com.cn/index.html",
+        "https://oic.ustc.edu.cn/en/teacher-affair/medical-service/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；具体门诊排班与预约流程请致电96512或通过医院官方服务号确认，危重症优先拨打120。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "安徽三甲公立医院首家国际医疗部就医导航（急救120）",
+      "intro_short_en": "Anhui's first Grade-3A public hospital international clinic; dial 120 in crisis.",
+      "intro_long_zh": "中国科大附一院（安徽省立医院）为国家三级甲等公立医院，位于庐阳区庐江路17号，客服热线96512。其国际医疗部成立于2017年9月，面向国内外患者实行预约就诊，门诊设于总院门诊楼4楼特需诊区（开展MDT），病房位于医学保健中心17-18楼；急救请直拨120。",
+      "intro_long_en": "At 17 Lujiang Road in Luyang District (hotline: 96512), this Grade-3A public hospital opened Anhui's first International Medical Department in 2017, offering appointment-based specialist and MDT clinics on 4F and 35 inpatient suites on 17-18F. Dial 120 for emergencies.",
+      "services_zh": "国家三甲公立医院国际医疗部预约与楼层导航（96512，4楼门诊/17-18楼病房）；急救直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_hefei_ustc_first_hospital_intl); 中科大附一院官网国际医疗部专页及中科大国际合作部英文就医指南直接核实三甲资质、庐江路17号、96512热线及4楼/17-18楼布局；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_hf_hefei_w11h_library_yue",
+      "city": "hefei",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "合肥市图书馆24H悦·书房",
+      "name_en": "24H Yue Reading Room at Hefei City Library",
+      "aliases_zh": [
+        "合图24H悦书房"
+      ],
+      "aliases_en": [],
+      "address_zh": "合肥市琥珀山庄北口1号合肥市图书馆24H悦·书房",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hflib.org.cn/xwdt/info_itemid_6387.html",
+        "https://www.hflib.org.cn/fwzn/info_itemid_7.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "书房户外花园有休憩座位，二楼是亲子共读空间。",
+      "intro_short_en": "The reading room has outdoor garden seats and a family reading area upstairs.",
+      "intro_long_zh": "书房户外花园有休憩座位，二楼是亲子共读空间。前往市图书馆悦·书房，不涉及交通进闸或景区门票。花园属书房范围，二楼须进室内，分区开放时间另核。",
+      "intro_long_en": "The reading room has outdoor garden seats and a family reading area upstairs. Go to the library reading space, outside any transit fare zone. Enter the building for level 2. Check garden and floor access separately.",
+      "services_zh": "书房户外花园有休憩座位，二楼是亲子共读空间。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hf_hefei_w21s_apple_mixc",
+      "city": "hefei",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "Apple 合肥万象城",
+      "name_en": "Apple MixC Hefei",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "合肥市蜀山区潜山路111号合肥万象城商场一层",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "蜀山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.apple.com.cn/retail/mixchefei/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "electronics_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "万象城一层可找Genius技术支持咨询设备设置。",
+      "intro_short_en": "Ask about device setup at the ground-floor Apple Store.",
+      "intro_long_zh": "万象城一层可找Genius技术支持咨询设备设置。去前通过门店页核实可预约时段。",
+      "intro_long_en": "Ask about device setup at the ground-floor Apple Store. Check available appointments on the store page before going.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hf_hefei_xinqiao_tax_luggage",
+      "city": "hefei",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "合肥新桥国际机场离境退税口岸与行李寄存服务",
+      "name_en": "Hefei Xinqiao Airport Tax Refund & Luggage Storage",
+      "aliases_zh": [
+        "新桥机场行李寄存处",
+        "合肥新桥机场离境退税口岸"
+      ],
+      "aliases_en": [
+        "HFE Departure Tax Refund & Luggage Storage Desk"
+      ],
+      "address_zh": "安徽省合肥市蜀山区高刘街道合肥新桥国际机场航站楼（行李寄存位于到达接机大厅西5号门对面）",
+      "address_en": "Terminal Building (Luggage Storage opposite Gate West 5, Arrivals Hall), Hefei Xinqiao Int'l Airport, Shushan District, Hefei",
+      "address_source": null,
+      "district_zh": "蜀山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.hfairport.com/Luggage/index.aspx",
+          "https://anhui.chinatax.gov.cn/art/2026/5/27/art_9627_1309183.html"
+        ]
+      },
+      "official_url": "https://www.hfairport.com/Luggage/index.aspx",
+      "sources": [
+        "https://www.hfairport.com/Luggage/index.aspx",
+        "https://anhui.chinatax.gov.cn/art/2026/5/27/art_9627_1309183.html",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "机场服务总热线0551-63777888。",
+      "subcategory": "tax_refund",
+      "hours_zh": "行李寄存 08:30-21:00（离境退税口岸验核随国际航班动态开放）",
+      "hours_source": null,
+      "intro_short_zh": "新桥机场到达厅官方行李寄存（08:30-21:00）与离境退税",
+      "intro_short_en": "Official HFE arrivals luggage storage (08:30-21:00) & departure tax-refund port.",
+      "intro_long_zh": "合肥新桥国际机场在到达接机大厅西5号门对面设有官方行李寄存柜台（08:30-21:00，电话0551-63777355），寄存物品须经X光安全检查并全程录像监控；机场同时承接安徽省境外旅客购物离境退税与“即买即退”离境核验。",
+      "intro_long_en": "Hefei Xinqiao Airport operates an official luggage storage counter opposite Gate West 5 in the Arrivals Hall (08:30-21:00, tel: 0551-63777355) with mandatory X-ray screening and CCTV, and serves as Anhui's air port for departure tax-refund verification.",
+      "services_zh": "到达大厅西5号门对面有偿行李寄存（08:30-21:00，0551-63777355）、境外旅客离境退税口岸核验",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_hefei_xinqiao_tax_luggage); 合肥新桥国际机场官网直接核实西5号门对面点位、08:30-21:00营业时间与0551-63777355电话，安徽省税务局核实离境退税业务"
+      }
+    },
+    {
       "id": "pl_hf_langham",
       "city": "hefei",
       "category": "hotel",

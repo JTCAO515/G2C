@@ -1,6 +1,6 @@
-# China 100 Cities Bilingual Places & Transit Hubs Directory (1,920 Places)
+# China 100 Cities Bilingual Places & Transit Hubs Directory (2,525 Places)
 
-> Verified CC-BY-4.0 bilingual directory covering 100 Chinese cities and 1920 approved places across 7 categories (attractions, rail/air hubs, food, shopping, hotels, cultural experiences and visitor services), with 592 Wikidata CC0-1.0 WGS84 reference coordinates and zero proprietary third-party map coordinates.
+> Verified CC-BY-4.0 bilingual directory covering 100 Chinese cities and 2525 approved places across 7 categories (attractions, rail/air hubs, food, shopping, hotels, cultural experiences and visitor services), with 592 Wikidata CC0-1.0 WGS84 reference coordinates and zero proprietary third-party map coordinates.
 
 - **Canonical HTML**: https://go2china.space/datasets/china-100-cities-bilingual-places-directory
 - **JSON endpoint**: https://go2china.space/datasets/china-100-cities-bilingual-places-directory.json
@@ -8,8 +8,8 @@
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Canonical attribution**: Go2China Open Datasets (https://go2china.space/datasets)
 - **Last verified**: 2026-12-30
-- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Evidence counts**: 1920 official_fact · 0 community_experience
+- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
+- **Evidence counts**: 2525 official_fact · 0 community_experience
 
 > **Scope & compliance notice**: Coordinate provenance lock: only explicitly labeled Wikidata CC0-1.0 WGS84 reference coordinates are published; all other coordinates are intentionally omitted. Unverified ratings and prices are intentionally omitted.
 
@@ -17,105 +17,105 @@
 
 | City | Chinese | Total | Attractions | Hubs | Food/Shop/Hotel | Exp/Service | CC0 coords | Ticket rules |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Beijing | 北京 | 107 | 41 | 10 | 29 | 27 | 11 | 11 |
-| Shanghai | 上海 | 102 | 32 | 7 | 29 | 34 | 18 | 4 |
-| Guangzhou | 广州 | 87 | 30 | 7 | 25 | 25 | 4 | 1 |
-| Shenzhen | 深圳 | 83 | 27 | 8 | 27 | 21 | 4 | 0 |
-| Chengdu | 成都 | 78 | 28 | 6 | 22 | 22 | 4 | 3 |
-| Chongqing | 重庆 | 75 | 27 | 7 | 19 | 22 | 1 | 2 |
-| Xi'an | 西安 | 48 | 11 | 4 | 21 | 12 | 2 | 3 |
-| Hangzhou | 杭州 | 42 | 9 | 6 | 14 | 13 | 5 | 3 |
-| Suzhou | 苏州 | 49 | 13 | 6 | 14 | 16 | 5 | 3 |
-| Nanjing | 南京 | 49 | 13 | 4 | 14 | 18 | 3 | 3 |
-| Xiamen | 厦门 | 28 | 7 | 3 | 8 | 10 | 1 | 2 |
-| Guilin | 桂林 | 22 | 4 | 5 | 6 | 7 | 1 | 1 |
-| Kunming | 昆明 | 26 | 7 | 4 | 10 | 5 | 2 | 0 |
-| Qingdao | 青岛 | 41 | 15 | 7 | 8 | 11 | 5 | 1 |
+| Beijing | 北京 | 121 | 41 | 10 | 35 | 35 | 11 | 11 |
+| Shanghai | 上海 | 119 | 32 | 7 | 37 | 43 | 18 | 4 |
+| Guangzhou | 广州 | 93 | 30 | 7 | 27 | 29 | 4 | 1 |
+| Shenzhen | 深圳 | 100 | 27 | 8 | 30 | 35 | 4 | 0 |
+| Chengdu | 成都 | 100 | 28 | 6 | 32 | 34 | 4 | 3 |
+| Chongqing | 重庆 | 93 | 27 | 7 | 24 | 35 | 1 | 2 |
+| Xi'an | 西安 | 63 | 11 | 4 | 28 | 20 | 2 | 3 |
+| Hangzhou | 杭州 | 46 | 9 | 6 | 14 | 17 | 5 | 3 |
+| Suzhou | 苏州 | 65 | 13 | 6 | 18 | 28 | 5 | 3 |
+| Nanjing | 南京 | 53 | 13 | 4 | 15 | 21 | 3 | 3 |
+| Xiamen | 厦门 | 33 | 7 | 3 | 10 | 13 | 1 | 2 |
+| Guilin | 桂林 | 23 | 4 | 5 | 7 | 7 | 1 | 1 |
+| Kunming | 昆明 | 34 | 7 | 4 | 12 | 11 | 2 | 0 |
+| Qingdao | 青岛 | 47 | 15 | 7 | 9 | 16 | 5 | 1 |
 | Zhangjiajie | 张家界 | 22 | 7 | 2 | 11 | 2 | 5 | 1 |
-| Lijiang | 丽江 | 16 | 7 | 2 | 5 | 2 | 11 | 1 |
-| Dali | 大理 | 17 | 4 | 1 | 6 | 6 | 5 | 0 |
-| Jiuzhaigou | 九寨沟 | 12 | 3 | 2 | 5 | 2 | 6 | 1 |
-| Wuhan | 武汉 | 25 | 6 | 3 | 8 | 8 | 11 | 2 |
-| Harbin | 哈尔滨 | 13 | 6 | 3 | 2 | 2 | 9 | 1 |
-| Sanya | 三亚 | 19 | 7 | 2 | 8 | 2 | 10 | 0 |
-| Dunhuang | 敦煌 | 8 | 5 | 1 | 2 | 0 | 4 | 1 |
+| Lijiang | 丽江 | 19 | 7 | 2 | 8 | 2 | 11 | 1 |
+| Dali | 大理 | 19 | 4 | 1 | 6 | 8 | 5 | 0 |
+| Jiuzhaigou | 九寨沟 | 13 | 3 | 2 | 5 | 3 | 6 | 1 |
+| Wuhan | 武汉 | 46 | 6 | 3 | 15 | 22 | 11 | 2 |
+| Harbin | 哈尔滨 | 19 | 6 | 3 | 6 | 4 | 9 | 1 |
+| Sanya | 三亚 | 22 | 7 | 2 | 9 | 4 | 10 | 0 |
+| Dunhuang | 敦煌 | 11 | 5 | 1 | 4 | 1 | 4 | 1 |
 | Huangshan | 黄山 | 10 | 3 | 2 | 3 | 2 | 6 | 1 |
-| Tianjin | 天津 | 22 | 7 | 3 | 6 | 6 | 11 | 0 |
-| Foshan | 佛山 | 21 | 6 | 3 | 5 | 7 | 6 | 0 |
+| Tianjin | 天津 | 28 | 7 | 3 | 9 | 9 | 11 | 0 |
+| Foshan | 佛山 | 22 | 6 | 3 | 5 | 8 | 6 | 0 |
 | Altay | 阿勒泰 | 5 | 3 | 0 | 0 | 2 | 2 | 0 |
 | Anshun | 安顺 | 13 | 10 | 2 | 1 | 0 | 6 | 0 |
 | Baishan | 白山 | 8 | 2 | 2 | 1 | 3 | 1 | 0 |
 | Beihai | 北海 | 6 | 4 | 0 | 1 | 1 | 3 | 0 |
-| Changchun | 长春 | 8 | 3 | 3 | 2 | 0 | 6 | 0 |
-| Changsha | 长沙 | 24 | 7 | 3 | 8 | 6 | 14 | 1 |
-| Changzhou | 常州 | 9 | 4 | 3 | 2 | 0 | 8 | 0 |
-| Chaozhou | 潮州 | 11 | 8 | 1 | 2 | 0 | 7 | 0 |
+| Changchun | 长春 | 26 | 3 | 3 | 8 | 12 | 6 | 0 |
+| Changsha | 长沙 | 28 | 7 | 3 | 9 | 9 | 14 | 1 |
+| Changzhou | 常州 | 19 | 4 | 3 | 5 | 7 | 8 | 0 |
+| Chaozhou | 潮州 | 19 | 8 | 1 | 5 | 5 | 7 | 0 |
 | Chengde | 承德 | 14 | 9 | 2 | 1 | 2 | 10 | 0 |
 | Chizhou | 池州 | 5 | 4 | 1 | 0 | 0 | 4 | 0 |
 | Chongzuo | 崇左 | 11 | 9 | 1 | 1 | 0 | 6 | 0 |
-| Dalian | 大连 | 19 | 4 | 3 | 6 | 6 | 8 | 0 |
+| Dalian | 大连 | 26 | 4 | 3 | 8 | 11 | 8 | 0 |
 | Daocheng | 稻城 | 6 | 5 | 0 | 0 | 1 | 1 | 0 |
-| Datong | 大同 | 6 | 3 | 1 | 2 | 0 | 4 | 0 |
+| Datong | 大同 | 7 | 3 | 1 | 3 | 0 | 4 | 0 |
 | Dujiangyan | 都江堰 | 10 | 4 | 3 | 3 | 0 | 5 | 1 |
 | Fenghuang | 凤凰 | 13 | 1 | 1 | 3 | 8 | 1 | 0 |
-| Fuzhou | 福州 | 14 | 7 | 3 | 3 | 1 | 10 | 0 |
-| Ganzhou | 赣州 | 14 | 10 | 2 | 2 | 0 | 9 | 0 |
-| Guiyang | 贵阳 | 9 | 2 | 3 | 3 | 1 | 6 | 0 |
-| Haikou | 海口 | 23 | 6 | 3 | 8 | 6 | 10 | 0 |
-| Hefei | 合肥 | 6 | 1 | 1 | 4 | 0 | 5 | 0 |
-| Hohhot | 呼和浩特 | 3 | 0 | 0 | 3 | 0 | 0 | 0 |
-| Hong Kong | 香港 | 26 | 7 | 3 | 8 | 8 | 19 | 0 |
+| Fuzhou | 福州 | 35 | 7 | 3 | 8 | 17 | 10 | 0 |
+| Ganzhou | 赣州 | 20 | 10 | 2 | 2 | 6 | 9 | 0 |
+| Guiyang | 贵阳 | 20 | 2 | 3 | 7 | 8 | 6 | 0 |
+| Haikou | 海口 | 25 | 6 | 3 | 10 | 6 | 10 | 0 |
+| Hefei | 合肥 | 16 | 1 | 1 | 8 | 6 | 5 | 0 |
+| Hohhot | 呼和浩特 | 13 | 0 | 0 | 7 | 6 | 0 | 0 |
+| Hong Kong | 香港 | 37 | 7 | 3 | 8 | 19 | 19 | 0 |
 | Hulunbuir | 呼伦贝尔 | 6 | 5 | 0 | 1 | 0 | 1 | 0 |
-| Jiaxing | 嘉兴 | 9 | 4 | 2 | 3 | 0 | 3 | 0 |
-| Jiayuguan | 嘉峪关 | 11 | 9 | 2 | 0 | 0 | 2 | 0 |
-| Jinan | 济南 | 5 | 1 | 1 | 3 | 0 | 4 | 0 |
-| Jingdezhen | 景德镇 | 23 | 7 | 2 | 8 | 6 | 5 | 0 |
+| Jiaxing | 嘉兴 | 17 | 4 | 2 | 6 | 5 | 3 | 0 |
+| Jiayuguan | 嘉峪关 | 12 | 9 | 2 | 0 | 1 | 2 | 0 |
+| Jinan | 济南 | 26 | 1 | 1 | 9 | 15 | 4 | 0 |
+| Jingdezhen | 景德镇 | 25 | 7 | 2 | 8 | 8 | 5 | 0 |
 | Kaifeng | 开封 | 14 | 9 | 2 | 1 | 2 | 12 | 0 |
 | Kashgar | 喀什 | 19 | 5 | 1 | 6 | 7 | 4 | 0 |
 | Langzhong | 阆中 | 10 | 7 | 2 | 0 | 1 | 7 | 0 |
-| Lanzhou | 兰州 | 6 | 1 | 1 | 4 | 0 | 3 | 0 |
+| Lanzhou | 兰州 | 17 | 1 | 1 | 10 | 5 | 3 | 0 |
 | Leshan | 乐山 | 10 | 5 | 2 | 3 | 0 | 7 | 0 |
-| Lhasa | 拉萨 | 18 | 4 | 1 | 5 | 8 | 5 | 1 |
-| Luoyang | 洛阳 | 24 | 9 | 3 | 6 | 6 | 10 | 0 |
-| Macau | 澳门 | 26 | 7 | 1 | 8 | 10 | 15 | 0 |
-| Nanchang | 南昌 | 5 | 1 | 1 | 3 | 0 | 5 | 0 |
-| Nanning | 南宁 | 6 | 2 | 0 | 4 | 0 | 3 | 0 |
-| Nantong | 南通 | 14 | 8 | 3 | 2 | 1 | 9 | 0 |
-| Ningbo | 宁波 | 24 | 8 | 2 | 7 | 7 | 10 | 0 |
+| Lhasa | 拉萨 | 19 | 4 | 1 | 6 | 8 | 5 | 1 |
+| Luoyang | 洛阳 | 26 | 9 | 3 | 7 | 7 | 10 | 0 |
+| Macau | 澳门 | 33 | 7 | 1 | 8 | 17 | 15 | 0 |
+| Nanchang | 南昌 | 15 | 1 | 1 | 7 | 6 | 5 | 0 |
+| Nanning | 南宁 | 18 | 2 | 0 | 11 | 5 | 3 | 0 |
+| Nantong | 南通 | 23 | 8 | 3 | 6 | 6 | 9 | 0 |
+| Ningbo | 宁波 | 26 | 8 | 2 | 8 | 8 | 10 | 0 |
 | Pingyao | 平遥 | 21 | 8 | 2 | 4 | 7 | 8 | 0 |
-| Quanzhou | 泉州 | 15 | 8 | 3 | 3 | 1 | 10 | 0 |
+| Quanzhou | 泉州 | 38 | 8 | 3 | 12 | 15 | 10 | 0 |
 | Qufu | 曲阜 | 8 | 5 | 1 | 2 | 0 | 7 | 0 |
-| Shangri-La | 香格里拉 | 9 | 3 | 1 | 3 | 2 | 4 | 0 |
-| Shantou | 汕头 | 12 | 8 | 1 | 2 | 1 | 6 | 0 |
-| Shaoxing | 绍兴 | 7 | 4 | 1 | 2 | 0 | 6 | 0 |
-| Shenyang | 沈阳 | 21 | 6 | 3 | 6 | 6 | 10 | 0 |
+| Shangri-La | 香格里拉 | 10 | 3 | 1 | 4 | 2 | 4 | 0 |
+| Shantou | 汕头 | 20 | 8 | 1 | 5 | 6 | 6 | 0 |
+| Shaoxing | 绍兴 | 15 | 4 | 1 | 5 | 5 | 6 | 0 |
+| Shenyang | 沈阳 | 33 | 6 | 3 | 8 | 16 | 10 | 0 |
 | Shigatse | 日喀则 | 11 | 6 | 3 | 1 | 1 | 9 | 0 |
 | Tai'an | 泰安 | 8 | 3 | 2 | 0 | 3 | 2 | 0 |
-| Taiyuan | 太原 | 10 | 4 | 3 | 3 | 0 | 5 | 0 |
-| Tengchong | 腾冲 | 8 | 4 | 1 | 2 | 1 | 5 | 0 |
+| Taiyuan | 太原 | 21 | 4 | 3 | 8 | 6 | 5 | 0 |
+| Tengchong | 腾冲 | 11 | 4 | 1 | 2 | 4 | 5 | 0 |
 | Turpan | 吐鲁番 | 6 | 3 | 1 | 2 | 0 | 3 | 0 |
-| Urumqi | 乌鲁木齐 | 18 | 2 | 3 | 7 | 6 | 6 | 0 |
+| Urumqi | 乌鲁木齐 | 27 | 2 | 3 | 9 | 13 | 6 | 0 |
 | Weifang | 潍坊 | 9 | 4 | 3 | 1 | 1 | 4 | 0 |
-| Weihai | 威海 | 12 | 6 | 2 | 1 | 3 | 4 | 0 |
+| Weihai | 威海 | 21 | 6 | 2 | 4 | 9 | 4 | 0 |
 | Weinan | 渭南 | 4 | 2 | 0 | 1 | 1 | 2 | 0 |
-| Wenzhou | 温州 | 9 | 5 | 2 | 2 | 0 | 6 | 0 |
-| Wuxi | 无锡 | 23 | 7 | 3 | 6 | 7 | 7 | 0 |
+| Wenzhou | 温州 | 20 | 5 | 2 | 6 | 7 | 6 | 0 |
+| Wuxi | 无锡 | 29 | 7 | 3 | 6 | 13 | 7 | 0 |
 | Wuyishan | 武夷山 | 6 | 4 | 0 | 1 | 1 | 1 | 0 |
 | Wuyuan | 婺源 | 3 | 2 | 1 | 0 | 0 | 1 | 0 |
-| Xining | 西宁 | 3 | 0 | 0 | 3 | 0 | 1 | 0 |
-| Xishuangbanna | 西双版纳 | 16 | 7 | 3 | 4 | 2 | 11 | 0 |
-| Xuzhou | 徐州 | 12 | 7 | 2 | 1 | 2 | 4 | 0 |
+| Xining | 西宁 | 15 | 0 | 0 | 7 | 8 | 1 | 0 |
+| Xishuangbanna | 西双版纳 | 18 | 7 | 3 | 4 | 4 | 11 | 0 |
+| Xuzhou | 徐州 | 20 | 7 | 2 | 4 | 7 | 4 | 0 |
 | Yangshuo | 阳朔 | 16 | 4 | 0 | 6 | 6 | 3 | 0 |
 | Yangzhou | 扬州 | 22 | 7 | 3 | 7 | 5 | 10 | 0 |
-| Yanji | 延吉 | 6 | 2 | 2 | 2 | 0 | 4 | 0 |
-| Yantai | 烟台 | 15 | 8 | 2 | 1 | 4 | 9 | 0 |
-| Yinchuan | 银川 | 5 | 2 | 0 | 3 | 0 | 3 | 0 |
-| Yining | 伊宁 | 7 | 4 | 1 | 2 | 0 | 3 | 0 |
+| Yanji | 延吉 | 7 | 2 | 2 | 2 | 1 | 4 | 0 |
+| Yantai | 烟台 | 47 | 8 | 2 | 9 | 28 | 9 | 0 |
+| Yinchuan | 银川 | 16 | 2 | 0 | 6 | 8 | 3 | 0 |
+| Yining | 伊宁 | 8 | 4 | 1 | 2 | 1 | 3 | 0 |
 | Yiwu | 义乌 | 14 | 3 | 2 | 6 | 3 | 5 | 0 |
-| Zhangye | 张掖 | 11 | 8 | 1 | 2 | 0 | 4 | 0 |
-| Zhengzhou | 郑州 | 14 | 7 | 3 | 3 | 1 | 9 | 1 |
-| Zhenjiang | 镇江 | 9 | 6 | 0 | 2 | 1 | 8 | 0 |
-| Zhuhai | 珠海 | 21 | 4 | 2 | 6 | 9 | 8 | 0 |
+| Zhangye | 张掖 | 16 | 8 | 1 | 4 | 3 | 4 | 0 |
+| Zhengzhou | 郑州 | 31 | 7 | 3 | 10 | 11 | 9 | 1 |
+| Zhenjiang | 镇江 | 17 | 6 | 0 | 5 | 6 | 8 | 0 |
+| Zhuhai | 珠海 | 24 | 4 | 2 | 8 | 10 | 8 | 0 |
 | Zunyi | 遵义 | 14 | 10 | 2 | 2 | 0 | 4 | 0 |
 
 ## Frequently asked questions
@@ -177,4 +177,4 @@ Every city has a dedicated static SSR page at https://go2china.space/cities/{slu
 - [All 49 Attraction Ticket Rules](https://go2china.space/tickets)
 
 ---
-*Attribution: Go2China (https://go2china.space/) — ContextJump Tech. Published under CC-BY-4.0. Cite as "China 100 Cities Bilingual Places & Transit Hubs Directory (1,920 Places), Go2China Open Datasets (https://go2china.space/datasets/china-100-cities-bilingual-places-directory)".*
+*Attribution: Go2China (https://go2china.space/) — ContextJump Tech. Published under CC-BY-4.0. Cite as "China 100 Cities Bilingual Places & Transit Hubs Directory (2,525 Places), Go2China Open Datasets (https://go2china.space/datasets/china-100-cities-bilingual-places-directory)".*

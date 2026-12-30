@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave16-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h17.accessibility_senior_solo.panda-park-drive",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "panda_park_drive",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "熊猫基地两处停车场到游客中心走法不同",
+      "title_en": "Parking for the two Panda Base visitor centres",
+      "summary_zh": "基地指引南门从迎迎停车场步行约15分钟。西门从铂领荟地下停车场换乘D569摆渡车。",
+      "summary_en": "For the south gate the base lists a roughly 15-minute walk from Yingying parking. For the west gate transfer from Bolinghui underground parking to shuttle D569.",
+      "applicability": {
+        "who": "自驾家庭",
+        "when": "行前规划及现场核对时",
+        "conditions": [
+          "自驾家庭，按实际入园门区"
+        ],
+        "limitations": [
+          "门口有借车服务不代表在停车场就能借或能直接上车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先决定能否走完停车场至门区这一段。",
+        "需轮椅时先核实摆渡车及会合点。"
+      ],
+      "actionable_steps_en": [
+        "Assess the approach before choosing a car park.",
+        "Verify shuttle access and where to meet staff."
+      ],
+      "pitfalls_or_warnings": [
+        "门口有借车服务不代表在停车场就能借或能直接上车。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_chengdu_w15h_panda_south",
+        "west_service_id": "pl_cdx_chengdu_w15h_panda_west",
+        "west_shuttle": "D569",
+        "south_walk_minutes_approx": 15,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://m.panda.org.cn/cn/service/transit/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "自驾段分列西门地下车库换乘与南门停车后步行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "west_service_id",
+        "west_shuttle",
+        "south_walk_minutes_approx"
+      ]
+    },
+    {
+      "id": "cdx_h17.accessibility_senior_solo.panda-bus-loop",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "panda_bus_loop",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "带长者坐观光车，回程会经过原站吗",
+      "title_en": "One-way stops on the Panda Base sightseeing route",
+      "summary_zh": "南往西途经熊猫别墅、熊猫会客厅；西往南途经大熊猫1号别墅和天鹅湖。这四站只服务单向。错站可在下一站换乘。",
+      "summary_en": "Panda Villa and Panda Reception Hall are south-to-west only. Giant Panda Villa No. 1 and Swan Lake are west-to-south only. Change at the next stop if needed.",
+      "applicability": {
+        "who": "需要少走回头路的同行者",
+        "when": "行前规划及现场核对时",
+        "conditions": [
+          "需要少走回头路的同行者，限基地观光车"
+        ],
+        "limitations": [
+          "站点到场馆仍有步行段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别标记去程、回程站名。",
+        "到南大门或西大门终点站后如需再乘，须重新排队、验票。"
+      ],
+      "actionable_steps_en": [
+        "Plan each direction separately.",
+        "Queue and validate again when reboarding at either terminus."
+      ],
+      "pitfalls_or_warnings": [
+        "站点到场馆仍有步行段。"
+      ],
+      "structured_facts": {
+        "south_to_west_only": [
+          "熊猫别墅",
+          "熊猫会客厅"
+        ],
+        "west_to_south_only": [
+          "大熊猫1号别墅",
+          "天鹅湖"
+        ],
+        "terminal_requeue": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://m.panda.org.cn/cn/service/sightseeingbus/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "乘车须知列四个单向站及终点重新排队规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "south_to_west_only",
+        "west_to_south_only",
+        "terminal_requeue"
+      ]
+    },
+    {
+      "id": "cdx_h17.accessibility_senior_solo.panda-companion",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "panda_companion",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "特需候车区和儿童免票能否代替陪同",
+      "title_en": "Special waiting areas and child fares on the sightseeing bus",
+      "summary_zh": "观光车要求老幼等重点乘客由监护人陪同，站点有特殊人群候车区。6周岁及以下或1.3米及以下儿童可免车票，每名成人限一名免票儿童且不占座。",
+      "summary_en": "Older and young riders need guardian accompaniment. Ask for the special waiting area. Children aged six or younger or up to 1.3 m ride free, limited to one non-seat-occupying child per adult.",
+      "applicability": {
+        "who": "携老幼游客",
+        "when": "行前规划及现场核对时",
+        "conditions": [
+          "携老幼游客，限观光车而非园区门票"
+        ],
+        "limitations": [
+          "候车区不等于专人看护或独立座位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报年龄、身高及同行人数问站员。",
+        "按实际占座核对车票并安排陪同。"
+      ],
+      "actionable_steps_en": [
+        "Give ages, heights and party size to staff.",
+        "Verify seat needs and arrange accompaniment."
+      ],
+      "pitfalls_or_warnings": [
+        "候车区不等于专人看护或独立座位。"
+      ],
+      "structured_facts": {
+        "age_max": 6,
+        "height_max_m": 1.3,
+        "logic": "or",
+        "per_adult": 1,
+        "separate_seat": false,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://m.panda.org.cn/cn/service/sightseeingbus/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "车票规则及注意事项分列免票条件、陪同要求和候车区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "age_max",
+        "height_max_m",
+        "logic",
+        "per_adult",
+        "separate_seat"
+      ]
+    },
+    {
+      "id": "cdx_h17.accessibility_senior_solo.panda-claim",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "panda_claim",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "推车里的东西找不到，先找哪个柜台",
+      "title_en": "Reporting a lost item at the Panda Base",
+      "summary_zh": "遗失物品可拨028-83507814，或到游客中心登记特征、地点和时间。匹配后工作人员另通知领取地点与时间。",
+      "summary_en": "Report a loss at a visitor centre or call 028-83507814 with a description, location and time. Staff notify you when and where to collect a match.",
+      "applicability": {
+        "who": "亲子访客",
+        "when": "行前规划及现场核对时",
+        "conditions": [
+          "亲子访客，限基地失物与寄存异常"
+        ],
+        "limitations": [
+          "不能默认在离自己最近的门领取。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先分清物品遗失还是遗失存包条码。",
+        "条码问题找寄存前台，遗失物另作登记。"
+      ],
+      "actionable_steps_en": [
+        "Distinguish a lost item from a missing locker slip.",
+        "Ask the storage desk about the slip. Register actual lost items separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不能默认在离自己最近的门领取。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_chengdu_w15h_panda_west",
+        "lost_property": "028-83507814",
+        "pickup": "by notification",
+        "locker_slip": "visitor centre front desk",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://m.panda.org.cn/yd/service/notice/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "失物可电话或中心登记，条码遗失由前台协助处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "lost_property",
+        "pickup",
+        "locker_slip"
+      ]
+    },
+    {
+      "id": "cdx_h17.accessibility_senior_solo.cq-transfer-window",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "cq_transfer_window",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "重庆北站带婴儿转地铁，家人能否提前约接应",
+      "title_en": "Booking metro assistance for a family at Chongqing North",
+      "summary_zh": "重庆轨道2023年公布的爱心预约面向行动不便的老人、残障人士、孕妇、病人及带婴儿乘客等。本人或家人可预约未来1至3天的行程，服务时间为07:00–20:00。工作人员按约定地点接应，护送至目的地地铁站出口。",
+      "summary_en": "Under Chongqing Metro’s 2023 announcement, eligible passengers include older people with mobility difficulties, disabled passengers, pregnant or ill passengers and people travelling with babies. They or relatives can book one to three days ahead for 07:00–20:00. Assistance runs from an agreed meeting point to the destination metro exit.",
+      "applicability": {
+        "who": "符合重庆轨道爱心预约服务对象条件的乘客及家人",
+        "when": "行前规划及现场核对时",
+        "conditions": [
+          "仅限轨道交通站内帮扶，须向运营方复核现行时间、适用对象和接应位置。"
+        ],
+        "limitations": [
+          "服务到地铁出口，不保证进入铁路站台接人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "用重庆轨道爱心预约小程序或023-88816666确认现行时段。",
+        "说明铁路到达广场、目标车站及轮椅需求，等电话确认。"
+      ],
+      "actionable_steps_en": [
+        "Recheck current hours via 重庆轨道爱心预约 or 023-88816666.",
+        "Specify the arrival plaza, destination and wheelchair needs. Await confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "服务到地铁出口，不保证进入铁路站台接人。"
+      ],
+      "structured_facts": {
+        "published_on": "2023-08-28",
+        "days": [
+          1,
+          3
+        ],
+        "hours": "07:00-20:00",
+        "phone": "023-88816666",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ddk.gov.cn/zwxx_271/bmjz/bmdt/202308/t20230828_12278101.html",
+          "publisher": "重庆市大渡口区政府",
+          "tier": "S1",
+          "excerpt": "预约指引列受理人、接应范围和服务窗口。"
+        },
+        {
+          "url": "https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202408/t20240826_13556747.html",
+          "publisher": "重庆市政府",
+          "tier": "S1",
+          "excerpt": "后续出行指引再次列出热线、小程序和未来一至三天窗口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "days",
+        "hours",
+        "phone"
+      ]
+    },
+    {
+      "id": "cdx_h17.accessibility_senior_solo.cq-change",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "cq_change",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "重庆轨道接应临时改站，已不到一小时怎么办",
+      "title_en": "Changing a Chongqing assistance meeting point at short notice",
+      "summary_zh": "按重庆轨道2023年公布的规则，修改行程须提前一小时通过小程序或热线办理。距出行不足一小时或已在途中，应电话联系起始站工作人员。",
+      "summary_en": "Chongqing Metro’s 2023 guidance says to use the mini program or hotline an hour in advance for changes. With less than an hour left or once travelling, call staff at the starting station.",
+      "applicability": {
+        "who": "已预约的乘客",
+        "when": "行前规划及现场核对时",
+        "conditions": [
+          "已预约的乘客，限重庆轨道爱心预约"
+        ],
+        "limitations": [
+          "不保证变更成功，不能以另发消息代替确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明原约时间和新站点。",
+        "确认变更已转达接应人员后再移动。"
+      ],
+      "actionable_steps_en": [
+        "Give the original time and new location.",
+        "Confirm staff have received the change before moving."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证变更成功，不能以另发消息代替确认。"
+      ],
+      "structured_facts": {
+        "published_on": "2023-08-28",
+        "change_lead_hours": 1,
+        "urgent_contact": "starting station staff",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ddk.gov.cn/zwxx_271/bmjz/bmdt/202308/t20230828_12278101.html",
+          "publisher": "重庆市大渡口区政府",
+          "tier": "S1",
+          "excerpt": "规则按离出发时间区分更改方式。"
+        },
+        {
+          "url": "https://www.cq.gov.cn/ywdt/bmts/202308/t20230825_12275089.html",
+          "publisher": "重庆市政府",
+          "tier": "S1",
+          "excerpt": "服务介绍也列临行一小时内联系始发站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "change_lead_hours",
+        "urgent_contact"
+      ]
+    },
+    {
+      "id": "cdx_h17.accessibility_senior_solo.lnlib-approach",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "lnlib_approach",
+      "cities": [
+        "shenyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "辽宁省图书馆从地铁下车还需走多远",
+      "title_en": "Reaching Liaoning Library before the indoor guidance starts",
+      "summary_zh": "省政府列地铁2号线省博物馆站C口西行约600米，另列128或198路在省图书馆站下车。数字盲道项目的范围从图书馆南门到一楼特殊群体服务中心。",
+      "summary_en": "The province lists a 600 m walk west from metro line 2 Provincial Museum exit C, or buses 128 and 198 to the Provincial Library stop. Digital wayfinding covers the south entrance to the ground-floor services area.",
+      "applicability": {
+        "who": "低视力访客",
+        "when": "行前规划及现场核对时",
+        "conditions": [
+          "低视力访客，限沈阳省图书馆"
+        ],
+        "limitations": [
+          "未证明地铁口至馆门有连续盲道或电梯。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "减少步行可先核直达公交。",
+        "到南门问数字引导或人工协助。"
+      ],
+      "actionable_steps_en": [
+        "Verify direct buses to reduce walking.",
+        "Ask for digital or staff guidance at the south entrance."
+      ],
+      "pitfalls_or_warnings": [
+        "未证明地铁口至馆门有连续盲道或电梯。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_shenyang_w15h_liaoning_access",
+        "metro": "2 C",
+        "walk_m_approx": 600,
+        "buses": [
+          128,
+          198
+        ],
+        "digital_origin": "south entrance",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ln.gov.cn/web/sqgk/whly/cg/qstsg/2025101315310072944/index.shtml",
+          "publisher": "辽宁省政府",
+          "tier": "S1",
+          "excerpt": "交通栏列地铁出口、步行距离和两条公交。"
+        },
+        {
+          "url": "https://whly.ln.gov.cn/whly/sylnwldt/2024040114040315245/index.shtml",
+          "publisher": "辽宁省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "数字盲道按南门至特殊群体服务中心区域部署。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "metro",
+        "walk_m_approx",
+        "buses",
+        "digital_origin"
+      ]
+    },
+    {
+      "id": "cdx_h17.accessibility_senior_solo.dalian-reader-help",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "dalian_reader_help",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "大连图书馆视障读者不能到馆时向谁咨询",
+      "title_en": "Dalian Library assistance when travel is difficult",
+      "summary_zh": "省级资料列残疾读者电话预约及上门服务。读者服务中心0411-39662353，总服务台0411-39662382或39662384。馆内有听读一体机和阅读放大器。",
+      "summary_en": "A provincial listing describes telephone appointments and home service for disabled readers. Call reader services at 0411-39662353 or the main desk at 0411-39662382 or 39662384. Listening and magnification equipment is listed.",
+      "applicability": {
+        "who": "残障读者",
+        "when": "行前规划及现场核对时",
+        "conditions": [
+          "残障读者，按大连图书馆资格"
+        ],
+        "limitations": [
+          "未确认游客酒店适用上门服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问服务区域、办证和临时住址资格。",
+        "不适用时询问到馆后设备使用及引导。"
+      ],
+      "actionable_steps_en": [
+        "Ask about service area, library cards and temporary accommodation.",
+        "If ineligible, check on-site assistance and equipment."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认游客酒店适用上门服务。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_dalian_w15h_baiyun_access",
+        "published_on": "2025-10-13",
+        "reader_services": "0411-39662353",
+        "desk": "0411-39662382",
+        "home_service": "eligibility check",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ln.gov.cn/web/sqgk/whly/cg/qstsg/2025101315305825090/index.shtml",
+          "publisher": "辽宁省政府",
+          "tier": "S1",
+          "excerpt": "资料分列电话预约、上门服务和两个咨询窗口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "reader_services",
+        "desk",
+        "home_service"
+      ]
+    },
+    {
+      "id": "cdx_h17.accessibility_senior_solo.xian-transfer-aid",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "xian_transfer_aid",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西安北站从铁路换乘地铁，轮椅交接怎么问",
+      "title_en": "Coordinating rail and metro assistance at Xi’an North",
+      "summary_zh": "经开区春运说明介绍铁路、地铁专人衔接的婴儿车及轮椅接驳服务。站区旅客服务中心热线029-86105930。",
+      "summary_en": "The district described staffed railway–metro handovers for stroller and wheelchair users during Spring Festival travel. The plaza passenger service number is 029-86105930.",
+      "applicability": {
+        "who": "换乘家庭",
+        "when": "行前规划及现场核对时",
+        "conditions": [
+          "换乘家庭，按西安北站站区安排"
+        ],
+        "limitations": [
+          "春运报道不证明全年同班次有人或可借出站。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向中心报实际到站广场、车次及换乘方向。",
+        "请确认当天能否接力和双方会合位置。"
+      ],
+      "actionable_steps_en": [
+        "Provide train, plaza and transfer direction.",
+        "Confirm current availability and both meeting points."
+      ],
+      "pitfalls_or_warnings": [
+        "春运报道不证明全年同班次有人或可借出站。"
+      ],
+      "structured_facts": {
+        "service": "rail–metro handover",
+        "hotline": "029-86105930",
+        "scope": "Spring Festival travel announcement, reconfirm current arrangements",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://xetdz.xa.gov.cn/xwzx/jkdt/2018933810441252865.html",
+          "publisher": "西安经开区",
+          "tier": "S1",
+          "excerpt": "春运指引列铁路地铁协作及婴儿车、轮椅接驳。"
+        },
+        {
+          "url": "https://xetdz.xa.gov.cn/xwzx/jkdt/1843474711789547522.html",
+          "publisher": "西安北客站广场管理中心",
+          "tier": "S1",
+          "excerpt": "服务攻略列旅客服务中心热线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service",
+        "hotline",
+        "scope"
+      ]
+    },
+    {
+      "id": "cdx_h17.accessibility_senior_solo.xian-no-phone",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "xian_no_phone",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西安北站手机没电，怎样先找到会合点",
+      "title_en": "Finding a meeting point at Xi’an North with a flat phone",
+      "summary_zh": "广场管理中心资料列南北广场可取手绘图，正面有站房楼层、检票口、会合点、卫生间和寄存位置。春运指引另列中英双语乘车便签。",
+      "summary_en": "The plaza guide lists paper maps with station levels, gates, meeting points, toilets and storage. A Spring Festival guide also lists bilingual transport notes.",
+      "applicability": {
+        "who": "不便使用手机的旅客",
+        "when": "行前规划及现场核对时",
+        "conditions": [
+          "不便使用手机的旅客，西安北站广场"
+        ],
+        "limitations": [
+          "双语印刷品不代表当班英语服务。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先到所在广场问纸图，标出检票口与会合层。",
+        "如缺货请工作人员写下换乘方向。"
+      ],
+      "actionable_steps_en": [
+        "Ask on your current plaza for a paper map and mark the meeting level.",
+        "If unavailable request written directions."
+      ],
+      "pitfalls_or_warnings": [
+        "双语印刷品不代表当班英语服务。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_xian_w15h_south_plaza",
+        "map_features": [
+          "meeting points",
+          "toilets",
+          "ticket gates",
+          "storage"
+        ],
+        "bilingual_note": "seasonal listing",
+        "official_only": true,
+        "partner_links": false,
+        "north_service_id": "pl_cdx_xian_w15h_north_plaza"
+      },
+      "sources": [
+        {
+          "url": "https://xetdz.xa.gov.cn/xwzx/jkdt/1843474711789547522.html",
+          "publisher": "西安北客站广场管理中心",
+          "tier": "S1",
+          "excerpt": "手绘图正面覆盖楼层、检票口和会合点等。"
+        },
+        {
+          "url": "https://xetdz.xa.gov.cn/xwzx/jkdt/2018933810441252865.html",
+          "publisher": "西安经开区",
+          "tier": "S1",
+          "excerpt": "春运资料列双语便签及南北广场手绘图。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "map_features",
+        "bilingual_note",
+        "north_service_id"
+      ]
+    },
+    {
+      "id": "cdx_h17.accessibility_senior_solo.cgo-child-handoff",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "cgo_child_handoff",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "郑州机场无陪儿童现场扫码能代替预订吗",
+      "title_en": "Does the Zhengzhou airport counter replace airline approval",
+      "summary_zh": "郑州机场2026年暑运说明中，家长可微信扫码填写无陪儿童乘机服务申请。工作人员还须完成登记、安检前后接力及与登机航司交接。不能仅凭扫码认定航司已受理。",
+      "summary_en": "Zhengzhou Airport’s July 2026 notice describes a WeChat QR form for unaccompanied children. Staff register the request, coordinate assistance on both sides of security and hand over to the airline. Scanning the code alone does not establish airline acceptance.",
+      "applicability": {
+        "who": "无成人同行儿童",
+        "when": "行前规划及现场核对时",
+        "conditions": [
+          "无成人同行儿童，具体以承运人批准为准"
+        ],
+        "limitations": [
+          "郑州机场现场流程未给出各航司年龄、申请时限或名额，须向实际承运人核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票前先问实际承运人能否接收孩子单独乘机、办理时限和交接要求。",
+        "核对T2出发值机区D岛的当日办理柜台，与工作人员办妥交接再离开。"
+      ],
+      "actionable_steps_en": [
+        "Before buying, ask the operating airline about eligibility, application deadlines and handover requirements for the child.",
+        "Confirm the current counter at T2 check-in island D and complete the handover with staff before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "扫码只是填写服务申请，须先核实承运人是否受理并办妥人员交接。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_zhengzhou_w15h_cgo_special",
+        "terminal": "T2",
+        "steps": [
+          "registration",
+          "security",
+          "airline handover"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zhengzhou.gov.cn/news1/10151274.jhtml",
+          "publisher": "郑州市人民政府",
+          "tier": "S1",
+          "excerpt": "2026年暑运报道列T2的D值机岛、微信扫码填写申请信息、安检前后接力和登机航司交接。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "terminal",
+        "steps"
+      ]
+    },
+    {
+      "id": "cdx_h17.accessibility_senior_solo.hankou-precheck",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "hankou_precheck",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "汉口站预托运后，旅客和行李怎样分别到机场",
+      "title_en": "After advance bag drop at Hankou Station",
+      "summary_zh": "开办说明记录人工柜台贴行李条、行李通过安检后发提取凭证，再由车辆定时送往天河机场。旅客仍需自行前往机场过安检。",
+      "summary_en": "The opening notice describes staff tagging and screening bags, issuing a claim receipt and arranging scheduled delivery to Tianhe Airport. Passengers still travel to the airport and clear security themselves.",
+      "applicability": {
+        "who": "转机旅客",
+        "when": "行前规划及现场核对时",
+        "conditions": [
+          "转机旅客，限已办妥预托运的行李"
+        ],
+        "limitations": [
+          "不是免费载客班车，也不能据此省略旅客安检。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实航班、证件及预托运截止时间。",
+        "领凭证后确认出发航站楼，另安排旅客交通。"
+      ],
+      "actionable_steps_en": [
+        "Check flight eligibility, ID and cutoff.",
+        "Keep the receipt and confirm your departure terminal and transport."
+      ],
+      "pitfalls_or_warnings": [
+        "不是免费载客班车，也不能据此省略旅客安检。"
+      ],
+      "structured_facts": {
+        "service_point_id": "pl_cdx_wuhan_w15h_hankou_air",
+        "published_on": "2026-04-29",
+        "claim_receipt": true,
+        "baggage_transfer": "scheduled vehicle",
+        "passenger_security": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.wuhan.gov.cn/whyw/bmdt/202604/t20260429_2758572.shtml",
+          "publisher": "武汉市政府",
+          "tier": "S1",
+          "excerpt": "启用记录明确行李贴条、安检、发凭证与定时运送流程。"
+        },
+        {
+          "url": "https://jtj.wuhan.gov.cn/zwgk/zfxxgkml/qtzdgk/jytabl/202609/t20260901_2841654.shtml",
+          "publisher": "武汉市交通运输局",
+          "tier": "S1",
+          "excerpt": "确认汉口站服务中心办理值机和托运行李。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_point_id",
+        "claim_receipt",
+        "baggage_transfer",
+        "passenger_security"
+      ]
+    }
+  ]
+}

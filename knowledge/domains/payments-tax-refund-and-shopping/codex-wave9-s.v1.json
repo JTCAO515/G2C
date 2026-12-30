@@ -1,0 +1,911 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave9-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s10.payments_tax_shopping.jiangsu-clock",
+      "domain": "payments_tax_shopping",
+      "subtopic": "offline_return_commitment",
+      "cities": [
+        "nanjing",
+        "suzhou",
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "江苏店里买完晚几天自提，退货期从哪天算",
+      "title_en": "Delayed pickup after buying in a Jiangsu shop",
+      "summary_zh": "参加无理由退货承诺的线下店，自提商品从商家开具发票等购货凭证的次日起算。配送商品从实际签收次日起算。承诺时限不少于七日。",
+      "summary_en": "For participating stores, self-collection starts the return clock the day after the seller issues the purchase document. Delivery starts it the day after actual receipt. The commitment must cover at least seven days.",
+      "applicability": {
+        "who": "在江苏线下承诺店为生活消费购物的境外旅客",
+        "when": "2022年8月27日至2027年8月26日规定有效期内",
+        "conditions": [
+          "商户公开承诺且所购商品在范围内，核对交易属于自提还是配送"
+        ],
+        "limitations": [
+          "不是所有店自动参加。实体店自提不等于网上订单到店取货。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看店内明示的商品范围、期限和流程，保留购物凭证。",
+        "自提看开票等凭证日期，配送看签收日，在承诺期内向商家提出。"
+      ],
+      "actionable_steps_en": [
+        "Check the posted scope and deadline and keep the receipt.",
+        "Use the receipt date for pickup or delivery acceptance for shipped goods. Apply within the posted period."
+      ],
+      "pitfalls_or_warnings": [
+        "不是所有店自动参加。实体店自提不等于网上订单到店取货。"
+      ],
+      "structured_facts": {
+        "region": "江苏省",
+        "effective": "2022-08-27",
+        "valid_through": "2027-08-26",
+        "pickup_anchor": "购货凭证次日",
+        "delivery_anchor": "实际签收次日",
+        "minimum_days": 7
+      },
+      "sources": [
+        {
+          "url": "https://www.js.gov.cn/art/2022/9/30/art_64797_10620403.html",
+          "publisher": "江苏省市场监管局、江苏省消保委（苏市监规〔2022〕3号）",
+          "tier": "S1",
+          "excerpt": "第四至九、二十三条区分自愿承诺、期限、交货方式和有效期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "region",
+        "effective",
+        "valid_through",
+        "pickup_anchor",
+        "delivery_anchor",
+        "minimum_days"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.jiangsu-split-tender",
+      "domain": "payments_tax_shopping",
+      "subtopic": "offline_return_commitment",
+      "cities": [
+        "nanjing",
+        "suzhou",
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南京实体店现金加刷卡，退货能要求全退现金吗",
+      "title_en": "Can a Nanjing shop refund a split payment entirely in cash?",
+      "summary_zh": "江苏承诺店一般按各支付方式实际支付的金额分别退回，双方另有约定的从约定。退回产生的费用原则上由消费者承担，另有约定除外。",
+      "summary_en": "Participating Jiangsu stores normally refund each payment method for the amount paid through it, unless agreed otherwise. The consumer normally covers return costs unless otherwise agreed.",
+      "applicability": {
+        "who": "在江苏线下承诺店为生活消费购物的境外旅客",
+        "when": "2022年8月27日至2027年8月26日规定有效期内",
+        "conditions": [
+          "无理由退货，商品完好，商户无另行退款约定"
+        ],
+        "limitations": [
+          "鼓励建立先行垫付制度不等于所有订单保证48小时到账，没有承诺境外卡结算时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带原始分项支付记录，请商家逐项核对卡款与现金。",
+        "若原卡不便收款，先问能否另作约定，确认退回费用和时间。"
+      ],
+      "actionable_steps_en": [
+        "Bring the payment breakdown and reconcile cash and card amounts separately.",
+        "If the card is hard to use, ask whether another arrangement is possible and confirm costs and timing."
+      ],
+      "pitfalls_or_warnings": [
+        "鼓励建立先行垫付制度不等于所有订单保证48小时到账，没有承诺境外卡结算时间。"
+      ],
+      "structured_facts": {
+        "region": "江苏省",
+        "effective": "2022-08-27",
+        "valid_through": "2027-08-26",
+        "mixed_payment": "按各工具实付额退还",
+        "alternative": "双方另有约定",
+        "default_return_cost": "消费者"
+      },
+      "sources": [
+        {
+          "url": "https://www.js.gov.cn/art/2022/9/30/art_64797_10620403.html",
+          "publisher": "江苏省市场监管局、江苏省消保委（苏市监规〔2022〕3号）",
+          "tier": "S1",
+          "excerpt": "第十一至十四条规定退款、混合支付、鼓励垫付及退回费用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "region",
+        "effective",
+        "valid_through",
+        "mixed_payment",
+        "alternative",
+        "default_return_cost"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.jiangsu-gifts",
+      "domain": "payments_tax_shopping",
+      "subtopic": "offline_return_commitment",
+      "cities": [
+        "nanjing",
+        "suzhou",
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "无锡承诺店退货，已用掉的赠券怎么算",
+      "title_en": "Returning a purchase after using a promotional voucher in Wuxi",
+      "summary_zh": "无理由退货应一并退商品、配件和赠品。赠品包括实物、积分、代金券和优惠券。赠品无法退回时，经营者可要求按事先标明的赠品价格支付。",
+      "summary_en": "Return the goods, accessories and gifts together. Gifts include points and vouchers. If a gift cannot be returned, the seller may seek the gift price disclosed in advance.",
+      "applicability": {
+        "who": "在江苏线下承诺店为生活消费购物的境外旅客",
+        "when": "2022年8月27日至2027年8月26日规定有效期内",
+        "conditions": [
+          "获赠优惠券的江苏线下购物，符合承诺品类及时限"
+        ],
+        "limitations": [
+          "未核到事先明示的价格，不能代商户核定扣款。区分随购赠券和实际支付工具。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找出原始购物凭证和促销时标明的赠品价值。",
+        "交回商品及可退附件、赠品，向商家说明已用券并核对计价依据。"
+      ],
+      "actionable_steps_en": [
+        "Find the purchase record and the gift value shown when you bought it.",
+        "Return the item and available extras. Disclose the used voucher and ask how it is valued."
+      ],
+      "pitfalls_or_warnings": [
+        "未核到事先明示的价格，不能代商户核定扣款。区分随购赠券和实际支付工具。"
+      ],
+      "structured_facts": {
+        "region": "江苏省",
+        "effective": "2022-08-27",
+        "valid_through": "2027-08-26",
+        "gift_forms": [
+          "实物",
+          "积分",
+          "代金券",
+          "优惠券"
+        ],
+        "unreturnable_gift": "按事先标明的赠品价格"
+      },
+      "sources": [
+        {
+          "url": "https://www.js.gov.cn/art/2022/9/30/art_64797_10620403.html",
+          "publisher": "江苏省市场监管局、江苏省消保委（苏市监规〔2022〕3号）",
+          "tier": "S1",
+          "excerpt": "第九、十条要求凭证及赠品一并退回并说明不能退回时的价格依据。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "region",
+        "effective",
+        "valid_through",
+        "gift_forms",
+        "unreturnable_gift"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.jiangsu-device-tax",
+      "domain": "payments_tax_shopping",
+      "subtopic": "offline_return_commitment",
+      "cities": [
+        "nanjing",
+        "suzhou",
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "江苏线下电子商品只拆盒与已激活，退货和退税有何不同",
+      "title_en": "Opening versus activating electronics in a Jiangsu refund store",
+      "summary_zh": "江苏承诺店允许为查验而合理打开包装，但激活或授权记录可能使电子产品不再符合完好标准。若已开离境退税单、尚未办结，退货引发发票作废或红冲时，原店须同步作废对应申请单。",
+      "summary_en": "Opening the box for reasonable inspection is compatible with Jiangsu’s return rules. Activation or authorization records can defeat the intact-goods condition. If a return voids or reverses the invoice before a departure refund is finalized, the shop must void the linked form too.",
+      "applicability": {
+        "who": "在江苏线下承诺店为生活消费购物的境外旅客",
+        "when": "2022年8月27日至2027年8月26日规定有效期内",
+        "conditions": [
+          "商店同时参加无理由退货并具退税资质，普通电子产品已开单、未退税"
+        ],
+        "limitations": [
+          "退货完好标准不决定离境退税资格。已办离境退税的发票不能按此作废或红冲。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向店员说明开箱程度，不要擅自拆动退税封袋或激活设备。",
+        "获准退货后请原店同步核实发票和申请单状态，勿再使用作废单。"
+      ],
+      "actionable_steps_en": [
+        "Explain exactly what was opened. Keep any Customs seal intact and avoid activation.",
+        "If the return is accepted, verify the invoice and claim status with the seller. Do not present a void form."
+      ],
+      "pitfalls_or_warnings": [
+        "退货完好标准不决定离境退税资格。已办离境退税的发票不能按此作废或红冲。"
+      ],
+      "structured_facts": {
+        "region": "江苏省",
+        "effective": "2022-08-27",
+        "valid_through": "2027-08-26",
+        "inspection": "合理查验开箱",
+        "risk": "激活或授权记录",
+        "invoice_reversal_before_refund": "对应申请单同时作废"
+      },
+      "sources": [
+        {
+          "url": "https://www.js.gov.cn/art/2022/9/30/art_64797_10620403.html",
+          "publisher": "江苏省市场监管局、江苏省消保委（苏市监规〔2022〕3号）",
+          "tier": "S1",
+          "excerpt": "第六、七条区分合理查验和电子电器使用痕迹。"
+        },
+        {
+          "url": "https://zhejiang.chinatax.gov.cn/art/2025/4/28/art_24101_638374.html",
+          "publisher": "国家税务总局（浙江省税务局公布）",
+          "tier": "S1",
+          "excerpt": "第十一、十二条分别规定退税前后发票和申请单处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "region",
+        "effective",
+        "valid_through",
+        "inspection",
+        "risk",
+        "invoice_reversal_before_refund"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.zhangjiajie-tour-purchase",
+      "domain": "payments_tax_shopping",
+      "subtopic": "offline_return_commitment",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "张家界跟团购物想退，离店前带走什么",
+      "title_en": "What to keep after shopping on a Zhangjiajie group tour",
+      "summary_zh": "当地市场监管部门在旅游团队购物场所推行30日无理由退货。公示牌载明承诺，售后服务卡列负责人员、联系电话、流程和保障时限。",
+      "summary_en": "Zhangjiajie’s 30-day return initiative covers group-tour shopping venues. The notice sets out the commitment and the after-sales card lists the contact, procedure and coverage period.",
+      "applicability": {
+        "who": "跟团在张家界购物的境外旅客",
+        "when": "离店前或离开当地后要退货时",
+        "conditions": [
+          "先核实购物地点属于旅游团队购物场所"
+        ],
+        "limitations": [
+          "不扩大到每个街边摊或全部商品，未确认跨境运费或退款时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在店内核对无理由退货公示牌并领取售后服务卡。",
+        "保留购物凭证，在卡片列明的时限内按联系人和流程申请。"
+      ],
+      "actionable_steps_en": [
+        "Check the return notice and collect the after-sales card at the venue.",
+        "Keep the receipt and use the contact and procedure on the card within the indicated period."
+      ],
+      "pitfalls_or_warnings": [
+        "不扩大到每个街边摊或全部商品，未确认跨境运费或退款时间。"
+      ],
+      "structured_facts": {
+        "rollout_year": 2022,
+        "scope": "旅游团队购物场所",
+        "return_days": 30,
+        "contact_source": "商场售后服务卡"
+      },
+      "sources": [
+        {
+          "url": "https://amr.hunan.gov.cn/amr/xxx/szdtx/202410/t20241017_33478307.html",
+          "publisher": "湖南省市场监管局（张家界市市场监管局供稿）",
+          "tier": "S1",
+          "excerpt": "张家界市市场监管局列团队购物场所承诺牌、负责人及售后服务卡。"
+        },
+        {
+          "url": "https://amr.hunan.gov.cn/amr/xxx/szdtx/202605/t20260528_33988863.html",
+          "publisher": "湖南省市场监管局",
+          "tier": "S1",
+          "excerpt": "2026年5月湖南市场监管部门再次说明30日机制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "rollout_year",
+        "scope",
+        "return_days",
+        "contact_source"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.zara-last-pickup",
+      "domain": "payments_tax_shopping",
+      "subtopic": "brand_fulfillment",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "ZARA 店取赶不上，能让同行人取或改送酒店吗",
+      "title_en": "Missing a ZARA China pickup window",
+      "summary_zh": "中国大陆官网列门店取货期七天。取货出示电子票据二维码，代取人还须出示本人身份证件。购买完成后不能更改已选运送方式。",
+      "summary_en": "ZARA mainland China lists seven days for store collection. Bring the e-receipt QR code. A substitute collector must also show their own ID. You cannot switch delivery methods after purchase.",
+      "applicability": {
+        "who": "在中国大陆 ZARA 购物的境外旅客",
+        "when": "旅行中临时变更行程时",
+        "conditions": [
+          "订单结账时已选发送至ZARA商店"
+        ],
+        "limitations": [
+          "含大件HOME的订单不能选此服务。官网未在该页说明超期自动退款日或所有证件均可核验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看订单的取货日期和指定店，不能到场时先问店员代取证件要求。",
+        "若已超期，请客服查订单状态，不要按下单时的预计送达天数推算退款。"
+      ],
+      "actionable_steps_en": [
+        "Check the assigned store and collection deadline. Verify proxy ID requirements with the store.",
+        "If late, ask support for the order status. Do not infer a refund date from estimated delivery."
+      ],
+      "pitfalls_or_warnings": [
+        "含大件HOME的订单不能选此服务。官网未在该页说明超期自动退款日或所有证件均可核验。"
+      ],
+      "structured_facts": {
+        "pickup_days": 7,
+        "proxy_proof": [
+          "电子票据二维码",
+          "代取人证件"
+        ],
+        "method_change_after_purchase": false,
+        "late_refund_time": null
+      },
+      "sources": [
+        {
+          "url": "https://www.zara.cn/cn/zh/help-center/DeliveryMethods",
+          "publisher": "ZARA 中国大陆配送帮助",
+          "tier": "S1",
+          "excerpt": "门店取货、代取证件、大件限制及已完成购买不能改运送方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pickup_days",
+        "proxy_proof",
+        "method_change_after_purchase",
+        "late_refund_time"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.zara-offline-card",
+      "domain": "payments_tax_shopping",
+      "subtopic": "brand_fulfillment",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "大陆 ZARA 门店买衣服，离境前原卡不可用怎么办",
+      "title_en": "Returning a ZARA store purchase when the original payment method fails",
+      "summary_zh": "实体店购买自购买日起15天内在同一市场或地区退货，保留原状、所有标签和购买票据。一般原路退款，确实无法原路退时由门店员工提示其他方式。",
+      "summary_en": "For store purchases return within 15 days of purchase in the same market, with the item in original condition, all tags and receipt. Staff can advise on alternatives if the original refund route fails.",
+      "applicability": {
+        "who": "在中国大陆 ZARA 购物的境外旅客",
+        "when": "持实体店购买票据办理普通服装退货时",
+        "conditions": [
+          "限实体店购买的适格商品"
+        ],
+        "limitations": [
+          "不能承诺在香港或境外店退，也不保证可选现金或另一张卡。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离开大陆前带商品和票据到当地ZARA门店核对。",
+        "说明原支付方式的问题，请店员核实原路退款能否完成及可选处理方式。"
+      ],
+      "actionable_steps_en": [
+        "Take the item and receipt to a mainland ZARA store before leaving.",
+        "Explain the payment issue and ask staff to check the original route and any permitted alternative."
+      ],
+      "pitfalls_or_warnings": [
+        "不能承诺在香港或境外店退，也不保证可选现金或另一张卡。"
+      ],
+      "structured_facts": {
+        "channel": "大陆实体店",
+        "days_from_purchase": 15,
+        "same_market": true,
+        "alternative": "原方式不可退时由门店提示"
+      },
+      "sources": [
+        {
+          "url": "https://www.zara.cn/cn/zh/help-center/HowToReturn",
+          "publisher": "ZARA 中国大陆退货帮助",
+          "tier": "S1",
+          "excerpt": "实体购买退货窗口、商品状态和地区条件。"
+        },
+        {
+          "url": "https://www.zara.cn/cn/zh/help-center/Refund",
+          "publisher": "ZARA 中国大陆退款帮助",
+          "tier": "S1",
+          "excerpt": "店购原路退款不可行时由店员提示其他方法。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "days_from_purchase",
+        "same_market",
+        "alternative"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.zara-watch-locker",
+      "domain": "payments_tax_shopping",
+      "subtopic": "brand_fulfillment",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "ZARA 网购腕表能放丰巢退货吗",
+      "title_en": "Can I return an online ZARA watch using a parcel locker?",
+      "summary_zh": "大陆 ZARA 腕表适用特殊条款，商品和所有配件须保持初始状态，只可上门取件。一般网购退货里列出的丰巢选项不适用于腕表。",
+      "summary_en": "ZARA’s mainland watch rule requires the item and accessories in original condition and pickup by courier. The general parcel-locker option does not apply to watches.",
+      "applicability": {
+        "who": "在中国大陆 ZARA 购物的境外旅客",
+        "when": "退房前退回无质量问题的网购腕表时",
+        "conditions": [
+          "符合大陆官网退货条件，能配合指定取件"
+        ],
+        "limitations": [
+          "上门取件费按该帮助页每次申请8元从退款扣，未核实境外取件或特定地址覆盖。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "发货日起15日内申请，按提示在发起后48小时内交给指定物流。",
+        "若赶不上，在退货周期届满前申请延长取件时间，核实新安排。"
+      ],
+      "actionable_steps_en": [
+        "Apply within 15 days of dispatch and hand over to the designated courier within 48 hours of the request.",
+        "If timing is tight, request a pickup extension before the return period ends and verify the new arrangement."
+      ],
+      "pitfalls_or_warnings": [
+        "上门取件费按该帮助页每次申请8元从退款扣，未核实境外取件或特定地址覆盖。"
+      ],
+      "structured_facts": {
+        "product": "腕表",
+        "channel": "上门取件",
+        "standard_pickup_fee_cny": 8,
+        "request_days_from_dispatch": 15,
+        "handover_hours": 48
+      },
+      "sources": [
+        {
+          "url": "https://www.zara.cn/cn/zh/help-center/HowToReturn",
+          "publisher": "ZARA 中国大陆退货帮助",
+          "tier": "S1",
+          "excerpt": "在线上门取件费用、申请及交运时间。"
+        },
+        {
+          "url": "https://www.zara.cn/cn/zh/help-center/ReturnSpecialConditions",
+          "publisher": "ZARA 中国大陆特殊商品条款",
+          "tier": "S1",
+          "excerpt": "腕表须连同原状配件仅通过上门取件退货。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "product",
+        "channel",
+        "standard_pickup_fee_cny",
+        "request_days_from_dispatch",
+        "handover_hours"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.zara-refund-stages",
+      "domain": "payments_tax_shopping",
+      "subtopic": "brand_fulfillment",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "ZARA 官网寄退已签收，多久问银行",
+      "title_en": "Following a ZARA online return from warehouse to bank",
+      "summary_zh": "大陆官网说明快递退件到达其设施后72小时内处理。发起退款后，到账可能需最多14日，具体取决于银行。超过14日未收到，可带退款确认向银行查询。",
+      "summary_en": "The mainland site lists processing within 72 hours after courier returns reach its facilities. Once refunded, allow up to 14 days depending on the bank. After that, show the confirmation to the bank.",
+      "applicability": {
+        "who": "在中国大陆 ZARA 购物的境外旅客",
+        "when": "已寄回网购商品且等待款项时",
+        "conditions": [
+          "适用官网快递退货，保留物流和退款确认"
+        ],
+        "limitations": [
+          "寄出日、仓库收到日和实际发起退款日不同，不能保证银行的入账日。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看物流签收和退货确认邮件，确认原付款方式。",
+        "从退款后开始核对银行记录，超过指引时间未到再持确认信息联系银行。"
+      ],
+      "actionable_steps_en": [
+        "Check delivery evidence, the return confirmation email and the original payment method.",
+        "Track the credit from the refund date. Take the confirmation to the bank if overdue."
+      ],
+      "pitfalls_or_warnings": [
+        "寄出日、仓库收到日和实际发起退款日不同，不能保证银行的入账日。"
+      ],
+      "structured_facts": {
+        "processing_hours_from_receipt": 72,
+        "bank_guidance_days_after_refund": 14,
+        "destination": "原支付方式"
+      },
+      "sources": [
+        {
+          "url": "https://www.zara.cn/cn/zh/help-center/Refund",
+          "publisher": "ZARA 中国大陆退款帮助",
+          "tier": "S1",
+          "excerpt": "在线退货退款说明区分快递签收后处理、确认邮件和退款后的银行周期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "processing_hours_from_receipt",
+        "bank_guidance_days_after_refund",
+        "destination"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.hke-smart-case",
+      "domain": "payments_tax_shopping",
+      "subtopic": "luggage_acceptance",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新买带电行李箱搭香港快运，能改托运解决吗",
+      "title_en": "Will checking a battery suitcase solve an HK Express refusal?",
+      "summary_zh": "香港快运把不可拆卸锂电池的行李列为禁运，不能靠改托运解决。可拆型也须取出电池、单独防短路保护，取下的电池按备用电池规则随身进客舱。",
+      "summary_en": "HK Express lists baggage with non-removable lithium batteries as prohibited. Checking it does not resolve that. Removable batteries must be taken out, protected individually against short circuits and carried in the cabin under spare-battery rules.",
+      "applicability": {
+        "who": "在华购买带锂电池行李箱并搭乘香港快运实际承运航班的旅客",
+        "when": "购买前或值机时",
+        "conditions": [
+          "只适用香港快运，先核对实际承运人及产品电池设计"
+        ],
+        "limitations": [
+          "不保证拆除后电池或箱体一定获准，另核航线、安检及承运限制。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购买前确认锂电池是否设计为可拆卸，不能拆的先问承运人。",
+        "可拆型按规定取出并保护电池，向承运人确认备用电池限制，不把拆下的电池放进托运行李。"
+      ],
+      "actionable_steps_en": [
+        "Check that the design allows battery removal before buying. Ask the carrier about any fixed battery.",
+        "For removable designs, take it out and protect it. Check spare-battery restrictions and keep the removed battery out of checked luggage."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证拆除后电池或箱体一定获准，另核航线、安检及承运限制。"
+      ],
+      "structured_facts": {
+        "operator": "HK Express",
+        "fixed_lithium_battery": "禁运",
+        "removed_battery": "独立保护，客舱内按备用电池规定携带"
+      },
+      "sources": [
+        {
+          "url": "https://www.hkexpress.com/zh-cn/plan-your-trip/baggage/baggage-and-prohibited-items",
+          "publisher": "香港快运航空中文行李规则",
+          "tier": "S1",
+          "excerpt": "香港快运内置锂电池行李分类。"
+        },
+        {
+          "url": "https://www.hkexpress.com/en/plan-your-trip/baggage/baggage-and-prohibited-items",
+          "publisher": "HK Express baggage rules",
+          "tier": "S1",
+          "excerpt": "可拆电池须分开保护、随身携带并符合备用电池限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "operator",
+        "fixed_lithium_battery",
+        "removed_battery"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.gucci-gift-refund",
+      "domain": "payments_tax_shopping",
+      "subtopic": "refund_recipient",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "古驰中国官网礼物退回，收礼人能拿到退款吗",
+      "title_en": "Who receives the refund for a Gucci China website gift?",
+      "summary_zh": "实际收货日起七日内联系古驰中国客服咨询。合资格礼物的退款原路退至付款账户，花呗分期手续费和免费标准配送以外的运费不退。",
+      "summary_en": "Contact Gucci China within seven days of receipt. Eligible gift refunds go to the original paying account. Huabei installment fees and shipping beyond free standard delivery are excluded.",
+      "applicability": {
+        "who": "收到古驰中国官网礼物的旅客",
+        "when": "收货后想退回非定制商品时",
+        "conditions": [
+          "大陆网站订单，适格未使用商品"
+        ],
+        "limitations": [
+          "不适用于刻字定制或已拆封香水等例外，不保证到账日。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留原包装、标签、购物文件和赠品，按官网指引联系中国客服。",
+        "确认取件，让原付款人核对退款。"
+      ],
+      "actionable_steps_en": [
+        "Keep original packaging, tags, documents and gifts. Contact Gucci China via its website.",
+        "Confirm collection and ask the original payer to track the credit."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于刻字定制或已拆封香水等例外，不保证到账日。"
+      ],
+      "structured_facts": {
+        "contact_days_from_receipt": 7,
+        "recipient": "原付款账户",
+        "fees_excluded": [
+          "花呗分期手续费",
+          "超出免费标准配送的运费"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.gucci.cn/zh/help/faq",
+          "publisher": "Gucci 中国大陆官网常见问题",
+          "tier": "S1",
+          "excerpt": "赠品退回条款列咨询时间、退付对象和费用排除。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "contact_days_from_receipt",
+        "recipient",
+        "fees_excluded"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.muji-return-refusal",
+      "domain": "payments_tax_shopping",
+      "subtopic": "parcel_refusal",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "MUJI 官网退件途中损坏，无锡仓库拒签怎么办",
+      "title_en": "A damaged MUJI web return refused by the warehouse",
+      "summary_zh": "无印良品中国官方网络商城的无理由退件若在途中损坏或丢失，仓储中心将拒签，顾客联系快递索赔。申请通过后15天内不上传物流信息会关闭申请。",
+      "summary_en": "MUJI China’s web store says the warehouse will not accept change-of-mind returns damaged or lost in transit. Contact the carrier to claim. The request closes if shipping details are not uploaded within 15 days of approval.",
+      "applicability": {
+        "who": "在大陆MUJI官方网络商城购买实物的旅客",
+        "when": "获准退货并寄回无锡仓库时",
+        "conditions": [
+          "无理由退货，损坏发生在寄回途中"
+        ],
+        "limitations": [
+          "区别于商品原本损坏，不能改找实体店跨渠道退，不保证快递赔偿。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按申请页地址寄件，在售后详情上传快递公司及运单号。",
+        "拒签时保存物流记录，联系承运人索赔并向商城核对申请状态。"
+      ],
+      "actionable_steps_en": [
+        "Use the return-page address and upload carrier and tracking details in after-sales records.",
+        "Save evidence of refusal, open a carrier claim and check the request with MUJI."
+      ],
+      "pitfalls_or_warnings": [
+        "区别于商品原本损坏，不能改找实体店跨渠道退，不保证快递赔偿。"
+      ],
+      "structured_facts": {
+        "upload_days_from_approval": 15,
+        "damage_claim": "承运商",
+        "store_cross_return": false
+      },
+      "sources": [
+        {
+          "url": "https://www.muji.com.cn/cn/net/contents/contact/return/",
+          "publisher": "无印良品中国官方网络商城售后服务",
+          "tier": "S1",
+          "excerpt": "官方商城说明物流上传、仓库拒签、承运人索赔及渠道隔离。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "upload_days_from_approval",
+        "damage_claim",
+        "store_cross_return"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.adidas-promo-deductions",
+      "domain": "payments_tax_shopping",
+      "subtopic": "promotion_refund",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "阿迪达斯网购部分退货，为什么可能少退钱",
+      "title_en": "Why a partial adidas China refund can be smaller than expected",
+      "summary_zh": "2026 年 11 月 2 日生效的指定自营线上规则允许在七天无理由部分退货后重新核对满减和免运费。若余下商品不再满足条件，商家可扣回失去的优惠或运费。",
+      "summary_en": "Under adidas China’s designated online rules effective November 2, 2026, a partial change-of-mind return can remove eligibility for a discount or free shipping. Lost discounts or freight may be deducted.",
+      "applicability": {
+        "who": "从adidas中国官网或官方App购买的旅客",
+        "when": "退回部分促销商品时",
+        "conditions": [
+          "符合签收次日起七日无理由条件，实际参加相关优惠"
+        ],
+        "limitations": [
+          "不推及实体店和第三方渠道。原活动期限及金额以订单为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对留下的商品是否仍满足两种优惠条件。",
+        "符合规定时商家收件后七日内原路退。银行或支付平台入账可能约需10至15个工作日。"
+      ],
+      "actionable_steps_en": [
+        "Check whether retained items still meet both offer conditions.",
+        "For eligible returns the merchant refunds the original method within seven days of receipt. Bank or platform posting may take about 10–15 business days."
+      ],
+      "pitfalls_or_warnings": [
+        "不推及实体店和第三方渠道。原活动期限及金额以订单为准。"
+      ],
+      "structured_facts": {
+        "effective": "2026-11-02",
+        "deductions": [
+          "失去的优惠",
+          "不再适用的免运费"
+        ],
+        "merchant_days_after_receipt": 7,
+        "estimated_posting_workdays": [
+          10,
+          15
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://static1.adidas.com.cn/ecp-cms/cdn-file/tac/content/WMS/0/TAC_AFTERSALE.html",
+          "publisher": "阿迪达斯中国自有线上渠道退换货规则",
+          "tier": "S1",
+          "excerpt": "第1和11条区分促销优惠调整、商家退款及支付渠道入账。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective",
+        "deductions",
+        "merchant_days_after_receipt",
+        "estimated_posting_workdays"
+      ]
+    },
+    {
+      "id": "cdx_s10.payments_tax_shopping.dior-shoes-exchange",
+      "domain": "payments_tax_shopping",
+      "subtopic": "product_return_window",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "迪奥中国官网鞋履收货十天，还能换尺码吗",
+      "title_en": "Dior China shoes after ten days: return or exchange?",
+      "summary_zh": "官网普通鞋履自交付日起七个日历日内申请退货，三十日内申请换货。每件只可换一次，须下单人确认。申请后七日内需退回商品。",
+      "summary_en": "For regular Dior China website shoes request a return within seven calendar days of delivery or exchange within 30 days. One exchange per item requires buyer confirmation. Send back within seven days of applying.",
+      "applicability": {
+        "who": "旅途中收到迪奥中国官网鞋履的买家",
+        "when": "无质量问题但尺码不合时",
+        "conditions": [
+          "非定制、全新可售，鞋底完好，标签及防伪吊牌仍在"
+        ],
+        "limitations": [
+          "不扩至线下、香水美妆或定制商品。检查不通过可被拒收。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对交付日和已换次数，联系官网时装客服。",
+        "按要求连同原包装、附件、单据和赠品等一并退回。"
+      ],
+      "actionable_steps_en": [
+        "Check delivery date and any previous exchange. Contact Dior’s fashion team.",
+        "Include original packaging, accessories, sales documents and gifts as directed."
+      ],
+      "pitfalls_or_warnings": [
+        "不扩至线下、香水美妆或定制商品。检查不通过可被拒收。"
+      ],
+      "structured_facts": {
+        "return_request_days": 7,
+        "exchange_request_days": 30,
+        "max_exchanges": 1,
+        "send_back_days_after_application": 7
+      },
+      "sources": [
+        {
+          "url": "https://www.dior.cn/zh_cn/fashion/faq",
+          "publisher": "Dior 迪奥中国官方网站",
+          "tier": "S1",
+          "excerpt": "时装类条款列两个申请窗口、换货次数、鞋底要求及退回时限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "return_request_days",
+        "exchange_request_days",
+        "max_exchanges",
+        "send_back_days_after_application"
+      ]
+    }
+  ]
+}

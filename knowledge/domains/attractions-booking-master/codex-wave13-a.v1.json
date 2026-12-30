@@ -1,0 +1,926 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave13-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a14.booking_rules.suzhou-slot",
+      "domain": "booking_rules",
+      "subtopic": "same_day_change",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏博本馆上午预约能挪到下午吗？",
+      "title_en": "Can a Suzhou Museum booking move to the afternoon?",
+      "summary_zh": "本馆个人票可改一次，只能换原日仍有余票的时段。姓名、有效证件信息不符不能入馆。",
+      "summary_en": "Individual tickets allow one change to an available slot on the original date. Visitor names and ID details must match.",
+      "applicability": {
+        "who": "已约散客",
+        "when": "行程变更时",
+        "conditions": [
+          "东北街204号本馆个人票"
+        ],
+        "limitations": [
+          "不含西馆、团队及改人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从官方预约入口查原日余票。",
+        "核对改签结果和证件，跨日另查新日期。"
+      ],
+      "actionable_steps_en": [
+        "Check availability for that date in the official booking service.",
+        "Check the revised slot and ID. For another day check fresh availability."
+      ],
+      "pitfalls_or_warnings": [
+        "不含西馆、团队及改人。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum, main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "东北街204号本馆个人票",
+        "notice_date": "2025-01-08",
+        "source_dates": [
+          {
+            "notice_date": "2025-01-08",
+            "page_date": "2025-01-08"
+          }
+        ],
+        "changes": 1,
+        "same_day_only": true,
+        "availability_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "每张票仅可改签一次"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州博物馆本馆",
+        "Suzhou Museum, main site"
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.suzhou-late",
+      "domain": "booking_rules",
+      "subtopic": "late_check",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏博本馆快迟到，哪些时限要同时看？",
+      "title_en": "Which deadlines apply if I am late at Suzhou Museum?",
+      "summary_zh": "个人须在预约时段前后30分钟允许范围内到馆。普通日16:00停入，当天余票预约15:40截止。",
+      "summary_en": "Arrive within the 30-minute margin around the slot. On regular days entry ends at 16:00 and same-day reservations close at 15:40.",
+      "applicability": {
+        "who": "本馆散客",
+        "when": "常规白天",
+        "conditions": [
+          "苏博本馆迟到和退约"
+        ],
+        "limitations": [
+          "取消截止不随宽限顺延，夜间安排另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对个人时段和全馆停入时间。",
+        "若去不了，须在原时段结束前取消。"
+      ],
+      "actionable_steps_en": [
+        "Check both the personal slot and museum cutoff.",
+        "If unable to attend, cancel before the booked period ends."
+      ],
+      "pitfalls_or_warnings": [
+        "取消截止不随宽限顺延，夜间安排另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "苏州博物馆本馆",
+        "venue_en": "Suzhou Museum, main site",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "苏博本馆迟到和退约",
+        "notice_date": "2025-01-08",
+        "source_dates": [
+          {
+            "notice_date": "2025-01-08",
+            "page_date": "2025-01-08"
+          }
+        ],
+        "margin_minutes": 30,
+        "same_day_close": "15:40",
+        "entry_close": "16:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆",
+          "tier": "S1",
+          "excerpt": "若未在预约时段正负30分钟内到馆，视为无效"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "苏州博物馆本馆",
+        "Suzhou Museum, main site"
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.longchi-code",
+      "domain": "booking_rules",
+      "subtopic": "missed_slot",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜兴龙池山体验馆迟到还能刷原核销码吗？",
+      "title_en": "Is a late Longchishan gallery code still usable?",
+      "summary_zh": "体验馆凭核销码在预约时段入场。未约或错过时段无法核验。",
+      "summary_en": "The experience hall validates codes during the reserved period. No booking or a missed slot prevents validation.",
+      "applicability": {
+        "who": "个人游客",
+        "when": "预约日",
+        "conditions": [
+          "龙池山生物多样性体验馆"
+        ],
+        "limitations": [
+          "不推断整个龙池山限流，未确认现场补录。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对日期、时段和核销码。",
+        "错过后查官方入口其他时段，不沿用原码。"
+      ],
+      "actionable_steps_en": [
+        "Check date, session and code.",
+        "Check for another opening rather than relying on an expired code."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断整个龙池山限流，未确认现场补录。"
+      ],
+      "structured_facts": {
+        "venue_zh": "龙池山生物多样性体验馆",
+        "venue_en": "Longchishan Biodiversity Experience Hall",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "龙池山生物多样性体验馆",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": "2025-08-27"
+          }
+        ],
+        "late_code": false,
+        "walk_in_override": null
+      },
+      "sources": [
+        {
+          "url": "https://www.yixing.gov.cn/doc/2025/08/27/1351074.shtml",
+          "publisher": "宜兴市人民政府",
+          "tier": "S1",
+          "excerpt": "错过预约时段的游客将无法核验入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "walk_in_override"
+      ],
+      "tags": [
+        "龙池山生物多样性体验馆",
+        "Longchishan Biodiversity Experience Hall"
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.opark-correction",
+      "domain": "booking_rules",
+      "subtopic": "identity_correction",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "O·PARK1 把名字拼错或漏报婴儿怎么办？",
+      "title_en": "O · PARK1: typo or a missing infant?",
+      "summary_zh": "个人资料有误可按官网联系方式申请更新。婴儿也要预约，增加人数需要重新提交申请。",
+      "summary_en": "Contact the park to correct personal data. Infants need a reservation too. Increasing the party size requires a new application.",
+      "applicability": {
+        "who": "已预约个人",
+        "when": "发现资料错误时",
+        "conditions": [
+          "O·PARK1个人参观"
+        ],
+        "limitations": [
+          "资料更正不表示可换人或保证原时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拼写有误走官网访客问答的电话或邮件更正渠道。",
+        "人数增加则重新申请并等确认。"
+      ],
+      "actionable_steps_en": [
+        "Use the official phone or email route for spelling errors.",
+        "For extra visitors submit a new request and wait for confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "资料更正不表示可换人或保证原时段。"
+      ],
+      "structured_facts": {
+        "venue_zh": "有机资源回收中心一期",
+        "venue_en": "O · PARK1",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "O·PARK1个人参观",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "typo_contact": "官网电话或电邮",
+        "infant_requires_booking": true,
+        "increase_reapply": true
+      },
+      "sources": [
+        {
+          "url": "https://www.opark.gov.hk/tc/tour.php",
+          "publisher": "香港环境保护署 O · PARK1",
+          "tier": "S1",
+          "excerpt": "如個人資料有誤，請致電"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "有机资源回收中心一期",
+        "O · PARK1"
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.opark-cancel",
+      "domain": "booking_rules",
+      "subtopic": "cancel_window",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "O·PARK1个人和团体取消期限相同吗？",
+      "title_en": "Do O · PARK1 cancellation deadlines differ by party?",
+      "summary_zh": "个人最少提前4天网上或电邮取消，团体最少提前8天电邮取消。逾期取消按缺席。",
+      "summary_en": "Individuals cancel online or by email at least four days ahead. Groups cancel by email at least eight days ahead. Late cancellation counts as absence.",
+      "applicability": {
+        "who": "取消者",
+        "when": "出行前",
+        "conditions": [
+          "O·PARK1个人及团体申请"
+        ],
+        "limitations": [
+          "不从缺席推断具体罚期。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按原订单类型倒推截止日期。",
+        "按指定渠道取消并保存结果。"
+      ],
+      "actionable_steps_en": [
+        "Use the original booking type to calculate the cutoff.",
+        "Cancel through the listed channel and retain confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "不从缺席推断具体罚期。"
+      ],
+      "structured_facts": {
+        "venue_zh": "有机资源回收中心一期",
+        "venue_en": "O · PARK1",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "O·PARK1个人及团体申请",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "individual_days": 4,
+        "group_days": 8
+      },
+      "sources": [
+        {
+          "url": "https://www.opark.gov.hk/tc/tour.php",
+          "publisher": "香港环境保护署 O · PARK1",
+          "tier": "S1",
+          "excerpt": "逾期取消預約將視作缺席處理"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "有机资源回收中心一期",
+        "O · PARK1"
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.wetland-group",
+      "domain": "booking_rules",
+      "subtopic": "guided_tour_change",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港湿地探索团迟到或改时间能保留服务吗？",
+      "title_en": "Can a confirmed Wetland Adventure group shift its time?",
+      "summary_zh": "确认后换日期或时间须重新申请。团体迟到超过30分钟可能被取消导赏。",
+      "summary_en": "A new application is required to change a confirmed date or time. A group over 30 minutes late may lose its tour.",
+      "applicability": {
+        "who": "已确认团体",
+        "when": "需改期或迟到时",
+        "conditions": [
+          "香港湿地公园湿地探索团体导赏"
+        ],
+        "limitations": [
+          "不用于个人入园，也不保证30分钟内一定补足时长。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "改期先核对90至14天前的申请窗口。",
+        "临近迟到先联系园方，未获确认不能自行换团。"
+      ],
+      "actionable_steps_en": [
+        "Check the application window of 90 to 14 days before the visit.",
+        "Contact park staff if delayed. Do not assume reassignment."
+      ],
+      "pitfalls_or_warnings": [
+        "不用于个人入园，也不保证30分钟内一定补足时长。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港湿地公园",
+        "venue_en": "Hong Kong Wetland Park",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港湿地公园湿地探索团体导赏",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "new_application": true,
+        "cancellation_possible_after_minutes": 30
+      },
+      "sources": [
+        {
+          "url": "https://wetlandpark.gov.hk/tc/education/wetland-adventure",
+          "publisher": "香港湿地公园",
+          "tier": "S1",
+          "excerpt": "必須重新遞交申請"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港湿地公园",
+        "Hong Kong Wetland Park"
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.water-centre-reschedule",
+      "domain": "booking_rules",
+      "subtopic": "date_change",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港水知园多带一人能直接改订单吗？",
+      "title_en": "Can I add one person to H₂OPE Centre?",
+      "summary_zh": "个人确认后不能直接改人数或时段，须取消再申请。机构团体应联系办事处。",
+      "summary_en": "Individuals cancel and reapply for a larger party or another time. Organisations must contact the office.",
+      "applicability": {
+        "who": "预约人",
+        "when": "变更时",
+        "conditions": [
+          "水知园预约变更"
+        ],
+        "limitations": [
+          "不保证保留原位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实订单是个人还是机构。",
+        "重订前检查可选时段，等新确认。"
+      ],
+      "actionable_steps_en": [
+        "Check whether this is an individual or organisation order.",
+        "Check other slots before cancelling and wait for new confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证保留原位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "水知园",
+        "venue_en": "H₂OPE Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "水知园预约变更",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "individual_amend": false,
+        "organisation_contact": true
+      },
+      "sources": [
+        {
+          "url": "https://www.h2opecentre.gov.hk/filemanager/common/Terms-and-Conditions-for-H2OPE-CENTRE.pdf?d=1694411733",
+          "publisher": "香港水务署",
+          "tier": "S1",
+          "excerpt": "個人預約不能更改"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "水知园",
+        "H₂OPE Centre"
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.tsinghua-unused",
+      "domain": "booking_rules",
+      "subtopic": "refund",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "清华艺博网站预售票，参观当天还可退吗？",
+      "title_en": "Can unused Tsinghua Art Museum presales be returned on the visit date?",
+      "summary_zh": "网站未使用预售票可在参观日结束前通过原平台申请退票。每用户每月累计可申请三次；超过次数不能再申请，并限制预约购票30天。",
+      "summary_en": "Unused web presales may be returned through the platform through the visit date. Each user can apply three times per month. Exceeding that limit blocks further requests and restricts booking for 30 days.",
+      "applicability": {
+        "who": "官网预售用户",
+        "when": "取消参观时",
+        "conditions": [
+          "清华艺博网站预售票"
+        ],
+        "limitations": [
+          "不适用于已验票或现场票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对是否已验票和月内申请次数。",
+        "未用且符合条件时在原平台申请并核对结果。"
+      ],
+      "actionable_steps_en": [
+        "Check validation status and monthly requests.",
+        "Apply on the original platform and verify the result."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于已验票或现场票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "清华大学艺术博物馆",
+        "venue_en": "Tsinghua University Art Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "清华艺博网站预售票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "per_month": 3,
+        "restriction_days": 30,
+        "used_refundable": false
+      },
+      "sources": [
+        {
+          "url": "https://www.artmuseum.tsinghua.edu.cn/cgfw/wsgp/",
+          "publisher": "清华大学艺术博物馆",
+          "tier": "S1",
+          "excerpt": "超过该次数后系统将不能再申请退票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "清华大学艺术博物馆",
+        "Tsinghua University Art Museum"
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.panda-bus-refund",
+      "domain": "booking_rules",
+      "subtopic": "unused_shuttle",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都熊猫基地观光车没坐，票过期还能申请退款吗？",
+      "title_en": "What if I never used my Chengdu Panda Base shuttle ticket?",
+      "summary_zh": "2026年8月27日起的规则允许未使用的当日车票从参观日17:00起30天内按原渠道申请退款，已用不退。",
+      "summary_en": "Under the rule from 27 August 2026 an unused day ride ticket can be submitted for refund through the purchase channel within 30 days from 17:00 on the visit date. Used tickets are excluded.",
+      "applicability": {
+        "who": "普通日票游客",
+        "when": "2026-08-27起",
+        "conditions": [
+          "成都大熊猫繁育研究基地观光车当日票"
+        ],
+        "limitations": [
+          "不溯及既往，不能隔天使用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先区分观光车票与基地门票。",
+        "在期限内主动申请，超期自动核销。"
+      ],
+      "actionable_steps_en": [
+        "Separate the shuttle order from admission.",
+        "Apply within the window before automatic validation."
+      ],
+      "pitfalls_or_warnings": [
+        "不溯及既往，不能隔天使用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "成都大熊猫繁育研究基地",
+        "venue_en": "Chengdu Research Base of Giant Panda Breeding",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "成都大熊猫繁育研究基地观光车当日票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "effective_from": "2026-08-27",
+        "refund_window_days": 30,
+        "starts_local": "17:00"
+      },
+      "sources": [
+        {
+          "url": "https://m.panda.org.cn/cn/service/sightseeingbus/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "当日下午17:00起30天内自行通过原订票渠道退款"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "成都大熊猫繁育研究基地",
+        "Chengdu Research Base of Giant Panda Breeding"
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.legco-tour-late",
+      "domain": "booking_rules",
+      "subtopic": "guided_tour_late",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "立法会综合大楼团体导赏迟到怎么办？",
+      "title_en": "Late for a Legislative Council Complex group tour?",
+      "summary_zh": "立法会综合大楼导赏团迟到者会获安排参加下一班有余位的团。公众导赏团可在预约系统更改日期或时间，临近出发也可在办公时间联系导赏团办事处。",
+      "summary_en": "Late visitors are assigned to the next tour with available places. Public tour bookings can be amended in the booking system. For a visit coming up soon, contact the Guided Tour Office during office hours.",
+      "applicability": {
+        "who": "团体参加者",
+        "when": "迟到时",
+        "conditions": [
+          "香港立法会综合大楼团体导赏"
+        ],
+        "limitations": [
+          "无余位不能承诺即刻或同日补入。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看确认单的导赏团类别。公众团可在系统申请改期，参观前7天内也可在办公时间联系导赏团办事处。",
+        "若已迟到，向工作人员报到，按下一班余位安排，不保证可赶上紧接的一团。"
+      ],
+      "actionable_steps_en": [
+        "Check the tour type on your confirmation. Public tour applicants can change the date in the system. Within seven days of the tour, they may also contact the tour office during office hours.",
+        "If you arrive late, report to staff. A full group cannot be counted on to take you."
+      ],
+      "pitfalls_or_warnings": [
+        "无余位不能承诺即刻或同日补入。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港立法会综合大楼",
+        "venue_en": "Legislative Council Complex",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港立法会综合大楼团体导赏",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "late_arrangement": "下一有余位导赏团",
+        "same_day_guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.legco.gov.hk/tc/visiting/legislative-council-complex/guided-tour.html",
+          "publisher": "香港立法会秘书处",
+          "tier": "S1",
+          "excerpt": "参观守则按余位处理迟到，公众团预约另列系统更改及临近参观的联络方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港立法会综合大楼",
+        "Legislative Council Complex"
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.rail-passport-spaces",
+      "domain": "booking_rules",
+      "subtopic": "passport_spelling",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "铁路12306外国护照复姓与长名怎样录入？",
+      "title_en": "How should I enter a long or compound passport name on 12306?",
+      "summary_zh": "按有效护照姓名顺序完整填写英文名。姓与名之间用空格，姓或名内部原有空格也要保留。",
+      "summary_en": "Enter the full English name in passport order. Separate family and given names with a space and preserve spaces within them.",
+      "applicability": {
+        "who": "外籍旅客",
+        "when": "添加乘车人时",
+        "conditions": [
+          "铁路12306外国护照英文姓名"
+        ],
+        "limitations": [
+          "不外推至其他系统。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照证件原件逐段检查。",
+        "遇长名先查英文名规则，不按汉字截断规则处理。"
+      ],
+      "actionable_steps_en": [
+        "Compare each part against the original document.",
+        "For long names follow the English-name rule, not the Chinese truncation rule."
+      ],
+      "pitfalls_or_warnings": [
+        "不外推至其他系统。"
+      ],
+      "structured_facts": {
+        "venue_zh": "铁路12306",
+        "venue_en": "China Railway 12306",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "铁路12306外国护照英文姓名",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          },
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "preserve_internal_spaces": true,
+        "full_english_name": true
+      },
+      "sources": [
+        {
+          "url": "https://help.12306.cn/cms/answer/h5/00161036901445258898448a5bdbefe0",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "外国护照按姓名顺序填写英文姓名"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/view/passenger_edit.html?type=add",
+          "publisher": "铁路12306",
+          "tier": "S1",
+          "excerpt": "姓和名之间也应使用空格分隔"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "铁路12306",
+        "China Railway 12306"
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.west-kowloon-id",
+      "domain": "booking_rules",
+      "subtopic": "passport_replacement",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "跨境高铁出票后换护照，能改原票证件号吗？",
+      "title_en": "Can I edit a cross-boundary train ticket after renewing my passport?",
+      "summary_zh": "港铁跨境票问答明确，购票后不能修改旅客姓名或身份证明文件号码。该条没有承诺换发新护照后凭两本护照即可通行。",
+      "summary_en": "MTR says passenger names and document numbers cannot be edited after purchase. This does not confirm that presenting old and new passports will suffice.",
+      "applicability": {
+        "who": "换发护照的旅客",
+        "when": "跨境票已出后",
+        "conditions": [
+          "香港西九龙跨境高铁实名车票"
+        ],
+        "limitations": [
+          "不代表必须重买或可免费退票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照原订单与新证件的号码。",
+        "如不符出发前向港铁票务柜位核实原票及退订处理。"
+      ],
+      "actionable_steps_en": [
+        "Compare the booked document number with your new one.",
+        "Ask MTR ticketing about the original booking and cancellation options before travelling."
+      ],
+      "pitfalls_or_warnings": [
+        "不代表必须重买或可免费退票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "港铁高速铁路",
+        "venue_en": "MTR High Speed Rail",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港西九龙跨境高铁实名车票",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "name_edit": false,
+        "number_edit": false,
+        "two_passports_accepted": null
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/tc/main/cross-boundary-ticket-purchase.html",
+          "publisher": "港铁高速铁路",
+          "tier": "S1",
+          "excerpt": "購票後不能更改姓名及身份證明文件號碼"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "two_passports_accepted"
+      ],
+      "tags": [
+        "港铁高速铁路",
+        "MTR High Speed Rail"
+      ]
+    },
+    {
+      "id": "cdx_a14.booking_rules.eastern-middle-name",
+      "domain": "booking_rules",
+      "subtopic": "name_evidence",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东航未用票补中间名，需要什么依据？",
+      "title_en": "What supports a missing middle name on an unused China Eastern ticket?",
+      "summary_zh": "东上航合理错购规则列有添加中间名或冠夫姓，需提供能关联新旧姓名的证明。姓名和证件信息同时错误不按此项处理。",
+      "summary_en": "For eligible unused tickets, adding a middle name or married surname requires evidence linking the names. Simultaneous errors in name and document details fall outside this correction rule.",
+      "applicability": {
+        "who": "原乘机人",
+        "when": "发现姓名遗漏后",
+        "conditions": [
+          "东航、上航未使用客票姓名更正"
+        ],
+        "limitations": [
+          "不能换人，部分已使用的票不适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对客票未使用且仅姓名需改。",
+        "通过东航直属售票处或客服申请一次更正，证明交由官方核验。"
+      ],
+      "actionable_steps_en": [
+        "Check the ticket is unused and only the name differs.",
+        "Ask a direct ticket office or customer service about a one-time correction and submit proof there."
+      ],
+      "pitfalls_or_warnings": [
+        "不能换人，部分已使用的票不适用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国东方航空",
+        "venue_en": "China Eastern Airlines",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "东航、上航未使用客票姓名更正",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "unused_only": true,
+        "proof_linking_names": true,
+        "simultaneous_document_error": false
+      },
+      "sources": [
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/ScheduledGuidelines/passengerNotice/SpecialRefundChangeRequire/",
+          "publisher": "中国东方航空",
+          "tier": "S1",
+          "excerpt": "曾用名、冠夫姓、中间名的添加"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "中国东方航空",
+        "China Eastern Airlines"
+      ]
+    }
+  ]
+}

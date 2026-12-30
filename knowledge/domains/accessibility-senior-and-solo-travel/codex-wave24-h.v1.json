@@ -1,0 +1,826 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "codex-wave24-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h25.accessibility_senior_solo.bjmtr-meeting",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "bjmtr_meeting",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "京港地铁｜不熟悉扫码的长者如何约人接站",
+      "title_en": "Beijing MTR assistance without a smartphone",
+      "summary_zh": "京港地铁爱心预约平台填写时间、车站及需求。也可拨010-96123说明出行时间和需求。预约成功后站员按约定位置接应，协助乘梯、过闸并通知目的站。可用现金在售票机购票。",
+      "summary_en": "Enter your time, station and needs on the assistance booking platform or call 010-96123 with your travel time and needs. Once confirmed, staff meet you at the agreed spot, assist with lifts and gates and notify the destination. Cash ticket machines are an alternative to scanning.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "规划及使用市内交通时",
+        "conditions": [
+          "京港地铁，限所列入口和区域"
+        ],
+        "limitations": [
+          "接应依预约成功，不保证临时到站即有专人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问接应点和确认方式。",
+        "购票需帮助时用客服中心服务电话联系人员。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the meeting point.",
+        "Use the service phone at customer service for ticket help."
+      ],
+      "pitfalls_or_warnings": [
+        "接应依预约成功，不保证临时到站即有专人。"
+      ],
+      "structured_facts": {
+        "operator": "京港地铁",
+        "request": "010-96123",
+        "ticket_alternative": "cash ticket machine",
+        "published_on": "2026-10-21"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.bj.cn/article/6ad89756354318250fdb5118.html",
+          "publisher": "京港地铁",
+          "tier": "S1",
+          "excerpt": "敬老活动说明电话预约、到站衔接及现金买票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "operator",
+        "request",
+        "ticket_alternative"
+      ],
+      "tags": [
+        "京港地铁",
+        "爱心预约",
+        "Beijing MTR"
+      ]
+    },
+    {
+      "id": "cdx_h25.accessibility_senior_solo.portable-ramp-arrival",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "portable_ramp_arrival",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "港铁关爱共乘｜预约渡板后还要确认到达",
+      "title_en": "MTR Care ramp booking needs an arrival check",
+      "summary_zh": "已注册用户可在港铁关爱共乘填行程预约活动摺板。待车站确认，按约定时间到指定月台位置，在应用内确认已到达，职员再安排摺板。",
+      "summary_en": "Registered MTR Care users may submit trip details to book a portable ramp. Wait for station confirmation, reach the designated platform spot at the booked time and mark arrival in the app for staff to arrange the ramp.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "规划及使用市内交通时",
+        "conditions": [
+          "港铁关爱共乘，限所列入口和区域"
+        ],
+        "limitations": [
+          "限港铁重铁流程，不把提交当作确认，不承诺固定提前分钟数。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留站方确认。",
+        "找不到会合位置先问职员，不自行跨缝。"
+      ],
+      "actionable_steps_en": [
+        "Keep the station confirmation.",
+        "Ask staff if you cannot find the meeting point."
+      ],
+      "pitfalls_or_warnings": [
+        "限港铁重铁流程，不把提交当作确认，不承诺固定提前分钟数。"
+      ],
+      "structured_facts": {
+        "network": "heavy rail",
+        "steps": [
+          "trip request",
+          "station confirmation",
+          "platform meeting point",
+          "in-app arrival"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/mtr-care-app.html",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "现行关爱共乘页面列规划、导航、摺板预约及非紧急求助。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/archive/corporate/en/press_release/PR-24-076-C.pdf#page=7",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "附件说明使用条件及完成步骤，具体开放状态以当前应用为准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "network",
+        "steps"
+      ],
+      "tags": [
+        "MTR Care",
+        "活動摺板",
+        "轮椅渡板"
+      ]
+    },
+    {
+      "id": "cdx_h25.accessibility_senior_solo.care-visual",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "care_visual",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "港铁｜站内语音导航能告诉我什么",
+      "title_en": "What MTR in-station audio navigation tells you",
+      "summary_zh": "关爱共乘的视障站内导航用声音提示车站布局、所在位置、目标方向和距离，可配合地面引路径与扶梯声音提示。",
+      "summary_en": "In supported stations MTR Care gives spoken layout, position, direction and distance cues alongside tactile paths and escalator sounds.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "规划及使用市内交通时",
+        "conditions": [
+          "港铁，限所列入口和区域"
+        ],
+        "limitations": [
+          "不承诺全站点覆盖或有人自动接站。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看应用是否支持目标站。",
+        "需要人工引导时主动告知站员。"
+      ],
+      "actionable_steps_en": [
+        "Verify coverage in the app.",
+        "Ask staff directly for human guidance."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺全站点覆盖或有人自动接站。"
+      ],
+      "structured_facts": {
+        "mode": "in-station audio",
+        "cues": [
+          "layout",
+          "position",
+          "direction",
+          "distance"
+        ],
+        "physical_support": "tactile paths"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/mtr-care-app.html",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "现行关爱共乘页面列规划、导航、摺板预约及非紧急求助。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/archive/corporate/en/press_release/PR-24-076-C.pdf#page=7",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "附件说明使用条件及完成步骤，具体开放状态以当前应用为准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "mode",
+        "cues",
+        "physical_support"
+      ],
+      "tags": [
+        "MTR Care",
+        "站內導航",
+        "视障出行"
+      ]
+    },
+    {
+      "id": "cdx_h25.accessibility_senior_solo.care-hearing",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "care_hearing",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "港铁｜听障乘客怎样用文字求助",
+      "title_en": "Typed non-emergency help on the MTR",
+      "summary_zh": "港铁关爱共乘列已注册听障用户可输入非紧急事项请站员跟进，官网现列覆盖所有重铁站。红磡另列沟通信息卡和感应线圈。",
+      "summary_en": "Registered MTR Care users with hearing impairments can type a non-emergency request for station staff. MTR now lists all heavy rail stations. Hung Hom also lists information cards and induction loops.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "规划及使用市内交通时",
+        "conditions": [
+          "港铁，限所列入口和区域"
+        ],
+        "limitations": [
+          "2024年附件列试行站，现行官网列全重铁站。实际应用可用状态另核，紧急情况直接找现场人员。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按当前站查看求助功能。",
+        "红磡可向站员示意要信息卡，紧急情况直接找现场人员。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the feature is active here.",
+        "Ask for a card at Hung Hom. Contact staff directly in an emergency."
+      ],
+      "pitfalls_or_warnings": [
+        "官网列全重铁站，具体使用状态仍须核实。紧急情况直接找现场人员。"
+      ],
+      "structured_facts": {
+        "app": "non-emergency text",
+        "hung_hom": [
+          "information cards",
+          "induction loops"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/mtr-care-app.html",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "现行关爱共乘页面列规划、导航、摺板预约及非紧急求助。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/archive/corporate/en/press_release/PR-24-076-C.pdf#page=7",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "附件说明使用条件及完成步骤，具体开放状态以当前应用为准。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/free_search.php?station=64",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "红磡听障辅助列信息卡和感应线圈。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "app",
+        "hung_hom"
+      ],
+      "tags": [
+        "關愛共乘",
+        "MTR Care",
+        "induction loop"
+      ]
+    },
+    {
+      "id": "cdx_h25.accessibility_senior_solo.care-lift-status",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "care_lift_status",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "港铁｜少换乘与少走楼梯要分别核对",
+      "title_en": "Fewest changes versus working lifts on the MTR",
+      "summary_zh": "关爱共乘简易路线建议偏向少换乘，另可查看升降机状态。快捷出站会参考目的地出入口、升降机与扶梯位置建议上车位置。",
+      "summary_en": "The simplified planner favours fewer changes. It also shows lift status. Exit guidance considers destination exits, lifts and escalators when suggesting where to board.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "规划及使用市内交通时",
+        "conditions": [
+          "港铁，限所列入口和区域"
+        ],
+        "limitations": [
+          "上车位置建议不保证全程无台阶。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐个检查换乘站和出站电梯。",
+        "不能用扶梯时向站员核实全程直梯路线。"
+      ],
+      "actionable_steps_en": [
+        "Check lifts at transfers and the exit.",
+        "Ask for a lift-only route if escalators are unsuitable."
+      ],
+      "pitfalls_or_warnings": [
+        "上车位置建议不保证全程无台阶。"
+      ],
+      "structured_facts": {
+        "planner_priority": "fewer transfers",
+        "lift_status": true,
+        "boarding_guidance": "exit locations, lifts and escalators"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/mtr-care-app.html",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "现行关爱共乘页面列规划、导航、摺板预约及非紧急求助。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/archive/corporate/en/press_release/PR-24-076-C.pdf#page=7",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "附件说明使用条件及完成步骤，具体开放状态以当前应用为准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "planner_priority",
+        "lift_status",
+        "boarding_guidance"
+      ],
+      "tags": [
+        "關愛共乘",
+        "快捷出站",
+        "MTR Care"
+      ]
+    },
+    {
+      "id": "cdx_h25.accessibility_senior_solo.power-socket",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "power_socket",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "港铁香港站｜轮椅插座可以一直用到充满吗",
+      "title_en": "Powered wheelchair charging at Hong Kong Station",
+      "summary_zh": "香港站和九龙塘站轮椅插座列在付费区大堂。充电15分钟自动停止，轮椅须关机，仅接原厂或安全认证充电产品。",
+      "summary_en": "Hong Kong and Kowloon Tong list wheelchair sockets in paid concourses. Charging stops after 15 minutes. Switch the chair off and use original or safety-certified charging equipment.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "规划及使用市内交通时",
+        "conditions": [
+          "港铁香港站，限所列入口和区域"
+        ],
+        "limitations": [
+          "限电动轮椅，不能保证充满、兼容或提供充电器。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向站员确认可用状态。",
+        "按设备说明自备适用充电器并预留续程电量。"
+      ],
+      "actionable_steps_en": [
+        "Check availability with staff.",
+        "Bring compatible equipment and allow for a short top-up only."
+      ],
+      "pitfalls_or_warnings": [
+        "限电动轮椅，不能保证充满、兼容或提供充电器。"
+      ],
+      "structured_facts": {
+        "stations": [
+          "Hong Kong",
+          "Kowloon Tong"
+        ],
+        "location": "paid concourse",
+        "auto_off_min": 15,
+        "wheelchair_power": "off"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/socket_for_powered_wheelchair.html",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "两站付费区位置、自动停电及器材要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "stations",
+        "location",
+        "auto_off_min",
+        "wheelchair_power"
+      ],
+      "tags": [
+        "電動輪椅",
+        "Kowloon Tong",
+        "香港站"
+      ]
+    },
+    {
+      "id": "cdx_h25.accessibility_senior_solo.central-lift",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "central_lift",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "中环站｜带手推车从地面到育婴室",
+      "title_en": "Central station from the street to baby care",
+      "summary_zh": "中环站闸外直梯列在A出口，站内列宽闸和付费区直梯。育婴室在L2大堂近A出口的付费区。",
+      "summary_en": "Central lists an unpaid lift at A, wide gates and a paid-area lift. The babycare room is in the paid concourse on L2 near A.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "规划及使用市内交通时",
+        "conditions": [
+          "中环站，限所列入口和区域"
+        ],
+        "limitations": [
+          "同写A不表示育婴室在街面或闸外。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在街面找A直梯。",
+        "进闸前向站员确认到L2的通行安排。"
+      ],
+      "actionable_steps_en": [
+        "Look for the lift at A.",
+        "Ask about L2 access before entering the paid area."
+      ],
+      "pitfalls_or_warnings": [
+        "同写A不表示育婴室在街面或闸外。"
+      ],
+      "structured_facts": {
+        "street_lift": "A",
+        "wide_gates": true,
+        "care": "L2 A paid"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/free_search.php?station=1",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "中环站升降机、宽闸和付费区设备。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/breastfeeding.html",
+          "publisher": "MTR Corporation",
+          "tier": "S1",
+          "excerpt": "育婴室在中环L2近A付费区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "street_lift",
+        "wide_gates",
+        "care"
+      ],
+      "tags": [
+        "中環站",
+        "Central Station",
+        "育婴室"
+      ]
+    },
+    {
+      "id": "cdx_h25.accessibility_senior_solo.kmb-stroller",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "kmb_stroller",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "九巴｜车长要求收车时儿童轮椅怎样处理",
+      "title_en": "KMB instructions for strollers and child wheelchairs",
+      "summary_zh": "车长或站长可要求折妥婴儿车并放在适当位置，这项指示排除儿童轮椅。乘客应礼让轮椅使用者先上车，满载车长可拒绝继续登车。",
+      "summary_en": "Drivers or station staff may require strollers to be folded and stowed. Child wheelchairs are excepted from that instruction. Wheelchair users have boarding priority but capacity limits apply.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "规划及使用市内交通时",
+        "conditions": [
+          "九巴，限所列入口和区域"
+        ],
+        "limitations": [
+          "儿童轮椅例外不等于保证有空位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明器具用途。",
+        "按车长安排从指定门上下，避免堵住通道。"
+      ],
+      "actionable_steps_en": [
+        "Explain the device’s purpose.",
+        "Use the designated door and keep passages clear."
+      ],
+      "pitfalls_or_warnings": [
+        "儿童轮椅例外不等于保证有空位。"
+      ],
+      "structured_facts": {
+        "stroller": "fold if instructed",
+        "exception": "child wheelchair",
+        "capacity_limit": true
+      },
+      "sources": [
+        {
+          "url": "https://www.kmb.hk/storage/friend_note.html",
+          "publisher": "九龙巴士",
+          "tier": "S1",
+          "excerpt": "九巴乘客须知列折车指示例外、上车次序和载客量。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "stroller",
+        "exception",
+        "capacity_limit"
+      ],
+      "tags": [
+        "九巴",
+        "KMB",
+        "兒童輪椅"
+      ]
+    },
+    {
+      "id": "cdx_h25.accessibility_senior_solo.guide-dog-change",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "guide_dog_change",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港电车转九巴｜导盲犬能否陪乘",
+      "title_en": "Guide dogs on Hong Kong trams and KMB",
+      "summary_zh": "电车乘客须知允许陪同视障人士的导盲犬，九巴列陪同失明人士的合资格领行犬。两者均有一般动物禁带规则。",
+      "summary_en": "Trams except guide dogs accompanying visually impaired riders. KMB specifies qualified guide dogs accompanying blind riders. Both otherwise prohibit animals.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "规划及使用市内交通时",
+        "conditions": [
+          "香港电车转九巴，限所列入口和区域"
+        ],
+        "limitations": [
+          "不能外推至宠物、其他辅助动物或未列的证件豁免。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "两段均禁止普通宠物狗。换乘前分别说明导盲需求。",
+        "对领行犬资格或证明有疑问先问相应营办方。"
+      ],
+      "actionable_steps_en": [
+        "Ordinary pet dogs are prohibited on both services. Explain the guide dog’s role at each transfer.",
+        "Check the operator’s requirements for guide dog qualification or documentation if unsure."
+      ],
+      "pitfalls_or_warnings": [
+        "不能外推至宠物、其他辅助动物或未列的证件豁免。"
+      ],
+      "structured_facts": {
+        "tram": "guide dog accompanying visually impaired rider",
+        "kmb": "qualified guide dog accompanying blind rider"
+      },
+      "sources": [
+        {
+          "url": "https://www.hktramways.com/en/notice-to-passengers",
+          "publisher": "Hong Kong Tramways",
+          "tier": "S1",
+          "excerpt": "电车动物禁带规则中的导盲犬例外。"
+        },
+        {
+          "url": "https://www.kmb.hk/storage/friend_note.html",
+          "publisher": "九龙巴士",
+          "tier": "S1",
+          "excerpt": "九巴例外限合资格领行犬陪同失明人士。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "tram",
+        "kmb"
+      ],
+      "tags": [
+        "香港電車",
+        "Hong Kong Tramways",
+        "九巴",
+        "导盲犬"
+      ]
+    },
+    {
+      "id": "cdx_h25.accessibility_senior_solo.citybus-pair",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "citybus_pair",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "城巴｜两名轮椅乘客能否坐同一班",
+      "title_en": "Two wheelchair users on the same Citybus",
+      "summary_zh": "城巴车辆说明列低地台、固定斜板和轮椅停放区，仅部分巴士能同时容纳两张轮椅。较新车辆有面向轮椅位的资讯屏。",
+      "summary_en": "Citybus describes low floors, fixed ramps and wheelchair bays. Only some buses accommodate two chairs together. Newer vehicles have information displays facing the bay.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "规划及使用市内交通时",
+        "conditions": [
+          "城巴，限所列入口和区域"
+        ],
+        "limitations": [
+          "2024年设备介绍不证明本班车型，不沿用当日优惠。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前按路线问车辆配置。",
+        "上车前请车长确认剩余空间。"
+      ],
+      "actionable_steps_en": [
+        "Check vehicle configuration for the route.",
+        "Ask the driver about remaining space before boarding."
+      ],
+      "pitfalls_or_warnings": [
+        "2024年设备介绍不证明本班车型，不沿用当日优惠。"
+      ],
+      "structured_facts": {
+        "published_on": "2024-11-06",
+        "dual_bay": "some buses",
+        "bay_display": "newer vehicles"
+      },
+      "sources": [
+        {
+          "url": "https://www.citybus.com.hk/en/uploadedPressRelease/21188_20241106_ENG.pdf#page=1",
+          "publisher": "Citybus",
+          "tier": "S1",
+          "excerpt": "车队设施说明区分双轮椅车型与轮椅位屏幕。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "dual_bay",
+        "bay_display"
+      ],
+      "tags": [
+        "城巴",
+        "Citybus",
+        "輪椅位"
+      ]
+    },
+    {
+      "id": "cdx_h25.accessibility_senior_solo.taipa-tactile",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "taipa_tactile",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "澳门轻轨氹仔线｜不看屏幕怎么辨站内方向",
+      "title_en": "Nonvisual wayfinding on Macau LRT’s Taipa Line",
+      "summary_zh": "氹仔线车站设施清单含摸读平面图、失明人士引导径、客户服务中心和候车座椅。",
+      "summary_en": "Taipa Line station facilities include tactile layout maps, guidance paths, customer service centres and waiting seats.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "规划及使用市内交通时",
+        "conditions": [
+          "澳门轻轨氹仔线，限所列入口和区域"
+        ],
+        "limitations": [
+          "清单不说明每个街口都有连续引路径或预约接送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "进站先说明目的站并问摸读图位置。",
+        "需要陪同换乘时另向客服确认。"
+      ],
+      "actionable_steps_en": [
+        "Ask for the tactile map and name your destination.",
+        "Confirm personal transfer assistance separately."
+      ],
+      "pitfalls_or_warnings": [
+        "清单不说明每个街口都有连续引路径或预约接送。"
+      ],
+      "structured_facts": {
+        "line": "Taipa",
+        "tactile": [
+          "layout map",
+          "guide path"
+        ],
+        "service_centre": true
+      },
+      "sources": [
+        {
+          "url": "https://www.mlm.com.mo/sc/station_factilities.html",
+          "publisher": "澳门轻轨股份有限公司",
+          "tier": "S1",
+          "excerpt": "氹仔线视障导向设施与客服中心。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "line",
+        "tactile",
+        "service_centre"
+      ],
+      "tags": [
+        "氹仔線",
+        "Taipa Line",
+        "摸读平面图"
+      ]
+    },
+    {
+      "id": "cdx_h25.accessibility_senior_solo.barra-family",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "barra_family",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "澳门轻轨｜推婴儿车找宽闸和哺乳室",
+      "title_en": "Wide gates and family facilities on Macau LRT",
+      "summary_zh": "氹仔线设施列升降机、加阔闸机及育婴台。哺乳室特指妈阁站，亲子洗手间标注妈阁站、横琴站。",
+      "summary_en": "The Taipa Line list includes lifts, wide gates and changing tables. It identifies a nursing room at Barra and family toilets at Barra and Hengqin.",
+      "applicability": {
+        "who": "推车、轮椅使用者或有照护需求的同行人",
+        "when": "规划及使用市内交通时",
+        "conditions": [
+          "澳门轻轨，限所列入口和区域"
+        ],
+        "limitations": [
+          "横琴站列亲子洗手间，不据此承诺有同样哺乳室。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "推车先找升降机和宽闸。",
+        "需单独哺乳时按妈阁站向客服问路。"
+      ],
+      "actionable_steps_en": [
+        "Look for lifts and wide gates.",
+        "Ask at Barra for the dedicated nursing room."
+      ],
+      "pitfalls_or_warnings": [
+        "横琴站列亲子洗手间，不据此承诺有同样哺乳室。"
+      ],
+      "structured_facts": {
+        "nursing": "Barra",
+        "family_toilet": [
+          "Barra",
+          "Hengqin"
+        ],
+        "wide_gates": true
+      },
+      "sources": [
+        {
+          "url": "https://www.mlm.com.mo/sc/station_factilities.html",
+          "publisher": "澳门轻轨股份有限公司",
+          "tier": "S1",
+          "excerpt": "全线设施和妈阁、横琴的指定设备分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "nursing",
+        "family_toilet",
+        "wide_gates"
+      ],
+      "tags": [
+        "妈阁站",
+        "Barra",
+        "橫琴站",
+        "澳门轻轨"
+      ]
+    }
+  ]
+}

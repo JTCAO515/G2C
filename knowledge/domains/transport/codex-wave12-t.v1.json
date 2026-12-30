@@ -1,0 +1,1205 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave12-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t13.transport.ael-group-reversed",
+      "domain": "transport",
+      "subtopic": "airport_express_ticket",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "机场快线团体票买反了，能从另一端用吗",
+      "title_en": "Hong Kong Airport Express, a group ticket bought in the wrong direction",
+      "summary_zh": "港铁车站售出的机场快线团体单程票只售从该站出发的行程，限出票当天使用。团体票售后不退。票有故障可到机场快线客务中心处理，博览馆站除外。",
+      "summary_en": "An Airport Express group single bought at a station is for departure from that station on the issue date. Group tickets are nonrefundable. For malfunctioning tickets contact an Airport Express Customer Service Centre other than AsiaWorld-Expo.",
+      "applicability": {
+        "who": "在香港机场快线车站买了团体票的旅客",
+        "when": "发现出发站或方向选错时",
+        "conditions": [
+          "仅限车站出售的团体单程套票。"
+        ],
+        "limitations": [
+          "买错方向不等于故障。不能据此推断普通单程票、网购票或八达通退款规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先别扫码，核对出票站、起讫站和日期。",
+        "向客务中心说明实际起点，确认需要哪张票后再出行，别假设能反向使用。"
+      ],
+      "actionable_steps_en": [
+        "Before scanning, compare the issuing station, direction and date.",
+        "Ask staff what ticket you need for the actual origin. A wrong direction is not a malfunction or a guaranteed exchange."
+      ],
+      "pitfalls_or_warnings": [
+        "买错方向不等于故障。不能据此推断普通单程票、网购票或八达通退款规则。"
+      ],
+      "structured_facts": {
+        "product": "station-issued Airport Express Group Ticket",
+        "departure": "issuing station",
+        "validity": "issue date",
+        "refundable": false,
+        "fault_desk_exclusion": "AsiaWorld-Expo"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/tickets/promotions_4persons.html",
+          "publisher": "港铁·机场快綫团体票条款",
+          "tier": "S1",
+          "excerpt": "团体票条款第5、7项限定现场出票方向、有效日和故障办理范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "departure",
+        "validity",
+        "refundable",
+        "fault_desk_exclusion"
+      ],
+      "tags": [
+        "香港机场快线",
+        "機場快綫",
+        "Airport Express Group Ticket",
+        "wrong direction"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.ael-group-late-bag",
+      "domain": "transport",
+      "subtopic": "airport_express_ticket",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同组有人还在取箱，其他人能先刷团体票吗",
+      "title_en": "One person is collecting bags, can the group scan ahead?",
+      "summary_zh": "港铁机场快线 2 至 4 人团体票要求同行同乘。首个二维码用于乘车起 15 分钟内须用完同组全部码，逾时未用码自动失效。网售团体票购票日起 92 天内使用是另一项期限。",
+      "summary_en": "Airport Express groups of two to four must travel together. All group codes must be used within 15 minutes of the first one used to ride. Unused codes then expire. Group tickets bought online must also be used within 92 days of purchase. This does not extend the 15-minute limit.",
+      "applicability": {
+        "who": "有人正在提取行李的同行旅客",
+        "when": "首张团体码使用前后",
+        "conditions": [
+          "仅港铁机场快线团体票。"
+        ],
+        "limitations": [
+          "不能把15分钟当成允许分乘不同列车的宽限。失效码需要另购车票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先集合、取齐行李再一起入闸。",
+        "若已扫码，立即询问客务剩余票状态，不要把个人码转给别人。"
+      ],
+      "actionable_steps_en": [
+        "Collect all bags and regroup before scanning.",
+        "If someone has scanned, ask staff to check the remaining codes. Expired codes require new tickets."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把15分钟当成允许分乘不同列车的宽限。失效码需要另购车票。"
+      ],
+      "structured_facts": {
+        "group_size": [
+          2,
+          3,
+          4
+        ],
+        "together": true,
+        "qr_minutes_from_first": 15,
+        "online_days": 92
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/tickets/promotions_4persons.html",
+          "publisher": "港铁·机场快綫团体票条款",
+          "tier": "S1",
+          "excerpt": "团体票条款要求同行，首码使用后15分钟内用完，另列网购期限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "together",
+        "qr_minutes_from_first",
+        "online_days"
+      ],
+      "tags": [
+        "港铁团体票",
+        "Airport Express",
+        "group QR codes"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.ael-city-storage-vs-hsr",
+      "domain": "transport",
+      "subtopic": "left_luggage_pickup",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "高铁西九龙、机场快线九龙、香港站，取箱窗口怎么分",
+      "title_en": "West Kowloon, Kowloon or Hong Kong Station, where was the bag stored?",
+      "summary_zh": "机场快线九龙站寄存在 G 层市区预办登机大堂，08:00–18:00。香港站同层近 B 出口，07:30–21:30。高铁西九龙站是另一个地点，寄存服务和自助柜在地面层 B 出口附近 G-2。",
+      "summary_en": "Kowloon Airport Express storage is on G in the in-town check-in hall, 08:00–18:00. Hong Kong Station’s desk is on G near exit B, 07:30–21:30. West Kowloon high-speed rail storage and lockers are at G-2 near exit B on the ground level.",
+      "applicability": {
+        "who": "从酒店返回取箱赶火车或飞机的人",
+        "when": "计划傍晚或夜间取件时",
+        "conditions": [
+          "按收据所列站点确认。"
+        ],
+        "limitations": [
+          "不能把香港站时间用于九龙站或高铁西九龙，西九龙设施页未核实取件时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看凭条是 Kowloon、Hong Kong 还是 West Kowloon。",
+        "预留关柜前排队和步行时间，逾时先联系原站，不假设能在异站取箱。"
+      ],
+      "actionable_steps_en": [
+        "Match the station name on the receipt.",
+        "Leave time for the queue and onward walk. If late, contact the original station. The West Kowloon page does not establish pickup hours."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把香港站时间用于九龙站或高铁西九龙，西九龙设施页未核实取件时段。"
+      ],
+      "structured_facts": {
+        "Kowloon": "G层市区预办登机大堂",
+        "Kowloon_hours": [
+          "08:00",
+          "18:00"
+        ],
+        "Hong_Kong": "G层近B出口",
+        "Hong_Kong_hours": [
+          "07:30",
+          "21:30"
+        ],
+        "West_Kowloon": "G-2近B出口",
+        "West_Kowloon_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/ch/customer/services/aestations_kln.html",
+          "publisher": "港铁·九龙站",
+          "tier": "S1",
+          "excerpt": "九龙站寄存处在G层，表列每日八时至十八时。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/ch/customer/services/aestations_hk.html",
+          "publisher": "港铁·香港站",
+          "tier": "S1",
+          "excerpt": "香港站G层近B出口寄存服务至21:30。"
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/tc/services-facilities/station-facilities.html",
+          "publisher": "港铁高速铁路·西九龙站设施",
+          "tier": "S1",
+          "excerpt": "高铁西九龙站寄存和自助柜为地面层近B出口G-2。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "Kowloon_hours",
+        "Hong_Kong_hours",
+        "West_Kowloon_hours"
+      ],
+      "tags": [
+        "九龙站",
+        "香港站",
+        "西九龙站",
+        "Kowloon Station",
+        "West Kowloon",
+        "left luggage"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.hkg-night-collection",
+      "domain": "transport",
+      "subtopic": "left_luggage_pickup",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场凌晨取完寄存箱，还能坐机场快线回市区吗",
+      "title_en": "Can I ride into town after a late-night bag pickup at Hong Kong Airport?",
+      "summary_zh": "T1 抵港层 L5 接机大堂 A 寄存处列 05:30 至次日 01:30，提取时付款。机场站往市区末车列 00:48，01:13 是往博览馆方向。失物认领处另在 5A005 室，列至 23:59。",
+      "summary_en": "T1 arrivals L5 hall A storage lists 05:30–01:30 with payment at collection. The last Airport Express to the city is listed at 00:48. The 01:13 is for AsiaWorld-Expo. Lost and Found in room 5A005 lists closing at 23:59.",
+      "applicability": {
+        "who": "在香港机场自取行李后准备进城的人",
+        "when": "午夜前后",
+        "conditions": [
+          "核对实际日期、车务调整及寄存凭证。"
+        ],
+        "limitations": [
+          "能取箱不代表有进城列车，失物认领不按寄存柜台时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先按进城末车倒推付款取箱及步行时间。",
+        "若已过 00:48，另查夜间地面交通，不因 01:13 还有车就上车。"
+      ],
+      "actionable_steps_en": [
+        "Work back from the city departure, allowing for payment and walking.",
+        "After 00:48 check other night transport. Do not board for AsiaWorld-Expo expecting downtown service."
+      ],
+      "pitfalls_or_warnings": [
+        "能取箱不代表有进城列车，失物认领不按寄存柜台时间。"
+      ],
+      "structured_facts": {
+        "storage": "T1 L5 A",
+        "hours": [
+          "05:30",
+          "01:30"
+        ],
+        "end_day_offset": 1,
+        "airport_to_city": "00:48",
+        "airport_to_expo": "01:13",
+        "lost_property": "5A005 / 23:59"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/sc/passenger-guide/airport-facilities-services/baggage-storage",
+          "publisher": "香港国际机场·行李寄存",
+          "tier": "S1",
+          "excerpt": "机场列接机大堂A寄存时段和取件付款方式。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/timetable_index.html",
+          "publisher": "港铁·机场快綫列车服务时间",
+          "tier": "S1",
+          "excerpt": "机场站时刻表分列市区及博览馆末车。"
+        },
+        {
+          "url": "https://www.hongkongairport.com/sc/passenger-guide/airport-facilities-services/lost-and-found",
+          "publisher": "香港国际机场·失物认领",
+          "tier": "S1",
+          "excerpt": "机场失物认领室5A005服务至23:59。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hours",
+        "airport_to_city",
+        "airport_to_expo",
+        "lost_property"
+      ],
+      "tags": [
+        "香港机场",
+        "HKIA",
+        "baggage storage",
+        "AsiaWorld-Expo",
+        "機場快綫"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.kowloon-cathay-bag-drop",
+      "domain": "transport",
+      "subtopic": "checked_bag_collection",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "九龙站寄存处还开着，国泰就能收运行李吗",
+      "title_en": "Kowloon storage is open, is Cathay still accepting bags?",
+      "summary_zh": "九龙站寄存表列至 18:00，港铁列国泰在该站的市区预办登机为 06:00–15:00。还须符合电子旅行证件、实际承运和航班办理窗口。寄存箱须本人安排领取，再办托运。",
+      "summary_en": "Kowloon storage lists closing at 18:00, but MTR lists Cathay Pacific in-town check-in there at 06:00–15:00. Eligible travelers need a valid electronic travel document and a participating operating carrier. Collect stored bags before airline bag drop.",
+      "applicability": {
+        "who": "在九龙站寄存后准备飞离香港的人",
+        "when": "计划下午市区值机时",
+        "conditions": [
+          "适用港铁机场快线市区预办登机，国泰实际承运。"
+        ],
+        "limitations": [
+          "一般办理范围为计划起飞前24小时至90分钟，并受柜台时间限制。以航司最新要求为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "同时核对航班时间、柜台和寄存时段。",
+        "若市区柜台已关，及时取箱并前往机场办理，不能把寄存收据当行李托运凭证。"
+      ],
+      "actionable_steps_en": [
+        "Check both desk hours and the window from 24 hours to 90 minutes before departure.",
+        "If city check-in has closed, retrieve the bag and check in at the airport in time. A storage receipt is not a bag tag."
+      ],
+      "pitfalls_or_warnings": [
+        "一般办理范围为计划起飞前24小时至90分钟，并受柜台时间限制。以航司最新要求为准。"
+      ],
+      "structured_facts": {
+        "station": "Kowloon",
+        "carrier": "Cathay Pacific",
+        "city_checkin": [
+          "06:00",
+          "15:00"
+        ],
+        "storage_closes": "18:00",
+        "earliest_hours": 24,
+        "latest_minutes": 90,
+        "document": "有效电子旅行证件"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/complom_checkin.html",
+          "publisher": "港铁·市区预办登机服务",
+          "tier": "S1",
+          "excerpt": "港铁按实际承运人和车站列开放时间及证件、起飞前窗口。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/ch/customer/services/aestations_kln.html",
+          "publisher": "港铁·九龙站",
+          "tier": "S1",
+          "excerpt": "九龙站寄存服务台表列至18时。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "city_checkin",
+        "storage_closes",
+        "earliest_hours",
+        "latest_minutes",
+        "document"
+      ],
+      "tags": [
+        "国泰航空",
+        "Cathay Pacific",
+        "Kowloon",
+        "in-town check-in",
+        "bag drop"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.ael-expo-checkin-gate",
+      "domain": "transport",
+      "subtopic": "airport_express_ticket",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "买成博览馆票，能用来进市区预办登机区吗",
+      "title_en": "Can an AsiaWorld-Expo ticket open the in-town check-in gates?",
+      "summary_zh": "港铁明确往返博览馆的车票不适用于市区预办登机。使用合资格支付介质进预办区时会扣机场快线全程车费，之后进月台按规定使用同一介质。",
+      "summary_en": "MTR excludes AsiaWorld-Expo tickets from in-town check-in. With an eligible payment method the full Airport Express fare is collected at the check-in area gate. Use the same payment credential at the platform.",
+      "applicability": {
+        "who": "错买目的站后要托运行李的人",
+        "when": "尚未进入市区预办登机区时",
+        "conditions": [
+          "香港站或九龙站，航司及证件须符合要求。"
+        ],
+        "limitations": [
+          "不能据此保证买错的票可换或可退。打印行李牌不等于行李已交运。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实票面目的站，在客务中心确认原票处理和合资格进闸方式。",
+        "自助机打印行李牌并贴妥后到自助行李托运柜台交包，取回行李凭条。"
+      ],
+      "actionable_steps_en": [
+        "Check the destination and ask station staff about the original ticket and an eligible way to enter.",
+        "After printing and attaching the tag, use the self bag drop and collect the claim tag."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据此保证买错的票可换或可退。打印行李牌不等于行李已交运。"
+      ],
+      "structured_facts": {
+        "excluded": "AsiaWorld-Expo tickets",
+        "charge_gate": "市区预办登机入口",
+        "next_step": "Self Bag Drop Counter",
+        "receipt": "claim tag"
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/complom_checkin.html",
+          "publisher": "港铁·市区预办登机服务",
+          "tier": "S1",
+          "excerpt": "市区预办登机页排除博览馆站票，并区分打牌、交包、取凭条。"
+        },
+        {
+          "url": "https://www.mtr.com.hk/ch/customer/tickets/tf_index.html?fid=9898",
+          "publisher": "港铁·机场快綫车票种类",
+          "tier": "S1",
+          "excerpt": "机场快线票价页明确博览馆站票不适用市区预办登机。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "excluded",
+        "charge_gate",
+        "next_step"
+      ],
+      "tags": [
+        "机场快线",
+        "博览馆站",
+        "AsiaWorld-Expo",
+        "Self Bag Drop"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.szx-line11-unused",
+      "domain": "transport",
+      "subtopic": "airport_express_ticket",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳机场买错 11 号线单程票，进闸前后怎么办",
+      "title_en": "Wrong Shenzhen line 11 single ticket, before or after tapping in",
+      "summary_zh": "普通情况下，在非付费区核验为本站当日出售且无进出闸记录的单程票，可按票面值退。本站当日售票且进闸未超过20分钟的情况，须让站务在非付费区核验更新后处理。",
+      "summary_en": "For a regular single sold at that station that day with no gate record, staff can verify it outside the paid area for a face-value refund. For local same-day tickets entered no more than 20 minutes ago, ask staff about the entry-update procedure.",
+      "applicability": {
+        "who": "在深圳机场站买错目的站的人",
+        "when": "发现错误尚未乘车时",
+        "conditions": [
+          "深圳地铁普通单程票，非运营异常情况下。"
+        ],
+        "limitations": [
+          "已乘车不能据此要求免费回退。不套用商务车厢、乘车码或其他城市票种。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "停止继续刷票，告诉站务买票站和入闸时间，按指引到非付费区处理。",
+        "去福田确认红岭南方向，机场北在碧头方向。"
+      ],
+      "actionable_steps_en": [
+        "Do not keep tapping. Tell staff where you bought the ticket and when you entered. Follow their instructions to the unpaid area.",
+        "For Futian look toward Hongling South. Airport North is toward Bitou."
+      ],
+      "pitfalls_or_warnings": [
+        "已乘车不能据此要求免费回退。不套用商务车厢、乘车码或其他城市票种。"
+      ],
+      "structured_facts": {
+        "ticket": "深圳地铁普通单程票",
+        "area": "非付费区",
+        "sale": "当日本站",
+        "no_gate_record": "票面值",
+        "entered_within_minutes": 20,
+        "to_futian": "红岭南方向",
+        "to_airport_north": "碧头方向"
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/dt/ywxx/cczy/content/post_12636027.html",
+          "publisher": "深圳市交通运输局·地铁车票退票处理规定",
+          "tier": "S1",
+          "excerpt": "深圳地铁退票规定第1至3项要求验票、当日本站及进闸记录核验。"
+        },
+        {
+          "url": "https://www.szairport.com/szairport/ditie/zlm_tt.shtml",
+          "publisher": "深圳宝安国际机场·地铁交通",
+          "tier": "S1",
+          "excerpt": "机场站11号线经福田往红岭南，经机场北往碧头。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "area",
+        "sale",
+        "entered_within_minutes",
+        "to_futian",
+        "to_airport_north"
+      ],
+      "tags": [
+        "机场站",
+        "机场北",
+        "深圳地铁11号线",
+        "Shenzhen Airport Express",
+        "single journey ticket"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.szx-half-run-pickup",
+      "domain": "transport",
+      "subtopic": "airport_express_ticket",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳机场取完箱已过零点，00:57 能到福田吗",
+      "title_en": "Shenzhen Airport after bag pickup, can the 00:57 train take me to Futian?",
+      "summary_zh": "11 号线机场站表列 00:02 末车往红岭南、途经福田。00:22 是往松岗的区间车，00:57 只到机场北。航站楼四层 1 号门 A 岛尾商务中心的付费寄存提取为 24 小时。",
+      "summary_en": "At Airport station, line 11 lists 00:02 toward Hongling South via Futian. The 00:22 terminates at Songgang and 00:57 at Airport North. Paid bag retrieval at the level 4 business center by door 1, end of island A, runs 24 hours.",
+      "applicability": {
+        "who": "在深圳机场寄存后准备进城的人",
+        "when": "跨日取件赶地铁时",
+        "conditions": [
+          "机场站上车，实际按地铁当日公告。"
+        ],
+        "limitations": [
+          "商务中心可取件不表示地铁通宵。不能从区间车时刻推断还有福田方向车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按到站台的实际日期和时刻看列车终点，提前留出取包时间。",
+        "若错过福田方向，另问夜班交通，不按最晚数字登车。"
+      ],
+      "actionable_steps_en": [
+        "Allow retrieval time and check the actual date and destination at the platform.",
+        "If the city train has gone, ask about night transport. The latest posted train serves another direction."
+      ],
+      "pitfalls_or_warnings": [
+        "商务中心可取件不表示地铁通宵。不能从区间车时刻推断还有福田方向车。"
+      ],
+      "structured_facts": {
+        "station": "深圳机场站",
+        "line": 11,
+        "last_via_futian": "00:02",
+        "short_turns": {
+          "00:22": "松岗",
+          "00:57": "机场北"
+        },
+        "storage_hours": 24
+      },
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairport/ditie/zlm_tt.shtml",
+          "publisher": "深圳宝安国际机场·地铁交通",
+          "tier": "S1",
+          "excerpt": "深圳机场地铁表明确两班半程末车终点。"
+        },
+        {
+          "url": "https://www.szairport.com/szairport/blss/202008/cb582e6c448747baa95797085dcf4d45.shtml",
+          "publisher": "深圳宝安国际机场·行李寄存",
+          "tier": "S1",
+          "excerpt": "航站楼四层1号门A岛尾商务中心提供全天有偿寄取。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "last_via_futian",
+        "short_turns",
+        "storage_hours"
+      ],
+      "tags": [
+        "深圳机场商务中心",
+        "机场北站",
+        "松岗",
+        "Futian",
+        "short turn"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.ctu-storage-flight-clock",
+      "domain": "transport",
+      "subtopic": "left_luggage_pickup",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都双流赶早班车，寄存处几点能取箱",
+      "title_en": "Early train from Chengdu Shuangliu, when can I retrieve my case?",
+      "summary_zh": "双流 T1 在 B 安检区北侧，T2 在 P 值机岛后侧。寄存点按各自楼当天首个出港航班起飞前两小时开始服务，到该楼出港航班结束。失物招领另列 04:30–23:00。",
+      "summary_en": "Shuangliu storage is north of security zone B at T1 and behind check-in island P at T2. Each opens two hours before its own terminal’s first departure and closes when departures there finish. Lost and Found lists 04:30–23:00 separately.",
+      "applicability": {
+        "who": "在双流寄存后赶铁路或跨楼的人",
+        "when": "清晨或深夜取件前",
+        "conditions": [
+          "只适用机场行李寄存业务。"
+        ],
+        "limitations": [
+          "不能用首个到港航班或另一座楼的时间倒推。临时航班调整须问原点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看凭证确认交存楼，先向该点核实实际开柜时间。",
+        "带原寄存凭证和寄存时的有效证件，另留走到铁路车站的时间。"
+      ],
+      "actionable_steps_en": [
+        "Check the terminal on the receipt and confirm the actual opening with that desk.",
+        "Bring your storage receipt and the ID used at deposit. Allow time to reach the railway entrance."
+      ],
+      "pitfalls_or_warnings": [
+        "不能用首个到港航班或另一座楼的时间倒推。临时航班调整须问原点。"
+      ],
+      "structured_facts": {
+        "T1": "B安检区北侧",
+        "T2": "P值机岛后侧",
+        "opening": "本楼首个出港航班前2小时",
+        "closing": "本楼出港航班结束",
+        "lost_found_hours": [
+          "04:30",
+          "23:00"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.cdairport.com/guide3.aspx?cid=19&t=16",
+          "publisher": "成都双流国际机场·行李寄存",
+          "tier": "S1",
+          "excerpt": "双流机场寄存服务按各楼出港计划计算，取件核凭证及原登记证件。"
+        },
+        {
+          "url": "https://www.cdairport.com/guide3.aspx?cid=17&t=16",
+          "publisher": "成都双流国际机场·失物招领",
+          "tier": "S1",
+          "excerpt": "同址失物招领另列两个航站楼的固定服务时段。"
+        }
+      ],
+      "conflicts": [
+        "早期交通概览提到T1暂停及固定时间，使用机场现列服务条件，临行复核。"
+      ],
+      "needs_recheck_fields": [
+        "T1",
+        "T2",
+        "opening",
+        "closing",
+        "lost_found_hours"
+      ],
+      "tags": [
+        "成都双流",
+        "Shuangliu",
+        "P值机岛",
+        "行李寄存",
+        "lost and found"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.ctu-partial-or-proxy",
+      "domain": "transport",
+      "subtopic": "left_luggage_pickup",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "双流寄存箱里忘拿外套，能只取一件或找人代领吗",
+      "title_en": "At Shuangliu, can a friend remove one item from my stored bag?",
+      "summary_zh": "寄存期间不能只增减物品。要先完整领取，变动后再办寄存。特殊情况代领需代领人有效证件、寄存凭证或单号及委托人信息。超过 30 天未领按无人领取处理。",
+      "summary_en": "No partial withdrawals during storage. Collect the entire bag and store it again after changing the contents. Exceptional proxy pickup requires the collector’s ID, receipt or reference and depositor details. Bags uncollected for over 30 days are treated as unclaimed.",
+      "applicability": {
+        "who": "需要更改寄存物品或授权代领的人",
+        "when": "寄存期间临时取物时",
+        "conditions": [
+          "成都双流普通寄存，柜台确认代领条件。"
+        ],
+        "limitations": [
+          "不等同失物代领。不能保证原费用延续或仅凭截图即可取箱。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先联系原点确认整件领取、重新交存及收费。",
+        "代领时仅向正式柜台提供代领人有效证件、凭证或单号、委托人姓名和证件号码、电话及物品名称。"
+      ],
+      "actionable_steps_en": [
+        "Confirm full collection, redeposit and charges first.",
+        "For a proxy, provide the collector’s ID, receipt or reference, depositor name, ID number, phone and item description only to the official desk."
+      ],
+      "pitfalls_or_warnings": [
+        "不等同失物代领。不能保证原费用延续或仅凭截图即可取箱。"
+      ],
+      "structured_facts": {
+        "partial_access": false,
+        "procedure": "领取后重新寄存",
+        "unclaimed_over_days": 30,
+        "proxy": "代领人证件、凭证或单号、委托人姓名证件号电话及物品品名"
+      },
+      "sources": [
+        {
+          "url": "https://www.cdairport.com/guide3.aspx?cid=19&t=16",
+          "publisher": "成都双流国际机场·行李寄存",
+          "tier": "S1",
+          "excerpt": "服务须知5至7项规定超期、部分取物限制及特殊代领材料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "partial_access",
+        "unclaimed_over_days",
+        "proxy"
+      ],
+      "tags": [
+        "双流机场",
+        "寄存单",
+        "部分取件",
+        "proxy collection",
+        "redeposit"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.syx-t1-storage-not-lost",
+      "domain": "transport",
+      "subtopic": "left_luggage_pickup",
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "三亚 T1 自己寄的箱子，能按失物时间到凌晨两点取吗",
+      "title_en": "Sanya T1, can I collect paid storage at the lost property closing time?",
+      "summary_zh": "T1 普通寄存在一楼到达厅 B、C 出口之间，失物招领在 7 号门西侧。T3 寄存按值机 E 岛 E20 旁指引。失物页的 06:30 至次日 02:00 不能作为付费寄存提取承诺。",
+      "summary_en": "At T1, paid storage is between arrivals exits B and C on level 1. Lost property is west of door 7. At T3 look for storage beside E20. The lost property hours of 06:30–02:00 do not establish paid pickup hours.",
+      "applicability": {
+        "who": "抵达三亚后付费寄存、准备赶车的人",
+        "when": "计划深夜回柜取件时",
+        "conditions": [
+          "按实际寄存楼和收据办理。"
+        ],
+        "limitations": [
+          "未核实付费柜台末次取件时间，不能套用失物网页。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对寄存收据及交存楼，请原柜台确认最迟领取。",
+        "未确认深夜服务时提前取件，再安排后续车辆。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the terminal on the receipt and ask the storage desk about last collection.",
+        "Collect earlier if late access is unconfirmed, then arrange the onward ride."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实付费柜台末次取件时间，不能套用失物网页。"
+      ],
+      "structured_facts": {
+        "storage_T1": "1F B、C出口之间",
+        "storage_T3": "E岛E20旁",
+        "lost_T1": "7号门西侧",
+        "lost_window": [
+          "06:30",
+          "次日02:00"
+        ],
+        "storage_last_pickup": null
+      },
+      "sources": [
+        {
+          "url": "https://www.sanyaairport.com/xlfw.jhtml",
+          "publisher": "三亚凤凰国际机场·行李服务",
+          "tier": "S1",
+          "excerpt": "机场行李服务页区分两楼寄存柜台。"
+        },
+        {
+          "url": "https://www.sanyaairport.com/swrl.jhtml",
+          "publisher": "三亚凤凰国际机场·失物认领须知",
+          "tier": "S1",
+          "excerpt": "失物认领须知列T1的7号门西侧位置及跨午夜服务时段。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "storage_T1",
+        "storage_T3",
+        "lost_window",
+        "storage_last_pickup"
+      ],
+      "tags": [
+        "三亚凤凰机场",
+        "T1到达厅",
+        "E20",
+        "Sanya",
+        "paid storage"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.syx-power-bank-clock",
+      "domain": "transport",
+      "subtopic": "checked_bag_collection",
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "三亚机场找到外套和充电宝，保管时间从哪天算",
+      "title_en": "Sanya lost property, a coat and a power bank have different clocks",
+      "summary_zh": "普通遗失物品不含充电宝，自失主来电确认之日起免费保管 30 天。充电宝自机场接收之日起免费保管 7 天，电话打得晚不能重置期限。充电宝七天内未领按遗弃处理。",
+      "summary_en": "Ordinary items such as a coat get 30 days of free holding from the owner’s confirmation call. A power bank gets seven days from airport receipt. Calling later does not restart that period. Power banks not claimed within seven days are treated as abandoned.",
+      "applicability": {
+        "who": "已确认物品交到凤凰机场的人",
+        "when": "决定何时回机场领取时",
+        "conditions": [
+          "仅机场失物招领，不适用于付费寄存或离岛免税品。"
+        ],
+        "limitations": [
+          "免费保管期不等于每天都能随时领取。两种物品的实际截止日期分别确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别记录机场接收日和电话确认日，先问两件是否均登记。",
+        "按所在楼确认领取安排，充电宝优先核对期限。T3 失物点在二楼东侧行李寄存处。"
+      ],
+      "actionable_steps_en": [
+        "Check the airport receipt and owner confirmation dates for each item.",
+        "Confirm the collection plan and prioritize the power bank deadline. T3 lost property is at the level 2 east storage desk."
+      ],
+      "pitfalls_or_warnings": [
+        "免费保管期不等于每天都能随时领取。两种物品的实际截止日期分别确认。"
+      ],
+      "structured_facts": {
+        "ordinary_days": 30,
+        "ordinary_anchor": "失主来电确认",
+        "power_bank_days": 7,
+        "power_bank_anchor": "接收之日",
+        "T3": "二楼东侧行李寄存处",
+        "power_bank_after_seven_days": "未认领按遗弃处理"
+      },
+      "sources": [
+        {
+          "url": "https://www.sanyaairport.com/swrl.jhtml",
+          "publisher": "三亚凤凰国际机场·失物认领须知",
+          "tier": "S1",
+          "excerpt": "机场失物须知对普通物品和充电宝分别设置保管起点与期限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ordinary_days",
+        "ordinary_anchor",
+        "power_bank_days",
+        "power_bank_anchor",
+        "T3"
+      ],
+      "tags": [
+        "凤凰机场失物招领",
+        "遗失物品",
+        "power bank",
+        "lost property"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.hkg-unclaimed-clock",
+      "domain": "transport",
+      "subtopic": "left_luggage_pickup",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港机场寄存超过一个月，能按失物三个月的期限取吗",
+      "title_en": "Hong Kong airport storage, does the three-month lost property period apply?",
+      "summary_zh": "香港机场 T1 抵港层 L5 接机大堂 A 的付费寄存，从收据所示寄存日期起超过 30 天未取、事前未通知，行李会作无人认领处理并移走。送交机场失物认领处的失物才列最长三个月，易腐食品除外。",
+      "summary_en": "At HKIA T1 arrivals hall A on L5, bags uncollected for over 30 days from the receipt’s deposit date are treated as unclaimed and removed unless advance notice was received. Lost property handed in separately is held up to three months, except perishable food.",
+      "applicability": {
+        "who": "延长行程后无法按时取箱的人",
+        "when": "接近收据日期后30天时",
+        "conditions": [
+          "香港机场普通付费寄存，非机舱失物和航司托运行李。"
+        ],
+        "limitations": [
+          "提前通知不能视为已获延期，也不能保证移走后仍能领取。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按收据日期计算，不能按返程航班日期起算。",
+        "赶不上先联系寄存方确认延期或领取安排，保存对方答复。"
+      ],
+      "actionable_steps_en": [
+        "Count from the printed storage date, not your return flight.",
+        "Contact the storage operator in advance to agree on collection or an extension. Keep the reply."
+      ],
+      "pitfalls_or_warnings": [
+        "提前通知不能视为已获延期，也不能保证移走后仍能领取。"
+      ],
+      "structured_facts": {
+        "counter": "T1 L5 A",
+        "unclaimed_over_days": 30,
+        "anchor": "收据寄存日期",
+        "exception": "事先通知",
+        "lost_property_max_months": 3,
+        "excluded": "易腐食品"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/sc/passenger-guide/airport-facilities-services/baggage-storage",
+          "publisher": "香港国际机场·行李寄存",
+          "tier": "S1",
+          "excerpt": "机场寄存条款对超过30天未提且未预先通知的行李有明确处理规定。"
+        },
+        {
+          "url": "https://www.hongkongairport.com/sc/passenger-guide/airport-facilities-services/lost-and-found",
+          "publisher": "香港国际机场·失物认领",
+          "tier": "S1",
+          "excerpt": "失物认领服务另有最长三个月的规则，易腐食品除外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "unclaimed_over_days",
+        "anchor",
+        "exception",
+        "lost_property_max_months"
+      ],
+      "tags": [
+        "HKIA",
+        "长期寄存",
+        "无人认领",
+        "lost property",
+        "left luggage receipt"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.cr-claim-notice",
+      "domain": "transport",
+      "subtopic": "checked_bag_collection",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "国铁托运行李先到，免费保管从哪天算，能让朋友取吗",
+      "title_en": "Rail baggage arrived first, when does storage start and who can collect?",
+      "summary_zh": "按 2026 年 6 月起国铁规程，一般到达的行李从通知之日起免费保管 3 日，逾期到达的行李为 10 日。旅客本人取件用购票有效证件，代领须同时有旅客购票证件和代领人有效证件。",
+      "summary_en": "Under the June 2026 China Railway rules, ordinary checked baggage is held free for three days from notification. Overdue arrivals have a ten-day provision. A proxy needs both the traveler’s booking ID and the proxy’s valid ID.",
+      "applicability": {
+        "who": "持国铁行李托运凭证的人",
+        "when": "收到到站通知，自己不便到场时",
+        "conditions": [
+          "仅国铁托运行李，区别普通车站寄存柜和同城配送。"
+        ],
+        "limitations": [
+          "旅客晚去不等于行李逾期运到。因铁路责任或不可抗力造成延迟的，按延迟日数增加免费保管日数，具体请车站核算。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记录到达通知日期，请到站确认实际免费期限，过期按日计费。",
+        "如请朋友领取，先核对两人证件要求，不靠订单截图。"
+      ],
+      "actionable_steps_en": [
+        "Record the notification date and ask the station to calculate any applicable delay extension. Daily charges follow the allowance.",
+        "Check both ID requirements before arranging pickup. A late trip to collect does not make the shipment overdue."
+      ],
+      "pitfalls_or_warnings": [
+        "旅客晚去不等于行李逾期运到。因铁路责任或不可抗力造成延迟的，按延迟日数增加免费保管日数，具体请车站核算。"
+      ],
+      "structured_facts": {
+        "effective": "2026-06-01",
+        "articles": [
+          80,
+          81,
+          83
+        ],
+        "normal_days": 3,
+        "overdue_days": 10,
+        "start": "通知之日",
+        "proxy": "双方有效证件，旅客一方须购票所用证件"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306·铁路旅客运输规程",
+          "tier": "S1",
+          "excerpt": "国铁第80至83条列通知、免费保管及代领证件。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/luggageTransportation.html",
+          "publisher": "中国铁路12306·行李托运",
+          "tier": "S1",
+          "excerpt": "12306行李托运第5、6问列延期和自取条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "normal_days",
+        "overdue_days",
+        "start",
+        "proxy"
+      ],
+      "tags": [
+        "国铁行李房",
+        "铁路托运",
+        "免费保管",
+        "checked rail baggage",
+        "proxy pickup"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.cr-bag-destination",
+      "domain": "transport",
+      "subtopic": "checked_bag_collection",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "火车票变更到站，托运行李也会自动改到新站吗",
+      "title_en": "Does changing my rail destination redirect my checked bag?",
+      "summary_zh": "变更车票到站后，国铁托运行李要另办到站变更，限一次，新到站须能办理行李。装运前按新旧运费补退差价。装运后原运费不退，另收原到站至新到站的运费。",
+      "summary_en": "After a ticket destination change, request a separate checked-baggage change. One change is allowed and the new station must handle baggage. Before dispatch the fare difference is adjusted. After dispatch the original charge stands and the extra journey is payable.",
+      "applicability": {
+        "who": "已办国铁行李托运又改票的旅客",
+        "when": "确定新的到站后",
+        "conditions": [
+          "自愿变更车票到站，行李尚有变更资格。"
+        ],
+        "limitations": [
+          "不适用于普通寄存、快递或铁路中断后的特殊处理。另有实际杂费时由站方核算。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出示原行李票和新行程，请站方查是否已装运。",
+        "确认新站能办行李、费用和提取地点后再申请，保留新凭证。"
+      ],
+      "actionable_steps_en": [
+        "Ask staff to verify dispatch status against the baggage record and new itinerary.",
+        "Confirm the new station accepts bags, check charges and keep the revised receipt."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于普通寄存、快递或铁路中断后的特殊处理。另有实际杂费时由站方核算。"
+      ],
+      "structured_facts": {
+        "change_limit": 1,
+        "station_requirement": "行李办理站",
+        "before_dispatch": "按始发至新到站运费补退差",
+        "after_dispatch": "已收不退，另收原到站至新到站运费",
+        "effective": "2026-06-01"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/luggageTransportation.html",
+          "publisher": "中国铁路12306·行李托运",
+          "tier": "S1",
+          "excerpt": "12306第7问按装运前后区分到站变更计费。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306·铁路旅客运输规程",
+          "tier": "S1",
+          "excerpt": "国铁第85至86条列一次变更、行李办理站和杂费处理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "change_limit",
+        "station_requirement",
+        "before_dispatch",
+        "after_dispatch"
+      ],
+      "tags": [
+        "行李变更运输",
+        "改到站",
+        "China Railway",
+        "baggage destination"
+      ]
+    },
+    {
+      "id": "cdx_t13.transport.mu-not-reclaimed",
+      "domain": "transport",
+      "subtopic": "checked_bag_collection",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "东航托运行李已到但我要赶车，能留到明天免费送吗",
+      "title_en": "China Eastern bag is on the belt, can I catch a train and have it sent later?",
+      "summary_zh": "东航 2026 年 1 月版运输条件要求到达后尽快凭行李牌识别联领取。主动不取，行李到达次日起可能收保管费。非旅客原因导致行李改由后续航班运到时，才另有免费交付或协商方案。",
+      "summary_en": "China Eastern’s January 2026 terms call for prompt collection with the claim tag. If you leave an arrived bag, storage charges may start the next day. A bag sent on a later flight for reasons outside your control has separate free-delivery or agreed handling provisions.",
+      "applicability": {
+        "who": "下飞机后急着接铁路的旅客",
+        "when": "行李已到或被告知另机运送时",
+        "conditions": [
+          "适用2026年1月20日起版本的东航实际承运普通票，核实出票版本。"
+        ],
+        "limitations": [
+          "到达后主动晚取没有自动免费送达承诺。遗失行李牌时须证明领取权，可能要出具承诺书。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出提取厅前确认箱子是否已到。已到就凭行李牌取回后另找正规寄存。",
+        "若航司延误运送，向地服确认交付方式。没有识别联先让地服核验，切勿自行拿走相似行李。"
+      ],
+      "actionable_steps_en": [
+        "Check the belt and bag status before leaving. Reclaim arrived bags and arrange separate storage.",
+        "For delayed carriage agree delivery with ground staff. If the tag is missing, provide proof of entitlement to staff."
+      ],
+      "pitfalls_or_warnings": [
+        "到达后主动晚取没有自动免费送达承诺。遗失行李牌时须证明领取权，可能要出具承诺书。"
+      ],
+      "structured_facts": {
+        "operator": "中国东方航空",
+        "terms_from": "2026-01-20",
+        "collection": "行李牌识别联",
+        "possible_charge_from": "行李到达次日",
+        "later_flight": "非旅客原因免费交付或协商解决"
+      },
+      "sources": [
+        {
+          "url": "https://ecresource.ceair.com/oss-addservices/addserviceadmin/2026/1/19/66e1eb9438474d6d9ec2096b2a988bba.pdf#page=40",
+          "publisher": "中国东方航空·旅客行李运输条件（2026年1月版）",
+          "tier": "S1",
+          "excerpt": "东航条件第7.3.6项区分已到未取、识别联遗失和后续航班迟运，第14条列生效时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "collection",
+        "possible_charge_from",
+        "later_flight"
+      ],
+      "tags": [
+        "东航",
+        "MU",
+        "行李牌识别联",
+        "托运行李自取",
+        "baggage reclaim",
+        "delayed baggage"
+      ]
+    }
+  ]
+}

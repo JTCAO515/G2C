@@ -1,0 +1,879 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave16-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s17.payments_tax_shopping.museum-phoenix",
+      "domain": "payments_tax_shopping",
+      "subtopic": "museum_service",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "带国博字样的凤冠冰箱贴怎么核实",
+      "title_en": "Checking the seller of a phoenix-crown magnet",
+      "summary_zh": "馆方列出馆内文创区和天猫、京东、抖音特定官方店。平台名和相似图标本身不能证明卖家身份。",
+      "summary_en": "The museum names on-site sales areas and specific Tmall, JD and Douyin storefronts. A logo or platform alone cannot identify a seller.",
+      "applicability": {
+        "who": "在本地查询国博衍艺的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "按2025年6月24日馆方公告核对凤冠冰箱贴"
+        ],
+        "limitations": [
+          "公告不保证当前有货，不推广至全部国博产品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "获准入馆后可问二层东侧文创体验区。",
+        "线上逐字对照公告列出的完整店名。"
+      ],
+      "actionable_steps_en": [
+        "Ask at the east shop on level 2 if admitted.",
+        "Compare the full online storefront name with the notice."
+      ],
+      "pitfalls_or_warnings": [
+        "公告不保证当前有货，不推广至全部国博产品。"
+      ],
+      "structured_facts": {
+        "notice": "2025-06-24",
+        "jd": [
+          "中国国家博物馆旗舰店",
+          "中国国家博物馆京东自营旗舰店",
+          "中国国家博物馆文创旗舰店"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmuseum.cn/zx/gbxw/202506/t20250624_271963.shtml",
+          "publisher": "中国国家博物馆渠道公告",
+          "tier": "S1",
+          "excerpt": "国博列出馆内和三平台指定店名。"
+        },
+        {
+          "url": "https://www.chnmuseum.cn/wc/wckj/202511/t20251108_277532.shtml",
+          "publisher": "中国国家博物馆文创空间",
+          "tier": "S1",
+          "excerpt": "馆方列出二层东侧销售区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "notice",
+        "jd"
+      ],
+      "tags": [
+        "国博衍艺",
+        "凤冠冰箱贴",
+        "National Museum of China"
+      ]
+    },
+    {
+      "id": "cdx_s17.payments_tax_shopping.museum-hubei",
+      "domain": "payments_tax_shopping",
+      "subtopic": "museum_service",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "湖北省博物馆联名可以证明整店授权吗",
+      "title_en": "Does one Hubei Museum collaboration validate a whole shop?",
+      "summary_zh": "公告列南馆一楼文创中心和三楼旗舰店为自营。馆外合作例子是单款剑形毛绒与苏州博物馆、剑主题腕表与天王表业。",
+      "summary_en": "The museum lists its own shops on levels 1 and 3 of the south building. Exceptions include a specific sword plush with Suzhou Museum and a watch with Tian Wang.",
+      "applicability": {
+        "who": "在本地查询湖北省博物馆的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "2025年5月29日公告所列合作及自营范围"
+        ],
+        "limitations": [
+          "不能推断后来是否新增渠道，合作限具体商品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照产品、合作方和公告日期。",
+        "向馆方核实其他款的销售渠道。"
+      ],
+      "actionable_steps_en": [
+        "Match the product, partner and date.",
+        "Ask the museum about other models separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不能推断后来是否新增渠道，合作限具体商品。"
+      ],
+      "structured_facts": {
+        "notice": "2025-05-29",
+        "self_operated": [
+          "南馆一层",
+          "南馆三层"
+        ],
+        "scope": "单品"
+      },
+      "sources": [
+        {
+          "url": "https://m-www.hbww.org.cn/p/10856.html",
+          "publisher": "湖北省博物馆公告",
+          "tier": "S1",
+          "excerpt": "博物馆公告列自营店和指定单品的合作。"
+        },
+        {
+          "url": "https://www.hbww.org.cn/xwdt/p/10806.html",
+          "publisher": "湖北省博物馆",
+          "tier": "S1",
+          "excerpt": "旗舰店在南馆三层外廊。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "notice",
+        "self_operated",
+        "scope"
+      ],
+      "tags": [
+        "湖北省博物馆",
+        "越王勾践剑",
+        "Hubei Provincial Museum"
+      ]
+    },
+    {
+      "id": "cdx_s17.payments_tax_shopping.museum-henan",
+      "domain": "payments_tax_shopping",
+      "subtopic": "museum_service",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "退换豫博礼品和授权印图案找谁",
+      "title_en": "Gift support versus image licensing at Henan Museum",
+      "summary_zh": "文创客服微信 hnbwywc，店铺电话0371-63511265。文创图库使用另需授权，商务合作电话0371-61291372。",
+      "summary_en": "For gift inquiries use WeChat hnbwywc or 0371-63511265. Image use requires separate permission. Business contact is 0371-61291372.",
+      "applicability": {
+        "who": "在本地查询豫来遇潮的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "郑州东站等豫博店购物或希望复用设计"
+        ],
+        "limitations": [
+          "未确认跨店退货、国际拨号或英语接待。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "持票据说明购买分店及商品。",
+        "复用图样前另办授权。"
+      ],
+      "actionable_steps_en": [
+        "Identify your branch and receipt for product help.",
+        "Request separate permission before reproducing artwork."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认跨店退货、国际拨号或英语接待。"
+      ],
+      "structured_facts": {
+        "wechat": "hnbwywc",
+        "shop": "0371-63511265",
+        "licensing": "0371-61291372"
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmus.net/ch/cultural/about/index.html",
+          "publisher": "河南博物院门店与联系目录",
+          "tier": "S1",
+          "excerpt": "文创客服微信及门店电话。"
+        },
+        {
+          "url": "https://www.chnmus.net/ch/cultural/ip/index.html",
+          "publisher": "河南博物院IP授权说明",
+          "tier": "S1",
+          "excerpt": "商业授权联系方式及图库权利。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "wechat",
+        "shop",
+        "licensing"
+      ],
+      "tags": [
+        "豫来遇潮",
+        "豫博文创",
+        "Henan Museum"
+      ]
+    },
+    {
+      "id": "cdx_s17.payments_tax_shopping.craft-sachet",
+      "domain": "payments_tax_shopping",
+      "subtopic": "craft_service",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "庆阳风格香包在兰州买，如何比较",
+      "title_en": "Comparing Qingyang-style sachets in Lanzhou",
+      "summary_zh": "门店汇集甘肃各地产品。庆阳香包传统结合刺绣、立体造型和填料，不能以销售地点判断制作地。",
+      "summary_en": "The shop carries products from across Gansu. Traditional Qingyang sachets combine embroidery, shaping and filling. A shop address cannot establish origin.",
+      "applicability": {
+        "who": "在本地查询庆阳香包的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "在中山桥畔旗舰店比较工艺品"
+        ],
+        "limitations": [
+          "传统工艺介绍不证明单件手工、非遗传承人或产地。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对生产者、材料和尺寸。",
+        "先确认单件还是成套，再比较。"
+      ],
+      "actionable_steps_en": [
+        "Check the maker, materials and size.",
+        "Compare prices only after checking whether each quote is per piece or set."
+      ],
+      "pitfalls_or_warnings": [
+        "传统工艺介绍不证明单件手工、非遗传承人或产地。"
+      ],
+      "structured_facts": {
+        "checks": [
+          "生产者",
+          "材料",
+          "尺寸",
+          "计价单位"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.gswbj.gov.cn/a/2025/12/31/27131.html",
+          "publisher": "甘肃省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "兰州旗舰店涵盖多地文创。"
+        },
+        {
+          "url": "https://www.gswbj.gov.cn/a/2025/03/27/24408.html",
+          "publisher": "庆阳市文体广电和旅游局",
+          "tier": "S1",
+          "excerpt": "庆阳文旅介绍香包传统刺绣、形制和填充。"
+        },
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html",
+          "publisher": "市场监管总局明码标价规定",
+          "tier": "S1",
+          "excerpt": "第七条按产地、规格及单位区分。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "checks"
+      ],
+      "tags": [
+        "庆阳香包",
+        "中山桥",
+        "Qingyang sachet"
+      ]
+    },
+    {
+      "id": "cdx_s17.payments_tax_shopping.craft-origin",
+      "domain": "payments_tax_shopping",
+      "subtopic": "craft_service",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "区域礼品店展示地理标志，怎样核对生产者",
+      "title_en": "Checking a geographical indication at a regional gift shop",
+      "summary_zh": "产地生产者使用专用标志须履行申请、核验及注册公告程序。公益活动展示另有备案规定。",
+      "summary_en": "A producer’s use of the mark requires application, origin verification and public registration. Public-interest displays follow separate rules.",
+      "applicability": {
+        "who": "在本地查询甘肃特产的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "2024年2月1日起，商家明确声称为地理标志保护产品"
+        ],
+        "limitations": [
+          "非遗传承与地理标志分属不同依据，不认定某件香包已受保护。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "索取受保护产品全称和生产者信息。",
+        "按国家知识产权局公告核对，不以店内陈列替代。"
+      ],
+      "actionable_steps_en": [
+        "Ask for the protected product name and producer.",
+        "Check CNIPA announcements instead of relying on store signage."
+      ],
+      "pitfalls_or_warnings": [
+        "非遗传承与地理标志分属不同依据，不认定某件香包已受保护。"
+      ],
+      "structured_facts": {
+        "effective": "2024-02-01",
+        "match": [
+          "受保护产品",
+          "生产者"
+        ],
+        "lookup": "国家知识产权局公告"
+      },
+      "sources": [
+        {
+          "url": "https://www.cnipa.gov.cn/art/2024/1/2/art_2790_189522.html",
+          "publisher": "国家知识产权局令第80号",
+          "tier": "S1",
+          "excerpt": "保护办法第二十条列产地核验及登记公告，公益使用另有备案。"
+        },
+        {
+          "url": "https://www.gswbj.gov.cn/a/2025/12/31/27131.html",
+          "publisher": "甘肃省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "兰州店汇集甘肃多个市州品牌。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective",
+        "match",
+        "lookup"
+      ],
+      "tags": [
+        "甘肃特产",
+        "地理标志专用标志",
+        "GI mark"
+      ]
+    },
+    {
+      "id": "cdx_s17.payments_tax_shopping.watch-document",
+      "domain": "payments_tax_shopping",
+      "subtopic": "watch_service",
+      "cities": [
+        "changchun",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "赠表后能补保用证或改名吗",
+      "title_en": "Replacing or renaming a Rolex guarantee card",
+      "summary_zh": "劳力士不补发遗失保用证，也不更改购买人名称。需协助应联系原销售特约零售商。",
+      "summary_en": "Rolex does not replace lost guarantee cards or change the purchaser’s name. Contact the original official retailer for help.",
+      "applicability": {
+        "who": "在本地查询劳力士保用证的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "长春卓展或广州天环等官方零售商售出的腕表"
+        ],
+        "limitations": [
+          "未据遗失判定全部保修失效。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留原卡和购货单。",
+        "核对销售分店后向该店说明遗失或赠送情况。"
+      ],
+      "actionable_steps_en": [
+        "Keep the original card and receipt.",
+        "Confirm the selling branch and ask it about your circumstances."
+      ],
+      "pitfalls_or_warnings": [
+        "未据遗失判定全部保修失效。"
+      ],
+      "structured_facts": {
+        "replacement": false,
+        "name_change": false
+      },
+      "sources": [
+        {
+          "url": "https://www.rolex.com/zh-hans-cn/watch-care-and-service/faq",
+          "publisher": "劳力士中国大陆服务问答",
+          "tier": "S1",
+          "excerpt": "劳力士FAQ列保用证补发、更名及检修报价时长。"
+        },
+        {
+          "url": "https://www.rolex.com/zh-hans-cn/rolex-dealers/orientalwatchchinatradingcoltd-1724/rswi_17027-changchun-chinesemainland",
+          "publisher": "劳力士长春卓展零售商页",
+          "tier": "S1",
+          "excerpt": "长春卓展官方零售商页。"
+        },
+        {
+          "url": "https://www.rolex.com/zh-hans-cn/rolex-dealers/orientalwatchchinatradingcoltd-1724/rswi_16179-guangzhoucity-chinesemainland",
+          "publisher": "劳力士广州天环零售商页",
+          "tier": "S1",
+          "excerpt": "广州天环官方零售商页。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "replacement",
+        "name_change"
+      ],
+      "tags": [
+        "劳力士保用证",
+        "Rolex guarantee",
+        "东方表行"
+      ]
+    },
+    {
+      "id": "cdx_s17.payments_tax_shopping.watch-estimate",
+      "domain": "payments_tax_shopping",
+      "subtopic": "watch_service",
+      "cities": [
+        "changchun",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "行程只剩一周，能等到腕表完整检修吗",
+      "title_en": "Planning around a complete Rolex service",
+      "summary_zh": "品牌指引给出的完整检修最少需四至六周，取决于表况。认证表匠评估后提供估价供确认。",
+      "summary_en": "Rolex indicates a minimum of four to six weeks depending on condition. A certified watchmaker assesses the watch before submitting an estimate for approval.",
+      "applicability": {
+        "who": "在本地查询腕表检修的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "需完整检修的劳力士腕表"
+        ],
+        "limitations": [
+          "不包含简单调表带，不承诺门店当场维修或免费检测。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在原店或服务中心先问评估、收费和取回条件。",
+        "确认取表安排适合行程后决定是否送检。"
+      ],
+      "actionable_steps_en": [
+        "Ask about assessment, costs and collection.",
+        "Check retrieval arrangements before leaving the watch."
+      ],
+      "pitfalls_or_warnings": [
+        "不包含简单调表带，不承诺门店当场维修或免费检测。"
+      ],
+      "structured_facts": {
+        "service": "完整检修",
+        "planning_weeks": "至少4至6周",
+        "pricing": "评估后确认"
+      },
+      "sources": [
+        {
+          "url": "https://www.rolex.com/zh-hans-cn/watch-care-and-service/faq",
+          "publisher": "劳力士中国大陆服务问答",
+          "tier": "S1",
+          "excerpt": "劳力士FAQ列保用证补发、更名及检修报价时长。"
+        },
+        {
+          "url": "https://www.rolex.com/zh-hans-cn/rolex-dealers/orientalwatchchinatradingcoltd-1724/rswi_17027-changchun-chinesemainland",
+          "publisher": "劳力士长春卓展零售商页",
+          "tier": "S1",
+          "excerpt": "长春卓展官方零售商页。"
+        },
+        {
+          "url": "https://www.rolex.com/zh-hans-cn/rolex-dealers/orientalwatchchinatradingcoltd-1724/rswi_16179-guangzhoucity-chinesemainland",
+          "publisher": "劳力士广州天环零售商页",
+          "tier": "S1",
+          "excerpt": "广州天环官方零售商页。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service",
+        "planning_weeks",
+        "pricing"
+      ],
+      "tags": [
+        "腕表检修",
+        "Rolex service"
+      ]
+    },
+    {
+      "id": "cdx_s17.payments_tax_shopping.nikon-three-regions",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "harbin",
+        "xining",
+        "urumqi",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康三地联保卡和大陆三包是同一范围吗",
+      "title_en": "Nikon regional coverage versus mainland statutory service",
+      "summary_zh": "在中国大陆、香港或澳门由尼康特约经销商销售、适用三地联保的数码相机，购买后一年内符合条件的性能故障可向三地核准网点申请保修。大陆三包限大陆购买的适用产品。",
+      "summary_en": "Eligible Nikon cameras bought from authorized dealers in mainland China, Hong Kong or Macao can receive warranty service for qualifying faults at approved centers in these three regions within one year of purchase. Mainland statutory coverage requires a qualifying mainland purchase.",
+      "applicability": {
+        "who": "在本地查询尼康中国的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "在大陆、香港或澳门的尼康特约经销商购买、适用三地联保的尼康数码相机行货"
+        ],
+        "limitations": [
+          "不据此推定全球联保或海外版受理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "大陆购买的相机，核对保修卡日期和经销商印章，带保修卡及有效购机发票联系核准网点。",
+        "香港或澳门购买的适用产品若要到大陆保修，须先登记。向尼康确认登记流程和受理网点。"
+      ],
+      "actionable_steps_en": [
+        "For a mainland purchase, check the card date and dealer stamp. Bring the stamped warranty card and valid purchase invoice to an approved center.",
+        "For eligible products bought in Hong Kong or Macao, register first if seeking warranty service in mainland China. Ask Nikon about the process and service location."
+      ],
+      "pitfalls_or_warnings": [
+        "不据此推定全球联保或海外版受理。"
+      ],
+      "structured_facts": {
+        "period_years": 1,
+        "territories": [
+          "大陆",
+          "香港",
+          "澳门"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/service_centers.page",
+          "publisher": "尼康中国服务网点",
+          "tier": "S1",
+          "excerpt": "尼康中国服务网点目录。"
+        },
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy",
+          "publisher": "尼康中国售后及保修条款",
+          "tier": "S1",
+          "excerpt": "三地联保说明限定特约经销商的适用相机行货。大陆购机须有盖章保修卡和购机发票，港澳购机到大陆保修须先登记。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "period_years",
+        "territories"
+      ],
+      "tags": [
+        "尼康中国",
+        "Nikon",
+        "三地联保卡"
+      ]
+    },
+    {
+      "id": "cdx_s17.payments_tax_shopping.nikon-backup",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "harbin",
+        "xining",
+        "urumqi",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "交机前要把照片卡留在相机里吗",
+      "title_en": "Should the memory card stay inside for Nikon repair?",
+      "summary_zh": "除机身盖和镜头盖外，送修前应取下已装的卡和其他附属物。检修可能需要初始化机身或存储卡。",
+      "summary_en": "Remove memory cards and attached extras except body and lens caps. Service may require resetting the camera or a card.",
+      "applicability": {
+        "who": "在本地查询尼康中国的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "送修数据准备，带存储卡和附件的相机"
+        ],
+        "limitations": [
+          "若站点另需卡片应按正式要求交付。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "交机前备份数据并取卡。",
+        "若网点要求测试卡，先确认需要留哪些物品。"
+      ],
+      "actionable_steps_en": [
+        "Back up and remove the card.",
+        "If a card is requested, confirm the intake list."
+      ],
+      "pitfalls_or_warnings": [
+        "若站点另需卡片应按正式要求交付。"
+      ],
+      "structured_facts": {
+        "leave": [
+          "机身盖",
+          "镜头盖"
+        ],
+        "risk": "初始化"
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/service_centers.page",
+          "publisher": "尼康中国服务网点",
+          "tier": "S1",
+          "excerpt": "尼康中国服务网点目录。"
+        },
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy",
+          "publisher": "尼康中国售后及保修条款",
+          "tier": "S1",
+          "excerpt": "尼康保修卡适用区域及送修、报价、维修后服务条款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "leave",
+        "risk"
+      ],
+      "tags": [
+        "尼康中国",
+        "Nikon",
+        "送修数据准备"
+      ]
+    },
+    {
+      "id": "cdx_s17.payments_tax_shopping.nikon-quote",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "harbin",
+        "xining",
+        "urumqi",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "报价比预估高，拒修要付什么",
+      "title_en": "Declining a revised Nikon repair estimate",
+      "summary_zh": "报价有效期七个工作日。实际费用可能更高时网点先征求意见。因不接受而无法继续时，客户承担报价手续费和回寄运费等。",
+      "summary_en": "Quotes last seven working days. The center consults you about a higher cost. Declining and stopping service can leave you liable for quotation and return shipping charges.",
+      "applicability": {
+        "who": "在本地查询尼康中国的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "报价有效期，尼康售后委托检修"
+        ],
+        "limitations": [
+          "不估报价手续费或跨境邮费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记下报价日期，确认变更金额。",
+        "拒修前核实未修取回费用与地址。"
+      ],
+      "actionable_steps_en": [
+        "Check the quote date and revised amount.",
+        "Confirm collection costs and address before declining."
+      ],
+      "pitfalls_or_warnings": [
+        "不估报价手续费或跨境邮费。"
+      ],
+      "structured_facts": {
+        "quote_workdays": 7,
+        "possible_costs": [
+          "报价手续费",
+          "回寄运费"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/service_centers.page",
+          "publisher": "尼康中国服务网点",
+          "tier": "S1",
+          "excerpt": "尼康中国服务网点目录。"
+        },
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy",
+          "publisher": "尼康中国售后及保修条款",
+          "tier": "S1",
+          "excerpt": "尼康保修卡适用区域及送修、报价、维修后服务条款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "quote_workdays",
+        "possible_costs"
+      ],
+      "tags": [
+        "尼康中国",
+        "Nikon",
+        "报价有效期"
+      ]
+    },
+    {
+      "id": "cdx_s17.payments_tax_shopping.nikon-repeat",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "harbin",
+        "xining",
+        "urumqi",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "尼康修后同一问题又出现，六个月规则何时不适用",
+      "title_en": "Nikon repeat faults and the shorter residual-parts window",
+      "summary_zh": "一般售后结算后六个月内，同一零件引起同一非外力故障，网点承担零件、服务和回寄费。停止法定售后年限后的库存余件维修对应窗口是30天。",
+      "summary_en": "For the same non-impact fault from the same part within six months of settlement, the center covers parts, service and return shipping. Residual-stock repairs beyond the statutory service period use 30 days.",
+      "applicability": {
+        "who": "在本地查询尼康中国的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "维修后同一故障，同一网点结算记录可查"
+        ],
+        "limitations": [
+          "需网点检测同件同故障且非外力。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带结算单确认维修类别。",
+        "由原网点核查原因是否相同。"
+      ],
+      "actionable_steps_en": [
+        "Check the service category on the receipt.",
+        "Ask the original center to compare the cause."
+      ],
+      "pitfalls_or_warnings": [
+        "需网点检测同件同故障且非外力。"
+      ],
+      "structured_facts": {
+        "regular_months": 6,
+        "residual_days": 30
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/service_centers.page",
+          "publisher": "尼康中国服务网点",
+          "tier": "S1",
+          "excerpt": "尼康中国服务网点目录。"
+        },
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy",
+          "publisher": "尼康中国售后及保修条款",
+          "tier": "S1",
+          "excerpt": "尼康保修卡适用区域及送修、报价、维修后服务条款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "regular_months",
+        "residual_days"
+      ],
+      "tags": [
+        "尼康中国",
+        "Nikon",
+        "维修后同一故障"
+      ]
+    },
+    {
+      "id": "cdx_s17.payments_tax_shopping.nikon-cleaning",
+      "domain": "payments_tax_shopping",
+      "subtopic": "nikon_service",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "成都尼康直营点开门就能现场清洁吗",
+      "title_en": "On-site cleaning at Nikon Chengdu IFS",
+      "summary_zh": "现场清洁仅列周三及周日10:00–18:00，普通接机时段不能推算清洁名额。保养性清洁不属标准免费保修。",
+      "summary_en": "On-site cleaning is listed only on Wednesdays and Sundays from 10:00 to 18:00. Maintenance cleaning is outside standard free warranty coverage.",
+      "applicability": {
+        "who": "在本地查询尼康中国的境外旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "成都IFS直营点现场清洁，非普通接机"
+        ],
+        "limitations": [
+          "法定假日看公告，清洁非免费保修项目。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "去五楼L518A前确认假期及机型。",
+        "先问价格和预计取回时间。"
+      ],
+      "actionable_steps_en": [
+        "Check holidays and model support before visiting L518A on level 5.",
+        "Ask for price and collection timing."
+      ],
+      "pitfalls_or_warnings": [
+        "法定假日看公告，清洁非免费保修项目。"
+      ],
+      "structured_facts": {
+        "days": [
+          "周三",
+          "周日"
+        ],
+        "hours": "10:00–18:00",
+        "free_under_standard_warranty": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/service_centers.page",
+          "publisher": "尼康中国服务网点",
+          "tier": "S1",
+          "excerpt": "尼康中国服务网点目录。"
+        },
+        {
+          "url": "https://www.nikon.com.cn/sc_CN/service/warranty_policy.page?Category=service-and-support&ID=templatedata%2Fsc_CN%2Ftaggable_content%2Fdata%2Ffree_format_content%2Fstandardpages%2Fwarranty&Section=warranty-policy",
+          "publisher": "尼康中国售后及保修条款",
+          "tier": "S1",
+          "excerpt": "尼康保修卡适用区域及送修、报价、维修后服务条款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "days",
+        "hours",
+        "free_under_standard_warranty"
+      ],
+      "tags": [
+        "尼康中国",
+        "Nikon",
+        "成都IFS直营点现场清洁"
+      ]
+    }
+  ]
+}

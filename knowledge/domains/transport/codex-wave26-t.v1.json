@@ -1,0 +1,754 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave26-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t27.transport.rail_typo",
+      "domain": "transport",
+      "subtopic": "ticket_identity",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "12306网购票把护照号抄错能靠改签修复吗",
+      "title_en": "Wrong passport digits on a 12306 web ticket",
+      "summary_zh": "12306网购问答明确已订票不能改姓名，乘车人身份信息填错按退票规则处理并可能收费。国铁改签范围为日期、时间、车次、席位、席别及到站，不含替换旅客身份。",
+      "summary_en": "12306 says an incorrect passenger identity on a web ticket requires refund processing, potentially with a fee. Standard rebooking changes train details or destination, not identity. Check availability for a correct new booking.",
+      "applicability": {
+        "who": "普通国铁网购票旅客",
+        "when": "发现购票时录错且未乘车",
+        "conditions": [
+          "12306网购问答明确已订票不能改姓名，乘车人身份信息填错按退票规则处理并可能收费"
+        ],
+        "limitations": [
+          "不套用于出票后依法换照或特殊票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核退票时限与余票",
+        "用正确资料重新购票并确认旧票状态"
+      ],
+      "actionable_steps_en": [
+        "Check refund cutoff and availability",
+        "Book with correct details and verify the old ticket status"
+      ],
+      "pitfalls_or_warnings": [
+        "不套用于出票后依法换照或特殊票"
+      ],
+      "structured_facts": {
+        "scope": "12306网购问答明确已订票不能改姓名，乘车人身份信息填错按退票规则处理并可能收费",
+        "rule": "国铁改签范围为日期、时间、车次、席位、席别及到站，不含替换旅客身份"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/usersNeedToKnow.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "12306网购问答明确已订票不能改姓名，乘车人身份信息填错按退票规则处理并可能收费。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "国铁改签范围为日期、时间、车次、席位、席别及到站，不含替换旅客身份。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "铁路12306",
+        "车票实名制",
+        "退票"
+      ]
+    },
+    {
+      "id": "cdx_t27.transport.rail_manual",
+      "domain": "transport",
+      "subtopic": "ticket_identity",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "新护照能读出但与已订铁路票不一致怎么办",
+      "title_en": "Readable new passport but mismatched rail record",
+      "summary_zh": "铁路人工实名查验通道可帮助证件无法自动识读等旅客。须核对车票、乘车人及购票时所用有效证件，核验不一致应拒绝进站乘车。",
+      "summary_en": "Manual lanes assist with unreadable documents. Staff must still match the ticket, passenger and valid ID used for purchase. A confirmed mismatch requires refusal of entry.",
+      "applicability": {
+        "who": "内地铁路实名票旅客",
+        "when": "换照后核验异常",
+        "conditions": [
+          "铁路人工实名查验通道可帮助证件无法自动识读等旅客"
+        ],
+        "limitations": [
+          "不推定双护照必能放行，换照先联系车站"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前说明换发情况",
+        "请工作人员核原票处理路径"
+      ],
+      "actionable_steps_en": [
+        "Explain the renewal early",
+        "Ask station staff how to resolve the old booking"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定双护照必能放行，换照先联系车站"
+      ],
+      "structured_facts": {
+        "scope": "铁路人工实名查验通道可帮助证件无法自动识读等旅客",
+        "rule": "须核对车票、乘车人及购票时所用有效证件，核验不一致应拒绝进站乘车"
+      },
+      "sources": [
+        {
+          "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221125_3714804.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "铁路人工实名查验通道可帮助证件无法自动识读等旅客。须核对车票、乘车人及购票时所用有效证件，核验不一致应拒绝进站乘车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "实名查验",
+        "铁路人工通道"
+      ]
+    },
+    {
+      "id": "cdx_t27.transport.rail_child",
+      "domain": "transport",
+      "subtopic": "ticket_identity",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "免费乘车儿童更新证件后也要核原申明",
+      "title_en": "A free child traveller with a renewed document",
+      "summary_zh": "国铁免费乘车儿童须提供购票申明时所用的儿童有效证件。无法出示有效身份证件时铁路应提供咨询，不能以成人证件替代儿童申明核验。",
+      "summary_en": "Bring the valid child document used for the free-travel declaration. The railway must provide guidance if valid ID cannot be presented. Do not assume the adult’s ID covers the child.",
+      "applicability": {
+        "who": "已申明免费儿童的同行成人",
+        "when": "孩子换照后出发前",
+        "conditions": [
+          "国铁免费乘车儿童须提供购票申明时所用的儿童有效证件"
+        ],
+        "limitations": [
+          "不承诺可现场改申明或签发临时证件"
+        ]
+      },
+      "actionable_steps_zh": [
+        "比对儿童申明所用资料",
+        "不一致先向车站询问"
+      ],
+      "actionable_steps_en": [
+        "Review the child declaration",
+        "Contact the station before travel if changed"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺可现场改申明或签发临时证件"
+      ],
+      "structured_facts": {
+        "scope": "国铁免费乘车儿童须提供购票申明时所用的儿童有效证件",
+        "rule": "无法出示有效身份证件时铁路应提供咨询，不能以成人证件替代儿童申明核验"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "国铁免费乘车儿童须提供购票申明时所用的儿童有效证件。"
+        },
+        {
+          "url": "https://xxgk.mot.gov.cn/2020/jigou/fgs/202211/t20221125_3714804.html",
+          "publisher": "交通运输部",
+          "tier": "S1",
+          "excerpt": "无法出示有效身份证件时铁路应提供咨询，不能以成人证件替代儿童申明核验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国铁",
+        "免费乘车儿童",
+        "儿童证件"
+      ]
+    },
+    {
+      "id": "cdx_t27.transport.cx_legal",
+      "domain": "transport",
+      "subtopic": "ticket_identity",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "国泰婚后改姓与把机票转给家人有何区别",
+      "title_en": "Marriage name update on a Cathay ticket",
+      "summary_zh": "国泰直购可凭预订参考号和旅行证件副本向客服申请免费依法改名，按新旧证件出生日期核实。无合法原因不能改全名，旅行社购买须直接找旅行社。",
+      "summary_en": "For a legal change on a direct Cathay booking contact customer care with your reference and document copy. Free correction uses birth dates on old and new documents. No full rename without legal grounds. Agency bookings go to the agent.",
+      "applicability": {
+        "who": "国泰直购或旅行社购票者",
+        "when": "依法更名后",
+        "conditions": [
+          "国泰直购可凭预订参考号和旅行证件副本向客服申请免费依法改名，按新旧证件出生日期核实"
+        ],
+        "limitations": [
+          "不等于转让机票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核出票渠道",
+        "只在官方办理环节提交材料"
+      ],
+      "actionable_steps_en": [
+        "Identify the seller",
+        "Provide proof only through the appropriate secure channel"
+      ],
+      "pitfalls_or_warnings": [
+        "不等于转让机票"
+      ],
+      "structured_facts": {
+        "scope": "国泰直购可凭预订参考号和旅行证件副本向客服申请免费依法改名，按新旧证件出生日期核实",
+        "rule": "无合法原因不能改全名，旅行社购买须直接找旅行社"
+      },
+      "sources": [
+        {
+          "url": "https://www.cathaypacific.com/cx/sc_CN/faqs/flight-booking/online-booking/my-name-in-my-flight-booking-is-incorrect-how-can-i-update-it.html?cxsource=LANGUAGE_SELECTOR_QUICKLINK_EN_CN",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "国泰直购可凭预订参考号和旅行证件副本向客服申请免费依法改名，按新旧证件出生日期核实。无合法原因不能改全名，旅行社购买须直接找旅行社。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "国泰航空",
+        "Cathay Pacific",
+        "姓名更正"
+      ]
+    },
+    {
+      "id": "cdx_t27.transport.hx_minor",
+      "domain": "transport",
+      "subtopic": "ticket_identity",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港航空小拼写错误是否可免费在线自改",
+      "title_en": "Minor spelling corrections on Hong Kong Airlines",
+      "summary_zh": "香港航空一般服务费表将轻微姓名更正列为不可在线自助，其他渠道按每位客户每笔预订收费。旅行社订单更改应直接联系旅行社。",
+      "summary_en": "Hong Kong Airlines lists minor name corrections as unavailable in self-service and chargeable per customer per booking through other channels. For agency purchases contact the agent directly.",
+      "applicability": {
+        "who": "适用一般服务费表旅客",
+        "when": "发现错拼时",
+        "conditions": [
+          "香港航空一般服务费表将轻微姓名更正列为不可在线自助，其他渠道按每位客户每笔预订收费"
+        ],
+        "limitations": [
+          "费用会调整，不能类推国泰政策"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认航司及出票方",
+        "更正前先问现行费用"
+      ],
+      "actionable_steps_en": [
+        "Check airline and seller",
+        "Confirm the fee before proceeding"
+      ],
+      "pitfalls_or_warnings": [
+        "费用会调整，不能类推国泰政策"
+      ],
+      "structured_facts": {
+        "scope": "香港航空一般服务费表将轻微姓名更正列为不可在线自助，其他渠道按每位客户每笔预订收费",
+        "rule": "旅行社订单更改应直接联系旅行社"
+      },
+      "sources": [
+        {
+          "url": "https://content.hongkongairlines.com/en_HK/fly-with-us/travel-advice/service-fees",
+          "publisher": "香港航空",
+          "tier": "S1",
+          "excerpt": "香港航空一般服务费表将轻微姓名更正列为不可在线自助，其他渠道按每位客户每笔预订收费。旅行社订单更改应直接联系旅行社。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "香港航空",
+        "Hong Kong Airlines",
+        "Name Correction"
+      ]
+    },
+    {
+      "id": "cdx_t27.transport.spring_primary",
+      "domain": "transport",
+      "subtopic": "ticket_identity",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "春秋一张成人票姓名和号码同时错了",
+      "title_en": "Two primary errors on one Spring ticket",
+      "summary_zh": "春秋问答允许同一客票在姓、名、证件号码三者中仅免费修改一项一次。证件号码最多修改5位，可在春秋App或小程序服务中心查看机票信息修改。",
+      "summary_en": "Spring’s FAQ permits one free correction to just one of surname, given name or document number. Up to five digits of the number may change. Check Ticket Information Modification in the app or mini program service centre.",
+      "applicability": {
+        "who": "春秋普通旅客",
+        "when": "确属输入差错",
+        "conditions": [
+          "春秋问答允许同一客票在姓、名、证件号码三者中仅免费修改一项一次"
+        ],
+        "limitations": [
+          "非证件整体换发承诺，多项错误先问航司"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核所有错误",
+        "操作前问能否一并解决"
+      ],
+      "actionable_steps_en": [
+        "Review every error first",
+        "Ask the carrier before using the correction"
+      ],
+      "pitfalls_or_warnings": [
+        "非证件整体换发承诺，多项错误先问航司"
+      ],
+      "structured_facts": {
+        "scope": "春秋问答允许同一客票在姓、名、证件号码三者中仅免费修改一项一次",
+        "rule": "证件号码最多修改5位，可在春秋App或小程序服务中心查看机票信息修改"
+      },
+      "sources": [
+        {
+          "url": "https://help.ch.com/List/85bce9df779042c1a2b8cabf48558a3e.html",
+          "publisher": "春秋航空",
+          "tier": "S1",
+          "excerpt": "春秋问答允许同一客票在姓、名、证件号码三者中仅免费修改一项一次。证件号码最多修改5位，可在春秋App或小程序服务中心查看机票信息修改。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "春秋航空",
+        "机票信息修改",
+        "9C"
+      ]
+    },
+    {
+      "id": "cdx_t27.transport.spring_other",
+      "domain": "transport",
+      "subtopic": "ticket_identity",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "春秋证件有效期等资料和无座婴儿票怎么改",
+      "title_en": "Other Spring fields and lap infant exceptions",
+      "summary_zh": "春秋除姓、名、证件号外的有效期、国籍、签发国、出生年月等可任意免费改三项，各限一次。不占座婴儿票另列可免费改乘机人信息，每项一次。",
+      "summary_en": "Spring lists up to three other free field corrections such as expiry, nationality, issuer and birth month or year, each once. For a non-seat infant ticket each passenger field may be corrected once free.",
+      "applicability": {
+        "who": "春秋购票资料有误者",
+        "when": "姓名及号码正确时",
+        "conditions": [
+          "春秋除姓、名、证件号外的有效期、国籍、签发国、出生年月等可任意免费改三项，各限一次"
+        ],
+        "limitations": [
+          "未证明可更换乘客或突破年龄票规"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分开核对成人与婴儿票",
+        "在服务中心机票信息修改入口核可改项"
+      ],
+      "actionable_steps_en": [
+        "Separate adult and infant tickets",
+        "Check fields in the ticket correction tool"
+      ],
+      "pitfalls_or_warnings": [
+        "未证明可更换乘客或突破年龄票规"
+      ],
+      "structured_facts": {
+        "scope": "春秋除姓、名、证件号外的有效期、国籍、签发国、出生年月等可任意免费改三项，各限一次",
+        "rule": "不占座婴儿票另列可免费改乘机人信息，每项一次"
+      },
+      "sources": [
+        {
+          "url": "https://help.ch.com/List/85bce9df779042c1a2b8cabf48558a3e.html",
+          "publisher": "春秋航空",
+          "tier": "S1",
+          "excerpt": "春秋除姓、名、证件号外的有效期、国籍、签发国、出生年月等可任意免费改三项，各限一次。不占座婴儿票另列可免费改乘机人信息，每项一次。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "春秋航空",
+        "证件有效期",
+        "婴儿客票"
+      ]
+    },
+    {
+      "id": "cdx_t27.transport.mf_swapped",
+      "domain": "transport",
+      "subtopic": "ticket_identity",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "厦航同行两人护照号对调能否改回",
+      "title_en": "Swapped passport numbers on XiamenAir",
+      "summary_zh": "厦航731错购规则列同订座记录两人证件号颠倒，姓和名正确可申请免费对调。每名旅客一次免费更改，改证件信息后不再支持改姓名。",
+      "summary_en": "For eligible 731 tickets with correct names, XiamenAir lists swapped document numbers in one reservation as correctable. Each traveller has one free correction. Names cannot be changed after document correction.",
+      "applicability": {
+        "who": "厦航731普通自营票旅客",
+        "when": "不涉及美加或距相应航班起飞超过72小时且确属填错",
+        "conditions": [
+          "厦航731错购规则列同订座记录两人证件号颠倒，姓和名正确可申请免费对调"
+        ],
+        "limitations": [
+          "限澳洲中文站所述普通自营票条件，不含GP或美加起飞前72小时内"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核是否同一订座记录",
+        "联系厦航客服核实后办理"
+      ],
+      "actionable_steps_en": [
+        "Check the shared record",
+        "Request review by XiamenAir"
+      ],
+      "pitfalls_or_warnings": [
+        "限澳洲中文站所述普通自营票条件，不含GP或美加起飞前72小时内"
+      ],
+      "structured_facts": {
+        "scope": "厦航731错购规则列同订座记录两人证件号颠倒，姓和名正确可申请免费对调",
+        "rule": "每名旅客一次免费更改，改证件信息后不再支持改姓名"
+      },
+      "sources": [
+        {
+          "url": "https://www.xiamenair.com/zh-au/article-detail?articleLink=/cms-i18n-ow/cms-zh-au/contents/84748.json",
+          "publisher": "厦门航空（澳洲中文站）",
+          "tier": "S1",
+          "excerpt": "厦航731错购规则列同订座记录两人证件号颠倒，姓和名正确可申请免费对调。每名旅客一次免费更改，改证件信息后不再支持改姓名。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "厦航",
+        "731",
+        "同订座记录"
+      ]
+    },
+    {
+      "id": "cdx_t27.transport.mf_fields",
+      "domain": "transport",
+      "subtopic": "ticket_identity",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "厦航能同时改证件号和有效期吗，儿童出生日期有何限制",
+      "title_en": "Multiple XiamenAir document corrections and child fares",
+      "summary_zh": "厦航731规则允许姓名正确时同时更正号码、有效期、出生日期、性别和国籍等证件字段，每人一次免费更改。婴儿票不能改出生日期，儿童票不能改出儿童票价年龄范围。",
+      "summary_en": "For eligible 731 tickets with correct names, one free document correction can cover number, expiry, date of birth, sex and nationality together. An infant birth date cannot change and a child must stay within the child fare age range.",
+      "applicability": {
+        "who": "厦航731普通自营客票",
+        "when": "不涉及美加或距相应航班起飞超过72小时，错填证件字段",
+        "conditions": [
+          "厦航731规则允许姓名正确时同时更正号码、有效期、出生日期、性别和国籍等证件字段，每人一次免费更改"
+        ],
+        "limitations": [
+          "不含GP或美加起飞前72小时内，不据此承诺换人"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核票价年龄类别",
+        "一次向厦航提交待核字段"
+      ],
+      "actionable_steps_en": [
+        "Check fare age category",
+        "Ask XiamenAir to review the fields together"
+      ],
+      "pitfalls_or_warnings": [
+        "不含GP或美加起飞前72小时内，不据此承诺换人"
+      ],
+      "structured_facts": {
+        "scope": "厦航731规则允许姓名正确时同时更正号码、有效期、出生日期、性别和国籍等证件字段，每人一次免费更改",
+        "rule": "婴儿票不能改出生日期，儿童票不能改出儿童票价年龄范围"
+      },
+      "sources": [
+        {
+          "url": "https://www.xiamenair.com/zh-au/article-detail?articleLink=/cms-i18n-ow/cms-zh-au/contents/84748.json",
+          "publisher": "厦门航空（澳洲中文站）",
+          "tier": "S1",
+          "excerpt": "厦航731规则允许姓名正确时同时更正号码、有效期、出生日期、性别和国籍等证件字段，每人一次免费更改。婴儿票不能改出生日期，儿童票不能改出儿童票价年龄范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "厦门航空",
+        "731",
+        "儿童票"
+      ]
+    },
+    {
+      "id": "cdx_t27.transport.mf_name",
+      "domain": "transport",
+      "subtopic": "ticket_identity",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "厦航英文名漏字与整个中间名漏填",
+      "title_en": "Missing letters versus a whole middle name on XiamenAir",
+      "summary_zh": "厦航英文姓名错漏不超过4个字母时姓或名只改一项。整体增删中间名另列须提供证明，每人限一次免费更改，不同时改证件信息。",
+      "summary_en": "With correct documents, eligible XiamenAir 731 tickets allow up to four incorrect or missing letters in either surname or given name. Adding or removing a whole middle name requires proof. One free correction, separate from document changes.",
+      "applicability": {
+        "who": "厦航731普通自营客票",
+        "when": "不涉及美加或距相应航班起飞超过72小时且证件资料正确",
+        "conditions": [
+          "厦航英文姓名错漏不超过4个字母时姓或名只改一项"
+        ],
+        "limitations": [
+          "不含GP或美加起飞前72小时内"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核是否整段遗漏",
+        "向厦航客服询所需证明"
+      ],
+      "actionable_steps_en": [
+        "Distinguish a missing name from letters",
+        "Ask XiamenAir what proof is needed"
+      ],
+      "pitfalls_or_warnings": [
+        "不含GP或美加起飞前72小时内"
+      ],
+      "structured_facts": {
+        "scope": "厦航英文姓名错漏不超过4个字母时姓或名只改一项",
+        "rule": "整体增删中间名另列须提供证明，每人限一次免费更改，不同时改证件信息"
+      },
+      "sources": [
+        {
+          "url": "https://www.xiamenair.com/zh-au/article-detail?articleLink=/cms-i18n-ow/cms-zh-au/contents/84748.json",
+          "publisher": "厦门航空（澳洲中文站）",
+          "tier": "S1",
+          "excerpt": "厦航英文姓名错漏不超过4个字母时姓或名只改一项。整体增删中间名另列须提供证明，每人限一次免费更改，不同时改证件信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "厦航",
+        "731",
+        "英文姓名",
+        "中间名"
+      ]
+    },
+    {
+      "id": "cdx_t27.transport.mf_partner",
+      "domain": "transport",
+      "subtopic": "ticket_identity",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "厦航731含他航实际承运时如何处理错填",
+      "title_en": "Correction path for XiamenAir tickets with a partner flight",
+      "summary_zh": "厦航731含相应他航联程或代码共享时不能直接更改，按指南重购相同航程并取消原座，可能补差价。成行后向原出票地申请原票免费退票，须经航司核实。",
+      "summary_en": "XiamenAir lists no direct edit for affected partner connections or codeshares on 731 stock. Confirm first, then repurchase the same routing and cancel the original seat. A fare difference may apply. After flying request a fee-free old-ticket refund from the original issuer.",
+      "applicability": {
+        "who": "适用厦航错购规则的普通非团体客票旅客",
+        "when": "含非厦航实际承运联程或代码共享",
+        "conditions": [
+          "厦航731含相应他航联程或代码共享时不能直接更改，按指南重购相同航程并取消原座，可能补差价"
+        ],
+        "limitations": [
+          "不套团队、GP或美加起飞前72小时内，不保证自动到账"
+        ]
+      },
+      "actionable_steps_zh": [
+        "重购前请原出票方核适用性和余位",
+        "保留新旧票及实际成行记录"
+      ],
+      "actionable_steps_en": [
+        "Confirm eligibility and inventory before repurchase",
+        "Keep both ticket records and proof of travel"
+      ],
+      "pitfalls_or_warnings": [
+        "不套团队、GP或美加起飞前72小时内，不保证自动到账"
+      ],
+      "structured_facts": {
+        "scope": "厦航731含相应他航联程或代码共享时不能直接更改，按指南重购相同航程并取消原座，可能补差价",
+        "rule": "成行后向原出票地申请原票免费退票，须经航司核实"
+      },
+      "sources": [
+        {
+          "url": "https://www.xiamenair.com/zh-au/article-detail?articleLink=/cms-i18n-ow/cms-zh-au/contents/84748.json",
+          "publisher": "厦门航空（澳洲中文站）",
+          "tier": "S1",
+          "excerpt": "厦航731含相应他航联程或代码共享时不能直接更改，按指南重购相同航程并取消原座，可能补差价。成行后向原出票地申请原票免费退票，须经航司核实。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "厦门航空",
+        "731",
+        "代码共享",
+        "原出票地"
+      ]
+    },
+    {
+      "id": "cdx_t27.transport.mf_deadline",
+      "domain": "transport",
+      "subtopic": "ticket_identity",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "厦航涉及加拿大航段起飞前两天才发现错误",
+      "title_en": "A XiamenAir document error two days before Canada travel",
+      "summary_zh": "厦航指南对涉及美加航班的客票在计划起飞前72小时内不办理姓名或证件信息更改。须按自愿变更或退票规则处理，即使错误很小也不能许诺免费更正。",
+      "summary_en": "XiamenAir’s 731 guide bars name or document edits within 72 hours of scheduled departure on tickets involving US or Canadian flights. Voluntary change or refund rules apply even for minor errors.",
+      "applicability": {
+        "who": "适用厦航731错购指南旅客",
+        "when": "涉及美国或加拿大航班",
+        "conditions": [
+          "厦航指南对涉及美加航班的客票在计划起飞前72小时内不办理姓名或证件信息更改"
+        ],
+        "limitations": [
+          "不判断入境资格或固定退改费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "立刻问出票方票规",
+        "确认费用和可售替代后决定"
+      ],
+      "actionable_steps_en": [
+        "Check fare rules immediately",
+        "Review costs and alternatives before acting"
+      ],
+      "pitfalls_or_warnings": [
+        "不判断入境资格或固定退改费"
+      ],
+      "structured_facts": {
+        "scope": "厦航指南对涉及美加航班的客票在计划起飞前72小时内不办理姓名或证件信息更改",
+        "rule": "须按自愿变更或退票规则处理，即使错误很小也不能许诺免费更正"
+      },
+      "sources": [
+        {
+          "url": "https://www.xiamenair.com/zh-au/article-detail?articleLink=/cms-i18n-ow/cms-zh-au/contents/84748.json",
+          "publisher": "厦门航空（澳洲中文站）",
+          "tier": "S1",
+          "excerpt": "厦航指南对涉及美加航班的客票在计划起飞前72小时内不办理姓名或证件信息更改。须按自愿变更或退票规则处理，即使错误很小也不能许诺免费更正。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "rule"
+      ],
+      "tags": [
+        "XiamenAir",
+        "厦航",
+        "731",
+        "美加航班"
+      ]
+    }
+  ]
+}

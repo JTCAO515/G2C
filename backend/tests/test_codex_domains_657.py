@@ -82,14 +82,20 @@ EXPECTED_BASE_FILE_COUNT = 63
 EXPECTED_BASE_ENTRY_COUNT = 804
 EXPECTED_WAVE2_FILE_COUNT = 24
 EXPECTED_WAVE2_ENTRY_COUNT = 457
+EXPECTED_WAVE3_FILE_COUNT = 94
+EXPECTED_WAVE3_ENTRY_COUNT = 1224
 EXPECTED_TOTAL_DOMAINS = 16
-EXPECTED_TOTAL_FILES = EXPECTED_BASE_FILE_COUNT + EXPECTED_CODEX_FILE_COUNT + EXPECTED_WAVE2_FILE_COUNT  # 122
-EXPECTED_TOTAL_ENTRIES = EXPECTED_BASE_ENTRY_COUNT + EXPECTED_CODEX_ENTRY_COUNT + EXPECTED_WAVE2_ENTRY_COUNT  # 1918
+EXPECTED_TOTAL_FILES = (
+    EXPECTED_BASE_FILE_COUNT + EXPECTED_CODEX_FILE_COUNT + EXPECTED_WAVE2_FILE_COUNT + EXPECTED_WAVE3_FILE_COUNT
+)  # 216
+EXPECTED_TOTAL_ENTRIES = (
+    EXPECTED_BASE_ENTRY_COUNT + EXPECTED_CODEX_ENTRY_COUNT + EXPECTED_WAVE2_ENTRY_COUNT + EXPECTED_WAVE3_ENTRY_COUNT
+)  # 3142
 
 EXPECTED_CODEX_EVIDENCE_COUNTS = {'official_fact': 646, 'community_experience': 11}
 EXPECTED_CODEX_SOURCE_TIER_COUNTS = {'S1': 645, 'S2': 1, 'S3': 11}
-EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 1715, 'community_experience': 203}
-EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 1641, 'S2': 74, 'S3': 203}
+EXPECTED_TOTAL_EVIDENCE_COUNTS = {'official_fact': 2939, 'community_experience': 203}
+EXPECTED_TOTAL_SOURCE_TIER_COUNTS = {'S1': 2865, 'S2': 74, 'S3': 203}
 
 NEW_CODEX_CITY_PAIRS: tuple[tuple[str, str], ...] = (
     ('baoding', '保定'),
@@ -358,8 +364,8 @@ def test_max_limit_and_100pct_city_aliases_cover_all_1461_entries():
     wuhan_hits = dk.search_domain_entries(city='wuhan', as_of='2026-12-30', limit=200)
     assert any(h['id'] == 'holidays-crowds-and-weather-calendar.weather.hubei-closure' for h in wuhan_hits)
 
-    yd_en = dk.search_domain_entries(city='yangtze_delta', as_of='2026-12-30', limit=500)
-    yd_zh = dk.search_domain_entries(city='长三角', as_of='2026-12-30', limit=500)
+    yd_en = dk.search_domain_entries(city='yangtze_delta', as_of='2026-12-30', limit=dk.MAX_LIMIT)
+    yd_zh = dk.search_domain_entries(city='长三角', as_of='2026-12-30', limit=dk.MAX_LIMIT)
     assert [h['id'] for h in yd_en] == [h['id'] for h in yd_zh]
     assert any(h['id'] == 'embassies-lost-passport-and-crisis-playbooks.lost.wuxi-metro' for h in yd_en)
 
@@ -368,13 +374,27 @@ def test_r1_adversarial_source_hygiene_zero_ctrip_zero_promo_and_first_party_dia
     """Block Ctrip/Trip static & CDN hosts, carrier co-branded promo pages, and restrict Meituan to first-party privacy."""
     blocked_ota_hosts = ('c-ctrip.com', 'ctripcorp.com', 'tripcdn.com', 'ctrip.com', 'trip.com')
     blocked_promo_hosts = ('akcard2.10010.com', 'acard.10010.com')
-    # Whitelist reason: `https://rules-center.meituan.com/m/detail/guize/605` is Dianping's official first-party
-    # privacy policy documenting no-login browsing and location permissions (strictly NOT an OTA/shopping/affiliate link).
-    meituan_first_party_privacy_url = 'https://rules-center.meituan.com/m/detail/guize/605'
-    meituan_allowed_entry_ids = frozenset((
-        'digital-apps-and-miniprograms.food.dianping-no-login',
-        'digital-apps-and-miniprograms.food.dianping-location',
-    ))
+    # Whitelist reason:
+    # - `https://rules-center.meituan.com/m/detail/guize/605` is Dianping's official first-party
+    #   privacy policy documenting no-login browsing and location permissions.
+    # - `https://www.meituan.com/news/NN...` are Meituan's first-party drone delivery newsroom
+    #   notices for Shenzhen park/station smart pickup lockers (`official_only=True`, `partner_links=False`).
+    # Strictly NOT OTA/shopping/affiliate links.
+    meituan_allowed_urls_by_id = {
+        'digital-apps-and-miniprograms.food.dianping-no-login': frozenset((
+            'https://rules-center.meituan.com/m/detail/guize/605',
+        )),
+        'digital-apps-and-miniprograms.food.dianping-location': frozenset((
+            'https://rules-center.meituan.com/m/detail/guize/605',
+        )),
+        'cdx_f11.services_channels.hbc-locker': frozenset((
+            'https://www.meituan.com/news/NN240202068002105',
+        )),
+        'cdx_f11.services_channels.sz-park-locker': frozenset((
+            'https://www.meituan.com/news/NN240430057006260',
+            'https://www.meituan.com/news/NN230904058001287',
+        )),
+    }
 
     packs = domainlib.load_corpus(DOMAINS_ROOT)
     meituan_hits: set[str] = set()
@@ -394,13 +414,13 @@ def test_r1_adversarial_source_hygiene_zero_ctrip_zero_promo_and_first_party_dia
                     )
                 assert '/active/ks/' not in url.lower(), f'{eid}: forbidden promo path in {url!r}'
                 if host == 'meituan.com' or host.endswith('.meituan.com'):
-                    assert eid in meituan_allowed_entry_ids, f'unexpected meituan.com source on {eid}: {url!r}'
-                    assert url == meituan_first_party_privacy_url, f'non-privacy meituan.com URL on {eid}: {url!r}'
+                    assert eid in meituan_allowed_urls_by_id, f'unexpected meituan.com source on {eid}: {url!r}'
+                    assert url in meituan_allowed_urls_by_id[eid], f'non-whitelisted meituan.com URL on {eid}: {url!r}'
                     sf = entry['structured_facts']
                     assert sf.get('partner_links') in (None, False), f'{eid}: partner_links must be absent or False'
                     meituan_hits.add(eid)
 
-    assert meituan_hits == meituan_allowed_entry_ids
+    assert meituan_hits == set(meituan_allowed_urls_by_id.keys())
 
     # Verify the 6 neutral accommodation booking IDs remain intact and S1-backed without Ctrip.
     for eid in (
@@ -490,13 +510,13 @@ import cj_api.domain_knowledge as domain_kb
 
 assert domain_kb.REPO_ROOT.resolve() == root
 kb = domain_kb.load_domain_kb()
-assert len(kb.entries) == 1918, f'expected 1918 entries, got {len(kb.entries)}'
+assert len(kb.entries) == 3142, f'expected 3142 entries, got {len(kb.entries)}'
 assert len(domain_kb.list_domains()) == 16
-assert domain_kb.MAX_LIMIT >= 3000
+assert domain_kb.MAX_LIMIT >= 5000
 
 all_entries = domain_kb.search_domain_entries(as_of='2026-12-30', limit=domain_kb.MAX_LIMIT)
-assert len(all_entries) == 1918
-assert sum(1 for e in all_entries if e['is_official']) == 1715
+assert len(all_entries) == 3142
+assert sum(1 for e in all_entries if e['is_official']) == 2939
 assert sum(1 for e in all_entries if not e['is_official']) == 203
 
 assert domain_kb.get_entry_by_id('cdx_a3.booking_rules.sun-mausoleum-chamber', as_of='2026-12-30')['conflicts']

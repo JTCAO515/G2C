@@ -7,12 +7,12 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/events-cruise-gba.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `4f0ac172b928a6730c9f6dc5dc6023986ccac7c8e7316428dae839d410137095`
-- **Entries**: 70 (5 packs · 60 official_fact · 10 community_experience · S1=57, S2=3, S3=10)
+- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
+- **Domain SHA-256**: `0672d3154e8414a7a7801c755f5898bd229ca8423ab261ccc75c1d84a794d20b`
+- **Entries**: 106 (8 packs · 96 official_fact · 10 community_experience · S1=93, S2=3, S3=10)
 - **Latest checked**: 2026-12-30
 
-## Entries (70)
+## Entries (106)
 
 ### Flying into Hong Kong and connecting to a ferry, go to E2 before baggage claim (香港落地接船，取托运行李前先到 E2)
 - **ID**: `cdx_t2.events_cruise_gba.hkg-e2-before-arrivals` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-02-27
@@ -172,6 +172,483 @@
   - 普通网上预订不一定是 eBoarding。扫票后仍要办理出入境手续。
 - **Sources**:
   - [S1] 喷射飞航 TurboJET: https://www2.turbojet.com.hk/promotions/turbojet-eboarding-service/
+
+### Air Canada check-in at Shekou versus Fuyong (加航从深圳两个码头上游值机有何区别)
+- **ID**: `cdx_t21.events_cruise_gba.hka_pair` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hong_kong, shenzhen, guangzhou
+- **Summary (EN)**: HKIA lists Air Canada upstream check-in at Shekou, Nansha and Pazhou. The Fuyong cell is unmarked. Do not infer eligibility from a city name or ferry listing.
+- **Summary (ZH)**: 香港机场上游值机表在加航一行勾选蛇口及广州南沙、琶洲。深圳福永对应格未标支持，不能由同城或航线目录推定能办。
+- **Actionable steps**:
+  - Check the current table
+  - Confirm with Air Canada and the ferry operator
+- **Pitfalls / warnings**:
+  - 表格可能调整，空白非永久停航
+- **Sources**:
+  - [S1] 香港国际机场: https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
+
+### Home-printed pass at SkyPier Terminal (从蛇口带自印登机牌抵达海天还要换吗)
+- **ID**: `cdx_t21.events_cruise_gba.hka_paper` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hong_kong, shenzhen
+- **Summary (EN)**: Exchange a self-printed boarding pass at the SkyPier airline check-in counters. Ferry transfer passengers must stay in the restricted area and cannot collect bags stored landside.
+- **Summary (ZH)**: 香港机场要求持自印登机牌的船转机旅客到海天航空公司值机柜台领取正式登机牌。旅客仅可在限制区停留，不能去非限制区取寄存行李。
+- **Actionable steps**:
+  - Find the airline counter on arrival
+  - Arrange separate handling of landside items
+- **Pitfalls / warnings**:
+  - 限海天船转机流程
+- **Sources**:
+  - [S1] 香港国际机场: https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
+
+### Upstream check-in before a ferry to HKIA (从内地乘船去香港机场上游值机该留多久)
+- **ID**: `cdx_t21.events_cruise_gba.hka_upstream` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hong_kong, shenzhen, guangzhou
+- **Summary (EN)**: HKIA’s general connection calculation includes arriving 30 minutes before sailing. For upstream check-in reach the counter at least 60 minutes early with ferry ticket, confirmed same-day air ticket including midnight departures and required documents. Verify airline connection time.
+- **Summary (ZH)**: 香港机场指引一般衔接计算含提前30分钟到内地码头，办理上游值机则须至少提前60分钟到柜台。须持有效船票、确认同日含午夜的机票及所需旅行文件，航司最低衔接另核。
+- **Actionable steps**:
+  - Verify port and airline pairing
+  - Work back from both deadlines
+- **Pitfalls / warnings**:
+  - 非市区船及非所有航司通用
+- **Sources**:
+  - [S1] 香港国际机场: https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
+
+### TurboJET walk-up versus collection at Sheung Wan (上环喷射飞航临场买最近班与网订取票)
+- **ID**: `cdx_t21.events_cruise_gba.jet_kiosk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hong_kong, macau
+- **Summary (EN)**: Standard machines on both bridges on level 3 of Shun Tak Centre collect eligible web or app bookings. The West Bridge Tap to Board machine sells the first available sailing by electronic payment.
+- **Summary (ZH)**: 喷射飞航普通自助机可取适用网页和App预订票，信德中心三楼东西桥均列有机器。三楼西桥Tap to Board机用于电子支付购买最早可售班次。
+- **Actionable steps**:
+  - Read your ticket delivery method
+  - Choose collection or new purchase
+- **Pitfalls / warnings**:
+  - 不把电子直接登船票当普通取票订单
+- **Sources**:
+  - [S1] TurboJET: https://www2.turbojet.com.hk/ticketing/
+
+### MSC QR code versus travel documents (MSC手机登船码和证件分别在哪用)
+- **ID**: `cdx_t21.events_cruise_gba.msc_form` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: Show a paper or digital MSC embarkation form or personal QR code alongside required documents. Keep your passport or ID and any required visa out of checked bags. The form or code is scanned again after security.
+- **Summary (ZH)**: MSC可出示纸质或电子登船表或个人二维码，值船人员还要核旅行文件。护照或所需身份证件及必要签证不可托运，安检后上船前仍扫表或码。
+- **Actionable steps**:
+  - Remove documents before bag drop
+  - Keep the code until boarding
+- **Pitfalls / warnings**:
+  - 不认定旅客签证资格
+- **Sources**:
+  - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/embarkation
+
+### MSC check-in slots and Yacht Club limits (MSC分时登船和游艇会截止有何不同)
+- **ID**: `cdx_t21.events_cruise_gba.msc_time` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: Use the assigned MSC slot or choose an available alternative online. Early arrivals may wait outside. Check-in and boarding close two hours before scheduled sailing, including the Yacht Club deadline despite flexible arrival.
+- **Summary (ZH)**: MSC普通旅客按船票分配时段到达，网上值船可视余位另选，太早可能在外等候。值船和登船在计划开航前2小时结束，游艇会可在运营时间内灵活到场也须遵守此限。
+- **Actionable steps**:
+  - Check updated documents
+  - Allow processing time before closure
+- **Pitfalls / warnings**:
+  - 不覆盖另有航次通知者
+- **Sources**:
+  - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/embarkation
+
+### Royal Caribbean after website check-in closes (皇家加勒比网页关闭后还能否办理登船)
+- **ID**: `cdx_t21.events_cruise_gba.rci_cutoff` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: Royal Caribbean lists website access until 48 hours before sailing and app access until 8 am on sailing day. Complete check-in via app or terminal at least 90 minutes before scheduled sailing. Late guests cannot sail. Local cutoffs can differ.
+- **Summary (ZH)**: 皇家加勒比网页可至开航前48小时办理，App窗口至开航日早8时，最终通过App或码头完成。通用要求最迟在计划开航前90分钟办完，迟到不可登船，各港另有限制。
+- **Actionable steps**:
+  - Confirm arrival slot
+  - Bring the SetSail Pass early
+- **Pitfalls / warnings**:
+  - 核个人船票与港口更早时限，不视为到场时间
+- **Sources**:
+  - [S1] Royal Caribbean International: https://www.royalcaribbean.com/faq/questions/online-checkin-boarding-pass-completion
+
+### Royal Caribbean train excursion cancellation clock (皇家加勒比含火车岸游不能只看抵港前两天)
+- **ID**: `cdx_t21.events_cruise_gba.rci_excursion` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: Ordinary tours generally allow penalty-free changes or cancellation at least 48 hours before port arrival. Flights, rail, special events, overnight or hotel stays and Private Journeys require cancellation at least 30 days before sailing to avoid penalties.
+- **Summary (ZH)**: 皇家加勒比普通岸游通常可在抵港前至少48小时免罚改退。含航班、火车、特殊活动、过夜、酒店或Private Journeys须开航前至少30天取消方可免罚，另有限制。
+- **Actionable steps**:
+  - Use MyRoyal Cruise before sailing
+  - On board ask Shore Excursions or Guest Relations
+- **Pitfalls / warnings**:
+  - 仅适用相应岸游，另核订单
+- **Sources**:
+  - [S1] Royal Caribbean International: https://www.royalcaribbean.com/faq/questions/book-shore-excursion-pre-cruise-onboard
+
+### Joining Royal Caribbean at the next port (误了母港出发能否自行追到下一港)
+- **ID**: `cdx_t21.events_cruise_gba.rci_miss` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: Consult the Emergency Travel Team first. Next-port joining is possible only in specific cases with proper documents. Expect to pay catch-up costs unless applicable protection covers the event.
+- **Summary (ZH)**: 皇家加勒比要求先与Emergency Travel Team讨论所有方案，具备适当文件也仅在特定情况下可能下一港登船。仅符合有关旅行保障的情形才可能报销追船开支，否则相关费用自理。
+- **Actionable steps**:
+  - Keep delay evidence
+  - Confirm permission before booking onward travel
+- **Pitfalls / warnings**:
+  - 不代判证件、保险或下一港准入
+- **Sources**:
+  - [S1] Royal Caribbean International: https://www.royalcaribbean.com/faq/questions/miss-departure-time
+
+### A missed Royal Caribbean call and two separate refunds (皇家加勒比跳港后船费和岸游分别处理)
+- **ID**: `cdx_t21.events_cruise_gba.rci_port` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: Itineraries can change without a guaranteed fare refund. Royal Caribbean Australia says an excursion cancelled because the ship misses the port is refunded.
+- **Summary (ZH)**: 皇家加勒比行程可因情况调整，港口和时间变动本身不保证退还船费。澳洲站说明若船舶跳港导致相应船方岸游取消则退该岸游费。
+- **Actionable steps**:
+  - Separate the charges
+  - Confirm cancellation reason with the seller
+- **Pitfalls / warnings**:
+  - 不外推第三方预订或所有销售市场
+- **Sources**:
+  - [S1] Royal Caribbean International: https://www.royalcaribbean.com/faq/questions/itinerary-change-updates
+  - [S1] Royal Caribbean Australia: https://www.royalcaribbean.com/aus/en/faq/questions/do-i-receive-a-refund-for-my-shore-excursion-if-the-ship-misses-a-port
+
+### Delayed return from a Royal Caribbean excursion (皇家加勒比官方团耽误返船由谁安排)
+- **ID**: `cdx_t21.events_cruise_gba.rci_return` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: For tours booked through Royal Caribbean the ship waits or, for significant delays preventing a wait, the line arranges return to the ship at no cost. Independent guests must return on time without that protection.
+- **Summary (ZH)**: 皇家加勒比经船公司预订的岸游延误时船会等，严重延误无法等则船公司免费安排返船。自行出行不享受等待安排，须自行准时返回。
+- **Actionable steps**:
+  - Verify the seller
+  - Contact the guide and follow ship instructions
+- **Pitfalls / warnings**:
+  - 不涵盖任意第三方团
+- **Sources**:
+  - [S1] Royal Caribbean International: https://www.royalcaribbean.com/int/en/faq/questions/will-the-ship-wait-for-guests-on-a-shore-excursion
+
+### Royal Caribbean terminal check after a sailing change (换航次后上海和香港的皇家加勒比登船单怎么核)
+- **ID**: `cdx_t21.events_cruise_gba.rci_terminal` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: Royal Caribbean lists Wusongkou at 1 Baoyang Road, Baoshan in Shanghai and Kai Tak at 33 Shing Fung Road in Hong Kong. Verify your departure terminal in current documents and follow port signs.
+- **Summary (ZH)**: 皇家加勒比上海指南列宝山区宝杨路1号港区内吴淞口，须核航次文件及现场指引。香港指南列启德邮轮码头33 Shing Fung Road，亦须查船票对应客运楼。
+- **Actionable steps**:
+  - Confirm the new embarkation city
+  - Check the specific building
+- **Pitfalls / warnings**:
+  - 不将原靠港点当新出发楼
+- **Sources**:
+  - [S1] Royal Caribbean International: https://www.royalcaribbean.com/faq/questions/driving-directions-port-shanghai-china
+  - [S1] Royal Caribbean International: https://www.royalcaribbean.com/faq/questions/driving-directions-port-hong-kong-china
+
+### Equipment from Central to Cheung Chau (中环去长洲带设备箱在哪办货票)
+- **ID**: `cdx_t23.events_cruise_gba.central_goods` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hong_kong
+- **Summary (EN)**: On Sun Ferry from Central Pier 5 to Cheung Chau the exception is for hand cases or bags smaller than 32 inches wide, 23 high and 12 deep. Otherwise take the item to the freight office, use a freight sailing and store it in the designated area.
+- **Summary (ZH)**: 中环五码头往长洲，新渡轮列小于32英寸宽、23英寸高、12英寸深的手提箱袋例外。其余须带物品到货票售票处购货票，登船放指定载货区，先核可载货班次。
+- **Actionable steps**:
+  - Check freight markings
+  - Present the item at the freight desk
+- **Pitfalls / warnings**:
+  - 不推及其他公司
+- **Sources**:
+  - [S1] 新渡轮: https://www.sunferry.com.hk/cn/route-and-fare/timetable
+
+### Planning a train after the Cheung Chau ferry (长洲接铁路别只按高速船航时选车)
+- **ID**: `cdx_t23.events_cruise_gba.central_wait` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hong_kong
+- **Summary (EN)**: Seats on the Central Pier 5–Cheung Chau route are first come first served. If full wait for the next boat. Allow roughly 55–60 minutes on ordinary ferries or 35–40 on fast ones, subject to conditions.
+- **Summary (ZH)**: 中环五码头与长洲航线座位先到先得，满座须等下一班。普通渡轮约55至60分钟，高速船约35至40分钟，均受天气海况和交通影响。
+- **Actionable steps**:
+  - Check boat type and queues
+  - Budget separately for station transfer
+- **Pitfalls / warnings**:
+  - 不含前往铁路站及通关时间
+- **Sources**:
+  - [S1] 新渡轮: https://www.sunferry.com.hk/cn/route-and-fare/timetable
+
+### Cabin case on the ferry to HKIA (蛇口到香港机场随身箱按谁的尺寸)
+- **ID**: `cdx_t23.events_cruise_gba.hka_size` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hong_kong, shenzhen
+- **Summary (EN)**: HKIA’s connecting ferry hand baggage limit is 9 × 14 × 22 inches. Check remaining rules with the ferry or airline. A flight allowance alone is insufficient.
+- **Summary (ZH)**: 香港机场内地或澳门接驳船手提行李限9×14×22英寸以内。其余行李规定要向船公司或航司核实，不能单凭机票额度决定。
+- **Actionable steps**:
+  - Measure packed dimensions
+  - Ask about checked options if oversized
+- **Pitfalls / warnings**:
+  - 不适用于香港市区船
+- **Sources**:
+  - [S1] 香港国际机场: https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
+
+### HKKF freight schedules for Lamma piers (港九小轮载货班次两个南丫岛码头不同)
+- **ID**: `cdx_t23.events_cruise_gba.hkkf_cargo` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hong_kong
+- **Summary (EN)**: Central services to and from Yung Shue Wan and Peng Chau accept freight on selected sailings. Sok Kwu Wan lists all sailings, subject to operator acceptance.
+- **Summary (ZH)**: 港九小轮中环往返榕树湾及坪洲仅指定班次有货运。中环往返索罟湾列全部班次有货运，是否实际承运仍由公司决定。
+- **Actionable steps**:
+  - Choose the exact pier
+  - Check acceptance before travel
+- **Pitfalls / warnings**:
+  - 不代表可在两码头间无缝转运
+- **Sources**:
+  - [S1] Hong Kong & Kowloon Ferry: https://hkkf.com.hk/en/notes-to-ferry-passengers-2/
+
+### Testing a long case on HKKF (港九小轮长条箱怎样判断免费)
+- **ID**: `cdx_t23.events_cruise_gba.hkkf_case` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hong_kong
+- **Summary (EN)**: One case per person up to 60 cm long, 30 cm wide and 80 cm high is free. Excess volume or any over-limit side triggers freight rules. Abnormal or heavy goods may be refused.
+- **Summary (ZH)**: 港九小轮每名乘客免费带一只不超过60厘米长、30厘米宽、80厘米高的箱子。体积或任一边超标准按货运表处理，异常尺寸或重货可拒运。
+- **Actionable steps**:
+  - Measure each side
+  - Confirm freight acceptance at the pier
+- **Pitfalls / warnings**:
+  - 不按三边和折算
+- **Sources**:
+  - [S1] Hong Kong & Kowloon Ferry: https://hkkf.com.hk/en/notes-to-ferry-passengers-2/
+
+### MSC total luggage in a shared cabin (MSC多人同舱超件能现场加钱吗)
+- **ID**: `cdx_t23.events_cruise_gba.msc_cabin` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: MSC lists two suitcases and two hand bags per person, each hand bag up to 56 × 45 × 25 cm and 23 kg. The shared cabin cap is eight items and 100 kg. Ask about separate paid freight at booking. Excess is refused at check-in.
+- **Summary (ZH)**: MSC国际指南每人最多两只托运箱和两件手提，手提每件不超56×45×25厘米且不超23公斤。同舱全员合计上限8件及100公斤，超额值船不收，订票时向船方或代理询另付费货运。
+- **Actionable steps**:
+  - Count per person
+  - Total all cabin bags
+- **Pitfalls / warnings**:
+  - 船票另列限制须核
+- **Sources**:
+  - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/luggage
+
+### Fragile goods and MSC bag labels (MSC托运前把哪些东西和箱子分开)
+- **ID**: `cdx_t23.events_cruise_gba.msc_fragile` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: MSC requires fragile, personal or valuable items in hand luggage. Delivery generally runs late afternoon to early evening. Label each checked bag with name, ship, cabin number, departure date and port.
+- **Summary (ZH)**: MSC要求易碎、私人或贵重物品只作手提，客舱行李通常下午晚些至傍晚才送到。交运前每件标姓名、船名、舱号、开航日期和港口。
+- **Actionable steps**:
+  - Separate breakables and essentials
+  - Check every label
+- **Pitfalls / warnings**:
+  - 不保证送达时间
+- **Sources**:
+  - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/luggage
+  - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/embarkation
+
+### MSC self-assist before a train (MSC停稳后能马上自行拖箱赶车吗)
+- **ID**: `cdx_t23.events_cruise_gba.msc_leave` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: Carry all bags yourself and wait for local clearance. MSC says disembarkation generally starts about an hour after arrival, subject to operations. Vacating the cabin is separate.
+- **Summary (ZH)**: MSC自助离船须自己携全部行李，待当地主管部门放行。通常约抵达一小时后开始，受口岸运作影响，提前腾房不等于能下船。
+- **Actionable steps**:
+  - Check release announcements
+  - Allow flexibility for transport
+- **Pitfalls / warnings**:
+  - 不作固定接车时间
+- **Sources**:
+  - [S1] MSC Cruises: https://www.msccruises.com/int/faq/disembarkation
+
+### Wheelchair help and Royal Caribbean early departure (皇家加勒比离船要轮椅协助能否选自提早走)
+- **ID**: `cdx_t23.events_cruise_gba.rci_access` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: The Singapore guide requires keeping bags overnight and carrying them yourself for early departure, with no wheelchair assistance. Regular departure uses assigned timing and baggage service. Confirm support separately.
+- **Summary (ZH)**: 皇家加勒比新加坡指南自助早离须前夜行李留房、自行带走，不提供轮椅协助。常规离船使用行李服务及分配的离船时间，有协助需要须提前向船方核实。
+- **Actionable steps**:
+  - Arrange help first
+  - Handle bags according to the confirmed option
+- **Pitfalls / warnings**:
+  - 不保证常规协助自动安排
+- **Sources**:
+  - [S1] Royal Caribbean Singapore: https://www.royalcaribbean.com/sgp/en/faq/questions/what-is-the-difference-between-self-assist-and-regular-departure
+
+### Finding Royal Caribbean bags after regular departure (皇家加勒比常规离船按什么号码找箱子)
+- **ID**: `cdx_t23.events_cruise_gba.rci_collect` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: For standard departure tag bags outside the cabin by the specified time the night before. Keep passports, flight tickets and valuables. Wait for your number, leave with SeaPass and find the area matching the luggage tag number.
+- **Summary (ZH)**: 皇家加勒比常规离船按指定时间前夜挂签放舱门外，随身留证件机票贵重物。次日等叫号，携SeaPass离船，按行李牌号码去对应领取区。
+- **Actionable steps**:
+  - Keep tag details
+  - Follow port checks after collection
+- **Pitfalls / warnings**:
+  - 码头现场程序优先
+- **Sources**:
+  - [S1] Royal Caribbean Singapore: https://www.royalcaribbean.com/sgp/en/faq/questions/what-is-the-difference-between-self-assist-and-regular-departure
+
+### An MSC suitcase on the Hong Kong high-speed train (邮轮箱子合规也要再算跨境高铁尺寸)
+- **ID**: `cdx_t23.events_cruise_gba.ship_rail_size` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hong_kong
+- **Summary (EN)**: MSC lists 90 × 75 × 43 cm and 23 kg per checked case, subject to ticket. Hong Kong high-speed rail allows an ordinary adult 20 kg total, 130 cm combined per item and no check-in.
+- **Summary (ZH)**: MSC国际指南单个托运箱不超过90×75×43厘米、23公斤，仍看船票。港铁跨境高铁成人普通行李合计20公斤，每件三边和不超130厘米，无托运。
+- **Actionable steps**:
+  - Weigh all and measure each
+  - Arrange separate delivery in advance
+- **Pitfalls / warnings**:
+  - 仅比较普通箱，不含辅助用具
+- **Sources**:
+  - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/luggage
+  - [S1] 港铁高速铁路: https://www.highspeed.mtr.com.hk/sc/guide/carriage-of-luggage.html
+
+### Family lane at West Kowloon after the ferry (轮渡转西九龙二等座带娃可用哪个优先通道)
+- **ID**: `cdx_t23.events_cruise_gba.wk_priority` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hong_kong
+- **Summary (EN)**: Passengers with babies or children can use the B1 priority lane for identity, ticket, baggage and security checks. Second class is not listed for the B3 lounge. B1 verification closes 30 minutes before departure. Allow extra time with passports.
+- **Summary (ZH)**: 西九龙站B1优先通道涵盖带婴幼儿或儿童旅客，可办实名验票及行李安检。B3贵宾室的席别清单不含二等座。B1实名验票于开车前30分钟停止，持护照须额外留时。
+- **Actionable steps**:
+  - Ask for priority on B1
+  - Allow for both border checks
+- **Pitfalls / warnings**:
+  - 不免边检
+- **Sources**:
+  - [S1] 港铁高速铁路: https://www.highspeed.mtr.com.hk/en/services-facilities/station-facilities.html
+  - [S1] 港铁高速铁路: https://www.highspeed.mtr.com.hk/en/guide/process-departure.html
+
+### Jumbo lockers before a Kai Tak pickup (启德大号柜放不下，哪里另列特大柜)
+- **ID**: `cdx_t25.events_cruise_gba.kt_locker` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hong_kong
+- **Summary (EN)**: Ground floor near Exit Hall lists small, large and jumbo lockers. Upstairs Atrium A lists large, B medium and large. Charges run in four-hour blocks or parts thereof.
+- **Summary (ZH)**: 启德客运楼地面层近出口大堂列小、大及特大柜。一楼A中庭列大柜，B中庭列中及大柜，按每4小时或不足4小时一段计价。
+- **Actionable steps**:
+  - Measure the bag
+  - Check price and collection time
+- **Pitfalls / warnings**:
+  - 按现场运营方价格和空柜为准
+- **Sources**:
+  - [S1] Kai Tak Cruise Terminal: https://www.kaitakcruiseterminal.com.hk/passenger-info/
+
+### Ferry days from North Point to Kai Tak (北角乘船去启德邮轮码头要选哪一天)
+- **ID**: `cdx_t25.events_cruise_gba.kt_pier` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hong_kong
+- **Summary (EN)**: The listed ferry runs North Point via Kwun Tong to adjacent Kai Tak Runway Park Pier on weekends and public holidays only. Check bus 22S from Kai Tak MTR or AIRSIDE on ordinary weekdays.
+- **Summary (ZH)**: 启德港方列北角经观塘到相邻的启德跑道公园码头，只在周六、周日和公众假期运行。普通工作日可查启德港铁站或AIRSIDE往邮轮码头22S。
+- **Actionable steps**:
+  - Check the day type
+  - Allow time from the park pier
+- **Pitfalls / warnings**:
+  - 核实时航班，非邮轮靠泊位直达
+- **Sources**:
+  - [S1] Kai Tak Cruise Terminal: https://www.kaitakcruiseterminal.com.hk/about-us/getting-here/
+
+### Kai Tak weekday taxi fallback (启德平日早上下船排不到出租车怎么办)
+- **ID**: `cdx_t25.events_cruise_gba.kt_taxi` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: hong_kong
+- **Summary (EN)**: The taxi area is in front of the terminal. Supply can be tight on weekday mornings. Check available free or paid shuttles and transfer onward to a taxi, MTR or bus.
+- **Summary (ZH)**: 启德邮轮码头出租车上下客在客运楼前。码头提示离船时尤其工作日上午供应有限，可查当日免费或付费接驳后转的士、港铁或巴士。
+- **Actionable steps**:
+  - Check the front queue
+  - Read the ship-day transport notice
+- **Pitfalls / warnings**:
+  - 不保证有免费车或即时派车
+- **Sources**:
+  - [S1] Kai Tak Cruise Terminal: https://www.kaitakcruiseterminal.com.hk/about-us/getting-here/
+  - [S1] Kai Tak Cruise Terminal: https://www.kaitakcruiseterminal.com.hk/passenger-info/
+
+### Weekend 20A departures from Kai Tak to West Kowloon (启德周末下船转西九龙不要倒看首班)
+- **ID**: `cdx_t25.events_cruise_gba.kt_wk` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: hong_kong
+- **Summary (EN)**: The terminal lists weekend and public holiday 20A starts at 08:00 from the pier versus 05:40 from West Kowloon. Ordinary weekday departures from the pier start at 06:45. Check Citybus updates.
+- **Summary (ZH)**: 港方20A指南周六日及公众假期从启德邮轮码头首班8时，反向西九龙高铁站首班5时40分。周一至五通常由码头6时45分起，出发前核城巴当日调整。
+- **Actionable steps**:
+  - Check direction
+  - Plan an alternative for early trains
+- **Pitfalls / warnings**:
+  - 不是抵达时刻，另留实名和通关
+- **Sources**:
+  - [S1] Kai Tak Cruise Terminal: https://www.kaitakcruiseterminal.com.hk/about-us/getting-here/
+
+### MSC clothes irons versus hair irons (MSC衣物熨斗与直发夹是否一样处理)
+- **ID**: `cdx_t25.events_cruise_gba.msc_heat` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: MSC prohibits clothes irons and kettles and warns of confiscation without return. Hairdryers, hair irons and straighteners are listed exceptions.
+- **Summary (ZH)**: MSC禁带衣物熨斗、电水壶等加热物品，港口安检可没收且不退还。吹风机、烫发器、直发夹列为例外。
+- **Actionable steps**:
+  - Remove banned appliances
+  - Check specific devices with the line
+- **Pitfalls / warnings**:
+  - 仍须符合港方及航次规定
+- **Sources**:
+  - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/luggage
+
+### Carrying a drone versus flying it on MSC (MSC带上船的无人机能否在港口试飞)
+- **ID**: `cdx_t25.events_cruise_gba.msc_tender` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: MSC permits carriage with safe cabin storage but prohibits onboard use. Off the ship, consider use only outside port areas where lawful and with all required permissions.
+- **Summary (ZH)**: MSC允许携带无人机但要求妥存舱房，严禁船上使用。船外也须在港区以外且当地允许并具备所需许可方可考虑使用。
+- **Actionable steps**:
+  - Store the device
+  - Check local authority requirements
+- **Pitfalls / warnings**:
+  - 船公司运输政策不证明可入境或当地准飞
+- **Sources**:
+  - [S1] MSC Cruises: https://www.msccruises.com/int/manage-booking/before-you-go/luggage
+
+### Retrieving an item held by Royal Caribbean (皇家加勒比安检暂扣后如何找回可领物品)
+- **ID**: `cdx_t25.events_cruise_gba.rci_hold` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai, hong_kong
+- **Summary (EN)**: Suspected items trigger onboard security screening. Keep the prohibited item receipt. For items eligible for return present it on departure day at the designated location, which varies by port.
+- **Summary (ZH)**: 皇家加勒比对疑含禁带物的行李由船上安保复检，需要扣留时发放禁带物收据。按该处理程序可领回物品须在离船日持首日收据到指定区域，位置因港而异。
+- **Actionable steps**:
+  - Ask ship security
+  - Keep the receipt and verify pickup
+- **Pitfalls / warnings**:
+  - 不保证所有物品均可返还
+- **Sources**:
+  - [S1] Royal Caribbean International: https://www.royalcaribbean.com/faq/questions/prohibited-items-security-screening-failure
+
+### Arranging a vehicle from Tianjin Cruise Home Port (东疆离船去景点要预约哪种车辆服务)
+- **ID**: `cdx_t25.events_cruise_gba.tj_vehicle` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29
+- **Cities**: tianjin
+- **Summary (EN)**: The Tianjin passenger transport operator and port announced bookable vehicle and tour services online or by phone for city pickups, port transfers and direct sightseeing trips.
+- **Summary (ZH)**: 天津市交通客运有限公司与母港公布邮轮旅客专属车辆租赁及旅游地接，可经线上平台或电话预约。公布场景有市区上门接送、港口点对点接驳和景点直达。
+- **Actionable steps**:
+  - Confirm booking channel with port
+  - Obtain pickup location and terms
+- **Pitfalls / warnings**:
+  - 不证明现场可自驾取车，未核具体车位
+- **Sources**:
+  - [S1] 天津东疆综合保税区: https://www.dongjiang.gov.cn/contents/40/23953.html
+
+### Who arranges a booked pickup at Wusongkou? (吴淞口预约车接客码谁来办)
+- **ID**: `cdx_t25.events_cruise_gba.wsk_code` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai
+- **Summary (EN)**: The sailing passenger follows in-port pickup instructions with the daily code. For private or app pickups select the actual terminal after scanning and follow signs to P1 or P4.
+- **Summary (ZH)**: 吴淞口私家或网约车接客由乘船旅客按港内指示申请，密码每日更新，按航站楼去P1或P4。T1与T2流程相同，扫码后选择本人所在航站楼。
+- **Actionable steps**:
+  - Find reservation signs inside port
+  - Agree on terminal and lot with driver
+- **Pitfalls / warnings**:
+  - 未据图猜固定对应车场
+- **Sources**:
+  - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20260113/be65867570ca4d8489f76b71e1e44180.html
+  - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20251230/ff82c8ef7dcb499e9e1b56eba8364b9c.html
+
+### After passport control at Wusongkou, a bag is missing (吴淞口已办入境，少一箱该先找谁)
+- **ID**: `cdx_t25.events_cruise_gba.wsk_customs` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai
+- **Summary (EN)**: Have cruise ticket and passport ready for entry checks. Collect by tag colour or number and report missing items promptly. Customs and truthful declarations still come before ground transport.
+- **Summary (ZH)**: 吴淞口入境检查备船票和护照，之后按行李条颜色或编号找箱，丢失及时联系工作人员。取件后仍有海关检查，如实申报配合检查后再乘车离港。
+- **Actionable steps**:
+  - Report at reclaim
+  - Complete customs as directed
+- **Pitfalls / warnings**:
+  - 不承诺赔偿或放行
+- **Sources**:
+  - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20260113/be65867570ca4d8489f76b71e1e44180.html
+
+### Drop-off versus pickup at Wusongkou (吴淞口送客和返程接客能去同一停车场吗)
+- **ID**: `cdx_t25.events_cruise_gba.wsk_drop` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai
+- **Summary (EN)**: Show the cruise ticket for private or app drop-off, use P2 or P3 as directed and leave promptly. Pickup uses P1 or P4 by terminal.
+- **Summary (ZH)**: 吴淞口私家车和网约车送客凭船票进港，按指示进P2或P3即停即走。接客另按航站楼去P1或P4。
+- **Actionable steps**:
+  - Have the ticket ready
+  - Use drop-off signs
+- **Pitfalls / warnings**:
+  - 不作长期停车位
+- **Sources**:
+  - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20251230/ff82c8ef7dcb499e9e1b56eba8364b9c.html
+  - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20260113/be65867570ca4d8489f76b71e1e44180.html
+
+### Overnight parking outside Wusongkou (吴淞口租车过夜和返程取车怎么衔接)
+- **ID**: `cdx_t25.events_cruise_gba.wsk_overnight` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
+- **Cities**: shanghai
+- **Summary (EN)**: No overnight passenger parking in port. The guide lists Shanghai Sea World at 60 Wusongkou Road for overnight parking. The free outbound shuttle lists Sea World and Baoyang Road metro station.
+- **Summary (ZH)**: 吴淞口港区内不提供过夜停车，指南列港外吴淞口路60号上海海上世界停车场可过夜。回程港内免费离港接驳列海上世界及地铁3号线宝杨路站两处下客。
+- **Actionable steps**:
+  - Confirm dates with parking staff
+  - Use the Sea World stop on return
+- **Pitfalls / warnings**:
+  - 不保证有位，非租车还车点证明
+- **Sources**:
+  - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20251230/ff82c8ef7dcb499e9e1b56eba8364b9c.html
+  - [S1] 上海市政府: https://www.shanghai.gov.cn/nw17239/20260113/be65867570ca4d8489f76b71e1e44180.html
 
 ### Bridge shuttle, refund after collecting a printed ticket (金巴网购票已扫码出票，能在公众号直接退吗)
 - **ID**: `cdx_t7.events_cruise_gba.bridge-shuttle-issued-refund` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-29

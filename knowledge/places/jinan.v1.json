@@ -68,6 +68,1044 @@
       }
     },
     {
+      "id": "pl_jn_jinan_mixc",
+      "city": "jinan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "济南万象城（CBD核心高端商业综合体）",
+      "name_en": "The MixC Jinan (CBD Flagship Shopping Mall)",
+      "aliases_zh": [
+        "华润中心济南万象城",
+        "经十路万象城"
+      ],
+      "aliases_en": [
+        "MixC Jinan",
+        "CR Land MixC Jinan"
+      ],
+      "address_zh": "山东省济南市历下区经十路中央商务区（济南万象城）",
+      "address_en": "Jingshi Road CBD Core, Lixia District, Jinan, Shandong",
+      "address_source": null,
+      "district_zh": "历下区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://jnbusiness.jinan.gov.cn/col/col41128/art/2026/art_18f9bb75b7094bef954dbdeb6b877499.html",
+          "https://www.jinan.gov.cn/col/col118356/art/2026/art_6d76f9b2b2034c4a984b9905ba0886d5.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://jnbusiness.jinan.gov.cn/col/col41128/art/2026/art_18f9bb75b7094bef954dbdeb6b877499.html",
+        "https://www.cnr.cn/sd/ksd/20230331/t20230331_526201899.shtml",
+        "https://www.jinan.gov.cn/col/col118356/art/2026/art_6d76f9b2b2034c4a984b9905ba0886d5.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "济南东部CBD大型高端商业综合体与首店聚集地",
+      "intro_short_en": "Major luxury mall and first-store destination in Jinan's Eastern CBD.",
+      "intro_long_zh": "坐落于济南市历下区经十路中央商务区的华润万象城，是济南东部最具代表性的大型现代化高端商业综合体，汇聚国际名品、潮流首店、运动生活方式及多元餐饮，毗邻山东博物馆片区，方便安排文化与购物联动行程。",
+      "intro_long_en": "Located along Jingshi Road in Jinan's Eastern CBD (Lixia District), MixC Jinan is a flagship modern luxury mall anchoring international fashion, brand first-stores, lifestyle retail, and dining—conveniently paired with nearby Shandong Museum.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jinan_mixc); 济南市商务局2026年5月报道、央广网与济南市政府离境退税指引核实经十路CBD区位与商业地位"
+      }
+    },
+    {
+      "id": "pl_jn_jinan_parc_66",
+      "city": "jinan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "济南恒隆广场（省级智慧商店与离境退税商圈）",
+      "name_en": "Parc 66 Jinan (Flagship Mall & Tax-Refund Hub)",
+      "aliases_zh": [
+        "恒隆广场济南",
+        "泉城路恒隆广场"
+      ],
+      "aliases_en": [
+        "Parc 66",
+        "Hang Lung Plaza Jinan"
+      ],
+      "address_zh": "山东省济南市历下区泉城路188号",
+      "address_en": "No. 188 Quancheng Road, Lixia District, Jinan, Shandong",
+      "address_source": "official",
+      "district_zh": "历下区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.hanglung.com/zh-cn/properties/mainland-properties/jinan/parc-66",
+          "https://jnbusiness.jinan.gov.cn/col117356/art/2025/art_117356_33261.html",
+          "https://www.jinan.gov.cn/col/col118356/art/2026/art_6d76f9b2b2034c4a984b9905ba0886d5.html"
+        ]
+      },
+      "official_url": "https://www.hanglung.com/zh-cn/properties/mainland-properties/jinan/parc-66",
+      "sources": [
+        "https://www.hanglung.com/zh-cn/properties/mainland-properties/jinan/parc-66",
+        "https://jnbusiness.jinan.gov.cn/col117356/art/2025/art_117356_33261.html",
+        "https://www.jinan.gov.cn/col/col118356/art/2026/art_6d76f9b2b2034c4a984b9905ba0886d5.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体营业时间以商场当日公告为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泉城路旗舰高端购物中心，汇聚350间品牌与首店",
+      "intro_short_en": "Flagship Quancheng Road mall with 350 stores in Jinan's smart shopping zone.",
+      "intro_long_zh": "坐落于济南市历下区泉城路188号的恒隆地产旗舰商场，总楼面面积逾17万平方米，汇聚350间国际名品、潮流服饰、环球美食与影院店铺，入选山东省级智慧商店试点，自2023年起全面采用可再生能源运营。",
+      "intro_long_en": "Located at No. 188 Quancheng Road in Lixia District, Hang Lung's Parc 66 spans over 171,000 sqm with 350 international fashion, flagship, and dining outlets. Recognized as a Shandong smart-store pilot, it has operated on 100% renewable electricity since 2023.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jinan_parc_66); 恒隆地产官网核实泉城路188号、171,074平方米与350间商铺，济南市商务局与市政府12345核实智慧商圈与离境退税规则"
+      }
+    },
+    {
+      "id": "pl_jn_jinan_shandong_grand_theatre",
+      "city": "jinan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "山东省会大剧院",
+      "name_en": "Shandong Grand Theatre",
+      "aliases_zh": [
+        "保利·山东省会大剧院",
+        "省会大剧院"
+      ],
+      "aliases_en": [
+        "Poly Shandong Grand Theatre",
+        "Shandong Provincial Capital Grand Theatre"
+      ],
+      "address_zh": "山东省济南市槐荫区腊山河东路片区（山东省会大剧院）",
+      "address_en": "Lashanhe East Road Area, Huaiyin District, Jinan, Shandong",
+      "address_source": null,
+      "district_zh": "槐荫区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jinan.gov.cn/col1812/art/2026/art_1812_5050603.html",
+        "https://jnwl.jinan.gov.cn/col83955/art/2023/art_83955_4780360.html",
+        "https://www.jinan.gov.cn/col/col120017/csrl/art/2025/art_149e3c6ed32c4b1181dcb5e37425e7e6.html",
+        "https://www.news.cn/photo/2023-03/29/c_1129474533_2.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距印象济南·泉世界步行可达。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "济南西部标志性省级演艺场馆，常演交响、舞剧与戏曲",
+      "intro_short_en": "Flagship Poly-managed performing arts venue in western Jinan for opera & symphonies.",
+      "intro_long_zh": "坐落于槐荫区西部文化艺术片区的保利·山东省会大剧院，设有歌剧厅、音乐厅等高规格演出厅堂，常年承办国内外乐团新年音乐会、精品舞剧、话剧、杂技展演及山东地方戏曲演出，是泉城核心高雅艺术地标。",
+      "intro_long_en": "Located in Huaiyin District's western cultural precinct, Poly Shandong Grand Theatre houses an opera hall and concert hall hosting international philharmonic concerts, dance dramas, plays, acrobatics showcases, and Shandong regional opera performances.",
+      "booking": "required",
+      "booking_channel_zh": "保利·山东省会大剧院官方渠道及大麦、猫眼按演出场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jinan_shandong_grand_theatre); 济南市人民政府2025-2026城市日历与文旅通报、济南市文旅局及新华网核实歌剧厅及交响戏曲排期"
+      }
+    },
+    {
+      "id": "pl_jn_jinan_shandong_handcraft_center",
+      "city": "jinan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "山东手造展示体验中心",
+      "name_en": "Shandong Handcraft Exhibition & Experience Center",
+      "aliases_zh": [
+        "山东手造中心",
+        "泉城路山东手造体验中心"
+      ],
+      "aliases_en": [
+        "Shandong Intangible Heritage Craft Center Jinan"
+      ],
+      "address_zh": "山东省济南市历下区泉城路核心商圈（山东手造展示体验中心）",
+      "address_en": "Quancheng Road Commercial Core, Lixia District, Jinan, Shandong",
+      "address_source": null,
+      "district_zh": "历下区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jinan.gov.cn/col22232/art/2024/art_22232_4987571.html",
+        "https://www.news.cn/travel/20230206/5f5beb64370b4522b20c7cba3a225a9a/c.html",
+        "https://www.cnr.cn/sd/yw/20230324/t20230324_526193666.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泉城路省级官方非遗手造展销与工美文创体验中心",
+      "intro_short_en": "Official provincial craft center on Quancheng Rd selling Shandong heritage art.",
+      "intro_long_zh": "位于济南泉城路核心商圈的山东手造展示体验中心，设有山东工美手造商店、齐鲁风韵展厅及沿黄九省特色手造展销空间，常年举办非遗手造大集与国际文化交流体验，是选购正品齐鲁工艺文创的官方直营平台。",
+      "intro_long_en": "Located on Quancheng Road, the Shandong Handcraft Exhibition & Experience Center houses Shandong Arts & Crafts retail shops, Qilu heritage galleries, and artisan works from nine Yellow River provinces—an official destination for authentic regional craft souvenirs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jinan_shandong_handcraft_center); 济南市人民政府官网2024外事参访报道、新华网与央广网核实山东工美手造商店及齐鲁风韵展厅"
+      }
+    },
+    {
+      "id": "pl_jn_jinan_shandong_provincial_hospital_intl",
+      "city": "jinan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "山东省立医院国际医疗部（三甲涉外就医导航）",
+      "name_en": "Shandong Provincial Hospital International Medical Dept",
+      "aliases_zh": [
+        "山东第一医科大学附属省立医院国际医疗部",
+        "山东省立医院国际特需门诊"
+      ],
+      "aliases_en": [
+        "Shandong Provincial Hospital International Clinic"
+      ],
+      "address_zh": "山东省济南市槐荫区经五纬七路324号",
+      "address_en": "No. 324 Jingwu Weiqi Road, Huaiyin District, Jinan, Shandong",
+      "address_source": "official",
+      "district_zh": "槐荫区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.sph.com.cn/Html/Departments/Main/Detail_532.html"
+        ]
+      },
+      "official_url": "https://www.sph.com.cn/Html/Departments/Main/Detail_532.html",
+      "sources": [
+        "https://www.sph.com.cn/Html/Departments/Main/Detail_532.html",
+        "https://www.sph.com.cn/Html/Hospitals/Main/Description.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息，严守无诊疗与用药建议红线；医院另设奥体院区，预约国际特需门诊请先通过医院官网或热线0531-87938911（07:00-22:00）确认就诊楼栋。",
+      "subcategory": "visitor_center",
+      "hours_zh": "国际特需门诊周一至周五 08:00-11:30，13:30-17:00；病房24小时值班",
+      "hours_source": null,
+      "intro_short_zh": "三甲公立医院英语国际医疗部导航（支持商保，急救120）",
+      "intro_short_en": "Grade-3A English international clinic with insurer direct billing; dial 120 in crisis.",
+      "intro_long_zh": "山东第一医科大学附属省立医院（山东省立医院）为省级三级甲等综合医院（经五纬七路324号，电话0531-87938911）。国际医疗部面向外籍人士提供预约门诊、英语沟通护理及招商信诺/MSH/友邦等商保直付；危急情况直拨120。",
+      "intro_long_en": "Shandong Provincial Hospital (No. 324 Jingwu Weiqi Rd; phone 0531-87938911) is a top Grade-3A public hospital. Its International Medical Department provides appointment clinics (Mon–Fri 08:00–11:30, 13:30–17:00), English-speaking staff, and direct billing with Cigna, MSH, and AIA. Dial 120 for emergencies.",
+      "services_zh": "国家三甲公立医院英语国际医疗部预约导航、多语种护理与国际商保直付指引；急救请直拨120",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jinan_shandong_provincial_hospital_intl); 山东省立医院官网国际医疗部专页与医院概况页直接核实三甲资质、经五纬七路324号、门诊时间、英语护理与商保直付；严守医疗红线"
+      }
+    },
+    {
+      "id": "pl_jn_jinan_sunac_land",
+      "city": "jinan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "济南融创乐园（济南融创文旅城）",
+      "name_en": "Jinan Sunac Land (Sunac Cultural Tourism City)",
+      "aliases_zh": [
+        "济南融创文旅城",
+        "融创乐园"
+      ],
+      "aliases_en": [
+        "Sunac Land Jinan"
+      ],
+      "address_zh": "山东省济南市历城区经十东路片区（济南融创文旅城）",
+      "address_en": "Jingshi East Road Area, Licheng District, Jinan, Shandong",
+      "address_source": null,
+      "district_zh": "历城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jinan.gov.cn/col/col1812/art/2026/art_04a0941744eb4f7ab5527a67bd54c327.html",
+        "https://www.cnr.cn/sd/zt/qsxqfjjn/gdxw/20250505/t20250505_527159038.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "济南东部大型综合主题乐园，集游乐设施与实景演艺",
+      "intro_short_en": "Large eastern Jinan theme park pairing thrill rides with live cultural shows.",
+      "intro_long_zh": "位于历城区东部文旅消费圈的济南融创文旅城核心园区，集大型游乐设施、三大主题街区、节庆巡游与大型国风实景演艺于一体，并与室内融创海世界、商业综合体联动，适合亲子家庭与夜间娱乐体验。",
+      "intro_long_en": "Anchoring eastern Jinan's Licheng District leisure belt, Jinan Sunac Land combines thrill rides, themed streets, seasonal parades, and large-scale live cultural shows alongside an indoor aquarium and mall for family and evening entertainment.",
+      "booking": "recommended",
+      "booking_channel_zh": "济南融创文旅城官方小程序及现场售票处购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jinan_sunac_land); 济南市人民政府2026年10月文旅通报与央广网2025年报道核实融创乐园主题街区与实景秀在营状态"
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w11s_beiyuan_jd",
+      "city": "jinan",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "京东五星电器济南北园大街分公司",
+      "name_en": "JD Five Star Appliances, Beiyuan Street",
+      "aliases_zh": [
+        "京东五星电器集团济南有限公司北园大街分公司"
+      ],
+      "aliases_en": [],
+      "address_zh": "济南市天桥区北园大街451号4幢1至3层",
+      "address_en": "1F–3F, Building 4, 451 Beiyuan Street, Tianqiao District, Jinan",
+      "address_source": "official",
+      "district_zh": "天桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.jinan.gov.cn/col/col108330/art/2026/art_14f857cade82435ca64a392058ac54b1.html",
+        "https://zwfw.jinan.gov.cn/col127765/art/2025/art_127765_4799628.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "京东五星电器北园大街店在451号4幢一至三层。",
+      "intro_short_en": "JD Five Star occupies floors 1–3 of Building 4 at 451 Beiyuan Street.",
+      "intro_long_zh": "京东五星电器北园大街店在451号4幢一至三层。与泉城路店分开列名，按实际购货门店核对申请。",
+      "intro_long_en": "JD Five Star occupies floors 1–3 of Building 4 at 451 Beiyuan Street. The Quancheng Road shop has a separate listing. Check your purchase against the correct branch.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w11s_jiayuan_hualian",
+      "city": "jinan",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "济南华联家园超市",
+      "name_en": "Jinan Hualian Jiayuan Supermarket",
+      "aliases_zh": [
+        "济南华联家园超市有限责任公司"
+      ],
+      "aliases_en": [],
+      "address_zh": "济南市市中区济微路92号",
+      "address_en": "No. 92 Jiwei Road, Shizhong District, Jinan",
+      "address_source": "official",
+      "district_zh": "市中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.jinan.gov.cn/col/col108330/art/2026/art_14f857cade82435ca64a392058ac54b1.html",
+        "https://zwfw.jinan.gov.cn/col127765/art/2025/art_127765_4799628.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "济微路92号的华联家园超市在市中区。",
+      "intro_short_en": "Hualian Jiayuan Supermarket is at 92 Jiwei Road in Shizhong.",
+      "intro_long_zh": "济微路92号的华联家园超市在市中区。核对店名中的「家园」，不能凭同品牌标识确定购物篮内物品资格。",
+      "intro_long_en": "Hualian Jiayuan Supermarket is at 92 Jiwei Road in Shizhong. Look for 家园 in the store name. Ask which goods qualify before checkout.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w11s_luoyuan_inzone",
+      "city": "jinan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "济南银座商城一楼退税服务台",
+      "name_en": "Inzone Refund Desk, Luoyuan Street",
+      "aliases_zh": [
+        "山东银座商城股份有限公司"
+      ],
+      "aliases_en": [],
+      "address_zh": "济南市历下区泺源大街66号银座商城一楼服务台",
+      "address_en": "No. 66 Luoyuan Street, Lixia District, Jinan",
+      "address_source": "official",
+      "district_zh": "历下区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5248613/content.html",
+        "https://english.jinan.gov.cn/col/col108330/art/2026/art_14f857cade82435ca64a392058ac54b1.html",
+        "https://zwfw.jinan.gov.cn/col127765/art/2025/art_127765_4799628.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泺源大街银座商城一楼服务台有即买即退办理记录。",
+      "intro_short_en": "Tax staff reported instant refunds on level 1 of Inzone on Luoyuan Street.",
+      "intro_long_zh": "泺源大街银座商城一楼服务台有即买即退办理记录。用66号定位，与经十路玉函店分开核对。",
+      "intro_long_en": "Tax staff reported instant refunds on level 1 of Inzone on Luoyuan Street. Use number 66 and distinguish it from the Yuhan branch on Jingshi Road.",
+      "services_zh": "泺源大街银座商城一楼服务台有即买即退办理记录。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w11s_parc_xiaomi",
+      "city": "jinan",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "小米之家济南第一分公司（恒隆广场）",
+      "name_en": "Xiaomi Home, Jinan No. 1 Branch",
+      "aliases_zh": [
+        "小米之家商业有限公司济南第一分公司"
+      ],
+      "aliases_en": [],
+      "address_zh": "济南市历下区泉城路188号济南恒隆广场302/303",
+      "address_en": "Jinan Parc 66, No. 188 Quancheng Road, Lixia District, Jinan",
+      "address_source": "official",
+      "district_zh": "历下区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.jinan.gov.cn/col/col108330/art/2026/art_14f857cade82435ca64a392058ac54b1.html",
+        "https://zwfw.jinan.gov.cn/col127765/art/2025/art_127765_4799628.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "泉城路188号恒隆广场302、303铺位的小米之家。",
+      "intro_short_en": "Find Xiaomi Home at units 302 and 303 in Jinan Parc 66.",
+      "intro_long_zh": "泉城路188号恒隆广场302、303铺位的小米之家。核对济南第一分公司开票主体，买手机前先问所选型号。",
+      "intro_long_en": "Find Xiaomi Home at units 302 and 303 in Jinan Parc 66. Check the Jinan No. 1 Branch seller name and ask about the specific phone model before paying.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w15t_rainbow_lockers",
+      "city": "jinan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "济南西站彩虹岗旁黄色自助寄存柜",
+      "name_en": "Jinan West Yellow Lockers by the Rainbow Booth",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "济南西站东广场彩虹岗服务岗亭旁黄色自助寄存柜",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://jnjtj.jinan.gov.cn/col/col15131/art/2026/art_eb5d158c86c5474c81b551b7e99eec59.html",
+      "sources": [
+        "https://jnjtj.jinan.gov.cn/col/col15131/art/2026/art_eb5d158c86c5474c81b551b7e99eec59.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在东广场找黄色自助柜，扫码核对格口及费用。",
+      "intro_short_en": "Look for the yellow self-service lockers beside the east plaza booth.",
+      "intro_long_zh": "在东广场找黄色自助柜，扫码核对格口及费用。铁路出站后使用，价格按现场公示。取件前核对可用时间。",
+      "intro_long_en": "Look for the yellow self-service lockers beside the east plaza booth. After exiting rail gates, scan at the locker and check fees and collection time.",
+      "services_zh": "在东广场找黄色自助柜，扫码核对格口及费用。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w21r_cityhall",
+      "city": "jinan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "济南市出入境接待大厅",
+      "name_en": "Jinan Municipal Exit-Entry Reception Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "济南市高新区舜华西路777号",
+      "address_en": "777 Shunhua West Road, High-tech Zone, Jinan",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jinan.gov.cn/col/col118356/art/2026/art_e035bc696e524bbbaea914723a6f1d74.html",
+        "https://en.nia.gov.cn/n167/n262/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "济南市级出入境接待点，可按大厅名称核对预约。",
+      "intro_short_en": "Municipal exit-entry hall for appointments naming the city office.",
+      "intro_long_zh": "济南市级出入境接待点，可按大厅名称核对预约。预约标有区分局的先核对所属大厅，咨询监督本地电话85081088。",
+      "intro_long_en": "Municipal exit-entry hall for appointments naming the city office. Confirm the branch on the booking. The city enquiry line is local number 85081088.",
+      "services_zh": "济南市级出入境接待点，可按大厅名称核对预约。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w21r_lixiaintake",
+      "city": "jinan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "济南市历下区分局出入境受理大厅",
+      "name_en": "Lixia Exit-Entry Application Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "济南市历下区解放东路34号",
+      "address_en": "34 Jiefang East Road, Lixia, Jinan",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jinan.gov.cn/col/col118356/art/2026/art_e035bc696e524bbbaea914723a6f1d74.html",
+        "https://en.nia.gov.cn/n167/n262/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "历下区受理大厅在34号，发证大厅另在35号。",
+      "intro_short_en": "Lixia applications use No. 34. The document issue hall is No. 35.",
+      "intro_long_zh": "历下区受理大厅在34号，发证大厅另在35号。按通知区分受理和发证，不假定可现场跨区取件。",
+      "intro_long_en": "Lixia applications use No. 34. The document issue hall is No. 35. Follow your notice for the correct stage. Cross-district collection is unconfirmed.",
+      "services_zh": "历下区受理大厅在34号，发证大厅另在35号。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w21r_shizhong",
+      "city": "jinan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "济南市市中区分局出入境管理科受理大厅",
+      "name_en": "Shizhong District Exit-Entry Reception Hall, Jinan",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "济南市市中区经三路145-1号",
+      "address_en": "145-1 Jingsan Road, Shizhong, Jinan",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jinan.gov.cn/col/col118356/art/2026/art_e035bc696e524bbbaea914723a6f1d74.html",
+        "https://en.nia.gov.cn/n167/n262/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市中区分局出入境窗口，门牌带附号。",
+      "intro_short_en": "District exit-entry office on Jingsan Road. Keep the suffix in the street number.",
+      "intro_long_zh": "市中区分局出入境窗口，门牌带附号。市中区分局本地咨询监督电话85084630，外籍事项先核。",
+      "intro_long_en": "District exit-entry office on Jingsan Road. Keep the suffix in the street number. For Shizhong call local number 85084630 and check the exact foreigner service first.",
+      "services_zh": "市中区分局出入境窗口，门牌带附号。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w25t_coach_main",
+      "city": "jinan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "济南长途汽车总站咨询服务台",
+      "name_en": "Jinan Main Coach Station Information Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省济南市天桥区济洛路131号济南长途汽车总站服务台",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://qsy.jinan.gov.cn/colqsy12037/art/2025/art_qsy12037_qsy41277.html",
+      "sources": [
+        "https://qsy.jinan.gov.cn/colqsy12037/art/2025/art_qsy12037_qsy41277.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "总站现场可向服务台、售票口及检票口咨询。",
+      "intro_short_en": "At the main coach station ask the service desk or ticketing and boarding staff.",
+      "intro_long_zh": "总站现场可向服务台、售票口及检票口咨询。按济洛路总站定位，官方线上咨询可查“济南长途汽车总站”。",
+      "intro_long_en": "At the main coach station ask the service desk or ticketing and boarding staff. Use the Jiluo Road terminal and its 济南长途汽车总站 WeChat account.",
+      "services_zh": "总站现场可向服务台、售票口及检票口咨询。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w25t_coach_west",
+      "city": "jinan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "济南长途汽车西站咨询服务台",
+      "name_en": "Jinan West Coach Station Information Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省济南市槐荫区齐鲁大道3177号济南长途汽车西站服务台",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://qsy.jinan.gov.cn/colqsy12047/art/2025/art_qsy12047_qsy70537.html",
+      "sources": [
+        "https://qsy.jinan.gov.cn/colqsy12047/art/2025/art_qsy12047_qsy70537.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "汽车西站公布现场服务台及售检票咨询窗口。",
+      "intro_short_en": "Ask at the coach station service desk or ticket windows.",
+      "intro_long_zh": "汽车西站公布现场服务台及售检票咨询窗口。现场也可向安检口咨询，线上入口为“济南长途汽车西站”微信公众号。",
+      "intro_long_en": "Ask at the coach station service desk or ticket windows. The station also lists security and its own WeChat account as information channels.",
+      "services_zh": "汽车西站公布现场服务台及售检票咨询窗口。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w7h_west_air_rail",
+      "city": "jinan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "济南西站空铁联运服务中心",
+      "name_en": "Jinan West Railway Station Air–Rail Service Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "济南西站一楼到达层",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jtt.shandong.gov.cn/art/2026/11/10/art_12459_10336215.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": "07:00–21:00",
+      "hours_source": "https://jtt.shandong.gov.cn/art/2026/11/10/art_12459_10336215.html",
+      "intro_short_zh": "转飞机可在一楼问航班、打印登机牌及行李预托运。",
+      "intro_short_en": "Ask on level 1 about flights, printing a boarding pass and advance bag drop.",
+      "intro_long_zh": "转飞机可在一楼问航班、打印登机牌及行李预托运。省交通厅列航班查询、登机牌打印、行李预安检和预托运。办理前确认航司、航班和截止时间，不代替普通寄存。",
+      "intro_long_en": "Ask on level 1 about flights, printing a boarding pass and advance bag drop. Check flight eligibility, airline and cutoff before pre-screening or checking bags. This service is different from luggage storage.",
+      "services_zh": "转飞机可在一楼问航班、打印登机牌及行李预托运。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w7h_west_jd_storage",
+      "city": "jinan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "济南西站东广场京东便利店人工寄存点",
+      "name_en": "Staffed Luggage Storage at JD Convenience Store, Jinan West East Plaza",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "济南西站东广场“彩虹岗”服务岗亭旁京东便利店",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jnjtj.jinan.gov.cn/col/col15131/art/2026/art_eb5d158c86c5474c81b551b7e99eec59.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "需要人工寄存请找岗亭旁京东便利店，黄色柜是扫码自助。",
+      "intro_short_en": "For staffed storage use the JD shop by the booth. Yellow lockers are self-service.",
+      "intro_long_zh": "需要人工寄存请找岗亭旁京东便利店，黄色柜是扫码自助。市交通部门明确区分人工和自助寄存。交件前核对店内价目、行李尺寸和最晚取件时间。",
+      "intro_long_en": "For staffed storage use the JD shop by the booth. Yellow lockers are self-service. Check the posted price, bag size limits and last collection time with the store before handing over a bag.",
+      "services_zh": "需要人工寄存请找岗亭旁京东便利店，黄色柜是扫码自助。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_w7h_west_rainbow",
+      "city": "jinan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "济南西站东广场“彩虹岗”志愿服务亭",
+      "name_en": "Rainbow Volunteer Booth, Jinan West East Plaza",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "济南西站东出站口外东广场地面",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jnjtj.jinan.gov.cn/col/col15131/art/2026/art_eb5d158c86c5474c81b551b7e99eec59.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可问出租车、网约车上客点，也可询问轮椅和行李推车。",
+      "intro_short_en": "Ask about taxi and ride-hailing pickup points, wheelchairs or luggage trolleys.",
+      "intro_long_zh": "可问出租车、网约车上客点，也可询问轮椅和行李推车。从东出站口到广场地面找彩虹岗。需要轮椅先确认可借数量和归还位置，寄存另有专点。",
+      "intro_long_en": "Ask about taxi and ride-hailing pickup points, wheelchairs or luggage trolleys. Look on the plaza outside the east exit. Confirm equipment availability and returns. Bag storage is handled separately.",
+      "services_zh": "可问出租车、网约车上客点，也可询问轮椅和行李推车。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_jn_jinan_yaoqiang_airport_tax_refund",
+      "city": "jinan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "济南遥墙国际机场离境退税口岸服务",
+      "name_en": "Jinan Yaoqiang Airport Departure Tax Refund Port",
+      "aliases_zh": [
+        "遥墙机场离境退税口岸",
+        "济南机场离境退税验核区"
+      ],
+      "aliases_en": [
+        "TNA Departure Tax Refund Customs & Agency Port"
+      ],
+      "address_zh": "山东省济南市历城区济南遥墙国际机场国际出发离境退税海关验核与隔离区代理窗口",
+      "address_en": "Int'l Departures Tax Refund Customs & Airside Agency Area, Jinan Yaoqiang Airport, Licheng District, Jinan",
+      "address_source": null,
+      "district_zh": "历城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.jinan.gov.cn/col/col118356/art/2026/art_6d76f9b2b2034c4a984b9905ba0886d5.html",
+          "https://www.jinan.gov.cn/col/col118356/art/2026/art_c9b5c8f412094e1f93e916262d2d34a8.html"
+        ]
+      },
+      "official_url": "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html",
+      "sources": [
+        "https://www.jinan.gov.cn/col/col118356/art/2026/art_6d76f9b2b2034c4a984b9905ba0886d5.html",
+        "https://www.jinan.gov.cn/col/col118356/art/2026/art_c9b5c8f412094e1f93e916262d2d34a8.html",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html",
+        "https://www.sd.chinanews.com.cn/2/2026/0610/102363.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体柜台值守与航站楼行李寄存请以现场问询台公告为准。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "遥墙国际机场离境退税海关验核与即买即退核销口岸",
+      "intro_short_en": "TNA departure tax-refund port for customs verification & instant-refund clearance.",
+      "intro_long_zh": "济南遥墙国际机场是济南市指定离境退税航空口岸，支持境外旅客办理常规离境退税海关实物验核与隔离区代理退付，并衔接市内“即买即退”退税商店购物后的出境核销与信用卡预授权解除。",
+      "intro_long_en": "Jinan Yaoqiang International Airport (TNA) is Jinan's designated departure tax-refund port, handling customs verification and airside refund payouts for standard tax-free claims as well as pre-authorization clearance for citywide refund-upon-purchase receipts.",
+      "services_zh": "境外旅客离境退税海关验核、“即买即退”离境核销及口岸隔离区代理退付指引",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jinan_yaoqiang_airport_tax_refund); 济南市政府2026年12345知识库两篇离境退税即买即退官方指引、商务部退税服务平台及中新网山东核实"
+      }
+    },
+    {
+      "id": "pl_jn_jinan_yinxiang_visitor_center",
+      "city": "jinan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "印象济南·泉世界游客中心（官方游泉服务点）",
+      "name_en": "Impression Jinan Visitor Center (Official Spring Hub)",
+      "aliases_zh": [
+        "印象济南游客中心",
+        "济南游泉打卡护照领取点"
+      ],
+      "aliases_en": [
+        "Yinxiang Jinan Quanshijie Tourist Service Center"
+      ],
+      "address_zh": "山东省济南市槐荫区腊山河东路印象济南中央广场西侧",
+      "address_en": "West Side of Central Plaza, Impression Jinan, Lashanhe East Rd, Huaiyin District, Jinan",
+      "address_source": null,
+      "district_zh": "槐荫区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jinan.gov.cn/col/col118356/art/2026/art_ee8f858b0e224047acd4e8a7d5ceaeb8.html",
+        "https://www.cnr.cn/sd/zt/qsxqfjjn/gdxw/20250505/t20250505_527159038.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体窗口开放时间以景区现场公告为准。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "槐荫区官方游客服务中心与“游泉打卡”护照领取点",
+      "intro_short_en": "Official visitor service desk in western Jinan issuing Spring-Visiting Passports.",
+      "intro_long_zh": "位于槐荫区腊山河东路印象济南中央广场西侧的游客中心，入选济南市文旅局公布的市区五大官方“游泉打卡”护照领取点之一，承担西部文旅商圈旅游咨询、导览手册发放与文旅活动服务，毗邻山东省会大剧院。",
+      "intro_long_en": "Located on the west side of Central Plaza at Impression Jinan (Lashanhe East Rd, Huaiyin District), this official visitor center is one of five municipal hubs issuing Jinan's Spring-Visiting Passport alongside tourist information and maps, right next to Shandong Grand Theatre.",
+      "services_zh": "官方旅游咨询与导览、“游泉打卡”纸质护照发放与景区文旅指引服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_jinan_yinxiang_visitor_center); 济南市人民政府12345知识库（市文旅局）与央广网核实印象济南·泉世界游客中心精确方位与官方服务功能"
+      }
+    },
+    {
       "id": "pl_jn_shandong_museum",
       "city": "jinan",
       "category": "attraction",

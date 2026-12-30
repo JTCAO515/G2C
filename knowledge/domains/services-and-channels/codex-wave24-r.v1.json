@@ -1,0 +1,742 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave24-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r25.services_channels.sh-merge",
+      "domain": "services_channels",
+      "subtopic": "身份并档",
+      "tags": [
+        "身份并档",
+        "外籍纳税人",
+        "上海税务",
+        "护照换号"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海换发护照后个税收入只显示一部分",
+      "title_en": "Missing Shanghai income records after a passport number change",
+      "summary_zh": "同一年度工资申报先后使用不同护照号，上海英文问答提示先到税务机关合并多份个人税收档案，以核对全年收入与扣除。",
+      "summary_en": "If salary filings in one year used different passport numbers, Shanghai advises visiting the tax authority to merge the individual files before reconciling annual income and deductions.",
+      "applicability": {
+        "who": "外籍纳税人",
+        "when": "上海换发护照后个税收入只显示一部分",
+        "conditions": [
+          "同一年度工资申报先后使用不同护照号，上海英文问答提示先到税务机关合并多份个人税收档案，以核对全年收入与扣除"
+        ],
+        "limitations": [
+          "不自行补报重复收入，不推断税额或退税资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向12366问所需证明。",
+        "「同一年用了两个护照号，请帮我核实是否需要并档。」"
+      ],
+      "actionable_steps_en": [
+        "Ask 12366 what evidence is needed.",
+        "“Two passport numbers were used this year. Do the tax files need merging?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不自行补报重复收入，不推断税额或退税资格。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "同年不同护照号可能造成档案分开",
+        "procedure": "先找税务机关并档，材料可问12366"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-FAQs-LivinginShanghai/20240627/193eaf12c47144f590ce6d11aba3ecdf.html",
+          "publisher": "上海市政府英文网",
+          "tier": "S1",
+          "excerpt": "同一年使用多个证件号申报导致明细缺失，先到税务机关并档。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r25.services_channels.sh-bank-proof",
+      "domain": "services_channels",
+      "subtopic": "实名不符",
+      "tags": [
+        "实名不符",
+        "上海外籍纳税人",
+        "个税应用",
+        "银联验证"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海个税应用绑卡姓名不匹配，去银行还是税局",
+      "title_en": "A failed UnionPay name check in Shanghai's tax app",
+      "summary_zh": "因外文姓名不一致等导致银联无法验证银行卡，上海英文问答给出线下路径。先找银行出具相关证明，再携证明和本人身份证件去当地税务机关。",
+      "summary_en": "When UnionPay verification fails over a name mismatch, request supporting documents from the bank. Take them and your ID to the local tax authority in Shanghai.",
+      "applicability": {
+        "who": "上海外籍纳税人",
+        "when": "上海个税应用绑卡姓名不匹配，去银行还是税局",
+        "conditions": [
+          "因外文姓名不一致等导致银联无法验证银行卡，上海英文问答给出线下路径"
+        ],
+        "limitations": [
+          "不改拼写规避实名，不保证绑卡或退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "证明格式不明可拨12366询问。",
+        "「请问需要银行出具什么材料说明姓名差异？」"
+      ],
+      "actionable_steps_en": [
+        "Ask 12366 about the required format.",
+        "“Which bank document should explain the name difference?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不改拼写规避实名，不保证绑卡或退款。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "先问银行出具相关证明",
+        "procedure": "带证明与本人证件到当地税局"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-FAQs-LivinginShanghai/20240627/193eaf12c47144f590ce6d11aba3ecdf.html",
+          "publisher": "上海市政府英文网",
+          "tier": "S1",
+          "excerpt": "因姓名不符等无法通过银联验证，可携银行证明与本人证件到当地税务局。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r25.services_channels.sh-message",
+      "domain": "services_channels",
+      "subtopic": "追加材料",
+      "tags": [
+        "追加材料",
+        "上海外籍纳税人",
+        "个税退税",
+        "站内信"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海已提交个税退税申请还要在哪里查缺件",
+      "title_en": "Checking for missing evidence after a Shanghai refund request",
+      "summary_zh": "上海市政府英文问答提醒，提交年度个税退税申请后仍要留意个税应用站内消息，可能要求出入境记录或租赁合同。",
+      "summary_en": "After a refund request in an annual filing, Shanghai advises checking in-app messages in the individual income tax app. Officials may request travel records or a lease.",
+      "applicability": {
+        "who": "上海外籍纳税人",
+        "when": "上海已提交个税退税申请还要在哪里查缺件",
+        "conditions": [
+          "上海市政府英文问答提醒，提交年度个税退税申请后仍要留意个税应用站内消息，可能要求出入境记录或租赁合同"
+        ],
+        "limitations": [
+          "非人人必交，未按时交可能影响退税，不承诺成功。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "依实际通知补交，不确定向12366核实。",
+        "「请问站内消息要求我补交哪段时间的记录？」"
+      ],
+      "actionable_steps_en": [
+        "Respond to the actual notice and verify questions with 12366.",
+        "“Which dates does the request for records cover?”"
+      ],
+      "pitfalls_or_warnings": [
+        "非人人必交，未按时交可能影响退税，不承诺成功。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "提交后仍查个税应用站内信",
+        "procedure": "可能要求出入境记录或租赁合同，迟交有风险"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-FAQs-LivinginShanghai/20240627/193eaf12c47144f590ce6d11aba3ecdf.html",
+          "publisher": "上海市政府英文网",
+          "tier": "S1",
+          "excerpt": "申请退税后留意个税应用内部消息，可能要求出入境记录或租房合同，迟交影响结果。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r25.services_channels.zj-notice",
+      "domain": "services_channels",
+      "subtopic": "补正通知",
+      "tags": [
+        "补正通知",
+        "浙江自然人纳税人",
+        "自然人自主报告身份信息",
+        "税务事项通知书"
+      ],
+      "cities": [
+        "hangzhou",
+        "ningbo",
+        "shaoxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "浙江税务身份报告收到通知，怎样区分补件和走错部门",
+      "title_en": "Reading a Zhejiang tax identity filing notice",
+      "summary_zh": "浙江自然人自主报告身份信息时，材料不齐或形式不符出补正通知，一次告知需补正内容。不在该机关权限或业务范围则出不予受理通知并说明原因。",
+      "summary_en": "For a Zhejiang voluntary identity report, a correction notice lists missing or defective items together. A non-acceptance notice explains why the authority or service is outside scope.",
+      "applicability": {
+        "who": "浙江自然人纳税人",
+        "when": "浙江税务身份报告收到通知，怎样区分补件和走错部门",
+        "conditions": [
+          "浙江自然人自主报告身份信息时，材料不齐或形式不符出补正通知，一次告知需补正内容"
+        ],
+        "limitations": [
+          "仅该身份报告事项，不外推至所有政务办件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对税务事项通知书类别再补材料或问主管机关。",
+        "「这是缺材料还是要换受理机关？」"
+      ],
+      "actionable_steps_en": [
+        "Check which notice you received before adding papers or asking for another office.",
+        "“Are documents missing or do I need another office?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅该身份报告事项，不外推至所有政务办件。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "不予受理对应权限或业务范围并应说明原因",
+        "procedure": "缺件或形式不合应一次告知补正"
+      },
+      "sources": [
+        {
+          "url": "https://zhejiang.chinatax.gov.cn/art/2026/4/8/art_26346_652736.html",
+          "publisher": "国家税务总局浙江省税务局",
+          "tier": "S1",
+          "excerpt": "材料不齐或形式不合出补正通知，一次告知；非本机关或事项范围出不予受理通知说明原因。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r25.services_channels.bj-dmv-area",
+      "domain": "services_channels",
+      "subtopic": "属地选择",
+      "tags": [
+        "属地选择",
+        "临时入境驾驶人",
+        "北京车管所",
+        "自带车"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京落地却在外市租车，临时许可找哪里",
+      "title_en": "Landing in Beijing but renting in another city",
+      "summary_zh": "租赁中国机动车，应向租赁单位所在直辖市或设区的市公安交管部门申领临时许可。自带临时入境车，入境地或始发地在北京才按该项找北京交管。",
+      "summary_en": "For a Chinese rental vehicle, use traffic police in the municipality or prefecture-level city of the rental company. For a vehicle brought in temporarily, Beijing applies if it is the entry or starting point.",
+      "applicability": {
+        "who": "临时入境驾驶人",
+        "when": "北京落地却在外市租车，临时许可找哪里",
+        "conditions": [
+          "租赁中国机动车，应向租赁单位所在直辖市或设区的市公安交管部门申领临时许可"
+        ],
+        "limitations": [
+          "不按落地机场推断管辖，不代表已获准驾驶。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认租车单位所在地，自带车还需号牌和行驶证。",
+        "「请确认合同上的租赁单位属于哪座城市。」"
+      ],
+      "actionable_steps_en": [
+        "Confirm the rental company's city. A vehicle brought in also requires its plates and registration document.",
+        "“Which city is the contracting rental company based in?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不按落地机场推断管辖，不代表已获准驾驶。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "租车按租赁单位所在市交管",
+        "procedure": "自带临入车看入境或始发地"
+      },
+      "sources": [
+        {
+          "url": "https://jtgl.beijing.gov.cn/jgj/93950/jwgk/jsrgl/203470/",
+          "publisher": "北京市公安局公安交通管理局",
+          "tier": "S1",
+          "excerpt": "租中国车辆按租赁单位所在市，自带车按入境或始发地，还需号牌、行驶证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r25.services_channels.bj-senior-office",
+      "domain": "services_channels",
+      "subtopic": "年龄限定窗口",
+      "tags": [
+        "年龄限定窗口",
+        "北京临时驾驶许可申请人",
+        "车管总所",
+        "首都机场"
+      ],
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京高龄境外驾驶人能否直接在机场办临时许可",
+      "title_en": "Which Beijing permit office should a visitor aged 72 use?",
+      "summary_zh": "北京办事页虽列首都机场T3一层和大兴机场车管服务站，另明确70周岁以上境外人员需去车辆管理所总所办理。申请小型汽车等准驾车型还须通过记忆力、判断力、反应力等能力测试。",
+      "summary_en": "Beijing lists airport offices at Capital T3 and Daxing, but directs overseas applicants aged 70 and above to the main Vehicle Management Office. Applicants in this age group need to pass tests of memory, judgement and reaction for a small car permit.",
+      "applicability": {
+        "who": "北京临时驾驶许可申请人",
+        "when": "北京高龄境外驾驶人能否直接在机场办临时许可",
+        "conditions": [
+          "北京办事页虽列首都机场T3一层和大兴机场车管服务站，另明确70周岁以上境外人员需去车辆管理所总所办理"
+        ],
+        "limitations": [
+          "不能从一般网点清单推断可在机场受理或免审查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "非中文驾照还需翻译机构出具或公证机构公证的中文译本。",
+        "「请确认我的年龄对应哪个总所窗口，翻译件符合要求吗？」"
+      ],
+      "actionable_steps_en": [
+        "Bring a Chinese version from a translation agency or notarized by a notary office.",
+        "“Which main-office desk applies to my age and is my translation acceptable?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能从一般网点清单推断可在机场受理或免审查。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "70周岁以上境外人员去车辆管理所总所",
+        "procedure": "非中文驾照需合规中文翻译"
+      },
+      "sources": [
+        {
+          "url": "https://jtgl.beijing.gov.cn/jgj/93950/jwgk/jsrgl/203470/",
+          "publisher": "北京市公安局公安交通管理局",
+          "tier": "S1",
+          "excerpt": "70周岁以上境外人员需车管所总所办理，非中文驾照提交机构翻译或公证中文件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r25.services_channels.sh-dmv-help",
+      "domain": "services_channels",
+      "subtopic": "翻译缺件",
+      "tags": [
+        "翻译缺件",
+        "上海临时驾驶许可申请人",
+        "车管窗口",
+        "境外驾驶证"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海临时驾驶许可窗口发现少中文译本",
+      "title_en": "Missing a licence translation at a Shanghai vehicle office",
+      "summary_zh": "上海临时驾驶许可需入出境身份证件、境外驾驶证，非中文驾照还需中文译本。可邮件向翻译机构申请，或请车管窗口协助申请翻译。",
+      "summary_en": "Shanghai requires entry ID and the foreign licence, plus Chinese translation for non-Chinese licences. Apply to a translation provider by email or ask vehicle administration staff for help applying.",
+      "applicability": {
+        "who": "上海临时驾驶许可申请人",
+        "when": "上海临时驾驶许可窗口发现少中文译本",
+        "conditions": [
+          "上海临时驾驶许可需入出境身份证件、境外驾驶证，非中文驾照还需中文译本"
+        ],
+        "limitations": [
+          "窗口协助申请不代表免费即时翻译或持原驾照即可驾驶。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先补齐有效相符的材料，再按要求拍照、申请和参加学习。",
+        "「我的驾照没有中文，能协助申请翻译吗？」"
+      ],
+      "actionable_steps_en": [
+        "Complete matching valid paperwork before the photo, application and required instruction.",
+        "“Could you help me request a Chinese translation of my licence?”"
+      ],
+      "pitfalls_or_warnings": [
+        "窗口协助申请不代表免费即时翻译或持原驾照即可驾驶。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "非中文驾照须中文译件",
+        "procedure": "窗口可协助申请或邮件找翻译机构"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/xbhygq/20241212/cfeef35d70144d78b0051309196145d5.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "上海交警列翻译机构邮箱和车管窗口协助，材料失效不齐不符不能申请。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r25.services_channels.sh-permit-sat",
+      "domain": "services_channels",
+      "subtopic": "周六受理",
+      "tags": [
+        "周六受理",
+        "上海工作类居留证件持有人",
+        "出入境管理局",
+        "021-12367"
+      ],
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海工作类居留证件补发能周六办完取走吗",
+      "title_en": "Saturday intake for replacement work residence permits in Shanghai",
+      "summary_zh": "入境后居留证件遗失、损坏或被盗，上海指南列有效护照原件、附照申请表、补发原因证明及居留事由材料。",
+      "summary_en": "For a permit lost, stolen or damaged after entry, Shanghai lists a valid original passport, a form with photo, evidence for replacement and documents for the residence purpose.",
+      "applicability": {
+        "who": "上海工作类居留证件持有人",
+        "when": "上海工作类居留证件补发能周六办完取走吗",
+        "conditions": [
+          "入境后居留证件遗失、损坏或被盗，上海指南列有效护照原件、附照申请表、补发原因证明及居留事由材料"
+        ],
+        "limitations": [
+          "材料齐备也不能保证当天领证或凭回执出境。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "市公安出入境管理局周六仅受理，法定节假日除外，分局另核，可问021-12367。",
+        "「周六只交材料，领证时间看回执吗？」"
+      ],
+      "actionable_steps_en": [
+        "On non-holiday Saturdays the municipal bureau accepts applications only. Check branch hours separately or call 021-12367.",
+        "“Should I use my receipt for collection instructions?”"
+      ],
+      "pitfalls_or_warnings": [
+        "材料齐备也不能保证当天领证或凭回执出境。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "市局普通周六仅受理",
+        "procedure": "有效护照原件附照表、补发和居留事由材料"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-changeextensionandReissuance/20231218/8476fe5fb9e84c499b7ec058177e7434.html",
+          "publisher": "上海市政府英文网",
+          "tier": "S1",
+          "excerpt": "上海市局周六只受理，分局另查；入境后遗失、损毁或失窃补发需有效护照原件、附照表及证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r25.services_channels.wh-true-host",
+      "domain": "services_channels",
+      "subtopic": "邀请管辖",
+      "tags": [
+        "邀请管辖",
+        "威海商务来访者",
+        "邀请核实单",
+        "市外办"
+      ],
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "外地公司能否托威海客户办邀请核实单",
+      "title_en": "Can an out-of-town firm use a Weihai contact for invitation verification?",
+      "summary_zh": "威海市外办仅受理当地企事业单位本身的邀请，事由须符合业务范围，不受理外地企业或其委托威海企业的申请。",
+      "summary_en": "Weihai handles invitations from its own local enterprises or institutions within their business scope. Out-of-town businesses cannot apply through a proxy in Weihai.",
+      "applicability": {
+        "who": "威海商务来访者相关旅客",
+        "when": "外地公司能否托威海客户办邀请核实单",
+        "conditions": [
+          "威海市外办仅受理当地企事业单位本身的邀请，事由须符合业务范围，不受理外地企业或其委托威海企业的申请"
+        ],
+        "limitations": [
+          "仅市级邀请核实，不建议借名办理或承诺签证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "由真实符合条件的邀请单位派专人，疑问找市外办涉外管理科0631-5227002。",
+        "「请核实实际邀请单位是否属于本市受理范围。」"
+      ],
+      "actionable_steps_en": [
+        "The eligible host sends designated staff. Check with 0631-5227002.",
+        "“Could you check whether the actual host is within your jurisdiction?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅市级邀请核实，不建议借名办理或承诺签证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "仅受理本市企事业单位自身范围内邀请",
+        "procedure": "不受理外地企业委托本市企业"
+      },
+      "sources": [
+        {
+          "url": "https://wb.weihai.gov.cn/art/2026/1/1/art_13599_3773207.html",
+          "publisher": "威海市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "受理本市企事业单位邀请且符合经营范围，不接受异地企业委托，专人递交。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r25.services_channels.wh-third-state",
+      "domain": "services_channels",
+      "subtopic": "邀请补件",
+      "tags": [
+        "邀请补件",
+        "威海外籍受邀人",
+        "第三国申请",
+        "邀请核实单"
+      ],
+      "cities": [
+        "weihai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "威海邀请核实单在第三国申签还缺什么",
+      "title_en": "Extra evidence for a Weihai invitee applying outside their own country",
+      "summary_zh": "按威海邀请核实单材料表，受邀人不在本国申请签证，须提供在签证申请国长期居留的相关证明纸质复印件一份。",
+      "summary_en": "For Weihai invitation verification, invitees applying outside their home country must supply one paper copy of evidence of long-term residence in the application country.",
+      "applicability": {
+        "who": "威海外籍受邀人",
+        "when": "威海邀请核实单在第三国申签还缺什么",
+        "conditions": [
+          "按威海邀请核实单材料表，受邀人不在本国申请签证，须提供在签证申请国长期居留的相关证明纸质复印件一份"
+        ],
+        "limitations": [
+          "不把过境或短停视为长期居留，不套用于其他城市或领馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "外文材料附中文译文并盖邀请单位公章，交真实邀请单位专办员。",
+        "「请帮我核对长期居留证明和译文盖章。」"
+      ],
+      "actionable_steps_en": [
+        "Include a Chinese translation stamped by the inviting organisation and give it to its designated staff.",
+        "“Could you check the residence proof and translation stamp?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不把过境或短停视为长期居留，不套用于其他城市或领馆。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "申请国长期居留证明纸质复印件一份",
+        "procedure": "外文需中文译文和邀请单位公章"
+      },
+      "sources": [
+        {
+          "url": "https://wb.weihai.gov.cn/art/2026/1/1/art_13599_3773207.html",
+          "publisher": "威海市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "非本国申请签证需长期居留证明纸质复印件，外文附盖章中文译文。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r25.services_channels.jdz-first-review",
+      "domain": "services_channels",
+      "subtopic": "邀请审核顺序",
+      "tags": [
+        "邀请审核顺序",
+        "景德镇外籍受邀人",
+        "市外办",
+        "出入境管理处"
+      ],
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "景德镇邀请材料能直接交给市外办吗",
+      "title_en": "Before a Jingdezhen host visits the foreign affairs office",
+      "summary_zh": "景德镇本地申请企业须登记成立一年以上。申办单位先报市公安局出入境管理处，再报单位注册地县市区政府办分管外事部门审核。",
+      "summary_en": "Local applicant companies must have been established for at least one year. The host first seeks municipal exit-entry review, then foreign affairs review in its registration district or county.",
+      "applicability": {
+        "who": "景德镇外籍受邀人",
+        "when": "景德镇邀请材料能直接交给市外办吗",
+        "conditions": [
+          "景德镇本地申请企业须登记成立一年以上"
+        ],
+        "limitations": [
+          "仅景德镇邀请核实流程，企业条件不外推党政事业单位，不收中介。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备齐两方意见由实际邀请主体送市发展中心2号楼123室。",
+        "「请问两处审核意见都齐了吗？」"
+      ],
+      "actionable_steps_en": [
+        "The actual host takes both endorsements to Room 123, Building 2 of the municipal development centre.",
+        "“Do we have both endorsements?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅景德镇邀请核实流程，企业条件不外推党政事业单位，不收中介。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "市公安出入境及单位注册地外事部门先审",
+        "procedure": "两方签意见后送市发展中心2号楼123室"
+      },
+      "sources": [
+        {
+          "url": "https://wb.jdz.gov.cn/zwzx/gggs/t1101708.shtml",
+          "publisher": "景德镇市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "主体须合格，市公安出入境及注册地外事审核后送市发展中心2号楼123室。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r25.services_channels.jdz-more-proof",
+      "domain": "services_channels",
+      "subtopic": "补件与签发",
+      "tags": [
+        "补件与签发",
+        "景德镇商务来访者",
+        "邀请函核实单",
+        "补充材料"
+      ],
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "景德镇邀请核实单要求补件后从哪天算时间",
+      "title_en": "When the Jingdezhen invitation decision clock starts",
+      "summary_zh": "景德镇市外办需补件时一次告知申办单位。审核通过后5个工作日内作出审批及签发决定，核实单通过电子邮箱转发申办单位。",
+      "summary_en": "Jingdezhen's foreign affairs office gives the applicant organisation one consolidated request for supplements. The five-working-day decision period follows successful review. The verification document goes to the organisation by email.",
+      "applicability": {
+        "who": "景德镇商务来访者相关旅客",
+        "when": "景德镇邀请核实单要求补件后从哪天算时间",
+        "conditions": [
+          "景德镇市外办需补件时一次告知申办单位"
+        ],
+        "limitations": [
+          "不从初次交件算，不保证五天拿签证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向真实邀请方核实补件和审核状态，签证由驻外签证机关决定。",
+        "「请问是还在补件，还是已经通过审核？」"
+      ],
+      "actionable_steps_en": [
+        "Check status with the actual host. The overseas issuing authority decides the visa.",
+        "“Is more evidence still needed or has review cleared?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不从初次交件算，不保证五天拿签证。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "scope": "一次告知补件，审核通过后五个工作日内作决定",
+        "procedure": "核实单邮件给申办单位，签证另审"
+      },
+      "sources": [
+        {
+          "url": "https://wb.jdz.gov.cn/zwzx/gggs/t1101708.shtml",
+          "publisher": "景德镇市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "缺件一次告知申办单位，审核通过后五个工作日内决定，通过邮箱转发，签证另审。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

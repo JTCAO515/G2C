@@ -525,6 +525,563 @@
       }
     },
     {
+      "id": "pl_wz_wenzhou_airport_tax_refund",
+      "city": "wenzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "温州龙湾国际机场离境退税口岸与全省通办核验服务",
+      "name_en": "Wenzhou Longwan Airport (WNZ) Departure Tax-Refund Port",
+      "aliases_zh": [
+        "温州机场离境退税口岸",
+        "温州龙湾机场离境退税核验点"
+      ],
+      "aliases_en": [
+        "WNZ Departure Tax Refund Customs Verification"
+      ],
+      "address_zh": "浙江省温州市龙湾区温州龙湾国际机场国际出发离境退税核验区",
+      "address_en": "International Departures Tax-Refund Verification Area, Wenzhou Longwan International Airport, Longwan District, Wenzhou",
+      "address_source": null,
+      "district_zh": "龙湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://zjnews.zjol.com.cn/zjnews/202508/t20250814_31170903.shtml",
+          "https://zjnews.zjol.com.cn/zjnews/202602/t20260217_31512911.shtml"
+        ]
+      },
+      "official_url": "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html",
+      "sources": [
+        "https://zjnews.zjol.com.cn/zjnews/202508/t20250814_31170903.shtml",
+        "https://zjnews.zjol.com.cn/zjnews/202602/t20260217_31512911.shtml",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "温州龙湾机场离境退税海关核验与浙江“即买即退”通办口岸",
+      "intro_short_en": "WNZ departure tax-refund customs port supporting Zhejiang province-wide instant refunds.",
+      "intro_long_zh": "自2025年7月15日起，浙江省推行离境退税“即买即退”全省通办，境外旅客在省内任一即买即退商店购物后，均可自由选择自温州龙湾国际机场等口岸离境并完成海关验核与预授权核销，常规离境退税旅客亦可在此按规办结退税手续。",
+      "intro_long_en": "Since July 15, 2025, Zhejiang's province-wide instant tax-refund inter-port scheme lets overseas visitors who claimed on-site refunds anywhere in Zhejiang depart via Wenzhou Longwan International Airport (WNZ) for customs verification and credit-card pre-authorization release, alongside standard departure refunds.",
+      "services_zh": "境外旅客离境退税海关验核、浙江“即买即退”全省通办离境核销与退税代理网点指引",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_wenzhou_airport_tax_refund); 浙江在线2025年8月全省通办报道、2026年2月温州入境游报道及商务部全国离境退税平台核实；严避Codex行李寄存重复"
+      }
+    },
+    {
+      "id": "pl_wz_wenzhou_binjiang_mixc",
+      "city": "wenzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "温州滨江万象城",
+      "name_en": "Wenzhou Binjiang MixC",
+      "aliases_zh": [
+        "滨江万象城",
+        "温州鹿城万象城"
+      ],
+      "aliases_en": [
+        "The MixC Binjiang Wenzhou"
+      ],
+      "address_zh": "浙江省温州市鹿城区滨江CBD核心板块（温州滨江万象城）",
+      "address_en": "Binjiang CBD Core Area, Lucheng District, Wenzhou, Zhejiang",
+      "address_source": null,
+      "district_zh": "鹿城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.crmixclifestyle.com.hk/gsxw/2023-12-04/1974440.html",
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202312/06/WS65700c8ea310d5acd8771d80.html",
+        "https://www.crmixclifestyle.com.hk/gsxw/2023-12-04/1974440.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "鹿城滨江CBD高端沿江购物中心，汇聚国际时尚与餐饮",
+      "intro_short_en": "Flagship 140,000-sqm riverside MixC mall in Wenzhou's Binjiang CBD.",
+      "intro_long_zh": "温州滨江万象城坐落于鹿城区滨江CBD商务区核心板块，商业建筑面积约14万平方米，布局地上5层、地下3层。项目融合生态、人文艺术与沿江商业体验，汇聚时尚高地品牌与品质餐饮，是温州新兴的高端商业与品质生活地标。",
+      "intro_long_en": "Situated in Wenzhou's Binjiang CBD in Lucheng District, Wenzhou Binjiang MixC spans about 140,000 sqm across five above-ground and three underground levels. Blending riverside spaces with curated fashion boutiques and fine dining, it is Wenzhou's premier modern lifestyle mall.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_wenzhou_binjiang_mixc); 中国日报网及华润万象生活官网新闻页核实；未核门牌号与营业时间留空"
+      }
+    },
+    {
+      "id": "pl_wz_wenzhou_grand_theatre",
+      "city": "wenzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "温州大剧院",
+      "name_en": "Wenzhou Grand Theatre",
+      "aliases_zh": [
+        "温州保利大剧院"
+      ],
+      "aliases_en": [
+        "Wenzhou Poly Grand Theatre"
+      ],
+      "address_zh": "浙江省温州市鹿城区府东路466号",
+      "address_en": "No. 466 Fudong Road, Lucheng District, Wenzhou, Zhejiang",
+      "address_source": "official",
+      "district_zh": "鹿城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.polytheatre.com/newsCer/513",
+      "sources": [
+        "https://www.polytheatre.com/newsCer/513",
+        "https://www.news.cn/ent/20231110/48d6d9407b644f6b834795c249bd7836/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "鹿城区保利院线标志性剧院，承办全国戏剧节与音乐会",
+      "intro_short_en": "Wenzhou's flagship Poly-managed grand theatre for drama, opera, and concerts.",
+      "intro_long_zh": "温州大剧院位于鹿城区府东路466号，由温州保利大剧院管理有限公司运营，是温州核心高雅艺术演艺地标。场馆曾作为第十八届中国戏剧节温州分会场开幕大戏演出地，常年上演话剧、瓯剧、婺剧、歌剧及交响乐等精品舞台剧目。",
+      "intro_long_en": "Located at 466 Fudong Road in Lucheng District and operated by Poly Theatre Management, Wenzhou Grand Theatre is the city's flagship performing arts center. It hosted the opening play of the 18th China Theatre Festival's Wenzhou showcase and stages year-round drama, regional opera, and symphonies.",
+      "booking": "recommended",
+      "booking_channel_zh": "保利票务官方平台及温州大剧院售票处购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_wenzhou_grand_theatre); 保利剧院官网企业名录直接核实府东路466号地址，新华网核实中国戏剧节温州主演出场馆"
+      }
+    },
+    {
+      "id": "pl_wz_wenzhou_ich_hall",
+      "city": "wenzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "温州市非物质文化遗产馆（百工展示与非遗体验）",
+      "name_en": "Wenzhou Intangible Cultural Heritage Hall (Baigong Crafts)",
+      "aliases_zh": [
+        "温州市非遗馆",
+        "温州非遗百工一条街"
+      ],
+      "aliases_en": [
+        "Wenzhou ICH Museum & Baigong Street"
+      ],
+      "address_zh": "浙江省温州市龙湾区温州文化用品市场B幢三楼",
+      "address_en": "3F, Building B, Wenzhou Cultural Products Market, Longwan District, Wenzhou, Zhejiang",
+      "address_source": null,
+      "district_zh": "龙湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ihchina.cn/project_details/18330.html",
+      "sources": [
+        "https://www.ihchina.cn/project_details/18330.html",
+        "https://py-wzlzw.wenzhou.gov.cn/default/detail?id=3238"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "展示瓯绣、黄杨木雕、蓝夹缬与百工坊的官方非遗馆",
+      "intro_short_en": "Official Wenzhou ICH hall showcasing Ou embroidery, woodcarving & indigo dye.",
+      "intro_long_zh": "位于龙湾区温州文化用品市场B幢三楼，使用面积约8300平方米，设蓝夹缬馆、龙舟馆、瓯窑馆、贝螺馆及“百工一条街”“百工坊”等板块。馆内常态化组织传承人活态演示瓯绣、瓯塑、乐清黄杨木雕、彩石镶嵌及木活字印刷，并开展非遗美学市集。",
+      "intro_long_en": "Covering 8,300 sqm on 3F of Building B at Wenzhou Cultural Products Market in Longwan District, Wenzhou's official ICH Hall features four themed pavilions and Baigong Craft Street. Artisans regularly demonstrate Ou embroidery, boxwood carving, blue clamp-resist dyeing, and wooden movable type.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_wenzhou_ich_hall); 中国非物质文化遗产网与温州市政府网2025年6月非遗保护中心通报S1核实；未核最新开放时间留 null"
+      }
+    },
+    {
+      "id": "pl_wz_wenzhou_jiushan_shuhui",
+      "city": "wenzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "九山书会（温州南戏文化园演艺空间）",
+      "name_en": "Jiushan Book Society (Wenzhou Nanxi Opera Stage)",
+      "aliases_zh": [
+        "九山书会",
+        "温州南戏文化园"
+      ],
+      "aliases_en": [
+        "Jiushan Shuhui",
+        "Wenzhou Nanxi Culture Park"
+      ],
+      "address_zh": "浙江省温州市鹿城区九山公园内（温州南戏文化园）",
+      "address_en": "Inside Jiushan Park (Wenzhou Nanxi Culture Park), Lucheng District, Wenzhou, Zhejiang",
+      "address_source": null,
+      "district_zh": "鹿城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/zj/202311/t20231114_949690.html",
+        "https://py-wzlzw.wenzhou.gov.cn/default/detail?id=3238"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南戏发源地复原戏曲地标，常演永嘉昆曲与瓯剧",
+      "intro_short_en": "Restored Nanxi Opera birthplace stage hosting Kunqu, Ou Opera & puppet shows.",
+      "intro_long_zh": "“百戏之祖是南戏，南戏故里在温州。”2022年温州在鹿城区九山公园复原经典南戏《张协状元》编撰地“九山书会”，打造温州南戏文化园并作为央视春节戏曲晚会户外主舞台，2025年持续举办“九山有戏”永嘉昆曲、瓯剧与木偶戏惠民展演。",
+      "intro_long_en": "Restored in 2022 inside Lucheng's Jiushan Park, Jiushan Book Society is the historic cradle of Nanxi—China's earliest mature opera form—and served as the outdoor main stage for CCTV's Spring Festival Opera Gala. It hosts regular Yongjia Kunqu, Ou Opera, and puppetry showcases.",
+      "booking": "none",
+      "booking_channel_zh": "园区公共演艺及专场排期以温州文旅与非遗保护中心公告为准",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_wenzhou_jiushan_shuhui); 文旅部官网及温州市政府网S1核实复原定位、九山公园位置与2025年“九山有戏”展演"
+      }
+    },
+    {
+      "id": "pl_wz_wenzhou_kangming_optical_tax_refund",
+      "city": "wenzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "浙江康明眼镜（温州离境退税即买即退首单商店）",
+      "name_en": "Zhejiang Kangming Optical (Wenzhou Instant Tax-Refund Pilot)",
+      "aliases_zh": [
+        "康明眼镜离境退税商店",
+        "温州即买即退眼镜门店"
+      ],
+      "aliases_en": [
+        "Kangming Optical Wenzhou Tax-Free Shop"
+      ],
+      "address_zh": "浙江省温州市市区离境退税“即买即退”试点门店（具体网点以全国离境退税平台公示为准）",
+      "address_en": "Registered Instant Tax-Refund Outlet, Wenzhou, Zhejiang (check MOFCOM Tax-Free Portal for branch details)",
+      "address_source": null,
+      "district_zh": "鹿城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://zjnews.zjol.com.cn/zjnews/202505/t20250516_30997614.shtml",
+          "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html"
+        ]
+      },
+      "official_url": "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html",
+      "sources": [
+        "https://zjnews.zjol.com.cn/zjnews/202505/t20250516_30997614.shtml",
+        "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "温州首单离境退税“即买即退”落地眼镜商店",
+      "intro_short_en": "Wenzhou's first refund-upon-purchase departure tax-free eyewear retailer.",
+      "intro_long_zh": "2025年5月13日，外籍游客在温州市离境退税商店浙江康明眼镜有限公司消费518元选购眼镜后，当场通过“即买即退”领取46.62元退税款，标志温州首单“即买即退”落地。温州全市离境退税商店已扩围至80家以上，旅客可通过商务部平台实时检索。",
+      "intro_long_en": "On May 13, 2025, Zhejiang Kangming Optical processed Wenzhou's first instant departure tax refund, letting an Italian visitor receive cash on-site for a RMB 518 eyewear purchase. As part of Wenzhou's 80+ tax-refund merchant network, shoppers can verify branches via MOFCOM's official portal.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_wenzhou_kangming_optical_tax_refund); 浙江在线2025年5月首单报道、国家税务总局9号公告及商务部全国离境退税平台核实"
+      }
+    },
+    {
+      "id": "pl_wz_wenzhou_oujiang_night_cruise",
+      "city": "wenzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "温州瓯江夜游（杨府山1号码头）",
+      "name_en": "Wenzhou Oujiang River Night Cruise (Yangfushan Pier 1)",
+      "aliases_zh": [
+        "瓯江夜游",
+        "杨府山1号码头夜游船"
+      ],
+      "aliases_en": [
+        "Oujiang Night Cruise Wenzhou"
+      ],
+      "address_zh": "浙江省温州市鹿城区瓯江南岸杨府山1号码头（温州治水文化长廊北面约20米）",
+      "address_en": "Yangfushan Pier 1, South Bank of Oujiang River (20m north of Water Governance Cultural Corridor), Lucheng District, Wenzhou",
+      "address_source": null,
+      "district_zh": "鹿城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://webresource.airchina.com.cn/zh-CN/content/c/2025-02-11/24001.shtml",
+        "https://news.66wz.com/system/2019/09/26/105197369.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "boat_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "杨府山1号码头登船赏三项吉尼斯纪录山体灯光秀",
+      "intro_short_en": "Oujiang River night cruise from Yangfushan Pier 1 viewing Guinness light shows.",
+      "intro_long_zh": "瓯江夜游专用登船点设于鹿城区瓯江南岸杨府山1号码头（七都大桥上游、温州治水文化长廊北面约20米）。游船串联瓯江两岸光影画卷，核心景观胜美尖山体灯光秀覆盖约950万平方米，荣获世界最大山体灯光秀等三项吉尼斯世界纪录，成人挂牌参考价138元。",
+      "intro_long_en": "Boarding at Yangfushan Pier 1 on the south bank of the Oujiang River in Lucheng District, this evening cruise showcases Wenzhou's skyline and the 9.5-million-sqm Shengmeijian hillside light show—holder of three Guinness World Records. Standard adult list fare is RMB 138 (inquiries: 0577-56699688).",
+      "booking": "recommended",
+      "booking_channel_zh": "瓯江夜游官方小程序及杨府山1号码头售票窗口（咨询电话0577-56699688）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": 138,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_wenzhou_oujiang_night_cruise); 中国国际航空官网2025年专题页及温州新闻网核实杨府山1号码头位置、挂牌票价138元与咨询电话"
+      }
+    },
+    {
+      "id": "pl_wz_wenzhou_w21s_apple_mixc",
+      "city": "wenzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "Apple 温州万象城",
+      "name_en": "Apple MixC Wenzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "温州市瓯海区瓯越大道1999号温州万象城L1层",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "瓯海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.apple.com.cn/retail/mixcwenzhou/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "electronics_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "瓯越大道1999号L1层，可咨询屏幕更换。",
+      "intro_short_en": "Ask about screen replacement on L1 at 1999 Ouyue Avenue.",
+      "intro_long_zh": "瓯越大道1999号L1层，可咨询屏幕更换。官网提示特殊营业时段可能暂停天才吧服务。",
+      "intro_long_en": "Ask about screen replacement on L1 at 1999 Ouyue Avenue. Special store hours may involve a pause in Genius Bar service.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_wz_wenzhou_w7t_door3_storage",
+      "city": "wenzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "温州机场国内到达厅行李寄存及失物认领处",
+      "name_en": "Wenzhou Airport Domestic Arrivals Baggage Storage and Lost Property",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "温州机场候机楼一层国内到达厅3号门对面",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.wzair.cn/lkfw/sshfw/xljcjswrl/index.html",
+      "sources": [
+        "https://www.wzair.cn/lkfw/sshfw/xljcjswrl/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国内到达厅3号门对面可办行李寄存、认领楼内失物。",
+      "intro_short_en": "Across from domestic arrivals door 3, ask about storage or terminal lost property.",
+      "intro_long_zh": "国内到达厅3号门对面可办行李寄存、认领楼内失物。只适用于候机楼内服务。停车场失物另有办理点，寄存前先问收取时间。",
+      "intro_long_en": "Across from domestic arrivals door 3, ask about storage or terminal lost property. Find it on level 1. Car park lost property is handled separately. Check collection times first.",
+      "services_zh": "国内到达厅3号门对面可办行李寄存、认领楼内失物。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_wz_wenzhou_w7t_museum_lockers",
+      "city": "wenzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "温州博物馆自动寄存柜",
+      "name_en": "Wenzhou Museum Self-service Lockers",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "温州市鹿城区市府路温州博物馆内",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.wzmuseum.cn/Col/Col22/Index.aspx",
+      "sources": [
+        "https://www.wzmuseum.cn/Col/Col22/Index.aspx"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名称为说明性译名。未核实现场英语服务。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "参观前可在自动寄存柜存放不便携带的箱包。",
+      "intro_short_en": "Use the self-service lockers for bulky bags before visiting the museum.",
+      "intro_long_zh": "参观前可在自动寄存柜存放不便携带的箱包。面向参观者。贵重物品自行保管，未公布具体柜号、尺寸或夜间取件条件。",
+      "intro_long_en": "Use the self-service lockers for bulky bags before visiting the museum. For museum visitors. Keep valuables with you. Confirm locker size and retrieval before storing anything.",
+      "services_zh": "参观前可在自动寄存柜存放不便携带的箱包。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_wz_wenzhou_wmu_first_hospital",
+      "city": "wenzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "温州医科大学附属第一医院（三甲公立医院急救导航）",
+      "name_en": "First Affiliated Hospital of WMU (Grade-3A Navigation)",
+      "aliases_zh": [
+        "温医大附一院",
+        "浙江省立温州第一医院"
+      ],
+      "aliases_en": [
+        "The First Affiliated Hospital of Wenzhou Medical University"
+      ],
+      "address_zh": "浙江省温州市瓯海区南白象院区 / 鹿城区公园路院区",
+      "address_en": "Nanbaixiang Campus (Ouhai District) & Gongyuan Road Campus (Lucheng District), Wenzhou, Zhejiang",
+      "address_source": null,
+      "district_zh": "瓯海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://zhyyfw.wmu.edu.cn/info/1121/1921.htm",
+      "sources": [
+        "https://zhyyfw.wmu.edu.cn/info/1121/1921.htm",
+        "https://rjxy.wmu.edu.cn/info/1081/161709.htm",
+        "https://data.wenzhou.gov.cn/jdop_front/detail/data_preview.do?iid=16921"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "浙江首批三甲公立综合医院应急与就医导航（急救120）",
+      "intro_short_en": "Grade-3A WMU First Affiliated Hospital navigation; dial 120 for emergencies.",
+      "intro_long_zh": "温州医科大学附属第一医院是浙江省首批通过三级甲等评审的四家综合性医院之一，亦为浙江省级区域医疗中心依托医院及国家中医药服务出口基地合作单位，设有南白象院区与公园路院区。外籍人士挂号就诊须持护照原件，紧急情况请直拨120。",
+      "intro_long_en": "One of Zhejiang's first four accredited Grade-3A general hospitals and a provincial regional medical center, the First Affiliated Hospital of Wenzhou Medical University operates campuses in Nanbaixiang (Ouhai) and Gongyuan Road (Lucheng). Foreign patients need a passport for registration; dial 120 for emergencies.",
+      "services_zh": "浙江省首批三甲公立医院就医与急诊导航；危急重症请直拨120急救电话",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_wenzhou_wmu_first_hospital); 温州医科大学官网两处S1页面及温州市数据局医疗机构公开数据核实三甲资质；严守非诊疗红线"
+      }
+    },
+    {
       "id": "pl_wz_yandangshan",
       "city": "wenzhou",
       "category": "attraction",

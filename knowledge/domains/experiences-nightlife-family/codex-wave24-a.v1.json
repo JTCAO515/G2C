@@ -1,0 +1,841 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-wave24-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a25.experiences_nightlife_family.bpac-counter",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "bpac-counter",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京艺术中心手机没电如何自取？",
+      "title_en": "Collecting Beijing Performing Arts Centre tickets without a working phone",
+      "summary_zh": "自取可向窗口提供订单号或订票人手机号。实名制观演还需出示购票所用身份证件原件和演出票。",
+      "summary_en": "Give the counter your order number or the booking phone number. For named shows present the original booking ID and show ticket together.",
+      "applicability": {
+        "who": "选择自取的购票人",
+        "when": "取票和入场时",
+        "conditions": [
+          "北京艺术中心手机没电如何自取？"
+        ],
+        "limitations": [
+          "订单号不代替实名证件，不承诺仅凭护照可用自助机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到窗口提供订单号或订票人手机号。",
+        "实名制演出请同时出示购票所用身份证件原件和演出票。"
+      ],
+      "actionable_steps_en": [
+        "Give the counter your order number or the booking phone number.",
+        "For named shows present the original booking ID and show ticket together."
+      ],
+      "pitfalls_or_warnings": [
+        "订单号不代替实名证件，不承诺仅凭护照可用自助机。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京艺术中心",
+        "venue_en": "Beijing Performing Arts Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京艺术中心手机没电如何自取？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "counter": [
+          "order number",
+          "booking phone"
+        ],
+        "named_original": true
+      },
+      "sources": [
+        {
+          "url": "https://bpac.chncpa.org/cjwt/",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "窗口（提供订单号或订票人手机号）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京艺术中心",
+        "Beijing Performing Arts Centre"
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.bpac-west",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "bpac-west",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京艺术中心西侧H区停车后怎样走？",
+      "title_en": "West garage access to Beijing Performing Arts Centre",
+      "summary_zh": "西侧B1的H区无法室内直达，可乘直梯上地面从室外进西厅。想全程室内可下B2到A区，该区直通戏剧场、小剧场和歌剧院方向。",
+      "summary_en": "West B1 zone H has no direct indoor connection. Take the lift to street level and enter West Hall from outside. For an indoor approach go down to B2 zone A for the drama, small theatre and opera venues.",
+      "applicability": {
+        "who": "自驾观众",
+        "when": "从共享停车场西侧入场时",
+        "conditions": [
+          "北京艺术中心西侧H区停车后怎样走？"
+        ],
+        "limitations": [
+          "不把G区演出日开放当成每天通道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "西侧B1的H区无法室内直达，可乘直梯上地面从室外进西厅。",
+        "想全程室内可下B2到A区，该区直通戏剧场、小剧场和歌剧院方向。"
+      ],
+      "actionable_steps_en": [
+        "West B1 zone H has no direct indoor connection. Take the lift to street level and enter West Hall from outside.",
+        "For an indoor approach go down to B2 zone A for the drama, small theatre and opera venues."
+      ],
+      "pitfalls_or_warnings": [
+        "不把G区演出日开放当成每天通道。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京艺术中心",
+        "venue_en": "Beijing Performing Arts Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京艺术中心西侧H区停车后怎样走？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "direct": "A/B2",
+        "outdoor": "H/B1 to West Hall"
+      },
+      "sources": [
+        {
+          "url": "https://bpac.chncpa.org/cjwt/",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "H区（西侧B1）：无法直接由室内进入北京艺术中心"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京艺术中心",
+        "Beijing Performing Arts Centre"
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.bpac-opera",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "bpac-opera",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京艺术中心歌剧院提前到达选哪个厅？",
+      "title_en": "Early arrival for opera in Beijing’s sub-centre",
+      "summary_zh": "歌剧院观众可走东厅或西厅。东厅检票口演前90分钟开放，西厅检票口10时开放。通用问答另列演前90分钟开始检票，提前抵达请向现场确认。",
+      "summary_en": "Opera guests may use either hall. The east checkpoint opens 90 minutes before curtain and the west one at 10:00. The general FAQ also lists ticket checks from 90 minutes before curtain. Confirm early access with staff.",
+      "applicability": {
+        "who": "歌剧院观众",
+        "when": "演出日提早到场",
+        "conditions": [
+          "北京艺术中心歌剧院提前到达选哪个厅？"
+        ],
+        "limitations": [
+          "不保证10时可以进入观众席。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核演出时间和所在厅。",
+        "西厅检票口10时开放，具体场次何时开始检票及入座请现场确认。"
+      ],
+      "actionable_steps_en": [
+        "Check the performance time and hall.",
+        "The west checkpoint opens at 10:00. Ask staff when ticket checks and seating begin for your performance."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证10时可以进入观众席。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京艺术中心",
+        "venue_en": "Beijing Performing Arts Centre",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京艺术中心歌剧院提前到达选哪个厅？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "east_lead_min": 90,
+        "west_opens": "10:00"
+      },
+      "sources": [
+        {
+          "url": "https://bpac.chncpa.org/cjwt/",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "歌剧院观众自东、西厅进入均可"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京艺术中心",
+        "Beijing Performing Arts Centre"
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.express-transfer",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "express-transfer",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球优速通可以把剩余项目给同行者吗？",
+      "title_en": "Can a friend use the rest of my Beijing Universal Express pass?",
+      "summary_zh": "优速通指定入园日，登记本人证件，不可转让。适用范围内当日使用，无需另约具体时刻。",
+      "summary_en": "Universal Express is tied to a date and your own ID. It cannot be transferred. Use eligible benefits that day without a separate time reservation.",
+      "applicability": {
+        "who": "优速通持有人",
+        "when": "同行临时换人时",
+        "conditions": [
+          "北京环球优速通可以把剩余项目给同行者吗？"
+        ],
+        "limitations": [
+          "不表示每个项目可重复使用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优速通指定入园日，登记本人证件，不可转让。",
+        "适用范围内当日使用，无需另约具体时刻。"
+      ],
+      "actionable_steps_en": [
+        "Universal Express is tied to a date and your own ID. It cannot be transferred.",
+        "Use eligible benefits that day without a separate time reservation."
+      ],
+      "pitfalls_or_warnings": [
+        "不表示每个项目可重复使用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京环球影城",
+        "venue_en": "Universal Studios Beijing",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京环球优速通可以把剩余项目给同行者吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "transfer": false,
+        "fixed_slot": false
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/contact/faq",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "需要指定入园日期，且需登记本人身份证件，不可转让"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京环球影城",
+        "Universal Studios Beijing"
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.express-seat",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "express-seat",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "单日单次环球优速通包含哪些演出权益？",
+      "title_en": "Show access with Beijing’s single-use Universal Express",
+      "summary_zh": "仅指定项目有独立通道，所列演出各有一次优先就座机会。另备主题公园门票，停车也不包含。",
+      "summary_en": "Only listed attractions have this lane. Each listed show offers one priority seating opportunity. Arrange park admission and parking separately.",
+      "applicability": {
+        "who": "单日单次产品持有人",
+        "when": "选演出时",
+        "conditions": [
+          "单日单次环球优速通包含哪些演出权益？"
+        ],
+        "limitations": [
+          "不保证指定座位或全部演出通用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "仅指定项目有独立通道，所列演出各有一次优先就座机会。",
+        "另备主题公园门票，停车也不包含。"
+      ],
+      "actionable_steps_en": [
+        "Only listed attractions have this lane. Each listed show offers one priority seating opportunity.",
+        "Arrange park admission and parking separately."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证指定座位或全部演出通用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京环球影城",
+        "venue_en": "Universal Studios Beijing",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "单日单次环球优速通包含哪些演出权益？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "per_listed_show": 1,
+        "admission": false,
+        "parking": false
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/content/tc",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "不包括主题公园门票和停车服务"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京环球影城",
+        "Universal Studios Beijing"
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.express-date",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "express-date",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "单日单次环球优速通明天用，今晚能改吗？",
+      "title_en": "Changing a single-use Universal Express date the night before",
+      "summary_zh": "普通单日单次环球优速通单品在到访日前两天零时起至前夜23:59不能改期，仍可免费退款。到访当天不可退改。试运行产品和组合票另有规则。",
+      "summary_en": "For a regular standalone single-use Express pass, changes stop at midnight two days before the visit and refunds remain free through 23:59 the night before. No refund or change is available on the visit date. Trial and bundle rules differ.",
+      "applicability": {
+        "who": "普通单日单次优速通单品买家",
+        "when": "临近到访日",
+        "conditions": [
+          "单日单次环球优速通明天用，今晚能改吗？"
+        ],
+        "limitations": [
+          "不适用试运行优速通、入园票或组合产品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到访日前两天零时起至前夜23:59不能改期，条款仍列免费退款。",
+        "如要改日，先核实新日库存，到访日当天不能退改。"
+      ],
+      "actionable_steps_en": [
+        "From 00:00 two days ahead through 23:59 the night before, date changes stop but refunds are free.",
+        "Check new stock first. No refund or change is available on the visit date."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用试运行优速通、入园票或组合产品。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京环球影城",
+        "venue_en": "Universal Studios Beijing",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "单日单次环球优速通明天用，今晚能改吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "day_before_refund": true,
+        "day_before_change": false,
+        "day_of_refund": false
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/content/tc",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "游客可在新的指定到访日期尚有库存且产品等值的前提下"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京环球影城",
+        "Universal Studios Beijing"
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.manual-check",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "manual-check",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球不使用人像比对怎样入园？",
+      "title_en": "Manual entry checks at Universal Beijing",
+      "summary_zh": "涉及人像比对的特定门票，可到游客服务处选择不用该程序。出示身份证件，由工作人员人工核验入园资格。",
+      "summary_en": "For covered ticket products ask Guest Services to opt out of facial comparison. Show your identity document for manual eligibility verification.",
+      "applicability": {
+        "who": "特定票种持有人",
+        "when": "希望人工验票时",
+        "conditions": [
+          "北京环球不使用人像比对怎样入园？"
+        ],
+        "limitations": [
+          "仍需有效票证，不能免核验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "涉及人像比对的特定门票，可到游客服务处选择不用该程序。",
+        "出示身份证件，由工作人员人工核验入园资格。"
+      ],
+      "actionable_steps_en": [
+        "For covered ticket products ask Guest Services to opt out of facial comparison.",
+        "Show your identity document for manual eligibility verification."
+      ],
+      "pitfalls_or_warnings": [
+        "仍需有效票证，不能免核验。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京环球影城",
+        "venue_en": "Universal Studios Beijing",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京环球不使用人像比对怎样入园？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "manual_id": true,
+        "opt_out": "Guest Services"
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/photo-validation2",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "您可通过出示身份证件的方式入园，我们将人工核验您的入园资格"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京环球影城",
+        "Universal Studios Beijing"
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.phil-return",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "phil-return",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港乐中途离席还能回原座吗？",
+      "title_en": "Returning after leaving an HK Phil concert",
+      "summary_zh": "迟到须等中场或适当停顿，港乐可拒绝迟到及中途离席者入场。离席前先向带位员确认回场安排。",
+      "summary_en": "Late arrivals wait for intermission or a suitable pause. HK Phil may deny late entry or readmission after leaving. Ask the usher about return arrangements before stepping out.",
+      "applicability": {
+        "who": "港乐观众",
+        "when": "演出进行中",
+        "conditions": [
+          "港乐中途离席还能回原座吗？"
+        ],
+        "limitations": [
+          "手持原票也不保证回场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "迟到须等中场或适当停顿，港乐可拒绝迟到及中途离席者入场。",
+        "离席前先向带位员确认回场安排。"
+      ],
+      "actionable_steps_en": [
+        "Late arrivals wait for intermission or a suitable pause. HK Phil may deny late entry or readmission after leaving.",
+        "Ask the usher about return arrangements before stepping out."
+      ],
+      "pitfalls_or_warnings": [
+        "手持原票也不保证回场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港管弦乐团",
+        "venue_en": "Hong Kong Philharmonic Orchestra",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "港乐中途离席还能回原座吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "guaranteed_return": false,
+        "late_pause": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hkphil.org/what-s-on/tickets/order-now",
+          "publisher": "香港管弦乐团",
+          "tier": "S1",
+          "excerpt": "The HK Phil reserves the right to refuse admission"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港管弦乐团",
+        "Hong Kong Philharmonic Orchestra"
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.phil-sub-swap",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "phil-sub-swap",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "港乐电子套票换场的免费次数与期限",
+      "title_en": "HK Phil electronic subscription swaps",
+      "summary_zh": "每张电子套票可免费换一次，仅同节目同场地其他场次有余票时适用。至少在音乐会前五个工作日提交申请。",
+      "summary_en": "One free swap per subscription ticket is available for another performance of the same programme at the same venue if seats remain. Apply at least five working days before the concert.",
+      "applicability": {
+        "who": "电子套票订户",
+        "when": "希望更换场次时",
+        "conditions": [
+          "港乐电子套票换场的免费次数与期限"
+        ],
+        "limitations": [
+          "不套用城市售票网散票规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "每张电子套票可免费换一次，仅同节目同场地其他场次有余票时适用。",
+        "至少在音乐会前五个工作日提交申请。"
+      ],
+      "actionable_steps_en": [
+        "One free swap per subscription ticket is available for another performance of the same programme at the same venue if seats remain.",
+        "Apply at least five working days before the concert."
+      ],
+      "pitfalls_or_warnings": [
+        "不套用城市售票网散票规则。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港管弦乐团",
+        "venue_en": "Hong Kong Philharmonic Orchestra",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "港乐电子套票换场的免费次数与期限",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "swaps": 1,
+        "working_days": 5
+      },
+      "sources": [
+        {
+          "url": "https://www.hkphil.org/what-s-on/tickets/ticketing-services/ticketing-service-for-subscription-electronic-tickets",
+          "publisher": "香港管弦乐团",
+          "tier": "S1",
+          "excerpt": "Each subscription ticket can be swapped once for free."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港管弦乐团",
+        "Hong Kong Philharmonic Orchestra"
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.mplus-offline",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "mplus-offline",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "M+活动电子票打不开怎么办？",
+      "title_en": "When a phone cannot display an M+ event ticket",
+      "summary_zh": "正常检票可扫手机电子票或确认邮件，无需打印。到馆无法打开原票，前往地面层（G层）咨询处求助。",
+      "summary_en": "Staff can scan the mobile ticket or confirmation email. Printing is optional. If you cannot access the original at the museum, ask the Ground Floor Information Desk.",
+      "applicability": {
+        "who": "活动票观众",
+        "when": "现场无法调出原票时",
+        "conditions": [
+          "M+活动电子票打不开怎么办？"
+        ],
+        "limitations": [
+          "不承诺凭姓名放行或补发。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "正常检票可扫手机电子票或确认邮件，无需打印。",
+        "到馆无法打开原票，前往地面层（G层）咨询处求助。"
+      ],
+      "actionable_steps_en": [
+        "Staff can scan the mobile ticket or confirmation email. Printing is optional.",
+        "If you cannot access the original at the museum, ask the Ground Floor Information Desk."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺凭姓名放行或补发。"
+      ],
+      "structured_facts": {
+        "venue_zh": "M+博物馆",
+        "venue_en": "M+",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "M+活动电子票打不开怎么办？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "help": "Ground Floor Information Desk",
+        "confirmation_email": true
+      },
+      "sources": [
+        {
+          "url": "https://www.mplus.org.hk/en/frequently-asked-questions/",
+          "publisher": "M+",
+          "tier": "S1",
+          "excerpt": "If you cannot access the original e-ticket"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "M+博物馆",
+        "M+"
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.mplus-seating",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "mplus-seating",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "M+活动主办方可以临时调整座位吗？",
+      "title_en": "Can M+ change assigned seats?",
+      "summary_zh": "活动舞台布置合理需要时，场方或活动伙伴可提供替代座。替代座价值不得低于票载价值，现场核对票面。",
+      "summary_en": "M+ or its event partners may substitute seats if reasonably required for staging. Check the ticket value. Replacement seats must be worth at least that amount.",
+      "applicability": {
+        "who": "指定座活动观众",
+        "when": "因舞台布置调座时",
+        "conditions": [
+          "M+活动主办方可以临时调整座位吗？"
+        ],
+        "limitations": [
+          "不允许自行换区或保证相同排数。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "活动舞台布置合理需要时，场方或活动伙伴可提供替代座。",
+        "替代座价值不得低于票载价值，现场核对票面。"
+      ],
+      "actionable_steps_en": [
+        "M+ or its event partners may substitute seats if reasonably required for staging.",
+        "Check the ticket value. Replacement seats must be worth at least that amount."
+      ],
+      "pitfalls_or_warnings": [
+        "不允许自行换区或保证相同排数。"
+      ],
+      "structured_facts": {
+        "venue_zh": "M+博物馆",
+        "venue_en": "M+",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "M+活动主办方可以临时调整座位吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "minimum_value": "original ticket",
+        "reason": "staging"
+      },
+      "sources": [
+        {
+          "url": "https://www.mplus.org.hk/en/terms-and-conditions/",
+          "publisher": "M+",
+          "tier": "S1",
+          "excerpt": "provided they are of no less value to that stated on the Ticket(s)"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "M+博物馆",
+        "M+"
+      ]
+    },
+    {
+      "id": "cdx_a25.experiences_nightlife_family.galaxy-minder",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "galaxy-minder",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "银河综艺馆陪护席和无障碍席可当普通连座买吗？",
+      "title_en": "Accessible and minder seats at Galaxy Arena",
+      "summary_zh": "无障碍席和陪护席指定给依靠轮椅行动的观众及其陪护。除自由入座场次外按票面指定座位入座。",
+      "summary_en": "Accessible and minder places are reserved for wheelchair users and their accompanying carers. Use the seat on your ticket unless the event specifies free seating.",
+      "applicability": {
+        "who": "选座观众",
+        "when": "购买分区座位时",
+        "conditions": [
+          "银河综艺馆陪护席和无障碍席可当普通连座买吗？"
+        ],
+        "limitations": [
+          "不推断普通观众可占用空出的陪护席。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "无障碍席和陪护席指定给依靠轮椅行动的观众及其陪护。",
+        "除自由入座场次外按票面指定座位入座。"
+      ],
+      "actionable_steps_en": [
+        "Accessible and minder places are reserved for wheelchair users and their accompanying carers.",
+        "Use the seat on your ticket unless the event specifies free seating."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断普通观众可占用空出的陪护席。"
+      ],
+      "structured_facts": {
+        "venue_zh": "银河综艺馆",
+        "venue_en": "Galaxy Arena",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "银河综艺馆陪护席和无障碍席可当普通连座买吗？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "minder_designated": true,
+        "exception": "free seating"
+      },
+      "sources": [
+        {
+          "url": "https://www.galaxymacau.com/galaxy-arena-guest-rules-and-regulations/",
+          "publisher": "澳门银河",
+          "tier": "S1",
+          "excerpt": "persons who depend on wheelchairs for mobility and their accompanying minders"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "银河综艺馆",
+        "Galaxy Arena"
+      ]
+    }
+  ]
+}

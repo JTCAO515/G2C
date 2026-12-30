@@ -1,0 +1,1015 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave22-f",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_f23.food_and_allergens.bayu-dumpling-filling",
+      "tags": [
+        "烟台蓬莱",
+        "Penglai, Yantai",
+        "鲅鱼水饺",
+        "Mackerel dumplings"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "烟台蓬莱｜鲅鱼水饺",
+      "title_en": "Penglai, Yantai · Mackerel dumplings",
+      "summary_zh": "蓬莱地方做法把鲅鱼肉与猪腿肉、韭菜拌馅。仅凭英文鱼名无法确定馅里全是鱼。",
+      "summary_en": "A local Penglai recipe mixes mackerel with pork leg and chives. The fish name alone does not describe the entire filling.",
+      "applicability": {
+        "who": "需辨别菜单译名和实际用料的顾客",
+        "when": "下单前",
+        "conditions": [
+          "烟台蓬莱 · 鲅鱼水饺",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "资料推荐的饭店与周边门店当日馅料均须另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“馅里有猪腿肉或猪油吗？这批是已经拌好的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is there pork leg or lard in the filling? Is this batch already mixed?”",
+        "Show staff in Chinese: \"馅里有猪腿肉或猪油吗？这批是已经拌好的吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "资料推荐的饭店与周边门店当日馅料均须另核。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "烟台蓬莱",
+        "venue_or_area_en": "Penglai, Yantai",
+        "source_scope": "regional_example",
+        "item_zh": "鲅鱼水饺",
+        "item_en": "Mackerel dumplings",
+        "documented_components_zh": [
+          "地方示例取鲅鱼肉",
+          "另配猪腿肉和韭菜"
+        ],
+        "show_staff_zh": "馅里有猪腿肉或猪油吗？这批是已经拌好的吗？",
+        "staff_question_en": "Is there pork leg or lard in the filling? Is this batch already mixed?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "馅里有猪腿肉或猪油吗",
+          "这批是已经拌好的吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.yantai.gov.cn/col/col42217/art/2026/art_e1f7ebd417204952890010fe7d3313ea.html",
+          "tier": "S1",
+          "publisher": "烟台市文化和旅游局",
+          "excerpt": "地方示例取鲅鱼肉，另配猪腿肉和韭菜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f23.food_and_allergens.penglai-noodle-gravy",
+      "tags": [
+        "烟台蓬莱",
+        "Penglai, Yantai",
+        "蓬莱小面",
+        "Penglai thin noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "烟台蓬莱｜蓬莱小面",
+      "title_en": "Penglai, Yantai · Penglai thin noodles",
+      "summary_zh": "传统卤汁用真鲷提鲜，文旅资料也提及加入扇贝、海蛎子或海胆的版本。点清面也要查卤。",
+      "summary_en": "The traditional gravy uses red sea bream. Newer examples mention scallops, oysters and sea urchin. Check the gravy even if you skip toppings.",
+      "applicability": {
+        "who": "需辨别菜单译名和实际用料的顾客",
+        "when": "下单前",
+        "conditions": [
+          "烟台蓬莱 · 蓬莱小面",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "未说明每一碗都含全部海味。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“今天的卤用什么熬的？有扇贝或海蛎子吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What's in today's gravy? Does it include scallops or oysters?”",
+        "Show staff in Chinese: \"今天的卤用什么熬的？有扇贝或海蛎子吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未说明每一碗都含全部海味。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "烟台蓬莱",
+        "venue_or_area_en": "Penglai, Yantai",
+        "source_scope": "regional_example",
+        "item_zh": "蓬莱小面",
+        "item_en": "Penglai thin noodles",
+        "documented_components_zh": [
+          "传统卤用真鲷提鲜",
+          "另有加入扇贝或海蛎子等版本"
+        ],
+        "show_staff_zh": "今天的卤用什么熬的？有扇贝或海蛎子吗？",
+        "staff_question_en": "What's in today's gravy? Does it include scallops or oysters?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "今天的卤用什么熬的",
+          "有扇贝或海蛎子吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.yantai.gov.cn/col/col42217/art/2026/art_e1f7ebd417204952890010fe7d3313ea.html",
+          "tier": "S1",
+          "publisher": "烟台市文化和旅游局",
+          "excerpt": "传统卤用真鲷提鲜，另有加入扇贝或海蛎子等版本。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f23.food_and_allergens.corn-cakes-fish-pot",
+      "tags": [
+        "烟台蓬莱",
+        "Penglai, Yantai",
+        "咸鱼饼子",
+        "Salted fish with corn cakes"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "烟台蓬莱｜咸鱼饼子",
+      "title_en": "Penglai, Yantai · Salted fish with corn cakes",
+      "summary_zh": "蓬莱示例把玉米饼贴在焖咸鱼和小海鲜的锅边，部分饼会浸到汤汁。把饼分盘不改变此前接触。",
+      "summary_en": "In the Penglai example the corn cakes cook against the pot holding salted fish and other seafood. Part of each cake soaks up the liquid before plating.",
+      "applicability": {
+        "who": "需辨别菜单译名和实际用料的顾客",
+        "when": "下单前",
+        "conditions": [
+          "烟台蓬莱 · 咸鱼饼子",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "不推定每店都有单独烙制的版本。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“饼子是单独烙的，还是贴在鱼锅里，会沾到汤吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are the cakes cooked separately or against the fish pot where they touch the broth?”",
+        "Show staff in Chinese: \"饼子是单独烙的，还是贴在鱼锅里，会沾到汤吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定每店都有单独烙制的版本。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "烟台蓬莱",
+        "venue_or_area_en": "Penglai, Yantai",
+        "source_scope": "regional_example",
+        "item_zh": "咸鱼饼子",
+        "item_en": "Salted fish with corn cakes",
+        "documented_components_zh": [
+          "同锅焖咸鱼和小海鲜，锅边贴玉米饼",
+          "饼的一部分浸到汤汁"
+        ],
+        "show_staff_zh": "饼子是单独烙的，还是贴在鱼锅里，会沾到汤吗？",
+        "staff_question_en": "Are the cakes cooked separately or against the fish pot where they touch the broth?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "饼子是单独烙的，还是贴在鱼锅里，会沾到汤吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.yantai.gov.cn/col/col42217/art/2026/art_e1f7ebd417204952890010fe7d3313ea.html",
+          "tier": "S1",
+          "publisher": "烟台市文化和旅游局",
+          "excerpt": "同锅焖咸鱼和小海鲜，锅边贴玉米饼，饼的一部分浸到汤汁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f23.food_and_allergens.yiluxian-wine",
+      "tags": [
+        "烟台蓬莱",
+        "Penglai, Yantai",
+        "一卤鲜",
+        "Yiluxian fish"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_regional_example",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "烟台蓬莱｜一卤鲜",
+      "title_en": "Penglai, Yantai · Yiluxian fish",
+      "summary_zh": "当地的一卤鲜是腌晒至半干的鱼。文中切块后另淋料酒再蒸，酒不只应在腌制阶段询问。",
+      "summary_en": "In this local example fish is salted and partially dried. Cooking wine goes on the pieces before steaming, so ask about both stages.",
+      "applicability": {
+        "who": "需辨别菜单译名和实际用料的顾客",
+        "when": "下单前",
+        "conditions": [
+          "烟台蓬莱 · 一卤鲜",
+          "仅限文旅部门介绍的地方做法示例，点单时另核配方"
+        ],
+        "limitations": [
+          "未给出成品酒精量，不认定加热后无酒精。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“腌鱼时用过酒吗？上锅前还要加料酒吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Was wine used in curing? Is cooking wine added before steaming?”",
+        "Show staff in Chinese: \"腌鱼时用过酒吗？上锅前还要加料酒吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未给出成品酒精量，不认定加热后无酒精。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "烟台蓬莱",
+        "venue_or_area_en": "Penglai, Yantai",
+        "source_scope": "regional_example",
+        "item_zh": "一卤鲜",
+        "item_en": "Yiluxian fish",
+        "documented_components_zh": [
+          "腌晒至半干",
+          "蒸前另淋料酒"
+        ],
+        "show_staff_zh": "腌鱼时用过酒吗？上锅前还要加料酒吗？",
+        "staff_question_en": "Was wine used in curing? Is cooking wine added before steaming?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "腌鱼时用过酒吗",
+          "上锅前还要加料酒吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.yantai.gov.cn/col/col42217/art/2026/art_e1f7ebd417204952890010fe7d3313ea.html",
+          "tier": "S1",
+          "publisher": "烟台市文化和旅游局",
+          "excerpt": "腌晒至半干，蒸前另淋料酒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f23.food_and_allergens.stuffed-ball-pork",
+      "tags": [
+        "泉州林氏鱼丸",
+        "Lin Fish Balls",
+        "阿文包心鱼丸",
+        "Awen stuffed fish balls"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "泉州林氏鱼丸｜阿文包心鱼丸",
+      "title_en": "Lin Fish Balls · Awen stuffed fish balls",
+      "summary_zh": "林氏档案中的包心款用鱼泥包猪肉馅。另有在鱼丸料中混少量猪肉的做法，去馅仍要问外皮。",
+      "summary_en": "The stuffed version wraps pork in fish paste. The profile also mentions some fish balls made with pork mixed into the paste. Check both layers.",
+      "applicability": {
+        "who": "需辨别菜单译名和实际用料的顾客",
+        "when": "下单前",
+        "conditions": [
+          "泉州林氏鱼丸 · 阿文包心鱼丸",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "不得假设每款都有馅或各季鱼种相同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“外层鱼泥也搀猪肉吗？里面的馅和碗里的汤分别是什么？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is pork mixed into the fish paste too? What is in the filling and broth?”",
+        "Show staff in Chinese: \"外层鱼泥也搀猪肉吗？里面的馅和碗里的汤分别是什么？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不得假设每款都有馅或各季鱼种相同。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "泉州林氏鱼丸",
+        "venue_or_area_en": "Lin Fish Balls",
+        "source_scope": "published_dish",
+        "item_zh": "阿文包心鱼丸",
+        "item_en": "Awen stuffed fish balls",
+        "documented_components_zh": [
+          "包心鱼丸示例是鱼泥包猪肉",
+          "部分鱼丸本体也可混猪肉"
+        ],
+        "show_staff_zh": "外层鱼泥也搀猪肉吗？里面的馅和碗里的汤分别是什么？",
+        "staff_question_en": "Is pork mixed into the fish paste too? What is in the filling and broth?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "外层鱼泥也搀猪肉吗",
+          "里面的馅和碗里的汤分别是什么"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126954.htm",
+          "tier": "S1",
+          "publisher": "泉州市政府美食专题",
+          "excerpt": "包心鱼丸示例是鱼泥包猪肉，部分鱼丸本体也可混猪肉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f23.food_and_allergens.anan-soup-choice",
+      "tags": [
+        "泉州阿南",
+        "Anan, Quanzhou",
+        "洪濑酸菜面",
+        "Honglai pickled mustard noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "泉州阿南｜洪濑酸菜面",
+      "title_en": "Anan, Quanzhou · Honglai pickled mustard noodles",
+      "summary_zh": "阿南的酸菜是配料线索，资料列出的汤底是牛肉汤或骨头汤。骨头的动物来源未细分。",
+      "summary_en": "Anan's profile lists beef broth or bone broth beneath the pickled greens. The species used for the bones is not specified.",
+      "applicability": {
+        "who": "需辨别菜单译名和实际用料的顾客",
+        "when": "下单前",
+        "conditions": [
+          "泉州阿南 · 洪濑酸菜面",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "不能证明有素汤或两款汤当天均可选。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“不加肉片的话汤还是牛肉汤或骨头汤吗？另有素汤吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Without meat slices is it still beef or bone broth? Is there a separate vegetarian stock?”",
+        "Show staff in Chinese: \"不加肉片的话汤还是牛肉汤或骨头汤吗？另有素汤吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能证明有素汤或两款汤当天均可选。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "泉州阿南",
+        "venue_or_area_en": "Anan, Quanzhou",
+        "source_scope": "published_dish",
+        "item_zh": "洪濑酸菜面",
+        "item_en": "Honglai pickled mustard noodles",
+        "documented_components_zh": [
+          "列牛肉汤或骨头汤",
+          "骨汤具体肉源未说明，不能据酸菜判素"
+        ],
+        "show_staff_zh": "不加肉片的话汤还是牛肉汤或骨头汤吗？另有素汤吗？",
+        "staff_question_en": "Without meat slices is it still beef or bone broth? Is there a separate vegetarian stock?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "不加肉片的话汤还是牛肉汤或骨头汤吗",
+          "另有素汤吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3127022.htm",
+          "tier": "S1",
+          "publisher": "泉州市政府美食专题",
+          "excerpt": "列牛肉汤或骨头汤，骨汤具体肉源未说明，不能据酸菜判素。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f23.food_and_allergens.pangong-lumian-seafood",
+      "tags": [
+        "泉州泮宫",
+        "Pangong, Quanzhou",
+        "泮宫卤面",
+        "Pangong lumian"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "泉州泮宫｜泮宫卤面",
+      "title_en": "Pangong, Quanzhou · Pangong lumian",
+      "summary_zh": "泮宫介绍以大骨汤作底，列鱿鱼须、海蛎、虾，还加沙茶与秘制酱汁。不能只把卤翻成肉汁就忽略海味。",
+      "summary_en": "The thick broth recipe lists squid tentacles, oysters and shrimp with bone stock, shacha and a house sauce. The word gravy can hide several seafood ingredients.",
+      "applicability": {
+        "who": "需辨别菜单译名和实际用料的顾客",
+        "when": "下单前",
+        "conditions": [
+          "泉州泮宫 · 泮宫卤面",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "未给出沙茶或秘制汁的完整配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“卤里已经煮过虾和海蛎吗？能另查沙茶和秘制汁的包装吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Have shrimp and oysters been cooked in the gravy? May I check the shacha and house sauce labels separately?”",
+        "Show staff in Chinese: \"卤里已经煮过虾和海蛎吗？能另查沙茶和秘制汁的包装吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "未给出沙茶或秘制汁的完整配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "泉州泮宫",
+        "venue_or_area_en": "Pangong, Quanzhou",
+        "source_scope": "published_dish",
+        "item_zh": "泮宫卤面",
+        "item_en": "Pangong lumian",
+        "documented_components_zh": [
+          "汤底为大骨汤，配鱿鱼须、海蛎与虾",
+          "另加沙茶与秘制汁"
+        ],
+        "show_staff_zh": "卤里已经煮过虾和海蛎吗？能另查沙茶和秘制汁的包装吗？",
+        "staff_question_en": "Have shrimp and oysters been cooked in the gravy? May I check the shacha and house sauce labels separately?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "卤里已经煮过虾和海蛎吗",
+          "能另查沙茶和秘制汁的包装吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126960.htm",
+          "tier": "S1",
+          "publisher": "泉州市政府美食专题",
+          "excerpt": "汤底为大骨汤，配鱿鱼须、海蛎与虾，另加沙茶与秘制汁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f23.food_and_allergens.gongtang-sesame",
+      "tags": [
+        "泉州涂门",
+        "Tumen, Quanzhou",
+        "泉州贡糖",
+        "Gongtang candy"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "泉州涂门｜泉州贡糖",
+      "title_en": "Tumen, Quanzhou · Gongtang candy",
+      "summary_zh": "当地贡糖介绍中的“钮子豆”“小琉球”指花生。文中示例另掺黑芝麻，麦芽糖和蔗糖是甜味来源的不同选项。",
+      "summary_en": "In this local description, niuzidou and xiaoliuqiu refer to peanuts. Black sesame is mixed in, with malt sugar or cane sugar used for sweetness.",
+      "applicability": {
+        "who": "需辨别菜单译名和实际用料的顾客",
+        "when": "下单前",
+        "conditions": [
+          "泉州涂门 · 泉州贡糖",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "不推定所有麦芽贡糖和杏仁糕糖的配方。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“这款的豆是花生吗？黑芝麻已经一起捶进去了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Are those beans peanuts? Is black sesame already pounded into the mix?”",
+        "Show staff in Chinese: \"这款的豆是花生吗？黑芝麻已经一起捶进去了吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不推定所有麦芽贡糖和杏仁糕糖的配方。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "泉州涂门",
+        "venue_or_area_en": "Tumen, Quanzhou",
+        "source_scope": "published_dish",
+        "item_zh": "泉州贡糖",
+        "item_en": "Gongtang candy",
+        "documented_components_zh": [
+          "钮子豆、小琉球在此指花生",
+          "示例另掺黑芝麻"
+        ],
+        "show_staff_zh": "这款的豆是花生吗？黑芝麻已经一起捶进去了吗？",
+        "staff_question_en": "Are those beans peanuts? Is black sesame already pounded into the mix?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "这款的豆是花生吗",
+          "黑芝麻已经一起捶进去了吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.quanzhou.gov.cn/gastronomy/ch/msjy/fypx/202501/t20250104_3126955.htm",
+          "tier": "S1",
+          "publisher": "泉州市政府美食专题",
+          "excerpt": "钮子豆、小琉球在此指花生，示例另掺黑芝麻。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f23.food_and_allergens.squid-body-tentacles",
+      "tags": [
+        "武汉武昌",
+        "Wuchang, Wuhan",
+        "粮道街陈大焱铁板鱿鱼",
+        "Griddled squid at Chen Dayan"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉武昌｜粮道街陈大焱铁板鱿鱼",
+      "title_en": "Wuchang, Wuhan · Griddled squid at Chen Dayan",
+      "summary_zh": "鱿鱼板指厚的片状部分，文中形容多汁弹牙；须是触腕部分，偏脆韧。制作时反复刷酱翻烤。",
+      "summary_en": "The guide contrasts thick, juicy squid body pieces with chewier tentacles. Sauce is brushed on repeatedly during grilling.",
+      "applicability": {
+        "who": "需辨别菜单译名和实际用料的顾客",
+        "when": "下单前",
+        "conditions": [
+          "武汉武昌 · 粮道街陈大焱铁板鱿鱼",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "酱料配方与共用刷具情况不明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“我要鱿鱼板，不要须。能做一份完全不刷酱的吗？烤盘和刷子共用吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Could you grill the squid body without the tentacles or any sauce? Are the grill and brush shared?”",
+        "Show staff in Chinese: \"我要鱿鱼板，不要须。能做一份完全不刷酱的吗？烤盘和刷子共用吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "酱料配方与共用刷具情况不明。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉武昌",
+        "venue_or_area_en": "Wuchang, Wuhan",
+        "source_scope": "published_dish",
+        "item_zh": "粮道街陈大焱铁板鱿鱼",
+        "item_en": "Griddled squid at Chen Dayan",
+        "documented_components_zh": [
+          "鱿鱼板厚而多汁，须脆韧",
+          "酱在翻烤过程中反复刷"
+        ],
+        "show_staff_zh": "我要鱿鱼板，不要须。能做一份完全不刷酱的吗？烤盘和刷子共用吗？",
+        "staff_question_en": "Could you grill the squid body without the tentacles or any sauce? Are the grill and brush shared?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "能做一份完全不刷酱的吗",
+          "烤盘和刷子共用吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+          "tier": "S1",
+          "publisher": "武汉市商务局（大成武昌）",
+          "excerpt": "鱿鱼板厚而多汁，须脆韧，酱在翻烤过程中反复刷。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f23.food_and_allergens.duoduo-buffalo",
+      "tags": [
+        "武汉武昌",
+        "Wuchang, Wuhan",
+        "多多牛肉粉",
+        "Duoduo beef rice noodles"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉武昌｜多多牛肉粉",
+      "title_en": "Wuchang, Wuhan · Duoduo beef rice noodles",
+      "summary_zh": "武汉四美塘的介绍指明肉用水牛肉，汤底用筒子骨熬。文中未交代骨头来自哪种动物。",
+      "summary_en": "The Simetang profile specifies water buffalo for the meat and long bones for the broth. It does not identify the animal used for the bones.",
+      "applicability": {
+        "who": "需辨别菜单译名和实际用料的顾客",
+        "when": "下单前",
+        "conditions": [
+          "武汉武昌 · 多多牛肉粉",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "不能由肉片推出骨汤来源。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“肉片用的是水牛肉吗？熬汤的筒子骨是哪种动物的？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Is the sliced meat water buffalo? Which animal do the broth bones come from?”",
+        "Show staff in Chinese: \"肉片用的是水牛肉吗？熬汤的筒子骨是哪种动物的？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "不能由肉片推出骨汤来源。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉武昌",
+        "venue_or_area_en": "Wuchang, Wuhan",
+        "source_scope": "published_dish",
+        "item_zh": "多多牛肉粉",
+        "item_en": "Duoduo beef rice noodles",
+        "documented_components_zh": [
+          "肉用水牛肉",
+          "汤用筒子骨，骨的动物来源未列"
+        ],
+        "show_staff_zh": "肉片用的是水牛肉吗？熬汤的筒子骨是哪种动物的？",
+        "staff_question_en": "Is the sliced meat water buffalo? Which animal do the broth bones come from?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "肉片用的是水牛肉吗",
+          "熬汤的筒子骨是哪种动物的"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+          "tier": "S1",
+          "publisher": "武汉市商务局（大成武昌）",
+          "excerpt": "肉用水牛肉，汤用筒子骨，骨的动物来源未列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f23.food_and_allergens.geng-pistachio-paste",
+      "tags": [
+        "武汉武昌",
+        "Wuchang, Wuhan",
+        "耿氏开心果糊",
+        "Gengshi pistachio dessert soup"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "武汉武昌｜耿氏开心果糊",
+      "title_en": "Wuchang, Wuhan · Gengshi pistachio dessert soup",
+      "summary_zh": "粮道街耿氏的开心果糊另撒坚果碎。对照款黑芝麻糊用研磨的黑芝麻，不能把两款都理解为白糊加装饰。",
+      "summary_en": "Gengshi's pistachio dessert has a separate crushed nut topping. The black sesame version uses ground sesame in the base. Check the base and topping independently.",
+      "applicability": {
+        "who": "需辨别菜单译名和实际用料的顾客",
+        "when": "下单前",
+        "conditions": [
+          "武汉武昌 · 耿氏开心果糊",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "碎坚果品种、开心果糊底料明细与器具共享均未说明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“开心果糊底料和碎坚果各用了哪些坚果？两款共用磨具吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “Which nuts are in the pistachio base and the topping? Do the two desserts share a grinder?”",
+        "Show staff in Chinese: \"开心果糊底料和碎坚果各用了哪些坚果？两款共用磨具吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "碎坚果品种、开心果糊底料明细与器具共享均未说明。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "武汉武昌",
+        "venue_or_area_en": "Wuchang, Wuhan",
+        "source_scope": "published_dish",
+        "item_zh": "耿氏开心果糊",
+        "item_en": "Gengshi pistachio dessert soup",
+        "documented_components_zh": [
+          "开心果糊另撒坚果碎",
+          "黑芝麻糊用研磨黑芝麻"
+        ],
+        "show_staff_zh": "开心果糊底料和碎坚果各用了哪些坚果？两款共用磨具吗？",
+        "staff_question_en": "Which nuts are in the pistachio base and the topping? Do the two desserts share a grinder?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "开心果糊底料和碎坚果各用了哪些坚果",
+          "两款共用磨具吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://sw.wuhan.gov.cn/xwdt/mtbd/202510/t20251004_2656195.shtml",
+          "tier": "S1",
+          "publisher": "武汉市商务局（大成武昌）",
+          "excerpt": "开心果糊另撒坚果碎，黑芝麻糊用研磨黑芝麻。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f23.food_and_allergens.wang-crab-stock",
+      "tags": [
+        "上海静安",
+        "Jing’an, Shanghai",
+        "王家沙蟹粉小笼",
+        "Wangjiasha crab xiaolongbao"
+      ],
+      "domain": "food_and_allergens",
+      "subtopic": "menu_published_dish",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-30",
+      "update_cadence": "monthly",
+      "title_zh": "上海静安｜王家沙蟹粉小笼",
+      "title_en": "Jing’an, Shanghai · Wangjiasha crab xiaolongbao",
+      "summary_zh": "静安资料列蟹粉小笼以现拆蟹粉和高汤调制。另列蟹粉汤团，外层糯，不能把小笼的汤料说明直接转给汤团。",
+      "summary_en": "The Jing’an profile describes crab meat and stock in the xiaolongbao. It lists a separate glutinous crab rice ball without establishing an identical broth.",
+      "applicability": {
+        "who": "需辨别菜单译名和实际用料的顾客",
+        "when": "下单前",
+        "conditions": [
+          "上海静安 · 王家沙蟹粉小笼",
+          "只适用于文中所举菜品，门店现行配方、改配能力另核"
+        ],
+        "limitations": [
+          "只适用王家沙该介绍，不推测高汤肉源。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向工作人员确认：“小笼的高汤是什么熬的？汤团的馅料和汤汁相同吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Ask “What stock is used in the xiaolongbao? Do the rice balls use the same filling and broth?”",
+        "Show staff in Chinese: \"小笼的高汤是什么熬的？汤团的馅料和汤汁相同吗？\"",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "pitfalls_or_warnings": [
+        "只适用王家沙该介绍，不推测高汤肉源。",
+        "共用器具可能造成交叉接触。涉及过敏请先告知工作人员，无法核实就先不点。",
+        "Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "上海静安",
+        "venue_or_area_en": "Jing’an, Shanghai",
+        "source_scope": "published_dish",
+        "item_zh": "王家沙蟹粉小笼",
+        "item_en": "Wangjiasha crab xiaolongbao",
+        "documented_components_zh": [
+          "蟹粉小笼有蟹粉和高汤",
+          "蟹粉汤团外糯，汤底是否相同未明"
+        ],
+        "show_staff_zh": "小笼的高汤是什么熬的？汤团的馅料和汤汁相同吗？",
+        "staff_question_en": "What stock is used in the xiaolongbao? Do the rice balls use the same filling and broth?",
+        "official_only": true,
+        "partner_links": false,
+        "factory_shared_line": null,
+        "confirm_before_order_zh": [
+          "小笼的高汤是什么熬的",
+          "汤团的馅料和汤汁相同吗"
+        ],
+        "when_zh": "下单前"
+      },
+      "sources": [
+        {
+          "url": "https://www.jingan.gov.cn/rmtzx/003001/20240117/da4f639c-fd94-48e3-ac96-fe68ff1203f3.html?type=2",
+          "tier": "S1",
+          "publisher": "上海市静安区政府",
+          "excerpt": "蟹粉小笼有蟹粉和高汤，蟹粉汤团外糯，汤底是否相同未明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

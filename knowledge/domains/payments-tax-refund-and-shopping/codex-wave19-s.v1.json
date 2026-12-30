@@ -1,0 +1,820 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave19-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s20.payments_tax_shopping.dye-resist",
+      "domain": "payments_tax_shopping",
+      "subtopic": "dye_service",
+      "cities": [
+        "fenghuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "凤凰围巾先问用蜡还是扎线",
+      "title_en": "Ask how the pattern was reserved in Fenghuang",
+      "summary_zh": "当地蜡染示范用蜡刀在布上绘蜡再浸染。扎染先绣扎，染后拆线。问花纹具体怎么形成。",
+      "summary_en": "A local batik demonstration used melted wax on cloth before dipping. Tie-dye uses tied stitches removed after dyeing. Colour alone cannot establish the method.",
+      "applicability": {
+        "who": "在凤凰选蓝白围巾的游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "卖家声称扎染或蜡染"
+        ],
+        "limitations": [
+          "两种工艺均可有蓝白色调，照片无法证明染材或手工比例。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问哪些步骤在这件围巾上完成",
+        "把卖家承诺的染法写入订单"
+      ],
+      "actionable_steps_en": [
+        "Ask which steps were used on this scarf",
+        "Record the promised process on the order"
+      ],
+      "pitfalls_or_warnings": [
+        "两种工艺均可有蓝白色调，照片无法证明染材或手工比例。"
+      ],
+      "structured_facts": {
+        "batik": "熔蜡绘布后浸染",
+        "tie_dye": "绣扎、浸染、拆线"
+      },
+      "sources": [
+        {
+          "url": "https://www.hnrd.gov.cn/content/2019/05/29/7242698.html",
+          "publisher": "湖南人大网（凤凰县人大社会建设委）",
+          "tier": "S1",
+          "excerpt": "凤凰蜡染示范用熔蜡绘布后浸蓝靛。"
+        },
+        {
+          "url": "https://hunan.gov.cn/hnszf/jxxx/hxwh/sgy/201711/t20171111_4685285.html",
+          "publisher": "湖南省人民政府",
+          "tier": "S1",
+          "excerpt": "扎染包含绣扎、浸染及拆线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "batik",
+        "tie_dye"
+      ],
+      "tags": [
+        "凤凰扎染",
+        "蜡染",
+        "batik",
+        "tie-dye"
+      ]
+    },
+    {
+      "id": "cdx_s20.payments_tax_shopping.dye-plain",
+      "domain": "payments_tax_shopping",
+      "subtopic": "dye_service",
+      "cities": [
+        "fenghuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "沱江纯蓝头帕也可能没有花纹",
+      "title_en": "Plain blue headcloths in Tuojiang",
+      "summary_zh": "凤凰项目资料区分无纹的纯蓝花布与复杂纹样的彩蓝花布，前者可做头帕。另有专门的双面印染做法。",
+      "summary_en": "The local register describes plain blue cloth used for head wraps and patterned cloth used for items like aprons. Double-sided printing is a separate technique.",
+      "applicability": {
+        "who": "在沱江镇选头帕的游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "对比无纹布和花布"
+        ],
+        "limitations": [
+          "不能由正反面颜色推定使用双面印染技术。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请店员说明布种和用途",
+        "若按双面工艺计价，请其写明正反面的印染方式"
+      ],
+      "actionable_steps_en": [
+        "Ask about the cloth type and intended use",
+        "If priced as double-sided, request a description of the printing on each face"
+      ],
+      "pitfalls_or_warnings": [
+        "不能由正反面颜色推定使用双面印染技术。"
+      ],
+      "structured_facts": {
+        "plain": "纯蓝花布，可制头帕",
+        "patterned": "彩蓝花布，如围裙",
+        "technique": "另有双面印染"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/14298.html",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "tier": "S1",
+          "excerpt": "沱江镇纯蓝类可无纹，彩蓝类常见复杂纹样，另有双面技法。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "plain",
+        "patterned",
+        "technique"
+      ],
+      "tags": [
+        "沱江镇",
+        "凤凰蓝印花布",
+        "indigo cloth"
+      ]
+    },
+    {
+      "id": "cdx_s20.payments_tax_shopping.silver-wire",
+      "domain": "payments_tax_shopping",
+      "subtopic": "silver_service",
+      "cities": [
+        "fenghuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "凤凰银镯的拉丝工艺与成色分开核",
+      "title_en": "Separate wire work from silver grade in Fenghuang",
+      "summary_zh": "省文旅资料在银匠技艺中列出拉丝、锻打和雕刻。拉丝讲的是做法。索要购货凭证，并另存商家对材料的说明。",
+      "summary_en": "The provincial profile describes wire drawing, hammering and engraving. Wire drawing describes workmanship. Ask for a purchase document and retain the seller’s separate material claims.",
+      "applicability": {
+        "who": "选购凤凰拉丝手镯的消费者",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "比较工艺描述与材料承诺"
+        ],
+        "limitations": [
+          "人物资料仅佐证工艺实例，不能据此认定在售作品的作者、纯度或重量。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问清哪些部位用拉丝及金属标示",
+        "保存对应实物的说明和发票，质量有出入时向销售者核对"
+      ],
+      "actionable_steps_en": [
+        "Ask which parts use drawn wire and what metal is specified",
+        "Keep the item description and invoice to raise a mismatch with the seller"
+      ],
+      "pitfalls_or_warnings": [
+        "人物资料仅佐证工艺实例，不能据此认定在售作品的作者、纯度或重量。"
+      ],
+      "structured_facts": {
+        "craft": "拉丝是加工工艺",
+        "proof": "购货凭证及材料说明"
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/news/gzdt/201406/t20140611_5422150.html",
+          "publisher": "湖南省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "凤凰银匠作品介绍区分锻打、雕刻与拉丝等工艺。"
+        },
+        {
+          "url": "https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "第二十二、二十三条涉及购货凭证和质量说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "craft",
+        "proof"
+      ],
+      "tags": [
+        "凤凰银饰",
+        "拉丝手镯",
+        "silverwork"
+      ]
+    },
+    {
+      "id": "cdx_s20.payments_tax_shopping.paper-attribution",
+      "domain": "payments_tax_shopping",
+      "subtopic": "paper_service",
+      "cities": [
+        "fenghuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "凤凰纸扎狮头先核作者与制作年",
+      "title_en": "Check the maker and date on a Fenghuang lion head",
+      "summary_zh": "名录中聂方俊是彩扎（凤凰纸扎）传承人，曾用竹丝曲篾改进狮头、龙头构架，2015年2月去世。新制作品应区分本人、传承工艺和复刻。",
+      "summary_en": "The register describes Nie Fangjun’s bamboo frame work on lion and dragon heads and records his death in February 2015. Clarify whether a recent piece follows his technique or claims his authorship.",
+      "applicability": {
+        "who": "核对凤凰纸扎署名的旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "作品声称由聂方俊近期亲制"
+        ],
+        "limitations": [
+          "资料无法鉴定旧作、家族作品或复制品。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照姓名和制作年份",
+        "要求卖家注明实际制作者、是否复刻及交付时包装"
+      ],
+      "actionable_steps_en": [
+        "Compare the name with the date of creation",
+        "Request the maker, reproduction status and packing arrangements in writing"
+      ],
+      "pitfalls_or_warnings": [
+        "资料无法鉴定旧作、家族作品或复制品。"
+      ],
+      "structured_facts": {
+        "register": "Ⅶ-66 彩扎（凤凰纸扎）",
+        "maker": "聂方俊",
+        "death": "2015-02",
+        "frame": "竹丝曲篾"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/ccr_detail/2731/",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "tier": "S1",
+          "excerpt": "聂方俊生平页载凤凰纸扎项目与狮头龙头改良结构，2015年2月逝世。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "register",
+        "maker",
+        "death",
+        "frame"
+      ],
+      "tags": [
+        "凤凰纸扎",
+        "聂方俊",
+        "paper sculpture"
+      ]
+    },
+    {
+      "id": "cdx_s20.payments_tax_shopping.cloth-handwork",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cloth_service",
+      "cities": [
+        "nantong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南通蓝印花布包问清手工做到哪一步",
+      "title_en": "How much of a Nantong indigo bag was made by hand?",
+      "summary_zh": "项目介绍涵盖手纺、手织、手染，也记有自动化或半自动化生产。手染的说法本身不能证明布也是手织。",
+      "summary_en": "The Nantong entry describes hand spinning, weaving and dyeing as well as automated or partly automated production. A hand-dyed label leaves weaving open.",
+      "applicability": {
+        "who": "购买南通蓝印花布包的游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "打算按全手工报价购买"
+        ],
+        "limitations": [
+          "不能由图案推定面料成分、染料来源或耐洗程度。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐项问纱线、织布和印染做法",
+        "记录报价对应哪些手工环节"
+      ],
+      "actionable_steps_en": [
+        "Ask how the yarn, fabric and print were made",
+        "Note which manual steps the quote covers"
+      ],
+      "pitfalls_or_warnings": [
+        "不能由图案推定面料成分、染料来源或耐洗程度。"
+      ],
+      "structured_facts": {
+        "stages": [
+          "纺",
+          "织",
+          "染"
+        ],
+        "alternatives": [
+          "自动化",
+          "半自动化"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/14296/",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "tier": "S1",
+          "excerpt": "南通项目列手纺、手织和手染，也记录自动或半自动生产。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "stages",
+        "alternatives"
+      ],
+      "tags": [
+        "南通蓝印花布",
+        "handwoven",
+        "indigo print"
+      ]
+    },
+    {
+      "id": "cdx_s20.payments_tax_shopping.cloth-registry",
+      "domain": "payments_tax_shopping",
+      "subtopic": "cloth_service",
+      "cities": [
+        "nantong",
+        "fenghuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同是Ⅷ-24，蓝印花布产地怎么核",
+      "title_en": "Why Nantong and Fenghuang share a craft code",
+      "summary_zh": "两地同列Ⅷ-24。南通条目列南通蓝印花布艺术馆，凤凰条目列凤凰县非遗保护中心。判别商品产地需另核生产者信息。",
+      "summary_en": "Both register entries carry Ⅷ-24. The Nantong entry lists a blue calico museum and Fenghuang lists its county heritage centre. Check the actual maker separately.",
+      "applicability": {
+        "who": "比对南通与凤凰纪念品标牌的游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "两地产品标出相同项目编号"
+        ],
+        "limitations": [
+          "名录中的保护单位不等于商品生产商或销售点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查项目页的申报地区和保护单位",
+        "请商家提供这件商品的制作地和生产者"
+      ],
+      "actionable_steps_en": [
+        "Compare declaring regions and safeguarding bodies",
+        "Ask where this piece was made and by whom"
+      ],
+      "pitfalls_or_warnings": [
+        "名录中的保护单位不等于商品生产商或销售点。"
+      ],
+      "structured_facts": {
+        "code": "Ⅷ-24",
+        "nantong": "南通蓝印花布艺术馆",
+        "fenghuang": "凤凰县非物质文化遗产保护中心"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/14296/",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "tier": "S1",
+          "excerpt": "Ⅷ-24的南通项目保护单位为南通蓝印花布艺术馆。"
+        },
+        {
+          "url": "https://www.ihchina.cn/project_details/14298.html",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "tier": "S1",
+          "excerpt": "同编号也列凤凰县，保护单位为凤凰县非物质文化遗产保护中心。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "code",
+        "nantong",
+        "fenghuang"
+      ],
+      "tags": [
+        "Ⅷ-24",
+        "蓝印花布",
+        "南通蓝印花布艺术馆",
+        "凤凰县非物质文化遗产保护中心"
+      ]
+    },
+    {
+      "id": "cdx_s20.payments_tax_shopping.embroidery-sides",
+      "domain": "payments_tax_shopping",
+      "subtopic": "embroidery_service",
+      "cities": [
+        "nantong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "沈绣肖像的背面也能展示吗",
+      "title_en": "Check both sides of a Nantong embroidered portrait",
+      "summary_zh": "南通仿真绣又叫沈绣，讲究用旋针、虚实针表现肌理。双面异色是后来发展的绣种，买双面摆件要另问。",
+      "summary_en": "Shen embroidery is a Suzhou embroidery branch using varied stitches for texture. Two-sided embroidery with different colours developed separately. Check the back before ordering a freestanding piece.",
+      "applicability": {
+        "who": "选择南通肖像绣礼物的游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "卖家使用仿真绣名称"
+        ],
+        "limitations": [
+          "名称无法单独证明手绣、两面异色或作者身份。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请店员展示实物两面",
+        "在订单注明单面、双面或双面异色以及装裱方式"
+      ],
+      "actionable_steps_en": [
+        "Inspect both faces",
+        "Specify single-sided, double-sided or different colours on each face and agree on mounting"
+      ],
+      "pitfalls_or_warnings": [
+        "名称无法单独证明手绣、两面异色或作者身份。"
+      ],
+      "structured_facts": {
+        "alias": "沈绣",
+        "techniques": [
+          "旋针",
+          "虚实针"
+        ],
+        "variation": "双面异色绣"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/13980.html",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "tier": "S1",
+          "excerpt": "仿真绣又称沈绣，属苏绣分支，旋针和虚实针用来表现肌理，后发展出双面异色等绣种。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "alias",
+        "techniques",
+        "variation"
+      ],
+      "tags": [
+        "沈绣",
+        "南通仿真绣",
+        "美术绣",
+        "Shen embroidery"
+      ]
+    },
+    {
+      "id": "cdx_s20.payments_tax_shopping.kite-whistles",
+      "domain": "payments_tax_shopping",
+      "subtopic": "kite_service",
+      "cities": [
+        "nantong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南通板鹞模型有没有配哨口",
+      "title_en": "Check the whistles on a Nantong kite model",
+      "summary_zh": "哨口由哨面和哨筒组成，哨筒可呈管状或球状。大小、形状和材质都会影响声音，买前核对实物配件。",
+      "summary_en": "Traditional whistles have a face and a tubular or spherical chamber. Size, shape and material affect the sound. Check what the model includes.",
+      "applicability": {
+        "who": "买南通板鹞缩小模型的游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "想确认是否带发声部件"
+        ],
+        "limitations": [
+          "不能保证装饰件可放飞、出声或适合某种风力。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请卖家指出哨面和哨筒",
+        "核对数量、包装及损坏后能否补配"
+      ],
+      "actionable_steps_en": [
+        "Ask to see the face and chamber",
+        "Check the count, packaging and availability of replacements"
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证装饰件可放飞、出声或适合某种风力。"
+      ],
+      "structured_facts": {
+        "whistle": [
+          "哨面",
+          "哨筒"
+        ],
+        "shapes": [
+          "管状",
+          "球状"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/art/detail/id/14433.html",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "tier": "S1",
+          "excerpt": "哨口由哨面和哨筒组成，哨筒有管状、球状，材料形状与声音相关。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "whistle",
+        "shapes"
+      ],
+      "tags": [
+        "南通板鹞",
+        "板繇",
+        "哨口",
+        "whistling kite"
+      ]
+    },
+    {
+      "id": "cdx_s20.payments_tax_shopping.kite-frame",
+      "domain": "payments_tax_shopping",
+      "subtopic": "kite_service",
+      "cities": [
+        "weifang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "潍坊风筝分开问骨架和蒙面",
+      "title_en": "Compare frame and cover on Weifang kites",
+      "summary_zh": "传统做法讲究竹条均匀和左右对称。项目页也记录尼龙布和金属管用材。图案相同的两只风筝可能用料不同。",
+      "summary_en": "The traditional approach calls for even bamboo strips and symmetry. The register also mentions nylon fabric and metal tubing. Identical artwork can hide different materials.",
+      "applicability": {
+        "who": "在潍坊选传统风筝的旅客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "比较同图案不同材料的风筝"
+        ],
+        "limitations": [
+          "材质不同不能直接判假，也不保证放飞性能。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对骨架和蒙面各是什么材料",
+        "展开看左右结构并记录装箱时的状态"
+      ],
+      "actionable_steps_en": [
+        "Check the frame and covering separately",
+        "Inspect symmetry and record the condition at packing"
+      ],
+      "pitfalls_or_warnings": [
+        "材质不同不能直接判假，也不保证放飞性能。"
+      ],
+      "structured_facts": {
+        "frame": "均匀竹条，左右对称",
+        "other_materials": [
+          "尼龙布",
+          "炭素钢管"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/14434.html",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "tier": "S1",
+          "excerpt": "传统潍坊风筝重竹条均匀、骨架周正和左右对称，也记录尼龙布和炭素钢管等用材。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "frame",
+        "other_materials"
+      ],
+      "tags": [
+        "潍坊风筝",
+        "竹条",
+        "bamboo kite"
+      ]
+    },
+    {
+      "id": "cdx_s20.payments_tax_shopping.print-edition",
+      "domain": "payments_tax_shopping",
+      "subtopic": "print_service",
+      "cities": [
+        "weifang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杨家埠年画的画题和印制年份分开问",
+      "title_en": "Date the impression of a Yangjiabu print",
+      "summary_zh": "杨家埠木版年画的题材会更新。Ⅶ-5是项目编号，无法据此给手中这张画断代。把卖家承诺的印制方式、年份留在凭证中。",
+      "summary_en": "Yangjiabu New Year print subjects change over time. The register code Ⅶ-5 identifies the craft. Ask for the method and date of this impression in writing.",
+      "applicability": {
+        "who": "在潍坊找年画旧版的游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "卖家使用传统画题或名录号"
+        ],
+        "limitations": [
+          "项目页不能证明印刷年份、限量、版次或个人签名。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分画题年代、制版和实际印制时间",
+        "留存商品说明和票据，交付不符时对照"
+      ],
+      "actionable_steps_en": [
+        "Distinguish the subject, block date and printing date",
+        "Retain the description and receipt to check delivery"
+      ],
+      "pitfalls_or_warnings": [
+        "项目页不能证明印刷年份、限量、版次或个人签名。"
+      ],
+      "structured_facts": {
+        "project": "Ⅶ-5 杨家埠木版年画",
+        "ask": [
+          "印制方式",
+          "印制年份",
+          "制版时间"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/13904/",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "tier": "S1",
+          "excerpt": "杨家埠木版年画项目编号Ⅶ-5，画题随年节更新，传承人另列。"
+        },
+        {
+          "url": "https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "第二十三条要求商品实际质量符合经营者所作质量说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "project",
+        "ask"
+      ],
+      "tags": [
+        "杨家埠木版年画",
+        "woodblock print",
+        "Ⅶ-5"
+      ]
+    },
+    {
+      "id": "cdx_s20.payments_tax_shopping.lacquer-inlay",
+      "domain": "payments_tax_shopping",
+      "subtopic": "lacquer_service",
+      "cities": [
+        "weifang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "潍坊嵌银漆盒比价要问哪三种材料",
+      "title_en": "Compare wood, wire and finish on Weifang lacquer boxes",
+      "summary_zh": "项目介绍列红木、天然漆和金银丝，做法包括雕刻后镶嵌，再打磨上漆。应问清具体盒子的木材、嵌材和漆层。",
+      "summary_en": "The entry lists hongmu wood, natural lacquer and gold or silver wire. Inlay follows carving and precedes sanding and lacquering. Verify each component of the box offered.",
+      "applicability": {
+        "who": "准备购买潍坊嵌银礼盒的游客",
+        "when": "购买、交付或联系售后时",
+        "conditions": [
+          "比较实物工艺及基材"
+        ],
+        "limitations": [
+          "不根据银色纹样判断木种、贵金属纯度或出口条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问纹样用嵌丝还是表面装饰",
+        "请店家分项注明木材、金属和漆料"
+      ],
+      "actionable_steps_en": [
+        "Ask whether the pattern uses inlaid wire or surface decoration",
+        "Request separate details of wood, metal and finish"
+      ],
+      "pitfalls_or_warnings": [
+        "不根据银色纹样判断木种、贵金属纯度或出口条件。"
+      ],
+      "structured_facts": {
+        "inputs": [
+          "红木",
+          "天然漆",
+          "金银丝"
+        ],
+        "sequence": [
+          "雕刻",
+          "镶嵌",
+          "打磨",
+          "上漆"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/14548/",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "tier": "S1",
+          "excerpt": "嵌银髹漆以红木、天然漆、金银丝为主要材料，雕刻后嵌丝、打磨、上漆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "inputs",
+        "sequence"
+      ],
+      "tags": [
+        "潍坊嵌银髹漆",
+        "嵌银漆器",
+        "silver inlay"
+      ]
+    },
+    {
+      "id": "cdx_s20.payments_tax_shopping.fair-counter",
+      "domain": "payments_tax_shopping",
+      "subtopic": "fair_service",
+      "cities": [
+        "weifang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "潍坊工艺展撤场后到哪里反映样品不符",
+      "title_en": "Who can handle a sample mismatch after a Weifang fair?",
+      "summary_zh": "经营者用样品表明质量应与交付相符。权益受损可找销售者。展销会结束后还可向举办者求偿，租赁柜台期满后对应柜台出租者。",
+      "summary_en": "Quality shown by a sample should match delivery. Consumers whose rights were harmed can approach the seller. After a sales fair ends they may also seek compensation from its organiser, or from the counter lessor once a counter lease ends.",
+      "applicability": {
+        "who": "在潍坊展销会为本人生活消费购买漆器后发现交付与样品不符的旅客",
+        "when": "展销会结束或柜台租期届满后",
+        "conditions": [
+          "实际质量与展示样品有争议且权益受损"
+        ],
+        "limitations": [
+          "展销会结束或柜台租期届满才涉及本条对举办者或出租者的追加路径。普通商场关门不等于上述条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "留好实物、样品说明、票据及展位信息",
+        "确认是展销会还是租赁柜台并核实结束日期，向对应主体反映"
+      ],
+      "actionable_steps_en": [
+        "Keep the item, sample description, receipt and stall details",
+        "Check the event or lease end date and approach the relevant party"
+      ],
+      "pitfalls_or_warnings": [
+        "展销会结束或柜台租期届满才涉及本条对举办者或出租者的追加路径。普通商场关门不等于上述条件。"
+      ],
+      "structured_facts": {
+        "law": "消费者权益保护法第23、43条",
+        "fair_closed": "展销会举办者",
+        "lease_expired": "柜台出租者"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "第二十三、四十三条规定样品质量一致要求，以及展销会结束或柜台租期届满后的求偿对象。"
+        },
+        {
+          "url": "https://www.ihchina.cn/project_details/14548/",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "tier": "S1",
+          "excerpt": "潍坊漆器项目记有镶嵌金银丝工序。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "law",
+        "fair_closed",
+        "lease_expired"
+      ],
+      "tags": [
+        "展销会",
+        "租赁柜台",
+        "嵌银漆器",
+        "craft fair"
+      ]
+    }
+  ]
+}

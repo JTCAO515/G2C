@@ -915,6 +915,116 @@
       }
     },
     {
+      "id": "pl_zz_zhengzhou_cgo_tax_refund",
+      "city": "zhengzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "郑州新郑国际机场T2离境退税口岸服务",
+      "name_en": "Zhengzhou Xinzheng Airport T2 Departure Tax Refund Port",
+      "aliases_zh": [
+        "新郑机场离境退税柜台",
+        "郑州机场海关离境退税验核台"
+      ],
+      "aliases_en": [
+        "CGO Terminal 2 Departure Tax Refund Desk"
+      ],
+      "address_zh": "河南省郑州市航空港区郑州新郑国际机场T2航站楼国际出发大厅（261号国际厅中国银行离境退税柜台及海关验核区）",
+      "address_en": "Int'l Departures Hall (Hall 261 Bank of China Tax Refund Counter & Customs Desk), T2, Zhengzhou Xinzheng Airport",
+      "address_source": "official",
+      "district_zh": "航空港区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://hnsswt.henan.gov.cn/2026/08-24/3406843.html",
+          "https://www.ha.chinanews.com.cn/news/hncj/2025/1201/64657.shtml"
+        ]
+      },
+      "official_url": "https://www.zzairport.com/",
+      "sources": [
+        "https://hnsswt.henan.gov.cn/2026/08-24/3406843.html",
+        "https://www.ha.chinanews.com.cn/news/hncj/2025/1201/64657.shtml",
+        "https://www.zzairport.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体航班时段值守与行李寄存位置请以机场官网及现场问询台为准。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "新郑机场T2国际出发双语离境退税核验与退付口岸",
+      "intro_short_en": "CGO T2 departure tax-refund port with bilingual signs and digital QR verification.",
+      "intro_long_zh": "郑州新郑国际机场T2航站楼国际出发大厅设有清晰双语离境退税指引、郑州机场海关验核窗口及261号国际厅中国银行离境退税柜台，全面推行电子退税单扫码调取与小额抽检快验，衔接市内“即买即退”离境核验。",
+      "intro_long_en": "Zhengzhou Xinzheng Airport's T2 International Departures Hall provides clear bilingual tax-refund signage, Zhengzhou Airport Customs verification, and a Bank of China refund desk at Hall 261, supporting digital QR e-forms, small-amount spot checks, and citywide instant-refund clearance.",
+      "services_zh": "离境退税海关实物与电子单证验核、小额抽检快验、261号国际厅中国银行退税代理退付",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhengzhou_cgo_tax_refund); 河南省商务厅2026年8月报道及中新网河南核实双语标识、电子服务码、小额抽检制及T2 261号国际厅中行柜台"
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_dennis_david_city",
+      "city": "zhengzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "丹尼斯大卫城（离境退税即买即退试点）",
+      "name_en": "Dennis David City (Instant Tax-Refund Pilot Mall)",
+      "aliases_zh": [
+        "郑州丹尼斯大卫城",
+        "大卫城"
+      ],
+      "aliases_en": [
+        "David City Zhengzhou",
+        "Dennis Department Store David City"
+      ],
+      "address_zh": "河南省郑州市金水区二七路商圈（丹尼斯大卫城）",
+      "address_en": "Erqi Road Commercial Area, Jinshui District, Zhengzhou, Henan",
+      "address_source": null,
+      "district_zh": "金水区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://hnsswt.henan.gov.cn/2026/08-24/3406843.html",
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/hn/202509/t20250902_962002.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://hnsswt.henan.gov.cn/2026/08-24/3406843.html",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/hn/202509/t20250902_962002.html",
+        "https://www.ha.chinanews.com.cn/news/hncj/2025/1201/64657.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体营业时间以商场官方当日公告为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "郑州高端名品商场与河南首批“即买即退”退税试点",
+      "intro_short_en": "Flagship luxury mall and first-batch Henan refund-upon-purchase pilot.",
+      "intro_long_zh": "郑州金水区核心高端百货购物综合体，汇集国际一线名品与潮流零售。作为河南省首批离境退税“即买即退”试点商店并设中国银行退税代理网点，境外旅客购物日起28天内离境且限额22万元内可现场申领退税款。",
+      "intro_long_en": "A flagship luxury department store and mall in Jinshui District, Dennis David City is among Henan's first refund-upon-purchase tax-free pilots with an on-site Bank of China refund desk. Eligible foreign visitors departing within 28 days can claim instant refunds up to RMB 220,000.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhengzhou_dennis_david_city); 河南省商务厅、文旅部及中新网河南核实首批即买即退试点、28天离境期限、22万元限额及中行网点"
+      }
+    },
+    {
       "id": "pl_zz_zhengzhou_east_station",
       "city": "zhengzhou",
       "category": "hub",
@@ -990,6 +1100,216 @@
       }
     },
     {
+      "id": "pl_zz_zhengzhou_grand_theatre",
+      "city": "zhengzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "郑州大剧院",
+      "name_en": "Zhengzhou Grand Theatre",
+      "aliases_zh": [
+        "郑州中央文化区大剧院"
+      ],
+      "aliases_en": [
+        "Zhengzhou CCD Grand Theatre"
+      ],
+      "address_zh": "河南省郑州市中原区郑州中央文化区（郑州大剧院）",
+      "address_en": "Zhengzhou Central Cultural District (CCD), Zhongyuan District, Zhengzhou, Henan",
+      "address_source": null,
+      "district_zh": "中原区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://hct.henan.gov.cn/2026/11-05/3444681.html",
+        "https://hct.henan.gov.cn/2025/12-09/3272091.html",
+        "https://hct.henan.gov.cn/2026/08-02/3381493.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与河南艺术中心分处城市东西两大文化片区；演出时间依具体剧目而定。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中原区大型综合剧院，设歌舞剧场、音乐厅与戏曲厅",
+      "intro_short_en": "Major multi-hall theatre in Zhongyuan District for opera, ballet, and symphony.",
+      "intro_long_zh": "位于郑州市中原区中央文化区的大型现代化综合剧院，拥有歌舞剧场、音乐厅、戏曲厅及多功能厅等专业厅堂，常态化引进交响乐团、名家戏曲、芭蕾舞剧与经典话剧演出，是郑州西部核心文化演艺阵地。",
+      "intro_long_en": "Situated in Zhengzhou's Central Cultural District (Zhongyuan District), Zhengzhou Grand Theatre comprises an opera/dance theatre, concert hall, traditional Chinese opera hall, and multi-function hall, regularly staging symphonies, opera classics, ballet, and plays.",
+      "booking": "required",
+      "booking_channel_zh": "郑州大剧院官方微信公众号及官方合作票务平台实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhengzhou_grand_theatre); 河南省文化和旅游厅2025-2026三期月度演艺指南核实戏曲厅、歌舞剧场、音乐厅在营排期"
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_henan_art_center",
+      "city": "zhengzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "河南艺术中心",
+      "name_en": "Henan Art Center",
+      "aliases_zh": [
+        "河南艺术中心大剧院",
+        "河南保利艺术中心"
+      ],
+      "aliases_en": [
+        "Henan Art Center Grand Theatre"
+      ],
+      "address_zh": "河南省郑州市郑东新区CBD核心区（河南艺术中心）",
+      "address_en": "Zhengdong New District CBD Core, Zhengzhou, Henan",
+      "address_source": null,
+      "district_zh": "金水区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://hct.henan.gov.cn/2026/08-02/3381493.html",
+        "https://hct.henan.gov.cn/2025/11-08/3243368.html",
+        "https://www.news.cn/culture/20240517/cc88cb92cc97404aa3864e9a5bf08e95/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "河南省级演艺地标，汇聚戏曲、音乐会与舞台剧",
+      "intro_short_en": "Henan's flagship performing arts center for opera, concerts, and stage drama.",
+      "intro_long_zh": "坐落于郑东新区CBD核心区的河南省级标志性演艺场馆，设有大剧院、音乐厅、小剧场等专业演出空间，常年承办豫剧、京剧等传统戏曲展演及国内外交响音乐会、话剧、舞剧与儿童剧演出。",
+      "intro_long_en": "Henan's landmark provincial performing arts complex in Zhengdong New District houses a grand theatre, concert hall, and studio theatre, hosting regional Yu Opera, Peking Opera, symphony concerts, dance dramas, and touring productions year-round.",
+      "booking": "required",
+      "booking_channel_zh": "河南艺术中心官方票务渠道及保利票务按场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhengzhou_henan_art_center); 河南省文化和旅游厅2025-2026演出指南与行政许可公示及新华网核实常设演艺功能"
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_henan_provincial_hospital",
+      "city": "zhengzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "河南省人民医院（三甲公立医院就医导航）",
+      "name_en": "Henan Provincial People's Hospital (Grade-3A Navigation)",
+      "aliases_zh": [
+        "郑州大学人民医院",
+        "河南省人民医院国际医疗中心"
+      ],
+      "aliases_en": [
+        "People's Hospital of Zhengzhou University",
+        "Henan Provincial People's Hospital International Medical Center"
+      ],
+      "address_zh": "河南省郑州市金水区纬五路7号",
+      "address_en": "No. 7 Weiwu Road, Jinshui District, Zhengzhou, Henan",
+      "address_source": "official",
+      "district_zh": "金水区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hnsrmyy.net/",
+      "sources": [
+        "https://www.hnsrmyy.net/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息，严守无诊疗与用药建议红线；门急诊及特需/国际医疗预约排班请以医院官网及官方挂号渠道实时公告为准。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家三甲公立医院院址与急诊导航（危急直拨120）",
+      "intro_short_en": "Grade-3A public hospital navigation in central Zhengzhou; dial 120 in crisis.",
+      "intro_long_zh": "河南省人民医院（郑州大学人民医院）位于金水区纬五路7号，为国家三级甲等公立综合医院，设有急诊科及综合门急诊服务（国家脑血管病大数据平台公示联系电话0371-65580255）。外籍人士请携带护照原件，危急情况直拨120。",
+      "intro_long_en": "Located at No. 7 Weiwu Road in Jinshui District, Henan Provincial People's Hospital is a major Grade-3A public general hospital with emergency and outpatient departments (listed phone: 0371-65580255). Foreign patients should bring original passports; dial 120 for medical emergencies.",
+      "services_zh": "国家三甲公立医院院址导航、急诊科指引与官方联络方式（0371-65580255）；急救直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhengzhou_henan_provincial_hospital); 国家人口健康科学数据中心/脑防委平台与医院官网核实三级甲等资质、纬五路7号地址与联系电话；严守医疗红线"
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_shanshan_outlets",
+      "city": "zhengzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "郑州杉杉奥特莱斯广场（中牟店）",
+      "name_en": "Zhengzhou Shanshan Outlets Plaza (Zhongmu)",
+      "aliases_zh": [
+        "杉杉奥莱中牟店",
+        "郑州杉杉奥莱"
+      ],
+      "aliases_en": [
+        "Shanshan Outlets Zhengzhou"
+      ],
+      "address_zh": "河南省郑州市中牟县郑开大道片区（杉杉奥特莱斯广场）",
+      "address_en": "Zhengkai Avenue Area, Zhongmu County, Zhengzhou, Henan",
+      "address_source": null,
+      "district_zh": "中牟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/fashion/20250416/23c896b320804327a33aec8fd165d608/c.html",
+        "https://www.ha.chinanews.com.cn/news/dfxw/2025/1009/63477.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "outlet",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中牟郑开片区大型花园式名品奥特莱斯与商旅地标",
+      "intro_short_en": "Large garden-style designer outlet plaza in Zhengzhou's Zhongmu leisure belt.",
+      "intro_long_zh": "位于郑州市中牟县的大型开放式名品奥特莱斯，打造宠物友好型商业体验空间，并在节假日期间联动周边文旅景区推出景区票根消费优惠与主题活动，是中原地区高人气的品牌折扣购物目的地。",
+      "intro_long_en": "Located in Zhongmu County, Zhengzhou Shanshan Outlets Plaza is a major open-air designer outlet center featuring pet-friendly leisure zones and scenic-ticket cross-promotions during holidays, serving as a leading brand-discount hub in Central China.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhengzhou_shanshan_outlets); 新华网2025年4月及中新网河南2025年10月报道核实郑州杉杉奥特莱斯中牟店在营状态、宠物友好空间与商旅联动"
+      }
+    },
+    {
       "id": "pl_zz_zhengzhou_station",
       "city": "zhengzhou",
       "category": "hub",
@@ -1059,6 +1379,521 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_traffic_tourist_center",
+      "city": "zhengzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "郑州交通旅游集散中心（地铁京广南路站）",
+      "name_en": "Zhengzhou Transport & Tourist Distribution Center",
+      "aliases_zh": [
+        "郑州旅游集散中心",
+        "郑州乡村文旅专线发车点"
+      ],
+      "aliases_en": [
+        "Zhengzhou Tourist Distribution Hub (Jingguang South Rd)"
+      ],
+      "address_zh": "河南省郑州市二七区地铁5号线京广南路站B出口（郑州交通旅游集散中心）",
+      "address_en": "Exit B, Jingguang South Road Station (Metro Line 5), Erqi District, Zhengzhou, Henan",
+      "address_source": null,
+      "district_zh": "二七区",
+      "nearest_metro": {
+        "station_zh": "京广南路站",
+        "station_en": "Jingguang South Road",
+        "line": "Line 5",
+        "exit": "B"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/hn/202303/t20230327_940954.html",
+        "https://www.yuwangtai.gov.cn/kfsywtqwz/c01011/pc/content/content_1895383935940902912.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "文旅专线班次随季节与周末客流调整，出行前建议核实当日发车时刻表。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "地铁5号线京广南路站B口官方旅游集散与专线站点",
+      "intro_short_en": "Official tourist distribution hub at Metro Line 5 Exit B for scenic shuttles.",
+      "intro_long_zh": "位于地铁5号线京广南路站B出口的郑州交通旅游集散中心，联合郑州市文化广电和旅游局统筹郑州周边登封、巩义、新密、中牟等方向文旅直通专线与旅游咨询，并与郑州东站P5停车场形成联动集散网络。",
+      "intro_long_en": "Located at Exit B of Jingguang South Road Station (Metro Line 5), the Zhengzhou Transport & Tourist Distribution Center partners with the municipal tourism bureau to coordinate tourist shuttles toward Dengfeng, Gongyi, Xinmi, and Zhongmu alongside Zhengzhou East Station P5.",
+      "services_zh": "郑州市域及周边景区旅游直通专线集散、线路咨询与“交通+旅游”换乘服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhengzhou_traffic_tourist_center); 文化和旅游部官网转载郑州市文旅局公告核实地铁5号线京广南路站B口集散点与文旅专线功能"
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w11h_henan_duty",
+      "city": "zhengzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "河南博物院主展馆入口值班室",
+      "name_en": "Henan Museum Main Exhibition Building Entrance Duty Room",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州市农业路8号河南博物院主展馆入口处",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chnmus.net/ch/service/index.html?active=2"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "参观者在主展馆入口问轮椅或婴儿车，借用另到服务台。",
+      "intro_short_en": "Ask at the main building entrance about wheelchairs or strollers. Loans use the desk.",
+      "intro_long_zh": "参观者在主展馆入口问轮椅或婴儿车，借用另到服务台。按入馆流程先过安检，不作为馆外借车点。借车当日免费，服务台要求有效证件和押金。",
+      "intro_long_en": "Ask at the main building entrance about wheelchairs or strollers. Loans use the desk. Follow admission and security procedures. This is not an outside rental. Same-day use is free with acceptable ID and a deposit.",
+      "services_zh": "参观者在主展馆入口问轮椅或婴儿车，借用另到服务台。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w11h_library_access",
+      "city": "zhengzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "郑州图书馆无障碍阅览室",
+      "name_en": "Accessible Reading Room at Zhengzhou Library",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州市郑东新区客文一街10号郑州图书馆内",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://public.zhengzhou.gov.cn/D280803X/269880.jhtml",
+        "https://public.zhengzhou.gov.cn/D1102X/10244724.jhtml",
+        "https://wgl.zhengzhou.gov.cn/lyxx/10303974.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "进图书馆后找无障碍阅览室，可问听书机和大字阅读辅助。",
+      "intro_short_en": "Inside Zhengzhou Library, ask for the accessible room and listening devices.",
+      "intro_long_zh": "进图书馆后找无障碍阅览室，可问听书机和大字阅读辅助。须进入图书馆，不涉及景区验票。文旅局列有盲文打印机、点显仪及听书机借用服务，按馆规确认使用资格。",
+      "intro_long_en": "Inside Zhengzhou Library, ask for the accessible room and listening devices. This is in the library, not a ticketed attraction. Ask about eligibility for the audio player loan, Braille printer and display.",
+      "services_zh": "进图书馆后找无障碍阅览室，可问听书机和大字阅读辅助。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w11s_mixc_apple",
+      "city": "zhengzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "Apple 郑州万象城",
+      "name_en": "Apple MixC Zhengzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州市二七区民主路10号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "二七区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.apple.com.cn/retail/mixczhengzhou/",
+        "https://www.apple.com.cn/shop/shipping-pickup"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "store_pickup",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "郑州万象城 Apple 店位于二七区民主路10号。",
+      "intro_short_en": "Find Apple MixC at 10 Minzhu Road in Erqi District.",
+      "intro_long_zh": "郑州万象城 Apple 店位于二七区民主路10号。按店取通知确认，二七是区名，勿误当作二七路。",
+      "intro_long_en": "Find Apple MixC at 10 Minzhu Road in Erqi District. Match the pickup notice. Erqi is the district name here, not the street.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w15h_cgo_special",
+      "city": "zhengzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "郑州新郑国际机场T2特殊旅客值机专区",
+      "name_en": "Zhengzhou Xinzheng Airport T2 Special Assistance Check-in",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州新郑国际机场T2航站楼D值机岛特殊旅客值机专区",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhengzhou.gov.cn/news1/10151274.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "无陪儿童和行动不便旅客可先找T2出发值机区D岛。",
+      "intro_short_en": "Ask at check-in island D in T2 about unaccompanied children and mobility support.",
+      "intro_long_zh": "无陪儿童和行动不便旅客可询问T2出发值机区D岛。2026年暑运在原27、28号柜台外增设26号。出发前向承运人核实申请条件，再确认当日受理柜台和交接手续。",
+      "intro_long_en": "Ask at check-in island D in T2. The July 2026 announcement added counter 26 alongside counters 27 and 28. Before travel, confirm the airline’s acceptance requirements, current counter and handover arrangements.",
+      "services_zh": "无陪儿童和行动不便旅客可先找T2出发值机区D岛。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w15h_rail_welcome",
+      "city": "zhengzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "中牟县郑州高铁东站文化旅游咨询中心",
+      "name_en": "Zhongmu Tourism Information Centre at Zhengzhou East Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州高铁东站出站口河南省文化和旅游体验中心内",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.zhongmu.gov.cn/gzdt/6903102.jhtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "出站口的河南文旅体验中心内可问中牟景点和游玩路线。",
+      "intro_short_en": "Ask inside the cultural tourism centre by the rail exit for Zhongmu itineraries.",
+      "intro_long_zh": "中牟县2022年公告将咨询点列在郑州东站出站口的河南省文化和旅游体验中心内，可问中牟景点和线路。先核对该点当前是否服务、具体出口及站外可达性。",
+      "intro_long_en": "A 2022 county notice located the Zhongmu travel desk inside the Henan cultural tourism centre at the rail exit. Check whether it is operating, which exit to use and whether non-ticket holders can reach it.",
+      "services_zh": "出站口的河南文旅体验中心内可问中牟景点和游玩路线。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w15s_henan_duling",
+      "city": "zhengzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "杜岭街党群服务中心豫来遇潮品牌店",
+      "name_en": "Yulai Yuchao at Duling Street Service Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州市西太康路彭公祠街6号杜岭街党群服务中心",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chnmus.net/ch/cultural/about/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "museum_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "河南博物院另列杜岭街店，地址为彭公祠街6号。",
+      "intro_short_en": "The Henan Museum directory lists a branch at 6 Penggongci Street.",
+      "intro_long_zh": "河南博物院另列杜岭街店，地址为彭公祠街6号。与农业路主展厅和高铁站分店不同。去前向豫博文创核实访问条件。",
+      "intro_long_en": "The Henan Museum directory lists a branch at 6 Penggongci Street. This is distinct from the museum and railway shops. Confirm access before visiting.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w15s_henan_east_station",
+      "city": "zhengzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "郑州东站豫来遇潮品牌形象店",
+      "name_en": "Yulai Yuchao at Zhengzhou East Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州东站三楼候车厅2B检票口",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chnmus.net/ch/cultural/about/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "museum_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "郑州东站候车厅三楼2B检票口有豫博文创店。",
+      "intro_short_en": "Look by ticket gate 2B in the level 3 waiting hall of Zhengzhou East.",
+      "intro_long_zh": "郑州东站候车厅三楼2B检票口有豫博文创店。按车票核对站名和进站权限，不是郑州站或地铁站的同名柜台。",
+      "intro_long_en": "Look by ticket gate 2B in the level 3 waiting hall of Zhengzhou East. Check station and access on your train ticket. This address is for Zhengzhou East.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w15s_henan_west",
+      "city": "zhengzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "河南博物院豫来遇潮品牌店（西出口北侧）",
+      "name_en": "Henan Museum Yulai Yuchao West Exit Shop",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州市农业路8号河南博物院主展厅一楼西出口北侧",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chnmus.net/ch/cultural/about/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "museum_shop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "主展厅一楼西出口北侧是豫来遇潮品牌店。",
+      "intro_short_en": "The brand shop is north of the main hall’s level 1 west exit.",
+      "intro_long_zh": "主展厅一楼西出口北侧是豫来遇潮品牌店。南侧在官网另列为快闪店，找品牌店请认准北侧。",
+      "intro_long_en": "The brand shop is north of the main hall’s level 1 west exit. The directory separately lists a pop-up on the south side. Use the north side for this store.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_w21h_exhibit_help",
+      "city": "zhengzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "河南博物院展厅服务台",
+      "name_en": "Henan Museum Exhibition Hall Service Desk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郑州市农业路8号河南博物院展厅服务台",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chnmus.net/ch/service/index.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "展厅内可登记失物、咨询参观或广播找人。",
+      "intro_short_en": "Inside the exhibition area, report a loss or request a paging announcement.",
+      "intro_long_zh": "展厅内可登记失物、咨询参观或广播找人。已离馆确认物品遗失在院内可拨0371-63511255咨询。别把入口值班室当展厅柜台。",
+      "intro_long_en": "Inside the exhibition area, report a loss or request a paging announcement. If already outside and sure you lost it here, call 0371-63511255. The entrance duty room is separate.",
+      "services_zh": "展厅内可登记失物、咨询参观或广播找人。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_zz_zhengzhou_zhenghong_city",
+      "city": "zhengzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "郑州正弘城（离境退税即买即退试点）",
+      "name_en": "Zhenghong City (Instant Tax-Refund Pilot Mall)",
+      "aliases_zh": [
+        "正弘城",
+        "河南正弘城"
+      ],
+      "aliases_en": [
+        "Zhengzhou Zhenghong City Mall"
+      ],
+      "address_zh": "河南省郑州市金水区花园路商圈（正弘城）",
+      "address_en": "Huayuan Road Commercial Area, Jinshui District, Zhengzhou, Henan",
+      "address_source": null,
+      "district_zh": "金水区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://hnsswt.henan.gov.cn/2026/08-24/3406843.html",
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/hn/202509/t20250902_962002.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://hnsswt.henan.gov.cn/2026/08-24/3406843.html",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/hn/202509/t20250902_962002.html",
+        "https://www.ha.chinanews.com.cn/news/hncj/2025/1201/64657.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "营业时间与可退税专柜清单以商场客服台当日公示为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "花园路商圈潮流购物中心与“即买即退”试点网点",
+      "intro_short_en": "Huayuan Road trendy mall and Henan instant tax-refund pilot hub.",
+      "intro_long_zh": "位于郑州市金水区花园路核心商圈的大型现代化时尚购物中心，集国际潮流品牌、美妆服饰与多元餐饮于一体。商场入选河南首批离境退税“即买即退”试点并设中国银行退税网点，支持28天内离境现场退税。",
+      "intro_long_en": "Located in Jinshui District's Huayuan Road commercial hub, Zhenghong City is a major modern fashion mall featuring cosmetics, lifestyle retail, and dining. Designated a first-batch Henan refund-upon-purchase pilot with a Bank of China desk, it supports instant refunds for departures within 28 days.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_zhengzhou_zhenghong_city); 河南省商务厅、文旅部及中新网河南核实首批即买即退试点资质与中行网点"
       }
     }
   ]

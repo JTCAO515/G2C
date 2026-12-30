@@ -622,6 +622,60 @@
       }
     },
     {
+      "id": "pl_gl_guilin_w7f_shang_palace",
+      "city": "guilin",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "桂林香格里拉香宫",
+      "name_en": "Shang Palace, Shangri-La Guilin",
+      "aliases_zh": [
+        "香宫"
+      ],
+      "aliases_en": [
+        "Shang Palace"
+      ],
+      "address_zh": "桂林市环城北二路111号桂林香格里拉1、2层",
+      "address_en": "Level 1 & 2, 111 Huan Cheng Bei Er Lu, Guilin, Guangxi",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.shangri-la.com/cn/restaurants-bars/guilin/shangrila/shang-palace/",
+      "sources": [
+        "https://www.shangri-la.com/cn/restaurants-bars/guilin/shangrila/shang-palace/",
+        "https://www.shangri-la.com/guilin/shangrila/dining/restaurants/shang-palace/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "酒店餐厅列火焰盐焗响螺、浓汤过桥桂鱼和天鹅酥。",
+      "intro_short_en": "The restaurant features salt-baked sea snail, mandarin fish in broth and swan pastries.",
+      "intro_long_zh": "酒店餐厅列火焰盐焗响螺、浓汤过桥桂鱼和天鹅酥。餐厅位置栏列两层，请在到达时向酒店确认接待位置。",
+      "intro_long_en": "The restaurant features salt-baked sea snail, mandarin fish in broth and swan pastries. The listing covers two floors. Check the reception point with the hotel.",
+      "cuisine_zh": "桂林地方菜及粤菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_gl_guilin_west_railway",
       "city": "guilin",
       "category": "hub",

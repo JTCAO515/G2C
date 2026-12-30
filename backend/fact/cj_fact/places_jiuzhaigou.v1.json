@@ -627,6 +627,54 @@
       }
     },
     {
+      "id": "pl_jzg_jiuzhaigou_w21h_valley_hall",
+      "city": "jiuzhaigou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "九寨沟景区沟口立体式游客服务中心",
+      "name_en": "Jiuzhaigou Valley Entrance Visitor Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "九寨沟景区沟口立体式游客服务中心一楼大厅",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jiuzhai.com/news/scenic-news/9086-2023-07-20-09-03-48",
+        "https://www.jiuzhai.com/news/scenic-news/10045-2024-11-05-08-40-16",
+        "https://www.jiuzhai.com/news/scenic-news/11113-2026-05-14-02-01-18"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "沟口一楼大厅两侧有开水房。向验票工作人员咨询轮椅租用。",
+      "intro_short_en": "Hot water rooms flank the ground-floor hall. Ask ticket staff about wheelchair hire.",
+      "intro_long_zh": "沟口一楼大厅两侧有开水房。验票工作人员可解答轮椅、童车租用和游线问题。先核实当日供水、可借设备和实际办理位置。",
+      "intro_long_en": "Hot water rooms flank the ground-floor hall at the valley entrance. Ticket staff can advise on wheelchair or stroller hire and routes. Confirm the exact rental point, water supply and equipment availability.",
+      "services_zh": "沟口一楼大厅两侧有开水房，可问轮椅租用。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_jzg_rissai_valley",
       "city": "jiuzhaigou",
       "category": "hotel",

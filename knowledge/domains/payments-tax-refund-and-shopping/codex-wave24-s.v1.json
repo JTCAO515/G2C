@@ -1,0 +1,780 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave24-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s25.payments_tax_shopping.jd-start",
+      "domain": "payments_tax_shopping",
+      "subtopic": "jd_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "京东送到酒店的个人订单从哪里申请退换",
+      "title_en": "Start a return for a JD order delivered to a hotel",
+      "summary_zh": "京东 App 进“我的 → 退换/售后 → 申请售后”。电脑进我的订单，选客户服务下的返修/退换货，再申请售后。提交后等受理。",
+      "summary_en": "In JD’s app open 我的 → 退换/售后 → 申请售后. On desktop open My Orders, Customer Service, then 返修/退换货 and apply. Wait for review.",
+      "applicability": {
+        "who": "使用中国大陆京东订单的访客",
+        "when": "个人购物收货后申请售后或处理纠纷时",
+        "conditions": [
+          "能登录下单账户，订单有售后入口"
+        ],
+        "limitations": [
+          "仅指发起申请，实际选项依订单状态及版本。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "登录原账户选对应商品",
+        "填退换信息并保存申请记录"
+      ],
+      "actionable_steps_en": [
+        "Use the ordering account and select the item",
+        "Enter the request and save the record"
+      ],
+      "pitfalls_or_warnings": [
+        "仅指发起申请，实际选项依订单状态及版本。"
+      ],
+      "structured_facts": {
+        "app": "我的 → 退换/售后 → 申请售后",
+        "desktop": "我的订单 → 客户服务 → 返修/退换货 → 申请售后"
+      },
+      "sources": [
+        {
+          "url": "https://help.jd.com/user/issue/118-265.html",
+          "publisher": "京东帮助中心",
+          "tier": "S1",
+          "excerpt": "手机端从我的进入退换/售后，电脑端经客户服务的返修/退换货申请。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "app",
+        "desktop"
+      ],
+      "tags": [
+        "京东",
+        "JD.com",
+        "退换/售后"
+      ]
+    },
+    {
+      "id": "cdx_s25.payments_tax_shopping.jd-images",
+      "domain": "payments_tax_shopping",
+      "subtopic": "jd_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "京东退货要补照片，原服务单在哪里",
+      "title_en": "Add evidence to an existing JD return",
+      "summary_zh": "网页版从我的京东进入返修退换货，打开查看返修/退换货记录，点对应服务单右侧查看。新页面右下角找上传图片。",
+      "summary_en": "On desktop open My JD and the returns and repairs history. Select 查看 beside the matching request and look for 上传图片 at bottom right.",
+      "applicability": {
+        "who": "已有京东售后服务单的旅客",
+        "when": "个人购物收货后申请售后或处理纠纷时",
+        "conditions": [
+          "使用帮助中心所示网页版补图"
+        ],
+        "limitations": [
+          "无按钮时需核服务单状态，不能承诺一定能补传。",
+          "帮助页发布于2017年，当前入口和通知方式以订单内售后为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对服务单编号",
+        "上传对应照片，等售后审核"
+      ],
+      "actionable_steps_en": [
+        "Match the service request number",
+        "Upload the relevant images and await review"
+      ],
+      "pitfalls_or_warnings": [
+        "无按钮时需核服务单状态，不能承诺一定能补传。"
+      ],
+      "structured_facts": {
+        "record": "查看返修/退换货记录",
+        "action": "查看 → 右下角上传图片"
+      },
+      "sources": [
+        {
+          "url": "https://help.jd.com/user/issue/118-544.html",
+          "publisher": "京东帮助中心",
+          "tier": "S1",
+          "excerpt": "在返修退换货记录里查看对应服务单，打开页面右下角上传图片。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "record",
+        "action"
+      ],
+      "tags": [
+        "京东",
+        "返修退换货",
+        "上传图片"
+      ]
+    },
+    {
+      "id": "cdx_s25.payments_tax_shopping.jd-address",
+      "domain": "payments_tax_shopping",
+      "subtopic": "jd_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "离店前能按京东原箱发件地址退货吗",
+      "title_en": "Confirm the JD return address before checking out",
+      "summary_zh": "京东帮助页说明先申请返修退换货服务单，审核通过后短信通知寄回地址。不要仅按原包裹地址寄件。",
+      "summary_en": "JD says to file the service request first. After approval it sends the return address by SMS. Confirm that address before dispatch.",
+      "applicability": {
+        "who": "将离开中国的京东网购用户",
+        "when": "个人购物收货后申请售后或处理纠纷时",
+        "conditions": [
+          "走京东帮助页所述寄回流程"
+        ],
+        "limitations": [
+          "未证实海外短信送达或跨国退件支持，地址以该单确认为准。",
+          "帮助页发布于2016年，当前入口和通知方式以订单内售后为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提交服务单并检查收信号码",
+        "未收到地址时先经该单售后核实"
+      ],
+      "actionable_steps_en": [
+        "File a request and check the receiving number",
+        "If no address arrives, verify it through the order’s support channel"
+      ],
+      "pitfalls_or_warnings": [
+        "未证实海外短信送达或跨国退件支持，地址以该单确认为准。"
+      ],
+      "structured_facts": {
+        "condition": "服务单审核通过",
+        "notice": "短信告知寄回地址"
+      },
+      "sources": [
+        {
+          "url": "https://help.jd.com/user/issue/124-827.html",
+          "publisher": "京东帮助中心",
+          "tier": "S1",
+          "excerpt": "提交售后服务单审核通过后通过短信通知寄回地址。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "condition",
+        "notice"
+      ],
+      "tags": [
+        "京东",
+        "寄回地址",
+        "return address"
+      ]
+    },
+    {
+      "id": "cdx_s25.payments_tax_shopping.global-damage",
+      "domain": "payments_tax_shopping",
+      "subtopic": "global_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "京东全球售自营样品破损先在哪个时限反馈",
+      "title_en": "Report transit damage on JD Global Sales direct orders",
+      "summary_zh": "收货后48小时内反馈运输损坏。保留清晰实物照片或视频，可能还需快递人员证明或检测报告，核查后才确定处理。",
+      "summary_en": "Report shipping damage within 48 hours of receipt. Keep clear photos or video. JD may request courier evidence or a test report and must verify the damage.",
+      "applicability": {
+        "who": "在华选品后用京东全球售自营寄到境外的个人用户",
+        "when": "个人购物收货后申请售后或处理纠纷时",
+        "conditions": [
+          "物流造成破碎、漏液等到货损坏，需审核属实"
+        ],
+        "limitations": [
+          "仅限全球售自营物流损。反馈窗口与收到次日起七天内符合条件退货的期限分开。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记录签收和开箱情况",
+        "及时在订单售后提交物流损证据"
+      ],
+      "actionable_steps_en": [
+        "Record receipt and unpacking",
+        "Submit shipping damage evidence promptly through the order"
+      ],
+      "pitfalls_or_warnings": [
+        "仅限全球售自营物流损。反馈窗口与收到次日起七天内符合条件退货的期限分开。"
+      ],
+      "structured_facts": {
+        "report_hours": 48,
+        "channel": "京东全球售自营",
+        "proof": [
+          "照片或视频",
+          "可能需快递证明或检测报告"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://help.jd.com/user/issue/952-3953.html",
+          "publisher": "京东全球售（京东帮助中心）",
+          "tier": "S1",
+          "excerpt": "自营物流损须收货后48小时内反馈核查，可能需快递证明、实物照片视频或检测报告。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "report_hours",
+        "channel",
+        "proof"
+      ],
+      "tags": [
+        "京东全球售",
+        "物流损",
+        "JD Global Sales"
+      ]
+    },
+    {
+      "id": "cdx_s25.payments_tax_shopping.global-dates",
+      "domain": "payments_tax_shopping",
+      "subtopic": "global_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "全球售签收日期显示过早，系统不让退怎么办",
+      "title_en": "Correct an inaccurate JD Global Sales delivery date",
+      "summary_zh": "以京东或指定物流显示的签收日期为基础。错误或缺失导致无法申请时，可找在线客服或 global-cs@jd.com，政策列一个工作日内联系确认实际日期。",
+      "summary_en": "JD uses its own or designated carrier’s delivery record. If a wrong or missing date blocks a request, contact online support or global-cs@jd.com. The stated one working day is for follow-up on the date.",
+      "applicability": {
+        "who": "全球售自营订单境外收件人",
+        "when": "个人购物收货后申请售后或处理纠纷时",
+        "conditions": [
+          "物流签收记录缺失或错误导致超过页面申请期限"
+        ],
+        "limitations": [
+          "一个工作日只指客服联系确认日期，不能视为退款时限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "留系统记录及实际签收材料",
+        "请客服核对实际到货日"
+      ],
+      "actionable_steps_en": [
+        "Keep system and actual delivery records",
+        "Ask support to verify the receipt date"
+      ],
+      "pitfalls_or_warnings": [
+        "一个工作日只指客服联系确认日期，不能视为退款时限。"
+      ],
+      "structured_facts": {
+        "contact": "在线客服或 global-cs@jd.com",
+        "follow_up": "1个工作日内联系核实日期"
+      },
+      "sources": [
+        {
+          "url": "https://help.jd.com/user/issue/952-3953.html",
+          "publisher": "京东全球售（京东帮助中心）",
+          "tier": "S1",
+          "excerpt": "实际签收与系统不符或第三方未返回日期导致不能办售后可请客服核实，1个工作日内联系。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "contact",
+        "follow_up"
+      ],
+      "tags": [
+        "京东全球售",
+        "签收时间",
+        "global-cs@jd.com"
+      ]
+    },
+    {
+      "id": "cdx_s25.payments_tax_shopping.global-repair",
+      "domain": "payments_tax_shopping",
+      "subtopic": "global_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "全球售自营电脑境外维修补偿需要哪些单据",
+      "title_en": "Evidence for JD Global Sales repair compensation",
+      "summary_zh": "先联系在线客服或 global-cs@jd.com 核实方案。符合条件要提供有效维修记录或凭证、检测单及带维修金额的发票，补偿金额另审。",
+      "summary_en": "For covered direct-sale goods with quality problems within a year and beyond the return window, consult support before repair. Keep a valid repair record, diagnostic report and invoice with the repair cost. Compensation is assessed individually.",
+      "applicability": {
+        "who": "境外使用全球售自营电脑等适用品类的个人买家",
+        "when": "个人购物收货后申请售后或处理纠纷时",
+        "conditions": [
+          "已过退货期限，一年内质量问题，先联系确认品类及方案"
+        ],
+        "limitations": [
+          "维修补偿有审核，未授权维修导致的问题在排除项内，不保证全额或当地维修。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问品类与维修授权",
+        "按确认方案保留三项单据"
+      ],
+      "actionable_steps_en": [
+        "Check eligibility and authorisation first",
+        "Keep all three documents under the agreed process"
+      ],
+      "pitfalls_or_warnings": [
+        "维修补偿有审核，未授权维修导致的问题在排除项内，不保证全额或当地维修。"
+      ],
+      "structured_facts": {
+        "window": "退货期后一年保障范围内",
+        "proof": [
+          "维修记录或凭证",
+          "检测单",
+          "标维修金额的发票"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://help.jd.com/user/issue/952-3953.html",
+          "publisher": "京东全球售（京东帮助中心）",
+          "tier": "S1",
+          "excerpt": "部分自营品类一年内质量问题可申请维修补偿，须维修记录、检测单及有金额的发票，金额审核确定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "window",
+        "proof"
+      ],
+      "tags": [
+        "京东全球售",
+        "维修补偿",
+        "repair compensation"
+      ]
+    },
+    {
+      "id": "cdx_s25.payments_tax_shopping.global-change",
+      "domain": "payments_tax_shopping",
+      "subtopic": "global_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "全球售商品带回大陆能按七天随意换吗",
+      "title_en": "Returning to China with a JD Global Sales item",
+      "summary_zh": "平台列收到商品次日起七天内的条件退货，同时注明暂不支持七天无理由及换货。商品已带到大陆，可向全球售在线客服或 global-cs@jd.com 咨询。",
+      "summary_en": "JD Global Sales lists conditional returns within seven days starting the day after receipt. Its policy excludes change-of-mind returns and exchanges. For goods brought into mainland China ask online support or global-cs@jd.com.",
+      "applicability": {
+        "who": "携京东全球售自营商品来华的个人买家",
+        "when": "个人购物收货后申请售后或处理纠纷时",
+        "conditions": [
+          "仅限全球售自营订单的售后政策"
+        ],
+        "limitations": [
+          "政策说明不替代适用法律，不推广至大陆京东普通自营订单。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认订单标有全球售自营",
+        "带订单及实际原因向全球售咨询"
+      ],
+      "actionable_steps_en": [
+        "Check that JD Global Sales sold the item directly",
+        "Contact its support with the order and actual reason"
+      ],
+      "pitfalls_or_warnings": [
+        "政策说明不替代适用法律，不推广至大陆京东普通自营订单。"
+      ],
+      "structured_facts": {
+        "scope": "全球售自营",
+        "start": "收到商品次日",
+        "term_days": 7,
+        "excluded": [
+          "无理由退货",
+          "换货"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://help.jd.com/user/issue/952-3953.html",
+          "publisher": "京东全球售（京东帮助中心）",
+          "tier": "S1",
+          "excerpt": "全球售自营列收货次日起七天的条件退货，不支持七天无理由或换货，带回大陆先咨询。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "scope",
+        "start",
+        "term_days",
+        "excluded"
+      ],
+      "tags": [
+        "京东全球售",
+        "JD Global Sales",
+        "无理由退货"
+      ]
+    },
+    {
+      "id": "cdx_s25.payments_tax_shopping.samr-purpose",
+      "domain": "payments_tax_shopping",
+      "subtopic": "samr_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "个人付款买了几份样品，能走消费投诉吗",
+      "title_en": "A personal card does not decide a sample complaint",
+      "summary_zh": "非生活消费或无法证明与商家存在消费权益争议的投诉不予受理。可考虑购买数量、频率和实际消费关系。应如实说明自用还是经营采购。",
+      "summary_en": "Under the mainland rules effective 15 April 2026, complaints outside personal consumption or without evidence of a consumer dispute are inadmissible. Quantity, frequency and actual transaction evidence may matter.",
+      "applicability": {
+        "who": "以个人名义买样品后考虑向市场监管部门投诉的访客",
+        "when": "个人购物收货后申请售后或处理纠纷时",
+        "conditions": [
+          "2026年4月15日起适用的市场监管消费投诉程序"
+        ],
+        "limitations": [
+          "与举报、商业合同争议不同，仅个人付款或数量少不足以判断。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "整理订单、用途和实际争议",
+        "经营采购按合同核实争议渠道"
+      ],
+      "actionable_steps_en": [
+        "Document purpose, order and dispute",
+        "For business procurement check the contract’s dispute route"
+      ],
+      "pitfalls_or_warnings": [
+        "与举报、商业合同争议不同，仅个人付款或数量少不足以判断。"
+      ],
+      "structured_facts": {
+        "effective": "2026-04-15",
+        "basis": "第16、17条",
+        "scope": "生活消费及真实争议"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_e4d03a20c0fd49769e408c7bf3791ff5.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "第十六、十七条规定非生活消费或无法证明消费争议不予受理，可看数量、频次和真实消费关系。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective",
+        "basis",
+        "scope"
+      ],
+      "tags": [
+        "12315",
+        "生活消费",
+        "商业样品"
+      ]
+    },
+    {
+      "id": "cdx_s25.payments_tax_shopping.samr-identity",
+      "domain": "payments_tax_shopping",
+      "subtopic": "samr_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "境外旅客提消费投诉，订单截图够吗",
+      "title_en": "Evidence for a mainland complaint after leaving China",
+      "summary_zh": "需真实姓名、电话、通讯地址，被投诉人名称及地址，具体诉求与事实依据。部门可要求相应身份证明，截图不能替代全部信息。",
+      "summary_en": "Provide your real name, phone and correspondence address, the trader’s name and address, the requested outcome and facts. Identity evidence may be requested. Online passport support is unconfirmed.",
+      "applicability": {
+        "who": "离境后就大陆个人购物提出市场监管投诉的外国消费者",
+        "when": "个人购物收货后申请售后或处理纠纷时",
+        "conditions": [
+          "2026年4月15日起的市场监管投诉程序"
+        ],
+        "limitations": [
+          "条文未确认境外手机号、护照可通过所有线上认证，渠道限制另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "留存交易与沟通凭据",
+        "先向正式受理渠道确认境外证件提交方式"
+      ],
+      "actionable_steps_en": [
+        "Keep transaction and communication records",
+        "Confirm foreign ID submission options with the official intake channel"
+      ],
+      "pitfalls_or_warnings": [
+        "条文未确认境外手机号、护照可通过所有线上认证，渠道限制另核。"
+      ],
+      "structured_facts": {
+        "effective": "2026-04-15",
+        "basis": "第10条",
+        "identity": "可要求相应身份证明"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_e4d03a20c0fd49769e408c7bf3791ff5.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "第十条规定真实姓名电话通讯地址、经营者名称地址、诉求与事实，可要求身份证明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective",
+        "basis",
+        "identity"
+      ],
+      "tags": [
+        "12315",
+        "身份证明",
+        "消费投诉"
+      ]
+    },
+    {
+      "id": "cdx_s25.payments_tax_shopping.samr-proxy",
+      "domain": "payments_tax_shopping",
+      "subtopic": "samr_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "离境后托朋友代投诉要额外带什么",
+      "title_en": "Appointing a friend for a mainland consumer complaint",
+      "summary_zh": "除普通投诉资料外，还要授权委托书原件和受托人身份证明。委托书写明事项、权限、期限，由委托人签名。",
+      "summary_en": "In addition to ordinary complaint materials provide the original authorisation and the representative’s ID evidence. The principal signs the authorisation specifying the matter, powers and term.",
+      "applicability": {
+        "who": "委托境内朋友代办大陆消费投诉的旅客",
+        "when": "个人购物收货后申请售后或处理纠纷时",
+        "conditions": [
+          "2026年4月15日起的市场监管消费投诉"
+        ],
+        "limitations": [
+          "不确认扫描件可代替原件，不推定额外公证或翻译条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "准备真实交易与双方资料",
+        "按受理部门要求递交签名原件和受托人证明"
+      ],
+      "actionable_steps_en": [
+        "Prepare transaction and party details",
+        "Submit the signed original and representative’s ID evidence through the authority"
+      ],
+      "pitfalls_or_warnings": [
+        "不确认扫描件可代替原件，不推定额外公证或翻译条件。"
+      ],
+      "structured_facts": {
+        "effective": "2026-04-15",
+        "additional": [
+          "授权委托书原件",
+          "受托人身份证明"
+        ],
+        "mandate": [
+          "事项",
+          "权限",
+          "期限",
+          "委托人签名"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_e4d03a20c0fd49769e408c7bf3791ff5.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "第十一条代诉另需委托书原件和受托人身份证明，写明事项、权限和期限并由委托人签名。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective",
+        "additional",
+        "mandate"
+      ],
+      "tags": [
+        "代为投诉",
+        "授权委托书",
+        "12315"
+      ]
+    },
+    {
+      "id": "cdx_s25.payments_tax_shopping.samr-venue",
+      "domain": "payments_tax_shopping",
+      "subtopic": "samr_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "平台店铺公示地址联系不上，投诉找哪里",
+      "title_en": "When an online seller’s listed address fails",
+      "summary_zh": "一般由店铺平台公示地址所在地或平台经营者住所地县级市场监管部门处理。未依法公示或按公示地址无法联系的，由平台经营者住所地县级部门处理。",
+      "summary_en": "For a marketplace seller the county-level market regulator at the posted seller address or platform operator’s domicile normally handles complaints. If no lawful address is posted or it fails to reach the trader, use the latter.",
+      "applicability": {
+        "who": "向市场监管部门投诉大陆平台内店铺的消费者",
+        "when": "个人购物收货后申请售后或处理纠纷时",
+        "conditions": [
+          "2026年4月15日起，针对平台内商户而非平台自营业务"
+        ],
+        "limitations": [
+          "酒店收件地本身不能据此确定管辖，具体由部门确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存公示地址及联系记录",
+        "核平台经营者住所地及对应部门"
+      ],
+      "actionable_steps_en": [
+        "Save the posted address and contact attempts",
+        "Verify the platform operator’s domicile and regulator"
+      ],
+      "pitfalls_or_warnings": [
+        "酒店收件地本身不能据此确定管辖，具体由部门确认。"
+      ],
+      "structured_facts": {
+        "effective": "2026-04-15",
+        "basis": "第13条",
+        "unreachable": "平台经营者住所地县级市场监管部门"
+      },
+      "sources": [
+        {
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_e4d03a20c0fd49769e408c7bf3791ff5.html",
+          "publisher": "国家市场监督管理总局",
+          "tier": "S1",
+          "excerpt": "第十三条列平台内店铺公示地址或平台住所地的处理部门，未公示或无法联系时按平台住所地。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "effective",
+        "basis",
+        "unreachable"
+      ],
+      "tags": [
+        "平台内经营者",
+        "12315",
+        "网店投诉"
+      ]
+    },
+    {
+      "id": "cdx_s25.payments_tax_shopping.hk-receipts",
+      "domain": "payments_tax_shopping",
+      "subtopic": "hk_service",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "离港后向香港消委会提交哪些副本",
+      "title_en": "Evidence copies for Hong Kong Consumer Council conciliation",
+      "summary_zh": "准备双方联系资料、交易时间地点和相关人员、期望结果，附收据、刷卡凭条或沟通记录等副本。消委会负责调停，无裁决权。",
+      "summary_en": "Give contact details for both sides, when and where you dealt with whom, and the outcome sought. Attach copies of receipts, card slips or correspondence. The Council conciliates and cannot adjudicate.",
+      "applicability": {
+        "who": "离港后就香港商家个人购物寻求消委会协助者",
+        "when": "个人购物收货后申请售后或处理纠纷时",
+        "conditions": [
+          "私人消费，能联系商家及投诉人"
+        ],
+        "limitations": [
+          "公司经营采购等通常不在范围，消委会无法强制裁决退款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留原件，整理相关副本",
+        "通过消委会正式渠道列明诉求和联系方式"
+      ],
+      "actionable_steps_en": [
+        "Keep originals and organise relevant copies",
+        "State your desired outcome and contacts through the Council’s channels"
+      ],
+      "pitfalls_or_warnings": [
+        "公司经营采购等通常不在范围，消委会无法强制裁决退款。"
+      ],
+      "structured_facts": {
+        "jurisdiction": "香港",
+        "role": "调停，无裁决权",
+        "evidence": [
+          "收据",
+          "刷卡凭条",
+          "沟通记录副本"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.consumer.org.hk/en/complaints-and-services",
+          "publisher": "香港消费者委员会",
+          "tier": "S1",
+          "excerpt": "私用消费调停需双方联系方式、交易详情、凭证副本及请求；不具裁判权。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "jurisdiction",
+        "role",
+        "evidence"
+      ],
+      "tags": [
+        "香港消委会",
+        "Consumer Council",
+        "conciliation"
+      ]
+    }
+  ]
+}

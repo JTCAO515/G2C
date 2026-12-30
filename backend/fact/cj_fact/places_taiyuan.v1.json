@@ -473,6 +473,321 @@
       }
     },
     {
+      "id": "pl_tyn_taiyuan_beimei_xintiandi",
+      "city": "taiyuan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "太原北美新天地购物中心（离境退税商店入驻）",
+      "name_en": "Taiyuan North America New World Shopping Center",
+      "aliases_zh": [
+        "北美新天地",
+        "长风街北美新天地"
+      ],
+      "aliases_en": [
+        "North America New World Mall Taiyuan"
+      ],
+      "address_zh": "山西省太原市小店区长风街116号",
+      "address_en": "No. 116 Changfeng Street, Xiaodian District, Taiyuan, Shanxi",
+      "address_source": "official",
+      "district_zh": "小店区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://swt.shanxi.gov.cn/xxgk/xxgkzl/xxgklm/gsxx/202610/t20261021_10241078.shtml",
+          "https://swt.shanxi.gov.cn/xxgk/xxgkzl/xxgklm/gsxx/202610/P020261021658036730546.xlsx"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://swt.shanxi.gov.cn/xxgk/xxgkzl/xxgklm/gsxx/202610/t20261021_10241078.shtml",
+        "https://swt.shanxi.gov.cn/xxgk/xxgkzl/xxgklm/gsxx/202610/P020261021658036730546.xlsx"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "营业时间以商场官方公告为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "长风亲贤商圈潮流百货中心，入驻省级备案退税专柜",
+      "intro_short_en": "Changfeng Street fashion mall hosting Shanxi-registered tax-refund retail.",
+      "intro_long_zh": "坐落于太原市小店区长风街116号的大型时尚购物中心，地处长风亲贤核心商业圈，汇聚国际美妆、潮流服饰与主题餐饮。据山西省商务厅2026年公示，商场一层已有品牌专柜获批境外旅客离境退税商店资格。",
+      "intro_long_en": "Situated at No. 116 Changfeng Street in Xiaodian District's prime Changfeng-Qinxian commercial hub, North America New World Shopping Center blends cosmetics, fashion, and dining, with 1F brand counters officially listed on Shanxi's 2026 departure tax-refund registry.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_taiyuan_beimei_xintiandi); 山西省商务厅2026年10月第四批离境退税商店官方Excel核实长风街116号地址与退税专柜"
+      }
+    },
+    {
+      "id": "pl_tyn_taiyuan_liuweizhai_heritage",
+      "city": "taiyuan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "太原六味斋（国家级非遗中华老字号直营与文化园）",
+      "name_en": "Taiyuan Liuweizhai (Time-Honored Heritage Retail)",
+      "aliases_zh": [
+        "六味斋中华老字号",
+        "六味斋云梦坞文化产业园"
+      ],
+      "aliases_en": [
+        "Liuweizhai Braised Meat Time-Honored Brand"
+      ],
+      "address_zh": "山西省太原市迎泽区柳巷等核心商圈直营专卖店及清徐县六味斋云梦坞文化产业园",
+      "address_en": "Direct retail shops in Liuxiang & urban districts, plus Yunmengwu Cultural Park (Qingxu), Taiyuan, Shanxi",
+      "address_source": null,
+      "district_zh": "迎泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/14666/",
+        "https://www.sx.chinanews.com.cn/news/2023/0517/221891.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "提醒境外旅客肉制品通常禁止携带入境海外国家，适合在太原当地品尝或选购非肉类文创伴手礼。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "始于1738年国家级非遗中华老字号酱肉直营与文化园",
+      "intro_short_en": "Est. 1738 China Time-Honored brand and national-heritage braised meat retailer.",
+      "intro_long_zh": "中华老字号“六味斋”始创于清乾隆三年（1738年），其“六味斋酱肉传统制作技艺”入选国家级非物质文化遗产名录。品牌在太原市区设有多家直营门店，并于清徐建有国家4A级六味斋云梦坞文化产业园。",
+      "intro_long_en": "Founded in 1738, China Time-Honored brand Liuweizhai preserves traditional braised meat craftsmanship listed as National Intangible Cultural Heritage. Visitors can shop at urban direct retail outlets or tour its 4A-rated Yunmengwu Cultural Industrial Park in Qingxu.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_taiyuan_liuweizhai_heritage); 中国非物质文化遗产网（文旅部直属）与中新网山西核实1738年创立、国家级非遗与4A文化园资质"
+      }
+    },
+    {
+      "id": "pl_tyn_taiyuan_mixc",
+      "city": "taiyuan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "太原万象城（离境退税商店入驻商场）",
+      "name_en": "The MixC Taiyuan (Tax-Refund Shopping Mall)",
+      "aliases_zh": [
+        "华润中心太原万象城",
+        "长风商务区万象城"
+      ],
+      "aliases_en": [
+        "MixC Taiyuan",
+        "CR Land MixC Taiyuan"
+      ],
+      "address_zh": "山西省太原市万柏林区长风商务区长兴路5号",
+      "address_en": "No. 5 Changxing Road, Changfeng Business District, Wanbailin District, Taiyuan, Shanxi",
+      "address_source": "official",
+      "district_zh": "万柏林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://swt.shanxi.gov.cn/xxgk/xxgkzl/xxgklm/gsxx/202610/t20261021_10241078.shtml",
+          "https://swt.shanxi.gov.cn/xxgk/xxgkzl/xxgklm/gsxx/202610/P020261021658036730546.xlsx"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://swt.shanxi.gov.cn/xxgk/xxgkzl/xxgklm/gsxx/202610/t20261021_10241078.shtml",
+        "https://swt.shanxi.gov.cn/xxgk/xxgkzl/xxgklm/gsxx/202610/P020261021658036730546.xlsx"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "营业时间及最新新增退税专柜请以商场服务台当日公示为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "长风商务区高端旗舰商场，多家名品备案离境退税",
+      "intro_short_en": "Flagship luxury mall in Changfeng CBD hosting registered tax-refund stores.",
+      "intro_long_zh": "位于万柏林区长风商务区长兴路5号的大型高端城市综合体，紧邻山西大剧院等文化地标。据山西省商务厅2026年离境退税公示名录，场内雅诗兰黛、迅销等多家品牌门店已获批离境退税资质，方便境外旅客集中购物。",
+      "intro_long_en": "Located at No. 5 Changxing Road in Changfeng Business District near Shanxi Grand Theatre, MixC Taiyuan is the city's flagship luxury mall. Multiple in-mall brand stores—including Estée Lauder and Fast Retailing—are registered on Shanxi's 2026 official departure tax-refund list.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_taiyuan_mixc); 山西省商务厅2026年10月第四批离境退税商店官方Excel核实长兴路5号地址及多家场内退税门店"
+      }
+    },
+    {
+      "id": "pl_tyn_taiyuan_rumeng_jinyang",
+      "city": "taiyuan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "晋阳湖剧场《如梦晋阳》大型水上实景演艺",
+      "name_en": "Dream of Jinyang Water Show (Jinyang Lake Theatre)",
+      "aliases_zh": [
+        "如梦晋阳",
+        "晋阳湖剧场"
+      ],
+      "aliases_en": [
+        "Rumeng Jinyang Live Water Show",
+        "Jinyang Lake Open-Air Theatre"
+      ],
+      "address_zh": "山西省太原市晋源区晋阳湖公园晋阳湖剧场",
+      "address_en": "Jinyang Lake Theatre, Jinyang Lake Park, Jinyuan District, Taiyuan, Shanxi",
+      "address_source": null,
+      "district_zh": "晋源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cnr.cn/sx/yw/20220521/t20220521_525832927.shtml",
+        "https://www.chinanews.com.cn/sh/2025/05-20/10418612.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "室外剧场受季节与大风降雨影响，冬季通常休演。",
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "晋阳湖大型室外水上实景演艺，光影演绎古晋阳史诗",
+      "intro_short_en": "Large-scale open-air lakeside water & light show celebrating ancient Jinyang.",
+      "intro_long_zh": "上演于太原晋阳湖公园大型露天水岸剧场，是国内首个以晋阳文化为题材的水上实景演艺。剧目融合晋祠难老泉传说与古晋阳历史，结合踏水舞蹈、水火特效、数字光影与无人机编队，为太原夜游名片。",
+      "intro_long_en": "Staged at Taiyuan's open-air lakeside Jinyang Lake Theatre, Dream of Jinyang is China's first water-stage live show themed on Jinyang heritage. Blending Jinci legends with water choreography, fire effects, digital projections, and drones, it runs seasonally in warmer months.",
+      "booking": "recommended",
+      "booking_channel_zh": "晋阳湖剧场票厅及“如梦晋阳”官方微信公众号预约购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_taiyuan_rumeng_jinyang); 中新网2025年太原精品旅游线路与央广网报道核实晋阳湖剧场实景演艺内容及季节演出特性"
+      }
+    },
+    {
+      "id": "pl_tyn_taiyuan_shanxi_grand_theatre",
+      "city": "taiyuan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "山西大剧院",
+      "name_en": "Shanxi Grand Theatre",
+      "aliases_zh": [
+        "山西保利大剧院"
+      ],
+      "aliases_en": [
+        "Shanxi Poly Grand Theatre"
+      ],
+      "address_zh": "山西省太原市晋源区长风文化商务区文化岛（山西大剧院）",
+      "address_en": "Cultural Island, Changfeng Cultural & Business District, Jinyuan District, Taiyuan, Shanxi",
+      "address_source": null,
+      "district_zh": "晋源区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cnr.cn/sx/xwdc/20261110/t20261110_527868224.shtml",
+        "https://www.sx.chinanews.com.cn/news/2025/0603/241403.html",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/sx/201512/t20151210_779302.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "可安排日间观展+晚间观演；票务及排期以保利官方公布为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "长风文化岛省级演艺殿堂，上演晋剧与国内外交响舞剧",
+      "intro_short_en": "Shanxi's flagship theatre on Changfeng Cultural Island staging opera & concerts.",
+      "intro_long_zh": "坐落于太原长风文化商务区文化岛的省级高雅艺术殿堂，由山西保利大剧院运营管理，设有主剧场、音乐厅与小剧场，常年上演晋剧、三晋原创舞剧话剧、“长风之夜”交响合唱及国际巡演剧目。",
+      "intro_long_en": "Anchored on Changfeng Cultural Island in Taiyuan, Shanxi Grand Theatre (operated by Poly) features a main theatre, concert hall, and studio theatre, hosting Shanxi Jin Opera, original regional dance dramas, Changfeng Night symphonies, and touring shows.",
+      "booking": "required",
+      "booking_channel_zh": "山西保利大剧院官方微信公众号及保利票务按场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_taiyuan_shanxi_grand_theatre); 文化和旅游部、央广网2026年11月及中新网山西2025年报道核实山西保利大剧院常设演艺季与音乐厅演出"
+      }
+    },
+    {
+      "id": "pl_tyn_taiyuan_shanxi_provincial_hospital",
+      "city": "taiyuan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "山西省人民医院（三甲公立医院急诊与就医导航）",
+      "name_en": "Shanxi Provincial People's Hospital (Grade-3A Navigation)",
+      "aliases_zh": [
+        "山西省人民医院总院",
+        "省人民医院双塔寺街院区"
+      ],
+      "aliases_en": [
+        "Shanxi Provincial People's Hospital Main Campus"
+      ],
+      "address_zh": "山西省太原市迎泽区双塔寺街29号",
+      "address_en": "No. 29 Shuangtasi Street, Yingze District, Taiyuan, Shanxi",
+      "address_source": "official",
+      "district_zh": "迎泽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wjw.shanxi.gov.cn/zfxxgk/fdzdgknr/xzzz/xzxkgs/202406/t20240614_9588685.shtml",
+        "https://wjw.shanxi.gov.cn/zfxxgk/fdzdgknr/gggs/202606/t20260623_10158506.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息，严守无诊疗与用药建议红线；医院官网当前外网访问不稳定。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "省属三甲公立医院主院区就医与急诊导航（急救120）",
+      "intro_short_en": "Provincial Grade-3A public hospital navigation in central Taiyuan; dial 120 in crisis.",
+      "intro_long_zh": "山西省人民医院创建于1953年，为山西省卫生健康委员会直属综合型三级甲等公立医院，主院区位于迎泽区双塔寺街29号（另设和平北路359号等院区），综合门急诊体系完备。外籍人士就医请携护照原件，紧急情况直拨120。",
+      "intro_long_en": "Founded in 1953 under the Shanxi Health Commission, Shanxi Provincial People's Hospital is a leading Grade-3A public general hospital whose main campus sits at No. 29 Shuangtasi Street, Yingze District (additional campus at No. 359 Heping North Rd). Bring original passports; dial 120 for emergencies.",
+      "services_zh": "山西省属三级甲等公立医院主院区地址导航与急诊就医指引；危急重症请直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_taiyuan_shanxi_provincial_hospital); 山西省卫健委2024年医疗机构执业许可公示与2026年6月公告直接核实三甲资质与双塔寺街29号地址；严守医疗红线"
+      }
+    },
+    {
       "id": "pl_tyn_taiyuan_south_station",
       "city": "taiyuan",
       "category": "hub",
@@ -551,6 +866,57 @@
       }
     },
     {
+      "id": "pl_tyn_taiyuan_south_station_luggage",
+      "city": "taiyuan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "太原南站24小时智能及人工行李寄存服务",
+      "name_en": "Taiyuan South Station 24h Smart & Staffed Luggage Storage",
+      "aliases_zh": [
+        "太原南站自助寄存柜",
+        "太原南站人工小件寄存处"
+      ],
+      "aliases_en": [
+        "Taiyuan South HSR Station Luggage Lockers & Counter"
+      ],
+      "address_zh": "山西省太原市小店区太原南站站内自助寄存区及东进站口南侧B18检票口旁人工寄存处",
+      "address_en": "In-station Smart Locker Zones & Staffed Desk by Gate B18 (South of East Entrance), Taiyuan South Station",
+      "address_source": null,
+      "district_zh": "小店区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cnr.cn/sx/gstjsx/20251108/t20251108_527422953.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luggage",
+      "hours_zh": "自助寄存柜24小时；人工寄存每日07:00-18:40（以现场公示为准）",
+      "hours_source": null,
+      "intro_short_zh": "太原南站24小时自助寄存柜与B18口人工行李寄存",
+      "intro_short_en": "24h self-service luggage lockers plus Gate B18 staffed storage at Taiyuan South.",
+      "intro_long_zh": "太原南站站内设有24小时智能自助寄存柜，覆盖随身小包至常规行李箱多种规格；东进站口南侧B18检票口旁同步设有人工小件寄存（07:00-18:40），小件4元、中大件6元、电脑10元。太原站西广场亦有人工寄存（06:00-22:00）。",
+      "intro_long_en": "Taiyuan South HSR Station operates 24-hour multi-size smart self-service luggage lockers alongside a staffed counter next to Gate B18 (south of East Entrance, 07:00–18:40; RMB 4 small, RMB 6 medium/large, RMB 10 laptops). Taiyuan Station West Plaza also offers staffed storage (06:00–22:00).",
+      "services_zh": "24小时多规格智能自助寄存柜；东进站口南侧B18检票口旁人工小件寄存（07:00-18:40）",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_taiyuan_south_station_luggage); 央广网2025年11月8日援引太铁分局信息核实24小时智能柜、B18人工寄存点位、时段与参考收费"
+      }
+    },
+    {
       "id": "pl_tyn_taiyuan_station",
       "city": "taiyuan",
       "category": "hub",
@@ -615,6 +981,198 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tyn_taiyuan_w11h_jin_reading",
+      "city": "taiyuan",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "山西省图书馆长风馆晋书房",
+      "name_en": "Jin Reading Room, Shanxi Library Changfeng Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "太原市长风商务区广经路5号山西省图书馆长风馆负一层",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jcgov.gov.cn/dtxx/tpxw/202509/t20250917_2252725.shtml",
+        "https://lib.sx.cn/uploads/1/file/public/202202/20220217145945_4ak0fh350j.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "进长风馆到负一层，晋书房内分阅览区和活动区。",
+      "intro_short_en": "Enter Changfeng Library for the B1 reading and activity areas at Jin Reading Room.",
+      "intro_long_zh": "进长风馆到负一层，晋书房内分阅览区和活动区。须按图书馆入馆要求进入，不是文源馆区。晋书房与24小时微型自助图书馆分列，不能据此推断通宵开放。",
+      "intro_long_en": "Enter Changfeng Library for the B1 reading and activity areas at Jin Reading Room. Follow Changfeng admission rules. The separately listed 24-hour mini library does not establish overnight access here.",
+      "services_zh": "进长风馆到负一层，晋书房内分阅览区和活动区。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_tyn_taiyuan_w11s_tianmei_lv",
+      "city": "taiyuan",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "路易威登太原天美新天地店",
+      "name_en": "Louis Vuitton Taiyuan Tianmei Xintiandi",
+      "aliases_zh": [
+        "路易威登（中国）商业销售有限公司太原第一分公司"
+      ],
+      "aliases_en": [],
+      "address_zh": "太原市小店区平阳路街道长风街113号天美新天地商场一层137、125、126单元",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "小店区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.louisvuitton.cn/zhs-cn/legal-privacy",
+        "https://www.louisvuitton.cn/zhs-cn/faq/delivery/how-to-collect-in-store-china"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "store_pickup",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "太原第一分公司的店取地址在天美新天地一层。",
+      "intro_short_en": "This Taiyuan pickup branch is on level 1 of Tianmei Xintiandi.",
+      "intro_long_zh": "太原第一分公司的店取地址在天美新天地一层。核对长风街113号，持可取通知到店，按订单确认实际交接位置。",
+      "intro_long_en": "This Taiyuan pickup branch is on level 1 of Tianmei Xintiandi. Check 113 Changfeng Street and the ready notice. Confirm the handover point with the store.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_tyn_taiyuan_w25s_longines_harmony",
+      "city": "taiyuan",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "浪琴表旗舰店亨吉利太原万象城店",
+      "name_en": "Longines Boutique Harmony Taiyuan Mix City",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "太原市万柏林区长兴路5号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "万柏林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.longines.com/zh-mo/store/id/longines-boutique-harmony-taiyuan-mix-city-store-taiyuan-1501693"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "watch_service",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "长兴路5号太原万象城，可咨询浪琴更换表链。",
+      "intro_short_en": "Ask about Longines bracelet replacement at 5 Changxing Road.",
+      "intro_long_zh": "长兴路5号太原万象城，可咨询浪琴更换表链。官网还列客户服务与更换电池，来店前确认所需型号。",
+      "intro_long_en": "Ask about Longines bracelet replacement at 5 Changxing Road. The listing also covers batteries. Verify the required model before visiting.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_tyn_taiyuan_wusu_airport_tax_refund",
+      "city": "taiyuan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "太原武宿国际机场离境退税口岸服务",
+      "name_en": "Taiyuan Wusu Airport Departure Tax Refund Port",
+      "aliases_zh": [
+        "太原机场海关离境退税验核点",
+        "武宿机场离境退税口岸"
+      ],
+      "aliases_en": [
+        "TYN Departure Tax Refund Customs & Agency Port"
+      ],
+      "address_zh": "山西省太原市小店区太原武宿国际机场国际出发离境退税海关验核与代理区",
+      "address_en": "Int'l Departures Tax Refund Customs & Agency Area, Taiyuan Wusu Airport, Xiaodian District, Taiyuan",
+      "address_source": null,
+      "district_zh": "小店区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://swt.shanxi.gov.cn/zxzx/sxsw/202608/t20260820_10203164.shtml",
+          "https://swt.shanxi.gov.cn/xxgk/xxgkzl/xxgklm/gsxx/202610/t20261021_10241078.shtml"
+        ]
+      },
+      "official_url": "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html",
+      "sources": [
+        "https://swt.shanxi.gov.cn/zxzx/sxsw/202608/t20260820_10203164.shtml",
+        "https://swt.shanxi.gov.cn/xxgk/xxgkzl/xxgklm/gsxx/202610/t20261021_10241078.shtml",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "最新退税商店名录可通过商务部全国离境退税综合信息服务平台实时检索。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "太原武宿国际机场离境退税海关验核与代理退付口岸",
+      "intro_short_en": "TYN international port for departure tax-refund customs check and payout.",
+      "intro_long_zh": "随着山西省2026年全面落地境外旅客离境退税并陆续公布四批退税商店，太原武宿国际机场承担航空口岸离境退税海关验核与隔离区代理退付职能，衔接太原万象城、北美新天地及即买即退试点商店的出境核验。",
+      "intro_long_en": "Following Shanxi's 2026 rollout of departure tax refunds across four official store batches, Taiyuan Wusu International Airport handles customs verification and airside refund payouts for eligible international travelers shopping at MixC Taiyuan, North America New World, and pilot shops.",
+      "services_zh": "境外旅客购物离境退税海关验核及口岸隔离区退税代理退付指引",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_taiyuan_wusu_airport_tax_refund); 山西省商务厅2026年8月推进通告、10月第四批退税商店公示及商务部退税服务平台核实"
       }
     },
     {

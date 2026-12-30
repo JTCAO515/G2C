@@ -1,0 +1,1086 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave8-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h9.living_and_expat_ops.djy-six-senses-qingcheng-holiday-cancellation",
+      "domain": "living_and_expat_ops",
+      "subtopic": "holiday_cancellation",
+      "cities": [
+        "dujiangyan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青城山六善酒店｜法定假日取消和提早离店如何收费",
+      "title_en": "Six Senses Qing Cheng Mountain — Holiday cancellation and early departure",
+      "summary_zh": "酒店公布的免费取消提前量是普通日至少两天、中国法定节假日至少七天。未达对应提前量、未到店或提前离店，均列收全额房费。信用卡或银行转账担保后，仍可能按季节或房价要求预付部分或全部房费。",
+      "summary_en": "The published free-cancellation window requires at least two days’ notice on regular dates or seven days for official Chinese public holidays. Later cancellations, no-shows and early departures incur the full room charge. A card or bank transfer guarantee may still require partial or full prepayment depending on season or rate.",
+      "applicability": {
+        "who": "尚未锁定行程的住客",
+        "when": "订房或调整行程前",
+        "conditions": [
+          "限青城山六善住宿页所列条款，核对订单是否另有专属规则。"
+        ],
+        "limitations": [
+          "官网未给出具体截止钟点。担保不等于房费一定已结清。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对日期是否属于酒店节假日范围，请酒店书面确认取消截止时刻。",
+        "对照确认单核定预付要求及缩短入住的费用再决定。"
+      ],
+      "actionable_steps_en": [
+        "Check holiday classification and obtain the exact cancellation deadline in writing.",
+        "Check prepayment and the cost of shortening the stay against your confirmation before deciding."
+      ],
+      "pitfalls_or_warnings": [
+        "官网未给出具体截止钟点。担保不等于房费一定已结清。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_djy_six_senses_qingcheng",
+        "name_zh": "青城山六善酒店",
+        "name_en": "Six Senses Qing Cheng Mountain",
+        "scope": "property",
+        "free_cancellation_min_days": {
+          "regular": 2,
+          "official_chinese_public_holidays": 7
+        },
+        "full_charge_triggers": [
+          "late cancellation",
+          "no-show",
+          "early departure"
+        ],
+        "guarantee_methods": [
+          "credit card",
+          "bank transfer"
+        ],
+        "prepayment": "season or rate dependent"
+      },
+      "sources": [
+        {
+          "url": "https://www.sixsenses.com/en/hotels-resorts/asia-the-pacific/china/qing-cheng-mountain/accommodation/",
+          "publisher": "Six Senses",
+          "tier": "S1",
+          "excerpt": "住宿政策按正常与假日分列两天和七天，列出未到、晚取消与提前离店收费，以及担保和预付要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "free_cancellation_min_days",
+        "full_charge_triggers",
+        "guarantee_methods",
+        "prepayment"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.hk-peninsula-hong-kong-flexible-arrival",
+      "domain": "living_and_expat_ops",
+      "subtopic": "flexible_arrival",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港半岛酒店｜第三方订房能否直接享受半岛时间",
+      "title_en": "The Peninsula Hong Kong — Checking Peninsula Time eligibility",
+      "summary_zh": "香港半岛在 Peninsula Time 条款中列有不适用日期。适用订单可申请最早 06:00 抵达、最晚 22:00 离开，需至少在抵达前 24 小时告知两端时间。官网、官方预订团队或合作旅行代理渠道才有资格，在线旅行平台、团体及批发订单除外。 香港店列 2026 年 12 月 23 日至 2027 年 1 月 1 日为禁用期。",
+      "summary_en": "Hong Kong is listed in the Peninsula Time blackout calendar. Eligible bookings can request arrival from 6 am and departure up to 10 pm with at least 24 hours’ advance notice of both times. Direct channels and partner travel agents qualify. Online travel agencies, groups and wholesale bookings are excluded. Hong Kong lists December 23, 2026 through January 1, 2027 as blackout dates.",
+      "applicability": {
+        "who": "想利用早班机或夜航延长用房时间的住客",
+        "when": "比较预订渠道和适用日期时",
+        "conditions": [
+          "按列明香港分店的集团项目条款核查，订单须含该权益。"
+        ],
+        "limitations": [
+          "时间取决于房型、入住率及酒店确认，临时休息房也非保证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对预订渠道、房价权益及香港分店禁用日期。",
+        "至少提前 24 小时报到离时间，等书面确认再安排行程。"
+      ],
+      "actionable_steps_en": [
+        "Check rate benefits, channel and Hong Kong blackout dates.",
+        "Submit both times at least 24 hours ahead and await approval. Neither room availability nor a temporary room is guaranteed."
+      ],
+      "pitfalls_or_warnings": [
+        "时间取决于房型、入住率及酒店确认，临时休息房也非保证。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hk_peninsula_hong_kong",
+        "name_zh": "香港半岛酒店",
+        "name_en": "The Peninsula Hong Kong",
+        "scope": "group program with Hong Kong property calendar",
+        "program": "Peninsula Time",
+        "property_calendar": "The Peninsula Hong Kong",
+        "ineligible": [
+          "online travel agency",
+          "group",
+          "wholesale"
+        ],
+        "notice_hours_min": 24,
+        "earliest_request": "06:00",
+        "latest_departure_request": "22:00",
+        "availability_required": true,
+        "blackout_example": [
+          "2026-12-23",
+          "2027-01-01"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.peninsula.com/en/global-pages/peninsula-time-terms",
+          "publisher": "The Peninsula Hotels",
+          "tier": "S1",
+          "excerpt": "集团条款按渠道限定并单列香港禁用日期；早到晚退均须提前通知并视供应而定。香港分店表列2026年12月23日至2027年1月1日不可用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "program",
+        "property_calendar",
+        "ineligible",
+        "notice_hours_min",
+        "earliest_request",
+        "latest_departure_request",
+        "availability_required",
+        "scope",
+        "blackout_example"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.hak-hilton-haikou-shortened-stay",
+      "domain": "living_and_expat_ops",
+      "subtopic": "shortened_stay",
+      "cities": [
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "海口希尔顿酒店｜缩短住宿和延迟退房怎样分开算",
+      "title_en": "Hilton Haikou — Shortening a stay versus leaving late",
+      "summary_zh": "分店列明，确认订单提前离店收一天房费。延迟退房在 18:00 前列 50%，18:00 后列一晚全额。入住前取消的条件随房价和日期变化。",
+      "summary_en": "The hotel lists one day’s rate for early departure on confirmed bookings. Late checkout is listed at 50% before 6 pm and a full night after 6 pm. Cancellation before arrival depends on the booked rate and dates.",
+      "applicability": {
+        "who": "可能少住一晚或最后一天晚走的住客",
+        "when": "修改住宿或申请延退前",
+        "conditions": [
+          "仅指海口希尔顿酒店的退房收费说明。"
+        ],
+        "limitations": [
+          "未写明恰好 18:00 的费率，也未保证延退获批。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先分清取消整单、提前结束住宿或最后一天延时用房。",
+        "提供计划离店时刻，索取适用金额与是否获批的书面回复。"
+      ],
+      "actionable_steps_en": [
+        "Specify whether you are cancelling, shortening the stay or extending the last day.",
+        "Get approval and the exact fee for your planned departure, especially at 6 pm."
+      ],
+      "pitfalls_or_warnings": [
+        "未写明恰好 18:00 的费率，也未保证延退获批。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hak_hilton_haikou",
+        "name_zh": "海口希尔顿酒店",
+        "name_en": "Hilton Haikou",
+        "scope": "property",
+        "confirmed_booking_early_departure_days_charge": 1,
+        "late_before_1800_percent": 50,
+        "late_after_1800_nights_charge": 1,
+        "cancellation": "depends on rate and dates"
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/hakhahi-hilton-haikou/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "酒店政策分别列提前退房一天费用、延迟退房六点前半价与六点后一晚，以及取消依预订条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "confirmed_booking_early_departure_days_charge",
+        "late_before_1800_percent",
+        "late_after_1800_nights_charge",
+        "cancellation"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.zuh-hilton-zhuhai-early-vs-late-fees",
+      "domain": "living_and_expat_ops",
+      "subtopic": "early_vs_late_fees",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "珠海希尔顿酒店｜两种 50% 退房费的计费基数一样吗",
+      "title_en": "Hilton Zhuhai — Comparing the two 50% checkout fees",
+      "summary_zh": "提前结束住宿列收一晚房费及税金的 50%。离店当日延迟退房至 18:00 以内，列收房费的 50%。取消条款另随日期及房价变化。",
+      "summary_en": "Early checkout is listed at 50% of one night’s room and tax. Late checkout up to 6 pm on departure day is listed at 50% of the room charge. Cancellation varies with dates and rate.",
+      "applicability": {
+        "who": "可能缩短住宿或傍晚退房的住客",
+        "when": "核对费用时",
+        "conditions": [
+          "只适用于珠海希尔顿酒店。"
+        ],
+        "limitations": [
+          "两项的表述不同，不能据此保证最终税费相同或推算更晚的费用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向前台说明实际想少住一晚还是延长最后一天。",
+        "请酒店列明含税总价、延退时限与批准情况。"
+      ],
+      "actionable_steps_en": [
+        "Clarify whether you are leaving a night early or extending the last day.",
+        "Request an itemised total including taxes and confirmation of any extension."
+      ],
+      "pitfalls_or_warnings": [
+        "两项的表述不同，不能据此保证最终税费相同或推算更晚的费用。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_zuh_hilton_zhuhai",
+        "name_zh": "珠海希尔顿酒店",
+        "name_en": "Hilton Zhuhai",
+        "scope": "property",
+        "early_checkout": "50% of one night room and tax",
+        "late_checkout_through": "18:00",
+        "late_checkout": "50% of room charge",
+        "cancellation": "rate and date dependent"
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/zuhhihi-hilton-zhuhai/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "提前退房按一晚房费及税计一半；延退至当日下午六点按房费一半列示。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "early_checkout",
+        "late_checkout_through",
+        "late_checkout",
+        "cancellation"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.zuh-chimelong-hengqin-bay-hotel-bag-drop-before-park",
+      "domain": "living_and_expat_ops",
+      "subtopic": "bag_drop_before_park",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "珠海长隆横琴湾酒店｜房间未好，能先寄箱进园吗",
+      "title_en": "Chimelong Hengqin Bay Hotel — Dropping bags before visiting the park",
+      "summary_zh": "酒店注明 15:00 后入住、11:00 前退房。早到可先在前台登记，客房未清洁完可到礼宾部免费寄存行李，凭有效门票进园，房间进度通过短信通知。房内可拨 0 申请床护栏、婴儿浴盆。",
+      "summary_en": "The hotel lists check-in after 3 pm and checkout before 11 am. Early guests can register first. If the room is not ready, leave bags free with the concierge and visit the park with valid admission. Room updates come by SMS. Dial 0 from the room to request bed rails or an infant tub.",
+      "applicability": {
+        "who": "携儿童、计划早到游园的住客",
+        "when": "抵达前及到店登记时",
+        "conditions": [
+          "仅限横琴湾酒店，所有住客按要求持有效证件登记。"
+        ],
+        "limitations": [
+          "寄存不含入园资格，不能保证提前进房或儿童用品库存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先登记并核对短信接收号码，问清取件时间。",
+        "确认门票可用后再进园，进房后向客务中心借用儿童用品。"
+      ],
+      "actionable_steps_en": [
+        "Register with valid ID, verify the SMS contact and confirm bag collection hours.",
+        "Check park admission separately and request child equipment from guest services."
+      ],
+      "pitfalls_or_warnings": [
+        "寄存不含入园资格，不能保证提前进房或儿童用品库存。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_zuh_chimelong_hengqin_bay_hotel",
+        "name_zh": "珠海长隆横琴湾酒店",
+        "name_en": "Chimelong Hengqin Bay Hotel",
+        "scope": "property",
+        "check_in_after": "15:00",
+        "check_out_before": "11:00",
+        "early_registration": true,
+        "concierge_bag_storage_if_waiting": "free",
+        "room_update": "SMS",
+        "in_room_extension": "0",
+        "loan_examples": [
+          "bed rail",
+          "infant tub"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/zh/hengqinbayhotel/notice/",
+          "publisher": "横琴长隆横琴湾酒店",
+          "tier": "S1",
+          "excerpt": "入住指引列早到登记、房未备好时礼宾部免费寄存、持票进园及短信提示，客房内线可借儿童用品。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "check_in_after",
+        "check_out_before",
+        "early_registration",
+        "concierge_bag_storage_if_waiting",
+        "room_update",
+        "in_room_extension",
+        "loan_examples"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.ys-yangshuo-mountain-retreat-cruise-meeting",
+      "domain": "living_and_expat_ops",
+      "subtopic": "cruise_meeting",
+      "cities": [
+        "yangshuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "阳朔胜地酒店｜漓江游船靠岸前多久联系司机",
+      "title_en": "Yangshuo Mountain Retreat — Meeting the driver after a Li River cruise",
+      "summary_zh": "酒店请旅客在船上让导游于预计抵达前 15 分钟致电前台 0773-8777-091。到阳朔龙头山码头下船后，上台阶右转，步行约一分钟到司机等候区域。",
+      "summary_en": "The retreat asks the cruise guide to call reception on 0773-8777-091 about 15 minutes before arrival. At Yangshuo Longtou Shan Wharf, go up the steps, turn right and walk about a minute to the driver meeting area.",
+      "applicability": {
+        "who": "乘漓江游船到阳朔的住客",
+        "when": "靠岸前及下船后",
+        "conditions": [
+          "只适用于官网写明的龙头山码头接人路线。"
+        ],
+        "limitations": [
+          "不是遇龙河竹筏下船点，也没有承诺免费接送或无台阶路线。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向酒店确认接车、费用和实际码头。",
+        "请导游临近靠岸时联系前台，无法走台阶时提前商定其他会合点。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the booking, fare and actual wharf with the hotel.",
+        "Ask the guide to call shortly before docking. Arrange a different meeting point in advance if steps are unsuitable."
+      ],
+      "pitfalls_or_warnings": [
+        "不是遇龙河竹筏下船点，也没有承诺免费接送或无台阶路线。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_ys_yangshuo_mountain_retreat",
+        "name_zh": "阳朔胜地酒店（遇龙河畔）",
+        "name_en": "Yangshuo Mountain Retreat",
+        "scope": "property",
+        "arrival_mode": "Li River cruise",
+        "wharf": "龙头山码头",
+        "guide_call_minutes_before_arrival": 15,
+        "reception": "0773-8777-091",
+        "meeting_directions": "up steps, turn right, walk about one minute"
+      },
+      "sources": [
+        {
+          "url": "https://www.yangshuomountainretreat.com/getting-here.html",
+          "publisher": "Yangshuo Mountain Retreat",
+          "tier": "S1",
+          "excerpt": "酒店漓江游船段列出临近抵达由船上导游联系前台、龙头山码头台阶右转及步行会合方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "arrival_mode",
+        "wharf",
+        "guide_call_minutes_before_arrival",
+        "reception",
+        "meeting_directions"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.jdz-hyatt-place-taoxichuan-sofa-bed",
+      "domain": "living_and_expat_ops",
+      "subtopic": "sofa_bed",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "景德镇陶溪川凯悦嘉轩酒店｜陶溪川哪家凯悦的每间房都有折叠沙发床",
+      "title_en": "Hyatt Place Jingdezhen Taoxichuan — Identifying the property with sofa beds in every room",
+      "summary_zh": "陶溪川凯悦嘉轩酒店的问答明确每间客房均有可展开的沙发床。前台电话为 +86 798 873 3666。",
+      "summary_en": "Hyatt Place Jingdezhen Taoxichuan says every guest room has a fold-out sofa bed. Its listed telephone number is +86 798 873 3666.",
+      "applicability": {
+        "who": "希望利用沙发床的家庭",
+        "when": "核对陶溪川两家凯悦系酒店订单时",
+        "conditions": [
+          "仅限英文店名含 Hyatt Place 的这一家。"
+        ],
+        "limitations": [
+          "沙发床不会自动增加房型人数上限，不能套用到旁边的凯悦臻选酒店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认订单完整英文名及电话尾号 3666。",
+        "报全体成人和儿童人数，核实可住人数和额外床品。"
+      ],
+      "actionable_steps_en": [
+        "Match Hyatt Place and the phone ending in 3666.",
+        "Confirm permitted occupancy and extra bedding for your full party."
+      ],
+      "pitfalls_or_warnings": [
+        "沙发床不会自动增加房型人数上限，不能套用到旁边的凯悦臻选酒店。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_jdz_hyatt_place_taoxichuan",
+        "name_zh": "景德镇陶溪川凯悦嘉轩酒店",
+        "name_en": "Hyatt Place Jingdezhen Taoxichuan",
+        "scope": "property",
+        "property_marker": "Hyatt Place",
+        "sofa_bed_in_every_room": true,
+        "phone": "+86 798 873 3666"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-place/en-US/jdzzj-hyatt-place-jingdezhen-taoxichuan/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "分店问答确认每间客房配置展开式沙发床，页首列明该店电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "property_marker",
+        "sofa_bed_in_every_room",
+        "phone"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.jdz-taoxichuan-hotel-hyatt-requested-beds",
+      "domain": "living_and_expat_ops",
+      "subtopic": "requested_beds",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "景德镇陶溪川酒店｜陶溪川酒店订婴儿床应联系哪家",
+      "title_en": "Taoxichuan Hotel, The Unbound Collection by Hyatt — Requesting a crib at the Unbound Collection property",
+      "summary_zh": "陶溪川酒店在分店问答中列出按需申请婴儿床及加床，联系电话 +86 798 873 8888。官网地址和相邻门店都写陶溪川二期，须按店名和电话区分。",
+      "summary_en": "Taoxichuan Hotel offers cribs and extra beds on request. Its phone is +86 798 873 8888. Use the property name and number to distinguish the two hotels at the Phase II intersection.",
+      "applicability": {
+        "who": "在景德镇陶溪川二期订房的家庭",
+        "when": "提出床位申请前",
+        "conditions": [
+          "适用于凯悦臻选 Taoxichuan Hotel。"
+        ],
+        "limitations": [
+          "未确认是否收费或有库存，不能用凯悦嘉轩的房间配置替代本店说明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对店名和电话尾号 8888。",
+        "告知房型、孩子年龄及需要哪种床，请酒店确认费用与安排。"
+      ],
+      "actionable_steps_en": [
+        "Match Taoxichuan Hotel and the phone ending in 8888.",
+        "Specify room type, age and bed needed. Confirm availability and price directly."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认是否收费或有库存，不能用凯悦嘉轩的房间配置替代本店说明。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_jdz_taoxichuan_hotel_hyatt",
+        "name_zh": "景德镇陶溪川酒店（凯悦臻选品牌）",
+        "name_en": "Taoxichuan Hotel, The Unbound Collection by Hyatt",
+        "scope": "property",
+        "property_marker": "Taoxichuan Hotel",
+        "beds_on_request": [
+          "crib",
+          "extra bed"
+        ],
+        "phone": "+86 798 873 8888"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/unbound-collection/en-US/jdzub-taoxichuan-hotel/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "分店页首列陶溪川二期与酒店电话，客房问答把婴儿床及加床列为按需提供。"
+        },
+        {
+          "url": "https://www.hyatt.com/hyatt-place/en-US/jdzzj-hyatt-place-jingdezhen-taoxichuan/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "凯悦嘉轩也列同一二期路口，联系电话尾号为3666。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "property_marker",
+        "beds_on_request",
+        "phone"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.dlc-four-seasons-dalian-night-desk",
+      "domain": "living_and_expat_ops",
+      "subtopic": "night_desk",
+      "cities": [
+        "dalian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "大连四季酒店｜夜间抵达能联系哪些服务",
+      "title_en": "Four Seasons Hotel Dalian — Which services are staffed overnight",
+      "summary_zh": "酒店服务页明确列出 24 小时双语前台和礼宾服务，房内送餐也是 24 小时。酒店联系电话 +86 411 3994 8888。",
+      "summary_en": "The hotel lists a 24-hour bilingual front desk and concierge, plus round-the-clock in-room dining. The contact number is +86 411 3994 8888.",
+      "applicability": {
+        "who": "计划深夜抵达且需要语言协助的住客",
+        "when": "航班延误或跨午夜时",
+        "conditions": [
+          "只对应大连四季服务清单。"
+        ],
+        "limitations": [
+          "官网未在该条列出语种，不能由双语或全天值守推断特定班次有英语、订单自动留房或立即进房。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把当地日期、预计到店时间及所需语言报给酒店。",
+        "确认预订覆盖的房晚、保留安排和当晚可点餐品。"
+      ],
+      "actionable_steps_en": [
+        "Send your local arrival date, time and preferred language.",
+        "Confirm language coverage, the reserved night, the room hold and overnight menu. Staffing alone does not guarantee room access."
+      ],
+      "pitfalls_or_warnings": [
+        "官网未在该条列出语种，不能由双语或全天值守推断特定班次有英语、订单自动留房或立即进房。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_dlc_four_seasons_dalian",
+        "name_zh": "大连四季酒店",
+        "name_en": "Four Seasons Hotel Dalian",
+        "scope": "property",
+        "bilingual_front_desk_hours": "24h",
+        "concierge_hours": "24h",
+        "in_room_dining_hours": "24h",
+        "phone": "+86 411 3994 8888"
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/dalian/services-and-amenities/",
+          "publisher": "Four Seasons Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "分店服务页列全天双语接待和礼宾、全天客房送餐及联系电话。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "bilingual_front_desk_hours",
+        "concierge_hours",
+        "in_room_dining_hours",
+        "phone"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.lj-amandayan-visitor-access",
+      "domain": "living_and_expat_ops",
+      "subtopic": "visitor_access",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "丽江大研安缦酒店｜朋友到店会合需要带什么",
+      "title_en": "Amandayan — Meeting a visitor at the hotel",
+      "summary_zh": "酒店要求提前告知来访安排，所有访客到达时须出示有效带照片身份证件。场内即使是私人拍照或录像也须事先取得度假酒店市场团队的书面同意。",
+      "summary_en": "Notify the hotel before visitors join you. All visitors must show valid photo ID on arrival. Even personal photos or video on the property require prior written approval from the resort’s marketing team.",
+      "applicability": {
+        "who": "打算在酒店内与朋友会合或拍照的住客",
+        "when": "朋友出发和拍摄前",
+        "conditions": [
+          "限丽江大研安缦物业内，按访客及拍摄政策办理。"
+        ],
+        "limitations": [
+          "获准会面不等于获准拍摄、进入客房或留宿。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先报来访安排，确认接待点并提醒对方带有效带照证件。",
+        "若希望合影，事先向市场团队取得书面许可，否则改在允许拍摄的地点会合。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the meeting area and remind visitors to bring valid photo ID.",
+        "For a photo, get written marketing approval first or meet elsewhere where photography is permitted."
+      ],
+      "pitfalls_or_warnings": [
+        "获准会面不等于获准拍摄、进入客房或留宿。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_lj_amandayan",
+        "name_zh": "丽江大研安缦酒店",
+        "name_en": "Amandayan",
+        "scope": "property",
+        "advance_visitor_notice": true,
+        "visitor_photo_id_required": true,
+        "personal_photography": "prior written consent from marketing team"
+      },
+      "sources": [
+        {
+          "url": "https://www.aman.com/resorts/amandayan/policy",
+          "publisher": "Aman",
+          "tier": "S1",
+          "excerpt": "访客政策要求提前通知、抵达出示带照证件，拍摄政策也覆盖私人摄影。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "advance_visitor_notice",
+        "visitor_photo_id_required",
+        "personal_photography"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.chongzuo-riverside-villa",
+      "domain": "living_and_expat_ops",
+      "subtopic": "family_suite",
+      "cities": [
+        "chongzuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "崇左秘境丽世，五位成人能否同住一栋别墅？",
+      "title_en": "LUX* Chongzuo: can five adults share one villa?",
+      "summary_zh": "酒店当前英文房型总览列出的 LUX* Riverside Pool Villa 有两间卧室，最多六位成人。五位成人在列明的上限内。家庭套房旧资料不能证明其他房型的成人容量。",
+      "summary_en": "The hotel lists two bedrooms and up to six adults for the LUX* Riverside Pool Villa. Five adults fit the listed capacity. Room types are not interchangeable.",
+      "applicability": {
+        "who": "需要同住的成人同行人",
+        "when": "选择房型及确认人数前",
+        "conditions": [
+          "仅限广西崇左秘境丽世度假村 LUX* Riverside Pool Villa。"
+        ],
+        "limitations": [
+          "人数上限并不确认当日库存、儿童条款、含早人数、加床费用或五张独立床。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "用完整英文房型名向酒店说明五位成人。",
+        "让酒店确认床位分配和实际总价。"
+      ],
+      "actionable_steps_en": [
+        "Ask for LUX* Riverside Pool Villa for five adults.",
+        "Confirm bed arrangements, availability and the total price."
+      ],
+      "pitfalls_or_warnings": [
+        "不能用儿童名额替代成人。房型容量不等于可用床数。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_chongzuo_lux_resort",
+        "name_zh": "广西崇左秘境丽世度假村",
+        "name_en": "LUX* Chongzuo, Guangxi",
+        "scope": "property",
+        "room_type": "LUX* Riverside Pool Villa",
+        "bedrooms": 2,
+        "max_adults": 6
+      },
+      "sources": [
+        {
+          "url": "https://www.luxresorts.com/en/china/hotel/luxchongzuo/suites-villas",
+          "tier": "S1",
+          "publisher": "LUX* Chongzuo, Guangxi",
+          "excerpt": "Riverside Pool Villa 房型说明列有两间卧室，最多六名成人。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "date_specific_availability",
+        "bed_configuration"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.wf-pullman-hotel-accessible-occupancy",
+      "domain": "living_and_expat_ops",
+      "subtopic": "accessible_occupancy",
+      "cities": [
+        "weifang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "潍坊富力铂尔曼酒店｜无障碍大床房列加床，能否自动多住一人",
+      "title_en": "Pullman Weifang — Extra bedding and the accessible room limit",
+      "summary_zh": "Superior 1 King Bed 标注为无障碍房，含无障碍浴室，最多 2 人。页面另列按需申请的成人加床、儿童加床和婴儿床。",
+      "summary_en": "Superior 1 King Bed is marked accessible and has an accessible bathroom. The listed maximum is two people. Adult extra beds, child beds and cribs are separately listed on request.",
+      "applicability": {
+        "who": "同时需要无障碍浴室和额外床位的住客",
+        "when": "决定是否增加一间房时",
+        "conditions": [
+          "只对应潍坊富力铂尔曼 Superior 1 King Bed。"
+        ],
+        "limitations": [
+          "可申请额外床具并不改变页面的两人上限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "三人同行先问其他无障碍房型或分房。",
+        "如两人分床，确认放床后轮椅空间及费用。"
+      ],
+      "actionable_steps_en": [
+        "For three people, ask about another accessible category or separate rooms.",
+        "For two using separate beds, verify wheelchair clearance and cost after setup."
+      ],
+      "pitfalls_or_warnings": [
+        "可申请额外床具并不改变页面的两人上限。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_wf_pullman_hotel",
+        "name_zh": "潍坊富力铂尔曼酒店",
+        "name_en": "Pullman Weifang",
+        "scope": "property",
+        "room_type": "Superior 1 King Bed",
+        "accessible_bathroom": true,
+        "max_guests": 2,
+        "requestable": [
+          "adult extra bed",
+          "child extra bed",
+          "crib"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://all.accor.com/hotel/9590/index.en.shtml",
+          "publisher": "Accor",
+          "tier": "S1",
+          "excerpt": "该房型标注最多两人、无障碍卫生间和三类按需床具。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "room_type",
+        "accessible_bathroom",
+        "max_guests",
+        "requestable"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.kf-pullman-jianye-garden-family",
+      "domain": "living_and_expat_ops",
+      "subtopic": "garden_family",
+      "cities": [
+        "kaifeng"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "开封建业铂尔曼酒店｜园景大床房带孩子能申请哪种床",
+      "title_en": "Pullman Kaifeng Jianye — Bedding for a child in the garden-view king room",
+      "summary_zh": "Deluxe Room, 1 King-size Bed, Garden View 从 46 平方米起，配一张特大床，最多 3 人。可按需申请儿童加床或婴儿床，浴室有独立浴缸及雨淋花洒。",
+      "summary_en": "The Deluxe Room, 1 King-size Bed, Garden View starts at 46 square metres and sleeps up to three. It has a king bed, a separate tub and rain shower. Child extra beds and cribs are on request.",
+      "applicability": {
+        "who": "带孩子并考虑园景房的家庭",
+        "when": "比较具体房型时",
+        "conditions": [
+          "仅限这一园景豪华大床房。"
+        ],
+        "limitations": [
+          "不能将申请选项当作已备床或免费，也未据此确认有成人加床。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对英文房型及总人数，告知孩子年龄。",
+        "确认需要的床具、价格和抵店前能否布置好。"
+      ],
+      "actionable_steps_en": [
+        "Match the exact room name, guest count and child’s age.",
+        "Confirm the bedding type, price and whether it can be set up before arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "不能将申请选项当作已备床或免费，也未据此确认有成人加床。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_kf_pullman_jianye",
+        "name_zh": "开封建业铂尔曼酒店",
+        "name_en": "Pullman Kaifeng Jianye",
+        "scope": "property",
+        "room_type": "Deluxe Room, 1 King-size Bed, Garden View",
+        "area_sqm_from": 46,
+        "max_guests": 3,
+        "child_bedding_on_request": [
+          "child extra bed",
+          "crib"
+        ],
+        "separate_bath": true
+      },
+      "sources": [
+        {
+          "url": "https://all.accor.com/hotel/8509/index.en.shtml",
+          "publisher": "Accor",
+          "tier": "S1",
+          "excerpt": "园景豪华大床房的房型栏列面积、三人上限、儿童床及婴儿床申请选项和独立浴缸。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "room_type",
+        "area_sqm_from",
+        "max_guests",
+        "child_bedding_on_request",
+        "separate_bath"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.dl-hilton-resort-crib-and-care",
+      "domain": "living_and_expat_ops",
+      "subtopic": "crib_and_care",
+      "cities": [
+        "dali"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "大理实力希尔顿酒店｜带婴儿分订两间房能否预先确认连通",
+      "title_en": "Hilton Dali Resort & Spa — Can a family confirm connecting rooms",
+      "summary_zh": "分店列有婴儿床、儿童看护和儿童菜单，但不提供预先确认连通房的服务。酒店设吸烟客房，吸烟只限指定客房或户外。",
+      "summary_en": "The property lists cribs, childcare and a children’s menu. Confirmed connecting rooms are unavailable. Smoking rooms exist, with smoking restricted to designated rooms or outdoor areas.",
+      "applicability": {
+        "who": "带婴儿和长者住两间房的家庭",
+        "when": "分配房间和照护人员前",
+        "conditions": [
+          "限大理实力希尔顿。"
+        ],
+        "limitations": [
+          "不能承诺房间连通或有指定看护时段，禁烟需求须另说明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按房间可能分开安排成人陪住，并要求禁烟房。",
+        "确认婴儿床库存及看护年龄、时段和收费。"
+      ],
+      "actionable_steps_en": [
+        "Plan adult supervision for separate rooms and request non-smoking rooms.",
+        "Check crib stock and confirm childcare ages, hours and charges."
+      ],
+      "pitfalls_or_warnings": [
+        "不能承诺房间连通或有指定看护时段，禁烟需求须另说明。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_dl_hilton_resort",
+        "name_zh": "大理实力希尔顿酒店",
+        "name_en": "Hilton Dali Resort & Spa",
+        "scope": "property",
+        "cribs_listed": true,
+        "childcare_listed": true,
+        "kids_menu": true,
+        "confirmed_connecting_rooms": false,
+        "smoking_rooms": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/dlugthi-hilton-dali-resort-and-spa/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "家庭设施列婴儿床、看护、儿童菜单及不可预先确认连通房，吸烟限指定客房或户外。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cribs_listed",
+        "childcare_listed",
+        "kids_menu",
+        "confirmed_connecting_rooms",
+        "smoking_rooms"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.tj-ritz-carlton-airport-coverage",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_coverage",
+      "cities": [
+        "tianjin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "天津丽思卡尔顿酒店｜改降北京后还能沿用天津接驳吗",
+      "title_en": "The Ritz-Carlton, Tianjin — Does the Tianjin shuttle cover a Beijing diversion",
+      "summary_zh": "天津滨海机场接驳须预约，官网标价单程 600 元，联系电话 +86 22 5809 5005。北京首都和大兴机场均注明无本店班车。",
+      "summary_en": "Tianjin Binhai airport transfers require a reservation at +86 22 5809 5005. The listed one-way fare is CNY 600. The hotel lists no shuttle from Beijing Capital or Daxing.",
+      "applicability": {
+        "who": "航班调整至北京或天津的住客",
+        "when": "确认落地机场后",
+        "conditions": [
+          "单程标价仅限天津滨海机场。"
+        ],
+        "limitations": [
+          "不能据此推断有北京接机、固定候车时刻或原预约自动改派。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对 TSN、PEK 或 PKX，变更航班先通知酒店。",
+        "天津抵达请确认总价和会合点，改降北京另行规划。"
+      ],
+      "actionable_steps_en": [
+        "Verify TSN, PEK or PKX and report flight changes.",
+        "For Tianjin confirm the total and meeting point. Arrange separate transport from Beijing."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据此推断有北京接机、固定候车时刻或原预约自动改派。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_tj_ritz_carlton",
+        "name_zh": "天津丽思卡尔顿酒店",
+        "name_en": "The Ritz-Carlton, Tianjin",
+        "scope": "property",
+        "shuttle": {
+          "TSN": true,
+          "PEK": false,
+          "PKX": false
+        },
+        "tsn_one_way_cny": 600,
+        "reservation_required": true,
+        "phone": "+86 22 5809 5005"
+      },
+      "sources": [
+        {
+          "url": "https://www.ritzcarlton.com/en/hotels/tsnrz-the-ritz-carlton-tianjin/overview/",
+          "publisher": "The Ritz-Carlton",
+          "tier": "S1",
+          "excerpt": "天津滨海接驳列六百元单程及预约电话，北京两机场均标无班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shuttle",
+        "tsn_one_way_cny",
+        "reservation_required",
+        "phone"
+      ]
+    },
+    {
+      "id": "cdx_h9.living_and_expat_ops.hf-langham-group-transport",
+      "domain": "living_and_expat_ops",
+      "subtopic": "group_transport",
+      "cities": [
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "合肥柏景朗廷酒店｜五人同行选礼宾车还是七座车",
+      "title_en": "The Langham, Hefei — Choosing a vehicle for five travellers",
+      "summary_zh": "酒店交通页列礼宾车最多 4 位客人，单程 700 元、往返 1,400 元。另列七座车单程 500 元，通过礼宾部预订。",
+      "summary_en": "The hotel lists limousine service for up to four guests at CNY 700 one way or CNY 1,400 return. A seven-seater van is separately listed at CNY 500 one way. Book through the concierge.",
+      "applicability": {
+        "who": "多人同行并有大件行李的家庭",
+        "when": "决定接送车型前",
+        "conditions": [
+          "仅限合肥柏景朗廷交通页所列用车。"
+        ],
+        "limitations": [
+          "七座车型不等于能坐七位住客加行李，未列该车型的往返价格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报乘客和箱子数量，请礼宾确认七座车实际容量。",
+        "索取适用路线、含费总价和会合地点。"
+      ],
+      "actionable_steps_en": [
+        "Give the concierge passenger and bag counts and verify practical van capacity.",
+        "Confirm the route, final fare and meeting point before booking."
+      ],
+      "pitfalls_or_warnings": [
+        "七座车型不等于能坐七位住客加行李，未列该车型的往返价格。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hf_langham",
+        "name_zh": "合肥柏景朗廷酒店",
+        "name_en": "The Langham, Hefei",
+        "scope": "property",
+        "limousine_max_guests": 4,
+        "limousine_one_way_cny": 700,
+        "limousine_round_trip_cny": 1400,
+        "seven_seater_one_way_cny": 500,
+        "booking": "concierge"
+      },
+      "sources": [
+        {
+          "url": "https://www.langhamhotels.com/en/the-langham/hefei/discover/",
+          "publisher": "The Langham",
+          "tier": "S1",
+          "excerpt": "交通页礼宾车限四客、单程七百往返一千四百，另列七座车单程五百和礼宾部预订。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "limousine_max_guests",
+        "limousine_one_way_cny",
+        "limousine_round_trip_cny",
+        "seven_seater_one_way_cny",
+        "booking"
+      ]
+    }
+  ]
+}

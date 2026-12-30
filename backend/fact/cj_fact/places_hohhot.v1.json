@@ -55,6 +55,526 @@
       }
     },
     {
+      "id": "pl_hhht_hohhot_im_peoples_hospital",
+      "city": "hohhot",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "内蒙古自治区人民医院（三甲公立医院急诊与就医导航）",
+      "name_en": "Inner Mongolia People's Hospital (Grade-3A Navigation)",
+      "aliases_zh": [
+        "内蒙古人民医院",
+        "内蒙古自治区人民医院急诊中心"
+      ],
+      "aliases_en": [
+        "Inner Mongolia Autonomous Region People's Hospital"
+      ],
+      "address_zh": "内蒙古自治区呼和浩特市赛罕区昭乌达路20号",
+      "address_en": "No. 20 Zhaowuda Road, Saihan District, Hohhot, Inner Mongolia",
+      "address_source": "official",
+      "district_zh": "赛罕区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.nmgyy.cn/hdzq/dtdh/",
+      "sources": [
+        "https://www.nmgyy.cn/hdzq/dtdh/",
+        "https://www.nhc.gov.cn/mohwsbwstjxxzx/s8553/202211/708aaf6aab64456ab25f3f04f0b18c62/files/1740022033949_46641.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息，严守无诊疗与用药建议红线。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "自治区三甲公立医院院址与24小时急诊导航（急救120）",
+      "intro_short_en": "Grade-3A regional public hospital navigation & 24h ER contacts; dial 120 in crisis.",
+      "intro_long_zh": "内蒙古自治区人民医院位于赛罕区昭乌达路20号（昭乌达路与乌兰察布东西街十字路口东南角），为三级甲等公立综合医院。医院官网公示24小时总机0471-6620000，急救中心0471-6620252/6621120；危急情况直拨120。",
+      "intro_long_en": "Located at No. 20 Zhaowuda Road (SE corner of Zhaowuda Rd & Wulanchabu St, Saihan District), Inner Mongolia People's Hospital is a Grade-3A public general hospital. Official 24h switchboard: 0471-6620000; Emergency Center: 0471-6620252 / 6621120. Dial 120 for emergencies.",
+      "services_zh": "三级甲等公立医院地址导航、24小时总机（0471-6620000）与急救中心专线（0471-6621120）；急救直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_hohhot_im_peoples_hospital); 医院官网地图导航页核实赛罕区昭乌达路20号及总机/急救电话，国家卫健委统计信息中心PDF核实三甲医院名单；严守医疗红线"
+      }
+    },
+    {
+      "id": "pl_hhht_hohhot_mazongshan_ski_resort",
+      "city": "hohhot",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "呼和浩特马鬃山滑雪场（冰雪演艺文旅度假区）",
+      "name_en": "Hohhot Mazongshan Ski & Winter Culture Resort",
+      "aliases_zh": [
+        "马鬃山滑雪场",
+        "马鬃山国际滑雪度假区"
+      ],
+      "aliases_en": [
+        "Mazongshan Ski Resort Hohhot"
+      ],
+      "address_zh": "内蒙古自治区呼和浩特市赛罕区榆林镇片区（马鬃山滑雪场）",
+      "address_en": "Yulin Town Area, Saihan District, Hohhot, Inner Mongolia",
+      "address_source": null,
+      "district_zh": "赛罕区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/local/20240102/397cb7be9fd540d29aeef379bdaf1170/c.html",
+        "https://www.nmg.chinanews.com.cn/news/20261022/56438.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "雪票与夜场时段按雪季动态调整。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "呼市冬季冰雪与跨年演艺度假地，融合滑雪与相声演出",
+      "intro_short_en": "Hohhot's flagship winter ski resort pairing slopes with live shows & night events.",
+      "intro_long_zh": "位于呼和浩特市赛罕区的马鬃山滑雪场，打破传统单一滑雪体验，融合雪道滑行、室内相声与舞台演艺、户外围炉煮茶、旅拍与跨年夜场活动，配套民宿小院与餐饮，是呼和浩特冬春冰雪文旅的代表性娱乐度假地。",
+      "intro_long_en": "Located in Saihan District, Mazongshan Ski Resort elevates winter sports with indoor xiangsheng comedy, live stage shows, outdoor fireside tea, and festive night-skiing sessions, serving as Hohhot's flagship snow-season leisure destination.",
+      "booking": "recommended",
+      "booking_channel_zh": "马鬃山滑雪场官方小程序及现场雪具大厅售票处购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_hohhot_mazongshan_ski_resort); 新华网专题报道与中新网内蒙古2026年10月报道核实马鬃山滑雪场冰雪+演艺运营形态"
+      }
+    },
+    {
+      "id": "pl_hhht_hohhot_monishan_heritage_town",
+      "city": "hohhot",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "莫尼山非遗小镇（内蒙古非遗手工艺体验与文创基地）",
+      "name_en": "Monishan Intangible Cultural Heritage Town",
+      "aliases_zh": [
+        "呼和浩特莫尼山非遗小镇",
+        "大青山莫尼山非遗小镇"
+      ],
+      "aliases_en": [
+        "Monishan Heritage Craft Town Hohhot"
+      ],
+      "address_zh": "内蒙古自治区呼和浩特市回民区段家窑村呼武公路省道S104东侧大青山生态自然保护区内",
+      "address_en": "East of Provincial Rd S104, Duanjiayao Village, Daqingshan Nature Reserve, Huimin District, Hohhot",
+      "address_source": null,
+      "district_zh": "回民区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://nm.cnr.cn/xinwensudi/20230929/t20230929_526437423.shtml",
+        "https://www.hi.chinanews.com.cn/hnnew/2023-01-08/665814.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "门票与体验项目收费以景区当日公示为准。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "4A级草原非遗小镇，汇集80余项非遗手作与匠人坊",
+      "intro_short_en": "4A heritage craft town showcasing 80+ Inner Mongolian crafts & artisan studios.",
+      "intro_long_zh": "创立于2018年、坐落于回民区段家窑村古驼道“万里茶道”驿站的莫尼山非遗小镇，为国家4A级景区，集中呈现蒙古族皮雕皮画、蒙古族刺绣、赛罕剪纸等80余项内蒙古非遗技艺，可近距离体验并选购匠人手工作品。",
+      "intro_long_en": "Set along the historic Ten-Thousand-Mile Tea Road in Daqingshan (Huimin District), 4A-rated Monishan Intangible Cultural Heritage Town showcases over 80 Inner Mongolian crafts—including Mongolian leather carving, embroidery, and paper-cutting—for hands-on workshops and artisan shopping.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_hohhot_monishan_heritage_town); 央广网内蒙古频道与中新网报道核实国家4A级景区、段家窑村S104东侧位置及80余项非遗项目"
+      }
+    },
+    {
+      "id": "pl_hhht_hohhot_qiangu_masong",
+      "city": "hohhot",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "大型全景马舞剧《千古马颂》演艺场馆",
+      "name_en": "Eternal Ode to Horses Equestrian Show Venue",
+      "aliases_zh": [
+        "千古马颂",
+        "内蒙古民族艺术剧院千古马颂"
+      ],
+      "aliases_en": [
+        "Qiangu Masong Horse Dance Show"
+      ],
+      "address_zh": "内蒙古自治区呼和浩特市新城区内蒙古少数民族群众文化体育运动中心片区（《千古马颂》驻场演艺场馆）",
+      "address_en": "Inner Mongolia Ethnic Cultural & Sports Center Area, Xincheng District, Hohhot",
+      "address_source": null,
+      "district_zh": "新城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zwgk.mct.gov.cn/zfxxgkml/cyfz/202601/P020260115559797721269.pdf",
+        "https://www.news.cn/culture/20230529/6d1967cae0614bffb49d9b5583ffa43f/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "非演出季可能休演，购票前请核实排期。",
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "文旅部全国旅游演艺精品名录全景马术舞剧《千古马颂》",
+      "intro_short_en": "MCT-honored equestrian dance spectacle celebrating Mongolian horse culture.",
+      "intro_long_zh": "由内蒙古艺术剧院出品、入选文化和旅游部全国旅游演艺精品名录的大型全景马舞剧《千古马颂》，以专业马术表演为核心，综合运用蒙古族歌舞、器乐、杂技与现代声光电舞台技术，生动演绎草原人与马的深厚情感。",
+      "intro_long_en": "Produced by the Inner Mongolia Art Theatre and listed on China's Ministry of Culture and Tourism National Tourism Performance Directory (2026), Eternal Ode to Horses merges equestrian stunts, Mongolian dance, live folk music, and high-tech staging.",
+      "booking": "required",
+      "booking_channel_zh": "内蒙古艺术剧院及《千古马颂》官方购票小程序预约",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_hohhot_qiangu_masong); 文化和旅游部2026年1月全国旅游演艺精品名录PDF及新华网报道核实剧目与出品院团"
+      }
+    },
+    {
+      "id": "pl_hhht_hohhot_shengle_airport_port_service",
+      "city": "hohhot",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "呼和浩特盛乐国际机场航空口岸离境退税与智慧行李服务",
+      "name_en": "Hohhot Shengle Airport Tax Refund & Smart Baggage Service",
+      "aliases_zh": [
+        "盛乐国际机场离境退税口岸",
+        "呼和浩特盛乐机场96777旅客服务"
+      ],
+      "aliases_en": [
+        "HET Shengle Airport Port Tax Refund & Baggage Desk"
+      ],
+      "address_zh": "内蒙古自治区呼和浩特市和林格尔县呼和浩特盛乐国际机场航站楼国际出发及智慧行李服务区",
+      "address_en": "Terminal Int'l Departures & Smart Baggage Area, Hohhot Shengle International Airport, Horinger County, Hohhot",
+      "address_source": null,
+      "district_zh": "和林格尔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/local/20261126/c1b4aea300fd4bf38b07ab2409f509ba/c.html",
+          "https://neimenggu.chinatax.gov.cn/xxgk/tzgg/202510/t20251023_841827.html"
+        ]
+      },
+      "official_url": "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html",
+      "sources": [
+        "https://www.news.cn/local/20261126/c1b4aea300fd4bf38b07ab2409f509ba/c.html",
+        "https://nm.cnr.cn/hlnmg/20261127/t20261127_527885142.shtml",
+        "https://www.chinanews.com.cn/tp/2026/11-26/10738246.shtml",
+        "https://neimenggu.chinatax.gov.cn/xxgk/tzgg/202510/t20251023_841827.html",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "重点提示2026年11月26日白塔关闭转场后的口岸离境退税核验与智慧行李保障；离境退税请提前拨打0471-96777确认海关验核窗口位置。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "2026年11月投运4F新机场口岸退税与智慧行李服务",
+      "intro_short_en": "New 4F airport (opened Nov 2026) handling tax refunds, 96777 help & smart bags.",
+      "intro_long_zh": "呼和浩特盛乐国际机场于2026年11月26日零时投运并同步关闭原白塔机场。32万平米航站楼配备45台自助值机、中转行李自动分拣系统与96777呼叫中心，承接内蒙古航空口岸离境退税海关验核与代理退付职能。",
+      "intro_long_en": "Hohhot Shengle International Airport (4F, 320,000 sqm terminal) replaced the closed Baita Airport on Nov 26, 2026. Featuring 45 self-check-in kiosks, automated transfer baggage sorting, and the 96777 hotline, it assumes Hohhot's international air-port departure tax-refund operations.",
+      "services_zh": "盛乐新机场国际口岸离境退税核验指引、中转行李自动分拣、45台自助值机与96777旅客热线",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_hohhot_shengle_airport_port_service); 新华社2026年11月26日、央广网27日、中新网、内蒙古税务局退税商店通告及商务部退税服务平台交叉核实4F新机场转场投运、白塔同步关闭与口岸服务"
+      }
+    },
+    {
+      "id": "pl_hhht_hohhot_ulanqiat_theatre",
+      "city": "hohhot",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "内蒙古乌兰恰特（大剧院）",
+      "name_en": "Inner Mongolia Ulanqiat Grand Theatre",
+      "aliases_zh": [
+        "乌兰恰特大剧院",
+        "呼和浩特保利剧院"
+      ],
+      "aliases_en": [
+        "Ulanqiat Theatre Hohhot",
+        "Hohhot Poly Grand Theatre"
+      ],
+      "address_zh": "内蒙古自治区呼和浩特市新城区新华东街与东二环交汇处片区（内蒙古乌兰恰特）",
+      "address_en": "Xinhua East St & East 2nd Ring Rd Area, Xincheng District, Hohhot, Inner Mongolia",
+      "address_source": null,
+      "district_zh": "新城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nmg.chinanews.com.cn/news/20210521/26009.html",
+        "https://nm.cnr.cn/yaowen/20250418/t20250418_527139168.shtml",
+        "https://nm.cnr.cn/lywh/cywh/20090706/t20090706_505388819.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "演出场次与票价以保利院线当季公告为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "内蒙古标志性“红色剧场”，常演草原舞剧与音乐会",
+      "intro_short_en": "Inner Mongolia's landmark Poly-managed theatre for grassland dance & symphony.",
+      "intro_long_zh": "“乌兰恰特”蒙语意为红色剧场，作为内蒙古自治区重要文化演艺地标并由保利剧院院线运营管理，累计引进上演千余场国内外歌剧、舞剧、话剧与交响音乐会，并常年推出“市民音乐会”与草原艺术惠民演出季。",
+      "intro_long_en": "Meaning 'Red Theatre' in Mongolian, Ulanqiat is Inner Mongolia's flagship performing arts center managed by Poly Theatre, having staged over 1,500 domestic and international operas, dance dramas, plays, and symphony concerts alongside affordable citizen concert seasons.",
+      "booking": "required",
+      "booking_channel_zh": "内蒙古乌兰恰特官方微信公众号及保利票务按场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-3 25-city enrichment (draft pl_w3_hohhot_ulanqiat_theatre); 中新网内蒙古与央广网2025年演出交易会报道核实保利运营及常年演艺品牌"
+      }
+    },
+    {
+      "id": "pl_hhht_hohhot_w11a_inner_mongolia_science",
+      "city": "hohhot",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "内蒙古科学技术馆",
+      "name_en": "Inner Mongolia Science and Technology Museum",
+      "aliases_zh": [
+        "内蒙古科技馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "呼和浩特市新城区北垣东街甲18号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "新城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.imast.org.cn/c/2025-10-21/2122.shtml",
+        "https://www.imast.org.cn/c/2026-08-26/40026.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "北垣东街的科普场馆，有展览教育和特效电影项目。",
+      "intro_short_en": "A science venue on Beiyuan East Street with exhibits and special-effects films.",
+      "intro_long_zh": "北垣东街的科普场馆，有展览教育和特效电影项目。导航请用科技馆地址，另查所选影厅的当期排片和观影要求。",
+      "intro_long_en": "A science venue on Beiyuan East Street with exhibits and special-effects films. Use the museum address and check the chosen cinema’s current programme and admission conditions.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hhht_hohhot_w25s_longines_zhenhua",
+      "city": "hohhot",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "浪琴表旗舰店周大福呼和浩特振华购物广场店",
+      "name_en": "Longines Boutique CTF Hohhot Zhenhua Plaza",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "呼和浩特市回民区锡林郭勒北路37号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "回民区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.longines.com/hk/store/id/longines-boutique-ctf-huhehaote-zhenhua-plaza-huhehaote-1602271"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "watch_service",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "振华购物广场内的浪琴门店，可问换电池。",
+      "intro_short_en": "Longines lists battery replacement at the Zhenhua Plaza boutique.",
+      "intro_long_zh": "振华购物广场内的浪琴门店，可问换电池。店页另列更换表链和客户服务，先核表款及零件。",
+      "intro_long_en": "Longines lists battery replacement at the Zhenhua Plaza boutique. Bracelet replacement and customer service are listed. Check your model and parts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hhht_hohhot_wangfujing_outlets",
+      "city": "hohhot",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "呼和浩特王府井奥莱·如意小镇（首批离境退税商店）",
+      "name_en": "Hohhot Wangfujing Outlets Ruyi Town (Tax-Refund Hub)",
+      "aliases_zh": [
+        "呼和浩特王府井奥莱",
+        "王府井奥莱如意小镇"
+      ],
+      "aliases_en": [
+        "Wangfujing Outlets Hohhot",
+        "Ruyi Town Outlets Hohhot"
+      ],
+      "address_zh": "内蒙古自治区呼和浩特市新城区机场高速路北辅路火车东站南广场",
+      "address_en": "South Square of East Railway Station, North Auxiliary Rd of Airport Expy, Xincheng District, Hohhot",
+      "address_source": null,
+      "district_zh": "新城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://neimenggu.chinatax.gov.cn/xxgk/tzgg/202510/t20251023_841827.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://neimenggu.chinatax.gov.cn/xxgk/tzgg/202510/t20251023_841827.html",
+        "https://www.nmg.chinanews.com.cn/news/20230923/41254.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "营业时间以商场当日公告为准。",
+      "subcategory": "outlet",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "呼市东站旁大型奥莱与首批备案离境退税商店",
+      "intro_short_en": "Flagship outlet mall by Hohhot East Station and first-batch tax-refund store.",
+      "intro_long_zh": "位于呼和浩特东站南广场的大型小镇式奥特莱斯综合体，被国家税务总局内蒙古自治区税务局列为自治区首批境外旅客购物离境退税商店，汇集众多国内外服饰运动名品，方便乘高铁或离境前一站式退税采购。",
+      "intro_long_en": "Situated at the South Square of Hohhot East Railway Station, Wangfujing Outlets Ruyi Town is listed by the Inner Mongolia Tax Service among the region's first-batch departure tax-refund stores, pairing outlet fashion with easy HSR transit access.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_hohhot_wangfujing_outlets); 内蒙古税务局首批离境退税商店中英文通告及中新网内蒙古报道核实精确地址与退税资质"
+      }
+    },
+    {
+      "id": "pl_hhht_hohhot_zhenhua_plaza",
+      "city": "hohhot",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "呼和浩特振华购物广场（首批离境退税商店）",
+      "name_en": "Zhenhua Shopping Plaza Hohhot (Tax-Refund Mall)",
+      "aliases_zh": [
+        "内蒙古振华购物广场",
+        "呼和浩特振华广场"
+      ],
+      "aliases_en": [
+        "Zhenhua Shopping Plaza"
+      ],
+      "address_zh": "内蒙古自治区呼和浩特市回民区锡林郭勒北路29号",
+      "address_en": "No. 29 Xilingol North Road, Huimin District, Hohhot, Inner Mongolia",
+      "address_source": "official",
+      "district_zh": "回民区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://neimenggu.chinatax.gov.cn/xxgk/tzgg/202510/t20251023_841827.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://neimenggu.chinatax.gov.cn/xxgk/tzgg/202510/t20251023_841827.html",
+        "https://www.nmg.chinanews.com.cn/news/20230310/37316.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "回民区核心商圈大型商场与首批备案离境退税商店",
+      "intro_short_en": "Central Huimin District mall registered among Inner Mongolia's first tax-refund stores.",
+      "intro_long_zh": "位于回民区锡林郭勒北路29号的内蒙古振华购物广场，地处呼和浩特市中心核心商业轴线，被国家税务总局内蒙古自治区税务局列为首批境外旅客购物离境退税商店，适合主城区日常百货购物与退税办理。",
+      "intro_long_en": "Located at No. 29 Xilingol North Road in downtown Huimin District, Zhenhua Shopping Plaza is officially designated by the Inner Mongolia Tax Service as one of Hohhot's first-batch departure tax-refund malls for international visitors.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave3-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-3 25-city enrichment (draft pl_w3_hohhot_zhenhua_plaza); 内蒙古税务局首批离境退税商店中英文公示表核实锡林郭勒北路29号地址及退税资质"
+      }
+    },
+    {
       "id": "pl_hhht_shangrila",
       "city": "hohhot",
       "category": "hotel",

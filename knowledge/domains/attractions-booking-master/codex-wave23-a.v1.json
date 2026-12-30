@@ -1,0 +1,860 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-wave23-a",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_a24.booking_rules.brewery-works",
+      "domain": "booking_rules",
+      "subtopic": "brewery-works",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青岛啤酒博物馆冬季改造与馆外店铺",
+      "title_en": "Tsingtao Beer Museum renovation and street shops",
+      "summary_zh": "公告计划2026年12月1日闭馆改造，登州路馆外1903面包坊、文创店照常营业。预计2027年2月21日先开放部分区域，6月下旬整体开放，须等后续公告。",
+      "summary_en": "The closure notice starts renovations on 1 December 2026. The 1903 bakery and souvenir shop outside on Dengzhou Road remain in business. Partial reopening is projected for 21 February 2027 and full access for late June. Verify the next notice.",
+      "applicability": {
+        "who": "参观者",
+        "when": "2026年12月起改造期",
+        "conditions": [
+          "青岛啤酒博物馆冬季改造与馆外店铺"
+        ],
+        "limitations": [
+          "预计日期不可作为保证，店铺营业不代表可参观展馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "公告计划2026年12月1日闭馆改造，登州路馆外1903面包坊、文创店照常营业。",
+        "预计2027年2月21日先开放部分区域，6月下旬整体开放，须等后续公告。"
+      ],
+      "actionable_steps_en": [
+        "The closure notice starts renovations on 1 December 2026. The 1903 bakery and souvenir shop outside on Dengzhou Road remain in business.",
+        "Partial reopening is projected for 21 February 2027 and full access for late June. Verify the next notice."
+      ],
+      "pitfalls_or_warnings": [
+        "预计日期不可作为保证，店铺营业不代表可参观展馆。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛啤酒博物馆",
+        "venue_en": "Tsingtao Beer Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青岛啤酒博物馆冬季改造与馆外店铺",
+        "notice_date": "2026-11-15",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-15",
+            "page_date": "2026-11-15"
+          }
+        ],
+        "closure_start": "2026-12-01",
+        "partial_estimate": "2027-02-21",
+        "full_estimate": "2027-06-late"
+      },
+      "sources": [
+        {
+          "url": "https://www.tsingtaomuseum.com/articleTitleCus/2122502967174803458?viewName=newDetail",
+          "publisher": "青岛啤酒博物馆",
+          "tier": "S1",
+          "excerpt": "预计2027年2月21日部分区域先行恢复开放，2027年6月下旬整体对外开放"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "青岛啤酒博物馆",
+        "Tsingtao Beer Museum"
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.pure-draft",
+      "domain": "booking_rules",
+      "subtopic": "pure-draft",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "青啤闭馆时另去哪儿参观生产主题项目？",
+      "title_en": "Alternative industrial tour during the brewery museum closure",
+      "summary_zh": "馆方另列台柳路的青岛啤酒纯生之旅工业旅游。闭馆期间该项目实行线上预约，先确认名额再改目的地。",
+      "summary_en": "The museum identifies a separate Pure Draft industrial tour on Tailiu Road. It uses online reservations during the closure. Confirm a slot before changing destinations.",
+      "applicability": {
+        "who": "工业游游客",
+        "when": "博物馆改造期间",
+        "conditions": [
+          "青啤闭馆时另去哪儿参观生产主题项目？"
+        ],
+        "limitations": [
+          "没有原馆门票转用或现场放行承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "馆方另列台柳路的青岛啤酒纯生之旅工业旅游。",
+        "闭馆期间该项目实行线上预约，先确认名额再改目的地。"
+      ],
+      "actionable_steps_en": [
+        "The museum identifies a separate Pure Draft industrial tour on Tailiu Road.",
+        "It uses online reservations during the closure. Confirm a slot before changing destinations."
+      ],
+      "pitfalls_or_warnings": [
+        "没有原馆门票转用或现场放行承诺。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青岛啤酒博物馆",
+        "venue_en": "Tsingtao Beer Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "青啤闭馆时另去哪儿参观生产主题项目？",
+        "notice_date": "2026-11-15",
+        "source_dates": [
+          {
+            "notice_date": "2026-11-15",
+            "page_date": "2026-11-15"
+          }
+        ],
+        "road": "台柳路",
+        "online_booking": true,
+        "ticket_transfer": null
+      },
+      "sources": [
+        {
+          "url": "https://www.tsingtaomuseum.com/articleTitleCus/2122502967174803458?viewName=newDetail",
+          "publisher": "青岛啤酒博物馆",
+          "tier": "S1",
+          "excerpt": "青岛啤酒纯生之旅工业旅游〗正常对外开放，实施线上预约制参观"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_transfer"
+      ],
+      "tags": [
+        "青岛啤酒博物馆",
+        "Tsingtao Beer Museum"
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.fireboat-weekend",
+      "domain": "booking_rules",
+      "subtopic": "fireboat-weekend",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "葛量洪号灭火轮散客免费导赏名额",
+      "title_en": "Walk-in tours aboard the Fireboat Alexander Grantham",
+      "summary_zh": "周六、周日及公众假期免费散客导赏只用粤语，列14:30和16:00。每场约一小时，20人先到先得，出发前核实有无变动。",
+      "summary_en": "Free public tours are in Cantonese only at 14:30 and 16:00 on weekends and public holidays. Each lasts about an hour and admits the first 20 visitors. Check for changes.",
+      "applicability": {
+        "who": "散客",
+        "when": "周末及公众假期",
+        "conditions": [
+          "葛量洪号灭火轮散客免费导赏名额"
+        ],
+        "limitations": [
+          "免费入场不等于预留导赏，可能无预告取消。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认可参加粤语导赏。",
+        "按公布时段提前到场，每场20人先到先得。"
+      ],
+      "actionable_steps_en": [
+        "Check that a Cantonese-only tour suits you.",
+        "Arrive early for the listed session. The first 20 visitors can join."
+      ],
+      "pitfalls_or_warnings": [
+        "免费入场不等于预留导赏，可能无预告取消。"
+      ],
+      "structured_facts": {
+        "venue_zh": "葛量洪号灭火轮展览馆",
+        "venue_en": "Fireboat Alexander Grantham Exhibition Gallery",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "葛量洪号灭火轮散客免费导赏名额",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "capacity": 20,
+        "sessions": [
+          "14:30",
+          "16:00"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://hk.history.museum/en/web/mh/about-us/fireboat-alexander-grantham-exhibition-gallery.html",
+          "publisher": "香港历史博物馆",
+          "tier": "S1",
+          "excerpt": "can accommodate 20 participants on a first-come, first served basis"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "葛量洪号灭火轮展览馆",
+        "Fireboat Alexander Grantham Exhibition Gallery"
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.fireboat-sign",
+      "domain": "booking_rules",
+      "subtopic": "fireboat-sign",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "葛量洪号灭火轮听障团体预约",
+      "title_en": "Fireboat tours with sign interpretation",
+      "summary_zh": "听障人士手语传译导赏每月两场，每场约一小时。每场20人先到先得，向馆方预约专线3580 6770确认。",
+      "summary_en": "Two interpreted tours per month serve visitors with hearing impairments. Each lasts about an hour. Each fits 20 in booking order. Check with the gallery on 3580 6770.",
+      "applicability": {
+        "who": "听障参观团体",
+        "when": "预约特别导赏时",
+        "conditions": [
+          "葛量洪号灭火轮听障团体预约"
+        ],
+        "limitations": [
+          "未确认具体手语语种，不推断每场均可传译。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "听障人士手语传译导赏每月两场，每场约一小时。",
+        "每场20人先到先得，向馆方预约专线3580 6770确认。"
+      ],
+      "actionable_steps_en": [
+        "Two interpreted tours per month serve visitors with hearing impairments. Each lasts about an hour.",
+        "Each fits 20 in booking order. Check with the gallery on 3580 6770."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认具体手语语种，不推断每场均可传译。"
+      ],
+      "structured_facts": {
+        "venue_zh": "葛量洪号灭火轮展览馆",
+        "venue_en": "Fireboat Alexander Grantham Exhibition Gallery",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "葛量洪号灭火轮听障团体预约",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "per_month": 2,
+        "capacity": 20,
+        "sign_language": null
+      },
+      "sources": [
+        {
+          "url": "https://hk.history.museum/en/web/mh/about-us/fireboat-alexander-grantham-exhibition-gallery.html",
+          "publisher": "香港历史博物馆",
+          "tier": "S1",
+          "excerpt": "Sign Interpretation Guided Tours (Two sessions per month)"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sign_language"
+      ],
+      "tags": [
+        "葛量洪号灭火轮展览馆",
+        "Fireboat Alexander Grantham Exhibition Gallery"
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.rail-holiday",
+      "domain": "booking_rules",
+      "subtopic": "rail-holiday",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港铁路博物馆旧站常设展的除夕和新年安排",
+      "title_en": "Lunar New Year at Hong Kong Railway Museum",
+      "summary_zh": "旧站常设展免费，农历除夕列10时至17时，初一初二闭馆。另核周二休馆规则，公众假期周二除外。",
+      "summary_en": "The old station exhibition is free. Lunar New Year’s Eve is listed as 10:00–17:00. It closes on lunar days one and two. Check the Tuesday closure too. Public-holiday Tuesdays are excepted.",
+      "applicability": {
+        "who": "亲子游客",
+        "when": "农历新年前后",
+        "conditions": [
+          "香港铁路博物馆旧站常设展的除夕和新年安排"
+        ],
+        "limitations": [
+          "假期临时通知优先。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "旧站常设展免费，农历除夕列10时至17时，初一初二闭馆。",
+        "另核周二休馆规则，公众假期周二除外。"
+      ],
+      "actionable_steps_en": [
+        "The old station exhibition is free. Lunar New Year’s Eve is listed as 10:00–17:00. It closes on lunar days one and two.",
+        "Check the Tuesday closure too. Public-holiday Tuesdays are excepted."
+      ],
+      "pitfalls_or_warnings": [
+        "假期临时通知优先。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港铁路博物馆",
+        "venue_en": "Hong Kong Railway Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港铁路博物馆旧站常设展的除夕和新年安排",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "lunar_days_closed": [
+          1,
+          2
+        ],
+        "eve_close": "17:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.heritagemuseum.gov.hk/en/branch_museum/railway.html",
+          "publisher": "香港文化博物馆",
+          "tier": "S1",
+          "excerpt": "Closed on Tuesdays (except public holidays) and the first two days of Chinese New Year"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港铁路博物馆",
+        "Hong Kong Railway Museum"
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.tower-quota",
+      "domain": "booking_rules",
+      "subtopic": "tower-quota",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "正阳门城楼六人同行能用一个账号预约吗？",
+      "title_en": "A party of six at Zhengyangmen Tower",
+      "summary_zh": "一个实名账号同日最多约5人，有效订单最多3单。暂不开放团体预约，另核每个证件每天只约一次。",
+      "summary_en": "One registered account can cover five people per visit day and hold three active orders. Group booking is suspended. Check the one-booking-per-ID daily limit too.",
+      "applicability": {
+        "who": "多人散客",
+        "when": "预约前",
+        "conditions": [
+          "正阳门城楼六人同行能用一个账号预约吗？"
+        ],
+        "limitations": [
+          "不能保证同行同场，不重复占位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "一个实名账号同日最多约5人，有效订单最多3单。",
+        "暂不开放团体预约，另核每个证件每天只约一次。"
+      ],
+      "actionable_steps_en": [
+        "One registered account can cover five people per visit day and hold three active orders.",
+        "Group booking is suspended. Check the one-booking-per-ID daily limit too."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证同行同场，不重复占位。"
+      ],
+      "structured_facts": {
+        "venue_zh": "正阳门城楼",
+        "venue_en": "Zhengyangmen Gate Tower",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "正阳门城楼六人同行能用一个账号预约吗？",
+        "notice_date": "2026-07-27",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-27",
+            "page_date": "2026-07-27"
+          }
+        ],
+        "people_daily": 5,
+        "orders": 3,
+        "per_id_daily": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html",
+          "publisher": "北京市政府（北京发布）",
+          "tier": "S1",
+          "excerpt": "每个账号每个参观日至多预约5人。每个账号有效预约订单最多为3单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "正阳门城楼",
+        "Zhengyangmen Gate Tower"
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.tower-unused",
+      "domain": "booking_rules",
+      "subtopic": "tower-unused",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "正阳门城楼未参观订单如何退款？",
+      "title_en": "Refunds for unused Zhengyangmen Tower tickets",
+      "summary_zh": "未参观可在公众号退票，或等系统于参观日24时前自动退。核对原支付账户，退款免手续费，期限为15个自然日。",
+      "summary_en": "Request a refund through the official account or await automatic processing by midnight on the visit date. Check the original payment account. Refunds are fee-free within 15 calendar days.",
+      "applicability": {
+        "who": "持未用票游客",
+        "when": "未参观时",
+        "conditions": [
+          "正阳门城楼未参观订单如何退款？"
+        ],
+        "limitations": [
+          "自动退票时间不等于到账时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "未参观可在公众号退票，或等系统于参观日24时前自动退。",
+        "核对原支付账户，退款免手续费，期限为15个自然日。"
+      ],
+      "actionable_steps_en": [
+        "Request a refund through the official account or await automatic processing by midnight on the visit date.",
+        "Check the original payment account. Refunds are fee-free within 15 calendar days."
+      ],
+      "pitfalls_or_warnings": [
+        "自动退票时间不等于到账时间。"
+      ],
+      "structured_facts": {
+        "venue_zh": "正阳门城楼",
+        "venue_en": "Zhengyangmen Gate Tower",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "正阳门城楼未参观订单如何退款？",
+        "notice_date": "2026-07-27",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-27",
+            "page_date": "2026-07-27"
+          }
+        ],
+        "refund_days": 15,
+        "fee": 0
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html",
+          "publisher": "北京市政府（北京发布）",
+          "tier": "S1",
+          "excerpt": "退款将在15个自然日内退回原支付账户,不收取任何手续费"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "正阳门城楼",
+        "Zhengyangmen Gate Tower"
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.tower-tour",
+      "domain": "booking_rules",
+      "subtopic": "tower-tour",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "正阳门城楼下午公益讲解集合点",
+      "title_en": "Afternoon tours at Zhengyangmen Tower",
+      "summary_zh": "正阳门城楼下午定时讲解列13:30和15:30。集合点在城楼展厅入口处，给广场安检和入楼留时间。",
+      "summary_en": "Afternoon talks are listed at 13:30 and 15:30. Meet at the tower exhibition hall entrance. Allow time for square security and tower access.",
+      "applicability": {
+        "who": "预约访客",
+        "when": "下午听讲解时",
+        "conditions": [
+          "正阳门城楼下午公益讲解集合点"
+        ],
+        "limitations": [
+          "不承诺语种、余位或迟到补讲。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "正阳门城楼下午定时讲解列13:30和15:30。",
+        "集合点在城楼展厅入口处，给广场安检和入楼留时间。"
+      ],
+      "actionable_steps_en": [
+        "Afternoon talks are listed at 13:30 and 15:30.",
+        "Meet at the tower exhibition hall entrance. Allow time for square security and tower access."
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺语种、余位或迟到补讲。"
+      ],
+      "structured_facts": {
+        "venue_zh": "正阳门城楼",
+        "venue_en": "Zhengyangmen Gate Tower",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "正阳门城楼下午公益讲解集合点",
+        "notice_date": "2026-07-27",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-27",
+            "page_date": "2026-07-27"
+          }
+        ],
+        "meeting": "城楼展厅入口处",
+        "pm": [
+          "13:30",
+          "15:30"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html",
+          "publisher": "北京市政府（北京发布）",
+          "tier": "S1",
+          "excerpt": "讲解集合地点：正阳门城楼展厅入口处"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "正阳门城楼",
+        "Zhengyangmen Gate Tower"
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.bell-combo",
+      "domain": "booking_rules",
+      "subtopic": "bell-combo",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京钟楼和鼓楼有单楼票吗？",
+      "title_en": "Separate Bell and Drum Tower tickets in Beijing",
+      "summary_zh": "北京市英文网列钟楼单票10元、鼓楼单票20元，两楼联票30元。用北京钟鼓楼公众号核对要登的楼和票种。",
+      "summary_en": "Beijing lists CNY 10 for the Bell Tower, 20 for the Drum Tower and 30 for both. Check the selected towers on the 北京钟鼓楼 WeChat account.",
+      "applicability": {
+        "who": "散客",
+        "when": "选择两楼票种时",
+        "conditions": [
+          "北京钟楼和鼓楼有单楼票吗？"
+        ],
+        "limitations": [
+          "单楼票不可推断覆盖另一楼。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京市英文网列钟楼单票10元、鼓楼单票20元，两楼联票30元。",
+        "用北京钟鼓楼公众号核对要登的楼和票种。"
+      ],
+      "actionable_steps_en": [
+        "Beijing lists CNY 10 for the Bell Tower, 20 for the Drum Tower and 30 for both.",
+        "Check the selected towers on the 北京钟鼓楼 WeChat account."
+      ],
+      "pitfalls_or_warnings": [
+        "单楼票不可推断覆盖另一楼。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京钟鼓楼",
+        "venue_en": "Beijing Bell and Drum Towers",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "北京钟楼和鼓楼有单楼票吗？",
+        "notice_date": "2026-07-28",
+        "source_dates": [
+          {
+            "notice_date": "2026-07-28",
+            "page_date": "2026-07-28"
+          }
+        ],
+        "bell": 10,
+        "drum": 20,
+        "both": 30,
+        "currency": "CNY"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/travellinginbeijing/events/202607/t20260728_4794062.html",
+          "publisher": "北京市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "Joint ticket for the Bell and Drum Towers"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "北京钟鼓楼",
+        "Beijing Bell and Drum Towers"
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.hkpm-icom",
+      "domain": "booking_rules",
+      "subtopic": "hkpm-icom",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港故宫ICOM会员证可看哪些展？",
+      "title_en": "ICOM access at the Hong Kong Palace Museum",
+      "summary_zh": "持国际博物馆协会会员证可免费参观专题展览。特别展览另购票，可到地下G/F服务柜台咨询。",
+      "summary_en": "ICOM cardholders can see thematic displays free of charge. Buy a separate ticket for special exhibitions. Ask at the G/F service counter.",
+      "applicability": {
+        "who": "ICOM会员",
+        "when": "到馆验票时",
+        "conditions": [
+          "香港故宫ICOM会员证可看哪些展？"
+        ],
+        "limitations": [
+          "不推断所有展厅免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "持国际博物馆协会会员证可免费参观专题展览。",
+        "特别展览另购票，可到地下G/F服务柜台咨询。"
+      ],
+      "actionable_steps_en": [
+        "ICOM cardholders can see thematic displays free of charge.",
+        "Buy a separate ticket for special exhibitions. Ask at the G/F service counter."
+      ],
+      "pitfalls_or_warnings": [
+        "不推断所有展厅免费。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫ICOM会员证可看哪些展？",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "thematic_free": true,
+        "special_extra": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/sc/faqs",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "持有国际博物馆协会会员证之访客可免费参观香港故宫文化博物馆专题展览"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港故宫文化博物馆",
+        "Hong Kong Palace Museum"
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.silk-family",
+      "domain": "booking_rules",
+      "subtopic": "silk-family",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "event_driven",
+      "title_zh": "香港故宫云光万里三人亲子票的年龄与同行",
+      "title_en": "Silk Roads family trio at the Hong Kong Palace Museum",
+      "summary_zh": "云光万里三人同行组合限两名成人与一名7至11岁小童，须同时入馆。只含1至7厅和8厅。9厅暂停开放至2027年1月17日，之后另核票种及开放安排。",
+      "summary_en": "The Silk Roads trio admits two adults and one child aged 7–11 together. It covers galleries 1–7 and 8. Gallery 9 is closed through 17 January 2027. Check availability and tickets separately for later visits.",
+      "applicability": {
+        "who": "亲子组合购票者",
+        "when": "2026-12-11至2027-05-05",
+        "conditions": [
+          "香港故宫云光万里三人亲子票的年龄与同行"
+        ],
+        "limitations": [
+          "不能拆分入场或套用两个孩子一成人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "三人到齐后一起入馆。",
+        "本票只含1至8厅。9厅暂停开放至2027年1月17日，之后另核票种。"
+      ],
+      "actionable_steps_en": [
+        "Enter together once all three arrive.",
+        "Your ticket covers galleries 1–8 only. Gallery 9 is closed through 17 January 2027. Check tickets separately for later visits."
+      ],
+      "pitfalls_or_warnings": [
+        "不能拆分入场或套用两个孩子一成人。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫云光万里三人亲子票的年龄与同行",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "effective_from": "2026-12-11",
+        "effective_through": "2027-05-05",
+        "age": [
+          7,
+          11
+        ],
+        "adults": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/sc/visit/ticket",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "三人必须同时入场"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港故宫文化博物馆",
+        "Hong Kong Palace Museum"
+      ]
+    },
+    {
+      "id": "cdx_a24.booking_rules.ticket-change",
+      "domain": "booking_rules",
+      "subtopic": "ticket-change",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "香港故宫临时换人或退票的限制",
+      "title_en": "Changing plans with a Hong Kong Palace Museum ticket",
+      "summary_zh": "一般入场须知不允许转让、交换、退款或转售，涂改即失效。先查看对应产品或突发闭馆专门安排，再向馆方核实。",
+      "summary_en": "General conditions bar transfer, exchange, refunds and resale. Alteration voids a ticket. Check any specific product or closure notice with the museum.",
+      "applicability": {
+        "who": "普通门票持有人",
+        "when": "个人行程变动时",
+        "conditions": [
+          "香港故宫临时换人或退票的限制"
+        ],
+        "limitations": [
+          "不覆盖特定闭馆补救公告。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "一般入场须知不允许转让、交换、退款或转售，涂改即失效。",
+        "先查看对应产品或突发闭馆专门安排，再向馆方核实。"
+      ],
+      "actionable_steps_en": [
+        "General conditions bar transfer, exchange, refunds and resale. Alteration voids a ticket.",
+        "Check any specific product or closure notice with the museum."
+      ],
+      "pitfalls_or_warnings": [
+        "不覆盖特定闭馆补救公告。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "product_zh": "香港故宫临时换人或退票的限制",
+        "notice_date": null,
+        "source_dates": [
+          {
+            "notice_date": null,
+            "page_date": null
+          }
+        ],
+        "transfer": false,
+        "personal_refund": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/sc/visit/plan-your-visit",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "门票及其他权利不可转让、交换、退款或转售"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [],
+      "tags": [
+        "香港故宫文化博物馆",
+        "Hong Kong Palace Museum"
+      ]
+    }
+  ]
+}

@@ -206,6 +206,309 @@
       }
     },
     {
+      "id": "pl_hrb_harbin_w11f_shang_palace",
+      "city": "harbin",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "哈尔滨香格里拉香宫",
+      "name_en": "Shang Palace, Shangri-La Harbin",
+      "aliases_zh": [
+        "香宫"
+      ],
+      "aliases_en": [
+        "Shang Palace"
+      ],
+      "address_zh": "道里区友谊路555号哈尔滨香格里拉1层",
+      "address_en": "Level 1, 555 You Yi Road, Harbin",
+      "address_source": "official",
+      "district_zh": "道里区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.shangri-la.com/cn/harbin/shangrila/dining/restaurants/shang-palace/",
+      "sources": [
+        "https://www.shangri-la.com/cn/harbin/shangrila/dining/restaurants/shang-palace/",
+        "https://www.shangri-la.com/harbin/shangrila/dining/restaurants/shang-palace/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "店方列出糖醋汁锅包肉，也介绍粤菜。",
+      "intro_short_en": "The hotel features sweet-and-sour guobaorou alongside Cantonese cuisine.",
+      "intro_long_zh": "店方列出糖醋汁锅包肉，也介绍粤菜。公开资料用于定位和辨认菜品，出发前请复核门店与当日供应。",
+      "intro_long_en": "The hotel features sweet-and-sour guobaorou alongside Cantonese cuisine. Check the current location and menu before traveling.",
+      "cuisine_zh": "东北菜和粤菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hrb_harbin_w11r_hmu_second_imc",
+      "city": "harbin",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "哈尔滨医科大学附属第二医院国际医疗中心",
+      "name_en": "International Medical Center, Second Affiliated Hospital of Harbin Medical University",
+      "aliases_zh": [
+        "哈医大二院国际医疗中心"
+      ],
+      "aliases_en": [],
+      "address_zh": "哈尔滨市南岗区学府路246号，哈医大二院国家紧急医学救援基地六楼",
+      "address_en": "Floor 6, National Emergency Medical Rescue Base, 246 Xuefu Road, Nangang, Harbin",
+      "address_source": "official",
+      "district_zh": "南岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hrbmu.edu.cn/info/1018/7308.htm",
+        "https://hr.hrbmu.edu.cn/info/1117/1766.htm",
+        "https://qqhr.zwfw.hlj.gov.cn/tsfwzq/zhywfwzq/yyjs/art/2023/art_96256d48c27c482f9e2969265a587c2d.html",
+        "https://hlj.gov.cn/hlj/c1181111/202611/c00_31991939.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "院方介绍将国际医疗中心定位在救援基地六楼。",
+      "intro_short_en": "The university locates the center on floor 6 of the rescue base.",
+      "intro_long_zh": "院方介绍将国际医疗中心定位在救援基地六楼。学府路为医院所在院址，具体入口先问医院。资料提到外语能力，未明确当班英语接待。",
+      "intro_long_en": "The university locates the center on floor 6 of the rescue base. Xuefu Road identifies the hospital. Confirm the entrance and language available on your date. The building name does not establish emergency intake.",
+      "services_zh": "院方介绍将国际医疗中心定位在救援基地六楼。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hrb_harbin_w15s_nikon_nanxun",
+      "city": "harbin",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "尼康哈尔滨特约维修店（宪成晖）",
+      "name_en": "Nikon Authorized Repair, Harbin Nanxun Street",
+      "aliases_zh": [
+        "哈尔滨宪成晖家用电器有限公司"
+      ],
+      "aliases_en": [],
+      "address_zh": "哈尔滨市道外区南勋街18号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "道外区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nikon.com.cn/sc_CN/service/service_centers.page"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "camera_aftercare",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "尼康特约维修店在道外区南勋街18号。",
+      "intro_short_en": "Nikon lists a repair location at 18 Nanxun Street, Daowai.",
+      "intro_long_zh": "尼康特约维修店在道外区南勋街18号。服务商为哈尔滨宪成晖家用电器有限公司，出发前核实型号和备件。",
+      "intro_long_en": "Nikon lists a repair location at 18 Nanxun Street, Daowai. The listed provider is 哈尔滨宪成晖家用电器有限公司. Ask about model coverage and parts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hrb_harbin_w25f_kitchen",
+      "city": "harbin",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "哈尔滨松北香格里拉香厨",
+      "name_en": "Shang Kitchen at Shangri-La Songbei Harbin",
+      "aliases_zh": [
+        "松北香格里拉香厨"
+      ],
+      "aliases_en": [],
+      "address_zh": "哈尔滨松北区松北大道1号一楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "松北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.shangri-la.com/cn/harbin/songbeishangrila/dining/restaurants/shang-kitchen/",
+      "sources": [
+        "https://www.shangri-la.com/cn/harbin/songbeishangrila/dining/restaurants/shang-kitchen/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "香厨主打新派东北菜，官网另列北京烤鸭和砂锅菜。",
+      "intro_short_en": "Shang Kitchen offers modern Northeastern cooking, Beijing roast duck and clay pots.",
+      "intro_long_zh": "香厨主打新派东北菜，官网另列北京烤鸭和砂锅菜。资料所列地点与品项，出发前请复核门店和当日供应。",
+      "intro_long_en": "Shang Kitchen offers modern Northeastern cooking, Beijing roast duck and clay pots. Confirm the current location and availability before visiting.",
+      "cuisine_zh": "新派东北菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hrb_harbin_w25f_song",
+      "city": "harbin",
+      "category": "food",
+      "tier": "backup",
+      "name_zh": "哈尔滨松北香格里拉松咖啡",
+      "name_en": "Café Song at Shangri-La Songbei Harbin",
+      "aliases_zh": [
+        "松咖啡"
+      ],
+      "aliases_en": [],
+      "address_zh": "哈尔滨松北区松北大道1号一楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "松北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.shangri-la.com/cn/restaurants-bars/harbin/songbeishangrila/cafe-song/",
+      "sources": [
+        "https://www.shangri-la.com/cn/restaurants-bars/harbin/songbeishangrila/cafe-song/",
+        "https://sitecore-cd.shangri-la.com/-/media/Shangri-La/harbin_songbeishangrila/dining/restaurants/cafe-song/260818_SHAS_Cafe-Song-Breakfast-Buffet-Menu.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "菜品以店方当日确认为准。未核实原料及交叉接触。",
+      "subcategory": "restaurant",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "早餐菜单面档列手工鸡汤云吞和煎饺，另设粥档。",
+      "intro_short_en": "Café Song lists 手工鸡汤云吞 (handmade wontons in chicken broth) and a congee station.",
+      "intro_long_zh": "早餐菜单面档列手工鸡汤云吞和煎饺，另设粥档。资料所列地点与品项，出发前请复核门店和当日供应。",
+      "intro_long_en": "The Café Song breakfast menu lists 手工鸡汤云吞 (handmade wontons in chicken broth), pan-fried dumplings and 粥档 (congee station). Check the day’s buffet before visiting.",
+      "cuisine_zh": "国际自助早餐",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
+      "id": "pl_hrb_harbin_w7h_central_street_tourist",
+      "city": "harbin",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "哈尔滨中央大街国际旅游集散中心",
+      "name_en": "Harbin Central Street International Tourist Hub",
+      "aliases_zh": [
+        "哈尔滨中央大街国际旅游服务中心"
+      ],
+      "aliases_en": [],
+      "address_zh": "哈尔滨市道里区尚志胡同26号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "道里区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://hrbggzy.harbin.gov.cn/zbgg/20260116/861fd2e5-a084-4b95-896a-c46052799c74.html",
+        "https://www.hlj.gov.cn/hljapp/c116168/202412/c00_31797582.shtml",
+        "https://wlt.hlj.gov.cn/wlt/c114169/202412/c00_31790834.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "英文名为检索译写，未确认英文招牌或接待能力。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中央大街附近可按尚志胡同26号找旅游咨询接待区。",
+      "intro_short_en": "For tourist information near Central Street, look for 26 Shangzhi Hutong.",
+      "intro_long_zh": "中央大街附近可按尚志胡同26号找旅游咨询接待区。省政府介绍了中心的咨询接待区。公开资料亦称中央大街国际旅游服务中心，按同一门牌定位，票务另问。",
+      "intro_long_en": "For tourist information near Central Street, look for 26 Shangzhi Hutong. The visitor reception area is at the same street number also listed under the tourism service centre name. Confirm ticket services before visiting.",
+      "services_zh": "中央大街附近可按尚志胡同26号找旅游咨询接待区。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-r7-batch7",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex R7 places-drafts (door-number address_source audited; zero fabricated coordinates)."
+      }
+    },
+    {
       "id": "pl_hrb_harbin_west_station",
       "city": "harbin",
       "category": "hub",

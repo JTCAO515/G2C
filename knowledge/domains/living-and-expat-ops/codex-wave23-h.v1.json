@@ -1,0 +1,810 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave23-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h24.living_and_expat_ops.qf-shangri-la-qufu-rollaway-cutoff",
+      "domain": "living_and_expat_ops",
+      "subtopic": "rollaway_cutoff",
+      "cities": [
+        "qufu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "曲阜香格里拉｜11岁孩子加床和自助餐分别怎么算",
+      "title_en": "Shangri-La Qufu — An eleven-year-old’s bed and buffet",
+      "summary_zh": "豪华房未满12岁儿童可免费加折叠床。香格里拉会会员住客由成人陪同用餐时，超过6岁未满12岁的孩子在全日餐厅自助餐按成人价一半。",
+      "summary_en": "The Deluxe Room offers a free rollaway for a child under 12. Under the Circle plan, registered guests’ children over 6 and under 12 pay half the adult buffet price with a dining adult at the all-day venue.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "曲阜香格里拉，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "免费加床不等于免费早餐，不含已满12岁。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "订房时报年龄并申请床。",
+        "到餐厅核对会员及自助餐资格。"
+      ],
+      "actionable_steps_en": [
+        "Request the bed with the child’s age.",
+        "Check membership and buffet eligibility separately."
+      ],
+      "pitfalls_or_warnings": [
+        "免费加床不等于免费早餐，不含已满12岁。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_qf_shangri_la_qufu",
+        "name_zh": "曲阜香格里拉",
+        "name_en": "Shangri-La Qufu",
+        "scope": "property",
+        "room": "Deluxe",
+        "free_rollaway_under": 12,
+        "buffet_half": "Circle, accompanied, >6 and <12"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/qufu/shangrila/rooms-suites/rooms/deluxe-room/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "豪华房加床与住店会员儿童自助餐分别定龄。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "room",
+        "free_rollaway_under",
+        "buffet_half"
+      ],
+      "tags": [
+        "曲阜香格里拉",
+        "Shangri-La Qufu"
+      ]
+    },
+    {
+      "id": "cdx_h24.living_and_expat_ops.yw-shangri-la-club-buffet-scope",
+      "domain": "living_and_expat_ops",
+      "subtopic": "club_buffet_scope",
+      "cities": [
+        "yiwu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "义乌香格里拉大酒店｜酒廊含早，孩子跟去怎么算",
+      "title_en": "Shangri-La Yiwu — Club breakfast and the children’s buffet plan",
+      "summary_zh": "Horizon Executive Room列酒廊每日早餐。会员住客的全日餐厅自助计划在成人同餐时最多两名不超过6岁儿童免费，超出名额的同龄儿童半价。",
+      "summary_en": "Horizon Executive Room lists daily lounge breakfast. At all-day dining, registered Circle guests dining with children have up to two aged six or younger eat buffet free. Additional children in that band pay half.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "义乌香格里拉大酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不把全日餐厅名额移用到酒廊。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实儿童能否进酒廊。",
+        "在全日餐厅用餐另核会员和人数。"
+      ],
+      "actionable_steps_en": [
+        "Check lounge access for children.",
+        "Confirm Circle eligibility and headcount at the all-day restaurant."
+      ],
+      "pitfalls_or_warnings": [
+        "不把全日餐厅名额移用到酒廊。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yw_shangri_la",
+        "name_zh": "义乌香格里拉大酒店",
+        "name_en": "Shangri-La Yiwu",
+        "scope": "property",
+        "club_breakfast": true,
+        "all_day_member_free_max": 2,
+        "max_age_inclusive": 6
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/yiwu/shangrila/rooms-suites/horizon-club/horizon-executive-room/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "行政房酒廊权益与全日餐厅儿童方案分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "club_breakfast",
+        "all_day_member_free_max",
+        "max_age_inclusive"
+      ],
+      "tags": [
+        "义乌香格里拉大酒店",
+        "Shangri-La Yiwu"
+      ]
+    },
+    {
+      "id": "cdx_h24.living_and_expat_ops.wz-shangrila-sixth-birthday",
+      "domain": "living_and_expat_ops",
+      "subtopic": "sixth_birthday",
+      "cities": [
+        "wenzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "温州香格里拉大酒店｜刚满六岁，先确认自助早餐档位",
+      "title_en": "Shangri-La Wenzhou — Confirm the price for a child who just turned six",
+      "summary_zh": "豪华房页写付费成人同餐时最多两名未满6岁住客儿童免费，满6岁未满12岁半价。O Café页对住店会员写含6岁每房最多两名免费，半价段也含6岁。",
+      "summary_en": "The Deluxe page places age six in the half-price band, with up to two under-sixes free alongside a paying adult. O Café includes six in both its resident member free band of two per room and its discount wording.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "温州香格里拉大酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不能只取更优惠的一种说法。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报准确生日、同餐人数与会籍。",
+        "请O Café在用餐前确认六岁档。"
+      ],
+      "actionable_steps_en": [
+        "Give birth date, party size and status.",
+        "Get the age-six price from O Café before dining."
+      ],
+      "pitfalls_or_warnings": [
+        "不能只取更优惠的一种说法。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_wz_shangrila",
+        "name_zh": "温州香格里拉大酒店",
+        "name_en": "Shangri-La Wenzhou",
+        "scope": "property",
+        "age_needing_confirmation": 6,
+        "restaurant": "O Café"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/restaurants-bars/wenzhou/shangrila/o-cafe/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "餐厅住店会员免费与半价文字在6岁重合。"
+        },
+        {
+          "url": "https://www.shangri-la.com/en/wenzhou/shangrila/rooms-suites/rooms/deluxe/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "豪华房页将6岁放入半价段。"
+        }
+      ],
+      "conflicts": [
+        "餐厅与豪华房页适用身份及六岁边界有差异，需向分店复核。"
+      ],
+      "needs_recheck_fields": [
+        "age_needing_confirmation",
+        "restaurant"
+      ],
+      "tags": [
+        "温州香格里拉大酒店",
+        "Shangri-La Wenzhou"
+      ]
+    },
+    {
+      "id": "cdx_h24.living_and_expat_ops.gl-shangri-la-gl-family-composition",
+      "domain": "living_and_expat_ops",
+      "subtopic": "family_composition",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "桂林香格里拉｜家庭房可否三大一小",
+      "title_en": "Shangri-La Guilin — Can three adults share the Family Room with a child?",
+      "summary_zh": "约58平方米家庭房上限为两名成人和两名孩子，列儿童卫浴用品。会员住客由成人同餐时，全日餐厅自助可免最多两名6岁及以下儿童。",
+      "summary_en": "The roughly 58 m² Family Room lists a maximum of two adults and two children and provides children’s bath amenities. At all-day dining up to two children aged six or under eat buffet free with a dining adult under the registered guest Circle plan.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "桂林香格里拉，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不能用餐饮年龄替代住宿年龄，不能任意换成四成人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按成人儿童分别填人数。",
+        "请酒店核准儿童年龄和实际床位。"
+      ],
+      "actionable_steps_en": [
+        "Enter adults and children separately.",
+        "Have the hotel verify ages and sleeping arrangements."
+      ],
+      "pitfalls_or_warnings": [
+        "不能用餐饮年龄替代住宿年龄，不能任意换成四成人。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_gl_shangri_la_gl",
+        "name_zh": "桂林香格里拉",
+        "name_en": "Shangri-La Guilin",
+        "scope": "property",
+        "room": "Family Room",
+        "max_adults": 2,
+        "max_children": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/en/guilin/shangrila/rooms-suites/rooms/family-room/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "家庭房明确人数构成和会员儿童自助餐条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "room",
+        "max_adults",
+        "max_children"
+      ],
+      "tags": [
+        "桂林香格里拉",
+        "Shangri-La Guilin"
+      ]
+    },
+    {
+      "id": "cdx_h24.living_and_expat_ops.hs-banyan-tree-bed-and-extension",
+      "domain": "living_and_expat_ops",
+      "subtopic": "bed_and_extension",
+      "cities": [
+        "huangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "黄山悦榕庄｜下午退房和加床分开计费",
+      "title_en": "Banyan Tree Huangshan — Extra bed and afternoon departure are separate charges",
+      "summary_zh": "加床另收费，延退看房态。官网以当天最优可订房价为基数，12:00至18:00一档列50%，18:00起列全额。两档在18:00有重叠，须另核。",
+      "summary_en": "Extra beds cost more. Late checkout depends on availability. The hotel lists 50% of the day’s Best Available Rate from noon to 18:00 and 100% from 18:00. Confirm the charge at exactly 18:00.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "黄山悦榕庄，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "官网两段时间在18点衔接，不按原订单折扣价自行算。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分别问加床和延退报价。",
+        "在18点边界先核对书面费用。"
+      ],
+      "actionable_steps_en": [
+        "Ask for separate bed and extension quotes.",
+        "Confirm the exact 18:00 boundary in writing."
+      ],
+      "pitfalls_or_warnings": [
+        "官网两段时间在18点衔接，不按原订单折扣价自行算。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hs_banyan_tree",
+        "name_zh": "黄山悦榕庄",
+        "name_en": "Banyan Tree Huangshan",
+        "scope": "property",
+        "extra_bed": "chargeable",
+        "extension_basis": "same-day BAR",
+        "afternoon_pct": 50,
+        "from_18_pct": 100
+      },
+      "sources": [
+        {
+          "url": "https://www.banyantree.com/china/huangshan/accommodation",
+          "publisher": "Banyan Tree",
+          "tier": "S1",
+          "excerpt": "加床另费，延退按当日BAR分时计。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "extra_bed",
+        "extension_basis",
+        "afternoon_pct",
+        "from_18_pct"
+      ],
+      "tags": [
+        "黄山悦榕庄",
+        "Banyan Tree Huangshan"
+      ]
+    },
+    {
+      "id": "cdx_h24.living_and_expat_ops.zunyi-hilton-garden-inn-maotai-connecting-no-crib",
+      "domain": "living_and_expat_ops",
+      "subtopic": "connecting_no_crib",
+      "cities": [
+        "zunyi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "贵州茅台镇联裕希尔顿花园酒店｜连通房不能解决婴儿床问题",
+      "title_en": "Hilton Garden Inn Guizhou Maotai Town — Connecting rooms without a crib",
+      "summary_zh": "分店有可确认连通房选项，婴儿床、看护及儿童菜单均列不可用。早餐列收费自助。",
+      "summary_en": "The hotel lists a confirmed connecting room option but no cribs, childcare or children’s menu. Buffet breakfast is chargeable.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "贵州茅台镇联裕希尔顿花园酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不从连通房推断可加婴儿床或儿童免餐费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核两房库存。",
+        "询问自带睡床要求及孩子餐费。"
+      ],
+      "actionable_steps_en": [
+        "Confirm connecting inventory.",
+        "Ask about bringing a cot and the child’s meal charge."
+      ],
+      "pitfalls_or_warnings": [
+        "不从连通房推断可加婴儿床或儿童免餐费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_zunyi_hilton_garden_inn_maotai",
+        "name_zh": "贵州茅台镇联裕希尔顿花园酒店",
+        "name_en": "Hilton Garden Inn Guizhou Maotai Town",
+        "scope": "property",
+        "connecting_option": true,
+        "crib": false,
+        "kids_menu": false,
+        "buffet": "paid"
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/hotel-info/",
+          "tier": "S1",
+          "publisher": "Hilton",
+          "excerpt": "分店有可确认连通房选项，婴儿床、看护及儿童菜单均列不可用。早餐列收费自助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "connecting_option",
+        "crib",
+        "kids_menu",
+        "buffet"
+      ],
+      "tags": [
+        "贵州茅台镇联裕希尔顿花园酒店",
+        "Hilton Garden Inn Guizhou Maotai Town"
+      ]
+    },
+    {
+      "id": "cdx_h24.living_and_expat_ops.xz-hyatt-regency-parcel-concierge",
+      "domain": "living_and_expat_ops",
+      "subtopic": "parcel_concierge",
+      "cities": [
+        "xuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "徐州苏宁凯悦酒店｜夜里想寄走物品，先找谁",
+      "title_en": "Hyatt Regency Xuzhou — Who can help with a parcel late at night?",
+      "summary_zh": "酒店资料列24小时礼宾服务，另列包裹邮寄。全天时段仅明确到礼宾，未给寄件揽收时间。",
+      "summary_en": "The hotel lists 24-hour concierge service and parcel postage separately. The around-the-clock listing applies to the concierge, with no pickup window specified.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "徐州苏宁凯悦酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不能据此承诺行李寄存、夜间发件或隔天到货。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向礼宾报尺寸及收件地。",
+        "问清能否代存、何时揽收和计费。"
+      ],
+      "actionable_steps_en": [
+        "Give size and destination to the concierge.",
+        "Check temporary holding, pickup time and price."
+      ],
+      "pitfalls_or_warnings": [
+        "不能据此承诺行李寄存、夜间发件或隔天到货。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xz_hyatt_regency",
+        "name_zh": "徐州苏宁凯悦酒店",
+        "name_en": "Hyatt Regency Xuzhou",
+        "scope": "property",
+        "concierge_hours": "24 h",
+        "parcel_postage": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/xuzrx/documents/en_us/home/XUZRXFactSheet.pdf",
+          "tier": "S1",
+          "publisher": "Hyatt",
+          "excerpt": "酒店资料列24小时礼宾服务，另列包裹邮寄。全天时段仅明确到礼宾，未给寄件揽收时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "concierge_hours",
+        "parcel_postage"
+      ],
+      "tags": [
+        "徐州苏宁凯悦酒店",
+        "Hyatt Regency Xuzhou"
+      ]
+    },
+    {
+      "id": "cdx_h24.living_and_expat_ops.fs-cordis-lingnan-tiandi-market-per-adult",
+      "domain": "living_and_expat_ops",
+      "subtopic": "market_per_adult",
+      "cities": [
+        "foshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "佛山岭南天地康得思酒店｜儿童早餐名额按什么算",
+      "title_en": "Cordis, Foshan, Lingnan Tiandi — Child breakfast allowances per paying adult",
+      "summary_zh": "佛山康得思三楼Cordis Market列一名未满3岁儿童免费早餐。另列每名付费成人可带最多两名3至12岁儿童免费吃早餐。两项是否可同时使用需问。",
+      "summary_en": "Cordis Market on 3/F lists breakfast for one child under three at no charge. Each paying adult may also bring up to two children aged 3–12 for free breakfast. Ask whether both offers can be combined.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "佛山岭南天地康得思酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不保证两档相加，也不适用于其他餐次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报年龄和付费成人数。",
+        "跨年龄段同行时先问两条是否能合用。"
+      ],
+      "actionable_steps_en": [
+        "Give ages and number of paying adults.",
+        "Ask whether both bands can be combined."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证两档相加，也不适用于其他餐次。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_fs_cordis_lingnan_tiandi",
+        "name_zh": "佛山岭南天地康得思酒店",
+        "name_en": "Cordis, Foshan, Lingnan Tiandi",
+        "scope": "property",
+        "venue": "Cordis Market 3/F",
+        "under_three": 1,
+        "age_3_12_per_paying_adult": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.cordishotels.com/en/foshan/dine/cordis-market/",
+          "publisher": "Cordis",
+          "tier": "S1",
+          "excerpt": "餐厅列明两个年龄段与付费成人名额。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "venue",
+        "under_three",
+        "age_3_12_per_paying_adult"
+      ],
+      "tags": [
+        "佛山岭南天地康得思酒店",
+        "Cordis, Foshan, Lingnan Tiandi"
+      ]
+    },
+    {
+      "id": "cdx_h24.living_and_expat_ops.ganzhou-hampton-by-hilton-zhangjiang-crib-hot-buffet",
+      "domain": "living_and_expat_ops",
+      "subtopic": "crib_hot_buffet",
+      "cities": [
+        "ganzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "赣州章江新区希尔顿欢朋酒店｜婴儿床、热早和儿童菜单分开看",
+      "title_en": "Hampton by Hilton Ganzhou Zhangjiang New Area — Crib, hot breakfast and kids’ menu",
+      "summary_zh": "酒店列免费热早餐及自助形式，可提供婴儿床，儿童菜单和确认连通房均不可用。",
+      "summary_en": "The hotel lists free hot breakfast, buffet service and cribs. A kids’ menu and confirmed connecting rooms are unavailable.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "赣州章江新区希尔顿欢朋酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未列儿童早餐年龄界限或特殊餐保证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "订房时申请婴儿床。",
+        "如孩子需单独餐食，先核对可供应选项。"
+      ],
+      "actionable_steps_en": [
+        "Request a crib when booking.",
+        "Check food options if the child needs a separate meal."
+      ],
+      "pitfalls_or_warnings": [
+        "未列儿童早餐年龄界限或特殊餐保证。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_ganzhou_hampton_by_hilton_zhangjiang",
+        "name_zh": "赣州章江新区希尔顿欢朋酒店",
+        "name_en": "Hampton by Hilton Ganzhou Zhangjiang New Area",
+        "scope": "property",
+        "crib": true,
+        "kids_menu": false,
+        "breakfast": "free hot buffet",
+        "confirmed_connecting": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/kowowhx-hampton-ganzhou-zhangjiang-new-area/hotel-info/",
+          "tier": "S1",
+          "publisher": "Hilton",
+          "excerpt": "酒店列免费热早餐及自助形式，可提供婴儿床，儿童菜单和确认连通房均不可用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "crib",
+        "kids_menu",
+        "breakfast",
+        "confirmed_connecting"
+      ],
+      "tags": [
+        "赣州章江新区希尔顿欢朋酒店",
+        "Hampton by Hilton Ganzhou Zhangjiang New Area"
+      ]
+    },
+    {
+      "id": "cdx_h24.living_and_expat_ops.lz-crowne-plaza-wash-before-packing",
+      "domain": "living_and_expat_ops",
+      "subtopic": "wash_before_packing",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "兰州皇冠假日酒店｜离开前自洗衣物再寄送",
+      "title_en": "Crowne Plaza Lanzhou — Laundry and shipping before packing up",
+      "summary_zh": "酒店列店内自助洗衣、商务寄送服务及储物空间，礼宾电话列 +86 0931 6651111。",
+      "summary_en": "The hotel lists on-site self-service laundry, business shipping and storage space. Its concierge listing gives +86 0931 6651111.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "兰州皇冠假日酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未给洗烘时长、过夜额度或可收寄品类。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核机器时段及衣物干燥条件。",
+        "再问行李能否短存或打包寄走。"
+      ],
+      "actionable_steps_en": [
+        "Check laundry hours and drying options.",
+        "Ask whether your bags can be held or shipped."
+      ],
+      "pitfalls_or_warnings": [
+        "未给洗烘时长、过夜额度或可收寄品类。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_lz_crowne_plaza",
+        "name_zh": "兰州皇冠假日酒店",
+        "name_en": "Crowne Plaza Lanzhou",
+        "scope": "property",
+        "self_laundry": true,
+        "shipping": true,
+        "storage": "space listed only"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/crowneplaza/hotels/us/en/lanzhou/lhwln/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "酒店列店内自助洗衣、商务寄送服务及储物空间，礼宾电话列 +86 0931 6651111。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "self_laundry",
+        "shipping",
+        "storage"
+      ],
+      "tags": [
+        "兰州皇冠假日酒店",
+        "Crowne Plaza Lanzhou"
+      ]
+    },
+    {
+      "id": "cdx_h24.living_and_expat_ops.qz-intercontinental-parcel-and-childcare",
+      "domain": "living_and_expat_ops",
+      "subtopic": "parcel_and_childcare",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "泉州泰禾洲际酒店｜家长办大件寄送时有哪些可问的服务",
+      "title_en": "InterContinental Quanzhou — Arranging a shipment while travelling with children",
+      "summary_zh": "分店将商务寄送、储物空间和儿童看护分别列出。礼宾联系邮箱为 concierge@icquanzhou.com。",
+      "summary_en": "Business shipping, storage space and babysitting are listed separately. The concierge address is concierge@icquanzhou.com.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "泉州泰禾洲际酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不保证随到随托、免费寄存或直接邮寄整箱。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问大件限制与暂存时长。",
+        "另核看护的年龄、预约及费用。"
+      ],
+      "actionable_steps_en": [
+        "Ask about bulky items and holding time.",
+        "Separately check babysitting age limits, booking and fees."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证随到随托、免费寄存或直接邮寄整箱。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_qz_intercontinental",
+        "name_zh": "泉州泰禾洲际酒店",
+        "name_en": "InterContinental Quanzhou",
+        "scope": "property",
+        "business_shipping": true,
+        "storage_space": true,
+        "babysitting": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/quanzhou/jjnqc/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "分店将商务寄送、储物空间和儿童看护分别列出。礼宾联系邮箱为 concierge@icquanzhou.com。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "business_shipping",
+        "storage_space",
+        "babysitting"
+      ],
+      "tags": [
+        "泉州泰禾洲际酒店",
+        "InterContinental Quanzhou"
+      ]
+    },
+    {
+      "id": "cdx_h24.living_and_expat_ops.nantong-intercontinental-messenger-limit",
+      "domain": "living_and_expat_ops",
+      "subtopic": "messenger_limit",
+      "cities": [
+        "nantong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南通滨江洲际酒店｜能否派人把行李送去下一站",
+      "title_en": "InterContinental Nantong — Can a messenger take bags to the next stop?",
+      "summary_zh": "分店列储物空间、信使服务及口译翻译，礼宾联系邮箱为 con@icnantong.com。",
+      "summary_en": "Storage space, messenger service and interpretation are listed. The concierge email is con@icnantong.com.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "南通滨江洲际酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "信使服务不能推断为跨城托运或特定语种接待。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把取件时间和目标地址交礼宾核对。",
+        "确认是否承担行李运送及收费后再交件。"
+      ],
+      "actionable_steps_en": [
+        "Check pickup time and destination with the concierge.",
+        "Confirm acceptance of luggage and the price before handing it over."
+      ],
+      "pitfalls_or_warnings": [
+        "信使服务不能推断为跨城托运或特定语种接待。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_nantong_intercontinental",
+        "name_zh": "南通滨江洲际酒店",
+        "name_en": "InterContinental Nantong",
+        "scope": "property",
+        "storage_space": true,
+        "messenger": true,
+        "interpretation": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/nantong/ntgha/hoteldetail/amenities",
+          "tier": "S1",
+          "publisher": "IHG Hotels & Resorts",
+          "excerpt": "分店列储物空间、信使服务及口译翻译，礼宾联系邮箱为 con@icnantong.com。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "storage_space",
+        "messenger",
+        "interpretation"
+      ],
+      "tags": [
+        "南通滨江洲际酒店",
+        "InterContinental Nantong"
+      ]
+    }
+  ]
+}

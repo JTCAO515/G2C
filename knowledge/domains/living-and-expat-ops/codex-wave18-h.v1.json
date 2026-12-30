@@ -1,0 +1,779 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave18-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h19.living_and_expat_ops.yn-fairfield-yining-departure-parcels",
+      "domain": "living_and_expat_ops",
+      "subtopic": "departure_parcels",
+      "cities": [
+        "yining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "伊宁万豪万枫酒店｜08:00前离店，早餐和寄件怎样安排",
+      "title_en": "Fairfield by Marriott Yining — Leaving before breakfast and sending parcels",
+      "summary_zh": "早餐餐厅列每日08:00–10:30，另有收费说明。酒店有监控寄存、收发件服务，寄出使用顺丰到付。",
+      "summary_en": "The breakfast restaurant lists 08:00–10:30 daily and a fee. The hotel lists monitored storage and parcel receipt and dispatch. Outgoing SF Express parcels use payment on delivery.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "伊宁万豪万枫酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未保证提前供餐、取件时效或免费寄存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单是否含早，早走询问打包。",
+        "确认收件方接受到付。"
+      ],
+      "actionable_steps_en": [
+        "Verify breakfast coverage and takeaway availability.",
+        "Confirm that the recipient accepts delivery charges."
+      ],
+      "pitfalls_or_warnings": [
+        "未保证提前供餐、取件时效或免费寄存。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yn_fairfield_yining",
+        "name_zh": "伊宁万豪万枫酒店",
+        "name_en": "Fairfield by Marriott Yining",
+        "scope": "property",
+        "breakfast": "08:00–10:30",
+        "monitored_storage": true,
+        "outgoing": "SF Express collect on delivery"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/yinfi-fairfield-yining/dining/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "餐饮页分列早餐厅时段及收费。"
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/yinfi-fairfield-yining/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "本店服务说明列安保监控寄存，收发包裹，发件顺丰到付。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "breakfast",
+        "monitored_storage",
+        "outgoing"
+      ]
+    },
+    {
+      "id": "cdx_h19.living_and_expat_ops.xm-andaz-early-bag-drop",
+      "domain": "living_and_expat_ops",
+      "subtopic": "early_bag_drop",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "厦门安达仕酒店｜凌晨抵达能否先寄箱",
+      "title_en": "Andaz Xiamen — Bag drop outside standard room hours",
+      "summary_zh": "前台全天值守，入住前和退房后均可寄存行李。常规15:00入住、12:00退房，提前入住和延退看当天房态。",
+      "summary_en": "The desk is staffed around the clock. Bag storage is offered before check-in and after checkout. Standard times are 15:00 and noon. Early access and late departure depend on inventory.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "厦门安达仕酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "全天接待不保证房间凌晨可用或全天寄存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报当地日期与寄取时刻，确认夜间受理。",
+        "要用房另核房晚。"
+      ],
+      "actionable_steps_en": [
+        "Confirm overnight bag drop and pickup times.",
+        "Verify which night covers room use."
+      ],
+      "pitfalls_or_warnings": [
+        "全天接待不保证房间凌晨可用或全天寄存。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xm_andaz",
+        "name_zh": "厦门安达仕酒店",
+        "name_en": "Andaz Xiamen",
+        "scope": "property",
+        "desk_24h": true,
+        "pre_and_post_storage": true,
+        "check_in": "15:00",
+        "check_out": "12:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/andaz/en-US/xmnaz-andaz-xiamen/faqs",
+          "tier": "S1",
+          "publisher": "Hyatt",
+          "excerpt": "分店问答确认入住前后可存包，提前入住及延退依据当日空房。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "desk_24h",
+        "pre_and_post_storage",
+        "check_in",
+        "check_out"
+      ]
+    },
+    {
+      "id": "cdx_h19.living_and_expat_ops.yz-courtyard-late-breakfast",
+      "domain": "living_and_expat_ops",
+      "subtopic": "late_breakfast",
+      "cities": [
+        "yangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "扬州万怡酒店｜十点过后哪处还列有早市",
+      "title_en": "Courtyard by Marriott Yangzhou — Which breakfast venue lists hours past ten",
+      "summary_zh": "两处均列收费早餐。东园茶社早市06:30–10:30，All Day Dining 列06:30–10:00。",
+      "summary_en": "Both list paid breakfast. Dongyuan Tea House lists 06:30–10:30 mornings and All Day Dining 06:30–10:00.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "扬州万怡酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不能默认两处通用或按店名推断全天供早。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认早餐券适用地点。",
+        "接近收餐时先问最后入场。"
+      ],
+      "actionable_steps_en": [
+        "Check voucher eligibility by venue.",
+        "Confirm last seating if arriving late."
+      ],
+      "pitfalls_or_warnings": [
+        "不能默认两处通用或按店名推断全天供早。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yz_courtyard",
+        "name_zh": "扬州万怡酒店",
+        "name_en": "Courtyard by Marriott Yangzhou",
+        "scope": "property",
+        "morning": {
+          "dongyuan": "06:30–10:30",
+          "all_day_dining": "06:30–10:00"
+        },
+        "paid_listed": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ytyyc-courtyard-yangzhou/dining/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "两处收费早餐早市结束时间不同。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "morning",
+        "paid_listed"
+      ]
+    },
+    {
+      "id": "cdx_h19.living_and_expat_ops.zhenjiang-sheraton-hotel-early-feast",
+      "domain": "living_and_expat_ops",
+      "subtopic": "early_feast",
+      "cities": [
+        "zhenjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "镇江康华汇利喜来登酒店｜早班车之前能多早进餐厅",
+      "title_en": "Sheraton Zhenjiang Hotel — First morning service before an early train",
+      "summary_zh": "Feast 列收费早餐，早市工作日06:00–10:00，周末06:00–10:30。",
+      "summary_en": "Feast lists breakfast for a fee. Morning service runs 06:00–10:00 weekdays and 06:00–10:30 weekends.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "镇江康华汇利喜来登酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "周末延长的是结束时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按列车时间倒推离店时间。",
+        "六点前需另问外带。"
+      ],
+      "actionable_steps_en": [
+        "Work back from your train time.",
+        "Ask about takeaway for a pre-six departure."
+      ],
+      "pitfalls_or_warnings": [
+        "周末延长的是结束时间。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_zhenjiang_sheraton_hotel",
+        "name_zh": "镇江康华汇利喜来登酒店",
+        "name_en": "Sheraton Zhenjiang Hotel",
+        "scope": "property",
+        "venue": "Feast",
+        "weekday": "06:00–10:00",
+        "weekend": "06:00–10:30",
+        "listed_fee": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/czxsi-sheraton-zhenjiang-hotel/dining/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "Feast 早市六点开始，周末晚半小时结束，问答列收费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "venue",
+        "weekday",
+        "weekend",
+        "listed_fee"
+      ]
+    },
+    {
+      "id": "cdx_h19.living_and_expat_ops.yw-marriott-lounge-window",
+      "domain": "living_and_expat_ops",
+      "subtopic": "lounge_window",
+      "cities": [
+        "yiwu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "义乌万豪酒店｜早车前能否只靠行政酒廊",
+      "title_en": "Yiwu Marriott Hotel — Relying on the lounge before an early train",
+      "summary_zh": "早餐问答列 City Bistro 与行政酒廊收费选项。City Bistro 早市07:00–10:30，酒廊营业表却从10:30开始。",
+      "summary_en": "The FAQ lists paid breakfast at City Bistro and the Executive Lounge. City Bistro lists 07:00–10:30 mornings, while lounge hours start at 10:30.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "义乌万豪酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不应自行推断酒廊七点供早。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "早走先问权益可否改在餐厅用。",
+        "核实儿童适用人数。"
+      ],
+      "actionable_steps_en": [
+        "For an early start confirm whether benefits apply at the restaurant.",
+        "Check child coverage."
+      ],
+      "pitfalls_or_warnings": [
+        "不应自行推断酒廊七点供早。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yw_marriott",
+        "name_zh": "义乌万豪酒店",
+        "name_en": "Yiwu Marriott Hotel",
+        "scope": "property",
+        "bistro_morning": "07:00–10:30",
+        "lounge_opens": "10:30",
+        "verify_venue": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/yiwmc-yiwu-marriott-hotel/dining/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "酒廊营业表和早餐问答需对照，不承诺早餐开始时酒廊已开。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "bistro_morning",
+        "lounge_opens",
+        "verify_venue"
+      ]
+    },
+    {
+      "id": "cdx_h19.living_and_expat_ops.ly-courtyard-luoyang-two-openings",
+      "domain": "living_and_expat_ops",
+      "subtopic": "two_openings",
+      "cities": [
+        "luoyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "洛阳万怡酒店｜早上八点到店去哪问早餐",
+      "title_en": "Courtyard by Marriott Luoyang — Breakfast choices at 8 am",
+      "summary_zh": "官网列 Pavilion 与 The Lounge 均有收费早餐。二楼 Pavilion 每日06:30开，The Lounge 每日09:00开。",
+      "summary_en": "Both Pavilion and The Lounge list paid breakfast. Pavilion on floor 2 opens at 06:30 daily and The Lounge at 09:00.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "洛阳万怡酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "餐厅全天营业时间不是整个早餐时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "八点先询问二楼。",
+        "确认房价和当日餐期。"
+      ],
+      "actionable_steps_en": [
+        "At eight try floor 2 first.",
+        "Verify the rate and breakfast period."
+      ],
+      "pitfalls_or_warnings": [
+        "餐厅全天营业时间不是整个早餐时段。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_ly_courtyard_luoyang",
+        "name_zh": "洛阳万怡酒店",
+        "name_en": "Courtyard by Marriott Luoyang",
+        "scope": "property",
+        "pavilion_floor": 2,
+        "pavilion_opens": "06:30",
+        "lounge_opens": "09:00",
+        "breakfast_listed_fee": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/lyacy-courtyard-luoyang/dining/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "两处列收费早餐，二楼与酒廊开门时间不同。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pavilion_floor",
+        "pavilion_opens",
+        "lounge_opens",
+        "breakfast_listed_fee"
+      ]
+    },
+    {
+      "id": "cdx_h19.living_and_expat_ops.jdz-fairfield-marriott-breakfast-scope",
+      "domain": "living_and_expat_ops",
+      "subtopic": "breakfast_scope",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "景德镇万枫酒店｜免费自助和收费早餐如何区分",
+      "title_en": "Fairfield by Marriott Jingdezhen — Free buffet versus a charged breakfast listing",
+      "summary_zh": "问答列住店期间免费自助早餐每日06:30–10:30，同一回答又列 Breakfast Restaurant 有收费早餐。",
+      "summary_en": "The FAQ lists a free guest buffet daily 06:30–10:30 and separately mentions a charged breakfast at Breakfast Restaurant.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "景德镇万枫酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "官网未解释收费项和自助的区别，不保证每份早餐免费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认订单覆盖的人数及具体餐别。",
+        "六点半前离店再问外带。"
+      ],
+      "actionable_steps_en": [
+        "Check guest count and meal type.",
+        "Ask about breakfast to go before 06:30."
+      ],
+      "pitfalls_or_warnings": [
+        "官网未解释收费项和自助的区别，不保证每份早餐免费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_jdz_fairfield_marriott",
+        "name_zh": "景德镇万枫酒店",
+        "name_en": "Fairfield by Marriott Jingdezhen",
+        "scope": "property",
+        "buffet": "06:30–10:30",
+        "free_guest_buffet_listed": true,
+        "charged_option_listed": true
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/jdzfi-fairfield-jingdezhen/dining/",
+          "tier": "S1",
+          "publisher": "Marriott Bonvoy",
+          "excerpt": "同一问答列免费自助时间和餐厅收费项目。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "buffet",
+        "free_guest_buffet_listed",
+        "charged_option_listed"
+      ]
+    },
+    {
+      "id": "cdx_h19.living_and_expat_ops.lsh-le-meridien-emei-weekend-buffet",
+      "domain": "living_and_expat_ops",
+      "subtopic": "weekend_buffet",
+      "cities": [
+        "leshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "峨眉山恒邦艾美度假酒店｜周日10:45还有自助早餐吗",
+      "title_en": "Le Méridien Emei Mountain Resort — Sunday buffet at 10:45",
+      "summary_zh": "峨眉山艾美分店官网列住客免费自助早餐，周一至五06:30–10:30，周六、日06:30–11:00。另列 Latest Recipe 餐厅供应早餐，具体权益、餐别与收费向酒店确认。",
+      "summary_en": "The resort lists a complimentary guest breakfast buffet from 06:30 to 10:30 Monday to Friday and 06:30 to 11:00 on weekends. Latest Recipe serves breakfast. Confirm which options your stay covers and any extra charges.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "峨眉山恒邦艾美度假酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "周末不提前开，收费项目范围另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实住客可享免费自助早餐的餐厅及人数。",
+        "接近收餐时先确认最后入场时间和额外收费项目。"
+      ],
+      "actionable_steps_en": [
+        "Ask where the complimentary guest buffet is served and whom it covers.",
+        "Confirm last admission and any charges for other choices before heading down."
+      ],
+      "pitfalls_or_warnings": [
+        "周末不提前开，收费项目范围另核。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_lsh_le_meridien_emei",
+        "name_zh": "峨眉山恒邦艾美度假酒店",
+        "name_en": "Le Méridien Emei Mountain Resort",
+        "scope": "property",
+        "buffet_weekdays": "06:30–10:30",
+        "buffet_weekends": "06:30–11:00",
+        "breakfast_venue_listed": "Latest Recipe"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ctumd-le-meridien-emei-mountain-resort/overview/",
+          "publisher": "Marriott",
+          "tier": "S1",
+          "excerpt": "峨眉山艾美酒店概览列免费自助早餐，周一至五06:30至10:30，周六日06:30至11:00。Latest Recipe 有早餐介绍，未注明全部项目免费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "buffet_weekdays",
+        "buffet_weekends",
+        "breakfast_venue_listed"
+      ]
+    },
+    {
+      "id": "cdx_h19.living_and_expat_ops.tyn-pullman-taiyuan-executive-twin",
+      "domain": "living_and_expat_ops",
+      "subtopic": "executive_twin",
+      "cities": [
+        "taiyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "太原富力铂尔曼大酒店｜高层行政双床能再住两个孩子吗",
+      "title_en": "Pullman Taiyuan — High-floor executive twin occupancy",
+      "summary_zh": "高层 Deluxe Executive 双床房含酒廊使用权，列两张单人床和最多三人，可申请儿童加床或婴儿床。",
+      "summary_en": "The high-floor Deluxe Executive twin includes lounge access and two single beds. It lists a maximum of three with child extra beds or cribs on request.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "太原富力铂尔曼大酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "加床不自动变成四人房。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报孩子年龄、合计人数。",
+        "核实第二间房及儿童酒廊待遇。"
+      ],
+      "actionable_steps_en": [
+        "Give ages and total guest count.",
+        "Confirm any second room and child lounge eligibility."
+      ],
+      "pitfalls_or_warnings": [
+        "加床不自动变成四人房。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_tyn_pullman_taiyuan",
+        "name_zh": "太原富力铂尔曼大酒店",
+        "name_en": "Pullman Taiyuan",
+        "scope": "property",
+        "room": "Deluxe Executive twin high floor",
+        "single_beds": 2,
+        "max_guests": 3,
+        "lounge_access": true,
+        "child_beds": "on request"
+      },
+      "sources": [
+        {
+          "url": "https://all.accor.com/hotel/8475/index.en.shtml",
+          "tier": "S1",
+          "publisher": "Accor",
+          "excerpt": "该行政双床房的床位、酒廊、人数和按需床具分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "room",
+        "single_beds",
+        "max_guests",
+        "lounge_access",
+        "child_beds"
+      ]
+    },
+    {
+      "id": "cdx_h19.living_and_expat_ops.xn-sofitel-adult-extra",
+      "domain": "living_and_expat_ops",
+      "subtopic": "adult_extra",
+      "cities": [
+        "xining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西宁新华联雅高索菲特大酒店｜第三位成人需要加床选哪种大床房",
+      "title_en": "Sofitel Xining — An extra bed for a third adult",
+      "summary_zh": "Deluxe Room with One King-size Bed 明列成人加床和婴儿床按需申请，最多三人。Superior Room 同为大床的条目仅列婴儿床申请。",
+      "summary_en": "The Deluxe king lists an adult extra bed and crib on request with a maximum of three. The Superior king bedding list mentions only a crib as an extra option.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "西宁新华联雅高索菲特大酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "未列不等于禁止，不保证高级房能加成人床。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对 Deluxe 房型。",
+        "向酒店确认成人床库存和费用。"
+      ],
+      "actionable_steps_en": [
+        "Match the Deluxe category.",
+        "Confirm the adult bed and cost directly."
+      ],
+      "pitfalls_or_warnings": [
+        "未列不等于禁止，不保证高级房能加成人床。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xn_sofitel",
+        "name_zh": "西宁新华联雅高索菲特大酒店",
+        "name_en": "Sofitel Xining",
+        "scope": "property",
+        "room": "Deluxe Room with One King-size Bed",
+        "max_guests": 3,
+        "adult_extra_on_request": true,
+        "superior_extra_listing": "crib"
+      },
+      "sources": [
+        {
+          "url": "https://all.accor.com/hotel/9567/index.en.shtml",
+          "tier": "S1",
+          "publisher": "Accor",
+          "excerpt": "两种大床房可申请床具不同，豪华大床列成人加床。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "room",
+        "max_guests",
+        "adult_extra_on_request",
+        "superior_extra_listing"
+      ]
+    },
+    {
+      "id": "cdx_h19.living_and_expat_ops.zjj-pullman-wulingyuan-twin-limit",
+      "domain": "living_and_expat_ops",
+      "subtopic": "twin_limit",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "张家界京武铂尔曼酒店｜双床房加婴儿床还可再加成人床吗",
+      "title_en": "Pullman Zhangjiajie — Bedding requests versus the twin room limit",
+      "summary_zh": "Superior Room, 2 Single Size Beds 列两张单人床，最多三人。成人加床、儿童加床和婴儿床均为申请项。",
+      "summary_en": "Superior Room, 2 Single Size Beds has two single beds and a three-person limit. Adult and child extra beds and cribs are on request.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "张家界京武铂尔曼酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "不能将三个申请选项累加成人数。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "列全同行人数。",
+        "向酒店确认能安排的床型组合及费用。"
+      ],
+      "actionable_steps_en": [
+        "List the entire party.",
+        "Check bedding combinations and charges directly."
+      ],
+      "pitfalls_or_warnings": [
+        "不能将三个申请选项累加成人数。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_zjj_pullman_wulingyuan",
+        "name_zh": "张家界京武铂尔曼酒店",
+        "name_en": "Pullman Zhangjiajie",
+        "scope": "property",
+        "room": "Superior Room, 2 Single Size Beds",
+        "max_guests": 3,
+        "requestable": [
+          "adult extra bed",
+          "child bed",
+          "crib"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://all.accor.com/hotel/7934/index.en.shtml",
+          "tier": "S1",
+          "publisher": "Accor",
+          "excerpt": "双床房标示最多三人，额外床具逐项申请。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "room",
+        "max_guests",
+        "requestable"
+      ]
+    },
+    {
+      "id": "cdx_h19.living_and_expat_ops.yt-hilton-yantai-family-no-sitter",
+      "domain": "living_and_expat_ops",
+      "subtopic": "family_no_sitter",
+      "cities": [
+        "yantai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "烟台世茂希尔顿酒店｜有儿童菜单就能安排看护吗",
+      "title_en": "Hilton Yantai — Children’s menu versus babysitting",
+      "summary_zh": "酒店列有婴儿床、儿童菜单和可确认连通房，但看护不可用。自助早餐另列收费。",
+      "summary_en": "The property lists cribs, a children’s menu and confirmed connecting room options but no childcare. Buffet breakfast is listed for a fee.",
+      "applicability": {
+        "who": "安排住宿与交通的住客",
+        "when": "订房前及抵达前复核",
+        "conditions": [
+          "烟台世茂希尔顿酒店，以相符房型和订单为限"
+        ],
+        "limitations": [
+          "餐饮项目不含照护，不能保证库存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对连通房及婴儿床确认。",
+        "另安排照护及儿童早餐。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the connecting layout and crib.",
+        "Plan supervision and verify child breakfast prices."
+      ],
+      "pitfalls_or_warnings": [
+        "餐饮项目不含照护，不能保证库存。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_yt_hilton_yantai",
+        "name_zh": "烟台世茂希尔顿酒店",
+        "name_en": "Hilton Yantai",
+        "scope": "property",
+        "cribs": true,
+        "kids_menu": true,
+        "connecting_option": true,
+        "childcare": false,
+        "buffet_for_fee": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/yntjrhi-hilton-yantai/hotel-info/",
+          "tier": "S1",
+          "publisher": "Hilton",
+          "excerpt": "家庭设施和自助早餐分别列出，儿童看护不可用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cribs",
+        "kids_menu",
+        "connecting_option",
+        "childcare",
+        "buffet_for_fee"
+      ]
+    }
+  ]
+}

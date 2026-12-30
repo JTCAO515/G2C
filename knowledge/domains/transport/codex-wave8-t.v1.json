@@ -1,0 +1,1031 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave8-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t9.transport.wnz-after-0030",
+      "domain": "transport",
+      "subtopic": "night_airport_transfer",
+      "cities": [
+        "wenzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "温州机场过了 00:30，汽车南站方向还发车吗",
+      "title_en": "Wenzhou Airport after 00:30, is there another coach to the south bus station?",
+      "summary_zh": "机场往汽车南站（站前广场）时刻表列 22:30、跨日 00:30。再晚视航班情况发车至航班结束。T2 到达层 1 号门外上车，车上扫码购票。出租车上客点也在该门。",
+      "summary_en": "For the South Bus Station (汽车南站), the airport lists 22:30 and 00:30 the next day. Later departures depend on incoming flights until flights end. Board outside T2 arrivals door 1 and scan to pay on board. Taxis also pick up by door 1.",
+      "applicability": {
+        "who": "晚点后错过轨道的温州抵达旅客",
+        "when": "到达巴士站时已跨零点",
+        "conditions": [
+          "从龙湾机场出发，目的地是汽车南站或沿途站点"
+        ],
+        "limitations": [
+          "不保证 00:30 后固定发车。汽车南站不能当成温州南高铁站。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按实际到达日期向 1 号门外售票员确认余班和下车点。",
+        "无合适车次或扫码不便时，确认出租车排队点并出示目的地址。"
+      ],
+      "actionable_steps_en": [
+        "Give the actual date and destination to the attendant at door 1.",
+        "If no coach works, ask for the taxi queue. Check the Chinese name carefully for Wenzhou South railway station."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证 00:30 后固定发车。汽车南站不能当成温州南高铁站。"
+      ],
+      "structured_facts": {
+        "origin": "T2到达层1号门外",
+        "scheduled_evening": "22:30",
+        "scheduled_next_day": "00:30",
+        "later": "视航班发车至航班结束",
+        "destination": "汽车南站（站前广场）",
+        "alternative": "到达层1号门出租车"
+      },
+      "sources": [
+        {
+          "url": "https://www.wzair.cn/dmjt/jcdb/index.html",
+          "publisher": "温州机场·温州交运集团城际客运有限公司",
+          "tier": "S1",
+          "excerpt": "机场巴士表将零点半后的发车与航班运行挂钩，列一号门及车上扫码。"
+        },
+        {
+          "url": "https://www.wzair.cn/dmjt/czc/",
+          "publisher": "温州机场",
+          "tier": "S1",
+          "excerpt": "T2到达层1号门设出租车上客点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "origin",
+        "scheduled_next_day",
+        "later",
+        "alternative"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.ngb-last-metro",
+      "domain": "transport",
+      "subtopic": "night_airport_transfer",
+      "cities": [
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宁波栎社地铁收班，从地下去哪里问车",
+      "title_en": "Ningbo Lishe after line 2 closes, where to go from B1",
+      "summary_zh": "南航指南把栎社国际机场站地铁 2 号线接入口列在 T2 地下一层。错过末班可上一楼查机场巴士柜台，若无余班，出租车点列在一楼 22 号门外。",
+      "summary_en": "China Southern lists metro line 2 access on B1 at Ningbo Lishe T2. After the last train, check the airport bus desk on level 1. The guide places taxis outside door 22 on that level.",
+      "applicability": {
+        "who": "在宁波机场错过地铁的人",
+        "when": "晚间领取行李之后",
+        "conditions": [
+          "位于栎社机场 T2"
+        ],
+        "limitations": [
+          "指引没有证明柜台夜间开放或有通宵巴士，现场若改位按新标识。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带目的地中文名到一楼查余班。",
+        "若柜台已关，按出租车标志核实 22 号门外候车位置。"
+      ],
+      "actionable_steps_en": [
+        "Check remaining departures on level 1 using your destination in Chinese.",
+        "If closed, confirm the taxi rank near door 22 using current terminal signs."
+      ],
+      "pitfalls_or_warnings": [
+        "指引没有证明柜台夜间开放或有通宵巴士，现场若改位按新标识。"
+      ],
+      "structured_facts": {
+        "terminal": "T2",
+        "metro": "B1 Line 2",
+        "coach_desk": "1F",
+        "taxi": "1F 22号门外"
+      },
+      "sources": [
+        {
+          "url": "https://csair.com/sg/zh/tourguide/airport_service/airports_info/domestic/1chcsjmj7cl3l.shtml",
+          "publisher": "中国南方航空宁波机场指南",
+          "tier": "S1",
+          "excerpt": "航司机场指南列T2地铁、机场巴士柜台及出租车的楼层和门号。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "coach_desk",
+        "taxi"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.wux-after-line3",
+      "domain": "transport",
+      "subtopic": "night_airport_transfer",
+      "cities": [
+        "wuxi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "硕放机场错过 3 号线，大巴去无锡东能当无锡站用吗",
+      "title_en": "Shuofang after line 3, does a Wuxi East shuttle serve Wuxi Station?",
+      "summary_zh": "无锡英文指引列地铁 3 号线衔接无锡火车站，机场巴士目的地示例则有无锡东站。末车后先查巴士实际停站，无合适班次可走到到达厅外的出租车站。",
+      "summary_en": "The city guide lists Wuxi Railway Station (无锡火车站) on metro line 3 and Wuxi East (无锡东站) among shuttle destinations. Check the exact coach stops. If none works, follow signs to the taxi rank outside arrivals.",
+      "applicability": {
+        "who": "带行李夜抵无锡的旅客",
+        "when": "地铁方向已收班时",
+        "conditions": [
+          "从硕放机场出发"
+        ],
+        "limitations": [
+          "没有证据表明去东站的巴士经停无锡站，亦未证实有夜班。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "取行李后先到巴士柜台出示票面站名。",
+        "若改乘出租车走到达厅外正规站点，网约车则与司机确认上客楼层。"
+      ],
+      "actionable_steps_en": [
+        "Show the full station name to the shuttle desk after baggage claim.",
+        "For a taxi use the official rank. For a booked ride confirm the pickup floor with the driver."
+      ],
+      "pitfalls_or_warnings": [
+        "没有证据表明去东站的巴士经停无锡站，亦未证实有夜班。"
+      ],
+      "structured_facts": {
+        "rail": "Wuxi Railway Station / 无锡站",
+        "shuttle_example": "Wuxi East / 无锡东站",
+        "taxi": "到达厅外",
+        "ride_pickup_floor": null
+      },
+      "sources": [
+        {
+          "url": "https://en.wuxi.gov.cn/2026-04/14/c_1131409.htm",
+          "publisher": "无锡市政府英文网",
+          "tier": "S1",
+          "excerpt": "市政府英文网分列3号线、机场巴士服务示例及出租车候车点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shuttle_example",
+        "taxi",
+        "ride_pickup_floor"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.foc-closed-loop-walk",
+      "domain": "transport",
+      "subtopic": "night_airport_transfer",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "福州机场两楼摆渡收班，怎么从 T2 走到 T1",
+      "title_en": "Fuzhou after the terminal shuttle ends, walk from T2 to T1",
+      "summary_zh": "长乐机场发布的两楼摆渡时段为 05:30–22:00。收班后可查步行通道，从 T2 一楼 29 号门经连接通道、P1 停车楼，再走连接通道到 T1 一楼 6 号门。",
+      "summary_en": "Fuzhou’s published inter-terminal shuttle window is 05:30–22:00. After service check the pedestrian link from T2 level 1 door 29 through P1 and the connecting passages to T1 level 1 door 6.",
+      "applicability": {
+        "who": "深夜走错楼或跨楼会合的人",
+        "when": "末班摆渡之后",
+        "conditions": [
+          "两座航站楼陆侧，通道开放"
+        ],
+        "limitations": [
+          "T2 的 24 号门是摆渡站，P2 是网约车区。步行通行情况以现场为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到 T2 一楼 29 号门找往 P1 的行人标志。",
+        "沿接驳通道走向 T1，若临时封闭，请机场人员指引。"
+      ],
+      "actionable_steps_en": [
+        "At T2 door 29 look for pedestrian signs to P1.",
+        "Continue through the link to T1. If closed, ask staff. Door 24 serves the shuttle and P2 is for ride pickups."
+      ],
+      "pitfalls_or_warnings": [
+        "T2 的 24 号门是摆渡站，P2 是网约车区。步行通行情况以现场为准。"
+      ],
+      "structured_facts": {
+        "shuttle_hours": [
+          "05:30",
+          "22:00"
+        ],
+        "T2_shuttle": "24号门外",
+        "walk": [
+          "T2 1F 29号门",
+          "P1接驳通道",
+          "T1 1F 6号门"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202609/t20260918_5373157.htm",
+          "publisher": "福州新区管委会·市交通运输局接驳信息",
+          "tier": "S1",
+          "excerpt": "T2启用后指引列摆渡服务时段、站点及两座停车楼用途。"
+        },
+        {
+          "url": "https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202609/t20260915_5371761.htm",
+          "publisher": "福州新区管委会·长乐机场停车楼通行指引",
+          "tier": "S1",
+          "excerpt": "机场步行指引列出T2至T1经P1的两端门号。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shuttle_hours",
+        "T2_shuttle",
+        "walk"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.foc-night-ride-or-coach",
+      "domain": "transport",
+      "subtopic": "night_airport_transfer",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "福州机场地铁停后，T2 的 29 和 30 号门分别找什么",
+      "title_en": "Fuzhou T2 after rail closes, doors 29 and 30",
+      "summary_zh": "去市区或长途巴士先到 T2 一楼 30 号门问元翔快线。该门也可走接驳通道去 P2 网约车上客区。排巡游出租车则从一楼 29 号门走。",
+      "summary_en": "For city and intercity coaches check the Yuanxiang desk at T2 level 1 door 30. The same door connects to the P2 ride-hailing area. For a metered taxi follow signs from level 1 door 29.",
+      "applicability": {
+        "who": "夜间从长乐机场 T2 前往福州或周边城市的人",
+        "when": "滨海快线余班已无或无法接续",
+        "conditions": [
+          "T2陆侧出发，按实际目的地核对班车"
+        ],
+        "limitations": [
+          "未证实巴士通宵。P2上客区只允许符合要求且已接单的网约车，亲友自驾去 P1。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向 30 号门柜台确认目的地及下一班。",
+        "按实际乘车方式分流，出租车走 29 号门，网约车核对订单再去 P2，私家车约 P1。"
+      ],
+      "actionable_steps_en": [
+        "Ask at door 30 for the destination and next coach.",
+        "Use 29 for taxis or confirm your booking before walking to P2. Friends in private cars should use P1."
+      ],
+      "pitfalls_or_warnings": [
+        "未证实巴士通宵。P2上客区只允许符合要求且已接单的网约车，亲友自驾去 P1。"
+      ],
+      "structured_facts": {
+        "terminal": "T2",
+        "coach": "1F 30号门",
+        "taxi": "1F 29号门",
+        "ride_hailing": "30号门接P2",
+        "private_car": "P1"
+      },
+      "sources": [
+        {
+          "url": "https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202609/t20260915_5371761.htm",
+          "publisher": "福州新区管委会·长乐机场停车楼通行指引",
+          "tier": "S1",
+          "excerpt": "到达指引按交通方式列T2门号并限定P2车辆。"
+        },
+        {
+          "url": "https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202609/t20260918_5373157.htm",
+          "publisher": "福州新区管委会·市交通运输局接驳信息",
+          "tier": "S1",
+          "excerpt": "元翔快线T2服务柜台在30号门口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "coach",
+        "taxi",
+        "ride_hailing",
+        "private_car"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.nanjing-y8-interstation",
+      "domain": "transport",
+      "subtopic": "night_bus",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "南京两座火车站之间，凌晨 Y8 还能往哪边走",
+      "title_en": "Nanjing station change overnight, which way is Y8 still running?",
+      "summary_zh": "Y8 从南京南站开往南京站·南广场东列 22:30 至次日 03:30，反向列 23:30 至次日 04:30。2026 年 11 月起南京南站上客点改到 1 区。",
+      "summary_en": "Y8 lists 22:30–03:30 from Nanjing South to the east side of Nanjing Railway Station South Square and 23:30–04:30 in reverse. At Nanjing South use zone 1 under the November 2026 change.",
+      "applicability": {
+        "who": "深夜两站之间换乘的人",
+        "when": "地铁停运后至次日清晨",
+        "conditions": [
+          "按所在起点站查询 Y8"
+        ],
+        "limitations": [
+          "末班是起点发车时刻。南京站南广场和南京南站是两处。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "过零点后按前一晚开始的时段核对方向。",
+        "南京南站按新标识找 1 区，旧 9 区不再是 Y8 上客点，另查实到时间。"
+      ],
+      "actionable_steps_en": [
+        "After midnight check the window that began the previous evening.",
+        "At Nanjing South follow current signs for zone 1 instead of old zone 9. Confirm the next departure."
+      ],
+      "pitfalls_or_warnings": [
+        "末班是起点发车时刻。南京站南广场和南京南站是两处。"
+      ],
+      "structured_facts": {
+        "route": "Y8",
+        "from_south": [
+          "22:30",
+          "03:30"
+        ],
+        "from_nanjing_south_square_east": [
+          "23:30",
+          "04:30"
+        ],
+        "end_day_offset": 1,
+        "south_zone": 1
+      },
+      "sources": [
+        {
+          "url": "https://jtj.nanjing.gov.cn/njsjtysj/202501/t20250113_5054175.html",
+          "publisher": "南京市交通运输局",
+          "tier": "S1",
+          "excerpt": "交通局2025年调整公告列Y8两端及跨日时段。"
+        },
+        {
+          "url": "https://jtj.nanjing.gov.cn/njsjtysj/202611/t20261103_6031250.html",
+          "publisher": "南京市交通运输局",
+          "tier": "S1",
+          "excerpt": "2026年11月6日起Y8在南京南站上客位置由9区调整至1区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "from_south",
+        "from_nanjing_south_square_east",
+        "south_zone"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.nkg-west-line-cutoff",
+      "domain": "transport",
+      "subtopic": "night_airport_transfer",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "禄口机场 23 点后去南京南站，城东线能代替城西线吗",
+      "title_en": "Nanjing Lukou after 23:00, can the east coach replace the west coach?",
+      "summary_zh": "南航 T2 指引列城西 2 号线经南京南站，至 23:00。城东 1 号线列至末航，停南京站。若去南站又错过城西线，先查 T2 一楼 3 号门出租车点。",
+      "summary_en": "China Southern’s T2 guide lists west bus 2 via Nanjing South until 23:00. East bus 1 runs to the last flight and serves Nanjing Railway Station. If you missed bus 2 for South, check the taxi rank at level 1 door 3.",
+      "applicability": {
+        "who": "晚航班抵达禄口 T2 的旅客",
+        "when": "机场轨道也已收班时",
+        "conditions": [
+          "按航司指引向机场核实当晚执行安排"
+        ],
+        "limitations": [
+          "末航指引不保证旅客出关后仍有班次。未确认其他楼层或反向用法。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核票面站名，T2 一楼国内到达 2 号门查城西线、3 号门查城东线。",
+        "若目的地是南京南站，询问是否有当晚调整。无适合班车则改查出租车。"
+      ],
+      "actionable_steps_en": [
+        "Verify the station name and check T2 domestic arrivals door 2 for west buses or door 3 for east buses.",
+        "Ask about changes for Nanjing South. If nothing suitable remains, check taxis."
+      ],
+      "pitfalls_or_warnings": [
+        "末航指引不保证旅客出关后仍有班次。未确认其他楼层或反向用法。"
+      ],
+      "structured_facts": {
+        "T2_west": {
+          "route": 2,
+          "door": 2,
+          "stop": "南京南站",
+          "listed_until": "23:00"
+        },
+        "T2_east": {
+          "route": 1,
+          "door": 3,
+          "stop": "南京站",
+          "listed_until": "末航"
+        },
+        "taxi": "T2一楼3号门"
+      },
+      "sources": [
+        {
+          "url": "https://csair.com/sg/zh/tourguide/airport_service/airports_info/domestic/18h96jr3m68us.shtml",
+          "publisher": "中国南方航空南京机场指南",
+          "tier": "S1",
+          "excerpt": "南航指南分列两条市区线的下客站、终止条件和T2出租车点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "T2_west",
+        "T2_east",
+        "taxi"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.nanjing-fuzimiao-y1",
+      "domain": "transport",
+      "subtopic": "night_bus",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "夫子庙夜里回城，旧 Y2 站牌还能用吗",
+      "title_en": "After the metro at Confucius Temple, check Y1 instead of the old Y2 stop",
+      "summary_zh": "南京交通局调整 Y2 后取消太平南路·夫子庙等站，并提示可查 Y1。2026 年 7 月调整后，Y1 从建康路·夫子庙列 23:10 至次日 05:25，从南堡公园列 22:20 至次日 04:40。",
+      "summary_en": "Nanjing removed the Taiping South Road–Confucius Temple stop from Y2 and suggested Y1. The July 2026 Y1 guide lists 23:10–05:25 from Jiankang Road–Confucius Temple and 22:20–04:40 from Nanbao Park.",
+      "applicability": {
+        "who": "夫子庙地铁收班后找夜车的人",
+        "when": "普通运营夜间",
+        "conditions": [
+          "按建康路·夫子庙始发的 Y1 查询"
+        ],
+        "limitations": [
+          "两个夫子庙站名所在道路不同，活动管制另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不要停在太平南路旧 Y2 点等车，找建康路·夫子庙的 Y1 站牌。",
+        "过零点查前一晚班段，核实目的地仍在实际停靠表内。"
+      ],
+      "actionable_steps_en": [
+        "Find the Jiankang Road Y1 stop rather than the old Taiping South Road Y2 stop.",
+        "After midnight check the previous evening’s service window and confirm the actual stops."
+      ],
+      "pitfalls_or_warnings": [
+        "两个夫子庙站名所在道路不同，活动管制另查。"
+      ],
+      "structured_facts": {
+        "route": "Y1",
+        "from_jiankang": [
+          "23:10",
+          "05:25"
+        ],
+        "from_nanbao": [
+          "22:20",
+          "04:40"
+        ],
+        "end_day_offset": 1,
+        "former_Y2": "太平南路·夫子庙"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.nanjing.gov.cn/njsjtysj/202607/t20260707_5872368.html",
+          "publisher": "南京市交通运输局",
+          "tier": "S1",
+          "excerpt": "2026年7月调整公告分列Y1两端新的服务时间。"
+        },
+        {
+          "url": "https://jtj.nanjing.gov.cn/njsjtysj/202501/t20250113_5054175.html",
+          "publisher": "南京市交通运输局",
+          "tier": "S1",
+          "excerpt": "Y2不再停太平南路·夫子庙等站，交通局建议查Y1。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "from_jiankang",
+        "from_nanbao",
+        "former_Y2"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.nanjing-hanzhong-y24",
+      "domain": "transport",
+      "subtopic": "night_bus",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "从新街口西去汉中门，晚上找 Y5 还是 Y24",
+      "title_en": "Xinjiekou West to Hanzhongmen at night, Y5 or Y24?",
+      "summary_zh": "常规调整后 Y5 不再停新街口西和汉中路·汉中门。Y24 增设两站，往东宝路总站方向还增设新街口东。白下高新园区发车时段列 22:40 至次日 04:20。",
+      "summary_en": "Under the regular route change, Y5 no longer serves Xinjiekou West or Hanzhong Road–Hanzhongmen. Y24 lists both and adds Xinjiekou East toward Dongbao Road Terminal. Departures from Baixia High-Tech Park are listed for 22:40–04:20.",
+      "applicability": {
+        "who": "地铁收班后沿汉中路向西的旅客",
+        "when": "无临时绕行时",
+        "conditions": [
+          "往东宝路总站方向的 Y24"
+        ],
+        "limitations": [
+          "起点发车时段不是中途到站时间。跨年管制会影响新街口站点。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认站牌为新街口西、Y24 往东宝路总站。",
+        "看实时到站与绕行提示，若站点临时撤销，按现场公告找开放站点。"
+      ],
+      "actionable_steps_en": [
+        "Check Xinjiekou West for Y24 toward Dongbao Road Terminal.",
+        "Check arrivals and diversions. If the stop is suspended, follow notices to an active stop."
+      ],
+      "pitfalls_or_warnings": [
+        "起点发车时段不是中途到站时间。跨年管制会影响新街口站点。"
+      ],
+      "structured_facts": {
+        "replacement": "Y24",
+        "former": "Y5",
+        "pair": [
+          "新街口西",
+          "汉中路·汉中门"
+        ],
+        "toward": "东宝路总站",
+        "origin_window": [
+          "22:40",
+          "04:20"
+        ],
+        "end_day_offset": 1
+      },
+      "sources": [
+        {
+          "url": "https://jtj.nanjing.gov.cn/njsjtysj/202501/t20250113_5054175.html",
+          "publisher": "南京市交通运输局",
+          "tier": "S1",
+          "excerpt": "Y5调整后取消相关站点，公告明确Y24覆盖这些站点并列服务时间。"
+        },
+        {
+          "url": "https://jtj.nanjing.gov.cn/njsjtysj/202612/t20261225_6075559.html",
+          "publisher": "南京市交通运输局",
+          "tier": "S1",
+          "excerpt": "2026年12月31日新街口区域有单独临时管控。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "replacement",
+        "pair",
+        "origin_window"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.nanjing-nye-diversion",
+      "domain": "transport",
+      "subtopic": "limited_service_notice",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-02",
+      "update_cadence": "event_driven",
+      "title_zh": "南京跨年夜延时，不代表还能在新街口西等夜车",
+      "title_en": "Nanjing New Year’s Eve, extended service can still skip your stop",
+      "summary_zh": "2026 年 12 月 31 日 23:00 起，新街口区域计划绕行，涉及 Y1、Y2、Y4、Y5、Y16、Y24 等。管控期间新街口西等站临时取消停靠。地铁 1、2、3、4、5、6、7、10 号线两端末班延至 2027 年 1 月 1 日 01:00 发出。",
+      "summary_en": "From a planned 23:00 on 31 December 2026, diversions affect Y1, Y2, Y4, Y5, Y16 and Y24 around Xinjiekou. Xinjiekou West is among the stops skipped during controls. Metro lines 1–7 and 10 list final departures from their ends at 01:00 on 1 January 2027.",
+      "applicability": {
+        "who": "在新街口跨年后离场的人",
+        "when": "2026年12月31日晚至2027年1月1日凌晨",
+        "conditions": [
+          "仅该次交通管控，以实际指令为准"
+        ],
+        "limitations": [
+          "延时线路未列 S1。地铁可能跳站或限流，不能把 01:00 当本站保证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若原夜班站撤销，先看当日绕行站牌或查可进入的地铁站。",
+        "按实际日期核对末班方向和换乘，听从现场限流或跳站安排。"
+      ],
+      "actionable_steps_en": [
+        "If your stop is skipped, check the diversion signs or an accessible metro entrance.",
+        "Check the actual direction and remaining connections after midnight. Expect possible station skips. S1 is not on the extension list."
+      ],
+      "pitfalls_or_warnings": [
+        "延时线路未列 S1。地铁可能跳站或限流，不能把 01:00 当本站保证。"
+      ],
+      "structured_facts": {
+        "date": "2026-12-31",
+        "control_start": "23:00",
+        "skipped_example": "新街口西",
+        "affected": [
+          "Y1",
+          "Y2",
+          "Y4",
+          "Y5",
+          "Y16",
+          "Y24"
+        ],
+        "extended_lines": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10
+        ],
+        "terminal_last": "2027-01-01T01:00:00+08:00"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.nanjing.gov.cn/njsjtysj/202612/t20261225_6075559.html",
+          "publisher": "南京市交通运输局",
+          "tier": "S1",
+          "excerpt": "南京交通局跨年专项公告列绕行线路、临时撤站、延时地铁及动态限流。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "control_start",
+        "affected",
+        "extended_lines",
+        "terminal_last"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.nanjing-y22-window",
+      "domain": "transport",
+      "subtopic": "night_bus",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "凌晨从小行小区坐 Y22，05:30 是哪头的时间",
+      "title_en": "Y22 before dawn, which end runs to 05:30?",
+      "summary_zh": "2026 年 11 月 6 日起，南京 Y22 小行小区列 22:10 至次日 04:20，生建列 23:10 至次日 05:30。凌晨从小行出发不能用生建的末班。",
+      "summary_en": "From 6 November 2026 the Y22 timetable lists 22:10–04:20 from Xiaoxing Community and 23:10–05:30 from Shengjian. The later finish applies to the Shengjian end.",
+      "applicability": {
+        "who": "从小行小区或生建搭夜车的人",
+        "when": "午夜至天亮前",
+        "conditions": [
+          "Y22 起点发车口径"
+        ],
+        "limitations": [
+          "中途站须另外核对到站时间，不能假定末班后仍有同向车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "过零点先看实际日期和前一晚起点时段。",
+        "若从小行小区出发时已过次日04:20，另查日班车或其他交通。05:30是从生建出发的末班时间。"
+      ],
+      "actionable_steps_en": [
+        "Match your calendar date to the previous evening’s departure window.",
+        "After 04:20 at Xiaoxing check a daytime service or another ride. The reverse timetable does not extend your window."
+      ],
+      "pitfalls_or_warnings": [
+        "中途站须另外核对到站时间，不能假定末班后仍有同向车。"
+      ],
+      "structured_facts": {
+        "route": "Y22",
+        "from_xiaoxing": [
+          "22:10",
+          "04:20"
+        ],
+        "from_shengjian": [
+          "23:10",
+          "05:30"
+        ],
+        "end_day_offset": 1,
+        "effective": "2026-11-06"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.nanjing.gov.cn/njsjtysj/202611/t20261103_6031250.html",
+          "publisher": "南京市交通运输局",
+          "tier": "S1",
+          "excerpt": "交通局公告将Y22两头首发提前并分别列明末班。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "from_xiaoxing",
+        "from_shengjian"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.suzhou-night2-retired",
+      "domain": "transport",
+      "subtopic": "late_station_pickup",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "苏州站晚到去平江路，夜 2 路已经停运",
+      "title_en": "Late at Suzhou Station for Pingjiang Road, Night 2 has been withdrawn",
+      "summary_zh": "苏州交通局自 2026 年 6 月 16 日终止夜 2 路，原线经苏州站北广场、相门（平江路南）。错过地铁可查北广场地下出租车点。网约车点则分北广场地面东侧、南广场地面东侧和南广场地下。",
+      "summary_en": "Suzhou withdrew Night 2 on 16 June 2026. It had served the station’s North Square and Xiangmen by Pingjiang Road. After the metro check taxis below North Square. Booked cars use the east side at street level of either square or underground at South Square.",
+      "applicability": {
+        "who": "夜抵苏州站后往相门的旅客",
+        "when": "错过地铁后",
+        "conditions": [
+          "苏州站，非苏州北站"
+        ],
+        "limitations": [
+          "停运不代表全部地面交通停运。不同上客点不能互相代用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不要再按旧图等夜 2。找出租车走北广场地下。",
+        "使用网约车时向司机确认广场和楼层，按现场屏幕核对车牌。"
+      ],
+      "actionable_steps_en": [
+        "Skip the old Night 2 stop and follow North Square taxi signs downstairs.",
+        "For a booked car confirm both square and level and match the plate on the display."
+      ],
+      "pitfalls_or_warnings": [
+        "停运不代表全部地面交通停运。不同上客点不能互相代用。"
+      ],
+      "structured_facts": {
+        "station": "苏州站",
+        "withdrawn": "夜2",
+        "effective": "2026-06-16",
+        "taxi": "北广场地下",
+        "pickup": [
+          "北广场地面东侧",
+          "南广场地面东侧",
+          "南广场地下"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtj.suzhou.gov.cn/szjt/gongshi/202605/8599ddfd60c04dac8a1f43a499f2bfe4.shtml",
+          "publisher": "苏州市交通运输局",
+          "tier": "S1",
+          "excerpt": "苏州市交通运输局列夜2停止日期与原经停站。"
+        },
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202604/568a4eac0636443c968cfc195b9a3e29.shtml",
+          "publisher": "苏州市人民政府·苏州站出行指南",
+          "tier": "S1",
+          "excerpt": "苏州站出行指南列巡游车候车区、三处网约车上客点和车牌屏。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "withdrawn",
+        "taxi",
+        "pickup"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.suzhoubei-night4-p4",
+      "domain": "transport",
+      "subtopic": "late_station_pickup",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "苏州北站深夜换站，夜 4 路和 P4 都容易找错",
+      "title_en": "Suzhou North after Night 4, why P4 is not your pickup bay",
+      "summary_zh": "原接苏州北站和苏州站北广场的夜 4 路自 2026 年 6 月 17 日终止。苏州北站扩建期指引将 P4 列为网约车蓄车场，乘客按订单去站内 A1 至 C2 上客点。",
+      "summary_en": "Night 4 between Suzhou North and the north square of Suzhou Railway Station ended on 17 June 2026. The construction guide lists P4 as the driver holding lot. Riders use the assigned bay in the A1–C2 pickup area.",
+      "applicability": {
+        "who": "深夜到苏州北站再换去苏州站的人",
+        "when": "已过轨道运营时段",
+        "conditions": [
+          "苏州北站扩建期，按当晚现场分流"
+        ],
+        "limitations": [
+          "施工指引可能变化。P4 是车辆候单场，不能让乘客自行进入找车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对起点是高铁苏州北站，目的地是苏州站。",
+        "按订单复核站内上车编号。亲友自驾接站按 P1、P2、P3 社会停车场指示。"
+      ],
+      "actionable_steps_en": [
+        "Confirm departure from Suzhou North and destination Suzhou Railway Station.",
+        "Match the assigned passenger bay to current signs. For a private pickup check public car parks P1, P2 or P3."
+      ],
+      "pitfalls_or_warnings": [
+        "施工指引可能变化。P4 是车辆候单场，不能让乘客自行进入找车。"
+      ],
+      "structured_facts": {
+        "origin": "苏州北站",
+        "to": "苏州站",
+        "withdrawn": "夜4",
+        "effective": "2026-06-17",
+        "holding": "P4",
+        "pickup": "A1–C2",
+        "private": [
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://jtj.suzhou.gov.cn/szjt/gongshi/202605/f75488c4ef9c4409921c6683c9c7bacf.shtml",
+          "publisher": "苏州市交通运输局",
+          "tier": "S1",
+          "excerpt": "夜4停运公告列原线连接两座车站。"
+        },
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/dstx/202502/14b7c73e1a894827984bd256f697cac4.shtml",
+          "publisher": "苏州市人民政府·苏州北站施工接驳指南",
+          "tier": "S1",
+          "excerpt": "扩建指引明确P4蓄车、站内接客与社会车辆停车区分工。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "holding",
+        "pickup",
+        "private"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.quanzhou-xiaobai-cutoff",
+      "domain": "transport",
+      "subtopic": "night_bus",
+      "cities": [
+        "quanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "泉州古城小白收车后，23:40 还能在哪等",
+      "title_en": "Quanzhou Old Town, is 23:40 a Xiaobai departure?",
+      "summary_zh": "交通局列古城小白日常至 22:00，重大节假日曾延至 22:30。23:40 是部分夜间公交的最晚口径。新华北路管控时可核对中闽百汇港湾式停靠点的网约车安排。",
+      "summary_en": "Quanzhou lists ordinary Xiaobai service until 22:00 with some major holiday extensions to 22:30. The 23:40 figure covers selected night buses. During controls on Xinhua North Road check the Zhongmin Baihui bay for ride pickups.",
+      "applicability": {
+        "who": "夜游泉州古城的旅客",
+        "when": "小白收车或道路管控时",
+        "conditions": [
+          "以当日公告和允许上车的路段为准"
+        ],
+        "limitations": [
+          "不能将重大节假日延时当作普通周末承诺，也不能保证每条公交到23:40。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实当晚小白是否延时，若已结束按具体公交站牌查夜班。",
+        "叫车遇新华北路管制时，先问中闽百汇停靠点是否开放，确认订单允许上车处。"
+      ],
+      "actionable_steps_en": [
+        "Check for an extension and then a specific night bus serving your stop.",
+        "If booking a car during restrictions, confirm whether the Zhongmin Baihui bay is active and use the permitted pickup point."
+      ],
+      "pitfalls_or_warnings": [
+        "不能将重大节假日延时当作普通周末承诺，也不能保证每条公交到23:40。"
+      ],
+      "structured_facts": {
+        "service": "古城小白",
+        "ordinary_end": "22:00",
+        "major_holiday_example": "22:30",
+        "other_bus_latest_example": "23:40",
+        "controlled_area_pickup": "新华北路中闽百汇港湾式停靠点"
+      },
+      "sources": [
+        {
+          "url": "https://jtj.quanzhou.gov.cn/zfxxgkzl/xxgkml/rddbjy/zxta/202605/t20260512_3291023.htm",
+          "publisher": "泉州市交通运输局",
+          "tier": "S1",
+          "excerpt": "市交通运输局明确区分小白日常、重大节假日与部分公交最晚服务。"
+        },
+        {
+          "url": "https://gaj.quanzhou.gov.cn/zwgk/zfxxgkzl/fdzdgknr/qtyzdgkxx/202506/t20250627_3183642.htm",
+          "publisher": "泉州市公安局",
+          "tier": "S1",
+          "excerpt": "公安局答复说明新华北路节假日动态管控时网约车指引位置。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ordinary_end",
+        "major_holiday_example",
+        "controlled_area_pickup"
+      ]
+    },
+    {
+      "id": "cdx_t9.transport.hgh-yiwu-december",
+      "domain": "transport",
+      "subtopic": "limited_service_notice",
+      "cities": [
+        "hangzhou",
+        "yiwu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-01",
+      "update_cadence": "event_driven",
+      "title_zh": "杭州机场去义乌，12 月底的 21 点班次还能坐吗",
+      "title_en": "Hangzhou Airport to Yiwu, check the December suspension before relying on 21:00",
+      "summary_zh": "机场至义乌班线公告 2026 年 12 月 17 至 31 日临时停开 21:00。表中此前一班为 20:30，终点义乌商贸城客运中心。机场往武林门的晚车仅供改在杭州市区落脚时查询。",
+      "summary_en": "The airport suspended the 21:00 Yiwu coach from 17 through 31 December 2026. The previous listed departure is 20:30 to Yiwu Trade City Coach Center. If staying in Hangzhou instead, check the separate Wulinmen night service.",
+      "applicability": {
+        "who": "需要从萧山机场连夜去义乌的人",
+        "when": "2026年12月17日至31日期间",
+        "conditions": [
+          "仅机场往义乌方向，按实际乘车日复核"
+        ],
+        "limitations": [
+          "武林门线不直达义乌，未核实当天其余车次余票或次日复班。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "取完行李看能否赶上 20:30，并向客运站确认。",
+        "错过后先查可售的下一班。若决定留杭，另问武林门线，跨日重核班表。"
+      ],
+      "actionable_steps_en": [
+        "Check if you can reach the 20:30 coach after baggage claim and confirm it at the bus station.",
+        "If too late, check the next bookable departure. For a night in Hangzhou ask about Wulinmen. Recheck the timetable after midnight."
+      ],
+      "pitfalls_or_warnings": [
+        "武林门线不直达义乌，未核实当天其余车次余票或次日复班。"
+      ],
+      "structured_facts": {
+        "route": "杭州机场至义乌商贸城客运中心",
+        "suspended": "21:00",
+        "dates": [
+          "2026-12-17",
+          "2026-12-31"
+        ],
+        "preceding": "20:30",
+        "city_alternative": "武林门"
+      },
+      "sources": [
+        {
+          "url": "https://www.hzairport.com/guide/",
+          "publisher": "杭州萧山国际机场汽车客运站",
+          "tier": "S1",
+          "excerpt": "机场义乌时刻表保留21点行，备注明确限期停开，另列武林门夜车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "dates",
+        "suspended",
+        "preceding"
+      ]
+    }
+  ]
+}
