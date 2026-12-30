@@ -1,0 +1,1506 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "audio-guide-w3-macau",
+  "city": "macau",
+  "city_zh": "澳门",
+  "city_en": "Macau",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide authored for Go2China. Museum admission tickets, bus/LRT fares, and food purchases are NOT included, and zero third-party partner, commission, or casino links appear anywhere in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含澳门博物馆门票、公交轻轨车费或餐饮消费，严格遵守商业中立原则，零合作返佣、代理购票及博彩推广外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_mo_historic_centre",
+      "title_zh": "澳门历史城区 UNESCO 世遗漫步：大三巴、议事亭至妈阁庙",
+      "title_en": "Historic Centre of Macao UNESCO Walk: St. Paul's to A-Ma Temple",
+      "subtitle_zh": "贯通 2005 年列入世界遗产的核心历史轴线，从大三巴牌坊、哪吒庙与大炮台下坡漫步议事亭前地、岗顶剧院、郑家大屋与港务局大楼，直抵 1488 年妈阁庙",
+      "subtitle_en": "Follow Macao's UNESCO World Heritage spine downhill from Ruins of St. Paul's and Mount Fortress across Senado Square, Dom Pedro V Theatre, and Mandarin's House to 1488 A-Ma Temple.",
+      "primary_place_id": "pl_mo_ruins_of_st_paul",
+      "official_only_venue": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含任何场馆门票或合作外链。大三巴牌坊、议事亭前地、大炮台花园、玫瑰堂、郑家大屋及妈阁庙均免费开放；进入澳门博物馆内部展厅须经官方票务渠道购票。",
+      "ticket_notice_en": "Independent GPS audio guide only — no museum admission or partner links are included. Ruins of St. Paul's, Senado Square, Mount Fortress terrace, St. Dominic's, Mandarin's House, and A-Ma Temple are free; Macao Museum interior requires official admission.",
+      "recommended_duration_min": 180,
+      "walking_distance_km": 3.4,
+      "mobility_mode": "walking",
+      "difficulty": "moderate",
+      "start_point_zh": "大三巴牌坊耶稣会纪念广场石阶下",
+      "start_point_en": "Company of Jesus Square beneath the Ruins of St. Paul's",
+      "end_point_zh": "妈阁庙前地与 1488 年妈阁古庙山门",
+      "end_point_en": "Barra Square & 1488 A-Ma Temple Main Pavilion",
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1110/",
+        "https://www.wh.mo/en/content/visitor/",
+        "https://www.wh.mo/en/site/detail/18",
+        "https://www.wh.mo/en/site/detail/1"
+      ],
+      "city": "macau",
+      "partner_links": false,
+      "ticket_included": false,
+      "waypoint_count": 10,
+      "total_audio_sec": 1052
+    },
+    {
+      "tour_id": "tour_mo_taipa_coloane",
+      "title_zh": "氹仔官也街与路环渔村：离岛葡韵、土生文化与安德鲁蛋挞传奇",
+      "title_en": "Taipa Village & Coloane: Island Heritage, Macanese Fusion & Coastal Calm",
+      "subtitle_zh": "从 1921 年薄荷绿龙环葡韵别墅与嘉模圣母堂走入 115 米官也街与北帝古庙，再乘巴士南下路环渔村，探访圣方济各圣堂、谭公庙鲸骨龙舟与 1989 年安德鲁蛋挞原点",
+      "subtitle_en": "Stroll past 1921 mint-green Taipa Houses, Our Lady of Carmel, bustling Rua do Cunha, and Pak Tai Temple before hopping south to tranquil Coloane's coastal chapel, Tam Kong Temple, and Lord Stow's.",
+      "primary_place_id": "pl_mo_taipa_village_cunha",
+      "official_only_venue": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含公交车费、餐厅餐饮或手信消费。龙环葡韵、官也街、北帝庙、路环圣方济各圣堂及谭公庙均为免费开放公共文化地标；往返氹仔与路环可乘澳门官方公共巴士。",
+      "ticket_notice_en": "Independent GPS audio guide only — public bus fares and food purchases are NOT included, with zero commercial links. Taipa Houses grounds, Rua do Cunha, Pak Tai Temple, St. Francis Xavier Chapel, and Tam Kong Temple are free heritage landmarks.",
+      "recommended_duration_min": 165,
+      "walking_distance_km": 3.0,
+      "mobility_mode": "walking_plus_transit",
+      "difficulty": "easy",
+      "start_point_zh": "氹仔龙环葡韵住宅式博物馆（海边马路）",
+      "start_point_en": "Taipa Houses–Museum (Avenida da Praia, Taipa)",
+      "end_point_zh": "路环市区打缆街安德鲁饼店总店与海滨广场",
+      "end_point_en": "Lord Stow's Bakery Original & Coloane Village Square",
+      "official_sources": [
+        "https://www.macaotourism.gov.mo/en/sightseeing/museums-and-galleries/taipa-houses",
+        "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/",
+        "https://www.macaotourism.gov.mo/en/sightseeing/churches/chapel-of-st-francis-xavier",
+        "https://www.macaotourism.gov.mo/en/sightseeing/temples/tam-kong-temple"
+      ],
+      "city": "macau",
+      "partner_links": false,
+      "ticket_included": false,
+      "waypoint_count": 8,
+      "total_audio_sec": 837
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.macau.historic_centre.01_ruins_of_st_paul",
+      "waypoint_id": "wp_mo_hc_01",
+      "tour_id": "tour_mo_historic_centre",
+      "domain": "audio_guides",
+      "subtopic": "ruins_of_st_paul_baroque_facade",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 1,
+      "place_id": "pl_mo_ruins_of_st_paul",
+      "candidate_place_id": null,
+      "title_zh": "大三巴牌坊：圣保禄学院与远东巴洛克石雕史诗",
+      "title_en": "Ruins of St. Paul's: Granite Sermon of East and West",
+      "summary_zh": "仰望 1602 至 1640 年建造、1835 年大火后独存的天主之母教堂花岗岩前壁，细读中式石狮、菊花、中文铭刻与葡国帆船浮雕。",
+      "summary_en": "Decode the five-tiered carved granite facade of 1602-1640 St. Paul's, where European Baroque orders meet Chinese characters, lions, and Japanese chrysanthemums.",
+      "coordinates": {
+        "lat": 22.197468,
+        "lng": 113.54086,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1551411"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "站在耶稣会纪念广场六十八级花岗岩石阶中段，正对五层宏伟石雕前壁仰望收听，之后可绕至牌坊背面参观遗址。",
+      "walking_cue_en": "Pause midway up the sixty-eight granite steps of Company of Jesus Square, facing the towering five-tiered stone facade of the Ruins of St. Paul's.",
+      "script_en": "Welcome to the Historic Centre of Macao—inscribed as a UNESCO World Heritage Site in 2005 for preserving the longest-lasting living encounter between Chinese and Western civilizations anywhere in Asia. Rising dramatically atop sixty-eight granite steps stands Macao's supreme icon: the Ruins of St. Paul's. Locals call it Dai Saam Ba because the lone wall resembles a traditional Chinese memorial archway, yet it is actually the surviving southern granite facade of the grand Church of Mater Dei, constructed between 1602 and 1640 beside St. Paul's College—the very first Western-style university in the Far East. Tragedy struck in January 1835, when a fierce fire ignited in the college kitchen during a gale, devouring the wooden roof and nave while miraculously leaving this towering stone billboard standing against the sky. Designed by Italian Jesuit priest Carlo Spinola and hand-carved by local Chinese artisans working alongside exiled Japanese Christian stonecutters, the facade reads like an illustrated stone sermon spanning five ascending tiers. Don't just snap a quick selfie—read the hidden East-West dialogue carved right into the granite! Above classical Ionic and Corinthian columns sit bronze statues of Jesuit saints, yet look closely at the third and fourth tiers: you will spot Chinese guardian lions, Japanese chrysanthemum blossoms, a Portuguese trading carrack sailing across stylized waves, a skeleton and a seven-headed hydra, and crisp Chinese characters warning against temptation. Step behind the facade afterward to peek down into the quiet underground Museum of Sacred Art and Crypt, then walk just twenty meters left to witness Macao's most astonishing cultural contrast.",
+      "script_zh": "欢迎踏入二零零五年列入联合国教科文组织《世界遗产名录》的澳门历史城区——这里完整保存着东西方文明在亚洲持续最久、最和谐的日常对话。矗立在六十八级花岗岩石阶之上的，便是澳门最具代表性的地标大三巴牌坊。广东话把“圣保禄”音译为“三巴”，因独存的宏伟石壁酷似中国传统牌坊而得名，它其实是建于一六零二至一六四零年间的圣保禄学院天主之母教堂正立面，而紧邻的圣保禄学院更是远东第一所西式大学。一八三五年一月一场强风助燃的大火焚毁了木构教堂与学院，唯独这座坚固的花岗岩前壁奇迹般屹立至今。前壁由意大利耶稣会士斯皮诺拉神父构图，交由中国本地石匠与流亡澳门的日本工匠联手雕琢，五层结构宛如一部摊开在天空下的石雕史诗。细看古典列柱与青铜圣像之间藏着多少东方密码：传统中式石狮、日本菊花纹饰、乘风破浪的葡国帆船、七头怪兽与工整中文劝世铭文竟同处一壁。听完可绕到牌坊后方探望天主教艺术博物馆与墓室，随后向左走仅二十步，迎接澳门最动人的信仰比邻。",
+      "insider_fact_or_story_en": "Carved between 1602 and 1640 by Chinese craftsmen and Japanese Christian exiles, the facade of Mater Dei uniquely weaves Chinese characters, guardian lions, and chrysanthemums into European Baroque masonry.",
+      "family_kid_hook_en": "Play an architectural treasure hunt up the five stone stories—can kids spot a sailing ship, stone flowers, a winged angel, and tiny Chinese characters hidden among the statues?",
+      "photo_spot_tip_en": "Arrive before 08:30 for clean, uncrowded steps, or walk halfway up the left-hand sloped alley of Travessa da Paixão (Love Lane) for pastel facades framing the stone ruins.",
+      "applicability": {
+        "who": "All Macao visitors, UNESCO heritage enthusiasts, and cultural history walkers",
+        "when": "Early morning (07:30-09:00) for serene lighting and minimal crowds, or evening floodlit atmosphere",
+        "conditions": [
+          "Outdoor facade, grand staircase, and rear Crypt & Museum of Sacred Art are free to visit",
+          "Step-free ramp access is available via the side lane adjacent to Na Tcha Temple"
+        ],
+        "limitations": [
+          "Audio guide only; check wh.mo for rear Crypt Tuesday afternoon closure or holiday schedules",
+          "Watch your footing on smooth worn granite steps during wet weather"
+        ]
+      },
+      "official_sources": [
+        "https://www.wh.mo/en/site/detail/18",
+        "https://whc.unesco.org/en/list/1110/",
+        "https://www.wh.mo/en/content/visitor/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wh.mo/en/site/detail/18",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for the Ruins of St. Paul's College and Church of Mater Dei (1602-1640, fire 1835)."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1110/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1110: The Historic Centre of Macao (inscribed 2005), 22 buildings and 8 squares documenting East-West exchange."
+        },
+        {
+          "url": "https://www.wh.mo/en/content/visitor/",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official Historic Centre of Macao visitor guide published by the Cultural Affairs Bureau (Instituto Cultural)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.historic_centre.02_na_tcha_old_city_wall",
+      "waypoint_id": "wp_mo_hc_02",
+      "tour_id": "tour_mo_historic_centre",
+      "domain": "audio_guides",
+      "subtopic": "na_tcha_temple_chunambo_city_wall",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 2,
+      "place_id": "pl_mo_ruins_of_st_paul",
+      "candidate_place_id": null,
+      "title_zh": "哪吒庙与旧城墙遗址：中西信仰仅隔一墙",
+      "title_en": "Na Tcha Temple & Old City Walls: Coexistence in Stone",
+      "summary_zh": "紧贴大三巴左翼探访 1888 年小巧玲珑的哪吒古庙与 1569 年始筑的夯土牡蛎壳旧城墙，见证澳门独一无二的多元包容。",
+      "summary_en": "Step mere meters from the Jesuit facade to tiny 1888 Na Tcha Temple and a surviving slice of 16th-century chunambo city wall—Macao's emblem of religious harmony.",
+      "coordinates": {
+        "lat": 22.1977,
+        "lng": 113.540666,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q709079"
+      },
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 104,
+      "walking_cue_zh": "面向大三巴牌坊向左绕行二十米，停步在紧挨旧城墙残垣的灰瓦单进小庙——大三巴哪吒庙门前收听。",
+      "walking_cue_en": "Walk twenty meters left around the west corner of St. Paul's facade to stand beside the intimate gray-tiled pavilion of Na Tcha Temple and the weathered earthen wall beside it.",
+      "script_en": "Take twenty steps west of the monumental Jesuit facade, and you witness the single image that convinced UNESCO evaluators Macao is unlike anywhere else on Earth. Pressed almost shoulder-to-shoulder against the towering Catholic ruin sits a tiny, humble one-chamber Chinese folk shrine: Na Tcha Temple. Built in 1888 during a frightening outbreak of plague in the neighborhood, local Chinese residents prayed to Na Tcha—the fiery, fearless boy-deity of Chinese mythology who rides wind-and-fire wheels—to halt the epidemic, erecting this delicate gray-brick sanctuary with sweeping upturned eaves and bright ceramic roof figures right next to St. Paul's. Notice how quiet, modest, and confident it feels: neither monument tries to erase or overshadow the other. Just steps behind the temple runs an even older, rougher ribbon of weathered tan earth rising about five meters tall—a rare surviving fragment of Macao's Old City Walls. Originally started by the Portuguese in 1569 and rebuilt in 1632 to protect the peninsula's northern flank, this sturdy fortification was NOT carved from imported stone. Instead, builders used a classic southern Chinese technique called chunambo: rammed layers of local clay, sand, rice straw, crushed oyster shells, and lime pounded rock-hard inside wooden frames until it weathered storms and cannon fire for four centuries! Look closely at the textured surface and you can actually spot tiny pale shell fragments embedded in the compacted soil. From this intimate cultural borderland, follow the shaded path climbing slightly east onto the cannon-lined ramparts of Mount Fortress.",
+      "script_zh": "从雄伟的天主教堂遗址向左跨出短短二十步，眼前这一幕足以让你瞬间明白为什么联合国教科文组织专家对澳门赞叹不已。紧贴巴洛克巨型花岗岩石壁侧翼，竟安然坐落着一座小巧素雅、仅有一间正殿的传统中式庙宇——大三巴哪吒庙。它建于清光绪十四年（一八八八年），当时周边街区鼠疫横行，坊众祈求神通广大、脚踏风火轮的少年神明哪吒驱邪庇佑，便在大三巴脚下筑起青砖灰瓦、飞檐灵动的古庙，香火绵延至今。宏伟天主遗址与朴素民间神祠零距离共处，彼此不掩锋芒、相安百年，堪称澳门中西信仰多元包容最生动的注脚。庙旁紧连着一道长约十八米、高约五米、泛着浅褐土色的沧桑残墙，这便是始筑于一五六九年、一六三二年重修的澳门旧城墙遗址。凑近细看斑驳墙体肌理，它并非石块堆砌，而是采用本地泥土、细沙、稻草、石灰与碎牡蛎壳装入木模层层夯实的传统“蚝壳夯土”工艺筑成，坚硬耐久、能抵四百年台风暴雨与炮火侵袭，仔细辨认还能瞧见嵌在土层中的点点白贝碎屑。带着这份惊奇，顺大三巴右侧林荫缓坡登上大炮台吧。",
+      "insider_fact_or_story_en": "Macao's surviving Old City Wall beside 1888 Na Tcha Temple was built using 'chunambo'—compacted clay, sand, rice straw, lime, and crushed oyster shells rammed hard enough to endure four centuries.",
+      "family_kid_hook_en": "Let kids look closely (without picking!) at the beige Old City Wall to spot tiny crushed sea shells mixed into the ancient mud-brick recipe, then find the boy-hero Na Tcha's colorful temple roof right next door!",
+      "photo_spot_tip_en": "Stand slightly northwest of Na Tcha Temple to align its curved traditional Chinese tiled eaves cleanly in the foreground with the soaring Baroque granite peak of St. Paul's behind.",
+      "applicability": {
+        "who": "All Historic Centre walkers and cultural heritage enthusiasts",
+        "when": "Daylight hours for both the temple interior and adjacent Na Tcha Exhibition Room",
+        "conditions": [
+          "Completely free UNESCO World Heritage monuments",
+          "Quiet, shaded corner providing welcome respite from crowds on St. Paul's main steps"
+        ],
+        "limitations": [
+          "Do not touch or scrape the fragile ancient chunambo Old City Wall surface",
+          "Audio guide only; respect local incense offerings inside Na Tcha Temple"
+        ]
+      },
+      "official_sources": [
+        "https://www.wh.mo/en/site/detail/19",
+        "https://www.wh.mo/en/site/detail/20",
+        "https://whc.unesco.org/en/list/1110/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wh.mo/en/site/detail/19",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for Na Tcha Temple (1888) standing immediately adjacent to the Ruins of St. Paul's."
+        },
+        {
+          "url": "https://www.wh.mo/en/site/detail/20",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for the Old City Walls section constructed from traditional compacted chunambo."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1110/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1110: The Historic Centre of Macao (inscribed 2005), 22 buildings and 8 squares documenting East-West exchange."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.historic_centre.03_mount_fortress_museum",
+      "waypoint_id": "wp_mo_hc_03",
+      "tour_id": "tour_mo_historic_centre",
+      "domain": "audio_guides",
+      "subtopic": "mount_fortress_1622_macao_museum",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 3,
+      "place_id": "pl_mo_macao_museum_mount_fortress",
+      "candidate_place_id": null,
+      "title_zh": "大炮台与澳门博物馆：1622 年炮声与山顶三层历史",
+      "title_en": "Mount Fortress & Macao Museum: 1622 Cannon Lore",
+      "summary_zh": "登上 1617 至 1626 年耶稣会修筑的军事堡垒，重温 1622 年一炮击退荷兰舰队的传奇，领略隐入堡垒内部的澳门博物馆巧思。",
+      "summary_en": "Climb to 1617-1626 Fortaleza do Monte to relive the decisive 1622 cannon shot against Dutch invaders and explore the museum discreetly tucked inside the hilltop bastion.",
+      "coordinates": {
+        "lat": 22.196944,
+        "lng": 113.542222,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q838085"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "可经大三巴右侧绿荫斜道或澳门博物馆室内扶梯登上大炮台花园顶层，站在面朝新葡京莲花大楼的古铁炮旁收听。",
+      "walking_cue_en": "Ascend via the shaded ramp or indoor escalators to the top garden terrace of Mount Fortress, pausing beside the black cast-iron cannons aimed toward the glittering peninsula skyline.",
+      "script_en": "Catch your breath atop Mount Hill—fifty-two meters above sea level—and walk along the thick trapezoidal stone ramparts of Fortaleza do Monte, Mount Fortress. Built between 1617 and 1626 originally by the Jesuits to defend St. Paul's College before being transferred to the Portuguese Governor as Macao's principal military citadel, this massive bastion once stored two full years of ammunition, rainwater cisterns, and provisions to survive an extended siege. And on June twenty-fourth, 1622, its guns changed Asian maritime history in a single afternoon! That morning, a formidable fleet of Dutch East India Company warships landed hundreds of armed soldiers on Cacilhas beach determined to seize Portugal's lucrative China-Japan silk-and-silver trade hub. Vastly outnumbered, Macao's defenders—Portuguese soldiers, African slaves, Chinese residents, and even Jesuit priests—rallied on this exact ridge. According to local chronicles, an Italian Jesuit mathematician named Father Giacomo Rho calculated the elevation and fired a single cannonball from these ramparts that scored a direct hit on the Dutch gunpowder wagon below, triggering a massive explosion that sent the invading force fleeing back to their ships! Today, thirty-two silent cast-iron cannons line the peaceful banyan-shaded parapet, pointing playfully right at the glowing golden lotus spire of modern Grand Lisboa across the rooftops. Beneath your shoes sits an architectural masterstroke: opened in 1998, the three-story Macao Museum was excavated cleanly inside the existing fortress shell so it never disrupted the seventeenth-century silhouette. Step inside if you have an hour, or descend the stone stairs south toward cheerful St. Dominic's Square.",
+      "script_zh": "乘电梯或沿着绿荫石道登上五十二米高的大炮台山顶，眼前厚实的梯形石墙与列阵古炮，便是建于一六一七至一六二六年间的澳门防御核心——大炮台。它最初由耶稣会修筑以护卫山脚的圣保禄学院，后由澳葡总督接管，堡内曾建有足以支撑两年围城的军火库、兵营与蓄水池。一六二二年六月二十四日，这里轰出改写远东航运史的关键一炮：当时荷兰东印度公司率领庞大舰队强行登陆澳门，企图夺取中葡日丝银贸易枢纽。兵力悬殊之下，守军、市民、奴隶与传教士齐聚高地，史载意大利耶稣会数学家罗雅谷神父精准测算仰角，从大炮台发射一发炮弹不偏不倚击中荷军火药车，引发剧烈爆炸，迫使侵略者仓皇撤退！如今三十二门铸铁古炮化作静谧树荫下的历史雕塑，炮口恰巧直指远处金光闪耀的新葡京莲花塔楼，古今同框极具戏剧张力。更妙的是你脚下隐藏着一九九八年落成的三层澳门博物馆——建筑师将展馆巧妙嵌入古堡腹地，丝毫未破坏十七世纪轮廓。若时间充裕不妨入馆细览，或拾级南下直奔鹅黄明媚的玫瑰圣母堂。",
+      "insider_fact_or_story_en": "During the Dutch invasion of June 24, 1622, a single calculated cannon shot from Mount Fortress struck the invaders' gunpowder cart, routing the Dutch fleet and securing Macao's maritime fate.",
+      "family_kid_hook_en": "Point out how one antique black iron cannon aims directly at the giant golden flower-shaped skyscraper downtown—ask kids to imagine 17th-century lookout guards spotting wooden sailing ships out on the bay!",
+      "photo_spot_tip_en": "Use the barrel of the southwest-facing cast-iron cannon as a bold leading line pointing directly across old tiled roofs toward the gleaming golden lotus spire of Grand Lisboa.",
+      "applicability": {
+        "who": "All historic walkers, families, and panoramic photographers",
+        "when": "Mount Fortress garden terrace opens daily from early morning to evening; Macao Museum closes Mondays",
+        "conditions": [
+          "Mount Fortress open-air ramparts and escalators up from St. Paul's side are completely free",
+          "Macao Museum interior exhibition halls require a modest official ticket (verify free-entry dates on macaumuseum.gov.mo)"
+        ],
+        "limitations": [
+          "Audio guide only; Macao Museum admission is NOT included",
+          "Do not climb onto historic cannon barrels or outer rampart walls"
+        ]
+      },
+      "official_sources": [
+        "https://www.wh.mo/en/site/detail/21",
+        "https://www.macaumuseum.gov.mo/en/visit/access",
+        "https://whc.unesco.org/en/list/1110/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wh.mo/en/site/detail/21",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for Mount Fortress (1617-1626), historic hilltop defense bastion repelling the 1622 Dutch attack."
+        },
+        {
+          "url": "https://www.macaumuseum.gov.mo/en/visit/access",
+          "publisher": "Macao Museum, Cultural Affairs Bureau",
+          "tier": "S1",
+          "excerpt": "Official Macao Museum visitor portal detailing the museum integrated within Mount Fortress."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1110/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1110: The Historic Centre of Macao (inscribed 2005), 22 buildings and 8 squares documenting East-West exchange."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.historic_centre.04_st_dominics_church",
+      "waypoint_id": "wp_mo_hc_04",
+      "tour_id": "tour_mo_historic_centre",
+      "domain": "audio_guides",
+      "subtopic": "st_dominics_church_baroque_macao",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 4,
+      "place_id": "pl_mo_senado_square",
+      "candidate_place_id": null,
+      "title_zh": "玫瑰圣母堂与板樟堂前地：鹅黄巴洛克与百年圣物",
+      "title_en": "St. Dominic's Church: Yellow Baroque & Press History",
+      "summary_zh": "驻足 1587 年西班牙多明我会士始建的鹅黄白框巴洛克教堂前，解锁“板樟堂”俗名由来、中国首份葡文报刊与钟楼圣物宝库。",
+      "summary_en": "Admire the cream-yellow 1587 Baroque facade of St. Dominic's Church, site of China's first Portuguese newspaper and a three-story bell-tower sacred art gallery.",
+      "coordinates": {
+        "lat": 22.194681,
+        "lng": 113.540412,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q4130614"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 104,
+      "walking_cue_zh": "沿大三巴街手信老街缓步下坡进入板樟堂前地，停步在鹅黄色墙面、白色灰塑与深绿百叶窗的玫瑰圣母堂正门前。",
+      "walking_cue_en": "Stroll downhill along Rua de São Paulo into lively St. Dominic's Square, pausing before the sunny ochre-yellow facade and green louvered shutters of St. Dominic's Church.",
+      "script_en": "As you descend from St. Paul's past fragrant almond-cake bakeries and sizzling pork-jerky shops, the bustling lane opens onto St. Dominic's Square—and a burst of tropical sunshine rendered in stucco. Standing gracefully before you is St. Dominic's Church, locally nicknamed Baan Jeung Tong—literally 'Wooden Plank Hall'—because when three Spanish Dominican friars arrived here from Acapulco, Mexico in 1587, they hastily built the original chapel out of wooden boards before later rebuilding it in brick and plaster! Look closely at the joyous Baroque facade: creamy ochre-yellow walls accented by crisp white Corinthian pilasters, scrolled pediments, and bright emerald-green wooden louvered shutters designed specifically to let cooling Pearl River breezes slip inside while blocking blinding subtropical glare. This peaceful sanctuary also holds a surprising milestone in Chinese publishing history: in September 1822, the very first Portuguese-language newspaper ever printed on Chinese soil, A Abelha da China—'The Bee of China'—rolled off a printing press inside this church complex! If the heavy timber doors stand open during daytime hours, step quietly inside to gaze up at the vaulted cream ceiling and soaring gilded high altar dedicated to Our Lady of the Rosary, then climb the narrow wooden stairs at the rear into the three-story bell tower housing the Treasure of Sacred Art—a free museum displaying three hundred seventeenth- to nineteenth-century ivory carvings, silver chalices, and embroidered liturgical robes. Ready for Macao's grand civic salon? Walk straight ahead into the famous rippling waves of Senado Square.",
+      "script_zh": "沿着飘满炭烧杏仁饼与现烤猪肉脯焦香的大三巴街缓步下坡，热闹街市在板樟堂前地骤然明朗，一抹明媚柔和的鹅黄色巴洛克立面跃入眼帘——这便是玫瑰圣母堂。老澳门人几百年来习惯亲切地叫它“板樟堂”，源于一五八七年三位从墨西哥阿卡普尔科远渡而来的西班牙多明我会士最初仅以简陋木板搭起教堂，后来才逐步改建为今日典雅砖石建筑。细细端详教堂外观：温暖鹅黄墙体勾勒出洁白科林斯壁柱与流畅卷草山花，配以一排深绿色木质百叶窗，既保留浓厚伊比利亚南欧风情，又巧妙兼顾岭南通风遮阳的亚热带气候需求，让穿堂海风轻拂而过。鲜为人知的是，这座宁静教堂还诞生了中国报业史上的重要坐标——一八二二年九月，中国土地上第一份外文报纸、葡文《蜜蜂华报》正是在此印刷问世！若白天厚重木门敞开，不妨轻步入内仰望典雅木构拱顶与金色高坛，再绕至教堂后方登上三层钟楼，免费参观珍藏三百余件十七至十九世纪木雕圣像、银器与绣金祭衣的“圣物宝库”。走出教堂，脚下黑白波浪碎石已铺展至议事亭前地。",
+      "insider_fact_or_story_en": "Founded in 1587 by Dominican friars arriving from Acapulco, Mexico, St. Dominic's Church was originally built of timber planks—earning its Cantonese nickname 'Board Hall'—and printed China's first Portuguese newspaper in 1822.",
+      "family_kid_hook_en": "Ask kids to look closely at the bright green wooden window shutters and count how many arched windows and carved triangular gables decorate this cheerful yellow church!",
+      "photo_spot_tip_en": "Shoot from the south rim of St. Dominic's Square using a medium focal length to capture the symmetrical yellow facade rising right above the black-and-white wave cobblestones.",
+      "applicability": {
+        "who": "All Historic Centre walkers, religious art admirers, and architecture photographers",
+        "when": "Daytime hours for entering the nave and free Bell Tower Treasure of Sacred Art",
+        "conditions": [
+          "Free entry to both the church nave and rear bell-tower sacred art museum",
+          "Maintain respectful silence and remove hats inside the active sanctuary"
+        ],
+        "limitations": [
+          "Audio guide only; interior closes periodically for services or restoration notices posted by wh.mo",
+          "No flash photography inside the sanctuary or Treasure of Sacred Art"
+        ]
+      },
+      "official_sources": [
+        "https://www.wh.mo/en/site/detail/17",
+        "https://whc.unesco.org/en/list/1110/",
+        "https://www.wh.mo/en/content/visitor/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wh.mo/en/site/detail/17",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for St. Dominic's Church (founded 1587), Baroque landmark housing the Treasure of Sacred Art."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1110/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1110: The Historic Centre of Macao (inscribed 2005), 22 buildings and 8 squares documenting East-West exchange."
+        },
+        {
+          "url": "https://www.wh.mo/en/content/visitor/",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official Historic Centre of Macao visitor guide published by the Cultural Affairs Bureau (Instituto Cultural)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.historic_centre.05_senado_square_leal_senado",
+      "waypoint_id": "wp_mo_hc_05",
+      "tour_id": "tour_mo_historic_centre",
+      "domain": "audio_guides",
+      "subtopic": "senado_square_leal_senado_mercy",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 5,
+      "place_id": "pl_mo_senado_square",
+      "candidate_place_id": null,
+      "title_zh": "议事亭前地、仁慈堂与市政署大楼：葡式波浪碎石广场",
+      "title_en": "Senado Square, Holy House of Mercy & Leal Senado",
+      "summary_zh": "踏上黑白碎石铺就的波浪形葡国石广场，细赏 1569 年仁慈堂与 1784 年市政署大楼青花瓷砖长廊，读懂澳门百年城市客厅。",
+      "summary_en": "Walk across Lisbon-inspired wave-patterned basalt cobblestones linking the 1569 Holy House of Mercy with the 1784 Leal Senado civic hall and its blue azulejo courtyard.",
+      "coordinates": {
+        "lat": 22.193583,
+        "lng": 113.539667,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q837935"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 105,
+      "walking_cue_zh": "站在议事亭前地中央的黑白波浪石喷泉旁，东望雪白柱廊的仁慈堂大楼，西越新马路望向庄重典雅的市政署大楼。",
+      "walking_cue_en": "Stand beside the central fountain of Senado Square, glancing east at the crisp white arches of the Holy House of Mercy and across Avenida de Almeida Ribeiro toward the Leal Senado Building.",
+      "script_en": "Look right down beneath your feet: swirling ribbons of black basalt and pale white limestone ripple across an entire elongated plaza like ocean tides frozen in stone. Welcome to Largo do Senado—Senado Square—Macao's beloved urban living room for over four centuries. Paved in the 1990s by skilled Portuguese master craftsmen imported from Lisbon using traditional hand-laid calçada portuguesa, this lively wave motif honors Macao's maritime soul while framing a dazzling ring of pastel pink, mint, and ochre neoclassical shopfronts. Glance east at the immaculate white arched colonnade glowing beside the square: that is the Holy House of Mercy, founded in 1569 by Macao's first Catholic Bishop, Belchior Carneiro—making it the oldest Western-style charitable institution and hospital foundation in China, once caring for orphaned infants, widows, and shipwrecked sailors. Now look straight across busy Avenida de Almeida Ribeiro—San Ma Lo—to the dignified white-and-granite facade of the Former Leal Senado Building, completed in 1784 and still serving as the Municipal Affairs Bureau headquarters. The title 'Loyal Senate' was bestowed by Portugal's King John the Fourth in 1654 after Macao refused to lower the Portuguese flag during sixty years of Spanish crown union. Don't just admire it from outside: cross the avenue and duck right inside its cool ground-floor archway! Within seconds, street traffic vanishes beside exquisite blue-and-white Portuguese azulejo tile murals and a serene classical courtyard garden blooming with potted bougainvillea. Then exit south and climb a short cobblestoned hill toward China's oldest Western-style theater.",
+      "script_zh": "低下头看看脚下这片宛如海浪翻涌的黑白碎石地面吧——欢迎来到四百年来澳门当之无愧的城市客厅与节庆核心：议事亭前地。二十世纪九十年代，特区专门从葡萄牙里斯本请来传统石匠，以纯手工葡式碎石工艺，将黑色玄武岩与白色石灰石块细细拼嵌出奔腾波浪，致敬澳门因海而兴的百年身世。环顾四周粉红、薄荷与鹅黄交织的新古典主义骑楼商铺，东侧那座雪白双层圆拱柱廊格外夺目：它是由澳门首任天主教主教贾尼劳于一五六九年创立的仁慈堂大楼，也是中国境内历史最悠久的西式慈善与医疗救助机构，昔日专责救济孤儿、寡妇与遇险海员。视线越过车水马龙的新马路，正对面的白墙花岗岩大楼便是落成于一七八四年的前市政厅——今市政署大楼。一六五四年葡王曾赐予澳门议事会“忠诚议会”美誉，大楼至今依然履行市政服务功能。千万别只在门外拍照，过马路免费走进市政署大门：短短几步便能从喧嚣步入铺满蓝白葡国青花瓷砖的清凉门厅，以及九重葛盛放的典雅后花园。随后出大门右转沿东方斜巷拾级而上，前往中国第一座西式剧院。",
+      "insider_fact_or_story_en": "Inside the free public ground floor of the 1784 Leal Senado Building directly opposite Senado Square lies a tranquil blue-and-white azulejo tile gallery opening onto a hidden neoclassical courtyard garden.",
+      "family_kid_hook_en": "Challenge kids to walk carefully along just one white wavy stone stripe from the fountain toward the street without stepping onto the black stones—like surfing across a frozen marble ocean!",
+      "photo_spot_tip_en": "Stand near the north fountain edge looking south toward the Leal Senado Building so the undulating black-and-white wave cobbles create strong foreground movement into the pastel plaza.",
+      "applicability": {
+        "who": "All Macao travelers, architecture buffs, and festive seasonal walkers",
+        "when": "Open 24 hours; mornings are calmest while evenings glow with festive illuminated decorations",
+        "conditions": [
+          "Senado Square and the Leal Senado ground-floor gallery and garden are completely free",
+          "Pedestrianized cobblestone surface links directly from St. Dominic's Church"
+        ],
+        "limitations": [
+          "Audio guide only; Holy House of Mercy Museum upstairs requires a tiny separate official ticket",
+          "Smooth stone cobbles become slick during rain—wear shoes with reliable grip"
+        ]
+      },
+      "official_sources": [
+        "https://www.wh.mo/en/site/detail/12",
+        "https://www.wh.mo/en/site/detail/11",
+        "https://www.wh.mo/en/site/detail/14",
+        "https://whc.unesco.org/en/list/1110/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wh.mo/en/site/detail/12",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for Senado Square, Macao's historic civic plaza paved in wave-patterned Portuguese cobblestones."
+        },
+        {
+          "url": "https://www.wh.mo/en/site/detail/11",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for the Former Leal Senado Building (1784), now Municipal Affairs Bureau Headquarters."
+        },
+        {
+          "url": "https://www.wh.mo/en/site/detail/14",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for the Holy House of Mercy (founded 1569), oldest Western charitable institution in China."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1110/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1110: The Historic Centre of Macao (inscribed 2005), 22 buildings and 8 squares documenting East-West exchange."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.historic_centre.06_dom_pedro_st_augustine",
+      "waypoint_id": "wp_mo_hc_06",
+      "tour_id": "tour_mo_historic_centre",
+      "domain": "audio_guides",
+      "subtopic": "st_augustines_square_dom_pedro_v_theatre",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 6,
+      "place_id": "pl_mo_macau_dom_pedro",
+      "candidate_place_id": null,
+      "title_zh": "岗顶前地与岗顶剧院：中国首座西式剧院",
+      "title_en": "St. Augustine's Square & Dom Pedro V Theatre (1860)",
+      "summary_zh": "漫步清幽高雅的岗顶前地世遗建筑群，步入 1860 年薄荷绿新古典主义岗顶剧院，感受中国第一座西式剧院与百年爱乐传奇。",
+      "summary_en": "Step into serene hilltop St. Augustine's Square to admire the mint-green 1860 Dom Pedro V Theatre—the first Western-style theatre built in China.",
+      "coordinates": {
+        "lat": 22.19195,
+        "lng": 113.53816,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q3182054"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 102,
+      "walking_cue_zh": "沿东方斜巷上坡三分钟步入树木婆娑的岗顶前地，正对薄荷绿墙面、白色罗马立柱的岗顶剧院正门驻足收听。",
+      "walking_cue_en": "Climb three minutes uphill from Senado Square into quiet St. Augustine's Square, pausing before the mint-green facade and crisp white pediment of Dom Pedro V Theatre.",
+      "script_en": "Climb just three minutes up the cobbled slope from bustling Senado Square, and you enter one of the quietest, most aristocratic pockets of the entire UNESCO World Heritage district: St. Augustine's Square. Look around in a slow 360-degree turn—four major protected monuments cluster right around these shady banyans: the 1591 St. Augustine's Church, the graceful mustard-yellow Sir Robert Ho Tung Library once owned by Hong Kong's famous philanthropist, the Baroque dome of St. Joseph's Seminary just beside us, and the jewel directly before you: Dom Pedro the Fifth Theatre. Built in 1860 by local Portuguese residents to honor Portugal's King Pedro the Fifth—with its classic white-columned portico added in 1873—this elegant mint-green hall holds a proud historical first: it is the very first Western-style theatre ever constructed in China! For more than a century and a half, Macao's Macanese and Portuguese gentry arrived here in evening dress for chamber concerts, charity balls, film screenings, and even the celebrated Asian premiere of Giacomo Puccini's opera Madama Butterfly. Step inside the free public auditorium if open today: beneath a soaring crystal chandelier, plush crimson velvet seats curve gracefully around a horseshoe-shaped hall seating roughly three hundred listeners with warm, intimate wooden acoustics that still host Macao International Music Festival recitals every autumn. Enjoy a quiet breath under the square's antique iron lampposts before strolling gently downhill along Rua de São Lourenço toward the twin towers of St. Lawrence's Church.",
+      "script_zh": "从游人如织的议事亭前地沿碎石斜坡向上走短短三分钟，闹市喧嚣仿佛被一道无形屏障拦在山下，你步入了澳门历史城区最清幽高雅的文化角落——岗顶前地。原地缓缓环视一圈，四座重量级世界遗产古建围合在古树绿荫之间：始建于一五九一年的圣奥斯定教堂、鹅黄典雅的何东图书馆、圣若瑟修院，以及正前方那抹令人心动的薄荷绿——岗顶剧院。这座新古典主义建筑落成于一八六零年，由本地葡人筹资兴建以纪念葡王伯多禄五世，一八七三年增建洁白罗马柱门廊，它在中国建筑与表演艺术史上写下了响亮的第一：中国第一座西式剧院！一个半世纪以来，这里见证了澳门最早的西方交响乐、室内音乐会、慈善盛大舞会与早期电影放映，更曾上演普契尼经典歌剧《蝴蝶夫人》亚洲首演。若恰逢白天开放，不妨免费推门步入大厅：复古水晶吊灯之下，弧形绿白马蹄形楼座环抱约三百张深红丝绒座椅，极佳木质自然声场至今仍是每年秋天澳门国际音乐节的灵魂舞台。在复古铁灯下小憩片刻，顺风顺堂街缓缓南行，圣老楞佐堂的双塔就在前方。",
+      "insider_fact_or_story_en": "Completed in 1860 with its Neoclassical portico added in 1873, Dom Pedro V Theatre is China's oldest Western-style theatre and still hosts intimate classical concerts beneath its original crystal chandelier.",
+      "family_kid_hook_en": "Peep inside the mint-green theater hall if open and ask kids why all the red velvet seats curve around the stage in a giant horseshoe shape—to bounce music softly to every single ear without speakers!",
+      "photo_spot_tip_en": "Step back beneath the shade trees opposite the theater to frame the mint-green facade, white columns, and wave-patterned cobblestones together cleanly.",
+      "applicability": {
+        "who": "Classical music lovers, architecture admirers, and travelers seeking peaceful heritage corners",
+        "when": "Daylight hours to step inside the auditorium (check wh.mo for Tuesday closure of interior spaces)",
+        "conditions": [
+          "Free entry to St. Augustine's Square, Dom Pedro V Theatre viewing, and neighboring Ho Tung Library gardens",
+          "Gentle uphill approach from Senado Square"
+        ],
+        "limitations": [
+          "Audio guide only; evening concerts during the Macao International Music Festival require separate official tickets",
+          "Interior auditorium access pauses temporarily during private rehearsals or concerts"
+        ]
+      },
+      "official_sources": [
+        "https://www.wh.mo/en/site/detail/8",
+        "https://www.wh.mo/en/site/detail/7",
+        "https://whc.unesco.org/en/list/1110/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wh.mo/en/site/detail/8",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for Dom Pedro V Theatre (1860), China's first Western-style theatre."
+        },
+        {
+          "url": "https://www.wh.mo/en/site/detail/7",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for St. Augustine's Square, linking four major European-style heritage monuments."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1110/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1110: The Historic Centre of Macao (inscribed 2005), 22 buildings and 8 squares documenting East-West exchange."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.historic_centre.07_st_lawrences_church",
+      "waypoint_id": "wp_mo_hc_07",
+      "tour_id": "tour_mo_historic_centre",
+      "domain": "audio_guides",
+      "subtopic": "st_lawrences_church_fair_winds",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 7,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "圣老楞佐堂与风顺堂街：航海守护者的双塔钟声",
+      "title_en": "St. Lawrence's Church: Twin Towers of the Fair Winds",
+      "summary_zh": "拾级登上高台花园环抱的澳门三大古堂之一，读懂“风顺堂”寄托远航船员家眷祈愿顺风平安的深情海事记忆。",
+      "summary_en": "Ascend the sweeping dual staircases to one of Macao's three oldest churches, known in Cantonese as 'Hall of Soothing Winds' where sailors' families prayed for safe returns.",
+      "coordinates": {
+        "lat": 22.190694,
+        "lng": 113.536806,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q3271236"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 98,
+      "walking_cue_zh": "沿风顺堂街向南步行五分钟，经棕榈树掩映的双翼花岗岩大阶梯登上圣老楞佐堂高台庭院收听。",
+      "walking_cue_en": "Walk five minutes south along Rua de São Lourenço and climb the grand symmetrical stone staircases through the palm garden onto the elevated terrace of St. Lawrence's Church.",
+      "script_en": "Climb the sweeping double stone staircases framed by whispering palm fronds, and notice how grandly this cream-and-white sanctuary sits elevated above the old neighborhood rooftops. You are standing at St. Lawrence's Church—one of the three oldest churches in Macao, originally founded by the Jesuits in the mid-sixteenth century and rebuilt into its present graceful Neoclassical silhouette with subtle Baroque flourishes in 1846. Notice its two symmetrical square bell towers flanking the central facade: one holds a stately clock, the other bronze bells whose clear chimes once drifted far across the southern harbor. Even more poetic is the Cantonese name locals have used for centuries: Fung Shun Tong—literally 'Hall of Soothing Winds.' Why? Before modern land reclamation pushed the southern shoreline out into the Pearl River estuary, this elevated stone terrace looked straight out across the open sea lanes! During the dangerous monsoon sailing seasons, wives, mothers, and merchants climbed these very granite steps to scan the horizon for the white sails of returning Portuguese merchant galleons from Goa, Malacca, or Nagasaki, lighting candles inside to St. Lawrence to pray for gentle tailwinds and safe homecoming. Step quietly into the turquoise-and-gold Latin-cross nave if open: overhead, a rich timber ceiling and gleaming chandeliers cast calm light across stained-glass windows honoring the patron saint. Descend the rear steps into quiet residential alleys heading southwest toward Macao's famous historic mountain spring at Lilau Square.",
+      "script_zh": "穿过摇曳的棕榈树影，沿气派的对称花岗岩双翼大阶梯拾级而上，眼前这座高踞石砌台地之上的奶白鹅黄双塔教堂，便是澳门历史最悠久、三大古堂之一的圣老楞佐堂。它最初由耶稣会士建于十六世纪中叶，现存融合新古典庄严秩序与巴洛克柔美神韵的优雅规模则重修于一八四六年。教堂立面左右各耸立一座方正钟楼，一侧嵌有庄重报时大钟，另一侧悬吊洪亮铜钟，昔日清越悠扬的钟声曾飘荡在整片南湾海面。更富诗意的是老澳门人沿用百年的中文雅称——“风顺堂”。在近代填海造陆把海岸线远远推向珠江口之前，站在这片高台庭院便能直望浩瀚南海水路。每逢季风险恶、台风频发的远洋航季，葡国水手与商船家眷总会登上这道石阶极目远眺果阿、马六甲与长崎归帆，在教堂内点亮烛火，祈求圣老楞佐赐予顺风、护佑亲人平安归航。若白天开放，轻步入内可见湖蓝与鎏金交辉的拉丁十字正殿、高挑木构天花与精美彩绘玻璃。走下高台庭院，循西南宁静小巷前行三分钟，去寻找“饮了水就忘不了澳门”的亚婆井与郑家大屋。",
+      "insider_fact_or_story_en": "Known locally as Fung Shun Tong ('Hall of Soothing Winds'), St. Lawrence's elevated terrace once overlooked the open sea where sailors' families climbed the stairs to watch for returning merchant ships.",
+      "family_kid_hook_en": "Walk up to the front balcony and point out the two tall twin towers—ask kids to check whether the clock tower on one side matches the bells hidden in the tower on the other!",
+      "photo_spot_tip_en": "Stand at the bottom landing of the garden courtyard looking straight up the symmetrical stone steps to frame the cream twin bell towers between lush palm branches.",
+      "applicability": {
+        "who": "UNESCO heritage walkers, maritime history fans, and architectural photographers",
+        "when": "Daytime hours for serene garden terrace and nave access",
+        "conditions": [
+          "Completely free UNESCO World Heritage site",
+          "Quiet shaded garden terrace offers welcome benches midway through the walk"
+        ],
+        "limitations": [
+          "Access requires climbing stone steps from Rua de São Lourenço",
+          "Audio guide only; respect ongoing church services and keep voices hushed indoors"
+        ]
+      },
+      "official_sources": [
+        "https://www.wh.mo/en/site/detail/5",
+        "https://whc.unesco.org/en/list/1110/",
+        "https://www.wh.mo/en/content/visitor/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wh.mo/en/site/detail/5",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for St. Lawrence's Church and forecourt, one of Macao's three oldest churches."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1110/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1110: The Historic Centre of Macao (inscribed 2005), 22 buildings and 8 squares documenting East-West exchange."
+        },
+        {
+          "url": "https://www.wh.mo/en/content/visitor/",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official Historic Centre of Macao visitor guide published by the Cultural Affairs Bureau (Instituto Cultural)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.historic_centre.08_lilau_mandarins_house",
+      "waypoint_id": "wp_mo_hc_08",
+      "tour_id": "tour_mo_historic_centre",
+      "domain": "audio_guides",
+      "subtopic": "lilau_square_mandarins_house_zheng_guanying",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 8,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "亚婆井前地与郑家大屋：岭南巨宅与思想家郑观应",
+      "title_en": "Lilau Square & Mandarin's House: Reformer's Courtyard",
+      "summary_zh": "走过流传“饮水忘不了澳门”葡语民谚的亚婆井前地，步入 1869 年占地四千平方米的郑家大屋，细读中西合璧岭南豪宅与《盛世危言》。",
+      "summary_en": "Pass historic spring-fed Lilau Square into the sprawling 1869 Mandarin's House, where Cantonese courtyard elegance meets Western accents and thinker Zheng Guanying's legacy.",
+      "coordinates": {
+        "lat": 22.18856,
+        "lng": 113.53436,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q6757684"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "步行至百年古榕掩映的亚婆井前地稍作停留，随即步入南侧龙头左巷 10 号的郑家大屋高大门楼开始收听。",
+      "walking_cue_en": "Pause beneath the spreading banyan tree of tranquil Lilau Square, then step through the grand grey-brick entrance of Mandarin's House at No. 10 Travessa de António da Silva.",
+      "script_en": "Emerging into this sun-dappled pocket square shaded by sprawling banyan branches, you have arrived at Lilau Square—whose melodious name derives from an old Portuguese phrase meaning 'mountain spring.' In the earliest decades of Portuguese settlement, natural freshwater bubbling right out of Penha Hill here supplied the entire neighborhood, inspiring a beloved local Macanese proverb: 'One who drinks from Lilau never forgets Macao.' Now step just meters south through a refined gray-brick portal into one of the greatest hidden architectural treasures in southern China: Mandarin's House. Built around 1869 by scholar-merchant Zheng Wenrui and expanded by his famous son, this sprawling four-thousand-square-meter residential compound spans more than sixty rooms linked by tranquil moon gates, carved granite lintels, and sunlit courtyards—making it the largest surviving traditional Chinese family mansion in Macao. Walk slowly into the central courtyard and notice its quiet East-West genius: the layout, upturned gray tile roofs, and brick calligraphy screens are unmistakably classic Cantonese Lingnan architecture, yet look closer at the wooden mother-of-pearl window grilles, Indian-style shuttered windows, arched plaster ceilings, and delicate European floral medallions! Inside these peaceful rooms, late-Qing thinker and industrial pioneer Zheng Guanying penned his landmark 1893 manifesto Shengshi Weiyan—Words of Warning in Times of Prosperity—urging China to embrace modern industry, constitutional reform, education, and international trade, a book read intensely by both Sun Yat-sen and a young Mao Zedong. Restored painstakingly over eight years and open free to the public, Mandarin's House rewards every unhurried minute before we walk three minutes south to the Moorish arches of the Marine Bureau.",
+      "script_zh": "拐入古榕参天、葡式洋房环抱的亚婆井前地，空气顿时变得温润静谧。“亚婆井”的葡文原意正是“山泉”，早年西望洋山清冽山泉在此涌出，滋养了澳门最早一批葡人聚居区，也留下那句动人的土生葡人民谚：“喝了亚婆井水，忘不掉澳门”。紧挨广场南侧几步，推开龙头左巷十号的厚重青砖门楼，你将步入澳门现存规模最宏大的传统中式巨宅——郑家大屋。这座始建于一八六九年的大宅占地约四千平方米，拥有六十余间厅房、优雅月洞门与重重院落，气度非凡。步入主庭院细细打量，你会惊叹它的中西合璧巧思：中轴合院布局、灰塑脊饰与趟栊门是地道广府岭南大宅风范，窗棂却巧镶温润蚝壳薄片与印度百叶，室内天花更点缀着细腻西式石膏花纹与圆拱门廊。正是在这方静谧书斋里，近代著名维新思想家郑观应于一八九三年写就震动晚清思想界的巨著《盛世危言》，力倡实业救国、商战与现代教育，深刻影响过孙中山与青年毛泽东。历经八年精细修复后，郑家大屋免费向公众开放。细细逛完各进院落，向南步行三分钟，迎接异域风情十足的港务局大楼。",
+      "insider_fact_or_story_en": "Inside the 4,000-square-meter 1869 Mandarin's House, late-Qing reformist thinker Zheng Guanying authored his influential 1893 treatise Words of Warning in Times of Prosperity (Shengshi Weiyan).",
+      "family_kid_hook_en": "Walk through the giant round 'moon gate' doorway inside Mandarin's House and ask kids to spot translucent pearly window squares made from flattened oyster shells instead of glass!",
+      "photo_spot_tip_en": "Frame the sunlit courtyard through the circular stone moon gate (Yuedongmen) inside Mandarin's House for a textbook layered Lingnan architectural composition.",
+      "applicability": {
+        "who": "Chinese cultural history enthusiasts, architecture buffs, and peaceful-courtyard explorers",
+        "when": "Open during official daytime hours (typically closed Wednesdays — confirm via wh.mo)",
+        "conditions": [
+          "Completely free UNESCO World Heritage site with helpful bilingual interpretive rooms",
+          "Mostly stepped corridors; ground-level courtyards offer spacious shaded seating"
+        ],
+        "limitations": [
+          "Audio guide only; interior closes on scheduled maintenance days listed on wh.mo",
+          "Do not lean on antique timber lattice screens or carved plaster walls"
+        ]
+      },
+      "official_sources": [
+        "https://www.wh.mo/en/site/detail/4",
+        "https://www.wh.mo/en/site/detail/3",
+        "https://whc.unesco.org/en/list/1110/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wh.mo/en/site/detail/4",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for Mandarin's House (1869), historic Cantonese-Western residence of reformist thinker Zheng Guanying."
+        },
+        {
+          "url": "https://www.wh.mo/en/site/detail/3",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for Lilau Square, one of the earliest Portuguese residential quarters fed by a mountain spring."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1110/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1110: The Historic Centre of Macao (inscribed 2005), 22 buildings and 8 squares documenting East-West exchange."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.historic_centre.09_moorish_barracks",
+      "waypoint_id": "wp_mo_hc_09",
+      "tour_id": "tour_mo_historic_centre",
+      "domain": "audio_guides",
+      "subtopic": "moorish_barracks_1874_goa_maritime",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 9,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "港务局大楼（摩尔兵营）：印度果阿风情与海上航道记忆",
+      "title_en": "Moorish Barracks: Indo-Portuguese Maritime Crossroads",
+      "summary_zh": "仰望 1874 年意大利建筑师为印度果阿警队兴建的鹅黄阿拉伯拱券回廊，串联里斯本—果阿—马六甲—澳门大航海脉络。",
+      "summary_en": "Stand beneath the ochre-yellow 1874 pointed-arch verandahs of the Moorish Barracks, built for a police regiment from Portuguese Goa along the global maritime network.",
+      "coordinates": {
+        "lat": 22.18736,
+        "lng": 113.53261,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q6759727"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "沿妈阁街向西南缓行三分钟，停步在鹅黄与雪白勾边的连续伊斯兰尖拱廊柱建筑——港务局大楼石阶前收听。",
+      "walking_cue_en": "Walk three minutes southwest along Calçada da Barra and pause beside the elevated granite platform of the ochre-yellow pointed-arch colonnade of the Moorish Barracks.",
+      "script_en": "Just when you think you have mapped Macao's architectural mix of Cantonese courtyard brick and Portuguese Baroque churches, round the bend of Calçada da Barra—and prepare for a vivid tropical surprise straight out of South Asia! Rising on a sturdy granite terrace glows a striking two-story ochre-yellow building wrapped from end to end in rhythmic Islamic-inspired pointed arches, delicate white decorative trim, and miniature Mughal-style corner turrets along the roofline. Known historically as the Moorish Barracks—Quartel dos Mouros—it was completed in 1874 by Italian architect Cassuto for a remarkable global reason: to house a regiment of roughly two hundred Indian Muslim policemen recruited from Portuguese Goa to help reinforce Macao's garrison! In an era long before jet planes, this single breezy facade reveals how interconnected Portugal's sixteenth- to nineteenth-century maritime empire really was—a vast oceanic chain linking Lisbon, Brazil, Mozambique, Goa, Malacca, Macao, and Nagasaki, trading not only silk, porcelain, and silver, but spices, textiles, soldiers, and architectural imagination. Notice the brilliant tropical climate engineering tucked inside that exotic silhouette: those wide, continuous arched verandahs running around all four sides act as a deep umbrella shielding inner offices from fierce summer sun and monsoon rainstorms. Today, the building serves peacefully as the headquarters of Macao's Marine and Water Bureau, and visitors are warmly invited to walk right up onto the cool shaded verandah overlooking the Inner Harbour waters. Descend the street just two hundred meters farther south to reach the ancient granite sanctuary where Macao's entire story began.",
+      "script_zh": "正当你以为自己已经看懂了澳门“岭南灰砖加葡式巴洛克”的建筑语法，沿着妈阁街缓缓下坡转过弯角，眼前一抹浓烈的异域风情瞬间令人眼前一亮！矗立在花岗岩高台上的这座鹅黄两层建筑，通体环绕着节奏明快的伊斯兰尖拱回廊、精细白色线脚与屋顶小巧的莫卧儿风格角塔，它便是建于一八七四年的港务局大楼，旧称“摩尔兵营”。这座由意大利建筑师卡苏托设计的建筑，背后藏着大航海时代令人惊叹的跨洋脉络：当年澳葡政府从葡属印度果阿招募了一支约两百人的印度裔警队来澳驻防，便专门为他们修建了这座融合南亚与阿拉伯建筑美学的营房。它无声提醒我们，十六至十九世纪的澳门从不孤立，而是串联里斯本、果阿、马六甲、澳门与长崎的海上丝路关键节点，流转的不仅是丝绸白银，还有香料、建筑匠艺与多元人群。四面贯通的宽敞尖拱回廊亦极具实用智慧，为室内阻挡烈日与台风暴雨。如今这里作为澳门海事及水务局总部使用，外围阴凉长廊免费向游人开放。顺街再向南走两百米，就将抵达赋予“澳门”之名的妈阁古庙。",
+      "insider_fact_or_story_en": "Built in 1874 by Italian architect Cassuto to house a 200-strong police regiment brought from Portuguese Goa, the Moorish Barracks vividly illustrates the historic Lisbon-Goa-Macao maritime network.",
+      "family_kid_hook_en": "Ask kids to count the pointed horseshoe-like arches along the yellow porch and imagine sailors and guards from faraway India watching wooden ships sail past below in 1874!",
+      "photo_spot_tip_en": "Step onto the open public verandah and shoot down its full length so the repeating ochre pointed arches and warm floor tiles create an atmospheric one-point perspective tunnel.",
+      "applicability": {
+        "who": "Global maritime history fans, architecture lovers, and UNESCO route walkers",
+        "when": "Outer shaded verandah is open daytime daily; sunlight turns the yellow stucco luminous in late afternoon",
+        "conditions": [
+          "Free access to the outer perimeter verandah of this working government heritage building",
+          "Two-minute flat downhill stroll to Barra Square and A-Ma Temple"
+        ],
+        "limitations": [
+          "Inner office rooms are an active headquarters of the Marine and Water Bureau and closed to tourists",
+          "Audio guide only; keep quiet along the public verandah during working hours"
+        ]
+      },
+      "official_sources": [
+        "https://www.wh.mo/en/site/detail/2",
+        "https://whc.unesco.org/en/list/1110/",
+        "https://www.wh.mo/en/content/visitor/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wh.mo/en/site/detail/2",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for the Former Moorish Barracks (1874), now Headquarters of the Marine and Water Bureau."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1110/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1110: The Historic Centre of Macao (inscribed 2005), 22 buildings and 8 squares documenting East-West exchange."
+        },
+        {
+          "url": "https://www.wh.mo/en/content/visitor/",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official Historic Centre of Macao visitor guide published by the Cultural Affairs Bureau (Instituto Cultural)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.historic_centre.10_a_ma_temple",
+      "waypoint_id": "wp_mo_hc_10",
+      "tour_id": "tour_mo_historic_centre",
+      "domain": "audio_guides",
+      "subtopic": "a_ma_temple_1488_origin_of_macau",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 10,
+      "place_id": "pl_mo_a_ma_temple",
+      "candidate_place_id": null,
+      "title_zh": "妈阁庙：1488 年海神信仰与“Macau”地名起源",
+      "title_en": "A-Ma Temple: 1488 Sea-Goddess Shrine & Origin of 'Macau'",
+      "summary_zh": "走入早于葡人抵澳数十年的 1488 年明代妈阁古庙，细读花岗岩巨石上的红帆古船浮雕与“妈阁（A-Ma-Gau）”得名传奇。",
+      "summary_en": "Conclude at 1488 A-Ma Temple, predating Portuguese arrival and carved with a historic red merchant junk—the sacred bay whose local name inspired the word 'Macau.'",
+      "coordinates": {
+        "lat": 22.186111,
+        "lng": 113.531139,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q2149114"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "步入妈阁庙前地，穿过花岗岩雕花山门走入香烟袅袅的妈阁庙庭院，依巨石阶梯逐层探访正觉禅林、弘仁殿与观音阁。",
+      "walking_cue_en": "Cross wave-paved Barra Square and enter the granite gate pavilion of A-Ma Temple, climbing gently past swirling incense coils and inscribed seaside boulders.",
+      "script_en": "Breathe in the warm curl of sandalwood incense drifting across Barra Square: you have reached the exact rocky shoreline where the story—and very name—of Macau began. Founded in 1488 during the Ming Dynasty, decades before Portuguese ships ever anchored in the Pearl River estuary, A-Ma Temple is Macao's oldest surviving monument. Dedicated to Mazu—affectionately revered in Fujian and Cantonese fishing lore as A-Ma, the young woman whose miraculous calm guided storm-tossed boats safely home—the temple rises organically up the granite boulders of Barra Hill rather than sitting on flat ground. Look right inside the lower courtyard for a famous rounded boulder carved in relief with an antique, crimson-painted Chinese merchant junk riding the waves, commemorating A-Ma's legendary voyage here aboard a poor fisherman's boat. And right outside these stone gates unfolded the sixteenth-century linguistic encounter that put Macao on world maps: when early Portuguese sailors stepped ashore beside this cliffside shrine and pointed eagerly asking the name of the harbor, local residents naturally answered 'A-Ma-Gau'—the Bay of A-Ma—which Portuguese tongues rendered forever as 'Macau'! Climb slowly up the winding stone paths linking the Gate Pavilion, Prayer Hall, Hall of Benevolence tucked right beneath a massive natural rock overhang, and Kun Iam Pavilion at the top, spotting centuries-old calligraphy poems chiseled straight into the living stone. From Baroque St. Paul's down to this timeless Ming sanctuary, you have walked five centuries of world history in a single afternoon. Thank you for exploring UNESCO Macao with Go2China!",
+      "script_zh": "闻见飘过妈阁庙前地的阵阵檀香与清脆爆竹回忆，你已抵达整座城市历史——乃至“Macau”英文地名本身——真正诞生的海岸巨石之下。始建于明朝弘治元年（一四八八年）的妈阁庙，比葡萄牙商船停泊澳门还要早数十年，是澳门现存最古老的庙宇建筑群。庙宇背山面海、依妈阁山天然花岗岩巨石层叠而筑，供奉深受闽粤渔民敬仰的护海女神妈祖（粤语尊称“阿妈”）。步入前院千万留意那块刻有鲜红古代帆船浮雕的著名“洋船石”，它正是纪念妈祖乘简朴商船化险为夷登岸的动人传说。而就在这扇石门外，上演了十六世纪最著名的一次语言偶遇：当首批登岸的葡萄牙水手向当地渔民指地打听地名，居民顺口答道“妈阁（A-Ma-Gau）”，葡人便以此音译记作“Macau”，令澳门之名从此传遍世界海图！顺着山石石阶蜿蜒而上，依次走过正门牌坊、巧借天然巨岩作顶的石殿弘仁殿、正觉禅林与山巅观音阁，细赏岩壁上历经数百年风雨的明清摩崖诗刻。从大三巴的巴洛克石雕一路走至一四八八年的海神香火，你用脚步丈量了五百年东西交融史诗。感谢与 Go2China 同行澳门世遗之路！",
+      "insider_fact_or_story_en": "Founded in 1488 before Portuguese arrival, A-Ma Temple gave Macau its global name when early Portuguese sailors asked local residents where they had landed and transcribed 'A-Ma-Gau' (Bay of A-Ma) as 'Macau.'",
+      "family_kid_hook_en": "Ask kids to hunt for the smooth gray boulder near the lower temple courtyard carved with a bright red ancient wooden sailing ship—and trace the golden swirling incense cones hanging overhead!",
+      "photo_spot_tip_en": "Capture the ornate green ceramic roof eaves of the Gate Pavilion framed against the sweeping blue sky and rising coils of temple incense from Barra Square.",
+      "applicability": {
+        "who": "All Macao visitors, maritime heritage travelers, and UNESCO explorers",
+        "when": "Open daily daytime hours; early morning or late afternoon casts soft light on the granite boulders",
+        "conditions": [
+          "Completely free entry to all temple courtyards and hillside pavilions",
+          "Macao Light Rapid Transit Barra Station and public buses stop just steps from Barra Square"
+        ],
+        "limitations": [
+          "Stone paths climbing between upper pavilions are narrow and uneven",
+          "Audio guide only; show respect to local worshippers and avoid pointing cameras into faces during prayer"
+        ]
+      },
+      "official_sources": [
+        "https://www.wh.mo/en/site/detail/1",
+        "https://whc.unesco.org/en/list/1110/",
+        "https://www.macaotourism.gov.mo/en/sightseeing/historic-centre-of-macao"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wh.mo/en/site/detail/1",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official World Heritage monument record for A-Ma Temple (Barra Temple), founded in 1488 and inspiring the name Macau."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1110/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1110: The Historic Centre of Macao (inscribed 2005), 22 buildings and 8 squares documenting East-West exchange."
+        },
+        {
+          "url": "https://www.macaotourism.gov.mo/en/sightseeing/historic-centre-of-macao",
+          "publisher": "Macao Government Tourism Office (MGTO)",
+          "tier": "S1",
+          "excerpt": "Official MGTO overview of the UNESCO Historic Centre of Macao heritage walk."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.taipa_coloane.01_taipa_houses_museum",
+      "waypoint_id": "wp_mo_tc_01",
+      "tour_id": "tour_mo_taipa_coloane",
+      "domain": "audio_guides",
+      "subtopic": "taipa_houses_1921_macanese_heritage",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 1,
+      "place_id": "pl_mo_taipa_village_cunha",
+      "candidate_place_id": null,
+      "title_zh": "龙环葡韵住宅式博物馆：五座薄荷绿海滨葡式别墅",
+      "title_en": "Taipa Houses–Museum: Five Mint-Green Lagoon Villas",
+      "summary_zh": "漫步海边马路 1921 年兴建的五幢薄荷绿葡式官邸，透过土生葡人生活展馆读懂填海前临海而居的离岛岁月。",
+      "summary_en": "Stroll past five mint-green 1921 Portuguese residences along Avenida da Praia, exploring Macanese Eurasian family culture overlooking lotus wetlands and Cotai.",
+      "coordinates": {
+        "lat": 22.1539,
+        "lng": 113.56,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q15216026"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 101,
+      "walking_cue_zh": "站在氹仔海边马路五幢一字排开的薄荷绿白窗别墅前石板路，背靠翠绿山坡、面朝莲花湿地与路氹金光大道收听。",
+      "walking_cue_en": "Stand along leafy Avenida da Praia facing the neat row of five mint-green Portuguese-style villas with crisp white shutters, overlooking the lotus-filled wetlands beyond.",
+      "script_en": "Welcome to Taipa—Macao's breezy southern island, where colonial quiet meets futuristic grandeur across a single pond of lotus leaves! Right in front of you stands one of Macao's most beloved postcard ensembles: the five mint-green villas of Taipa Houses–Museum. Built in 1921 along Avenida da Praia—literally 'Beach Avenue'—these elegant two-story homes originally housed senior civil servants and prominent Macanese families. Wait a second: why is this quiet inland lane called Beach Avenue? Because before the massive late-twentieth-century reclamation fused Taipa and Coloane together to create the Cotai Strip shimmering across the wetlands today, gentle ocean waves literally lapped right up against this low stone seawall! Step inside the first house, the Macanese Living Museum, to discover one of the world's most fascinating hybrid cultures: the Macaense, Macao's unique Eurasian community formed over four centuries of intermarriage between Portuguese seafarers and Chinese, Malaccan, and Goan families. Notice how every room blends two worlds effortlessly—carved rosewood Qing-dynasty chairs set beside Portuguese porcelain platters, Catholic family shrines beside Chinese ancestral touches, and a bygone creole dialect called Patuá. The five pastel villas now operate together as a free heritage cluster—including an exhibition gallery, Creative Casa, and Nostalgic House—celebrated as one of Macao's top eight scenic sights. Gaze once across the reeds where gleaming Venetian towers rise behind 1921 mint-green shutters, then climb the short stone stairway directly behind the villas to Taipa's hilltop church.",
+      "script_zh": "欢迎来到澳门离岛最温柔浪漫的一面——氹仔旧城区。眼前沿着海边马路一字排开的五幢薄荷绿外墙、雪白百叶窗的双层葡式洋房，便是被评为“澳门八景”之一的龙环葡韵住宅式博物馆。五座精致别墅落成于一九二一年，早年是离岛高级官员及土生葡人名门望族的临海官邸。好奇这条如今面对翠绿荷花湿地的林荫路为何名叫“海边马路”吗？因为在二十世纪末大型填海工程将氹仔与路环连成今日路氹城之前，伶仃洋的咸湿海浪真的就轻轻拍打在你面前的石堤之下！强烈推荐免费步入第一幢“土生葡人之家”，近距离读懂延续四百年的土生葡人文化——他们是葡萄牙航海者与华南、马六甲及果阿族群通婚融合诞生的独特群体，屋中既有精致中式酸枝木雕太师椅与屏风，又陈列葡国彩瓷餐具与天主教圣龛，方寸客厅里装下整部海上丝路家史。如今五幢别墅涵盖展览馆、创荟馆、风貌馆与迎宾馆，窗外碧波湿地之后即是璀璨现代的路氹金光大道天际线，反差绝妙。欣赏完薄荷绿建筑群，顺别墅后方短短石阶拾级而上，前往嘉模圣母堂。",
+      "insider_fact_or_story_en": "Built in 1921 along Avenida da Praia ('Beach Avenue'), these five mint-green residences originally sat right on the oceanfront before the Cotai land reclamation turned the bay into wetlands and resort boulevards.",
+      "family_kid_hook_en": "Stand by the lagoon railing and ask kids to spot both 1921 mint-green colonial houses on one side and towering golden palaces across the pond on the other—like stepping between two time periods!",
+      "photo_spot_tip_en": "Walk slightly out onto the timber boardwalk over the lotus pond to frame all five mint-green facades mirrored softly on the water beneath lush hillside banyans.",
+      "applicability": {
+        "who": "All Taipa visitors, cultural heritage travelers, and architecture photographers",
+        "when": "Outdoor Avenida da Praia promenade is open 24 hours; interior museum houses typically close Mondays (check icm.gov.mo)",
+        "conditions": [
+          "Completely free admission to both the lakeside promenade and interior museum galleries",
+          "Summer months bring blooming pink lotuses across the adjacent wetlands"
+        ],
+        "limitations": [
+          "Audio guide only; interior museum rooms have posted daytime hours",
+          "Outdoor lakeside path can be humid midday—morning or late afternoon light is gentlest"
+        ]
+      },
+      "official_sources": [
+        "https://www.macaotourism.gov.mo/en/sightseeing/museums-and-galleries/taipa-houses",
+        "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/",
+        "https://www.culturalheritage.mo/en/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.macaotourism.gov.mo/en/sightseeing/museums-and-galleries/taipa-houses",
+          "publisher": "Macao Government Tourism Office (MGTO)",
+          "tier": "S1",
+          "excerpt": "Official MGTO profile of the five 1921 mint-green Taipa Houses–Museum celebrating Macanese family heritage."
+        },
+        {
+          "url": "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/",
+          "publisher": "Taipa Village Destination",
+          "tier": "S1",
+          "excerpt": "Official cultural heritage guide to Taipa Village, Rua do Cunha, Pak Tai Temple, and Macanese culinary traditions."
+        },
+        {
+          "url": "https://www.culturalheritage.mo/en/",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official Cultural Heritage of Macao portal covering peninsula monuments, Taipa Village, and Coloane shipyards."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.taipa_coloane.02_our_lady_of_carmel",
+      "waypoint_id": "wp_mo_tc_02",
+      "tour_id": "tour_mo_taipa_coloane",
+      "domain": "audio_guides",
+      "subtopic": "our_lady_of_carmel_church_carmo_hill",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 2,
+      "place_id": "pl_mo_taipa_village_cunha",
+      "candidate_place_id": null,
+      "title_zh": "嘉模圣母堂与十字花园：氹仔山坡上的鹅黄教堂",
+      "title_en": "Our Lady of Carmel Church & Carmo Hill Terrace",
+      "summary_zh": "登临嘉模山坡，仰望 1885 年落成的氹仔岛唯一天主教堂与三层钟楼，在花木小花园中俯瞰离岛百年古今交错天际线。",
+      "summary_en": "Pause on tranquil Carmo Hill at 1885 Our Lady of Carmel Church—Taipa Island's sole Catholic parish church—overlooking gardens, mint villas, and Cotai.",
+      "coordinates": {
+        "lat": 22.153539,
+        "lng": 113.558797,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10924038"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "沿龙环葡韵后侧石阶上行两分钟至嘉模前地，站在鹅黄色三层钟楼的嘉模圣母堂与白色结婚登记处花园之间收听。",
+      "walking_cue_en": "Climb two minutes up the stone steps behind Taipa Houses into Carmo Square, standing between sunny yellow Our Lady of Carmel Church and the shaded hillside garden.",
+      "script_en": "Climb just a few shaded stairs above the mint-green villas, and a serene Mediterranean-feeling hilltop terrace opens around you. Standing warmly in pastel ochre and white trim is Our Lady of Carmel Church—completed in 1885 and proudly holding its place as the one and only Catholic parish church on Taipa Island. Notice its clean, restrained Neoclassical charm compared with the dramatic Baroque stonework over on Macao Peninsula: a symmetrical arched entryway, a graceful three-story central belfry rising neatly to hold bronze bells, and cool stucco walls built to withstand coastal typhoons. Just beside the church stands the charming historic Carmo Civil Registry building—which explains why you often spot beaming newlyweds posing beneath these banyan trees and pastel arches! Look carefully over the low hillside parapet behind you for one of Macao's sharpest geographic lessons: directly below sit the 1921 Portuguese villas and lotus marsh, while immediately past the reeds rise the futuristic glass mega-resorts of Cotai, linked by sleek Light Rapid Transit trains gliding quietly overhead. For over a century, Taipa was a sleepy island of boatbuilders, oyster farmers, and fireworks workshops reachable from Macao Peninsula only by ferry until the first Governor Nobre de Carvalho Bridge opened in 1974. This quiet yellow hilltop watched the entire transformation unfold without losing its gentle island pulse. Now descend the colorful stairs beside Carmo Fair and dive straight into the delicious aroma of Rua do Cunha.",
+      "script_zh": "顺着龙环葡韵背后的荫凉石阶向上走短短两分钟，一座洋溢着南欧山城气息的小巧广场便展现在眼前。矗立在绿树花影之间的鹅黄色典雅教堂，便是落成于一八八五年的嘉模圣母堂——它至今仍是整个氹仔岛上唯一一座天主教堂。相比澳门半岛庄严繁复的巴洛克古堂，嘉模圣母堂线条更加克制明快：对称拱门之上托起端庄的三层中央钟楼，柔和鹅黄灰泥墙身既能抵御沿海台风与海盐侵蚀，又为山坡增添温暖阳光色调。教堂一旁紧邻典雅的嘉模民事登记局旧址与浪漫十字花园，难怪这里常年洋溢着新人拍摄婚纱照的甜蜜气息。倚在山坡低矮石栏向南回望，正是读懂氹仔百年变迁的最佳视角：脚下是一九二一年的薄荷绿官邸与荷塘湿地，湿地之外便是现代感十足的路氹度假村群与静静滑过的轻轨高架。在一九七四年首座嘉乐庇总督大桥通车以前，氹仔曾是一座仅靠渡轮往返的静谧离岛，以渔业、生蚝养殖、造船与炮竹作坊闻名。百年来，这座山坡上的小教堂静观沧海桑田，却始终守着一份从容。沿着嘉模墟彩色台阶缓缓下坡，官也街的诱人饼香已迎面扑来。",
+      "insider_fact_or_story_en": "Built in 1885 as Taipa Island's sole Catholic parish church, Our Lady of Carmel watched Taipa evolve from a ferry-only island of fishing villages and firecracker workshops into a modern hub after the first bridge opened in 1974.",
+      "family_kid_hook_en": "Look across the hilltop balcony and ask kids how people reached Taipa before the very first bridge opened in 1974—only by sailing boat or ferry across the Pearl River!",
+      "photo_spot_tip_en": "Frame the sunny yellow three-story belfry from the edge of Carmo Garden so trailing bougainvillea blossoms soften the foreground.",
+      "applicability": {
+        "who": "All Taipa walkers, architecture admirers, and couples/families",
+        "when": "Daytime hours for peaceful hillside breezes and clear interior access",
+        "conditions": [
+          "Free public hilltop square, gardens, and church exterior/nave access",
+          "Short paved stairs connect directly down to Rua do Cunha"
+        ],
+        "limitations": [
+          "Audio guide only; respect weddings or parish services taking place inside the church",
+          "Steep stairs connect Carmo Hill to Avenida da Praia; a gentle road ramp loops around the west side for strollers"
+        ]
+      },
+      "official_sources": [
+        "https://www.macaotourism.gov.mo/en/sightseeing/churches/our-lady-of-carmel-church",
+        "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.macaotourism.gov.mo/en/sightseeing/churches/our-lady-of-carmel-church",
+          "publisher": "Macao Government Tourism Office (MGTO)",
+          "tier": "S1",
+          "excerpt": "Official MGTO profile of Our Lady of Carmel Church (1885), Taipa Island's sole Catholic parish church."
+        },
+        {
+          "url": "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/",
+          "publisher": "Taipa Village Destination",
+          "tier": "S1",
+          "excerpt": "Official cultural heritage guide to Taipa Village, Rua do Cunha, Pak Tai Temple, and Macanese culinary traditions."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.taipa_coloane.03_rua_do_cunha",
+      "waypoint_id": "wp_mo_tc_03",
+      "tour_id": "tour_mo_taipa_coloane",
+      "domain": "audio_guides",
+      "subtopic": "rua_do_cunha_macanese_gastronomy",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 3,
+      "place_id": "pl_mo_taipa_village_cunha",
+      "candidate_place_id": null,
+      "title_zh": "官也街：115 米舌尖上的澳门手信与土生葡菜",
+      "title_en": "Rua do Cunha: Macao's 115-Meter Culinary Lane",
+      "summary_zh": "步入 1983 年划定的澳门首条步行街，在短短 115 米色彩缤纷的骑楼老街里，解码联合国“创意城市美食之都”的土生风味史。",
+      "summary_en": "Stroll Macao's first pedestrian street (1983), a vibrant 115-meter lane showcasing almond cakes, pork chop buns, and UNESCO-recognized Macanese fusion cuisine.",
+      "coordinates": {
+        "lat": 22.15368,
+        "lng": 113.55692,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q7375637"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 102,
+      "walking_cue_zh": "沿官也街入口拱牌步入这条约 115 米长的彩色葡式骑楼步行街，放慢脚步感受炭烤杏仁饼与姜撞奶香气。",
+      "walking_cue_en": "Step into lively, brightly painted Rua do Cunha—just five meters wide and 115 meters long—weaving slowly past century-old pastry shopfronts and bustling snack counters.",
+      "script_en": "Hold onto your appetite—because you just stepped into the most delicious one hundred fifteen meters in southern China! Welcome to Rua do Cunha, named in 1884 after former Macao Governor Pedro Alexandrino da Cunha and proudly designated in 1983 as Macao's very first pedestrian-only street. Barely five meters wide and lined with pastel two-story shophouses sporting wooden shutters and vintage hand-painted tiles, this compact village alley packs four centuries of culinary fusion into a five-minute stroll. In 2017, UNESCO officially designated Macao a Creative City of Gastronomy—not because of fancy hotel buffets, but because of the extraordinary homegrown fusion born right inside neighborhoods like Taipa Village! Listen to what makes Macanese cuisine arguably the world's very first true global fusion food: Portuguese sailors brought olive oil, chorizo, bacalhau salt cod, and baking ovens; stopping in Africa, Goa, and Malacca, they picked up peri-peri chili, turmeric, coconut milk, and tamarind; arriving in Macao, Cantonese home cooks added soy sauce, ginger, salted fish, and mung-bean pastry craft. As you wander down Rua do Cunha, watch bakers press warm roasted almond cakes—hang yan beng—from carved wooden molds, smell sizzling crispy pork chop buns tucked inside crusty Portuguese pig-tail rolls, and spot layered biscuit-and-cream serradura pudding alongside classic Macanese dishes like African chicken and comforting minced-meat minchi. Take your time tasting independently along the lane, then emerge at the southern end into the quiet stone square facing Taipa's 1844 Pak Tai Temple.",
+      "script_zh": "请先安抚一下蠢蠢欲动的味蕾——因为你刚刚迈进了整个华南地区最香气四溢、最热闹缤纷的一百一十五米！欢迎来到官也街，它于一八八四年以澳葡总督官也命名，并在一九八三年被划定为澳门历史上第一条行人专用步行街。这条宽约五米、两侧粉红薄荷与明黄两层骑楼林立、挂满蓝白手绘瓷砖街牌的离岛窄巷，浓缩了四百年东西交融的味觉奇迹。二零一七年，联合国教科文组织正式授予澳门“创意城市美食之都”称号，核心魅力正源于氹仔旧城这样的民间灶台。土生葡菜堪称人类历史上最早的跨洲际融合料理：葡萄牙航海者带来橄榄油、葡式香肠、马介休咸鳕鱼与烘焙烤炉；航经非洲、印度果阿与马六甲时收罗了辣椒、姜黄、椰浆与罗望子；落户澳门后，又融入广府豉油、老姜、咸鱼与传统炭烧饼艺。漫步官也街，看老字号师傅用雕花木模敲出温热酥香的炭烧杏仁饼，闻刚出炉的脆皮猪扒包焦香，还能邂逅层层细腻的木糠布丁、非洲鸡与免治肉碎饭等经典风味。自在品尝之后，走出步行街南口，一八四四年的北帝古庙广场静候眼前。",
+      "insider_fact_or_story_en": "Designated Macao's first pedestrian street in 1983, tiny 115-meter Rua do Cunha showcases the four-continent fusion—Portugal, Africa, Goa/Malacca, and Cantonese China—that earned Macao UNESCO Creative City of Gastronomy status in 2017.",
+      "family_kid_hook_en": "Challenge kids to spot pastry chefs tapping wooden cookie molds on marble tables to pop out round almond cakes—and try counting how many different pastel building colors line this tiny street!",
+      "photo_spot_tip_en": "Pause at the northern entry stairs looking down Rua do Cunha so colorful projecting shop signs and vintage shuttered balconies funnel cleanly toward the historic square.",
+      "applicability": {
+        "who": "Foodies, souvenir browsers, families, and cultural heritage walkers",
+        "when": "Mid-morning (10:30-12:00) for relaxed walking before peak afternoon crowds",
+        "conditions": [
+          "Completely free pedestrian street; most shops accept MOP, HKD, and mobile payments",
+          "Zero commercial ties—sample any independent bakery or snack counter you enjoy"
+        ],
+        "limitations": [
+          "Narrow pedestrian lane becomes densely crowded on weekends and public holidays",
+          "Audio guide only; food and souvenir purchases are independent transactions"
+        ]
+      },
+      "official_sources": [
+        "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/",
+        "https://www.macaotourism.gov.mo/en/sightseeing/sights"
+      ],
+      "sources": [
+        {
+          "url": "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/",
+          "publisher": "Taipa Village Destination",
+          "tier": "S1",
+          "excerpt": "Official cultural heritage guide to Taipa Village, Rua do Cunha, Pak Tai Temple, and Macanese culinary traditions."
+        },
+        {
+          "url": "https://www.macaotourism.gov.mo/en/sightseeing/sights",
+          "publisher": "Macao Government Tourism Office (MGTO)",
+          "tier": "S1",
+          "excerpt": "Official MGTO sightseeing directory covering Taipa Village, Rua do Cunha, and Coloane Village."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.taipa_coloane.04_pak_tai_old_taipa_lanes",
+      "waypoint_id": "wp_mo_tc_04",
+      "tour_id": "tour_mo_taipa_coloane",
+      "domain": "audio_guides",
+      "subtopic": "pak_tai_temple_taipa_fireworks_lanes",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 4,
+      "place_id": "pl_mo_antonio_taipa",
+      "candidate_place_id": null,
+      "title_zh": "氹仔北帝庙与旧城区横街：海岛渔民信仰与炮竹记忆",
+      "title_en": "Pak Tai Temple & Old Taipa Village Lanes",
+      "summary_zh": "走入 1844 年清代北帝古庙前地与静谧葡韵横巷，追忆离岛渔民护水信仰、二十世纪炮竹工业史与地道葡菜餐馆街景。",
+      "summary_en": "Explore 1844 Pak Tai Temple and the quiet pastel backstreets of Old Taipa Village, recalling island fishermen's devotions, firecracker heritage, and Portuguese bistros.",
+      "coordinates": {
+        "lat": 22.152673,
+        "lng": 113.555682,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q122956441"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 105,
+      "walking_cue_zh": "走出官也街南口步入北帝庙前地，正面欣赏清代砖雕北帝古庙，随后漫步相邻的木铎街与旧城彩色横街。",
+      "walking_cue_en": "Emerge from the southern end of Rua do Cunha into peaceful Pak Tai Temple Square, facing the 1844 tiled temple facade before strolling adjacent Rua dos Clérigos.",
+      "script_en": "Step just ten paces off crowded Rua do Cunha, and watch the bustling tourist wave evaporate into tranquil village calm. Facing this stone square stands Taipa's spiritual anchor: Pak Tai Temple, built in 1844 during the Qing Dynasty's Daoguang reign—making it one of the oldest surviving temples on the islands. Dedicated to Pak Tai, the Supreme Emperor of the Dark Heaven revered across southern China for calming ocean floods and protecting fishing fleets, the temple showcases classic Lingnan craftsmanship: green glazed roof tiles, delicate painted eaves depicting traditional operas, and an impressive bronze-tinted temple bell cast in the nineteenth century. Notice how right next door along Rua dos Clérigos and narrow pastel alleys, century-old Chinese shophouses stand effortlessly beside cozy neighborhood Portuguese and Macanese dining rooms like António—showing how Taipa's cultural fabric stayed deeply intimate rather than monumental. Here is a lively piece of twentieth-century island history few visitors ever suspect: during the 1920s through the 1970s, Old Taipa was famous around the world not for tourism, but for hand-rolled firecrackers! Giant workshops—such as the famed Iec Long Firecracker Factory just northwest of this square, now preserved as a tranquil boardwalk heritage site—employed thousands of local island women and families packing bright crimson firecracker strings exported across Southeast Asia and the Americas. Ready for Macao's quietest, most untouched coastal village? Walk two minutes to the main Taipa Village bus stop and hop any south-bound official public bus across Cotai straight to Coloane Village.",
+      "script_zh": "走出游人如织的官也街南口短短十步，熙攘人潮顷刻沉淀为海岛老村的从容宁静。正对石板广场的青砖绿瓦古刹，便是氹仔旧城最重要的精神坐标——建于清朝道光二十四年（一八四四年）的北帝古庙，也是离岛现存历史最悠久、香火最盛的传统庙宇之一。庙内主奉护佑海疆、平息水患的北方真武玄天上帝，屋脊精致石湾陶塑、檐下彩绘戏文与清代铸造古钟，忠实保留了岭南水乡渔民出海祈福的百年传统。紧挨古庙的木铎街与周边粉彩横巷里，传统岭南砖屋与安东尼奥等经典葡国餐厅比邻而居，勾勒出迥异于半岛恢弘大教堂的温馨生活尺度。这片街区还藏着一段鲜为人知的二十世纪离岛工业记忆：上世纪二十至七十年代，氹仔的支柱产业并非旅游，而是享誉海外的手工炮竹业！距此不远的益隆炮竹厂旧址（现已保育活化为免费林荫游径）当年曾吸纳无数离岛妇女与家庭巧手制作远销东南亚与美洲的红纸爆竹。感受完老氹仔的古早脉动，步行两分钟到主路巴士站，乘官方公共巴士穿过路氹直奔更南端的海滨秘境——路环村。",
+      "insider_fact_or_story_en": "From the 1920s to the 1970s, firecracker manufacturing was Taipa Island's booming signature industry—preserved today just steps from 1844 Pak Tai Temple at the former Iec Long Firecracker Factory walkway.",
+      "family_kid_hook_en": "Ask kids to step respectfully to the temple doorway and spot the golden carved wooden plaque and fierce guardian figures painted on the crimson entrance doors!",
+      "photo_spot_tip_en": "Stand at the diagonal southwest corner of Pak Tai Temple Square to capture the ornate green ceramic temple roof framed cleanly by sunny yellow colonial houses next door.",
+      "applicability": {
+        "who": "Culture-focused travelers, leisurely walkers, and food-and-heritage explorers",
+        "when": "Daylight hours; Pak Tai Temple opens daily and neighboring heritage lanes are peaceful before lunch",
+        "conditions": [
+          "Pak Tai Temple and Old Taipa Village lanes are free to explore",
+          "Frequent public buses (such as routes 15, 21A, 25, or 26A — verify live schedules via Macao DSAT) link Taipa Village directly south to Coloane Village in about 15 minutes"
+        ],
+        "limitations": [
+          "Audio guide only; bus fares and independent restaurant meals are NOT included",
+          "Do not photograph worshippers inside Pak Tai Temple without permission"
+        ]
+      },
+      "official_sources": [
+        "https://www.macaotourism.gov.mo/en/sightseeing/temples",
+        "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/",
+        "https://antoniomacau.com/en/",
+        "https://www.culturalheritage.mo/en/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.macaotourism.gov.mo/en/sightseeing/temples",
+          "publisher": "Macao Government Tourism Office (MGTO)",
+          "tier": "S1",
+          "excerpt": "Official MGTO heritage directory of Macao's historic Taoist and folk temples including Pak Tai Temple in Taipa."
+        },
+        {
+          "url": "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/",
+          "publisher": "Taipa Village Destination",
+          "tier": "S1",
+          "excerpt": "Official cultural heritage guide to Taipa Village, Rua do Cunha, Pak Tai Temple, and Macanese culinary traditions."
+        },
+        {
+          "url": "https://antoniomacau.com/en/",
+          "publisher": "António Macao (Taipa Village)",
+          "tier": "S1",
+          "excerpt": "Official heritage dining portal illustrating traditional Portuguese and Macanese culinary culture in old Taipa Village."
+        },
+        {
+          "url": "https://www.culturalheritage.mo/en/",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official Cultural Heritage of Macao portal covering peninsula monuments, Taipa Village, and Coloane shipyards."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.taipa_coloane.05_coloane_pier_waterfront",
+      "waypoint_id": "wp_mo_tc_05",
+      "tour_id": "tour_mo_taipa_coloane",
+      "domain": "audio_guides",
+      "subtopic": "coloane_pier_cinco_de_outubro_village",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 5,
+      "place_id": "pl_mo_coloane_village",
+      "candidate_place_id": null,
+      "title_zh": "路环码头与十月初五马路：时间停驻的南岸渔村",
+      "title_en": "Coloane Pier & Avenida de Cinco de Outubro",
+      "summary_zh": "步入零赌场的澳门最南端宁静渔村，沿榕树掩映的十月初五马路眺望一水之隔的横琴岛与传统高脚棚屋。",
+      "summary_en": "Arrive at casino-free Coloane Village on Macao's lush southern island, strolling banyan-shaded Avenida de Cinco de Outubro across narrow waters from Hengqin.",
+      "coordinates": {
+        "lat": 22.119097,
+        "lng": 113.549825,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q109413129"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 101,
+      "walking_cue_zh": "在路环市区巴士站下车，向西步行两分钟抵达路环码头与临海的十月初五马路榕树长堤开始收听。",
+      "walking_cue_en": "Alight at Coloane Village bus stop and stroll two minutes west to historic Coloane Pier along breezy, banyan-shaded Avenida de Cinco de Outubro overlooking the channel.",
+      "script_en": "Step off the public bus, inhale the salty southern sea breeze, and let your shoulders drop two full inches. Welcome to Coloane Village—Macao's tranquil southern green lung, where flashing neon billboards and mega-casinos vanish completely in favor of weathered wooden fishing skiffs, racks of drying salted fish, and crooked banyan branches leaning over calm gray-green water. Before the engineered causeway connected Coloane to Taipa in 1968, this modest granite landing—Coloane Pier—was the island's indispensable lifeline, welcoming regular ferries carrying mail, groceries, and island commuters from Macao Peninsula. Look straight west across the surprisingly narrow Shizimen waterway—only a couple hundred meters wide right here! Those sleek modern glass towers gleaming across the channel belong to Hengqin Island in Zhuhai, mainland China, creating an extraordinary visual juxtaposition: twenty-first-century skyline on the far bank, timeless southern Chinese fishing village right beneath your feet. Begin strolling gently south along Avenida de Cinco de Outubro, named after October fifth, 1910, the founding day of the Portuguese Republic. Glance along the waterside edges for surviving traditional pang uk—corrugated-tin and timber stilt houses perched directly over tidal mudflats where boat-dwelling families historically transitioned ashore. Hear the soft rustle of banyan leaves, the clink of coffee cups from tiny open-air seaside stalls, and unhurried Cantonese chatter drifting out of pastel doorways. Walk two easy minutes south along this peaceful waterfront lane straight to the wave-paved square of Coloane's famous little yellow-and-white chapel.",
+      "script_zh": "走下公共巴士，迎面吹来微咸柔和的南海海风，双肩的旅途疲惫仿佛瞬间卸下。欢迎来到澳门最南端、至今没有一座娱乐场的静谧绿肺渔村——路环村！这里彻底告别璀璨霓虹与巨型度假城，取而代之的是古朴木渔船、晒咸鱼木架与探向水面的百年古榕。在一九六八年路氹连贯公路通车以前，眼前这座简朴坚固的石砌路环码头曾是岛民往返澳门半岛运送邮件、日常柴米与新鲜渔获的唯一水上命脉。向西望过宽仅两三百米的十字门水道，对岸高楼林立、玻璃幕墙闪耀的正是珠海横琴；一水之隔，彼岸是高速腾飞的二十一世纪现代新城，脚下却是时间仿佛温柔停驻半世纪的岭南老渔村，强烈的时空反差令人流连忘返。顺着海堤缓缓向南踏上十月初五马路——街名纪念一九一零年十月五日葡萄牙共和国成立日。留心堤岸潮滩边仍依稀可见的传统木构铁皮高脚棚屋，那是昔日水上疍家人逐步上岸定居的生活遗存。古榕树影婆娑，街角露天茶档传来叮当茶匙声与老街坊闲谈，整个路环都按着海潮的节拍悠然呼吸。沿这条海滨树荫道向南缓行两分钟，浪漫精致的路环圣方济各圣堂就在前方广场。",
+      "insider_fact_or_story_en": "Prior to the 1968 causeway linking Taipa and Coloane, small granite Coloane Pier was the island's sole ferry lifeline to Macao Peninsula—now framing tranquil old stilt houses against Hengqin's modern skyline across a narrow channel.",
+      "family_kid_hook_en": "Point straight across the narrow strip of water and ask kids to guess how long it would take a speedboat to cross into Zhuhai—barely two minutes across the Shizimen channel!",
+      "photo_spot_tip_en": "Walk to the end of Coloane Pier looking back toward shore to capture the shady green banyan canopy, traditional wooden stilt sheds, and pastel village houses curving along the waterfront.",
+      "applicability": {
+        "who": "Slow travelers, coastal walkers, photographers, and families escaping city crowds",
+        "when": "Morning through late afternoon; sunset over the western Shizimen channel turns the waterfront golden",
+        "conditions": [
+          "Completely free public waterfront promenade with level sidewalks",
+          "Gentle breeze makes Coloane one of Macao's pleasantest afternoon strolls"
+        ],
+        "limitations": [
+          "Audio guide only; respect local residents living in historic village lanes and stilt dwellings",
+          "Avoid climbing onto private boat moorings or tidal mudflats"
+        ]
+      },
+      "official_sources": [
+        "https://www.macaotourism.gov.mo/en/sightseeing/sights",
+        "https://www.culturalheritage.mo/en/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.macaotourism.gov.mo/en/sightseeing/sights",
+          "publisher": "Macao Government Tourism Office (MGTO)",
+          "tier": "S1",
+          "excerpt": "Official MGTO sightseeing directory covering Taipa Village, Rua do Cunha, and Coloane Village."
+        },
+        {
+          "url": "https://www.culturalheritage.mo/en/",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official Cultural Heritage of Macao portal covering peninsula monuments, Taipa Village, and Coloane shipyards."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.taipa_coloane.06_chapel_st_francis_xavier",
+      "waypoint_id": "wp_mo_tc_06",
+      "tour_id": "tour_mo_taipa_coloane",
+      "domain": "audio_guides",
+      "subtopic": "chapel_st_francis_xavier_1910_pirates",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 6,
+      "place_id": "pl_mo_coloane_village",
+      "candidate_place_id": null,
+      "title_zh": "路环圣方济各圣堂与打海盗纪念碑",
+      "title_en": "Chapel of St. Francis Xavier & 1910 Pirate Monument",
+      "summary_zh": "驻足 1928 年鹅黄白框巴洛克风格小教堂与波浪石广场，聆听 1910 年路环清剿海盗战役纪念碑与远东传教史渊源。",
+      "summary_en": "Pause at the charming 1928 cream-and-white Baroque Chapel of St. Francis Xavier beside the 1910 obelisk commemorating Coloane's dramatic battle against coastal pirates.",
+      "coordinates": {
+        "lat": 22.11692,
+        "lng": 113.55144,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q11610891"
+      },
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "抵达马忌士前地波浪碎石小广场，站在 1910 年战胜海盗纪念碑旁，正对奶油黄白色巴洛克立面的圣方济各圣堂收听。",
+      "walking_cue_en": "Step into wave-paved Largo Eduardo Marques, pausing beside the slender 1910 commemorative monument facing the sunny cream-and-white Baroque Chapel of St. Francis Xavier.",
+      "script_en": "Step out of the banyan shade into this pint-sized jewel box of a town square—Largo Eduardo Marques—paved in swirling black-and-white Portuguese cobblestones and ringed by airy café arcades. Presiding gently over the plaza stands the 1928 Chapel of St. Francis Xavier, painted in warm cream-yellow and crisp white trim with charming oval windows, arched wooden doors, and a compact Baroque bell tower—a postcard silhouette beloved by Asian cinema and Korean drama fans alike. Dedicated to Saint Francis Xavier, the celebrated sixteenth-century Basque Jesuit missionary who carried Christianity to India and Japan before passing away in 1552 on nearby Shangchuan Island just down the Guangdong coast, this quiet chapel historically safeguarded sacred Christian relics connected to early Japanese and Vietnamese martyrs before they were moved for conservation to St. Joseph's Seminary and the Museum of Sacred Art. Now pivot slightly toward the slender stone obelisk rising right in the center of the square, and notice the dramatic date inscribed on its base: July 1910! Barely a century ago, lush, hilly Coloane was NOT a sleepy tourist hideaway—it was a notorious hideout for heavily armed Pearl River delta pirates who even kidnapped local students for ransom. In July 1910, Governor Eduardo Marques dispatched gunboats and troops in a fierce multi-day coastal battle that finally cleared the pirate strongholds from Coloane's coves, transforming the island permanently into a peaceful village community. Take a moment to enjoy the gentle village square, then follow the seafront four minutes farther south to Coloane's oldest Taoist shrine.",
+      "script_zh": "走出榕树荫，眼前豁然展开一座精巧如手绘明信片般的黑白波浪碎石小广场——马忌士前地，四周环绕着悠闲雅致的露天咖啡拱廊。正对广场温柔而立的，便是落成于一九二八年的路环圣方济各圣堂：奶油鹅黄与纯白勾边的巴洛克立面、灵动椭圆形窗户与小巧钟楼，因浪漫温婉的气质成为无数亚洲电影与韩剧钟情的经典取景地。教堂以十六世纪著名西班牙耶稣会传教士圣方济各·沙勿略命名，他曾远赴印度与日本传教，最终在一五五二年病逝于距澳门不远的广东上川岛；教堂历史上亦曾珍藏与日本及越南殉道圣徒相关的珍贵宗教圣物，后由教会移至澳门半岛博物馆妥善保育。现在转身望向广场中央修长的白色石碑，留意碑座镌刻的年份——一九一零年七月！难以想象，百余年前草木茂密的路环并非世外桃源，而是珠江口令往来商船闻风丧胆的海盗巢穴，甚至一度掳走学童勒索。一九一零年七月，澳葡总督马忌士率兵与炮舰激战数日，彻底清剿盘踞路环的海盗，此后渔村方迎来百年安宁，广场与石碑正为铭记那场战役而立。顺着临海小道再向南漫步四分钟，探访香火绵延百年的路环谭公庙。",
+      "insider_fact_or_story_en": "Standing right outside the 1928 Chapel of St. Francis Xavier, the slender stone obelisk in Largo Eduardo Marques commemorates the July 1910 military campaign that finally drove armed coastal pirates out of Coloane.",
+      "family_kid_hook_en": "Tell kids the stone tower in the middle of this peaceful square marks a real 1910 pirate battle—ask them to imagine pirates hiding wooden boats behind those green hills just over a hundred years ago!",
+      "photo_spot_tip_en": "Frame the sunny yellow chapel symmetrically from behind the 1910 obelisk so the swirling cobblestones and surrounding pastel arcades create balanced village depth.",
+      "applicability": {
+        "who": "All Coloane visitors, film-location fans, and maritime history walkers",
+        "when": "Morning through late afternoon for open chapel viewing and soft coastal light",
+        "conditions": [
+          "Free entry to Largo Eduardo Marques and the Chapel of St. Francis Xavier",
+          "Flat, pedestrian-friendly square with shaded stone benches"
+        ],
+        "limitations": [
+          "Audio guide only; respect quiet prayer inside the small chapel interior",
+          "Nearby arcaded restaurants are independent commercial venues"
+        ]
+      },
+      "official_sources": [
+        "https://www.macaotourism.gov.mo/en/sightseeing/churches/chapel-of-st-francis-xavier",
+        "https://www.culturalheritage.mo/en/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.macaotourism.gov.mo/en/sightseeing/churches/chapel-of-st-francis-xavier",
+          "publisher": "Macao Government Tourism Office (MGTO)",
+          "tier": "S1",
+          "excerpt": "Official MGTO profile of the 1928 Chapel of St. Francis Xavier and adjacent 1910 anti-pirate monument in Coloane."
+        },
+        {
+          "url": "https://www.culturalheritage.mo/en/",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official Cultural Heritage of Macao portal covering peninsula monuments, Taipa Village, and Coloane shipyards."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.taipa_coloane.07_tam_kong_temple_shipyards",
+      "waypoint_id": "wp_mo_tc_07",
+      "tour_id": "tour_mo_taipa_coloane",
+      "domain": "audio_guides",
+      "subtopic": "tam_kong_temple_1862_lai_chi_vun",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 7,
+      "place_id": "pl_mo_coloane_village",
+      "candidate_place_id": null,
+      "title_zh": "路环谭公庙与荔枝碗旧船厂记忆",
+      "title_en": "Tam Kong Temple & Lai Chi Vun Historic Shipyards",
+      "summary_zh": "走至十月初五马路南端探访 1862 年谭公古庙与罕见鲸骨雕龙舟，并遥望荔枝碗百年传统木船造船棚遗韵。",
+      "summary_en": "Visit 1862 Tam Kong Temple at the southern end of Coloane's promenade—famous for its carved whale-bone dragon boat—and learn about nearby Lai Chi Vun shipyards.",
+      "coordinates": {
+        "lat": 22.11421,
+        "lng": 113.5501,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q27618690"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "沿十月初五马路一直走到最南端临海古榕下，步入 1862 年兴建的谭公庙庭院与大殿门口收听。",
+      "walking_cue_en": "Follow Avenida de Cinco de Outubro all the way to its tranquil southern end beneath towering shade trees, pausing outside the carved tile roof of 1862 Tam Kong Temple.",
+      "script_en": "Follow the peaceful sea wall right to its southern tip, where ancient banyans shelter a jewel of traditional southern Chinese seafaring devotion: Tam Kong Temple. Constructed in 1862 during the Qing Dynasty's Tongzhi reign, it is the sole temple on Coloane dedicated to Tam Kong—a beloved Taoist sea deity revered across Hong Kong and Macao fishing communities alongside Mazu. Legend tells that Tam Kong achieved immortality at the tender age of twelve and possessed the miraculous power to command wind and rain—which explains why his altar statue is always depicted with the smooth, youthful face of a child rather than a bearded elder! Before stepping inside, tilt your eyes up at the green ceramic roof ridge glittering with delicate Shiwan porcelain figurines enacting traditional Chinese folk tales. Then step quietly into the incense-scented hall to seek out the temple's most extraordinary maritime heirloom: housed carefully in a glass display case sits a long, intricately carved dragon-boat model crafted entirely from a real whale bone, complete with miniature wooden oarsmen dressed in yellow robes—a treasured nineteenth-century offering presented by grateful fishermen! And if you have an extra twenty minutes after our finale, stroll just north past Coloane Pier to Lai Chi Vun Village, where rows of weathered timber shipbuilding sheds once echoed with hammers building wooden Chinese fishing junks for decades and now stand revitalized as an open cultural heritage promenade. Ready for the sweetest, flakiest grand finale in all of Macao? Turn gently back north along the breezy village lanes to the humble corner shop where a global pastry icon was born.",
+      "script_zh": "顺着临海步道一直走到十月初五马路最南端，古树华盖之下静静卧着一座始建于清同治元年（一八六二年）的海滨古庙——路环谭公庙。这是路环唯一主奉谭公的传统庙宇，在港澳水上渔民与船家心中，谭公与妈祖同样是护佑航船、呼风唤雨、化解海难的守护神。民间相传谭公十二岁便得道羽化、永葆童颜，因此殿内谭公圣像并非须发皆白的老者，而是面容清秀、眉目如画的少年模样。入殿前先抬头仰望绿瓦屋脊上色彩斑斓的传统石湾陶塑故事人物，再轻步入内，千万别错过令海内外学者惊叹的镇庙之宝：玻璃展柜里珍藏着一艘由真正巨鲸骨骼精雕细琢而成的长龙舟模型，舟上配齐身着黄衫的木雕划手，是十九世纪渔民感念海神庇佑的绝世献礼！听完这段水乡信仰，也别忘了路环北翼不远处的荔枝碗船厂片区——成排临水而建的百年传统木结构造船厂棚曾是澳门手工木渔船的摇篮，如今已保育活化为免费海滨艺文空间。准备迎接澳门最香酥的甜蜜收官吗？沿着微风轻拂的村巷折返片刻，去寻访一九八九年诞生的蛋挞原点。",
+      "insider_fact_or_story_en": "Inside 1862 Tam Kong Temple rests a remarkable 19th-century maritime offering—an intricately carved dragon-boat model fashioned from real whale bone and manned by tiny robed wooden paddlers.",
+      "family_kid_hook_en": "Step gently inside the temple hall and challenge kids to find the amazing miniature dragon boat made out of a real giant whale bone—with tiny wooden rowers paddling along its length!",
+      "photo_spot_tip_en": "Stand across the seaside parapet facing Tam Kong Temple to frame its ornate ceramic roof ridge and golden temple lanterns against the lush green hillside rising behind Coloane.",
+      "applicability": {
+        "who": "Maritime culture enthusiasts, families, and off-the-beaten-path Macao walkers",
+        "when": "Daytime hours (annual Tam Kong Festival on the 8th day of the 4th lunar month features Cantonese opera and dragon dances)",
+        "conditions": [
+          "Completely free entry to Tam Kong Temple and waterfront promenade",
+          "Optional 10-minute northward walk from Coloane Pier reaches the free Lai Chi Vun Shipyards heritage zone"
+        ],
+        "limitations": [
+          "Audio guide only; respect local worshippers and avoid flash photography inside the shrine",
+          "Check official Cultural Affairs Bureau notices for Lai Chi Vun exhibition hall hours"
+        ]
+      },
+      "official_sources": [
+        "https://www.macaotourism.gov.mo/en/sightseeing/temples/tam-kong-temple",
+        "https://www.culturalheritage.mo/en/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.macaotourism.gov.mo/en/sightseeing/temples/tam-kong-temple",
+          "publisher": "Macao Government Tourism Office (MGTO)",
+          "tier": "S1",
+          "excerpt": "Official MGTO profile of Tam Kong Temple (1862) along Avenida de Cinco de Outubro in Coloane."
+        },
+        {
+          "url": "https://www.culturalheritage.mo/en/",
+          "publisher": "Cultural Affairs Bureau, Macao SAR Government",
+          "tier": "S1",
+          "excerpt": "Official Cultural Heritage of Macao portal covering peninsula monuments, Taipa Village, and Coloane shipyards."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.macau.taipa_coloane.08_lord_stows_egg_tart",
+      "waypoint_id": "wp_mo_tc_08",
+      "tour_id": "tour_mo_taipa_coloane",
+      "domain": "audio_guides",
+      "subtopic": "lord_stows_1989_macau_egg_tart_origin",
+      "city": "macau",
+      "cities": [
+        "macau"
+      ],
+      "order": 8,
+      "place_id": "pl_mo_lord_stows_bakery_coloane",
+      "candidate_place_id": null,
+      "title_zh": "安德鲁饼店总店：1989 年澳门葡式蛋挞诞生之地",
+      "title_en": "Lord Stow's Bakery Original: Birth of the Macau Egg Tart",
+      "summary_zh": "在路环市区打缆街朴素街角老店收官，聆听英国药剂师安德鲁 1989 年巧融葡式奶馅与英式酥皮、创造风靡亚洲葡挞传奇的故事。",
+      "summary_en": "Conclude at the modest 1989 Coloane corner shop where British pharmacist Andrew Stow fused Portuguese pastel de nata with English custard craft to invent the Macau egg tart.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "从十月初五马路折返步入路环市区圆形前地旁打缆街 1 号，闻着浓郁焦糖蛋奶酥香，在安德鲁饼店创始总店外收听收官段落。",
+      "walking_cue_en": "Stroll three minutes back to Coloane Village's central roundabout at 1 Rua do Tassara, pausing outside the modest awning of the original 1989 Lord Stow's Bakery as warm caramel aroma drifts outside.",
+      "script_en": "Close your eyes for three seconds and let that unmistakable perfume of toasted butter pastry and bubbling caramelized cream pull you home. You are standing outside a delightfully unpretentious little corner bakery at Number One Rua do Tassara—yet inside this tiny Coloane oven, one of modern Asia's most famous culinary icons was born in 1989. Meet Andrew Stow, an industrial pharmacist from Essex, England who came to Macao in 1979 working in health-food imports before falling in love with tranquil Coloane Village and opening a small European-style bakery right on this quiet roundabout. Inspired by Lisbon's beloved pastel de nata—which he tasted on a trip to Portugal—Stow didn't have the original closely guarded monastery recipe, so he experimented relentlessly with his scientist's precision. Dropping traditional cinnamon and cornstarch in favor of rich English-style fresh egg custard poured into hand-laminated flaky puff pastry, he baked each tart in blazing heat until dark blistered spots of caramelized sugar formed across the golden surface. Within years, locals and ferry day-trippers were trekking all the way down to sleepy Coloane just to bite into one hot from the tray—sparking an egg-tart craze that swept Hong Kong, Taipei, Shanghai, Tokyo, and Singapore, and eventually earned Andrew Stow Macao's Medal of Merit for Tourism in 2006! Grab a fresh warm tart independently if you like, carry it to a shady stone bench overlooking the harbor channel, and savor the unforgettable blend of Portugal, China, and island calm you have experienced today. Thank you for exploring Taipa and Coloane with Go2China!",
+      "script_zh": "轻轻闭眼深吸一口空气中弥漫的黄油酥皮与焦糖蛋奶甜香，我们的离岛漫步即将在这座朴素无华的街角小店画上最香甜的句点。眼前路环市区打缆街一号，正是风靡整个亚洲的“澳门葡式蛋挞”诞生原点——一九八九年创立的安德鲁饼店创始总店。故事的主角并非传统葡国烘焙世家，而是来自英国埃塞克斯的工业药剂师安德鲁·史斗。他于一九七九年因健康食品贸易来到澳门，从此深深爱上静谧优美的路环村，并在这处清幽环岛旁开起小小欧式饼房。当年他在里斯本尝过传统葡式蛋挞后念念不忘，手中却没有修道院秘方，于是凭药剂师般的严谨反复试错改良：舍去葡国常见的肉桂与玉米粉，将醇厚顺滑的英式鲜奶蛋浆注入层层手工开酥的松脆千层挞皮，以高温烤出表层标志性的焦糖虎皮斑点！不久，全城食客与香港游客纷纷专程乘船南下路环排队只为一口热挞，最终引爆席卷东亚的葡挞风暴，安德鲁亦在二零零六年获澳门政府颁授旅游功绩勋章。不妨自在买上一枚刚出炉的温热蛋挞，走到海堤石凳吹着海风细品这份融汇中西的离岛温柔。感谢与 Go2China 同行氹仔与路环！",
+      "insider_fact_or_story_en": "In 1989, British pharmacist Andrew Stow combined Lisbon's pastel de nata inspiration with rich English egg custard and high-heat caramelized tops right in this small Coloane shop, launching Asia's Macau egg tart craze.",
+      "family_kid_hook_en": "Ask kids to spot the dark caramelized 'tiger spots' on top of a warm Macau egg tart and hear the crisp crunch of flaky pastry layers invented by a scientist-turned-baker right here in 1989!",
+      "photo_spot_tip_en": "Carry your warm tart a few steps west to the sunlit Coloane waterfront parapet to frame the blistered golden pastry against calm Shizimen waters and shady banyans.",
+      "applicability": {
+        "who": "All food lovers, families, and Coloane Village explorers",
+        "when": "Daytime hours; weekday mornings have the shortest bakery counter queues",
+        "conditions": [
+          "Original bakery counter sells freshly baked tarts directly at posted local prices; separate cafe seating sits nearby",
+          "Public buses back to Cotai, Taipa, and Macao Peninsula depart right beside the Coloane roundabout"
+        ],
+        "limitations": [
+          "Audio guide only; zero affiliation, voucher, or commission arrangement with Lord Stow's Bakery",
+          "Hot custard centers are piping hot right out of the oven—let tarts cool for two minutes before biting"
+        ]
+      },
+      "official_sources": [
+        "https://lordstow.com/",
+        "https://www.macaotourism.gov.mo/en/sightseeing/sights"
+      ],
+      "sources": [
+        {
+          "url": "https://lordstow.com/",
+          "publisher": "Lord Stow's Bakery",
+          "tier": "S1",
+          "excerpt": "Official heritage chronicle of Lord Stow's Bakery in Coloane Village, founded in 1989 by Andrew Stow."
+        },
+        {
+          "url": "https://www.macaotourism.gov.mo/en/sightseeing/sights",
+          "publisher": "Macao Government Tourism Office (MGTO)",
+          "tier": "S1",
+          "excerpt": "Official MGTO sightseeing directory covering Taipa Village, Rua do Cunha, and Coloane Village."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

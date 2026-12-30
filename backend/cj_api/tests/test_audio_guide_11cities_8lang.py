@@ -1,0 +1,261 @@
+"""B114 (#2969): 11-city GPS audio guide matrix, flagship 3 true 8-lang i18n, traveler sanitization & Docker packaging tests."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from cj_api import audio_guide as ag
+
+ROOT = Path(__file__).resolve().parents[3]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from deploy.build import exported, source_context  # noqa: E402
+
+
+class TestAudioGuide11Cities8Lang(unittest.TestCase):
+    def test_11_city_corpus_counts_adcodes_and_zero_shift_hk_macau(self):
+        corpus = ag.load_kb33_audio_guide_corpus()
+        self.assertEqual(len(corpus.city_packs), 11)
+        self.assertEqual(len(corpus.tours), 31)
+        self.assertEqual(len(corpus.waypoints_by_id), 264)
+        self.assertEqual(len(corpus.geofence_stops), 139)
+
+        expected = {
+            'beijing': ('110000', 5, 40, 18),
+            'shanghai': ('310000', 3, 25, 13),
+            'xian': ('610100', 3, 25, 10),
+            'chengdu': ('510100', 3, 25, 7),
+            'guangzhou': ('440100', 3, 25, 14),
+            'hangzhou': ('330100', 3, 25, 14),
+            'suzhou': ('320500', 2, 18, 7),
+            'chongqing': ('500000', 2, 20, 11),
+            'guilin': ('450300', 2, 18, 5),
+            'hongkong': ('810000', 3, 25, 23),
+            'macau': ('820000', 2, 18, 17),
+        }
+        for city, (adcode, tours_n, wps_n, geo_n) in expected.items():
+            pack = corpus.city_packs[city]
+            self.assertEqual(pack.city_adcode, adcode)
+            self.assertEqual(len(pack.tours), tours_n)
+            self.assertEqual(len(pack.waypoints), wps_n)
+            self.assertEqual(len(ag.get_kb33_geofence_stops(city=city)), geo_n)
+            offline = ag.build_audio_guide_offline_pack(city, locale='es', is_unlocked=True)
+            self.assertEqual(offline['city_adcode'], adcode)
+            self.assertEqual(offline['summary']['tour_count'], tours_n)
+            self.assertEqual(offline['summary']['waypoint_count'], wps_n)
+            self.assertEqual(offline['summary']['kb33_geofence_waypoint_count'], geo_n)
+            self.assertEqual(offline['i18n_sha256'], corpus.i18n_sha256)
+
+        # Hong Kong & Macau WGS-84 coordinates MUST remain unshifted (zero GCJ-02 offset)
+        for sar_city in ('hongkong', 'macau'):
+            for wp in corpus.city_packs[sar_city].waypoints:
+                if wp.coordinates is not None:
+                    self.assertEqual(wp.coordinates.gcj02_lat, wp.coordinates.lat)
+                    self.assertEqual(wp.coordinates.gcj02_lng, wp.coordinates.lng)
+
+        # Geofence trigger inside Hong Kong (Victoria Peak / Central Market) using raw WGS-84 fix
+        hk_stops = ag.get_kb33_geofence_stops(city='hongkong')
+        first_hk = hk_stops[0]
+        state = ag.GeofenceSessionState()
+        hk_res = ag.evaluate_geofence_trigger(
+            first_hk.latitude,
+            first_hk.longitude,
+            stops=hk_stops,
+            state=state,
+            now_seconds=100.0,
+            is_unlocked=False,
+            input_crs='wgs84',
+        )
+        self.assertEqual(hk_res.status, 'triggered')
+        self.assertEqual(hk_res.triggered_stop_id, first_hk.stop_id)
+        self.assertIsNotNone(hk_res.distance_meters)
+        assert hk_res.distance_meters is not None
+        self.assertLess(hk_res.distance_meters, 1.0)
+
+    def test_flagship_top3_true_8_language_exact_match_and_non_flagship_safe_fallback(self):
+        corpus = ag.load_kb33_audio_guide_corpus()
+        self.assertEqual(set(corpus.i18n_sidecars.keys()), set(ag.FLAGSHIP_I18N_SIDECAR_LOCALES))
+
+        for tid in sorted(ag.FLAGSHIP_8LANG_TOUR_IDS):
+            en_tour = ag.get_kb33_audio_tour(tid, locale='en', is_unlocked=True)
+            self.assertEqual(en_tour['available_script_locales'], list(ag.SUPPORTED_AUDIO_GUIDE_LOCALES))
+            for loc in ag.SUPPORTED_AUDIO_GUIDE_LOCALES:
+                localized = ag.get_kb33_audio_tour(tid, locale=loc, is_unlocked=True)
+                self.assertEqual(localized['ui_locale'], loc)
+                self.assertEqual(localized['script_locale'], loc)
+                self.assertEqual(localized['tts_locale'], ag.TTS_LOCALE_BY_LANGUAGE[loc])
+                self.assertFalse(localized['is_script_fallback'])
+                self.assertIsNone(localized['script_fallback_notice'])
+                if loc != 'en':
+                    self.assertNotEqual(localized['title'], en_tour['title'])
+                    self.assertNotEqual(localized['subtitle'], en_tour['subtitle'])
+                    self.assertNotEqual(localized['ticket_notice'], en_tour['ticket_notice'])
+                    self.assertNotEqual(localized['commercial_disclosure'], en_tour['commercial_disclosure'])
+                for en_wp, loc_wp in zip(en_tour['waypoints'], localized['waypoints']):
+                    self.assertEqual(loc_wp['script_locale'], loc)
+                    self.assertEqual(loc_wp['tts_locale'], ag.TTS_LOCALE_BY_LANGUAGE[loc])
+                    self.assertFalse(loc_wp['is_script_fallback'])
+                    if loc != 'en':
+                        self.assertNotEqual(loc_wp['title'], en_wp['title'])
+                        self.assertNotEqual(loc_wp['summary'], en_wp['summary'])
+                        self.assertNotEqual(loc_wp['walking_cue'], en_wp['walking_cue'])
+                        self.assertNotEqual(loc_wp['script'], en_wp['script'])
+                        if loc != 'zh':
+                            self.assertNotEqual(loc_wp['insider_fact_or_story'], en_wp['insider_fact_or_story'])
+                            self.assertNotEqual(loc_wp['family_kid_hook'], en_wp['family_kid_hook'])
+                            self.assertNotEqual(loc_wp['photo_spot_tip'], en_wp['photo_spot_tip'])
+
+        # Non-flagship tours across Wave 1/2/3 support en & zh natively, and fall back safely to en for other locales
+        for tid in ('tour_cd_panda_base', 'tour_gz_chen_clan_hall', 'tour_hz_west_lake', 'tour_su_humble_administrator',
+                    'tour_cq_yuzhong_8d', 'tour_gl_li_river_cruise', 'tour_hk_central_peak', 'tour_mo_historic_centre'):
+            for loc in ag.FLAGSHIP_I18N_SIDECAR_LOCALES:
+                t = ag.get_kb33_audio_tour(tid, locale=loc, is_unlocked=True)
+                self.assertEqual(t['ui_locale'], loc)
+                self.assertEqual(t['script_locale'], 'en')
+                self.assertEqual(t['tts_locale'], 'en-US')
+                self.assertTrue(t['is_script_fallback'])
+                self.assertEqual(t['script_fallback_notice'], ag.KB33_SCRIPT_FALLBACK_NOTICE_I18N[loc])
+                self.assertEqual(t['available_script_locales'], ['en', 'zh'])
+            zh_t = ag.get_kb33_audio_tour(tid, locale='zh', is_unlocked=True)
+            self.assertEqual(zh_t['script_locale'], 'zh')
+            self.assertEqual(zh_t['tts_locale'], 'zh-CN')
+            self.assertFalse(zh_t['is_script_fallback'])
+
+    def test_traveler_copy_sanitization_and_sidecar_fail_closed_security(self):
+        # Run full knowledge/audio-guides/validate_audio_guides.py in an isolated subprocess
+        val_path = ROOT / 'knowledge/audio-guides/validate_audio_guides.py'
+        completed = subprocess.run(
+            [sys.executable, '-B', str(val_path)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(completed.returncode, 0, msg=f'validator failed:\n{completed.stdout}\n{completed.stderr}')
+        val_summary = json.loads(completed.stdout)
+        self.assertEqual(val_summary['status'], 'PASS')
+        self.assertEqual(val_summary['error_count'], 0)
+        self.assertEqual(val_summary['packs_checked'], 11)
+        self.assertEqual(val_summary['i18n_sidecars_checked'], 6)
+
+        # Verify ZERO internal codes, ZERO http://, ZERO OTA/commission links across all 8 locales × 31 tours
+        internal_re = re.compile(
+            r'(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[12]\b(?![0-9])|合规红线|医疗红线|\(G2C\))',
+            re.IGNORECASE,
+        )
+        for loc in ag.SUPPORTED_AUDIO_GUIDE_LOCALES:
+            tours = ag.list_kb33_audio_tours(locale=loc, is_unlocked=True, include_waypoints=True)
+            self.assertEqual(len(tours), 31)
+            for tour in tours:
+                for fld in ('title', 'subtitle', 'ticket_notice', 'commercial_disclosure', 'start_point', 'end_point'):
+                    self.assertIsNone(internal_re.search(tour[fld]), f'Leak in {tour["tour_id"]}.{fld} ({loc})')
+                    self.assertNotIn('http://', tour[fld].lower())
+                for wp in tour['waypoints']:
+                    for fld in ('title', 'summary', 'walking_cue', 'script', 'insider_fact_or_story', 'family_kid_hook', 'photo_spot_tip'):
+                        self.assertIsNone(internal_re.search(wp[fld]), f'Leak in {wp["waypoint_id"]}.{fld} ({loc})')
+                        self.assertNotIn('http://', wp[fld].lower())
+
+        # Symlinked sidecar, tampered i18n_sha256, and leaked internal code in sidecar ALL fail closed!
+        src_root = ROOT / 'knowledge/audio-guides'
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+
+            # 1. Symlinked sidecar rejected via O_NOFOLLOW
+            c_sym = tmp_root / 'sym_sidecar'
+            shutil.copytree(src_root, c_sym)
+            outside = tmp_root / 'outside_de.json'
+            shutil.copy2(c_sym / 'audio-flagship-top3.de.v1.json', outside)
+            (c_sym / 'audio-flagship-top3.de.v1.json').unlink()
+            (c_sym / 'audio-flagship-top3.de.v1.json').symlink_to(outside)
+            with self.assertRaises(ag.AudioGuideError):
+                ag.load_kb33_audio_guide_corpus(root=c_sym)
+
+            # 2. Tampered i18n_sha256 in index.v1.json fails closed
+            c_idx = tmp_root / 'bad_i18n_sha'
+            shutil.copytree(src_root, c_idx)
+            idx_p = c_idx / 'index.v1.json'
+            idx_doc = json.loads(idx_p.read_text(encoding='utf-8'))
+            idx_doc['i18n_sha256'] = '0' * 64
+            idx_p.write_text(json.dumps(idx_doc), encoding='utf-8')
+            with self.assertRaises(ag.AudioGuideError):
+                ag.load_kb33_audio_guide_corpus(root=c_idx)
+
+            # 3. Internal code injected into sidecar traveler copy fails closed
+            c_leak = tmp_root / 'leak_sidecar'
+            shutil.copytree(src_root, c_leak)
+            (c_leak / 'index.v1.json').unlink()
+            de_p = c_leak / 'audio-flagship-top3.de.v1.json'
+            de_doc = json.loads(de_p.read_text(encoding='utf-8'))
+            de_doc['tours'][0]['ticket_notice'] += ' (ADR-0018 KB41)'
+            de_p.write_text(json.dumps(de_doc, ensure_ascii=False), encoding='utf-8')
+            with self.assertRaises(ag.AudioGuideComplianceError):
+                ag.load_kb33_audio_guide_corpus(root=c_leak, require_index=False)
+
+    def test_deploy_dockerfile_and_build_py_package_knowledge_audio_guides(self):
+        # 1. deploy/Dockerfile explicitly copies knowledge/audio-guides/*.v1.json before final uv sync
+        dockerfile_lines = [line.strip() for line in (ROOT / 'deploy/Dockerfile').read_text(encoding='utf-8').splitlines()]
+        copy_line = 'COPY knowledge/audio-guides/*.v1.json ./knowledge/audio-guides/'
+        self.assertIn(copy_line, dockerfile_lines)
+        self.assertLess(
+            dockerfile_lines.index(copy_line),
+            dockerfile_lines.index('RUN uv sync --locked --no-dev'),
+        )
+
+        # 2. deploy/build.py exported() allows only top-level *.v1.json inside knowledge/audio-guides
+        self.assertTrue(exported('knowledge/audio-guides/index.v1.json'))
+        self.assertTrue(exported('knowledge/audio-guides/beijing-audio-guide.v1.json'))
+        self.assertTrue(exported('knowledge/audio-guides/chengdu-audio-guide.v1.json'))
+        self.assertTrue(exported('knowledge/audio-guides/hongkong-audio-guide.v1.json'))
+        self.assertTrue(exported('knowledge/audio-guides/audio-flagship-top3.de.v1.json'))
+        self.assertFalse(exported('knowledge/audio-guides/README.md'))
+        self.assertFalse(exported('knowledge/audio-guides/schema.json'))
+        self.assertFalse(exported('knowledge/audio-guides/validate_audio_guides.py'))
+        self.assertFalse(exported('knowledge/audio-guides/nested/foo.v1.json'))
+
+        # 3. Simulated git repo with audio-guides committed exports ONLY *.v1.json via source_context()
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / 'repo'
+            dest = Path(tmp) / 'context'
+            repo.mkdir()
+            dest.mkdir()
+            subprocess.run(['git', 'init', '-q', str(repo)], check=True)
+            audio_dir = repo / 'knowledge/audio-guides'
+            audio_dir.mkdir(parents=True)
+            expected_v1 = [
+                'index.v1.json',
+                *(f'{city}-audio-guide.v1.json' for city in ag.AUDIO_GUIDE_CITIES),
+                *(f'audio-flagship-top3.{lang}.v1.json' for lang in ag.FLAGSHIP_I18N_SIDECAR_LOCALES),
+            ]
+            for fname in expected_v1:
+                shutil.copy2(ROOT / 'knowledge/audio-guides' / fname, audio_dir / fname)
+            (audio_dir / 'README.md').write_text('non-runtime readme', encoding='utf-8')
+            (audio_dir / 'validate_audio_guides.py').write_text('# non-runtime validator', encoding='utf-8')
+            subprocess.run(['git', 'add', '.'], cwd=repo, check=True)
+            subprocess.run(
+                ['git', '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'audio'],
+                cwd=repo,
+                check=True,
+            )
+
+            source_context(repo, dest)
+            exported_files = sorted(p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file())
+            self.assertEqual(
+                exported_files,
+                sorted(f'knowledge/audio-guides/{fname}' for fname in expected_v1),
+            )
+            # Load full 11-city + 6-lang corpus directly from the exported production build context!
+            exported_corpus = ag.load_kb33_audio_guide_corpus(root=dest / 'knowledge/audio-guides')
+            self.assertEqual(len(exported_corpus.city_packs), 11)
+            self.assertEqual(len(exported_corpus.tours), 31)
+            self.assertEqual(len(exported_corpus.waypoints_by_id), 264)
+            self.assertEqual(len(exported_corpus.i18n_sidecars), 6)
+
+
+if __name__ == '__main__':
+    unittest.main()

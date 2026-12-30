@@ -1,0 +1,1977 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb33-audio-guide-guangzhou",
+  "city": "guangzhou",
+  "city_zh": "广州",
+  "city_en": "Guangzhou",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 records; sub-waypoints without a distinct verified Wikidata QID are explicitly set to null (zero proprietary Amap or Baidu coordinates).",
+    "commercial_disclosure_en": "Strict commercial neutrality: zero third-party partner or commission links, and admission tickets, observation deck fares, or canal boat rides are NOT included in this audio guide. Official-only venues (Chen Clan Ancestral Hall / Guangdong Folk Art Museum, Guangdong Museum, and Cantonese Opera Art Museum) require direct official booking or ticketing with zero third-party agency markup.",
+    "commercial_disclosure_zh": "严格遵守商业中立原则：无任何第三方合作或分销链接，本语音导览亦不包含任何景点门票、登塔费用或游船票务。陈家祠（广东民间工艺博物馆）、广东省博物馆及粤剧艺术博物馆实行官方实名预约或官方票务渠道管理，严禁任何第三方加价代约。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_gz_shamian_yongqing",
+      "city": "guangzhou",
+      "title_zh": "沙面岛与西关永庆坊：百年商埠、骑楼弧光与粤剧水乡",
+      "title_en": "Shamian Island & Xiguan Yongqing Fang: Treaty-Port Heritage, Qilou Arcades & Cantonese Opera",
+      "subtitle_zh": "自沙面北桥溯源十三行与百年券廊古榕、露德圣母堂、白天鹅宾馆，步入恩宁路骑楼、永庆坊西关大屋、粤剧艺术博物馆与荔枝湾涌水乡",
+      "subtitle_en": "From Shamian's reclaimed sandbar, climate-adapted verandas, Lourdes Chapel, and White Swan Hotel to Enning Road qilou arcades, Yongqing Fang, Cantonese Opera Art Museum, and Lizhiwan Canal.",
+      "primary_place_id": "pl_gz_shamian",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本语音导览不含任何门票或游船费用。沙面岛、恩宁路及永庆坊步行街区均为免费开放历史文化街区；粤剧艺术博物馆实行官方免费实名预约制（逢周一闭馆，法定节假日除外，无任何第三方加价渠道），荔枝湾涌游船须于现场官方码头另行购票。",
+      "ticket_notice_en": "Shamian Island and Yongqing Fang pedestrian streets are free open-access heritage districts; Cantonese Opera Art Museum offers free admission with official real-name reservation (closed Mondays except statutory holidays) and optional Lizhiwan canal boats are ticketed separately on-site. No tickets or boat fares are included.",
+      "recommended_duration_min": 180,
+      "walking_distance_km": 3.2,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "start_point_zh": "沙面北桥（沙面北街入口）",
+      "start_point_en": "Shamian North Bridge (Shamian North Street Entry)",
+      "end_point_zh": "荔枝湾涌石拱桥水岸（西关非遗美食街区）",
+      "end_point_en": "Lizhiwan Canal Stone Arch Bridge Waterfront (Xiguan Heritage Quarter)",
+      "official_sources": [
+        "https://www.lw.gov.cn/yshj/sdpt/wslhlq/ptfc/content/post_9053218.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8930795.html",
+        "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10144947.html",
+        "https://www.lw.gov.cn/ywb/fw/ly/whss/content/mpost_9105819.html",
+        "https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/post_9730490.html",
+        "https://swj.gz.gov.cn/swyw/gqsw/content/post_11101098.html",
+        "https://ich.unesco.org/en/RL/yueju-opera-00203"
+      ],
+      "waypoint_count": 9,
+      "total_audio_sec": 1013
+    },
+    {
+      "tour_id": "tour_gz_chen_clan_hall",
+      "city": "guangzhou",
+      "title_zh": "陈家祠（广东民间工艺博物馆）：岭南三雕二塑建筑奇迹",
+      "title_en": "Chen Clan Ancestral Hall: Masterpiece of Lingnan Architectural Crafts",
+      "subtitle_zh": "从七十二县众筹“陈氏书院”头门启程，逐一解码水磨青砖雕、石湾陶塑瓦脊、牡蛎壳灰塑、聚贤堂金漆木雕、石雕铸铁、冷巷降温与广彩广绣展厅",
+      "subtitle_en": "Decode the 72-county crowdfunded Chen Clan Academy—water-polished brick carvings, Shiwan ceramic ridges, oyster-shell grey sculpture, gilded woodcraft, Foshan cast iron, passive cold alleys, and folk art galleries.",
+      "primary_place_id": "pl_gz_chenjiaci",
+      "official_only_venue": true,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本语音导览不含陈家祠（广东民间工艺博物馆）入馆门票。陈家祠实行官方票务与实名预约管理（严禁任何第三方加价代约），请直接通过官网 gzcjc.com.cn 或官方博物馆渠道核实购票及每周二例行闭馆维护安排。",
+      "ticket_notice_en": "Admission tickets to Chen Clan Ancestral Hall (Guangdong Folk Art Museum) are NOT included; verify admission and official Tuesday maintenance closure schedules via official gzcjc.com.cn or official museum channels (zero third-party markup).",
+      "recommended_duration_min": 120,
+      "walking_distance_km": 1.2,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "start_point_zh": "陈家祠（广东民间工艺博物馆）头门广场",
+      "start_point_en": "Chen Clan Ancestral Hall Front Gate Plaza",
+      "end_point_zh": "后进与东西厢房广东民间工艺博物馆常设展厅",
+      "end_point_en": "Guangdong Folk Art Museum Permanent Galleries (Rear Hall & Wings)",
+      "official_sources": [
+        "https://www.gzcjc.com.cn/",
+        "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html"
+      ],
+      "waypoint_count": 8,
+      "total_audio_sec": 882
+    },
+    {
+      "tour_id": "tour_gz_zhujiang_canton_tower",
+      "city": "guangzhou",
+      "title_zh": "珠江新城中轴线与广州塔：现代岭南的天际线史诗",
+      "title_en": "Zhujiang New Town Central Axis & Canton Tower: Modern Lingnan Skyline Walk",
+      "subtitle_zh": "沿花城广场十二公里新中轴南行，串联东西双塔、扎哈广州大剧院、广东省博物馆、海心沙亚运帆影、海心桥斜拱至600米广州塔珠江暮色收官",
+      "subtitle_en": "Walk south down Flower City Square past East and West Towers, Zaha Hadid's Opera House, Guangdong Museum, Haixinsha Island, and Haixin Pedestrian Bridge to the 600-meter Canton Tower.",
+      "primary_place_id": "pl_gz_huacheng_guangchang",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本语音导览不含任何景区门票。花城广场、海心沙亚运公园及海心桥为免费公共空间（海心桥节假日及晚间高峰可能需通过官方渠道免费实名预约时段）；广东省博物馆实行官方免费实名预约制（逢周一闭馆）；广州塔云端观景台及广州大剧院入内参观或演出须另行通过官方渠道购票。",
+      "ticket_notice_en": "Flower City Square, Haixinsha Island, and Haixin Pedestrian Bridge are free public spaces (Haixin Bridge may require free real-name slot booking on peak holidays/evenings). Guangdong Museum requires free official real-name reservation (closed Mondays); Canton Tower observation decks and Guangzhou Opera House tours/shows require separate official tickets. No tickets are included.",
+      "recommended_duration_min": 165,
+      "walking_distance_km": 3.6,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "start_point_zh": "花城广场北端中轴步道",
+      "start_point_en": "Flower City Square North Plaza Promenade",
+      "end_point_zh": "广州塔北广场珠江南岸观景平台（衔接云端观景台）",
+      "end_point_en": "Canton Tower North Plaza & South Pearl River Promenade",
+      "official_sources": [
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+        "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html",
+        "https://www.gzdjy.org/",
+        "https://www.gdmuseum.org.cn/en/",
+        "https://www.gdmuseum.org.cn/col843/",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/rwjd/content/post_11020989.html",
+        "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/csmp/content/post_9190964.html",
+        "https://www.gz.gov.cn/guangzhouinternational/index.html"
+      ],
+      "waypoint_count": 8,
+      "total_audio_sec": 876
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.guangzhou.shamian_yongqing.01_shamian_sandbar_origin",
+      "waypoint_id": "wp_gz_sy_01",
+      "tour_id": "tour_gz_shamian_yongqing",
+      "domain": "audio_guides",
+      "subtopic": "treaty_port_heritage",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 1,
+      "place_id": "pl_gz_shamian",
+      "candidate_place_id": null,
+      "title_zh": "沙面北桥与十三行之后的珠江人工岛",
+      "title_en": "Shamian North Bridge & Sandbar Genesis",
+      "summary_zh": "跨越沙基涌步入沙面岛，追溯从清代广州十三行一口通商到1859至1861年吹沙筑堤建岛的商埠转折。",
+      "summary_en": "Cross the narrow canal onto Shamian Island to trace Guangzhou's maritime shift from the Canton System Thirteen Factories to the 1859-1861 reclaimed sandbar.",
+      "coordinates": {
+        "lat": 23.109444,
+        "lng": 113.239444,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q529977"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 118,
+      "walking_cue_zh": "沿沙面北街走过跨越沙基涌的石桥，在踏入岛内林荫大道的桥头处停步，回望北岸喧嚣的西关老城与身前静谧的河涌水面。",
+      "walking_cue_en": "Walk across the stone bridge spanning Shaji Creek into Shamian's leafy avenues, pausing at the island landing to look back at bustling Xiguan across the narrow canal.",
+      "script_en": "Pause right here at the landing of the northern bridge and listen to the city change its voice. Behind you lies the dense commercial pulse of old Xiguan; beneath your feet flows a narrow man-made canal; ahead stretches a quiet oval islet shaded by banyan trees. That sudden hush is no accident of geography—it is a deliberate 19th-century boundary carved straight out of the Pearl River. For nearly a century before this island existed, global maritime trade with Qing China funneled through a single district just a few blocks east of where you stand: the legendary Thirteen Factories, or Shisanhang. From 1757 onward, tea, raw silk, lacquerware, and hand-painted Canton porcelain sailed from those waterfront warehouses to London, Boston, and Amsterdam under the tightly regulated Canton System. When fire destroyed the Thirteen Factories in 1856 during the Second Opium War, British and French authorities sought a secure, defensible replacement. They looked westward to a low, muddy alluvial shoal called Shamian—literally Sandy Surface—where fishermen once anchored sampans and dried nets. Between 1859 and 1861, massive reclamation transformed this shifting river bar into a granite-walled artificial island covering roughly 0.3 square kilometers. Engineers excavated the canal behind you to slice the islet clean off from the mainland, creating two guarded bridges that once closed with iron gates at dusk. The western four-fifths became the British concession, while the eastern fifth became the French concession. Protected today as a National Major Historical and Cultural Site, Shamian is no longer a walled enclave, yet every stone embankment still records the exact moment imperial Canton pivoted into the modern treaty-port world. Step off the bridge and enter this living open-air archive.",
+      "script_zh": "请先在沙面北桥的桥头停下脚步，仔细听听耳边声音的奇妙切换。你身后是人声鼎沸、市井烟火升腾的西关老城，脚下是波光微漾的人工河涌，而迈出这一步，眼前瞬间化作古木参天、静谧从容的珠江小岛。这份骤然降临的宁静并非天然偶得，而是十九世纪珠江岸线剧烈变迁刻下的历史界碑。在沙面成岛之前近百年间，清代中国与世界海洋贸易的唯一咽喉，就坐落在你左手东侧不远处的广州十三行。自清乾隆年间实行一口通商起，中国的茶叶、生丝、漆器与广彩瓷器，正是从那片商馆码头源源不断驶向欧美港口。直到一八五六年第二次鸦片战争期间，十三行商馆毁于战火，英法两国便将目光转向西侧这片原本只是渔舟泊岸、水草丛生的珠江冲积沙洲——沙面。一八五九年至一八六一年间，浩大的填河筑堤工程在这里展开：工匠们以厚重麻石修筑环岛护岸，挖通脚下这条人工河涌，生生把沙洲与陆地割裂开来，化作一座占地约零点三平方公里的椭圆形人工岛。岛西约五分之四划为英租界，东端五分之一为法租界，昔日桥头夜落即闭铁闸。如今的沙面早已回归人民怀抱，并列入全国重点文物保护单位。沿着石桥迈入绿荫，让我们细读这座百年商埠的建筑密码。",
+      "insider_fact_or_story_en": "Look closely at the island's footprint on any city map: Shamian measures roughly 900 meters east to west and 300 meters north to south, ringed by granite embankments specifically raised to keep Pearl River typhoon storm tides at bay.",
+      "family_kid_hook_en": "Look down into the narrow canal you just crossed—imagine workers more than 160 years ago digging this entire moat by hand to turn a muddy river sandbar into a separate island!",
+      "photo_spot_tip_en": "Stand mid-bridge facing south into Shamian to frame the stone balustrade, calm canal water, and historic pastel facades peeking beneath overarching banyan branches.",
+      "applicability": {
+        "who": "All walkers beginning the Shamian Island and Xiguan Yongqing Fang heritage route.",
+        "when": "Year-round; early morning offers cool air and soft diagonal light across the canal.",
+        "conditions": [
+          "Shamian Island streets and bridges are free open-access public heritage areas; no tickets are required or included.",
+          "Stay on pedestrian sidewalks when crossing bridges into the island."
+        ],
+        "limitations": [
+          "Historic building interiors generally operate as active offices, residences, or institutions and are viewed from public streets unless explicitly open."
+        ]
+      },
+      "official_sources": [
+        "https://www.lw.gov.cn/yshj/sdpt/wslhlq/ptfc/content/post_9053218.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html",
+        "https://www.gz.gov.cn/guangzhouinternational/index.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.lw.gov.cn/yshj/sdpt/wslhlq/ptfc/content/post_9053218.html",
+          "publisher": "Liwan District People's Government — Shamian Island Heritage Conservation",
+          "tier": "S1",
+          "excerpt": "Official Liwan District heritage conservation profile of Shamian Island's historic sandbar reclamation and protected architecture."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html",
+          "publisher": "Guangzhou Municipal People's Government — Liwan Scenic Heritage",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government overview of Liwan's historic waterfront heritage and Shamian conservation district."
+        },
+        {
+          "url": "https://www.gz.gov.cn/guangzhouinternational/index.html",
+          "publisher": "Guangzhou Municipal People's Government International Portal",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government International Portal documenting Guangzhou's maritime trade history from Canton ports to modern open spaces."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.shamian_yongqing.02_veranda_climate_architecture",
+      "waypoint_id": "wp_gz_sy_02",
+      "tour_id": "tour_gz_shamian_yongqing",
+      "domain": "audio_guides",
+      "subtopic": "lingnan_veranda_architecture",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 2,
+      "place_id": "pl_gz_shamian",
+      "candidate_place_id": null,
+      "title_zh": "沙面大街古榕与岭南气候化券廊洋楼",
+      "title_en": "Shamian Central Avenue, Century Banyans & Veranda Arcades",
+      "summary_zh": "漫步沙面大街百年古榕树冠下，解码新古典与新巴洛克洋楼如何借深邃券廊与百叶窗适应岭南湿热气候。",
+      "summary_en": "Walk beneath century-old banyans along Shamian Avenue to decode how Neoclassical and Neo-Baroque mansions adapted with deep loggias and louvers to subtropical Canton.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 114,
+      "walking_cue_zh": "沿东西贯穿全岛的沙面大街中心绿化带缓行，在几株须根垂地的百年细叶榕下驻足，对比两侧红砖、米黄与浅绿立面的券廊与百叶窗。",
+      "walking_cue_en": "Stroll along the shaded central promenade of Shamian Street beneath trailing aerial banyan roots, stopping to inspect the recessed arcaded facades and shuttered windows lining both sides.",
+      "script_en": "Step beneath the vaulted canopy of Shamian Street and take a slow look upward—first at the trees, then at the stone and brick facades hiding behind them. Over a hundred ancient trees, led by gnarled Chinese banyans draped in curtains of aerial roots, turn this central avenue into a living green tunnel. More than a hundred historic European-style buildings survive across this compact island, spanning Neoclassical, Neo-Baroque, eclectic, and early modern styles—former banks, shipping agencies, customs houses, and consulates that once wired Canton to global finance. Yet if you think you are looking at pure London or Paris architecture dropped unchanged beside the Pearl River, look again. European masonry built for northern fog would bake like an oven during Guangzhou's fierce subtropical summers. To survive Canton's blazing sun, monsoon downpours, and steamy humidity, architects and local Cantonese builders evolved a brilliant regional hybrid known as veranda-style architecture, or quanlang. Trace the recessed arched galleries wrapping around almost every upper floor here. Those deep shaded loggias act as a thermal shield, catching harsh sunlight and driving typhoon rain long before either can strike the actual interior walls. Look closer at the tall vertical windows tucked inside those shadowy colonnades: nearly all feature adjustable wooden louvered shutters painted forest green or white. Angled downward, the slats block blinding glare while inviting river breezes straight through soaring four-meter rooms. Notice too how ground floors sit noticeably elevated above street grade on granite plinths—defending timber floorboards against river dampness and seasonal flooding. What feels at first glance like a European streetscape is actually a textbook lesson in Lingnan climate engineering.",
+      "script_zh": "沿着沙面大街的林荫中轴缓缓前行，请先抬头望望头顶交织成穹顶的百年古榕，再把目光移向绿荫背后错落有致的洋楼立面。在这座袖珍小岛上，至今完好保存着百余座欧陆风情历史建筑，涵盖新古典主义、新巴洛克、仿哥特与折衷主义等流派，昔日曾汇聚各国领事馆、外资银行、洋行与海关机构。不过，如果你以为它们只是原封不动照搬来珠江边的伦敦或巴黎街景，那可就错过最精妙的建筑密码了。欧洲高纬度地区的封闭砖石房屋，一旦搬进湿热多雨、台风频袭的广州，盛夏便会闷热如蒸笼。于是，当年建筑师与技艺精湛的广东工匠联手，将西洋立面深度本土化，演化出极具岭南特色的“外廊式”与“券廊式”建筑。请你仔细观察每栋建筑二三层向内退缩的深邃拱券回廊：它们就像为建筑撑起的一圈巨型遮阳帽，既阻挡毒辣直射阳光，又挡住斜飘的暴雨，把湿热隔绝在室内墙体之外。再看看回廊深处高挑的落地窗，几乎清一色装有墨绿或素白的木质百叶窗，拨动叶片便能遮光而不挡风，让清凉江风穿堂而过；而刻意垫高的花岗岩底层基座，则能有效防潮并抵御珠江汛期涨水。漫步其间，你会读懂西洋形式与岭南气候智慧的无声对话。",
+      "insider_fact_or_story_en": "Many Shamian buildings bear small numbered conservation plaques and historic brick-masonry stamps; local Guangdong bricklayers crafted the classical pilasters and decorative stucco wreaths by blending Western pattern books with traditional Lingnan lime-plaster skills.",
+      "family_kid_hook_en": "Look up into the ancient banyan trees for hanging whisker-like roots reaching toward the earth—when those aerial roots touch soil, they thicken into brand-new tree trunks!",
+      "photo_spot_tip_en": "Shoot along the central pedestrian avenue using a pair of banyan trunks as natural foreground framing so the repeating arched verandas recede in warm perspective.",
+      "applicability": {
+        "who": "Architecture enthusiasts, casual walkers, and families exploring Shamian's tree-lined core.",
+        "when": "Year-round; midday banyan shade keeps the central avenue notably cooler than surrounding streets.",
+        "conditions": [
+          "Free public pedestrian avenue with level paving suitable for strollers and wheelchairs.",
+          "Respect quiet residential and institutional spaces inside historic properties."
+        ],
+        "limitations": [
+          "Popular portrait photography spots along the avenue can become busy on weekend afternoons."
+        ]
+      },
+      "official_sources": [
+        "https://www.lw.gov.cn/yshj/sdpt/wslhlq/ptfc/content/post_9053218.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.lw.gov.cn/yshj/sdpt/wslhlq/ptfc/content/post_9053218.html",
+          "publisher": "Liwan District People's Government — Shamian Island Heritage Conservation",
+          "tier": "S1",
+          "excerpt": "Official Liwan District record of Shamian Island's preserved historic building ensemble, veranda architecture, and ancient tree canopy."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html",
+          "publisher": "Guangzhou Municipal People's Government — Liwan Scenic Heritage",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government heritage profile covering Shamian's protected architectural streets."
+        },
+        {
+          "url": "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+          "publisher": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau directory recognizing Shamian's cultural heritage landscape."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.shamian_yongqing.03_lourdes_chapel_east",
+      "waypoint_id": "wp_gz_sy_03",
+      "tour_id": "tour_gz_shamian_yongqing",
+      "domain": "audio_guides",
+      "subtopic": "historic_religious_architecture",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 3,
+      "place_id": "pl_gz_shamian",
+      "candidate_place_id": null,
+      "title_zh": "露德圣母堂与法式东端洋楼群",
+      "title_en": "Our Lady of Lourdes Chapel & Eastern Concession Architecture",
+      "summary_zh": "探访建于1889至1892年的露德圣母堂，在亚热带绿荫中品读仿哥特尖券石构与沙面东端法式建筑格局。",
+      "summary_en": "Visit the 1889-1892 Our Lady of Lourdes Chapel to examine intimate Gothic Revival masonry, pointed arches, and the eastern French concession streetscape.",
+      "coordinates": {
+        "lat": 23.1099,
+        "lng": 113.242,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q2956703"
+      },
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "向东步行至沙面大街东段，在掩映于浓荫中的浅色哥特式尖顶小教堂门前广场停步，先欣赏正立面尖拱与塔楼，再留意一侧仿岩洞圣母像。",
+      "walking_cue_en": "Walk toward the eastern end of Shamian Street and pause before the pale-toned Gothic Revival spire tucked beneath tall trees, taking in the pointed portal, slender bell tower, and small side grotto.",
+      "script_en": "As you reach the eastern fifth of Shamian Island, notice how the architectural mood grows lighter and more intimate. You have crossed the invisible historic boundary from the former British zone into the former French concession, and right before you rises its beloved focal point: Our Lady of Lourdes Chapel. Constructed between 1889 and 1892 by French Catholic missionaries to serve the small community of diplomats, merchants, and sailors living on the eastern tip of the island, this jewel-box sanctuary brings classic Gothic Revival grammar into a subtropical garden. Trace the vertical lift of its facade. A sharply pointed central doorway draws your gaze upward past crisp blind tracery and slender lancet windows to a single soaring bell tower crowned with a cross, pierced by triangular gables and miniature spirelets. Unlike massive stone cathedrals in northern Europe built to hold thousands, this chapel is compact and single-naved—tailored to a tight island plot and softened by warm cream and pale-ochre plaster that glows gently against emerald banyan foliage. Glance toward the quiet garden corner just beside the main entrance: a small rocky grotto honors the chapel's namesake shrine in Lourdes, France, framing a serene statue amidst subtropical ferns. Look around the surrounding eastern blocks too. French-era residences and diplomatic buildings nearby favor symmetrical wrought-iron balconies, mansard-like roof accents, and pale pastel stucco rather than the heavier red-brick Victorian banking halls farther west. Together, this chapel and its leafy neighbors form one of southern China's most complete microcosms of 19th-century architectural dialogue—quietly standing while Pearl River ferries hum just beyond the trees.",
+      "script_zh": "当你一路向东走到沙面大街东端，有没有察觉建筑的气质悄悄变得轻盈舒展？你此刻正踏入昔日法租界所在的东端五分之一区域，眼前这座掩映在浓荫与光影间的精致尖顶教堂，便是始建于一八八九年、落成于一八九二年的露德圣母堂。当年为方便驻守岛东的法国外交官、商人与水手就近礼拜，法籍传教士在狭小紧凑的沙面东段筹建了这座仿哥特式天主教堂。与欧洲动辄容纳数千人的宏伟石砌大教堂不同，露德圣母堂采取单殿小巧格局，尺度亲切得如同嵌在亚热带花园里的立体雕刻。请抬头顺着正立面的垂直线条向上看：尖拱门廊、细长尖券花窗与三角形山花层层收分，最终托起正中挺拔纤细的钟楼与十字架；外墙饰以柔和素雅的米黄浅色灰批荡，在岭南常绿古树的深翠映衬下显得格外明净典雅。教堂入口一侧的幽静角落里，还精心仿造法国露德山洞修建了一座小巧石窟，安放圣母像，与周围的热带蕨类和花草融为一体。再环顾四周的沙面东端老建筑，相较西侧偏爱厚重红砖的维多利亚风格，这里更多见舒朗对称的铁艺阳台与明快粉彩立面。在珠江汽笛的远声里，这座百年小堂静静定格了东西方建筑在广州交汇的微妙诗意。",
+      "insider_fact_or_story_en": "Built only three decades after the famed 1858 apparitions in Lourdes, France, this compact Shamian chapel was among the earliest sanctuaries in southern China dedicated to Our Lady of Lourdes, and its eastern side garden preserves a miniature stone grotto echoing that French pilgrimage site.",
+      "family_kid_hook_en": "Count how many sharp pointed triangles and tall pointy arches you can spot on the front of the chapel—Gothic builders used pointed arches like stretched hands reaching straight for the sky!",
+      "photo_spot_tip_en": "Step diagonally across the avenue to capture the slender central spire rising cleanly through an opening in the surrounding banyan canopy without clipping the cross at the top.",
+      "applicability": {
+        "who": "All visitors exploring Shamian Island's historic architecture and quiet eastern quarter.",
+        "when": "Year-round; exterior courtyard and streetscape are visible daily during daylight hours.",
+        "conditions": [
+          "No ticket is required to admire the chapel exterior and surrounding heritage street.",
+          "Maintain respectful silence near the entrance, especially if religious services are in progress."
+        ],
+        "limitations": [
+          "Interior access follows active parish liturgical schedules and may be closed outside service hours."
+        ]
+      },
+      "official_sources": [
+        "https://www.lw.gov.cn/yshj/sdpt/wslhlq/ptfc/content/post_9053218.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.lw.gov.cn/yshj/sdpt/wslhlq/ptfc/content/post_9053218.html",
+          "publisher": "Liwan District People's Government — Shamian Island Heritage Conservation",
+          "tier": "S1",
+          "excerpt": "Official Liwan District heritage profile detailing Shamian's eastern architectural cluster and protected historic structures."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html",
+          "publisher": "Guangzhou Municipal People's Government — Liwan Scenic Heritage",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government overview of Shamian's historic monuments and Liwan cultural heritage."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.shamian_yongqing.04_white_swan_reform_milestone",
+      "waypoint_id": "wp_gz_sy_04",
+      "tour_id": "tour_gz_shamian_yongqing",
+      "domain": "audio_guides",
+      "subtopic": "reform_era_landmark",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 4,
+      "place_id": "pl_gz_shamian",
+      "candidate_place_id": null,
+      "title_zh": "白天鹅宾馆与珠江白鹅潭开放记忆",
+      "title_en": "White Swan Hotel & Bai'etan Waterfront",
+      "summary_zh": "立于沙面南岸白鹅潭畔，重温1983年改革开放标志性建筑白天鹅宾馆与莫伯治“故乡水”岭南中庭哲学。",
+      "summary_en": "Stand on Shamian's southern Bai'etan waterfront to explore the 1983 White Swan Hotel—a Reform-era landmark famed for its Lingnan 'Home Water' atrium.",
+      "coordinates": {
+        "lat": 23.108585,
+        "lng": 113.237043,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q986382"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "从东端折向沙面南街沿珠江堤岸西行，来到白鹅潭宽阔三江汇流处与洁白弧形建筑白天鹅宾馆门前广场停步，面向江面与中庭主入口聆听。",
+      "walking_cue_en": "Walk west along Shamian's southern Pearl River promenade to the broad confluence at Bai'etan, pausing on the riverside terrace beside the crisp white curves of the White Swan Hotel.",
+      "script_en": "Step out onto Shamian's southern riverfront and feel the space suddenly open wide across Bai'etan—White Goose Pool—where three waterways of the Pearl River merge into one broad silver basin. Rising cleanly behind you in crisp white curves stands a building that reshaped modern Chinese memory far beyond hotel hospitality: the White Swan Hotel. Opened in February 1983 during the dawn of China's Reform and Opening-Up, it was the first five-star joint-venture luxury hotel in mainland China, co-developed by Hong Kong entrepreneur Henry Fok and Guangdong Province. At a time when luxury hotels in China were strictly walled off for foreign dignitaries alone, the White Swan stunned the nation by flinging its doors wide open to ordinary Guangzhou citizens from day one. Generations of locals still remember dressing in their Sunday best just to step inside, gaze at the soaring lobby, and taste dim sum overlooking the river—a tactile symbol that a new, outward-looking era had arrived. Equally revolutionary is the architecture itself, crafted by Lingnan modernist pioneers Mo Bozhi and She Junnan. Rather than importing an anonymous Western glass box, they folded traditional Cantonese garden poetry straight into modern concrete engineering. Just inside the soaring glass-roofed atrium tumbles the hotel's signature centerpiece: Guxiang Shui—literally Water of Home—an indoor waterfall cascading down rugged mountain stone past a traditional gilded pavilion and koi-filled pool. For overseas Cantonese returning after decades abroad, seeing familiar Lingnan water and stone inside a world-class modern tower turned architecture into pure emotion. Look back out across Bai'etan's passing barges before we leave the island and head north into old Xiguan.",
+      "script_zh": "沿着沙面南岸步入宽阔的珠江堤畔，眼前江面骤然豁然开朗——这里正是三江汇聚的白鹅潭。背靠古榕与江风，身后这座通体洁白、如巨轮扬帆般舒展的现代建筑，便是铭刻在中国改革开放史上的地标——白天鹅宾馆。一九八三年二月，白天鹅宾馆在珠江畔正式开业。它由香港爱国实业家霍英东先生与广东省合作兴建，是中国内地第一家中外合作五星级宾馆。在那个涉外宾馆大多门禁森严的年代，白天鹅做出了一项轰动全国的破冰之举：自开业第一天起便向普通市民敞开大门。无数老广至今记得，当年全家换上最体面的衣裳，专程排队走进大堂看瀑布、饮早茶，切身触摸到改革开放春风拂面的震撼。同样载入建筑史册的，是岭南现代建筑大师莫伯治与佘峻南注入其中的东方灵魂。他们没有照搬冰冷的西洋玻璃盒子，而是将岭南园林的山水意境完整搬进了摩天中庭。步入通透高挑的大堂，一挂飞瀑自嶙峋假山与飞檐金亭间凌空泻下，这就是闻名海内外的“故乡水”。一掬流泉，寄托着万千海外粤籍游子归乡的绵长乡愁，也成为中国现代建筑本土化的经典绝唱。回望一眼白鹅潭的浩渺江波，下一站我们将离岛北上，深入老西关的市井脉搏。",
+      "insider_fact_or_story_en": "Because the hotel's main facade curves gently to follow Bai'etan's natural river bend, almost every river-facing balcony catches both cooling southeastern breezes off the Pearl River and sweeping views of all three converging channels.",
+      "family_kid_hook_en": "Watch the boats gliding across the huge river pool in front of you—this spot is called White Goose Pool because legends tell of magical white geese guiding local travelers safely through river storms!",
+      "photo_spot_tip_en": "Step out to the granite river railing slightly southwest of the hotel plaza to frame the curving white facade rising above green waterfront trees with passing Pearl River vessels in the foreground.",
+      "applicability": {
+        "who": "All walkers interested in modern Chinese history, Lingnan modernist architecture, and Pearl River views.",
+        "when": "Year-round; late afternoon sunlight illuminates the white curved facade warmly above the river.",
+        "conditions": [
+          "The riverside promenade outside the hotel is free public space; no tickets are required or included.",
+          "If stepping briefly into the hotel lobby to observe the atrium architecture, observe polite dress and quiet guest etiquette."
+        ],
+        "limitations": [
+          "Dining, tea service, and hotel facilities are private commercial operations separate from this non-commercial audio guide."
+        ]
+      },
+      "official_sources": [
+        "https://www.lw.gov.cn/yshj/sdpt/wslhlq/ptfc/content/post_9053218.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html",
+        "https://www.gz.gov.cn/guangzhouinternational/index.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.lw.gov.cn/yshj/sdpt/wslhlq/ptfc/content/post_9053218.html",
+          "publisher": "Liwan District People's Government — Shamian Island Heritage Conservation",
+          "tier": "S1",
+          "excerpt": "Official Liwan District heritage profile covering Shamian Island's historic continuum including the Bai'etan waterfront landmark."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html",
+          "publisher": "Guangzhou Municipal People's Government — Liwan Scenic Heritage",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government feature highlighting Bai'etan and Shamian's modern and historic waterfront heritage."
+        },
+        {
+          "url": "https://www.gz.gov.cn/guangzhouinternational/index.html",
+          "publisher": "Guangzhou Municipal People's Government International Portal",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government International Portal documenting Guangzhou's Reform and Opening-Up milestones along the Pearl River."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.shamian_yongqing.05_enning_road_qilou",
+      "waypoint_id": "wp_gz_sy_05",
+      "tour_id": "tour_gz_shamian_yongqing",
+      "domain": "audio_guides",
+      "subtopic": "lingnan_qilou_streetscape",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 5,
+      "place_id": "pl_gz_yongqingfang",
+      "candidate_place_id": null,
+      "title_zh": "恩宁路最美骑楼街与铜器打制声",
+      "title_en": "Enning Road Qilou Arcades & Copper-Smithing Craft",
+      "summary_zh": "步入始建于1931年的恩宁路骑楼长廊，读懂遮阳挡雨的岭南商业建筑智慧，聆听西关传统手工打铜叮当声。",
+      "summary_en": "Step onto 1931 Enning Road, Guangzhou's finest intact qilou arcade street, to discover subtropical shophouse engineering and traditional Xiguan hand-hammered copper craft.",
+      "coordinates": {
+        "lat": 23.116789,
+        "lng": 113.233008,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q7235045"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "离开沙面北行约十分钟转入恩宁路，走入连绵不断的一层骑楼走廊下停步，抬头看二三层挑出的柱廊山花，侧耳细听沿街老铺传出的清脆敲铜声。",
+      "walking_cue_en": "Leave Shamian and walk north about ten minutes onto Enning Road; step beneath the continuous ground-floor colonnade, glance up at the ornate upper pediments, and listen for the rhythmic ping of copper hammers.",
+      "script_en": "Step off the sunlit curb beneath the sheltered colonnade of Enning Road and feel an instant drop in temperature. Opened in 1931 as old Guangzhou modernized its street grid, Enning Road preserves the city's longest and most complete continuous stretch of qilou—literally riding buildings, because the upper floors ride atop columns directly over the public sidewalk. Why did Guangzhou fall so deeply in love with this architectural form? Look at the sky and remember where you are. In subtropical Lingnan, torrential afternoon cloudbursts arrive with five minutes' warning, followed ten minutes later by fierce equatorial sun. With qilou arcades linking storefront to storefront for hundreds of meters, shoppers, artisans, and tea-drinkers can stroll an entire neighborhood without ever unfolding an umbrella. Step briefly to the street edge and tilt your chin up at the rooflines above the columns. No two facades match exactly, yet they compose an unmistakable Cantonese chorus: classical European triangular pediments, Baroque scrollwork, and fluted pilasters sit happily alongside Chinese auspicious bats, scalloped eaves, and brightly colored Manchurian glass transoms—a visual diary of overseas Cantonese merchants who brought Southeast Asian Nanyang shophouse engineering home to Xiguan. Now close your eyes for three seconds and listen past the footsteps. Somewhere along this stone pavement, you may catch a steady metallic tap-tap-tap. Enning Road is the historic heart of Xiguan hand-forged copperware, a recognized intangible cultural heritage craft. Inside tiny open-fronted workshops, masters hammer flat discs of brass and red copper thousands of times over curved anvils—shaping seamless teapots, basins, and ladles whose dimpled surfaces still carry every single strike of the artisan's hand.",
+      "script_zh": "从炽热的街面一步迈进恩宁路连绵不绝的骑楼廊下，头顶立刻撑起一片阴凉。辟建于一九三一年的恩宁路，被誉为广州最美、保存最完整的传统骑楼老街。“骑楼”这个形象的名字，源于二三层商住楼体跨骑在底层临街人行道上方，由一排排厚实方柱托举成风雨无阻的公共长廊。岭南人之所以如此偏爱骑楼，答案全写在广州的天气里：这里夏日烈日炙烤，午后又常骤降倾盆雷阵雨。有了首尾相连的骑楼长廊，街坊与客商便能在廊下从容逛完一整条街，任凭屋外雨脚如麻，脚下依然干爽阴凉，真正实现了商业烟火与亚热带气候的默契共生。不妨退到街心抬头仰望一字排开的女儿墙与立面：罗马柱、巴洛克涡卷山花与岭南灰塑花草、中式书法招牌奇妙交融，这是当年下南洋经商归来的粤籍华侨，将南洋五脚基建筑与西洋装饰带回西关后融合创新的时代印记。现在请放慢脚步、侧耳倾听——廊下深处常常传来清脆而富有节奏的“叮叮当当”声。恩宁路正是国家级非遗“西关打铜”工艺的聚集地。老匠人守着传统铁砧，不用机器冲压，全凭铁锤成千上万次手工敲打，把一块平板紫铜或黄铜锻造成浑然天成的茶壶、铜盆与汤勺，每一道细密锤纹，都是老西关最温润的手作温度。",
+      "insider_fact_or_story_en": "Look at the ground-floor shopfronts beneath the qilou pillars: original Xiguan merchants favored high wooden transoms above the entry doors so hot air trapped near the ceiling could vent straight out under the cool shaded arcade.",
+      "family_kid_hook_en": "Walk underneath the covered arcade and play roof-detective across the street—can you spot three completely different fancy shaped tops on three neighboring qilou buildings?",
+      "photo_spot_tip_en": "Stand inside the arcade looking straight down the repeating colonnade of pillars so rhythmic light-and-shadow arches draw the eye deep into old Enning Road.",
+      "applicability": {
+        "who": "All walkers exploring historic Xiguan commercial architecture and traditional craft workshops.",
+        "when": "Year-round; sheltered qilou arcades make this stop comfortable even during summer showers.",
+        "conditions": [
+          "Enning Road is a free public street; no tickets are required or included.",
+          "Ask politely before photographing artisans working inside private copper workshops."
+        ],
+        "limitations": [
+          "Enning Road carries active urban traffic along its main roadway; stay under the shaded sidewalks and use marked crossings."
+        ]
+      },
+      "official_sources": [
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8930795.html",
+        "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10144947.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html"
+      ],
+      "sources": [
+        {
+          "url": "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8930795.html",
+          "publisher": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau profile of the Xiguan Yongqing Fang 4A cultural tourism zone including Enning Road's qilou heritage."
+        },
+        {
+          "url": "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10144947.html",
+          "publisher": "Liwan District People's Government — Public Leisure Heritage Directory",
+          "tier": "S1",
+          "excerpt": "Liwan District People's Government public heritage leisure directory covering Enning Road and Xiguan craft blocks."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html",
+          "publisher": "Guangzhou Municipal People's Government — Liwan Scenic Heritage",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government heritage overview of Liwan's historic qilou streets."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.shamian_yongqing.06_yongqingfang_xiguan_doors",
+      "waypoint_id": "wp_gz_sy_06",
+      "tour_id": "tour_gz_shamian_yongqing",
+      "domain": "audio_guides",
+      "subtopic": "xiguan_vernacular_architecture",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 6,
+      "place_id": "pl_gz_yongqingfang",
+      "candidate_place_id": null,
+      "title_zh": "永庆坊微改造、趟栊门与满洲窗光影",
+      "title_en": "Yongqing Fang Micro-Regeneration, Tanglong Doors & Manchurian Windows",
+      "summary_zh": "走进永庆坊青砖石板巷，认识不拆旧肌理的“绣花功夫”微改造，细品西关大屋趟栊门与彩色满洲窗。",
+      "summary_en": "Enter Yongqing Fang's granite lanes to see Guangzhou's micro-regeneration approach alongside classic Xiguan triple-layer Tanglong sliding-bar doors and stained-glass Manchurian windows.",
+      "coordinates": {
+        "lat": 23.11804,
+        "lng": 113.2326,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q63925707"
+      },
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 114,
+      "walking_cue_zh": "从恩宁路拱门拐入永庆坊麻石板步行巷道，放慢脚步停在任意一座完整保留三层木门与彩色花窗的青砖老宅前，由外向内细看门窗结构。",
+      "walking_cue_en": "Turn off Enning Road into Yongqing Fang's granite-paved pedestrian alleys and pause before a restored grey-brick townhouse displaying its layered wooden doorway and multicolored lattice windows.",
+      "script_en": "Turn off the main avenue into Yongqing Fang, and watch the scale of the city shrink to human proportions. Granite flagstones cool underfoot, grey-brick walls rise on either side, and modern studios, bookshops, and teahouses hum quietly inside century-old shells. Notice how the lane curves irregularly rather than snapping to a sterile grid. That is the signature of Guangzhou's landmark micro-regeneration strategy—known locally as embroidery-style urban care. Instead of bulldozing aging historic alleys for high-rise towers, planners repaired original timber beams, preserved authentic street widths, and let contemporary cultural life grow organically inside old Xiguan bones. Now stop directly in front of one of the traditional doorways here and read the three-layered engineering genius of a classic Xiguan house. Outermost stands the low swinging waist door, shielding household privacy from passersby while leaving the upper space open to air and light. Right behind it slides the unmistakable icon of old Canton: the Tanglong door—a sturdy wooden grille built from an odd number of smooth horizontal hardwood bars, typically thirteen or fifteen, gliding horizontally into a wall pocket. When locked across the threshold on sweltering nights, the Tanglong keeps burglars out while allowing cool breezes to pour straight through the house unhindered. Only behind those bars sits the heavy solid-timber main gate, shut tight against winter chill or typhoon squalls. Lift your eyes above the doorway to the jewel-toned latticework called Manchurian windows, or Manzhuchuang. Pairing delicate Manchu-inspired wooden frames with imported red, cobalt, amber, and emerald etched glass from Canton's maritime trade, these windows transform harsh noon glare into cool kaleidoscopic stained light dancing across brick walls.",
+      "script_zh": "从恩宁路拐进永庆坊的麻石街巷，城市尺度瞬间温柔下来。脚下是磨得温润的青麻石板，身旁是修旧如旧的水磨青砖墙，咖啡香、文创书店与老字号茶室自然地生长在百年民居肌理之中。你可能已经发现，这里的巷道保留着原本曲折的走向与尺度——这正是广州率先探索的“微改造”绣花功夫：摒弃大拆大建，保留历史建筑骨架与邻里烟火，让老街区以轻盈姿态焕发新生。现在，请停在一座保存完好的西关老宅门前，由外往里解码老广州最了不起的门窗气候智慧——西关大屋经典的“三重门”。最外侧是一对低矮对开的矮脚门，既挡住路人直视厅堂的视线，又不阻挡光线与空气；紧贴其后那道横向推拉的横木栅栏，就是大名鼎鼎的“趟栊门”，通常由十三或十五根光滑坚硬的奇数圆木横穿而成，夏日夜晚关上趟栊，防盗安全却丝毫不碍穿堂清风吹入室内；最里层才是厚实严密的实木大门，仅在寒冬或台风来袭时闭合。再抬头欣赏门楣与窗框上绚丽夺目的“满洲窗”。它融合了清代驻防八旗带来的传统木雕花格与广州口岸兴盛的进口彩色玻璃工艺，红、蓝、绿、琥珀四色蚀花玻璃把毒辣的岭南强光滤成斑斓清凉的光影，洒满宁静的青砖厅堂。",
+      "insider_fact_or_story_en": "Traditional Xiguan builders strictly crafted Tanglong sliding doors with an odd number of horizontal hardwood bars—commonly 13 or 15—because odd numbers represented auspicious yang energy in Cantonese folk custom.",
+      "family_kid_hook_en": "Count the horizontal wooden bars inside a sliding Tanglong door right in front of you—is the total an odd number, and can you see how the whole wooden gate slides sideways into the wall?",
+      "photo_spot_tip_en": "Wait for afternoon sunlight to strike a stained-glass Manchurian window from an angle so colorful red, blue, and amber patches project cleanly onto the grey brick or wooden interior frame.",
+      "applicability": {
+        "who": "All walkers interested in urban conservation, vernacular architecture, and historic Cantonese daily life.",
+        "when": "Year-round; late afternoon brings warm raking sunlight across the stained-glass Manchurian windows.",
+        "conditions": [
+          "Yongqing Fang pedestrian lanes are free open-access heritage streets; no tickets are required or included.",
+          "Watch for occasional uneven historic granite flagstones along side alleys."
+        ],
+        "limitations": [
+          "Weekend afternoons and holidays attract heavy foot traffic in the main alley; morning visits offer quieter photography and listening."
+        ]
+      },
+      "official_sources": [
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8930795.html",
+        "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10144947.html"
+      ],
+      "sources": [
+        {
+          "url": "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8930795.html",
+          "publisher": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau official profile of Xiguan Yongqing Fang 4A Scenic Area and its micro-regeneration heritage."
+        },
+        {
+          "url": "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10144947.html",
+          "publisher": "Liwan District People's Government — Public Leisure Heritage Directory",
+          "tier": "S1",
+          "excerpt": "Liwan District People's Government heritage district directory documenting Yongqing Fang's preserved Xiguan architecture."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.shamian_yongqing.07_bruce_lee_ancestral_house",
+      "waypoint_id": "wp_gz_sy_07",
+      "tour_id": "tour_gz_shamian_yongqing",
+      "domain": "audio_guides",
+      "subtopic": "xiguan_vernacular_architecture",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 7,
+      "place_id": "pl_gz_yongqingfang",
+      "candidate_place_id": null,
+      "title_zh": "李小龙祖居：西关大屋三间两廊格局与武学根脉",
+      "title_en": "Bruce Lee Ancestral House & Xiguan Mansion Plan",
+      "summary_zh": "探访粤剧名伶李海泉于永庆一巷所建的西关大屋，读懂“三间两廊”天井排布与李小龙跨越东西方的武学哲学。",
+      "summary_en": "Step inside the 1940s Xiguan residence built by Cantonese opera star Lee Hoi-chuen to read its classic 'three bays, two corridors' floorplan and Bruce Lee's Lingnan roots.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "沿永庆坊主巷拐入幽静的永庆一巷，来到青砖雕花门楼的李小龙祖居门前停步；入内参观时请留意进深纵轴、天井光柱与中厅木雕花罩。",
+      "walking_cue_en": "Turn down quiet Yongqing First Lane to the carved grey-brick doorway of the Bruce Lee Ancestral House; as you step across the threshold, look up toward the high timber hall, carved wood arches, and sunlit skywell.",
+      "script_en": "Slip down quiet Yongqing First Lane and pause before an understated grey-brick townhouse that connects an intimate Guangzhou alley to global pop culture. This is the Bruce Lee Ancestral House—built in the 1940s by Bruce Lee's father, Lee Hoi-chuen, celebrated across southern China and overseas Chinatowns as one of the Four Great Comedians of Cantonese opera. Although Bruce Lee himself was born in San Francisco during his father's North American opera tour and grew up in Hong Kong, this home anchors the family's deep Lingnan artistic heritage right in the heart of Xiguan. Before you browse the martial arts exhibits inside, pause to read the house itself—because it preserves the textbook layout of a prosperous merchant-and-artist Xiguan Dawu, or grand Xiguan mansion. Notice its symmetrical plan known as three bays and two corridors. Along the central axis unfold a grand high-ceilinged main reception hall, ceremonial partitions framed by delicately pierced wooden flower arches, and bright open skywells cutting cleanly through the roof. Flanking both left and right sides run narrow service corridors and side rooms, keeping daily household movement discreetly separated from formal guests. Look straight up inside the skywell: warm indoor air rises naturally through that open vertical shaft like a gentle chimney, pulling cooler air from shaded entry passages through the rooms below. As you explore the galleries inside, trace how Bruce Lee absorbed Guangdong's Wing Chun boxing principles and distilled them into Jeet Kune Do—famously urging students to be formless, adaptable, and resilient like water. Standing inside these cool Cantonese brick walls, that philosophy feels effortlessly right at home.",
+      "script_zh": "从热闹的主巷拐进幽深的永庆一巷，眼前这座端庄素雅的青砖老宅，静静牵连着西关烟火与风靡世界的功夫传奇——这里便是李小龙祖居。宅院由李小龙的父亲、当年享誉省港澳与海外华埠的粤剧“四大名丑”之一李海泉先生于二十世纪四十年代出资兴建。尽管李小龙随父赴美巡演时诞生于旧金山并成长于香港，但这座静谧祖宅，深深铭刻着李氏家族扎根西关粤剧梨园的文化血脉。步入展厅了解功夫传奇之前，请务必先读懂这座建筑本身：它是广府传统民居典范“西关大屋”的标准标本。仔细观察它的空间平面，正遵循经典的“三间两廊”对称格局——中轴线上依次排布挑高大气的正厅、雕工繁复的木雕花罩与头房，左右两侧分列幽深通透的青云巷式边廊与厢房，既讲求礼序，又让起居动线井然有序。抬头望向屋顶敞开的天井，阳光垂直倾泻而下；盛夏时节，室内热空气顺着天井拔风上升，把前厅清凉气流源源引入屋内，宛如天然无声空调。缓步展厅之间，从岭南咏春拳的近身寸劲，到李小龙融汇中西、提出“似水无形”的截拳道武学哲学，你会真切感受到岭南文化务实变通、兼容并蓄的精神底色。",
+      "insider_fact_or_story_en": "Look at the ornate carved wooden screen arches—called huazhao—framing the central hall: traditional Xiguan households used these pierced timber screens instead of solid walls to define formal rooms while preserving uninterrupted cross-ventilation.",
+      "family_kid_hook_en": "Stand beneath the open skywell inside the house and look straight up at the framed patch of sky—can you feel how this open shaft acts like a cool breeze chimney for the whole mansion?",
+      "photo_spot_tip_en": "Frame the symmetric central hall looking back toward the multicolored Manchurian glass windows and carved wooden screen arch to highlight the deep axial layers of the Xiguan house.",
+      "applicability": {
+        "who": "All visitors interested in Xiguan domestic architecture, Cantonese opera history, and martial arts heritage.",
+        "when": "Year-round during official Yongqing Fang exhibition opening hours.",
+        "conditions": [
+          "Admission to the ancestral house exhibition is free public cultural access; no tickets are included in this guide.",
+          "Interior passageways are historic residential scale; follow directional visitor flow."
+        ],
+        "limitations": [
+          "During peak holiday periods, brief crowd-control queuing may operate at the narrow alley entrance."
+        ]
+      },
+      "official_sources": [
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8930795.html",
+        "https://www.lw.gov.cn/ywb/fw/ly/whss/content/mpost_9105819.html"
+      ],
+      "sources": [
+        {
+          "url": "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8930795.html",
+          "publisher": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau profile of Xiguan Yongqing Fang 4A Scenic Area featuring the Bruce Lee Ancestral House."
+        },
+        {
+          "url": "https://www.lw.gov.cn/ywb/fw/ly/whss/content/mpost_9105819.html",
+          "publisher": "Liwan District People's Government English Portal",
+          "tier": "S1",
+          "excerpt": "Liwan District People's Government English cultural facilities guide highlighting heritage attractions in the Enning Road and Yongqing Fang area."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.shamian_yongqing.08_cantonese_opera_museum",
+      "waypoint_id": "wp_gz_sy_08",
+      "tour_id": "tour_gz_shamian_yongqing",
+      "domain": "audio_guides",
+      "subtopic": "cantonese_opera_heritage",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 8,
+      "place_id": "pl_gz_yueju_bowuguan",
+      "candidate_place_id": null,
+      "title_zh": "粤剧艺术博物馆与广福台水上戏韵",
+      "title_en": "Cantonese Opera Art Museum & Guangfu Waterside Stage",
+      "summary_zh": "步入园林式粤剧艺术博物馆，聚焦2009年入选联合国教科文组织人类非遗的粤剧艺术、红船戏班与广福台水上声学。",
+      "summary_en": "Enter the garden courtyard of the Cantonese Opera Art Museum to experience UNESCO-inscribed Yueju heritage, Red Boat opera history, and the waterside acoustics of Guangfu Stage.",
+      "coordinates": {
+        "lat": 23.11852,
+        "lng": 113.23265,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q27670238"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "经官方实名预约入馆后，沿回廊走向中心荷塘北岸的亲水石台停步，隔水正对纯木构金漆雕花的广福台古戏台与四周岭南园林庭院。",
+      "walking_cue_en": "After entering via official real-name reservation, follow the covered garden walkways to the stone terrace overlooking the central pond, facing the ornate all-timber Guangfu Stage across the water.",
+      "script_en": "Step through the moon gate into the Cantonese Opera Art Museum and pause beside the quiet lotus pond. Instead of locking living theater inside a sterile white box, the museum's architects built an entire contemporary Lingnan courtyard garden around water—wrapping six interconnected pavilions in traditional brick carvings, ceramic roof ornaments, and gilded timber joinery. Across the shimmering pond rises the poetic centerpiece: Guangfu Stage, a purely wooden performance pavilion built with traditional mortise-and-tenon joinery and gleaming gold-lacquered reliefs. Notice why the stage projects boldly out over the water. That placement is pure acoustic mastery: just as sound travels effortlessly across a calm lake at dusk, singing voices, bowed gaohu fiddles, and crisp wooden clappers bounce off the pond's glassy surface straight toward audiences seated in the shaded pavilions across the bank. It also revives a vivid chapter of Pearl River Delta history. Inscribed by UNESCO in 2009 on the Representative List of the Intangible Cultural Heritage of Humanity, Cantonese Opera—known as Yueju—spread across southern China and global Chinatowns for centuries via legendary Red Boat troupes. Painted crimson and moored along riverbanks, these floating timber theaters carried whole companies of actors, embroidered silk costumes, and percussion chests through delta creeks to perform right at village waterfronts. Inside the museum's underground exhibition halls below this garden, examine hand-sequined warrior armor, intricate silver-and-kingfisher-style headdresses, and historic gramophone recordings that carried Cantonese arias from Xiguan across the Pacific. If you are lucky, stay a few minutes on the water terrace—scheduled live courtyard performances regularly fill this garden with ringing falsetto and percussion.",
+      "script_zh": "穿过清雅的岭南月洞门步入粤剧艺术博物馆，请你先在中心荷塘畔的亲水回廊停步。这座博物馆本身就是一件令人惊叹的岭南当代园林杰作：它没有把鲜活的戏曲艺术锁进封闭白墙，而是沿荔枝湾涌水脉铺展六组院落，集齐广府木雕、砖雕、石雕、灰塑与陶塑工艺，将剧场融进了流动的山水诗画。隔水相望，那座凌波探出水面、飞檐金漆灿若云霞的纯木构古戏台，便是全园灵魂——广福台。全木榫卯搭就的戏台为何特意临水而建？这里藏着精妙的古典声学巧思：平静水面犹如一面天然声波反射镜，能让演员婉转清亮的唱腔与高胡、锣鼓之声顺水清澈传向对岸亭廊的每一位听众。同时，水上戏台也在深情致敬珠三角独有的“红船戏班”传奇。二零零九年，粤剧正式列入联合国教科文组织人类非物质文化遗产代表作名录。明清以降，无数粤剧艺人正是乘着通体朱红的木船，载着满箱戏服与乐器穿梭岭南水网，泊岸搭台、戏韵流芳，甚至远渡重洋传唱至世界各地华人社区。步入地下常设展厅，琳琅满目的手工钉珠戏服、华美头饰与百年黑胶唱片，正静待你细细聆听南国红豆的悠长余韵。",
+      "insider_fact_or_story_en": "Guangfu Stage's traditional timber roof brackets and gilded opera carvings were crafted entirely without structural nails using classical mortise-and-tenon joinery by master Lingnan woodworkers.",
+      "family_kid_hook_en": "Look closely across the pond at the golden wooden stage—if a singer performs there, the smooth water acts like a giant invisible megaphone bouncing their voice straight to your ears!",
+      "photo_spot_tip_en": "Position yourself along the shaded waterside corridor directly opposite Guangfu Stage on a calm morning to capture a crisp mirror reflection of the gilded wooden stage in the lotus pond.",
+      "applicability": {
+        "who": "All visitors with an official real-name museum reservation, especially performing arts and garden architecture enthusiasts.",
+        "when": "Open Tuesday through Sunday during official museum hours; closed Mondays except statutory holidays.",
+        "conditions": [
+          "Official-only free real-name reservation venue; admission reservation is NOT included in this guide (zero third-party agency markup).",
+          "Bring original passport or valid ID matching your official reservation."
+        ],
+        "limitations": [
+          "Monday maintenance closures (except statutory holidays) and scheduled courtyard opera performance times must be verified via official museum announcements."
+        ]
+      },
+      "official_sources": [
+        "https://ich.unesco.org/en/RL/yueju-opera-00203",
+        "https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/post_9730490.html",
+        "https://www.lw.gov.cn/ywb/fw/ly/whss/content/mpost_9105819.html"
+      ],
+      "sources": [
+        {
+          "url": "https://ich.unesco.org/en/RL/yueju-opera-00203",
+          "publisher": "UNESCO Intangible Cultural Heritage",
+          "tier": "S1",
+          "excerpt": "UNESCO Intangible Cultural Heritage official inscription record for Yueju Opera (Cantonese Opera), inscribed in 2009."
+        },
+        {
+          "url": "https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/post_9730490.html",
+          "publisher": "Liwan District People's Government — Cantonese Opera Art Museum Profile",
+          "tier": "S1",
+          "excerpt": "Liwan District People's Government official profile of the Cantonese Opera Art Museum, its Lingnan garden courtyards, and Guangfu Stage."
+        },
+        {
+          "url": "https://www.lw.gov.cn/ywb/fw/ly/whss/content/mpost_9105819.html",
+          "publisher": "Liwan District People's Government English Portal",
+          "tier": "S1",
+          "excerpt": "Liwan District People's Government English cultural guide covering the Cantonese Opera Art Museum."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.shamian_yongqing.09_lizhiwan_canal_revival",
+      "waypoint_id": "wp_gz_sy_09",
+      "tour_id": "tour_gz_shamian_yongqing",
+      "domain": "audio_guides",
+      "subtopic": "historic_urban_waterways",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 9,
+      "place_id": "pl_gz_exp_lizhiwan_canal_boat",
+      "candidate_place_id": null,
+      "title_zh": "荔枝湾涌水乡古道与西关美食非遗收尾",
+      "title_en": "Lizhiwan Canal Revival & Xiguan Waterside Life",
+      "summary_zh": "漫步重见天日的荔枝湾涌水岸，回味“一湾溪水绿，两岸荔枝红”的千年水乡诗意、竹筒屋建筑与地道西关非遗美食。",
+      "summary_en": "Conclude along the restored Lizhiwan Canal to trace Guangzhou's 2010 daylighting revival, narrow bamboo-tube houses, and living Xiguan culinary intangible heritage.",
+      "coordinates": {
+        "lat": 23.122,
+        "lng": 113.23,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q15633554"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "走出粤剧艺术博物馆沿河岸向西北缓行至荔枝湾涌石拱桥畔停步，看彩绘游船轻轻摇过古榕倒影，环视岸边狭窄修长的老屋与飘香茶点摊铺。",
+      "walking_cue_en": "Exit the museum and stroll northwest along the shaded stone embankment of Lizhiwan Canal, pausing on a low granite arch bridge to watch painted wooden boats glide beneath overhanging banyans and historic riverside homes.",
+      "script_en": "Come to a gentle halt on the curved stone bridge spanning Lizhiwan Canal and watch ripples dance beneath the banyan branches. For over a thousand years, since the Southern Han dynasty planted royal gardens along these creeks, Cantonese poets have celebrated this waterway with one beloved couplet: One creek of emerald water, red lychees along both banks. Yet if you had stood on this very spot in the 1990s, you would have seen only asphalt and roaring exhaust—rapid late-20th-century urbanization buried the historic canal completely beneath a concrete culvert roadway. Then, in 2010, Guangzhou undertook an extraordinary act of urban memory: engineers peeled back the concrete street, reopened the historic channel to daylight, reconnected tidal water circulation from the Pearl River, and restored stone bridges and granite banks. Look closely at the narrow, deep townhouses packed tightly along the neighboring alleys—locals call them bamboo-tube houses, or zhutongwu. Because old waterfront real estate charged taxes by street frontage width, clever merchants built homes barely four meters wide yet stretching deep back like hollow bamboo joints, threading small skywells along the interior to pull light and river air right through the middle. And let your nose guide our finale: right along these banks were born some of Guangzhou's most treasured culinary traditions—including silky Tingzai Congee, originally ladled hot from wooden sampans right onto passing pleasure boats, alongside translucent water-chestnut cake and crisp shrimp wontons. From Shamian's treaty-port verandas to Xiguan's living canal, you have walked straight through the beating heart of old Canton.",
+      "script_zh": "请在这座跨越荔枝湾涌的石拱桥上稍作停留，看碧绿溪水映着古榕垂须与红灯笼缓缓流淌。早在千年前的南汉时期，这里便是园囿连片、画舫穿梭的水乡胜境，世代传诵着“一湾溪水绿，两岸荔枝红”的动人诗句。可令人难以想象的是，在二十世纪末的城市扩张浪潮中，这条古老河涌曾一度被彻底盖板封顶、埋成了车水马龙的柏油马路。直到二零一零年，广州下定决心“揭盖复涌”——掀开沉重水泥路面，引入珠江活水循环调度，重建青石驳岸与小桥流水，才让沉睡多年的老西关水脉奇迹般重见天日。放眼两岸老巷，你能看到一种门面极窄、进深极长的传统民居，老广亲切地称之为“竹筒屋”。昔日临街商铺按门面宽度课税，精明的商民便把宅屋修得如一节节细长竹筒，再在纵深中段巧嵌天井采光通风，尽显寸土寸金里的市井巧思。漫步至尾声，阵阵诱人香气正从水岸老铺飘来：相传当年艇家摇着小船在荔枝湾现熬叫卖的艇仔粥、爽滑晶莹的马蹄糕，伴着茶楼悠扬的广东音乐余韵，至今仍是鲜活流传的广府非遗日常。从沙面百年商埠到西关碧水花巷，感谢你随行这一场穿越老广州灵魂的深度漫步。",
+      "insider_fact_or_story_en": "Look closely at the waterline along the stone embankments: Lizhiwan Canal is hydraulically linked to Pearl River tides through modern water-gate management, flushing the historic creek naturally to keep the urban waterway clear and flowing.",
+      "family_kid_hook_en": "Spot the slender boats gliding under the stone bridges—long ago, floating food boats drifted right along this creek serving hot bowls of savory rice porridge directly from boat to boat!",
+      "photo_spot_tip_en": "Stand at the crest of one of the granite arch bridges looking lengthwise down the canal so lush overhanging banyans, lanterns, and traditional tiled eaves frame a passing boat below.",
+      "applicability": {
+        "who": "All walkers completing the Shamian and Yongqing Fang heritage trail.",
+        "when": "Year-round; late afternoon and dusk bring warm lantern reflections across the restored canal.",
+        "conditions": [
+          "Lizhiwan Canal embankments and bridges are free public pedestrian areas.",
+          "Optional canal boat rides are ticketed separately on-site and are NOT included in this audio guide."
+        ],
+        "limitations": [
+          "Canal boat operating hours and weather suspensions vary seasonally and must be confirmed directly at the official waterfront pier."
+        ]
+      },
+      "official_sources": [
+        "https://swj.gz.gov.cn/swyw/gqsw/content/post_11101098.html",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8930795.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html"
+      ],
+      "sources": [
+        {
+          "url": "https://swj.gz.gov.cn/swyw/gqsw/content/post_11101098.html",
+          "publisher": "Guangzhou Water Authority — Lizhiwan Canal Restoration",
+          "tier": "S1",
+          "excerpt": "Guangzhou Water Authority official report on Lizhiwan Canal daylighting, ecological water restoration, and urban waterfront renewal."
+        },
+        {
+          "url": "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8930795.html",
+          "publisher": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau overview of the Xiguan Yongqing Fang and Lizhiwan cultural tourism district."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html",
+          "publisher": "Guangzhou Municipal People's Government — Liwan Scenic Heritage",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government heritage feature on Lizhiwan's waterside traditions and Xiguan culture."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.chen_clan_hall.01_academy_72_counties",
+      "waypoint_id": "wp_gz_cc_01",
+      "tour_id": "tour_gz_chen_clan_hall",
+      "domain": "audio_guides",
+      "subtopic": "lingnan_ancestral_hall",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 1,
+      "place_id": "pl_gz_chenjiaci",
+      "candidate_place_id": null,
+      "title_zh": "陈氏书院大门：广东七十二县合族众筹的科举驿馆",
+      "title_en": "Front Gate of Chen Clan Academy: Crowdfunded Lodge of 72 Counties",
+      "summary_zh": "立于陈家祠头门花岗岩广场，揭秘清光绪年间广东七十二县陈姓合族集资建馆、巧借“书院”名义应试科举的百年史话。",
+      "summary_en": "Stand before the monumental main gate built 1888-1894 by Chen lineages across 72 Guangdong counties, cleverly registered as an 'academy' to lodge imperial exam scholars.",
+      "coordinates": {
+        "lat": 23.12984,
+        "lng": 113.240107,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q5090739"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "通过官方检票进入外广场后，在陈家祠头门正中台阶前停步，先仰望门楣上方苍劲的“陈氏书院”石刻匾额，再打量两侧石狮抱鼓石与四米高门神。",
+      "walking_cue_en": "Pause on the broad stone forecourt facing the monumental front gate, looking up at the carved granite plaque reading 'Chen Clan Academy' and the towering painted door guardians flanking the entrance.",
+      "script_en": "Stop dead center on the broad granite plaza and look up at the carved stone plaque anchored above this stately doorway. Every local in Guangzhou calls this world-famous landmark Chen Jia Ci—the Chen Clan Ancestral Hall—yet the crisp calligraphy chiseled right over your head reads Chen Shi Shuyuan: Chen Clan Academy. Why the clever name change? That four-character plaque preserves a delicious piece of late-Qing legal ingenuity. Built between 1888 and 1894 during the Guangxu reign, this extraordinary compound was not funded by a single wealthy mandarin or merchant prince. Instead, it was crowd-funded through collective shares purchased by Chen surname clans scattered across seventy-two counties of Guangdong Province—a joint provincial ancestral hall known as a hezuci. There was just one political catch: Qing imperial law tightly restricted massive multi-county lineage halls inside provincial capitals, fearing rival clans might spark organized political factions. The Chen elders found a graceful Confucian loophole. They registered their hall as a scholarly academy—and indeed it functioned genuinely as a peaceful urban lodge where young Chen scholars traveling from rural Guangdong could stay, prepare, and pay respects to ancestors while sitting for Guangzhou's grueling provincial civil service examinations. Before you step inside, appreciate the ceremonial armor guarding this threshold: massive sculpted granite drum stones anchor the timber jambs, while twin painted door guardians—the Tang generals Qin Qiong and Yuchi Gong—tower nearly four meters high on the main doors, painted in vivid mineral pigments to repel misfortune. Prepare your eyes for sensory overload: you are about to enter the crown jewel of Lingnan architectural craftsmanship.",
+      "script_zh": "请先在陈家祠头门前的花岗岩广场正中站定，抬头看看门楣上方那块苍劲厚重的石刻匾额。全广州的街坊都亲切地叫它“陈家祠”，可匾额上端端正正刻着的却是四个大字——“陈氏书院”。这个耐人寻味的名称背后，藏着清末广东宗族一段绝妙的处世智慧。陈家祠始建于清光绪十四年、落成于一八九四年，它并非某一位富商或高官的私宅，而是由当年广东省七十二县陈姓宗亲跨地域众筹集资兴建的“合族祠”。然而清廷为了防止省城内大宗族势力坐大结党，明令严格限制在广州城内兴建大型合族宗祠。机敏的陈氏乡绅顺势借用儒家“书院”名义报备兴建——实际上它也确实肩负着省城科举驿馆的功能，每逢乡试大考，全省各地赶考的陈姓学子便可来此免费寄宿温书、拜祭先祖，兼顾了宗族联谊与科举功名。跨进门槛前，请细看门前这一对威严厚重的花岗岩抱鼓石，以及高达近四米的巨幅彩绘门神——唐代名将秦琼与尉迟恭怒目持械、色彩浓烈，是岭南现存体量最惊人的传统彩绘门神之一。调整好呼吸，前方等待你的，是一座把屋顶到梁柱每一寸空间都雕琢成艺术奇迹的岭南工艺圣殿。",
+      "insider_fact_or_story_en": "Look at the stone plaque calligraphy closely: the four characters 'Chen Shi Shuyuan' were inscribed in deeply cut strokes using traditional Guangdong stone craftsmanship, uniting scholarly prestige with monumental granite permanence.",
+      "family_kid_hook_en": "Stand next to the giant wooden front doors and see how tall you are compared to the brightly painted door guardians—they stand nearly four meters tall to scare away bad luck!",
+      "photo_spot_tip_en": "Step back toward the center of the outer plaza to capture the entire symmetrical front gatehouse—including its vibrant ceramic roof ridge and towering stone portal—in one wide horizontal frame.",
+      "applicability": {
+        "who": "All visitors beginning their guided exploration of Chen Clan Ancestral Hall (Guangdong Folk Art Museum).",
+        "when": "Year-round during official museum opening hours; check official Tuesday maintenance closure schedules.",
+        "conditions": [
+          "Admission tickets are NOT included in this audio guide; purchase directly via official gzcjc.com.cn or official museum channels with zero third-party markup.",
+          "Carry original passport or valid ID matching your official ticket booking."
+        ],
+        "limitations": [
+          "The museum typically schedules regular Tuesday closure days (excluding statutory holidays); verify exact visiting dates directly on official channels before arrival."
+        ]
+      },
+      "official_sources": [
+        "https://www.gzcjc.com.cn/",
+        "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gzcjc.com.cn/",
+          "publisher": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) Official Website",
+          "tier": "S1",
+          "excerpt": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) official portal documenting the 1888-1894 construction and official visitor ticketing policies."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html",
+          "publisher": "Guangzhou Municipal People's Government — Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government official cultural feature detailing the 72-county Chen clan crowdfunding and academy naming history."
+        },
+        {
+          "url": "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+          "publisher": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau official scenic and heritage directory listing Chen Clan Ancestral Hall."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.chen_clan_hall.02_water_polished_brick_carving",
+      "waypoint_id": "wp_gz_cc_02",
+      "tour_id": "tour_gz_chen_clan_hall",
+      "domain": "audio_guides",
+      "subtopic": "lingnan_architectural_crafts",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 2,
+      "place_id": "pl_gz_chenjiaci",
+      "candidate_place_id": null,
+      "title_zh": "头门外墙水磨青砖雕：比纸还薄的“挂线砖雕”",
+      "title_en": "Facade Brick Carvings: Water-Polished Blue-Brick Masterpieces",
+      "summary_zh": "细赏头门外墙六幅大型水磨青砖雕，近观深浮雕镂空技艺如何将刚硬青砖化作丝丝入扣的《梁山聚义》与《刘庆伏狼驹》。",
+      "summary_en": "Examine the six monumental water-polished blue-brick relief panels flanking the main gate, where fragile multi-layered undercuts bring Liangshan Heroes and Liu Qing to life.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "先别急着进门，缓步走到头门左右两侧的银灰色水磨青砖外墙前停步，仔细仰望镶嵌在墙体中上部的六幅大型立体砖雕画卷。",
+      "walking_cue_en": "Before crossing the main gate, step slowly to the silver-grey brick facade walls flanking both sides of the entrance and inspect the six large recessed brick-carving tableaus set overhead.",
+      "script_en": "Before you step over the threshold, pause beside the cool silver-grey outer walls flanking the entrance gate. Run your eyes—never your fingers—across the recessed pictorial panels carved directly into the brick masonry above you. You are standing before the pinnacle of Cantonese brick carving, crafted from a uniquely dense, fine-grained Guangdong clay known as water-polished blue brick. To build these walls, masons first rubbed each fired brick patiently with water and abrasive stone until its edges fit together so tightly that the lime mortar seams vanished into hairline traces—a legendary precision known in Cantonese craft lore as hanging-thread bricklaying. Then came the sculptors' breathtaking gamble. Using slender steel chisels, masters carved up to five or six overlapping spatial planes straight into brittle baked clay—hollowing behind branches, horses' legs, and fluttering banners until delicate stone ribbons stood completely free from the background, some thinner than heavy paper. One careless tap of a mallet would shatter an entire brick and force weeks of work to begin from scratch. Look closely at the grand narrative panels on the eastern and western facade wings: here unfolds Liangshan Heroes Gathering for Justice from the classic novel Water Margin, teeming with expressive warriors beneath gnarled pines, while across the way surges Liu Qing Presenting the Horse, capturing billowing banners and spirited steeds in astonishing depth. Notice how these murals were carved piece by individual brick inside workshops and assembled like an interlocking three-dimensional puzzle—proving that in Lingnan, humble kiln-fired clay can rival fine ivory or jade.",
+      "script_zh": "跨进头门之前，请一定先在左右两侧银灰细腻的青砖外墙前多停两分钟。仰望镶嵌在墙体中上部的六幅巨型立体画卷，你眼前正是广府“三雕”之首——陈家祠水磨青砖雕的巅峰之作。这些看似整块雕就的青灰墙面，其实是用广东特产的细泥青砖逐块以清水和细石手工磨平边棱，再用糯米灰浆严丝合缝砌筑而成的，砖缝细如发丝，行内人惊叹地称之为“挂线砖雕”。更令人屏息的，是匠人在质地酥脆的烧制青砖上施展的多层高浮雕与通雕绝技。工匠手持精细铁凿，在一块块青砖上层层向内镂空掏挖，最多可雕出五六层纵深透视：花瓣、松针、战马缰绳与衣袂飘带凌空悬架，最薄处竟薄若纸片，稍有一凿失手便全砖碎裂，前功尽弃。细看东、西两翼最负盛名的《梁山聚义》与《刘庆伏狼驹》：水浒好汉神态各异、衣褶生风，骏马奔腾欲出，亭台古树层次分明，简直是将整出戏文凝固在了青砖之上。最妙的是，这每一幅大画都是先将数十块青砖逐一编号分块精雕，最后再如精密三维拼图般严密嵌合上墙，连人物衣褶与松枝纹理都跨越砖缝浑然相连。站在这里，你会重新认识泥土与火焰所能抵达的极致精微。",
+      "insider_fact_or_story_en": "Look closely at the seams running straight through figures and foliage on the brick panels—master carvers sculpted each modular brick individually so that when assembled in mortar, overlapping branches and garments aligned seamlessly across separate blocks.",
+      "family_kid_hook_en": "Look up at the grey brick comic strips carved into the front wall—can you spot galloping horses, spiky pine needles, and tiny bearded warriors sticking right out from the bricks?",
+      "photo_spot_tip_en": "Shoot the brick panels from a slight sideways angle rather than flat head-on so oblique daylight catches the deep multi-layered shadows behind the undercut leaves and figures.",
+      "applicability": {
+        "who": "All Chen Clan Ancestral Hall visitors; highlights are directly visible along the main exterior facade wall.",
+        "when": "Year-round; angled morning or late-afternoon sun dramatically accentuates the deep relief carvings.",
+        "conditions": [
+          "Admission tickets are NOT included; official Chen Clan Ancestral Hall admission required.",
+          "Never touch or lean against the fragile century-old carved brick masonry."
+        ],
+        "limitations": [
+          "Protective distance railings keep visitors a few meters back from the lower brick panels; a zoom lens or binoculars helps reveal miniature details."
+        ]
+      },
+      "official_sources": [
+        "https://www.gzcjc.com.cn/",
+        "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gzcjc.com.cn/",
+          "publisher": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) Official Website",
+          "tier": "S1",
+          "excerpt": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) official architectural archive detailing the facade water-polished blue-brick carvings."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html",
+          "publisher": "Guangzhou Municipal People's Government — Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government cultural feature describing the multi-layered brick-carving masterpieces on the main facade."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.chen_clan_hall.03_shiwan_ceramic_roof_ridges",
+      "waypoint_id": "wp_gz_cc_03",
+      "tour_id": "tour_gz_chen_clan_hall",
+      "domain": "audio_guides",
+      "subtopic": "lingnan_architectural_crafts",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 3,
+      "place_id": "pl_gz_chenjiaci",
+      "candidate_place_id": null,
+      "title_zh": "屋脊石湾陶塑脊饰：屋顶上的彩色粤剧连环画",
+      "title_en": "Shiwan Ceramic Roof Ridges: Sky-High Cantonese Opera",
+      "summary_zh": "仰望陈家祠十一条璀璨石湾彩釉陶塑屋脊，赏析岭南神话戏文群像，解码镂空脊饰抗衡珠三角台风的力学奇思。",
+      "summary_en": "Look up at eleven polychrome glazed Shiwan pottery roof ridges crowning the skyline—vivid Cantonese opera reliefs engineered with pierced openings to survive typhoon winds.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 114,
+      "walking_cue_zh": "穿过头门步入首进开阔庭院中央，放缓脚步仰起头，从左到右缓缓扫视头门背面与正前方聚贤堂高耸屋脊上层叠绚丽的彩色陶塑长卷。",
+      "walking_cue_en": "Pass through the front gate into the open sunlit first courtyard and tilt your head back to scan the dazzling glazed ceramic friezes crowning both the entrance roof behind you and Juxian Hall straight ahead.",
+      "script_en": "Step through the main gate into the sunlit courtyard and let your gaze soar straight to the roofline. If northern Chinese imperial palaces rely on solemn golden tiles and marching ridge beasts, Lingnan architecture explodes overhead into a joyous polychrome carnival. Crowning eleven main roof ridges across the Chen Clan compound stretch monumental bands of glazed ceramic sculpture fired in the legendary Shiwan kilns of nearby Foshan—the grandest single ridge atop Juxian Hall spanning over twenty meters from end to end. Treat this skyline as an open-air Cantonese opera stage frozen in cobalt blue, emerald green, imperial yellow, and rich aubergine glaze. Look closely at the densely packed three-dimensional cast performing right above your head: legendary generals brandishing spears, Daoist immortals riding clouds, dragon boats racing across foaming waves, auspicious gourds, peach blossoms, and roaring mythical lions. At the far ends of the ridges perch curling fish-dragons called aoyu—classic Lingnan guardians believed to summon rain and shield timber halls from fire. Yet beneath all this exuberant folk theater hides razor-sharp coastal structural engineering. Remember that Guangzhou lies straight in the path of fierce South China Sea typhoons. If artisans had mounted a solid wall of heavy ceramic slabs four meters tall along the roof crest, gale-force winds would snap it cleanly off like a ship's sail. Look closely between the ceramic figures and pavilions: the entire sculptural frieze is deliberately pierced with open gaps and hollow latticework. When typhoon gusts scream across the tiled roofs, the wind whistles right through those concealed openings, reducing pressure while keeping this dazzling rooftop opera anchored safely for well over a century.",
+      "script_zh": "迈过头门踏入豁然开朗的首进天井，请立刻抬起头望向青瓦之上的天际线。如果说北方皇家宫殿的屋顶以庄严金黄琉璃见长，那么岭南祠堂的屋脊，则是一场在蓝天白云下永不落幕的彩色戏剧狂欢。陈家祠九座厅堂屋顶上，共矗立着十一条体量宏伟的石湾彩釉陶塑瓦脊，其中聚贤堂正脊全长超过二十米，均由佛山石湾著名陶艺作坊于清光绪年间分节烧制拼装。请顺着屋脊细细“看戏”：釉色绚丽的翠绿、宝石蓝、明黄与茄紫在阳光下流光溢彩，数百尊立体陶塑人物栩栩如生——既有八仙贺寿、封神演义与广府历史戏文，也有竞渡龙舟、瓜果瑞兽与凌空翘尾的“鳌鱼”，寓意独占鳌头且镇水防火。更令现代建筑师拍案叫绝的，是这华丽屋顶背后深藏的抗台风智慧。广州地处南海台风走廊，若在屋顶竖起一道数米高的实心陶壁，狂风一吹便如巨帆受风，极易掀翻屋脊。仔细观察陶塑人物与亭台之间：工匠特意设计了大量通透镂空的孔洞与缝隙，每逢强台风呼啸掠过，烈风便能顺畅穿隙卸压，使整条华美脊饰历经百余年狂风依然岿然不动。浪漫的民间戏文与严谨的空气动力学，就这样在岭南云端优雅共存。",
+      "insider_fact_or_story_en": "Look at the two sides of the main roof ridges as you walk deeper into the courtyards: Shiwan masters sculpted both the south-facing and north-facing flanks in full color so visitors see different mythological stories coming and going.",
+      "family_kid_hook_en": "Spot the funny dragon-headed fish curling its tail at each end of the colorful roof ridge—that is an aoyu, a magical water creature hired to guard wooden roofs against fire!",
+      "photo_spot_tip_en": "Stand near the courtyard corners and zoom upward against a bright blue sky to isolate the colorful glazed ceramic warriors, pavilions, and curling fish-dragons along the ridge crest.",
+      "applicability": {
+        "who": "All visitors in the main open courtyards of Chen Clan Ancestral Hall.",
+        "when": "Year-round; crisp morning or afternoon sunlight makes the Shiwan polychrome glazes gleam vividly.",
+        "conditions": [
+          "Admission tickets are NOT included; official Chen Clan Ancestral Hall entry required.",
+          "Watch your footing while looking upward across raised granite courtyard thresholds."
+        ],
+        "limitations": [
+          "Because the ceramic sculptures sit high atop the tiled roofs, bringing compact binoculars or using a phone telephoto lens reveals far more theatrical detail."
+        ]
+      },
+      "official_sources": [
+        "https://www.gzcjc.com.cn/",
+        "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gzcjc.com.cn/",
+          "publisher": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) Official Website",
+          "tier": "S1",
+          "excerpt": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) official guide to the eleven Shiwan ceramic roof ridges and Foshan kiln craftsmanship."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html",
+          "publisher": "Guangzhou Municipal People's Government — Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government cultural overview detailing Chen Clan Ancestral Hall's Shiwan pottery roof sculptures."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.chen_clan_hall.04_lime_plaster_grey_sculpture",
+      "waypoint_id": "wp_gz_cc_04",
+      "tour_id": "tour_gz_chen_clan_hall",
+      "domain": "audio_guides",
+      "subtopic": "lingnan_architectural_crafts",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 4,
+      "place_id": "pl_gz_chenjiaci",
+      "candidate_place_id": null,
+      "title_zh": "山墙与连廊灰塑：牡蛎壳灰、稻草纸筋捏出的立体画卷",
+      "title_en": "Lime-Plaster Grey Sculpture (Huisu): Oyster-Shell Reliefs",
+      "summary_zh": "聚焦屋檐山墙与连廊梁架上的国家非遗岭南灰塑，揭秘海滨牡蛎壳灰、稻草纸筋与矿物颜料如何耐受百年梅雨冲刷。",
+      "summary_en": "Inspect the vibrant National ICH lime-plaster grey sculptures (huisu) adorning gables and corridors—hand-built on site from coastal oyster-shell lime, straw fiber, and mineral pigments.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "沿庭院两侧的遮雨连廊缓行，留意头顶屋檐下的横梁额枋、廊道券门上方以及两侧高耸的镬耳山墙边缘，近距离观赏色彩明快的立体灰塑花鸟瑞兽。",
+      "walking_cue_en": "Step beneath the sheltered corridors bordering the courtyard and look up at the upper eaves, arched corridor walls, and stepped gable peaks bursting with bright three-dimensional plaster foliage and mythical beasts.",
+      "script_en": "Now lower your gaze slightly from the ceramic roof crests to the sheltered eaves, arched corridor walls, and sweeping gable edges around you. Bursting from the grey brickwork in lush reds, greens, blues, and sunlit golds are swirling phoenixes, ripe lychees, red kapok blossoms, and leaping carp—a medium easily mistaken for painted wood or pottery. In fact, you are admiring Lingnan huisu, or lime-plaster grey sculpture, honored today as a National Intangible Cultural Heritage craft. Unlike the kiln-fired Shiwan ceramics perched higher up, huisu never touches a kiln at all. Masters sculpt every single petal, feather, and curling cloud freehand directly onto the building wall while balanced on bamboo scaffolding! Even more remarkable is its coastal recipe—a triumph of Pearl River Delta ecological alchemy. Because southern Guangdong lacked abundant northern marble, artisans gathered mountains of discarded coastal oyster shells, burned them into pure shell lime, aged the paste in water pits, and kneaded it with shredded rice straw, paper pulp, and local plant fibers for tensile strength. Working over slender copper or iron wire armatures embedded in the wall, sculptors built rough cores first and refined smooth surface layers while the lime remained damp, brushing natural mineral pigments directly into the wet plaster so color bonded chemically into the sculpture. Here comes the magic trick of Guangzhou's humid weather: as moisture and carbon dioxide in the subtropical air react with the oyster-shell lime over decades, the soft paste gradually recrystallizes into rock-hard limestone. Rainstorms that rot ordinary timber actually harden these vibrant coastal reliefs century after century.",
+      "script_zh": "现在请把视线从高耸的彩釉瓦脊略微向下移，落在连廊屋檐下的横梁、门洞上方以及两侧山墙边缘。一团团色泽鲜活、几乎要探出墙面的红棉、荔枝、麒麟与双凤跃入眼帘——许多游客初看以为是彩绘木雕，其实它们正是国家级非物质文化遗产：岭南灰塑。与进窑高温烧制的石湾陶塑截然不同，灰塑全凭艺人在脚手架上临空就地纯手工堆塑成形，绝不进窑。更令人称奇的是它就地取材的珠三角海滨配方：古代广东少产汉白玉，巧匠便大量收集沿海废弃的牡蛎壳烧制成细腻贝灰，经清水长期陈化后，再拌入稻草筋、纸筋与植物纤维增加韧性。施工时，工匠先在砖墙里固定铜丝或铁丝作骨架，层层批荡粗灰与细灰，趁灰浆尚湿润便用铁匙捏塑出花瓣、鳞甲与飘云，并直接刷入天然矿物颜料，让色彩深深渗入灰层肌理。最神奇的化学反应发生在广州潮湿多雨的岁月里：富含碳酸钙的贝壳石灰不断吸收空气中的水分与二氧化碳，经年累月竟逐渐碳化结晶，变得宛如天然石灰岩般坚硬。越是历经岭南烈日与梅雨洗礼，这些用海壳与稻草捏出的立体画卷反而越加牢固鲜亮。",
+      "insider_fact_or_story_en": "Look at the motifs chosen across the courtyard gables: local fruits like lychees, starfruit, pomegranates, and Cantonese red kapok blossoms appear far more often here than northern palace peonies, grounding the clan hall proudly in Guangdong soil.",
+      "family_kid_hook_en": "Can you believe those bright colorful flowers, birds, and dragons stuck onto the walls were actually made from crushed sea oyster shells mixed with straw and paper?",
+      "photo_spot_tip_en": "Stand inside a shaded corridor looking slightly upward toward the brightly lit courtyard gable to capture the vivid red, blue, and emerald mineral pigments of the grey sculptures against crisp grey brick.",
+      "applicability": {
+        "who": "All visitors touring the interior courtyards and covered walkways of Chen Clan Ancestral Hall.",
+        "when": "Year-round; covered corridors allow comfortable viewing even during Guangzhou rainstorms.",
+        "conditions": [
+          "Admission tickets are NOT included; official Chen Clan Ancestral Hall entry required.",
+          "Admire corridor grey sculptures from marked pedestrian paths without touching low-hanging plaster reliefs."
+        ],
+        "limitations": [
+          "Some high gable sculptures sit well above eye level and are best appreciated from across the opposite courtyard."
+        ]
+      },
+      "official_sources": [
+        "https://www.gzcjc.com.cn/",
+        "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gzcjc.com.cn/",
+          "publisher": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) Official Website",
+          "tier": "S1",
+          "excerpt": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) official craft archive detailing traditional Lingnan oyster-shell lime-plaster grey sculpture (huisu)."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html",
+          "publisher": "Guangzhou Municipal People's Government — Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government cultural feature documenting Chen Clan Ancestral Hall's preservation of National ICH grey-sculpture craft."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.chen_clan_hall.05_juxian_hall_wood_carving",
+      "waypoint_id": "wp_gz_cc_05",
+      "tour_id": "tour_gz_chen_clan_hall",
+      "domain": "audio_guides",
+      "subtopic": "lingnan_architectural_crafts",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 5,
+      "place_id": "pl_gz_chenjiaci",
+      "candidate_place_id": null,
+      "title_zh": "聚贤堂金漆木雕与双面镂空屏门",
+      "title_en": "Juxian Hall Gilded Wood Carvings & Pierced Folding Screens",
+      "summary_zh": "步入陈家祠核心大殿聚贤堂，近赏十六扇双面镂空通雕大屏门、樟木金漆梁架雀替与广府雕刻行会绝艺。",
+      "summary_en": "Enter Juxian Hall, the ceremonial climax of the compound, to admire sixteen double-sided pierced camphor-wood folding screens and intricate gilded bracket carvings.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "登上中路石阶迈入全祠最宏阔的中心殿堂——聚贤堂，在堂前木雕双面镂空大屏门与高大金漆梁架前停步，留意阳光穿透屏门镂空花纹的层次感。",
+      "walking_cue_en": "Climb the central granite steps into Juxian Hall, the grandest timber chamber of the compound, pausing beside the soaring row of pierced wooden folding screens and looking upward at the gilded roof beams.",
+      "script_en": "Climb the stone terrace and step into Juxian Hall—the Hall of Assembled Worthies—the ceremonial heart of the entire Chen Clan compound. Whenever Chen elders gathered for autumn ancestral rites or celebrated a young scholar passing imperial examinations, this soaring timber hall echoed with incense, ritual music, and clan banquets. Pause directly in front of the monumental row of sixteen towering folding screen doors lining the hall, and step close enough to see sunlight streaming straight through solid hardwood. You are looking at one of southern China's greatest triumphs of double-sided pierced wood carving. Carved from fragrant local camphor wood and dense tropical hardwoods, every single panel is sculpted cleanly all the way through—displaying identical crisp detail on both front and back, so whether you gaze outward toward the courtyard or inward toward the ceremonial altar, swirling scrollwork, blossoms, auspicious bats, and scholarly figures read with effortless depth. Why did Cantonese woodcarving guilds love camphor wood so fiercely? In steamy subtropical Guangdong, ordinary pine falls quickly to ravenous termites and wood-boring beetles. Camphor timber combines a silky, tight grain ideal for razor-fine undercutting with natural aromatic oils that insects despise—preserving these gossamer carvings intact through more than a century of humid summers. Now tilt your chin toward the colossal overhead beams and gilded altar shrines glowing softly in the shadowed roof vault. Layer upon layer of carved dragons, phoenixes, lions, and flowering vines are sealed with traditional lacquer and pure gold leaf—catching stray shafts of courtyard daylight so the entire ceiling shimmers like woven bullion.",
+      "script_zh": "踏上中路丹陛步入全祠体量最宏伟的主殿——聚贤堂，庄重而温润的古木气息立刻将你轻轻包裹。这里是当年广东七十二县陈氏宗亲举行春秋大祭、商议族务以及庆贺学子高中科举的礼仪核心。请先在殿中一字排开的十六扇巨型折叠木屏门前驻足。细看阳光从庭院斜射而入，竟如穿过精致蕾丝般透射过厚重木板——这正是陈家祠木雕最负盛名的“双面镂空通雕”绝技。匠人选用纹理细腻的优质樟木与硬木，将整块木板两面透雕，无论你从殿外往里看，还是站在殿内回望天井，屏门上的花卉博古、祥瑞蝠纹与人物故事正反两面皆刀法利落、立体完整。广府木雕行会为何对樟木情有独钟？答案同样来自岭南风土：在温热潮湿、白蚁肆虐的南方，樟木既木质柔韧不易开裂、极宜精雕细镂，其自身散发的天然幽香更能驱虫防蛀，护佑这些纤巧如丝的木雕安然走过百余年光阴。再抬头仰望高耸入暗处的抬梁架构与神龛雀替：层层叠叠的盘龙戏凤、雄狮牡丹与岭南历史典故饰以传统大漆贴金，在天井反光的轻轻一吻下，整片高空木构顿时流金溢彩、光华浮跃，尽显广府金漆木雕的华美气度。",
+      "insider_fact_or_story_en": "Notice that Juxian Hall's folding screen doors could be completely unlatched and folded back during major clan assemblies, seamlessly merging the great indoor hall with the open granite terrace and courtyard outside.",
+      "family_kid_hook_en": "Peek right through the tiny carved holes in the tall wooden doors—both the front and the back are carved in 3D, and the wood itself naturally smells spicy to keep hungry bugs away!",
+      "photo_spot_tip_en": "Stand just inside Juxian Hall shooting diagonally back through the backlit double-sided pierced screen doors so bright courtyard light turns the carved wood silhouettes into intricate golden lace.",
+      "applicability": {
+        "who": "All visitors inside the central ceremonial hall of Chen Clan Ancestral Hall.",
+        "when": "Year-round; midday courtyard reflection illuminates the shadowed gilded ceiling brackets gracefully.",
+        "conditions": [
+          "Admission tickets are NOT included; official Chen Clan Ancestral Hall entry required.",
+          "Do not use flash photography near delicate historic lacquer and gilded woodwork where restricted."
+        ],
+        "limitations": [
+          "Juxian Hall is the central landmark of the museum and attracts guided tour groups; stepping slightly toward the eastern or western bays offers calmer listening."
+        ]
+      },
+      "official_sources": [
+        "https://www.gzcjc.com.cn/",
+        "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gzcjc.com.cn/",
+          "publisher": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) Official Website",
+          "tier": "S1",
+          "excerpt": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) official guide to Juxian Hall's double-sided pierced wood carvings and gilded timber beams."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html",
+          "publisher": "Guangzhou Municipal People's Government — Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government cultural feature documenting Juxian Hall's ceremonial function and Cantonese woodcarving mastery."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.chen_clan_hall.06_stone_carving_cast_iron",
+      "waypoint_id": "wp_gz_cc_06",
+      "tour_id": "tour_gz_chen_clan_hall",
+      "domain": "audio_guides",
+      "subtopic": "lingnan_architectural_crafts",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 6,
+      "place_id": "pl_gz_chenjiaci",
+      "candidate_place_id": null,
+      "title_zh": "石雕月台栏板与清代佛山铸铁栏杆",
+      "title_en": "Granite Stone Carvings & Foshan Cast-Iron Railings",
+      "summary_zh": "驻足聚贤堂月台花岗岩石栏与青云连廊铁铸通花栏板，集齐陈家祠“三雕、二塑、一铸”建筑工艺全谱系。",
+      "summary_en": "Inspect the carved Guangdong granite balustrades of Juxian Terrace and delicate late-Qing Foshan cast-iron filigree railings completing the hall's famed craft canon.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "步出聚贤堂来到堂前宽阔的花岗岩月台，先观察月台石栏板上的双面浮雕与石狮柱头，再顺连廊寻找镶嵌在庭院通道间的深色清代铸铁通花栏杆。",
+      "walking_cue_en": "Step onto the broad granite terrace right outside Juxian Hall to study the carved stone balustrade panels and crouching corner lions, then look along the flanking green courtyards for dark filigree cast-iron railings.",
+      "script_en": "Step back out onto the sunny granite terrace framing Juxian Hall and look right at waist height—because some of Chen Clan Ancestral Hall's boldest craft statements sit right beside your elbows. With brick carving, wood carving, ceramic ridges, and oyster-shell lime sculpture already under your belt, these two materials complete the celebrated canon of this monument: Three Carvings, Two Sculptures, and One Casting. First, study the stout pale-grey balustrades and stairways chiselled from hard local Guangdong granite. Unlike soft northern marble, crystalline granite resists fine tools stubbornly, yet Lingnan stonecutters coaxed lively drama straight out of its tough grain: trace the crisp relief panels celebrating carp leaping through swirling waves toward the Dragon Gate—an unmistakable good-luck blessing for young Chen scholars hoping to vault into imperial office—paired with playful stone lions crouching proudly atop the corner posts. Now walk a few paces toward the courtyard corridors and look closely at the dark, lacy metal railings set between the stone pillars. Do not rush past them thinking they are modern ironwork! Those delicate openwork panels are late-Qing cast iron forged in Foshan—for centuries one of China's premier iron-founding industrial hubs. Look right inside the crisp cast-metal frames: blooming plum branches, phoenixes, auspicious bamboo, and double-gourd motifs flow as gracefully as ink brush paintings, despite being poured from glowing molten iron into carved sand molds over 130 years ago. Few classical buildings in China invite heavy pre-modern metallurgy straight into a refined Confucian hall—yet Guangdong's practical craft spirit made granite and cast iron sing in effortless harmony.",
+      "script_zh": "走出聚贤堂立于宽阔明亮的花岗岩月台，不妨把目光落回齐腰高处——刚才我们领略了砖雕、木雕、陶塑与灰塑，眼前这一石一铁两项绝活，正好为你集齐陈家祠闻名天下的完整工艺密码：“三雕、二塑、一铸”。先看脚下与身旁的月台石雕。广东本地盛产质地坚硬粗犷的花岗岩与青石，远不如北方汉白玉柔和易雕，可岭南石匠偏以刚克刚，在月台栏板与柱础上挥凿出满目生机：滚滚浪花间“鲤鱼跳龙门”寄托着对陈氏学子科举及第的殷切祝福，望柱顶端的石狮或回首戏球、或昂首嘶鸣，神态灵动而不失稳重，石阶两侧甚至还透雕出细腻花果。紧接着，请沿连廊留意镶嵌在青砖石柱间的深色通花铁栏杆——千万别误以为它们是现代后配的护栏！这些造型秀雅的铁铸通花栏板，全部出自清代全国闻名遐迩的冶铸重镇——佛山铁厂。凑近细看，匠人当年竟以滚烫铁水浇入精雕砂模，铸造出喜鹊登梅、凤穿牡丹、翠竹葫芦等宛若水墨剪纸般的双面镂空纹样，百余年风吹雨打依然线条明晰、刚柔并济。将刚劲的本土铸铁工业大方请进古典宗祠殿堂，正是岭南工匠务实变通、敢为天下先的开放胸襟。",
+      "insider_fact_or_story_en": "Look closely at the cast-iron corridor railings: four recurring classical motifs—plums with magpies, phoenixes among peonies, bamboo with gourds, and symbolic longevity medallions—were cast in crisp double-sided relief using Foshan's famed thin-wall iron-founding techniques.",
+      "family_kid_hook_en": "Search the stone railing panels for leaping fish jumping over bumpy carved waves—then find the dark metal railings nearby and spot tiny iron birds perched right on iron plum branches!",
+      "photo_spot_tip_en": "Position the dark filigree Foshan cast-iron railing in the sunlit foreground with blurred green courtyard foliage or grey tiled eaves behind it to showcase the razor-sharp metalwork silhouette.",
+      "applicability": {
+        "who": "All visitors touring Juxian Terrace and the central connecting corridors.",
+        "when": "Year-round during official museum hours.",
+        "conditions": [
+          "Admission tickets are NOT included; official Chen Clan Ancestral Hall entry required.",
+          "Do not sit or lean on historic granite balustrades or antique cast-iron railings."
+        ],
+        "limitations": [
+          "Stone steps connecting the terrace and courtyard levels require careful footing in wet weather."
+        ]
+      },
+      "official_sources": [
+        "https://www.gzcjc.com.cn/",
+        "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gzcjc.com.cn/",
+          "publisher": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) Official Website",
+          "tier": "S1",
+          "excerpt": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) official architectural archive detailing granite carvings and Foshan cast-iron filigree railings."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html",
+          "publisher": "Guangzhou Municipal People's Government — Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government heritage feature covering the complete 'Three Carvings, Two Sculptures, One Casting' craft system."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.chen_clan_hall.07_three_axes_climate_courtyards",
+      "waypoint_id": "wp_gz_cc_07",
+      "tour_id": "tour_gz_chen_clan_hall",
+      "domain": "audio_guides",
+      "subtopic": "lingnan_passive_cooling",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 7,
+      "place_id": "pl_gz_chenjiaci",
+      "candidate_place_id": null,
+      "title_zh": "三进三路九堂两厢：岭南“冷巷”与天井采光通风智慧",
+      "title_en": "Three-Axis Nine-Hall Plan & Lingnan Passive Cooling",
+      "summary_zh": "穿行于陈家祠三进三路九堂六院与幽深青云“冷巷”，亲身感受无电时代的天然拔风降温与暴雨排水工程智慧。",
+      "summary_en": "Walk through the symmetrical three-axis nine-hall courtyard grid and narrow shaded 'cold alleys' to experience pre-modern Lingnan passive ventilation and monsoon drainage engineering.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "离开聚贤堂向中后院与东西两路连廊缓步穿行，特意在狭窄高墙夹峙的青云巷式“冷巷”与开阔天井交界处停步三秒，用皮肤感受一阵阵拂面微风。",
+      "walking_cue_en": "Walk from Juxian Hall toward the rear courtyards and flanking side corridors, pausing right where a narrow high-walled shaded passageway meets an open sunlit skywell to feel the breeze moving past your face.",
+      "script_en": "Step off the sunlit courtyard paving into one of the narrow, high-walled side corridors linking the halls, and pause for three silent seconds. Notice how the air instantly turns crisp and cool across your skin—even without a single electric fan whirring overhead. Beyond its jaw-dropping carvings, Chen Clan Ancestral Hall is one of pre-modern Asia's most sophisticated passive environmental machines. Pull back in your mind's eye to read its master floorplan: three courtyards deep from south to north, three parallel axes wide from east to west, comprising nine stately halls, six landscaped courtyards, and flanking side wings—nineteen distinct structures woven together under continuous rainproof corridors. Even during Guangzhou's wildest monsoon cloudburst, a scholar could walk from the front gate to the furthest rear study room without a single raindrop touching his robes. Now decode the secret behind that refreshing breeze brushing your cheek. Lingnan master builders paired wide, sunlit open courtyards directly with deep, slender, perpetually shaded passageways known as lengxiang—literally cold alleys. Because towering grey-brick walls shield these narrow lanes from direct sunlight all day long, air trapped inside stays cool and dense. Meanwhile, afternoon sunshine warms the broader open courtyards, causing light hot air there to rise skyward like a slow thermal plume. To fill that low-pressure void, cool air glides continuously out of the cold alleys straight through the open timber halls—creating steady, zero-energy natural air conditioning. Look down at the granite courtyard edges too: recessed stone channels catch torrents of roof runoff and sweep rainwater cleanly into hidden underground drains, keeping every courtyard dry within minutes.",
+      "script_zh": "请从阳光洒落的天井迈进两侧高墙夹峙的窄长连廊，停步三秒，静静用皮肤感受拂面而过的清爽微风。除了令人目眩神迷的雕刻艺术，陈家祠其实还是岭南古人打造的一台精密“无电气候调节机”。不妨在脑海中俯瞰整座建筑群的宏大平面：它严格遵循“三进三路、九堂六院、左右两厢”的对称规制，南北三进纵深、东西三路并列，由十九座独立单体建筑借青云连廊与回廊巧妙串联成一个四通八达的整体。即便遇上广州盛夏突如其来的倾盆雷雨，当年寄宿备考的学子也能撑着清凉廊影穿行全祠，滴雨不沾衣襟。更神奇的是你此刻感受到的自然穿堂风，它源于广府建筑最经典的生态智慧——“冷巷”与天井的协同拔风。狭窄高深的侧廊终日几乎晒不到直射阳光，巷内空气阴凉沉重；而开阔的天井经日照升温后，热空气轻盈上升形成微弱低压，源源不断地将冷巷里的清凉气流抽吸穿过各大厅堂，达成零能耗被动降温。再低头看天井四周微凹的花岗岩明沟与暗渠，岭南暴雨顺瓦面倾泻而下，便被迅速导入地下排水网，雨停不久地面便干爽如初。审美与实用，在这里达成了天衣无缝的平衡。",
+      "insider_fact_or_story_en": "Look closely at the height progression as you walk south to north across the three axes: each successive main hall sits slightly higher on its granite terrace than the one before, guiding both rainwater runoff southward and visual hierarchy steadily upward.",
+      "family_kid_hook_en": "Stand right at the doorway between a bright sunny courtyard and a shady narrow hallway—hold up one hand to feel the invisible cool breeze sliding straight out of the 'cold alley'!",
+      "photo_spot_tip_en": "Frame a symmetrical shot down one of the narrow covered corridors or axial doorways so alternating bands of bright courtyard daylight and cool shadow reveal the compound's deep three-tier rhythm.",
+      "applicability": {
+        "who": "All visitors exploring the rear courtyards and architectural layout of Chen Clan Ancestral Hall.",
+        "when": "Year-round; the passive cooling effect is most vividly felt on warm sunny afternoons.",
+        "conditions": [
+          "Admission tickets are NOT included; official Chen Clan Ancestral Hall entry required.",
+          "Covered corridors keep walking routes sheltered during sudden subtropical showers."
+        ],
+        "limitations": [
+          "Several historical thresholds feature raised wooden or granite door sills; step carefully when moving between courtyards and side corridors."
+        ]
+      },
+      "official_sources": [
+        "https://www.gzcjc.com.cn/",
+        "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gzcjc.com.cn/",
+          "publisher": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) Official Website",
+          "tier": "S1",
+          "excerpt": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) official architectural floorplan documenting the three-axis nine-hall layout and courtyards."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html",
+          "publisher": "Guangzhou Municipal People's Government — Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government cultural feature describing the nineteen-building courtyard organization and Lingnan architectural design."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.chen_clan_hall.08_folk_art_museum_crafts",
+      "waypoint_id": "wp_gz_cc_08",
+      "tour_id": "tour_gz_chen_clan_hall",
+      "domain": "audio_guides",
+      "subtopic": "lingnan_folk_art_museum",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 8,
+      "place_id": "pl_gz_chenjiaci",
+      "candidate_place_id": null,
+      "title_zh": "广东民间工艺博物馆：潮州木雕、广绣与广彩的活态殿堂",
+      "title_en": "Guangdong Folk Art Museum: Guangcai, Embroidery & Living Crafts",
+      "summary_zh": "步入陈家祠东西厢房与后进常设展厅，品赏潮州金漆木雕、广彩外销瓷与广绣珍品，见证当代岭南非遗的可持续传承。",
+      "summary_en": "Explore the Guangdong Folk Art Museum galleries inside the rear halls—featuring Chaozhou gilded woodcraft, Canton enamel porcelain, Guangxiu embroidery, and sustainable craft evolution.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "从后院步入后进正殿与东西厢房内的广东民间工艺博物馆常设展厅，放慢脚步在玻璃展柜前依次品赏广彩瓷器、广绣织品、潮州木雕与当代微雕工艺。",
+      "walking_cue_en": "Step from the rear courtyard into the museum galleries housed across the rear hall and flanking wings, lingering before the illuminated cases of Canton enamel porcelain, silk embroidery, and Chaozhou gilded woodcraft.",
+      "script_en": "Step inside the cool climate-controlled galleries occupying the rear halls and side wings, and meet the second identity of this extraordinary place. Since 1959, the Chen Clan Ancestral Hall has served as the home of the Guangdong Folk Art Museum—a rare institution where the architectural shell itself is the flagship treasure, sheltering tens of thousands of southern Chinese folk art masterpieces inside. Wander slowly from case to case and watch Lingnan craftsmanship blossom across every imaginable medium. Pause first before the dazzling Canton porcelain known as Guangcai. For three centuries, blank white porcelain fired in distant Jingdezhen floated south down rivers to Guangzhou workshops, where local painters hand-enameled dense floral borders, golden scrollwork, and European coats of arms directly over the glaze—inventing an opulent East-meets-West export style prized in palaces from London to Lisbon. Next, lean close to the vibrant panels of Guangxiu—Cantonese embroidery, celebrated among China's Four Great Embroideries—where artisans stitched twisted silk, gold thread, and shimmering peacock-inspired patterns so densely that plum blossoms and songbirds appear almost sculpted in relief. Marvel too at Chaozhou gilded wood carvings—tiny multi-layered lobster traps and miniature opera banquets hollowed from single blocks of camphor wood with staggering patience. Finally, notice an important chapter of modern craft ethics woven into these galleries: while historic collections preserve antique carving artistry, contemporary Guangdong craft guilds have decisively shifted away from wildlife materials toward sustainable mediums like boxwood, bone, coconut shell, and olive-pit micro-carving—proving that living heritage evolves responsibly while honoring centuries of manual brilliance.",
+      "script_zh": "推门步入后进大殿与东西厢房内的恒温展厅，让我们走近陈家祠的另一重身份。自一九五九年起，这里正式辟为广东民间工艺博物馆——它既是全中国罕见“建筑本身即最大镇馆之宝”的殿堂，又在雕梁画栋之间珍藏着数以万计的岭南民间工艺奇珍。沿着展柜缓缓移步，你会看到广东工匠如何把极致巧思倾注到每一种材质之中。首先映入眼帘的，是雍容华丽的“广彩”织金彩瓷：清代以来，景德镇烧制的白瓷胎顺江运抵广州，由本土画师在釉上手绘繁密金彩、花卉开光乃至欧美纹章，成就了风靡海上丝绸之路的中西合璧外销瓷传奇。一旁的“广绣”位列中国四大名绣，匠人以真丝绒线与金银线交织针法，构图饱满、色彩明艳，绣出的荔枝红棉与百鸟朝凤宛若浮出绸面。再细赏潮州金漆木雕，寸许樟木竟被层层掏空成虾蟹穿梭的多层鱼篓与微缩戏台，精妙得令人屏息。走近当代工艺展区，你还能读到一份珍贵的时代担当：在妥善保护历史工艺藏品的同时，今天的岭南匠人已主动告别涉野生动物材质，将世代相传的微雕绝技转向黄杨木、橄榄核、椰壳与骨雕等绿色可持续媒材，让千年指尖匠心在新时代继续温润生长。",
+      "insider_fact_or_story_en": "Look at the vibrant crimson-pink glaze tones on historic Guangcai export porcelain: 18th-century Guangzhou workshops pioneered blending European rose-enamel chemistry with traditional Chinese brushwork to create the signature 'rose medallion' palette.",
+      "family_kid_hook_en": "Peek closely inside the glass cases for a miniature carved wooden lobster basket—can you count the tiny wooden crabs and shrimp hiding inside the carved lattice without any glue?",
+      "photo_spot_tip_en": "Hold your camera lens close and parallel to the anti-reflective gallery glass (strictly without flash) to capture the dazzling gold brushwork on Guangcai porcelain without harsh reflections.",
+      "applicability": {
+        "who": "All visitors completing the Chen Clan Ancestral Hall and Guangdong Folk Art Museum tour.",
+        "when": "Year-round during official museum hours; check official Tuesday maintenance closures.",
+        "conditions": [
+          "Admission tickets are NOT included; official Chen Clan Ancestral Hall entry grants access to permanent galleries.",
+          "Follow gallery signage regarding no-flash photography and protective showcase distances."
+        ],
+        "limitations": [
+          "Rotating temporary exhibitions inside specific side wings may periodically change artifacts on display; verify current exhibition listings via official gzcjc.com.cn notices."
+        ]
+      },
+      "official_sources": [
+        "https://www.gzcjc.com.cn/",
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+        "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gzcjc.com.cn/",
+          "publisher": "Guangdong Folk Art Museum (Chen Clan Ancestral Hall) Official Website",
+          "tier": "S1",
+          "excerpt": "Guangdong Folk Art Museum official website documenting permanent collections of Guangcai porcelain, Guangxiu embroidery, Chaozhou woodcraft, and conservation mission."
+        },
+        {
+          "url": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+          "publisher": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau public cultural facilities directory listing Guangdong Folk Art Museum."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html",
+          "publisher": "Guangzhou Municipal People's Government — Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government cultural heritage profile of Chen Clan Ancestral Hall and its museum galleries."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.zhujiang_canton_tower.01_flower_city_axis",
+      "waypoint_id": "wp_gz_zt_01",
+      "tour_id": "tour_gz_zhujiang_canton_tower",
+      "domain": "audio_guides",
+      "subtopic": "modern_urban_axis",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 1,
+      "place_id": "pl_gz_huacheng_guangchang",
+      "candidate_place_id": null,
+      "title_zh": "花城广场北端：读懂广州千年城脉向东跃迁的新中轴",
+      "title_en": "Flower City Square North Plaza: Guangzhou's New Central Axis",
+      "summary_zh": "立于花城广场北端眺望十二公里城市新中轴，追溯广州两千二百年传统轴线向东跃迁与立体地下“城市会客厅”设计。",
+      "summary_en": "Stand at Flower City Square's north plaza to trace how Guangzhou shifted its 2,200-year historic axis eastward into a 12-kilometer 21st-century civic spine.",
+      "coordinates": {
+        "lat": 23.126222,
+        "lng": 113.31925,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q29469292"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "来到珠江新城花城广场北端中央绿地步道停步，面朝正南方远望直指珠江与广州塔的开阔景观通廊，同时留意脚下下沉式采光中庭与多层地下空间。",
+      "walking_cue_en": "Stand on the broad central lawn promenade at the northern end of Flower City Square facing due south, lining your eyes up with the open green vista pointing straight toward Canton Tower on the horizon.",
+      "script_en": "Stand right here on the northern apron of Flower City Square and sight straight down the landscaped green corridor toward the slender spire rising in the southern distance. You are standing directly atop one of the boldest urban planning pivots in modern Chinese history: Guangzhou's 12-kilometer New Central Axis. To appreciate the scale of what surrounds you, rewind the clock more than two thousand two hundred years. Ever since the city of Panyu was founded in 214 BCE during the Qin dynasty, Guangzhou's historic ceremonial axis ran cleanly north-to-south several kilometers west of here—from Yuexiu Mountain down through Beijing Road to the old Pearl River docks. As the 21st century arrived, planners made a remarkably farsighted decision: rather than tearing up the historic old core to squeeze in skyscrapers, Guangzhou preserved its ancient western spine and leapt eastward into what had once been farmland and low industrial yards to craft an entirely new civic heart. Opened in 2010 ahead of the 16th Asian Games, Flower City Square became the centerpiece of this new axis—affectionately dubbed Guangzhou's Urban Living Room. Yet do not let the peaceful lawns, flowering kapok trees, and reflecting pools fool you into thinking this park is simple surface landscaping. Look down through the sunken glass courtyards beside the walkways. Directly beneath your sneakers pulses a multi-level subterranean city: the driverless APM Automated People Mover subway line, sunlit underground shopping plazas, and vast subterranean roadways that tuck motor traffic completely out of sight so families, joggers, and evening strollers inherit the fresh air above. Let's begin our southward walk down this gleaming modern spine.",
+      "script_zh": "请站在花城广场北端的中央步道上，面向正南方远眺——一道绿意盎然的开阔通廊笔直向南延伸，尽头精准锁住珠江对岸纤盈高耸的广州塔。此刻你脚下踏着的，正是当代中国城市规划史上最具魄力的空间杰作之一：长达十二公里的广州城市新中轴线。要读懂眼前的宏大格局，不妨将时光拨回两千二百多年前。自公元前二一四年秦置南海郡、建番禺城起，广州的传统中轴线便稳稳定格在西侧越秀山、北京路至海珠广场一线。迈入二十一世纪，面对人口与商业爆发式增长，广州没有选择推平老城插建摩天楼，而是以非凡远见保护千年古城肌理，果断将城市重心向东跃迁，在昔日农田村落之上平地筑起这座面向未来的珠江新城。二零一零年迎亚运落成的花城广场，被市民亲切地称为“城市会客厅”。但别以为眼前只有舒朗草坪、木棉绿树与水景喷泉——低头看看步道旁通透的下沉采光井，你脚下其实隐藏着一座立体运转的地下之城：无人驾驶的APM旅客自动输送系统、纵横地下商业街与全地埋车行环路，把呼啸车流悄然藏入地底，将最珍贵的阳光、清风与慢行空间完完整整交还给了行人与市民。现在，就让我们沿着这条现代岭南中轴一路向南。",
+      "insider_fact_or_story_en": "Look closely at the sunken planting beds and seasonal flower borders running the length of the square: Guangzhou's nickname 'Flower City' dates back over a millennium to its subtropical year-round bloom culture, deliberately echoed here through curated four-season floral landscapes.",
+      "family_kid_hook_en": "Peek down through the glass-railed sunken courtyards beside the grass—there is a whole underground world with a driverless mini-train gliding quietly right underneath the park!",
+      "photo_spot_tip_en": "Line yourself up dead-center on the northern axial walkway so the lush green tree lines frame Canton Tower cleanly at the far vanishing point between the supertall skyscrapers.",
+      "applicability": {
+        "who": "All walkers beginning the Zhujiang New Town Central Axis and Canton Tower skyline walk.",
+        "when": "Year-round; late afternoon offers comfortable light transitioning toward twilight skyline illumination.",
+        "conditions": [
+          "Flower City Square is a free, open-access public urban park; no tickets are required or included.",
+          "Level paved paths make the full northern and central plaza accessible for strollers and wheelchairs."
+        ],
+        "limitations": [
+          "Open central lawns have limited overhead shade during peak summer midday sun; carry water and sun protection."
+        ]
+      },
+      "official_sources": [
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+        "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html",
+        "https://www.gz.gov.cn/guangzhouinternational/index.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+          "publisher": "Guangzhou Municipal People's Government — New Central Axis Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government feature on Flower City Square and the modern New Central Axis skyline corridor."
+        },
+        {
+          "url": "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html",
+          "publisher": "Guangzhou Municipal Planning and Natural Resources Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Planning and Natural Resources Bureau urban walk guide explaining Guangzhou's historic-to-new central axis shift."
+        },
+        {
+          "url": "https://www.gz.gov.cn/guangzhouinternational/index.html",
+          "publisher": "Guangzhou Municipal People's Government International Portal",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government International Portal overview of Zhujiang New Town and Flower City civic spaces."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.zhujiang_canton_tower.02_twin_towers_skyline",
+      "waypoint_id": "wp_gz_zt_02",
+      "tour_id": "tour_gz_zhujiang_canton_tower",
+      "domain": "audio_guides",
+      "subtopic": "supertall_skyscraper_architecture",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 2,
+      "place_id": "pl_gz_huacheng_guangchang",
+      "candidate_place_id": null,
+      "title_zh": "东塔与西塔对话：摩天双峰如何框出“城市会客厅”",
+      "title_en": "East & West Supertall Towers: Architectural Dialogue",
+      "summary_zh": "缓步花城广场中段，对比广州周大福金融中心（东塔）的阶梯陶板幕墙与广州国际金融中心（西塔）的流线斜交网格钢构。",
+      "summary_en": "Pause mid-plaza to compare the structural poetry of Guangzhou's twin supertall sentinels—the diagrid crystal of West Tower and the glazed terracotta setbacks of East Tower.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "沿花城广场中段向南行至东、西双塔之间的开阔观景草坪停步，先向右手西侧仰望流线晶莹的西塔，再转身望向左手东侧阶梯收分、挺拔峻峭的东塔。",
+      "walking_cue_en": "Walk south to the midpoint of Flower City Square directly between the two towering glass giants, pivoting first west toward the rounded crystal shaft of West Tower, then east toward the stepped vertical crown of East Tower.",
+      "script_en": "Pause midway down Flower City Square and pivot slowly from right to left. Rising like monumental gateway pillars on opposite flanks of the green park stand Guangzhou's famed Twin Towers—yet look closely, and you will realize they are fraternal twins conducting a thrilling dialogue in contemporary skyscraper engineering. Turn first to your right, on the western edge of the plaza, to admire Guangzhou International Finance Center—known simply as West Tower. Designed by British firm WilkinsonEyre and rising more than four hundred thirty meters across 103 floors, its sleek silhouette swells gently in the middle and tapers cleanly toward the sky like a rounded triangular crystal. Squint through the shimmering glass curtain wall and trace the bold diamond-shaped structural lattice crisscrossing the facade. That exposed concrete-filled steel diagrid is no cosmetic ornament: acting like a woven bamboo basket, it transfers immense gravity and coastal typhoon wind loads directly around the outer skin, dramatically reducing steel tonnage while opening column-free panoramic interiors. Now swing 180 degrees to face east toward Guangzhou CTF Finance Centre—East Tower—soaring 530 meters across 111 stories as the city's tallest skyscraper. Designed by Kohn Pedersen Fox, it counters West Tower's soft curve with crisp sculpted setbacks at four distinct elevations, expressing the vertical stack of offices, serviced apartments, and sky-high hotel suites inside. Look carefully at the bright vertical ribs wrapping its glass skin: they are crafted from white glazed terracotta mullions—a luminous modern nod to Guangdong's centuries-old ceramic craft that also cuts solar heat gain across subtropical skies.",
+      "script_zh": "沿花城广场中段缓行至此，请停步环视左右两侧高耸入云的摩天双峰——广州人最熟悉的东塔与西塔。它们隔着绿意舒展的广场遥遥呼应，宛如为城市会客厅撑起的一对当代凯旋门，但细品之下，两座超高层建筑却在以截然不同的结构语言展开精彩对话。先请转向右手西侧，仰望高达百余层、四百三十余米的广州国际金融中心——西塔。它宛如一颗圆润温润的三棱水晶，中段微微丰盈、向云端优雅收尖。透过通透玻璃幕墙，你能清晰看见外立面编织着巨大的菱形交叉网格。这套外露的钢管混凝土斜交网格结构绝非装饰，而是像一只极具韧性的巨型竹编篮筐，高效承托整栋大楼自重并化解南海台风的水平推力，既减少用钢量，又让室内拥有极佳的无柱江景视野。再转身望向左手东侧，高达五百三十米、共一百一十一层的广州周大福金融中心——东塔，是广州现今的天际线制高点。与西塔的圆融流线形成鲜明对比，东塔以利落刚劲的四重阶梯收分勾勒出挺拔轮廓，巧妙呼应内部写字楼、公寓与高空酒店的功能分层；而立面上细密挺拔的白色釉面陶土竖肋，既向岭南千年陶艺文脉致意，又能为玻璃幕墙提供巧妙的亚热带遮阳。",
+      "insider_fact_or_story_en": "Look closely at the ground-level plazas around East Tower's vertical glazed ceramic fins: terracotta was specifically chosen over polished metal because its matte-glazed texture resists salt-laden coastal humidity while echoing traditional Cantonese ceramics.",
+      "family_kid_hook_en": "Compare the two giant skyscrapers across the lawn: one curves smoothly like a shiny diamond-net rocket, while the taller one across the grass steps inward like stacked giant building blocks!",
+      "photo_spot_tip_en": "Stand near the reflecting pools along the central plaza facing slightly north or diagonally across the grass to mirror both East and West Towers cleanly in the calm water surface.",
+      "applicability": {
+        "who": "All walkers exploring Zhujiang New Town's modern architecture and skyline vistas.",
+        "when": "Year-round; golden hour and early evening highlight both the diagrid silhouette and illuminated tower crowns.",
+        "conditions": [
+          "Public plaza views of both towers are completely free; no tickets are required or included.",
+          "Stay within pedestrian promenades and cross connecting avenues only at marked intersections."
+        ],
+        "limitations": [
+          "Interior office lobbies and private hospitality levels inside East and West Towers are independent commercial buildings outside this public walking tour."
+        ]
+      },
+      "official_sources": [
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+        "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+          "publisher": "Guangzhou Municipal People's Government — New Central Axis Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government feature on Flower City Square's architectural skyline including East and West Towers."
+        },
+        {
+          "url": "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html",
+          "publisher": "Guangzhou Municipal Planning and Natural Resources Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Planning and Natural Resources Bureau urban walk guide detailing the New Central Axis architectural corridor."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.zhujiang_canton_tower.03_guangzhou_opera_house",
+      "waypoint_id": "wp_gz_zt_03",
+      "tour_id": "tour_gz_zhujiang_canton_tower",
+      "domain": "audio_guides",
+      "subtopic": "contemporary_performing_arts",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 3,
+      "place_id": "pl_gz_guangzhou_dajuyuan",
+      "candidate_place_id": null,
+      "title_zh": "广州大剧院：扎哈·哈迪德笔下珠江冲刷的“双砾”",
+      "title_en": "Guangzhou Opera House: Zaha Hadid's Double Pebbles",
+      "summary_zh": "走近扎哈·哈迪德设计的广州大剧院，欣赏宛如珠江水流冲刷打磨的“圆润双砾”花岗岩折面结构与世界级声学艺术殿堂。",
+      "summary_en": "Examine Zaha Hadid's 2010 Guangzhou Opera House—sculpted like twin granite pebbles smoothed by the Pearl River, uniting faceted steel geometry with world-class acoustic design.",
+      "coordinates": {
+        "lat": 23.1175,
+        "lng": 113.317222,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q3354553"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "沿花城广场南段偏西走向珠江畔，在广州大剧院黑白花岗岩折面主建筑前的水景广场停步，绕看一大一小两座不规则流线体量与大面积三角形玻璃幕墙。",
+      "walking_cue_en": "Walk to the southwestern edge of Flower City Square beside the Guangzhou Opera House, pausing on the terraced granite plaza to trace the twin faceted boulders clad in dark and pale stone and triangular glass.",
+      "script_en": "Walk right up to the sculpted stone edge of the Guangzhou Opera House and try to find a single ordinary vertical wall or ninety-degree corner. You will search in vain. Unveiled in 2010 and designed by Pritzker Prize-winning architect Zaha Hadid—her very first major completed cultural landmark in China—this dramatic complex reimagines the building itself as a piece of Pearl River geology. Step back slightly so you can read both distinct volumes at once: a larger pale-and-dark granite boulder housing the main Grand Theatre, accompanied by a smaller obsidian-toned pebble holding a flexible experimental hall and rehearsal spaces. Hadid nicknamed the concept Double Pebbles—imagining two river stones rolled, carved, and polished over millennia by Pearl River currents before coming to rest gently along the northern bank. Notice how the exterior skin alternates rough-textured granite slabs with soaring triangular glass ribbons, letting natural light carve sweeping canyon-like promenades straight through the lobby foyer. Behind those angled facets lies formidable structural choreography: an intricate folded steel space frame where thousands of custom-cut beams meet at unique three-dimensional angles, carrying loads cleanly without bulky interior columns. And inside the 1,800-seat auditorium—co-engineered with acclaimed acoustician Sir Harold Marshall—those flowing, asymmetric curves are far more than visual sculpture. Sweeping gypsum balconies wrap the hall like wave crests studded with a starry constellation of ceiling lights, scattering orchestral notes, choral harmonies, and human voices evenly to every last row without electronic amplification. Pause a moment along these terraced stone steps and notice how Hadid turned water movement itself into pure architectural music frozen along the river.",
+      "script_zh": "缓步走近花城广场西南隅的广州大剧院，请你先试着在外立面上找一个规规矩矩的九十度直角——你会惊喜地发现，这里几乎找不到传统意义上的平直墙体。这座于二零一零年落成的艺术殿堂，由普利兹克建筑奖得主扎哈·哈迪德倾力设计，也是她在中国落成的第一座大型地标文化建筑。退后几步将一大一小两座建筑尽收眼底：一侧由浅灰与深黑花岗岩交错拼接的宏伟主体是大剧场，另一侧通体深邃峻黑的精巧体量则是多功能实验剧场。扎哈从咫尺之遥的珠江汲取灵感，赋予它一个极富诗意的名字——“圆润双砾”，仿佛两块历经千万年江水冲刷打磨的天然砾石，静静停泊在珠江岸畔。走近细看外墙，巨大的三角形花岗岩板块与凌厉通透的玻璃幕墙斜向折叠，将室外天光与珠江风影引入宛如峡谷般流动的大厅。支撑起这些自由曲面的，是一套由无数异形钢构件在三维空间精准咬合的巨型折面钢网壳结构。而在可容纳约一千八百名观众的大剧场内部，由国际声学大师哈罗德·马歇尔协力打造的流线型石膏看台与漫天星光顶棚并非只为炫目：每一道不对称波浪弧面都经过精密声学推演，能将交响乐与歌剧咏叹调原汁原味、均匀清晰地送达剧场每一处角落。",
+      "insider_fact_or_story_en": "Look closely at the dark-and-light triangular stone panels wrapping the facade: builders had to survey and calibrate every structural node by laser because virtually no two steel joints in the folded space frame share identical angles.",
+      "family_kid_hook_en": "Step back and squint at the two buildings side by side—can you see two giant smooth river pebbles washed up onto the grass right out of the Pearl River?",
+      "photo_spot_tip_en": "Walk along the eastern side ramp looking diagonally back across the faceted black-and-white stone skin so Canton Tower or West Tower rises in dramatic geometric contrast behind Zaha Hadid's curves.",
+      "applicability": {
+        "who": "All architecture and performing arts enthusiasts visiting Flower City Square.",
+        "when": "Year-round; exterior sculptural plazas are freely accessible daily, while interior tours or performances follow official theatre schedules.",
+        "conditions": [
+          "Exterior grounds are free public spaces; interior guided tours and performance tickets require separate official booking via gzdjy.org and are NOT included.",
+          "Watch your step on sloping architectural ramps and stepped stone plazas."
+        ],
+        "limitations": [
+          "Access to the main auditorium and rehearsal spaces is strictly limited to official ticketed performances or official theatre-organized tour slots."
+        ]
+      },
+      "official_sources": [
+        "https://www.gzdjy.org/",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gzdjy.org/",
+          "publisher": "Guangzhou Opera House Official Website",
+          "tier": "S1",
+          "excerpt": "Guangzhou Opera House official website detailing Zaha Hadid's architectural design, acoustic engineering, and official performance/visitor policies."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+          "publisher": "Guangzhou Municipal People's Government — New Central Axis Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government feature highlighting Guangzhou Opera House as a signature cultural pillar of the New Central Axis."
+        },
+        {
+          "url": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+          "publisher": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau directory of major public cultural venues including Guangzhou Opera House."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.zhujiang_canton_tower.04_guangdong_museum_lacquer",
+      "waypoint_id": "wp_gz_zt_04",
+      "tour_id": "tour_gz_zhujiang_canton_tower",
+      "domain": "audio_guides",
+      "subtopic": "maritime_silk_road_museum",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 4,
+      "place_id": "pl_gz_guangdong_bowuguan",
+      "candidate_place_id": null,
+      "title_zh": "广东省博物馆：朱红“月光宝盒”里的海上丝绸之路",
+      "title_en": "Guangdong Museum: Carved Lacquer Box & Maritime Silk Road",
+      "summary_zh": "站在建筑师严迅奇设计的朱红镂空“宝盒”悬挑檐下，读懂岭南大屋檐智慧，走进南海一号沉船与海上丝路文明殿堂。",
+      "summary_en": "Stand beneath Rocco Yim's cantilevered carved-lacquer-box Guangdong Museum—housing Song shipwreck ceramics from Nanhai No. 1 and Guangdong's Maritime Silk Road heritage.",
+      "coordinates": {
+        "lat": 23.117222,
+        "lng": 113.321389,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q5613636"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "从广州大剧院穿过南段绿地直接向东走至广东省博物馆北侧主广场，先远观深灰与朱红交织的几何悬挑方块全貌，再步入高达数层的巨型悬挑架空檐下停步。",
+      "walking_cue_en": "Cross the southern green plaza directly east from the Opera House to the forecourt of the Guangdong Museum, admiring its dark-and-vermilion geometric shell before stepping beneath the dramatically cantilevered shaded porch.",
+      "script_en": "Walk straight across the green plaza from Zaha Hadid's fluid pebbles, and feel the architectural choreography snap into bold geometric counterpoint. Hovering above a shaded stone plaza stands the Guangdong Museum—opened in 2010 and designed by acclaimed Hong Kong architect Rocco Yim. If the Opera House speaks in organic river curves, this building draws directly from Lingnan's treasure-chest craft traditions: look at its crisp rectangular silhouette wrapped in dark metallic charcoal and deep vermilion red, incised with geometric latticework inspired by traditional Chinese carved lacquer boxes, ivory puzzle balls, and bronze vessels—earning it the affectionate nickname Moonlight Treasure Box. Now step right underneath that soaring cantilevered overhang and notice how the entire upper museum floats boldly over your head. Far more than a structural stunt—achieved through giant hidden steel roof trusses suspending lower gallery decks from above—this deep shaded underbelly acts as a gigantic 21st-century Lingnan veranda, sheltering crowds from sudden tropical downpours and blazing noon sun before they ever cross the doors. Inside, free official real-name reservations unlock the epic sweep of Guangdong's history as China's southern maritime gateway. Explore galleries tracing over two thousand years of the Maritime Silk Road—from delicate Song-dynasty export ceramics salvaged from the famed Nanhai No. 1 merchant shipwreck off Guangdong's coast, to exquisite Duan inkstones, glowing Chaozhou gilded woodcraft, traditional Lingnan folk artifacts, and towering marine skeletons in the natural history hall. Pause a moment in this shaded sanctuary beneath the suspended galleries before we leave the cultural plaza and walk out onto the Pearl River itself.",
+      "script_zh": "从扎哈柔美流动的“双砾”穿过南段草坪径直向东，眼前的建筑气场瞬间切换为方正庄重的东方美学对话。这座于二零一零年启用的广东省博物馆新馆，由香港建筑大师严迅奇主持设计，灵感源自中国传统的雕漆宝盒、牙雕透空球与古代漆木藏匣，因此被广州市民亲切地称为“月光宝盒”。细看建筑外立面：深沉铁灰与温润朱红交织的铝板幕墙上，镌刻着利落克制的几何窗格，宛如一只等待开启的珍宝锦匣。现在，请你步入建筑底部高达数层的巨型悬挑檐下——整座博物馆庞大的上部体量仿佛挣脱重力般凌空飘浮于头顶。这背后运用了顶部巨型钢桁架向下吊挂楼层的精妙结构技术，不仅腾出了通透无柱的地面广场，更化作一座超尺度的当代岭南骑楼大屋檐，在骄阳与暴雨中温柔庇护每一位远道而来的观众。通过官方免费实名预约步入馆内，一幅跨越两千余年的海上丝绸之路画卷正徐徐展开：从震撼考古界的南宋“南海一号”沉船出水瓷器、珍稀广府端砚与潮州金漆木雕，到气势磅礴的岭南自然资源展厅，这里完整收藏着广东向海而生、联通世界的文明基因。",
+      "insider_fact_or_story_en": "Look up inside the shaded entrance void: the museum uses a top-down structural suspension concept, hanging major upper gallery floors from colossal roof-level trusses so the ground plaza remains remarkably wide and column-free.",
+      "family_kid_hook_en": "Step under the huge floating red-and-grey box and look straight up—it looks like a giant carved treasure chest hovering in midair, and inside hide treasures rescued from an ancient sunken ship!",
+      "photo_spot_tip_en": "Stand near the southwest corner of the museum forecourt to capture the dramatic dark-and-vermilion geometric overhang floating above silhouettes of walking visitors.",
+      "applicability": {
+        "who": "All visitors touring the New Central Axis; interior entry requires an official free real-name reservation.",
+        "when": "Museum galleries are open Tuesday through Sunday; closed Mondays except statutory holidays.",
+        "conditions": [
+          "Official-only free real-name reservation venue; entry reservations are NOT included in this guide (zero third-party agency markup).",
+          "Bring original passport or valid ID matching your official reservation via gdmuseum.org.cn or official museum channels."
+        ],
+        "limitations": [
+          "Permanent gallery slots can fill quickly on weekends and holidays; verify opening hours, Monday closures, and any special ticketed temporary exhibitions directly on official channels."
+        ]
+      },
+      "official_sources": [
+        "https://www.gdmuseum.org.cn/en/",
+        "https://www.gdmuseum.org.cn/col843/",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/rwjd/content/post_11020989.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gdmuseum.org.cn/en/",
+          "publisher": "Guangdong Museum Official English Portal",
+          "tier": "S1",
+          "excerpt": "Guangdong Museum Official English Portal documenting the museum's architecture, permanent Maritime Silk Road exhibitions, and Lingnan collections."
+        },
+        {
+          "url": "https://www.gdmuseum.org.cn/col843/",
+          "publisher": "Guangdong Museum Official Visitor Guide",
+          "tier": "S1",
+          "excerpt": "Guangdong Museum Official Visitor Guide detailing official free real-name booking rules and visiting policies."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/rwjd/content/post_11020989.html",
+          "publisher": "Guangzhou Municipal People's Government — Guangdong Museum Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government cultural feature profiling the Guangdong Museum's lacquer-box design and core historical treasures."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.zhujiang_canton_tower.05_haixinsha_asian_games",
+      "waypoint_id": "wp_gz_zt_05",
+      "tour_id": "tour_gz_zhujiang_canton_tower",
+      "domain": "audio_guides",
+      "subtopic": "waterfront_civic_park",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 5,
+      "place_id": "pl_gz_haixinsha",
+      "candidate_place_id": null,
+      "title_zh": "海心沙亚运公园：珠江水幕之上的城市帆影",
+      "title_en": "Haixinsha Island: Asian Games Stage & River Park",
+      "summary_zh": "登临珠江江心绿岛海心沙，重温2010年第十六届亚运会珠江水幕开幕盛典，在四面巨大钢构风帆下坐拥全景天际线。",
+      "summary_en": "Step onto mid-river Haixinsha Island—the celebrated Pearl River stage of the 2010 16th Asian Games opening ceremony—now an amphibious civic park framed by monumental sail frames.",
+      "coordinates": {
+        "lat": 23.113889,
+        "lng": 113.319722,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q3270848"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "离开广东省博物馆向南跨过步行通道登临海心沙岛，沿亲水步道走至主看台与四座高耸风帆式钢架之间的临江广场停步，南北环顾新城双塔与江对岸的广州塔。",
+      "walking_cue_en": "Cross south onto mid-river Haixinsha Island and walk to the waterside promenade between the sweeping stadium grandstand and the four towering sail-shaped steel frames, gazing north toward Zhujiang New Town and south toward Canton Tower.",
+      "script_en": "Cross the pedestrian bridge onto Haixinsha Island and breathe in the unmistakable breeze of open river water. Shaped like a sleek wooden vessel anchored right in the center of the Pearl River, this elongated sandbar sits at the literal geographical hinge of Guangzhou's New Central Axis—suspended between the gleaming financial canyon behind you and Canton Tower soaring straight across the channel ahead. Look toward the sweeping tiered grandstand on the east and the four colossal curved steel frames rising against the sky like unfurled maritime sails. In November 2010, this entire island became one of the most inventive theatrical venues in Asian sporting history: the opening and closing stage of the 16th Asian Games. Breaking away from closed, roofed Olympic stadiums, Guangzhou turned the Pearl River itself into the stage floor. Athletes arrived aboard forty-five illuminated riverboats gliding down the tide while performers suspended across those four monumental LED sail screens conjured waves, red kapok blossoms, and ancient Maritime Silk Road voyages right above the water. Even better is what happened after the torch went out. Rather than locking the venue behind fences or leaving it as an empty concrete monument, the city transformed Haixinsha into a free, amphibious urban park open to the entire Pearl River breeze. Sunken lotus gardens, breezy riverside jogging loops, and terraced waterfront lawns invite local runners, dancing seniors, families, and sunset photographers daily—linking Zhujiang New Town's gleaming skyline directly to Canton Tower across the water, and proving that great event architecture achieves its highest glory when it belongs back to ordinary city life.",
+      "script_zh": "跨过步行桥登临海心沙岛，扑面而来的珠江水气瞬间让人心旷神怡。这座修长如一叶巨舟泊于珠江江心的沙洲小岛，恰好卡在广州新中轴线最黄金的枢纽节点上——回首北望是东塔、西塔与花城广场构成的摩天峡谷，抬眼南眺则是隔江相望、纤腰凌空的广州塔。请把目光投向岛东巍然矗立的弧形露天看台，以及四座如扬帆远航般高耸的巨型钢构风帆。二零一零年十一月，第十六届亚洲运动会正是在这里写下了令亚洲难忘的经典一幕：广州大胆跳出传统封闭体育场的框架，史无前例地把浩荡珠江化作天然舞台。各国代表团乘着流光溢彩的花船巡游入场，水幕升腾间，四面巨型风帆屏幕映照出海上丝绸之路与岭南花城画卷，将“以珠江为舞台、以城市为背景”的浪漫想象演绎到了极致。更令人赞叹的是赛后的城市远见：亚运圣火熄灭后，海心沙没有沦为闲置封锁的纪念场馆，而是迅速转型为免费向市民敞开的城市滨江公园。亲水花境、临江绿道与观景平台日复一日迎接着晨跑者、观景游人与珠江晚风，把昔日国际盛会的荣耀遗产，温柔化作了广州市民最迷人的日常会客厅。",
+      "insider_fact_or_story_en": "Look at how the island's terraced water edge steps gently down toward the Pearl River: planners designed Haixinsha's waterfront gardens as resilient river-edge landscapes that frame unobstructed sightlines straight from the 2010 grandstand across the water to Canton Tower.",
+      "family_kid_hook_en": "Look up at the four giant curved steel frames standing over the water stage—they were shaped like huge billowing boat sails for a massive floating parade during the 2010 Asian Games!",
+      "photo_spot_tip_en": "Walk out along Haixinsha's southern or western riverside boardwalk to frame Canton Tower unobstructed across open Pearl River water without a single overhead wire in the shot.",
+      "applicability": {
+        "who": "All walkers enjoying waterfront panoramas along the New Central Axis.",
+        "when": "Year-round; golden hour and early evening light offer breathtaking dual views of both riverbanks.",
+        "conditions": [
+          "Haixinsha Asian Games Park is a free open-access waterfront park; no tickets are required or included.",
+          "Occasional ticketed concerts or civic events may temporarily restrict portions of the stadium plaza."
+        ],
+        "limitations": [
+          "Riverside breezes can feel brisk after dusk or during winter fronts; bring a light layer if walking into evening hours."
+        ]
+      },
+      "official_sources": [
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+        "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+          "publisher": "Guangzhou Municipal People's Government — New Central Axis Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government feature documenting Haixinsha Island's 2010 Asian Games heritage and riverfront park transformation."
+        },
+        {
+          "url": "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html",
+          "publisher": "Guangzhou Municipal Planning and Natural Resources Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Planning and Natural Resources Bureau New Central Axis walk guide featuring Haixinsha Island."
+        },
+        {
+          "url": "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+          "publisher": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau official scenic area directory covering the Canton Tower and Haixinsha riverfront zone."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.zhujiang_canton_tower.06_haixin_pedestrian_bridge",
+      "waypoint_id": "wp_gz_zt_06",
+      "tour_id": "tour_gz_zhujiang_canton_tower",
+      "domain": "audio_guides",
+      "subtopic": "pedestrian_bridge_engineering",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 6,
+      "place_id": "pl_gz_exp_canton_tower_river_evening",
+      "candidate_place_id": "pl_gz_haixinqiao",
+      "title_zh": "海心桥：“凤眼”斜拱与珠江两岸的诗意步廊",
+      "title_en": "Haixin Pedestrian Bridge: Phoenix Eye & Cantonese Water Sleeves",
+      "summary_zh": "漫步世界最大跨度曲梁斜拱人行桥——海心桥，读懂何镜堂团队将粤剧水袖、岭南古琴与“凤眼”曲线融入跨江步行的匠心。",
+      "summary_en": "Cross Haixin Bridge—the world's largest-span curved inclined-arch pedestrian bridge—where He Jingtang's team translated Cantonese opera water sleeves and zither strings into soaring steel.",
+      "coordinates": {
+        "lat": 23.11086,
+        "lng": 113.3136,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q106879581"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "从海心沙西端步行衔接海心桥北岸入口上桥，缓步走至桥身中段宽阔观景台阶处停步，抬头仰望优雅倾斜的白色钢拱“凤眼”与扇形拉索，俯瞰珠江游船。",
+      "walking_cue_en": "Walk from Haixinsha's western end onto the northern ramp of Haixin Pedestrian Bridge, pausing on the curved mid-span viewing terrace beneath the tilted white steel arch and fan of suspension cables.",
+      "script_en": "Step onto the sweeping curved deck of Haixin Bridge and feel yourself floating effortlessly right above the shipping channel of the Pearl River. Opened in June 2021, this sculptural ribbon made history as Guangzhou's very first dedicated pedestrian bridge spanning the main central channel—finally knitting Ersha Island and Zhujiang New Town directly to the southern Canton Tower plaza on foot. Stop near mid-span and look up at the audacious geometry arching overhead. Designed by a team led by renowned Chinese engineering academician He Jingtang, Haixin Bridge holds the distinction of being the world's largest-span curved inclined-arch pedestrian bridge, leaping 198 meters cleanly across the water with zero river piers obstructing passing ferries below. Notice how the giant gleaming white steel arch tilts dramatically off-vertical like a dancer leaning into a graceful spin. That poetic sweep draws directly from Lingnan cultural iconography: its flowing silhouette evokes the fluttering silk water sleeves of Cantonese opera performers, the rhythmic fan of taut steel suspension cables echoes the plucked strings of a traditional Lingnan zither, and the curved sky opening framed between arch and deck earned the beloved nickname Phoenix Eye. Look down at how thoughtfully the deck itself works for human feet: the bridge splits gracefully into an eastern gently stepped leisure promenade with shaded seating benches, panoramic viewpoints, and flowering planters, paired with a smooth, barrier-free western express walkway for brisk strollers and wheelchairs. Pause here as illuminated riverboats glide right under your shoes—you are standing on one of modern urban design's finest floating sky balconies.",
+      "script_zh": "踏上海心桥优雅舒展的曲面桥面，你仿佛瞬间凌空漫步在珠江主航道之上。二零二一年六月正式启用的海心桥，是广州历史上第一座横跨珠江核心主航道的纯步行人行桥，彻底打通了二沙岛、珠江新城与南岸广州塔广场的慢行脉络。请行至桥身中段停步仰望头顶那道大胆而柔美的白色钢拱。这座由中国工程院院士何镜堂领衔团队设计的地标桥梁，以一百九十八米主跨一举成为世界跨度最大、桥面最宽的曲梁斜拱人行桥，一跨过江，不在珠江航道落下一根桥墩，为来往游船留出开阔水面。仔细读懂它饱含岭南韵味的造型密码：整座桥梁优雅的斜拱弧线取材自粤剧花旦翩然甩出的“水袖”，桥身舒展的扇形斜拉钢索宛如拨动清音的岭南古琴琴弦，而斜拱与曲梁之间凌空勾勒出的优雅视窗，更被市民亲切地誉为珠江“凤眼”。再看看脚下极富人情味的双线分流设计：桥面巧妙划分出东侧缓坡休闲漫步阶梯、亲景休憩花池与西侧全无障碍快速通行道，既满足市民游客驻足拍照、凭栏听涛，又照顾轮椅与童车轻松畅行。看珠江游船自脚下悠然滑过，这正是属于步行的诗意空中剧场。",
+      "insider_fact_or_story_en": "Look closely at the gentle bend of the bridge deck: curving the walkway horizontally rather than shooting straight across not only aligns naturally with riverfront plazas on both shores, it continuously shifts your viewing angle toward Canton Tower with every twenty paces.",
+      "family_kid_hook_en": "Look straight up at the tilted white steel arch and the tightly stretched metal cables—can you imagine a giant musical harp stretched across the river with boats sailing right underneath it?",
+      "photo_spot_tip_en": "Stand along the stepped eastern leisure deck facing southeast so the sweeping white arch and diagonal steel cables frame Canton Tower's slender waist cleanly through the 'Phoenix Eye.'",
+      "applicability": {
+        "who": "All walkers crossing between the northern Zhujiang New Town riverfront and southern Canton Tower plaza.",
+        "when": "Year-round; golden hour and evening illumination periods are especially popular.",
+        "conditions": [
+          "Haixin Pedestrian Bridge is free to cross; during peak evenings, weekends, and statutory holidays, free official real-name time-slot reservation may be required at the bridge gates.",
+          "No tickets or reservation vouchers are included in this audio guide."
+        ],
+        "limitations": [
+          "Bicycles, e-scooters, and heavy rolling carts are prohibited on the pedestrian deck; verify real-name peak-hour booking requirements via official local notices before evening crossings."
+        ]
+      },
+      "official_sources": [
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+        "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html",
+        "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/csmp/content/post_9190964.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+          "publisher": "Guangzhou Municipal People's Government — New Central Axis Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government feature covering the Pearl River New Central Axis waterfront corridor and Haixin pedestrian crossing."
+        },
+        {
+          "url": "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html",
+          "publisher": "Guangzhou Municipal Planning and Natural Resources Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Planning and Natural Resources Bureau New Central Axis urban walk guide linking Haixinsha, Haixin Bridge, and Canton Tower."
+        },
+        {
+          "url": "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/csmp/content/post_9190964.html",
+          "publisher": "Haizhu District People's Government — Canton Tower Landmark Profile",
+          "tier": "S1",
+          "excerpt": "Haizhu District People's Government landmark overview highlighting the Pearl River waterfront axis connecting to Canton Tower."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.zhujiang_canton_tower.07_canton_tower_hyperboloid",
+      "waypoint_id": "wp_gz_zt_07",
+      "tour_id": "tour_gz_zhujiang_canton_tower",
+      "domain": "audio_guides",
+      "subtopic": "hyperboloid_tower_engineering",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 7,
+      "place_id": "pl_gz_guangzhou_ta",
+      "candidate_place_id": null,
+      "title_zh": "广州塔“小蛮腰”：600米旋转双曲面钢结构的力学优雅",
+      "title_en": "Canton Tower Base: 600-Meter Hyperboloid Geometry",
+      "summary_zh": "仰望总高600米的广州塔“小蛮腰”，揭秘24根笔直钢管无需弯曲一根主柱、仅靠顶部椭圆旋转便织就纤腰双曲面的数学奇迹。",
+      "summary_en": "Stand beneath the 600-meter Canton Tower to decode its hyperboloid marvel: how rotating two elliptical rings connected by 24 straight steel columns forms the iconic 'Slim Waist.'",
+      "coordinates": {
+        "lat": 23.1092,
+        "lng": 113.319147,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q168400"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "走下海心桥南岸步行约五分钟抵达广州塔北广场，站在塔底开阔广场上仰首直望六百米高的镂空钢网塔身，仔细追踪外围二十四根倾斜向上的巨型钢管线条。",
+      "walking_cue_en": "Step off Haixin Bridge's southern ramp and walk five minutes east to the broad plaza at the base of Canton Tower, tilting your head straight back to trace the twenty-four giant leaning steel tubes spiraling into the sky.",
+      "script_en": "Step onto the broad granite apron at the foot of Canton Tower, tilt your head all the way back, and behold the signature silhouette of 21st-century Guangzhou. Soaring 600 meters from ground to spire—comprising a 454-meter main architectural body crowned by a 146-meter steel broadcast mast—this slender landmark earned its affectionate Cantonese nickname overnight: Xiao Man Yao, literally Slim Waist. Designed by Dutch architects Mark Hemel and Barbara Kuit of Information Based Architecture alongside structural engineers from Arup, and completed in time for the 2010 Asian Games, Canton Tower hides one of the cleanest mathematical illusions in world architecture. Follow those sweeping, hourglass curves rising six hundred meters into the clouds. Your eyes almost certainly tell you that every massive outer steel tube was forged into a gentle spiral curve. Look again—closer along any single main steel column from bottom to top. Astonishingly, NOT A SINGLE ONE of those twenty-four giant concrete-filled exterior steel columns is bent! Every primary column is completely ruler-straight. Here is the pure hyperboloid geometry trick: imagine holding two flat elliptical rings—one anchored at the base, another suspended at the top—connected by twenty-four straight sticks, then twisting the top oval smoothly relative to the bottom. Automatically, the straight rods cinch inward at mid-height to form a poised, cinched waist while locking into an extraordinarily stiff lattice cage. Even better, that open woven steel exoskeleton welcomes South China Sea typhoons right through its gaps—combining gossamer sculptural elegance with rock-solid coastal engineering.",
+      "script_zh": "步下海心桥来到南岸广州塔北广场，现在请你站定并彻底仰起头，凝望这座定义二十一世纪广州天际线的传奇地标。广州塔总高度整整六百米——由四百五十四米的主体塔身与一百四十六米的挺拔钢结构天线桅杆组成，因中段纤细曼妙的收腰曲线，被市民亲切地唤作“小蛮腰”。这座于二零一零年亚运前夕落成的建筑，由荷兰建筑师马克·海默尔与芭芭拉·库伊特领衔设计、奥雅纳团队担纲结构工程，外表柔美似舞者回眸，内里却藏着现代建筑史上最令人拍案叫绝的数学魔术。请你顺着外围二十四根巨型白色钢管一路向上看——你的直觉一定会告诉你，这些钢管全被折弯成了优雅的螺旋曲线。可真相却恰恰相反：这二十四根贯穿塔身的巨型钢管混凝土主柱，竟没有一根是弯曲的，每一根都笔直如尺！它的奥秘源于纯粹的旋转双曲面几何：想象上下两只椭圆环，用二十四根笔直长杆首尾相连，再将顶环相对底环优雅错位旋转，所有直线立刻自然向中段收紧，化作浑然天成的纤腰双曲面。外围镂空钢网既赋予塔身极高抗震刚度，又能在强台风来袭时让狂风顺畅穿隙而过，把纯粹的力学法则雕琢成了凌空起舞的诗。",
+      "insider_fact_or_story_en": "Look closely at the narrowest point of the tower's 'waist' roughly two-thirds up the main body: here the elliptical open-air spiral skywalk narrows down to about 30 meters across while the exterior lattice columns incline cleanly past one another in ruler-straight trajectories.",
+      "family_kid_hook_en": "Pick one giant white steel pole at the bottom of the tower and follow it all the way up with your finger—even though the tower looks curvy like an hourglass, every single pole is actually 100 percent straight!",
+      "photo_spot_tip_en": "Stand directly beneath the outer perimeter ring and point your camera almost straight upward along the criss-crossing white steel lattice to capture an unforgettable abstract geometric spiral.",
+      "applicability": {
+        "who": "All visitors arriving at the Canton Tower south-bank plaza.",
+        "when": "Year-round; the exterior steel lattice reads sharply in bright daylight and glows dramatically after sunset illumination begins.",
+        "conditions": [
+          "The ground-level plazas and riverfront promenades around Canton Tower are free public spaces.",
+          "Optional indoor observation decks, outdoor 450-meter platforms, and Bubble Tram rides require separate official tickets and are NOT included."
+        ],
+        "limitations": [
+          "Tower lighting schedules, weather closures for upper outdoor attractions, and official ticket time slots must be verified directly through official Canton Tower channels."
+        ]
+      },
+      "official_sources": [
+        "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/csmp/content/post_9190964.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/csmp/content/post_9190964.html",
+          "publisher": "Haizhu District People's Government — Canton Tower Landmark Profile",
+          "tier": "S1",
+          "excerpt": "Haizhu District People's Government official landmark profile of Canton Tower detailing its 600-meter height, hyperboloid steel architecture, and civic status."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+          "publisher": "Guangzhou Municipal People's Government — New Central Axis Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government feature documenting Canton Tower as the southern anchor of the New Central Axis."
+        },
+        {
+          "url": "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+          "publisher": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Culture, Radio, Television and Tourism Bureau official A-grade scenic area directory listing Canton Tower."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guangzhou.zhujiang_canton_tower.08_canton_tower_skyline_finale",
+      "waypoint_id": "wp_gz_zt_08",
+      "tour_id": "tour_gz_zhujiang_canton_tower",
+      "domain": "audio_guides",
+      "subtopic": "urban_skyline_waterfront",
+      "city": "guangzhou",
+      "cities": [
+        "guangzhou"
+      ],
+      "order": 8,
+      "place_id": "pl_gz_guangzhou_ta",
+      "candidate_place_id": null,
+      "title_zh": "广州塔云端观景与珠江夜韵全景收官",
+      "title_en": "Canton Tower Horizon & Pearl River Twilight Finale",
+      "summary_zh": "无论登临广州塔云端观景台或漫步珠江南岸暮色长廊，俯瞰珠江奔流、新中轴万家灯火与千年商都的奔涌未来。",
+      "summary_en": "Whether ascending to Canton Tower's 450-meter horizon or lingering along the twilight southern riverbank, read Guangzhou's entire maritime-to-modern story across the gleaming Pearl River.",
+      "coordinates": null,
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "若已另行购票登临广州塔云端观景层，请在北向落地窗前远眺；若留在塔下免费江畔观景，则请行至广州塔北侧珠江南岸亲水平台停步，在暮色华灯中极目北望整条新中轴。",
+      "walking_cue_en": "If you hold a separate official tower ticket, stand by the north-facing observation glass high above the city; if staying on the free riverside promenade below, face north across the Pearl River as twilight lights ignite along the entire axis.",
+      "script_en": "Pause here for our grand Guangzhou finale—whether you are standing high in the clouds atop Canton Tower's 450-meter observation decks with a separate official ticket, or leaning gently against the free granite railing along the southern Pearl River promenade below. Let your eyes sweep slowly across the entire horizon and read this city as one unbroken geographic symphony. Look directly north first: every landmark we walked past snaps cleanly into alignment like beads strung on a glowing thread—the curved Phoenix Eye of Haixin Bridge, the four illuminated sails of Haixinsha, Zaha Hadid's dark-and-light pebbles, Rocco Yim's vermilion treasure box, the green spine of Flower City Square, and the soaring East and West Towers marching straight toward the misty green ridge of Baiyun Mountain in the far distance. Now turn westward and follow the wide silver ribbon of the Pearl River upstream past bridge after bridge. Just a few kilometers upriver along this very current lie Shamian Island's banyan-shaded verandas, Xiguan's rainproof qilou arcades, Chen Clan Ancestral Hall's polychrome ceramic roofs, and the ancient Thirteen Factories wharves that once linked imperial Canton to every continent by sea. Watch twilight deepen as prismatic ribbons of light climb Canton Tower's steel lattice and dance across river ferries gliding toward the Pearl River Delta estuary and the South China Sea. For more than two millennia, Guangzhou has stayed true to one restless gift: welcoming the wide world at its waterfront while keeping Lingnan warmth, craft, and flavors vibrantly alive. Thank you for walking Guangzhou with us—enjoy your evening along the Pearl River.",
+      "script_zh": "请在这里放慢呼吸，迎接这场广州天际线漫步的壮丽终章——无论你此刻正凭另行购买的官方门票置身四百五十米高的广州塔云端观景台，还是留在塔下免费的珠江南岸亲水长廊吹着晚风，都不妨极目四望，将整座广州读作一首连贯的地理史诗。先朝正北方向眺望：一路走过的现代地标此刻连成一道璀璨夺目的光之纵轴——海心桥优雅的凤眼斜拱、海心沙的四面帆影、广州大剧院的珠江双砾、广东省博物馆的朱红宝盒、花城广场与东塔西塔依次排开，遥遥直指远方苍翠绵延的白云山脉。再将视线转向西侧，顺着波光粼粼的珠江水脉一路逆流而上：就在几公里外的同一条江水之畔，沉睡又鲜活地矗立着沙面的百年古榕券廊、西关永庆坊的青砖骑楼、陈家祠绚丽无比的陶塑屋脊，以及两千多年来将中国茶叶、丝绸与广彩送向世界的海上丝绸之路起点。暮色渐沉，流光溢彩的灯光顺着小蛮腰钢网扶摇直上，与江面穿梭的游船灯火交相辉映，顺流汇入浩瀚的珠江口与粤港澳大湾区。两千两百年风云激荡，广州始终务实开放、烟火温热。感谢你与我们同行这一程，愿珠江的清风与灯影伴你度过难忘的羊城之夜。",
+      "insider_fact_or_story_en": "Look far to the north on a clear afternoon from either the riverfront or upper observation deck: Guangzhou's planners deliberately aligned the New Central Axis so Baiyun Mountain—the city's traditional green lung—anchors the northern horizon directly behind the skyscrapers.",
+      "family_kid_hook_en": "Wait until twilight falls and watch Canton Tower's lights start dancing up the waist like a giant glowing rainbow—how many glowing river boats can you count cruising underneath?",
+      "photo_spot_tip_en": "Arrive twenty minutes after sunset during blue hour—when the sky still holds deep cobalt blue rather than pitch black—so both the glowing Pearl River reflections and crisp architectural outlines expose in perfect balance.",
+      "applicability": {
+        "who": "All walkers finishing the Zhujiang New Town and Canton Tower skyline itinerary.",
+        "when": "Year-round; sunset through blue hour provides the richest transition from daylight architecture to evening illumination.",
+        "conditions": [
+          "Southern riverside promenades are free public spaces; Canton Tower observation decks and attractions require separate official tickets and are NOT included.",
+          "Plan onward transit via Canton Tower Metro Station or the APM line directly adjacent to the south plaza."
+        ],
+        "limitations": [
+          "Upper tower visibility depends heavily on coastal cloud cover and summer humidity; check official visibility notices before purchasing separate tower observation tickets."
+        ]
+      },
+      "official_sources": [
+        "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/csmp/content/post_9190964.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+        "https://www.gz.gov.cn/guangzhouinternational/index.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/csmp/content/post_9190964.html",
+          "publisher": "Haizhu District People's Government — Canton Tower Landmark Profile",
+          "tier": "S1",
+          "excerpt": "Haizhu District People's Government landmark profile of Canton Tower's observation vistas and Pearl River waterfront."
+        },
+        {
+          "url": "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+          "publisher": "Guangzhou Municipal People's Government — New Central Axis Feature",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government feature on the New Central Axis skyline, Baiyun Mountain visual corridor, and Pearl River night scenery."
+        },
+        {
+          "url": "https://www.gz.gov.cn/guangzhouinternational/index.html",
+          "publisher": "Guangzhou Municipal People's Government International Portal",
+          "tier": "S1",
+          "excerpt": "Guangzhou Municipal Government International Portal highlighting Guangzhou's Pearl River heritage and modern Greater Bay Area metropolis."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

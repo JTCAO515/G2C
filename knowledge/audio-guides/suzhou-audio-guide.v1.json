@@ -1,0 +1,1493 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb33-audio-guide-suzhou",
+  "city": "suzhou",
+  "city_zh": "苏州",
+  "city_en": "Suzhou",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 records; sub-waypoints without a distinct verified Wikidata QID are explicitly set to null (zero proprietary Amap or Baidu coordinates).",
+    "commercial_disclosure_en": "Strict commercial neutrality: zero third-party partner or commission links, and admission tickets are NOT included in this audio guide. Official-only venues (Humble Administrator's Garden and Suzhou Museum Main Branch) require direct official real-name booking with original passport and zero third-party agency markup.",
+    "commercial_disclosure_zh": "严格遵守商业中立原则：无任何第三方合作或分销链接，本语音导览亦不包含任何景点门票。拙政园与苏州博物馆本馆均须通过官方渠道实名预约（苏博本馆实行官方免费实名预约），请携带本人有效身份证件或护照原件，严禁任何第三方加价代约。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_su_humble_administrator",
+      "city": "suzhou",
+      "title_zh": "拙政园：中国古典园林造园美学与士人山水密码",
+      "title_en": "Humble Administrator's Garden: Aesthetics & Spatial Grammar of Chinese Classical Gardens",
+      "subtitle_zh": "自兰雪堂明代御史归隐初心起，穿行东园疏朗田园、远香堂荷风、香洲石舫、小飞虹廊桥、借景北寺塔、枇杷园漏窗至西园卅六鸳鸯馆与与谁同坐轩",
+      "subtitle_en": "From Orchid Snow Hall and Ming Censor Wang Xiancheng's 1509 retreat across the pastoral East Garden, Hall of Distant Fragrance, Stone Boat, Little Flying Rainbow, Beisi Pagoda borrowed vista, lattice windows, and Thirty-Six Mandarin Ducks Hall to With Whom Shall I Sit Pavilion.",
+      "primary_place_id": "pl_su_zhuozhengyuan",
+      "official_only_venue": true,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本语音导览不含门票。拙政园实行官方实名分时预约制，季节性票务标准与开放时间请以苏州市园林和绿化管理局及官方旅游渠道公告为准，入园须携带本人有效身份证件或护照原件（无任何第三方加价代约渠道）。",
+      "ticket_notice_en": "Admission tickets to the Humble Administrator's Garden are NOT included in this audio guide. Verify seasonal admission standards, opening hours, and real-name timed booking directly via official Suzhou Gardens and municipal tourism channels with your original passport (zero third-party agency markup).",
+      "recommended_duration_min": 150,
+      "walking_distance_km": 2.0,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "waypoint_count": 9,
+      "total_audio_sec": 1034,
+      "start_point_zh": "拙政园南入口（兰雪堂南侧）",
+      "start_point_en": "Humble Administrator's Garden South Entrance (Orchid Snow Hall)",
+      "end_point_zh": "西园与谁同坐轩与倒影楼（衔接近出口通道）",
+      "end_point_en": "With Whom Shall I Sit Pavilion & Reflection Tower (West Garden exit sequence)",
+      "official_sources": [
+        "https://whc.unesco.org/en/list/813/",
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml",
+        "https://english.suzhou.gov.cn/szsenglish/szoldtown/202411/053d9780504b40b49ef016963baab237.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml"
+      ]
+    },
+    {
+      "tour_id": "tour_su_pingjiang_suzhou_museum",
+      "city": "suzhou",
+      "title_zh": "苏州博物馆与平江路：贝聿铭现代几何对话宋代双棋盘水乡",
+      "title_en": "Suzhou Museum & Pingjiang Road: I. M. Pei's Modernist Dialogue with Song Dynasty Canal Heritage",
+      "subtitle_zh": "由贝聿铭“不高不大不突出”的片石假山与五代秘色瓷国宝出发，经忠王府古藤步入1229年《平江图》水陆双棋盘、评弹昆曲声景、枕河深巷、晚清耦园至宋代双塔活态街区",
+      "subtitle_en": "Begin inside I. M. Pei's modernist museum and Five Dynasties celadon galleries, cross Prince Zhong's Mansion into Pingjiang Road's 1229 Song canal grid, Pingtan and Kunqu soundscapes, back-alley water landings, Couple's Retreat Garden, and the Northern Song Twin Pagodas.",
+      "primary_place_id": "pl_su_suzhou_bowuguan",
+      "official_only_venue": true,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本语音导览不含门票及预约凭证。苏州博物馆本馆实行官方免费实名预约制（周一例行闭馆，法定节假日除外），请直接通过苏州博物馆官网或官方渠道持护照原件预约，严禁第三方加价代约。平江路街区免费开放，耦园入园门票及评弹茶座消费须现场另行核实支付。",
+      "ticket_notice_en": "Admission and reservations are NOT included in this audio guide. Suzhou Museum Main Branch is an official-only FREE real-name reservation museum (closed Mondays except statutory holidays; reserve directly via szmuseum.com or official WeChat with your original passport, zero third-party markup). Pingjiang Road is free open-access; optional admission to Couple's Retreat Garden (Ouyuan) or Pingtan teahouses is paid separately on-site.",
+      "recommended_duration_min": 195,
+      "walking_distance_km": 3.0,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "waypoint_count": 9,
+      "total_audio_sec": 1011,
+      "start_point_zh": "苏州博物馆本馆正门（东北街204号）",
+      "start_point_en": "Suzhou Museum Main Branch Entrance (204 Dongbei Street)",
+      "end_point_zh": "双塔定慧寺巷与双塔活态生活街区",
+      "end_point_en": "Twin Pagodas of Luohan Temple & Shuangta Living Quarter",
+      "official_sources": [
+        "https://www.szmuseum.com/",
+        "https://www.szmuseum.com/En/Home/Index",
+        "https://www.szmuseum.com/Other/ReservationTip",
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202604/3c3c5288f66d4d91859d80abe1d6e30e.shtml",
+        "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml",
+        "https://whc.unesco.org/en/list/1443/",
+        "https://ich.unesco.org/en/RL/kun-qu-opera-00004",
+        "https://whc.unesco.org/en/list/813/",
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/202509/b6e90b58ee1947fe9282ad5d7ecdae08.shtml",
+        "https://www.gusu.gov.cn/gsq/fhgs/202604/a0e9605d52a849ee8163697e721823fb.shtml"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.suzhou.humble_administrator.01_wang_xiancheng_origin",
+      "waypoint_id": "wp_su_ha_01",
+      "tour_id": "tour_su_humble_administrator",
+      "domain": "audio_guides",
+      "subtopic": "classical_garden_origin",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 1,
+      "place_id": "pl_su_zhuozhengyuan",
+      "candidate_place_id": null,
+      "title_zh": "兰雪堂与明正德退隐御史的“拙政”寓意",
+      "title_en": "Orchid Snow Hall & Ming Censor Wang Xiancheng's 1509 Retreat",
+      "summary_zh": "步入拙政园首景兰雪堂，解读1509年退隐御史王献臣借潘岳《闲居赋》命名的文人风骨，以及5.2公顷水景为主的世遗造园序幕。",
+      "summary_en": "Begin at Orchid Snow Hall to uncover Ming Censor Wang Xiancheng's 1509 retreat, Pan Yue's ironic naming, and the UNESCO-listed 5.2-hectare water-dominant plan.",
+      "coordinates": {
+        "lat": 31.325833,
+        "lng": 120.624444,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1076650"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 118,
+      "walking_cue_zh": "经南入口检票入园后，缓步走进首座主厅兰雪堂，先看厅中精雕园林全景漆屏，再抬头细看堂后那座有意遮挡视线的太湖石峰。",
+      "walking_cue_en": "After passing ticket inspection at the south entrance, step into Orchid Snow Hall, study the lacquered panoramic garden screen inside, and pause before the sculpted Taihu limestone screen directly behind it.",
+      "script_en": "Step inside Orchid Snow Hall, Lanxuetang, and notice the first gentle trick a Suzhou garden plays on you. You have just entered China's most celebrated classical landscape, a sprawling five-point-two-hectare UNESCO World Heritage masterpiece inscribed in 1997—yet you cannot see the famous lotus ponds at all. Directly behind this hall rises a jagged crag of Lake Tai limestone wrapped in gnarled pines. Garden masters called this device zhangjing, a blocking screen. In Chinese painting and garden theory alike, revealing everything at the front door is considered clumsy; beauty must unfold like a silk handscroll, one measured breath at a time. Pause before the hall's carved panoramic screen and imagine the man who began shaping this watery sanctuary in 1509, during the Zhengde reign of the Ming dynasty. Wang Xiancheng was an upright imperial censor in Beijing whose honesty collided head-on with corrupt court eunuchs. Stripped of favor and weary of political storms, he retreated home to Suzhou, bought the marshy grounds of the ruined Dahong Temple, and transformed low-lying waterlogged plots into a universe of ponds, islets, and timber pavilions. Even the name he chose carries quiet, razor-sharp irony. Borrowing a line from Western Jin poet Pan Yue's Rhapsody on Idle Living, Wang wrote that watering flowers and tending vegetables for one's daily table is also the governance of a humble man—zhuozhe zhi weizheng. In other words, if the imperial court preferred schemers, he would proudly govern his own water garden instead. Look up at the hall's name, inspired by Tang poet Li Bai's verse about clean wind scattering orchid and snow, then turn east to step past the limestone screen into the wide pastoral overture ahead.",
+      "script_zh": "欢迎步入中国四大名园之首的拙政园，先在入门第一座主厅兰雪堂稍作停留。你有没有发现苏州园林施展的第一个温柔魔术？尽管这座一九九七年入选世界文化遗产的古典名园占地约五点二公顷、以水景见长，可此刻站在门厅里，你却完全望不见满池荷花。迎面挡住视线的，是堂后一座峰峦起伏的太湖石假山。中国造园学称这种手法为障景——正如展开一幅宋元山水长卷，绝不能一眼看穿，必须先藏后露、欲扬先抑。现在请走近堂内那座双面漆雕全景屏风，把时光拨回明正德四年，也就是一五零九年。彼时，在京城担任监察御史的苏州人王献臣，因刚直不阿屡遭权宦排挤，心灰意冷之下辞官归乡，买下荒废的大弘寺旧址与低洼水田，疏浚成池、叠石理水，耗时十余年筑成这座水墨仙境。园名拙政二字藏着极妙的文人自嘲，化用西晋潘岳《闲居赋》名句：灌园鬻蔬，以供朝夕之膳，此亦拙者之为政也。意思是既然朝堂容不下拙直之人，不如归来种树浇花，这也算是笨拙之人的施政之道。抬头再念一遍兰雪堂匾额，取意李白清风洒兰雪的高洁风骨。现在请绕过石峰向东缓行，去听东园开阔的田园序曲。",
+      "insider_fact_or_story_en": "Inside Orchid Snow Hall stands a finely carved dark-lacquer screen inlaid with a bird's-eye map of the entire East, Central, and West gardens—study its waterways for thirty seconds so you can mentally orient yourself before plunging into the labyrinth.",
+      "family_kid_hook_en": "Look closely at the tall lumpy grey rock blocking the view right behind the hall—can you spot tiny natural holes worn by ancient lake waves, like Swiss cheese turned to stone?",
+      "photo_spot_tip_en": "Frame the pale grey Taihu limestone peak through the dark timber pillars of Orchid Snow Hall from just inside the threshold to contrast architectural geometry with organic rock.",
+      "applicability": {
+        "who": "All visitors beginning the Humble Administrator's Garden tour from the south entrance.",
+        "when": "Year-round during official municipal garden visiting periods; early morning offers the quietest entry.",
+        "conditions": [
+          "Admission ticket is NOT included; official real-name timed booking via Suzhou Gardens channels is required with original passport.",
+          "Proceed clockwise toward the East Garden after passing the limestone screen behind Orchid Snow Hall."
+        ],
+        "limitations": [
+          "Opening hours and seasonal admission tiers must be confirmed directly on official Suzhou Gardens notices before departure.",
+          "The entrance threshold can become crowded mid-morning; step slightly aside along the covered wing to listen comfortably."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/813/",
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/813/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Classical Gardens of Suzhou (inscribed 1997, extended 2000), recognizing Humble Administrator's Garden and Couple's Retreat Garden as masterpieces of Chinese landscape garden design."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official World Heritage profile of the Humble Administrator's Garden detailing its 1509 Ming founding by Wang Xiancheng, 5.2-hectare water-dominant plan, and East, Central, and West garden zones."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official seasonal opening hours schedule for municipal classical gardens in Suzhou."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official admission fee standards and real-name booking notices for Suzhou classical gardens."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.humble_administrator.02_east_garden_pastoral",
+      "waypoint_id": "wp_su_ha_02",
+      "tour_id": "tour_su_humble_administrator",
+      "domain": "audio_guides",
+      "subtopic": "pastoral_landscape_rhythm",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 2,
+      "place_id": "pl_su_zhuozhengyuan",
+      "candidate_place_id": null,
+      "title_zh": "东园“归田园居”：疏朗草坪、芙蓉榭与天泉亭",
+      "title_en": "East Garden's Open Pastoral Rhythm: Hibiscus & Heavenly Spring Pavilions",
+      "summary_zh": "穿行疏朗开阔的东园“归田园居”，在芙蓉榭亲水凭栏与八角天泉亭古井旁，体味苏州园林“先放后收”的空间节奏。",
+      "summary_en": "Stroll the airy meadows and waterways of the East Garden, discovering how Hibiscus Waterside Pavilion and Heavenly Spring Pavilion compose a pastoral prelude.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 117,
+      "walking_cue_zh": "绕过兰雪堂后石山向东步入开阔绿地，先沿池岸走近半悬水面的芙蓉榭，再转向草坪高处的八角重檐天泉亭及其亭内古井。",
+      "walking_cue_en": "Pass around the entrance rockery into the open green meadow of the East Garden, follow the pond edge to the cantilevered Hibiscus Waterside Pavilion, then wander up to octagonal Heavenly Spring Pavilion.",
+      "script_en": "Notice how your shoulders drop the moment you step past the rockery into the East Garden. Sunlight pours across broad emerald lawns, gentle earthen hills, and calm pools dotted with weeping willows. Historically, this eastern parcel began as a separate estate titled Gui Tianyuan Ju—Returning to Fields and Gardens—echoing the beloved fourth-century poet Tao Yuanming, who abandoned petty office to farm chrysanthemums beneath southern hills. Reconstructed in the twentieth century in that unhurried rustic spirit, the East Garden serves a vital musical function in the symphony of the Humble Administrator's Garden. Before plunging into the tightly woven courtyards and architectural density of the Ming-era Central Garden ahead, your eyes need breathing room. Chinese landscape designers call this opening gesture sparse before dense—wide sky and grassy sweeps that make every carved lattice and winding corridor you meet later feel twice as magical. Follow the pond bank toward the delicate timber pavilion poised right over the water: Hibiscus Waterside Pavilion, or Furongxie. Look beneath its floorboards. A true Jiangnan shuixie, or waterside pavilion, rests half on solid earth and cantilevers its front half out over the pond on slender stone piers, making you feel as though you are hovering lightly on the surface among blooming lotus and autumn cotton-rose hibiscus. Now glance across the open meadow toward the elegant octagonal pavilion crowning a grassy rise—Heavenly Spring Pavilion, Tianquanting. Its double-swept eaves shelter an ancient octagonal stone well celebrated for sweet spring water that stayed cool even in scorching Suzhou summers. Take one lingering sweep of this sunlit pasture, then angle west toward the whitewashed garden wall dividing rustic peace from the Ming masterpiece beyond.",
+      "script_zh": "绕过入口假山步入东园，你的呼吸是不是瞬间轻快起来？眼前没有密密匝匝的楼阁，而是舒展的青草坪、缓坡土丘、垂柳清池与疏朗竹林。这片东园原名归田园居，清初曾是独立宅园，后并入拙政园，上世纪修缮时刻意保留了东晋诗人陶渊明笔下那种田园牧歌式的开阔气象。从造园美学来看，东园就像是交响乐舒缓清透的序曲：它以大面积留白与平远视野放开你的胸怀，正因这里疏朗明快，待会儿穿过白墙步入亭台叠翠的中园时，那份曲折幽深才会带来强烈的空间反差，这便是古典园林先放后收的韵律。现在请走到东池岸边，留意那座轻盈探向水面的木构小筑——芙蓉榭。苏州园林中的水榭极有讲究，它一半筑于岸基，另一半则凭纤细石柱凌空架在水面之上，仿佛轻轻漂浮在碧波之间；夏观红莲，秋赏木芙蓉倒映水中，风来满袖清凉。再抬头望向草坪微坡上的八角重檐亭，那是天泉亭，亭中至今守着一口历史悠久的八角古井，相传井水甘冽，久旱不涸。在这里多享受几秒难得的开阔日光吧，随后请顺着西侧游路，穿过那道粉墙门洞，走进拙政园最古老的明代心脏。",
+      "insider_fact_or_story_en": "Look under the outer edge of Hibiscus Waterside Pavilion (Furongxie): its structural stone piers vanish smoothly into the dark pond, creating the illusion that the timber floor floats weightlessly above the water.",
+      "family_kid_hook_en": "Peek carefully inside the center of octagonal Heavenly Spring Pavilion to spot the ancient stone well—imagine lowering a wooden bucket down for icy cool water on a hot summer day!",
+      "photo_spot_tip_en": "Stand along the opposite grassy bank across the East Pond to capture Hibiscus Waterside Pavilion cantilevered over the water with sweeping green lawns and dark eaves mirrored below.",
+      "applicability": {
+        "who": "All visitors touring the Humble Administrator's Garden; wide level paths make the East Garden particularly comfortable for families and strollers.",
+        "when": "Year-round; autumn highlights cotton-rose hibiscus blossoms along the East Pond, while spring brings fresh willow greens.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Humble Administrator's Garden entry is required.",
+          "Stay on paved paths and avoid stepping onto manicured historic lawns."
+        ],
+        "limitations": [
+          "Open lawns offer less shade than the Central Garden during midday summer heat; bring water and sun protection."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/813/",
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/813/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Classical Gardens of Suzhou (inscribed 1997, extended 2000), recognizing Humble Administrator's Garden and Couple's Retreat Garden as masterpieces of Chinese landscape garden design."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official World Heritage profile of the Humble Administrator's Garden detailing its 1509 Ming founding by Wang Xiancheng, 5.2-hectare water-dominant plan, and East, Central, and West garden zones."
+        },
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Culture, Radio, Television and Tourism",
+          "tier": "S1",
+          "excerpt": "Official directory of A-grade scenic areas in Suzhou including classical gardens and historic districts."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.humble_administrator.03_distant_fragrance_hall",
+      "waypoint_id": "wp_su_ha_03",
+      "tour_id": "tour_su_humble_administrator",
+      "domain": "audio_guides",
+      "subtopic": "central_garden_core",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 3,
+      "place_id": "pl_su_zhuozhengyuan",
+      "candidate_place_id": null,
+      "title_zh": "远香堂：中部主景的四面落地长窗与周敦颐《爱莲说》",
+      "title_en": "Hall of Distant Fragrance: Four-Sided Windows & Lotus Philosophy",
+      "summary_zh": "立于中园视觉中心远香堂，赏四面落地长窗将荷池双岛引入室内，追怀周敦颐《爱莲说》君子意象与文徵明丹青画稿。",
+      "summary_en": "Stand at Yuanxiangtang, the open four-sided heart of the Central Garden, linking Zhou Dunyi's lotus essay with Wen Zhengming's painterly legacy.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 117,
+      "walking_cue_zh": "穿过东园西侧通道进入中园核心区，登临南岸主厅远香堂，在堂内环视四面落地长窗，再步至北侧平台眺望宽阔荷池与东西双岛。",
+      "walking_cue_en": "Cross from the East Garden into the Central Garden's core, enter the main Hall of Distant Fragrance on the southern shore, look through all four windowed walls, then step onto its northern terrace overlooking the lotus pond.",
+      "script_en": "You have now reached the beating heart of the Humble Administrator's Garden: the Hall of Distant Fragrance, Yuanxiangtang. Every path, water channel, and sightline in this Central Garden—the zone that preserves the oldest Ming dynasty bones of Wang Xiancheng's original retreat—rotates quietly around the terrace beneath your feet. Look around the perimeter of the hall itself. Notice how there are almost no solid load-bearing masonry walls enclosing you. Instead, delicate timber columns carry the sweeping tiled roof while tall, floor-to-ceiling lattice doors called luodichangchuang wrap all four sides. In warm weather, when those panels open wide, the boundary between indoor architecture and outdoor nature dissolves completely; you sit inside a three-hundred-sixty-degree timber viewfinder floating above water. Now step onto the northern terrace and gaze across the broad lotus pool toward the twin tree-clad islets rising straight ahead. Why did Qing restorers rename this Ming hall Distant Fragrance? The title honors Northern Song philosopher Zhou Dunyi's celebrated essay On the Love of the Lotus, which praises the blossom rising spotless out of dark mud, declaring that the farther its perfume drifts, the purer it grows. For scholar-officials retreating from political compromise, the lotus was not merely summer scenery; it was a moral mirror. Just as remarkable is the artistic friendship woven into these very ponds. Wang Xiancheng's close companion was Wu School master painter Wen Zhengming, who painted and inscribed thirty-one scenes of this garden in woodblock albums and handscrolls. Look out at the balanced heights of the eastern and western hills crowned by small pavilions across the water: you are literally standing inside a Ming landscape painting brought to life in earth, timber, and light.",
+      "script_zh": "此刻你脚下所立之处，正是整座拙政园的灵魂中枢——中园主厅远香堂。拙政园中园最完整地保留了明代王献臣建园时的山水骨架，而全园水脉、岛屿与亭廊的视线焦点，几乎都向这座大厅汇聚。先别急着往外走，在厅内缓缓转一圈，细看建筑本身的巧思。远香堂是江南园林极具代表性的四面厅，四壁几乎不见厚重砖墙，全由通透灵巧的落地长窗围合而成。夏日长窗尽数敞开，穿堂清风拂面，建筑与自然彻底消融界线，人坐厅中便如置身三百六十度旋转的山水观景台。再走到北侧露台，凭栏眺望眼前浩渺的荷花池与池中苍翠的东西双岛。远香堂之名，出自北宋理学家周敦颐传世名篇《爱莲说》中的香远益清——赞颂莲花出淤泥而不染，清香越远越显澄澈，这正是古代退隐士大夫坚守气节的精神自画像。更动人的是这座园子背后的艺坛佳话：当年明代吴门画派宗师文徵明与王献臣交谊深厚，不仅常来游赏雅集，更挥毫创作《拙政园三十一景图咏》，以诗画定格园林胜景。你此刻眼前水岸曲折、双岛相望、亭影隐现的构图，正是一幅从宣纸上走下来、活生生的明代青绿山水长卷。",
+      "insider_fact_or_story_en": "Look up at the timber beamwork inside Yuanxiangtang: its elegant upturned boat-shaped roof eaves and carved wooden brackets reflect Ming-Qing Suzhou carpentry designed to feel light and hovering above water rather than heavy like northern palace halls.",
+      "family_kid_hook_en": "Stand right in the middle of the room and spin slowly in a full circle—because all four walls are giant tall windows, can you spot four totally different garden pictures from one single spot?",
+      "photo_spot_tip_en": "Position yourself just inside the northern doorway of Yuanxiangtang so the carved wooden window frames act as a natural border around the wide lotus pond and twin distant island pavilions.",
+      "applicability": {
+        "who": "All visitors; Yuanxiangtang is the primary orientation anchor for the Central Garden.",
+        "when": "Year-round; June to August showcases dense blooming lotuses across the north pond, while autumn brings golden ginkgo and maple reflections.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Humble Administrator's Garden entry is required.",
+          "Maintain respectful quiet inside the historic timber hall and avoid leaning heavily on vintage carved lattice panels."
+        ],
+        "limitations": [
+          "As the Central Garden's main terrace, Yuanxiangtang sees peak visitor clusters late morning; stepping down onto the eastern or western stone terrace corners gives calmer listening room."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/813/",
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/813/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Classical Gardens of Suzhou (inscribed 1997, extended 2000), recognizing Humble Administrator's Garden and Couple's Retreat Garden as masterpieces of Chinese landscape garden design."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official World Heritage profile of the Humble Administrator's Garden detailing its 1509 Ming founding by Wang Xiancheng, 5.2-hectare water-dominant plan, and East, Central, and West garden zones."
+        },
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Culture, Radio, Television and Tourism",
+          "tier": "S1",
+          "excerpt": "Official cultural heritage directory documenting Suzhou's historic relics, pagodas, and protected architecture."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.humble_administrator.04_fragrant_isle_boat",
+      "waypoint_id": "wp_su_ha_04",
+      "tour_id": "tour_su_humble_administrator",
+      "domain": "audio_guides",
+      "subtopic": "literati_stone_boat",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 4,
+      "place_id": "pl_su_zhuozhengyuan",
+      "candidate_place_id": null,
+      "title_zh": "香洲石舫：不系之舟上的明代文人隐逸隐喻",
+      "title_en": "The Fragrant Isle Stone Boat: Literati Symbol of the Unmoored Vessel",
+      "summary_zh": "登上临水而泊的香洲石舫，细品船头赏月、船舱听雨、二层澄观楼眺水的三段式建筑，读懂“不系之舟”的隐逸哲学。",
+      "summary_en": "Step aboard Xiangzhou, a two-story stone-and-timber pleasure barge moored in calm water that embodies the Daoist literati ideal of an unmoored life.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 117,
+      "walking_cue_zh": "自远香堂向西沿池畔绕行，穿小桥走近静卧水湾的香洲石舫，先从岸边侧观其船身轮廓，再迈步登上低平船头与木构船舱。",
+      "walking_cue_en": "Walk west from the Hall of Distant Fragrance along the water's edge, pause on the opposite bank to appreciate the boat-shaped silhouette of Xiangzhou, then step aboard its stone bow deck.",
+      "script_en": "Before you step onto the stone deck ahead, pause along the curve of the shoreline and study its unmistakable silhouette. Rising cleanly from the western bay of the Central Pond is Xiangzhou—the Fragrant Isle—one of the finest surviving stone pleasure boats in classical Chinese garden architecture. Look how faithfully its builders translated an elegant Jiangnan canal barge into permanent stone and timber. A crisp stone hull anchors the vessel motionless in the pond. At the front stretches a wide open bow terrace where scholars gathered to watch moonrise shimmer across the water. Behind the bow stands a breezy midship pavilion cabin with delicate carved woodwork, and crowning the stern rises a two-story lookout tower—Chengguan Pavilion—lifting guests high enough to survey rippling reflections across the entire Central Garden. Yet visitors often smile at a delightful paradox: why would an elite Suzhou homeowner spend lavish skill constructing a boat that can never sail a single inch? The answer lies deep in Chinese philosophical poetry. Drawing on the Daoist sage Zhuangzi and generations of exiled poets, Chinese literati cherished the metaphor of buxi zhi zhou—the unmoored boat, drifting freely with wind and current, untethered to imperial ambition or court intrigue. A stone boat turns that paradox into shelter: you enjoy the poetic sensation of floating through misty rivers while remaining safely anchored inside your peaceful sanctuary, immune to storms or shipwreck. Even the name Fragrant Isle echoes the ancient Songs of Chu, linking sweet riverside herbs with unblemished integrity. Step aboard the bow, feel cool pond air brush past your ankles, and listen for the gentle lap of water against the carved stone hull.",
+      "script_zh": "踏上眼前这座建筑之前，请先在池畔拐角停步回望几秒，仔细辨认一下它优美修长的侧影——这便是苏州古典园林石舫建筑中的传世典范，香洲。石舫在古建中又称旱船或画舫，工匠以厚重青石筑成稳稳吃水的船体，再于石基之上架起轻灵秀雅的江南木构船屋，整座建筑宛如一艘刚刚收帆停泊在幽静水湾里的精致游船。细看它精妙有序的三段式构造：最前方是开敞低平的石质船头平台，最宜夏夜迎风纳凉、把酒赏月；中段为精雕花格围合的敞亮船舱，供主客品茗清谈、听雨观荷；后方船尾则顺势拔起两层小楼澄观楼，凭窗远眺，中园满池烟波尽收眼底。你或许会好奇：古人为何偏爱在自家水池里修一艘永远开不走的石头船？这背后藏着中国士大夫最钟爱的隐逸密码——不系之舟。典故源于《庄子》与历代文人诗篇，喻指挣脱功名枷锁、随波自适的精神自由。而石舫恰恰把这份潇洒落到了实处：身在陆地却如泛舟江湖，既享烟波浩渺之趣，又无官场倾覆之忧。香洲二字则化用《楚辞》香草意象，寄托洁身自好之志。现在请轻轻迈上石阶登船，倚在船头感受微风拂过水面，体会片刻浮生偷闲的江南雅意。",
+      "insider_fact_or_story_en": "Look closely at the traditional plaque and interior detailing of Xiangzhou: garden masters deliberately kept the bow steps low and close to the pond surface so that sitting on the wooden benches creates the tactile optical illusion of gliding smoothly across water.",
+      "family_kid_hook_en": "Climb aboard this stone boat that never sails—can you find the front bow deck, the middle cabin, and the tall two-story captain's lookout tower at the back?",
+      "photo_spot_tip_en": "Photograph Xiangzhou diagonally from the winding waterside pathway slightly south of the bow so the entire stone hull, curved eaves, and mirror-image reflection appear together in one frame.",
+      "applicability": {
+        "who": "All visitors; boarding the lower stone deck is accessible with a few low stone steps.",
+        "when": "Year-round; soft overcast Jiangnan weather or late afternoon light brings out rich water reflections around the stone hull.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Humble Administrator's Garden entry is required.",
+          "Watch your footing along low waterside stone curbs with no tall railings."
+        ],
+        "limitations": [
+          "Upper interior floors of historic garden pavilions are typically restricted for conservation; enjoy the bow deck and exterior views."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/813/",
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/813/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Classical Gardens of Suzhou (inscribed 1997, extended 2000), recognizing Humble Administrator's Garden and Couple's Retreat Garden as masterpieces of Chinese landscape garden design."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official World Heritage profile of the Humble Administrator's Garden detailing its 1509 Ming founding by Wang Xiancheng, 5.2-hectare water-dominant plan, and East, Central, and West garden zones."
+        },
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Culture, Radio, Television and Tourism",
+          "tier": "S1",
+          "excerpt": "Official cultural heritage directory documenting Suzhou's historic relics, pagodas, and protected architecture."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.humble_administrator.05_little_flying_rainbow",
+      "waypoint_id": "wp_su_ha_05",
+      "tour_id": "tour_su_humble_administrator",
+      "domain": "audio_guides",
+      "subtopic": "water_bridge_spatial_optics",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 5,
+      "place_id": "pl_su_zhuozhengyuan",
+      "candidate_place_id": null,
+      "title_zh": "小飞虹朱红廊桥：以桥分水、以影拓境的造景神来之笔",
+      "title_en": "Little Flying Rainbow Covered Bridge: Dividing Water to Expand Space",
+      "summary_zh": "步入苏州园林孤例廊桥小飞虹，看朱红栏杆与美人靠如何一桥分水、虚实相生，在碧波倒影间绘出凌空飞虹。",
+      "summary_en": "Cross Xiaofeihong, Suzhou's celebrated vermilion covered bridge, to see how splitting a pond into overlapping water planes multiplies visual depth.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "从香洲向南转入曲廊，步上横跨南池水面的朱红木构廊桥小飞虹，先在桥头欣赏朱栏倒影，再于桥中美人靠短暂停步回望两侧池水。",
+      "walking_cue_en": "Curve south from the Fragrant Isle stone boat onto the vermilion timber covered bridge of Little Flying Rainbow, pausing midway beside the outward-curved wooden benches to look both north and south across the divided pond.",
+      "script_en": "Pause halfway across this slender covered bridge and let your eyes follow the flash of vermilion wood glowing against jade-green water. You are standing on Xiaofeihong—Little Flying Rainbow—the single most iconic covered corridor bridge surviving in all of Suzhou's classical gardens. Its lyrical name draws from classical Chinese poetry comparing crimson arched bridges hovering above misty rivers to rainbows suspended in mid-air. Look closely at the wooden railings beside your knees. Notice how the benches lean gracefully outward over the pond in a gentle S-curve. Suzhou carpenters call these meirenkao—beauty's leaning backrests—ingeniously shaped so you can rest comfortably while leaning slightly out above drifting koi and lotus pads. Yet Little Flying Rainbow is far more than a charming place to sit out of the rain; it is a masterclass in spatial illusion. Look north across the expansive main lotus pond, then turn south toward the intimate, shaded cove tucked beneath tall pines and pavilions. Why did the garden master place a narrow bridge right across the middle of the water? Because in a walled urban estate, an undivided pond looks small the instant your eye measures all four banks at once. By slicing the water with this crisp vermilion ribbon, the designer creates two overlapping watery worlds that disappear behind one another, tricking your mind into believing the water stretches endlessly beyond the walls. Garden theorists call this principle dividing water to expand space. Wait for a breeze to stir the surface: the bright red columns ripple downward into shimmering crimson bands, doubling the architecture into liquid reflection before you step cleanly ashore.",
+      "script_zh": "请在这座朱红木构廊桥中段停下脚步，轻轻扶住木栏，低头望向碧绿池水——你正站在苏州古典园林现存独具代表性的廊桥、小飞虹之上。它的名字极富古典诗韵，源自历代文人以飞虹喻红桥的佳句：每当晴日微光洒在朱漆柱廊与起伏轻盈的黛瓦屋檐之间，一抹明艳朱红横卧清波之上，恰似雨后轻盈落入人间的彩虹。留意身旁向外优雅弯出弧度的木靠背，苏州工匠赋予它一个极美的名字叫美人靠，凭栏小坐，身子微微探向水面，既舒适惬意又与池光波影、游鱼荷叶融为一体。不过，小飞虹最令建筑史学家击节赞叹的并非华美装饰，而是它堪称神来之笔的空间魔术——以桥分水、以影拓境。请你先向北望一眼开阔浩渺的主荷池，再缓缓转身向南，细看古松翠荫掩映下的静谧水湾。在城中有限的宅地里，如果水面一览无余，眼睛瞬间便能丈量出池塘大小。造园大师特意用这座凌波廊桥将水面一分为二、隔而不断，让视线被桥影与廊柱温柔截断，水脉仿佛在桥下幽深延续、永无尽头。清风徐来，朱红倒影在碧波中碎成流动的锦缎，实桥与虚影上下相映，无论晴空还是微雨，都将江南水墨的灵动演绎到了极致。",
+      "insider_fact_or_story_en": "Look back at the color palette around Little Flying Rainbow: almost every other structure in the Humble Administrator's Garden wears restrained dark brown, white lime, and grey tile—making this rare streak of bright vermilion the calculated visual spark that ignites the entire southern vista.",
+      "family_kid_hook_en": "Try sitting gently on the curved wooden bench called a 'beauty's backrest' and look down into the water—can you spot the upside-down red rainbow shimmering right underneath your feet?",
+      "photo_spot_tip_en": "Walk past the southern end of Little Flying Rainbow toward the corner pavilion and shoot back across the cove to capture the entire vermilion bridge and its crisp reflection framed by dark overhanging pine branches.",
+      "applicability": {
+        "who": "All visitors; Little Flying Rainbow is a centerpiece architectural highlight of the Central Garden.",
+        "when": "Year-round; morning sunlight illuminates the eastern flank of the vermilion bridge, while gentle rain makes its covered walkway especially atmospheric.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Humble Administrator's Garden entry is required.",
+          "Pause briefly to keep pedestrian flow smooth across this narrow historic bridge."
+        ],
+        "limitations": [
+          "Because Xiaofeihong is one of the garden's most photographed bottlenecks, standing just off the bridge deck at either end provides a calmer spot to listen."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/813/",
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/813/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Classical Gardens of Suzhou (inscribed 1997, extended 2000), recognizing Humble Administrator's Garden and Couple's Retreat Garden as masterpieces of Chinese landscape garden design."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official World Heritage profile of the Humble Administrator's Garden detailing its 1509 Ming founding by Wang Xiancheng, 5.2-hectare water-dominant plan, and East, Central, and West garden zones."
+        },
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Culture, Radio, Television and Tourism",
+          "tier": "S1",
+          "excerpt": "Official directory of A-grade scenic areas in Suzhou including classical gardens and historic districts."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.humble_administrator.06_borrowed_scenery_pagoda",
+      "waypoint_id": "wp_su_ha_06",
+      "tour_id": "tour_su_humble_administrator",
+      "domain": "audio_guides",
+      "subtopic": "borrowed_scenery_urban_heritage",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 6,
+      "place_id": "pl_su_zhuozhengyuan",
+      "candidate_place_id": null,
+      "title_zh": "梧竹幽居与借景北寺塔：超越园墙的城市天际线魔法",
+      "title_en": "Phoenix-and-Bamboo Pavilion & Borrowed Scenery of Beisi Pagoda",
+      "summary_zh": "立于四面圆洞门的梧竹幽居，远眺一公里半外的北寺塔融入园景，解读计成《园冶》“借景”心法与苏州古城二十四米限高守护。",
+      "summary_en": "Look through the circular moon gates of Wuzhu Youju to witness Beisi Pagoda 1.5 km away—Ji Cheng's borrowed-scenery genius protected by Suzhou's 24-meter height cap.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "沿水岸步至中园东侧的梧竹幽居亭，先环视亭壁四面浑圆洞门框出的四季景致，再顺西向水面与树冠空隙远眺天际线上的北寺塔。",
+      "walking_cue_en": "Make your way to the eastern edge of the Central Pond and step inside the square Secluded Pavilion of Phoenix Trees and Bamboo, then look west across the water and treetops toward the distant silhouette of Beisi Pagoda.",
+      "script_en": "Step inside this intimate square pavilion—Wuzhu Youju, the Secluded Pavilion of Phoenix Trees and Bamboo—and notice how its walls turn into four circular gallery frames. Instead of ordinary rectangular windows, each side opens through a crisp circular moon gate, cropping swaying bamboo, broad parasol leaves, dark roofs, and shimmering ponds into four living round fan paintings. Now turn westward and look past the pavilion eaves, across the pond, and through the carefully parted treetops on the horizon. Rising cleanly against the clouds stands a stately nine-story octagonal brick-and-timber tower: Beisi Pagoda, the North Temple Pagoda, originally raised in its enduring Southern Song form in the twelfth century. Here is the astonishing twist—that pagoda does not stand inside this garden at all. It rises roughly one-point-five kilometers away in another neighborhood of Suzhou! You are witnessing China's most textbook demonstration of jiejing, or borrowed scenery. In 1631, Ming master theorist Ji Cheng codified this exact art in Yuanye, The Craft of Gardens, teaching builders to capture distant mountains, temple towers, and clouds beyond their property walls so a private garden swells to embrace the whole universe. Yet pause and ask a very modern question: why is that five-hundred-year-old sightline still completely unspoiled by glass office towers today? The answer is one of the boldest urban-conservation promises in modern China. For decades, Suzhou's municipal planners have enforced a strict twenty-four-meter building height limit across the historic Old Town core, deliberately protecting the skyline beneath the seventy-six-meter Beisi Pagoda. When you gaze west from this pavilion, Ming poetry and twenty-first-century city governance shake hands right across the sky.",
+      "script_zh": "请步入中园东岸这座精巧的方亭——梧竹幽居，先别急着离开，试着在亭中四面环顾。与其他亭阁不同，它的四面粉墙各开出一扇浑圆的大洞门，犹如四幅天然圆扇画框，将墙外摇曳翠竹、高挺梧桐、粉墙黛瓦与清池碧水巧妙裁剪成四张意境各异的水墨小品，这正是造园手法中的框景。现在请你面向正西，顺着水面与远端树冠刻意留出的空隙，把目光投向遥远的天际线——看见那座凌空矗立的九层八角古塔了吗？那是始建于南宋格局的报恩寺北寺塔。令人拍案叫绝的是，北寺塔其实远在园墙之外大约一点五公里处，却仿佛被一双无形巧手稳稳请进了拙政园的画幅之中。明代造园宗师计成在一六三一年所著《园冶》中，将这种化园外胜景为己有的绝技称为借景，讲究巧于因借，精在体宜，让尺幅宅园瞬间拥有吞吐整座古城的恢宏气象。更值得当代旅人动容的，是今天我们依然能看见这幅完整画卷背后的城市守护：数十年来，苏州市在姑苏古城核心区严格坚守建筑高度不超过二十四米的红线，决不让玻璃摩天楼割裂七十六米高的北寺塔天际线。此刻你在亭中一眼望见的，既是明代士人的山水巧思，也是现代古城绵延数百年的文化定力。",
+      "insider_fact_or_story_en": "Stand right at the geometric center of Wuzhu Youju and turn ninety degrees at a time: each of its four identical circular moon gates crops a completely distinct seasonal vignette—broad parasol foliage, slender bamboo, lotus water, and the distant skyline of Beisi Pagoda.",
+      "family_kid_hook_en": "Peek straight through the giant round doorway facing west and hunt for the distant tall pagoda—even though it looks like it sits inside the garden, it is actually a mile away across town!",
+      "photo_spot_tip_en": "Stand inside Wuzhu Youju slightly back from the western circular doorway so the round white plaster arch frames both the garden pond in the foreground and Beisi Pagoda centered cleanly on the distant skyline.",
+      "applicability": {
+        "who": "All visitors interested in classical garden design and historic urban skyline conservation.",
+        "when": "Year-round; crisp, clear mornings offer the sharpest visibility of Beisi Pagoda 1.5 km to the west.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Humble Administrator's Garden entry is required.",
+          "Step aside gently inside the compact square pavilion so fellow visitors can view all four moon gates."
+        ],
+        "limitations": [
+          "On hazy or misty Jiangnan days, Beisi Pagoda softens into an ink-wash silhouette—classic atmosphere, though less sharp for telephoto photography."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/813/",
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+        "https://english.suzhou.gov.cn/szsenglish/szoldtown/202411/053d9780504b40b49ef016963baab237.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/813/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Classical Gardens of Suzhou (inscribed 1997, extended 2000), recognizing Humble Administrator's Garden and Couple's Retreat Garden as masterpieces of Chinese landscape garden design."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official World Heritage profile of the Humble Administrator's Garden detailing its 1509 Ming founding by Wang Xiancheng, 5.2-hectare water-dominant plan, and East, Central, and West garden zones."
+        },
+        {
+          "url": "https://english.suzhou.gov.cn/szsenglish/szoldtown/202411/053d9780504b40b49ef016963baab237.shtml",
+          "publisher": "Suzhou Municipal People's Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official heritage conservation record explaining Suzhou Old Town's strict 24-meter height limit protecting historic vistas such as Beisi Pagoda."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.humble_administrator.07_loquat_garden_leaking_windows",
+      "waypoint_id": "wp_su_ha_07",
+      "tour_id": "tour_su_humble_administrator",
+      "domain": "audio_guides",
+      "subtopic": "garden_within_garden_craft",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 7,
+      "place_id": "pl_su_zhuozhengyuan",
+      "candidate_place_id": null,
+      "title_zh": "枇杷园、海棠春坞与苏州花窗漏景的“步移景异”",
+      "title_en": "Loquat Garden, Lattice Leak-Windows & Pebble-Mosaic Paths",
+      "summary_zh": "探访中园东南隅的“园中园”枇杷园与海棠春坞，品读镂空花窗的漏景之妙，并俯身发现脚下花街铺地放慢脚步的匠心。",
+      "summary_en": "Explore the secluded garden-within-a-garden courtyards of Loquat Garden, decoding carved clay lattice leak-windows and patterned pebble paths that slow your stride.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "由中园东南部穿入粉墙围合的枇杷园与海棠春坞小院，先凑近白墙上造型各异的镂空花窗窥看隔墙绿意，再低头细察脚下鹅卵石与碎瓦拼出的花街图案。",
+      "walking_cue_en": "Slip through the whitewashed courtyard doorway in the southeast corner of the Central Garden into Loquat Garden and Spring-in-Crabapple Nook, pausing to peer through the carved lattice wall windows and inspect the patterned stone mosaic right beneath your shoes.",
+      "script_en": "Step through this low whitewashed moon gate and notice how the bustling scale of the main lotus pond vanishes behind you. Welcome to Loquat Garden, Pipayuan, and its jewel-box side court, Haitang Chunwu—Spring-in-Crabapple Nook. Here you are experiencing one of Suzhou's signature architectural secrets: yuanzhongyuan, the garden within a garden. Rather than spreading everything across one predictable lawn, Jiangnan masters carved peaceful cloisters out of quiet corners, wrapping golden-fruited loquat trees, weeping crabapples, broad plantains, and sculpted limestone inside crisp white lime walls topped with dark grey tiles. Now walk slowly along those white plaster walls and peer into the delicate openwork clay lattices set at eye height. Known as louhuang or huachuang—literally leak-windows—these hand-molded tile and brick screens come in scores of poetic geometries across Suzhou: ice-crack webs, crabapple petals, octagonal medallions, and interlocking bamboo. They never offer a blunt open view. Instead, they let slivers of green foliage, sunlight, and drifting breeze leak teasingly from the courtyard beyond, ensuring that every two steps rearrange the visual composition—the famous garden law of buyi jingyi, every step shifts the scene. Before you move on, drop your gaze straight down to your own shoes. Look closely at the footpath: thousands of smooth river pebbles and recycled grey roof shards are set edge-on into intricate mosaics called huajie pudi, flower-street paving—look for the delicate crabapple blossom medallion right inside Haitang Chunwu! These textured stones were not merely decorative; their gentle unevenness subtly slows your walking rhythm, coaxing hurried modern feet to match the contemplative tempo of Ming scholars.",
+      "script_zh": "迈过这道月洞门，主池畔的热闹仿佛瞬间被白墙温柔隔绝。欢迎来到中园东南隅的静谧天地——枇杷园与紧邻其旁的海棠春坞。这里是解读苏州古典园林园中园手法的绝佳课堂：大师在宏阔水景之外另辟幽静小院，以粉墙黛瓦围出一方方尺度亲切的精神书斋，院中广植枇杷、垂丝海棠与芭蕉，配以峰石清泉，自成四季流转的小宇宙。现在请你放慢脚步，贴近白墙上那一扇扇精雕细琢的镂空窗格——苏州人称它花窗或漏窗。工匠用细泥青砖与薄瓦拼出冰裂纹、海棠纹、八角锦与万字纹等万千图案，让墙外的光影、竹影与清风似透非透地漏进眼底。正因为隔而不断、半遮半掩，你的脚步每挪动两三步，窗框里的构图便悄然重组，这正是中国园林步移景异的灵魂所在。离开小院前，千万别忘了低头看看自己脚下：那是用无数圆润鹅卵石与废弃旧青瓦侧立拼嵌而成的花街铺地，海棠春坞院内的地坪更藏着精致的海棠花纹。古人把路面铺得富有凹凸肌理，除了取材环保、雨天防滑，更暗藏一份温柔心机——它能不动声色地放慢你的步速，让你卸下尘世焦躁，真正抬头读懂墙头一枝花、窗间一缕风。",
+      "insider_fact_or_story_en": "Craftspeople built Suzhou's huajie pudi pebble-and-tile walkways partly out of ecological frugality: broken roof tiles salvaged during building repairs were sorted by curve and laid vertically into sand-and-lime beds to create durable, rain-draining graphic tapestries.",
+      "family_kid_hook_en": "Become a pattern hunter in Loquat Garden: first spot a crabapple flower made of tiny pebbles right under your sneakers, then peek through three different lacy wall windows to see if any two share the exact same design!",
+      "photo_spot_tip_en": "Crouch slightly to frame a lacy openwork lattice window on the sunlit white plaster wall so shadows of bamboo leaves fall across the stucco beside the geometric cutout.",
+      "applicability": {
+        "who": "All visitors; ideal for architecture, craft, and photography enthusiasts seeking quieter courtyards.",
+        "when": "Year-round; spring highlights delicate crabapple blossoms in Haitang Chunwu, while early summer brings ripe golden loquats.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Humble Administrator's Garden entry is required.",
+          "Wear comfortable flat shoes suited to textured historic pebble paving."
+        ],
+        "limitations": [
+          "Textured stone-and-tile mosaics can feel uneven under thin soles or narrow wheels, and may be slick during Jiangnan rain showers."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/813/",
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/813/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Classical Gardens of Suzhou (inscribed 1997, extended 2000), recognizing Humble Administrator's Garden and Couple's Retreat Garden as masterpieces of Chinese landscape garden design."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official World Heritage profile of the Humble Administrator's Garden detailing its 1509 Ming founding by Wang Xiancheng, 5.2-hectare water-dominant plan, and East, Central, and West garden zones."
+        },
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Culture, Radio, Television and Tourism",
+          "tier": "S1",
+          "excerpt": "Official cultural heritage directory documenting Suzhou's historic relics, pagodas, and protected architecture."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.humble_administrator.08_mandarin_ducks_hall",
+      "waypoint_id": "wp_su_ha_08",
+      "tour_id": "tour_su_humble_administrator",
+      "domain": "audio_guides",
+      "subtopic": "qing_acoustic_hall",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 8,
+      "place_id": "pl_su_zhuozhengyuan",
+      "candidate_place_id": null,
+      "title_zh": "西园卅六鸳鸯馆：清代富商分治的对称双厅与戏曲声学穹顶",
+      "title_en": "Hall of Thirty-Six Mandarin Ducks: Twin Halls, Cobalt Glass & Kunqu Acoustics",
+      "summary_zh": "步入晚清富商张履谦营建的西园主厅卅六鸳鸯馆，赏南北双厅四季巧分、西洋蓝玻璃梦幻光影与专为昆曲设计的弧形共鸣顶棚。",
+      "summary_en": "Enter the West Garden's opulent late-Qing double hall, exploring its seasonal twin layout, imported cobalt-blue stained glass, and vaulted acoustic ceiling tuned for Kunqu music.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "沿曲折水廊跨入西园，步进主建筑卅六鸳鸯馆与十八曼陀罗花馆连体双厅，留意隔扇两侧的南北空间切换、窗棂间深蓝西洋玻璃以及头顶弧形木穹顶。",
+      "walking_cue_en": "Follow the winding waterfront corridor into the West Garden and step inside the grand Hall of Thirty-Six Mandarin Ducks, noticing the carved partition dividing north and south halls, the cobalt-blue window panes, and the curving timber ceiling overhead.",
+      "script_en": "As you step across the boundary corridor into the West Garden, feel the aesthetic mood shift dramatically. If the Central Garden speaks in Ming scholar restraint, this western realm glows with late-Qing cosmopolitan splendor. In 1877, wealthy Suzhou merchant-official Zhang Luqian acquired this separate western parcel, dubbed it Buyuan—the Supplementary Garden—and erected its dazzling centerpiece right around you: the Hall of Thirty-Six Mandarin Ducks, paired back-to-back with the Hall of Eighteen Camellias. Traditional builders called this ingenious layout a yuanyangting, or mandarin-duck hall, because two symmetrical chambers share one roof yet face opposite directions across an ornate carved wooden screen. In steaming summers, guests dined in this cool northern chamber overlooking lotus waters where thirty-six pairs of colorful mandarin ducks once paddled; in crisp winters, the family simply shifted behind the central screen into the sunlit southern chamber facing blossoming camellias. Now glance toward the ornate timber windows and spot flashes of deep sapphire light. Those panes are genuine nineteenth-century imported European cobalt-blue glass, a coveted luxury arriving via coastal treaty ports. Peer through a blue pane on a bright noon and watch summer greenery instantly transform into an ethereal moonlit winter snowscape! Finally, tilt your head upward and admire the softly curving, vaulted timber ceiling. This graceful arch was no mere whim; Zhang was a passionate patron of Kunqu Opera and classical strings. The curved wooden vault acts like the resonant soundbox of an acoustic cello, projecting delicate silk-flute notes and velvety vocal trills cleanly to every guest while four tucked corner alcoves served as musicians' tuning chambers.",
+      "script_zh": "顺着水廊步入西园，你会敏锐察觉周遭气息陡然变得明丽华贵。如果说中园浓缩了明代士人的清雅内敛，那么清光绪三年由苏州富商官绅张履谦买下重修的西园补园，则尽显晚清江南的精致与洋气。此刻身处的建筑群便是西园当之无愧的瑰宝——北半部名卅六鸳鸯馆，南半部名十八曼陀罗花馆。中国传统建筑将这种一屋两厅、背靠背对称相依的格局唤作鸳鸯厅：夏日移步北厅，临水纳凉、凭窗看池中昔日嬉戏的三十六对鸳鸯；冬日转至南厅，迎着充沛南向暖阳观赏山茶盛放，一座屋檐巧妙调和了江南的寒暑交替。现在请走近精雕窗棂，定睛细看嵌在木格里的那一抹抹宝石般深邃的蓝色——那正是晚清经由通商口岸漂洋过海而来的西洋进口蓝玻璃。透着蓝色玻璃向外望去，哪怕盛夏骄阳似火，眼底瞬间也会幻化出清凉梦幻的雪夜月色。最后别忘了仰起头，观察大厅上方柔美拱起的弧形木质卷棚穹顶。当年主人酷爱昆曲与丝竹雅集，这具拱形顶棚犹如天然声学共鸣箱，无需任何现代扩音设备，便能让婉转水磨腔与清越笛声在厅内余音绕梁，四角暗藏的小耳房则恰是乐师候场调音的雅间。",
+      "insider_fact_or_story_en": "Look into the four tucked corners of the Hall of Thirty-Six Mandarin Ducks: they hide four miniature side rooms (erfang) that balanced the vaulted acoustics while doubling as discreet dressing and tuning nooks for visiting Kunqu Opera troupes.",
+      "family_kid_hook_en": "Peek through one of the bright cobalt-blue glass window squares on a sunny day—watch how the green trees outside magically turn icy blue, as if someone switched on a snowy midnight filter!",
+      "photo_spot_tip_en": "Shoot from inside the northern hall looking past the carved dark-wood moon-arch frames and glowing blue stained-glass panes toward the shimmering western pond outside.",
+      "applicability": {
+        "who": "All visitors; particularly rewarding for fans of classical architecture, interior craft, and traditional opera acoustics.",
+        "when": "Year-round; sunny late mornings and afternoons illuminate the cobalt-blue stained glass most vividly.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Humble Administrator's Garden entry is required.",
+          "Do not touch historic painted woodwork or original colored glass window mullions."
+        ],
+        "limitations": [
+          "Interior light contrasts sharply with bright outdoor pond glare; allow a moment for your eyes and camera to adjust."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/813/",
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+        "https://ich.unesco.org/en/RL/kun-qu-opera-00004",
+        "https://ich.unesco.org/en/RL/the-guqin-and-its-music-00061"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/813/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Classical Gardens of Suzhou (inscribed 1997, extended 2000), recognizing Humble Administrator's Garden and Couple's Retreat Garden as masterpieces of Chinese landscape garden design."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official World Heritage profile of the Humble Administrator's Garden detailing its 1509 Ming founding by Wang Xiancheng, 5.2-hectare water-dominant plan, and East, Central, and West garden zones."
+        },
+        {
+          "url": "https://ich.unesco.org/en/RL/kun-qu-opera-00004",
+          "publisher": "UNESCO Intangible Cultural Heritage",
+          "tier": "S1",
+          "excerpt": "Kun Qu Opera (proclaimed 2001, inscribed 2008), highlighting its Suzhou-Kunshan origin, poetic lyrics, and flowing water-polished vocal tradition."
+        },
+        {
+          "url": "https://ich.unesco.org/en/RL/the-guqin-and-its-music-00061",
+          "publisher": "UNESCO Intangible Cultural Heritage",
+          "tier": "S1",
+          "excerpt": "Guqin and its Music, documenting classical literati music culture traditionally performed in scholar gardens and acoustic pavilions."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.humble_administrator.09_with_whom_shall_i_sit",
+      "waypoint_id": "wp_su_ha_09",
+      "tour_id": "tour_su_humble_administrator",
+      "domain": "audio_guides",
+      "subtopic": "poetic_fan_pavilion_finale",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 9,
+      "place_id": "pl_su_zhuozhengyuan",
+      "candidate_place_id": null,
+      "title_zh": "与谁同坐轩与倒影楼：苏轼扇面诗意与古典园林终章",
+      "title_en": "With Whom Shall I Sit Pavilion & Reflection Tower: Fan-Shaped Finale",
+      "summary_zh": "驻足扇形临水小筑与谁同坐轩，轻吟苏东坡“明月清风我”千古词心，隔池遥望倒影楼碧波成画，为拙政园造园美学之旅圆满收笔。",
+      "summary_en": "Conclude at the fan-shaped pavilion quoting Su Shi's 'Bright moon, gentle breeze, and I', gazing across still water toward Reflection Tower.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 119,
+      "walking_cue_zh": "自卅六鸳鸯馆向西南沿池缓步，走近宛如折扇轻展的临水小筑与谁同坐轩，细看扇形屋顶与扇面漏窗，再隔西池遥望北岸清影历历的倒影楼。",
+      "walking_cue_en": "Stroll southwest along the pond edge from the Hall of Thirty-Six Mandarin Ducks to the delicate fan-shaped pavilion called With Whom Shall I Sit, then gaze northeast across the still pond toward Reflection Tower.",
+      "script_en": "Slow your pace along the water's western rim and let yourself smile at one of the most charming architectural poems in all of China. Tucked snugly beside the pond stands Yushui Tongzuo Xuan—literally, With Whom Shall I Sit Pavilion. Step closer and notice its whimsical geometry: the entire little sanctuary is sculpted as an open folding fan! Its upturned roof spreads in a crisp fan arc; the tiled floor fans outward beneath your feet; even the graceful wall openings, stone table, and curved benches echo the ribs of a scholar's silk fan. Its poignant name quotes a celebrated lyric by Northern Song literary giant Su Shi, better known as Su Dongpo, who posed a timeless question to quiet nights: With whom shall I sit? Bright moon, gentle breeze, and I. In a single playful stroke of architecture, solitude transforms from loneliness into luminous company with the natural world. Now look directly across the glassy western pool toward the poised two-story timber pavilion on the northern shore: Daoyinglou, Reflection Tower. Notice how cleanly its white plaster walls, dark upturned eaves, and vermilion railing double upside down in the tranquil pond. In Suzhou aesthetics, water is never empty space—it is a horizontal mirror that pulls sky, clouds, and architecture down to touch your footsteps. As you follow the quiet western walkway toward the exit, pause to gather everything you have unlocked today: from Wang Xiancheng's 1509 retreat and Wen Zhengming's painterly lotus ponds to Little Flying Rainbow, Beisi Pagoda borrowed across an entire city, lacy wall windows, and Su Shi's breezy fan pavilion. You leave not just having seen a garden, but having learned to read the silent spatial grammar of Jiangnan.",
+      "script_zh": "走到西池西南岸，请为一栋全中国最具诗意巧思的小建筑停下脚步——与谁同坐轩。凑近细看，你会忍不住会心一笑：整座临水小筑宛如一把徐徐展开的江南折扇！从舒展微翘的扇形屋顶、脚下弧形地坪，到墙上精巧的扇面空窗与室内石桌石凳，无一不恪守折扇曲线，因此也被亲切地称作扇亭。亭名源自北宋大文豪苏东坡传诵千古的《点绛唇》词句：与谁同坐？明月清风我。短短七字，把世人眼中的孤寂瞬间点化为与清风明月共席的豁达超然，令人坐入其中顿生清气。此刻请透过扇面窗棂，隔着如镜的西池水面向北岸远眺，那座端庄秀雅的两层临水阁楼正是倒影楼。造园家精准拿捏了楼身比例与水池朝向，每当风平浪静，粉墙黛瓦与朱栏飞檐便清晰完整地倒映碧波之中，真真切切实现了水影成画的江南梦境。至此，我们的拙政园深度漫步即将画上句点。回望这四个世纪的造园画卷：从一五零九年王献臣退隐题名、远香堂荷风、香洲石舫与小飞虹，到借景北寺塔、枇杷园花窗与卅六鸳鸯馆，你带走的不仅是一场游园记忆，更是一把读懂中国古典山水美学的金钥匙。顺着前方出口通道缓步离园，姑苏古城更多精彩正等待与你相遇。",
+      "insider_fact_or_story_en": "Notice how With Whom Shall I Sit Pavilion sits right beside a gentle bend where the pond narrows toward Reflection Tower—placing the fan pavilion slightly lower than the two-story tower across the water creates a classic painter's dialogue between foreground intimacy and background poise.",
+      "family_kid_hook_en": "Count how many folding-fan shapes you can spot on this tiny pavilion—the roof, the floor, the windows, and even the little table inside all look like giant opened paper fans!",
+      "photo_spot_tip_en": "Frame Reflection Tower (Daoyinglou) across the calm western water right through one of the fan-shaped openings of With Whom Shall I Sit Pavilion for an unforgettable signature Suzhou composition.",
+      "applicability": {
+        "who": "All visitors completing the Humble Administrator's Garden walking tour.",
+        "when": "Year-round; late afternoon golden light softens the white plaster walls of Reflection Tower across the still western pond.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Humble Administrator's Garden entry is required.",
+          "Follow posted exit signage from the West Garden out toward Dongbei Street, just a short stroll from Suzhou Museum."
+        ],
+        "limitations": [
+          "Exit flow from the West Garden is one-way; double-check that you have finished all desired photographs in the Central Garden before exiting."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/813/",
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/813/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Classical Gardens of Suzhou (inscribed 1997, extended 2000), recognizing Humble Administrator's Garden and Couple's Retreat Garden as masterpieces of Chinese landscape garden design."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official World Heritage profile of the Humble Administrator's Garden detailing its 1509 Ming founding by Wang Xiancheng, 5.2-hectare water-dominant plan, and East, Central, and West garden zones."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official seasonal opening hours schedule for municipal classical gardens in Suzhou."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.pingjiang_suzhou_museum.01_im_pei_not_too_high",
+      "waypoint_id": "wp_su_ps_01",
+      "tour_id": "tour_su_pingjiang_suzhou_museum",
+      "domain": "audio_guides",
+      "subtopic": "modernist_heritage_architecture",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 1,
+      "place_id": "pl_su_suzhou_bowuguan",
+      "candidate_place_id": null,
+      "title_zh": "苏州博物馆正门：贝聿铭85岁封山之作与“不高不大不突出”",
+      "title_en": "Suzhou Museum Entrance: I. M. Pei's 2006 Homecoming Masterpiece",
+      "summary_zh": "伫立东北街204号苏州博物馆本馆门前，品读85岁普利兹克奖大师贝聿铭“不高不大不突出”的回归初心与中而新几何转译。",
+      "summary_en": "Stand before Suzhou Museum Main Branch to unpack Pritzker laureate I. M. Pei's 2006 homecoming design translating white walls and black tiles into modernist geometry.",
+      "coordinates": {
+        "lat": 31.32514,
+        "lng": 120.62354,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q998042"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 114,
+      "walking_cue_zh": "抵达东北街204号苏州博物馆本馆广场，先在正门前停步仰望白墙黑边几何屋顶，感受它与毗邻拙政园、忠王府的尺度呼应，随后按官方预约通道有序安检入馆。",
+      "walking_cue_en": "Pause on the forecourt at 204 Dongbei Street before entering Suzhou Museum Main Branch, study the crisp white plaster walls and dark granite geometric roofs beside the historic neighborhood, then proceed through free official real-name entry screening.",
+      "script_en": "Stand right here on Dongbei Street and study the poised, luminous building unfolding before you. It looks effortlessly timeless—neither a fake antique replica nor an aggressive glass skyscraper—and that delicate harmony was the crowning emotional project of one of the twentieth century's greatest architects, I. M. Pei. Though Pei reshaped skylines from the Louvre Pyramid in Paris to Hong Kong and Washington, his family roots ran deep in Suzhou; as a boy he had played hide-and-seek among the Taihu limestone caves of his family's nearby Lion Grove Garden. When Suzhou invited him home at age eighty-five to design the new Suzhou Museum Main Branch—opened in October 2006—Pei called it his most cherished closing work. Look left and right to grasp the daunting challenge he accepted: immediately east stands the nineteenth-century Mansion of Prince Zhong, and just behind the northern wall lies the UNESCO-listed Humble Administrator's Garden. How do you build a museum beside five centuries of architectural perfection without shouting over your neighbors? Pei distilled his answer into six humble Chinese characters: bu gao, bu da, bu tuchu—not too high, not too big, not obtrusive. Instead of pasting curved Ming clay tiles onto concrete, he abstracted Jiangnan's classic whitewashed walls and dark roofs into razor-clean modernist geometry. Look closely at those dark grey roof slopes and wall trims: they are sleek diamond-cut slabs of Chinese Black granite that deepen into lustrous ink-black whenever Suzhou drizzle falls. Have your original passport and official free reservation ready—remember Suzhou Museum never uses paid third-party booking agencies—and step inside to watch Pei paint a garden in stone.",
+      "script_zh": "请先在东北街二百零四号苏州博物馆本馆广场停下脚步，静静端详眼前这座宛如折纸水墨画般的建筑。它既没有生硬仿古，也毫不张扬夺目，正是普利兹克建筑奖得主贝聿铭先生八十五岁高龄接下嘱托、倾注桑梓深情打造的封山之作，于二零零六年十月正式落成开馆。贝氏家族世代扎根姑苏，少年贝聿铭曾在家族修缮的狮子林太湖石假山间嬉戏成长，江南园林的粉墙黛瓦早已刻入他的血脉。然而，这片基地堪称全中国最考验功力的考场：东侧紧贴清代太平天国忠王府，北墙之外便是世界文化遗产拙政园。在如此显赫的古建邻居身旁盖新馆，该如何对话？贝老定下六个字的谦逊准则：不高、不大、不突出。他拒绝廉价复制飞檐翘角，而是提出中而新、苏而新的设计哲学，把苏州传统粉墙黛瓦提炼为利落纯粹的现代几何语汇。细看屋面与墙檐那道冷峻深沉的灰黑色线条，那并非传统小青瓦，而是精心切割的中国黑花岗岩片材——晴日呈素雅浅灰，一旦落起江南细雨，便瞬间晕染成浓黑如墨的水色。请备好本人护照或有效证件原件，通过官方免费实名预约通道安检入馆，去主庭院领略贝老如何以石为墨。",
+      "insider_fact_or_story_en": "Look upward as you step inside the entrance foyer: I. M. Pei replaced traditional opaque wooden rafters with geometric steel-and-glass skylights lined with natural timber louvers, bathing the lobby in diffused Jiangnan daylight while protecting delicate artifacts from harsh ultraviolet glare.",
+      "family_kid_hook_en": "Count how many triangles, diamonds, and octagons you can spot across the museum's white walls and dark grey roofs—I. M. Pei turned classic Chinese roofs into a giant geometric puzzle!",
+      "photo_spot_tip_en": "Stand near the western corner of the entrance forecourt along Dongbei Street to frame the symmetrical triangular roof peaks, crisp dark granite trim, and welcoming timber entrance lattice in clean perspective.",
+      "applicability": {
+        "who": "All visitors beginning the Suzhou Museum & Pingjiang Road walking tour.",
+        "when": "Tuesday through Sunday during official museum hours; closed Mondays except statutory holidays.",
+        "conditions": [
+          "Reservations are NOT included; Suzhou Museum Main Branch requires official FREE real-name booking via szmuseum.com or official WeChat with original passport.",
+          "Security screening applies at the main gate; large luggage must be checked."
+        ],
+        "limitations": [
+          "Daily visitor caps fill quickly during weekends and peak travel seasons; verify real-name slot availability well ahead via official channels only."
+        ]
+      },
+      "official_sources": [
+        "https://www.szmuseum.com/",
+        "https://www.szmuseum.com/En/Home/Index",
+        "https://www.szmuseum.com/Other/ReservationTip",
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202604/3c3c5288f66d4d91859d80abe1d6e30e.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/",
+          "publisher": "Suzhou Museum Official Website",
+          "tier": "S1",
+          "excerpt": "Official portal of Suzhou Museum covering I. M. Pei's Main Branch architecture, Treasures of Wu collections, and Prince Zhong's Mansion."
+        },
+        {
+          "url": "https://www.szmuseum.com/En/Home/Index",
+          "publisher": "Suzhou Museum Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official English museum overview featuring I. M. Pei's 2006 modernist design, central courtyard rockery, and signature Five Dynasties and Song treasures."
+        },
+        {
+          "url": "https://www.szmuseum.com/Other/ReservationTip",
+          "publisher": "Suzhou Museum Official Reservation Guide",
+          "tier": "S1",
+          "excerpt": "Official notice confirming free real-name reservation entry for Suzhou Museum Main Branch and Monday closure policy except statutory holidays."
+        },
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202604/3c3c5288f66d4d91859d80abe1d6e30e.shtml",
+          "publisher": "Suzhou Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal public service notice regarding Suzhou Museum visitor access and reservation arrangements."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.pingjiang_suzhou_museum.02_piece_stone_courtyard",
+      "waypoint_id": "wp_su_ps_02",
+      "tour_id": "tour_su_pingjiang_suzhou_museum",
+      "domain": "audio_guides",
+      "subtopic": "modernist_water_courtyard",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 2,
+      "place_id": "pl_su_suzhou_bowuguan",
+      "candidate_place_id": null,
+      "title_zh": "主庭院片石假山：以石代墨的米芾山水现代转译",
+      "title_en": "Central Courtyard & Piece-Stone Mountain: Translating Mi Fu Ink Painting",
+      "summary_zh": "穿行苏州博物馆核心主庭院，品赏贝聿铭“以壁为纸、以石为绘”的片石假山杰作，看火烧山东花岗岩如何在粉墙前幻化宋代米氏云山。",
+      "summary_en": "Step into Suzhou Museum's serene Central Courtyard to discover I. M. Pei's flame-treated Shandong granite Piece-Stone Mountain inspired by Song ink master Mi Fu.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 115,
+      "walking_cue_zh": "穿过大厅正北玻璃门步入主庭院亲水平台，先正对北侧白墙端详层叠错落的片石假山全景，再沿折线石桥缓行欣赏紫竹、水池与八角凉亭的几何构图。",
+      "walking_cue_en": "Walk straight through the north glass doors of the main lobby onto the Central Courtyard terrace, pause facing the white northern wall and layered Piece-Stone Mountain, then cross the crisp angular stone bridge.",
+      "script_en": "Step through the glass lobby doors into the open air, and let the hush of this central courtyard catch your breath. Every museum calls for a gallery of paintings, yet here I. M. Pei turned the entire courtyard itself into a monumental Song dynasty ink landscape—without using a single drop of ink. Lift your gaze across the quiet mirror pond toward that soaring whitewashed northern wall. Literally just inches behind that plaster stands the five-hundred-year-old Humble Administrator's Garden. Pei knew better than anyone that piling up traditional gnarled Lake Tai limestone here would look like a pale imitation of his famous neighbor. So he asked a daring modernist question: what would a Suzhou garden rockery look like if invented in the twenty-first century? His answer is the unforgettable sculpture rising right before you—Pianshi Jiashan, the Piece-Stone Mountain. Pei described his method in eight poetic words: using the white wall as rice paper, and stone as brushstrokes. Traveling personally to quarries in Shandong, he selected giant blocks of cool grey granite, sliced them into crisp architectural slabs, and had artisans flame-finish the upper ridges so the stone darkens seamlessly from pale silver-grey mist at water level to charred charcoal along the mountain crests. Notice how the jagged planes overlap in three distinct depths—foreground, midground, and fading distance—translating Northern Song painter Mi Fu's misty cloudy-mountain ink paintings into pure three-dimensional stone! Now walk slowly onto the sleek angular footbridge, notice the slender stalks of purple bamboo edging the white geometry, and glance back at the museum's octagonal water pavilion. Nothing here copies the past, yet every proportion feels unmistakably Suzhou.",
+      "script_zh": "穿过大厅北侧玻璃门步入主庭院，瞬间扑面而来的宁静往往令旅人屏息。在这座博物馆最迷人的室外展厅里，贝聿铭先生用一整座庭院，为你挥洒出了一幅立体三维的宋代水墨画。请你隔着如镜的池水，望向正前方那面洁白挺拔的北墙——一墙之隔，便是拥有五百余年历史的拙政园。贝老深知，在拙政园身旁再堆砌传统太湖石假山，无论怎样用心都难逃东施效颦之嫌。于是他打破陈规，提出以壁为纸、以石为绘的惊艳创想，成就了这座享誉世界建筑史的片石假山。为了寻觅理想石材，贝老亲自把关挑选山东产天然灰色花岗岩，将其切割为利落挺拔的片状立面，并由工匠沿山脊顶部以火焰灼烧处理，使石面呈现出由下而上、从淡雅银灰渐变为浓重炭黑的天然色阶。细看群峰错落排布出的近景、中景与远景层次，再衬以身后洁白无瑕的粉墙，是不是宛如北宋大画家米芾笔下烟雨迷蒙的米氏云山跃然纸上？现在请缓步踏上折角凌厉的现代石桥，回望水池倒影中疏朗优雅的紫竹与八角水亭：没有一片传统雕花，却将苏州园林的空灵意境转译得丝丝入扣。",
+      "insider_fact_or_story_en": "Look closely at the top silhouette of the Piece-Stone Mountain: Pei directed masons on-site to adjust individual granite slabs millimeter by millimeter against the white wall until their shadows and outlines echoed classical three-distance Chinese landscape perspective.",
+      "family_kid_hook_en": "Squint slightly as you look at the tall grey-and-black flat stones standing against the pure white wall—do they suddenly look like a misty black-and-white mountain painting hanging in the sky?",
+      "photo_spot_tip_en": "Stand near the southeastern edge of the central water terrace to capture the angular zigzag stone bridge in the lower foreground leading straight toward the flame-charred Piece-Stone Mountain and its crystal reflection.",
+      "applicability": {
+        "who": "All Suzhou Museum visitors; outdoor courtyard paths are flat and smoothly paved.",
+        "when": "Year-round during official museum hours; gentle overcast light eliminates harsh wall shadows and heightens the ink-wash painting effect.",
+        "conditions": [
+          "Reservations are NOT included; valid official Suzhou Museum free real-name entry is required.",
+          "Stay inside marked terrace and bridge walkways; keep clear of pond edges."
+        ],
+        "limitations": [
+          "On bright midday summer afternoons, reflections off the white plaster walls can be vivid; sunglasses help preserve subtle stone tonal gradations."
+        ]
+      },
+      "official_sources": [
+        "https://www.szmuseum.com/",
+        "https://www.szmuseum.com/En/Home/Index",
+        "https://whc.unesco.org/en/list/813/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/",
+          "publisher": "Suzhou Museum Official Website",
+          "tier": "S1",
+          "excerpt": "Official portal of Suzhou Museum covering I. M. Pei's Main Branch architecture, Treasures of Wu collections, and Prince Zhong's Mansion."
+        },
+        {
+          "url": "https://www.szmuseum.com/En/Home/Index",
+          "publisher": "Suzhou Museum Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official English museum overview featuring I. M. Pei's 2006 modernist design, central courtyard rockery, and signature Five Dynasties and Song treasures."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/813/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Classical Gardens of Suzhou (inscribed 1997, extended 2000), recognizing Humble Administrator's Garden and Couple's Retreat Garden as masterpieces of Chinese landscape garden design."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.pingjiang_suzhou_museum.03_secret_color_celadon_relics",
+      "waypoint_id": "wp_su_ps_03",
+      "tour_id": "tour_su_pingjiang_suzhou_museum",
+      "domain": "audio_guides",
+      "subtopic": "wu_region_national_treasures",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 3,
+      "place_id": "pl_su_suzhou_bowuguan",
+      "candidate_place_id": null,
+      "title_zh": "吴地遗珍展厅：五代秘色瓷莲花碗与瑞光塔真珠舍利宝幢",
+      "title_en": "Treasures of Wu Galleries: Secret-Color Celadon & Song Pearl Pillar",
+      "summary_zh": "深入《吴地遗珍》核心展厅，近距离品鉴国宝五代越窑秘色瓷莲花碗与北宋瑞光塔真珠舍利宝幢，见证十至十一世纪江南工艺巅峰。",
+      "summary_en": "Explore the Treasures of Wu galleries to inspect two astonishing Suzhou relics: the Five Dynasties Secret-Color Celadon Lotus Bowl and the Northern Song Pearl Reliquary.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 114,
+      "walking_cue_zh": "由主庭院步入西侧《吴地遗珍》系列展厅，重点寻访虎丘云岩寺塔出土的五代秘色瓷莲花碗，以及瑞光塔发现的北宋真珠舍利宝幢独立展柜。",
+      "walking_cue_en": "Enter the western Treasures of Wu galleries from the central courtyard and locate the two signature showcase relics: the Five Dynasties Secret-Color Celadon Lotus Bowl from Tiger Hill Pagoda and the tall Northern Song Pearl Pillar from Ruiguang Pagoda.",
+      "script_en": "Step inside the calm, daylight-filtered halls of the Treasures of Wu galleries and prepare to meet two Suzhou masterpieces that make ceramicists and museum curators whisper in awe. First, pause before the serene olive-jade vessel resting inside a petal-shaped saucer: the Five Dynasties Yue-kiln Secret-Color Celadon Lotus Bowl, discovered in 1956 tucked high inside the timber roof structure of Suzhou's iconic Tiger Hill Pagoda. Lean slightly closer and let your eyes absorb that extraordinary glaze—neither muddy green nor glassy bright, it glows like clear mountain lake water held in translucent jade. In the ninth and tenth centuries, mise—literally secret color—was the most coveted royal stoneware produced at the Yue kilns for the Wuyue kingdom and imperial tribute; Tang poet Lu Guimeng famously marveled that it captured the emerald green of a thousand mountain peaks. Notice the bowl's lotus-bud silhouette opening gently from its saucer, so luminous it looks perpetually filled with clear spring water even when empty. Now walk across to the towering showcase holding Suzhou's other undisputed national treasure: the Northern Song True-Pearl Sarira Pillar, uncovered in 1978 inside a sealed third-story crypt of Ruiguang Pagoda and dated to around 1013. Standing just over one-point-two meters high, this miniature Buddhist stupa is an encyclopedia of tenth- and eleventh-century Jiangnan luxury craftsmanship. Look carefully at its gilded silver guardians, carved sandalwood arches, crystal, jade, amber, and lacquer—woven together with tens of thousands of shimmering freshwater pearls threaded onto slender silver wires. Together, this quiet celadon bowl and glittering pearl stupa reveal why medieval Suzhou stood unmatched across East Asia for refinement, devotion, and artistic precision.",
+      "script_zh": "步入光线柔和的《吴地遗珍》展厅，请把脚步与目光留给两件令全球文博界叹为观止的苏州博物馆镇馆国宝。首先走近那只静静绽放如碧玉莲花的瓷器——五代越窑秘色瓷莲花碗，一九五六年意外发现于虎丘云岩寺塔第三层木构塔顶之内。凑近玻璃展柜细赏它的釉色：青中微泛温润莹光，似冰非冰、类玉非玉，宛如盛满一汪澄澈湖水。唐五代时期，越窑秘色瓷专供吴越王室与朝廷贡奉，配方秘而不宣，唐代诗人陆龟蒙曾写下九秋风露越窑开，夺得千峰翠色来的绝句赞叹。莲花碗由深腹碗与莲瓣托盏浑然组成，线条轻盈饱满，哪怕空置千年，依然自带盈盈水光。移步另一座独立高柜，眼前璀璨夺目的，便是一九七八年出土于苏州瑞光塔第三层塔心暗室的北宋真珠舍利宝幢，造于北宋大中祥符年间。这座通高一点二二六米的微缩佛塔，堪称宋代江南手工艺的巅峰百科：木雕、漆艺、金银丝编织、玉雕、水晶与琥珀交相辉映，更以数万颗温润淡水珍珠串缀成幢身宝盖与流苏。一素一华，一静一曜，这两件国宝以跨越千年的绝代风华，为你诉说着吴越至北宋时代姑苏城无与伦比的审美高度。",
+      "insider_fact_or_story_en": "For centuries, scholars debated what legendary Tang-Song 'secret-color' (mise) celadon actually looked like until the 1987 discovery of an inscribed inventory list alongside matching bowls in the underground crypt of Famen Temple confirmed that Suzhou's Tiger Hill Lotus Bowl was genuine royal mise ware.",
+      "family_kid_hook_en": "Look closely at the tall sparkling Buddhist tower inside the glass case—craftspeople over a thousand years ago threaded tens of thousands of tiny real pearls onto delicate silver wire to build it!",
+      "photo_spot_tip_en": "Photograph without flash at a slight angle to the glass showcase so I. M. Pei's soft overhead gallery illumination catches the luminous jade curve of the Lotus Bowl without glare.",
+      "applicability": {
+        "who": "All Suzhou Museum visitors; highlights of the permanent Treasures of Wu collection.",
+        "when": "Tuesday through Sunday during official museum visiting hours (closed Mondays except statutory holidays).",
+        "conditions": [
+          "Reservations are NOT included; valid official Suzhou Museum free real-name entry is required.",
+          "Disable camera flash and avoid touching display glass inside all heritage galleries."
+        ],
+        "limitations": [
+          "Individual artifacts may occasionally rotate for conservation or loan exhibitions; check on-site gallery signage upon arrival."
+        ]
+      },
+      "official_sources": [
+        "https://www.szmuseum.com/",
+        "https://www.szmuseum.com/En/Home/Index",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/",
+          "publisher": "Suzhou Museum Official Website",
+          "tier": "S1",
+          "excerpt": "Official portal of Suzhou Museum covering I. M. Pei's Main Branch architecture, Treasures of Wu collections, and Prince Zhong's Mansion."
+        },
+        {
+          "url": "https://www.szmuseum.com/En/Home/Index",
+          "publisher": "Suzhou Museum Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official English museum overview featuring I. M. Pei's 2006 modernist design, central courtyard rockery, and signature Five Dynasties and Song treasures."
+        },
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Culture, Radio, Television and Tourism",
+          "tier": "S1",
+          "excerpt": "Official cultural heritage directory documenting Suzhou's historic relics, pagodas, and protected architecture."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.pingjiang_suzhou_museum.04_prince_zhong_mansion",
+      "waypoint_id": "wp_su_ps_04",
+      "tour_id": "tour_su_pingjiang_suzhou_museum",
+      "domain": "audio_guides",
+      "subtopic": "taiping_mansion_and_wisteria",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 4,
+      "place_id": "pl_su_suzhou_bowuguan",
+      "candidate_place_id": null,
+      "title_zh": "太平天国忠王府与文徵明手植紫藤：古今建筑的无缝咬合",
+      "title_en": "Mansion of Prince Zhong & Wen Zhengming's Wisteria: Past Meets Present",
+      "summary_zh": "由贝聿铭现代东翼一步迈入清代太平天国忠王府，仰望华丽苏式彩画与古戏台，寻访明代大师文徵明手植紫藤嫁接古蔓。",
+      "summary_en": "Step directly from I. M. Pei's modernist wing into the 1860 Mansion of Prince Zhong, admiring polychrome Qing beams and the living wisteria descended from Wen Zhengming.",
+      "coordinates": {
+        "lat": 31.325444,
+        "lng": 120.624389,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q2145666"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "自苏州博物馆东侧展区顺通道直接步入相邻的忠王府院落，先在交界庭院寻访文徵明手植紫藤古架，再走近主殿仰望满梁清代苏式彩画与古戏台。",
+      "walking_cue_en": "Follow the interior eastern passage straight from the modern museum galleries into the adjoining Mansion of Prince Zhong, pausing by the trellised wisteria vine in the transition garden before looking up at the painted Qing timber beams.",
+      "script_en": "Walk eastward out of I. M. Pei's quiet stone-and-glass galleries and experience one of the most dramatic time-travel thresholds in Chinese architecture. Without even stepping onto the street, minimalist twenty-first-century geometry hands you directly over to the Mansion of Prince Zhong, Zhongwangfu—the best-preserved surviving palace complex of the Taiping Heavenly Kingdom. Between 1860 and 1863, during the tumultuous Taiping Rebellion that shook late-Qing China, gifted commander Li Xiucheng—known as Prince Zhong, the Loyal Prince—made Suzhou his provincial capital. Over three intense years, artisans merged existing Qing residences and parts of the adjoining garden estates into this sweeping ceremonial palace of courtyards, grand timber halls, and a raised traditional opera stage. Step beneath the main ceremonial eaves and lift your eyes to the dark cedar roof beams overhead. After Pei's restrained white-and-grey minimalism, the explosion of color feels electrifying: swirling gilded dragons, phoenixes, floral medallions, and auspicious clouds painted in classic Suzhou polychrome style, Sushi caihua, still gleam softly across the joinery. Yet the most poetic bridge connecting all three eras of Suzhou—Ming literati elegance, Qing upheaval, and Pei's modern museum—is actually alive and breathing right beside the transition courtyard. Pause under the wooden trellis cradling a twisted, sculptural wisteria vine. In 2006, I. M. Pei himself asked botanists to graft a living branch directly from the celebrated sixteenth-century wisteria planted by Ming painter Wen Zhengming inside the historic Humble Administrator's Garden next door. Every late spring, cascading lavender blooms perfume the meeting point of five hundred years, before you exit onto Dongbei Street and turn south toward Pingjiang's ancient canals.",
+      "script_zh": "从苏州博物馆东侧展厅顺着连廊迈出几步，请准备好迎接一场无需走出院墙的时空穿越。身后还是贝聿铭利落纯粹的现代灰白几何，眼前已豁然展开中国现存规模最完整、保存最完好的太平天国建筑遗存——忠王府。清咸丰十年至同治二年，也就是一八六零至一八六三年间，太平天国名将忠王李秀成率军攻克苏州，将周边旧宅与部分拙政园故址合璧大修，历时三年建成这座气派恢宏的王府，涵盖官署、仪门、大殿与古戏台。踏进主殿抬头仰望，方才新馆极简素雅的视觉留白，瞬间切换为满目浓丽绚烂的清代苏式彩画：深色楠木梁架间，金龙腾跃、凤鸟翩跹、包袱花卉细腻生姿，见证了晚清动荡岁月中一段罕见的江南王府气象。而在现代新馆与百年古府巧妙咬合的过渡小院里，还静静生长着一条真正鲜活的时光纽带——廊架上盘虬卧龙般的古紫藤。二零零六年开馆之际，贝聿铭先生特意请园林专家从一墙之隔、明代吴门大师文徵明十六世纪亲手栽下的古紫藤上截取枝条嫁接于此，续写文脉。待你走完忠王府走出东北街，不妨顺步向南转弯，让我们走进八百年未曾改道的平江水乡。",
+      "insider_fact_or_story_en": "Look closely at the wooden beams inside Prince Zhong's ceremonial hall: unlike rigid northern imperial palaces that used strict Manchu-Han court motifs, Suzhou craftspeople blended playful Jiangnan landscape vignettes and silk-brocade patterns right alongside the Taiping dragon emblems.",
+      "family_kid_hook_en": "Play history detective in the courtyard between the new museum and the old palace: find the twisted wisteria vine climbing the wooden trellis—its parent plant right next door was planted by a famous artist nearly five hundred years ago!",
+      "photo_spot_tip_en": "Stand inside the transition courtyard where dark Qing upturned eaves of Prince Zhong's Mansion overlap crisp white geometric wall edges of I. M. Pei's museum for a striking old-meets-new frame.",
+      "applicability": {
+        "who": "All Suzhou Museum visitors; Prince Zhong's Mansion is integrated into the eastern exit sequence of the Main Branch.",
+        "when": "Tuesday through Sunday during official Suzhou Museum visiting periods; April brings cascading purple blossoms on the Wen Zhengming grafted wisteria.",
+        "conditions": [
+          "Reservations are NOT included; entry to Prince Zhong's Mansion is included inside your official FREE Suzhou Museum Main Branch visit.",
+          "Follow posted one-way exit routing from Prince Zhong's Mansion out toward Dongbei Street and Pingjiang Road."
+        ],
+        "limitations": [
+          "Original nineteenth-century painted beams are sensitive to humidity and flash; appreciate them with natural gallery light and no flash photography."
+        ]
+      },
+      "official_sources": [
+        "https://www.szmuseum.com/",
+        "https://www.szmuseum.com/En/Home/Index",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/",
+          "publisher": "Suzhou Museum Official Website",
+          "tier": "S1",
+          "excerpt": "Official portal of Suzhou Museum covering I. M. Pei's Main Branch architecture, Treasures of Wu collections, and Prince Zhong's Mansion."
+        },
+        {
+          "url": "https://www.szmuseum.com/En/Home/Index",
+          "publisher": "Suzhou Museum Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official English museum overview featuring I. M. Pei's 2006 modernist design, central courtyard rockery, and signature Five Dynasties and Song treasures."
+        },
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Culture, Radio, Television and Tourism",
+          "tier": "S1",
+          "excerpt": "Official cultural heritage directory documenting Suzhou's historic relics, pagodas, and protected architecture."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.pingjiang_suzhou_museum.05_pingjiang_double_chessboard",
+      "waypoint_id": "wp_su_ps_05",
+      "tour_id": "tour_su_pingjiang_suzhou_museum",
+      "domain": "audio_guides",
+      "subtopic": "song_dynasty_canal_grid",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 5,
+      "place_id": "pl_su_pingjiang_road",
+      "candidate_place_id": null,
+      "title_zh": "平江路北段：1229年《平江图》活态延续的“水陆并行”双棋盘",
+      "title_en": "Pingjiang Road North Canal: Living 1229 Song Double-Chessboard Grid",
+      "summary_zh": "步入116.5公顷平江历史文化街区北段，踏上古石桥俯瞰水陆并行、河街相邻的双棋盘格局，对照1229年南宋石刻《平江图》原貌。",
+      "summary_en": "Walk onto Pingjiang Road's northern canal promenade to see how its parallel waterways and flagstone lanes mirror the 1229 Song dynasty stone-engraved Pingjiang Map.",
+      "coordinates": {
+        "lat": 31.31525,
+        "lng": 120.62981,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10281548"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "离开苏州博物馆南行进入平江路北段，缓步踏上河道石桥中段，顺着笔直南延的平江河与西岸青石板路望去，观察水街并行、桥巷交错的古城肌理。",
+      "walking_cue_en": "Walk south from Suzhou Museum onto the northern stretch of Pingjiang Road, pause atop one of the arched granite footbridges, and look straight south down the ruler-straight canal paired with its flagstone walkway.",
+      "script_en": "Step up onto the arched granite stones of this bridge and look straight down the arrow-straight ribbon of emerald water below. Welcome to Pingjiang Road, the luminous spine of Suzhou's one-hundred-sixteen-point-five-hectare Pingjiang Historic District—and one of the rarest urban time capsules anywhere on Earth. Do not think of this canal as quaint retro theming. You are standing inside a city map carved into granite nearly eight hundred years ago! In 1229, during the Southern Song dynasty, when Suzhou bore the proud official name Pingjiang Prefecture, local officials commissioned a monumental stone stele known as the Pingjiang Tu—the Pingjiang Map. When modern urban historians overlay satellite photography of Pingjiang Road directly onto that 1229 stone engraving, the canals, humped bridges, and fishbone side lanes align almost millimeter for millimeter. Chinese architectural scholars celebrate this design as the water-and-land double chessboard—shuilu bingxing, hejie xianglin. Look how cleanly it works: every main paved street runs shoulder to shoulder with a parallel canal, crossed at regular intervals by slender east-west alleys and arched bridges. Linked directly into the UNESCO-listed Grand Canal trade network, these waterways functioned as medieval Suzhou's freight highways, allowing rice barges, silk skiffs, and stone boats to glide right beneath merchants' eaves while pedestrians strolled dry-shod along the stone bank. Notice the modest human scale all around you: two-story whitewashed houses, dark clay roofs, hanging lanterns, and residents still watering potted greenery beside wooden shutters. Step down from the bridge and follow the smooth granite flagstones southward; listen closely, because Suzhou's oldest melodies are already drifting toward you across the water.",
+      "script_zh": "请轻轻踏上平江路北段这座青石小桥，凭栏向南纵览那条笔直舒展的碧绿河道——欢迎走进占地一百一十六点五公顷、被誉为姑苏古城活化石的平江历史文化街区。千万别把眼前的粉墙黛瓦当成仿古布景，你此刻双脚所踏的，是一张刻在八百年前石头上的真实城市蓝图！公元一二二九年、南宋绍定二年，当时的苏州名为平江府，地方官府将整座城池的河道、桥梁与坊巷精细镌刻于巨型石碑之上，留下举世闻名的《平江图》。令人震撼的是，当代城市规划学者将今天平江路片区的航拍影像与那块一二二九年石碑逐一叠合，发现平江河、横巷与石桥的骨架竟然几乎丝毫不差！中国建筑史学家将这种天才规划称为水陆并行、河街相邻的双棋盘格局：纵横交错的运河水网紧贴青石街道并行伸展，并与列入世界文化遗产的中国大运河血脉相通。数百年前，满载江南丝绸、太湖石料与稻米的木船顺河直抵家门，而行人则从容漫步在岸边石板街市上。看看身旁低矮亲切的二层粉墙民居与垂柳驳岸，原住民依然在此晒太阳、沏清茶。请走下石桥继续向南缓行，侧耳倾听，水面之上已经飘来吴地最动人的弦歌雅韵。",
+      "insider_fact_or_story_en": "Look closely at the worn, slightly concave granite slabs paving Pingjiang Road: centuries of wooden wheelbarrow wheels and footsteps have polished the central stones smooth, while traditional drainage channels quietly slip rainwater straight back into the canal.",
+      "family_kid_hook_en": "Look down from the stone bridge at the narrow canal right next to the walking street—nearly eight hundred years ago, boats used this canal like a liquid cargo road right beside the sidewalk!",
+      "photo_spot_tip_en": "Stand dead-center atop a northern granite bridge in soft morning light to align the straight green canal, wooden rowing boats, whitewashed waterside walls, and overhanging willow fronds into a deep vanishing point.",
+      "applicability": {
+        "who": "All visitors; Pingjiang Road is a free open-access historic pedestrian district.",
+        "when": "Year-round; early morning or twilight lantern-lit evenings provide the calmest, most atmospheric canal strolls.",
+        "conditions": [
+          "Pingjiang Road historic street is free and open-access; optional canal boat rides or shops are separate on-site choices.",
+          "Watch your step on arched granite bridges and damp stone paving."
+        ],
+        "limitations": [
+          "Midday and weekend pedestrian volume along the main Pingjiang promenade can be lively; ducking briefly into adjacent side lanes restores instant quiet."
+        ]
+      },
+      "official_sources": [
+        "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml",
+        "https://whc.unesco.org/en/list/1443/",
+        "https://ich.unesco.org/en/RL/sericulture-and-silk-craftsmanship-of-china-00197"
+      ],
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml",
+          "publisher": "Suzhou Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official profile of the 116.5-hectare Pingjiang Historic District, preserving the 1229 Song Pingjiang Map double-chessboard water-and-lane urban grid."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1443/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "The Grand Canal (inscribed 2014), documenting Suzhou's historic waterways and Pingjiang canal-and-lane urban fabric."
+        },
+        {
+          "url": "https://ich.unesco.org/en/RL/sericulture-and-silk-craftsmanship-of-china-00197",
+          "publisher": "UNESCO Intangible Cultural Heritage",
+          "tier": "S1",
+          "excerpt": "Sericulture and Silk Craftsmanship of China, highlighting the Jiangnan silk economy that sustained Suzhou's canals, merchant mansions, and artisans."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.pingjiang_suzhou_museum.06_pingtan_kunqu_soundscape",
+      "waypoint_id": "wp_su_ps_06",
+      "tour_id": "tour_su_pingjiang_suzhou_museum",
+      "domain": "audio_guides",
+      "subtopic": "pingtan_and_kunqu_heritage",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 6,
+      "place_id": "pl_su_suzhou_pingjiang_stage",
+      "candidate_place_id": null,
+      "title_zh": "琵琶三弦与水磨腔：平江河畔的苏州评弹与昆曲声景",
+      "title_en": "Pingtan & Kunqu Soundscape along Pingjiang Canal",
+      "summary_zh": "驻足平江河畔大儒巷与传统书场茶楼间，聆听琵琶三弦伴奏的吴侬软语苏州评弹，与入选联合国非遗的昆曲水磨腔隔水共鸣。",
+      "summary_en": "Pause along the Pingjiang teahouses and Daru Lane stages to decode two Wu-dialect acoustic treasures: UNESCO-listed Kunqu Opera and intimate Suzhou Pingtan balladry.",
+      "coordinates": {
+        "lat": 31.3151,
+        "lng": 120.63159,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10891607"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "沿平江路行至大儒巷口及周边传统评弹茶楼、平江文化中心剧场一带，放慢步速站在河岸或木门窗外侧耳静听，感受琵琶、三弦与竹笛飘过水面的声景。",
+      "walking_cue_en": "Slow down near Daru Lane, the Pingjiang Cultural Centre theatre, and the wooden canal-side teahouses along Pingjiang Road, pausing beside the water to listen for plucked strings and bamboo flute drifting through lattice windows.",
+      "script_en": "Slow down right here near Daru Lane and shift your attention from your eyes to your ears. You are standing inside one of China's most enchanting living soundscapes, where the smooth canal water acts like an acoustic mirror carrying centuries-old melodies straight out through wooden teahouse shutters. Listen carefully for two distinct jewels of Suzhou's Wu-dialect performing tradition. The first is Kunqu Opera—honored as the mother of a hundred Chinese operas, proclaimed by UNESCO in 2001 and inscribed on the Representative List of Intangible Cultural Heritage in 2008. Born in the Suzhou-Kunshan region and refined in the sixteenth century by Ming master Wei Liangfu, Kunqu is famed for its shuimoqiang—literally water-polished melody—vocal lines rubbed as silky smooth as river jade, floating effortlessly over a horizontal bamboo flute while silk water-sleeves trace slow calligraphic arcs through the air. Listen again, and you may hear a crisper, more intimate rhythm: the pear-shaped four-stringed pipa weaving tightly with the bright, woody pluck of a three-stringed sanxian. That is Suzhou Pingtan, the beloved storytelling-and-ballad art sung in velvety Suzhou dialect, Wunong ruanyu. Inside a traditional bookhouse teahouse, just two artists seated behind a small wooden table—often in silk robes and qipao—alternate sparkling comic dialogue with lyrical sung tales of scholars, heroines, and historical drama, shifting instantaneously from storyteller to character with a single flick of a folding fan. If time allows, stepping into a Pingtan teahouse or theatre performance for a cup of Biluochun green tea is a quintessential Suzhou ritual—remember such optional tickets or tea seats are separate on-site choices.",
+      "script_zh": "行至平江路大儒巷口与传统书场茶楼一带，请把感官从眼睛温柔交给耳朵。此刻你正穿行于中国最迷人的活态传统声景之中，静谧河面如同一张天然声学镜面，将木格花窗内流淌而出的丝竹雅乐与吴地软语轻轻托起，飘送至每一座小桥石阶。细心分辨，这里交织着吴地表演艺术最负盛名的两颗明珠。其一是被尊为百戏之母的昆曲——于二零零一年获联合国教科文组织列为非遗代表作、二零零八年正式列入人类非遗名录。昆曲发源于苏州昆山一带，经明代音乐家魏良辅潜心革新，锻造出婉转缠绵、字清腔纯的水磨腔，恰如玉石经清水细细打磨，伴着清越曲笛与翩跹水袖，把《牡丹亭》等古典诗剧演成流动的画卷。再侧耳一听，若传来清脆叮咚的琵琶与低沉灵动的三弦应和之声，那便是地道的苏州评弹。传统书场里，两位身穿素雅长衫旗袍的艺人端坐小方桌后，以甜糯柔和的吴侬软语说噱弹唱，一把折扇轻摇、醒木微拍，顷刻间在说书人与剧中千面角色间自由穿梭。游览之余，若想推门而入，泡一杯清茶现场静听一折评弹或昆曲，不妨现场向正规剧场茶楼核实当日节目与茶座安排。",
+      "insider_fact_or_story_en": "Watch a Suzhou Pingtan artist's folding fan and small wooden clapper (xingmu) closely: in traditional storytelling, that single fan instantly becomes a sword, a calligraphy brush, a boat oar, or a shy young woman's sleeve without a single stage prop.",
+      "family_kid_hook_en": "Stop beside the canal and close your eyes for ten seconds—can you tell apart the bright plucking sound of the pear-shaped pipa lute from the airy notes of a bamboo flute?",
+      "photo_spot_tip_en": "Capture the warm evening glow of timber teahouse lattice windows reflecting vertically in Pingjiang Canal near Daru Lane, framing wooden signage and hanging lanterns above the dark rippling water.",
+      "applicability": {
+        "who": "All visitors interested in UNESCO Intangible Cultural Heritage, music, and traditional Jiangnan teahouse culture.",
+        "when": "Year-round; afternoon and early evening are prime hours when traditional Pingtan teahouses and local stages hold performances.",
+        "conditions": [
+          "Strolling Pingjiang Road is free; optional admission to Pingtan teahouses or Kunqu theatre performances is paid separately on-site.",
+          "Maintain quiet outside active performance windows and respect performers' indoor recording policies."
+        ],
+        "limitations": [
+          "Live performance schedules, repertoire, and seating availability vary daily by venue; verify directly at official theatre or teahouse counters."
+        ]
+      },
+      "official_sources": [
+        "https://ich.unesco.org/en/RL/kun-qu-opera-00004",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/yccg/list_tt.shtml",
+        "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://ich.unesco.org/en/RL/kun-qu-opera-00004",
+          "publisher": "UNESCO Intangible Cultural Heritage",
+          "tier": "S1",
+          "excerpt": "Kun Qu Opera (proclaimed 2001, inscribed 2008), highlighting its Suzhou-Kunshan origin, poetic lyrics, and flowing water-polished vocal tradition."
+        },
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yccg/list_tt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Culture, Radio, Television and Tourism",
+          "tier": "S1",
+          "excerpt": "Official performance venues directory covering Suzhou Pingtan and Kunqu cultural stages."
+        },
+        {
+          "url": "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml",
+          "publisher": "Suzhou Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official profile of the 116.5-hectare Pingjiang Historic District, preserving the 1229 Song Pingjiang Map double-chessboard water-and-lane urban grid."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.pingjiang_suzhou_museum.07_water_gates_back_alleys",
+      "waypoint_id": "wp_su_ps_07",
+      "tour_id": "tour_su_pingjiang_suzhou_museum",
+      "domain": "audio_guides",
+      "subtopic": "vernacular_canal_dwellings",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 7,
+      "place_id": "pl_su_pingjiang_road",
+      "candidate_place_id": null,
+      "title_zh": "悬桥巷、丁香巷与“前街后河”的枕河民居智慧",
+      "title_en": "Xuanqiao & Dingxiang Alleys: Water Gates, Mooring Rings & Fire Walls",
+      "summary_zh": "拐入幽深古巷悬桥巷与丁香巷，近观石驳岸系船石、河埠码头、砖雕门楼与高耸马头防火墙，读懂“前街后河”枕河民居的实用智慧。",
+      "summary_en": "Slip into Xuanqiao and Dingxiang alleys to inspect granite boat-landing water steps, carved mooring rings, brick gatehouses, and stepped horse-head fire walls.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "从热闹的平江路主街向两侧拐入悬桥巷与丁香巷，先沿水岸石坎寻找嵌在花岗岩中的石阶河埠与系船石孔，再抬头细看层叠起伏的马头墙与古宅砖雕门楼。",
+      "walking_cue_en": "Turn off the lively Pingjiang promenade into tranquil Xuanqiao Alley and narrow Dingxiang Alley, inspecting the granite water steps and carved mooring rings along the canal edge before looking up at stepped fire walls and carved brick gatehouses.",
+      "script_en": "Take twenty steps off the busy main canal promenade into Xuanqiao Alley—Hanging Bridge Alley—or slender Dingxiang Alley, Lilac Alley, and feel the centuries close gently around you. If Pingjiang Road is the district's lively stage, these quiet east-west fishbone lanes are its beating domestic heart, once home to renowned Ming and Qing scholar-collector families. Here you can read the brilliant everyday engineering of traditional Suzhou water-town architecture, summed up in four characters: qianjie houhe—front street, back river. Walk back to any canal-side edge and look straight down at the vertical granite embankment. Notice the narrow flights of stone steps called hebu, water landings, dipping directly into the green canal, paired with sturdy stone loops carved flush into the rock called xichuanshi—boat-mooring rings. For centuries, well-to-do Suzhou courtyards operated two distinct fronts: formal guests arrived by sedan chair at the paved street gate in front, while the rear water gate opened directly onto Grand Canal feeder boats delivering fresh fish, firewood, rice, and woven silk bolts right to the kitchen steps! Now tilt your gaze upward where whitewashed gables slice the sky in bold stepped stairways. Those dramatic silhouettes are matouqiang—horse-head walls, or wind-and-fire walls. In tightly packed timber neighborhoods where one stray hearth spark could devour an entire block, those raised masonry firewalls literally stopped flames from jumping rooftop to rooftop while shielding eaves from summer typhoons. Notice too the understated grey brick gatehouses tucked along Xuanqiao Alley: modest on the street, hiding layered gardens and finely carved brick friezes within.",
+      "script_zh": "请从游人如织的平江路主街轻轻一拐，走进两侧幽静深邃的悬桥巷与丁香巷，喧嚣瞬间退潮，八百年的姑苏日常就在青石砖墙间悄然浮现。悬桥巷曾是明清名门望族与藏书大家聚居之所，窄窄的丁香巷则自带江南雨巷般的诗意幽深，这里是读懂苏州枕河民居实用智慧的露天建筑博物馆。先回到河岸石坎边俯身细看：顺着青石驳岸直插水面的狭长石阶，叫作河埠头，一旁花岗岩条石上镂空雕出的石孔则是系船石。这就是苏州人代代相传的前街后河生活哲学：前门临着整洁青石小巷，供宾客乘轿步行来往；后门紧贴运河支流，清晨菜农、柴船与丝绸商贩直接摇橹停靠在自家后院水门，把大运河的丰饶物产无缝送进灶台与货栈。现在请你抬起头，望向层层叠叠、高低错落如阶梯般刺向蓝天的白色山墙——它们叫作马头墙，学名封火墙。在木构房屋鳞次栉比的古城巷陌里，这些高出屋脊的砖砌山墙绝非只为好看，一旦邻舍失火，它便能牢牢阻断火舌借风蔓延，顺便勾勒出江南最具辨识度的黑白天际线。巷壁间低调的砖雕门楼同样耐人寻味：外观素朴含蓄，门内却往往藏着几进雕梁画栋的深宅雅院。",
+      "insider_fact_or_story_en": "Look closely at the stone mooring holes carved straight through monolithic granite embankment blocks: builders cut a smooth vertical groove beside each ring so wet hemp boat ropes could loop effortlessly without snapping against sharp stone edges.",
+      "family_kid_hook_en": "Go on a back-alley treasure hunt: first spot a stone staircase leading right into the canal water, then look way up at the rooftops to find stepped white 'horse-head' walls shaped like giant staircases in the sky!",
+      "photo_spot_tip_en": "Step inside narrow Dingxiang Alley and frame a vertical portrait upward along the weathered whitewashed walls so repeating stepped black-trimmed horse-head fire walls slice dramatically against a bright ribbon of sky.",
+      "applicability": {
+        "who": "All visitors exploring Pingjiang Historic District; an intimate architectural detour steps from the main canal.",
+        "when": "Year-round; gentle morning rain makes the dark roof tiles, wet stone slabs, and mossy mooring steps glow with classic Jiangnan atmosphere.",
+        "conditions": [
+          "Open-access residential alleys—keep voices gentle and respect private doorways and residents' daily privacy.",
+          "Do not enter uninvited private courtyards."
+        ],
+        "limitations": [
+          "Narrow side alleys have occasional uneven historic flagstones and passing local bicycles or e-bikes; stay attentive near blind corners."
+        ]
+      },
+      "official_sources": [
+        "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml",
+        "https://whc.unesco.org/en/list/1443/",
+        "https://ich.unesco.org/en/RL/sericulture-and-silk-craftsmanship-of-china-00197"
+      ],
+      "sources": [
+        {
+          "url": "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml",
+          "publisher": "Suzhou Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official profile of the 116.5-hectare Pingjiang Historic District, preserving the 1229 Song Pingjiang Map double-chessboard water-and-lane urban grid."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1443/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "The Grand Canal (inscribed 2014), documenting Suzhou's historic waterways and Pingjiang canal-and-lane urban fabric."
+        },
+        {
+          "url": "https://ich.unesco.org/en/RL/sericulture-and-silk-craftsmanship-of-china-00197",
+          "publisher": "UNESCO Intangible Cultural Heritage",
+          "tier": "S1",
+          "excerpt": "Sericulture and Silk Craftsmanship of China, highlighting the Jiangnan silk economy that sustained Suzhou's canals, merchant mansions, and artisans."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.pingjiang_suzhou_museum.08_couples_retreat_garden",
+      "waypoint_id": "wp_su_ps_08",
+      "tour_id": "tour_su_pingjiang_suzhou_museum",
+      "domain": "audio_guides",
+      "subtopic": "unesco_couples_garden",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 8,
+      "place_id": "pl_su_ouyuan",
+      "candidate_place_id": null,
+      "title_zh": "耦园：三面临水、一宅两园的晚清伉俪隐居典范",
+      "title_en": "Couple's Retreat Garden (Ouyuan): 1874 Romance & Yellow-Stone Cliff",
+      "summary_zh": "探访平江东隅世界遗产耦园，领略三面临水、一宅两园的独特格局，聆听1874年沈秉成与严永华伉俪佳话，仰望城曲草堂前峻峭黄石假山。",
+      "summary_en": "Discover UNESCO-listed Couple's Retreat Garden off Pingjiang Road—built in 1874 by Shen Bingcheng and Yan Yonghua, encircled by canals on three sides with a dramatic yellow-stone cliff.",
+      "coordinates": {
+        "lat": 31.318306,
+        "lng": 120.634528,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q3372384"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "由平江路东侧穿过小新桥巷抵达仓街畔的耦园门前，留意其三面环河、自带东西双水码头的罕见选址，入园后重点驻足东园城曲草堂与雄浑黄石假山前。",
+      "walking_cue_en": "Walk east off Pingjiang Road along Xiaoxinqiao Lane to the entrance of Couple's Retreat Garden (Ouyuan), noting the canals wrapping three sides of its walls; if entering, head directly to the East Garden's yellow-stone cliff before City-Corner Grass Hut.",
+      "script_en": "Follow Xiaoxinqiao Lane to the quiet eastern fringe of the Pingjiang district and arrive at Suzhou's most romantic UNESCO World Heritage sanctuary: Ouyuan, the Couple's Retreat Garden, added to the World Heritage List in 2000. Pause before the entrance and notice a geographical marvel unmatched by any other World Heritage garden in Suzhou: canals embrace these whitewashed walls on three full sides! In imperial times, the household maintained private stone boat landings on both its eastern and western flanks, allowing visitors to glide straight up to the garden threshold by wooden oar-boat. Even the name Ouyuan carries an irresistible double meaning in Chinese. Architecturally, ou means a pair—referring to its symmetrical one-residence, two-gardens plan, where a central mansion sits tucked snugly between an East Garden and a West Garden. Poetically, ou also means a devoted couple cultivating side by side. In 1874, retired official Shen Bingcheng, recovering from personal loss and bureaucratic exhaustion, rebuilt this earlier Qing estate together with his gifted poet-painter wife, Yan Yonghua. For eight luminous years they composed verses, painted orchids, and hosted literary friends here, immortalized by the couplet carved inside: a devoted couple dwells in Couple's Garden; within a bend of the city wall rises a citadel of poetry. If you choose to step inside—admission is separate on-site—do not miss the East Garden's breathtaking masterpiece: Suzhou's finest surviving Yellow-Stone Cliff Rockery, rising sheer and muscular like an alpine gorge right in front of City-Corner Grass Hut, contrasting sharply with delicate grey Lake Tai rocks elsewhere in town.",
+      "script_zh": "顺着小新桥巷向东穿行至平江片区东缘，一座宛如水墨情诗般的世界文化遗产名园静候于水岸拐角——公元两千年增补列入《世界遗产名录》的耦园。跨进门槛前，不妨先细赏它冠绝苏州众名园的罕见选址：整座园林东、南、北三面临水，旧时东西两翼更自带私家河埠码头，宾客可乘摇橹小舟悠然泊于粉墙之下，宛若漂浮于运河怀抱中的世外仙洲。耦园之名藏着令人会心一笑的双关雅意。从建筑格局看，耦即成双，指居中住宅左右对称并置东西两园的一宅两园奇构；从人生情致看，耦又谐音佳偶，深藏伉俪归隐偕老、耕读相伴之志。清同治十三年，也就是一八七四年，卸任归休的沈秉成与才情出众的诗画女史严永华携手买下早年涉园旧址，精心重修，在此吟诗作画、种花品茗、相濡以沫度过八载神仙眷侣岁月。园内名联耦园住佳耦，城曲筑诗城，正是这段江南佳话最美的注脚。若你选择现场另行购票入园，切莫错过东园城曲草堂前那座雄浑峻峭的黄石假山——造园家摒弃玲珑孔洞的太湖石，改以棱角分明的叠层黄石绝壁劈出高山幽谷与险峻绝壑，堪称苏州古典园林黄石叠山的不朽巅峰。",
+      "insider_fact_or_story_en": "Look closely at the geological contrast if you visit both Humble Administrator's Garden and Ouyuan: while Taihu limestone relies on water-worn holes and slender grace, Ouyuan's East Garden yellow-stone cliff uses crisp rectangular fracture planes to mimic the monumental brush-strokes of Northern Song mountain painters.",
+      "family_kid_hook_en": "Spot the clever secret in this garden's name: it sits like an island hugged by canals on three sides, and it has TWO separate gardens—an East one and a West one—just like a matching pair!",
+      "photo_spot_tip_en": "From the low arched stone bridge outside Ouyuan's eastern canal wall—or from the terrace of City-Corner Grass Hut inside—capture the golden-ochre rockery crags mirrored beside dark eaves and trailing ivy.",
+      "applicability": {
+        "who": "All visitors; exterior canal setting is visible freely from Xiaoxinqiao Lane, while interior gardens require separate on-site or official garden admission.",
+        "when": "Year-round; confirm seasonal opening hours directly on official Suzhou Gardens notices.",
+        "conditions": [
+          "Admission tickets to Ouyuan are NOT included in this audio guide and are paid separately via official Suzhou Gardens channels if entering.",
+          "Stay on designated rockery steps inside the East Garden yellow-stone gorge."
+        ],
+        "limitations": [
+          "The compact yellow-stone cliff paths inside Ouyuan include narrow stone steps that may be challenging for wheelchairs or strollers."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/813/",
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/202509/b6e90b58ee1947fe9282ad5d7ecdae08.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/813/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Classical Gardens of Suzhou (inscribed 1997, extended 2000), recognizing Humble Administrator's Garden and Couple's Retreat Garden as masterpieces of Chinese landscape garden design."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/202509/b6e90b58ee1947fe9282ad5d7ecdae08.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official World Heritage profile of Couple's Retreat Garden (Ouyuan), detailing its 1874 reconstruction by Shen Bingcheng and Yan Yonghua, canals on three sides, and yellow-stone cliff rockery."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official seasonal opening hours schedule for municipal classical gardens in Suzhou."
+        },
+        {
+          "url": "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Landscape Architecture and Greenery",
+          "tier": "S1",
+          "excerpt": "Official admission fee standards and real-name booking notices for Suzhou classical gardens."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.suzhou.pingjiang_suzhou_museum.09_shuangta_living_gusu",
+      "waypoint_id": "wp_su_ps_09",
+      "tour_id": "tour_su_pingjiang_suzhou_museum",
+      "domain": "audio_guides",
+      "subtopic": "song_twin_pagodas_living_quarter",
+      "city": "suzhou",
+      "cities": [
+        "suzhou"
+      ],
+      "order": 9,
+      "place_id": "pl_su_shuangta_market_shop",
+      "candidate_place_id": null,
+      "title_zh": "双塔遗韵与姑苏烟火：从宋代双塔到当代平江生活剧场",
+      "title_en": "Twin Pagodas of Luohan Temple & Shuangta Living Quarter Finale",
+      "summary_zh": "步入定慧寺巷收官之旅，仰望公元982年北宋砖构“兄弟双塔”如双笔指天，转身融入双塔市集鲜活的当代姑苏人间烟火。",
+      "summary_en": "End your walk in Dinghuisi Lane beneath the 982 CE Northern Song Twin Pagodas of Luohan Temple, then step straight into the vibrant neighborhood craft life of Shuangta Market.",
+      "coordinates": {
+        "lat": 31.308861,
+        "lng": 120.629667,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q15926455"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 118,
+      "walking_cue_zh": "沿平江路南下转入定慧寺巷，先于罗汉院双塔遗址前仰望并峙千年的北宋八角砖塔与正殿石柱遗构，再迈步走入咫尺之遥的双塔市集感受当代姑苏烟火。",
+      "walking_cue_en": "Follow Pingjiang Road south into Dinghuisi Lane, pause before the twin octagonal Northern Song pagodas and carved stone hall pillars of Luohan Temple, then step just around the corner into revitalized Shuangta Market.",
+      "script_en": "Walk south into leafy Dinghuisi Lane and lift your eyes above the grey courtyard roofs for an unforgettable finale. Standing shoulder to shoulder scarcely twenty meters apart rise two slender, nearly identical seven-story octagonal brick towers: the Twin Pagodas of Luohan Temple, Shuangta. Built in 982 during the early Northern Song dynasty by local brothers Wang Wenhan and Wang Wenqian, they form China's rare surviving pair of brother pagodas—more than a thousand years old and still piercing the Gusu sky without losing their poise. Study their delicate brick craftsmanship: Song builders carved miniature wooden-style brackets, curved eaves, and arched niches directly out of fired clay, crowning each spire with tall iron finials so crisp that generations of Suzhou scholars affectionately called them Twin Calligraphy Brushes, celebrating the city's unmatched literary pedigree. Right beside the pagodas stand the weathered carved stone pillars and lotus bases of the vanished Northern Song main temple hall, anchoring a millennium of Buddhist memory in quiet sunshine. Now turn a single corner and watch Suzhou pull off its greatest magic trick of all. Just steps from thousand-year-old masonry hums Shuangta Market—once an ordinary neighborhood wet market, thoughtfully renewed into a joyful community living room where grandmothers buying fresh lotus root mingle effortlessly with pastry makers, craft bookshops, local coffee roasters, and neighborhood music. Pause here with a warm Suzhou snack and reflect on the luminous arc you have walked today: from I. M. Pei's modernist stone mountain and Five Dynasties celadon to the 1229 Song canal grid, Pingtan strings, Couple's Retreat Garden, and this living Song-to-present neighborhood. Suzhou is not a museum frozen behind glass—it is a two-thousand-five-hundred-year-old water city still warmly alive.",
+      "script_zh": "循着平江路南下拐入绿荫掩映的定慧寺巷，请你抬起头，迎接今天漫步旅程最动人的终章——并峙苍穹千余年的罗汉院双塔。这两座相距仅二十余米的七层八角仿木楼阁式砖塔，建于北宋太平兴国七年，也就是公元九八二年，由苏州当地王氏兄弟捐资合建，是中国古建史上罕见保存至今的兄弟双塔。细细仰望塔身，宋代工匠以青砖精巧仿造出木构斗拱、柔和飞檐与拱券佛龛，塔顶高耸秀挺的铁刹宛如两支蘸饱江南灵气的巨型毛笔直指蓝天，历代苏州士子因此引以为傲地称它为双笔峰，寄托姑苏文风鼎盛的千年文脉。双塔身旁，北宋正殿遗址的巨型石柱、须弥座与浮雕残构依然静立晴空之下，默默诉说着古刹往昔的庄严辉煌。此刻轻轻转过巷角，一步便跌入欢声笑语交织的双塔市集。这里由老街坊菜场巧妙更新而成，提篮买鲜藕的苏州阿婆，与苏式糕团铺、手作茶饮、社区小书店与微舞台自然相融，毫无隔阂。从贝聿铭的现代片石假山、五代秘色瓷与忠王府古藤，走到一二二九年水陆双棋盘、评弹昆曲与宋代双塔下的日常烟火，你会恍然懂得：苏州最了不起的奇迹，是两千五百年的诗意古城，至今仍在温柔跳动。",
+      "insider_fact_or_story_en": "Step closely around the open-air stone ruins standing beside the 982 CE Twin Pagodas: the standing carved granite pillars, lotus-petal pedestals, and stone architraves preserve rare original Northern Song Buddhist hall masonry in situ.",
+      "family_kid_hook_en": "Look way up at the tall pointed iron tips atop the two ancient brick towers—old Suzhou students believed these twin pagodas looked like two giant magic writing brushes bringing good luck on exams!",
+      "photo_spot_tip_en": "Frame both Northern Song Twin Pagodas rising together above the quiet tiled roofs along Dinghuisi Lane in warm late-afternoon light, then step inside Shuangta Market for colorful candid shots of local Suzhou pastries and crafts.",
+      "applicability": {
+        "who": "All visitors concluding the Suzhou Museum & Pingjiang Road walking tour.",
+        "when": "Year-round; morning brings the liveliest neighborhood produce market energy, while late afternoon bathes the brick Twin Pagodas in warm amber light.",
+        "conditions": [
+          "Shuangta Market and Dinghuisi Lane are free open-access; entry inside the enclosed Twin Pagodas archaeological precinct requires a separate small on-site ticket.",
+          "Optional market food, tea, or craft purchases are separate on-site choices."
+        ],
+        "limitations": [
+          "Shuangta Market stalls and snack counters operate on individual daily schedules; confirm opening hours locally if visiting late in the evening."
+        ]
+      },
+      "official_sources": [
+        "https://www.gusu.gov.cn/gsq/fhgs/202604/a0e9605d52a849ee8163697e721823fb.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml",
+        "https://english.suzhou.gov.cn/szsenglish/szoldtown/202411/053d9780504b40b49ef016963baab237.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gusu.gov.cn/gsq/fhgs/202604/a0e9605d52a849ee8163697e721823fb.shtml",
+          "publisher": "Gusu District People's Government",
+          "tier": "S1",
+          "excerpt": "Official cultural profile of the Shuangta historic quarter, linking the 982 CE Northern Song Twin Pagodas of Luohan Temple with revitalized neighborhood market life."
+        },
+        {
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml",
+          "publisher": "Suzhou Municipal Bureau of Culture, Radio, Television and Tourism",
+          "tier": "S1",
+          "excerpt": "Official cultural heritage directory documenting Suzhou's historic relics, pagodas, and protected architecture."
+        },
+        {
+          "url": "https://english.suzhou.gov.cn/szsenglish/szoldtown/202411/053d9780504b40b49ef016963baab237.shtml",
+          "publisher": "Suzhou Municipal People's Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official heritage conservation record explaining Suzhou Old Town's strict 24-meter height limit protecting historic vistas such as Beisi Pagoda."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

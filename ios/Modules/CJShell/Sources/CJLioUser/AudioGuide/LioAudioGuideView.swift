@@ -124,7 +124,7 @@ private struct LioAudioGuideContentView: View {
     private var citySelector: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: LioTheme.Spacing.xs) {
-                ForEach(LioAudioGuideCity.allCases) { city in
+                ForEach(engine.availableCities) { city in
                     let isSelected = engine.selectedCity == city
                     Button {
                         engine.selectCity(city)
@@ -306,9 +306,7 @@ private struct LioAudioGuideContentView: View {
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
 
-            if stop.narrationLanguagePolicy == .bilingualMasterEnZh,
-               language != .english,
-               language != .chinese {
+            if stop.usesEnglishScriptFallback(for: language) {
                 HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
                     Image(systemName: "globe")
                         .foregroundStyle(LioTheme.porcelain)
@@ -382,24 +380,24 @@ private struct LioAudioGuideContentView: View {
             if accessible {
                 DisclosureGroup(isExpanded: $isScriptExpanded) {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                        Text(verbatim: stop.script.text(language))
+                        Text(verbatim: stop.script.text(stop.resolvedScriptLanguage(for: language)))
                             .font(.body)
                             .foregroundStyle(LioTheme.ink)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
-                        if let insider = stop.insiderStoryEN, !insider.isEmpty {
+                        if let insider = stop.insiderStory?.text(language) ?? stop.insiderStoryEN, !insider.isEmpty {
                             curatorialNoteCard(
                                 heading: LioAudioGuideData.insiderStoryHeading.text(language),
                                 bodyText: insider
                             )
                         }
-                        if let family = stop.familyKidHookEN, !family.isEmpty {
+                        if let family = stop.familyKidHook?.text(language) ?? stop.familyKidHookEN, !family.isEmpty {
                             curatorialNoteCard(
                                 heading: LioAudioGuideData.familyHookHeading.text(language),
                                 bodyText: family
                             )
                         }
-                        if let photo = stop.photoSpotTipEN, !photo.isEmpty {
+                        if let photo = stop.photoSpotTip?.text(language) ?? stop.photoSpotTipEN, !photo.isEmpty {
                             curatorialNoteCard(
                                 heading: LioAudioGuideData.photoTipHeading.text(language),
                                 bodyText: photo

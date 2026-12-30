@@ -1,0 +1,1434 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "audio-guide-w3-guilin",
+  "city": "guilin",
+  "city_zh": "桂林",
+  "city_en": "Guilin",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide created for Go2China. Li River cruise tickets, Yulong River bamboo raft tickets, bicycle/e-bike rentals, and scenic park admissions are NOT included, and zero third-party partner or commission links appear in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含漓江游船船票、遇龙河竹筏票、自行车租赁费及各景区门票，严格遵守商业中立原则，零合作返佣及第三方代理购票外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_gl_li_river_cruise",
+      "title_zh": "漓江精华游船：世界遗产喀斯特地貌与 20 元人民币实景讲解",
+      "title_en": "Li River Signature Cruise: UNESCO Karst Geology & 20-RMB View",
+      "subtitle_zh": "从桂林城徽象鼻山启幕，自磨盘山/竹江码头登船顺流南下百里画廊，沿草坪冠岩、杨堤雾雨、浪石古村、九马画山直抵黄布倒影 20 元人民币实景、千年兴坪与阳朔碧莲峰",
+      "subtitle_en": "Sail down Guilin's 83-km UNESCO South China Karst corridor from Elephant Trunk Hill and Mopanshan Pier past Yangdi, Nine-Horse Fresco Hill, the 20-RMB Yellow Cloth Shoal, and Xingping to Yangshuo.",
+      "primary_place_id": "pl_gl_exp_gl_li_river_main_cruise",
+      "official_only_venue": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含漓江游船官方船票、码头发车接驳费或冠岩等支线门票。象鼻山公园实行免费入园；漓江精华游船请务必通过桂林漓江景区官网（liriver.com.cn / ljjq.com）及官方实名渠道购票并携带护照原件。",
+      "ticket_notice_en": "Independent GPS audio guide only — Li River cruise boat tickets and pier transfers are NOT included, with zero reseller links. Elephant Trunk Hill park is free; purchase official Li River cruise tickets strictly via official administration channels (liriver.com.cn) with your original passport.",
+      "recommended_duration_min": 270,
+      "walking_distance_km": 2.0,
+      "mobility_mode": "river_cruise",
+      "difficulty": "easy",
+      "start_point_zh": "桂林象鼻山（行前序幕）及磨盘山 / 竹江客运港登船码头",
+      "start_point_en": "Elephant Trunk Hill Prelude & Mopanshan / Zhujiang Cruise Piers",
+      "end_point_zh": "阳朔碧莲峰下龙头山码头（漓江精华游船终点）",
+      "end_point_en": "Yangshuo Longtou Mountain Pier beneath Green Lotus Peak",
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1248/",
+        "https://www.liriver.com.cn/page/article/zxlj.jqdt/126",
+        "https://www.ljjq.com/",
+        "https://www.glljsh.com/post/13772.html"
+      ],
+      "city": "guilin",
+      "partner_links": false,
+      "ticket_included": false,
+      "waypoint_count": 9,
+      "total_audio_sec": 979
+    },
+    {
+      "tour_id": "tour_gl_yangshuo_yulong",
+      "title_zh": "阳朔西街与遇龙河田园骑行：千年石板街、十里画廊与手撑竹筏",
+      "title_en": "Yangshuo West Street & Yulong River Cycling: Karst Paddies & Bamboo Rafts",
+      "subtitle_zh": "从 1400 年青石板阳朔西街与啤酒鱼文化启程，骑入峰林稻田交织的十里画廊、工农桥、大榕树与月亮山，再沿遇龙河无机动船生态绿道穿行旧县古村、遇龙桥与富里古桥",
+      "subtitle_en": "Pedal from 1,400-year-old West Street onto Ten-Mile Gallery's emerald karst plains past Gongnong Bridge, Ancient Banyan, and Moon Hill, looping along silent Yulong River rafts, Jiuxian Village, and Ming stone bridges.",
+      "primary_place_id": "pl_ys_yulong_river",
+      "official_only_venue": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含自行车/电动车租赁费、遇龙河竹筏漂流票或大榕树/月亮山景区门票。阳朔西街、十里画廊绿道、工农桥、旧县古村及遇龙桥/富里桥均为免费开放公共景观；遇龙河手工竹筏须通过官方平台（ysylh.cn）实名购票。",
+      "ticket_notice_en": "Independent GPS audio guide only — bicycle rentals, Yulong River bamboo raft tickets, and gated scenic park entries are NOT included, with zero partner links. West Street, Ten-Mile Gallery greenways, Gongnong Bridge, Jiuxian Village, and Ming bridges are free; book official bamboo rafts via ysylh.cn.",
+      "recommended_duration_min": 210,
+      "walking_distance_km": 14.5,
+      "mobility_mode": "cycling",
+      "difficulty": "easy",
+      "start_point_zh": "阳朔西街东口（蟠桃路与西街交汇处）",
+      "start_point_en": "Yangshuo West Street East Gate (Pantao Road Junction)",
+      "end_point_zh": "遇龙河上游明代遇龙桥与富里桥田园环线",
+      "end_point_en": "Ming-Era Yulong Bridge & Fuli Bridge Pastoral Loop",
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1248/",
+        "https://www.ysylh.cn/",
+        "https://www.ysylh.cn/reservation/",
+        "https://www.forestry.gov.cn/lyj/1/lcstly/20260317/663550.html"
+      ],
+      "city": "guilin",
+      "partner_links": false,
+      "ticket_included": false,
+      "waypoint_count": 9,
+      "total_audio_sec": 959
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.guilin.li_river_cruise.01_elephant_trunk_hill",
+      "waypoint_id": "wp_gl_lr_01",
+      "tour_id": "tour_gl_li_river_cruise",
+      "domain": "audio_guides",
+      "subtopic": "elephant_trunk_hill_karst_geology_prelude",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 1,
+      "place_id": "pl_gl_xiangbishan",
+      "candidate_place_id": null,
+      "title_zh": "象鼻山与桂林山水起点：为什么桂林甲天下？",
+      "title_en": "Elephant Trunk Hill & Guilin's 360-Million-Year Karst Prelude",
+      "summary_zh": "从桂林城徽象鼻山与水月洞启程，揭开三亿六千万年前泥盆纪海洋石灰岩经地壳抬升与季风溶蚀雕琢世界自然遗产桂林喀斯特的地质密码。",
+      "summary_en": "Begin at Guilin's emblem, Elephant Trunk Hill, to decode the 360-million-year marine limestone uplift and monsoon dissolution behind UNESCO South China Karst.",
+      "coordinates": {
+        "lat": 25.270453,
+        "lng": 110.292158,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q5359378"
+      },
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "站在桂林市区漓江与桃花江交汇处的象鼻山观景水岸（免费开放），面朝宛如巨象俯身饮江的天然石拱水月洞收听序幕。",
+      "walking_cue_en": "Stand along the free riverside promenade where the Taohua River meets the Li River, facing the massive natural limestone arch of Elephant Trunk Hill dipping straight into the water.",
+      "script_en": "Welcome to Guilin—the timeless poetic dreamscape that has shaped Chinese landscape painting for more than a thousand years! Before we board our riverboat south toward Yangshuo, pause beside Guilin's unmistakable city emblem where the gentle Taohua River joins the Li River: Elephant Trunk Hill. Look closely at how a massive curving arch of pure limestone—called Water Moon Cave—sweeps straight down into the emerald water like a giant elephant lowering its trunk for a drink, topped high on its back by the brick Ming-dynasty Puxian Pagoda resembling a jeweled saddle. Now ask yourself the ultimate geological mystery: why on Earth do thousands of bizarre, steep-sided stone spires sprout straight out of flat green fields here instead of normal sloping mountain ranges? Rewind roughly three hundred sixty million years to the Devonian Period! Back then, all of Guilin lay deep beneath a warm, ancient tropical sea where countless corals and marine shells piled up into limestone strata kilometers thick. Later tectonic collisions heaved that solid ocean floor high into the sky, fracturing it into vertical cracks. Then Guangxi's warm, abundant subtropical monsoon rains went to work: mildly acidic rainwater seeped down every fracture, slowly dissolving soluble calcium carbonate over millions of years until only steep, sculpted towers and honeycombed caves remained! That textbook geological showcase earned Guilin Karst inscription into the UNESCO World Heritage site South China Karst in June 2014. Keep that deep-time lens in mind as we head south to the river piers and set sail down the Li River's eighty-three-kilometer living ink-scroll.",
+      "script_zh": "欢迎来到千百年来定义了中国山水画审美意境的梦想之地——桂林！在南下登船畅游百里漓江之前，请先在漓江与桃花江交汇处，驻足凝望免费开放的桂林城徽——象鼻山。你看山体临水伸出的天然巨拱“水月洞”，宛如一头巨象俯身将长鼻深深探入碧波畅饮，山巅那座建于明代的砖结构普贤塔更恰似背上的华丽宝瓶。此刻不妨抛出一个最迷人的地质谜题：为什么世界上的山大多连绵起伏，唯独桂林的群峰像雨后春笋般陡峭笔直地拔地而起？把时钟拨回大约三亿六千万年前的泥盆纪吧！那时的桂林曾是一片温暖浩瀚的古海洋，亿万珊瑚与贝壳沉积成厚达数千米的纯净石灰岩；后来地壳运动将海底抬升成陆并挤压出纵横裂隙，紧接着广西充沛温热的亚热带季风降雨登场——微酸雨水亿万年如一日沿石缝向下溶蚀碳酸钙，最终雕琢出拔地奇峰与万千溶洞！正凭这套堪称教科书级的地貌奇观，桂林喀斯特于二零一四年六月列入联合国教科文组织《世界自然遗产》“中国南方喀斯特”。带着这副亿万年地质眼镜，让我们奔赴码头、启航百里漓江！",
+      "insider_fact_or_story_en": "Sculpted from 360-million-year-old Devonian marine limestone dissolved by warm monsoon rains, Guilin's iconic tower-and-cone karst joined UNESCO's South China Karst World Heritage Site in June 2014.",
+      "family_kid_hook_en": "Ask kids to look right through the round tunnel between the elephant's 'trunk' and its 'legs'—at night, the circle and its mirror reflection in the water look like a giant glowing full moon floating on the river!",
+      "photo_spot_tip_en": "Step down to the official viewing beach northeast of the hill in crisp morning light to capture the entire elephant silhouette, Water Moon Cave, and hilltop pagoda mirrored cleanly on calm water.",
+      "applicability": {
+        "who": "All Guilin visitors, geology enthusiasts, and families starting their Li River journey",
+        "when": "Elephant Trunk Hill Park is open daily and completely free; morning light avoids strong afternoon glare",
+        "conditions": [
+          "Free public park admission; ideal city-center prelude the afternoon before or morning of your Li River cruise",
+          "Flat riverside walkways connect easily from downtown Guilin hotels"
+        ],
+        "limitations": [
+          "Audio guide only; Li River signature cruises depart from Mopanshan or Zhujiang piers roughly 40 minutes south of downtown Guilin",
+          "Water levels vary seasonally; summer flood surges can briefly close low-lying waterside beaches"
+        ]
+      },
+      "official_sources": [
+        "https://www.glljsh.com/post/13772.html",
+        "https://www.glljsh.com/",
+        "https://whc.unesco.org/en/list/1248/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.glljsh.com/post/13772.html",
+          "publisher": "Guilin Two Rivers & Four Lakes / Elephant Trunk Hill Scenic Area",
+          "tier": "S1",
+          "excerpt": "Official scenic area announcement and visitor overview for Elephant Trunk Hill (Xiangbishan), Guilin's iconic landmark at the Li-Taohua river confluence."
+        },
+        {
+          "url": "https://www.glljsh.com/",
+          "publisher": "Guilin Two Rivers & Four Lakes / Elephant Trunk Hill Scenic Area",
+          "tier": "S1",
+          "excerpt": "Official 5A scenic portal covering Elephant Trunk Hill, Water Moon Cave, and Guilin's central waterfront ecology."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1248/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1248: South China Karst, including Phase II Guilin Karst (Lijiang Fengcong and Putao Fenglin sections, inscribed 2014)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.li_river_cruise.02_mopanshan_zhujiang_piers",
+      "waypoint_id": "wp_gl_lr_02",
+      "tour_id": "tour_gl_li_river_cruise",
+      "domain": "audio_guides",
+      "subtopic": "mopanshan_pier_fenglin_vs_fengcong",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 2,
+      "place_id": "pl_gl_exp_gl_li_river_main_cruise",
+      "candidate_place_id": null,
+      "title_zh": "磨盘山与竹江码头启航：百里画廊水路序幕",
+      "title_en": "Mopanshan & Zhujiang Piers: Setting Sail on the Karst Gallery",
+      "summary_zh": "从桂林南郊漓江官方客运港登船启航，学会用地理学家的眼光区分平川“峰林”与群峰簇拥“峰丛”，开启四小时顺流画卷。",
+      "summary_en": "Depart Mopanshan or Zhujiang Pier on Guilin's official Li River cruise, learning to distinguish flat-plain fenglin tower karst from clustered fengcong canyons ahead.",
+      "coordinates": null,
+      "trigger_radius_m": 120,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "在磨盘山码头（三星级游船）或竹江码头（四星级游船）登船离岸后，移步顶层露天甲板面向河道前方收听。",
+      "walking_cue_en": "Once your official cruise boat casts off from Mopanshan or Zhujiang Pier and clears the marina, step out onto the open upper viewing deck facing downstream.",
+      "script_en": "Feel the gentle hum of the hull as our cruise vessel casts off from Guilin's official southern passenger terminals—Mopanshan Pier for three-star vessels or nearby Zhujiang Pier for four-star cruises—gliding south down the eighty-three-kilometer emerald waterway connecting Guilin to Yangshuo! Over the next roughly four hours, you are sailing directly into the UNESCO-protected Lijiang Karst heartland—and here is the secret vocabulary that instantly turns you from casual sightseer into a karst connoisseur. Watch the horizon right now as we leave the wide valley behind: notice how individual steep limestone pillars stand separated from each other on flat, fertile plains of farmland and bamboo? Geologists worldwide actually borrowed the Chinese word for this dramatic scenery: fenglin—literally 'peak forest,' also called tower karst! In a little while, as the valley tightens and peaks begin crowding together like giant emerald ocean waves sharing connected rocky bases high above the river, you will witness the second world-famous form: fengcong—'peak clusters.' UNESCO inscribed Guilin specifically because nowhere else on Earth shows the seamless transition between fenglin and fengcong so purely! A quick practical deck tip before the cliffs close in: the open upper deck offers unbeatable 360-degree panoramas and gentle river air, so keep a hat, sunscreen, or light rain jacket handy—because as any local boatman will gladly tell you, light drifting mist and drizzle actually make the Li River look even MORE magically like a classical Chinese ink painting than harsh noon glare! Settle in by the railing as we curve smoothly toward Caoping and the underground river world of Crown Cave.",
+      "script_zh": "感受船身轻柔的引擎震动，我们的游船已从桂林南郊磨盘山（三星游船）或竹江（四星游船）官方客运港稳稳离岸，正式驶入连接桂林与阳朔、全长约八十三公里的漓江百里画廊！接下来的四小时顺流航程里，你将深入世界自然遗产核心腹地，而掌握两个中文原声地质术语，就能让你立刻像专业地质学家一样读懂眼前令人屏息的惊世山水。先看此时开阔的江谷两岸：一座座孤峰陡峭挺立在平坦稻田、乡间农舍与翠竹林之间，峰体彼此独立、互不相连，全球喀斯特地貌学界直接借用汉语称它为“峰林（Fenglin）”；再向前行，河谷骤然收窄，群峰肩并肩底座相连、如碧绿巨浪般层峦叠嶂，那便是另一绝世奇观“峰丛（Fengcong）”。联合国教科文组织正是看中桂林完整保留了从峰丛向峰林演化的无双谱系，才将其写入世界自然遗产名录！一条实用甲板贴士：顶层露天甲板视野三百六十度无遮挡，记得备好防晒帽或轻薄雨具——老船工常说“晴看倒影、雨看烟岚”，细雨轻雾里的漓江反倒比烈日下更添浓郁水墨仙气。扶稳栏杆，前方即将转入暗河纵横的草坪与冠岩峡谷。",
+      "insider_fact_or_story_en": "International karst scientists adopted the Chinese terms 'fenglin' (isolated tower-karst peaks rising from flat plains) and 'fengcong' (connected peak clusters)—the exact dual showcase inscribed by UNESCO in Guilin.",
+      "family_kid_hook_en": "Teach kids the two magic Chinese geology words—'fenglin' for lone mountain towers standing on flat fields, and 'fengcong' for mountain peaks huddled tightly together like dinosaur spines!",
+      "photo_spot_tip_en": "Head straight to the front or starboard upper deck right after departure to capture distant boats winding into layered blue-gray mountain silhouettes across the wide valley.",
+      "applicability": {
+        "who": "All Li River cruise passengers departing Guilin for Yangshuo",
+        "when": "Official morning cruises depart Mopanshan and Zhujiang piers daily (verify seasonal departure slots via liriver.com.cn)",
+        "conditions": [
+          "GPS reception on the open upper deck triggers waypoints accurately; use manual tap-to-play if seated inside the lower cabin",
+          "Bring original passport for official real-name pier boarding checks"
+        ],
+        "limitations": [
+          "Audio guide only; official Li River cruise boat tickets are NOT included",
+          "Low winter water levels or summer flood alerts occasionally adjust boarding piers or route segments per official administration notices"
+        ]
+      },
+      "official_sources": [
+        "https://www.liriver.com.cn/page/article/zxlj.jqdt/126",
+        "https://www.liriver.com.cn/page/article/zxlj.jqdt/130",
+        "https://whc.unesco.org/en/list/1248/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.liriver.com.cn/page/article/zxlj.jqdt/126",
+          "publisher": "Guilin Li River Scenic Area Administration",
+          "tier": "S1",
+          "excerpt": "Official Li River signature cruise route notice covering Mopanshan and Zhujiang piers down to Yangshuo."
+        },
+        {
+          "url": "https://www.liriver.com.cn/page/article/zxlj.jqdt/130",
+          "publisher": "Guilin Li River Scenic Area Administration",
+          "tier": "S1",
+          "excerpt": "Official Li River boarding and river-navigation guidance for Guilin-to-Yangshuo cruises."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1248/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1248: South China Karst, including Phase II Guilin Karst (Lijiang Fengcong and Putao Fenglin sections, inscribed 2014)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.li_river_cruise.03_caoping_crown_cave",
+      "waypoint_id": "wp_gl_lr_03",
+      "tour_id": "tour_gl_li_river_cruise",
+      "domain": "audio_guides",
+      "subtopic": "caoping_crown_cave_subterranean_rivers",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 3,
+      "place_id": "pl_gl_exp_gl_li_river_main_cruise",
+      "candidate_place_id": null,
+      "title_zh": "草坪回族乡与冠岩：地下暗河与喀斯特溶洞水系",
+      "title_en": "Caoping & Crown Cave: Subterranean Karst Rivers",
+      "summary_zh": "船行草坪峡谷与皇冠形绝壁之下，揭秘地表奇峰与地下数公里暗河溶洞相伴相生的双重喀斯特水文奇观。",
+      "summary_en": "Cruise past Caoping Township beneath the crown-shaped cliff of Crown Cave, uncovering the hidden underground rivers and caverns draining invisibly right into the Li River.",
+      "coordinates": null,
+      "trigger_radius_m": 120,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "当游船驶近东岸形似古代紫色皇冠的山峰与草坪河湾时，移步船舷左岸（东岸）观景栏杆收听。",
+      "walking_cue_en": "Look toward the left (eastern) riverbank as the valley narrows around Caoping Township and a broad domed peak shaped like an ancient imperial crown rises above the water.",
+      "script_en": "Notice how the open valley suddenly pulls close around both rails as our boat curves past Caoping—Guangxi's historic Hui ethnic township nestled beside green citrus and pomelo orchards. Look up along the eastern cliff ahead for a stately rounded peak rising like an antique imperial crown straight above the river's edge: that is Crown Cave—Guanyan—and right at its waterline sits a secret invisible to casual eyes! What you see towering above our deck is only HALF of Guilin's karst architecture; the other half lies hidden deep INSIDE those solid stone mountains! Remember how warm monsoon rain picks up carbon dioxide from rich forest soil to become weak carbonic acid? As that rainwater sinks down through fractured limestone peaks over hundreds of thousands of years, it carves vast multi-story underground galleries, crystalline stalactite cathedrals, and miles of pitch-black subterranean rivers—until those hidden underground streams burst straight out of cliffside caverns like Crown Cave directly into the emerald Li River! Back in 1637, China's legendary Ming-dynasty geographer and traveler Xu Xiake paddled right into Crown Cave by torchlight, marveling in his famous travel diaries at its echoing underground waters and vaulted stone halls—centuries before modern geology even coined the term 'karst' in Europe! Watch the clear water swirling along the rocky limestone shoreline beside us: even during dry autumn weeks, cool subterranean karst springs feeding invisibly from inside these cliffs keep the Li River alive and luminous. Keep your eyes scanning ahead as the peaks grow taller and sharper—we are entering the legendary Yangdi Gorge.",
+      "script_zh": "留意河道正在悄悄收紧，两岸峰峦骤然逼近船舷——我们正驶过广西唯一的回族乡草坪回族乡，翠绿柚子与柑橘林缀满坡脚，东岸那座宛如古代紫金皇冠端坐江畔的奇峰正是冠岩！此刻请把想象力穿透坚硬的石灰岩壁：你眼前拔地而起的秀丽峰丛其实只是桂林喀斯特世界的“地上半部”，而另一半同等壮观的奇观，就深藏在这些山体腹中！还记得吸收了森林土壤二氧化碳而微带酸性的季风雨水吗？亿万年来，雨水顺着岩石裂隙不断下渗，在山体内部溶蚀出层层叠叠的巨型溶洞大厅、晶莹钟乳石笋与绵延数公里的地下暗河，最终像眼前冠岩水洞这样，化作清冽地下泉流直汇入漓江！早在一六三七年，明代地理学家徐霞客便曾高举火把乘舟探入冠岩，在《徐霞客游记》中惊叹记录下洞中幽深暗河与奇石穹顶，比欧洲现代喀斯特地貌学正式定名还早了两百多年！即便在秋冬枯水季，正是无数像冠岩这样从山腹悄然涌出的清冽暗河泉眼，滋养着漓江常年澄澈碧绿。握紧相机准备迎接最摄人心魄的高潮段落——杨堤风光就在前方。",
+      "insider_fact_or_story_en": "In 1637, Ming geographer Xu Xiake explored the subterranean river cavern inside Crown Cave by torchlight—documenting Guilin's underground karst hydrology more than two centuries before European geology formalized karst science.",
+      "family_kid_hook_en": "Tell kids these giant stone mountains are actually hollow like Swiss cheese inside—hidden underground rivers flow right through dark crystal caves and pour invisibly out into the river we're floating on!",
+      "photo_spot_tip_en": "Look back slightly from the rear deck after passing the Caoping river bend to frame emerald water, swaying bamboo clumps, and layered misty cliffs closing gently behind the boat.",
+      "applicability": {
+        "who": "All Li River cruise riders and natural-history enthusiasts",
+        "when": "Roughly 60 to 80 minutes into the downstream cruise from Mopanshan/Zhujiang piers",
+        "conditions": [
+          "Viewed comfortably from the cruise boat's open upper deck (no disembarkation on standard Guilin-Yangshuo cruises)",
+          "Manual tap-to-play works seamlessly if river canyon walls momentarily soften GPS signal"
+        ],
+        "limitations": [
+          "Audio guide only; entering Crown Cave interior requires a separate overland excursion from Guilin",
+          "Keep cameras dry during passing subtropical mountain showers"
+        ]
+      },
+      "official_sources": [
+        "https://www.liriver.com.cn/",
+        "https://whc.unesco.org/en/list/1248/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.liriver.com.cn/",
+          "publisher": "Guilin Li River Scenic Area Administration",
+          "tier": "S1",
+          "excerpt": "Official portal of the Guilin Li River 5A Scenic Area detailing karst geomorphology, environmental conservation, and official cruises."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1248/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1248: South China Karst, including Phase II Guilin Karst (Lijiang Fengcong and Putao Fenglin sections, inscribed 2014)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.li_river_cruise.04_yangdi_mist_gorge",
+      "waypoint_id": "wp_gl_lr_04",
+      "tour_id": "tour_gl_li_river_cruise",
+      "domain": "audio_guides",
+      "subtopic": "yangdi_scenic_climax_ink_wash_mist",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 4,
+      "place_id": "pl_gl_exp_gl_li_river_main_cruise",
+      "candidate_place_id": null,
+      "title_zh": "杨堤风光：漓江雾雨画卷的精华入口",
+      "title_en": "Yangdi Gorge: Gateway to the Mist-and-Rain Masterpiece",
+      "summary_zh": "驶入公认“百里漓江最精华十六公里”的杨堤至兴坪段入口，解码凤尾竹护岸生态、雾雨山水画物理学与传统鸬鹚捕鱼民俗。",
+      "summary_en": "Enter the celebrated 16-kilometer 'Yangdi to Xingping' scenic climax, decoding bamboo-lined banks, post-rain ink-wash mist physics, and heritage cormorant fishing.",
+      "coordinates": {
+        "lat": 24.997,
+        "lng": 110.44804,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q11100534"
+      },
+      "trigger_radius_m": 120,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "当游船驶过杨堤渡口、江面如丝带在连绵锥形峰丛间蜿蜒拐弯时，留在顶层甲板面向两岸青翠凤尾竹林收听。",
+      "walking_cue_en": "Stand near the bow rail of the upper deck as the boat passes Yangdi Ferry and enters the tight S-bends of soaring emerald peaks lined with feathery green bamboo.",
+      "script_en": "Now pull out your widest sense of wonder—because our boat has just crossed the golden threshold at Yangdi Township into the celebrated sixteen-kilometer scenic climax locals and painters unanimously prize as the finest stretch of the entire Li River: Yangdi to Xingping! Look closely at the twin jagged peaks rising behind Yangdi Ferry—shaped almost like the upturned hooves of a mountain goat, which gave Yangdi its historic folk name—and notice how swiftly the river begins looping in dramatic S-bends between sheer emerald walls. Ever wondered why traditional Chinese shanshui landscape scrolls look so effortlessly ethereal, with crisp dark foreground cliffs fading gently into ghostly pale ink ridges behind? You are looking right at the atmospheric physics behind Chinese art! Warm moisture evaporating from the Li River meets cooler descending air trapped inside tight limestone canyons, weaving thin veils of silvery mist between consecutive layers of peak clusters—creating natural aerial perspective right in front of your eyes! Glance down along the water's edge too: those graceful, feather-soft emerald plumes dipping toward the surface are fengwei bamboo—phoenix-tail bamboo—whose dense root webs act like living eco-engineers stabilizing gravel banks against fierce summer monsoon floods. Look sharp near calm pebbled eddies along the shallows: you may spot narrow bamboo fishing craft manned by older local villagers with glossy black cormorants perched patiently on the bow—a thousand-year riverside fishing partnership now preserved mainly as living cultural heritage. Stay right on deck as we glide deeper into the pastoral bends of Langshi Village.",
+      "script_zh": "请把所有注意力交给眼前的大自然——游船刚刚驶过杨堤渡口，正式跨入被历代丹青画师与旅行家公认为“百里漓江最精华十六公里”的杨堤至兴坪核心航段！先看杨堤乡后方那对宛如倒立山羊蹄的峭拔石峰，正是“杨堤”地名由羊蹄谐音演变的民间古趣由来。随着清澈江道在连绵青峰间划出一道道舒展优美的 S 形大弯，你会猛然恍悟中国传统水墨山水画为何能挥洒出层层淡墨留白：温暖的漓江水汽缓缓蒸腾，在密集峰丛峡谷间遇冷空气凝结化作薄纱般流动的轻烟，将近景浓翠、中景青黛、远景灰白自然分隔，简直是老天爷亲手研墨铺陈的立体画卷！再低头望向水岸边缘那一丛丛迎风轻曳的凤尾竹：它们不仅是最雅致的前景绿意，盘根错节的地下竹鞭更是抵御夏秋山洪、稳固砂砾河岸的天然生态卫士。留心江湾平缓浅滩处，偶尔还能望见身披蓑衣的老渔民撑着轻巧竹筏、船头静立乌黑鱼鹰的剪影——延续千年的漓江鸬鹚捕鱼民俗，如今已成为珍贵的乡土文化记忆。不要离开甲板，青砖古村浪石风光已在前方转弯处迎候。",
+      "insider_fact_or_story_en": "Yangdi marks the northern gateway to the Li River's famed 16-kilometer climax to Xingping, where canyon humidity creates the layered misty depth that inspired centuries of Chinese shanshui ink painting.",
+      "family_kid_hook_en": "Play an artist's cloud-and-peak game—ask kids how many shades of green, blue, and misty gray they can count from the closest cliff all the way to the farthest faint mountain peak!",
+      "photo_spot_tip_en": "Shoot from the upper bow deck as the boat rounds the sharp bends south of Yangdi so the emerald river curves diagonally right into overlapping misty mountain silhouettes.",
+      "applicability": {
+        "who": "All Li River cruise passengers, landscape photographers, and Chinese art enthusiasts",
+        "when": "Midway through the Guilin-to-Yangshuo cruise (roughly 2 hours after departure)",
+        "conditions": [
+          "Open upper deck provides best unobstructed views; light rain or morning mist enhances the classic ink-wash atmosphere",
+          "Also serves as the official starting point for authorized Yangdi-to-Xingping eco-raft excursions"
+        ],
+        "limitations": [
+          "Audio guide only; traditional cormorant fishermen posing along banks for tourist photos are independent locals who charge small voluntary photo tips",
+          "Keep cameras shielded during wet weather while on the open deck"
+        ]
+      },
+      "official_sources": [
+        "https://www.liriver.com.cn/page/article/zxlj.jqdt/126",
+        "https://www.liriver.com.cn/",
+        "https://whc.unesco.org/en/list/1248/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.liriver.com.cn/page/article/zxlj.jqdt/126",
+          "publisher": "Guilin Li River Scenic Area Administration",
+          "tier": "S1",
+          "excerpt": "Official Li River signature cruise route notice covering Mopanshan and Zhujiang piers down to Yangshuo."
+        },
+        {
+          "url": "https://www.liriver.com.cn/",
+          "publisher": "Guilin Li River Scenic Area Administration",
+          "tier": "S1",
+          "excerpt": "Official portal of the Guilin Li River 5A Scenic Area detailing karst geomorphology, environmental conservation, and official cruises."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1248/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1248: South China Karst, including Phase II Guilin Karst (Lijiang Fengcong and Putao Fenglin sections, inscribed 2014)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.li_river_cruise.05_langshi_pastoral_karst",
+      "waypoint_id": "wp_gl_lr_05",
+      "tour_id": "tour_gl_li_river_cruise",
+      "domain": "audio_guides",
+      "subtopic": "langshi_ancient_village_water_buffalo",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 5,
+      "place_id": "pl_gl_exp_gl_li_river_main_cruise",
+      "candidate_place_id": null,
+      "title_zh": "浪石村与画山前奏：古村石埠与水牛浅滩",
+      "title_en": "Langshi Village & Riverside Pastoral Karst Life",
+      "summary_zh": "轻舟掠过依崖而建的明清青砖古村浪石村，细看临水石埠、沙田柚果林与戏水耕牛，体会人与峻峭喀斯特共生的乡土智慧。",
+      "summary_en": "Glide past Ming-Qing grey-brick Langshi Village tucked beneath sheer limestone walls, spotting pomelo orchards, stone flood terraces, and water buffalo cooling in clear shoals.",
+      "coordinates": null,
+      "trigger_radius_m": 120,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "当游船驶过山势雄奇的浪石河湾，留意西岸翠竹掩映下的黛瓦灰砖村落与浅滩水牛身影，留在甲板悠然收听。",
+      "walking_cue_en": "Watch along the western riverbank as clusters of dark-tiled, grey-brick village homes emerge beneath soaring limestone spires beside broad gravel shoals and grazing water buffalo.",
+      "script_en": "Look gently toward the shaded western bank where clusters of low, dark-tiled grey-brick houses peek out from beneath towering vertical stone spires like miniature ink sketches tucked into the corner of a vast scroll. You are gliding past Langshi Village—a historic riverside farming settlement whose ancestors arrived centuries ago during the Ming and Qing dynasties, carving out a resilient rhythm of life inside one of the steepest landscapes in China! Notice how little flat earth actually exists between the rushing Li River and the sheer limestone walls behind those rooftops. Every square meter counts! Villagers built sturdy tiered stone flood steps leading down to the riverbanks so wooden cargo skiffs could moor smoothly whether summer monsoon floods ran high or winter waters dropped clear and shallow. Behind the upturned eaves of ancestral brick courtyards, look for glossy dark-green orchards of prized Guangxi shatian pomelos, kumquats, and crisp bamboo shoots—crops thriving in the calcium-rich alluvial soil washed gently down off the karst peaks. And keep scanning the bright pale gravel shoals right beside the water's edge! On warm afternoons, herds of sturdy slate-gray water buffalo love wading chest-deep into the cool shallows to beat the subtropical heat while snowy white egrets perch fearlessly right along their broad backs hunting river insects. That tranquil harmony—human roofs small and humble, nature colossal and unhurried—is the very soul of traditional Chinese pastoral aesthetics. Now swing your gaze firmly toward the right-hand eastern cliff ahead, because nature's most famous stone mural is about to appear.",
+      "script_zh": "把视线轻轻投向绿荫掩映的西岸深处：几排粉墙黛瓦、青砖硬山的古朴民居悄然依偎在百米悬崖脚下，宛如中国传统山水长卷角落里信手点染的一笔静谧村落印记——这便是明清建村、沿水而居的浪石古村。细看村前与山脚之间狭窄得可怜的平地，你会由衷佩服一代代漓江岸民与峻峭地貌共生的生存智慧：为了从容适应夏秋汛期洪水暴涨与秋冬枯水清流，村民沿着河岸巧妙筑起层层石砌埠头，方便木舟随时停靠装卸日常货物；宗祠与老屋后方有限的石灰岩冲积沃土上，则种满香甜多汁的广西名产沙田柚、金橘与清脆竹笋。把视线再放低一些，细细扫过清亮洁白的卵石浅滩吧！温热的午后，成群结队的灰褐色水牛常常惬意地浸在清凉江水里消暑解热，洁白轻盈的小白鹭则大胆停在宽厚牛背上伺机啄食水虫。人居房屋谦卑低矮，身后群峰巍峨如画，人与自然互不喧宾夺主，这正是中国传统田园诗画最打动人心的东方韵味。现在把目光转向东岸前方即将迎面扑来的百米绝壁，大自然鬼斧神工的天然石壁壁画即将登场。",
+      "insider_fact_or_story_en": "Tucked between sheer karst cliffs and seasonal flood shoals since Ming-Qing times, Langshi Village showcases traditional riverside adaptation—tiered stone wharves, calcium-rich pomelo orchards, and buffalo grazing beside egrets.",
+      "family_kid_hook_en": "Start a wildlife lookout from the railing—who can be the first to spot dark water buffalo splashing in the clear river shallows or bright white heron-like egrets perched right on their backs?",
+      "photo_spot_tip_en": "Use a slightly longer zoom lens from deck to compress the low grey-tiled rooftops of Langshi Village beneath the colossal dark vertical cliff rising right behind them—showing true scale!",
+      "applicability": {
+        "who": "All Li River cruise riders, cultural landscape admirers, and nature-loving families",
+        "when": "Roughly 2.5 hours into the downstream cruise between Yangdi and Nine-Horse Fresco Hill",
+        "conditions": [
+          "Best viewed from the starboard (west) side of the upper cruise deck",
+          "Clear spring and autumn afternoons give crisp turquoise reflections of the grey-brick villages"
+        ],
+        "limitations": [
+          "Audio guide only; standard large cruises pass without stopping at Langshi Village",
+          "Water buffalo sightings depend naturally on weather and farm schedules"
+        ]
+      },
+      "official_sources": [
+        "https://www.liriver.com.cn/",
+        "https://www.guilin.gov.cn/",
+        "https://whc.unesco.org/en/list/1248/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.liriver.com.cn/",
+          "publisher": "Guilin Li River Scenic Area Administration",
+          "tier": "S1",
+          "excerpt": "Official portal of the Guilin Li River 5A Scenic Area detailing karst geomorphology, environmental conservation, and official cruises."
+        },
+        {
+          "url": "https://www.guilin.gov.cn/",
+          "publisher": "Guilin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Guilin Municipal Government portal highlighting karst heritage protection and tourism across Guilin and Yangshuo County."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1248/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1248: South China Karst, including Phase II Guilin Karst (Lijiang Fengcong and Putao Fenglin sections, inscribed 2014)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.li_river_cruise.06_nine_horse_fresco_hill",
+      "waypoint_id": "wp_gl_lr_06",
+      "tour_id": "tour_gl_li_river_cruise",
+      "domain": "audio_guides",
+      "subtopic": "nine_horse_fresco_hill_mineral_cliff",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 6,
+      "place_id": "pl_gl_exp_gl_li_river_main_cruise",
+      "candidate_place_id": null,
+      "title_zh": "九马画山：悬崖绝壁上的天然“九匹骏马”",
+      "title_en": "Nine-Horse Fresco Hill: Nature's Limestone Mural",
+      "summary_zh": "仰望高百米、宽四百米的临江绝壁，在铁质矿脉渗滤绘就的黄白青灰石纹间寻找“九匹骏马”，听懂“看马郎中状元”民间谚语。",
+      "summary_en": "Scan the sheer 100-meter-tall, 400-meter-wide mineral-streaked cliff of Nine-Horse Fresco Hill to spot nine galloping horses—and learn the geology behind its natural colors.",
+      "coordinates": null,
+      "trigger_radius_m": 120,
+      "estimated_listen_sec": 117,
+      "walking_cue_zh": "当游船贴近东岸如刀削斧劈的巨大斑斓石壁时，立刻移步船头或左舷（东岸）开阔处，抬头端详绝壁纹理收听。",
+      "walking_cue_en": "Move to the port (left/eastern) rail as the boat glides right beneath a colossal sheer multi-colored cliff wall towering like a giant canvas straight above the emerald river.",
+      "script_en": "Quick—step to the left rail and look straight up at that colossal vertical slab of sheer cliff rising more than one hundred meters tall and stretching four hundred meters wide along the eastern bend! You are gazing at one of the Li River's greatest geological celebrities: Nine-Horse Fresco Hill—Jiu Ma Hua Shan! Notice how unlike the lush jungle-cloaked mountains we passed earlier, this titanic sheer wall stands almost bare like an artist's giant fresco, streaked dramatically in broad strokes of warm ochre, pale ivory, slate blue, and deep charcoal gray. First, here is the real earth science behind the natural masterpiece: ancient vertical tectonic fractures sheared this limestone face cleanly like a knife, and over millennia, rainwater seeping through mineral-rich strata stained the pale rock with iron oxides, manganese, lichens, and weathered moss! Now comes China's favorite riverboat riddle—squint gently at the swirling light and dark patches across the stone canvas and start counting horses! Locals say nine distinct steeds appear across the cliff: some galloping at full speed, one lowering its head to drink from the river, a foal trotting beside its mother, another looking curiously over its shoulder. An affectionate old folk rhyme teases every passing traveler: 'Spot seven horses and you're a sharp scholar; spot nine horses and you will win top imperial Zhuangyuan honors!' Famous Chinese statesmen and poets once stood right on this water squinting playfully for twenty minutes—yet remember, finding even three or four already proves your imagination is wide awake! Keep your wallet or a crisp twenty-yuan Chinese banknote ready right now, because five minutes downstream awaits the most famous view printed on Chinese currency!",
+      "script_zh": "快移步左舷抬头仰望！江面东岸那堵高约百米、宽逾四百米、犹如巨斧劈削而成的斑斓绝壁，便是漓江大名鼎鼎的自然奇观——九马画山！与刚才草木葱茏的翠绿山峰截然不同，这座垂直石壁几乎寸草不生，赤赭、乳白、青灰与墨黑交织成浑然天成的巨幅石壁画卷。先揭晓大自然的作画颜料：远古地壳断裂将坚硬石灰岩削出笔直断面，随后数万年含铁、锰等矿物质的雨水沿崖面渗滤流淌，再叠加地衣与风化苔痕，才绘就这幅永不褪色的矿物壁画！现在，全中国最欢乐的游船眼力大挑战开场——轻轻眯起眼睛端详石壁上的明暗斑块，你能找出几匹奔腾的骏马？相传绝壁间暗藏九匹神态各异的马儿，有的昂首嘶鸣、有的伏首饮水、有的母子相依、有的回眸顾盼。当地流传一首俏皮民谣：“看马郎，看马郎，问你神马几多双？看出七匹中榜眼，能见九匹状元郎！”古今无数文人雅士乘舟至此都曾兴致勃勃细数良久，哪怕认出三四匹，也足见想象力丰富。赶紧提前准备一张新版二十元人民币吧，顺流再走几分钟，全中国最熟悉的实景画面即将扑面而来！",
+      "insider_fact_or_story_en": "Nine-Horse Fresco Hill's colorful 'painting' is purely natural—formed by vertical tectonic shearing of limestone streaked over millennia by iron and manganese mineral seepage, inspiring a folk rhyme rewarding sharp spotters with 'Zhuangyuan' scholar luck.",
+      "family_kid_hook_en": "Hold a family spotting contest across the giant striped cliff wall—who can point out a galloping horse head, a standing horse, or a baby foal first before the boat sails past?",
+      "photo_spot_tip_en": "Photograph from slightly upstream as the boat approaches so you can fit the massive 400-meter-wide painted cliff wall together with its mirrored colors in the calm emerald river below.",
+      "applicability": {
+        "who": "All Li River cruise passengers, families, and geology buffs",
+        "when": "Roughly 3 hours into the downstream cruise, shortly upstream of Xingping",
+        "conditions": [
+          "Viewed cleanly from the port (left/east) upper deck rail of the cruise boat",
+          "Slight morning mist or soft afternoon side-lighting heightens contrast among the mineral streaks"
+        ],
+        "limitations": [
+          "Audio guide only; boats continue gliding smoothly downstream without anchoring",
+          "High midday glare can flatten the subtle mineral hues—try polarized sunglasses to pop the colors"
+        ]
+      },
+      "official_sources": [
+        "https://www.liriver.com.cn/page/article/zxlj.jqdt/126",
+        "https://www.ljjq.com/",
+        "https://whc.unesco.org/en/list/1248/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.liriver.com.cn/page/article/zxlj.jqdt/126",
+          "publisher": "Guilin Li River Scenic Area Administration",
+          "tier": "S1",
+          "excerpt": "Official Li River signature cruise route notice covering Mopanshan and Zhujiang piers down to Yangshuo."
+        },
+        {
+          "url": "https://www.ljjq.com/",
+          "publisher": "Lijiang Scenic Area / Yangshuo Water Transport Portal",
+          "tier": "S1",
+          "excerpt": "Official portal for Li River Yangshuo sector including Xingping Ancient Town, 20-RMB viewpoint, Chaobanshan Pier, and Longtou Mountain Pier."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1248/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1248: South China Karst, including Phase II Guilin Karst (Lijiang Fengcong and Putao Fenglin sections, inscribed 2014)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.li_river_cruise.07_yellow_cloth_20_rmb",
+      "waypoint_id": "wp_gl_lr_07",
+      "tour_id": "tour_gl_li_river_cruise",
+      "domain": "audio_guides",
+      "subtopic": "yellow_cloth_shoal_20_rmb_banknote_view",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 7,
+      "place_id": "pl_ys_xingping_ancient_town",
+      "candidate_place_id": "pl_gl_xingping",
+      "title_zh": "黄布倒影与 20 元人民币实景：中国最著名的山水画面",
+      "title_en": "Yellow Cloth Shoal & the 20-RMB Banknote Masterpiece",
+      "summary_zh": "抵达水清见底、石板如黄绸舒展的黄布滩，手持第五套 20 元人民币比对元宝山实景，亲身打卡全中国印量最广的山水定格。",
+      "summary_en": "Hold up a 20-yuan banknote at mirror-calm Yellow Cloth Shoal to align the exact Xingping karst peaks printed on China's Fifth Series currency since 1999.",
+      "coordinates": null,
+      "trigger_radius_m": 120,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "游船行至兴坪上游水面如镜的黄布滩时，迅速拿出 20 元人民币背面，在甲板右侧后望视角将纸币山影与实景奇峰重叠比对！",
+      "walking_cue_en": "Hold a Chinese 20-yuan banknote up at arm's length as the boat enters mirror-calm Yellow Cloth Shoal near Xingping, looking across the gentle bend to align the engraved peaks with the real cliffs!",
+      "script_en": "This is the goosebump moment every traveler down the Li River waits for—pull out a brown-and-ochre twenty-yuan Chinese banknote if you have one in your pocket and turn straight to the back! Notice how suddenly the churning river currents quiet down into a sheet of luminous, glassy emerald silk? You are gliding directly across Yellow Cloth Shoal—Huangbu Daoying—named after a broad, flat slab of pale ochre limestone resting peacefully beneath the crystal-clear water that looks like a bolt of golden silk unfurled across the riverbed. And lifting gracefully from the far shoreline stand seven slender emerald peaks—anchored by the distinctive saddle-shaped Yuanbaoshan—forming the EXACT iconic composition engraved on the reverse of China's Fifth Series twenty-yuan renminbi note, first issued in 1999! Look closely as you line up the paper engraving against the living cliffs: notice how master currency engravers gently distilled the real bend of the river, foreground bamboo, tiny fisherman's skiff, and layered karst silhouettes into one timeless national portrait of natural harmony. On windless mornings, the surface turns so mirror-flat that local folk songs swear you genuinely cannot tell which peak reaches upward into the sky and which peak dives downward into the depths—earning Yellow Cloth Reflection its crown as the single most celebrated reflection along the entire eighty-three-kilometer river! Snap your classic banknote-meets-reality keepsake photo from the upper deck—or remember you can also revisit this exact shoreline on foot from nearby Xingping Ancient Town—as our cruise curves gracefully toward Xingping's seventeen-hundred-year-old harbor.",
+      "script_zh": "激动人心的全场高光时刻到了——如果你的口袋里揣着一张新版二十元人民币，快把它翻到背面举在眼前！留意脚下原本微涌的江流是否在此骤然平缓如同一块无瑕碧玉？我们已驶入漓江最令人魂牵梦萦的山水圣地——黄布倒影！此地水清见底，江底平铺着一大块米黄色巨型石灰岩板，阳光透过清波折射宛如一匹缓缓展开的黄绸，故名“黄布滩”。此刻抬眼对照纸币背面与眼前真山真水吧：岸畔元宝山与连绵碧峰错落排开，柔美江湾弧度、葱郁竹影与静静滑过的渔舟，正是自一九九九年发行至今的第五套人民币二十元背面图案的实景原型！当年印钞工艺美术大师正是以兴坪黄布滩这一绝美河湾为蓝本，提炼出全中国印量最广、家喻户晓的山水名片。每逢无风晴朗的清晨，水面平如明镜，群峰倒影清晰得真假难辨，难怪民间诗句由衷赞叹“分明看见青山顶，船在青山顶上行”！抓紧在顶层甲板拍下纸币与实景重叠的珍贵留念——如果日后有空，也可专程步行到兴坪岸边观景台静静守候黄昏。游船缓缓转弯，千年兴坪古镇就在前方。",
+      "insider_fact_or_story_en": "Named for a pale ochre limestone slab glowing beneath crystal-calm water, Yellow Cloth Shoal near Xingping supplied the exact landscape motif engraved on the reverse of China's Fifth Series 20-yuan banknote issued in 1999.",
+      "family_kid_hook_en": "Help kids hold a 20-RMB note slightly in front of their eyes with one eye squinted—can they line up the tiny printed mountain peaks on the money directly on top of the real giant peaks?",
+      "photo_spot_tip_en": "Focus your camera on the distant real peaks (not the banknote right in front of the lens!) or use higher aperture so both the 20-yuan engraving and Yuanbaoshan behind stay recognizable.",
+      "applicability": {
+        "who": "Every Li River traveler, photography enthusiast, and family on the Guilin-to-Yangshuo route",
+        "when": "Roughly 3.25 hours into the cruise just north of Xingping; calm mornings produce the clearest mirror reflections",
+        "conditions": [
+          "Also reachable directly on foot from Xingping Ancient Town along the free riverside viewing walk",
+          "Bring a crisp 20-yuan RMB paper banknote beforehand for the classic comparison photo"
+        ],
+        "limitations": [
+          "Audio guide only; cruise boats sail continuously past Yellow Cloth Shoal without stopping",
+          "Heavy wind or passing boat wakes briefly ripple the famous mirror reflection"
+        ]
+      },
+      "official_sources": [
+        "https://www.ljjq.com/",
+        "https://www.liriver.com.cn/page/article/zxlj.jqdt/126",
+        "https://whc.unesco.org/en/list/1248/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ljjq.com/",
+          "publisher": "Lijiang Scenic Area / Yangshuo Water Transport Portal",
+          "tier": "S1",
+          "excerpt": "Official portal for Li River Yangshuo sector including Xingping Ancient Town, 20-RMB viewpoint, Chaobanshan Pier, and Longtou Mountain Pier."
+        },
+        {
+          "url": "https://www.liriver.com.cn/page/article/zxlj.jqdt/126",
+          "publisher": "Guilin Li River Scenic Area Administration",
+          "tier": "S1",
+          "excerpt": "Official Li River signature cruise route notice covering Mopanshan and Zhujiang piers down to Yangshuo."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1248/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1248: South China Karst, including Phase II Guilin Karst (Lijiang Fengcong and Putao Fenglin sections, inscribed 2014)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.li_river_cruise.08_xingping_ancient_town",
+      "waypoint_id": "wp_gl_lr_08",
+      "tour_id": "tour_gl_li_river_cruise",
+      "domain": "audio_guides",
+      "subtopic": "xingping_ancient_town_265ce_heritage",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 8,
+      "place_id": "pl_ys_xingping_ancient_town",
+      "candidate_place_id": "pl_gl_xingping",
+      "title_zh": "兴坪古镇与朝板山码头：1700 年古县城与老寨山远眺",
+      "title_en": "Xingping Ancient Town & Chaobanshan Pier: 1,700 Years on the Bend",
+      "summary_zh": "掠过始建于三国公元 265 年的千年古镇兴坪与朝板山码头，遥望古戏台、老寨山与徐霞客笔下“山山如画”的壮阔漓江大拐弯。",
+      "summary_en": "Pass 1,700-year-old Xingping Ancient Town (founded 265 CE) and Chaobanshan Pier, where Ming-Qing streets and Laozhai Hill frame the grandest bend of the Li River.",
+      "coordinates": {
+        "lat": 24.91989,
+        "lng": 110.52808,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10894141"
+      },
+      "trigger_radius_m": 120,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "游船绕过漓江最壮丽的兴坪大拐弯并经过朝板山码头时，面向东岸古朴马头墙群落与峭立的老寨山收听。",
+      "walking_cue_en": "Look east as the Li River makes its sweeping U-bend past Chaobanshan Pier, revealing the whitewashed stepped gables of Xingping Ancient Town nestled beneath Laozhai Hill.",
+      "script_en": "Watch how the Li River swings into a grand, horseshoe-shaped embrace right around the clustered grey-tiled rooftops gleaming along the eastern shoreline. You are sailing past Xingping Ancient Town—a jewel with more than seventeen hundred years of recorded history! Founded way back in 265 CE during the Three Kingdoms period as the original administrative seat of Xiping County—long before the county government shifted south to Yangshuo Town in the Sui Dynasty—Xingping served for centuries as the bustling waterborne crossroads of northern Guangxi. Even from deck, you can spot the curved white horse-head firewall gables of its preserved Ming- and Qing-dynasty flagstone street tucked just behind Chaobanshan Pier, where an ornate Qing-era riverside opera stage and ancient merchant guild hall still whisper tales of wood-oil traders and riverboat captains. Glance up immediately behind the old wharf at the steep, emerald-clad limestone cone rising sharply above the town: that is Laozhai Hill, whose stone summit pavilion rewards hikers visiting overland with a jaw-dropping bird's-eye look down onto the horseshoe bend you are floating across right now! In 1637, Ming explorer Xu Xiake lingered here in awe, declaring the clustered peaks around Xingping unmatched anywhere on his journey; centuries later, world leaders and painters alike chose this exact bend to witness Guilin's living soul. If you stay an extra day in Yangshuo, Xingping lies just forty minutes north by local bus or shuttle—well worth an unhurried afternoon walk. Now settle in for our final thirty minutes downstream toward Green Lotus Peak and Yangshuo Town.",
+      "script_zh": "看漓江在这里划出一道雍容大气的马蹄形大拐弯，东岸一片粉墙黛瓦、马头墙错落的古朴街镇依山临水静静舒展——这便是拥有一千七百多年悠久建制史的千年古镇兴坪！早在三国东吴甘露元年（公元二六五年），这里便设立熙平县治，比后来隋朝迁治阳朔县城还要早整整三百多年，漫长岁月里一直是桂北最重要的水运商埠与物资集散中心。即便站在游船甲板远眺，也能望见朝板山码头后方保存完好的明清青石板老街、古戏台与万年商会会馆遗韵，昔日满载桐油、茶叶与木材的商船曾在此云集靠岸。再抬头仰望码头背后峻峭挺拔的翠绿尖峰——那便是徒步登山爱好者钟爱的老寨山，登顶山巅友好亭俯瞰眼前这道壮丽漓江大拐弯堪称震撼人心。明代地理学家徐霞客一六三七年游经此地曾盛赞“兴坪佳境”冠绝全程，后世众多国家贵宾与丹青名家亦专程驻足这片绝美河湾流连忘返。若你在阳朔多留半日，从阳朔乘官方直达班车北上仅四十来分钟即可重返兴坪漫步古街。最后半小时航程，阳朔县城与碧莲峰已在前方招手。",
+      "insider_fact_or_story_en": "Founded in 265 CE during the Three Kingdoms era—over 300 years before Yangshuo became county seat—Xingping preserves Ming-Qing flagstone lanes, a Qing opera stage, and the dramatic bend admired by Xu Xiake in 1637.",
+      "family_kid_hook_en": "Point out the tiny white-and-gray village tucked under the towering pointed mountain right beside the river bend—ask kids if they can imagine living in a town that is over 1,700 years old!",
+      "photo_spot_tip_en": "Capture the stepped white horse-head gables of Xingping framed beneath towering Laozhai Hill as the boat swings cleanly around the sweeping river horseshoe.",
+      "applicability": {
+        "who": "All Li River cruise passengers and cultural heritage travelers",
+        "when": "Roughly 3.5 hours into the downstream cruise; Xingping Ancient Town itself is freely accessible year-round by land",
+        "conditions": [
+          "Standard Guilin-to-Yangshuo cruises sail past Xingping; short local cruises also depart directly from Chaobanshan Pier",
+          "Xingping's historic stone streets are completely free to wander on a separate half-day trip from Yangshuo"
+        ],
+        "limitations": [
+          "Audio guide only; hiking steep stone steps up Laozhai Hill requires sturdy shoes and daylight caution",
+          "Verify local Yangshuo-to-Xingping public bus schedules directly at Yangshuo Bus Station"
+        ]
+      },
+      "official_sources": [
+        "https://www.ljjq.com/",
+        "https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml",
+        "https://whc.unesco.org/en/list/1248/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ljjq.com/",
+          "publisher": "Lijiang Scenic Area / Yangshuo Water Transport Portal",
+          "tier": "S1",
+          "excerpt": "Official portal for Li River Yangshuo sector including Xingping Ancient Town, 20-RMB viewpoint, Chaobanshan Pier, and Longtou Mountain Pier."
+        },
+        {
+          "url": "https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml",
+          "publisher": "Guilin Municipal Bureau of Culture, Radio, TV and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Guilin A-level tourist attractions register documenting Li River, Elephant Trunk Hill, Yulong River, and Yangshuo scenic zones."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1248/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1248: South China Karst, including Phase II Guilin Karst (Lijiang Fengcong and Putao Fenglin sections, inscribed 2014)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.li_river_cruise.09_yangshuo_longtou_pier",
+      "waypoint_id": "wp_gl_lr_09",
+      "tour_id": "tour_gl_li_river_cruise",
+      "domain": "audio_guides",
+      "subtopic": "green_lotus_peak_yangshuo_pier_arrival",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 9,
+      "place_id": "pl_ys_longtou_xingping_piers",
+      "candidate_place_id": null,
+      "title_zh": "碧莲峰与阳朔龙头山码头靠岸：“阳朔山水甲桂林”",
+      "title_en": "Green Lotus Peak & Yangshuo Longtou Pier Arrival",
+      "summary_zh": "在形如含苞青莲的碧莲峰下缓缓停靠阳朔龙头山码头，读懂“桂林山水甲天下，阳朔堪称甲桂林”的千年赞誉，顺畅衔接阳朔西街。",
+      "summary_en": "Disembark at Yangshuo Longtou Mountain Pier beneath lotus-shaped Bilianfeng, unpacking the classic proverb that Yangshuo's scenery crowns all of Guilin.",
+      "coordinates": null,
+      "trigger_radius_m": 120,
+      "estimated_listen_sec": 104,
+      "walking_cue_zh": "当游船减缓航速、靠泊阳朔县城碧莲峰畔的龙头山码头时收听收官段落；下船后沿滨江步道即可步入阳朔西街。",
+      "walking_cue_en": "Listen as your cruise vessel slows and glides gracefully into Longtou Mountain Pier beneath dramatic Green Lotus Peak, with Yangshuo Town rising just beyond the gangplank.",
+      "script_en": "Hear the engines drop to a gentle murmur as our white-and-blue cruise boat swings smoothly toward the stone wharves of Longtou Mountain Pier? Look right up above the town rooftops ahead at that bold, multi-faceted emerald peak soaring cleanly from the riverside like an unfolding lotus bud: Green Lotus Peak—Bilianfeng—standing guard directly over Yangshuo County! Ever since Southern Song poet Wang Zhenggong famously penned 'Guilin's scenery is the finest under heaven' eight centuries ago, generations of travelers completing this exact river voyage have added the cheeky, heartfelt second line written by poet Wu Maiyuan: 'Yet Yangshuo's scenery is the finest in Guilin!' Step onto the pier and you immediately feel why. Unlike urban Guilin, which sits on a broad river basin surrounded by distant hills, tiny Yangshuo Town sits right inside an amphitheater of dramatic karst towers—so every street corner, coffee balcony, and quiet rice paddy frames sheer limestone spires just steps away! As you walk off the gangplank, follow the shaded riverside promenade (or board official pier electric shuttles if carrying heavy luggage) for an effortless ten-minute stroll straight into fourteen-hundred-year-old Yangshuo West Street. From three-hundred-sixty-million-year-old marine limestone at Elephant Trunk Hill through underground caverns, misty Yangdi bends, Nine-Horse Fresco Hill, and the iconic twenty-yuan banknote reflection, you have just sailed across one of Earth's supreme natural wonders. Welcome ashore to Yangshuo—and whenever you're ready to swap riverboats for bicycles, launch our Yangshuo West Street and Yulong River Cycling Guide!",
+      "script_zh": "引擎声渐渐轻柔下来，洁白游船正稳稳靠向阳朔县城江畔的龙头山码头。抬头仰望正前方紧邻江岸拔地而起、如同一朵含苞初绽青色莲花般清秀隽拔的奇峰——这便是阳朔镇城名峰“碧莲峰”！八百年前南宋王正功一句“桂林山水甲天下”令桂林名扬四海，而凡是亲身顺流走完这趟百里漓江航程的旅人，登岸瞬间都会由衷续上清代诗人吴迈那句传世佳句：“阳朔堪称甲桂林！”走出船舱踏上岸边青石阶，你便会立刻明白其中玄机：桂林市区盆地开阔舒展，群山环侍远方，而小巧灵秀的阳朔县城宛如被千百奇峰温柔捧在掌心的天然山谷剧场，家家推窗即见峰林、街角转弯皆是绝美山水画卷！踏上码头后，若轻装简行可沿江畔绿荫步道悠闲步行十余分钟直抵西街，携带大件行李亦可搭乘码头官方电瓶摆渡车。从象鼻山三亿六千万年的地质前序，一路历经冠岩暗河、杨堤烟雨、浪石古村、九马画山与二十元人民币黄布倒影，你已完整读懂了世界自然遗产漓江的灵魂。欢迎登岸阳朔，换上单车继续开启我们的西街与遇龙河田园之旅吧！",
+      "insider_fact_or_story_en": "Standing right above Longtou Mountain Pier, lotus-shaped Green Lotus Peak welcomes travelers to Yangshuo—inspiring the famous couplet declaring that while Guilin's scenery tops all under heaven, Yangshuo's scenery tops Guilin itself.",
+      "family_kid_hook_en": "Look up at the big mountain right beside the pier—ask kids if they can see giant green stone flower petals folded upward like a blooming lotus flower welcoming our boat to Yangshuo!",
+      "photo_spot_tip_en": "Before walking inland off the pier promenade, turn back toward the river to capture rows of cruise boats moored gracefully beneath Green Lotus Peak and distant layered karst cones.",
+      "applicability": {
+        "who": "All arriving Li River cruise passengers transitioning into Yangshuo Town",
+        "when": "Cruises typically dock at Longtou Mountain Pier between 13:30 and 15:00",
+        "conditions": [
+          "Ten-to-fifteen-minute paved walk links Longtou Mountain Pier directly to Yangshuo West Street",
+          "Official pier battery shuttles are available at posted local rates for travelers with heavy suitcases"
+        ],
+        "limitations": [
+          "Audio guide only; beware of unsolicited street touts offering overpriced private taxis right outside the pier exit",
+          "Verify return shuttle or Yangshuo High-Speed Rail station transfer buses via official transit desks"
+        ]
+      },
+      "official_sources": [
+        "https://www.ljjq.com/",
+        "https://www.liriver.com.cn/page/article/zxlj.jqdt/130",
+        "https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ljjq.com/",
+          "publisher": "Lijiang Scenic Area / Yangshuo Water Transport Portal",
+          "tier": "S1",
+          "excerpt": "Official portal for Li River Yangshuo sector including Xingping Ancient Town, 20-RMB viewpoint, Chaobanshan Pier, and Longtou Mountain Pier."
+        },
+        {
+          "url": "https://www.liriver.com.cn/page/article/zxlj.jqdt/130",
+          "publisher": "Guilin Li River Scenic Area Administration",
+          "tier": "S1",
+          "excerpt": "Official Li River boarding and river-navigation guidance for Guilin-to-Yangshuo cruises."
+        },
+        {
+          "url": "https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml",
+          "publisher": "Guilin Municipal Bureau of Culture, Radio, TV and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Guilin A-level tourist attractions register documenting Li River, Elephant Trunk Hill, Yulong River, and Yangshuo scenic zones."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.yangshuo_yulong.01_west_street_cobblestones",
+      "waypoint_id": "wp_gl_yy_01",
+      "tour_id": "tour_gl_yangshuo_yulong",
+      "domain": "audio_guides",
+      "subtopic": "yangshuo_west_street_590ce_global_village",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 1,
+      "place_id": null,
+      "candidate_place_id": "pl_gl_yangshuo_xijie",
+      "title_zh": "阳朔西街东口与千年青石板街史",
+      "title_en": "Yangshuo West Street East Gate: 1,400 Years of Marble Cobbles",
+      "summary_zh": "踏上始建于隋开皇十年（590年）的青石板老街，回顾 800 米桂北集市如何在上世纪八十年代蜕变为中国最早的“地球村”。",
+      "summary_en": "Begin on Yangshuo's 590 CE marble-flagged West Street, tracing how a quiet 800-meter Guangxi market lane became China's original 1980s 'Global Village.'",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 103,
+      "walking_cue_zh": "站在阳朔县城蟠桃路与西街交汇的西街东口青石板入口牌坊旁收听，随后可推车或步行细览老街风貌。",
+      "walking_cue_en": "Stand at the eastern stone archway of Yangshuo West Street where Pantao Road meets the polished marble pedestrian lane, looking down the curving Lingnan roofs framed by karst peaks.",
+      "script_en": "Welcome to West Street—Xi Jie—the vibrant beating heart of Yangshuo Town and one of China's most remarkable cultural crossroads! Before hopping onto your bicycle for our emerald countryside loop, look right down at the glossy, pale blue-gray flagstones gleaming beneath your sneakers. Quarried from local Lipu and Yangshuo marble, those smooth paving stones have been polished mirror-bright by footsteps, wheelbarrows, and tropical rainstorms for centuries! West Street's story stretches all the way back to the Sui Dynasty in 590 CE, when Yangshuo County moved its administrative capital here beside the Li River—making this modest eight-hundred-meter lane more than fourteen hundred years old! Look up above the modern shopfronts to spot its authentic traditional southern Chinese bones: sloped grey-tiled eaves, carved wooden balconies, whitewashed gables, and sudden dramatic limestone peaks jutting right behind the rooftops. Now here is the surprising twentieth-century twist that made West Street famous around the world: in the early 1980s, right after China opened to independent travelers, backpackers and rock climbers clutching early guidebooks wandered into this quiet rural lane—and fell head over heels in love! Local grandmothers selling Guilin rice noodles picked up cheerful conversational English, French, and German; cozy cafes traded tales from five continents; and West Street earned its affectionate national nickname: China's original 'Global Village'—Diqiucun! Walk a few gentle minutes down the morning cobblestones before crowds wake up, because our next stop unpacks West Street's artistic spirit and Yangshuo's sizzling signature dish.",
+      "script_zh": "欢迎来到阳朔县城最具烟火气与传奇色彩的文化十字路口——阳朔西街！在跨上单车奔向田园峰林之前，先低下头看一眼脚下那排温润如玉、泛着青灰光泽的大理石青石板。这些取材自本地荔浦与阳朔山区的厚重石块，历经数百年旅人足迹、独轮车辙与桂北风雨打磨，早已油亮生辉。西街的历史可一路追溯至隋朝开皇十年（公元五九零年），当年阳朔县治正式迁建于此，使这条长约八百米的老街沉淀了逾一千四百年光阴。抬头越过现代商铺招牌细看二楼建筑风貌：小青瓦坡顶、粉墙马头墙与古朴雕花木窗背后，奇秀的喀斯特石峰就近在咫尺探出翠绿山尖。更令人津津乐道的是它在上世纪八十年代上演的文化奇迹：改革开放初期，首批背着行囊的海外背包客与攀岩先驱闯入这座静谧山城，被绝世山水深深迷住；巷口卖桂林米粉的老阿婆都能用流利外语谈笑风生，中西咖啡馆与岭南骑楼比邻共生，让西街赢得了中国最早“地球村”的响亮美誉。趁清晨人潮未涌，沿青石板缓步向西深入几步，去品味西街的丹青记忆与阳朔啤酒鱼。",
+      "insider_fact_or_story_en": "Originating in 590 CE when Yangshuo became the Sui-dynasty county seat, 800-meter marble-paved West Street became China's original 'Global Village' in the 1980s as early international backpackers and rock climbers settled amid local Lingnan shopfronts.",
+      "family_kid_hook_en": "Ask kids to look down at the shiny stone street—it's paved with real local marble worn smooth by feet for centuries—and see how many different languages they can spot on signs along one single block!",
+      "photo_spot_tip_en": "Visit West Street between 07:30 and 09:00 before evening neon and crowds arrive to photograph the gleaming empty marble flagstones curving straight toward misty karst peaks.",
+      "applicability": {
+        "who": "All Yangshuo travelers, culture walkers, and cyclists starting their countryside ride",
+        "when": "Early morning for peaceful heritage architecture; evenings for lively pedestrian energy",
+        "conditions": [
+          "Completely free pedestrian street; bicycle riding is restricted inside core pedestrian West Street hours, so walk your bike until reaching Pantao Road",
+          "Local independent bicycle and e-bike rental shops cluster right outside the West Street entrances"
+        ],
+        "limitations": [
+          "Audio guide only; zero affiliation or referral fee with any bike-rental shop or restaurant",
+          "Polished marble flagstones become slick after rain—watch your footing"
+        ]
+      },
+      "official_sources": [
+        "https://www.gxzx.gov.cn/szdt/603247.html",
+        "https://www.gxrd.gov.cn/html/art183376.html",
+        "https://www.guilin.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gxzx.gov.cn/szdt/603247.html",
+          "publisher": "Guangxi Zhuang Autonomous Region CPPCC",
+          "tier": "S1",
+          "excerpt": "Official Guangxi regional feature covering Guilin and Yangshuo West Street cultural tourism and culinary vitality."
+        },
+        {
+          "url": "https://www.gxrd.gov.cn/html/art183376.html",
+          "publisher": "Standing Committee of the Guangxi People's Congress",
+          "tier": "S1",
+          "excerpt": "Official Guangxi tourism governance report highlighting multilingual visitor services and ecological management along the Li River and Yangshuo."
+        },
+        {
+          "url": "https://www.guilin.gov.cn/",
+          "publisher": "Guilin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Guilin Municipal Government portal highlighting karst heritage protection and tourism across Guilin and Yangshuo County."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.yangshuo_yulong.02_west_street_xu_beihong_food",
+      "waypoint_id": "wp_gl_yy_02",
+      "tour_id": "tour_gl_yangshuo_yulong",
+      "domain": "audio_guides",
+      "subtopic": "xu_beihong_legacy_yangshuo_beer_fish",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 2,
+      "place_id": null,
+      "candidate_place_id": "pl_gl_yangshuo_xijie",
+      "title_zh": "西街艺文记忆与阳朔啤酒鱼风味密码",
+      "title_en": "West Street Art Heritage & Yangshuo Beer Fish Craft",
+      "summary_zh": "在西街岭南院落间追忆 1930 年代画坛巨匠徐悲鸿寓居写生的丹青往事，拆解阳朔名菜“带鳞煎焖啤酒鱼”与桂林卤水米粉的地道密码。",
+      "summary_en": "Recall master painter Xu Beihong's 1930s Yangshuo sojourn along West Street's lanes, and unpack the local culinary craft of scale-on Yangshuo beer fish and Guilin rice noodles.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "漫步至西街中段古朴骑楼与支巷交汇处，留意传统岭南砖木门楼与飘散酸辣鲜香的街巷风味，收听后前往十里画廊起点骑行。",
+      "walking_cue_en": "Pause midway along West Street near the quiet side lanes leading toward the riverfront, taking in classic grey-tile eaves and the savory aromas drifting from local kitchens.",
+      "script_en": "Duck briefly into the quieter side alleys branching off West Street, and notice how centuries of artistry run deep beneath today's souvenir lanterns. Back in the mid-1930s, China's pioneering modern ink master Xu Beihong—immortalized for his galloping horses—lived right here beside the Li River in Yangshuo, sketching dawn mist curling around Green Lotus Peak and painting lyrical masterpieces like Spring Rain on the Li River! His preserved former courtyard nearby reminds visitors why poets and painters have always treated Yangshuo as an open-air studio. And no walk through West Street is complete without cracking the culinary code of Guangxi's two signature dishes wafting from every doorway! First, Guilin rice noodles—mifen—the humble breakfast of champions: silky white rice noodles tossed dry with a secret slow-simmered herbal beef-and-spice gravy called lushui, crispy roasted pork, crunchy peanuts, and tangy pickled green beans, finished with hot bone broth only AFTER you savor the first dry bites! Second, Yangshuo's flamboyant dinner star: pijiu yu—Yangshuo Beer Fish! Watch through open kitchen windows and you'll spot the bold technique that makes locals grin: fresh Li River carp or swordbone fish is pan-seared in tea oil WITH ITS SCALES LEFT ON until crisp and golden, then braised sizzling in local Guangxi beer, ripe red tomatoes, pickled peppers, garlic, and fragrant purple perilla leaves—creating a bright, savory-tangy sauce that demands a steaming bowl of rice! Now pick up your bicycle or e-bike near Pantao Road, check both brakes, and pedal gently south onto the emerald cycling ribbon of Ten-Mile Gallery.",
+      "script_zh": "拐进西街旁略显静谧的青砖支巷，霓虹灯火之外其实流淌着浓郁的丹青文脉。早在二十世纪三十年代中叶，中国现代美术巨匠徐悲鸿曾寓居阳朔江畔老宅，清晨推窗对着碧莲峰与漓江晨雾挥毫写生，创作出传世名作《漓江春雨》与奔马图卷，令这座山水小城成为中国现代水墨的重要灵感源泉。走出老街骑行前，更要破解飘满巷尾的两大桂北味觉密码！头一道是桂林人清晨的灵魂——正宗桂林卤菜粉：滑韧洁白的米粉绝非直接泡汤，而是先干拌由数十味草果香料慢熬的秘制卤水，铺上酥脆锅烧、卤牛肉、油炸花生与酸豆角酸笋，干拌吃去大半后再舀上一勺滚烫大骨汤，一碗两吃满口生香！第二道则是称霸阳朔餐桌的招牌名菜——阳朔啤酒鱼：地道做法往往选用鲜活漓江大鲤鱼或剑骨鱼，连鳞带皮下本地茶油锅猛火煎至金黄酥香，再倒入本地清爽啤酒，配以红番茄、泡椒、大蒜与鲜紫苏叶焖煮收汁，鱼肉鲜嫩无腥、酸辣开胃，连汤汁都令人欲罢不能。听完美食故事，快到蟠桃路附近选一辆刹车灵敏的单车，轻踏车铃向南骑入十里画廊！",
+      "insider_fact_or_story_en": "Master painter Xu Beihong lived and sketched in Yangshuo in the 1930s (painting Spring Rain on the Li River), while authentic Yangshuo beer fish traditionally pan-sears fresh river fish with scales left on before braising in local beer and perilla.",
+      "family_kid_hook_en": "Tell kids the secret local rule for eating Guilin rice noodles like a pro: stir and eat the noodles DRY with crunchy peanuts first, and only pour hot soup into the bowl halfway through!",
+      "photo_spot_tip_en": "Duck down a quiet side lane off West Street toward the Li River embankment to photograph traditional grey-tile eaves and red paper lanterns with far fewer crowds.",
+      "applicability": {
+        "who": "Food lovers, cultural travelers, and cyclists preparing to head into Yangshuo's countryside",
+        "when": "Anytime; check menu prices clearly by weight (per jin) before ordering live fish dishes at independent eateries",
+        "conditions": [
+          "Public streetscape browsing is free; sample Guilin rice noodles or beer fish independently anywhere you choose",
+          "Zero commercial ties or restaurant commissions anywhere in this guide"
+        ],
+        "limitations": [
+          "Audio guide only; always verify clear per-portion or per-kilogram menu pricing before ordering fish dishes",
+          "Prepare water, sun protection, and a light rain poncho before starting the cycling loop south"
+        ]
+      },
+      "official_sources": [
+        "https://www.gxzx.gov.cn/szdt/603247.html",
+        "https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gxzx.gov.cn/szdt/603247.html",
+          "publisher": "Guangxi Zhuang Autonomous Region CPPCC",
+          "tier": "S1",
+          "excerpt": "Official Guangxi regional feature covering Guilin and Yangshuo West Street cultural tourism and culinary vitality."
+        },
+        {
+          "url": "https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml",
+          "publisher": "Guilin Municipal Bureau of Culture, Radio, TV and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Guilin A-level tourist attractions register documenting Li River, Elephant Trunk Hill, Yulong River, and Yangshuo scenic zones."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.yangshuo_yulong.03_ten_mile_gallery_greenway",
+      "waypoint_id": "wp_gl_yy_03",
+      "tour_id": "tour_gl_yangshuo_yulong",
+      "domain": "audio_guides",
+      "subtopic": "ten_mile_gallery_fenglin_cycling_greenway",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 3,
+      "place_id": "pl_ys_ten_mile_gallery",
+      "candidate_place_id": "pl_gl_shili_hualang",
+      "title_zh": "阳朔十里画廊绿道起点：骑入喀斯特峰林田园",
+      "title_en": "Ten-Mile Gallery Cycling Greenway: Riding Into Karst Paddies",
+      "summary_zh": "沿阳朔城南十里画廊专用慢行绿道迎风骑行，置身平川稻田拔地而起的孤峰奇林之中，体会桂林世界自然遗产最经典的田园画卷。",
+      "summary_en": "Pedal south out of town onto the dedicated Ten-Mile Gallery cycling lanes, where razor-sharp fenglin limestone towers shoot straight out of flat emerald rice paddies.",
+      "coordinates": null,
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 99,
+      "walking_cue_zh": "骑行出阳朔县城南缘，转入十里画廊专用红色/绿色非机动慢行绿道，在开阔田野与峰林画框旁停靠安全路肩收听。",
+      "walking_cue_en": "Pedal ten minutes south from Yangshuo Town onto the dedicated Ten-Mile Gallery bicycle greenway, pulling safely onto a scenic turnout beside wide emerald rice paddies.",
+      "script_en": "Shift into a relaxed gear, feel the warm Guangxi breeze rush past your ears, and celebrate leaving city traffic behind! You have just pedaled onto one of Asia's most exhilarating flat countryside rides: the Ten-Mile Gallery—Shili Hualang—named because every single bend along this roughly seven-kilometer southern valley unfolds like another panel of a master scroll painting! Pull gently onto the scenic greenway shoulder and look out across the bright geometric quilt of emerald rice paddies, lotus ponds, and sweet-corn fields stretching toward the horizon. Remember the Chinese geology word we learned on the Li River? Right here on two wheels, you are cycling straight through the textbook perfection of fenglin tower karst! Unlike steep mountain valleys elsewhere on Earth, notice how the valley floor beneath your tires stays remarkably flat and effortless to pedal—an ancient alluvial plain carved flush to the water table—while sheer, forest-tufted limestone spires rocket two hundred meters straight skyward out of the soil with almost ninety-degree angles! That dramatic flat-versus-vertical contrast is why Yangshuo ranks among the finest leisure cycling destinations anywhere in China. Stay strictly inside the dedicated bicycle greenway separated from tour buses along the main highway, listen to frogs and crickets chirping in irrigation channels beside the path, and keep your eyes glancing right toward the Yulong River valley: just ten easy minutes of pedaling ahead sits the sweeping stone arch of Gongnong Bridge.",
+      "script_zh": "把车速调到最惬意轻快的节奏，感受温暖清甜的桂北田园风迎面拂过脸颊，县城车马喧嚣已被远远甩在车轮之后！你正骑行在全亚洲最梦幻平坦的乡村单车绿道之一——阳朔十里画廊！因沿途七八公里步步是景、移步换画，恰似一幅徐徐展开的十里山水长卷而得名，而且整条公路绿道完全免费向每一位骑行者敞开。在安全观景路肩轻轻捏闸停下，望向眼前碧绿规整的稻田、荷塘、玉米地与白墙黛瓦农舍：还记得我们在漓江上认识的地质专有名词“峰林（Fenglin）”吗？此刻双轮之下便是教科书级峰林喀斯特的绝佳实景——脚下冲积平原平坦如砥、蹬车毫不费力，而高达两百米的翠绿石灰岩孤峰却几乎以九十度直角从平田里拔地冲天，构成了平缓乡野田园与嶙峋石峰之间最动人的立体空间视觉对比！正因如此，阳朔稳居全中国海外旅人心目中的顶级慢行骑行圣地。骑行期间请始终沿着与机动车道清晰隔离的专用绿道靠右前行，静听水渠里的蛙声虫鸣与清脆车铃，轻松蹬车约十分钟，前方横跨三江汇流之处的工农桥便将映入眼帘。",
+      "insider_fact_or_story_en": "Ten-Mile Gallery owes its effortless flat cycling right beside sheer 200-meter spires to classic Guilin fenglin geomorphology, where solution plains flatten cleanly to the water table around isolated vertical limestone towers.",
+      "family_kid_hook_en": "Challenge kids to invent funny names for the jagged mountain peaks lining both sides of the bike path—can they spot a sleeping camel, a giant thumb, or a dinosaur tooth?",
+      "photo_spot_tip_en": "Park your bicycle neatly along the edge of the dedicated greenway beside flooded rice paddies (especially luminous in spring and early autumn) to frame two wheels against soaring mirrored karst towers.",
+      "applicability": {
+        "who": "All cyclists, e-bike riders, families, and scenic countryside explorers",
+        "when": "Morning (08:00-11:00) or late afternoon (15:30-18:00) avoids midday subtropical heat",
+        "conditions": [
+          "Completely free open cycling greenway—no admission fee to ride Ten-Mile Gallery road and bike paths",
+          "Mostly flat terrain suitable for beginners and casual riders"
+        ],
+        "limitations": [
+          "Audio guide only; always wear helmets if provided, keep right in dedicated bike lanes, and stop completely off the lane before taking photos",
+          "Tour buses and sightseeing shuttles operate along the adjacent main roadway during peak hours"
+        ]
+      },
+      "official_sources": [
+        "https://www.ysylh.cn/",
+        "https://whc.unesco.org/en/list/1248/",
+        "https://www.forestry.gov.cn/lyj/1/lcstly/20260317/663550.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ysylh.cn/",
+          "publisher": "Yangshuo Yulong River National Tourist Resort",
+          "tier": "S1",
+          "excerpt": "Official portal of the Yulong River National Tourist Resort covering Ten-Mile Gallery, Moon Hill, Ancient Banyan, and Yulong River greenways."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1248/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1248: South China Karst, including Phase II Guilin Karst (Lijiang Fengcong and Putao Fenglin sections, inscribed 2014)."
+        },
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/lcstly/20260317/663550.html",
+          "publisher": "National Forestry and Grassland Administration",
+          "tier": "S1",
+          "excerpt": "Official ecological tourism feature highlighting Yulong River watershed conservation, pastoral cycling, and traditional cultural heritage in Yangshuo."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.yangshuo_yulong.04_gongnong_bridge_frame",
+      "waypoint_id": "wp_gl_yy_04",
+      "tour_id": "tour_gl_yangshuo_yulong",
+      "domain": "audio_guides",
+      "subtopic": "gongnong_bridge_three_rivers_sunset",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 4,
+      "place_id": "pl_ys_ten_mile_gallery",
+      "candidate_place_id": null,
+      "title_zh": "工农桥与遇龙河、金宝河交汇画框",
+      "title_en": "Gongnong Bridge: Iconic Confluence & Sunset Frame",
+      "summary_zh": "驻足横跨遇龙河、金宝河与田家河三水交汇处的工农桥，看竹筏缓缓漂向骆驼过江群峰，解锁阳朔日落摄影第一机位。",
+      "summary_en": "Pause on Gongnong Bridge above the meeting of the Yulong, Jinbao, and Tianjia rivers as bamboo rafts drift silently toward Camel Crossing the River peaks.",
+      "coordinates": null,
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 101,
+      "walking_cue_zh": "骑行至十里画廊中段横跨碧波的工农桥，将单车停靠桥头安全区后步行至桥面西侧人行护栏边远眺收听。",
+      "walking_cue_en": "Disembark safely at the northern approach of Gongnong Bridge and step onto the west-facing pedestrian sidewalk overlooking the glassy river confluence and bamboo-raft landing below.",
+      "script_en": "Pull your bicycle neatly to the northern bridge approach and walk out onto the pedestrian rail of Gongnong Bridge—one of the most passionately photographed countryside vantage points in all of Guangxi! Right beneath your feet, three crystal-clear rural waterways—the gentle Yulong River flowing in from the northwest, the Jinbao River from the southwest, and the narrow Tianjia River—merge gracefully into a wide, shimmering emerald mirror before winding onward to join the main Li River. Look both downstream and upstream from the sturdy stone parapet: right below the arches, teams of skilled local boatmen guide slender two-person bamboo rafts softly ashore at the final downstream landing wharf, their long bamboo poles flicking bright silver droplets across the calm surface. Now lift your eyes straight northwest beyond the glassy water toward that unmistakable twin-humped silhouette striding across the horizon: local storytellers affectionately call those sculpted peaks 'Camel Crossing the River'—Luotuo Guo Jiang—framing the glowing western sun so cleanly at golden hour that photographers line this exact balustrade every clear afternoon waiting for the distant spires to turn deep violet and the river to ignite in molten gold! Notice too how remarkably peaceful the soundscape feels here: zero throbbing diesel engines, only rippling water, laughing rafters, and wind sighing softly through tall riverside bamboo. Keep riding five breezy minutes farther south across the bridge to meet a colossal living tree that has shaded Guangxi's folk-song traditions for centuries.",
+      "script_zh": "把单车稳稳停在北桥头安全区，步行登上工农桥西侧人行护栏——你正立于整个阳朔乃至广西最受摄影师狂热追捧的黄金取景机位！站在桥上，视野骤然铺展得无边开阔：澄澈如玉的遇龙河自西北蜿蜒而来，与西南方的金宝河、田家河在此三水交汇，汇成一面辽阔平静、倒映连绵青峰与洁白流云的翡翠明镜，再缓缓奔向不远处的漓江主道。低头细看桥孔之下，一叶叶古朴轻巧的双人手工竹筏正随波缓缓靠向终点码头，经验老到的筏工手中长竹篙轻点碧波、溅起晶莹水花，为惬意的遇龙河漂流画上轻盈句号。抬眼望向西北方远处水天相接的双峰山影，当地人诗意地把那组起伏流畅的峰峦唤作“骆驼过江”——每逢晴朗黄昏，落日余晖正好斜穿双峰之间，把整片宽阔水面染成流金琥珀，难怪每天日落前半小时桥畔便站满静候绝美光影的旅人。侧耳倾听耳畔的声音：这里听不见机动游船的喧嚣轰鸣，只有潺潺水声、微风拂竹与筏客的欢笑。收好这份清朗，跨过工农桥继续向南轻松骑行五分钟，去拜访千岁参天古榕与刘三姐山歌故地。",
+      "insider_fact_or_story_en": "Gongnong Bridge spans the serene confluence of the Yulong, Jinbao, and Tianjia rivers—framing hand-poled bamboo rafts arriving beneath the silhouette of 'Camel Crossing the River' peaks at sunset.",
+      "family_kid_hook_en": "Lean safely against the bridge parapet to watch the bamboo rafts glide right under your feet—can kids spot how the boatman steers using only one super-long bamboo pole with no motor or steering wheel?",
+      "photo_spot_tip_en": "Position yourself along the west sidewalk of Gongnong Bridge roughly 40 minutes before sunset to shoot golden reflections trailing from the distant peaks directly under approaching bamboo rafts.",
+      "applicability": {
+        "who": "Cyclists, landscape photographers, and sunset chasers in Yangshuo",
+        "when": "Open 24 hours; early morning mist or golden hour (17:00-18:30 seasonal) delivers peak lighting",
+        "conditions": [
+          "Completely free public bridge with pedestrian sidewalks",
+          "Watch carefully for passing vehicles and scooters when parking bikes near bridge approaches"
+        ],
+        "limitations": [
+          "Audio guide only; never stop bicycles directly in the narrow vehicle lanes on the bridge deck",
+          "Bridge sidewalk becomes popular right before sunset—arrive slightly early for calm framing"
+        ]
+      },
+      "official_sources": [
+        "https://www.ysylh.cn/",
+        "https://www.forestry.gov.cn/lyj/1/lcstly/20260317/663550.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ysylh.cn/",
+          "publisher": "Yangshuo Yulong River National Tourist Resort",
+          "tier": "S1",
+          "excerpt": "Official portal of the Yulong River National Tourist Resort covering Ten-Mile Gallery, Moon Hill, Ancient Banyan, and Yulong River greenways."
+        },
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/lcstly/20260317/663550.html",
+          "publisher": "National Forestry and Grassland Administration",
+          "tier": "S1",
+          "excerpt": "Official ecological tourism feature highlighting Yulong River watershed conservation, pastoral cycling, and traditional cultural heritage in Yangshuo."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.yangshuo_yulong.05_big_banyan_zhuang_songs",
+      "waypoint_id": "wp_gl_yy_05",
+      "tour_id": "tour_gl_yangshuo_yulong",
+      "domain": "audio_guides",
+      "subtopic": "ancient_banyan_tree_zhuang_folk_songs",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 5,
+      "place_id": "pl_ys_ten_mile_gallery",
+      "candidate_place_id": "pl_gl_darongshu",
+      "title_zh": "穿岩古榕（大榕树）与刘三姐壮乡民歌记忆",
+      "title_en": "Ancient Banyan Tree & Zhuang Folk-Song Heritage",
+      "summary_zh": "停靠金宝河畔独木成林的百年大榕树外围绿荫，回味 1960 年经典电影《刘三姐》定情画面，读懂广西壮族“对歌”与绣球文化。",
+      "summary_en": "Pause beside the giant multi-trunked Ancient Banyan Tree along the Jinbao River—immortalized in the 1960 musical film Third Sister Liu—and explore Zhuang folk-song culture.",
+      "coordinates": null,
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 104,
+      "walking_cue_zh": "沿十里画廊绿道过工农桥向南骑行约五分钟至穿岩村大榕树景区外围绿荫广场停靠，感受金宝河风与苍翠树冠收听。",
+      "walking_cue_en": "Pedal five minutes south from Gongnong Bridge to Chuanyan Village beside the Jinbao River, pausing in the shaded turnout facing the colossal spreading crown of the Ancient Banyan Tree.",
+      "script_en": "Slow down beside tranquil Chuanyan Village along the Jinbao River, where a single colossal living tree spreads so wide it looks like an entire emerald forest standing on its own! You have reached Yangshuo's beloved Ancient Banyan Tree—Da Rongshu—an extraordinary multi-centuries-old Chinese banyan whose twisting aerial roots drop straight down from soaring branches into the fertile riverbank soil, thickening into sturdy secondary trunks that prop up a canopy shading hundreds of square meters! Beyond botanical majesty, this exact shady river bend holds a treasured place in Chinese cultural memory—because it was immortalized in the wildly popular 1960 musical film Third Sister Liu, Liu Sanjie! In that iconic scene beneath these sweeping banyan boughs, clever Zhuang folk singer Third Sister Liu tosses an embroidered silk ball—xiuqiu—to her beloved Ah Niu across the clear water, introducing generations of viewers across Asia to the joyous intangible heritage of Guangxi's Zhuang people, China's largest ethnic minority group. For over a millennium, traditional Zhuang communities celebrated spring festivals—especially the lively Third Day of the Third Lunar Month, Sanyuesan—not with solemn speeches, but with witty, improvised antiphonal singing battles called duige, where young singers traded poetic riddles and love verses across rivers and terraced hillsides! Pause a moment beneath the tropical greenery to appreciate how deeply ethnic folk poetry weaves into Guangxi's limestone valleys. Then hop back on your saddle for just five easy minutes south to witness Yangshuo's most famous natural geological window: Moon Hill.",
+      "script_zh": "顺着绿道过工农桥再向南轻松骑行五分钟，清澈秀丽的金宝河畔穿岩村头，豁然耸立着一棵“独木成林”的绿色生命巨伞——这便是享誉海内外的阳朔穿岩古榕，人人亲切唤作“大榕树”！这株历经数百年乃至上千年风霜沧桑的巨型中国榕枝干遒劲盘错，无数粗壮气生根自高空枝桠垂落、扎入肥沃河岸泥土，渐渐化作支撑庞大树冠的次生树干，单株华盖便遮蔽起数百平方米清凉浓荫。而让这方静谧水岸在全中国家喻户晓的，是一九六零年风靡整个华语世界的经典彩色音乐故事片《刘三姐》！影片中机智勇敢的壮族歌仙刘三姐正是站在这株浓荫如盖的古榕树下，隔着清波向心上人阿牛哥抛下五彩丝绣球定情，让全亚洲观众领略到中国人口最多的少数民族——壮族动人的非遗文化。千百年来，每逢农历“三月三”传统歌圩盛会，壮乡儿女便在绿水青山间即兴展开机智风趣的“对歌”较量，以婉转山歌赛才智、诉真情。在这片充满歌声记忆的翠绿河谷稍作休憩，随后继续向南蹬车五分钟，去亲眼见证会从新月变满月的天然石拱奇观——月亮山。",
+      "insider_fact_or_story_en": "Immortalized in the 1960 musical film Third Sister Liu, Chuanyan's multi-trunked Ancient Banyan Tree celebrates the antiphonal folk-song (duige) and embroidered-ball heritage of Guangxi's Zhuang people.",
+      "family_kid_hook_en": "Explain to kids how a banyan tree grows extra wooden 'legs' straight down from its high branches into the dirt so one single giant tree can hold up a canopy as big as a playground!",
+      "photo_spot_tip_en": "Even from the public village riverside lane outside the gated park, you can frame the colossal spreading banyan crown beside clear Jinbao River bamboo groves and towering karst hills.",
+      "applicability": {
+        "who": "Cycling families, ethnic culture fans, and classic Chinese cinema admirers",
+        "when": "Daylight hours; spring and autumn offer ideal mild riding weather",
+        "conditions": [
+          "Outer village lanes and distant views are free; stepping directly under the fenced banyan trunk inside the scenic park requires a separate official park ticket",
+          "Five-minute flat pedal south along Ten-Mile Gallery reaches Moon Hill"
+        ],
+        "limitations": [
+          "Audio guide only; gated Ancient Banyan Park admission is NOT included",
+          "Park bicycles strictly in designated bays rather than blocking village lanes"
+        ]
+      },
+      "official_sources": [
+        "https://www.ysylh.cn/",
+        "https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ysylh.cn/",
+          "publisher": "Yangshuo Yulong River National Tourist Resort",
+          "tier": "S1",
+          "excerpt": "Official portal of the Yulong River National Tourist Resort covering Ten-Mile Gallery, Moon Hill, Ancient Banyan, and Yulong River greenways."
+        },
+        {
+          "url": "https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml",
+          "publisher": "Guilin Municipal Bureau of Culture, Radio, TV and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Guilin A-level tourist attractions register documenting Li River, Elephant Trunk Hill, Yulong River, and Yangshuo scenic zones."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.yangshuo_yulong.06_moon_hill_climbing",
+      "waypoint_id": "wp_gl_yy_06",
+      "tour_id": "tour_gl_yangshuo_yulong",
+      "domain": "audio_guides",
+      "subtopic": "moon_hill_karst_arch_rock_climbing",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 6,
+      "place_id": "pl_ys_ten_mile_gallery",
+      "candidate_place_id": "pl_gl_yueliangshan",
+      "title_zh": "月亮山：从新月到满月的地质光学奇观",
+      "title_en": "Moon Hill: Waxing Limestone Arch & Climbing Birthplace",
+      "summary_zh": "沿赏月路骑行亲眼观赏海拔 380 米高、50 米高穿洞石拱随视角从弯弯蛾眉月渐变为圆满明月，了解阳朔作为中国户外攀岩圣地的由来。",
+      "summary_en": "Watch Moon Hill's 50-meter natural limestone arch visibly wax from crescent to full moon as you ride Moon-Viewing Road, and learn how it launched Chinese sport climbing.",
+      "coordinates": {
+        "lat": 24.728333,
+        "lng": 110.467222,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q284624"
+      },
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 115,
+      "walking_cue_zh": "沿十里画廊向南抵达历村“赏月路”，边缓慢骑行边仰望山巅巨大透光天然石拱，在开阔赏月观景台停靠收听。",
+      "walking_cue_en": "Pedal along 'Moon-Viewing Road' (Shangyue Lu) through Licun Village while watching the giant circular hole high atop Moon Hill shift shape before pausing at the open viewpoint.",
+      "script_en": "Keep your eyes lifted cleanly toward the sky as you pedal slowly along this little village lane called Shangyue Lu—Moon-Viewing Road—because you are about to trigger one of nature's coolest optical illusions with your own bicycle wheels! Towering three hundred eighty meters above the valley floor stands Moon Hill—Yueliang Shan—pierced clean through near its crest by a breathtaking natural limestone arch roughly fifty meters tall and fifty meters wide! Watch closely as you roll gently from north to south along the village lane: from the first angle, the overlapping cliff lips squeeze the sky-lit opening into a razor-thin crescent moon; pedal two hundred meters farther and it widens into a glowing half-moon; reach dead center opposite Licun Village, and boom—a luminous, textbook FULL MOON hangs framed straight through solid stone! Geologists explain that dramatic window as the last surviving vaulted roof of an ancient subterranean limestone cavern whose surrounding walls dissolved and collapsed away over millions of years, leaving one mighty bridge of stone suspended high in midair. And look closely if you carry binoculars or zoom your phone up inside the overhanging ceiling of that giant arch—you might spot tiny colorful dots clinging upside down like spiders! In the early 1990s, international pioneers bolted the very first sport-climbing routes right into Moon Hill's steep stalactite pockets, transforming quiet Yangshuo into the undisputed birthplace and world-class mecca of Chinese outdoor rock climbing! If you have strong legs, a separate park trail climbs roughly eight hundred marble steps right beneath the arch; otherwise, turn your handlebars happily northward now toward the serene bamboo-raft waters of the Yulong River!",
+      "script_zh": "慢踩踏板骑进历村这条名叫“赏月路”的田园小道，记得一边安全前望一边把目光斜斜抬向山巅——因为你正用自己的双轮亲手导演一场神奇的自然光学魔术！高约三百八十米的月亮山山顶，赫然贯穿着一座高宽均约五十米的巨型天然石灰岩穿洞石拱。随单车自北向南缓缓移动，奇迹就在眼前上演：起初崖壁错位遮挡，透光石洞宛如一弯纤细蛾眉新月；再向前蹬出两三百米，渐渐舒展为盈盈半月；抵达历村正中观景处，一轮浑圆剔透的“满月”竟稳稳悬在翠绿石峰中央！从地质学视角解读，这轮天然明月其实是远古地下巨型溶洞在亿万年风化坍塌后，唯独留存的最后一段坚固穹顶石桥。如果你抬头细看石拱倒悬的钟乳石岩壁，有时还能望见色彩鲜艳的攀岩者如蜘蛛侠般凌空飞渡！早在上世纪九十年代初，中外户外先驱便在月亮山垂悬钟乳石上开辟出中国最早一批高难度运动攀岩路线，使阳朔从此跃升为享誉全球的中国攀岩圣地。若体力充沛，可另购公园门票攀登八百余级石阶直抵月洞之下；否则就调转车头折向西北，奔赴静谧无尘的遇龙河水岸绿道吧！",
+      "insider_fact_or_story_en": "Moon Hill's 50-meter natural arch is the surviving vaulted roof of a collapsed ancient karst cave—and in the early 1990s, its overhanging limestone pockets launched Yangshuo as the birthplace of Chinese sport rock climbing.",
+      "family_kid_hook_en": "Watch the giant rock window change shape as you move along Moon-Viewing Road—ask kids to shout out when the stone moon turns from a skinny banana crescent into a giant round full moon!",
+      "photo_spot_tip_en": "Pause at the classic open rice-field clearing in Licun Village opposite Moon Hill so villagers' terracotta rooftops and flat paddies sit cleanly beneath the symmetrical round stone arch.",
+      "applicability": {
+        "who": "All Yangshuo cyclists, geology lovers, and outdoor adventure fans",
+        "when": "Clear mornings or late afternoons show crisp sky contrast right through the natural stone moon",
+        "conditions": [
+          "Viewing the waxing-and-waning moon illusion from Licun's public Moon-Viewing Road is completely free",
+          "Climbing the ~800 steps up inside Moon Hill Park requires a separate official park ticket"
+        ],
+        "limitations": [
+          "Audio guide only; Moon Hill Park admission is NOT included",
+          "Sport climbing on Moon Hill requires certified gear, guides, and compliance with local safety regulations"
+        ]
+      },
+      "official_sources": [
+        "https://www.ysylh.cn/",
+        "https://whc.unesco.org/en/list/1248/",
+        "https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ysylh.cn/",
+          "publisher": "Yangshuo Yulong River National Tourist Resort",
+          "tier": "S1",
+          "excerpt": "Official portal of the Yulong River National Tourist Resort covering Ten-Mile Gallery, Moon Hill, Ancient Banyan, and Yulong River greenways."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1248/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1248: South China Karst, including Phase II Guilin Karst (Lijiang Fengcong and Putao Fenglin sections, inscribed 2014)."
+        },
+        {
+          "url": "https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml",
+          "publisher": "Guilin Municipal Bureau of Culture, Radio, TV and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Guilin A-level tourist attractions register documenting Li River, Elephant Trunk Hill, Yulong River, and Yangshuo scenic zones."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.yangshuo_yulong.07_yulong_river_rafting_wharf",
+      "waypoint_id": "wp_gl_yy_07",
+      "tour_id": "tour_gl_yangshuo_yulong",
+      "domain": "audio_guides",
+      "subtopic": "yulong_river_non_motorized_bamboo_rafts",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 7,
+      "place_id": "pl_gl_yulong_river_rafting",
+      "candidate_place_id": null,
+      "title_zh": "遇龙河朝阳与水厄底码头：纯手工竹筏的“小漓江”哲学",
+      "title_en": "Yulong River Rafting Wharf: Silent Hand-Poled Bamboo Rafts",
+      "summary_zh": "骑入严禁机动船驶入的 43.5 公里遇龙河生态核心，近观双人手工竹筏轻跃农灌石坝的清脆水花，读懂“小漓江”生态保护理念。",
+      "summary_en": "Arrive along the motor-free 43.5-km Yulong River ('Little Li River'), watching silent two-person hand-poled bamboo rafts glide gently over centuries-old stone irrigation weirs.",
+      "coordinates": {
+        "lat": 24.77249,
+        "lng": 110.50704,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q8060995"
+      },
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 115,
+      "walking_cue_zh": "经工农桥北侧转入遇龙河滨水骑行慢道，停步在朝阳码头或水厄底码头附近的临水石坝观景处，静听竹篙点水与水花声收听。",
+      "walking_cue_en": "Turn northwest from Gongnong Bridge onto the car-free Yulong River cycling path, pausing beside a stone weir near Chaoyang or Shuiedi Wharf to watch hand-poled bamboo rafts glide down.",
+      "script_en": "Step off your pedals beside this crystal-clear ribbon of jade water and notice the single magic ingredient you do NOT hear: zero diesel roar, zero exhaust fumes, zero churning propeller wakes! Welcome to the Yulong River—the forty-three-point-five-kilometer tributary locals affectionately call 'the Little Li River,' now protected at the heart of the Yulong River National Tourist Resort. Unlike the broad main Li River where sightseeing ships sail, Yangshuo enacted one of China's smartest ecological conservation rules right here: motorized boats are strictly banned! Only slender traditional bamboo rafts—carrying just two passengers seated comfortably in woven bamboo chairs while a local raftsman stands quietly at the stern guiding with a single long bamboo pole—are permitted on these tranquil waters. Look straight down into the sunlit shallows beside the bank: because no propellers stir the riverbed mud, you can literally watch bright green underwater waterweeds swaying like silk ribbons and tiny silver minnows darting over white pebbles! And wait thirty seconds for the most playful thrill of the Yulong River: every few hundred meters across the valley stand low, centuries-old stepped stone irrigation weirs—called ba—built originally by farmers to channel river water into surrounding rice terraces. Watch as an approaching bamboo raft lines up straight at the crest, dips cleanly over the frothy half-meter drop with a joyful splash of cool river spray, and glides serenely onward into mirrored silence! If you wish to pair your cycling day with an official hand-poled raft drift, book directly through the Yulong River Resort official platform. Next, let's pedal deeper upstream along the peaceful, car-free riverside path straight into fourteen-hundred-year-old Jiuxian Village.",
+      "script_zh": "沿着遇龙河无车滨水骑行道停稳单车，先闭上眼静听三秒钟——你会发现耳畔少了一样东西：这里听不到半点游船柴油机轰鸣，也闻不到一丝油烟气息！欢迎踏入全长四十三点五公里、被誉为“小漓江”的遇龙河国家级旅游度假区核心河段。与大游船往来的漓江主干道截然不同，阳朔对遇龙河实行极其严格的生态保育政策：全河严禁任何机动船只驶入，唯独保留载客两人的纯手工竹筏，由熟悉水性的本地筏工手持一根长竹篙立于船尾，悄无声息地顺流轻点前行！正因没有螺旋桨搅动泥沙，低头望进清澈见底的碧波，纤长翠绿的水草宛如丝带随流摇曳，小鱼在洁白卵石间清晰可见。更添童趣的是河道间星罗棋布的古老农田灌溉低矮石坝：每当竹筏稳稳驶近坝口，筏工娴熟控向，竹筏轻盈跃下半米高的白色水花，溅起阵阵清凉欢笑，随即又重归镜面般的田园静谧！如果想亲身体验手工竹筏漂流，请务必通过遇龙河官方预约平台购票，让专业托运或折返衔接单车。接着沿河畔绿道继续向北深入，去探访拥有一千四百年历史的旧县古村。",
+      "insider_fact_or_story_en": "Strictly banning motorized boats across the 43.5-km Yulong River preserves crystal water clarity and swaying aquatic weeds while letting hand-poled bamboo rafts splash playfully over historic stone farm-irrigation weirs.",
+      "family_kid_hook_en": "Stand safely beside the stone waterfall weir and cheer as each bamboo raft slides right over the mini water-slide drop with a big cool splash—just like nature's gentlest log flume!",
+      "photo_spot_tip_en": "Frame a bamboo raft just moments after it drops cleanly over a stone irrigation weir, capturing bright sparkling white water droplets against deep emerald karst reflections.",
+      "applicability": {
+        "who": "All Yangshuo cyclists, eco-tourism travelers, and families",
+        "when": "Daytime hours; early morning (08:00-10:00) delivers glassy mirror water before midday raft traffic builds",
+        "conditions": [
+          "Car-free riverside walking and cycling paths alongside the Yulong River are completely free",
+          "Optional bamboo rafting tickets must be purchased directly via official Yulong River Resort channels (ysylh.cn)"
+        ],
+        "limitations": [
+          "Audio guide only; bamboo raft tickets are NOT included, and official height/age/health restrictions apply on rafts",
+          "Respect local river safety ropes and do not wade into weir currents"
+        ]
+      },
+      "official_sources": [
+        "https://www.ysylh.cn/reservation/",
+        "https://www.ysylh.cn/",
+        "https://www.forestry.gov.cn/lyj/1/lcstly/20260317/663550.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ysylh.cn/reservation/",
+          "publisher": "Yangshuo Yulong River National Tourist Resort",
+          "tier": "S1",
+          "excerpt": "Official Yulong River bamboo rafting reservation portal detailing non-motorized hand-poled raft routes and ecological rules."
+        },
+        {
+          "url": "https://www.ysylh.cn/",
+          "publisher": "Yangshuo Yulong River National Tourist Resort",
+          "tier": "S1",
+          "excerpt": "Official portal of the Yulong River National Tourist Resort covering Ten-Mile Gallery, Moon Hill, Ancient Banyan, and Yulong River greenways."
+        },
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/lcstly/20260317/663550.html",
+          "publisher": "National Forestry and Grassland Administration",
+          "tier": "S1",
+          "excerpt": "Official ecological tourism feature highlighting Yulong River watershed conservation, pastoral cycling, and traditional cultural heritage in Yangshuo."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.yangshuo_yulong.08_jiuxian_ancient_village",
+      "waypoint_id": "wp_gl_yy_08",
+      "tour_id": "tour_gl_yangshuo_yulong",
+      "domain": "audio_guides",
+      "subtopic": "jiuxian_tang_dynasty_village_greenway",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 8,
+      "place_id": "pl_ys_yulong_river",
+      "candidate_place_id": null,
+      "title_zh": "旧县古村与遇龙河滨水骑行慢道",
+      "title_en": "Jiuxian Ancient Village & Yulong Riverside Greenway",
+      "summary_zh": "穿行于稻浪与竹影环抱的无车河畔慢道，走进始建于唐代、曾为归义县治的 1400 年旧县古村，细品明清青砖大院与乡建新生。",
+      "summary_en": "Ride the tranquil car-free Yulong valley path into 1,400-year-old Jiuxian Village—a Tang-era county seat preserving Ming-Qing brick courtyards and sensitive rural revival.",
+      "coordinates": null,
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "沿遇龙河生态骑行慢道向北穿过仙桂桥与田埂村道，抵达青砖翘檐的旧县古村老巷入口停稳单车步行收听。",
+      "walking_cue_en": "Follow the peaceful car-free Yulong River greenway north through emerald rice fields until weathered grey-brick courtyard walls signal the entrance to historic Jiuxian Village.",
+      "script_en": "Coast gently off the sunny riverside greenway into narrow flagstone lanes where roosters crow softly and weathered grey-brick walls radiate centuries of calm. Welcome to Jiuxian Village—literally 'Old County Village'—one of the quietest, most authentic historical treasures tucked inside the Yulong River valley! Why is this sleepy farming hamlet called 'Old County'? Because way back in 621 CE during the early Tang Dynasty—more than fourteen hundred years ago—this tranquil valley bend served as the official seat of ancient Guiyi County before later merging into Yangshuo! Stroll gently past the preserved Ming- and Qing-dynasty residences clustered inside the village: notice the thick grey-fired bricks, carved granite door-pillars, graceful upturned eaves, and delicate wood-carved courtyard screens built by proud Li-clan scholars and local officials centuries ago. Look also at the inspiring contemporary story unfolding gently among these ancient rooftops: rather than letting empty historic courtyards crumble away or replacing them with concrete towers, careful conservationists—including architects who fell in love with the Yulong valley—worked alongside local villagers to restore dilapidated mud-and-brick mansions using traditional timber joinery and lime plaster, breathing sustainable new life into rural courtyards as intimate cultural stays and tea gardens while preserving the village's unhurried silhouette! Notice how different this hushed rural sanctuary feels compared with neon West Street—just birdsong, bamboo rustling in warm breezes, and towering limestone spires watching silently over tilled garden plots. Remount your bicycle for our final dreamy ten-minute stretch north to two Ming-dynasty stone arch bridges crowning the Yulong River.",
+      "script_zh": "顺着稻田与竹影夹道的无车滨水绿道一路向北轻骑，拐进青石板铺就的宁静村口，耳畔鸡鸣犬吠、古意盎然——欢迎走进遇龙河谷最具历史厚度的秘境村落：旧县村。这座藏身翠绿深谷的小村为何名叫“旧县”？原来早在唐朝武德四年（公元六二一年），距今一千四百多年前，这里曾是古归义县的县治所在，后来并入阳朔，村名却如一枚厚重的时光印章忠实流传至今。推车缓步穿过静谧老巷，村内至今成片保存着明清时期黎氏望族修筑的青砖硬山大院、石雕门枕、精美花格木窗与传统古祠堂，岁月斑驳间尽显桂北古村风骨与诗书耕读气息。更令人欣慰的是这里发生的温柔乡建新生：近年众多热爱乡土建筑的保育建筑师与村民携手，摒弃大拆大建，严格沿用传统木构榫卯与青砖白灰工艺修旧如旧，让昔日荒废的清代老宅蜕变为清雅茶院与精品乡居，同时完好守住了古村宁静舒缓的天际线。相比夜色璀璨的阳朔西街，旧县村的每一口空气都透着泥土与稻花的清甜。跨上单车迎接最后十分钟田园慢骑，去邂逅遇龙河上两座最美的明代单孔石拱桥。",
+      "insider_fact_or_story_en": "Founded in 621 CE as the Tang-dynasty seat of ancient Guiyi County, Jiuxian Village preserves Ming-Qing grey-brick courtyards revitalized through sensitive conservation using traditional lime plaster and timber craft.",
+      "family_kid_hook_en": "Walk slowly down the ancient lane and ask kids to spot stone carvings around old doorways, ducks waddling down village paths, and neat rows of bright green vegetables growing right beneath towering limestone cliffs!",
+      "photo_spot_tip_en": "Capture the weathered Ming-Qing grey-brick gables and arched village doorways framed by swaying green crops and towering karst spires right behind the rooftops.",
+      "applicability": {
+        "who": "Slow cyclists, rural heritage lovers, and travelers seeking authentic village life away from busy streets",
+        "when": "Morning through late afternoon for gentle light and peaceful village walks",
+        "conditions": [
+          "Completely free open village lanes connected seamlessly by the car-free Yulong River cycling greenway",
+          "Walk bicycles politely through narrow village alleys shared with elders and children"
+        ],
+        "limitations": [
+          "Audio guide only; respect private residential homes and boutique guesthouse courtyards",
+          "Small stone lanes can be narrow—yield right of way to local farmers and village carts"
+        ]
+      },
+      "official_sources": [
+        "https://www.ysylh.cn/",
+        "https://www.forestry.gov.cn/lyj/1/lcstly/20260317/663550.html",
+        "https://www.guilin.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ysylh.cn/",
+          "publisher": "Yangshuo Yulong River National Tourist Resort",
+          "tier": "S1",
+          "excerpt": "Official portal of the Yulong River National Tourist Resort covering Ten-Mile Gallery, Moon Hill, Ancient Banyan, and Yulong River greenways."
+        },
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/lcstly/20260317/663550.html",
+          "publisher": "National Forestry and Grassland Administration",
+          "tier": "S1",
+          "excerpt": "Official ecological tourism feature highlighting Yulong River watershed conservation, pastoral cycling, and traditional cultural heritage in Yangshuo."
+        },
+        {
+          "url": "https://www.guilin.gov.cn/",
+          "publisher": "Guilin Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Guilin Municipal Government portal highlighting karst heritage protection and tourism across Guilin and Yangshuo County."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.guilin.yangshuo_yulong.09_yulong_fuli_ming_bridges",
+      "waypoint_id": "wp_gl_yy_09",
+      "tour_id": "tour_gl_yangshuo_yulong",
+      "domain": "audio_guides",
+      "subtopic": "yulong_bridge_1412_fuli_bridge_finale",
+      "city": "guilin",
+      "cities": [
+        "guilin"
+      ],
+      "order": 9,
+      "place_id": "pl_ys_yulong_river",
+      "candidate_place_id": null,
+      "title_zh": "遇龙桥与富里桥：明代单孔石拱桥的田园诗收尾",
+      "title_en": "Yulong Bridge & Fuli Bridge: Ming-Era Stone Arches Finale",
+      "summary_zh": "骑抵 1412 年明永乐年间兴建的遇龙单孔古石拱桥与如满月映水的富里古桥，在藤蔓、竹影与澄澈峰影间为桂林阳朔慢旅圆满收官。",
+      "summary_en": "Close your pastoral loop at the 1412 Ming-dynasty single-arch Yulong Bridge and circle-reflected Fuli Bridge, where creeping vines and still emerald waters complete the Guilin dream.",
+      "coordinates": null,
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "沿遇龙河上游绿道骑抵明永乐十年古桥——遇龙桥（体力充沛可继续北行约三公里探访富里桥），停靠桥头树荫收听终章。",
+      "walking_cue_en": "Pedal north along the tranquil upper Yulong valley to the vine-draped stone arch of 1412 Yulong Bridge (with an optional gentle extension further upstream to circular Fuli Bridge) for our closing reflection.",
+      "script_en": "Rest your handlebars beside the ancient stone abutment and step gently onto one of the loveliest rural bridges in all of China: Yulong Bridge! Constructed back in 1412 during the Ming Dynasty's Yongle reign—roughly the exact same decade Beijing's Forbidden City was rising far to the north—this graceful single-arch limestone bridge stretches thirty-six meters across the quiet emerald river, held together cleanly by wedged stone blocks without steel or mortar, draped today in trailing green ferns and wild mountain vines! Pause right at the apex of its worn stone steps and look out across the hushed upper Yulong valley: green bamboo rafts gather gently below, farmers tend neat rows of pomelos and rice paddies, and a seamless ring of soft karst cones mirrors silently in the water. If your legs still feel fresh and you crave one last poetic secret just three kilometers farther upstream, pedal on to Fuli Bridge—another Ming-dynasty single-arch gem whose tall semicircular masonry arch fuses seamlessly with its crystal water reflection to form a complete, luminous full circle of stone! Take a long, unhurried breath right here. From sailing past Elephant Trunk Hill and the iconic twenty-yuan banknote view on the grand Li River, to pedaling beneath Moon Hill, silent bamboo weirs, Tang-era Jiuxian Village, and six-hundred-year-old Ming stone arches, you have experienced BOTH the epic majesty and the tender rural heartbeat of Guilin and Yangshuo. Coast gently back toward town whenever you are ready—and thank you for exploring China's living ink-scroll with Go2China!",
+      "script_zh": "把单车停靠在清凉树荫下，轻步踏上中国最富田园诗意的一座古石拱桥——遇龙桥！它兴建于明朝永乐十年（公元一四一二年），几乎与遥远北方北京紫禁城营建于同一年代。整座单孔石拱桥长约三十六米，全凭精巧切割的本地石灰岩条石干砌咬合而成，不施钢铁钢筋，历经六百余年山洪风雨依旧稳如磐石，如今桥身垂挂翠绿青藤与野蕨，沧桑而温柔。立于磨得温润发亮的桥顶石阶环顾四周：清冽溪面如镜，成排手工竹筏静泊水湾，远近峰丛倒影交融，村民在田垄与柚林间从容劳作，宛如陶渊明笔下的世外桃源。若双腿依旧轻快，极其推荐再沿上游静谧田道多骑约三公里探访更古朴的明代单孔石拱桥——富里桥：高挑半圆石拱与静谧碧波中的倒影完美相接，凝成一轮浑圆剔透的“水上满月”！深深吸一口夹着草木清香的山谷空气吧：从漓江游船上的象鼻山、九马画山与二十元人民币实景，到十里画廊月亮山、无机动船遇龙河、唐代旧县与六百年明代古桥，你已完整珍藏了桂林阳朔最壮阔也最温柔的灵魂。感谢与 Go2China 共游这幅活着的水墨中国画！",
+      "insider_fact_or_story_en": "Built in 1412 during the same Ming Yongle decade as Beijing's Forbidden City, single-arch stone Yulong Bridge—and nearby Fuli Bridge, whose semicircular arch mirrors into a complete circle on still water—crown the upper Yulong valley.",
+      "family_kid_hook_en": "Stand carefully beside the calm river bank looking sideways at the arched stone bridge—ask kids to trace with their finger how the bridge arch above and its reflection in the water make a giant glowing circle!",
+      "photo_spot_tip_en": "Walk slightly downstream onto the low grassy bank to shoot the vine-draped 1412 stone arch of Yulong Bridge (or serene Fuli Bridge upstream) mirrored cleanly in glassy morning water.",
+      "applicability": {
+        "who": "All Yangshuo cyclists, heritage bridge enthusiasts, and serene-landscape photographers",
+        "when": "Morning (07:30-10:30) or late afternoon brings calm wind for full circular bridge reflections",
+        "conditions": [
+          "Completely free historic Ming-dynasty stone bridges and public rural greenways",
+          "Easy flat return ride along scenic country roads back toward Yangshuo Town takes roughly 35-45 minutes"
+        ],
+        "limitations": [
+          "Audio guide only; always walk bikes rather than riding across the narrow stepped stone bridge surfaces",
+          "Plan return ride before dark as rural Yulong valley paths have minimal street lighting"
+        ]
+      },
+      "official_sources": [
+        "https://www.ysylh.cn/",
+        "https://www.forestry.gov.cn/lyj/1/lcstly/20260317/663550.html",
+        "https://whc.unesco.org/en/list/1248/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ysylh.cn/",
+          "publisher": "Yangshuo Yulong River National Tourist Resort",
+          "tier": "S1",
+          "excerpt": "Official portal of the Yulong River National Tourist Resort covering Ten-Mile Gallery, Moon Hill, Ancient Banyan, and Yulong River greenways."
+        },
+        {
+          "url": "https://www.forestry.gov.cn/lyj/1/lcstly/20260317/663550.html",
+          "publisher": "National Forestry and Grassland Administration",
+          "tier": "S1",
+          "excerpt": "Official ecological tourism feature highlighting Yulong River watershed conservation, pastoral cycling, and traditional cultural heritage in Yangshuo."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1248/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "Official UNESCO World Heritage List entry #1248: South China Karst, including Phase II Guilin Karst (Lijiang Fengcong and Putao Fenglin sections, inscribed 2014)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

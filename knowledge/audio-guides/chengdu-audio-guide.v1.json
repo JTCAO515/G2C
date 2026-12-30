@@ -1,0 +1,1919 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb33-audio-guide-chengdu",
+  "city": "chengdu",
+  "city_zh": "成都",
+  "city_en": "Chengdu",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 records; sub-waypoints without a distinct verified Wikidata QID are explicitly set to null (zero proprietary Amap or Baidu coordinates).",
+    "commercial_disclosure_en": "Strict commercial neutrality: zero third-party partner or commission links, zero medical claims, and admission tickets, internal shuttle fares, or teahouse purchases are NOT included in this audio guide. Official-only venues (Chengdu Research Base of Giant Panda Breeding and Chengdu Wuhou Shrine Museum) require direct official real-name booking with zero third-party agency markup.",
+    "commercial_disclosure_zh": "严格遵守商业中立与非医疗声明原则：无任何第三方合作或分销链接，不含医疗功效宣称，本语音导览亦不包含任何景点门票、园区观光车或茶社消费。成都大熊猫繁育研究基地与成都武侯祠博物馆实行官方实名预约入园，严禁任何第三方加价代约。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_cd_panda_base",
+      "city": "chengdu",
+      "title_zh": "成都大熊猫繁育研究基地：科学保育与翠竹林漫步",
+      "title_en": "Chengdu Giant Panda Research Base: Conservation Science & Bamboo Forest Walk",
+      "subtitle_zh": "自南大门1987年六只大熊猫起点出发，探访翠竹演化之谜、太阳与月亮产房、成年大熊猫别墅、小熊猫活动场、大熊猫博物馆、熊猫塔扩建区至天鹅湖野化走廊",
+      "subtitle_en": "From the 1987 six-panda origin at South Gate through Bamboo Trail, Sun and Moon Nursery Houses, Adult Villas, Red Panda Habitat, Panda Museum, Panda Tower valleys, and Swan Lake.",
+      "primary_place_id": "pl_cd_daxiongmao_jidi",
+      "official_only_venue": true,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本语音导览不含门票及园区观光车费用。成都大熊猫繁育研究基地实行官方实名分时预约制（零任何第三方加价代约渠道），请通过基地官网 panda.org.cn 或官方微信公众号提前预约，并携带本人有效身份证件或护照原件入园。",
+      "ticket_notice_en": "Admission tickets and optional internal sightseeing shuttle fares are NOT included in this audio guide. Chengdu Research Base of Giant Panda Breeding enforces real-name timed reservation exclusively via official panda.org.cn or official WeChat channels with your original passport and zero third-party markup.",
+      "recommended_duration_min": 210,
+      "walking_distance_km": 4.2,
+      "mobility_mode": "walking_plus_shuttle",
+      "difficulty": "moderate",
+      "waypoint_count": 9,
+      "total_audio_sec": 966,
+      "start_point_zh": "成都大熊猫繁育研究基地南大门广场",
+      "start_point_en": "Chengdu Giant Panda Research Base South Gate Plaza",
+      "end_point_zh": "天鹅湖湿地与基地南门出口衔接步道",
+      "end_point_en": "Swan Lake Wetland & Research Base South Exit Trail",
+      "official_sources": [
+        "https://www.panda.org.cn/",
+        "https://www.panda.org.cn/en/",
+        "https://www.panda.org.cn/yd/about/",
+        "https://www.panda.org.cn/en/service/ticket/",
+        "https://whc.unesco.org/en/list/1213/"
+      ]
+    },
+    {
+      "tour_id": "tour_cd_wuhou_jinli",
+      "city": "chengdu",
+      "title_zh": "武侯祠与锦里：君臣合祀的三国史诗与西蜀市井",
+      "title_en": "Wuhou Shrine & Jinli: Three Kingdoms Epic & Shu Marketplace",
+      "subtitle_zh": "自汉昭烈庙大门、唐代三绝碑、文臣武将彩塑长廊、汉昭烈殿、诸葛亮殿攻心联、红墙竹影与惠陵封土，步入西蜀第一街锦里古街与古戏台烟火",
+      "subtitle_en": "From the Gate of Han Zhaolie Temple, 809 CE Three Wonders Stele, Shu Han clay-statue galleries, Liu Bei and Zhuge Liang Halls, and Red-Wall Huiling Tomb into Jinli Ancient Street.",
+      "primary_place_id": "pl_cd_wuhouci",
+      "official_only_venue": true,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本语音导览不含门票。成都武侯祠博物馆实行官方实名预约购票入馆（零任何第三方加价代约渠道），请通过官网 wuhouci.net.cn 或官方微信公众号实名预约并携带本人护照原件。相邻的锦里古街为开放式步行历史街区，无需另购入街门票。",
+      "ticket_notice_en": "Admission tickets to Chengdu Wuhou Shrine Museum are NOT included in this audio guide. Book real-name entry directly via official wuhouci.net.cn or official WeChat channels with your original passport and zero third-party markup. Adjacent Jinli Ancient Street is an open-air pedestrian heritage street requiring no separate admission.",
+      "recommended_duration_min": 165,
+      "walking_distance_km": 2.4,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "waypoint_count": 8,
+      "total_audio_sec": 869,
+      "start_point_zh": "成都武侯祠博物馆汉昭烈庙正门",
+      "start_point_en": "Gate of Han Zhaolie Temple, Chengdu Wuhou Shrine Museum",
+      "end_point_zh": "锦里古街古戏台广场",
+      "end_point_en": "Jinli Ancient Street Traditional Opera Stage Plaza",
+      "official_sources": [
+        "https://www.wuhouci.net.cn/",
+        "https://www.wuhouci.net.cn/en/",
+        "https://www.wuhouci.net.cn/pwxx",
+        "https://www.wuhouci.net.cn/jjfw",
+        "https://www.cdjinli.com/",
+        "https://cdjinli.com/about/intro",
+        "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+      ]
+    },
+    {
+      "tour_id": "tour_cd_kuanzhai_renmin",
+      "city": "chengdu",
+      "title_zh": "宽窄巷子与人民公园：清代满城院落与巴蜀茶馆生活史",
+      "title_en": "Kuanzhai Alley & People's Park: Qing Banner Courtyards & Chengdu Teahouse Culture",
+      "subtitle_zh": "从1718年康熙满城宽巷子、川西院落拴马石、民国风情窄巷子与井巷子400米砖文化墙，步入1911年人民公园、百年鹤鸣茶社盖碗茶、保路死事纪念碑与盆景市井生活",
+      "subtitle_en": "From the 1718 Qing banner courtyards of Kuan, Zhai, and Jing Alleys to 1911 People's Park, century-old Heming Teahouse gaiwan culture, the Railway Protection Monument, and civic gardens.",
+      "primary_place_id": "pl_cd_kuanzhai_xiangzi",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "宽窄巷子历史文化街区与成都市人民公园均为免费开放的公共文化遗产空间，无需入园门票。鹤鸣茶社品茶及街区商铺消费均由游客现场按需自理，不包含在本语音导览内。",
+      "ticket_notice_en": "Kuanzhai Alley and Chengdu People's Park are free open-access public heritage spaces requiring no admission ticket. Optional tea orders at Heming Teahouse or purchases at neighborhood shops are paid separately on-site and are NOT included in this audio guide.",
+      "recommended_duration_min": 150,
+      "walking_distance_km": 2.2,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "waypoint_count": 8,
+      "total_audio_sec": 873,
+      "start_point_zh": "宽窄巷子东广场（宽巷子东口）",
+      "start_point_en": "Kuanzhai Alley East Square (Kuan Alley East Entrance)",
+      "end_point_zh": "成都市人民公园盆景园与相亲角林荫区",
+      "end_point_en": "Chengdu People's Park Bonsai Garden & Matchmaking Corner Walk",
+      "official_sources": [
+        "https://www.gochengdu.cn/en/article/column_164618479376578/980",
+        "https://www.gochengdu.cn/en/article/column_164618479376578/579",
+        "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+        "https://www.sctyzx.gov.cn/cd/202610/54322726.html",
+        "https://ich.unesco.org/en/RL/traditional-tea-processing-techniques-and-associated-social-practices-in-china-01884",
+        "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.chengdu.panda_base.01_south_gate_origin",
+      "waypoint_id": "wp_cd_pb_01",
+      "tour_id": "tour_cd_panda_base",
+      "domain": "audio_guides",
+      "subtopic": "giant_panda_conservation",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 1,
+      "place_id": "pl_cd_daxiongmao_jidi",
+      "candidate_place_id": null,
+      "title_zh": "南大门与1987年六只大熊猫的起点",
+      "title_en": "South Gate & the 1987 Six-Panda Founding Mission",
+      "summary_zh": "1987年从野外抢救回来的六只病饿大熊猫在斧头山安家，奠定了如今世界知名的大熊猫迁地保护与繁育科研基地。",
+      "summary_en": "How six rescued, starving wild giant pandas in 1987 launched an urgent rescue station that grew into a globally acclaimed conservation research base.",
+      "coordinates": {
+        "lat": 30.738611,
+        "lng": 104.141944,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1067861"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "通过南大门检票广场步入翠竹掩映的主干道前，在入口雕塑与绿荫广场处稍作停留，开启今日的科学保育之旅。",
+      "walking_cue_en": "Pause in the shaded forecourt just inside South Gate where towering green bamboo arches over the main lane before beginning your uphill walk.",
+      "script_en": "Step beneath the arching bamboo canopy just inside South Gate and listen closely to the breeze rustling through thousands of slender leaves. It is easy to imagine this tranquil hillside on Chengdu's northern outskirts as a manicured park built purely for sightseeing, yet its real origin story began as a wildlife emergency. In March 1987, conservationists established this research base on Futou Hill with just six sick and starving giant pandas rescued from the wild. During the 1980s, cyclical mass bamboo flowering and die-offs struck parts of Sichuan's mountain forests, leaving wild pandas cut off from alternative food corridors by roads and farmland. Those first six rescued individuals were never meant to become zoo curiosities. From day one, researchers set out to solve three stubborn scientific puzzles that had baffled zoologists for decades: how to help giant pandas breed reliably in human care, how to raise fragile newborns, and how to sustain a genetically diverse population without taking more animals from the wild. Look around at the mist-loving vegetation framing the plaza. Every grove of bamboo, cypress, and native broadleaf tree here was deliberately planted to recreate the cool, damp montane microclimate of Sichuan's mountain sanctuaries. Before we climb toward the first habitats, adopt the rhythm of a field biologist. Giant pandas are cool-weather specialists, most active during the crisp early morning feeding window before Chengdu's midday warmth sends them into shade or climate-controlled dens. Keep your voice low, switch off your camera flash, and step forward into four decades of living conservation science.",
+      "script_zh": "穿过南大门广场，步入翠竹掩映的林荫大道之前，请先放慢脚步，听一听微风拂过万千竹叶的沙沙声。初次到访的游客很容易以为这片成都北郊的清幽山林是一座专为观光而建的城市公园，可它的真正起点，其实源于一场十万火急的生态救援。一九八七年三月，科研人员在斧头山这片山坡上建起成都大熊猫繁育研究基地时，全部家当只有从野外抢救回来的六只病饿大熊猫。当时四川部分山区暴发大面积箭竹周期性开花枯死，栖息地又被道路与农田割裂，野生大熊猫面临断粮危机。这六只劫后余生的国宝并非为了观赏而被留在这里，从建园第一天起，科研团队就立下目标：攻克大熊猫发情难、配种受孕难、育幼成活难这三大世界级难题，并在不再从野外捕捉的前提下，建立起健康繁衍的迁地保护种群。请抬头看看四周高大的竹丛、杉木与常绿阔叶林，这片绿海正是科研与园林工作者历时数十年精心营建的仿生山地微气候。接下来我们将沿着缓坡步入核心保育区，请像野外生态学者一样放轻脚步、压低交谈音量、关闭相机闪光灯，趁着清晨凉爽的黄金活跃时段，开启这场跨越近四十年的生命守护之旅。",
+      "insider_fact_or_story_en": "Those original six rescued pandas founded the world's largest ex-situ giant panda pedigree network, tracked through an international studbook to carefully prevent inbreeding across generations.",
+      "family_kid_hook_en": "Imagine starting an entire conservation center with only six rescued pandas—as you walk under the tall green bamboo, count how many different shades of green you can spot above your head.",
+      "photo_spot_tip_en": "Pause just past the South Gate entry arches where overlapping bamboo stems form a natural green tunnel framing the uphill walkway in soft morning light.",
+      "applicability": {
+        "who": "All visitors beginning the classic south-to-north conservation walking route.",
+        "when": "Year-round; morning entry offers the coolest temperatures and peak giant panda activity.",
+        "conditions": [
+          "Admission tickets and optional sightseeing shuttle fares are NOT included; official real-name timed reservation via panda.org.cn or official WeChat channels is required with original passport.",
+          "Flash photography, loud shouting, and feeding wildlife are strictly prohibited throughout the base."
+        ],
+        "limitations": [
+          "Seasonal opening windows and morning versus afternoon ticketed entry slots must be verified directly on official panda.org.cn announcements."
+        ]
+      },
+      "official_sources": [
+        "https://www.panda.org.cn/yd/about/",
+        "https://www.panda.org.cn/en/service/ticket/",
+        "https://www.panda.org.cn/en/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/yd/about/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Profile",
+          "tier": "S1",
+          "excerpt": "Official founding history of the Chengdu Research Base of Giant Panda Breeding in March 1987 starting with six rescued wild giant pandas."
+        },
+        {
+          "url": "https://www.panda.org.cn/en/service/ticket/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Ticketing Guide",
+          "tier": "S1",
+          "excerpt": "Official real-name timed reservation rules, passport entry requirements, and visitor etiquette guidelines."
+        },
+        {
+          "url": "https://www.panda.org.cn/en/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official overview of the Research Base mission in giant panda ex-situ conservation, breeding, and public education."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.panda_base.02_bamboo_carnivore_paradox",
+      "waypoint_id": "wp_cd_pb_02",
+      "tour_id": "tour_cd_panda_base",
+      "domain": "audio_guides",
+      "subtopic": "evolutionary_biology",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 2,
+      "place_id": "pl_cd_daxiongmao_jidi",
+      "candidate_place_id": null,
+      "title_zh": "翠竹林道与“食肉目素食者”演化之谜",
+      "title_en": "Bamboo Trail & the Carnivore-Turned-Herbivore Paradox",
+      "summary_zh": "剖析大熊猫身为食肉目熊科却以竹子为主食的演化悖论：短消化道、每日十余小时进食与腕骨演化出的“伪拇指”。",
+      "summary_en": "Unpack the giant panda's evolutionary paradox: a true bear with a carnivore gut, an elongated wrist bone acting as a false thumb, and 12 to 16 hours of daily foraging.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "沿南大门后的主竹林步道缓步上行，观察两侧密集生长的不同品种竹丛与嫩笋，想象它们如何支撑大熊猫每日的能量代谢。",
+      "walking_cue_en": "Walk uphill along the bamboo-lined main trail past the shaded groves, observing the thick culms and leafy stems that form nearly all of a giant panda's diet.",
+      "script_en": "As these emerald bamboo walls close in on both sides of the path, you are walking straight through the center of one of nature's most astonishing evolutionary puzzles. Genetically and anatomically, the giant panda is an unmistakable carnivore—a member of the bear family, Ursidae, closely related to meat-eating and omnivorous bears. Yet around ninety-nine percent of its wild diet consists of fibrous bamboo shoots, stems, and leaves. Here is the catch: evolution never gave the giant panda the multi-chambered stomach of a cow or the long fermenting gut of a horse. It still carries a short, straight carnivore digestive tract that extracts only a small fraction of the energy locked inside tough bamboo fibers. To survive on this low-calorie menu, the giant panda became an elite master of energy conservation. An adult must spend twelve to sixteen hours every single day foraging, peeling, and chewing enormous piles of bamboo, while conserving calories through low metabolic rates and long rest stretches. When you reach the first feeding yards ahead, zoom your attention onto a panda's front paw. Watch how effortlessly it grips a bamboo stalk and strips away the hard outer rind with its teeth. That dexterity comes from a famous anatomical workaround: an enlarged wrist bone called the radial sesamoid, which functions as an opposable pseudo-thumb working against its five true digits. Notice too how diverse the bamboo species along this trail are. Because wild bamboo species flower synchronously every few decades and die back afterward, healthy panda forests must contain multiple bamboo species across elevations so pandas can migrate when one species fades.",
+      "script_zh": "沿着南大门后的翠竹林道缓步上行，两侧高耸的竹壁夹道迎风，你此刻正走在大自然最迷人的演化谜题之中。从分类学和基因谱系来看，大熊猫是货真价实的食肉目熊科动物，与棕熊、黑熊血缘相近，可它在野外摄取的食物中，竟然有约百分之九十九都是高纤维的竹子。奇妙的悖论就在这里：大熊猫虽然在数百万年间改吃素食，体内却依然保留着食肉动物短而直的消化道，既没有牛羊那样的复胃，也缺乏高效的纤维素发酵机制，对竹子能量的吸收效率非常有限。为了靠这种低热量食谱维持健硕体格，大熊猫演化出一套精妙的节能生存策略：成年个体每天要花上十二到十六个小时进食，靠海量竹笋、竹竿和竹叶补足能量，同时大幅降低基础代谢率，其余时间则安静休眠以减少消耗。待会儿走到前方活动场时，请你务必盯紧大熊猫的前掌。它能像人类一样稳稳捏住竹竿、灵巧剥去坚硬竹皮，靠的并不是第六根真正的手指，而是一块极度膨大的腕骨——桡侧籽骨，科学家称之为“伪拇指”。再留意一下步道两侧形态各异的竹种，野外大熊猫栖息地必须同时生长多种竹子，才能在某一种竹子周期性开花枯死时，依然为它们留住生的退路。",
+      "insider_fact_or_story_en": "Genetic research shows giant pandas still carry the functional machinery of carnivores, yet carry a mutation in the T1R1 umami taste-receptor gene—meaning savory meat flavors likely no longer taste appealing to them.",
+      "family_kid_hook_en": "Hold your own thumb against your other fingers like pinching a pencil—soon you will watch giant pandas grip thick bamboo stalks using a special wrist bone that acts just like a bonus thumb.",
+      "photo_spot_tip_en": "Capture the vertical geometry of densely layered green bamboo stalks right after morning dew or light mist when droplets catch diagonal shafts of sunlight along the trail.",
+      "applicability": {
+        "who": "All visitors ascending from South Gate toward the nursery and adult panda zones.",
+        "when": "Year-round; spring and early autumn showcase vigorous fresh bamboo shoots along the paths.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Research Base entry is required.",
+          "Do not pluck bamboo leaves, break shoots, or step into planted groves along the trail."
+        ],
+        "limitations": [
+          "The trail climbs gently uphill; visitors preferring reduced walking may verify official on-site sightseeing shuttle routes separately."
+        ]
+      },
+      "official_sources": [
+        "https://www.panda.org.cn/yd/about/",
+        "https://www.panda.org.cn/en/",
+        "https://whc.unesco.org/en/list/1213/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/yd/about/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Profile",
+          "tier": "S1",
+          "excerpt": "Official overview of Chengdu Research Base's bamboo forestry landscape and giant panda biology research."
+        },
+        {
+          "url": "https://www.panda.org.cn/en/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official scientific education resources on giant panda diet, digestive adaptation, and habitat bamboo diversity."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1213/",
+          "publisher": "UNESCO World Heritage Centre — Sichuan Giant Panda Sanctuaries",
+          "tier": "S1",
+          "excerpt": "UNESCO ecological description of Sichuan's montane bamboo forests sustaining wild giant panda populations."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.panda_base.03_sun_nursery_house",
+      "waypoint_id": "wp_cd_pb_03",
+      "tour_id": "tour_cd_panda_base",
+      "domain": "audio_guides",
+      "subtopic": "wildlife_breeding_science",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 3,
+      "place_id": "pl_cd_daxiongmao_jidi",
+      "candidate_place_id": null,
+      "title_zh": "太阳产房：粉红百克幼崽的生存奇迹",
+      "title_en": "Sun Nursery House: The 100-Gram Newborn Miracle",
+      "summary_zh": "走进大熊猫繁育科研的核心现场太阳产房，了解百克晚成性幼崽生物学奥秘与改变双胞胎命运的“换崽育幼”突破。",
+      "summary_en": "Inside the science of Sun Nursery House: why giant panda newborns weigh barely 100 grams and how non-invasive twin-swapping revolutionized cub survival.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "行至太阳产房外围单向参观步道，保持绝对安静，透过玻璃展厅或户外草坪观察幼年大熊猫与育幼保育科普展板。",
+      "walking_cue_en": "Approach the one-way viewing walkway at Sun Nursery House, lower your voice to a whisper, and look into the shaded nursery windows and outdoor cub yards.",
+      "script_en": "Lower your voice to a soft hush as you approach Sun Nursery House, one of the most celebrated conservation nurseries in the world. Even if you arrive in a season when the nursery cribs are quiet and older cubs are tumbling outdoors, the biological drama born inside these walls reshaped global wildlife conservation. Consider one staggering ratio. An adult female giant panda weighs roughly one hundred kilograms, yet when she gives birth, her newborn cub weighs barely one hundred to one hundred fifty grams—about the size of a stick of butter, roughly one nine-hundredth of its mother's body weight. That makes giant panda infants among the most underdeveloped, or altricial, newborns of any placental mammal. A newborn arrives completely pink, blind, toothless, and nearly hairless, with a surprisingly long tail and a sharp, high-pitched cry that keeps its mother alert. Only over the coming weeks do dark shadows begin blushing across its eyes, ears, and shoulders like ink blooming on damp paper. Now picture the crisis that haunted early breeders: roughly half of giant panda births produce twins, yet a wild mother rarely possesses enough milk or cradling capacity to raise two helpless infants at once, usually abandoning the weaker twin to save one. Right here in Chengdu, researchers pioneered the breakthrough known as twin-swapping. Keepers gently alternate the two cubs between their mother's warm arms and a carefully regulated incubator, allowing both siblings to receive vital maternal colostrum, natural warmth, and motherly instinct. That patient science turned once-rare twin survival into a triumph of modern husbandry.",
+      "script_zh": "走近太阳产房的单向参观走廊，请自觉把脚步放轻、声音压低，你眼前这座掩映在浓荫里的建筑，见证过无数改变大熊猫命运的生命奇迹。哪怕你到访的季节正值幼崽已经长成圆滚滚的“小团子”在户外草坪打滚，产房里蕴藏的繁育科学依然令人动容。先记住一组惊人的体重比例：一只成年雌性大熊猫体重约一百公斤，可它刚刚产下的新生幼崽竟然只有一百克到一百五十克左右，差不多一根火腿肠大小，仅占母体体重的约九百分之一，是胎盘哺乳动物中晚成性最极端的物种之一。刚出生的熊猫宝宝全身粉红、双目紧闭、几乎无毛，却有着响亮的哭声提醒妈妈照护；要等到数周之后，眼圈、耳朵和肩背才像宣纸洇墨般渐渐浮现经典的黑色斑块。更棘手的是，大熊猫有很高概率产下双胞胎，但在野外环境下，熊猫妈妈往往只能集中精力哺育其中一只。正是在成都大熊猫繁育研究基地，科研人员摸索出著名的“换崽育幼”技术：将双胞胎幼崽轮流在母兽怀抱与恒温育幼箱之间温和轮换，既让两只宝宝都能吃上珍贵的母乳初乳，又保留母兽亲自带崽的天性，从而让双胞胎大熊猫的成活率实现了历史性飞跃。",
+      "insider_fact_or_story_en": "Giant pandas exhibit embryonic diapause, meaning a fertilized egg pauses development for weeks or months before implanting—making exact birth dates notoriously tricky for researchers to predict until days before birth.",
+      "family_kid_hook_en": "Hold out the palm of your hand—a newborn giant panda cub is so tiny and pink that it could curl right inside your palm before growing its famous black-and-white coat.",
+      "photo_spot_tip_en": "If photographing outdoor cub enclosures, step back slightly from the rail to include wooden climbing logs and leafy shade, and always double-check that camera flash is completely disabled.",
+      "applicability": {
+        "who": "All visitors interested in wildlife reproduction science and family-friendly viewing.",
+        "when": "Year-round; newborn viewing is strictly seasonal (most births occur in late summer and early autumn) and subject to veterinary welfare closures.",
+        "conditions": [
+          "Admission ticket is NOT included; follow one-way staff-guided viewing flow at the nursery.",
+          "Strict silence and zero flash photography protect nursing mothers and young cubs."
+        ],
+        "limitations": [
+          "Viewing access to indoor nursery glass may pause temporarily without prior notice whenever animal welfare or veterinary care takes priority."
+        ]
+      },
+      "official_sources": [
+        "https://www.panda.org.cn/yd/about/",
+        "https://www.panda.org.cn/",
+        "https://www.panda.org.cn/en/service/ticket/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/yd/about/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Profile",
+          "tier": "S1",
+          "excerpt": "Official record of Chengdu Research Base breakthroughs in giant panda artificial breeding, neonatal husbandry, and twin survival."
+        },
+        {
+          "url": "https://www.panda.org.cn/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Website",
+          "tier": "S1",
+          "excerpt": "Official public science portal detailing giant panda nursery care and seasonal cub growth stages."
+        },
+        {
+          "url": "https://www.panda.org.cn/en/service/ticket/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Ticketing Guide",
+          "tier": "S1",
+          "excerpt": "Official visitor conduct rules requiring silence and no flash photography near nursery houses."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.panda_base.04_moon_nursery_house",
+      "waypoint_id": "wp_cd_pb_04",
+      "tour_id": "tour_cd_panda_base",
+      "domain": "audio_guides",
+      "subtopic": "animal_behavior_enrichment",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 4,
+      "place_id": "pl_cd_daxiongmao_jidi",
+      "candidate_place_id": null,
+      "title_zh": "月亮产房与亚成年大熊猫的社交课",
+      "title_en": "Moon Nursery House & Sub-Adult Play Behavior",
+      "summary_zh": "在半山竹林的月亮产房与亚成年活动场，观察青年大熊猫翻滚嬉戏、发声交流以及成年后转向独居领地的行为演变。",
+      "summary_en": "At hillside Moon Nursery House, watch juvenile and sub-adult pandas tumble, vocalize, and climb before their transition into solitary, scent-marking adulthood.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "顺林荫山道步行至地势稍高的月亮产房区域，在木质栈道栏杆旁观察户外树干、草坡上成群嬉闹的幼年及亚成年大熊猫。",
+      "walking_cue_en": "Continue along the forested hillside trail to Moon Nursery House and look across the open grassy slopes and tree trunks where young and sub-adult pandas often climb and wrestle.",
+      "script_en": "Higher up the shaded slope sits Moon Nursery House, framed by tall trees and sloping lawns where the pace of giant panda life shifts from delicate infancy into rambunctious youth. If you catch sub-adult pandas—roughly one to three years old—tumbling down a wooden ramp or wrestling over a fresh bamboo shoot, you are witnessing a fleeting chapter of panda social life. In adulthood, wild giant pandas are fiercely solitary animals that roam separate mountain home ranges and avoid direct confrontation. Yet during late infancy and adolescence, young pandas are wonderfully playful. Watch closely as they somersault, swat gently with padded paws, and scramble high into forked tree branches. To a behavioral ecologist, that comical roughhousing is serious training: it hones paw coordination, balance on slick bark, and the muscular strength needed to escape predators or climb to safety in the wild. Listen carefully too, because pandas are far more vocal than their silent reputation suggests. Biologists have cataloged distinct calls ranging from soft, sheep-like bleats signaling friendly reassurance to sharp barks and huffs warning intruders to back off. As sub-adults approach maturity around eighteen months to two years in the wild, they disperse from their mothers and begin relying on chemical messaging instead of playmates. Using specialized scent glands beneath their short tails, adult pandas rub waxy chemical signatures onto mossy tree trunks—sometimes hoisting themselves into an athletic handstand so the scent sits higher up the bark, broadcasting identity, age, and territory across the silent bamboo forest.",
+      "script_zh": "沿着苍翠山道继续往上走，便来到地势更高的月亮产房片区。如果说太阳产房讲述的是脆弱生命诞生的奇迹，那么月亮产房周边宽阔的草坡与林木活动场，展示的则是大熊猫一生中最活泼的“少年时光”。在野外，成年大熊猫是典型的独居领地型动物，彼此之间保持距离；可在一到三岁的幼年与亚成年阶段，它们却非常热衷于结伴嬉戏。站在栈道边，你常常能看到几只青年大熊猫抱在一起翻跟头、抢竹笋，或者笨拙又执着地往高高的树杈上攀爬。在行为生态学家眼中，这些看似憨态可掬的打闹其实是重要的生存实训课，帮助它们锤炼四肢力量、平衡感以及遇险时迅速上树躲避天敌的本领。细心倾听，你还会发现大熊猫并非沉默寡言，它们拥有丰富的声音语言：像小羊般轻柔的“咩咩”声代表友好与安抚，短促的吠叫或哼声则用于警戒驱离。随着年龄增长，大约一岁半到两岁左右，野生亚成年大熊猫就会离开母亲独立谋生，从此改用“化学信件”沟通——利用尾下腺体在树干上涂抹气味标记，有时甚至会摆出倒立姿势把气味抹得更高，向整片竹林宣告自己的身份与领地。",
+      "insider_fact_or_story_en": "Researchers studying panda handstand scent-marking found that heavier or dominant males often stretch higher up tree trunks, turning bark height into an honest acoustic-free billboard of physical size.",
+      "family_kid_hook_en": "Look high up into the tree branches as well as on the grass—young pandas love curling up like fluffy black-and-white clouds right in the forks of tall trees.",
+      "photo_spot_tip_en": "Scan the upper tree canopies around Moon Nursery House with a short telephoto zoom; elevated viewing paths let you photograph tree-lounging pandas nearly at eye level.",
+      "applicability": {
+        "who": "All visitors following the main conservation trail loop.",
+        "when": "Year-round; active play and tree-climbing peak during cool morning feeding windows.",
+        "conditions": [
+          "Admission ticket is NOT included; stay behind protective barriers and keep belongings secured above enclosures.",
+          "Never toss objects or call out to wake sleeping pandas."
+        ],
+        "limitations": [
+          "High-season queues around Moon Nursery House viewing rails can move slowly; step slightly past the busiest corner for calmer listening."
+        ]
+      },
+      "official_sources": [
+        "https://www.panda.org.cn/",
+        "https://www.panda.org.cn/en/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Website",
+          "tier": "S1",
+          "excerpt": "Official Base documentation of Moon Nursery House enclosures and sub-adult giant panda behavioral care."
+        },
+        {
+          "url": "https://www.panda.org.cn/en/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official conservation education notes on giant panda vocalization, scent-marking, and solitary adult transition."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.panda_base.05_adult_villa_enrichment",
+      "waypoint_id": "wp_cd_pb_05",
+      "tour_id": "tour_cd_panda_base",
+      "domain": "audio_guides",
+      "subtopic": "animal_behavior_enrichment",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 5,
+      "place_id": "pl_cd_daxiongmao_jidi",
+      "candidate_place_id": null,
+      "title_zh": "成年大熊猫别墅与丰容生态设计",
+      "title_en": "Adult Panda Villas & Environmental Enrichment",
+      "summary_zh": "解读成年大熊猫单间别墅背后的独居习性与现代动物园丰容科学：攀爬木架、觅食益智装置、遮阴降温与黑白皮毛的演化秘密。",
+      "summary_en": "How Adult Panda Villas reflect solitary ecology through environmental enrichment—climbing structures, foraging puzzles, cooling pools, and the adaptive camouflage of black-and-white fur.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 104,
+      "walking_cue_zh": "步入成年大熊猫别墅片区，观察独立分隔的林间院落、木质攀爬架、水池以及室内外连通通道的设计细节。",
+      "walking_cue_en": "Walk along the shaded viewing balconies of the Adult Giant Panda Villas, noticing the separate leafy yards, wooden climbing rigs, shallow pools, and indoor-outdoor passageways.",
+      "script_en": "As you arrive at the Adult Giant Panda Villas, notice an architectural shift right away: instead of sharing open lawns like sub-adults, each mature panda commands its own spacious, tree-shaded domain. That separation honors adult pandas' solitary biology. Now look past the charismatic bear munching in the foreground and study the furniture inside its yard—the elevated timber decks, log bridges, shaded rocks, misting nozzles, shallow splash pools, and hanging bamboo feeders. In modern conservation science, this thoughtful engineering is called environmental enrichment. Its goal is not merely comfort; it stimulates natural mountain behaviors—foraging, climbing, scent exploration, and problem-solving—preventing the boredom and repetitive pacing once seen in barren twentieth-century zoo cages. Keepers regularly hide bamboo shoots, apple slices, or fibrous panda-bread treats inside puzzle boxes or high along timber beams so each panda works its brain and paws just as it would searching wild slopes. If you see a panda sprawled motionless against a cool boulder or retreating indoors on a warm afternoon, blame its winter wardrobe. A giant panda's dense, slightly oily double coat evolved to shed freezing rain and alpine snow in mountains over two thousand meters high, making warm Chengdu summers uncomfortably toasty. Even its bold black-and-white coat serves practical evolutionary work: biologists have found that white fur across the face, belly, and back blends into winter snowfields, dark legs vanish into deep bamboo shade, and bold black eye patches help pandas recognize individual faces and signal intent across shadowed valleys.",
+      "script_zh": "来到成年大熊猫别墅片区，你马上会发现居住格局变了：这里不再是热闹的集体宿舍，而是由翠竹与林木自然分隔的“独栋庭院”。这种布局完全尊重成年大熊猫独来独往的野生领地天性。先别急着只盯大熊猫的萌态，不妨像动物园设计师一样细看院落里的“家具”：高低错落的原木栖架、吊床、浅水降温池、遮阴巨石，还有高悬的竹篮和带孔洞的益智取食器。在现代保育科学中，这叫做“环境丰容”。丰容的目的远不止让动物住得舒服，而是通过不断变换气味、藏匿竹笋与特制窝头、增加攀爬和探索难度，激发大熊猫在野外觅食与巡视领地的自然天性，避免传统水泥笼舍容易引发的刻板焦虑。如果午后天气偏热，你看到大熊猫贴在清凉石板上呼呼大睡，或者溜进恒温室内展厅，其实是因为它们天生穿着一身“高寒羽绒服”——厚实且略带油脂的双层毛发专为海拔两千米以上的冰雪高山演化，非常耐寒却格外怕热。就连它醒目的黑白配色也藏着演化智慧：白色躯干在冬日雪地里隐蔽，黑色四肢融入密林阴影，而标志性的黑眼圈则有助于同类在幽暗竹林中识别彼此神情。",
+      "insider_fact_or_story_en": "Keepers rotate enrichment items—including burlap sacks scented with mild herbs or fresh tree bark—so adult pandas use their keen sense of smell to inspect 'new territory' inside familiar yards.",
+      "family_kid_hook_en": "Look closely at the adult panda's yard like a secret agent: can you spot at least three pieces of 'panda playground' gear designed to keep it climbing, splashing, or hunting for hidden snacks?",
+      "photo_spot_tip_en": "Position yourself where dark green foliage fills the background behind a feeding panda; avoiding bright sky behind the white fur prevents blown-out highlights on its coat.",
+      "applicability": {
+        "who": "All visitors touring the mature panda habitats.",
+        "when": "Year-round; pandas frequently shift to climate-controlled indoor enclosures during hot summer afternoons.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official entry required.",
+          "Maintain quiet viewing etiquette around both outdoor yards and glass-fronted indoor dens."
+        ],
+        "limitations": [
+          "Individual pandas rotate between indoor and outdoor habitats according to daily temperature and veterinary monitoring."
+        ]
+      },
+      "official_sources": [
+        "https://www.panda.org.cn/",
+        "https://www.panda.org.cn/en/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Website",
+          "tier": "S1",
+          "excerpt": "Official habitat design principles for Chengdu Research Base adult giant panda villas and environmental enrichment."
+        },
+        {
+          "url": "https://www.panda.org.cn/en/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official conservation guidelines explaining giant panda thermoregulation, solitary adult behavior, and welfare standards."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.panda_base.06_red_panda_enclosure",
+      "waypoint_id": "wp_cd_pb_06",
+      "tour_id": "tour_cd_panda_base",
+      "domain": "audio_guides",
+      "subtopic": "evolutionary_biology",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 6,
+      "place_id": "pl_cd_daxiongmao_jidi",
+      "candidate_place_id": null,
+      "title_zh": "小熊猫活动场：并非“幼年大熊猫”的独立物种",
+      "title_en": "Red Panda Habitat: A Distinct Species & Convergent Evolution",
+      "summary_zh": "澄清关于小熊猫的最大误解：它并非大熊猫幼崽，而是独立的小熊猫科物种，却与大熊猫各自演化出食竹习性与伪拇指。",
+      "summary_en": "Meet Ailurus fulgens—neither a baby giant panda nor a bear, yet a textbook triumph of convergent evolution that independently evolved a bamboo diet and false thumb.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "步入红棕色毛绒身影穿梭的小熊猫活动场，留意头顶树枝与林间步道，切勿伸手触碰或阻挡它们穿行。",
+      "walking_cue_en": "Enter the shaded woodland paths of the Red Panda Habitat, scanning both ground-level bamboo thickets and overhead tree limbs while keeping a respectful distance.",
+      "script_en": "Pause along this leafy woodland path and look carefully up into the overhead branches as well as along the mossy ground. A flash of cinnamon-red fur and a long, ringed tail marks the domain of the red panda, Ailurus fulgens—and clears up one of wildlife biology's most persistent misconceptions. Despite sharing a name and a misty Sichuan mountain homeland, the red panda is NOT a baby giant panda, nor is it even a bear. Modern DNA taxonomy places the red panda in its own unique evolutionary family, Ailuridae, far closer on the mammalian family tree to raccoons, weasels, and skunks than to bears. Even better: history belongs to the little one first. Western naturalists applied the name 'panda' to this fiery-furred tree climber in the 1820s—more than four decades before the black-and-white giant panda became known to European science in 1869, earning the newcomer its 'giant' prefix. So why do two distant lineages share bamboo meals and nearly identical gripping paws? Welcome to a textbook triumph of convergent evolution. Separated by tens of millions of years of evolution, giant pandas and red pandas independently faced the same cool Himalayan and Sichuan bamboo forests—and both independently enlarged their radial sesamoid wrist bone into a false thumb to grasp tender bamboo leaves! Watch how effortlessly the red panda navigates slender high branches, using its plush banded tail like a tightrope walker's balancing pole—and, on frosty mountain nights, wrapping that furry tail around its snout like a built-in thermal scarf.",
+      "script_zh": "走进树影婆娑的小熊猫活动场，请同时留意脚边竹丛与头顶树冠——一抹亮眼的红棕色绒毛与蓬松的环纹长尾，正准备为你揭开生物学史上最有趣的一桩“同名乌龙”。很多人初见小熊猫，会误以为它是还没长大的大熊猫幼崽，甚至以为它和黑熊、大熊猫是一家。其实从现代分子系统分类学来看，大熊猫属于熊科，而小熊猫却是演化树上极为古老的独苗，独立占据“小熊猫科”，与浣熊、鼬类的亲缘关系反而更近。更出人意料的是，“熊猫”这个英文名最初其实专属于小熊猫！早在十九世纪二十年代，西方博物学界就以“panda”称呼这种栖居树梢的红色精灵，直到四十多年后大熊猫在四川被世界认识，才因体型悬殊被称为“大熊猫”。那么两个血缘相隔数千万年的物种，为何同样酷爱吃竹子，还都长出了抓竹子的腕骨“伪拇指”？这正是演化生物学中最经典的“趋同演化”教科书案例：面对相似的横断山脉竹林生境，它们各自独立演化出了高度近似的生存工具。此刻若见到它在细枝间健步如飞，不妨欣赏那条毛茸茸的斑纹长尾——既能帮它保持高空平衡，寒夜里还能卷起来当成天然保暖围巾。",
+      "insider_fact_or_story_en": "Red pandas can descend vertical tree trunks headfirst thanks to remarkably flexible ankle joints that rotate backward—a nimble acrobatic trick that heavy-bodied giant pandas cannot perform.",
+      "family_kid_hook_en": "Look up into the treetops for a red-furred acrobat with white-rimmed ears and a striped tail—remember, it is NOT a baby giant panda, and it actually got the name 'panda' forty years earlier!",
+      "photo_spot_tip_en": "Keep your lens ready along sunlit tree branches where red pandas pause to groom; their bright chestnut coats pop dramatically against cool emerald bamboo leaves.",
+      "applicability": {
+        "who": "All visitors touring the Research Base; especially rewarding for families and evolutionary-biology enthusiasts.",
+        "when": "Year-round; red pandas are notably agile during cooler morning and late-afternoon periods.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Research Base entry required.",
+          "Never reach out to pet, block, or feed red pandas even if one crosses near a walkway edge."
+        ],
+        "limitations": [
+          "In semi-open walkthrough segments, staff strictly enforce path boundaries to protect both visitors and animals."
+        ]
+      },
+      "official_sources": [
+        "https://www.panda.org.cn/",
+        "https://www.panda.org.cn/en/",
+        "https://whc.unesco.org/en/list/1213/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Website",
+          "tier": "S1",
+          "excerpt": "Official Chengdu Research Base conservation profile covering resident red panda breeding and habitat care."
+        },
+        {
+          "url": "https://www.panda.org.cn/en/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official educational overview highlighting the red panda as a distinct threatened species sharing Sichuan's bamboo ecosystems."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1213/",
+          "publisher": "UNESCO World Heritage Centre — Sichuan Giant Panda Sanctuaries",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage record noting red pandas among the endangered flagship species protected alongside giant pandas."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.panda_base.07_panda_museum_science",
+      "waypoint_id": "wp_cd_pb_07",
+      "tour_id": "tour_cd_panda_base",
+      "domain": "audio_guides",
+      "subtopic": "biodiversity_museum",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 7,
+      "place_id": "pl_cd_daxiongmao_jidi",
+      "candidate_place_id": null,
+      "title_zh": "成都大熊猫博物馆：从始熊猫化石到基因库",
+      "title_en": "Chengdu Giant Panda Museum: Eight Million Years of Science",
+      "summary_zh": "步入以大熊猫为主题的互动科普博物馆，穿越八百万年始熊猫化石演化长河，读懂谱系基因库与现代保育科研体系。",
+      "summary_en": "Step inside the interactive Giant Panda Museum to trace an eight-million-year fossil lineage from Ailurarctos to modern studbook genetics and conservation medicine.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "步入成都大熊猫博物馆入口大厅，可按序参观史前化石演化厅、竹林生态复原展区及现代繁育科研与基因保护互动展厅。",
+      "walking_cue_en": "Pause at the entrance foyer of the Chengdu Giant Panda Museum before exploring its chronological halls from prehistoric fossils to modern genetics and field conservation.",
+      "script_en": "Before you step inside the cool, shadowed galleries of the Chengdu Giant Panda Museum, prepare to zoom out from individual adorable bears to eight million years of deep geological time. People often call the giant panda a living fossil, yet the fossilized skulls and teeth displayed inside reveal a dynamic, ever-changing lineage rather than a creature frozen in amber. Its story opens in the Late Miocene with Ailurarctos lufengensis—the fox-sized 'earliest panda' whose teeth were unearthed in Yunnan—already showing broadened molar cusps suited for crushing plants. Move onward through Pleistocene galleries and you meet the pygmy giant panda, Ailuropoda microta, roughly half today's size, followed by the massive Baconi giant panda that once roamed widely across southern and central China alongside prehistoric stegodons and orangutans. Notice the giant panda's heavy cheekbones and towering sagittal crest along the top of its skull—anchoring mighty jaw muscles built like biological nutcrackers for shearing fibrous bamboo culms. Only dramatic Ice Age climate shifts and later human agricultural expansion compressed the species into the misty mountain refuges of Sichuan, Shaanxi, and Gansu. The museum's second half pulls back the curtain on the quiet laboratory work that turned extinction forecasts around. Explore displays on reproductive endocrinology, cryobanked genetic archives, bamboo nutrition chemistry, and international pedigree studbooks. Here you see why conservation moved beyond counting headcount alone: scientists match breeding pairs by genetic distance so the captive insurance population retains rich evolutionary resilience. Take your time inside—this is the intellectual nerve center explaining every outdoor enclosure you have walked past today.",
+      "script_zh": "迈入清凉安静的成都大熊猫博物馆之前，请先把视野从憨态可掬的活体个体拉开，投向跨越八百万年的地质时空长河。人们常把大熊猫称作“活化石”，可馆内陈列的古生物化石标本会告诉你，它绝不是一成不变的古老遗存，而是历经剧烈环境洗礼的演化强者。展线起点可以追溯到距今约八百万年前晚中新世的“禄丰始熊猫”，这种体型酷似狐狸的远古祖先，臼齿已经显露出研磨植物的演化趋势。往后走，更新世体型娇小的“小种大熊猫”和体格比现代大熊猫还要庞硕的“巴氏大熊猫”接连登场——它们曾广泛漫步于中国南方与中部的广袤山林，只是在冰期气候变迁与人类农耕扩展的双重压缩下，才最终退守四川、陕西与甘肃的高山竹海。别忘了细看展柜里大熊猫头骨高耸的矢状嵴与宽厚颧弓，正是这套强悍咬合结构支撑它咬碎坚硬竹竿。博物馆后半程则揭开了成都科研基地幕后的硬核实验室世界：从大熊猫生殖内分泌监测、竹子营养分析、疾病防控，到守护遗传多样性的全球谱系管理与低温基因资源库。你会明白，现代保护早已超越单纯增加数量，而是用严谨的遗传学计算维系一个健康强韧的种群，这正是整座基地最硬核的科学底色。",
+      "insider_fact_or_story_en": "Fossil finds show prehistoric giant pandas once inhabited regions as far south as northern Myanmar and Vietnam and as far north as Beijing's Zhoukoudian caves before retreating to southwestern mountain refuges.",
+      "family_kid_hook_en": "Inside the fossil hall, compare the skull of a giant panda with other bears—look at the super-wide, flat back teeth built like natural nutcrackers for grinding tough bamboo stalks.",
+      "photo_spot_tip_en": "Inside the museum, turn off flash to capture the backlit prehistoric diorama walls and architectural light installations without reflections on specimen glass.",
+      "applicability": {
+        "who": "All visitors seeking deeper evolutionary, ecological, and scientific background; ideal midday shelter during warm or rainy weather.",
+        "when": "Year-round during official museum operating hours; check official notices for routine weekday maintenance closures.",
+        "conditions": [
+          "Admission to the Research Base is NOT included; verify any separate free indoor museum reservation or Monday closure policy directly via official panda.org.cn channels.",
+          "Do not touch exposed specimens or use camera flash inside exhibition halls."
+        ],
+        "limitations": [
+          "Indoor interactive halls may close on designated maintenance days (commonly Mondays except statutory holidays); confirm officially prior to arrival."
+        ]
+      },
+      "official_sources": [
+        "https://www.panda.org.cn/",
+        "https://www.panda.org.cn/yd/about/",
+        "https://www.panda.org.cn/en/service/ticket/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Website",
+          "tier": "S1",
+          "excerpt": "Official profile of the Chengdu Giant Panda Museum as an interactive conservation science and natural history venue."
+        },
+        {
+          "url": "https://www.panda.org.cn/yd/about/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Profile",
+          "tier": "S1",
+          "excerpt": "Official documentation of the Research Base's scientific research programs in genetics, paleontology outreach, and breeding."
+        },
+        {
+          "url": "https://www.panda.org.cn/en/service/ticket/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Ticketing Guide",
+          "tier": "S1",
+          "excerpt": "Official visitor guide detailing base facilities and exhibition hall scheduling notices."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.panda_base.08_panda_tower_expansion",
+      "waypoint_id": "wp_cd_pb_08",
+      "tour_id": "tour_cd_panda_base",
+      "domain": "audio_guides",
+      "subtopic": "conservation_architecture",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 8,
+      "place_id": "pl_cd_daxiongmao_jidi",
+      "candidate_place_id": null,
+      "title_zh": "熊猫塔与扩建区仿生野化山谷",
+      "title_en": "Bamboo-Shoot Panda Tower & Expansion Zone Valleys",
+      "summary_zh": "仰望69.8米“春笋”造型熊猫塔，穿行于扩建区起伏开阔的山谷地形与高架步道，领略更贴近野生栖息地的空间规划。",
+      "summary_en": "Marvel at the 69.8-meter bamboo-shoot Panda Tower and traverse the sweeping valleys of the Expansion Zone, where landscape architecture mirrors wild Sichuan mountain habitats.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "乘观光车或步行进入扩建区山谷片区，在视野开阔的高架栈道或广场仰望造型宛如破土春笋的熊猫塔及四周林谷。",
+      "walking_cue_en": "Walk or ride the internal shuttle into the open hillsides of the Expansion Zone and pause along the elevated walkways looking toward the soaring bamboo-shoot silhouette of Panda Tower.",
+      "script_en": "As the dense bamboo canopy opens suddenly into sweeping green hillsides, you have crossed into the Research Base's major Expansion Zone—and right on the skyline rises its unmistakable architectural compass, the Panda Tower. Soaring nearly seventy meters above the ridge, the tower is sculpted like an emerging spring bamboo shoot, its delicate openwork steel petals unfolding layer by layer toward the sky. That silhouette pays double homage: to the crisp tender shoots sustaining every giant panda on these hills, and to Sichuan's vibrant culture of natural renewal. Stand beneath its rotated viewing terraces and notice how each sculpted balcony frames a slightly different compass slice of the forested hills below. Yet the real scientific revolution of the Expansion Zone lies beneath your feet rather than overhead. Compare the spatial choreography here with the historic southern bamboo groves you walked through earlier. Landscape architects and ecologists sculpted entire undulating mountain valleys—named for streams, ridges, and misty highland meadows—modeled closely after wild giant panda terrain in Sichuan's Minshan and Qionglai ranges. Elevated timber and stone walkways curve gently above broad, naturalistic paddocks planted with native mountain shrubs, mossy boulders, shaded hollows, and trickling streams. Instead of crowding nose-to-glass beside small flat yards, visitors observe pandas roaming expansive slopes from varied heights while the animals retain quiet retreat pockets completely shielded from human sightlines. This spatial generosity signals where twenty-first-century wildlife sanctuaries are headed: designing first for animal autonomy, microclimate, and ecological complexity, and inviting humans in as respectful guests overlooking a living mountainside.",
+      "script_zh": "当你穿过浓密竹林，眼前豁然展开一片高低起伏的苍翠山谷时，便进入了成都大熊猫繁育研究基地的扩建区，而山脊线上最醒目的地标，正是高约六十九点八米的熊猫塔。抬头细看这座建筑的轮廓：层层叠叠的镂空金属花瓣宛如一株雨后破土而出的巨型春笋，直指苍穹，既致敬滋养大熊猫的嫩绿竹笋，也象征巴蜀大地生生不息的生态活力；逐层错位旋转的观景露台，则像竹笋包叶般将四周群山林海尽收眼底。不过，扩建区真正令人称道的生态革新，其实藏在你脚下的山水格局之中。对比早先走过的老园区密林小径，扩建区占地规模大幅拓展，顺应原有浅丘地形起伏，精心营建出模拟岷山与邛崃山系野生大熊猫生境的仿生山谷，溪涧蜿蜒、原生灌木、苔藓巨石与疏林草坡错落分布。设计师用舒缓蜿蜒的架空栈道取代紧贴平地的窄窄围栏，既让大熊猫拥有视野更开阔、私密退避空间更充足的坡地领地，也让游客得以从不同高度平视或俯瞰完整林谷生态。这种“先为动物造山林，再请人类作客山间”的空间哲学，正是当代野生动物保护地从传统展示迈向生态共生的生动写照。",
+      "insider_fact_or_story_en": "Each floor terrace of Panda Tower rotates slightly in plan like natural bamboo-shoot bracts, creating shaded viewing balconies that open panoramic lines of sight across the surrounding ecological hills.",
+      "family_kid_hook_en": "Tilt your head all the way back at Panda Tower—does its layered metallic skin look like a giant spring bamboo shoot ready to be munched by a colossal panda?",
+      "photo_spot_tip_en": "Frame Panda Tower from a curved section of the lower valley boardwalk so the winding timber railing leads the eye directly up toward the sculpted bamboo-shoot spire.",
+      "applicability": {
+        "who": "Visitors with time and energy to explore the broader Expansion Zone hills (accessible on foot or via optional internal park shuttle).",
+        "when": "Year-round; clear mornings or breezy afternoons provide the crispest ridge views.",
+        "conditions": [
+          "Admission tickets and optional sightseeing shuttle fares are NOT included; verify any separate Panda Tower ascent schedule or maintenance status on official channels.",
+          "Wear supportive walking shoes for the rolling hill paths."
+        ],
+        "limitations": [
+          "The Expansion Zone covers significantly greater elevation and distance than the historic southern loop; budget extra walking time or official shuttle intervals."
+        ]
+      },
+      "official_sources": [
+        "https://www.panda.org.cn/",
+        "https://www.panda.org.cn/en/",
+        "https://www.panda.org.cn/en/service/ticket/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Website",
+          "tier": "S1",
+          "excerpt": "Official overview of the Research Base Expansion Zone ecological valleys and landmark Panda Tower."
+        },
+        {
+          "url": "https://www.panda.org.cn/en/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official visitor map and architectural introduction to the expanded naturalistic giant panda habitats."
+        },
+        {
+          "url": "https://www.panda.org.cn/en/service/ticket/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Ticketing Guide",
+          "tier": "S1",
+          "excerpt": "Official guidance regarding internal shuttle options and visitor access across old and expanded zones."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.panda_base.09_swan_lake_wild_corridors",
+      "waypoint_id": "wp_cd_pb_09",
+      "tour_id": "tour_cd_panda_base",
+      "domain": "audio_guides",
+      "subtopic": "ecological_corridors",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 9,
+      "place_id": "pl_cd_daxiongmao_jidi",
+      "candidate_place_id": null,
+      "title_zh": "天鹅湖与大熊猫国家公园野化守护",
+      "title_en": "Swan Lake & Wild Corridors: From Base to National Park",
+      "summary_zh": "在静谧的天鹅湖湿地收束行程，理解大熊猫作为“伞护种”如何连结四川大熊猫栖息地世界遗产、国家公园走廊与物种降级奇迹。",
+      "summary_en": "Conclude at tranquil Swan Lake by zooming out to the umbrella-species story: UNESCO Sichuan Giant Panda Sanctuaries, Giant Panda National Park corridors, and the IUCN Vulnerable milestone.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "步入碧水映竹的天鹅湖湿地沿岸步道，在湖畔绿荫石阶或观景木台小憩，静静聆听成都大熊猫保护走向广阔山野的宏大叙事。",
+      "walking_cue_en": "Stroll down to the willow-fringed shore of Swan Lake and pause on the timber lakeside deck as waterfowl glide past reflections of the surrounding bamboo hills.",
+      "script_en": "Pause beside the mirror-calm water of Swan Lake as black swans trace silver ripples across reflections of weeping willows and bamboo ridges. At first glance this wetland feels like a gentle breathing space after miles of hillside trails, yet it carries the most important ecological lesson of your entire walk. In conservation biology, the giant panda is celebrated as an umbrella species. When you protect vast tracts of damp mountain forest, clean watersheds, and bamboo ridges to keep wild giant pandas alive, that single protective umbrella simultaneously shelters thousands of quieter neighbors—golden snub-nosed monkeys, takin, red pandas, pheasants, snow leopards, and centuries-old flora. Every scientific breakthrough made inside this Chengdu base exists to serve a far vaster horizon lying just west of the city: the UNESCO World Heritage Sichuan Giant Panda Sanctuaries—spanning over nine hundred thousand hectares across Wolong, Mount Siguniang, and the Jiajin Mountains—now woven together inside China's Giant Panda National Park. Across Sichuan, Shaanxi, and Gansu, conservation engineers are stitching once-fragmented reserves back into continuous ecological corridors so isolated wild bands can meet, migrate, and share genes freely. Decades of logging bans, anti-poaching patrols, community forestry, and breeding science delivered a historic landmark in 2016, when the IUCN Red List reclassified the giant panda from Endangered to Vulnerable. That milestone is not a finish line—climate shifts still threaten alpine bamboo—but standing by this peaceful lake, you witness rare proof that patient science and civic commitment can pull an iconic species back from the brink.",
+      "script_zh": "在行程尾声，请放慢脚步来到碧波如镜的天鹅湖畔。垂柳轻拂水面，黑天鹅与水禽悠然划开涟漪，倒映着远处层层竹岭。这片宁静湿地不仅为你舒缓徒步的疲惫，更蕴含着今天最具分量的生态启示。在保护生物学里，大熊猫被称为“伞护种”——就像撑起一把巨大的生态保护伞，当人类为了守护大熊猫而保护大片高山密林、清澈水源与丰富竹林时，同域栖息的川金丝猴、羚牛、小熊猫、红腹角雉以及无数珍稀植物，也一并获得了庇护。成都基地近四十年的科研探索，最终指向的是城西群山之中更加辽阔的荒野：二零零六年列入联合国教科文组织世界自然遗产的四川大熊猫栖息地，涵盖卧龙、四姑娘山与夹金山脉超过九十万公顷山林，如今更进一步整合入横跨川陕甘三省的大熊猫国家公园，借助生态廊道把曾经割裂的孤岛栖息地重新连成血脉相连的家园。正是数十年禁伐退耕、反盗猎巡护与科学繁育的接力，让世界自然保护联盟在二零一六年将大熊猫受威胁等级从“濒危”下调为“易危”。气候变化仍在考验高山竹林，守护远未结束，但此刻站在湖畔，你亲眼见证了人类善意与科学力量足以改写生命的命运。",
+      "insider_fact_or_story_en": "The UNESCO-listed Sichuan Giant Panda Sanctuaries hold over thirty percent of the world's wild giant pandas and rank among the most botanically rich temperate mountain regions outside the tropics, sheltering more than five thousand plant species.",
+      "family_kid_hook_en": "Watch the swans, ducks, and shimmering koi sharing Swan Lake—saving one big giant panda forest acts like a giant rain umbrella that keeps thousands of other wild animals safe too.",
+      "photo_spot_tip_en": "Stand near the low timber boardwalk at the edge of Swan Lake and compose with overhanging bamboo branches at the top frame reflecting cleanly in the calm green water below.",
+      "applicability": {
+        "who": "All visitors completing the Panda Base conservation walk near the southern exit corridor.",
+        "when": "Year-round; late morning and golden afternoon light cast rich emerald reflections across Swan Lake.",
+        "conditions": [
+          "Admission ticket is NOT included; do not toss bread or snacks to swans, ducks, or koi fish.",
+          "Follow park signs downhill from Swan Lake back toward South Gate exit and public transit connections."
+        ],
+        "limitations": [
+          "Wetland boardwalk edges can become damp and slippery after Chengdu rain; watch footing carefully."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1213/",
+        "https://www.panda.org.cn/yd/about/",
+        "https://www.panda.org.cn/en/"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1213/",
+          "publisher": "UNESCO World Heritage Centre — Sichuan Giant Panda Sanctuaries",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage inscription of the Sichuan Giant Panda Sanctuaries covering over 924,500 hectares of prime habitat and rich biodiversity."
+        },
+        {
+          "url": "https://www.panda.org.cn/yd/about/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official Profile",
+          "tier": "S1",
+          "excerpt": "Official conservation mission linking Chengdu Research Base science to wild habitat protection and global awareness."
+        },
+        {
+          "url": "https://www.panda.org.cn/en/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official educational overview of giant panda conservation milestones and ecological corridor stewardship."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.wuhou_jinli.01_han_zhaolie_gate",
+      "waypoint_id": "wp_cd_wj_01",
+      "tour_id": "tour_cd_wuhou_jinli",
+      "domain": "audio_guides",
+      "subtopic": "three_kingdoms_heritage",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 1,
+      "place_id": "pl_cd_wuhouci",
+      "candidate_place_id": null,
+      "title_zh": "汉昭烈庙大门：中国唯一的君臣合祀祠庙",
+      "title_en": "Gate of Han Zhaolie Temple: China's Sole Sovereign-Minister Shrine",
+      "summary_zh": "解读武侯祠正门为何高悬“汉昭烈庙”匾额，揭开1390年明代合祀改建与1672年清代重修铸就的中国唯一君臣合祀奇观。",
+      "summary_en": "Why the front gate reads 'Temple of Emperor Han Zhaolie' instead of Wuhou Shrine—introducing China's only surviving shrine honoring emperor Liu Bei and minister Zhuge Liang together.",
+      "coordinates": {
+        "lat": 30.648306,
+        "lng": 104.047028,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1069942"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "站在成都武侯祠博物馆正门石狮与红墙照壁前，先抬头辨认大门上方黑底金字的竖匾“汉昭烈庙”，再通过检票通道步入柏树成荫的头门庭院。",
+      "walking_cue_en": "Pause outside the crimson front gate of Chengdu Wuhou Shrine Museum and look directly up at the black-and-gold plaque reading 'Han Zhaolie Miao' before entering the cypress courtyard.",
+      "script_en": "Stop right outside the crimson gateway and look straight up at the gilded plaque hanging beneath the curving dark-tiled eaves. If you can read Chinese—or glance closely at the museum sign—a delicious historical riddle greets you on step one. Everyone in China calls this beloved landmark Wuhou Shrine, honoring the legendary Three Kingdoms prime minister Zhuge Liang, posthumously titled Marquis of Wu. Yet the golden characters above the front door declare something quite different: 'Han Zhaolie Miao'—the Temple of Emperor Zhaolie of Han, referring to Liu Bei, founder of the Shu Han dynasty! Why the mismatch? Because you are standing before China's sole surviving joint shrine honoring both an emperor and his chief minister within the same ceremonial axis. When Liu Bei died in 223 CE, his burial mound Huiling and imperial ancestral temple were established right here in southern Chengdu, while Zhuge Liang originally received a separate memorial hall nearby. In 1390, during the early Ming dynasty, Prince Zhu Chun of Shu noticed that pilgrims flocked to Zhuge Liang's shrine while neglecting his emperor's temple next door. Invoking strict Confucian propriety between monarch and minister, the prince merged Zhuge Liang's shrine directly into Emperor Liu Bei's compound—and the grand timber complex you enter today reflects its 1672 Qing reconstruction. Yet the people of Chengdu had the final word. Over six centuries of devotion, popular affection for Zhuge Liang's wisdom and selfless loyalty stayed so overpowering that the public kept calling the entire imperial temple 'Wuhou Shrine.' Step beneath those ancient cypresses now, and walk straight into eighteen hundred years of Three Kingdoms memory.",
+      "script_zh": "先别急着检票进门，请站在朱红山门前仰起头，仔细看看檐下那方黑底金字的大匾。你有没有发现一个耐人寻味的历史谜题？全中国乃至海内外游客都把这里称作“武侯祠”，可正门上方赫然写着的却是“汉昭烈庙”四个大字！“昭烈”是蜀汉开国皇帝刘备的谥号，“武侯”则是丞相诸葛亮生前获封的武乡侯与身后忠武侯的简称。为什么匾额写着皇帝之庙，世人却偏偏喊它丞相之祠？答案就藏在中国独一无二的礼制奇迹里——这里是中国现存唯一一座君臣合祀祠庙。公元二二三年刘备驾崩后，灵柩归葬成都南郊惠陵，陵旁建起汉昭烈庙；而祭祀诸葛亮的武侯祠，最初在南北朝至唐宋时期其实是另址而建、与之相邻的。到了明洪武年间，朱元璋之子蜀献王朱椿前来拜谒，见百姓对武侯祠香火鼎盛、昭烈庙却颇显冷清，觉得有违“君尊臣卑”的儒家礼法，便在一三九零年拍板将武侯祠并入汉昭烈庙；如今我们看到的清雅木构主体，则大多重修于清康熙十一年即一六七二年。然而民心自有秤砣，六百多年过去，百姓对诸葛亮鞠躬尽瘁的敬仰始终炙热，依旧亲切地统称整座殿宇为“武侯祠”。现在就请迈过门槛，在古柏浓荫中走进那段风云激荡的三国史诗。",
+      "insider_fact_or_story_en": "Tang poet Du Fu visited Zhuge Liang's older shrine here in 760 CE and wrote his immortal lines 'Where to seek the Prime Minister's temple? Outside Brocade City where cypresses stand deep and green,' forever wedding Chengdu's cypresses to Three Kingdoms memory.",
+      "family_kid_hook_en": "Look up at the golden sign over the red doorway—this is the ONLY historic temple in China where an ancient emperor and his super-smart prime minister share the exact same front door!",
+      "photo_spot_tip_en": "Stand slightly back near the entrance courtyard so towering dark-green cypress branches frame the sweeping Sichuan gray-tiled eaves and golden plaque of Han Zhaolie Temple.",
+      "applicability": {
+        "who": "All visitors beginning the Wuhou Shrine and Jinli historical walking tour.",
+        "when": "Year-round during official museum opening windows.",
+        "conditions": [
+          "Admission ticket is NOT included; Chengdu Wuhou Shrine Museum requires official real-name booking via wuhouci.net.cn or official WeChat channels with original passport.",
+          "Follow marked one-way heritage pathways through the ceremonial courtyards."
+        ],
+        "limitations": [
+          "Verify seasonal opening schedules and holiday crowd policies directly via official wuhouci.net.cn notices before arrival."
+        ]
+      },
+      "official_sources": [
+        "https://www.wuhouci.net.cn/en/",
+        "https://www.wuhouci.net.cn/pwxx",
+        "https://www.wuhouci.net.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wuhouci.net.cn/en/",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official Chengdu Wuhou Shrine Museum overview documenting its status as China's sole sovereign-and-minister joint temple."
+        },
+        {
+          "url": "https://www.wuhouci.net.cn/pwxx",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official Ticketing Information",
+          "tier": "S1",
+          "excerpt": "Official museum real-name ticketing and passport verification requirements."
+        },
+        {
+          "url": "https://www.wuhouci.net.cn/",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official Website",
+          "tier": "S1",
+          "excerpt": "Official museum historical chronology covering the 223 CE origin, Ming merger, and 1672 Qing reconstruction."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.wuhou_jinli.02_three_wonders_stele",
+      "waypoint_id": "wp_cd_wj_02",
+      "tour_id": "tour_cd_wuhou_jinli",
+      "domain": "audio_guides",
+      "subtopic": "tang_epigraphy",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 2,
+      "place_id": "pl_cd_wuhouci",
+      "candidate_place_id": null,
+      "title_zh": "唐碑《蜀丞相诸葛武侯祠堂碑》与三绝传奇",
+      "title_en": "The 809 CE Tang 'Three Wonders' Stele",
+      "summary_zh": "细读立于公元809年的镇馆之宝“唐碑”：裴度撰文、柳公绰书丹、鲁建镌刻，合称流芳千古的“三绝碑”。",
+      "summary_en": "Read the museum's prized 809 CE Tang Stele—celebrated as the 'Three Wonders' for Chancellor Pei Du's prose, Liu Gongchuo's calligraphy, and master stonecutter Lu Jian's signed carving.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "迈过头门步入古柏森森的第一进庭院，向右转走近东侧亭阁，隔着保护围栏细看高大古朴的唐代石碑《蜀丞相诸葛武侯祠堂碑》。",
+      "walking_cue_en": "Walk past the front gate into the cypress-shaded first courtyard and step right to the eastern stele pavilion to inspect the towering 809 CE Tang stone monument.",
+      "script_en": "Step off the central flagstone axis to your right beneath the eastern pavilion roof, and come face to face with the single oldest, most treasured stone artifact inside Wuhou Shrine. Rising cleanly from its carved tortoise-free pedestal is the monumental Tang Stele, titled 'Stele of the Temple of Shu Prime Minister Zhuge Wuhou,' erected in the year 809 CE during the Yuanhe reign of the Tang dynasty—more than twelve hundred years ago! Across Chinese cultural history, scholars have revered this slab as the 'Three Wonders Stele,' celebrating an almost unheard-of convergence of three supreme arts on one piece of limestone. The first wonder is its prose, composed by Pei Du, one of the Tang empire's most principled statesmen and future grand chancellors, while serving on official duty in Sichuan. Instead of praising Zhuge Liang through battlefield miracles, Pei Du distilled his greatness into four timeless moral pillars: devotion in serving his sovereign, genius in founding a state, integrity in personal conduct, and fairness in governing the people. The second wonder is the calligraphy, brushed directly onto the stone by master calligrapher Liu Gongchuo—elder brother of the famous Liu Gongquan—whose crisp, muscular regular-script characters still radiate balanced architectural vigor. The third wonder belongs to a craftsman history almost never names: master stonecutter Lu Jian. So exquisitely did Lu Jian translate ink brushstrokes into living stone with his chisel that he proudly engraved his own signature at the foot of the text—a triumphant declaration that fine craft stands shoulder to shoulder with literature and brushwork.",
+      "script_zh": "跨过头门踏入古柏参天的第一进庭院，请向右转步入东侧的碑亭，眼前这座高逾三米、历经一千二百余年风雨的青石巨碑，正是武侯祠最负盛名的镇馆国宝——立于公元八零九年唐宪宗元和四年的《蜀丞相诸葛武侯祠堂碑》。中国金石史上尊称它为“三绝碑”，因为在一块石碑上同时汇聚了文章、书法与镌刻三项绝世造诣。第一绝是“文章绝”，撰文者是后来拜相的名臣裴度。当年他在蜀中任职时拜谒武侯祠，没有渲染神机妙算的传奇，而是用雄浑凝练的笔触，从“事君之节、开国之才、立身之道、治人之术”四个维度，精准概括了诸葛亮一生的人格风骨与治国理想。第二绝是“书法绝”，由唐代书法大家、柳公权之兄柳公绰亲笔书丹，通篇楷书笔力苍劲雄厚、结构严谨端庄，即便历经千年摩挲拓印，依然透出大唐盛世的刚健气度。最动人的则是第三绝“镌刻绝”——由当时名匠鲁建操刀刻石，刀锋神韵宛如毛笔挥毫，他更在碑文末尾自信地刻下自己的姓名，打破了古代工匠大多无名无姓的惯例。如今站在亭前，不妨顺便望一眼西侧亭中的明碑，感受唐明两代隔空致敬忠武侯的深沉回响。",
+      "insider_fact_or_story_en": "Look at the western pavilion directly opposite: it holds a Ming dynasty stele erected seven centuries later, visually staging a cross-dynasty conversation between Tang and Ming admirers of Zhuge Liang.",
+      "family_kid_hook_en": "Peer closely at the carved gray stone—those neat Chinese characters were chiseled over 1,200 years ago, and the stone carver was so proud of his work that he signed his own name right at the bottom!",
+      "photo_spot_tip_en": "Shoot at a slight oblique angle under the pavilion eaves so sidelight skims across the shallow incised Tang calligraphy, making weathered strokes stand out clearly without flash.",
+      "applicability": {
+        "who": "Visitors interested in Tang dynasty calligraphy, classical Chinese prose, and epigraphy.",
+        "when": "Year-round; angled morning or afternoon daylight enhances relief legibility on the stone.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Wuhou Shrine Museum entry required.",
+          "Never reach past protective rails or touch the fragile Tang limestone surface."
+        ],
+        "limitations": [
+          "Over a millennium of historic ink rubbings has worn some lower characters shallow; refer to official interpretive plaques beside the pavilion for full transcription."
+        ]
+      },
+      "official_sources": [
+        "https://www.wuhouci.net.cn/",
+        "https://www.wuhouci.net.cn/en/",
+        "https://www.wuhouci.net.cn/jjfw"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wuhouci.net.cn/",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official Website",
+          "tier": "S1",
+          "excerpt": "Official museum heritage entry for the 809 CE Tang 'Three Wonders Stele' by Pei Du, Liu Gongchuo, and Lu Jian."
+        },
+        {
+          "url": "https://www.wuhouci.net.cn/en/",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official English archive highlighting the Tang Stele as a flagship national cultural relic inside Wuhou Shrine."
+        },
+        {
+          "url": "https://www.wuhouci.net.cn/jjfw",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official Visitor & Guiding Service",
+          "tier": "S1",
+          "excerpt": "Official curatorial interpretation guidelines for the courtyard stele pavilions."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.wuhou_jinli.03_civil_military_corridors",
+      "waypoint_id": "wp_cd_wj_03",
+      "tour_id": "tour_cd_wuhou_jinli",
+      "domain": "audio_guides",
+      "subtopic": "historical_sculpture",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 3,
+      "place_id": "pl_cd_wuhouci",
+      "candidate_place_id": null,
+      "title_zh": "文臣武将廊：蜀汉二十八像的彩塑群英谱",
+      "title_en": "Civil & Military Corridors: 28 Shu Han Clay Statues",
+      "summary_zh": "穿行东西两廊，品读28尊清代泥塑彩绘蜀汉群英像，分辨正史《三国志》与小说《三国演义》的人物评价差异。",
+      "summary_en": "Walk the east and west corridors lined with 28 Qing painted clay statues of Shu Han statesmen and generals—arranged by official history rather than novelistic legend.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "穿过二门踏入汉昭烈殿前庭院，先浏览东侧文臣廊十四尊彩塑与小碑，再转至西侧武将廊欣赏以赵云为首的十四尊猛将塑像。",
+      "walking_cue_en": "Pass through the Second Gate into the broad courtyard and stroll first down the eastern Civil Officials Corridor, then across to the western Military Generals Corridor.",
+      "script_en": "Step through the Second Gate and let your gaze sweep along the long colonnaded galleries flanking both sides of this tranquil courtyard. You are standing inside China's finest surviving gallery of Three Kingdoms portraiture: twenty-eight life-sized painted clay statues—fourteen civil statesmen seated along the eastern corridor and fourteen military commanders lining the west. Most of these expressive figures were sculpted and restored during the Qing dynasty's Daoguang era in the mid-nineteenth century, yet look closely at their faces and robes and notice how remarkably individualized they feel. There are no assembly-line masks here: one official leans forward in calm contemplation, another grips his ivory court tablet with quiet resolve, while generals across the yard display weathered eyebrows, billowing cloaks, and battle-tested composure. Here is the curator's secret to reading both corridors: throw away Luo Guanzhong's famous Ming novel 'Romance of the Three Kingdoms' for a few minutes and read these halls through Chen Shou's sober third-century history, 'Records of the Three Kingdoms.' Notice who sits first in line on each side. On the east sits strategist Pang Tong, nicknamed the Young Phoenix; on the west leads veteran general Zhao Yun, flanked further down by iconic commanders such as Huang Zhong, Ma Chao, and late-Shu defender Jiang Wei, alongside tireless civil pillars like Jiang Wan and Fei Yi. Pause before the small stone tablet standing in front of each statue—brief biographies summarize their real historical deeds, reminding us that Shu Han survived forty-two turbulent years thanks to prudent administrators and diplomats as much as battlefield heroes.",
+      "script_zh": "穿过二门步入宽阔庭院，左右两侧深邃的红柱长廊里，静静端坐着二十八尊与真人等高的清代彩绘泥塑像——东侧是十四位文臣，西侧是十四位武将，共同构成中国保存最完整、艺术水准最高的三国人物彩塑群像。这批雕像主体塑成于清道光年间，走近细看，绝非千人一面的脸谱化神像：文臣们宽袍博带、或眉宇舒展、或持笏沉思；武将们披甲执锐、须髯如戟、神色刚毅，连衣褶垂坠的质感都生动如生。不过，读懂东西两廊有个极具深意的策展密码：这里的座次与入选名单，严格依据西晋史学家陈寿所著的正史《三国志》，而非民间流传更广的明代小说《三国演义》。请留意两廊排在首位的“领班人物”——东侧文臣廊由号称“凤雏”的谋士庞统居首，后面依次坐着蒋琬、费祎等维系蜀汉内政与外交的柱石之臣；西侧武将廊则由常胜老将赵云领衔，黄忠、马超、姜维等名将列坐其间。每位塑像身前都立有一块精致小碑，镌刻着真实史传与生平评价，提醒着每一位来访者：蜀汉偏安西南却能屹立四十余载，靠的不只是沙场冲锋，更离不开无数文臣武将的法度经营与赤诚坚守，而关羽张飞二位则因殊荣更高，另设偏殿陪侍于前方正殿两翼。",
+      "insider_fact_or_story_en": "Wondering why legendary warriors Guan Yu and Zhang Fei are absent from the western military corridor? Because their prestige was ranked even higher—they occupy their own dedicated flanking chapels right beside Emperor Liu Bei's main hall ahead.",
+      "family_kid_hook_en": "Play portrait detective along the two long galleries: compare the calm silk robes and court tablets on the east side with the armor and fierce eyebrows on the west side—can you spot General Zhao Yun leading the generals?",
+      "photo_spot_tip_en": "Step back into the sunlit central courtyard and shoot diagonally down either crimson colonnade to capture the receding rhythm of painted wooden pillars and terracotta-tiled eaves.",
+      "applicability": {
+        "who": "All visitors; especially engaging for Three Kingdoms readers comparing official history with classical fiction.",
+        "when": "Year-round; covered corridors offer shade in summer and shelter during light rain.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Wuhou Shrine Museum entry required.",
+          "Stay behind gallery barriers and disable flash when photographing painted Qing clay sculptures."
+        ],
+        "limitations": [
+          "Corridor glass reflections can be bright at midday; shifting slightly to the side improves visibility of facial expressions and biographical steles."
+        ]
+      },
+      "official_sources": [
+        "https://www.wuhouci.net.cn/",
+        "https://www.wuhouci.net.cn/en/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wuhouci.net.cn/",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official Website",
+          "tier": "S1",
+          "excerpt": "Official museum catalog detailing the 28 Qing dynasty painted clay statues of Shu Han civil and military officials."
+        },
+        {
+          "url": "https://www.wuhouci.net.cn/en/",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official English curatorial notes explaining the historical basis of the Civil and Military Corridors in Records of the Three Kingdoms."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.wuhou_jinli.04_liu_bei_hall",
+      "waypoint_id": "wp_cd_wj_04",
+      "tour_id": "tour_cd_wuhou_jinli",
+      "domain": "audio_guides",
+      "subtopic": "imperial_shrine_architecture",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 4,
+      "place_id": "pl_cd_wuhouci",
+      "candidate_place_id": null,
+      "title_zh": "汉昭烈殿：从织席贩履到季汉建国",
+      "title_en": "Hall of Emperor Liu Bei: From Sandal Weaver to Shu Han",
+      "summary_zh": "瞻仰正殿贴金刘备坐像、东偏殿关羽祠与西偏殿张飞祠，品读刘备从织席贩履到成都称帝建国的历史传奇与民心褒贬。",
+      "summary_en": "Stand before Emperor Liu Bei's gilded statue and the flanking chapels of Guan Yu and Zhang Fei—unpacking Shu Han's claim to Han legitimacy and a stark Confucian verdict on his heirs.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "沿石阶登上北端正中的汉昭烈殿月台，在殿门前瞻仰正中贴金刘备像及东侧刘谌像，随后依次探访东西两侧的关羽殿与张飞殿。",
+      "walking_cue_en": "Climb the stone terrace steps to the grand Hall of Han Zhaolie at the north end of the courtyard, then inspect the flanking Guan Yu Chapel to the east and Zhang Fei Chapel to the west.",
+      "script_en": "Mount the stone terrace steps and pause at the threshold of the Hall of Han Zhaolie, the tallest ceremonial structure along this entire axis. Inside the shadowed timber nave rises a monumental three-meter gilded clay statue of Emperor Liu Bei—wearing the ceremonial imperial crown and clutching a jade ritual tablet, his expression serene and unhurried. It is hard to imagine a more astonishing rags-to-throne arc in Chinese history. Though a distant collateral descendant of the Western Han imperial clan, Liu Bei grew up impoverished in northern China, helping his mother weave straw sandals and rush mats for a living. Through decades of exile, defeat, and relentless perseverance, he rallied fierce comrades and brilliant strategists until, in 221 CE right here in Chengdu, he ascended the throne as Emperor of Shu Han—claiming rightful continuation of the four-hundred-year Han dynasty. Now look carefully to the eastern niche inside the hall—and notice a dramatic historical omission. Standing beside Liu Bei is his grandson Liu Chen, Prince of Beidi, who chose suicide inside the ancestral temple in 263 CE rather than accept surrender to invading Wei forces. Where is Liu Bei's own son and successor, Emperor Liu Shan, who actually ruled for forty-one years? Centuries ago, local officials evicted Liu Shan's statue for capitulating without a final fight—turning this sanctuary into an uncompromising courtroom of historical memory. Before leaving the terrace, step into the flanking chapels on either wing: Guan Yu sits solemnly to the east, and Zhang Fei presides to the west, preserving their legendary sworn brotherhood directly beside their sovereign.",
+      "script_zh": "拾级登上庭院正北的高大月台，眼前这座全祠形制最巍峨的重檐歇山式建筑，便是主殿汉昭烈殿。站在门槛外向殿内仰望，正中贴金泥塑的蜀汉先主刘备高约三米，头戴平天冠、身披明黄龙袍、手执玉圭，神态温厚端庄。回望他的一生，堪称中国历史上极具传奇色彩的逆袭：虽是西汉中山靖王之后，少年时却家道中落，只能与母亲织席贩履维生；历经半生颠沛流离与屡战屡败，依然凭仁厚信义聚拢天下英才，最终于公元二二一年在成都称帝，国号仍称“汉”，史称蜀汉或季汉，接续两汉正统。细心的游客一定会注意到大殿东侧的一处耐人寻味的安排：陪伴在刘备身旁的，不是继位掌权长达四十一年的儿子后主刘禅，而是孙子北地王刘谌！原来公元二六三年曹魏兵临成都时，刘禅开城投降，唯独年轻的刘谌痛哭力谏无果，决然于昭烈庙内自尽殉国。宋代以来，后人因不齿刘禅软弱投降而撤去其塑像，唯独让壮烈殉节的孙子陪祀祖父身旁，静默无声却褒贬分明。离开月台前，别忘了步入左右两翼偏殿：东侧关羽殿与西侧张飞殿分列护卫，将桃园结义般的君臣情谊定格在殿堂之间。",
+      "insider_fact_or_story_en": "Look up at the horizontal wooden plaque above Liu Bei's shrine reading 'Ye Shao Gao Guang' (Continuing the Legacy of Han Founders Gaozu and Guangwu)—asserting Shu Han's claim as the legitimate successor to the Han Empire.",
+      "family_kid_hook_en": "Spot the missing son mystery inside the grand hall: Emperor Liu Bei's brave grandson stands beside him, while his own son was kicked out centuries ago for giving up the kingdom without a fight!",
+      "photo_spot_tip_en": "Stand at the bottom corner of the courtyard terrace looking upward to capture the full soaring double-eaved roof of Han Zhaolie Hall framed by ancient twisted cypress boughs.",
+      "applicability": {
+        "who": "All museum visitors walking the central ceremonial axis.",
+        "when": "Year-round during official museum hours.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Wuhou Shrine Museum entry required.",
+          "View interior statues from the exterior threshold behind protective rails without flash."
+        ],
+        "limitations": [
+          "Brief crowding often builds along the central terrace steps; the flanking Guan Yu and Zhang Fei chapels are typically quieter for listening."
+        ]
+      },
+      "official_sources": [
+        "https://www.wuhouci.net.cn/",
+        "https://www.wuhouci.net.cn/en/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wuhouci.net.cn/",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official Website",
+          "tier": "S1",
+          "excerpt": "Official architectural and sculptural documentation of the Hall of Han Zhaolie and flanking Guan Yu and Zhang Fei chapels."
+        },
+        {
+          "url": "https://www.wuhouci.net.cn/en/",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official historical overview of Emperor Liu Bei, Liu Chen's devotion, and the Shu Han founding in 221 CE."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.wuhou_jinli.05_zhuge_liang_hall",
+      "waypoint_id": "wp_cd_wj_05",
+      "tour_id": "tour_cd_wuhou_jinli",
+      "domain": "audio_guides",
+      "subtopic": "imperial_shrine_architecture",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 5,
+      "place_id": "pl_cd_wuhouci",
+      "candidate_place_id": null,
+      "title_zh": "诸葛亮殿与“攻心联”的政治哲学",
+      "title_en": "Hall of Zhuge Liang & the 'Attack the Heart' Couplet",
+      "summary_zh": "跨过低一级的静穆中庭步入诸葛亮殿，品读镇殿名联赵藩“攻心联”、铜鼓遗韵与鞠躬尽瘁的蜀汉治国智慧。",
+      "summary_en": "Descend to the deliberately lower Hall of Zhuge Liang to inspect bronze drums and unpack Zhao Fan's famous 1902 'Attack the Heart' couplet on statecraft and empathy.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "穿过汉昭烈殿后的过厅走下台阶，进入地势略低、古树环抱的诸葛亮殿庭院，停步细读正门木柱上悬刻的“攻心联”与廊前古铜鼓。",
+      "walking_cue_en": "Walk behind Liu Bei's hall and step down into the quieter courtyard of Zhuge Liang Hall, pausing right before the central pillars holding the famous 'Attack the Heart' couplet and bronze drums.",
+      "script_en": "Notice your footsteps as you walk behind Emperor Liu Bei's hall—you just stepped noticeably downward! That subtle drop in ground level and roof height is deliberate Confucian architecture. By placing the Hall of Zhuge Liang slightly lower than the emperor's hall in front, Qing builders preserved ritual deference between monarch and minister, even though this intimate courtyard is the unmistakable emotional heart of Wuhou Shrine. Inside sits Zhuge Liang wearing a simple scholar's cap and holding his iconic feather fan, flanked by his son Zhuge Zhan and grandson Zhuge Shang—three generations united in loyalty until father and son fell defending Shu Han in 263 CE. Right on the veranda stand three prized ancient bronze drums, traditionally nicknamed 'Zhuge drums' in local folklore remembering his 225 CE Southern Campaign, though archaeologists treasure them as masterpieces of ancient southwestern bronze craftsmanship. Yet the single artifact here that halts historians, statesmen, and travelers in their tracks is the pair of vertical wooden boards hanging on the central pillars. Composed in 1902 by Qing scholar-official Zhao Fan, these thirty characters are celebrated across China as the 'Attack the Heart Couplet.' Its first line declares: 'If you can win people's hearts, rebellion fades by itself—true masters of warfare have never loved war.' Its second line warns: 'If you fail to judge the times, both leniency and severity misfire—future rulers of Shu must ponder this deeply.' In thirty razor-sharp characters, Zhao Fan captured Zhuge Liang's real genius: not magic spells from novels, but balancing impartial law with psychological insight and deep human empathy.",
+      "script_zh": "绕过汉昭烈殿后的过厅，脚下突然低了几级台阶，不知你是否留意到了这处精妙的建筑密码？诸葛亮殿的地势与屋脊高度都刻意低于前方的汉昭烈殿，正是古人借空间落差维系“君尊臣卑”的礼制；可只要踏进这座清幽中庭，你立刻就能感受到，这里才是整座武侯祠跳动千年的精神心脏。殿内正中，诸葛亮头戴纶巾、手持羽扇、神色清癯淡定，左右侍立着他的儿子诸葛瞻与孙子诸葛尚——公元二六三年绵竹一战，父子二人双双血洒疆场，写就“一门忠烈”的悲壮篇章。廊前静静陈列着三面古朴庄重的古代铜鼓，民间相传与诸葛亮公元二二五年南征平定南中有关，亲切地称其为“诸葛鼓”，在考古学上则是西南古代民族青铜工艺的珍贵遗存。而真正令无数政治家与史学者久久驻足的，是悬于大殿正柱上的三十字长联——清光绪二十八年由云南学者赵藩撰写的传世名作“攻心联”：能攻心则反侧自消，从古知兵非好战；不审势即宽严皆误，后来治蜀要深思。寥寥数语，洗尽小说里的神怪滤镜，精准点破诸葛亮治蜀的真正伟力：审时度势、赏罚严明，更以仁心服人而非穷兵黩武。",
+      "insider_fact_or_story_en": "Look directly above the doors of Zhuge Liang Hall at the famed plaque 'Ming Chui Yu Zhou' (His Fame Resounds Across the Universe), quoting Tang poet Du Fu's tribute to Zhuge Liang's enduring moral stature.",
+      "family_kid_hook_en": "Look closely at the big round bronze drums sitting outside Zhuge Liang's hall—legend says ancient soldiers even used drums like these for signals and cooking while marching through misty mountains!",
+      "photo_spot_tip_en": "Stand slightly left of the central bronze bell and incense burner to frame Zhuge Liang Hall's wooden facade with the famous 'Attack the Heart' couplet pillars clearly readable.",
+      "applicability": {
+        "who": "All visitors; a centerpiece stop for understanding Chinese political philosophy and Three Kingdoms history.",
+        "when": "Year-round during official museum hours.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Wuhou Shrine Museum entry required.",
+          "Do not strike or touch the historic bronze drums displayed outside the hall."
+        ],
+        "limitations": [
+          "This central courtyard is the museum's most photographed stop; stepping beneath the shaded side eaves gives clear sightlines while listening."
+        ]
+      },
+      "official_sources": [
+        "https://www.wuhouci.net.cn/",
+        "https://www.wuhouci.net.cn/en/",
+        "https://www.wuhouci.net.cn/jjfw"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wuhouci.net.cn/",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official Website",
+          "tier": "S1",
+          "excerpt": "Official museum record of Zhuge Liang Hall, its bronze drums, and the 1902 Zhao Fan 'Attack the Heart' couplet."
+        },
+        {
+          "url": "https://www.wuhouci.net.cn/en/",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official English introduction to Zhuge Liang's historical legacy and the architectural hierarchy of the joint shrine."
+        },
+        {
+          "url": "https://www.wuhouci.net.cn/jjfw",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official Visitor & Guiding Service",
+          "tier": "S1",
+          "excerpt": "Official interpretive highlights of the plaques and couplets inside Zhuge Liang Hall."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.wuhou_jinli.06_red_wall_huiling_tomb",
+      "waypoint_id": "wp_cd_wj_06",
+      "tour_id": "tour_cd_wuhou_jinli",
+      "domain": "audio_guides",
+      "subtopic": "imperial_mausoleum",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 6,
+      "place_id": "pl_cd_wuhouci",
+      "candidate_place_id": null,
+      "title_zh": "红墙竹影夹道与惠陵汉家封土",
+      "title_en": "Iconic Red-Wall Bamboo Path & Huiling Tomb",
+      "summary_zh": "穿行成都最具诗意的红墙竹影夹道，静瞻一千八百年未曾发掘的汉昭烈皇帝刘备陵寝——惠陵封土与古柏森森。",
+      "summary_en": "Walk Chengdu's iconic curving red-wall bamboo lane into the solemn precinct of Huiling—Emperor Liu Bei's 1,800-year-old earthen tumulus, undisturbed beneath ancient cypresses.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "由诸葛亮殿西侧步入蜿蜒曲折的红墙夹道，欣赏朱墙灰瓦与翠竹光影，行至尽头转入古柏环绕的汉昭烈皇帝惠陵封土前瞻仰。",
+      "walking_cue_en": "Turn west from Zhuge Liang Hall into the sinuous Red-Wall Bamboo Path and follow the sunlit crimson curve until it opens before the towering cypress-shaded mound of Huiling Tomb.",
+      "script_en": "Turn west from Zhuge Liang's courtyard and enter the most poetic passageway in all of Chengdu: the famous Red-Wall Bamboo Path. Notice how the world hushes around you almost instantly. Curving walls plastered in warm terracotta red bend gently ahead, capped by dark western-Sichuan clay tiles, while slender emerald bamboo stalks lean across the masonry to paint shifting ink-wash shadows with every breeze. Yet this lane was never built merely as a photogenic backdrop—it is an architectural threshold guiding you from ceremonial memory to sacred earth. Step through the small circular gateway at the end of the curve, and before you swells a quiet, moss-green earthen mountain: Huiling, the genuine mausoleum of Emperor Liu Bei. After Liu Bei died at Baidicheng in the Three Gorges in 223 CE, his coffin was escorted upriver to Chengdu and interred right beneath this circular tumulus alongside Empress Gan and Empress Wu. Stand quietly and absorb its scale—roughly twelve meters high and one hundred eighty meters around, encircled by a low brick wall and guarded by centuries-old cypresses. What makes Huiling extraordinary among China's imperial tombs is its unbroken stillness. Across eighteen centuries of wars and dynastic change, Huiling has never been archaeologically excavated, and historical accounts record it remaining undisturbed. No gleaming glass vault or gilded relics compete for your gaze here—only wind in the cypress crowns, quiet earth, and the deeply moving fact that monarch and loyal minister have rested within earshot of each other for nearly two millennia.",
+      "script_zh": "从诸葛亮殿西侧拐入一条蜿蜒曲折的通道，你立刻就走进了成都最具东方诗意的空间——红墙竹影夹道。两旁朱红矮墙顺着坡势轻轻弯曲，墙头覆着素雅的川西小青瓦，修长翠竹斜倚红墙，阳光穿过竹叶在朱红色墙面上摇曳出流动的水墨光影，连喧嚣的脚步都不自觉慢了下来。但请记住，这道迷人的红墙并非为了拍照而修，它原本是一条分隔礼制祠堂与帝王陵寝的静默过渡带。沿着红墙走到尽头，穿过圆门，视野豁然收束于一座古柏参天、青草覆顶的圆形大土丘前——这就是公元二二三年安葬蜀汉先主刘备与甘、吴二位皇后的真实帝王陵墓：惠陵。那年刘备病逝白帝城，灵柩溯江运回成都归葬于此，封土高约十二米、周长约一百八十米，四周环以青砖矮墙，神道静谧而古木阴翳。在中国浩如烟海的帝王陵寝中，惠陵尤为珍贵：一千八百余年沧桑流转，它从未进行过考古发掘，史载亦未遭大规模盗掘破坏，至今保持着汉代以来质朴而完整的封土原貌，呼应着刘备临终崇尚节俭的遗风。这里没有喧嚣的珍宝陈列，唯有古柏松涛低语，仿佛仍在见证刘备与诸葛亮跨越近两千年的君臣守望。",
+      "insider_fact_or_story_en": "Unlike Tang and Ming emperors who buried themselves inside distant mountain ranges, Liu Bei's compact, earthen Han-style tumulus rests right within southern Chengdu's historic fringe—directly reflecting the frugal burial ideals urged in his final testament.",
+      "family_kid_hook_en": "Walk slowly down the curving red wall and watch the dancing bamboo shadows—just around the corner sits a real 1,800-year-old earthen emperor's tomb guarded by giant ancient cypress trees!",
+      "photo_spot_tip_en": "Arrive early along the Red-Wall Bamboo Path to capture the sweeping S-curve of terracotta walls and dark tiles when diagonal morning sun casts crisp bamboo leaf silhouettes across the red plaster.",
+      "applicability": {
+        "who": "All visitors touring Wuhou Shrine; the highlight aesthetic and archaeological transition before exiting toward Jinli.",
+        "when": "Year-round; early morning offers the cleanest views along the narrow Red-Wall corridor.",
+        "conditions": [
+          "Admission ticket is NOT included; valid official Wuhou Shrine Museum entry required.",
+          "Maintain respectful quiet around Huiling Mausoleum and never lean on or climb historic plaster walls."
+        ],
+        "limitations": [
+          "The Red-Wall corridor is narrow and popular with photographers; pause in wider alcoves rather than blocking foot traffic."
+        ]
+      },
+      "official_sources": [
+        "https://www.wuhouci.net.cn/",
+        "https://www.wuhouci.net.cn/en/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.wuhouci.net.cn/",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official Website",
+          "tier": "S1",
+          "excerpt": "Official archaeological and heritage description of Huiling Mausoleum (223 CE) and the iconic Red-Wall Bamboo Path."
+        },
+        {
+          "url": "https://www.wuhouci.net.cn/en/",
+          "publisher": "Chengdu Wuhou Shrine Museum — Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official English visitor guide detailing Emperor Liu Bei's undisturbed Han-era burial mound adjacent to Wuhou Shrine."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.wuhou_jinli.07_jinli_shu_brocade_origin",
+      "waypoint_id": "wp_cd_wj_07",
+      "tour_id": "tour_cd_wuhou_jinli",
+      "domain": "audio_guides",
+      "subtopic": "shu_brocade_heritage",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 7,
+      "place_id": "pl_cd_jinli",
+      "candidate_place_id": null,
+      "title_zh": "锦里古街入口与“西蜀第一街”锦官城记忆",
+      "title_en": "Jinli Ancient Street & the Origin of Brocade City",
+      "summary_zh": "走出武侯祠东侧步入开放式历史街区锦里，追溯秦汉“锦官城”与蜀汉“决敌之资唯仰锦耳”的千年蜀锦商贸渊源。",
+      "summary_en": "Step outside Wuhou Shrine's east wall into open-access Jinli Ancient Street, tracing Chengdu's 2,000-year title as 'Brocade City' and the silk economy that funded Shu Han.",
+      "coordinates": {
+        "lat": 30.648476,
+        "lng": 104.04738,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q6202606"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "离开武侯祠东侧出口，直接步入青石板铺就的锦里古街正门牌坊下，抬头观赏川西明清木构飞檐与成串红灯笼。",
+      "walking_cue_en": "Exit Wuhou Shrine's eastern boundary and step beneath the timber archway of Jinli Ancient Street, pausing on the stone flagstones beneath rows of red lanterns and dark-tiled balconies.",
+      "script_en": "Step just a few paces beyond Wuhou Shrine's solemn eastern wall, and the entire acoustic universe flips in an instant. Hushed cypress shadows yield to bubbling laughter, sizzling woks, rustling paper lanterns, and stone-flagged lanes lined with cantilevered timber balconies. Welcome to Jinli Ancient Street—an open-air pedestrian heritage district requiring no separate admission ticket, built right beside Wuhou Shrine in the classic late-Ming and Qing architectural language of western Sichuan market towns. Pause under the wooden archway and ask yourself what the name 'Jinli' actually means. Literally, it translates as 'Brocade Alley'—an echo reaching back over two thousand years to the Qin and Han dynasties! In those ancient centuries, this corner of southern Chengdu hummed with imperial silk-weaving workshops overseen by a dedicated Brocade Official, giving Chengdu its enduring poetic nickname, 'Jin Guan Cheng'—City of the Brocade Official. Weavers rinsed newly dyed polychrome Shu brocade in the clear waters of the nearby Brocade River, believing its mineral-soft flow made scarlet, indigo, and gold silk threads gleam with unmatched brilliance. Even the austere Three Kingdoms politics you just encountered next door ran on silk! Historical records famously quote Zhuge Liang observing that Shu Han's primary financial engine for funding its armies and northern expeditions was its thriving Shu brocade trade—exported across China and along ancient Silk Road caravans. Today, as you stroll past dark-wood tea balconies, carved lattice windows, lacquer studios, and fine Shu embroidery workshops, you are walking the lively commercial counterpoint to Wuhou Shrine's solemn temple courtyards.",
+      "script_zh": "刚走出武侯祠肃穆的东侧红墙，仅仅几步之遥，耳畔的声景瞬间切换——古柏松涛退去，取而代之的是青石板上的欢声笑语、茶肆喧腾与成排随风轻晃的红灯笼。欢迎来到与武侯祠一墙之隔的开放式历史步行街区——锦里古街，这里无需另购入街门票，整条街巷依照清末民初川西民居的青瓦木楼、挑檐回廊格局修建，素有“西蜀第一街”的美誉。站在古朴牌坊下，不妨先品一品“锦里”这两个字的千年分量。它可不是现代商业起出的雅号，而是能直接追溯到两千多年前的秦汉时期！那时成都南部曾设立由朝廷直辖的织锦官署，整片街坊遍布机杼之声，成都也由此赢得“锦官城”的千古雅称。织工们将染好的五彩蜀锦在邻近的锦江清流中漂洗，传说锦江水色能让丝绸格外鲜亮夺目。就连隔壁武侯祠里诸葛亮治国北伐的庞大军费，在史料中也有一句震撼人心的记载——“决敌之资，唯仰锦耳”，意即蜀汉最核心的财政命脉，正仰仗远销四方的蜀锦商贸。如今漫步在雕花木栏、老茶楼、漆器坊与蜀绣工坊之间，你走过的正是成都两千年未曾断绝的市井繁华与川西生活气韵。",
+      "insider_fact_or_story_en": "Look closely at the building joinery along Jinli's upper stories: western Sichuan builders paired dark wood column-and-tie framing with pale lime-plaster infill and deep overhanging eaves engineered to shed frequent basin drizzle while keeping wooden balconies dry.",
+      "family_kid_hook_en": "Count the glowing red lanterns swinging from the wooden balconies overhead—over two thousand years ago, this neighborhood was famous for making dazzling colorful silk cloth traded all along the Silk Road!",
+      "photo_spot_tip_en": "Stand just inside the archway along the gentle curve of Jinli's stone lane so layered wooden eaves, hanging calligraphy banners, and red lanterns recede into depth.",
+      "applicability": {
+        "who": "All visitors; Jinli Ancient Street is freely accessible without separate entry ticketing.",
+        "when": "Year-round; late afternoon transitioning into twilight offers both architectural detail and lantern atmosphere.",
+        "conditions": [
+          "No separate admission ticket is required to enter Jinli Ancient Street; optional food, tea, or handicraft purchases are paid separately on-site and are NOT included.",
+          "Watch footing on uneven historic-style flagstones, especially after rain."
+        ],
+        "limitations": [
+          "Narrow pedestrian lanes can become densely crowded on weekends and evenings; keep personal belongings secure."
+        ]
+      },
+      "official_sources": [
+        "https://cdjinli.com/about/intro",
+        "https://www.cdjinli.com/",
+        "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://cdjinli.com/about/intro",
+          "publisher": "Chengdu Jinli Ancient Street — Official Introduction",
+          "tier": "S1",
+          "excerpt": "Official Chengdu Jinli Ancient Street history tracing its name to Qin-Han brocade workshops and western Sichuan folk architecture."
+        },
+        {
+          "url": "https://www.cdjinli.com/",
+          "publisher": "Chengdu Jinli Ancient Street — Official Portal",
+          "tier": "S1",
+          "excerpt": "Official visitor overview of Jinli Ancient Street as an open-access Three Kingdoms and Sichuan folk culture district."
+        },
+        {
+          "url": "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
+          "publisher": "Sichuan Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Sichuan Provincial Department of Culture and Tourism heritage overview of Chengdu's Brocade City and Shu cultural landmarks."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.wuhou_jinli.08_jinli_stage_folk_crafts",
+      "waypoint_id": "wp_cd_wj_08",
+      "tour_id": "tour_cd_wuhou_jinli",
+      "domain": "audio_guides",
+      "subtopic": "sichuan_folk_culture",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 8,
+      "place_id": "pl_cd_jinli",
+      "candidate_place_id": null,
+      "title_zh": "锦里古戏台、皮影糖画与川味烟火",
+      "title_en": "Jinli Opera Stage, Folk Crafts & Evening Streetscape",
+      "summary_zh": "停步锦里古戏台广场，欣赏川剧锣鼓意韵与糖画、皮影、蜀绣等川西非遗手艺，在暮色红灯与椒麻茶香中结束三国市井之旅。",
+      "summary_en": "Conclude at Jinli's carved Traditional Opera Stage surrounded by Sichuan folk crafts—molten sugar painting, shadow puppetry, Shu embroidery—and the aromatic glow of evening lanterns.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 105,
+      "walking_cue_zh": "沿锦里主街行至开阔的古戏台广场，面向重檐雕花木质戏台停步，环顾四周的非遗手艺摊位、水岸小桥与暮色灯火。",
+      "walking_cue_en": "Follow Jinli's winding lane until it opens into the square before the carved wooden Traditional Opera Stage, pausing to take in the stage woodwork, craft stalls, and canal bridges.",
+      "script_en": "Let the crowd carry you gently into this intimate open square anchored by Jinli's centerpiece: the richly carved Traditional Opera Stage. Look up at its double-eaved timber roof, gilt lattice panels, and sweeping upturned corners facing directly toward the surrounding tea tables. For centuries across western Sichuan market towns, a courtyard opera stage like this served as the community's living theater, where high-pitched gongs, bamboo clappers, and soaring Sichuan Opera arias—often dramatizing Three Kingdoms heroes from Wuhou Shrine next door—brought farmers, merchants, and scholars together beneath one night sky. Now drift your gaze around the timber arcades framing the square, where centuries-old folk crafts play out right before your eyes. Pause by a sugar-painting artisan dipping a bronze spoon into simmering amber maltose: in one unbroken, swirling calligraphic stroke across a chilled marble slab, a dragon, phoenix, or butterfly materializes, cooled and lifted onto a bamboo skewer in seconds! Nearby you will spot translucent leather shadow puppets, delicate clay and dough figurines shaped after Zhang Fei and Zhuge Liang, and fine silk Shu embroidery shimmering under warm bulbs. Take a deep breath and read Chengdu through your nose as well: toasted Sichuan peppercorn, roasted chili oil, nutty sesame, steamed sweet rice cakes, and jasmine tea drift together on the evening breeze. As dusk deepens and hundreds of crimson lanterns flicker on simultaneously over the gray-tiled roofs and lotus streams, your journey closes cleanly where Chengdu shines brightest—bridging eighteen centuries of epic history with living, everyday warmth.",
+      "script_zh": "顺着青石主街曲折前行，视野忽然在一方开阔院落前停住，眼前这座飞檐翘角、贴金雕花的双层木构楼阁，便是锦里的灵魂舞台——古戏台。在昔日川西大大小小的场镇与会馆中，戏台向来是整座社区最热闹的公共客厅：锣鼓响起、梆子清脆，高亢婉转的川剧唱腔在檐下回荡，台上演绎的往往正是隔壁武侯祠里那些忠义智勇的三国风云故事，台下士农工商端着茶碗喝彩叫好。再把目光投向戏台四周的廊檐，活色生香的川西民俗手艺正在你眼前上演。看那位做糖画的手艺人，手持铜勺舀起滚烫透亮的琥珀色糖稀，在冰凉光滑的大理石板上如写行草般一笔挥就，不过十几秒，一条腾云驾雾的糖龙或展翅彩凤便凝结成形；旁边摊位上，镂空剔透的川西皮影、栩栩如生的三国面人以及针脚细密的蜀绣作品各展风华，件件凝结着巴蜀匠人的巧思。此刻再深吸一口空气，焙香的花椒、红油辣子、芝麻、甜润米糕与茉莉茶香交织升腾，这正是天府之国最动人的烟火味道。当暮色四合、满街红灯笼沿着青瓦小桥次第亮起，这段从三国庙堂走进西蜀市井的旅程，也在满眼温暖灯火中圆满收官。",
+      "insider_fact_or_story_en": "Traditional Sichuan sugar painting dates back to the Ming dynasty and is often paired with a spinning wooden wheel pointer—turning choosing a dragon, fish, or butterfly into a playful game of chance.",
+      "family_kid_hook_en": "Watch a sugar-painting artist pour hot golden syrup onto a marble board—can you guess which animal they are drawing before the very last swirl finishes?",
+      "photo_spot_tip_en": "Time your visit around blue hour just after sunset when deep cobalt sky contrasts vividly with warm golden lights spilling from the Opera Stage and rows of glowing red lanterns.",
+      "applicability": {
+        "who": "All visitors concluding the Wuhou Shrine and Jinli cultural walk.",
+        "when": "Year-round; late afternoon through evening provides the richest craft activity and illuminated lantern scenery.",
+        "conditions": [
+          "Open-access pedestrian square requiring no separate admission ticket; optional performances, snacks, or craft purchases are paid separately on-site and are NOT included.",
+          "Ask permission before taking close-up portraits of folk craft artisans at work."
+        ],
+        "limitations": [
+          "Opera stage programming varies seasonally and by evening schedule; check on-site notices for current showtimes."
+        ]
+      },
+      "official_sources": [
+        "https://www.cdjinli.com/",
+        "https://cdjinli.com/about/intro",
+        "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cdjinli.com/",
+          "publisher": "Chengdu Jinli Ancient Street — Official Portal",
+          "tier": "S1",
+          "excerpt": "Official Jinli Ancient Street guide highlighting the Traditional Opera Stage and folk handicraft zones."
+        },
+        {
+          "url": "https://cdjinli.com/about/intro",
+          "publisher": "Chengdu Jinli Ancient Street — Official Introduction",
+          "tier": "S1",
+          "excerpt": "Official cultural overview documenting Sichuan shadow puppetry, sugar painting, Shu embroidery, and market traditions."
+        },
+        {
+          "url": "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
+          "publisher": "Sichuan Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Sichuan Provincial Department of Culture and Tourism overview of Sichuan intangible folk traditions and culinary heritage."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.kuanzhai_renmin.01_kuan_alley_mancheng",
+      "waypoint_id": "wp_cd_kr_01",
+      "tour_id": "tour_cd_kuanzhai_renmin",
+      "domain": "audio_guides",
+      "subtopic": "qing_banner_urbanism",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 1,
+      "place_id": "pl_cd_kuanzhai_xiangzi",
+      "candidate_place_id": null,
+      "title_zh": "宽巷子与康熙五十七年少城满城格局",
+      "title_en": "Kuan Alley & the 1718 Qing 'Mancheng' Banner Garrison",
+      "summary_zh": "立足宽巷子东口，回溯1718年清代康熙五十七年建成的少城满城鱼骨状胡同格局与仅存的45座历史院落。",
+      "summary_en": "Begin at Kuan Alley to trace Chengdu's 1718 Qing Manchu garrison ('Mancheng'), its fishbone street plan, and the 45 historic courtyards preserved across Wide, Narrow, and Well Alleys.",
+      "coordinates": {
+        "lat": 30.66734,
+        "lng": 104.04918,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10951691"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "站在宽窄巷子东广场的宽巷子入口青砖墙牌前，面向向西笔直延展的宽巷子停步，先感受这段清代北方胡同与川西灰瓦交融的街巷尺度。",
+      "walking_cue_en": "Stand at the eastern mouth of Kuan Alley (Wide Alley) beside the gray-brick entrance marker and look straight down its tree-shaded corridor before strolling west.",
+      "script_en": "Stand at the eastern threshold of Kuan Alley—Wide Alley—and look straight down its arrow-straight corridor of pale gray bricks, timber eaves, and hanging greenery. At first glance, something feels subtly northern about this street geometry, almost like a softer, mossier cousin of a Beijing hutong transplanted into subtropical Sichuan. Your architectural instincts are spot on! Turn the clock back to 1718, the fifty-seventh year of Emperor Kangxi's reign. After stabilizing China's southwestern frontier, Qing general Nian Gengyao built a walled military enclave right here inside western Chengdu—known historically as Mancheng, the Manchu City, overlaying ancient Shaocheng—to station Eight Banner officers, cavalrymen, and their families. Unlike southern China's winding canal lanes, Mancheng was engineered like a neat fishbone: a central north-south spine crossed by parallel east-west alleys originally called hutongs! Today, three surviving parallel lanes—Kuan Alley, Zhai Alley, and Jing Alley, together preserving forty-five historic courtyard compounds—form the sole large architectural vestige of Qing Mancheng left standing in Chengdu. Why are two alleys named Wide and Narrow? In garrison days, Kuan Alley—then called Xingren Hutong—was wider to accommodate spacious residences for higher-ranking banner officers, while neighboring Zhai Alley housed lower-ranking garrison families. Yet Chengdu possesses a quiet superpower for melting military rigor into everyday ease. Over two centuries, northern banner descendants blended seamlessly with Sichuan neighbors, trading parade-ground discipline for birdcages, courtyard shade, and fragrant bowls of tea. Step inside Kuan Alley now, and read that remarkable cultural fusion written right into its stone and timber.",
+      "script_zh": "站在宽窄巷子东口向宽巷子深处望去，脚下青石板路笔直伸展，两侧青砖灰瓦院墙整齐列队。如果你去过北京，或许会隐隐觉得这里的街巷肌理透着几分北方胡同的规整劲儿，却又多了几分西南盆地的温润草木气——你的直觉太准了！把时光拨回公元一七一八年，清康熙五十七年。平定西南边事后，清廷名将年羹尧在成都西城筑起一座城中城，史称“满城”，亦承袭古代“少城”旧地，用来驻防八旗官兵及其家眷。不同于江南水乡蜿蜒曲折的小巷，满城在规划上呈现出清晰的“鱼骨状”格局：一条主街贯穿南北，东西向整齐排开数十条笔直胡同。三百年城市变迁之后，今天眼前平行的宽巷子、窄巷子与井巷子，连同保存下来的四十五座传统川西院落，成为成都唯一成片留存的清代满城遗存。至于为何分称“宽”与“窄”，其实源于昔日驻防等级：宽巷子清代称兴仁胡同，街面宽阔，多住八旗高官大院；相邻的窄巷子旧称太平胡同，曾居住普通旗兵家庭。有趣的是，威严的军营没能改变成都，反倒是成都悠然包容的慢节奏悄悄融化了八旗子弟，把北方院落过成了满院茶香与鸟语花香的成都老生活。",
+      "insider_fact_or_story_en": "Look at the street signs closely: during the Qing dynasty these lanes were officially named 'Hutong' in northern fashion, and only during the early twentieth century did local Chengdu residents rename them 'Xiangzi'—Alleys—according to their physical width.",
+      "family_kid_hook_en": "Stretch your arms wide as you start down Wide Alley—three hundred years ago, horse-riding garrison officers lived in bigger courtyards right along this street!",
+      "photo_spot_tip_en": "Pause near the eastern entrance of Kuan Alley in early morning before boutique foot traffic builds to photograph the straight vanishing perspective of gray bricks and overhanging eaves.",
+      "applicability": {
+        "who": "All visitors beginning the Kuanzhai Alley and People's Park urban heritage walk.",
+        "when": "Year-round; early morning before mid-morning crowds offers the quietest architectural viewing.",
+        "conditions": [
+          "Kuanzhai Alley is a free, open-access public heritage district requiring no admission ticket.",
+          "Optional café, dining, or shop visits along the alleys are paid separately and are NOT included."
+        ],
+        "limitations": [
+          "Main pedestrian alleys become busy from late morning through evening; step into side pockets to pause and listen comfortably."
+        ]
+      },
+      "official_sources": [
+        "https://www.gochengdu.cn/en/article/column_164618479376578/980",
+        "https://www.gochengdu.cn/en/article/column_164618479376578/579",
+        "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gochengdu.cn/en/article/column_164618479376578/980",
+          "publisher": "GoChengdu Official Portal — Kuanzhai Alley",
+          "tier": "S1",
+          "excerpt": "GoChengdu official heritage guide documenting Kuanzhai Alley's 1718 Qing Mancheng origin, fishbone plan, and 45 preserved courtyards."
+        },
+        {
+          "url": "https://www.gochengdu.cn/en/article/column_164618479376578/579",
+          "publisher": "GoChengdu Official Portal — National Tourism & Leisure Blocks",
+          "tier": "S1",
+          "excerpt": "GoChengdu official designation of Kuanzhai Alley as a National Tourism and Leisure Block preserving Qing urban morphology."
+        },
+        {
+          "url": "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
+          "publisher": "Sichuan Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Sichuan Provincial Department of Culture and Tourism overview of Chengdu's historic cultural blocks."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.kuanzhai_renmin.02_courtyard_gates_shuanmashizhuang",
+      "waypoint_id": "wp_cd_kr_02",
+      "tour_id": "tour_cd_kuanzhai_renmin",
+      "domain": "audio_guides",
+      "subtopic": "chuanxi_courtyard_architecture",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 2,
+      "place_id": "pl_cd_kuanzhai_xiangzi",
+      "candidate_place_id": null,
+      "title_zh": "拴马石、门头匾额与川西四合院的木构语言",
+      "title_en": "Hitching Stones, Courtyard Gateways & Chuanxi Architecture",
+      "summary_zh": "俯身细看宽巷子院门旁的清代拴马石与上马石，仰望门头砖雕与穿斗式深挑檐木构，读懂北方胡同与川西潮湿气候的建筑融合。",
+      "summary_en": "Decode Kuan Alley's architectural museum at eye and knee level: northern Manchu stone hitching posts meeting humid-climate western Sichuan timber eaves, carved gates, and screen walls.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "沿宽巷子中段缓行，不必急着进店，放慢目光依次观察老院落大门外侧的石质拴马石、头顶砖木门楼匾额以及敞开院门后的影壁。",
+      "walking_cue_en": "Stroll slowly along middle Kuan Alley, scanning low beside traditional wooden gateways for carved hitching stones, then looking up at the sculpted brick-and-timber portals and inner screen walls.",
+      "script_en": "Slow down along the middle stretch of Kuan Alley and resist ducking into shops just yet—the finest museum exhibits on this street sit right outside the wooden doors, both down at knee height and just above your head. First, look low beside the stone thresholds of the oldest restored courtyards. Notice the weathered stone blocks set into the wall or flanking the steps, drilled with smooth circular holes or carved with subtle geometric edges. Those are hitching stones—shuanmashi—and stepping blocks where Qing banner cavalry officers once tied their reins and dismounted three hundred years ago! In damp, flat Sichuan, horse-riding was rarely part of ordinary civilian urban life, making these surviving stone tethers unmistakable archaeological fingerprints of Manchu garrison heritage. Now tilt your gaze upward toward the decorative gateways, or mentou, and overhanging roofs. Here is where northern courtyard tradition adapted brilliantly to Chengdu's misty, rain-loving basin climate. Whereas Beijing's classic siheyuan relies on thick masonry walls to block freezing desert winds, these western Sichuan—Chuanxi—courtyards open up with breathable dark-stained wood joinery known as chuandou, or column-and-tie timber framing. Deeply cantilevered tiled eaves jut far past the plaster walls to shed summer downpours while casting cool midday shade, trimmed with delicate openwork wood fretwork that lets humid air circulate freely. Peek respectfully through an open timber gate and you will almost always meet a handsome brick screen wall—zhaobi—blocking harsh street glances while guiding your eye toward potted bamboo, stone water jars, and sunlit inner eaves.",
+      "script_zh": "走到宽巷子中段，不妨放慢步履，把整条巷子当作一座露天建筑博物馆，眼睛既要往脚下看，也要往檐上看。先弯腰看看几座老院落大门两侧的墙角——那些嵌在青砖墙边、雕着圆孔或古朴纹饰的青石墩，正是清代留存至今的“拴马石”与“上马石”。成都平原地势平坦且水网密布，普通市民自古少以骑马代步，这些饱经摩挲的拴马石，正是三百年前八旗骑兵官佐下马归宅的珍贵历史证物。接着请抬起头，细细打量一座座风格各异的门头匾额、精致砖雕与深邃屋檐，你会读懂北方四合院落户成都后的精彩“在地化”演变。北京四合院为了抵御干冷风沙，墙体厚重封闭；可到了湿润多雨的成都盆地，川西工匠保留了四合院的围合私密感，却大胆融入本地“穿斗式”木构智慧——以深色原木立柱与穿枋咬合出轻盈通透的骨架，大幅加长小青瓦屋檐的挑出尺度，既能遮挡绵绵细雨与夏日烈日，又以精致的镂空木花窗让穿堂风自由流动，防潮散热两不误。透过虚掩的木门向院内轻瞥一眼，门口正对的青砖照壁巧妙隔绝街市喧嚣，把阳光、青竹、石缸与静谧留给了院中天井。",
+      "insider_fact_or_story_en": "Look at the sculpted stone drum bases (baogushi) and carved door lintels outside different gates: in Qing urban etiquette, their shape and carving motifs quietly signaled whether the original homeowner served as a military officer or a civil scholar.",
+      "family_kid_hook_en": "Go on a treasure hunt along the bottom of the gray brick walls—can you spot a real stone hitching ring where a Qing dynasty soldier tied up his horse three hundred years ago?",
+      "photo_spot_tip_en": "Kneel slightly to frame a weathered stone hitching post or carved wooden threshold in the lower foreground with sweeping gray tiles and climbing vines rising behind it.",
+      "applicability": {
+        "who": "Visitors interested in Chinese vernacular architecture, historic woodwork, and Qing urban history.",
+        "when": "Year-round; overcast Chengdu light brings out subtle gray-brick and dark-timber textures evenly.",
+        "conditions": [
+          "Free open-access public heritage street; respect private or commercial courtyard boundaries when peeking through open gateways.",
+          "Do not lean on or rub fragile historic brick carvings and stone hitching posts."
+        ],
+        "limitations": [
+          "Some historic courtyards operate as private residences, exhibitions, or commercial venues with their own entry rules."
+        ]
+      },
+      "official_sources": [
+        "https://www.gochengdu.cn/en/article/column_164618479376578/980",
+        "https://www.gochengdu.cn/en/article/column_164618479376578/579"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gochengdu.cn/en/article/column_164618479376578/980",
+          "publisher": "GoChengdu Official Portal — Kuanzhai Alley",
+          "tier": "S1",
+          "excerpt": "GoChengdu official architectural guide detailing Kuan Alley's Qing hitching stones, courtyard gateways, and Chuanxi timber courtyards."
+        },
+        {
+          "url": "https://www.gochengdu.cn/en/article/column_164618479376578/579",
+          "publisher": "GoChengdu Official Portal — National Tourism & Leisure Blocks",
+          "tier": "S1",
+          "excerpt": "GoChengdu official heritage feature on conservation of Qing courtyard facades in Kuanzhai Alley."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.kuanzhai_renmin.03_zhai_alley_republican_fusion",
+      "waypoint_id": "wp_cd_kr_03",
+      "tour_id": "tour_cd_kuanzhai_renmin",
+      "domain": "audio_guides",
+      "subtopic": "republican_architecture",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 3,
+      "place_id": "pl_cd_kuanzhai_xiangzi",
+      "candidate_place_id": null,
+      "title_zh": "窄巷子：民国西洋拱券与成都慢生活转身",
+      "title_en": "Zhai Alley: Early Republican Fusion & Chengdu's Slow Life",
+      "summary_zh": "穿过横街步入窄巷子，观察清末民初兴起的西洋砖砌拱券、雕花山花与川西瓦顶中西合璧建筑，感受成都院落慢生活美学。",
+      "summary_en": "Cross into Zhai Alley to witness Early Republican East-meets-West architecture—Western semicircular brick arches paired with Sichuan gray roofs—and Chengdu's art of unhurried urban leisure.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 104,
+      "walking_cue_zh": "由宽巷子西端或中段连接小巷南行转入平行的窄巷子，向东缓步折返，留意院门上方极具民国风情的西式半圆拱门、壁柱与砖雕窗框。",
+      "walking_cue_en": "Cut south through a linking lane from Kuan Alley into parallel Zhai Alley (Narrow Alley) and stroll east, watching how traditional timber gates give way to Early Republican brick arches and shutters.",
+      "script_en": "Cross southward through a tiny connecting passage into parallel Zhai Alley—Narrow Alley—and notice how two centuries leap forward in twenty footsteps. If Kuan Alley whispers of eighteenth-century Qing banner courtyards, Zhai Alley brings you straight into Early Republican Chengdu of the 1910s through 1930s! After the Qing dynasty fell in 1911, the old walled Mancheng enclave opened wide to a new generation of Chengdu merchants, university professors, physicians, bankers, and scholars returning from abroad. Rather than tearing down the quiet traditional courtyard footprint, these modernizing families dressed older gray-brick compounds in bold East-meets-West facades. Look up along the narrower stone corridor and spot the telltale architectural signatures: semicircular brick arches crowning tall wooden doors, classical Western pilasters carved directly into local gray masonry, floral stucco pediments, decorative ironwork, and tall louvered timber shutters. Yet look one layer higher and Chengdu never loses its own unmistakable voice—curving dark Sichuan roof tiles still cap those European-inspired arches, and behind every eclectic doorway lies a tranquil shade-tree courtyard built for conversation, porcelain teacups, and unhurried afternoons. During Chengdu's acclaimed historic preservation renewal of Kuanzhai Alley, urban planners captured this contrast in two memorable phrases: Kuan Alley represents Chengdu's nostalgic 'old life,' while Zhai Alley embodies Chengdu's 'slow life.' Notice how seamlessly century-old courtyards now host independent bookshops, garden tea patios, art studios, and quiet cafés—proving that heritage architecture stays most alive when citizens actually gather inside it rather than sealing every doorway behind velvet ropes.",
+      "script_zh": "穿过连接横巷往南一拐，踏入平行的窄巷子，不过短短二十步，建筑的时代指针便悄然向前拨动了将近两百年。如果说宽巷子沉淀着清代满城院落的古朴旧梦，那么窄巷子展现在你眼前的，则是清末民初成都走向近代化时迷人的中西合璧风貌。一九一一年辛亥风云之后，曾经相对封闭的满城大门敞开，新兴的实业家、医生、教授学者与归国人士陆续迁入这片安静街区。他们既舍不得川西院落的清幽天地，又欣赏西方建筑的明朗线条，于是就在传统青砖灰瓦的底色上，巧手镶嵌进半圆形西洋砖砌拱券、仿罗马壁柱、铁艺栏杆、西式百叶木窗与精致的灰塑花草山花。请抬头细品这种奇妙的和谐：檐口之上依然是温润内敛的川西小青瓦，门框之下却舒展着民国摩登的西洋拱门，两种文明在这里毫不突兀地牵起手来，门内依旧保留着绿树荫浓、适宜闲坐品茶的四合天井。在宽窄巷子历史保护更新的理念里，宽巷子诠释成都的“老生活”，窄巷子则代表成都的“慢生活”——书屋、茶院、画廊与庭院咖啡馆藏身于老墙之后，让百年民居不必被锁进冰冷的玻璃柜，而是在日常烟火里继续优雅呼吸。",
+      "insider_fact_or_story_en": "Look closely at the brick archways in Zhai Alley: local Sichuan masons had to invent custom curved mold techniques using traditional hand-fired gray clay bricks to achieve European semicircular arches without imported stone.",
+      "family_kid_hook_en": "Play architectural mash-up spotter in Narrow Alley: find a doorway that combines a curved European-style brick arch at the bottom with a sweeping traditional Chinese tiled roof on top!",
+      "photo_spot_tip_en": "Use the tighter width of Zhai Alley to capture dramatic depth: frame a Western-style arched brick portal on one side with lush vines spilling over opposing gray-tiled courtyard walls.",
+      "applicability": {
+        "who": "All visitors exploring the transition from Qing to Early Republican Chengdu urban heritage.",
+        "when": "Year-round; shaded narrow walls stay notably cooler during bright midday hours.",
+        "conditions": [
+          "Free open-access pedestrian lane; any café, bookstore, or courtyard tea purchases are optional, paid separately on-site, and NOT included.",
+          "Keep central lane clear when photographing arched portals."
+        ],
+        "limitations": [
+          "Zhai Alley is noticeably narrower than Kuan Alley, so weekend crowds move at a gentler stroll."
+        ]
+      },
+      "official_sources": [
+        "https://www.gochengdu.cn/en/article/column_164618479376578/980",
+        "https://www.gochengdu.cn/en/article/column_164618479376578/579"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gochengdu.cn/en/article/column_164618479376578/980",
+          "publisher": "GoChengdu Official Portal — Kuanzhai Alley",
+          "tier": "S1",
+          "excerpt": "GoChengdu official heritage guide highlighting Zhai Alley's Early Republican East-meets-West facades and 'slow life' courtyard character."
+        },
+        {
+          "url": "https://www.gochengdu.cn/en/article/column_164618479376578/579",
+          "publisher": "GoChengdu Official Portal — National Tourism & Leisure Blocks",
+          "tier": "S1",
+          "excerpt": "GoChengdu official documentation of adaptive heritage reuse along Kuanzhai Alley's historic blocks."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.kuanzhai_renmin.04_jing_alley_brick_history",
+      "waypoint_id": "wp_cd_kr_04",
+      "tour_id": "tour_cd_kuanzhai_renmin",
+      "domain": "audio_guides",
+      "subtopic": "urban_brick_heritage",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 4,
+      "place_id": "pl_cd_kuanzhai_xiangzi",
+      "candidate_place_id": null,
+      "title_zh": "井巷子砖文化墙：400米立体的成都建筑年轮",
+      "title_en": "Jing Alley Brick History Wall: 2,300 Years in Masonry",
+      "summary_zh": "步入最南侧的井巷子，沿着400米由汉至清民国真砖砌成的露天砖文化墙，触摸成都两千三百年城址未移的城市年轮。",
+      "summary_en": "Walk south to Jing Alley's 400-meter Brick Culture Wall—built from salvaged Han through Qing and Republican bricks telling Chengdu's unbroken 2,300-year urban continuity.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "由窄巷子南行步入最南侧的井巷子，面向南侧延展400米的青灰与暗红交织的砖文化墙慢行，观察墙面镶嵌的历代古砖与浮雕小景。",
+      "walking_cue_en": "Cross south into Jing Alley (Well Alley), the quietest of the three parallel lanes, and walk slowly alongside the 400-meter textured Brick Culture Wall stretching down its southern flank.",
+      "script_en": "Step south into the third and calmest of the parallel lanes, Jing Alley—Well Alley—named for a historic neighborhood well that once supplied fresh water to Qing banner households. Turn immediately to the southern wall stretching four hundred meters beside you. You are walking alongside China's first open-air urban history museum built literally out of genuine salvaged historic bricks! Run your eyes slowly across its undulating masonry tapestry as if turning stone pages of a chronicle spanning twenty-three centuries. Here is a civic fact that makes urban historians marvel: Chengdu is one of the very few major cities in China whose city name and central urban footprint have remained unbroken since Qin governor Zhang Yi fortified its walls in 311 BCE—more than two thousand three hundred years ago. When historic neighborhoods around central Chengdu underwent renewal, preservationists carefully rescued authentic bricks from demolished alleys and wove them chronologically into this sculptural wall. Watch how color, texture, and kiln craft evolve as you walk: weathered Han-era gray bricks stamped with crisp geometric bands give way to solid Tang and Song city fragments, followed by blue-gray Ming and Qing courtyard masonry and the warm iron-red bricks of Early Republican workshops. Interspersed along the wall sit playful bronze reliefs and miniature courtyard vignettes—a vintage rickshaw, a bamboo armchair, an open wooden shutter, and old street plaques—inviting you to read Chengdu's social history not in glass display cases, but right out in the open air before we head toward People's Park.",
+      "script_zh": "从窄巷子往南迈进最南侧、也相对清幽的井巷子——这座巷名源自清代旗人聚居区里一口滋养邻里的古井。刚一拐进来，南侧那面绵延整整四百米的恢宏砖墙就会牢牢吸住你的目光：这就是全中国第一座以真砖实料构筑的露天城市历史博物馆——砖文化墙。请放缓脚步，把这面凹凸起伏的墙体当作一部立体的编年史慢慢翻阅。在世界城市史上，成都拥有一项罕见的奇迹：自公元前三一一年秦将张仪修筑成都城垣算起，这座城市两千三百多年来城名未改、城址未迁，历代文脉一以贯之。在现代城市更新中，文保团队抢救性收集了老城遗留的历代真砖，依时间脉络巧妙拼砌于此。仔细辨认墙面肌理与窑变色泽的变化：带有古朴几何模印纹的汉代灰砖、厚重沉稳的唐宋城砖、温润雅致的明清青砖，再到清末民初泛着暖调的红砖，每一块都在无声诉说当年窑火与匠艺。砖墙之间还错落镶嵌着老成都街景浮雕、旧门牌、人力车、竹椅与老市井微缩景观，让你无需步入封闭展厅，就能在漫步之间亲手“读”完两千三百年的成都建筑年轮，随后轻松走向不远处的人民公园。",
+      "insider_fact_or_story_en": "Look closely at the stamped geometric diamond and coin-like motifs on the oldest Han-style gray brick sections—ancient kiln masters pressed patterned wooden molds into wet clay both for auspicious symbolism and to grip lime mortar tighter.",
+      "family_kid_hook_en": "Walk along the 400-meter Brick Wall and try spotting how many different shapes, colors, and miniature reliefs—like tiny windows, street signs, and old carts—are hidden right inside the bricks!",
+      "photo_spot_tip_en": "Stand parallel to the Brick Culture Wall with a wide angle so the dramatic jagged relief of protruding historic bricks and recessed niches creates bold diagonal texture.",
+      "applicability": {
+        "who": "All visitors completing the Kuanzhai Alley half of the tour before the short stroll southeast to People's Park.",
+        "when": "Year-round; angled sunlight highlights the three-dimensional masonry relief best.",
+        "conditions": [
+          "Free open-access public lane requiring no admission ticket.",
+          "Admire the historic brick reliefs visually without climbing or prying at mortar joints."
+        ],
+        "limitations": [
+          "From the eastern end of Jing Alley, follow pedestrian streets roughly 700 to 800 meters southeast toward Chengdu People's Park (about a 10-minute level walk)."
+        ]
+      },
+      "official_sources": [
+        "https://www.gochengdu.cn/en/article/column_164618479376578/980",
+        "https://www.gochengdu.cn/en/article/column_164618479376578/579"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gochengdu.cn/en/article/column_164618479376578/980",
+          "publisher": "GoChengdu Official Portal — Kuanzhai Alley",
+          "tier": "S1",
+          "excerpt": "GoChengdu official guide describing Jing Alley's 400-meter Brick Culture Wall preserving Han through Qing and Republican brick craftsmanship."
+        },
+        {
+          "url": "https://www.gochengdu.cn/en/article/column_164618479376578/579",
+          "publisher": "GoChengdu Official Portal — National Tourism & Leisure Blocks",
+          "tier": "S1",
+          "excerpt": "GoChengdu official profile of Kuanzhai Alley's open-air cultural conservation promenade."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.kuanzhai_renmin.05_peoples_park_1911_origin",
+      "waypoint_id": "wp_cd_kr_05",
+      "tour_id": "tour_cd_kuanzhai_renmin",
+      "domain": "audio_guides",
+      "subtopic": "modern_public_park",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 5,
+      "place_id": "pl_cd_renmin_gongyuan",
+      "candidate_place_id": null,
+      "title_zh": "人民公园大门：1911年从清代少城公园到市民客厅",
+      "title_en": "Chengdu People's Park: Founded 1911 as Shaocheng Park",
+      "summary_zh": "由宽窄巷子漫步至成都市人民公园正门，回溯它1911年作为成都第一座现代公园“少城公园”诞生的历史与百年市民客厅气象。",
+      "summary_en": "Arrive at the shaded gate of Chengdu People's Park—founded in 1911 as Shaocheng Park, Chengdu's first modern public park—where former garrison grounds became the city's egalitarian living room.",
+      "coordinates": {
+        "lat": 30.65945,
+        "lng": 104.05541,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q16927648"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "从宽窄巷子向东南步行约十分钟，抵达祠堂街畔的成都市人民公园大门，步入悬铃木与古楠木掩映的入口林荫广场停步聆听。",
+      "walking_cue_en": "Walk roughly ten minutes southeast from Kuanzhai Alley to the shaded entrance of Chengdu People's Park along Citang Street and step beneath the tall plane trees just inside the gate.",
+      "script_en": "Cross the wide tree-shaded threshold of Chengdu People's Park and pause for five seconds with your eyes half-closed. Notice how cleanly the roar of modern boulevards melts into a warm, unmistakable civic symphony: soft porcelain lids clinking against teacups, rhythmic music drifting from a shaded dance corner, wooden chess pieces snapping onto stone tables, birds singing in woven cages, and unhurried Sichuan dialect floating beneath towering plane trees and weeping willows. This free, open-access public garden is far more than a leafy neighborhood square—it is a landmark in China's modern urban history. Founded in 1911 right on the eastern edge of the former Qing Manchu garrison you just explored, it opened as Shaocheng Park, becoming Chengdu's very first modern public park! Pause and think about how radical that simple idea felt over a century ago. For millennia, classical Chinese gardens belonged exclusively to emperors, aristocratic princes, or wealthy scholars hidden behind high private masonry walls. Here in 1911—the exact watershed year that toppled imperial China—visionary city reformers carved out a landscaped refuge of lakes, sculpted rockeries, lotus ponds, and timber pavilions expressly for ordinary citizens of every trade and background. Renamed People's Park in 1950, it never lost that egalitarian heartbeat, and locals still affectionately call it Chengdu's 'civic living room.' Here nobody asks your status or hurries your afternoon; even a rare patch of winter sunshine brings half the city out to lounge under these ancient branches. Follow the curving paved path ahead toward the lotus pond, where a century-old bamboo-chair teahouse awaits.",
+      "script_zh": "从宽窄巷子向东南漫步约十分钟，跨进成都市人民公园高大的绿荫正门，请先停下脚步、侧耳聆听五秒钟。门外主干道的车流声几乎瞬间退远，取而代之的是一曲独属于成都的市民交响乐：青瓷茶盖轻碰碗沿的清脆叮当、林荫广场上舒缓的伴奏乐声、棋盘上木子落定的脆响，以及高大悬铃木、古楠木与垂柳下亲切绵软的川音闲聊。这座免费向公众敞开怀抱的城市花园，绝不只是一处纳凉绿地，更是成都近代城市史上的重要里程碑。它始建于一九一一年，坐落在刚才走过的清代满城东缘，初名“少城公园”，是成都历史上第一座真正意义上的现代公共公园。回想一百多年前，中国传统园林历来属于皇家贵胄或富商官宦，深藏高墙之内；而在辛亥风雷涌动的一九一一年，少城公园率先将假山、荷池、亭台与林木无门槛地交到普通市民手中。一九五零年更名为人民公园后，这份平等开放的烟火气一脉相承，被成都人亲切地唤作“市民大客厅”。每逢盆地难得放晴的冬日暖阳，满城百姓都会不约而同聚到树下晒太阳。现在请顺着林荫步道走向荷塘水岸，一座百年老茶社正散发着阵阵茶香。",
+      "insider_fact_or_story_en": "Just outside the park along Citang Street once flourished Chengdu's famous Republican-era publishing and bookstore district, turning Shaocheng Park into a favorite afternoon meeting haunt for writers, journalists, and artists.",
+      "family_kid_hook_en": "Close your eyes for five seconds right inside the park gate and count how many happy park sounds you can hear—birds chirping, tea cups clinking, dancing music, and laughing families!",
+      "photo_spot_tip_en": "Stand just inside the main entrance walkway where arching century-old tree canopies frame the sunlit stone lane leading toward the park's central rockeries and ponds.",
+      "applicability": {
+        "who": "All visitors; flat, accessible paved park paths make People's Park welcoming for all ages and mobility levels.",
+        "when": "Year-round; late morning through mid-afternoon showcases the liveliest civic routines.",
+        "conditions": [
+          "Chengdu People's Park is a free open-access public heritage park requiring no admission ticket.",
+          "Be mindful of locals practicing tai chi, group dance, or badminton on open lawns."
+        ],
+        "limitations": [
+          "Park pathways are lively on sunny weekends—especially rare bright winter afternoons when half of Chengdu heads outdoors to bask in the sun."
+        ]
+      },
+      "official_sources": [
+        "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+        "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+          "publisher": "GoChengdu Official Portal — Chengdu Teahouse Culture",
+          "tier": "S1",
+          "excerpt": "GoChengdu official heritage guide covering Chengdu People's Park, its 1911 Shaocheng Park founding, and its role in local civic life."
+        },
+        {
+          "url": "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
+          "publisher": "Sichuan Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Sichuan Provincial Department of Culture and Tourism overview of Chengdu urban parks and living cultural heritage."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.kuanzhai_renmin.06_heming_teahouse_gaiwan",
+      "waypoint_id": "wp_cd_kr_06",
+      "tour_id": "tour_cd_kuanzhai_renmin",
+      "domain": "audio_guides",
+      "subtopic": "sichuan_teahouse_culture",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 6,
+      "place_id": "pl_cd_heming_renmin",
+      "candidate_place_id": null,
+      "title_zh": "百年鹤鸣茶社：盖碗茶密码与竹椅上的巴蜀哲学",
+      "title_en": "Century-Old Heming Teahouse: Gaiwan Codes & Bashu Philosophy",
+      "summary_zh": "走进1923年创立的百年老字号鹤鸣茶社，解码三才盖碗茶礼仪、长嘴铜壶冲泡绝技，品味列入联合国非遗的中国茶社交传统。",
+      "summary_en": "Experience century-old Heming Teahouse (founded 1923)—decoding the three-piece gaiwan bowl, long-spouted copper kettle pouring, and UNESCO-listed Chinese tea social heritage.",
+      "coordinates": {
+        "lat": 30.659196,
+        "lng": 104.056136,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q110110184"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "循着茉莉花茶与碧潭飘雪的清香行至荷塘畔的鹤鸣茶社，站在木构老茶亭与湖边满排竹椅旁，观察茶客端碗品茗与茶博士提壶续水的热闹场景。",
+      "walking_cue_en": "Follow the scent of jasmine tea to the lakeside wooden pavilion of Heming Teahouse and pause beside the rows of woven bamboo chairs overlooking the pond.",
+      "script_en": "Follow the bright fragrance of jasmine blossoms straight to the lakeside eaves of Heming Teahouse—established in 1923 and treasured as Chengdu's most iconic surviving century-old open-air teahouse. Hundreds of low, creaking woven bamboo armchairs crowd shoulder to shoulder beneath timber rafters and weeping willows, packed with retired neighbors, young freelancers, gossiping friends, and curious travelers. What unfolds right before your eyes is living world heritage: in 2022, UNESCO inscribed 'Traditional Tea Processing Techniques and Associated Social Practices in China' onto its Representative List of Intangible Cultural Heritage, recognizing tea spaces exactly like this as vital engines of social harmony. Before you ever pick up a cup—and remember, ordering tea is completely optional and paid separately on-site—learn the curator's secret code of Sichuan's three-piece gaiwan, literally called the 'Three Powers Bowl.' Its lid symbolizes Heaven, its saucer represents Earth, and the bowl cradling golden tea stands for Humanity—the whole cosmos held comfortably in one palm! Never take the lid completely off to drink. Instead, cradle the saucer in one hand, tilt the porcelain lid slightly inward to sweep floating jasmine leaves gently back, blow softly across the surface, and sip through the narrow crescent opening. Watch too for tea servers gliding between tight bamboo aisles wielding meter-long brass kettles—pouring a gleaming high arc of boiling water straight into tiny bowls without spilling a single drop. And learn the silent teahouse language: lean your lid slightly across the rim when you want a hot-water refill, or rest it tilted neatly aside so everyone knows your seat is saved while you stretch your legs.",
+      "script_zh": "顺着沁人心脾的茉莉花茶清香，走到人工湖畔飞檐木构的鹤鸣茶社门前，你便踏进了成都最具烟火魂魄的百年地标。鹤鸣茶社创立于一九二三年，历经一个世纪沧桑依然人声鼎沸，数百张轻巧微颤的竹靠椅在垂柳与老檐下排开阵势，退休老人、自由职业者、老友叙旧与远道旅人比邻而坐。眼前这份寻常却动人的自在，其实连结着世界级非物质文化遗产——二零二二年，“中国传统制茶技艺及其相关习俗”入选联合国教科文组织人类非遗名录，成都茶馆正是其中最具代表性的社交生活场。如果待会儿你打算自费点一碗花茶小坐，不妨先掌握川式“盖碗茶”的文化密码。盖碗又名“三才碗”：茶盖喻天、茶船托碟喻地、茶碗居中喻人，一碗在手便含天地人和之意。喝盖碗茶切忌把盖子完全揭开丢在桌上，正确手势是左手托稳茶船，右手轻捏盖纽，用茶盖微微倾斜拨开浮叶、轻吹热气，从窄窄缝隙间小口啜饮。留心看穿行于竹椅间的茶博士，他们手提长嘴铜壶凌空一倾，滚水如银线直落碗心却滴水不沾衣襟。盖碗甚至有套无声暗语：茶盖斜倚碗沿，便是呼唤续水；把盖子反扣放好，则说明人只是暂离，替你留座。",
+      "insider_fact_or_story_en": "In historic Chengdu, teahouses also functioned as informal civic mediation courts—known as 'chi jiangcha' (drinking talk-it-out tea)—where respected neighborhood elders settled neighborly disputes over a few bowls of jasmine tea rather than formal lawsuits.",
+      "family_kid_hook_en": "Watch closely for tea servers carrying giant shiny copper kettles with super-long spouts—see if you can catch them pouring a steaming waterfall of hot water straight into a tiny bowl from arm's length away!",
+      "photo_spot_tip_en": "Frame a foreground bamboo table holding a steaming blue-and-white porcelain gaiwan against the lush green willow branches and reflective surface of the lotus pond just beyond.",
+      "applicability": {
+        "who": "All visitors wishing to observe or experience authentic century-old Chengdu teahouse culture.",
+        "when": "Year-round; weekday mornings are calmer, while sunny afternoons capture Heming Teahouse at full theatrical buzz.",
+        "conditions": [
+          "Access to People's Park and walking past Heming Teahouse is free; optional tea orders are paid separately on-site and are NOT included in this audio guide.",
+          "Be mindful of servers carrying scalding long-spouted kettles when moving between tightly spaced bamboo chairs."
+        ],
+        "limitations": [
+          "Lakeside bamboo seats fill rapidly on sunny weekends; adjacent courtyard seating areas offer the same gaiwan tradition with shorter waits."
+        ]
+      },
+      "official_sources": [
+        "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+        "https://ich.unesco.org/en/RL/traditional-tea-processing-techniques-and-associated-social-practices-in-china-01884"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+          "publisher": "GoChengdu Official Portal — Chengdu Teahouse Culture",
+          "tier": "S1",
+          "excerpt": "GoChengdu official feature on century-old Heming Teahouse (founded 1923), bamboo-chair tea culture, and Sichuan gaiwan etiquette."
+        },
+        {
+          "url": "https://ich.unesco.org/en/RL/traditional-tea-processing-techniques-and-associated-social-practices-in-china-01884",
+          "publisher": "UNESCO Intangible Cultural Heritage — Traditional Tea Processing Techniques and Associated Social Practices in China",
+          "tier": "S1",
+          "excerpt": "UNESCO Intangible Cultural Heritage inscription (2022) recognizing Traditional Tea Processing Techniques and Associated Social Practices in China."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.kuanzhai_renmin.07_railway_protection_monument",
+      "waypoint_id": "wp_cd_kr_07",
+      "tour_id": "tour_cd_kuanzhai_renmin",
+      "domain": "audio_guides",
+      "subtopic": "xinhai_revolution_history",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 7,
+      "place_id": "pl_cd_renmin_gongyuan",
+      "candidate_place_id": null,
+      "title_zh": "辛亥秋保路死事纪念碑：从四川保路风潮到辛亥大潮",
+      "title_en": "1911 Railway Protection Monument: Sichuan's Spark for the Republic",
+      "summary_zh": "肃立于1913年落成的辛亥秋保路死事纪念碑前，细观碑身铁轨浮雕与四体书法，重温四川保路运动引燃辛亥革命的惊雷历史。",
+      "summary_en": "Stand before the 1913 obelisk carved with stone railway tracks—honoring the 1911 Sichuan Railway Protection Movement whose uprising sparked the Wuchang Revolution and ended imperial China.",
+      "coordinates": {
+        "lat": 30.66076,
+        "lng": 104.05447,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q15934393"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 117,
+      "walking_cue_zh": "告别茶社喧闹，沿林荫道向西北步入开阔庄重的广场，仰望高耸入云的青石尖碑——辛亥秋保路死事纪念碑，绕行四面细观碑身雕刻。",
+      "walking_cue_en": "Leave the clinking teacups behind and walk northwest into the solemn open square anchored by a soaring gray-stone obelisk, circling its four carved faces closely.",
+      "script_en": "Step away from the gentle clinking of teacups into this hushed stone square, and tilt your head up toward a slender gray-stone obelisk rising boldly against the trees. Most visitors strolling through People's Park think of Chengdu purely as a haven of gentle leisure, yet this 1913 monument marks the exact historical lightning bolt that helped end over two thousand years of imperial monarchy in China! Let us rewind to the autumn of 1911. For years, hundreds of thousands of Sichuan merchants, gentry, students, and ordinary families had pooled their own hard-earned savings to finance a locally owned Sichuan-Hankou railway. In May 1911, the debt-strapped Qing imperial court abruptly moved to nationalize the locally built lines and hand railway rights over as collateral to foreign banking syndicates. Fury erupted across Sichuan into the peaceful Railway Protection Movement—shops shuttered, students struck, and citizens gathered to petition. On September 7, 1911, Qing Governor-General Zhao Erfeng arrested movement leaders and ordered troops to open fire on unarmed petitioners outside the viceroy's compound right here in Chengdu. Blood in the streets ignited armed uprisings across Sichuan! Desperate to crush the rebellion, the Qing court rushed crack armies out of Hubei province toward Sichuan—leaving Wuchang lightly garrisoned and directly opening the door for the decisive Wuchang Uprising just weeks later on October 10, 1911. Now walk slowly around the monument's base and admire its astonishing sculptural originality: carved straight up its four stone faces are bas-relief railway tracks, steel sleepers, and stylized locomotives, while four eminent Sichuan calligraphers—Zhao Xi, Yan Kai, Wu Zhiying, and Zhang Biaofang—inscribed its title across all four sides in four distinct classical scripts.",
+      "script_zh": "暂别茶社的轻松喧腾，向西北步入松柏环绕的开阔石砌广场，一座挺拔庄严的灰色青石尖碑直指苍穹。许多初识成都的旅人只记住它的安逸闲适，却未必知道，这座落成于一九一三年的“辛亥秋保路死事纪念碑”，铭刻着直接引燃辛亥革命惊雷的巴蜀热血！让我们回到风雷激荡的一九一一年。早先，四川官绅、商人与无数普通百姓节衣缩食集股筹款，誓要自主修建川汉铁路；然而一九一一年五月，风雨飘摇的清廷突然宣布铁路“国有”，实则将川粤汉路权抵押给外国银行团。全川顿时群情激愤，掀起了席卷城乡的保路运动，罢市罢课风起云涌。九月七日，四川总督赵尔丰诱捕保路领袖，并下令清军在总督署前向手无寸铁的请愿民众开枪，酿成震惊全国的“成都血案”。悲愤彻底化作全川武装起义，清廷急忙抽调湖北新军入川镇压，致使武昌防务空虚，短短数周后的十月十日，武昌起义一声枪响，终结了中国两千余年的帝制。请绕碑缓行，细看这座纪念碑极具现代感的雕刻巧思：四面碑身竟直接刻出凌空直上的铁轨、枕木与火车头浮雕，更邀集赵熙、颜楷、吴之英、张表方四位蜀中书法大家，在碑体四面分以不同书体题写碑名，以金石笔墨永志先烈忠魂。",
+      "insider_fact_or_story_en": "Look closely at the very pinnacle of the obelisk: it rises like a vertical railway rail pointing toward the sky, making this 1913 monument one of the earliest Chinese public memorials to incorporate industrial rail motifs into classical stone stele architecture.",
+      "family_kid_hook_en": "Walk all the way around the tall stone tower like a detective—can you spot the carved stone train tracks climbing right up the sides of the monument?",
+      "photo_spot_tip_en": "Step back to the edge of the stone plaza and shoot slightly upward along one diagonal corner of the obelisk so both the vertical carved railway tracks and adjacent calligraphic faces catch crisp side light.",
+      "applicability": {
+        "who": "All visitors; an essential historical stop revealing Chengdu's pivotal role in modern Chinese history.",
+        "when": "Year-round; clear daylight highlights the carved stone rail motifs and four calligraphic inscriptions.",
+        "conditions": [
+          "Located inside free open-access Chengdu People's Park requiring no admission ticket.",
+          "Maintain respectful quiet around the memorial plaza and do not climb the tiered stone plinth."
+        ],
+        "limitations": [
+          "Interpretive plaques near the base are primarily in Chinese; use this audio narration alongside visual inspection of the four carved faces."
+        ]
+      },
+      "official_sources": [
+        "https://www.sctyzx.gov.cn/cd/202610/54322726.html",
+        "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sctyzx.gov.cn/cd/202610/54322726.html",
+          "publisher": "Sichuan United Front — Chengdu Commemoration of the 1911 Railway Protection Movement",
+          "tier": "S1",
+          "excerpt": "Official Sichuan and Chengdu commemoration detailing the 1911 Railway Protection Movement, Chengdu Massacre, and 1913 monument heritage."
+        },
+        {
+          "url": "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
+          "publisher": "Sichuan Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Sichuan Provincial Department of Culture and Tourism heritage record on key modern historical monuments in Chengdu."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chengdu.kuanzhai_renmin.08_matchmaking_bonsai_daily_life",
+      "waypoint_id": "wp_cd_kr_08",
+      "tour_id": "tour_cd_kuanzhai_renmin",
+      "domain": "audio_guides",
+      "subtopic": "chengdu_civic_life",
+      "city": "chengdu",
+      "cities": [
+        "chengdu"
+      ],
+      "order": 8,
+      "place_id": "pl_cd_renmin_gongyuan",
+      "candidate_place_id": null,
+      "title_zh": "盆景园、相亲角与成都式公共空间美学",
+      "title_en": "Bonsai Garden, Matchmaking Corner & Chengdu Civic Life",
+      "summary_zh": "漫步川派盆景园与绿荫相亲角，观赏清水地书、川派虬曲树姿与传统采耳民俗铃声，体悟成都把三千年历史过成温暖日常的城市哲学。",
+      "summary_en": "Finish your walk amid sculptural Sichuan-style bonsai, water-brush pavement calligraphy, the famous Matchmaking Corner, and the delicate folk sounds of Chengdu civic life.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "沿湖畔小径步入清雅的川派盆景园，随后缓步经过公园著名的相亲角林荫走廊与清水地书广场，为此次成都深度漫步画上温暖句号。",
+      "walking_cue_en": "Wander from the monument paths past the serene Bonsai Garden and along the umbrella-lined Matchmaking Corner walkways where everyday Chengdu life unfolds beneath the trees.",
+      "script_en": "Complete your Chengdu walk by drifting along the shaded garden lanes linking People's Park's serene Bonsai Garden with its spirited, umbrella-lined Matchmaking Corner. Step first inside the quiet courtyard of the Bonsai Garden, where you encounter Chuanpai—Sichuan-style bonsai—one of China's major classical horticultural schools. Notice how Sichuan masters guide trunks into dramatic spiraling coils and muscular bends while keeping leafy canopies airy and balanced—sculpting miniature echoes of the jagged cliffs and ancient cliff-hugging pines towering across Sichuan's mountain gorges. Step back out onto the wide stone promenade, and miniature serenity dissolves instantly into vibrant human comedy and warmth. Watch elders gripping meter-long foam brushes dipped only in plain water, gliding across dry flagstones to paint bold classical poems in 'ground calligraphy'—strokes gleaming jet-black for sixty seconds before evaporating cleanly back into sunlight, pure joy with zero ego. A few paces away flutter neat rows of open umbrellas and laminated profile cards along Chengdu's famed Matchmaking Corner, where devoted parents trade candid résumés on behalf of busy adult sons and daughters, turning family hopes into an earnest, neighborly street fair. Listen closely too for a delicate metallic chime drifting through the nearby tea aisles: folk artisans tapping tuning forks as they practice Chengdu's traditional street craft of ear-cleaning—a purely local auditory folk custom passed down through Sichuan teahouse life. Pause here and reflect on everything you have witnessed across Chengdu: from ancient bamboo valleys and Three Kingdoms devotion to Qing courtyards and sunlit water-brush poetry, this city's greatest art is turning three millennia of history into generous, unhurried daily life.",
+      "script_zh": "旅程的最后一站，请随步履穿梭在人民公园清幽的盆景园与烟火升腾的相亲角林荫道之间，细细品味成都式公共空间的独特魅力。先迈进精致宁静的盆景园，你眼前呈现的是中国五大盆景流派之一的“川派盆景”。四川艺师擅长通过精巧蟠扎，把树干雕琢出苍劲盘曲的身姿与凌厉筋骨，枝片则疏朗有致，在咫尺陶盆之间浓缩巴蜀险峻峡谷与崖壁古松的山水气象。走出盆景园回到宽阔石板路，画风瞬间切换成热气腾腾的市民画卷：几位银发老人手执长杆海绵大笔，不蘸墨汁只蘸清水，在地面挥毫书写豪放诗词，墨色水痕在阳光下闪耀片刻便悄然蒸发，这便是洒脱自在的“清水地书”。不远处的树荫下，一把把撑开的雨伞与悬绳上挂满纸页，构成了闻名全国的成都“相亲角”——操心的父母们彼此攀谈交换子女信息，将传统家庭关切演成一场坦诚又热闹的邻里聚会。若是耳边偶尔掠过清脆细微的金属颤音，那是茶社周边传承百年的川西民间手艺“采耳”艺人轻敲音叉的市井声响。驻足回望这一路：从竹林深处的生态守护、三国君臣的千古忠义，到清代院落与人民公园的清茶水墨，成都最迷人的魔法，正是能把三千年厚重历史，过成如此松弛而滚烫的寻常日子。",
+      "insider_fact_or_story_en": "Chuanpai (Sichuan-style) bonsai is celebrated nationwide for its signature 'coiled trunk' geometry (panzha), historically shaped using natural palm-fiber twine so branches develop dramatic rhythm without scarring the bark.",
+      "family_kid_hook_en": "Look down at the wide stone paths for artists painting giant glowing Chinese characters with nothing but a bucket of plain water—watch closely as the poems magically disappear into the warm breeze!",
+      "photo_spot_tip_en": "Inside the Bonsai Garden, photograph gnarled miniature tree trunks against pale plastered courtyard walls to create clean, scroll-painting simplicity; always ask politely before photographing park regulars.",
+      "applicability": {
+        "who": "All visitors concluding the Kuanzhai Alley and People's Park cultural walk.",
+        "when": "Year-round; weekend mornings and afternoons bring peak activity at the Matchmaking Corner and ground-calligraphy plazas.",
+        "conditions": [
+          "Free open-access public garden areas inside Chengdu People's Park; no admission ticket is required.",
+          "Respect local residents' privacy at the Matchmaking Corner—avoid close-up photos of personal contact cards or faces without consent."
+        ],
+        "limitations": [
+          "Any optional on-site folk crafts, tea, or park boat rentals are independent local services separate from and not included in this audio guide."
+        ]
+      },
+      "official_sources": [
+        "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+        "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+          "publisher": "GoChengdu Official Portal — Chengdu Teahouse Culture",
+          "tier": "S1",
+          "excerpt": "GoChengdu official cultural portrait of Chengdu People's Park daily routines, civic warmth, and traditional teahouse-district folk customs."
+        },
+        {
+          "url": "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
+          "publisher": "Sichuan Provincial Department of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Sichuan Provincial Department of Culture and Tourism overview of Sichuan horticultural bonsai traditions and Chengdu leisure heritage."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

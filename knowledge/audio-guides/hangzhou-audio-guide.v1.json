@@ -1,0 +1,2086 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb33-audio-guide-hangzhou",
+  "city": "hangzhou",
+  "city_zh": "杭州",
+  "city_en": "Hangzhou",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 records; sub-waypoints without a distinct verified Wikidata QID are explicitly set to null (zero proprietary Amap or Baidu coordinates).",
+    "commercial_disclosure_en": "Strict commercial neutrality: zero third-party partner or commission links, zero medical or therapeutic claims, and admission tickets or reservations are NOT included in this audio guide. Official-only venues (Lingyin Feilaifeng Scenic Area, Southern Song Deshou Palace Ruins Museum, and Hangzhou Museum) provide direct official free entry or free real-name reservation with zero third-party agency markup.",
+    "commercial_disclosure_zh": "严格遵守商业中立与非医疗声明原则：无任何第三方合作或分销链接，无任何诊疗、处方或疗效宣称，本语音导览亦不包含任何景点门票或预约凭证。灵隐飞来峰景区实行官方免费实名分时预约制，南宋德寿宫遗址博物馆与杭州博物馆等官方场馆个人免费入馆，严禁任何第三方加价代约。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_hz_west_lake",
+      "city": "hangzhou",
+      "title_zh": "西湖十景诗画史：断桥、白堤、孤山至苏堤雷峰塔",
+      "title_en": "West Lake Cultural Landscape: Poetic Ten Views Walk",
+      "subtitle_zh": "循世界文化遗产核心岸线，自断桥残雪、白堤、平湖秋月、孤山西泠印社、曲院风荷至苏堤春晓、三潭印月、花港观鱼与雷峰夕照",
+      "subtitle_en": "Trace the UNESCO-listed Ten Views shoreline from Broken Bridge, Bai Causeway, and Solitary Hill across Su Causeway to Three Pools vista, Flower Pond, and Leifeng Pagoda.",
+      "primary_place_id": null,
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本语音导览不含门票或船票。自2002年起，西湖环湖岸线、断桥、白堤、孤山与苏堤均实行免费开放；如需乘船登三潭印月岛（小瀛洲）或登临雷峰塔景区，船票与门票须通过西湖景区官方渠道单独购买。",
+      "ticket_notice_en": "Admission and ferry tickets are NOT included in this audio guide. West Lake's lakeshore, Broken Bridge, Bai Causeway, Solitary Hill (Gushan), and Su Causeway have been open free of charge since 2002. Optional ferry tickets to Three Pools Mirroring the Moon island and Leifeng Pagoda admission are purchased separately via official scenic-area channels.",
+      "recommended_duration_min": 210,
+      "walking_distance_km": 5.8,
+      "mobility_mode": "walking",
+      "difficulty": "moderate",
+      "waypoint_count": 9,
+      "total_audio_sec": 1059,
+      "start_point_zh": "北山街断桥东口（断桥残雪碑亭）",
+      "start_point_en": "Broken Bridge East Approach (Duanqiao, Beishan Street)",
+      "end_point_zh": "夕照山雷峰塔景区（南山路）",
+      "end_point_en": "Leifeng Pagoda Scenic Area (Sunset Hill, Nanshan Road)",
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1334/",
+        "https://westlake.hangzhou.gov.cn/",
+        "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm",
+        "https://www.ehangzhou.gov.cn/2024-02/26/c_288849.htm",
+        "https://www.ehangzhou.gov.cn/2025-09/18/c_295041.htm",
+        "https://www.ehangzhou.gov.cn/2026-09/28/c_299204.htm",
+        "https://ywhz.hangzhou.com.cn/scms/content/content_6218775.htm"
+      ]
+    },
+    {
+      "tour_id": "tour_hz_lingyin_feilaifeng",
+      "city": "hangzhou",
+      "title_zh": "灵隐飞来峰：江南石窟巅峰与千七百年禅宗祖庭",
+      "title_en": "Lingyin Temple & Feilai Peak: Grottoes & Chan Heritage",
+      "subtitle_zh": "自飞来峰山门、冷泉亭、青林洞五代造像、大肚弥勒浮雕、元代梵式密宗龛至灵隐寺天王殿、大雄宝殿与药师殿济公殿",
+      "subtitle_en": "From Feilai Peak karst cliffs, Cold Spring Pavilion, and Five Dynasties-to-Yuan rock carvings to Lingyin Temple's Heavenly Kings, 24.8-meter Shakyamuni, and Chan legacy.",
+      "primary_place_id": "pl_hz_lingyin_feilaifeng",
+      "official_only_venue": true,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本语音导览不含入园预约凭证。根据杭州市官方公告（自2025年12月1日起施行），灵隐飞来峰景区（含灵隐寺、永福寺、韬光寺）实行免票政策，须提前通过官方微信或支付宝小程序“杭州灵隐飞来峰”实名分时预约（零第三方加价渠道），入园请携带本人有效身份证件或护照原件。",
+      "ticket_notice_en": "Admission reservations are NOT included in this audio guide. Per official Hangzhou municipal policy effective December 1, 2025, Lingyin Feilaifeng Scenic Area (including Lingyin Temple, Yongfu Temple, and Taoguang Temple) offers FREE admission with mandatory real-name timed reservation via the official WeChat or Alipay mini-program \"杭州灵隐飞来峰\" (zero third-party agency fees); bring your original passport or valid ID.",
+      "recommended_duration_min": 165,
+      "walking_distance_km": 2.6,
+      "mobility_mode": "walking",
+      "difficulty": "moderate",
+      "waypoint_count": 8,
+      "total_audio_sec": 917,
+      "start_point_zh": "灵隐飞来峰景区检票入口（飞来峰山门）",
+      "start_point_en": "Lingyin Feilaifeng Scenic Area Main Gate (Feilai Peak Trailhead)",
+      "end_point_zh": "灵隐寺药师殿、济公殿与五百罗汉堂院落",
+      "end_point_en": "Lingyin Temple Hall of Medicine Buddha, Jigong Hall & Arhat Courtyard",
+      "official_sources": [
+        "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+        "https://www.lingyinsi.org/",
+        "https://www.lingyinsi.org/list_246.html",
+        "https://westlake.hangzhou.gov.cn/",
+        "https://whc.unesco.org/en/list/1334/"
+      ]
+    },
+    {
+      "tour_id": "tour_hz_hefang_imperial_street",
+      "city": "hangzhou",
+      "title_zh": "河坊街与南宋御街：临安皇城中轴、老字号商道与德寿宫遗珍",
+      "title_en": "Hefang & Southern Song Imperial Street: Lin'an Capital Walk",
+      "subtitle_zh": "由南宋德寿宫遗址出发，经鼓楼城阙、南宋御街地层、胡庆余堂古建伦理、河坊街市井、王星记杭扇与大井巷至吴山杭州博物馆",
+      "subtitle_en": "Walk from Southern Song Deshou Palace Ruins through Drum Tower, Imperial Street strata, Hu Qing Yu Tang's historic guildhall, Hefang markets, Wangxingji fans, and Dajing Alley to Hangzhou Museum.",
+      "primary_place_id": "pl_hz_deshougong",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本语音导览不含场馆登记或体验消费。河坊街与南宋御街为免费开放历史街区；南宋德寿宫遗址博物馆（逢周一闭馆，法定节假日另行公告）自2026年8月21日起个人持有效身份证件或护照免预约免费入馆，杭州博物馆（逢周二闭馆）亦对个人免费开放。街区手工艺体验或茶饮消费须另行自理。",
+      "ticket_notice_en": "Optional craft workshops, tea stops, and museum registrations are NOT included in this audio guide. Hefang Street and Southern Song Imperial Street are free open-air heritage streets. Per official notice effective August 21, 2026, Southern Song Deshou Palace Ruins Museum (closed Mondays except statutory holidays) allows free individual walk-in admission with a valid ID or passport, and Hangzhou Museum (closed Tuesdays) also provides free individual entry; confirm holiday policies officially.",
+      "recommended_duration_min": 165,
+      "walking_distance_km": 2.8,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "waypoint_count": 8,
+      "total_audio_sec": 909,
+      "start_point_zh": "南宋德寿宫遗址博物馆（望江路与中河中路交汇处）",
+      "start_point_en": "Southern Song Deshou Palace Ruins Museum (Wangjiang Road)",
+      "end_point_zh": "吴山脚下杭州博物馆（粮道山18号）",
+      "end_point_en": "Hangzhou Museum at the Foot of Wushan Hill (Liangdaoshan)",
+      "official_sources": [
+        "https://www.ehangzhou.gov.cn/2023-12/01/c_287967.htm",
+        "https://www.hzsc.com.cn/content/content_9923410.html",
+        "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+        "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm",
+        "https://ywhz.hangzhou.com.cn/gmwy/content/content_6219849.htm",
+        "https://www.hzarchives.org.cn/info/6880",
+        "https://www.ehangzhou.gov.cn/2020-08/12/c_271704.htm",
+        "https://whc.unesco.org/en/list/1443/"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.hangzhou.west_lake.01_broken_bridge_snow",
+      "waypoint_id": "wp_hz_wl_01",
+      "tour_id": "tour_hz_west_lake",
+      "domain": "audio_guides",
+      "subtopic": "poetic_landscape_heritage",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 1,
+      "place_id": null,
+      "candidate_place_id": "pl_hz_duanqiao",
+      "title_zh": "断桥残雪：白蛇传盟誓与光学意境的诞生",
+      "title_en": "Broken Bridge & Remnant Snow: Optics and Legend",
+      "summary_zh": "西湖十景起笔之处，冬日南坡融雪映出桥断意境，亦是《白蛇传》初遇重逢的民俗地标。",
+      "summary_en": "Opening curtain of the Ten Views of West Lake, where winter sunlight creates a visual illusion of a broken arch and anchors the Legend of the White Snake.",
+      "coordinates": {
+        "lat": 30.260556,
+        "lng": 120.146756,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q11080709"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 120,
+      "walking_cue_zh": "站在北山街与白堤交界处的断桥东口碑亭旁，面向西南方向的单孔石拱桥与开阔湖面停步聆听。",
+      "walking_cue_en": "Pause beside the stone stele pavilion at the eastern approach to Broken Bridge, facing southwest across the single stone arch and open lake.",
+      "script_en": "Stand right at the eastern foot of this gentle stone arch and look closely at the parapet ahead of you. Notice a delightful paradox right away: Broken Bridge is not broken at all. So why has Hangzhou celebrated Remnant Snow on the Broken Bridge as one of the classic Ten Views of West Lake for nearly a millennium? Part of the answer is optical poetry. After a winter snowfall blankets the bridge, the morning sun strikes its southern, sunlit crest first, melting the white snow there to expose dark gray stonework while crisp snow lingers along the shaded northern flank and approaches. Viewed from the heights of Baoshi Hill behind you, the bright white ribbon across the lake appears snapped cleanly in two, creating a living ink-wash painting before your eyes. Historically, the name also echoed an older local reading—Duan Family Bridge, or the bridge where the causeway path broke off toward the city shore. Yet for millions of listeners across China, this arch pulses with romance rather than winter frost. In the beloved Legend of the White Snake, Bai Suzhen, caught in a spring shower here, borrows an oiled-paper umbrella from scholar Xu Xian, sparking a devotion tested by fate and reconciled on this very span. Look across the mirror of water framed by hills on three sides and Hangzhou on the fourth. In 2011, UNESCO inscribed the West Lake Cultural Landscape as a World Heritage Site, honoring how Tang and Song poets, painters, and hydraulic engineers fused water management with lyrical scenery. Better still, since 2002, Hangzhou removed lakeside ticket gates around West Lake so anyone may step onto this bridge freely. Cross the stone arch now as Bai Causeway beckons ahead.",
+      "script_zh": "请停在断桥东口的御碑亭旁，向眼前这座单孔石拱桥仔细望去。你很快会发现一个充满诗意的反差：断桥其实完好无损，从未折断。那为什么近千年来，杭州人一直将“断桥残雪”奉为西湖十景的冬季绝唱？答案藏在一场精妙的自然光学里。每逢冬雪初霁，朝阳率先照耀在桥面偏南向阳的拱顶，积雪融化，露出青灰色的石板；而背阴的北侧桥坡与两端仍覆着皑皑白雪。若从背后宝石山的高处远眺，银装素裹的白堤仿佛在桥心处戛然而止，宛如一幅留白恰到好处的宋代水墨画。历史上，断桥亦与“段家桥”及古堤尽头“孤山之路至此而断”的地理意象相叠合。而在民间记忆里，这里更因《白蛇传》而温柔流转——白素贞与许仙细雨借伞的初遇、历尽劫波后的重逢，让石阶上的每一步都带着江南烟雨的深情与誓约。放眼四周，三面云山一面城的格局正是西湖的灵魂。二零一一年，杭州西湖文化景观列入世界文化遗产名录，见证唐宋文人将水利疏浚与诗画美学融为一体的非凡创造。更难得的是，自二零零二年起西湖环湖免费开放，让千年诗境真正归于寻常百姓。现在请缓步登桥，开启白堤漫行。",
+      "insider_fact_or_story_en": "The Qing stele pavilion beside the bridge houses Emperor Kangxi's calligraphy of 'Duanqiao Canxue,' deliberately positioned so viewers pause at the exact hinge where urban Beishan Street yields to the lake causeway.",
+      "family_kid_hook_en": "Can you imagine standing on the rocky hilltop behind you after a snowstorm and spotting how sunshine turns one solid stone bridge into a disappearing white bridge trick?",
+      "photo_spot_tip_en": "Arrive near sunrise on the eastern approach to shoot southwest across the gentle stone curve, framing distant lakeside hills and willow branches without midday crowds.",
+      "applicability": {
+        "who": "All West Lake walking visitors starting the classic north-to-south poetic shoreline route.",
+        "when": "Year-round; especially evocative at dawn, dusk, or after rare winter snowfall.",
+        "conditions": [
+          "Broken Bridge and the surrounding West Lake shoreline are open free of charge.",
+          "This audio guide covers pedestrian paths and does not include optional boat rides or paid interior monuments."
+        ],
+        "limitations": [
+          "Broken Bridge is one of Hangzhou's busiest lakeside bottlenecks on weekends and holidays; keep right while walking and pause slightly off the narrow crest for photos.",
+          "Winter snow strong enough to produce the classic 'Remnant Snow' optical effect occurs only on occasional cold days."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1334/",
+        "https://westlake.hangzhou.gov.cn/",
+        "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1334/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "West Lake Cultural Landscape of Hangzhou (inscribed 2011), celebrated for its Ten Poetically Named Scenic Places and East Asian garden influence."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official overview of West Lake's geography, causeways, islands, and the classic Ten Views tradition."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.west_lake.02_bai_causeway_poetics",
+      "waypoint_id": "wp_hz_wl_02",
+      "tour_id": "tour_hz_west_lake",
+      "domain": "audio_guides",
+      "subtopic": "poetic_landscape_engineering",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 2,
+      "place_id": null,
+      "candidate_place_id": "pl_hz_xihu",
+      "title_zh": "白堤：白居易治水诗心与“间株杨柳间株桃”",
+      "title_en": "Bai Causeway: Tang Hydraulics & Willow-Peach Poetics",
+      "summary_zh": "绵延约一公里的湖上长堤，厘清白居易古堤与白沙堤源流，细品一株杨柳一株桃的江南造景法度。",
+      "summary_en": "A one-kilometer lakeside ribbon linking Broken Bridge to Solitary Hill, separating Tang prefect Bai Juyi's historical dike from the willow-and-peach causeway named in his honor.",
+      "coordinates": {
+        "lat": 30.256944,
+        "lng": 120.143639,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q16935921"
+      },
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 117,
+      "walking_cue_zh": "过断桥后沿白堤向西缓行至锦带桥附近，留意堤岸两侧交替栽种的垂柳与碧桃，以及南北两片明镜般的湖水。",
+      "walking_cue_en": "Walk west from Broken Bridge toward Jin Dai Bridge along Bai Causeway, noticing the alternating willows and peach trees dividing the inner and outer lake basins.",
+      "script_en": "As you stroll west from Broken Bridge along this slender, tree-lined ribbon of land, you are walking across one of the most cherished historical misunderstandings in Chinese cultural geography. Everyone calls this kilometer-long promenade Bai Causeway in honor of Bai Juyi, the celebrated Tang-dynasty poet who served as Prefect of Hangzhou between 822 and 824. Here is the curator's secret: Bai Juyi did indeed build an ingenious earthen dike and stone sluice system to store West Lake water for irrigating drought-prone farmland, earning the lasting gratitude of Hangzhou's citizens. Yet his original Tang embankment ran further north near ancient Qiantang Gate and gradually vanished over the centuries. The causeway beneath your feet was already here in Bai Juyi's lifetime, known then as White Sand Causeway. In fact, Bai Juyi wrote about strolling along it in his famous verse Spring Stroll on Qiantang Lake, confessing that he could never tire of the eastern shore, walking beneath green willow shade on White Sand Causeway. Because later generations loved both his civic devotion and his poetry, they warmly transferred his surname onto this surviving causeway. Now look closely at the rhythm of the trees flanking both shores: one weeping willow, then one peach tree, repeated along the full curve of the dike. This classic Jiangnan planting principle—alternating emerald willow drapery with bursts of spring peach blossom—turns civil engineering into kinetic painting. To your right lies the quiet mirror of North Inner Lake backed by the slender needle of Baochu Pagoda on Baoshi Hill; to your left stretches the sweeping expanse of Outer West Lake. Keep strolling west toward Jin Dai Bridge as Solitary Hill rises directly ahead.",
+      "script_zh": "从断桥向西步入白堤，脚下这条全长约一公里的湖上绿带，其实藏着中国风景史上最动人的一场“美丽误会”。人们深情地叫它白堤，是为了纪念唐代诗人白居易。公元八二二年至八二四年，白居易出任杭州刺史，不仅写下无数咏叹湖山的千古名篇，更亲自主持修筑湖堤与水闸，蓄水灌溉万顷农田，解除了杭城旱涝之苦。然而考诸史籍，白居易当年修建的“白公堤”实际位于今钱塘门外偏北一带，历经沧桑早已湮没；我们此刻所走的堤岸，在唐代原本叫“白沙堤”。白居易本人就在名作《钱塘湖春行》中吟咏过它：“最爱湖东行不足，绿杨阴里白沙堤。”正因百姓怀念这位勤政爱民的诗人太守，后世便心照不宣地将白沙堤改称为白堤，让功绩与诗意一同永驻湖心。请放慢脚步，留意堤岸两侧严整而灵动的草木韵律：一株垂柳、一株碧桃，这便是西湖造园史上有名的“间株杨柳间株桃”。春日里翠丝拂水、绯桃灼灼，将实用的湖堤化作随风流动的青绿画卷，四季皆有不同层次的色彩与光影变化。右侧北里湖幽静如镜，宝石山上的保俶塔亭亭玉立；左侧外西湖烟波浩渺，远峰如黛。顺着锦带桥继续西行，孤山就在眼前。",
+      "insider_fact_or_story_en": "Notice the stone arch midway along the causeway called Jin Dai Bridge—Brocade Belt Bridge—named because the causeway cuts across West Lake like an embroidered silk sash cinching a Tang robe.",
+      "family_kid_hook_en": "Try playing a lakeside pattern game as you walk: count how many times the shoreline alternates willow tree, peach tree, willow tree, peach tree—can you spot any breaks in the rhythm?",
+      "photo_spot_tip_en": "Stand on the western crest of Jin Dai Bridge looking north toward Baochu Pagoda on Baoshi Hill to frame the slender stone spire cleanly above North Inner Lake's reflections.",
+      "applicability": {
+        "who": "Pedestrians strolling the flat lakeside causeway between Broken Bridge and Solitary Hill.",
+        "when": "Year-round; peak floral contrast occurs in March and April when willow leaves and peach blossoms open together.",
+        "conditions": [
+          "Bai Causeway is a free public pedestrian promenade with level stone and asphalt surfaces.",
+          "No tickets are needed to walk the causeway or enjoy the lakeside views."
+        ],
+        "limitations": [
+          "Shaded benches are limited during bright summer afternoons; bring sun protection and water.",
+          "Cycling is restricted on crowded pedestrian segments during peak scenic hours; follow posted lakeside signage."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1334/",
+        "https://westlake.hangzhou.gov.cn/",
+        "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1334/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "West Lake Cultural Landscape of Hangzhou (inscribed 2011), celebrated for its Ten Poetically Named Scenic Places and East Asian garden influence."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official overview of West Lake's geography, causeways, islands, and the classic Ten Views tradition."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.west_lake.03_autumn_moon_calm_lake",
+      "waypoint_id": "wp_hz_wl_03",
+      "tour_id": "tour_hz_west_lake",
+      "domain": "audio_guides",
+      "subtopic": "song_ten_views_aesthetics",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 3,
+      "place_id": null,
+      "candidate_place_id": "pl_hz_xihu",
+      "title_zh": "平湖秋月：水面低台与康熙御碑的月景美学",
+      "title_en": "Autumn Moon over the Calm Lake: Waterside Geometry",
+      "summary_zh": "白堤西端临水低台，探析南宋西湖十景四字题名传统、康熙御碑定址与借水邀月的空间智慧。",
+      "summary_en": "Low waterside terrace at the western tip of Bai Causeway, revealing Southern Song Ten Views poetic naming and architecture engineered to bring the Mid-Autumn moon to water level.",
+      "coordinates": {
+        "lat": 30.254363,
+        "lng": 120.141506,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q11061137"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 118,
+      "walking_cue_zh": "行至白堤尽头、孤山东南麓临水处，步入平湖秋月宽阔的低矮石台，俯看脚下轻拍石岸的湖波与远处群山。",
+      "walking_cue_en": "Step onto the broad, low stone platform at the western end of Bai Causeway along the southeastern edge of Solitary Hill, facing the widest stretch of Outer West Lake.",
+      "script_en": "Pause here where Bai Causeway meets the wooded foot of Solitary Hill, and notice how unusually close the terrace floor sits to the surface of the lake. That low elevation is no accident; it is pure architectural theater designed around one luminous night each year. Welcome to Autumn Moon over the Calm Lake, or Pinghu Qiuyue—one of the original Ten Views of West Lake codified during the Southern Song dynasty in the twelfth and thirteenth centuries. Before you walk farther, appreciate how revolutionary that Song naming convention really was. Court painters and poets distilled each lakeside vista into just four Chinese characters uniting place, season, time of day, and emotional atmosphere. Pinghu Qiuyue literally pairs a tranquil expanse of water with the crisp clarity of an autumn moon. Earlier Song visitors actually enjoyed this view from drifting wooden boats rather than a single fixed pavilion. Everything crystallized at this exact corner in 1699, when Qing Emperor Kangxi toured Hangzhou, admired how the lake opens here to its broadest uninterrupted mirror, and personally brushed the four characters for the imperial stele pavilion standing beside you. Traditional Chinese garden masters chose not to build a tall tower here. Instead, they pushed an open timber veranda and flat stone deck right out over the ripples so that on Mid-Autumn Night, when the full moon clears the eastern horizon, its silver reflection glides directly across the water to touch your shoes—turning sky, water, and viewer into a single tranquil frame. Even in bright daylight, lean gently by the carved balustrade, feel the cool lake breeze under the upturned eaves, and let the stillness reset your pace before climbing into Solitary Hill.",
+      "script_zh": "走到白堤尽头、孤山东南麓这处临水院落时，请先低头留意脚下的石台高度：它几乎贴着湖面铺展，没有高耸的楼阁压迫视线。这种贴水而建的低平尺度，正是“平湖秋月”最精妙的造园心法。早在南宋时期，宫廷画师与文人便以凝练的四字诗题，为西湖定格了著名的“西湖十景”——每一个景名都同时交代了地点、季节、天时与心境，“平湖秋月”便是其中最富空灵意境的一幕。有趣的是，南宋文人最初赏此景多半乘画舫泛舟湖心，并无固定亭台；直到清康熙三十八年，也就是公元一六九九年，康熙帝南巡至杭，见孤山南麓正对全湖最开阔舒朗的水面，遂钦定此处为景址，亲书“平湖秋月”御碑，并修建临水轩榭与敞开平台。匠师们刻意压低建筑重心，三面临水、挑檐舒展，仿佛将整个观景台轻轻推入碧波之中，只为在中秋明月升上东山之际，让满湖银辉毫无遮挡地直铺脚下，构成“一色湖光万顷秋”的沉浸画境。哪怕此刻并非月夜，你依然可以在朱栏回廊下小坐片刻，听轻波拍岸，看远处雷峰塔与南屏诸峰在水天交界处淡淡浮现，细品江南园林“借景抒怀”的克制与辽阔，再缓步登临孤山。",
+      "insider_fact_or_story_en": "Unlike grand imperial palaces meant to impress from afar, the Qing timber hall here opens outward on three sides with wide eaves specifically proportioned to frame the horizon line like a horizontal Chinese handscroll.",
+      "family_kid_hook_en": "Lean safely by the stone railing and look straight across the widest part of the lake—can you spot how low the platform sits so the water feels almost close enough to touch?",
+      "photo_spot_tip_en": "Frame the lake through the dark wooden pillars and curved upturned eaves of the lakeside veranda to create a natural classical border around distant Sunset Hill and Leifeng Pagoda.",
+      "applicability": {
+        "who": "All West Lake visitors exploring the Ten Views shoreline and Gushan cultural precinct.",
+        "when": "Year-round; particularly atmospheric at sunset, twilight illumination, and around the Mid-Autumn Festival.",
+        "conditions": [
+          "The waterside terrace and historic stele pavilion are part of the free public West Lake park area.",
+          "Optional teahouse seating along the pavilion operates separately and is not included in this audio guide."
+        ],
+        "limitations": [
+          "Evening lighting draws large crowds during autumn weekends and national holidays.",
+          "Lakeside flagstones can become slick after rain; watch footing near the low unraised water edges."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1334/",
+        "https://westlake.hangzhou.gov.cn/",
+        "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1334/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "West Lake Cultural Landscape of Hangzhou (inscribed 2011), celebrated for its Ten Poetically Named Scenic Places and East Asian garden influence."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official overview of West Lake's geography, causeways, islands, and the classic Ten Views tradition."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.west_lake.04_gushan_xiling_seals",
+      "waypoint_id": "wp_hz_wl_04",
+      "tour_id": "tour_hz_west_lake",
+      "domain": "audio_guides",
+      "subtopic": "scholarly_epigraphy_heritage",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 4,
+      "place_id": "pl_hz_louwailou_gushan",
+      "candidate_place_id": "pl_hz_xiling_yinshe",
+      "title_zh": "孤山、梅妻鹤子与西泠印社金石文脉",
+      "title_en": "Solitary Hill, Hermit Lin Bu & Xiling Seal Society",
+      "summary_zh": "探访西湖最大自然岛孤山，追寻北宋隐士林逋咏梅遗韵、1904年天下第一名社西泠印社与百年楼外楼岸线文脉。",
+      "summary_en": "West Lake's largest natural island, uniting Northern Song recluse poet Lin Bu's plum-blossom heritage, the 1904 Xiling Seal Art Society of epigraphy, and Lou Wai Lou's 1848 shoreline legacy.",
+      "coordinates": {
+        "lat": 30.2531,
+        "lng": 120.135,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q6145857"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 114,
+      "walking_cue_zh": "沿孤山路向西行至楼外楼南岸与西泠印社山门附近，先仰望山坡叠翠中的石阶亭阁，再回望波光粼粼的外西湖。",
+      "walking_cue_en": "Continue west along Gushan Road past historic Lou Wai Lou on the shoreline to the mossy stone gateway of Xiling Seal Art Society climbing the southwest slope of Solitary Hill.",
+      "script_en": "Welcome to Gushan—Solitary Hill—the largest natural island rising out of West Lake, and for a thousand years the undisputed spiritual headquarters of Hangzhou's scholars, calligraphers, and poets. Long before Qing emperors built travel palaces here, Gushan belonged to a quiet Northern Song recluse named Lin Bu, who lived on these slopes for twenty years without setting foot inside the city gates. Never marrying, he planted hundreds of winter plum trees and raised white cranes that wheeled above the lake whenever guests approached, earning the timeless epithet of taking plum blossoms as his wife and cranes as his sons. His celebrated couplet—sparse shadows slant across water clear and shallow, subtle fragrance drifts beneath the twilight moon—set the gold standard for Chinese plum-blossom poetry. Just steps upslope from where you stand rises another pinnacle of Jiangnan refinement: Xiling Seal Art Society, founded in 1904 by four master seal engravers, with renowned painter and calligrapher Wu Changshuo serving as its first president. Revered across East Asia as the First Society Under Heaven, its terraced rockeries, cliff carvings, and stone sutra pagoda preserve China's UNESCO-recognized art of stone seal engraving, epigraphy, and scholarly connoisseurship. Before leaving Gushan's southern edge, glance back toward the waterside facade of Lou Wai Lou, established here in 1848 by scholar-restaurateur Hong Ruitang. Its name borrows a famous Southern Song verse—beyond the hills are greener hills, beyond the pavilions more pavilions—tying Hangzhou's shoreline gastronomic memory directly to the literary ethos of Solitary Hill. Take a few minutes to wander the shaded steps of the seal society before crossing Xiling Bridge toward Quyuan Garden.",
+      "script_zh": "你此刻正置身西湖最大的自然岛屿——孤山。若说西湖有山水之魂，那么孤山便是湖上最深沉的文人风骨所在。早在北宋初年，隐士诗人林逋便结庐孤山北麓，二十年足不入城市。他终生未娶，唯以满山寒梅与一对白鹤相伴，世称“梅妻鹤子”。每逢客至，童子放鹤凌空，林逋便摇舟归来。他笔下“疏影横斜水清浅，暗香浮动月黄昏”一联，更将孤山冬梅的清雅气韵定格为宋诗绝唱。顺着西南山坡拾级而上，苔痕石径间藏着享誉海内外的“天下第一名社”——西泠印社。它创立于一九零四年，由丁辅之、王福庵、叶为铭、吴隐四位篆刻家发起，国画书法大师吴昌硕出任首任社长。社址不求奢华宏大，亭台楼阁全依孤山峭壁巧叠而成，将摩崖石刻、华严经塔、汉三老石室与金石印学藏珍融于园林之间，守护着列入联合国教科文组织人类非物质文化遗产代表作名录的中国篆刻艺术。回望孤山南岸临水处，始创于一八四八年的百年老字号楼外楼静立湖畔，店名取自南宋诗人林升“山外青山楼外楼”之句，见证了文人雅集与杭帮岸线食俗百余年的深情交融。游毕印社石阶，便可西过西泠桥，步入曲院风荷。",
+      "insider_fact_or_story_en": "Inside Xiling Seal Art Society's hillside garden stands the Han Three Elders Stele Pavilion, built in the 1920s specifically to rescue and house a priceless Eastern Han stone inscription from 52 CE so it would never be sold abroad.",
+      "family_kid_hook_en": "Look around the mossy stone stairs and courtyard walls of Xiling Seal Art Society—can you find tiny red-seal-inspired carvings and ancient pictographic Chinese characters tucked right into the rocks?",
+      "photo_spot_tip_en": "Climb partway up Xiling Seal Art Society's stone steps near the Huayan Sutra Pagoda and look back south through the dark tree canopy to frame West Lake like a traditional hanging scroll.",
+      "applicability": {
+        "who": "Culture, calligraphy, architecture, and culinary heritage enthusiasts walking along Gushan Island.",
+        "when": "Year-round; winter plum blossoms peak in February, while Xiling Seal Art Society's shaded terraces feel wonderfully cool in summer.",
+        "conditions": [
+          "Gushan Park and Xiling Seal Art Society's public hillside garden grounds are open free of charge.",
+          "Dining at historic Lou Wai Lou or purchasing seal souvenirs is completely optional and not included in this audio guide."
+        ],
+        "limitations": [
+          "Xiling Seal Art Society climbs steep, uneven stone steps; visitors with reduced mobility can enjoy the flat Gushan lakeshore road below.",
+          "Individual indoor exhibition rooms within the seal society may observe specific closing weekdays; confirm posted notices at the gate."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1334/",
+        "https://www.ehangzhou.gov.cn/2024-02/26/c_288849.htm",
+        "https://www.ehangzhou.gov.cn/2025-09/18/c_295041.htm",
+        "https://ywhz.hangzhou.com.cn/scms/content/content_6218775.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1334/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "West Lake Cultural Landscape of Hangzhou (inscribed 2011), celebrated for its Ten Poetically Named Scenic Places and East Asian garden influence."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2024-02/26/c_288849.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official heritage feature on Solitary Hill (Gushan), hermit poet Lin Bu, and West Lake's celebrated winter plum blossom landscape."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2025-09/18/c_295041.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official cultural record of Xiling Seal Art Society, founded in 1904 on Gushan as China's premier institution of epigraphy and stone seal carving."
+        },
+        {
+          "url": "https://ywhz.hangzhou.com.cn/scms/content/content_6218775.htm",
+          "publisher": "Hangzhou Municipal Cultural Archive",
+          "tier": "S1",
+          "excerpt": "Municipal cultural archive documenting Lou Wai Lou's 1848 founding along Gushan's south shoreline and its literary heritage."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.west_lake.05_quyuan_lotus_yue_fei",
+      "waypoint_id": "wp_hz_wl_05",
+      "tour_id": "tour_hz_west_lake",
+      "domain": "audio_guides",
+      "subtopic": "song_garden_civic_memory",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 5,
+      "place_id": null,
+      "candidate_place_id": "pl_hz_quyuan",
+      "title_zh": "曲院风荷：南宋酿酒曲院与岳王庙忠义映照",
+      "title_en": "Breeze-Ruffled Lotus at Quyuan & Yue Fei Legacy",
+      "summary_zh": "探寻南宋官办酿酒曲院变身十里荷塘的造园史话，并隔街遥望岳王庙所承载的家国气节。",
+      "summary_en": "Traces how a Southern Song imperial brewery garden became West Lake's premier lotus sanctuary, paired across Beishan Street with the civic memory of General Yue Fei.",
+      "coordinates": {
+        "lat": 30.253488,
+        "lng": 120.130734,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q11090831"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 115,
+      "walking_cue_zh": "经西泠桥西行步入曲院风荷水榭木桥区，在临水荷塘畔驻足，同时留意北山街北侧苍松掩映的岳王庙红墙方向。",
+      "walking_cue_en": "Cross Xiling Bridge westward into the timber-bridged lotus ponds of Quyuan Garden, pausing by the water pavilions while noting the red walls of Yue Fei Temple just north across Beishan Street.",
+      "script_en": "Step off the sunlit shoreline onto these zig-zagging timber walkways suspended just inches above broad green lotus pools. You have entered Breeze-Ruffled Lotus at Quyuan Garden, West Lake's quintessential summer masterpiece among the Southern Song Ten Views. Yet the name Quyuan surprises almost every first-time visitor once you hear its literal origin. In the twelfth century, the character Qu did not mean winding path—it meant brewer's yeast and fermenting malt. During the Southern Song dynasty, an official imperial brewery operated right along this northwestern shore, drawing sweet, clear mountain spring water running down from the western valleys into West Lake to ferment wine for the court in Lin'an. Outside the brewery walls spread lush ponds of pink and white lotus. Whenever warm lake breezes swept across the water, the scent of blooming lotus mingled with the malty aroma of fermenting rice wine—inspiring poets to christen the spot Breeze-Ruffled Lotus at the Malt Courtyard. When Qing Emperor Kangxi restored the site as a landscaped water garden and erected the stele pavilion nearby, he subtly swapped the character for yeast to one meaning winding garden, celebrating the curving bridges and quiet lagoons you see today. Now glance just north across tree-lined Beishan Street toward the solemn vermilion walls of Yue Fei Temple. Resting beneath ancient cypresses there is the tomb of General Yue Fei, the famed Southern Song commander executed in 1142 whose unyielding civic loyalty still resonates across China. Hangzhou's genius lives in that juxtaposition: fragile lotus petals drifting on summer water right beside enduring moral courage. Follow the shaded lakeside path south toward the great willow archways of Su Causeway.",
+      "script_zh": "跨过西泠桥，步入眼前这座水榭回环、曲桥卧波的江南水园，你便来到了西湖十景中的夏日清凉之冠——曲院风荷。许多初到杭州的旅人以为“曲院”形容的是曲径通幽，其实这个地名背后藏着一段极具烟火气的南宋往事。南宋定都临安时，此处原名为“麴院”，也就是官办的制曲酿酒工坊。工匠们引山涧清泉入池酿造宫廷御酒，工坊外的金沙涧入湖口遍植荷花。每逢盛夏熏风拂过，荷叶田田，酒香与荷香在湖风中交织弥漫，成就了令南宋文人沉醉的“麴院荷风”。清康熙年间复建御碑亭与水景园林时，巧妙地将“麴”改题为“曲”，既呼应九曲桥廊的建筑意趣，又添了几分雅致含蓄。二十世纪中叶扩建后，这里沿水面广植数十种荷花与睡莲，木桥低伏水波之间，成为夏日步入荷塘深处的观荷胜地。此时不妨抬头望向北山街对岸古柏森森的红墙方向——那里正是南宋抗金名将岳飞的栖霞岭墓庙所在，铭刻着他一生坚守的忠义与苍凉结局。一边是盛夏摇曳的柔美荷塘，一边是“精忠报国”的凛然铁骨，西湖从未只有软风暖香，更承载着江南士人的家国筋骨。沿着南侧绿荫前行，苏堤六桥的画卷即将展开。",
+      "insider_fact_or_story_en": "Notice how modern Chinese uses the same simplified character for both 'winding' and 'brewer's yeast,' accidentally reuniting Emperor Kangxi's poetic pun with the Southern Song imperial brewery's original name.",
+      "family_kid_hook_en": "Look closely at the lotus leaves around the wooden bridges—if there was recent rain or morning dew, can you see silvery water drops rolling across the leaves like marbles without soaking in?",
+      "photo_spot_tip_en": "Walk onto the low zigzag bridge near the imperial stele pavilion during morning light to photograph lotus blossoms in the foreground with misty hills and willow curtains rising behind.",
+      "applicability": {
+        "who": "Walkers and garden lovers connecting Solitary Hill to the northern entrance of Su Causeway.",
+        "when": "Year-round; lotus flowers bloom most richly from June through August, while autumn brings golden-red dawn redwoods around the ponds.",
+        "conditions": [
+          "Quyuan Fenghe Park is completely free to enter along the West Lake lakeshore loop.",
+          "Optional admission to neighboring Yue Fei Temple across Beishan Street is separate and NOT included in this audio guide."
+        ],
+        "limitations": [
+          "Wooden bridges over the lotus ponds are narrow and lack high railings in spots; watch children closely near the water.",
+          "Summer midday heat can be intense; morning walks offer softer light and fresher blooms."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1334/",
+        "https://westlake.hangzhou.gov.cn/",
+        "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1334/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "West Lake Cultural Landscape of Hangzhou (inscribed 2011), celebrated for its Ten Poetically Named Scenic Places and East Asian garden influence."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official overview of West Lake's geography, causeways, islands, and the classic Ten Views tradition."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.west_lake.06_su_causeway_six_bridges",
+      "waypoint_id": "wp_hz_wl_06",
+      "tour_id": "tour_hz_west_lake",
+      "domain": "audio_guides",
+      "subtopic": "song_hydraulic_landscape",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 6,
+      "place_id": null,
+      "candidate_place_id": "pl_hz_sudi",
+      "title_zh": "苏堤春晓：苏东坡1089年疏浚淤泥筑成的2.8公里诗行",
+      "title_en": "Spring Dawn at Su Causeway: Su Shi's 1089 Masterwork",
+      "summary_zh": "沿全长2.8公里的苏堤漫步，解码苏轼以疏浚淤泥筑堤架六桥的水利智慧及其对东亚造园的深远影响。",
+      "summary_en": "Walk the 2.8-kilometer causeway engineered by poet-prefect Su Shi in 1089 from dredged lake silt and linked by six arched bridges—a cornerstone of East Asian landscape design.",
+      "coordinates": {
+        "lat": 30.2462,
+        "lng": 120.13324,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q15935171"
+      },
+      "trigger_radius_m": 60,
+      "estimated_listen_sec": 118,
+      "walking_cue_zh": "从北口跨虹桥步入苏堤向南缓行，依次跨越拱桥，感受左侧外西湖与右侧西里湖随桥坡起伏而变幻的视野。",
+      "walking_cue_en": "Enter Su Causeway from its northern end at Kuahong Bridge and walk south across the rising stone arches, watching Outer West Lake and West Inner Lake shift with every crest.",
+      "script_en": "Step onto this sweeping, willow-shaded avenue stretching straight across the water for 2.8 kilometers, and imagine West Lake in the year 1089—not as the sparkling mirror beside you, but choked nearly halfway across by thick reeds, waterweeds, and suffocating silt. That year, China's most beloved literary polymath, Su Shi—widely known as Su Dongpo—returned to Hangzhou as prefect. With clear-eyed pragmatism, he warned the imperial court that if West Lake silted up, Hangzhou's freshwater wells would turn salty, its rice paddies would parch, and canal transport would stall. Yet dredging millions of cubic feet of mud created a second crisis: where could workers haul all that wet sludge? Su Shi's breakthrough was sheer ecological genius. Instead of hauling the dredged silt away, he piled it directly across the lake from south to north, creating a raised causeway that solved silting while cutting cross-lake travel time in half. To keep water circulating freely between the western and eastern basins and let wooden boats glide through, he stitched the dike together with six graceful stone bridges—Yingbo, Suolan, Wangshan, Yadi, Dongpu, and Kuahong. Notice what happens as your feet climb each gentle arch: the horizon lifts, framing new silhouettes of distant pagodas and forested hills, then dips back into cool willow shade. Southern Song tastemakers crowned Spring Dawn at Su Causeway the very first of the Ten Views of West Lake, and UNESCO later highlighted this exact composition of causeways, islands, and hills as a blueprint that inspired garden aesthetics across China, Japan, and Korea. Enjoy the steady cadence of these six bridges as we head south toward Yadi Bridge for our vista of Three Pools Mirroring the Moon.",
+      "script_zh": "踏上这条贯穿南北、全长约二点八公里的湖上长堤，不妨先把时间拨回到北宋元祐四年，也就是公元一零八九年。那一年，大文豪苏轼第二次来杭任职，见到的却不是眼前这汪清波，而是大半湖面已被葑草淤泥塞满的危机——西湖若毁，杭城六井淡水断绝、农田失灌、运河阻滞。苏轼果断上书疏浚西湖，却面临一个棘手的工程难题：挖出来的海量淤泥运往何处？他灵机一动，决定就地堆泥筑堤，自南山直抵北山，既消化了淤泥，又免去了南北岸百姓绕行数十里之苦。为了让东西湖水顺畅流通并便利画舫穿行，他在堤上巧妙架设了六座拱桥，自南向北依次为映波、锁澜、望山、压堤、东浦与跨虹，史称“苏堤六桥”。此刻你每登上一座桥坡，视野便豁然抬升，远山塔影与近岸烟柳随步换景，下桥又重归浓荫幽静，恰似展开一卷徐徐移动的青绿山水长卷。南宋时，“苏堤春晓”高居西湖十景之首；这种以水利工程缔造诗意空间的典范，塑造了西湖两堤三岛的经典格局，更随东亚文化交流深刻影响了日本与朝鲜半岛的传统造园艺术。请顺着堤荫继续南行，走向正中压堤桥眺望湖心三塔。",
+      "insider_fact_or_story_en": "Su Shi also famously compared West Lake to the ancient beauty Xi Shi—lovely in either light makeup or bold adornment—a couplet so celebrated that Hangzhou's lake is still poetically nicknamed Xizi Lake.",
+      "family_kid_hook_en": "Count the six arched bridges as you walk from north to south—each time you reach the top of a bridge, look left and right to see how the lake feels like two completely different worlds separated by one ribbon of land!",
+      "photo_spot_tip_en": "Pause near the high crest of Wangshan or Yadi Bridge in early morning mist to capture the receding row of arched bridges and trailing willow fronds dissolving into soft lakeside haze.",
+      "applicability": {
+        "who": "All walkers seeking the signature linear spine of the UNESCO West Lake Cultural Landscape.",
+        "when": "Year-round; early morning brings tranquil mist and birdsong, while spring dawn showcases peach blossoms and willow catkins.",
+        "conditions": [
+          "Su Causeway is a free public pedestrian promenade open throughout the day and evening.",
+          "Optional electric scenic carts run along the causeway for a separate official fare if you prefer to rest your legs."
+        ],
+        "limitations": [
+          "Walking the full 2.8-kilometer causeway involves six gentle arched bridge climbs; allow 40 to 55 minutes at an unhurried pace.",
+          "Watch carefully for quiet official electric shuttle carts passing along the central lane."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1334/",
+        "https://westlake.hangzhou.gov.cn/",
+        "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1334/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "West Lake Cultural Landscape of Hangzhou (inscribed 2011), celebrated for its Ten Poetically Named Scenic Places and East Asian garden influence."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official overview of West Lake's geography, causeways, islands, and the classic Ten Views tradition."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.west_lake.07_three_pools_moon",
+      "waypoint_id": "wp_hz_wl_07",
+      "tour_id": "tour_hz_west_lake",
+      "domain": "audio_guides",
+      "subtopic": "hydraulic_monument_iconography",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 7,
+      "place_id": null,
+      "candidate_place_id": "pl_hz_santanyinyue",
+      "title_zh": "三潭印月远眺：湖心三座石塔的深水标尺与1元纸币构图",
+      "title_en": "Three Pools Mirroring the Moon: Silt Markers & Banknote Icon",
+      "summary_zh": "从苏堤中段远眺湖心小瀛洲与三座石塔，揭秘苏轼禁植界标、明代中空石球灯影与人民币1元纸币构图密码。",
+      "summary_en": "From mid-Su Causeway, view Xiaoyingzhou island and the three lake pagodas—born as Su Shi's silt-warning markers, rebuilt in the Ming dynasty as lantern spheres, and depicted on China's 1-yuan note.",
+      "coordinates": {
+        "lat": 30.241606,
+        "lng": 120.139232,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10866444"
+      },
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 117,
+      "walking_cue_zh": "行至苏堤中段压堤桥或花港码头方向东望外西湖，寻找碧波之中呈品字形矗立的三座玲珑石塔与小瀛洲绿岛。",
+      "walking_cue_en": "Pause along the eastern edge of mid-Su Causeway near Yadi Bridge and scan Outer West Lake to spot the wooded island of Xiaoyingzhou and the three slender stone pagodas rising from the water.",
+      "script_en": "Look east across the shimmering water from the balustrade here, and spot a green, willow-ringed island floating in the heart of West Lake—Xiaoyingzhou—guarded just off its southern rim by three miniature stone pagodas standing directly in the ripples. You are looking at one of China's most instantly recognizable silhouettes: Three Pools Mirroring the Moon, the very scene engraved on the reverse of China's fifth-series one-yuan banknote. Yet like Su Causeway beneath your feet, this poetic icon began as hard-nosed environmental engineering. When Su Shi dredged West Lake in 1089, he placed three stone pagodas right in the deepest lake pools as official warning buoys. Farmers were strictly forbidden from planting lotus roots or water chestnuts inside that triangular boundary, ensuring roots would never trap silt again. Centuries later, after those Song markers fell into ruin, Ming-dynasty Hangzhou prefect Nie Xintang initiated a fresh dredging project in 1607, piling mud into a ring-shaped island divided internally by crossed causeways like the Chinese character for field—creating the famous paradox of an island within a lake, and a lake within an island. In 1621, artisans erected the three graceful two-meter stone pagodas you see today, crowning each with a hollow stone sphere pierced by five round windows. On Mid-Autumn Night, caretakers light candles inside each sphere and cover the openings with thin paper, casting glowing circular moons onto the dark water to dance beside the real moon overhead—multiplying light into a serene illusion of thirty-three moons. If you wish to step onto the island itself, optional official park ferries depart from lakeside piers; otherwise, savor this classic wide-angle panorama as we continue south toward Flower Pond.",
+      "script_zh": "请站在苏堤东侧栏杆旁向湖心极目远眺：碧波中央浮现着一座绿荫环抱的湖心岛——小瀛洲，而在岛南水面之上，三座高约两米的玲珑石塔呈品字形亭亭玉立。熟悉中国货币的旅人或许会会心一笑，因为第五套人民币一元纸币背面的经典构图，正是眼前这幅“三潭印月”。不过，这处浪漫景致的起点其实是一道严谨的宋代生态红线。公元一零八九年苏轼疏浚西湖后，为防止湖泥再度淤塞，便在湖中深水处立起三座石塔作为界标，明令塔内水域严禁种植菱角与荷藕。宋代原塔毁于战火后，明万历三十五年，杭州知府聂心汤再次疏浚西湖，用淤泥筑成环形堤岛，岛内以十字形小堤分隔水面，形成“湖中有岛、岛中有湖”的田字奇观，并于一六二一年在南侧水中重建三座葫芦形中空石塔。每座石塔球腹上均雕有五个圆孔；每逢中秋月圆之夜，守湖人在石球内燃烛并以薄纸糊孔，烛光透过圆孔倒映碧波，与天上真月、水中月影虚实相映，幻化出诗意绵长的满湖月色。若想登岛近观，可另行通过官方码头购船票往返；此时不妨尽情欣赏这幅湖山全景，再缓步南行至花港观鱼。",
+      "insider_fact_or_story_en": "Take out a modern Chinese 1-yuan banknote if you have one in your pocket—the engraved vista combines the three Ming-era stone pagodas in the foreground with the soft silhouettes of West Lake's surrounding hills.",
+      "family_kid_hook_en": "Count how many tiny stone towers are standing right in the lake water—imagine floating out there at night when glowing candles inside their round stone balls turn three lanterns into dozens of reflections!",
+      "photo_spot_tip_en": "Use a short telephoto lens from the southern half of Su Causeway or from an official ferry deck approaching the southern tip of Xiaoyingzhou to line up all three stone pagodas clearly against distant hills.",
+      "applicability": {
+        "who": "All West Lake walkers; optional island landing requires an official lakeside ferry ticket.",
+        "when": "Year-round; crisp late-afternoon sunlight highlights the stone pagodas sharply against darker water.",
+        "conditions": [
+          "Viewing the island and three pagodas from Su Causeway is completely free.",
+          "Optional official ferry tickets to land on Xiaoyingzhou island are NOT included in this audio guide and must be purchased at official lakeside piers."
+        ],
+        "limitations": [
+          "From Su Causeway the stone pagodas appear small in the distance; binoculars or optical zoom help reveal their hollow spherical lanterns.",
+          "Ferry services may pause temporarily during strong lakeside winds or lightning; follow official pier announcements."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1334/",
+        "https://westlake.hangzhou.gov.cn/",
+        "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1334/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "West Lake Cultural Landscape of Hangzhou (inscribed 2011), celebrated for its Ten Poetically Named Scenic Places and East Asian garden influence."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official overview of West Lake's geography, causeways, islands, and the classic Ten Views tradition."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.west_lake.08_flower_pond_fish",
+      "waypoint_id": "wp_hz_wl_08",
+      "tour_id": "tour_hz_west_lake",
+      "domain": "audio_guides",
+      "subtopic": "jiangnan_park_design",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 8,
+      "place_id": null,
+      "candidate_place_id": "pl_hz_huagang",
+      "title_zh": "花港观鱼：南宋卢园遗韵与人鱼共乐的造园哲学",
+      "title_en": "Viewing Fish at Flower Pond: Song Garden to Open Park",
+      "summary_zh": "步入苏堤南端花港观鱼，赏读南宋卢园遗韵、康熙御碑三点“鱼”字佳话与二十世纪开放式观鱼造园典范。",
+      "summary_en": "At Su Causeway's southern foot, trace Viewing Fish at Flower Pond from a Southern Song private garden and Qing imperial stele lore to a landmark modern Jiangnan public park.",
+      "coordinates": {
+        "lat": 30.23436,
+        "lng": 120.13729,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q15896666"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 118,
+      "walking_cue_zh": "行至苏堤南端映波桥西侧步入花港观鱼公园，沿石径走向红鱼池曲桥，俯看水中游弋的锦鲤与池畔御碑亭。",
+      "walking_cue_en": "Step off the southern tip of Su Causeway beside Yingbo Bridge into Flower Pond Park, following the stone path to the zigzag timber bridge over Red Carp Pond and the imperial stele pavilion.",
+      "script_en": "Step off the southern tip of Su Causeway into a lush green peninsula where the broad open horizons of West Lake suddenly soften into intimate lagoons, arching maples, and flashes of brilliant crimson gliding beneath the water. Welcome to Viewing Fish at Flower Pond, or Huagang Guanyu, another beloved original from the Southern Song Ten Views. The poetry starts with its geography: a clear stream once tumbled down from nearby Huajia Hill, carrying fallen blossoms into this sheltered cove, hence Flower Harbor or Flower Pond. During the Southern Song dynasty, a court official named Lu Yunsheng built a tranquil lakeside retreat right here, stocking quiet pools with ornamental fish that delighted poets and painters escaping the bustle of imperial Lin'an. Pause near the classical stele pavilion beside Red Carp Pond and look closely at the four brushed characters inscribed by Qing Emperor Kangxi. Sharp-eyed calligraphers notice a playful quirk right away: the traditional character for fish normally ends with four dots at the bottom, symbolizing a fiery stove beneath—yet Kangxi wrote just three dots instead. Local tradition cherishes this as an act of imperial wit and compassion: changing four-dot fire into three-dot water so the pond's golden carp might swim freely forever. Look around at the sweeping lawns, stone-lined streams, and low wooden viewing decks surrounding you today. In the 1950s, pioneering Chinese landscape architect Sun Xiaoxiang reimagined this once-small sanctuary as an open public park—blending classical Jiangnan garden intimacy with spacious meadows and peony slopes so citizens could lean inches from the water without walls or barriers. Follow the quiet path eastward along Nanshan Road toward Sunset Hill for our grand West Lake finale at Leifeng Pagoda.",
+      "script_zh": "走下苏堤南端的映波桥，转入西侧绿荫掩映的半岛，开阔浩渺的湖景瞬间化作小桥流水、红枫垂岸的精致水园，这里便是西湖十景中的“花港观鱼”。地名源于一段清雅的山水画面：昔日花家山麓有一条溪流奔涌入湖，春来落英缤纷、随水漂荡，故称“花港”。早在南宋时期，内侍卢允升便在此依水筑园、凿池养鱼，成为临安文人寻幽观鱼的雅集之地。走到红鱼池畔的御碑亭前，不妨仔细端详碑面上康熙帝亲书的“花港观鱼”四字，细心的书法爱好者往往会露出会心的微笑——繁体“魚”字底部本为四点水，康熙落笔时却巧妙省去一点，写成了三点。民间为此流传下一段风雅佳话：古文字中四点谐意为火，三点象征流水，皇帝少写一点，便是祝愿池中游鱼离火得水、生生不息；碑阴则刻有乾隆帝的题诗，见证两代清帝对西湖的偏爱。放眼四周，二十世纪五十年代园林大师孙筱祥在古园基础上扩建重塑，拆去私园围墙的局促，将江南传统曲桥池沼与疏朗大草坪、雪松林、牡丹亭自然衔接，让游人俯身临水即可与满池游弋的红鲤相望共乐。穿过东门沿南山路前行片刻，夕照山上的雷峰塔已静候在前方。",
+      "insider_fact_or_story_en": "On the reverse side of Kangxi's famous 'three-dot fish' stele stands an inscribed poem by his grandson Emperor Qianlong, turning a single stone tablet into a multi-generational dialogue on West Lake aesthetics.",
+      "family_kid_hook_en": "Lean over the low wooden railing at Red Carp Pond and count how many colors of koi you can spot swimming together—remember not to drop snacks in the pond so the fish stay healthy!",
+      "photo_spot_tip_en": "Stand at the bend of the timber bridge over Red Carp Pond looking slightly downward in soft afternoon light to catch jewel-like red carp gliding beside reflected maple leaves.",
+      "applicability": {
+        "who": "Families, photographers, and leisurely walkers transitioning from Su Causeway toward Nanshan Road.",
+        "when": "Year-round; peony pavilion blooms brightly in April, while red maples glow intensely around the ponds in late autumn.",
+        "conditions": [
+          "Flower Pond Park is completely free to enter as part of West Lake's open park ring.",
+          "Follow posted park conservation rules; avoid tossing unauthorized food into the koi ponds."
+        ],
+        "limitations": [
+          "The wooden viewing bridges around Red Carp Pond become lively with tour groups in mid-morning and mid-afternoon.",
+          "Allow an extra 15 minutes if you choose to explore the Peony Pavilion upslope."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1334/",
+        "https://westlake.hangzhou.gov.cn/",
+        "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1334/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "West Lake Cultural Landscape of Hangzhou (inscribed 2011), celebrated for its Ten Poetically Named Scenic Places and East Asian garden influence."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official overview of West Lake's geography, causeways, islands, and the classic Ten Views tradition."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.west_lake.09_leifeng_pagoda_ruins",
+      "waypoint_id": "wp_hz_wl_09",
+      "tour_id": "tour_hz_west_lake",
+      "domain": "audio_guides",
+      "subtopic": "wuyue_archaeology_pagoda",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 9,
+      "place_id": "pl_hz_leifengta",
+      "candidate_place_id": null,
+      "title_zh": "雷峰夕照：977年吴越国地宫秘宝与新塔护旧址",
+      "title_en": "Leifeng Pagoda: 977 CE Ruins & Underground Palace",
+      "summary_zh": "登临南山夕照山，回溯977年吴越王钱俶建塔史实、1924年倒塌风波、2001年地宫阿育王塔考古与新塔罩旧址奇观。",
+      "summary_en": "Atop Sunset Hill, uncover King Qian Chu's 977 CE Wuyue pagoda, its dramatic 1924 collapse, the 2001 underground Ashoka stupa discovery, and the 2002 copper-and-steel pavilion shielding the ruins.",
+      "coordinates": {
+        "lat": 30.233889,
+        "lng": 120.145,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1155765"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 122,
+      "walking_cue_zh": "沿南山路东行至夕照山雷峰塔景区，可于山麓仰观五层铜瓦重檐新塔，入内后重点参观底层玻璃保护罩下的977年砖塔遗址。",
+      "walking_cue_en": "Arrive at Sunset Hill along Nanshan Road beneath the gleaming five-story octagonal Leifeng Pagoda; if entering the scenic area, begin inside the ground-floor glass gallery housing the 977 CE brick ruins.",
+      "script_en": "Look up at the warm bronze-and-copper eaves crowning Sunset Hill above you, glowing amber whenever late afternoon sunlight sweeps across West Lake. This is Leifeng Pagoda in the Evening Glow—the dramatic closing chapter of our shoreline walk, and one of China's most remarkable stories of destruction, archaeology, and rebirth. Its biography begins in the year 977, near the close of the prosperous Wuyue Kingdom that kept Hangzhou peaceful while northern China fractured. King Qian Chu erected a brick-and-timber Buddhist pagoda here to celebrate the birth of a son by his consort and to enshrine sacred relics deep beneath its core. Centuries later, folklore bound the tower forever to the Legend of the White Snake, imagining the stern monk Fahai imprisoning Bai Suzhen beneath its heavy masonry. In reality, a Ming-dynasty fire set by coastal raiders burned away all its wooden balconies, leaving a gaunt, reddish brick skeleton that slowly weakened over centuries—made worse by locals chipping away bricks as good-luck charms. Then, on the afternoon of September 25, 1924, the thousand-year-old tower thundered down in a billowing plume of dust, inspiring celebrated essayist Lu Xun to write his biting reflection On the Collapse of Leifeng Pagoda. For nearly eight decades, Sunset Hill stood bare until archaeologists lifted the sealed stone slab of the pagoda's underground palace in March 2001. Inside lay an extraordinary Wuyue treasure: an intact gilded silver Ashoka stupa inlaid with miniature reliefs, alongside bronze mirrors and Buddhist relics. Completed in 2002, the modern five-story steel-and-copper pagoda rises directly over the excavated 977 brick foundations like a monumental protective reliquary. From its upper galleries, look back across every bridge and island you walked today—West Lake spread beneath you like an unfurled Tang-Song painting.",
+      "script_zh": "抬头仰望夕照山巅这座流光溢彩的五层八角铜瓦宝塔，当西斜的阳光掠过湖面，“雷峰夕照”便为今天的西湖漫步落下最辉煌的句点。这座宝塔的身世，浓缩了杭州跨越千年的兴衰与新生。公元九百七十七年，崇尚佛教的吴越国末代国王钱俶为庆贺黄妃得子并供奉佛螺髻发舍利，在此修筑砖木结构佛塔，初名皇妃塔，后因山名俗称雷峰塔。民间《白蛇传》的故事更让它家喻户晓，法海镇压白娘子的传说赋予了它跨越时空的戏剧张力。然而明代倭寇纵火焚毁了塔身木构檐廊，只剩苍凉的赤红砖芯矗立湖畔；此后数百年风化侵蚀，加之民间迷信“雷峰塔砖能辟邪祈福”而屡遭挖凿，终于在一九二四年九月二十五日轰然倒塌，引得鲁迅先生写下名篇《论雷峰塔的倒掉》。此后近八十年间，夕照山一直有影无塔。转折发生在二零零一年三月，考古工作者在旧址中心揭开尘封千年的地宫巨石，奇迹般地出土了保存完好的吴越国鎏金纯银阿育王塔、铜镜与珍贵文物。二零零二年落成的新雷峰塔别具匠心，以现代钢架铜构凌空架设在原址之上，将底层辟为恒温玻璃遗址厅，让游人既能近观公元九七七年的残砖地基，又能登高俯瞰今日走过的白堤、孤山、苏堤与三潭全景。",
+      "insider_fact_or_story_en": "The 2002 tower is the first major bronze-clad heritage pagoda in China, intentionally engineered with a wide hollow base so its steel pillars stand outside the 977 CE brick footprint without crushing a single Song-Wuyue stone.",
+      "family_kid_hook_en": "Look down through the glass walkway inside the ground floor—you are staring straight into the real thousand-year-old brick ruins where archaeologists discovered a shiny silver treasure tower hidden underground!",
+      "photo_spot_tip_en": "Climb to the top observation deck roughly 45 minutes before sunset looking northwest across Su Causeway and Three Pools Mirroring the Moon, or step across Nanshan Road to Jingci Temple for the classic twilight silhouette of Leifeng Pagoda itself.",
+      "applicability": {
+        "who": "All West Lake travelers concluding the north-to-south shoreline walk.",
+        "when": "Year-round; late afternoon golden hour delivers the namesake Evening Glow panorama.",
+        "conditions": [
+          "Viewing the pagoda exterior from Nanshan Road is free; entering Leifeng Pagoda Scenic Area and its ground-floor archaeological ruins requires a separate official admission ticket NOT included in this audio guide.",
+          "Elevators and escalators are available inside the scenic area for visitors wishing to ascend effortlessly."
+        ],
+        "limitations": [
+          "The original gilded silver Ashoka stupa excavated in 2001 is displayed at Zhejiang Provincial Museum rather than inside the pagoda.",
+          "Confirm official scenic-area admission channels and last-entry timing directly at the official gate or West Lake portal."
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1334/",
+        "https://westlake.hangzhou.gov.cn/",
+        "https://www.ehangzhou.gov.cn/2026-09/28/c_299204.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1334/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "West Lake Cultural Landscape of Hangzhou (inscribed 2011), celebrated for its Ten Poetically Named Scenic Places and East Asian garden influence."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2026-09/28/c_299204.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official feature on Leifeng Pagoda at Sunset Hill, its 977 CE Wuyue origin, 1924 collapse, archaeological relics, and modern protective tower."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.lingyin_feilaifeng.01_huili_flying_peak",
+      "waypoint_id": "wp_hz_lf_01",
+      "tour_id": "tour_hz_lingyin_feilaifeng",
+      "domain": "audio_guides",
+      "subtopic": "karst_geology_buddhist_origin",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 1,
+      "place_id": "pl_hz_lingyin_feilaifeng",
+      "candidate_place_id": null,
+      "title_zh": "飞来峰山门与326年慧理禅师“何年飞来”之叹",
+      "title_en": "Feilai Peak Trailhead & Master Huili's 326 CE Legend",
+      "summary_zh": "踏入灵隐飞来峰景区，解读326年印度高僧慧理赞叹“何年飞来”的传说与古生代喀斯特石灰岩地质奥秘。",
+      "summary_en": "At Feilai Peak's entrance, pair Indian monk Master Huili's 326 CE exclamation of a 'flying peak' with the Permian karst limestone geology that sets it apart from West Lake's surrounding hills.",
+      "coordinates": {
+        "lat": 30.241944,
+        "lng": 120.097778,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1401634"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 115,
+      "walking_cue_zh": "完成官方实名分时预约核验步入飞来峰山门后，站在石坊与苍翠古木之间，抬头仰望左侧嶙峋奇峭的青灰色石灰岩山峰。",
+      "walking_cue_en": "After completing official real-name reservation verification at the scenic-area entrance, pause beneath the towering forest canopy and look up at the jagged gray limestone ridge rising to your left.",
+      "script_en": "Step through the wooded gateway of Lingyin Feilaifeng Scenic Area, let the cool mountain air wash over you, and look directly up at that craggy, dark-gray rock face rising sharply beside the path. Almost seventeen centuries ago, in the year 326 during the Eastern Jin dynasty, a wandering Buddhist monk from western India named Huili walked into this exact emerald valley. Stopping in astonishment before these jagged crags, clefts, and cavernous overhangs, he famously cried out: This is a little peak of Vulture Peak in India—from what year did it fly all the way here? Thus the hill received its poetic name, Feilai Feng, the Peak That Flew From Afar, and across the rushing stream Huili founded Lingyin Temple, the Monastery of the Soul's Retreat. Now here is the marvelous part where modern geology applauds an ancient monk's keen eye. Almost all the soft, tea-carpeted hills circling West Lake are sandstone and volcanic rock that weather into gentle, rounded slopes. Feilai Peak, standing roughly 168 meters tall, is a striking outlier—an uplifted block of ancient Permian marine karst limestone carved over millions of years by acidic rainwater into dramatic fissures, echoing grottoes, and honeycomb ridges. To a fourth-century traveler unfamiliar with plate tectonics, it truly looked dropped down from another world. Take a quiet moment to appreciate Hangzhou's modern civic stewardship too: since December 1, 2025, municipal authorities made Lingyin Feilaifeng Scenic Area—including Lingyin, Yongfu, and Taoguang temples—completely free to enter with an official real-name timed reservation, protecting this sacred valley from overcrowding. Follow the shaded path beside the stream as Cold Spring Pavilion comes into view.",
+      "script_zh": "通过官方实名分时预约核验、步入灵隐飞来峰景区的那一刻，周遭城市的喧嚣立刻被参天古木隔绝。请先停下脚步，抬头打量左侧这座怪石嶙峋、藤萝垂挂的青灰色山峰。公元三百二十六年，也就是东晋咸和元年，一位来自西印度的僧人慧理云游至此。当他望见这片石骨奇峭、岩洞幽深的山岭时，不禁脱口赞叹：“此乃中天竺国灵鹫山之小岭，不知何以飞来？”于是这座山便得名“飞来峰”，慧理禅师也在溪水对岸结茅建寺，取名“灵隐”，开启了杭州近一千七百年绵延不绝的佛国文脉。令人拍案叫绝的是，现代地质学竟然印证了高僧的直觉：环抱西湖的群山多为砂岩与火山岩，经漫长风化后线条圆润柔和；唯独海拔约一百六十八米的飞来峰，是一座古老的海相喀斯特石灰岩孤峰。数百万年的雨水溶蚀，将它雕琢出绝壁、穿洞与蜂窝状奇岩，在江南柔和的茶山之间显得格外特立独行，难怪古人疑为天外飞来。同样值得赞赏的是杭州的当代守护：自二零二五年十二月一日起，灵隐飞来峰景区含灵隐寺、永福寺与韬光寺实行官方免费实名分时预约制，让这座千年山谷重归清净从容。沿着溪畔石径前行，冷泉亭就在前方。",
+      "insider_fact_or_story_en": "Because Master Huili came from ancient India and founded both Lingyin and neighboring Yongfu Monastery in 326 CE, his stone pagoda still stands quietly within the valley as a rare early monument of Maritime and Silk Road Buddhist exchange.",
+      "family_kid_hook_en": "Look closely at the gray rock wall rising above you—can you spot how twisted tree roots grip right onto the bare jagged boulders like giant green fingers holding the cliff together?",
+      "photo_spot_tip_en": "Frame the rustic stone archway and mossy limestone ridge with a beam of morning sunlight filtering through ancient camphor trees along the quiet entrance trail.",
+      "applicability": {
+        "who": "All visitors holding a confirmed official real-name timed reservation for Lingyin Feilaifeng Scenic Area.",
+        "when": "Year-round; early morning reservation slots offer the calmest atmosphere and crispest cliff lighting.",
+        "conditions": [
+          "Per official Hangzhou policy effective December 1, 2025, admission to Lingyin Feilaifeng Scenic Area (including Lingyin, Yongfu, and Taoguang temples) is FREE.",
+          "Mandatory real-name timed reservation via the official WeChat or Alipay mini-program '杭州灵隐飞来峰' (with original passport or ID) is required and is NOT included in this audio guide."
+        ],
+        "limitations": [
+          "Never pay third-party scalpers or agencies for entry—reservations are strictly free via official municipal channels.",
+          "Limestone paths around Feilai Peak can be damp and uneven; wear shoes with dependable grip."
+        ]
+      },
+      "official_sources": [
+        "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+        "https://www.lingyinsi.org/list_246.html",
+        "https://www.lingyinsi.org/",
+        "https://westlake.hangzhou.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+          "publisher": "Hangzhou CPPCC Official City Release",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou municipal announcement implementing free admission with mandatory real-name timed reservation for Lingyin Feilaifeng Scenic Area effective December 1, 2025."
+        },
+        {
+          "url": "https://www.lingyinsi.org/list_246.html",
+          "publisher": "Hangzhou Lingyin Temple Official Website",
+          "tier": "S1",
+          "excerpt": "Official historical record of Indian monk Master Huili founding Lingyin Temple in 326 CE opposite Feilai Peak."
+        },
+        {
+          "url": "https://www.lingyinsi.org/",
+          "publisher": "Hangzhou Lingyin Temple Official Website",
+          "tier": "S1",
+          "excerpt": "Official monastic portal of Lingyin Temple detailing its Chan Buddhist architecture, halls, statues, and living religious heritage."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.lingyin_feilaifeng.02_cold_spring_pavilion",
+      "waypoint_id": "wp_hz_lf_02",
+      "tour_id": "tour_hz_lingyin_feilaifeng",
+      "domain": "audio_guides",
+      "subtopic": "tang_song_literati_heritage",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 2,
+      "place_id": "pl_hz_lingyin_feilaifeng",
+      "candidate_place_id": null,
+      "title_zh": "冷泉亭与苏东坡“亭下看山”判案趣谈",
+      "title_en": "Cold Spring Pavilion: Bai Juyi's Essay & Su Shi's Court",
+      "summary_zh": "驻足冷泉溪畔，重温白居易《冷泉亭记》赞誉、明代迁建岸边往事与苏东坡在亭下听泉判案的文人雅趣。",
+      "summary_en": "Beside Cold Spring Stream, recall Tang poet Bai Juyi's praise of Hangzhou's finest vista, its Ming-era move onto the bank, and Su Shi adjudicating official cases beside the limestone creek.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "沿飞来峰溪畔步道走到冷泉亭前停步，面向清澈见底的冷泉溪与对岸灵隐寺照壁，留意亭柱上的经典楹联。",
+      "walking_cue_en": "Stop at the open timber pavilion beside Cold Spring Stream, looking across the clear limestone brook toward Lingyin Temple's yellow wall and noting the carved couplet on the pillars.",
+      "script_en": "Listen closely to the soft, steady rush of clear water tumbling over pale stones right beside your feet. You are standing at Cold Spring Pavilion, Lengquan Ting—the poetic threshold where Feilai Peak's wild limestone cliffs meet the golden outer walls of Lingyin Temple. In the year 823, Tang-dynasty Hangzhou prefect Bai Juyi sat beneath an earlier version of this pavilion and wrote one of the most famous landscape essays in Chinese literature, Record of Cold Spring Pavilion. With unmistakable pride, he ranked Hangzhou's scenery supreme in southeastern China, Lingyin Temple the jewel of Hangzhou, and this single modest pavilion the very crown of Lingyin. Here is an architectural surprise Bai Juyi described: back in the Tang dynasty, the pavilion actually stood right inside the rushing creek itself, with cool spring water swirling around its stone footings, until fierce Ming-dynasty mountain floods prompted builders to relocate it safely onto the bank where you stand today. Two and a half centuries after Bai Juyi, another beloved prefect, Su Shi, fell equally under the spell of this spring. Historical anecdotes recount how during sweltering summers, Su Shi brought his desk and legal files straight out to Cold Spring Pavilion, reviewing official petitions and issuing wise judgments while cooling his eyes on the mossy cliffs and listening to the brook—turning government duty into Zen stillness. Before stepping onward, read the witty carved couplet gracing the wooden pillars: Since when did the spring turn cold? From where did the peak fly here? The stone caves just ahead hold four centuries of sculpted answers.",
+      "script_zh": "请先静静倾听脚畔溪水撞击石阶的清脆声响。你此刻驻足的冷泉亭，正好卡在飞来峰奇岩与灵隐寺黄墙之间，堪称整座山谷最富书卷气的灵魂坐标。唐代长庆三年，也就是公元八二三年，杭州刺史白居易在亭中写下传世散文《冷泉亭记》，开篇便毫不吝啬地赞叹：“东南山水，余杭郡为最；就郡言，灵隐寺为尤；由寺观，冷泉亭为甲。”令今天游客意想不到的是，唐代的冷泉亭最初其实直接建在溪水中央，清泉环柱奔流，盛夏坐于亭内宛如置身清凉冰壶，暑气顿消；后来因明代万历年间山洪屡次冲毁，工匠才将亭基迁筑至今日的溪岸之上，既留住了听泉之趣，又保得亭宇安稳。两百六十余年后，另一位杭州知州苏轼也成了这里的常客。相传酷暑时节，苏轼干脆命人将案卷搬到冷泉亭中，一边迎着山风听泉看山、涤荡烦暑，一边从容批阅公文、断案理政，把繁剧的政务化作了风雅的林泉清游。临行前，不妨抬头读一读亭柱上历代文人津津乐道的名联：“泉自几时冷起，峰从何处飞来？”带着这句千古叩问，请沿溪步入青林洞，开启江南石窟艺术的探秘之旅。",
+      "insider_fact_or_story_en": "Ming and Qing literati delighted in pairing answers to the pavilion's famous rhetorical couplet—one celebrated response replied that the spring turned cold the moment it rose, and the peak flew in the instant it was seen.",
+      "family_kid_hook_en": "Pause for ten quiet seconds with your eyes closed right beside the stream—can you pick out three different nature sounds layered together: flowing water, wind in tall trees, and distant temple bells?",
+      "photo_spot_tip_en": "Stand just south of the pavilion looking diagonally across the clear limestone creek to capture its upturned black-tiled eaves mirrored in the water with Lingyin's yellow wall glowing beyond.",
+      "applicability": {
+        "who": "All visitors following the Feilai Peak cliffside walk before entering Lingyin Temple.",
+        "when": "Year-round; remarkably refreshing in hot summer months and crystal-clear after autumn showers.",
+        "conditions": [
+          "Located inside the free-admission Lingyin Feilaifeng Scenic Area (mandatory official real-name reservation required).",
+          "No additional ticket is needed to stop at Cold Spring Pavilion."
+        ],
+        "limitations": [
+          "Stone steps around the stream bank can grow mossy and slippery in humid weather.",
+          "The pavilion is an active pedestrian junction; step slightly aside to avoid blocking the narrow brookside walkway."
+        ]
+      },
+      "official_sources": [
+        "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+        "https://www.lingyinsi.org/",
+        "https://westlake.hangzhou.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+          "publisher": "Hangzhou CPPCC Official City Release",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou municipal announcement implementing free admission with mandatory real-name timed reservation for Lingyin Feilaifeng Scenic Area effective December 1, 2025."
+        },
+        {
+          "url": "https://www.lingyinsi.org/",
+          "publisher": "Hangzhou Lingyin Temple Official Website",
+          "tier": "S1",
+          "excerpt": "Official monastic portal of Lingyin Temple detailing its Chan Buddhist architecture, halls, statues, and living religious heritage."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.lingyin_feilaifeng.03_qinglin_cave_wuyue_carvings",
+      "waypoint_id": "wp_hz_lf_03",
+      "tour_id": "tour_hz_lingyin_feilaifeng",
+      "domain": "audio_guides",
+      "subtopic": "southern_grotto_art_history",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 3,
+      "place_id": "pl_hz_lingyin_feilaifeng",
+      "candidate_place_id": null,
+      "title_zh": "青林洞与五代北宋早期造像：江南石窟艺术的开篇",
+      "title_en": "Qinglin Cave & Five Dynasties-Song Rock Carvings",
+      "summary_zh": "深入飞来峰青林洞，寻访951年吴越国早期三尊造像与白马驮经浮雕，读懂潮湿江南喀斯特石窟的雕刻逻辑。",
+      "summary_en": "Inside Qinglin Cave, discover Feilai Peak's earliest dated 951 CE Wuyue-era triad and learn how humid Jiangnan karst limestone shaped a uniquely southern rock-carving aesthetic.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "沿溪畔石道拐入飞来峰青林洞（又称金光洞）洞口，放慢脚步适应洞内微光，仔细寻看右侧岩壁的早期龛像与洞口浮雕。",
+      "walking_cue_en": "Step off the creek path into the cool limestone opening of Qinglin Cave, allowing your eyes to adjust as you inspect the earliest carved niches along the right-hand cavern wall.",
+      "script_en": "Step into the cool, shadowed mouth of Qinglin Cave—Green Forest Cave—and feel the air temperature drop several degrees instantly. You have just stepped into the opening chapter of southern China's greatest surviving rock-cut Buddhist sculpture ensemble. Across the cliff faces and natural caverns of Feilai Peak survive more than three hundred forty stone carvings created over four centuries, from the Five Dynasties in the tenth century through the Yuan dynasty in the fourteenth. If you have ever seen photographs of northern China's monumental grottoes like Yungang or Longmen, notice immediately how radically different Jiangnan's stone art feels. Northern sculptors excavated deep, symmetrical chambers into dry cliff walls. Here in humid, rain-soaked Hangzhou, ancient craftsmen collaborated with nature instead—tucking intimate relief niches right inside winding karst caverns and along mossy cliff ledges where overhangs shielded the limestone from monsoon rain. Look carefully along the weathered cave wall inside for Feilai Peak's oldest dated sculpture: a graceful Western Pure Land triad carved in 951 during the Wuyue Kingdom, honoring Amitabha Buddha flanked by Guanyin and Mahasthamaprapta, remembered in cliff records alongside early donor Lu Cheng. Notice the soft, rounded shoulders and serene, almost courtly poise—still echoing late Tang dynasty elegance while anticipating the warmer humanism of the Song. Just nearby, look for a lively Northern Song relief depicting white horses carrying bundles of sutras accompanied by traveling monks—capturing the legendary Han-dynasty arrival of Buddhism in China. Step back into daylight along the stream bank now; Feilai Peak's most famous smiling face is waiting just around the bend.",
+      "script_zh": "弯腰迈入凉风习习的青林洞，眼前的光线骤然柔和下来，你也正式翻开了江南石窟艺术的开篇之页。整座飞来峰崖壁与洞壑之间，留存着自五代至元代跨越四百余年的三百四十余尊石刻造像，是中国东南地区规模最大、保存最完好的摩崖石窟群。若将它与北方云冈、龙门石窟对照，你会立刻读懂南北风土孕育出的审美分野：北方气候干燥，工匠得以在整片峭壁上开凿宏阔规整的礼佛巨窟；而江南雨水丰沛、喀斯特溶洞天然错落，历代匠人便顺势而为，借天然岩檐避雨，将一龛龛精巧浮雕嵌在青苔与钟乳石之间，与林泉融为一体。请细看洞内岩壁上飞来峰现存纪年最早的造像——刻于公元九百五十一年吴越国时期的西方三圣龛，与崖刻铭记中的陆氏等早期功德主一同见证了吴越崇佛盛世。阿弥陀佛与观音、大势至菩萨圆润端庄、衣纹舒展，既有晚唐遗风，又透出江南造像独有的温润柔和。洞壁附近还有一幅极具故事感的北宋《白马驮经》浮雕，刻画高僧与白马万里传法、译经弘法的生动场景，衣带与马蹄皆富动感。走出幽暗洞口重见溪光，飞来峰最迷人的东方微笑就在前方。",
+      "insider_fact_or_story_en": "Because Wuyue rulers peacefully surrendered to the Northern Song in 978 rather than dragging Hangzhou into war, the city's tenth-century Buddhist art survived uninterrupted—allowing Five Dynasties stone styles to flow seamlessly into Song realism.",
+      "family_kid_hook_en": "Look carefully along the cave rock wall for two carved horses walking beside robed travelers—that nearly thousand-year-old stone comic strip tells the story of how Buddhist books first rode into China!",
+      "photo_spot_tip_en": "Use natural light spilling from the cave mouth without flash to highlight the soft relief shadows on the weathered 951 CE triad and surrounding mossy karst rock.",
+      "applicability": {
+        "who": "Art history lovers and curious travelers exploring Feilai Peak's grotto caves.",
+        "when": "Year-round; dry mornings provide the clearest ambient daylight inside the cavern mouth.",
+        "conditions": [
+          "Included within the free-admission Lingyin Feilaifeng Scenic Area (official real-name reservation required).",
+          "Never touch carved stone surfaces or use camera flash inside dim grotto niches to protect ancient limestone."
+        ],
+        "limitations": [
+          "Cave floors can be damp and uneven with low stone overhangs; watch your head and step carefully.",
+          "Inside-cave lighting is dim by design for conservation; allow eyes a moment to adapt."
+        ]
+      },
+      "official_sources": [
+        "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+        "https://www.lingyinsi.org/",
+        "https://westlake.hangzhou.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+          "publisher": "Hangzhou CPPCC Official City Release",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou municipal announcement implementing free admission with mandatory real-name timed reservation for Lingyin Feilaifeng Scenic Area effective December 1, 2025."
+        },
+        {
+          "url": "https://www.lingyinsi.org/",
+          "publisher": "Hangzhou Lingyin Temple Official Website",
+          "tier": "S1",
+          "excerpt": "Official monastic portal of Lingyin Temple detailing its Chan Buddhist architecture, halls, statues, and living religious heritage."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.lingyin_feilaifeng.04_laughing_maitreya_budai",
+      "waypoint_id": "wp_hz_lf_04",
+      "tour_id": "tour_hz_lingyin_feilaifeng",
+      "domain": "audio_guides",
+      "subtopic": "song_buddhist_sculpture",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 4,
+      "place_id": "pl_hz_lingyin_feilaifeng",
+      "candidate_place_id": null,
+      "title_zh": "大肚弥勒与十八罗汉浮雕：从禅僧布袋和尚到东方微笑",
+      "title_en": "The Laughing Maitreya & Eighteen Arhats: Eastern Smile",
+      "summary_zh": "直面飞来峰最具代表性的南宋大肚弥勒造像，追寻浙江禅僧布袋和尚如何化身东方微笑并融入崖壁群像。",
+      "summary_en": "Stand before Feilai Peak's iconic Southern Song Laughing Maitreya and Eighteen Arhats, tracing how a tenth-century Zhejiang monk transformed the future Buddha into an enduring smile.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 120,
+      "walking_cue_zh": "走出青林洞沿冷泉溪畔步道前行片刻，在南侧露天崖壁最醒目的大龛前停步，仰望踞坐石上的布袋弥勒与环绕四周的十八罗汉。",
+      "walking_cue_en": "Walk a short distance along the open cliff trail beside Cold Spring Stream and pause before the commanding outdoor niche featuring the giant Laughing Maitreya framed by eighteen lively arhats.",
+      "script_en": "Stop right here beside the stream and look straight across at the most unforgettable face on Feilai Peak. Carved directly out of the living gray cliff during the Southern Song dynasty—nearly eight hundred years ago—sits the colossal Laughing Maitreya, barefoot and cross-legged, robes slipping wide off his generous shoulders to expose a round, joyful belly, prayer beads slung casually in one hand and a bulging cloth sack resting at his side. Wait a moment and think about an astonishing art-historical transformation you are witnessing in stone. In early Indian and Tang-dynasty art, Maitreya—the future Buddha—was portrayed as a slender, princely aristocrat adorned with crowns and necklaces. How on earth did a regal Indian prince evolve into this hearty, laughing figure recognized around the globe? The answer comes right from Zhejiang province itself. In the tenth century, a real eccentric Chan monk named Qici wandered coastal towns near Ningbo carrying a walking stick and a hemp cloth sack—earning the nickname Budai Heshang, the Cloth-Sack Monk. Playful with children, indifferent to status, and brimming with boundless warmth, he left a poetic farewell verse before passing away hinting that he was an incarnation of Maitreya himself. Here at Hangzhou's Feilai Peak, Southern Song master sculptors immortalized that joyous Chinese reimagining on a grand cliffside scale—creating what art historians celebrate as one of the world's finest smiles in stone. Now let your gaze drift around the main figure to spot the eighteen smaller arhats clambering up the rock niches—leaning, whispering, scratching an ear, resting chins on knees—turning solemn scripture into vivid human theater. Continue west along the cliff path toward Yuru Cave for a sudden, dramatic shift in style.",
+      "script_zh": "沿着溪边石径走出没多远，南侧露天崖壁上那尊标志性的巨大造像立刻会锁住你的目光。这便是飞来峰最负盛名、几乎成为杭州石窟名片的南宋大肚弥勒像。你看他袒胸露腹、赤足踞坐于天然岩石之上，右手轻捻念珠，左手紧握布袋，双耳垂肩，嘴角绽放着毫无保留的畅怀大笑。站在雕塑史的角度细想，这其实是一场极为迷人的文化本土化奇迹：在印度早期与唐代佛教艺术中，代表未来佛的弥勒原本是身姿修长、头戴宝冠的清瘦菩萨。他为何会化作眼前这般亲切憨厚的模样？答案正源自浙江本土。五代时期，宁波奉化有一位真实存在过的禅僧契此，常年杖挑一只大布袋游走市井，与孩童嬉笑、随缘布施，人称“布袋和尚”，圆寂前留偈暗示自己乃弥勒化身。南宋临安的石刻大师将这位接地气的江南禅僧定格在绝壁之上，让高高在上的神明俯身走入人间烟火，成就了世人赞叹的“东方微笑”。别忘了将视线移向大肚弥勒四周：十八位罗汉错落分布在岩隙之间，有的托腮沉思，有的俯身低语，眉宇神态宛如市井高人，堪称宋代写实雕刻的绝佳群像。继续顺溪西行，一场截然不同的异域艺术风暴正等待着你。",
+      "insider_fact_or_story_en": "Art historians prize this Southern Song cliff group as one of China's earliest surviving monumental stone sculptures to unite the Cloth-Sack Monk persona directly with the surrounding Eighteen Arhats in a single unified composition.",
+      "family_kid_hook_en": "Can you count the smaller stone monks climbing all around the giant smiling Buddha—and spot which one looks like he is whispering a secret or taking a cozy nap on the rock?",
+      "photo_spot_tip_en": "Stand directly across the path at eye level with a gentle upward angle in morning light to capture both the Laughing Maitreya's radiant expression and the textured ring of arhats framing him.",
+      "applicability": {
+        "who": "All Feilai Peak visitors; this is the flagship outdoor sculpture stop of the cliff walk.",
+        "when": "Year-round; morning light illuminates the open cliff face evenly without harsh overhead shadows.",
+        "conditions": [
+          "Accessible on the outdoor paved path within the free-admission Lingyin Feilaifeng Scenic Area (official real-name reservation required).",
+          "Maintain respectful distance behind protective barriers; never climb onto cliff ledges."
+        ],
+        "limitations": [
+          "As Feilai Peak's most photographed carving, the walkway in front can crowd briefly when tour groups pause; wait thirty seconds for a clear sightline.",
+          "Weathering and lichen naturally shift rock tones in rainy seasons."
+        ]
+      },
+      "official_sources": [
+        "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+        "https://www.lingyinsi.org/",
+        "https://westlake.hangzhou.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+          "publisher": "Hangzhou CPPCC Official City Release",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou municipal announcement implementing free admission with mandatory real-name timed reservation for Lingyin Feilaifeng Scenic Area effective December 1, 2025."
+        },
+        {
+          "url": "https://www.lingyinsi.org/",
+          "publisher": "Hangzhou Lingyin Temple Official Website",
+          "tier": "S1",
+          "excerpt": "Official monastic portal of Lingyin Temple detailing its Chan Buddhist architecture, halls, statues, and living religious heritage."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.lingyin_feilaifeng.05_yuan_tibetan_tantric_niches",
+      "waypoint_id": "wp_hz_lf_05",
+      "tour_id": "tour_hz_lingyin_feilaifeng",
+      "domain": "audio_guides",
+      "subtopic": "yuan_himalayan_art_fusion",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 5,
+      "place_id": "pl_hz_lingyin_feilaifeng",
+      "candidate_place_id": null,
+      "title_zh": "玉乳洞至冷泉溪畔元代梵式密宗造像群",
+      "title_en": "Yuan Tibetan-Style Tantric Niches: Pan-Asian Fusion",
+      "summary_zh": "移步玉乳洞与溪畔峭壁，解码13至14世纪元代梵式密宗造像如何将喜马拉雅造像美学镌刻在江南石灰岩上。",
+      "summary_en": "From Yuru Cave along the cliffside brook, decode rare 13th-to-14th-century Yuan dynasty Tibetan-style Tantric niches—a remarkable Himalayan-Mongol-Jiangnan fusion in limestone.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 105,
+      "walking_cue_zh": "沿溪西行经过玉乳洞与龙泓洞外侧峭壁，抬头细察岩壁上造型修长、头戴高冠、多臂持法器的元代石刻龛群。",
+      "walking_cue_en": "Continue west past Yuru Cave along the sheer creekside cliff face, scanning upward for slender-waisted, tall-crowned, multi-armed Yuan-dynasty figures framed by flame-edged halos.",
+      "script_en": "Take twenty paces west from the Laughing Maitreya along the sheer limestone cliff near Yuru Cave, and prepare for a breathtaking visual plot twist. Just seconds ago you were looking at the soft, plump, unmistakably Chinese humanism of Southern Song sculpture. Now look up at the carved niches lining this cliff wall: suddenly the bodies narrow into athletic, broad-shouldered, wasp-waisted silhouettes; tiered lotus crowns tower above crisp eyebrows; pleated sashes flare cleanly; and multi-armed deities hold ritual thunderbolts, bows, and lotus stems inside pointed, flame-rimmed mandorlas. You have just stepped into the Yuan dynasty, between 1282 and 1292—and into the largest, best-preserved ensemble of Tibetan-style Buddhist stone carvings anywhere in eastern China. When Mongol rulers unified China in the late thirteenth century, Tibetan Sakya Buddhism enjoyed ardent imperial patronage. The Tibetan lama Yang Lianzhenjia, appointed commissioner of Buddhist affairs across Jiangnan, sponsored over a hundred cliffside sculptures here at Feilai Peak, calling them Fan-style—or Himalayan-Tibetan—icons. Notice the extraordinary cultural crossroads etched into this limestone: proportions inherited from Nepalese and Tibetan gilt-bronze workshops—the same tradition brought to Beijing's imperial court by master artisan Araniko—translated directly into Hangzhou rock by local stonecutters. Look for three-headed, eight-armed Ushnishavijaya, graceful green and white Tara bodhisattvas, and fierce protector Vajrapani standing just footsteps from relaxed Song Chinese monks. Few cliffs on earth condense pan-Asian Buddhist history so vividly along a two-hundred-meter creek. Now cross the stone bridge over Cold Spring Stream toward the main monastic gate of Lingyin Temple.",
+      "script_zh": "从大肚弥勒旁顺着冷泉溪继续西行，经过玉乳洞外的峭壁时，你的眼睛会迎来一场戏剧性的艺术切换。刚才还是丰腴圆润、充满江南烟火气的南宋造像，此刻抬头细看这片岩壁上的石龛，画风却陡然一变：造像宽肩细腰、体态挺拔，头戴精巧的花瓣高冠，身披贴体璎珞，多头多臂各持法器，背后环绕着繁复锐利的火焰纹背光。这便是刻于十三世纪末的元代梵式密宗造像群——中国东部地区规模最大、保存最精良的藏传佛教摩崖石刻宝库。公元一二七一年元朝建立后，藏传佛教备受皇室推崇；元世祖忽必烈任命的江南释教总摄杨琏真伽，在至元年间主持于飞来峰崖壁开凿了百余尊藏汉融合造像。细看尊胜佛母、救度母与金刚手菩萨的线条，你能清晰辨认出喜马拉雅与尼泊尔金铜造像体系的典雅比例，却又经由江南本地石匠之手，用细腻的阴刻线脚镌入湿润的石灰岩中。短短数百米溪岸之间，五代吴越、北宋南宋汉传造像与元代藏传密宗造像比邻而居，宛如一部露天镌刻的亚洲佛教艺术交流史，见证了多民族文明在江南山谷的深情对话。现在请跨过冷泉溪小桥，步入灵隐寺山门。",
+      "insider_fact_or_story_en": "Among these Yuan niches stands a rare multi-armed statue of Ushnishavijaya (Zunsheng Fomu) retaining crisp Tibetan-Nepalese jewelry detailing and inscribed dates from 1292—invaluable benchmarks for dating Himalayan-influenced art across China.",
+      "family_kid_hook_en": "Play spot-the-difference on the cliff wall: how many arms can you count on the tall-crowned statues here compared to the smiling two-armed Buddha you just saw a minute ago?",
+      "photo_spot_tip_en": "Stand across the stream edge with an angled lens looking slightly upward to contrast the crisp flame-shaped Yuan halos against trailing cliff ferns and wet gray limestone.",
+      "applicability": {
+        "who": "Art historians and curious travelers walking the western half of Feilai Peak's creekside cliff trail.",
+        "when": "Year-round; midday or bright overcast skies illuminate the deeply undercut niche canopies clearly.",
+        "conditions": [
+          "Accessible along the open brookside trail inside free-admission Lingyin Feilaifeng Scenic Area (official real-name reservation required).",
+          "Photography is permitted outdoors without flash or tripods blocking the narrow walkway."
+        ],
+        "limitations": [
+          "Several Yuan niches sit high on the sheer cliff wall; fine iconographic details are easiest to study with eyes rested or modest camera zoom.",
+          "Keep clear of dripping karst overhangs after heavy rainfall."
+        ]
+      },
+      "official_sources": [
+        "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+        "https://www.lingyinsi.org/",
+        "https://westlake.hangzhou.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+          "publisher": "Hangzhou CPPCC Official City Release",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou municipal announcement implementing free admission with mandatory real-name timed reservation for Lingyin Feilaifeng Scenic Area effective December 1, 2025."
+        },
+        {
+          "url": "https://www.lingyinsi.org/",
+          "publisher": "Hangzhou Lingyin Temple Official Website",
+          "tier": "S1",
+          "excerpt": "Official monastic portal of Lingyin Temple detailing its Chan Buddhist architecture, halls, statues, and living religious heritage."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.lingyin_feilaifeng.06_lingyin_heavenly_kings",
+      "waypoint_id": "wp_hz_lf_06",
+      "tour_id": "tour_hz_lingyin_feilaifeng",
+      "domain": "audio_guides",
+      "subtopic": "monastic_architecture_calligraphy",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 6,
+      "place_id": "pl_hz_lingyin_feilaifeng",
+      "candidate_place_id": null,
+      "title_zh": "灵隐寺天王殿与清代康熙“云林禅寺”御匾",
+      "title_en": "Lingyin Gate & Hall of Heavenly Kings: Kangxi's Plaque",
+      "summary_zh": "步入灵隐寺第一重大殿天王殿，细品康熙帝“云林禅寺”御匾书画轶事与八百年南宋香樟木韦陀菩萨像。",
+      "summary_en": "Enter Lingyin Temple's Hall of Heavenly Kings to hear the witty calligraphy story behind Emperor Kangxi's 'Yunlin' plaque and view a rare 800-year-old Southern Song camphor-wood Skanda statue.",
+      "coordinates": {
+        "lat": 30.242778,
+        "lng": 120.096667,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1070228"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 117,
+      "walking_cue_zh": "跨过溪桥由灵隐寺山门步入天王殿前广场，先仰视檐下康熙御书“云林禅寺”金匾，再绕至殿内背面向北瞻仰南宋韦陀造像。",
+      "walking_cue_en": "Cross the bridge into the forecourt of Lingyin Temple's Hall of Heavenly Kings, looking up at the gilded 'Yunlin Chan Monastery' plaque before stepping inside and walking behind the central screen.",
+      "script_en": "Cross Cold Spring Stream, smell the faint warm drift of sandalwood incense curling into the forest canopy, and step onto the grand terraced axis of Lingyin Temple. Founded by Master Huili in 326 and rebuilt repeatedly across dynasties along the wooded slope of North Peak, Lingyin anchors one of China's oldest living Chan Buddhist monasteries. Before stepping inside the Hall of Heavenly Kings, pause right outside and tilt your head up toward the gleaming golden plaque beneath the upturned eaves. Wait a second—if you read Chinese characters, something looks unexpected. It does not say Lingyin Temple at all; it reads Yunlin Chan Monastery—Cloud Forest Monastery—signed by Qing Emperor Kangxi during his 1689 southern tour. Why the surprise name? Local lore tells a delicious calligraphy tale. When Kangxi lifted his brush to write the intricate traditional character Ling, he drew its top rain radical far too grandly, leaving scarcely any space for the complex strokes beneath. Sensing imperial embarrassment, an alert court scholar quietly brushed two characters onto his own palm as a discreet cue—Yunlin, Cloud Forest. Kangxi smoothly turned that oversized rain radical into the character for Cloud, completing a poetic tribute to the misty pines surrounding you without losing imperial poise. Now step quietly inside past the smiling gilded Maitreya and four towering Heavenly Kings, and walk right behind the central screen. Facing north to guard the inner monastery stands a genuine artistic miracle: a finely carved camphor-wood statue of Dharma protector Skanda, or Weituo, sculpted over eight hundred years ago during the Southern Song dynasty—serene and enduring. Step into the sunlit courtyard ahead as the immense Mahavira Hall rises before you.",
+      "script_zh": "跨过冷泉溪，伴随着古樟林间淡淡的檀香气息，你便正式踏上了始建于公元三百二十六年的禅宗古刹——灵隐寺的中轴线。步入第一重大殿天王殿前，先别急着跨过门槛，请抬头仰望飞檐正中悬挂的那方鎏金大匾。细看上面的四个楷书大字，写的竟不是“灵隐禅寺”，而是清康熙帝御笔亲题的“云林禅寺”。这背后藏着一段流传三百余年的书画趣谈：清康熙二十八年，皇帝南巡莅临灵隐，应邀挥毫题写寺名。可繁体“靈”字笔画繁复，康熙落笔时将顶部的“雨”字头写得过于宽大，眼看下方再难容下其余部件，君臣一时颇为尴尬。千钧一发之际，身旁一位机敏的大臣悄悄在自己掌心写下“云林”二字暗暗示意。康熙心领神会，顺势将宽大的“雨”字头化作繁体“雲”字，一气呵成题下“云林禅寺”，既保全了天子颜面，又绝妙呼应了此间云雾缭绕的深山古林。步入殿内，迎面是笑口常开的弥勒与威严庄重的四大天王；请务必绕到中龛背后向北瞻仰，那里端立着灵隐寺极其珍贵的镇寺瑰宝——一尊历经八百余年沧桑的南宋香樟木雕韦陀菩萨像，甲胄流畅、眉目沉静，手持金刚杵静静守护着身后巍峨的大雄宝殿。",
+      "insider_fact_or_story_en": "Notice the posture of the Southern Song Weituo statue's hands and vajra pestle: holding the staff horizontally across his arms signals in traditional Chinese monastic etiquette that Lingyin is a large public monastery offering traveling monks lodging and meals.",
+      "family_kid_hook_en": "Look up at the big golden sign above the doorway—can you imagine a royal emperor starting to paint a really complicated Chinese character too big, then smoothly turning it into 'Cloud Forest' so nobody noticed?",
+      "photo_spot_tip_en": "Stand back in the stone courtyard near the twin stone pagodas flanking the entrance to frame the Hall of Heavenly Kings' sweeping double eaves beneath towering mountain evergreens.",
+      "applicability": {
+        "who": "All visitors entering Lingyin Temple's central architectural axis.",
+        "when": "Year-round; active monastic temple with quiet devotion throughout the day.",
+        "conditions": [
+          "Lingyin Temple entry is included within the free-admission Lingyin Feilaifeng Scenic Area (mandatory official real-name timed reservation required; zero third-party fees).",
+          "Photography is generally discouraged or restricted inside active worship halls; follow all posted monastic signs and keep voices low."
+        ],
+        "limitations": [
+          "As an active Buddhist monastery, dress respectfully, remove hats inside halls, and avoid stepping directly on raised wooden door thresholds.",
+          "Incense areas in the courtyard can become smoky during lunar festival days."
+        ]
+      },
+      "official_sources": [
+        "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+        "https://www.lingyinsi.org/",
+        "https://www.lingyinsi.org/list_246.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+          "publisher": "Hangzhou CPPCC Official City Release",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou municipal announcement implementing free admission with mandatory real-name timed reservation for Lingyin Feilaifeng Scenic Area effective December 1, 2025."
+        },
+        {
+          "url": "https://www.lingyinsi.org/",
+          "publisher": "Hangzhou Lingyin Temple Official Website",
+          "tier": "S1",
+          "excerpt": "Official monastic portal of Lingyin Temple detailing its Chan Buddhist architecture, halls, statues, and living religious heritage."
+        },
+        {
+          "url": "https://www.lingyinsi.org/list_246.html",
+          "publisher": "Hangzhou Lingyin Temple Official Website",
+          "tier": "S1",
+          "excerpt": "Official historical record of Indian monk Master Huili founding Lingyin Temple in 326 CE opposite Feilai Peak."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.lingyin_feilaifeng.07_mahavira_hall_shakyamuni",
+      "waypoint_id": "wp_hz_lf_07",
+      "tour_id": "tour_hz_lingyin_feilaifeng",
+      "domain": "audio_guides",
+      "subtopic": "monumental_wood_sculpture",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 7,
+      "place_id": "pl_hz_lingyin_feilaifeng",
+      "candidate_place_id": null,
+      "title_zh": "大雄宝殿：24.8米香樟木释迦牟尼与《五十三参》海岛悬塑",
+      "title_en": "Mahavira Hall: 24.8-Meter Shakyamuni & Islands of Guanyin",
+      "summary_zh": "仰望灵隐寺核心大雄宝殿，品鉴1956年24块香樟木精雕的24.8米释迦牟尼像与殿后150尊《五十三参》彩绘悬塑。",
+      "summary_en": "Inside Lingyin's soaring Mahavira Hall, study the 24.8-meter gilded camphor-wood Shakyamuni crafted in 1956 and the 150-figure 'Islands of Guanyin' polychrome sculpture wall behind the altar.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 118,
+      "walking_cue_zh": "拾级而上步入高逾三十三米的大雄宝殿，先静立前庭仰望金身释迦牟尼坐像，再绕行至大佛背面观赏整面《五十三参》海岛观音悬塑。",
+      "walking_cue_en": "Climb the stone terrace into the 33-meter-high Mahavira Hall, pausing first before the towering gilded Shakyamuni and then circling behind the altar to view the vast polychrome 'Islands of Guanyin' wall.",
+      "script_en": "Climb the broad granite staircase into the heart of Lingyin Temple and let your eyes travel up the soaring double-tiered roof of Mahavira Hall, rising more than thirty-three meters against the forested mountainside. Step gently across the tall threshold into the hushed, cedar-scented interior, and look upward. Towering before you is the largest seated wooden Buddha statue in China—a luminous gilded Shakyamuni rising an astonishing 24.8 meters from lotus base to radiant halo. Pause to appreciate the sheer sculptural mastery woven into this monumental presence. After the older Ming-Qing statue collapsed in 1949, Zhejiang's finest traditional woodcarvers joined professors and sculptors from the Zhejiang Academy of Fine Arts—today's China Academy of Art—to create this masterpiece in 1956. Rather than carving a single trunk, which could never reach such colossal scale, they fitted together twenty-four massive blocks of fragrant camphor wood, chosen for its natural resistance to southern humidity and insects, before coating the finished sculpture in radiant gold leaf. Notice the sculptor's optical genius: because viewers look sharply upward from the floor, Shakyamuni's head tilts ever so gently forward and his half-closed eyes angle downward, making his gaze feel intimately serene rather than distant. Now do not miss the astonishing secret hidden directly behind the giant throne. Walk calmly around the back of the main altar to confront a floor-to-ceiling polychrome diorama called the Fifty-Three Visits of Sudhana, or Islands of Guanyin. Across swirling waves and jagged peaks cascade roughly one hundred fifty hand-sculpted deities, dragons, attendants, and sages centering on a barefoot Guanyin standing gracefully atop a mythic sea creature—an unforgettable theatrical finale in clay and color before we climb to the upper halls.",
+      "script_zh": "顺着宽阔的石阶拾级而上，一座屋脊高逾三十三米的单层重檐巨殿巍然矗立在苍翠山色之间，这便是灵隐寺的核心——大雄宝殿。轻步跨过殿槛，幽深清凉的空间里，一尊高达二十四点八米的贴金释迦牟尼莲花坐像庄严映入眼帘，堪称中国现存最高的木雕坐佛。这尊巨像诞生于一九五六年：当时原清代大佛坍塌后，浙江传统木雕名匠与浙江美术学院也就是今天中国美术学院的雕塑家们携手攻关，精选二十四块硕大的芳香樟木巧妙拼榫雕琢而成——香樟木质地细密、天然防潮防蛀，最宜应对江南湿润气候。细品佛像比例，更能体会匠心独运：考虑到仰视角度，创作者将佛首略微前倾、眉目低垂，使人无论立于殿中何处，都能感到一份温和从容的凝望，而非压迫感。千万别在瞻仰完大佛后便匆匆离殿，请沿两侧缓步绕行至佛座背面，一座令人屏息的立体艺术世界正豁然展开：整面高墙是气势恢宏的《五十三参》海岛观音彩绘悬塑。波涛汹涌的礁石云雾间，赤足立于鳌头之上的观音菩萨手持净瓶杨柳，四周错落雕绘着约一百五十尊诸佛、龙王、仙人与善财童子像，人物衣袂飞动、色彩沉厚，堪称江南寺庙悬塑的璀璨巅峰。出殿后，继续沿中轴上行探访药师殿与济公禅韵。",
+      "insider_fact_or_story_en": "Notice the subtle hand gesture of Shakyamuni—fingers poised gracefully in the flower-holding mudra recalling the legendary Chan origin moment when the Buddha silently held up a single blossom and only disciple Mahakashyapa smiled in wordless understanding.",
+      "family_kid_hook_en": "Walk right behind the giant golden statue and look at the huge colorful wall sculpture—can you spot the barefoot figure standing atop a giant sea creature surrounded by swirling waves and clouds?",
+      "photo_spot_tip_en": "Step back onto the lower terrace beside the twin five-dynasty stone sutra pillars in the courtyard to photograph Mahavira Hall's sweeping eaves framed cleanly against North Peak's forest.",
+      "applicability": {
+        "who": "All Lingyin Temple visitors exploring the monastery's central architectural and sculptural heart.",
+        "when": "Year-round; interior illumination highlights the gilded camphor wood richly even on misty or rainy days.",
+        "conditions": [
+          "Entry is covered by the free official Lingyin Feilaifeng Scenic Area real-name timed reservation (zero third-party fees).",
+          "Respect posted no-photography rules inside the worship hall and maintain quiet decorum."
+        ],
+        "limitations": [
+          "The central courtyard becomes bustling during traditional Buddhist feast days and the first and fifteenth days of each lunar month.",
+          "Climbing the granite terrace steps requires moderate leg effort; side paths offer gentler slopes."
+        ]
+      },
+      "official_sources": [
+        "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+        "https://www.lingyinsi.org/",
+        "https://westlake.hangzhou.gov.cn/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+          "publisher": "Hangzhou CPPCC Official City Release",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou municipal announcement implementing free admission with mandatory real-name timed reservation for Lingyin Feilaifeng Scenic Area effective December 1, 2025."
+        },
+        {
+          "url": "https://www.lingyinsi.org/",
+          "publisher": "Hangzhou Lingyin Temple Official Website",
+          "tier": "S1",
+          "excerpt": "Official monastic portal of Lingyin Temple detailing its Chan Buddhist architecture, halls, statues, and living religious heritage."
+        },
+        {
+          "url": "https://westlake.hangzhou.gov.cn/",
+          "publisher": "Hangzhou West Lake Scenic Area Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official municipal stewardship portal for West Lake's free lakeshore heritage, historic monuments, and scenic conservation."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.lingyin_feilaifeng.08_medicine_hall_jigong_chan",
+      "waypoint_id": "wp_hz_lf_08",
+      "tour_id": "tour_hz_lingyin_feilaifeng",
+      "domain": "audio_guides",
+      "subtopic": "chan_five_mountains_legacy",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 8,
+      "place_id": "pl_hz_lingyin_feilaifeng",
+      "candidate_place_id": null,
+      "title_zh": "药师殿、济公殿与江南禅宗“五山十刹”格局",
+      "title_en": "Medicine Buddha Hall, Jigong & Chan's Five Mountains",
+      "summary_zh": "登临灵隐寺上院药师殿与济公殿，聆听南宋道济禅师济世风范，读懂灵隐如何位列江南五山十刹并泽被东亚禅林。",
+      "summary_en": "Ascend to Lingyin's upper courtyards—Hall of Medicine Buddha, Jigong Hall, and Five Hundred Arhats—tracing Monk Daoji's Chan spirit and the Southern Song Five Mountains legacy across East Asia.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 122,
+      "walking_cue_zh": "沿大雄宝殿后方石阶继续上行至药师殿前庭，随后向东侧院落探访济公殿与五百罗汉堂方向，回望层叠殿宇与林壑。",
+      "walking_cue_en": "Ascend the stone stairs behind Mahavira Hall to the Hall of Medicine Buddha, then continue toward the eastern courtyard housing Jigong Hall and the Five Hundred Arhats Hall.",
+      "script_en": "Continue climbing the mountain spine behind Mahavira Hall, where the courtyards grow quieter and tall ancient trees lean closer over slate-gray roofs. Directly ahead rises the Hall of Medicine Buddha, or Yaoshi Dian—completing Lingyin's traditional tri-axis architectural ascent with solemn gilded statues of Bhaisajyaguru, flanked by Sunlight and Moonlight Bodhisattvas and twelve richly sculpted guardian generals representing the twelve hours of the day in Buddhist cosmology. Step across to the neighboring eastern courtyard to meet one of Hangzhou's most endearing historical figures in the Hall of Jigong. Many visitors know Jigong from colorful novels and folk tales as a ragged, wine-sipping trickster monk carrying a tattered palm fan. Yet he was a real Southern Song Chan master named Daoji, who lived from 1130 to 1209 and took his monastic vows right here at Lingyin Temple before later moving to Jingci Temple near West Lake's southern shore. Beneath the playful folklore shines a profound Chan insight: spiritual compassion lives not in stiff prestige or spotless robes, but in walking fearlessly beside ordinary, struggling townspeople. Before finishing your climb, step onto the stone terrace and look across the cascading monastery roofs descending the valley. During the Southern Song dynasty, the imperial court designated Hangzhou and Zhejiang's premier Chan monasteries as the Five Mountains and Ten Monasteries—the pinnacle of Chinese Zen scholarship, architecture, calligraphy, and tea ceremony—with Lingyin holding an illustrious seat. Medieval Japanese monks voyaged across the East China Sea to study inside these wooded cloisters, carrying home architectural layouts, ink painting aesthetics, and monastic codes that inspired Kyoto and Kamakura's famous Gozan—Five Mountain—Zen temples. Take a final unhurried breath beneath the pines; you have walked through seventeen centuries of stone, wood, and quiet awakening.",
+      "script_zh": "沿着大雄宝殿后方的石阶继续向上攀登，游人脚步渐稀，古木枝叶在青瓦飞檐上交织出更深沉的清幽。迎面矗立的便是中轴第三重大殿——药师殿。殿内以庄严的佛教造像格局供奉东方净琉璃世界教主药师佛，日光、月光二菩萨侍立左右，两侧分列象征昼夜十二时辰的十二神将彩塑，在建筑礼制与空间层次上与前方的天王殿、大雄宝殿共同构成层层递进的山林伽蓝序列。向右拐入东侧清净院落，济公殿与五百罗汉堂便在眼前。提起济公，许多人脑海中会浮现出破帽破扇、诙谐不羁的民间传奇形象；其实历史上确有其人——他就是南宋高僧道济禅师，生于公元一一三零年，正是在灵隐寺剃度出家，晚年移锡南屏净慈寺。褪去戏说外衣，济公故事真正打动世人的，是禅宗不拘礼法表相、深入市井体恤百姓的赤子慈悲。站在上院平台回望层叠蜿蜒的殿宇屋脊，不妨记住灵隐在东亚文明史上的显赫坐标：南宋朝廷曾品定江南禅宗最高序列“五山十刹”，灵隐寺稳居前列。无数日本入宋求法僧远渡重洋来此参禅习礼，将这里的殿堂规制、点茶清规与水墨意趣带回京都与镰仓，直接孕育出影响深远的日本“五山禅林”。在松风梵音中，本次山谷禅行至此圆满收束。",
+      "insider_fact_or_story_en": "The Southern Song 'Five Mountains' monastic hierarchy centered around Hangzhou and Ningbo (including Lingyin, Jingci, and Jingshan) became the direct administrative and architectural model for Japan's medieval Gozan Zen temple system.",
+      "family_kid_hook_en": "Look around the carved murals inside Jigong Hall to spot the playful monk holding his famous tattered fan—why do you think people remembered a kind monk in patched clothes for over eight hundred years?",
+      "photo_spot_tip_en": "Turn around from the upper stone balustrade outside the Hall of Medicine Buddha to photograph the cascading rhythm of Mahavira Hall's gray tiled roofs framed by misty mountain treetops.",
+      "applicability": {
+        "who": "Visitors completing the full mountain-axis ascent of Lingyin Temple.",
+        "when": "Year-round; upper courtyards remain noticeably quieter than the lower entrance terrace throughout the day.",
+        "conditions": [
+          "Upper halls including Medicine Buddha Hall, Jigong Hall, and Five Hundred Arhats Hall are part of the free-admission Lingyin Feilaifeng Scenic Area (official real-name timed reservation required).",
+          "Optional onward hillside trails to Yongfu Temple and Taoguang Temple are also covered by the same free scenic-area reservation."
+        ],
+        "limitations": [
+          "Reaching the upper halls involves continuous stone stairways; pace yourself and rest on courtyard benches as needed.",
+          "Maintain quiet monastic etiquette and observe interior photography restrictions in every active hall."
+        ]
+      },
+      "official_sources": [
+        "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+        "https://www.lingyinsi.org/",
+        "https://whc.unesco.org/en/list/1334/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+          "publisher": "Hangzhou CPPCC Official City Release",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou municipal announcement implementing free admission with mandatory real-name timed reservation for Lingyin Feilaifeng Scenic Area effective December 1, 2025."
+        },
+        {
+          "url": "https://www.lingyinsi.org/",
+          "publisher": "Hangzhou Lingyin Temple Official Website",
+          "tier": "S1",
+          "excerpt": "Official monastic portal of Lingyin Temple detailing its Chan Buddhist architecture, halls, statues, and living religious heritage."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1334/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "West Lake Cultural Landscape of Hangzhou (inscribed 2011), celebrated for its Ten Poetically Named Scenic Places and East Asian garden influence."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.hefang_imperial_street.01_deshou_palace_ruins",
+      "waypoint_id": "wp_hz_hi_01",
+      "tour_id": "tour_hz_hefang_imperial_street",
+      "domain": "audio_guides",
+      "subtopic": "song_imperial_archaeology",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 1,
+      "place_id": "pl_hz_deshougong",
+      "candidate_place_id": null,
+      "title_zh": "南宋德寿宫遗址博物馆：赵构退位后的“北内”红墙与考古现场",
+      "title_en": "Deshou Palace Ruins Museum: Retired Emperor's Northern Palace",
+      "summary_zh": "探访南宋高宗赵构退位颐养的“北内”遗址，俯瞰玻璃步道下八百年前砖砌地基与重檐复建大殿的古今对话。",
+      "summary_en": "Explore retired Emperor Gaozong's Southern Song 'Northern Palace,' where subterranean 12th-century masonry foundations lie visible beneath glass walkways and restored Song timber architecture.",
+      "coordinates": {
+        "lat": 30.241,
+        "lng": 120.1685,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q122828532"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "抵达望江路与中河中路交汇处的南宋德寿宫遗址博物馆红墙外，入馆后优先步入重华宫遗址玻璃展区俯瞰地下考古发掘面。",
+      "walking_cue_en": "Arrive along the striking vermilion perimeter walls of Southern Song Deshou Palace Ruins Museum on Wangjiang Road; inside, head first to the subterranean glass walkways overlooking the excavated palace foundations.",
+      "script_en": "Stand before these long, velvety vermilion palace walls rising beside modern Hangzhou traffic, and feel eight and a half centuries fold open beneath your feet. You begin our Southern Song capital walk at Deshou Palace Ruins Museum—one of China's most illuminating urban archaeological museums. After the Song court moved south in the twelfth century and made Hangzhou—then Lin'an—its capital, the main imperial palace crowned Phoenix Hill to the southwest. Yet when Emperor Gaozong, Zhao Gou, abdicated in 1162 in favor of his adopted heir Emperor Xiaozong, he converted a former grand councilor's estate right here into a lavish retirement compound known as the Northern Palace. For twenty-five years, Gaozong lived here in cultivated leisure, followed later by Xiaozong, even crafting a miniature Small West Lake garden behind these walls so the retired emperor could enjoy water and hills at home. After the Southern Song fell, Deshou Palace vanished beneath dense city neighborhoods until decades of urban excavation uncovered its brick drainage culverts, rammed-earth terraces, and stone column plinths right in downtown Hangzhou. Opened in late 2022, the museum pulls off an architectural triumph: preserving the fragile twelfth-century trenches in situ beneath clear elevated walkways while raising a majestic Song-style hall directly overhead in mortise-and-tenon timber joinery without piercing the ruins below. Notice the restrained Song aesthetics—pale wood, crisp brackets, and serene celadon tones—so unlike heavier later palaces. Per official Shangcheng District policy effective August 21, 2026, individual visitors enjoy free walk-in admission with a valid passport or ID, closed Mondays except holidays. After touring the ruins, walk west toward Hangzhou Drum Tower.",
+      "script_zh": "站在望江路畔这面惊艳杭城的宫墙红影前，你已经叩响了八百多年前南宋临安皇城的大门。南宋德寿宫遗址博物馆，是杭州献给古都考古最动人的一座实景剧场。公元一一三八年南宋定都临安后，主皇宫大内坐落于城南凤凰山麓；一一六二年，宋高宗赵构禅位于养子宋孝宗，便将原秦桧旧邸扩建为太上皇颐养天年的离宫，史称“北内”德寿宫。赵构在此居住长达二十五年，后来的宋孝宗退位后亦居于此，宫中甚至依山凿池，引水造出微缩版“小西湖”，尽显南宋皇家园林的极简风雅。然而朝代更迭之后，繁华宫阙深埋于现代闹市地层之下，直到考古学者历经数十年精细发掘，才让南宋砖砌排水沟渠、夯土台基与磉墩遗迹重见天日。二零二二年底开馆的遗址博物馆，巧妙采用原址保护与原貌标识相结合的理念：下方保留真实发掘现场，游人可沿玻璃栈道低头俯瞰八百年前的宋代宫基；上方以传统榫卯木构凌空复建重华宫正殿，素雅斗拱与清润青瓷意韵完美诠释了宋代美学。根据上城区自二零二六年八月二十一日起施行的官方公告，个人游客持本人有效身份证件或护照即可免预约免费入馆，逢周一闭馆、法定节假日另行公告。参观完毕后，请向西步向鼓楼城阙。",
+      "insider_fact_or_story_en": "Unlike Ming and Qing imperial architecture dominated by gleaming yellow roof tiles and dense red-and-gold lacquer, Southern Song palace design celebrated understated natural timber, muted celadon-gray tiles, and serene scholarly proportion.",
+      "family_kid_hook_en": "Look straight down through the glass viewing panels inside the excavation hall—can you trace the 800-year-old clay brick water pipes and square stone column bases buried under modern downtown Hangzhou?",
+      "photo_spot_tip_en": "Step along the sunlit southern perimeter wall outside the museum in morning or mid-afternoon light to frame dappled bamboo shadows dancing across the signature Song vermilion plaster.",
+      "applicability": {
+        "who": "History, architecture, and archaeology enthusiasts starting the Lin'an heritage walk.",
+        "when": "Tuesday through Sunday year-round; closed Mondays except statutory holidays per official notices.",
+        "conditions": [
+          "Per official Shangcheng District policy effective August 21, 2026, individual visitors enjoy FREE walk-in admission with a valid ID or passport (groups require advance booking).",
+          "Admission registration is NOT handled through third-party agencies and is NOT included in this audio guide."
+        ],
+        "limitations": [
+          "Closed on Mondays (except statutory holidays); confirm holiday schedule updates on official municipal channels before visiting.",
+          "Photography without flash is permitted in public gallery zones; never lean over glass ruin barriers."
+        ]
+      },
+      "official_sources": [
+        "https://www.ehangzhou.gov.cn/2023-12/01/c_287967.htm",
+        "https://www.hzsc.com.cn/content/content_9923410.html",
+        "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ehangzhou.gov.cn/2023-12/01/c_287967.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official guide to Southern Song Deshou Palace Ruins Museum, presenting retired Emperor Gaozong's Northern Palace ruins and Song architecture."
+        },
+        {
+          "url": "https://www.hzsc.com.cn/content/content_9923410.html",
+          "publisher": "Shangcheng District Official News Portal",
+          "tier": "S1",
+          "excerpt": "Official notice confirming free individual walk-in admission with valid ID or passport at Southern Song Deshou Palace Ruins Museum effective August 21, 2026 (closed Mondays except holidays)."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official cultural overview of Hefang Street and Southern Song Imperial Street, tracing Hangzhou's historic commercial axis at the foot of Wushan Hill."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.hefang_imperial_street.02_drum_tower_linan_axis",
+      "waypoint_id": "wp_hz_hi_02",
+      "tour_id": "tour_hz_hefang_imperial_street",
+      "domain": "audio_guides",
+      "subtopic": "medieval_capital_geography",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 2,
+      "place_id": null,
+      "candidate_place_id": "pl_hz_nansong_yujie",
+      "title_zh": "鼓楼城阙：南宋临安皇城北界与天街起点",
+      "title_en": "Hangzhou Drum Tower: Hinge of Imperial Lin'an",
+      "summary_zh": "立于中山南路与南宋御街交界的鼓楼城门下，俯察南宋临安南宫北市的都城格局与晨钟暮鼓的古都节律。",
+      "summary_en": "Standing beneath Hangzhou Drum Tower, read the spatial geography of medieval Lin'an—imperial palace rising south toward Phoenix Hill, bustling million-strong city stretching north.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "从德寿宫西行至中山南路鼓楼广场，停步于厚重青砖城台与重檐歇山木楼正下方，先回望南侧，再面向北侧南宋御街。",
+      "walking_cue_en": "Walk west from Deshou Palace to Drum Tower Square, pausing right before the massive brick archway topped by a double-eaved Song-style timber gatehouse looking north along Imperial Street.",
+      "script_en": "Pause right beneath the deep brick vault of Hangzhou Drum Tower, crowned overhead by sweeping Song-style upturned timber eaves, and let yourself read the invisible blueprint of medieval China's wealthiest capital. Historically known as Chaotian Gate and later Zhenhai Tower, this fortified threshold marks one of the sharpest urban dividing lines in Hangzhou's past. Imagine standing on this very spot in the year 1200, when Lin'an pulsed with more than a million residents—making it among the largest, most cosmopolitan metropolises on earth. Turn your gaze southward behind you: in Southern Song times, that direction led swiftly into the walled Imperial City climbing the forested slopes of Phoenix Hill, packed with ministries, palace guards, and ceremonial courtyards. Now face north through the arched passageway: stretching straight ahead for roughly four kilometers ran the grand Imperial Street, plunging directly into Hangzhou's humming world of silk Guilds, tea houses, bookstalls, canal wharves, and lantern-lit markets. Drum Tower sat right at that civic hinge—part ceremonial threshold, part urban clocktower. In traditional Chinese walled cities, heavy drums booming from towers like this signaled dusk while bronze bells announced dawn, governing city gates and nightly curfews. Yet Southern Song Hangzhou famously shattered the rigid medieval curfew system of earlier Tang capitals: even after the evening drum rolled across Wushan Hill, lanterns stayed glowing and noodle sellers called out past midnight along the avenue ahead. Step right through the vaulted arch now as we walk straight onto the archaeological spine of Southern Song Imperial Street.",
+      "script_zh": "走到中山南路北端的鼓楼广场，仰望眼前青砖城台之上飞檐舒展的重檐木构城楼，你正立于南宋临安城最具地理分量的中轴枢纽。这座历史悠久的城阙古称朝天门，亦曾名镇海楼，宛如一把钥匙，瞬间打开八百年前大宋都城的空间版图。试着把时钟拨回公元一千两百年左右的繁华临安——当时这座人口逾百万的国际大都会，呈现出极为清晰的“南宫北市”格局。此刻背对你南侧的方向，昔日正是依凤凰山麓而建的南宋皇城禁苑与三省六部官署；而正对你北侧、穿过门洞一路笔直延伸的四公里通衢，便是商贾云集、百业兴旺的临安核心商业区。在古代中国都城制度里，鼓楼与钟楼共同掌控着全城的作息脉搏，“晨钟暮鼓”曾是启闭坊门与宵禁的严令。然而到了开放繁荣的南宋杭州，唐代坊市宵禁早已被彻底打破：即便暮鼓声从城楼上滚滚掠过吴山脚下，北面的御街与夜市依旧灯火通明、丝竹彻夜，茶肆酒楼、书铺瓦舍人声鼎沸，织就了古代世界罕见的昼夜不息之城。现在，请穿过深邃的砖石拱洞，踏上脚下沉睡着千年历史地层的南宋御街。",
+      "insider_fact_or_story_en": "Drum Tower's current Song-style timber superstructure was carefully rebuilt atop the historic gate site at the foot of Wushan Hill in 2001 to restore the iconic southern visual anchor of Zhongshan Road.",
+      "family_kid_hook_en": "Step inside the wide brick archway and clap softly once—can you imagine huge ceremonial drums booming from the wooden loft right above your head to tell the whole medieval city that evening had arrived?",
+      "photo_spot_tip_en": "Stand roughly thirty paces north of the arch on Imperial Street looking south to frame Drum Tower's curved eaves neatly between rows of historic timber shopfronts and hanging street lanterns.",
+      "applicability": {
+        "who": "All walkers exploring the transition from Southern Song Deshou Palace into the Hefang and Imperial Street historic district.",
+        "when": "Year-round; warm architectural uplighting makes the gatehouse especially dramatic after dusk.",
+        "conditions": [
+          "Drum Tower Square and the pedestrian passage beneath the arch are open free of charge.",
+          "Optional admission to small interior displays inside the tower loft, when open, is separate and NOT included in this audio guide."
+        ],
+        "limitations": [
+          "The open plaza immediately around Drum Tower sees steady foot traffic and occasional local cultural performances.",
+          "Watch for turning local service vehicles on cross-streets bordering the pedestrianized avenue."
+        ]
+      },
+      "official_sources": [
+        "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+        "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm",
+        "https://www.ehangzhou.gov.cn/2023-12/01/c_287967.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official cultural overview of Hefang Street and Southern Song Imperial Street, tracing Hangzhou's historic commercial axis at the foot of Wushan Hill."
+        },
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm",
+          "publisher": "Hangzhou Official Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou cultural feature tracing Qinghefang's transformation from Southern Song Lin'an markets to historic late-Qing architecture and craft lanes."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2023-12/01/c_287967.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official guide to Southern Song Deshou Palace Ruins Museum, presenting retired Emperor Gaozong's Northern Palace ruins and Song architecture."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.hefang_imperial_street.03_imperial_street_strata",
+      "waypoint_id": "wp_hz_hi_03",
+      "tour_id": "tour_hz_hefang_imperial_street",
+      "domain": "audio_guides",
+      "subtopic": "urban_strata_preservation",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 3,
+      "place_id": null,
+      "candidate_place_id": "pl_hz_nansong_yujie",
+      "title_zh": "南宋御街遗址与王澍的“活态历史街区”保护",
+      "title_en": "Southern Song Imperial Street Strata & Wang Shu's Renewal",
+      "summary_zh": "漫步中山中路南宋御街，低头凝视玻璃坑内宋元明清叠压路基，品读建筑大师王澍拒绝推倒重来的活态街区保护智慧。",
+      "summary_en": "Walk Zhongshan Middle Road over glass-covered archaeological pits showing stacked Song-to-Qing roadbeds and discover Pritzker laureate Wang Shu's sensitive 'living street' preservation.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 115,
+      "walking_cue_zh": "穿过鼓楼沿中山中路向北缓行约两百米，在路面嵌入的南宋御街遗址玻璃展示坑与穿街水渠旁停步细观。",
+      "walking_cue_en": "Walk roughly two hundred meters north from Drum Tower along pedestrianized Zhongshan Middle Road, pausing beside the sunken glass-covered archaeological roadbed pits and the gentle open water channel.",
+      "script_en": "Look straight down at the ground beside your shoes as you walk north from Drum Tower, and prepare to look straight through nine centuries of urban time. Set flush into the paving of Zhongshan Middle Road are glass-covered archaeological viewing pits revealing the genuine, undisturbed roadbeds of Southern Song Imperial Street—known in Song records as Tianjie, the Heavenly Avenue. Over eight hundred years ago, Hangzhou's emperors rode along this very ceremonial corridor four times a year to offer ancestral rites at Jingling Palace, gliding over more than ten thousand meticulously laid fragrant stone slabs and edge-set Song bricks. Look closely inside the pit walls: stacked like geological strata sit Southern Song brick pavements at the bottom, followed layer upon layer by Yuan, Ming, Qing, and early twentieth-century street foundations and stone drainage ditches. Astonishingly, across nearly nine hundred years of dynasties, fires, and modernization, Hangzhou's central street barely shifted an inch. Now lift your eyes from the excavation pit and look along both sides of the avenue. Instead of a sterile, uniform theme park, you see an authentic architectural chorus: dark late-Qing timber shopfronts standing shoulder-to-shoulder beside 1920s Art Deco brick banks, Republican-era merchant arcades, narrow residential alleys, and a slender open stone water channel winding past your feet. That sensitive restraint bears the signature of Hangzhou architect Wang Shu, winner of the 2012 Pritzker Architecture Prize, who led the conceptual revitalization of Imperial Street—insisting on preserving living neighborhood memory and echoing the historic canal system connected to the UNESCO-listed Grand Canal. Just ahead at the crossroads with Hefang Street and Dajing Alley awaits one of late-Qing China's finest merchant guildhalls.",
+      "script_zh": "穿过鼓楼向北漫步约两百米，请务必放慢脚步，低头凝视嵌在中山中路路面上的几处玻璃考古展示坑。透过明净的玻璃，你能一眼看穿将近九百年的杭城地层史。八百多年前，这里便是南宋临安的仪仗中轴“天街”——每逢四季祭祖大典，皇帝御驾从皇城出发，沿这条由万余块香糕砖与青石铺就的御道一路北行，两侧商铺林立、旌旗蔽日。细看展示坑剖面，最深处保留着整齐的南宋香糕砖路基与排水暗渠，其上清晰叠压着元、明、清乃至民国时期的石板路层，证明近九个世纪里，杭州的老城商业中轴从未偏移过半步。现在请抬起头环顾街道两侧：这里没有千篇一律的仿古造景，晚清黛瓦木楼与二十世纪二十年代的民国砖雕洋楼、银行旧址比邻共生，街心还蜿蜒流淌着一道清澈的亲水明渠，遥相呼应着与世界文化遗产中国大运河血脉相连的古杭水系。这份克制而深情的城市更新，出自二零一二年普利兹克建筑奖得主王澍团队的总体构想——他们拒绝大拆大建，坚持将御街守护为有居民、有烟火、有时间厚度的“活态历史街区”。顺着水声行至前方路口，一座晚清徽派商号建筑正静立街角。",
+      "insider_fact_or_story_en": "The narrow edge-laid Song bricks visible in the glass pits were prized by imperial road engineers because setting slender clay bricks vertically on edge distributed heavy carriage weight far better than flat paving tiles.",
+      "family_kid_hook_en": "Peer right down through the thick glass window set into the street—can you count the stacked layers of older and older roads buried beneath your sneakers like layers of a giant history cake?",
+      "photo_spot_tip_en": "Kneel slightly beside the shallow flowing stone stream in late afternoon light to capture reflections of contrasting Qing eaves and Republican brick facades shimmering in the water.",
+      "applicability": {
+        "who": "Architecture, urban planning, and history lovers exploring Hangzhou's historic north-south spine.",
+        "when": "Year-round; weekday mornings allow unhurried study of the glass archaeological pits without glare or crowds.",
+        "conditions": [
+          "Southern Song Imperial Street and its roadside glass archaeological display pits are open free of charge.",
+          "Specialty shops and cafes lining the street operate independently and are not endorsed or included in this audio guide."
+        ],
+        "limitations": [
+          "Direct midday sun can reflect off the horizontal glass covers over the excavation pits; viewing from a slight angle helps clarify the Song bricks below.",
+          "Watch your footing along the low edges of the open central water channel, especially after dusk."
+        ]
+      },
+      "official_sources": [
+        "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+        "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm",
+        "https://whc.unesco.org/en/list/1443/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official cultural overview of Hefang Street and Southern Song Imperial Street, tracing Hangzhou's historic commercial axis at the foot of Wushan Hill."
+        },
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm",
+          "publisher": "Hangzhou Official Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou cultural feature tracing Qinghefang's transformation from Southern Song Lin'an markets to historic late-Qing architecture and craft lanes."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1443/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "The Grand Canal (inscribed 2014), terminating in Hangzhou and sustaining imperial urban commerce and cultural exchange across centuries."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.hefang_imperial_street.04_hu_qing_yu_tang_ethics",
+      "waypoint_id": "wp_hz_hi_04",
+      "tour_id": "tour_hz_hefang_imperial_street",
+      "domain": "audio_guides",
+      "subtopic": "late_qing_guild_architecture",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 4,
+      "place_id": null,
+      "candidate_place_id": "pl_hz_hefangjie",
+      "title_zh": "胡庆余堂古建与“戒欺”商业伦理史",
+      "title_en": "Hu Qing Yu Tang: 1874 Architecture & Commercial Ethics",
+      "summary_zh": "走进1874年徽派商业古建瑰宝胡庆余堂，聚焦晚清徽商胡雪岩建筑匠艺与面向员工高悬的“戒欺”诚信商道史。",
+      "summary_en": "Explore Hu Qing Yu Tang's 1874 Huizhou-style guildhall architecture and the celebrated 'Jie Bu Qi' (Never Deceive) commercial ethics plaque commissioned by late-Qing financier Hu Xueyan.",
+      "coordinates": {
+        "lat": 30.24218,
+        "lng": 120.16426,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q5924742"
+      },
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 121,
+      "walking_cue_zh": "行至河坊街与大井巷交汇处的胡庆余堂古建门楼前，先仰观高耸的白色马头墙与巨幅砖匾，再步入营业大厅内抬头回望门楣上的“戒欺”匾额。",
+      "walking_cue_en": "Pause outside the towering whitewashed gables and grand brick sign wall of Hu Qing Yu Tang at the corner of Hefang Street and Dajing Alley, then step inside the historic main timber hall and look back above the doorway.",
+      "script_en": "Turn the corner where Imperial Street meets Dajing Alley and look up at one of the most commanding architectural silhouettes in old Hangzhou: towering whitewashed firewall gables framing bold black calligraphy across a massive brick facade. Welcome to Hu Qing Yu Tang, founded in 1874 by the legendary late-Qing merchant financier and philanthropist Hu Xueyan—and preserved today as a National Major Historical and Cultural Site celebrating late-Qing commercial architecture and guild ethics. Notice right away how Hu Xueyan blended southern regional craftsmanship with unmistakable prestige. Drawing master carpenters and stonemasons from his ancestral Huizhou homeland, he shaped the sprawling hillside compound like a resting crane nestled against the northern slope of Wushan Hill. Step quietly into the lofty main timber hall and take in the architectural craft surrounding you: tall dark wooden columns rising toward skylit clerestory bays, intricately carved lattice screens, gilded wooden counter plaques, and cool stone flagstones engineered to keep summer heat at bay. Now do the one thing every seasoned museum curator tells visitors to do before leaving this hall: turn right around and look up above the entrance door you just walked through. Hanging high on the interior beam is a dark lacquered plaque bearing two bold characters—Jie Bu Qi, or Never Deceive—paired with Hu Xueyan's 1874 essay on merchant integrity. Notice why it hangs facing inward rather than outward toward pedestrians in the street: Hu Xueyan never treated honesty as an advertising slogan for passersby. He placed it directly before the eyes of his own clerks, apprentices, and managers every morning as a permanent discipline of honest trade and careful craftsmanship. Leaving this remarkable monument of architectural craft and business ethics behind, step out onto bustling Hefang Street.",
+      "script_zh": "拐入河坊街与大井巷交汇处，一面高耸挺拔的白墙黑字徽派封火墙立刻攫住你的视线——这里便是创建于清同治十三年，也就是公元一八七四年的全国重点文物保护单位胡庆余堂古建筑群。今天我们以建筑史与商业史策展人的目光，细细品读这座晚清商号留给后世的建筑匠心与商道伦理。创办人胡雪岩是晚清极负盛名的徽商巨贾与实业家，他广延徽州与浙东能工巧匠，依吴山北麓地势构筑起一座形似卧鹤的宏大合院。步入挑高宽敞的古建大厅，抬头可见精美的木雕牛腿、镂空花格门窗、高窗采光天井与历经百余年依然温润的楠杉木梁柱，完美展现了晚清江南顶级商业会馆的空间排场与工艺水准。不过，整座大厅最值得驻足品读的文物，藏在你刚刚跨进来的门楣内侧——请转身回望，一块漆金大匾赫然高悬，上书胡雪岩亲拟的“戒欺”二字与长篇铭文。耐人寻味的是，这块匾额并不朝向街外行人炫耀，而是面向柜台内的掌柜与学徒悬挂。它时刻提醒着每一位从业者：诚信并非招徕顾客的广告口号，而是商号立身百年的内在操守。这份超越时代的商业伦理与建筑美学，正是胡庆余堂最珍贵的文化遗产。走出雕花大门，前方便是热闹非凡的河坊街。",
+      "insider_fact_or_story_en": "Hu Xueyan's 1874 architectural blueprint cleverly harnessed natural convection: high clerestory openings beneath the steeply pitched Huizhou roofs draw warm air upward while shaded stone courtyards pull cool drafts down from Wushan Hill.",
+      "family_kid_hook_en": "Step inside the grand old wooden hall, then turn completely around and look up above the entrance door—can you spot the big dark plaque hung backward on purpose so the workers saw its honesty rule every day?",
+      "photo_spot_tip_en": "Stand slightly across Dajing Alley looking diagonally upward to frame the dramatic stepped white horse-head firewall and giant black painted wall calligraphy against the sky.",
+      "applicability": {
+        "who": "Architecture, commercial history, and cultural heritage travelers visiting Qinghefang.",
+        "when": "Year-round; the main historic architectural hall is open during regular daytime hours.",
+        "conditions": [
+          "Entering the historic main architectural hall to view its 1874 timber structure and 'Jie Bu Qi' plaque is free; optional admission to the separate heritage museum galleries inside is NOT included in this audio guide.",
+          "This audio stop focuses strictly on 1874 Huizhou architectural craft and commercial integrity history as a cultural monument."
+        ],
+        "limitations": [
+          "Respect the working historical premises; avoid blocking counter aisles and follow posted photography etiquette inside wooden hall spaces.",
+          "Narrow steps connect upper courtyard wings built along the natural incline of Wushan Hill."
+        ]
+      },
+      "official_sources": [
+        "https://www.hzarchives.org.cn/info/6880",
+        "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+        "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hzarchives.org.cn/info/6880",
+          "publisher": "Hangzhou Municipal Archives",
+          "tier": "S1",
+          "excerpt": "Hangzhou Municipal Archives record of historic time-honored merchant guilds, architectural heritage, and traditional craftsmanship in old Hangzhou."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official cultural overview of Hefang Street and Southern Song Imperial Street, tracing Hangzhou's historic commercial axis at the foot of Wushan Hill."
+        },
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm",
+          "publisher": "Hangzhou Official Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou cultural feature tracing Qinghefang's transformation from Southern Song Lin'an markets to historic late-Qing architecture and craft lanes."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.hefang_imperial_street.05_hefang_thirty_li_markets",
+      "waypoint_id": "wp_hz_hi_05",
+      "tour_id": "tour_hz_hefang_imperial_street",
+      "domain": "audio_guides",
+      "subtopic": "song_commercial_urbanism",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 5,
+      "place_id": null,
+      "candidate_place_id": "pl_hz_hefangjie",
+      "title_zh": "河坊街：从南宋“三十里楼台”瓦肆勾栏到清末民初商肆",
+      "title_en": "Hefang Street: Lin'an's Night Markets & Qing Shopfronts",
+      "summary_zh": "穿行清河坊核心街段，重现南宋《梦粱录》笔下瓦肆勾栏与通宵夜市，并辨识清末民初排门板木构商肆肌理。",
+      "summary_en": "Stroll the crossroads of Hefang Street, recalling Southern Song Lin'an's bustling wasi entertainment quarters and lantern-lit night markets beside late-Qing folding-shutter shopfronts.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "步入宽阔的青石板河坊街商业步行段，向西缓行，抬头观察两侧二层黑瓦木构商铺的排门板、雕花飞檐与招幌幡旗。",
+      "walking_cue_en": "Step onto the wide flagstone promenade of Hefang Street heading west, scanning the second-floor carved timber galleries, folding wooden shutter doors, and fluttering silk shop banners overhead.",
+      "script_en": "Step out onto the broad gray flagstones of Hefang Street and let the lively human chorus wrap around you—clinking teacups, sizzling snacks, rustling silk banners, and strolling crowds moving beneath rows of dark-tiled timber eaves. It is easy to see Hefang Street merely as a spirited modern pedestrian market, yet you are walking across nearly nine unbroken centuries of urban commerce. During the Southern Song dynasty, this neighborhood—then anchored around Qinghefang—sat right at the pulse of imperial Lin'an, fed by cargo barges arriving at the southern terminus of the UNESCO-listed Grand Canal. Silk from Huzhou, celadon porcelain from Longquan, fine paper, printed books, fragrant teas, and coastal seafood converged right here at the foot of Wushan Hill. Thirteenth-century chronicles like Mengliang Lu and Wulin Jiushi describe the city's avenue as thirty li of painted balconies and pavilions, punctuated by roaring entertainment precincts called wasi and goulan—packed wooden theaters where storytellers, shadow-puppet masters, balladeers, and acrobats performed late into the evening for merchants, artisans, and off-duty scholars alike. Even Marco Polo, visiting shortly after the Song era, marveled at the dazzling abundance of Hangzhou's paved markets and guild streets. Look above the busy ground-floor shopfronts today to spot the enduring architectural DNA of late-Qing and early-Republican Jiangnan commerce: removable wooden folding shutter panels that open an entire storefront to the street each morning, second-floor lattice windows overhanging the lane to shelter shoppers from rain, and vertical gilded signboards catching the breeze. Keep strolling west along the flagstones toward one of Hangzhou's most celebrated craft landmarks—Wangxingji Fan Workshop.",
+      "script_zh": "步入青石板铺就的河坊街主街，茶香、吆喝声与木构屋檐下轻舞的布幌瞬间将你包裹。千万别以为这里只是一条热闹的当代步行街——脚下这片以“清河坊”为核心的街区，已连续跳动了近九百年的商业脉搏。南宋定都临安之时，借由世界文化遗产中国大运河南端的漕运之便，湖丝、龙泉青瓷、宣纸雕版、名茶与南北百货源源不断汇集于吴山脚下。南宋笔记《梦粱录》与《武林旧事》曾深情描绘此处“三十里楼台”的盛景：街巷间密布着名为“瓦肆”与“勾栏”的市民演艺场，说书、皮影、傀儡戏与百戏杂耍日夜不停，商贩、士子与手艺人摩肩接踵，夜市的灯火一直映照到三更以后。这种罕见的繁华，甚至让宋元之交到访的马可·波罗赞叹杭州为“天城”。此刻不妨把视线从喧闹的一层橱窗轻轻抬高，细品清末民初江南商肆的经典建筑肌理：清晨逐块卸下、暮色合拢的传统“排门板”木门，二楼微微挑出以遮风挡雨的雕花花格窗，以及迎风轻摆的漆金竖匾与布招，一砖一木至今仍守着江南水乡老商道的尺度与节奏。继续向西漫步片刻，誉满江南的杭州“三绝”之一——王星记扇庄就在前方。",
+      "insider_fact_or_story_en": "The neighborhood name Qinghefang originally honored Southern Song general Zhang Jun, who held the noble title Prince of Qinghe and maintained his grand residence right beside this bustling market square.",
+      "family_kid_hook_en": "Look straight up above the busy ground-floor stores—can you spot how the wooden upstairs windows have carved snowflake and lattice patterns instead of plain glass rectangles?",
+      "photo_spot_tip_en": "Arrive in the early morning or just after sunset when glowing red-and-gold lanterns illuminate the carved timber balconies and reflect cleanly along freshly washed or rain-dampened flagstones.",
+      "applicability": {
+        "who": "All travelers experiencing Hangzhou's historic pedestrian street life and Song-to-Qing commercial heritage.",
+        "when": "Year-round; lively morning craft browsing transitions into colorful lantern-lit evening strolls.",
+        "conditions": [
+          "Hefang Street is a completely free open-air historic pedestrian promenade.",
+          "Any snacks, tea, or crafts purchased along the street are optional and NOT included in this audio guide."
+        ],
+        "limitations": [
+          "Foot traffic peaks on weekend evenings and holidays; keep personal belongings secure in bustling stretches.",
+          "Remember that authentic time-honored guild workshops sit alongside modern souvenir stalls—look for municipal heritage plaques."
+        ]
+      },
+      "official_sources": [
+        "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+        "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm",
+        "https://whc.unesco.org/en/list/1443/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official cultural overview of Hefang Street and Southern Song Imperial Street, tracing Hangzhou's historic commercial axis at the foot of Wushan Hill."
+        },
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm",
+          "publisher": "Hangzhou Official Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou cultural feature tracing Qinghefang's transformation from Southern Song Lin'an markets to historic late-Qing architecture and craft lanes."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1443/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "The Grand Canal (inscribed 2014), terminating in Hangzhou and sustaining imperial urban commerce and cultural exchange across centuries."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.hefang_imperial_street.06_wangxingji_fan_craft",
+      "waypoint_id": "wp_hz_hi_06",
+      "tour_id": "tour_hz_hefang_imperial_street",
+      "domain": "audio_guides",
+      "subtopic": "intangible_heritage_craft",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 6,
+      "place_id": "pl_hz_wangxingji_hefang",
+      "candidate_place_id": null,
+      "title_zh": "王星记扇庄：黑纸扇86道工序与杭扇非遗技艺",
+      "title_en": "Wangxingji Fan Workshop: 86 Steps of Black Paper Fans",
+      "summary_zh": "探访始创于1875年的王星记扇庄，揭秘耐晒防雨的86道黑纸扇柿漆古法、檀香拉花工艺与“杭产三绝”美誉。",
+      "summary_en": "Visit Wangxingji, founded in 1875 and honored as a National Intangible Cultural Heritage craft bearer, uncovering the 86 hand-crafted steps of persimmon-lacquered black paper fans and sandalwood fretwork.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "沿河坊街西行至王星记扇庄门前停步，入内细观展柜中乌亮挺括的黑纸扇、镂空檀香扇与手工书画折扇。",
+      "walking_cue_en": "Pause outside the traditional wooden storefront of Wangxingji Fan Workshop on Hefang Street, stepping inside to inspect displays of glossy black paper fans, lacy sandalwood fans, and painted silk folding fans.",
+      "script_en": "Pause outside this venerable wooden storefront and admire a deceptively humble object that Hangzhou elevated into fine art: the Chinese folding fan. Welcome to Wangxingji, founded right here in Hangzhou in 1875 by master fan maker Wang Xingzhai and his wife Chen Ying, and celebrated alongside Hangzhou silk and Longjing tea as one of the city's historic Three Crafts. In Jiangnan's long scholarly tradition, a folding fan was far more than a breeze maker on humid July afternoons—it served as a portable pocket gallery where poets exchanged calligraphy, painters sketched misty West Lake hills, and subtle elegance spoke volumes without a word. Look inside the showcase for Wangxingji's undisputed signature invention, inscribed as Chinese National Intangible Cultural Heritage: the lustrous Black Paper Fan. Do not let its understated matte sheen fool you—crafting a single authentic black paper fan demands eighty-six meticulous manual steps. Artisans split seasoned mountain bamboo into springy ribs, laminate handmade mulberry-bark paper from Zhejiang hills, and brush layer upon layer of fermented green-persimmon lacquer onto the surface before drying and burnishing. That natural persimmon coating makes the fan extraordinarily tough—resisting both blistering summer sun and sudden Jiangnan rain showers, inspiring the admiring local saying: one black paper fan equals half an umbrella. Next to those bold dark fans, examine the ethereal sandalwood fans—pierced by tiny hand-guided fretsaws into gossamer floral lacework and shaded with delicate hot-iron pyrography so light dances right through the scented wood. Step outside and slip just south off Hefang Street into the quiet stone curve of Dajing Alley.",
+      "script_zh": "在河坊街西段这座古色古香的字号门前停步，你即将近距离触摸“杭产三绝”之一——与杭州丝绸、西湖龙井齐名的杭扇非遗技艺。王星记扇庄始创于清光绪元年，也就是公元一八七五年，由制扇名匠王星斋与妻子陈英联手创立。在江南文人的日常生活里，折扇绝不仅是夏日纳凉器物，更是可以收入袖中的微型美术馆，题诗作画、雅集互赠，方寸之间尽显风雅。步入展厅，最值得细看的是列入国家级非物质文化遗产名录的王星记镇店名产——黑纸扇。别看它色泽乌沉低调，一把正宗黑纸扇竟要历经整整八十六道纯手工工序：精选山间老竹劈骨打磨，裱糊韧性极佳的浙产桑皮纸，再以天然青柿榨取的柿漆反复刷涂、晾晒与揉光。正是这层古法柿漆，赋予了黑纸扇日晒不翘、雨淋不烂的惊人韧性，杭州民间至今流传着“一把扇子半把伞”的赞誉。再移步观赏旁边精巧绝伦的檀香扇：匠人以细如发丝的钢锯在薄木片上拉出繁复镂空花纹，再以电烙铁“烫花”晕染出山水花鸟，迎光展开时木香清幽暗溢、玲珑剔透，令人叹为观止。走出扇庄，不妨向南拐入清幽的大井巷，探寻更深沉的杭城老匠脉。",
+      "insider_fact_or_story_en": "Wangxingji's mastery earned international acclaim early on—its exquisite fans captured gold prizes at the 1929 West Lake Exposition in Hangzhou, cementing the brand's fame far beyond Zhejiang.",
+      "family_kid_hook_en": "Look closely at the super-thin wooden fans in the glass case—can you see tiny lacy shapes cut right through the wood without snapping a single delicate rib?",
+      "photo_spot_tip_en": "Photograph the glowing wall of open painted and gold-flecked folding fans arranged like overlapping rainbows against dark wooden shelving inside the exhibition area.",
+      "applicability": {
+        "who": "Craft enthusiasts and cultural travelers interested in Chinese National Intangible Cultural Heritage.",
+        "when": "Year-round; daytime visiting hours allow clear inspection of fan craftsmanship displays.",
+        "conditions": [
+          "Browsing the historic craft showroom is free; optional fan purchases or hands-on fan-painting workshops are separate and NOT included in this audio guide.",
+          "Follow posted showroom etiquette and avoid touching delicate display specimens without staff permission."
+        ],
+        "limitations": [
+          "Custom hand-carved sandalwood and museum-grade calligraphy fans are fragile collectibles rather than casual everyday souvenirs.",
+          "Workshop demonstration schedules vary by day; inquire politely inside if artisans are demonstrating."
+        ]
+      },
+      "official_sources": [
+        "https://ywhz.hangzhou.com.cn/gmwy/content/content_6219849.htm",
+        "https://www.hzarchives.org.cn/info/6880",
+        "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://ywhz.hangzhou.com.cn/gmwy/content/content_6219849.htm",
+          "publisher": "Hangzhou Municipal Intangible Heritage Archive",
+          "tier": "S1",
+          "excerpt": "Official intangible cultural heritage archive detailing Wangxingji's 1875 founding and the 86 hand-crafted processes behind Hangzhou black paper fans."
+        },
+        {
+          "url": "https://www.hzarchives.org.cn/info/6880",
+          "publisher": "Hangzhou Municipal Archives",
+          "tier": "S1",
+          "excerpt": "Hangzhou Municipal Archives record of historic time-honored merchant guilds, architectural heritage, and traditional craftsmanship in old Hangzhou."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official cultural overview of Hefang Street and Southern Song Imperial Street, tracing Hangzhou's historic commercial axis at the foot of Wushan Hill."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.hefang_imperial_street.07_bronze_craft_guild_lanes",
+      "waypoint_id": "wp_hz_hi_07",
+      "tour_id": "tour_hz_hefang_imperial_street",
+      "domain": "audio_guides",
+      "subtopic": "historic_alley_guild_craft",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 7,
+      "place_id": null,
+      "candidate_place_id": "pl_hz_qinghefang_street_shopping",
+      "title_zh": "大井巷与百年杭城手工匠艺街脉",
+      "title_en": "Dajing Alley: Ancient Well, Fire Gables & Guild Lanes",
+      "summary_zh": "拐入幽静蜿蜒的大井巷，探访五代吴越古井、徽浙封火马头墙智慧与延绵至今的杭城金工铜艺手工匠脉。",
+      "summary_en": "Slip off Hefang Street into quiet, curved Dajing Alley to read a Five Dynasties well, stepped brick firewalls, and living Hangzhou metalwork and artisan guild traditions.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "自河坊街南拐步入清幽的青石板大井巷，沿弯道缓行，留意巷畔拥有五个井眼的吴山大井石圈、高耸的马头封火墙与独立手工坊。",
+      "walking_cue_en": "Turn south off bustling Hefang Street into narrow, flagstone-paved Dajing Alley, walking past the five-eyed ancient Qian Family Well, stepped white firewalls, and quiet independent artisan studios.",
+      "script_en": "Take twenty steps south off lively Hefang Street into the gentle, curving embrace of Dajing Alley, and feel the city's heartbeat drop instantly to a human murmur. While grand avenues showcase dynasties and imperial parades, narrow back alleys like this preserve the real architectural nervous system of old Hangzhou. The lane takes its name from the historic stone-rimmed well tucked beside the path—the Great Well of Wushan, or Qian Family Well—originally excavated back in the tenth-century Wuyue Kingdom under King Qian Liu so dense hill-foot neighborhoods would always draw sweet, clean groundwater. Look closely at its weathered stone cover pierced by five separate circular openings, engineered so five households could lower buckets at once without tangling ropes or waiting in line—a tiny masterpiece of everyday medieval civic design. Now tilt your head upward as you stroll along the alley's whitewashed walls and trace the crisp stair-stepped tops jutting cleanly above the dark tiled roofs. Those dramatic silhouettes are horse-head gables, known in Jiangnan as fire-sealing walls. In crowded historical neighborhoods packed with timber houses, lanterns, and charcoal braziers, fire was the greatest urban terror; raising thick brick party walls higher than every adjoining roof stopped sparks from leaping across lanes while lending Hangzhou its unmistakable black-and-white geometric skyline. Today, Dajing Alley and neighboring Qinghefang lanes bridge old guild memory with contemporary artistry—from architectural bronze craft and hand-hammered copperwork to quiet calligraphy, tea, and design studios continuing the patient focus of Hangzhou's historic craftsmen. Follow the shaded stone lane westward toward the climbing slopes of Wushan Hill for our culminating stop at Hangzhou Museum.",
+      "script_zh": "从游人如织的河坊街向南轻转，步入弯曲清幽的大井巷，周遭瞬间安静下来，老杭州最真实的市井肌理才真正向你敞开。这条青石小巷因井得名——巷畔那口历经千年风霜的“吴山大井”，又称钱塘第一井，相传始凿于五代吴越国时期。当年吴越王钱镠体恤吴山脚下居民取水不易，命人深掘清泉；更巧的是，井口厚石板上对称开凿了五个圆形井眼，方便五户人家同时垂桶汲水而不致绳索缠绕，方寸石圈里藏着千年前极富人情味的市政智慧。顺着安静的巷道前行，不妨抬头仰望两旁白墙顶部层层叠起的阶梯状山墙——这便是江南古建最具辨识度的“马头墙”，学名封火墙。旧时杭城木构民居鳞次栉比，一旦失火极易连片蔓延，匠人便将砖砌山墙高高挑出瓦脊之上，既有效阻隔火星飞溅，又在蓝天之下勾勒出黑白分明、错落有致的律动天际线。漫步于大井巷及周边老街，昔日百工云集的行业会馆气息并未消散：当代铜雕金工、木作漆艺、茶器与独立设计工坊静静隐于黛瓦之下，正悄然接续着百年杭城专注沉静的手工匠脉。沿石阶向西缓步登上粮道山坡，杭州博物馆已近在咫尺。",
+      "insider_fact_or_story_en": "Because Hangzhou's dense Southern Song timber neighborhoods suffered notorious blazes, imperial authorities maintained elevated fire-watch towers on Wushan Hill right above Dajing Alley and organized one of the world's earliest professional municipal fire brigades.",
+      "family_kid_hook_en": "Count the circular holes cut into the giant stone lid of the ancient well beside the lane—how many neighbors could pull up buckets of water at the exact same time without bumping elbows?",
+      "photo_spot_tip_en": "Walk slowly down the curving center of Dajing Alley looking upward with a vertical frame to capture overlapping white horse-head gables stacking rhythmically against green Wushan hillside trees.",
+      "applicability": {
+        "who": "Slow travelers, architecture observers, and craft enthusiasts seeking quieter historic lanes off Hefang Street.",
+        "when": "Year-round; late morning and late afternoon bring crisp diagonal shadows across the whitewashed gables.",
+        "conditions": [
+          "Dajing Alley and viewing the historic well exterior are completely free.",
+          "Independent craft studios, copper workshops, and cafes along the alley operate privately and are NOT included in this audio guide."
+        ],
+        "limitations": [
+          "Dajing Alley is a living mixed residential and studio lane; keep voices considerate near private courtyards.",
+          "Uneven historic flagstones require mindful footing, especially after rainfall."
+        ]
+      },
+      "official_sources": [
+        "https://www.hzarchives.org.cn/info/6880",
+        "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm",
+        "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hzarchives.org.cn/info/6880",
+          "publisher": "Hangzhou Municipal Archives",
+          "tier": "S1",
+          "excerpt": "Hangzhou Municipal Archives record of historic time-honored merchant guilds, architectural heritage, and traditional craftsmanship in old Hangzhou."
+        },
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2024-07/05/content_8754813.htm",
+          "publisher": "Hangzhou Official Cultural Heritage Feature",
+          "tier": "S1",
+          "excerpt": "Official Hangzhou cultural feature tracing Qinghefang's transformation from Southern Song Lin'an markets to historic late-Qing architecture and craft lanes."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official cultural overview of Hefang Street and Southern Song Imperial Street, tracing Hangzhou's historic commercial axis at the foot of Wushan Hill."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hangzhou.hefang_imperial_street.08_wushan_hangzhou_museum",
+      "waypoint_id": "wp_hz_hi_08",
+      "tour_id": "tour_hz_hefang_imperial_street",
+      "domain": "audio_guides",
+      "subtopic": "city_museum_masterpieces",
+      "city": "hangzhou",
+      "cities": [
+        "hangzhou"
+      ],
+      "order": 8,
+      "place_id": "pl_hz_hangzhou_bowuguan",
+      "candidate_place_id": "pl_hz_wushan_chenghuang",
+      "title_zh": "吴山脚下与杭州博物馆：战国水晶杯与千年杭城通史",
+      "title_en": "Foot of Wushan & Hangzhou Museum: Warring States Crystal Cup",
+      "summary_zh": "登临吴山粮道山杭州博物馆，以禁止出国展览国宝战国水晶杯与南宋官窑青瓷收官全城千年历史通览。",
+      "summary_en": "Crown the heritage walk at Hangzhou Museum on Wushan Hill, starring the astonishing 2,200-year-old Warring States rock-crystal cup and luminous Southern Song Guan-ware porcelain galleries.",
+      "coordinates": {
+        "lat": 30.241472,
+        "lng": 120.161556,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q22099519"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 122,
+      "walking_cue_zh": "从大井巷西口沿粮道山缓坡步入吴山北麓的杭州博物馆，依序参观北馆杭城通史与南馆珍宝展厅，重点驻足战国水晶杯独立展柜前。",
+      "walking_cue_en": "Walk up the tree-shaded slope of Liangdaoshan at the northern foot of Wushan Hill to Hangzhou Museum, pairing its city history wing with the treasure gallery showcasing the Warring States rock-crystal cup.",
+      "script_en": "Follow the tree-shaded slope rising gently onto the northern shoulder of Wushan Hill, and pause for a moment outside Hangzhou Museum. This hillside perch pulls every thread of your Hangzhou journey together—West Lake glinting just west behind the trees, ancient Grand Canal waterways threading to the north, and the historic roofs of Hefang Street and Southern Song Lin'an stretching right below your feet. Inside its twin North and South wings unfolds eight thousand years of Hangzhou civilization, from prehistoric Kuahuqiao dugout canoes and luminous Liangzhu ritual jades to Wuyue Kingdom Buddhism and Southern Song imperial craftsmanship. Yet one modest, dazzlingly pure artifact steals the breath of every visitor who walks into the treasure gallery: the Warring States Rock-Crystal Cup, excavated in northern Hangzhou in 1990 and protected among China's premier national treasures barred from overseas loan. Stand before its illuminated glass case and prepare to blink twice. Standing 15.4 centimeters tall, gracefully flared at the rim and tapering smoothly to a flat base, it looks uncannily like a crisp modern Scandinavian glass tumbler—until the label tells you it was carved over two thousand two hundred years ago from a single solid block of high-clarity natural quartz crystal! How ancient lapidary masters bored out its deep, silken interior hollow using only bamboo drills, abrasive sand, and unimaginable patience remains one of archaeology's enduring marvels. Before leaving, spend a quiet moment beside the luminous Southern Song Guan-ware celadon porcelains—their jade-like crackled glazes echoing the understated perfection of Deshou Palace and West Lake's misty waters. Remember that Hangzhou Museum welcomes individual visitors free of charge with a valid ID or passport, closed Tuesdays except holidays. Thank you for walking Hangzhou's lakes, cliffs, and ancient streets with us.",
+      "script_zh": "沿着绿树掩映的粮道山缓坡步入吴山北麓，杭州博物馆清雅沉静的建筑群正为你收束整座城市的千年历史。站在此处回望，西湖烟波隐约在西，大运河文脉延绵于北，脚下便是方才走过的河坊古街与南宋临安旧址。步入南北两馆，从八千年前的跨湖桥独木舟、五千年前的良渚玉礼器，到吴越佛国珍宝与南宋都城繁华，一部立体的杭城通史徐徐展开。然而整座博物馆最令全球观众驻足惊叹的镇馆之宝，莫过于被列入国家首批禁止出国展览文物名录的“战国水晶杯”。当你走到独立展柜前，第一眼往往会怀疑自己是否看错了年代：这只高十五点四厘米、敞口微撇、弧壁斜收的透明高杯，造型极简现代，宛如当代玻璃器皿；可它却是两千二百多年前的战国工匠，用一整块高纯度天然石英水晶纯手工打磨掏膛而成！在没有现代钢钻与电动工具的时代，古人凭细砂、竹木与惊人毅力在坚硬水晶中钻出如此光洁流畅的深腹，堪称古代治玉工艺的奇迹。离馆前，别忘了细赏温润如玉、开片如冰裂的南宋官窑青瓷，让这份极致的江南风雅为杭州深度漫步画上圆满句号。杭州博物馆对个人持有效身份证件或护照免费开放，逢周二闭馆、法定节假日另行公告。",
+      "insider_fact_or_story_en": "Excavated in 1990 from a Warring States tomb at Banshan in northern Hangzhou, the rock-crystal cup is the largest and purest piece of ancient carved natural quartz crystal ever uncovered in China—still captivating modern industrial designers.",
+      "family_kid_hook_en": "Find the famous clear crystal cup glowing inside its own glass case—does it look more like a 2,200-year-old ancient treasure or a shiny glass straight out of a modern kitchen?",
+      "photo_spot_tip_en": "After visiting the galleries, step onto the outdoor stone terrace connecting the museum's North and South wings to frame Hangzhou's terracotta-and-gray old-town rooftops backed by wooded hills.",
+      "applicability": {
+        "who": "All travelers wrapping up the Hefang and Southern Song Imperial Street heritage route.",
+        "when": "Wednesday through Monday year-round; closed Tuesdays except statutory holidays.",
+        "conditions": [
+          "Hangzhou Museum offers FREE admission for individual visitors with a valid ID or passport (confirm holiday hours and any temporary gallery bookings via official museum channels).",
+          "Admission and optional guided museum services are NOT included in this audio guide."
+        ],
+        "limitations": [
+          "Closed on Tuesdays (except statutory holidays); check official notices before planning a Tuesday walk.",
+          "Photography without flash is allowed in permanent galleries; tripods and selfie sticks are prohibited indoors."
+        ]
+      },
+      "official_sources": [
+        "https://www.ehangzhou.gov.cn/2020-08/12/c_271704.htm",
+        "https://whc.unesco.org/en/list/1443/",
+        "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ehangzhou.gov.cn/2020-08/12/c_271704.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official guide to Hangzhou Museum at Liangdaoshan on Wushan Hill, highlighting its Warring States rock-crystal cup and Southern Song porcelain collections."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/1443/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "The Grand Canal (inscribed 2014), terminating in Hangzhou and sustaining imperial urban commerce and cultural exchange across centuries."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm",
+          "publisher": "Hangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official cultural overview of Hefang Street and Southern Song Imperial Street, tracing Hangzhou's historic commercial axis at the foot of Wushan Hill."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

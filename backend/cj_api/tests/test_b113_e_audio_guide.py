@@ -37,8 +37,15 @@ class TestB113EAudioGuide(unittest.TestCase):
         )
         self.assertEqual(len(enabled_packs), 6)
 
-    def test_three_cities_six_core_packs_and_eight_language_zero_english_fallback(self):
-        self.assertEqual(ag.AUDIO_GUIDE_CITIES, ('beijing', 'shanghai', 'xian'))
+    def test_eleven_cities_six_core_packs_and_eight_language_zero_english_fallback(self):
+        self.assertEqual(
+            ag.AUDIO_GUIDE_CITIES,
+            (
+                'beijing', 'shanghai', 'xian',
+                'chengdu', 'guangzhou', 'hangzhou', 'suzhou',
+                'chongqing', 'guilin', 'hongkong', 'macau',
+            ),
+        )
         self.assertEqual(len(ag.AUDIO_GUIDE_PACKS), 6)
         self.assertEqual(
             [p.pack_id for p in ag.AUDIO_GUIDE_PACKS],
@@ -546,28 +553,39 @@ class TestB113EAudioGuide(unittest.TestCase):
                     is_unlocked=bad_unlocked,  # type: ignore[arg-type]
                 )
 
-    def test_kb33_corpus_11_tours_90_waypoints_and_8lang_ui_with_bilingual_scripts(self):
+    def test_kb33_corpus_31_tours_264_waypoints_and_8lang_flagship_with_bilingual_fallback(self):
         corpus = ag.load_kb33_audio_guide_corpus()
-        self.assertEqual(len(corpus.city_packs), 3)
-        self.assertEqual(len(corpus.tours), 11)
-        self.assertEqual(len(corpus.waypoints_by_id), 90)
-        self.assertEqual(len(corpus.geofence_stops), 41)
+        self.assertEqual(len(corpus.city_packs), 11)
+        self.assertEqual(len(corpus.tours), 31)
+        self.assertEqual(len(corpus.waypoints_by_id), 264)
+        self.assertEqual(len(corpus.geofence_stops), 139)
+        self.assertEqual(set(corpus.i18n_sidecars.keys()), {'de', 'es', 'fr', 'ja', 'ko', 'ru'})
 
-        # City tour & waypoint breakdown
+        # City tour & geofence breakdown across Wave 1/2/3
         self.assertEqual(len(ag.list_kb33_audio_tours(city='beijing')), 5)
         self.assertEqual(len(ag.list_kb33_audio_tours(city='shanghai')), 3)
         self.assertEqual(len(ag.list_kb33_audio_tours(city='xian')), 3)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='chengdu')), 3)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='guangzhou')), 3)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='hangzhou')), 3)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='suzhou')), 2)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='chongqing')), 2)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='guilin')), 2)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='hongkong')), 3)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='macau')), 2)
         self.assertEqual(len(ag.get_kb33_geofence_stops(city='beijing')), 18)
         self.assertEqual(len(ag.get_kb33_geofence_stops(city='shanghai')), 13)
         self.assertEqual(len(ag.get_kb33_geofence_stops(city='xian')), 10)
         self.assertEqual(len(ag.get_kb33_geofence_stops(tour_id='tour_bj_forbidden_city')), 9)
 
-        # Verify index.v1.json & iOS bundle corpus_sha256 exact parity
+        # Verify index.v1.json & iOS bundle corpus_sha256 + i18n_sha256 exact parity
         index_doc = json.loads((ROOT / 'knowledge/audio-guides/index.v1.json').read_text(encoding='utf-8'))
         self.assertEqual(corpus.corpus_sha256, index_doc['corpus_sha256'])
+        self.assertEqual(corpus.i18n_sha256, index_doc['i18n_sha256'])
         ios_bundle_path = ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioAudioGuideTours.v1.json'
         ios_bundle = json.loads(ios_bundle_path.read_text(encoding='utf-8'))
         self.assertEqual(ios_bundle['corpus_sha256'], corpus.corpus_sha256)
+        self.assertEqual(ios_bundle['i18n_sha256'], corpus.i18n_sha256)
 
         # Fail-closed feature switch checks
         with self.assertRaises(ag.AudioGuideDisabledError):
@@ -578,7 +596,7 @@ class TestB113EAudioGuide(unittest.TestCase):
             ag.build_audio_guide_offline_pack('beijing', enforce_switch=True, env={'CJ_AUDIO_GUIDE_ENABLED': 'true'})
 
         enabled_tours = ag.list_kb33_audio_tours(enforce_switch=True, env={'CJ_AUDIO_GUIDE_ENABLED': 'on'}, locale='ja')
-        self.assertEqual(len(enabled_tours), 11)
+        self.assertEqual(len(enabled_tours), 31)
 
         # 8-language UI copy tables must have ZERO English fallback across all 7 non-EN locales
         non_en = ('zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de')
@@ -594,12 +612,13 @@ class TestB113EAudioGuide(unittest.TestCase):
                 self.assertTrue(table[loc].strip())
                 self.assertNotEqual(table[loc], table['en'])
 
-        # Bilingual script routing + 8-language fallback disclosure + preview gating
+        # Flagship Top 3 route uses native German broadcast script (exact match, no EN fallback!) + preview gating
         de_tour_locked = ag.get_kb33_audio_tour('tour_bj_forbidden_city', locale='de', is_unlocked=False)
         self.assertEqual(de_tour_locked['ui_locale'], 'de')
-        self.assertEqual(de_tour_locked['script_locale'], 'en')
-        self.assertTrue(de_tour_locked['is_script_fallback'])
-        self.assertEqual(de_tour_locked['script_fallback_notice'], ag.KB33_SCRIPT_FALLBACK_NOTICE_I18N['de'])
+        self.assertEqual(de_tour_locked['script_locale'], 'de')
+        self.assertEqual(de_tour_locked['tts_locale'], 'de-DE')
+        self.assertFalse(de_tour_locked['is_script_fallback'])
+        self.assertIsNone(de_tour_locked['script_fallback_notice'])
         self.assertTrue(de_tour_locked['official_only_venue'])
         self.assertFalse(de_tour_locked['partner_links'])
         self.assertFalse(de_tour_locked['ticket_included'])
@@ -607,7 +626,9 @@ class TestB113EAudioGuide(unittest.TestCase):
         self.assertTrue(de_tour_locked['waypoints'][0]['is_preview'])
         self.assertFalse(de_tour_locked['waypoints'][0]['locked'])
         self.assertIsInstance(de_tour_locked['waypoints'][0]['script'], str)
+        self.assertNotEqual(de_tour_locked['waypoints'][0]['script'], de_tour_locked['waypoints'][0]['bilingual_scripts']['en'])
         self.assertEqual(set(de_tour_locked['waypoints'][0]['bilingual_scripts'].keys()), {'en', 'zh'})
+        self.assertIsInstance(de_tour_locked['waypoints'][0]['insider_fact_or_story'], str)
         self.assertIsInstance(de_tour_locked['waypoints'][0]['insider_fact_or_story_en'], str)
         self.assertIsInstance(de_tour_locked['waypoints'][0]['family_kid_hook_en'], str)
         self.assertIsInstance(de_tour_locked['waypoints'][0]['photo_spot_tip_en'], str)
@@ -616,9 +637,20 @@ class TestB113EAudioGuide(unittest.TestCase):
         self.assertIsNone(de_tour_locked['waypoints'][1]['script'])
         self.assertIsNone(de_tour_locked['waypoints'][1]['bilingual_scripts'])
         # P1-2: Paid curatorial extras are strictly gated on locked waypoints
+        self.assertIsNone(de_tour_locked['waypoints'][1]['insider_fact_or_story'])
+        self.assertIsNone(de_tour_locked['waypoints'][1]['family_kid_hook'])
+        self.assertIsNone(de_tour_locked['waypoints'][1]['photo_spot_tip'])
         self.assertIsNone(de_tour_locked['waypoints'][1]['insider_fact_or_story_en'])
         self.assertIsNone(de_tour_locked['waypoints'][1]['family_kid_hook_en'])
         self.assertIsNone(de_tour_locked['waypoints'][1]['photo_spot_tip_en'])
+
+        # Non-flagship route safely falls back to EN when ui_locale is German, with transparent notice
+        de_fallback_tour = ag.get_kb33_audio_tour('tour_bj_temple_of_heaven', locale='de', is_unlocked=False)
+        self.assertEqual(de_fallback_tour['ui_locale'], 'de')
+        self.assertEqual(de_fallback_tour['script_locale'], 'en')
+        self.assertEqual(de_fallback_tour['tts_locale'], 'en-US')
+        self.assertTrue(de_fallback_tour['is_script_fallback'])
+        self.assertEqual(de_fallback_tour['script_fallback_notice'], ag.KB33_SCRIPT_FALLBACK_NOTICE_I18N['de'])
 
         zh_tour_unlocked = ag.get_kb33_audio_tour('tour_xa_terracotta_warriors', locale='zh-Hans', is_unlocked=True)
         self.assertEqual(zh_tour_unlocked['ui_locale'], 'zh')
@@ -637,9 +669,12 @@ class TestB113EAudioGuide(unittest.TestCase):
             self.assertFalse(wp['partner_links'])
             self.assertFalse(wp['ticket_included'])
 
-        # P0-1: Zero internal engineering codes in traveler-facing copy across all 11 tours & 90 waypoints
+        # P0-1: Zero internal engineering codes in traveler-facing copy across all 31 tours & 264 waypoints
         import re
-        internal_code_re = re.compile(r'(?:ADR-\d+|B113(?:-E)?|KB\d+|合规红线|\(G2C\))', re.IGNORECASE)
+        internal_code_re = re.compile(
+            r'(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[12]\b(?![0-9])|合规红线|医疗红线|\(G2C\))',
+            re.IGNORECASE,
+        )
         for tour in ag.list_kb33_audio_tours(locale='en', is_unlocked=True, include_waypoints=True):
             for fld in ('title_en', 'title_zh', 'subtitle_en', 'subtitle_zh', 'ticket_notice_en', 'ticket_notice_zh', 'commercial_disclosure'):
                 self.assertIsNone(internal_code_re.search(tour[fld]), f'Internal code leaked in {tour["tour_id"]}.{fld}')

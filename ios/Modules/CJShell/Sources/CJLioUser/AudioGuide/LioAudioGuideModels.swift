@@ -40,11 +40,19 @@ public struct LioAudioGuideCopy: Equatable, Hashable, Sendable {
     }
 }
 
-/// Three flagship heritage cities in Build 113-E (`#2969`): Beijing, Shanghai, and Xi'an.
+/// Eleven heritage & destination cities in the GPS City Audio Guide corpus.
 public enum LioAudioGuideCity: String, CaseIterable, Codable, Identifiable, Hashable, Sendable {
     case beijing
     case shanghai
     case xian
+    case chengdu
+    case guangzhou
+    case hangzhou
+    case suzhou
+    case chongqing
+    case guilin
+    case hongkong
+    case macau
 
     public var id: String { rawValue }
 
@@ -54,6 +62,14 @@ public enum LioAudioGuideCity: String, CaseIterable, Codable, Identifiable, Hash
         case .beijing: "110000"
         case .shanghai: "310000"
         case .xian: "610100"
+        case .chengdu: "510100"
+        case .guangzhou: "440100"
+        case .hangzhou: "330100"
+        case .suzhou: "320500"
+        case .chongqing: "500000"
+        case .guilin: "450300"
+        case .hongkong: "810000"
+        case .macau: "820000"
         }
     }
 
@@ -65,6 +81,22 @@ public enum LioAudioGuideCity: String, CaseIterable, Codable, Identifiable, Hash
             language.pick(en: "Shanghai", zh: "上海", fr: "Shanghai", ja: "上海", ru: "Шанхай", es: "Shanghái", ko: "상하이", de: "Shanghai")
         case .xian:
             language.pick(en: "Xi'an", zh: "西安", fr: "Xi'an", ja: "西安", ru: "Сиань", es: "Xi'an", ko: "시안", de: "Xi'an")
+        case .chengdu:
+            language.pick(en: "Chengdu", zh: "成都", fr: "Chengdu", ja: "成都", ru: "Чэнду", es: "Chengdu", ko: "청두", de: "Chengdu")
+        case .guangzhou:
+            language.pick(en: "Guangzhou", zh: "广州", fr: "Canton", ja: "広州", ru: "Гуанчжоу", es: "Cantón", ko: "광저우", de: "Guangzhou")
+        case .hangzhou:
+            language.pick(en: "Hangzhou", zh: "杭州", fr: "Hangzhou", ja: "杭州", ru: "Ханчжоу", es: "Hangzhou", ko: "항저우", de: "Hangzhou")
+        case .suzhou:
+            language.pick(en: "Suzhou", zh: "苏州", fr: "Suzhou", ja: "蘇州", ru: "Сучжоу", es: "Suzhou", ko: "쑤저우", de: "Suzhou")
+        case .chongqing:
+            language.pick(en: "Chongqing", zh: "重庆", fr: "Chongqing", ja: "重慶", ru: "Чунцин", es: "Chongqing", ko: "충칭", de: "Chongqing")
+        case .guilin:
+            language.pick(en: "Guilin", zh: "桂林", fr: "Guilin", ja: "桂林", ru: "Гуйлинь", es: "Guilin", ko: "구이린", de: "Guilin")
+        case .hongkong:
+            language.pick(en: "Hong Kong", zh: "香港", fr: "Hong Kong", ja: "香港", ru: "Гонконг", es: "Hong Kong", ko: "홍콩", de: "Hongkong")
+        case .macau:
+            language.pick(en: "Macau", zh: "澳门", fr: "Macao", ja: "マカオ", ru: "Макао", es: "Macao", ko: "마카오", de: "Macau")
         }
     }
 }
@@ -154,11 +186,15 @@ public enum LioAudioGuidePackKind: String, Codable, Hashable, Sendable {
     case deepTour
 }
 
-/// Mobility mode metadata for curated `#KB33` deep city routes.
+/// Mobility mode metadata for curated deep city routes across all 11 cities.
 public enum LioAudioGuideTourMobilityMode: String, Codable, CaseIterable, Hashable, Sendable {
     case walking
     case cycling
     case walkingPlusMetro = "walking_plus_metro"
+    case walkingPlusShuttle = "walking_plus_shuttle"
+    case walkingPlusTransit = "walking_plus_transit"
+    case ferryAndWalking = "ferry_and_walking"
+    case riverCruise = "river_cruise"
 
     public func label(_ language: LioLanguage) -> String {
         switch self {
@@ -194,6 +230,50 @@ public enum LioAudioGuideTourMobilityMode: String, Codable, CaseIterable, Hashab
                 es: "A pie + metro",
                 ko: "도보 + 지하철",
                 de: "Zu Fuß + U-Bahn"
+            )
+        case .walkingPlusShuttle:
+            language.pick(
+                en: "Walking + Shuttle",
+                zh: "步行 + 园区观光车",
+                fr: "Marche + navette",
+                ja: "徒歩＋園内シャトル",
+                ru: "Пешком + шаттл",
+                es: "A pie + lanzadera",
+                ko: "도보 + 원내 셔틀",
+                de: "Zu Fuß + Shuttle"
+            )
+        case .walkingPlusTransit:
+            language.pick(
+                en: "Walking + Transit",
+                zh: "步行 + 公共交通",
+                fr: "Marche + transports",
+                ja: "徒歩＋公共交通",
+                ru: "Пешком + транспорт",
+                es: "A pie + transporte",
+                ko: "도보 + 대중교통",
+                de: "Zu Fuß + ÖPNV"
+            )
+        case .ferryAndWalking:
+            language.pick(
+                en: "Ferry + Walking",
+                zh: "渡轮 + 滨水步行",
+                fr: "Ferry + marche",
+                ja: "フェリー＋徒歩",
+                ru: "Паром + пешком",
+                es: "Ferri + a pie",
+                ko: "페리 + 도보",
+                de: "Fähre + zu Fuß"
+            )
+        case .riverCruise:
+            language.pick(
+                en: "River Cruise",
+                zh: "江上漫游游船",
+                fr: "Croisière fluviale",
+                ja: "川下りクルーズ",
+                ru: "Речной круиз",
+                es: "Crucero fluvial",
+                ko: "강 유람선 투어",
+                de: "Flusskreuzfahrt"
             )
         }
     }
@@ -260,7 +340,11 @@ public struct LioAudioGuideStop: Identifiable, Equatable, Hashable, Sendable {
     public let summary: LioAudioGuideCopy
     public let script: LioAudioGuideCopy
     public let narrationLanguagePolicy: LioAudioGuideNarrationLanguagePolicy
+    public let supportedScriptLanguages: Set<LioLanguage>
     public let walkingCue: LioAudioGuideCopy?
+    public let insiderStory: LioAudioGuideCopy?
+    public let familyKidHook: LioAudioGuideCopy?
+    public let photoSpotTip: LioAudioGuideCopy?
     public let insiderStoryEN: String?
     public let familyKidHookEN: String?
     public let photoSpotTipEN: String?
@@ -282,7 +366,11 @@ public struct LioAudioGuideStop: Identifiable, Equatable, Hashable, Sendable {
         summary: LioAudioGuideCopy,
         script: LioAudioGuideCopy,
         narrationLanguagePolicy: LioAudioGuideNarrationLanguagePolicy = .allEightLanguages,
+        supportedScriptLanguages: Set<LioLanguage>? = nil,
         walkingCue: LioAudioGuideCopy? = nil,
+        insiderStory: LioAudioGuideCopy? = nil,
+        familyKidHook: LioAudioGuideCopy? = nil,
+        photoSpotTip: LioAudioGuideCopy? = nil,
         insiderStoryEN: String? = nil,
         familyKidHookEN: String? = nil,
         photoSpotTipEN: String? = nil,
@@ -303,12 +391,37 @@ public struct LioAudioGuideStop: Identifiable, Equatable, Hashable, Sendable {
         self.summary = summary
         self.script = script
         self.narrationLanguagePolicy = narrationLanguagePolicy
+        if let supportedScriptLanguages {
+            self.supportedScriptLanguages = supportedScriptLanguages
+        } else {
+            switch narrationLanguagePolicy {
+            case .allEightLanguages:
+                self.supportedScriptLanguages = Set(LioLanguage.allCases)
+            case .bilingualMasterEnZh:
+                self.supportedScriptLanguages = [.english, .chinese]
+            }
+        }
         self.walkingCue = walkingCue
-        self.insiderStoryEN = insiderStoryEN
-        self.familyKidHookEN = familyKidHookEN
-        self.photoSpotTipEN = photoSpotTipEN
+        self.insiderStory = insiderStory
+        self.familyKidHook = familyKidHook
+        self.photoSpotTip = photoSpotTip
+        self.insiderStoryEN = insiderStoryEN ?? insiderStory?.en
+        self.familyKidHookEN = familyKidHookEN ?? familyKidHook?.en
+        self.photoSpotTipEN = photoSpotTipEN ?? photoSpotTip?.en
         self.officialSources = officialSources
         self.coordinateProvenance = coordinateProvenance
+    }
+
+    /// Resolves exact script language when natively localized, otherwise safely falls back to `.english`.
+    public func resolvedScriptLanguage(for language: LioLanguage) -> LioLanguage {
+        if supportedScriptLanguages.contains(language) {
+            return language
+        }
+        return .english
+    }
+
+    public func usesEnglishScriptFallback(for language: LioLanguage) -> Bool {
+        !supportedScriptLanguages.contains(language)
     }
 
     /// Clamped exit hysteresis boundary aligned 1:1 with `LioAudioGuideGeofenceEvaluator`.
@@ -515,6 +628,7 @@ public struct LioAudioGuideLocalCache: LioAudioGuideCacheProtocol, Sendable {
 /// Hardened ADR-0018 & Apple 3.1.1 compliance helpers (Unicode NFKC / Cf / Trad-to-Simp / percent-decoding / userinfo defense).
 public enum LioAudioGuideCompliance {
     public static let verifiedOfficialHosts: Set<String> = [
+        // Wave 1 (Beijing, Shanghai, Xi'an)
         "ticket.dpm.org.cn",
         "bookingticket.dpm.org.cn",
         "intl.dpm.org.cn",
@@ -532,10 +646,36 @@ public enum LioAudioGuideCompliance {
         "www.yugarden.com.cn",
         "www.meet-in-shanghai.net",
         "en.xa.gov.cn",
+        // Wave 2 (Chengdu, Guangzhou, Hangzhou, Suzhou)
+        "www.panda.org.cn",
+        "www.wuhouci.net.cn",
+        "www.gochengdu.cn",
+        "www.lw.gov.cn",
+        "www.gzcjc.com.cn",
+        "www.gz.gov.cn",
+        "westlake.hangzhou.gov.cn",
+        "www.hzzx.gov.cn",
+        "www.ehangzhou.gov.cn",
+        "ylj.suzhou.gov.cn",
+        "www.szmuseum.com",
+        // Wave 3 (Chongqing, Guilin, Hong Kong, Macau)
+        "www.cq.gov.cn",
+        "www.3gmuseum.cn",
+        "www.liriver.com.cn",
+        "www.ysylh.cn",
+        "www.thepeak.com.hk",
+        "www.starferry.com.hk",
+        "www.gohk.gov.hk",
+        "www.wh.mo",
+        "www.macaotourism.gov.mo",
     ]
 
     public static let verifiedOfficialSourceHosts: Set<String> = verifiedOfficialHosts.union([
+        // UNESCO & Academic
         "whc.unesco.org",
+        "ich.unesco.org",
+        "www.nature.com",
+        // Wave 1 additional S1 hosts
         "www.dpm.org.cn",
         "en.chnmuseum.cn",
         "www.beijing.gov.cn",
@@ -543,14 +683,78 @@ public enum LioAudioGuideCompliance {
         "whlyj.sh.gov.cn",
         "wlj.xa.gov.cn",
         "qjxq.xa.gov.cn",
-        "www.nature.com",
+        // Wave 2 additional S1 hosts
+        "www.cdjinli.com",
+        "cdjinli.com",
+        "wlt.sc.gov.cn",
+        "www.sctyzx.gov.cn",
+        "wglj.gz.gov.cn",
+        "ghzyj.gz.gov.cn",
+        "swj.gz.gov.cn",
+        "www.gdmuseum.org.cn",
+        "www.gzdjy.org",
+        "www.haizhu.gov.cn",
+        "www.lingyinsi.org",
+        "www.hzsc.com.cn",
+        "www.hzarchives.org.cn",
+        "ywhz.hangzhou.com.cn",
+        "wglj.suzhou.gov.cn",
+        "www.suzhou.gov.cn",
+        "english.suzhou.gov.cn",
+        "www.gusu.gov.cn",
+        // Wave 3 additional S1/S2 official hosts
+        "admin.cq.gov.cn",
+        "wap.cq.gov.cn",
+        "dfz.cq.gov.cn",
+        "whlyw.cq.gov.cn",
+        "www.cqyz.gov.cn",
+        "zfcxjw.cq.gov.cn",
+        "www.cqartmuseum.cn",
+        "www.cqdlt.cn",
+        "www.ichongqing.info",
+        "www.capitaland.com",
+        "www.ljjq.com",
+        "www.glljsh.com",
+        "www.guilin.gov.cn",
+        "wglj.guilin.gov.cn",
+        "www.forestry.gov.cn",
+        "www.gxzx.gov.cn",
+        "www.gxrd.gov.cn",
+        "www.amo.gov.hk",
+        "www.lcsd.gov.hk",
+        "www.avenueofstars.com.hk",
+        "www.centralmarket.hk",
+        "www.k11musea.com",
+        "www.peninsula.com",
+        "www.taikwun.hk",
+        "www.culturalheritage.mo",
+        "www.macaumuseum.gov.mo",
+        "www.taipavillagemacau.com",
+        "antoniomacau.com",
+        "lordstow.com",
     ])
 
     public static let mandatoryOfficialOnlyTourIDs: Set<String> = [
         "tour_bj_forbidden_city",
         "tour_bj_national_museum",
         "tour_xa_terracotta_warriors",
+        "tour_cd_panda_base",
+        "tour_cd_wuhou_jinli",
+        "tour_gz_chen_clan_hall",
+        "tour_hz_lingyin_feilaifeng",
+        "tour_su_humble_administrator",
+        "tour_su_pingjiang_suzhou_museum",
     ]
+
+    private static let internalEngineeringCodeRegex = try! NSRegularExpression(
+        pattern: #"(?:ADR-\d+|B11[0-9](?:-?[A-Z])?|\bKB\d+(?:-W\d)?\b|PR\s*#\d+|\bS[12]\b(?![0-9])|合规红线|医疗红线|\(G2C\))"#,
+        options: [.caseInsensitive]
+    )
+
+    public static func containsInternalEngineeringCode(_ text: String) -> Bool {
+        guard !text.isEmpty else { return false }
+        return internalEngineeringCodeRegex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) != nil
+    }
 
     public static let forbiddenSteeringTerms: [String] = [
         "go2china.space/checkout",
@@ -901,8 +1105,15 @@ public enum LioAudioGuideCompliance {
                     }
                 }
             }
+            for optionalBundle in [stop.insiderStory, stop.familyKidHook, stop.photoSpotTip].compactMap({ $0 }) {
+                for value in Set(optionalBundle.allValues) {
+                    if containsAnyForbiddenTerm(value) || containsInternalEngineeringCode(value) {
+                        return false
+                    }
+                }
+            }
             for optionalText in [stop.insiderStoryEN, stop.familyKidHookEN, stop.photoSpotTipEN].compactMap({ $0 }) {
-                if containsAnyForbiddenTerm(optionalText) {
+                if containsAnyForbiddenTerm(optionalText) || containsInternalEngineeringCode(optionalText) {
                     return false
                 }
             }
@@ -975,18 +1186,42 @@ public enum LioAudioGuideCompliance {
         ]
         for text in tourTexts {
             guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-                  !containsAnyForbiddenTerm(text) else {
+                  !containsAnyForbiddenTerm(text),
+                  !containsInternalEngineeringCode(text) else {
                 return false
+            }
+        }
+        if let localizedTours = tour.localizedContent {
+            for (_, locTour) in localizedTours {
+                let locFields = [
+                    locTour.title,
+                    locTour.subtitle,
+                    locTour.ticketNotice,
+                    locTour.startPoint,
+                    locTour.endPoint,
+                    locTour.commercialDisclosure,
+                ]
+                for field in locFields {
+                    guard !field.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                          !containsAnyForbiddenTerm(field),
+                          !containsInternalEngineeringCode(field) else {
+                        return false
+                    }
+                }
             }
         }
         let sortedOrders = tour.waypoints.map(\.order).sorted()
         guard sortedOrders == Array(1...tour.waypoints.count) else {
             return false
         }
+        if tour.officialOnlyVenue {
+            guard tour.waypoints.contains(where: \.officialOnly) else {
+                return false
+            }
+        }
         for wp in tour.waypoints {
             guard !wp.partnerLinks,
                   !wp.ticketIncluded,
-                  wp.officialOnly == tour.officialOnlyVenue,
                   wp.evidenceType == "official_fact",
                   wp.estimatedListenSeconds > 0,
                   wp.triggerRadiusMeters >= 20,
@@ -1009,8 +1244,29 @@ public enum LioAudioGuideCompliance {
             ]
             for text in wpTexts {
                 guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-                      !containsAnyForbiddenTerm(text) else {
+                      !containsAnyForbiddenTerm(text),
+                      !containsInternalEngineeringCode(text) else {
                     return false
+                }
+            }
+            if let localizedWPs = wp.localizedContent {
+                for (_, locWP) in localizedWPs {
+                    let locFields = [
+                        locWP.title,
+                        locWP.summary,
+                        locWP.walkingCue,
+                        locWP.script,
+                        locWP.insiderFactOrStory,
+                        locWP.familyKidHook,
+                        locWP.photoSpotTip,
+                    ]
+                    for field in locFields {
+                        guard !field.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                              !containsAnyForbiddenTerm(field),
+                              !containsInternalEngineeringCode(field) else {
+                            return false
+                        }
+                    }
                 }
             }
         }
@@ -1074,6 +1330,44 @@ public struct LioAudioGuideTourCompliance: Codable, Equatable, Hashable, Sendabl
     }
 }
 
+public struct LioAudioGuideTourLocalizedTour: Codable, Equatable, Hashable, Sendable {
+    public let title: String
+    public let subtitle: String
+    public let ticketNotice: String
+    public let startPoint: String
+    public let endPoint: String
+    public let commercialDisclosure: String
+
+    enum CodingKeys: String, CodingKey {
+        case title
+        case subtitle
+        case ticketNotice = "ticket_notice"
+        case startPoint = "start_point"
+        case endPoint = "end_point"
+        case commercialDisclosure = "commercial_disclosure"
+    }
+}
+
+public struct LioAudioGuideTourLocalizedWaypoint: Codable, Equatable, Hashable, Sendable {
+    public let title: String
+    public let summary: String
+    public let walkingCue: String
+    public let script: String
+    public let insiderFactOrStory: String
+    public let familyKidHook: String
+    public let photoSpotTip: String
+
+    enum CodingKeys: String, CodingKey {
+        case title
+        case summary
+        case walkingCue = "walking_cue"
+        case script
+        case insiderFactOrStory = "insider_fact_or_story"
+        case familyKidHook = "family_kid_hook"
+        case photoSpotTip = "photo_spot_tip"
+    }
+}
+
 public struct LioAudioGuideTourWaypoint: Identifiable, Codable, Equatable, Hashable, Sendable {
     public let id: String
     public let entryID: String
@@ -1100,6 +1394,7 @@ public struct LioAudioGuideTourWaypoint: Identifiable, Codable, Equatable, Hasha
     public let officialOnly: Bool
     public let partnerLinks: Bool
     public let ticketIncluded: Bool
+    public let localizedContent: [String: LioAudioGuideTourLocalizedWaypoint]?
 
     enum CodingKeys: String, CodingKey {
         case id = "waypoint_id"
@@ -1127,14 +1422,54 @@ public struct LioAudioGuideTourWaypoint: Identifiable, Codable, Equatable, Hasha
         case officialOnly = "official_only"
         case partnerLinks = "partner_links"
         case ticketIncluded = "ticket_included"
+        case localizedContent = "localized_content"
     }
 
     public var isPreview: Bool { order == 1 }
     public var geofenceEnabled: Bool { coordinates != nil }
 
+    public var supportedScriptLanguages: Set<LioLanguage> {
+        var langs: Set<LioLanguage> = [.english, .chinese]
+        if let localizedContent {
+            for lang in LioLanguage.allCases where lang != .english && lang != .chinese {
+                if let entry = localizedContent[lang.wireCode],
+                   !entry.script.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    langs.insert(lang)
+                }
+            }
+        }
+        return langs
+    }
+
+    public var hasFullEightLanguageLocalization: Bool {
+        supportedScriptLanguages.count == LioLanguage.allCases.count
+    }
+
     public func toAudioGuideStop(tourID: String, fallbackAnchor: LioAudioGuideCoordinate) -> LioAudioGuideStop {
         let resolvedAnchor = coordinates?.gcj02Anchor ?? fallbackAnchor
         let provenance = coordinates.map { "\($0.crs) · \($0.license) · \($0.source)" }
+        let supportedLangs = supportedScriptLanguages
+        let policy: LioAudioGuideNarrationLanguagePolicy = hasFullEightLanguageLocalization
+            ? .allEightLanguages
+            : .bilingualMasterEnZh
+
+        func localizedCopy(en: String, zh: String, _ keyPath: KeyPath<LioAudioGuideTourLocalizedWaypoint, String>) -> LioAudioGuideCopy {
+            LioAudioGuideCopy(
+                en: en,
+                zh: zh,
+                fr: localizedContent?["fr"]?[keyPath: keyPath] ?? en,
+                ja: localizedContent?["ja"]?[keyPath: keyPath] ?? en,
+                ru: localizedContent?["ru"]?[keyPath: keyPath] ?? en,
+                es: localizedContent?["es"]?[keyPath: keyPath] ?? en,
+                ko: localizedContent?["ko"]?[keyPath: keyPath] ?? en,
+                de: localizedContent?["de"]?[keyPath: keyPath] ?? en
+            )
+        }
+
+        let insiderCopy = localizedCopy(en: insiderFactOrStoryEN, zh: insiderFactOrStoryEN, \.insiderFactOrStory)
+        let familyCopy = localizedCopy(en: familyKidHookEN, zh: familyKidHookEN, \.familyKidHook)
+        let photoCopy = localizedCopy(en: photoSpotTipEN, zh: photoSpotTipEN, \.photoSpotTip)
+
         return LioAudioGuideStop(
             id: id,
             packID: tourID,
@@ -1146,11 +1481,15 @@ public struct LioAudioGuideTourWaypoint: Identifiable, Codable, Equatable, Hasha
             triggerRadiusMeters: Double(triggerRadiusMeters),
             exitHysteresisMeters: 35.0,
             durationSeconds: estimatedListenSeconds,
-            title: LioAudioGuideCopy.bilingualMaster(en: titleEN, zh: titleZH),
-            summary: LioAudioGuideCopy.bilingualMaster(en: summaryEN, zh: summaryZH),
-            script: LioAudioGuideCopy.bilingualMaster(en: scriptEN, zh: scriptZH),
-            narrationLanguagePolicy: .bilingualMasterEnZh,
-            walkingCue: LioAudioGuideCopy.bilingualMaster(en: walkingCueEN, zh: walkingCueZH),
+            title: localizedCopy(en: titleEN, zh: titleZH, \.title),
+            summary: localizedCopy(en: summaryEN, zh: summaryZH, \.summary),
+            script: localizedCopy(en: scriptEN, zh: scriptZH, \.script),
+            narrationLanguagePolicy: policy,
+            supportedScriptLanguages: supportedLangs,
+            walkingCue: localizedCopy(en: walkingCueEN, zh: walkingCueZH, \.walkingCue),
+            insiderStory: insiderCopy,
+            familyKidHook: familyCopy,
+            photoSpotTip: photoCopy,
             insiderStoryEN: insiderFactOrStoryEN,
             familyKidHookEN: familyKidHookEN,
             photoSpotTipEN: photoSpotTipEN,
@@ -1186,6 +1525,7 @@ public struct LioAudioGuideTourPack: Identifiable, Codable, Equatable, Hashable,
     public let officialPortalURL: String
     public let officialSources: [String]
     public let waypoints: [LioAudioGuideTourWaypoint]
+    public let localizedContent: [String: LioAudioGuideTourLocalizedTour]?
 
     enum CodingKeys: String, CodingKey {
         case id = "tour_id"
@@ -1213,13 +1553,22 @@ public struct LioAudioGuideTourPack: Identifiable, Codable, Equatable, Hashable,
         case officialPortalURL = "official_portal_url"
         case officialSources = "official_sources"
         case waypoints
+        case localizedContent = "localized_content"
     }
 
     public var verifiedCoordinateCount: Int {
         waypoints.filter { $0.coordinates != nil }.count
     }
 
-    /// Bridges this curated `#KB33` tour into a standard `LioAudioGuidePack` for the playback & geofence engine.
+    public var hasFullEightLanguageLocalization: Bool {
+        guard let localizedContent,
+              localizedContent.count >= 6 else {
+            return false
+        }
+        return !waypoints.isEmpty && waypoints.allSatisfy(\.hasFullEightLanguageLocalization)
+    }
+
+    /// Bridges this curated deep tour into a standard `LioAudioGuidePack` for the playback & geofence engine.
     public func toAudioGuidePack() -> LioAudioGuidePack? {
         guard let portalURL = URL(string: officialPortalURL) else { return nil }
         let fallbackAnchor = waypoints.compactMap(\.coordinates).first?.gcj02Anchor
@@ -1228,6 +1577,20 @@ public struct LioAudioGuideTourPack: Identifiable, Codable, Equatable, Hashable,
             .sorted { $0.order < $1.order }
             .map { $0.toAudioGuideStop(tourID: id, fallbackAnchor: fallbackAnchor) }
         guard !bridgedStops.isEmpty else { return nil }
+
+        func localizedTourCopy(en: String, zh: String, _ keyPath: KeyPath<LioAudioGuideTourLocalizedTour, String>) -> LioAudioGuideCopy {
+            LioAudioGuideCopy(
+                en: en,
+                zh: zh,
+                fr: localizedContent?["fr"]?[keyPath: keyPath] ?? en,
+                ja: localizedContent?["ja"]?[keyPath: keyPath] ?? en,
+                ru: localizedContent?["ru"]?[keyPath: keyPath] ?? en,
+                es: localizedContent?["es"]?[keyPath: keyPath] ?? en,
+                ko: localizedContent?["ko"]?[keyPath: keyPath] ?? en,
+                de: localizedContent?["de"]?[keyPath: keyPath] ?? en
+            )
+        }
+
         let channelLabel = LioAudioGuideCopy(
             en: "Official Venue & Municipal Guide",
             zh: "官方场馆与文旅渠道",
@@ -1238,20 +1601,21 @@ public struct LioAudioGuideTourPack: Identifiable, Codable, Equatable, Hashable,
             ko: "공식 시설·관광 포털",
             de: "Offizielles Besuchsportal"
         )
+        let titleCopy = localizedTourCopy(en: titleEN, zh: titleZH, \.title)
         return LioAudioGuidePack(
             id: id,
             bookingRuleID: id,
             placeID: primaryPlaceID ?? id,
             city: city,
-            title: LioAudioGuideCopy.bilingualMaster(en: titleEN, zh: titleZH),
-            subtitle: LioAudioGuideCopy.bilingualMaster(en: subtitleEN, zh: subtitleZH),
-            venueName: LioAudioGuideCopy.bilingualMaster(en: titleEN, zh: titleZH),
+            title: titleCopy,
+            subtitle: localizedTourCopy(en: subtitleEN, zh: subtitleZH, \.subtitle),
+            venueName: titleCopy,
             officialOnly: true,
             partnerLinks: false,
             includesTicket: false,
             officialTicketURL: portalURL,
             officialChannelName: channelLabel,
-            officialBookingNote: LioAudioGuideCopy.bilingualMaster(en: ticketNoticeEN, zh: ticketNoticeZH),
+            officialBookingNote: localizedTourCopy(en: ticketNoticeEN, zh: ticketNoticeZH, \.ticketNotice),
             stops: bridgedStops,
             kind: .deepTour,
             isOfficialOnlyVenue: officialOnlyVenue,
@@ -1291,6 +1655,7 @@ public struct LioAudioGuideTourCatalog: Codable, Equatable, Hashable, Sendable {
     public let version: String
     public let schemaVersion: String
     public let corpusSHA256: String
+    public let i18nSHA256: String?
     public let checkedOn: String
     public let expiresOn: String
     public let cities: [LioAudioGuideTourCityBundle]
@@ -1299,6 +1664,7 @@ public struct LioAudioGuideTourCatalog: Codable, Equatable, Hashable, Sendable {
         case version
         case schemaVersion = "schema_version"
         case corpusSHA256 = "corpus_sha256"
+        case i18nSHA256 = "i18n_sha256"
         case checkedOn = "checked_on"
         case expiresOn = "expires_on"
         case cities

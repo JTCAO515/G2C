@@ -20,14 +20,14 @@ public enum LioAudioGuideData {
     )
 
     public static let screenSubtitle = LioAudioGuideCopy(
-        en: "Offline 8-language GPS cultural commentary for Beijing, Shanghai & Xi'an",
-        zh: "北京 · 上海 · 西安 8 语离线 GPS 深度历史文化讲解",
-        fr: "Commentaire culturel GPS hors ligne en 8 langues pour Pékin, Shanghai et Xi'an",
-        ja: "北京・上海・西安の8言語オフラインGPS歴史文化ガイド",
-        ru: "Офлайн GPS-аудиогид на 8 языках по Пекину, Шанхаю и Сианю",
-        es: "Audioguía cultural GPS sin conexión en 8 idiomas para Pekín, Shanghái y Xi'an",
-        ko: "베이징·상하이·시안 8개 언어 오프라인 GPS 역사·문화 해설",
-        de: "Offline-GPS-Kulturaudioguide in 8 Sprachen für Peking, Shanghai & Xi'an"
+        en: "Offline 8-language GPS cultural commentary across 11 China cities",
+        zh: "覆盖中国 11 大热门城市的 8 语离线 GPS 深度历史文化讲解",
+        fr: "Commentaire culturel GPS hors ligne en 8 langues dans 11 villes de Chine",
+        ja: "中国11都市を巡る8言語オフラインGPS歴史文化音声ガイド",
+        ru: "Офлайн GPS-аудиогид на 8 языках по 11 городам Китая",
+        es: "Audioguía cultural GPS sin conexión en 8 idiomas en 11 ciudades de China",
+        ko: "중국 11개 주요 도시 8개 언어 오프라인 GPS 역사·문화 해설",
+        de: "Offline-GPS-Kulturaudioguide in 8 Sprachen für 11 Städte in China"
     )
 
     public static let independentNoticeTitle = LioAudioGuideCopy(
@@ -1456,7 +1456,11 @@ public enum LioAudioGuideData {
         cachedBundledTourCatalog?.corpusSHA256
     }
 
-    /// Single-pass compliance validation & bridging for bundled `#KB33` tours (zero duplicate full-corpus scans).
+    public static var deepTourI18nSHA256: String? {
+        cachedBundledTourCatalog?.i18nSHA256
+    }
+
+    /// Single-pass compliance validation & bridging for bundled 11-city deep tours (zero duplicate full-corpus scans).
     private static let cachedValidatedDeepTourBundle: (tours: [LioAudioGuideTourPack], packs: [LioAudioGuidePack]) = {
         guard let catalog = cachedBundledTourCatalog else { return ([], []) }
         var validatedTours: [LioAudioGuideTourPack] = []
@@ -1469,7 +1473,9 @@ public enum LioAudioGuideData {
                   !LioAudioGuideCompliance.containsForbiddenTicketOrOTA(bundle.compliance.commercialDisclosureEN),
                   !LioAudioGuideCompliance.containsForbiddenTicketOrOTA(bundle.compliance.commercialDisclosureZH),
                   !LioAudioGuideCompliance.containsForbiddenSteering(bundle.compliance.commercialDisclosureEN),
-                  !LioAudioGuideCompliance.containsForbiddenSteering(bundle.compliance.commercialDisclosureZH) else {
+                  !LioAudioGuideCompliance.containsForbiddenSteering(bundle.compliance.commercialDisclosureZH),
+                  !LioAudioGuideCompliance.containsInternalEngineeringCode(bundle.compliance.commercialDisclosureEN),
+                  !LioAudioGuideCompliance.containsInternalEngineeringCode(bundle.compliance.commercialDisclosureZH) else {
                 continue
             }
             for tour in bundle.tours where LioAudioGuideCompliance.isTourPackCompliant(tour) {
