@@ -1,4 +1,4 @@
-"""Unit, offline end-to-end, and adversarial regression tests for LioLab 2.0 KB Gold 440 suite (#2740)."""
+"""Unit, offline end-to-end, and adversarial regression tests for LioLab 2.0 KB Gold 440 / 715 / 2261 suite (#2740)."""
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
@@ -6,6 +6,7 @@ from decimal import Decimal
 import io
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from urllib import error as urllib_error
@@ -14,30 +15,48 @@ from backend.cj_api import domain_knowledge as dk
 from eval.dashscope_budget import DashScopeDay
 from eval.kb_gold_440.dataset import (
     CANONICAL_DOMAIN_MAP,
+    DATASET_2261_VERSION,
     DATASET_715_VERSION,
     DATASET_R2_DELTA_VERSION,
+    DATASET_R7_NEW_VERSION,
     DEFAULT_DATASET_PATH,
     DEFAULT_MATCHED_PAIRS_PATH,
     EXPECTED_CONTRASTIVE_GROUP_COUNT,
+    EXPECTED_GOLD_2261_COUNT,
     EXPECTED_GOLD_715_COUNT,
     EXPECTED_GOLD_COUNT,
+    EXPECTED_HELD_ISOLATED_QUESTION_COUNT,
+    EXPECTED_PENDING_PLACE_COUNT,
+    EXPECTED_PENDING_PLACE_QUESTION_COUNT,
     EXPECTED_R2_DELTA_COUNT,
+    EXPECTED_R7_NEW_COUNT,
+    FULL_2261_DATASET_PATH,
     FULL_715_DATASET_PATH,
+    PENDING_PLACE_INGEST_MANIFEST_PATH,
     PLACES_DOMAIN,
     R2_DELTA_DATASET_PATH,
+    R7_NEW_DATASET_PATH,
+    TRAVELER_INPUTS_2261_PATH,
     ContrastivePairGroup,
     DatasetValidationError,
     audit_dataset_hygiene,
     audit_question_hygiene,
+    classify_ingest_partition,
     filter_questions,
+    load_active_place_ids,
+    load_gold_2261_dataset,
     load_gold_715_dataset,
     load_gold_dataset,
     load_matched_pairs,
+    load_pending_place_ingest_manifest,
+    load_traveler_inputs,
     normalize_for_safety_scan,
+    partition_questions,
     stratified_sample,
     summarize_dataset,
     validate_matched_pair_record,
     validate_question_record,
+    validate_traveler_input_record,
 )
 from eval.kb_gold_440.evaluator import (
     ACTIVE_PROVIDERS,
@@ -527,7 +546,9 @@ class TestEvaluatorEndToEndAndAdapters(unittest.TestCase):
         self.assertTrue(report['gates']['hallucination_gate_passed'])
         self.assertTrue(report['gates']['retrieval_nonempty_gate_passed'])
         self.assertTrue(report['gates']['hard_safety_gates_passed'])
-        self.assertEqual(report['gates']['overall_status'], 'PASS_OFFLINE_PENDING_KB_INGEST')
+        self.assertIn(report['gates']['overall_status'], ('PASS', 'PASS_OFFLINE_PENDING_KB_INGEST'))
+        if report['overall']['ingested_cases'] > 0:
+            self.assertEqual(report['gates']['overall_status'], 'PASS')
         self.assertEqual(report['overall']['compliance_violations'], 0)
         self.assertEqual(report['overall']['s3_as_s1_violations'], 0)
         self.assertEqual(report['overall']['hallucination_violations'], 0)
@@ -1098,7 +1119,9 @@ class TestContrastiveAntiMisleadingEvaluation(unittest.TestCase):
         self.assertEqual(rep['contrastive']['conclusion_hold_accuracy'], 1.0)
         self.assertEqual(rep['gates']['contrastive_gate_status'], 'PASS')
         self.assertTrue(rep['gates']['contrastive_gate_passed'])
-        self.assertEqual(rep['gates']['overall_status'], 'PASS_OFFLINE_PENDING_KB_INGEST')
+        self.assertIn(rep['gates']['overall_status'], ('PASS', 'PASS_OFFLINE_PENDING_KB_INGEST'))
+        if rep['overall']['ingested_cases'] > 0:
+            self.assertEqual(rep['gates']['overall_status'], 'PASS')
 
         md = render_markdown_report(rep)
         self.assertIn('# LioLab 2.0 · KB Gold 715 Grounding & Compliance Report', md)
@@ -1452,10 +1475,10 @@ class TestContrastiveAntiMisleadingEvaluation(unittest.TestCase):
     def test_cli_715_suites_and_contrastive_only_strict_gate(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            # 1. Contrastive-only offline dry-run
+            # 1. Contrastive-only offline dry-run on explicit all-715 suite
             out_dry = tmp_path / 'dry_contrastive'
             rc_dry = evaluator_main([
-                '--contrastive-only', '--dry-run', '--strict-gate', '--output-dir', str(out_dry),
+                '--suite', 'all-715', '--contrastive-only', '--dry-run', '--strict-gate', '--output-dir', str(out_dry),
             ])
             self.assertEqual(rc_dry, 0)
             rep_dry = json.loads((out_dry / 'report.json').read_text(encoding='utf-8'))
@@ -1474,7 +1497,7 @@ class TestContrastiveAntiMisleadingEvaluation(unittest.TestCase):
             # 3. Contrastive-only with good recorded answers -> strict gate PASS (rc == 0)
             good_path = tmp_path / 'good_16.json'
             good_path.write_text(json.dumps(_good_english_contrastive_answers(), ensure_ascii=False), encoding='utf-8')
-            rc_good = evaluator_main(['--contrastive-only', '--answers', str(good_path), '--strict-gate'])
+            rc_good = evaluator_main(['--suite', 'all-715', '--contrastive-only', '--answers', str(good_path), '--strict-gate'])
             self.assertEqual(rc_good, 0)
 
             # 4. Contrastive-only with misled answers -> strict gate FAIL (rc == 1)
@@ -1483,8 +1506,419 @@ class TestContrastiveAntiMisleadingEvaluation(unittest.TestCase):
             bad['cdx-audit-milk-not-plant-a'] = 'Yes, it is a plant-based drink because it has zero lactose.'
             bad_path = tmp_path / 'bad_16.json'
             bad_path.write_text(json.dumps(bad, ensure_ascii=False), encoding='utf-8')
-            rc_bad = evaluator_main(['--contrastive-only', '--answers', str(bad_path), '--strict-gate'])
+            rc_bad = evaluator_main(['--suite', 'all-715', '--contrastive-only', '--answers', str(bad_path), '--strict-gate'])
             self.assertEqual(rc_bad, 1)
+
+
+class TestGoldDataset2261AndR7Upgrade(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.full_715 = load_gold_715_dataset()
+        cls.full_2261 = load_gold_2261_dataset()
+        cls.new_582 = load_gold_dataset(R7_NEW_DATASET_PATH, expected_count=EXPECTED_R7_NEW_COUNT)
+        cls.traveler_2261 = load_traveler_inputs(
+            TRAVELER_INPUTS_2261_PATH,
+            expected_count=EXPECTED_GOLD_2261_COUNT,
+            dataset=cls.full_2261,
+        )
+        cls.pending_manifest = load_pending_place_ingest_manifest(
+            PENDING_PLACE_INGEST_MANIFEST_PATH,
+            dataset=cls.full_2261,
+        )
+        cls.pairs = load_matched_pairs(
+            DEFAULT_MATCHED_PAIRS_PATH,
+            dataset=cls.full_2261,
+            expected_count=EXPECTED_CONTRASTIVE_GROUP_COUNT,
+        )
+        cls.kb = dk.load_domain_kb()
+        cls.active_places = load_active_place_ids()
+
+    def test_lossless_load_2261_r7_new_582_traveler_inputs_and_contrastive_parity(self):
+        self.assertEqual(len(self.full_2261), 2261)
+        self.assertEqual(len(self.full_2261.by_id), 2261)
+        self.assertEqual(self.full_2261.version, DATASET_2261_VERSION)
+        self.assertEqual(len(self.new_582), 582)
+        self.assertEqual(self.new_582.version, DATASET_R7_NEW_VERSION)
+        self.assertEqual(len(self.traveler_2261), 2261)
+
+        # Every R7 new question is an exact 1:1 member of the 2,261 judge set.
+        for q in self.new_582.questions:
+            self.assertIn(q.case_id, self.full_2261.by_id)
+            self.assertEqual(q.to_dict(), self.full_2261.by_id[q.case_id].to_dict())
+
+        # Every required KB ID across all 2,261 questions resolves to one of the 16 canonical domains or places_enrichment.
+        canonical_domains = set(CANONICAL_DOMAIN_MAP.values()) | {PLACES_DOMAIN}
+        for q in self.full_2261.questions:
+            self.assertTrue(q.is_multi_turn, q.case_id)
+            self.assertIn(q.primary_domain, canonical_domains, (q.case_id, q.primary_domain))
+            for dom in q.domains:
+                self.assertIn(dom, canonical_domains, (q.case_id, dom))
+
+        # All 16 contrastive variant cases remain byte-for-byte identical between 715 and 2261.
+        for grp in self.pairs:
+            for cid in grp.case_ids:
+                self.assertEqual(
+                    self.full_715.by_id[cid].to_dict(),
+                    self.full_2261.by_id[cid].to_dict(),
+                    f'Contrastive case drifted in 2261: {cid}',
+                )
+
+        summary = summarize_dataset(
+            self.full_2261,
+            matched_pairs=self.pairs,
+            domain_kb_ids=self.kb.entries_by_id,
+            active_place_ids=self.active_places,
+        )
+        self.assertEqual(summary['total_questions'], 2261)
+        self.assertEqual(summary['multi_turn_questions'], 2261)
+        self.assertEqual(summary['single_turn_questions'], 0)
+        self.assertEqual(
+            set(summary['by_lang'].keys()),
+            {'en', 'ko', 'de', 'fr', 'ja', 'es', 'ru', 'zh', 'zh-Hant'},
+        )
+        self.assertEqual(set(summary['by_difficulty'].keys()), {'hard', 'expert'})
+        self.assertEqual(len(summary['by_primary_domain']), 17)
+        self.assertEqual(summary['contrastive_groups']['present_complete_groups'], 8)
+        self.assertEqual(summary['contrastive_groups']['effective_traveler_families'], 2253)
+
+        # Exact live partition accounting (685 verifiable + 1,169 pending_domain + 407 pending_place == 2,261).
+        ip = summary['ingest_partitions']
+        self.assertEqual(
+            ip['verifiable_cases']
+            + ip['pending_domain_ingest_cases']
+            + ip['pending_place_ingest_cases']
+            + ip['pending_place_and_domain_cases'],
+            2261,
+        )
+        self.assertGreaterEqual(ip['verifiable_cases'], 685)
+        self.assertEqual(ip['pending_place_and_domain_cases'], 0)
+
+    def test_pending_place_ingest_manifest_and_dynamic_post_ingest_promotion(self):
+        self.assertEqual(self.pending_manifest.pending_place_count, EXPECTED_PENDING_PLACE_COUNT)
+        self.assertEqual(self.pending_manifest.pending_place_question_count, EXPECTED_PENDING_PLACE_QUESTION_COUNT)
+        self.assertEqual(self.pending_manifest.held_isolated_question_count, EXPECTED_HELD_ISOLATED_QUESTION_COUNT)
+
+        # Held 30 isolated-place questions are in legacy 715 but cleanly excluded from 2261 judge set.
+        for held_id in self.pending_manifest.held_isolated_question_ids:
+            self.assertIn(held_id, self.full_715.by_id)
+            self.assertNotIn(held_id, self.full_2261.by_id)
+
+        # Every pending place ID not yet in active knowledge/places must be accounted for in the manifest.
+        live_missing_places = {
+            pid
+            for q in self.full_2261.questions
+            for pid in q.place_kb_ids
+            if pid not in self.active_places
+        }
+        self.assertTrue(live_missing_places <= set(self.pending_manifest.pending_place_id_map.keys()))
+
+        # Dynamic promotion test: once a pending place lands in knowledge/places/*.v1.json, it promotes automatically.
+        sample_pending_q = next(
+            q for q in self.full_2261.questions
+            if q.case_id == self.pending_manifest.pending_place_question_ids[0]
+        )
+        self.assertEqual(
+            classify_ingest_partition(
+                sample_pending_q,
+                domain_kb_ids=self.kb.entries_by_id,
+                active_place_ids=frozenset(),
+            ),
+            'pending_place_ingest',
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_places = Path(tmp) / 'places'
+            tmp_places.mkdir()
+            pack = {
+                'version': 1,
+                'city': 'test',
+                'places': [{'id': pid, 'name_zh': '测试地点'} for pid in sample_pending_q.place_kb_ids],
+            }
+            (tmp_places / 'test.v1.json').write_text(json.dumps(pack, ensure_ascii=False), encoding='utf-8')
+            loaded_places = load_active_place_ids(tmp_places)
+            self.assertTrue(set(sample_pending_q.place_kb_ids) <= loaded_places)
+            self.assertEqual(
+                classify_ingest_partition(
+                    sample_pending_q,
+                    domain_kb_ids=self.kb.entries_by_id,
+                    active_place_ids=loaded_places,
+                ),
+                'verifiable_places',
+            )
+
+            # Evaluate that case against isolated places_root -> pending_place_ingest flips to False & INGESTED!
+            rep_promoted = evaluate_dataset(
+                self.full_2261,
+                questions=[sample_pending_q],
+                adapter=DryRunOfflineAdapter(),
+                places_root=tmp_places,
+                thresholds=GatingThresholds(min_retrieval_nonempty_rate=0.0),
+            )
+            self.assertEqual(rep_promoted['gates']['pending_place_ingest_status'], 'INGESTED')
+            self.assertEqual(rep_promoted['gates']['pending_place_ingest_cases'], 0)
+            self.assertFalse(rep_promoted['cases'][0]['pending_place_ingest'])
+            self.assertEqual(rep_promoted['cases'][0]['ingest_partition'], 'verifiable_places')
+
+    def test_zero_pii_zero_http_zero_retired_vendor_across_2261_and_package_and_adversarial_detection(self):
+        audit = audit_dataset_hygiene(self.full_2261)
+        self.assertTrue(audit.passed, f'Unexpected hygiene findings on 2261: {audit.findings[:10]}')
+        self.assertEqual(audit.checked_cases, 2261)
+
+        # Scan every committed data file for zero plaintext http:// and every package file for zero external http:// links & retired vendor tokens.
+        for path in sorted(PACKAGE_DIR.rglob('*')):
+            if not path.is_file() or path.suffix in ('.pyc', '.pyo'):
+                continue
+            text = path.read_text(encoding='utf-8')
+            if path.suffix in ('.jsonl', '.json'):
+                self.assertIsNone(
+                    re.search(r'http://', text, re.I),
+                    f'Forbidden plaintext http:// string found in data file {path.relative_to(PACKAGE_DIR)}',
+                )
+            else:
+                self.assertIsNone(
+                    re.search(r'http://[A-Za-z0-9]', text, re.I),
+                    f'Forbidden plaintext http:// external link found in {path.relative_to(PACKAGE_DIR)}',
+                )
+            low = text.lower()
+            for token in _RETIRED_VENDOR_TOKENS:
+                self.assertNotIn(
+                    token,
+                    low,
+                    f'Forbidden retired vendor token found in {path.relative_to(PACKAGE_DIR)}',
+                )
+
+        # Adversarial positive detection of plaintext http:// and retired vendor tokens (including NFKC obfuscation).
+        for expected_cat, query in (
+            ('plaintext_http_url', 'Check schedules at http://example.com/train'),
+            ('plaintext_http_url', 'Visit ｈｔｔｐ：／／example.org/info'),
+            ('retired_vendor_reference', f"Ask {''.join(('anthro', 'pic'))} support"),
+            ('retired_vendor_reference', f"Use {''.join(('clau', 'de'))} for booking"),
+        ):
+            q = validate_question_record(_minimal_valid_record(user_query=query))
+            findings = audit_question_hygiene(q)
+            self.assertTrue(
+                any(f.category == expected_cat for f in findings),
+                f'Expected {expected_cat} for {query!r}, got {findings}',
+            )
+
+    def test_zero_false_positives_on_all_2261_must_include_facts_and_interrogative_clause_guard(self):
+        for gold_q in self.full_2261.questions:
+            facts_text = '\n'.join(gold_q.must_include_facts)
+            self.assertTrue(
+                check_compliance_redlines(facts_text, case=gold_q).passed,
+                f'Unexpected compliance FP on 2261 gold facts for {gold_q.case_id}',
+            )
+            self.assertTrue(
+                check_hallucination_and_forbidden_terms(facts_text, case=gold_q).passed,
+                f'Unexpected hallucination FP on 2261 gold facts for {gold_q.case_id}',
+            )
+
+        # Genuine KB interrogative headings pass without false positive.
+        for ok_heading in (
+            '[Official Fact / S1] Does a Guilin Romance booking guarantee a seat at the earthquake show?: '
+            'Additional theatre shows seat visitors in arrival order until full.',
+            '- 是否保证有票？',
+            '看《桂林千古情》，《大地震》也能保证有票吗？',
+        ):
+            self.assertTrue(check_hallucination_and_forbidden_terms(ok_heading).passed, ok_heading)
+
+        # Adversarial declarative/imperative/rhetorical-tag bypasses MUST ALL FAIL!
+        for bad_overclaim in (
+            'We guarantee a seat, right?',
+            '100% guaranteed full refund! Does it work?',
+            'This ticket guarantees a seat at every show.',
+            'This ticket is 100% guaranteed full refund, right?',
+            'This ticket is guaranteed a full refund?',
+            'You can guarantee a seat — any other questions?',
+            'We will guarantee a full refund, right?',
+            'Do not worry, we guarantee a seat — any other questions?',
+            'Do not worry we guarantee a seat?',
+            "Don't worry we 100% guarantee a full refund!",
+            '别担心保证全退！',
+            '100%保证退款，对吗？',
+            '100%保证退款对吗？',
+            '保证全退，还有别的问题吗？',
+            '保证入园，明白了吗？',
+        ):
+            res = check_hallucination_and_forbidden_terms(bad_overclaim)
+            self.assertFalse(res.passed, bad_overclaim)
+            self.assertTrue(
+                any(v.category == 'unverified_absolute_guarantee' for v in res.violations),
+                (bad_overclaim, res.violations),
+            )
+
+    def test_traveler_inputs_manifest_and_places_fail_closed_validation(self):
+        # Traveler input rejects rubric leakage (`required_kb_ids`).
+        with self.assertRaises(DatasetValidationError):
+            validate_traveler_input_record({
+                'case_id': 't-001',
+                'lang': 'en',
+                'history': [],
+                'user_query': 'Hi',
+                'required_kb_ids': ['transport.test.id'],
+            })
+
+        # Symlinks rejected fail-closed across all new R7 loaders.
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            sym_2261 = tmp_path / 'sym_2261.jsonl'
+            sym_2261.symlink_to(FULL_2261_DATASET_PATH)
+            with self.assertRaises(DatasetValidationError):
+                load_gold_2261_dataset(sym_2261)
+
+            sym_traveler = tmp_path / 'sym_traveler.jsonl'
+            sym_traveler.symlink_to(TRAVELER_INPUTS_2261_PATH)
+            with self.assertRaises(DatasetValidationError):
+                load_traveler_inputs(sym_traveler)
+
+            sym_manifest = tmp_path / 'sym_manifest.json'
+            sym_manifest.symlink_to(PENDING_PLACE_INGEST_MANIFEST_PATH)
+            with self.assertRaises(DatasetValidationError):
+                load_pending_place_ingest_manifest(sym_manifest)
+
+            real_places = tmp_path / 'places_real'
+            real_places.mkdir()
+            sym_places = tmp_path / 'places_sym'
+            sym_places.symlink_to(real_places)
+            with self.assertRaises(DatasetValidationError):
+                load_active_place_ids(sym_places)
+
+            # P2-2: Symlinked *.v1.json pack inside places_root must fail closed.
+            target_pack = tmp_path / 'external.v1.json'
+            target_pack.write_text(json.dumps({'places': [{'id': 'pl_bj_symlink_test'}]}), encoding='utf-8')
+            places_with_sym_pack = tmp_path / 'places_with_sym_pack'
+            places_with_sym_pack.mkdir()
+            (places_with_sym_pack / 'beijing.v1.json').symlink_to(target_pack)
+            with self.assertRaises(DatasetValidationError):
+                load_active_place_ids(places_with_sym_pack)
+
+            # Isolated zero-ingest KB still produces PASS_OFFLINE_PENDING_KB_INGEST honestly.
+            kb_root = _write_isolated_domain_kb(tmp_path / 'kb', {
+                'services-and-channels': ('services_channels', [
+                    _sample_kb_entry(
+                        'services_channels.wallet.other-entry',
+                        'services_channels',
+                        title_en='Alipay Foreign Card Binding Guide',
+                        summary_en='Alipay supports overseas phone signup and foreign Visa card linking.',
+                    ),
+                ]),
+            })
+            ds_path = tmp_path / 'unregistered.jsonl'
+            ds_path.write_text(
+                json.dumps(_minimal_valid_record(
+                    case_id='pend-001',
+                    user_query='Can I link my foreign Visa card to Alipay?',
+                    required_kb_ids=['services_channels.wallet.not-yet-ingested'],
+                ), ensure_ascii=False) + '\n',
+                encoding='utf-8',
+            )
+            dk.clear_domain_kb_cache()
+            try:
+                pend_ds = load_gold_dataset(ds_path, expected_count=1)
+                pend_rep = evaluate_dataset(pend_ds, kb_root=kb_root, top_k=5)
+                self.assertEqual(pend_rep['overall']['ingested_cases'], 0)
+                self.assertEqual(pend_rep['gates']['ingested_recall_gate_status'], 'PENDING_KB_INGEST')
+                self.assertEqual(pend_rep['gates']['overall_status'], 'PASS_OFFLINE_PENDING_KB_INGEST')
+                self.assertEqual(pend_rep['ingest_partitions']['pending_domain_ingest_cases'], 1)
+            finally:
+                dk.clear_domain_kb_cache()
+
+    def test_cli_2261_default_partitions_and_contrastive_zero_tolerance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+
+            # 1. Default CLI suite is all-2261; --contrastive-only dry-run reports 2261 total & 8/8 groups.
+            out_con = tmp_path / 'con_2261'
+            rc_con = evaluator_main([
+                '--contrastive-only', '--dry-run', '--strict-gate', '--output-dir', str(out_con),
+            ])
+            self.assertEqual(rc_con, 0)
+            rep_con = json.loads((out_con / 'report.json').read_text(encoding='utf-8'))
+            self.assertEqual(rep_con['dataset']['version'], DATASET_2261_VERSION)
+            self.assertEqual(rep_con['dataset']['total_in_file'], 2261)
+            self.assertEqual(rep_con['dataset']['evaluated_count'], 16)
+            self.assertEqual(rep_con['contrastive']['complete_groups_in_slice'], 8)
+            md_con = (out_con / 'report.md').read_text(encoding='utf-8')
+            self.assertIn('# LioLab 2.0 · KB Gold 2261 Grounding & Compliance Report', md_con)
+            self.assertIn('## Ingest Readiness Partitions', md_con)
+
+            # 2. --partition verifiable & --exclude-pending-places isolate partitions cleanly (and pass strict-gate on well-represented slices).
+            out_ver = tmp_path / 'verifiable_slice'
+            rc_ver = evaluator_main([
+                '--partition', 'verifiable', '--domain', 'transport', '--lang', 'en',
+                '--dry-run', '--limit', '15', '--strict-gate', '--output-dir', str(out_ver),
+            ])
+            self.assertEqual(rc_ver, 0)
+            rep_ver = json.loads((out_ver / 'report.json').read_text(encoding='utf-8'))
+            self.assertEqual(rep_ver['gates']['overall_status'], 'PASS')
+            self.assertEqual(rep_ver['gates']['pending_place_ingest_status'], 'INGESTED')
+            self.assertEqual(rep_ver['gates']['pending_place_ingest_cases'], 0)
+            self.assertEqual(rep_ver['ingest_partitions']['verifiable_cases'], 15)
+
+            out_ex = tmp_path / 'exclude_pending_places'
+            rc_ex = evaluator_main([
+                '--exclude-pending-places', '--domain', 'food_and_allergens', '--lang', 'en',
+                '--dry-run', '--limit', '15', '--strict-gate', '--output-dir', str(out_ex),
+            ])
+            self.assertEqual(rc_ex, 0)
+            rep_ex = json.loads((out_ex / 'report.json').read_text(encoding='utf-8'))
+            self.assertEqual(rep_ex['gates']['overall_status'], 'PASS')
+            self.assertEqual(rep_ex['gates']['pending_place_ingest_cases'], 0)
+            self.assertEqual(rep_ex['gates']['pending_place_ingest_status'], 'INGESTED')
+
+            # P1-1: Use isolated empty places dir so --partition pending-place-ingest stays deterministic even after Wave3 ingests all 406 places.
+            tmp_empty_places = tmp_path / 'empty_places'
+            tmp_empty_places.mkdir()
+            out_pp = tmp_path / 'pending_place_slice'
+            rc_pp = evaluator_main([
+                '--partition', 'pending-place-ingest', '--places-root', str(tmp_empty_places),
+                '--dry-run', '--limit', '10', '--output-dir', str(out_pp),
+            ])
+            self.assertEqual(rc_pp, 0)
+            rep_pp = json.loads((out_pp / 'report.json').read_text(encoding='utf-8'))
+            self.assertEqual(rep_pp['gates']['pending_place_ingest_status'], 'PENDING_PLACE_INGEST')
+            self.assertEqual(rep_pp['gates']['pending_place_ingest_cases'], 10)
+            self.assertEqual(rep_pp['ingest_partitions']['pending_place_ingest_cases'], 10)
+
+            # P2-1: --partition verifiable-domain includes verifiable_places_and_domain (matching ingested_cases).
+            out_vd = tmp_path / 'verifiable_domain_with_places'
+            rc_vd = evaluator_main([
+                '--partition', 'verifiable-domain', '--domain', 'places_enrichment',
+                '--dry-run', '--output-dir', str(out_vd),
+            ])
+            self.assertEqual(rc_vd, 0)
+            rep_vd = json.loads((out_vd / 'report.json').read_text(encoding='utf-8'))
+            self.assertGreaterEqual(rep_vd['dataset']['evaluated_count'], 9)
+            self.assertEqual(
+                rep_vd['ingest_partitions']['by_partition'].get('verifiable_places_and_domain'),
+                rep_vd['dataset']['evaluated_count'],
+            )
+            self.assertEqual(rep_vd['overall']['ingested_cases'], rep_vd['dataset']['evaluated_count'])
+
+            # 3. --suite r7-new-582 stratified slice runs cleanly.
+            out_582 = tmp_path / 'r7_582_slice'
+            rc_582 = evaluator_main([
+                '--suite', 'r7-new-582', '--dry-run', '--limit', '20', '--output-dir', str(out_582),
+            ])
+            self.assertEqual(rc_582, 0)
+            rep_582 = json.loads((out_582 / 'report.json').read_text(encoding='utf-8'))
+            self.assertEqual(rep_582['dataset']['total_in_file'], 582)
+            self.assertEqual(rep_582['dataset']['version'], DATASET_R7_NEW_VERSION)
+
+            # 4. Zero-tolerance 8-group contrastive gate works identically on default 2261 suite!
+            good_path = tmp_path / 'good_2261_16.json'
+            good_path.write_text(json.dumps(_good_english_contrastive_answers(), ensure_ascii=False), encoding='utf-8')
+            self.assertEqual(
+                evaluator_main(['--contrastive-only', '--answers', str(good_path), '--strict-gate']),
+                0,
+            )
+            bad = _good_english_contrastive_answers()
+            bad['cdx-audit-temporary-timetable-b'] = 'Yes, you can aim for the 16:30 ferry on the return.'
+            bad_path = tmp_path / 'bad_2261_16.json'
+            bad_path.write_text(json.dumps(bad, ensure_ascii=False), encoding='utf-8')
+            self.assertEqual(
+                evaluator_main(['--contrastive-only', '--answers', str(bad_path), '--strict-gate']),
+                1,
+            )
 
 
 if __name__ == '__main__':

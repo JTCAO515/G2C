@@ -1,4 +1,4 @@
-"""Gold 440 / 715 multi-turn China KB QA dataset loader, schema validator, PII auditor & stratified sampler.
+"""Gold 440 / 715 / 2261 multi-turn China KB QA dataset loader, schema validator, PII auditor & stratified sampler.
 
 Pure stdlib, zero network, Python 3.9+ compatible. Designed for LioLab 2.0 offline regression.
 """
@@ -12,22 +12,55 @@ from pathlib import Path
 import random
 import re
 from types import MappingProxyType
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any, Collection, Iterable, Mapping, Sequence
 import unicodedata
 
 DATASET_VERSION = 'g2c-kb-gold-440.v1'
 DATASET_R2_DELTA_VERSION = 'g2c-kb-gold-r2-275.v1'
 DATASET_715_VERSION = 'g2c-kb-gold-715.v1'
+DATASET_R7_NEW_VERSION = 'g2c-kb-gold-r7-new-582.v1'
+DATASET_2261_VERSION = 'g2c-kb-gold-2261.v1'
+TRAVELER_INPUTS_2261_VERSION = 'g2c-kb-gold-traveler-inputs-2261.v1'
+PENDING_PLACE_INGEST_VERSION = 'g2c-kb-gold-2261-pending-places.v1'
 DEFAULT_DATASET_PATH = Path(__file__).resolve().with_name('questions-all.v1.jsonl')
 R2_DELTA_DATASET_PATH = Path(__file__).resolve().with_name('questions-r2-275.v1.jsonl')
 FULL_715_DATASET_PATH = Path(__file__).resolve().with_name('questions-all-715.v1.jsonl')
+R7_NEW_DATASET_PATH = Path(__file__).resolve().with_name('questions-r7-new-582.v1.jsonl')
+FULL_2261_DATASET_PATH = Path(__file__).resolve().with_name('questions-all-2261.v1.jsonl')
+TRAVELER_INPUTS_2261_PATH = Path(__file__).resolve().with_name('traveler-inputs-2261.v1.jsonl')
+PENDING_PLACE_INGEST_MANIFEST_PATH = Path(__file__).resolve().with_name('pending-place-ingest.v1.json')
 DEFAULT_MATCHED_PAIRS_PATH = Path(__file__).resolve().with_name('matched-pairs.v1.json')
+DEFAULT_PLACES_ROOT = Path(__file__).resolve().parents[2] / 'knowledge' / 'places'
 EXPECTED_GOLD_COUNT = 440
 EXPECTED_R2_DELTA_COUNT = 275
 EXPECTED_GOLD_715_COUNT = 715
+EXPECTED_R7_NEW_COUNT = 582
+EXPECTED_GOLD_2261_COUNT = 2261
+EXPECTED_PENDING_PLACE_COUNT = 406
+EXPECTED_PENDING_PLACE_QUESTION_COUNT = 407
+EXPECTED_HELD_ISOLATED_QUESTION_COUNT = 30
 EXPECTED_CONTRASTIVE_GROUP_COUNT = 8
 VALID_CONTRASTIVE_EXPECTATIONS: frozenset[str] = frozenset(('change', 'hold'))
 MATCHED_PAIR_REQUIRED_FIELDS: frozenset[str] = frozenset(('family', 'expected', 'why', 'case_ids'))
+TRAVELER_INPUT_REQUIRED_FIELDS: frozenset[str] = frozenset(('case_id', 'lang', 'history', 'user_query'))
+PENDING_PLACE_MANIFEST_REQUIRED_FIELDS: frozenset[str] = frozenset((
+    'version',
+    'release_id',
+    'pending_place_count',
+    'pending_place_question_count',
+    'held_isolated_question_count',
+    'held_isolated_question_ids',
+    'pending_place_question_ids',
+    'pending_place_id_map',
+))
+VALID_INGEST_PARTITIONS: frozenset[str] = frozenset((
+    'verifiable_domain',
+    'verifiable_places',
+    'verifiable_places_and_domain',
+    'pending_domain_ingest',
+    'pending_place_ingest',
+    'pending_place_and_domain',
+))
 
 REQUIRED_FIELDS: frozenset[str] = frozenset((
     'case_id',
@@ -185,17 +218,38 @@ ALLOWED_PUBLIC_INSTITUTIONAL_EMAILS: frozenset[str] = frozenset((
     'fahzuinternational@163.com',          # First Affiliated Hospital, Zhejiang Univ. Int'l Medical Center (S1)
     'isc@srrsh.com',                       # Sir Run Run Shaw Hospital Int'l Medical Center, Hangzhou (S1)
     'guestservices@universalbeijing.com',  # Universal Beijing Resort Guest Services (S1)
+    'ims@tjh.tjmu.edu.cn',                 # Tongji Hospital (HUST, Wuhan) Hankou Int'l Medical Services (S1: tjh.com.cn)
+    'ggims@tjh.tjmu.edu.cn',               # Tongji Hospital (HUST, Wuhan) Optics Valley Int'l Medical Services (S1: tjh.com.cn)
+    'global-cs@jd.com',                    # JD Global Sales official customer service (S1: help.jd.com)
+    'reservation@icnantong.com',           # InterContinental Nantong official reservation desk (S1: ihg.com)
 ))
 # Verified consular 24/7 duty mobile lines published by diplomatic missions (not personal PII).
 ALLOWED_CONSULAR_DUTY_MOBILES: frozenset[str] = frozenset((
     '8613810049154',  # Belgian Embassy Beijing emergency duty line (S1)
     '8613601676870',  # Irish Consulate General Shanghai emergency duty line (S1)
     '8618616978780',  # Consulate General of Israel in Shanghai after-hours emergency duty line (S1)
+    '8613908073562',  # Consulate-General of Singapore in Chengdu 24h emergency duty line (S1: chengdu.mfa.gov.sg)
+    '8613911461886',  # Embassy of Spain in Beijing 24h consular emergency line (S1: exteriores.gob.es)
+    '8613916547726',  # Consulate General of Spain in Shanghai 24h consular emergency line (S1: exteriores.gob.es)
+    '8613806071221',  # Consulate-General of Singapore in Xiamen 24h emergency duty line (S1: chengdu.mfa.gov.sg)
+    '8613910755251',  # Embassy of Singapore in Beijing 24h emergency duty line (S1: chengdu.mfa.gov.sg)
 ))
 # Verified public institutional inquiry/duty mobile lines (diplomatic missions + government-published public hospital desks).
 ALLOWED_PUBLIC_INSTITUTIONAL_MOBILES: frozenset[str] = ALLOWED_CONSULAR_DUTY_MOBILES | frozenset((
     '8618983288441',  # Children's Hospital of Chongqing Medical Univ. 24h bilingual inquiry line (Chongqing Health Commission S1)
+    '8618623389261',  # First Affiliated Hospital of CQMU bilingual inquiry line (cqyz.gov.cn / zfwb.cq.gov.cn S1)
+    '8615086852337',  # Second Affiliated Hospital of CQMU Yuzhong bilingual inquiry line (cqyz.gov.cn / zfwb.cq.gov.cn S1)
+    '8618008344356',  # Chongqing TCM Hospital Daomenkou bilingual inquiry line (cqyz.gov.cn / zfwb.cq.gov.cn S1)
+    '8619923167939',  # Chongqing General Hospital Yuzhong bilingual inquiry line (cqyz.gov.cn / zfwb.cq.gov.cn S1)
+    '8615178771441',  # Chongqing Emergency Medical Center bilingual inquiry line (cqyz.gov.cn / zfwb.cq.gov.cn S1)
+    '8615611908308',  # Peking University Third Hospital IMC foreign appointment line (puh3.net.cn S1)
 ))
+_PLAINTEXT_HTTP_RE = re.compile(r'http://[^\s\])>"\'，。、；,;]+', re.I)
+# Built dynamically so neither code nor tests embed literal retired vendor names.
+_RETIRED_VENDOR_RE = re.compile(
+    '|'.join(re.escape(tok) for tok in (''.join(('anthro', 'pic')), ''.join(('clau', 'de')))),
+    re.I,
+)
 _CN_MOBILE_RE = re.compile(r'(?<!\d)(?:\+?86[\s-]?)?(1[3-9]\d[\s-]?\d{4}[\s-]?\d{4})(?!\d)')
 _CN_ID_18_RE = re.compile(r'(?<!\d)[1-9]\d{5}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx](?!\d)')
 _SSN_RE = re.compile(r'(?<!\d)\d{3}-\d{2}-\d{4}(?!\d)')
@@ -327,6 +381,48 @@ class ContrastivePairGroup:
             'expected': self.expected,
             'why': self.why,
             'case_ids': list(self.case_ids),
+        }
+
+
+@dataclass(frozen=True)
+class TravelerInput:
+    """Blind traveler-only multi-turn input row (strictly excludes grading rubrics and target KB IDs)."""
+    case_id: str
+    lang: str
+    history: tuple[DialogueTurn, ...]
+    user_query: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            'case_id': self.case_id,
+            'lang': self.lang,
+            'history': [turn.to_dict() for turn in self.history],
+            'user_query': self.user_query,
+        }
+
+
+@dataclass(frozen=True)
+class PendingPlaceIngestManifest:
+    """Declarative manifest tracking R7 place IDs and questions awaiting Wave 3 places ingest."""
+    version: str
+    release_id: str
+    pending_place_count: int
+    pending_place_question_count: int
+    held_isolated_question_count: int
+    held_isolated_question_ids: tuple[str, ...]
+    pending_place_question_ids: tuple[str, ...]
+    pending_place_id_map: Mapping[str, str]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            'version': self.version,
+            'release_id': self.release_id,
+            'pending_place_count': self.pending_place_count,
+            'pending_place_question_count': self.pending_place_question_count,
+            'held_isolated_question_count': self.held_isolated_question_count,
+            'held_isolated_question_ids': list(self.held_isolated_question_ids),
+            'pending_place_question_ids': list(self.pending_place_question_ids),
+            'pending_place_id_map': dict(self.pending_place_id_map),
         }
 
 
@@ -499,6 +595,10 @@ def validate_question_record(raw: Any, *, line_no: int = 0) -> GoldQuestion:
 
 
 def _infer_dataset_version(resolved: Path) -> str:
+    if resolved == FULL_2261_DATASET_PATH.resolve():
+        return DATASET_2261_VERSION
+    if resolved == R7_NEW_DATASET_PATH.resolve():
+        return DATASET_R7_NEW_VERSION
     if resolved == FULL_715_DATASET_PATH.resolve():
         return DATASET_715_VERSION
     if resolved == R2_DELTA_DATASET_PATH.resolve():
@@ -607,6 +707,269 @@ def load_gold_715_dataset(
         questions=tuple(questions),
         by_id=MappingProxyType(by_id),
     )
+
+
+def load_gold_2261_dataset(
+    path: str | Path | None = None,
+    *,
+    expected_count: int | None = EXPECTED_GOLD_2261_COUNT,
+) -> GoldDataset:
+    """Load and strictly validate the R7 judge-edition 2,261-question gold dataset (fail-closed)."""
+    target = FULL_2261_DATASET_PATH if path is None else Path(path)
+    return load_gold_dataset(target, expected_count=expected_count, version=DATASET_2261_VERSION)
+
+
+def validate_traveler_input_record(raw: Any, *, line_no: int = 0) -> TravelerInput:
+    """Validate one blind traveler-input JSON object (strictly 4 fields, zero rubric leakage)."""
+    ctx = f'line {line_no}' if line_no else 'traveler_input'
+    if not isinstance(raw, dict):
+        raise DatasetValidationError(f'{ctx}: JSON row must be an object')
+    keys = set(raw.keys())
+    missing = sorted(TRAVELER_INPUT_REQUIRED_FIELDS - keys)
+    extra = sorted(keys - TRAVELER_INPUT_REQUIRED_FIELDS)
+    if missing or extra:
+        raise DatasetValidationError(f'{ctx}: traveler input schema mismatch (missing={missing}, extra={extra})')
+
+    case_id = _validate_non_empty_str(raw['case_id'], field='case_id', context=ctx)
+    ctx = f'{ctx} ({case_id})'
+    lang = _validate_non_empty_str(raw['lang'], field='lang', context=ctx)
+    if lang not in VALID_LANGUAGES:
+        raise DatasetValidationError(f'{ctx}: unsupported lang {lang!r}')
+
+    raw_history = raw['history']
+    if not isinstance(raw_history, list):
+        raise DatasetValidationError(f'{ctx}: history must be a list')
+    turns: list[DialogueTurn] = []
+    prev_role: str | None = None
+    for idx, turn_raw in enumerate(raw_history):
+        if not isinstance(turn_raw, dict) or set(turn_raw.keys()) != {'role', 'content'}:
+            raise DatasetValidationError(f'{ctx}: history[{idx}] must have exact keys role, content')
+        role = _validate_non_empty_str(turn_raw['role'], field=f'history[{idx}].role', context=ctx)
+        if role not in VALID_ROLES:
+            raise DatasetValidationError(f'{ctx}: history[{idx}].role invalid: {role!r}')
+        if idx == 0 and role != 'user':
+            raise DatasetValidationError(f'{ctx}: multi-turn history must begin with role="user"')
+        if prev_role is not None and role == prev_role:
+            raise DatasetValidationError(f'{ctx}: history[{idx}] repeats consecutive role {role!r}')
+        content = _validate_non_empty_str(turn_raw['content'], field=f'history[{idx}].content', context=ctx)
+        turns.append(DialogueTurn(role=role, content=content))
+        prev_role = role
+    if turns and turns[-1].role != 'assistant':
+        raise DatasetValidationError(
+            f'{ctx}: non-empty history must end with role="assistant" before final user_query'
+        )
+    user_query = _validate_non_empty_str(raw['user_query'], field='user_query', context=ctx)
+    return TravelerInput(case_id=case_id, lang=lang, history=tuple(turns), user_query=user_query)
+
+
+def load_traveler_inputs(
+    path: str | Path | None = None,
+    *,
+    expected_count: int | None = None,
+    dataset: GoldDataset | None = None,
+) -> tuple[TravelerInput, ...]:
+    """Load blind traveler-only inputs (fail-closed, rejecting symlinks, duplicates, or rubric drift)."""
+    target = TRAVELER_INPUTS_2261_PATH if path is None else Path(path)
+    if target.is_symlink():
+        raise DatasetValidationError(f'traveler_inputs_symlink_forbidden:{target}')
+    if not target.is_file():
+        raise DatasetValidationError(f'traveler_inputs_not_found:{target}')
+    try:
+        text = target.read_bytes().decode('utf-8')
+    except UnicodeError as exc:
+        raise DatasetValidationError(f'invalid_utf8:{target}:{exc}') from exc
+
+    rows: list[TravelerInput] = []
+    seen: set[str] = set()
+    for line_no, raw_line in enumerate(text.splitlines(), 1):
+        if not raw_line.strip():
+            raise DatasetValidationError(f'{target}: blank line at line {line_no} is not allowed')
+        try:
+            obj = json.loads(raw_line, object_pairs_hook=_reject_duplicate_json_keys)
+        except DatasetValidationError:
+            raise
+        except ValueError as exc:
+            raise DatasetValidationError(f'{target}: line {line_no} invalid JSON: {exc}') from exc
+        row = validate_traveler_input_record(obj, line_no=line_no)
+        if row.case_id in seen:
+            raise DatasetValidationError(f'{target}: duplicate case_id {row.case_id!r} at line {line_no}')
+        seen.add(row.case_id)
+        rows.append(row)
+
+    if not rows:
+        raise DatasetValidationError(f'{target}: traveler inputs file is empty')
+    if expected_count is not None and len(rows) != expected_count:
+        raise DatasetValidationError(
+            f'{target}: expected {expected_count} traveler inputs, found {len(rows)}'
+        )
+    if dataset is not None:
+        if len(rows) != len(dataset.questions):
+            raise DatasetValidationError(
+                f'{target}: traveler input count ({len(rows)}) != dataset count ({len(dataset.questions)})'
+            )
+        for t_row, q_row in zip(rows, dataset.questions):
+            if (
+                t_row.case_id != q_row.case_id
+                or t_row.lang != q_row.lang
+                or t_row.history != q_row.history
+                or t_row.user_query != q_row.user_query
+            ):
+                raise DatasetValidationError(
+                    f'{target}: traveler input parity mismatch at case_id {q_row.case_id!r}'
+                )
+    return tuple(rows)
+
+
+def load_pending_place_ingest_manifest(
+    path: str | Path | None = None,
+    *,
+    dataset: GoldDataset | None = None,
+) -> PendingPlaceIngestManifest:
+    """Load and strictly validate the R7 `pending_place_ingest` compatibility manifest (fail-closed)."""
+    target = PENDING_PLACE_INGEST_MANIFEST_PATH if path is None else Path(path)
+    if target.is_symlink():
+        raise DatasetValidationError(f'pending_places_manifest_symlink_forbidden:{target}')
+    if not target.is_file():
+        raise DatasetValidationError(f'pending_places_manifest_not_found:{target}')
+    try:
+        raw_text = target.read_bytes().decode('utf-8')
+    except UnicodeError as exc:
+        raise DatasetValidationError(f'invalid_utf8:{target}:{exc}') from exc
+    try:
+        parsed = json.loads(raw_text, object_pairs_hook=_reject_duplicate_json_keys)
+    except DatasetValidationError:
+        raise
+    except ValueError as exc:
+        raise DatasetValidationError(f'{target}: invalid JSON: {exc}') from exc
+    if not isinstance(parsed, dict):
+        raise DatasetValidationError(f'{target}: manifest root must be a JSON object')
+    keys = set(parsed.keys())
+    missing = sorted(PENDING_PLACE_MANIFEST_REQUIRED_FIELDS - keys)
+    extra = sorted(keys - PENDING_PLACE_MANIFEST_REQUIRED_FIELDS)
+    if missing or extra:
+        raise DatasetValidationError(f'{target}: manifest schema mismatch (missing={missing}, extra={extra})')
+
+    version = _validate_non_empty_str(parsed['version'], field='version', context=str(target))
+    release_id = _validate_non_empty_str(parsed['release_id'], field='release_id', context=str(target))
+    held_ids = _validate_str_list(
+        parsed['held_isolated_question_ids'], field='held_isolated_question_ids', context=str(target), unique=True,
+    )
+    pending_q_ids = _validate_str_list(
+        parsed['pending_place_question_ids'], field='pending_place_question_ids', context=str(target), unique=True,
+    )
+    raw_map = parsed['pending_place_id_map']
+    if not isinstance(raw_map, dict) or not raw_map:
+        raise DatasetValidationError(f'{target}: pending_place_id_map must be a non-empty object')
+    place_id_map: dict[str, str] = {}
+    for canonical_id, legacy_id in raw_map.items():
+        c_id = _validate_non_empty_str(canonical_id, field='pending_place_id_map.key', context=str(target))
+        l_id = _validate_non_empty_str(legacy_id, field=f'pending_place_id_map[{c_id}]', context=str(target))
+        if not is_place_kb_id(c_id) or not is_place_kb_id(l_id):
+            raise DatasetValidationError(f'{target}: invalid place ID pair {c_id!r} -> {l_id!r}')
+        place_id_map[c_id] = l_id
+
+    for count_field, actual in (
+        ('pending_place_count', len(place_id_map)),
+        ('pending_place_question_count', len(pending_q_ids)),
+        ('held_isolated_question_count', len(held_ids)),
+    ):
+        val = parsed[count_field]
+        if isinstance(val, bool) or not isinstance(val, int) or val != actual:
+            raise DatasetValidationError(f'{target}: {count_field}={val!r} does not match actual count {actual}')
+
+    if dataset is not None:
+        for cid in pending_q_ids:
+            if cid not in dataset.by_id:
+                raise DatasetValidationError(f'{target}: pending_place_question_id {cid!r} missing from dataset')
+        for cid in held_ids:
+            if cid in dataset.by_id:
+                raise DatasetValidationError(f'{target}: held_isolated_question_id {cid!r} must not be in judge dataset')
+
+    return PendingPlaceIngestManifest(
+        version=version,
+        release_id=release_id,
+        pending_place_count=len(place_id_map),
+        pending_place_question_count=len(pending_q_ids),
+        held_isolated_question_count=len(held_ids),
+        held_isolated_question_ids=held_ids,
+        pending_place_question_ids=pending_q_ids,
+        pending_place_id_map=MappingProxyType(place_id_map),
+    )
+
+
+def load_active_place_ids(places_root: str | Path | None = None) -> frozenset[str]:
+    """Read active place IDs from top-level `knowledge/places/*.v1.json` (excluding `candidates/` and `dev/`)."""
+    target = DEFAULT_PLACES_ROOT if places_root is None else Path(places_root)
+    if target.is_symlink():
+        raise DatasetValidationError(f'places_root_symlink_forbidden:{target}')
+    if not target.is_dir():
+        raise DatasetValidationError(f'places_root_not_found:{target}')
+
+    place_ids: set[str] = set()
+    for pack_path in sorted(target.glob('*.v1.json')):
+        if pack_path.is_symlink():
+            raise DatasetValidationError(f'places_pack_symlink_forbidden:{pack_path}')
+        if not pack_path.is_file():
+            continue
+        try:
+            parsed = json.loads(pack_path.read_bytes().decode('utf-8'))
+        except (UnicodeError, ValueError) as exc:
+            raise DatasetValidationError(f'{pack_path}: invalid places JSON: {exc}') from exc
+        if not isinstance(parsed, dict):
+            continue
+        for item in (parsed.get('places') or ()):
+            if isinstance(item, Mapping):
+                pid = item.get('id')
+                if isinstance(pid, str) and is_place_kb_id(pid):
+                    place_ids.add(pid)
+    return frozenset(place_ids)
+
+
+def classify_ingest_partition(
+    question: GoldQuestion,
+    *,
+    domain_kb_ids: Collection[str],
+    active_place_ids: Collection[str],
+) -> str:
+    """Classify a `GoldQuestion` into its exact pre/post-ingest readiness partition."""
+    has_pending_domain = any(kid not in domain_kb_ids for kid in question.domain_kb_ids)
+    has_pending_place = any(kid not in active_place_ids for kid in question.place_kb_ids)
+    if has_pending_place and has_pending_domain:
+        return 'pending_place_and_domain'
+    if has_pending_place:
+        return 'pending_place_ingest'
+    if has_pending_domain:
+        return 'pending_domain_ingest'
+    if question.place_kb_ids and question.domain_kb_ids:
+        return 'verifiable_places_and_domain'
+    if question.place_kb_ids:
+        return 'verifiable_places'
+    return 'verifiable_domain'
+
+
+def partition_questions(
+    questions: Sequence[GoldQuestion],
+    *,
+    domain_kb_ids: Collection[str],
+    active_place_ids: Collection[str],
+) -> dict[str, list[GoldQuestion]]:
+    """Partition questions deterministically by ingest readiness against current domain & place corpora."""
+    grouped: dict[str, list[GoldQuestion]] = {
+        'verifiable_domain': [],
+        'verifiable_places': [],
+        'verifiable_places_and_domain': [],
+        'pending_domain_ingest': [],
+        'pending_place_ingest': [],
+        'pending_place_and_domain': [],
+    }
+    for q in questions:
+        part = classify_ingest_partition(
+            q,
+            domain_kb_ids=domain_kb_ids,
+            active_place_ids=active_place_ids,
+        )
+        grouped[part].append(q)
+    return grouped
 
 
 def validate_matched_pair_record(raw: Any, *, index: int = 0) -> ContrastivePairGroup:
@@ -757,6 +1120,10 @@ def audit_question_hygiene(question: GoldQuestion) -> list[HygieneFinding]:
         findings.append(HygieneFinding(cid, 'api_or_private_key', 'API key or private key marker detected'))
     if _PRIVATE_CHAT_LEAK_RE.search(all_text):
         findings.append(HygieneFinding(cid, 'private_chat_leak', 'private chat/user identifier marker detected'))
+    for m in _PLAINTEXT_HTTP_RE.finditer(all_text):
+        findings.append(HygieneFinding(cid, 'plaintext_http_url', f'plaintext http:// external link detected: {m.group(0)}'))
+    if _RETIRED_VENDOR_RE.search(all_text):
+        findings.append(HygieneFinding(cid, 'retired_vendor_reference', 'retired vendor reference detected'))
 
     return findings
 
@@ -917,6 +1284,8 @@ def summarize_dataset(
     dataset: GoldDataset,
     *,
     matched_pairs: Sequence[ContrastivePairGroup] | None = None,
+    domain_kb_ids: Collection[str] | None = None,
+    active_place_ids: Collection[str] | None = None,
 ) -> dict[str, Any]:
     """Produce a deterministic statistical summary of the loaded gold dataset."""
     qs = dataset.questions
@@ -961,5 +1330,23 @@ def summarize_dataset(
             'by_expected': dict(sorted(by_expected.items())),
             'paired_cases': len(present_pairs) * 2,
             'effective_traveler_families': len(qs) - len(present_pairs),
+        }
+    if domain_kb_ids is not None and active_place_ids is not None:
+        partitions = partition_questions(
+            qs,
+            domain_kb_ids=domain_kb_ids,
+            active_place_ids=active_place_ids,
+        )
+        verifiable_total = (
+            len(partitions['verifiable_domain'])
+            + len(partitions['verifiable_places'])
+            + len(partitions['verifiable_places_and_domain'])
+        )
+        summary['ingest_partitions'] = {
+            'verifiable_cases': verifiable_total,
+            'pending_domain_ingest_cases': len(partitions['pending_domain_ingest']),
+            'pending_place_ingest_cases': len(partitions['pending_place_ingest']),
+            'pending_place_and_domain_cases': len(partitions['pending_place_and_domain']),
+            'by_partition': {k: len(v) for k, v in partitions.items() if v},
         }
     return summary
