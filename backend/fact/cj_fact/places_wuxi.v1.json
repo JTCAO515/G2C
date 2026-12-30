@@ -688,7 +688,18 @@
         "Eligible travelers from 57 countries can apply for 240-hour (10-day) visa-free transit at T1 immigration with a confirmed onward ticket to a third country/region.",
         "Check Metro Line 3's last train time for late arrivals; station ticket machines accept cash, Alipay, and WeChat Pay."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.494444,
+          "lng": 120.429444
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1433255",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

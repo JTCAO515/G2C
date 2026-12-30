@@ -77,7 +77,18 @@
         "Citizens of 57 eligible countries with confirmed onward tickets within 240 hours can apply for 10-day visa-free transit at CGO immigration.",
         "Take the GTC intercity train for fastest transfer to Zhengzhou East HSR Station, or tap Alipay/WeChat Metro QR for the Chengjiao Line."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.519722,
+          "lng": 113.840833
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2034869",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -221,7 +232,18 @@
       "intro_long_en": "Zhengzhou's unmissable centerpiece and one of China's finest museums. Its galleries span early Chinese civilization with treasures like the 8,000+ year-old Jiahu Bone Flute, Shang Dynasty Fu Hao Owl Zun bronze, and Empress Wu Zetian's Gold Slip. Admission is strictly FREE via the museum's official English web portal (bring original passport for manual check-in); don't miss the separate live Huaxia Ancient Music concert inside.",
       "visit_minutes": 180,
       "best_time_zh": "周二至周五09:00首批入馆，或抢当日16:00放票的晚间延时段（16:00-20:30）错峰观展",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.788889,
+          "lng": 113.666111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q857752",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -354,7 +376,18 @@
           "https://www.marriott.com/en-us/hotels/cgojw-jw-marriott-hotel-zhengzhou/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.772016,
+          "lng": 113.721213
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404735",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -416,7 +449,18 @@
           "https://www.marriott.com/en-us/hotels/cgomd-le-meridien-zhengzhou/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.748696,
+          "lng": 113.718777
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404738",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

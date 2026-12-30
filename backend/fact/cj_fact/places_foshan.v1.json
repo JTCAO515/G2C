@@ -133,7 +133,18 @@
         "From Guangzhou South HSR Station: take Foshan Line 2 (transfer at Kuiqi Lu to Guangfo Line) for Zumiao, or Guangzhou Line 7 West (transfer at Beijiao Park to Foshan Line 3) for Shunde Qinghui Garden.",
         "Carry your original booking passport for national rail and use staffed lanes if e-gates fail."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.081389,
+          "lng": 113.028611
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q9388554",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -267,7 +278,18 @@
       "intro_long_en": "Built during the Ming dynasty (1506–1521), Nanfeng Ancient Kiln is the world's oldest continuously operating wood-fired dragon kiln. Visitors explore historic brick kiln chambers, century-old banyan courtyards, artisan studios, and pottery alleys.",
       "visit_minutes": 150,
       "best_time_zh": "上午 09:30-12:00 避开午后湿热，可搭配隔壁广东石湾陶瓷博物馆同游",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.007222,
+          "lng": 113.072222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2279585",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -403,7 +425,18 @@
       "intro_long_en": "Dating to the Ming dynasty, Qinghui Garden exemplifies Lingnan garden artistry—intimate shaded courtyards, koi ponds, ancient banyans, and vibrant etched-glass Manchu windows. Admission is just CNY 15 by timed official booking, minutes on foot from Huagai Street desserts.",
       "visit_minutes": 100,
       "best_time_zh": "上午 09:00 刚开园入场，阳光穿过彩色满洲窗光影绝美且游人较少",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.837909,
+          "lng": 113.250126
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q13649239",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -663,7 +696,18 @@
       "intro_long_en": "Dating to the Northern Song dynasty, Foshan Ancestral Temple dazzles with Shiwan ceramic roof figures, gilded wood carvings, the Wanfu Cantonese opera stage, and the Wong Fei-hung and Ip Man memorial halls—directly on the Guangfo Metro Line.",
       "visit_minutes": 150,
       "best_time_zh": "上午 09:30 前入园以抢占 10:00 醒狮首场前排，周末下午还可于万福台听粤剧",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.031836,
+          "lng": 113.108473
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3081382",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

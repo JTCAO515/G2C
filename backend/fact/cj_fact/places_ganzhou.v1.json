@@ -178,7 +178,18 @@
       "intro_long_en": "Rebuilt in 1777 on No. 42 Houde Road, this National Key Cultural Relic is Jiangxi's largest preserved Qing-era county Confucian temple (~13,000 sqm). Highlights include Lingnan-influenced curved gables, a 1406 Ming bronze bell, and Dacheng Hall's extraordinary high-fired yellow-green glazed tiles and blue-and-white porcelain roof ridges. Just minutes on foot from Fushougou Museum.",
       "visit_minutes": 45,
       "best_time_zh": "上午光线柔和时细看大成殿青花瓷屋脊与雕花木栱，顺步串联福寿沟博物馆",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.85859,
+          "lng": 114.94389
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15941109",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -303,7 +314,18 @@
       "intro_long_en": "Longnan preserves 376 Hakka walled houses (over 70% of Gannan's total), crowned by Guanxi New Walled Village—begun in 1798 and built over 29 years into a vast symmetrical square fortress blending ancestral halls, courtyards, and corner gun towers. Take a ~40-min bullet train on the Ganzhou–Shenzhen HSR from Ganzhou West to Longnan East Station, then a ~25–30 min taxi; bring your passport and confirm current admission at the gate.",
       "visit_minutes": 120,
       "best_time_zh": "上午抵龙南东站游览关西新围，下午充裕可包车顺访杨村燕翼围",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.84761,
+          "lng": 114.9406
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10894001",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -364,7 +386,18 @@
           "https://www.hilton.com/en/hotels/kowowhx-hampton-ganzhou-zhangjiang-new-area/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.823857,
+          "lng": 114.935459
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405879",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -434,7 +467,18 @@
         "KOW is primarily a domestic airport and not a 240h visa-free transit entry port; enter China via Shenzhen, Guangzhou, Shanghai, or Xiamen first.",
         "Double-check IATA code KOW when booking—Ganzhou also has a separate regional airport in Ruijin (JRJ)."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.851667,
+          "lng": 114.776667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1937973",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -619,7 +663,18 @@
       "intro_long_en": "Stretching ~3.6 km along the Zhang and Gong rivers, Ganzhou's fortress wall is China's best-preserved Northern Song brick city wall, engineered alongside the Fushougou drains for flood defense. Look closely at the gray bricks to spot stamped dynasty dates and kiln-maker names—an ancient quality-control record. Free 24/7; walk from Jianchun Gate past Yongjin Gate and Bajing Pavilion toward Yugutai (~30–35 min by taxi from Ganzhou West Station).",
       "visit_minutes": 120,
       "best_time_zh": "16:00-19:30沿城墙逆时针漫步，吹江风看落日与古城夜景亮灯",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.8725,
+          "lng": 114.938889
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15931637",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -679,7 +734,18 @@
       "intro_long_en": "Set in forested red-sandstone Danxia cliffs 6.8 km northwest of central Ganzhou off G105, Tongtianyan preserves 359 Tang-to-Song Buddhist cliff statues and 128 rock inscriptions across five grotto zones—southern China's largest such complex. Ming philosopher Wang Yangming also lectured at Guanxin Cave. ~20–25 min by taxi from downtown or Ganzhou West HSR; bring your passport and confirm seasonal hours and fare at the gate.",
       "visit_minutes": 150,
       "best_time_zh": "上午08:30-11:30山林阴凉清爽，避开正午日晒与午后雷阵雨",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.920833,
+          "lng": 114.902778
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q17163532",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -749,7 +815,18 @@
         "Book 'Ganzhouxi' (Ganzhou West) rather than the older conventional 'Ganzhou' station on 12306 English; verified foreign passports scan directly at e-gates.",
         "Transferring between HSR trains? Follow the in-station transfer channel (便捷换乘) straight to the waiting hall."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.823253,
+          "lng": 114.810896
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q52146308",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -871,7 +948,18 @@
       "intro_long_en": "Steps inside Jianchun Gate from the Ancient Pontoon Bridge, this narrow stone-paved alley dates back to the Song era and preserves Qing and Republican-era courtyards blending Hakka, Huizhou, and early merchant styles. Quieter and more atmospheric than major commercial streets, it also hides Dong Fu—a celebrated Hakka restaurant inside a restored Qing courtyard—making it a natural walking link between the pontoon bridge and Fushougou Museum.",
       "visit_minutes": 45,
       "best_time_zh": "上午09:00-11:00或午后光影斜照青石板与马头墙时漫步，人少好拍",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.86389,
+          "lng": 114.94166
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10400244",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

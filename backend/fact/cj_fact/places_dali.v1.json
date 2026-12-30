@@ -114,7 +114,18 @@
         "Dali Station sits in Xiaguan, not Old Town—allow at least 1 hour before departure for traffic and security.",
         "Bring your physical passport for 12306 ticket gates and book Kunming/Lijiang trains early during peak holidays."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.592485,
+          "lng": 100.248214
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10936827",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -300,7 +311,18 @@
           "https://www.ihg.com/hotelindigo/hotels/us/en/dali/dlude/hoteldetail"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.608065,
+          "lng": 100.248635
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405104",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

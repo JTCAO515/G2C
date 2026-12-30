@@ -116,7 +116,18 @@
         "Do not confuse Datong South (HSR) with old Datong Station; foreign passports scan at passport-enabled gates or staff lanes.",
         "Private drivers for Hanging Temple + Yingxian Wooden Pagoda day trips can pick up directly here."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.043252,
+          "lng": 113.358014
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q73390026",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -240,7 +251,18 @@
       "intro_long_en": "Built over 1,500 years ago into a sheer canyon cliff in Hunyuan County (~1.5 hr from Datong), the Hanging Temple unites Buddhist, Taoist, and Confucian halls on timber beams. All visitors transfer via Hengshan Visitor Center shuttle. A CNY 15 entry ticket views from below; climbing the narrow walkways requires a strictly capped CNY 100 ascending ticket.",
       "visit_minutes": 120,
       "best_time_zh": "提前7日早07:20抢线上登临票；常与应县木塔拼成大同南线包车一日游",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.659557,
+          "lng": 113.708363
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1276887",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -363,7 +385,18 @@
       "intro_long_en": "Carved under the Northern Wei dynasty in the 5th-6th centuries, UNESCO-listed Yungang Grottoes house 252 caves and over 51,000 Buddhist sculptures, crowned by the iconic 13.7-meter open-air Buddha of Cave 20. Located 16 km west of Datong; online real-name tickets must be booked at least one day ahead.",
       "visit_minutes": 210,
       "best_time_zh": "早08:30开园首批入内直奔第5-20窟核心洞窟，避开上午10:00后的旅行团高峰",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.109722,
+          "lng": 113.122222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q308805",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

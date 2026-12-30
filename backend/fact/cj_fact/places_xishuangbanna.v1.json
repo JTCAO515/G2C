@@ -54,7 +54,18 @@
           "https://www.anantara.com/en/china/xishuangbanna"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.930191,
+          "lng": 101.243427
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q137565454",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -115,7 +126,18 @@
           "https://www.ihg.com/crowneplaza/hotels/us/en/jinghong/jhgxb/hoteldetail"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.02626,
+          "lng": 100.76406
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q137566218",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -311,7 +333,18 @@
         "Policy check: JHG is NOT a 240-hour TWOV entry port (Yunnan's 240h ports are Kunming KMG, Lijiang LJG & Mohan Railway), though 240h entrants via those ports may legally travel across Yunnan including Xishuangbanna.",
         "ASEAN 10-nation passport holders in organized tour groups of 2+ qualify for 6-day visa-free entry at JHG strictly within Xishuangbanna Prefecture."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.973914,
+          "lng": 100.759611
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3234757",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -372,7 +405,18 @@
       "intro_long_en": "Known in Dai as Wat Pajie and founded in 615 AD, this golden-roofed complex is the spiritual center of Theravada Buddhism in Xishuangbanna. Free to visit (~08:00–17:30) and directly connected to the rear gate of Manting Imperial Garden. Dress modestly (cover shoulders and knees) and remove shoes before entering prayer halls.",
       "visit_minutes": 60,
       "best_time_zh": "上午09:00前后阳光斜照金色飞檐最绚丽，可与曼听御花园一并游览",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.989092,
+          "lng": 100.805693
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q55708849",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -434,7 +478,18 @@
           "https://www.ihg.com/intercontinental/hotels/us/en/jing-hong/jhgxa/hoteldetail/directions"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.979446,
+          "lng": 100.827099
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111406029",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -550,7 +605,18 @@
       "intro_long_en": "Jinghong's oldest park and former royal garden of the Dai kings, Manting Park showcases shaded tropical groves, lotus ponds, gilded pavilions, and cultural showcases for ~40 CNY. Its south rear gate opens seamlessly into the free General Buddhist Temple (Wat Pajie); evening Mekong bonfire dance shows require a separate ticket.",
       "visit_minutes": 150,
       "best_time_zh": "上午08:30-11:00避开酷晒与旅拍人潮，顺游后门总佛寺",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.99303,
+          "lng": 100.8072
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q115261707",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -751,7 +817,18 @@
         "Book China–Laos international seats early on 12306 and arrive 60 min prior to exchange your booking for a mandatory paper ticket at the international counter.",
         "Bring snacks, water, and a black pen (no onboard Wi-Fi and limited food carts in 2nd class)."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.986119,
+          "lng": 100.771864
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q108417971",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -812,7 +889,18 @@
           "https://www.marriott.com/en-us/hotels/jhgsi-sheraton-grand-xishuangbanna-hotel/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.95351,
+          "lng": 100.753944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111406080",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -998,7 +1086,18 @@
       "intro_long_en": "Founded in 1959 on Hulu Island along the Luosuo River (~1–1.5h from Jinghong), XTBG is China's largest and most biodiverse 5A tropical botanical garden (1,125 hectares). The West Section showcases giant Victoria waterlilies, palms, and exotic flowers, while the East Section preserves 250 hectares of pristine limestone rainforest. Budget a full day—or stay overnight in Menglun/Anantara—and ride park shuttles to cover both zones.",
       "visit_minutes": 360,
       "best_time_zh": "全天深度游（上午西区看王莲与晨露、下午东区原始绿石林），4-8月晚间可预约科普夜观萤火虫",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.873654,
+          "lng": 101.322832
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q8044781",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

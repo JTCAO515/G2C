@@ -106,7 +106,18 @@
       "intro_long_en": "Located on the southwest corner of People's Square, Chaozhou Museum provides the clearest curated introduction to over two millennia of Chaoshan heritage. Its galleries trace local archaeology, Song-dynasty Bijia Mountain kiln ceramics, intricate gilded Chaozhou woodcarving, Chaozhou embroidery, Gongfu tea vessels, and folk customs. Admission is free—making it an ideal air-conditioned first stop before exploring the historic lanes.",
       "visit_minutes": 90,
       "best_time_zh": "周二至周日上午开馆后或午后避暑时段参观，避开周一闭馆",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.652421,
+          "lng": 116.62444
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q114417052",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -282,7 +293,18 @@
       "intro_long_en": "Spanning the Han River outside Chaozhou's east gate since 1171, Guangji Bridge is celebrated as one of China's Four Great Ancient Bridges and the world's earliest known openable bridge. Stone piers crowned with ornate timber pavilions flank a central pontoon section of 18 wooden boats.",
       "visit_minutes": 90,
       "best_time_zh": "下午15:30前购票走桥，17:30在广济楼江畔看浮桥拆卸，20:00看免费夜景灯光秀",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.665194,
+          "lng": 116.6515
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q826705",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -343,7 +365,18 @@
       "intro_long_en": "Built in 1370 during the early Ming Dynasty, Guangji Gate Tower is the foremost of Chaozhou Ancient City's seven historic gates, linked to surviving riverside sections of the Ming city wall. Facing Guangji Bridge across the Han River to the east and Paifang Street just minutes to the west, the three-story double-eave pavilion offers panoramic river views by day and serves as the classic backdrop for watching the evening bridge light show.",
       "visit_minutes": 45,
       "best_time_zh": "16:30登楼或沿滨江古城墙漫步至下水门，顺接17:30拆桥与20:00灯光秀",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.6657,
+          "lng": 116.647812
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11062308",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -456,7 +489,18 @@
       "intro_long_en": "Built on the green hillside of Bijia Mountain along the east bank of the Han River, this shrine honors Tang-dynasty poet and statesman Han Yu, whose eight-month exile to Chaozhou in 819 AD inspired lasting education and civic reforms—so beloved that locals renamed the river and mountain after him.",
       "visit_minutes": 60,
       "best_time_zh": "周二至周日上午或下午由广济桥东行过桥直达，避开周一例行闭馆",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.666667,
+          "lng": 116.655833
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15924936",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -518,7 +562,18 @@
       "intro_long_en": "Tucked inside a quiet lane off Yi'an Road and completed in 1887, Jilue Huang Ancestral Hall is tiny in footprint yet monumental in craftsmanship—widely hailed as the supreme masterpiece of Chaozhou woodcarving. Look up at the roof beams and brackets to marvel at astonishing multi-tiered, open-work gilded carvings depicting classical operas, mythical beasts, and floral motifs, paired with refined stone carving and inlaid porcelain.",
       "visit_minutes": 40,
       "best_time_zh": "周二至周日上午光线柔和时入内观赏梁架金漆木雕细节，避开周一闭馆",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.668056,
+          "lng": 116.643889
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11058394",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

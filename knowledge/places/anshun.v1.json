@@ -172,7 +172,18 @@
       "intro_long_en": "Tucked inside old downtown Anshun along Hongxueba Road, this Ming Dynasty complex of 22 surviving courtyards and halls is Guizhou's grandest Confucian temple and a nationally protected monument. Its true claim to fame is its astonishing stone masonry: multi-layered openwork dragon pillars fronting the Dacheng Gate and Dacheng Hall, where dragons appear suspended in mid-air like stone lace.",
       "visit_minutes": 75,
       "best_time_zh": "上午09:30-11:00或下午15:00后侧光照亮透雕云龙石柱细节，古院清幽出片",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.252778,
+          "lng": 105.932222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10947332",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -336,7 +347,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.260556,
+          "lng": 105.873056
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4770684",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -397,7 +419,18 @@
       "intro_long_en": "About 45 km southwest of Anshun, Huangguoshu is a vast 5A karst park spanning three separate zones linked by mandatory shuttle buses: the 77.8 m-high Grand Waterfall, the labyrinthine Tianxingqiao Stone Forest (don't miss its lower half), and wide Doupotang Waterfall.",
       "visit_minutes": 420,
       "best_time_zh": "6-10月丰水期瀑布气势最磅礴；每日07:00-08:00首批入园优先打卡天星桥最省排队时间",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.992,
+          "lng": 105.666
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q38432",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -515,7 +548,18 @@
       "intro_long_en": "Set 27 km south of downtown Anshun and 35 km from Huangguoshu, Longgong (Dragon Palace) is Anshun's other 5A karst showpiece. Its centerpiece is a tranquil boat journey gliding from daylight straight into vast subterranean river caverns lined with stalactites, complemented by an underground cave waterfall (Dragon Gate Falls) and karst sinkhole landscapes. Naturally cool even in peak summer, it makes a serene 2.5–3 hour outing.",
       "visit_minutes": 180,
       "best_time_zh": "3月油菜花季与6-9月暑期避暑最佳；上午09:00前抵达可显著减少游船排队",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.1,
+          "lng": 105.88
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q137845517",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -685,7 +729,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.2342,
+          "lng": 105.9392
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q19855616",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

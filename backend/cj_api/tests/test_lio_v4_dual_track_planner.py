@@ -189,9 +189,9 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
         cls.catalog = get_tier1_catalog()
         cls.planner = DualTrackPlanner(catalog=cls.catalog)
 
-    def test_real_tier1_catalog_loads_all_100_city_packs_1629_places_cached_and_versioned(self) -> None:
+    def test_real_tier1_catalog_loads_all_100_city_packs_1744_places_cached_and_versioned(self) -> None:
         self.assertEqual(len(self.catalog.city_keys), 98)
-        self.assertEqual(self.catalog.place_count, 1629)
+        self.assertEqual(self.catalog.place_count, 1744)
         self.assertTrue(self.catalog.catalog_version.startswith('g2c-tier1-catalog.1+'))
         # Read-only cache hit returns the exact same immutable catalog instance
         self.assertIs(get_tier1_catalog(), self.catalog)

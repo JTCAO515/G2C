@@ -54,7 +54,18 @@
       "intro_long_en": "Founded in the 7th century and added to the UNESCO World Heritage Potala ensemble in 2000, the Jokhang blends Tibetan, Tang, Nepali, and Indian architectural traditions. Pilgrims prostrate along its sunlit plaza before entering the yak-butter-scented chapels; its gilded rooftop terrace gazes straight toward the Potala Palace.",
       "visit_minutes": 90,
       "best_time_zh": "按预约时段前往，清晨在寺外广场感受煨桑与朝圣氛围尤为震撼。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.653056,
+          "lng": 91.132222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q735914",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -114,7 +125,18 @@
       "intro_long_en": "Meaning 'Jewel Park,' Norbulingka served as the Dalai Lamas' traditional summer retreat from the 18th century onward and joined the UNESCO Potala ensemble in 2001. Its flat, leafy pathways and frescoed pavilions right next to the Tibet Museum make it a gentle, restorative half-day stroll at altitude.",
       "visit_minutes": 120,
       "best_time_zh": "5-10月花木繁盛，每年藏历七月初一雪顿节期间还会上演传统藏戏。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.652342,
+          "lng": 91.095322
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q867537",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -229,7 +251,18 @@
       "intro_long_en": "Inscribed on the UNESCO World Heritage List in 1994, the Potala Palace crowns Red Hill at 3,700 meters in central Lhasa. Divided into the White Palace and Red Palace, its gilded roofs, murals, and chapels are strictly capacity-controlled with timed entry slots and an interior photography ban. Allow 1–2 days of calm acclimatization in Lhasa before tackling its steep stone stairways.",
       "visit_minutes": 150,
       "best_time_zh": "抵拉萨第2或第3天上午按预约时段入宫；严格遵守提前约1小时到安检口候检规定。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.657778,
+          "lng": 91.116944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q71229",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -281,7 +314,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.625,
+          "lng": 91.068611
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2223515",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -446,7 +490,18 @@
       "intro_long_en": "Directly east of Norbulingka, the renovated Tibet Museum presents clear bilingual exhibitions covering plateau prehistory, historic imperial seals, rare thangkas, manuscripts, and traditional crafts in a comfortable, level indoor setting ideal for early acclimatization days.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周五上午或与罗布林卡同日安排；注意周一闭馆。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.65115,
+          "lng": 91.09728
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1139682",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

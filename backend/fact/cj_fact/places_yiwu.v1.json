@@ -48,7 +48,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.344722,
+          "lng": 120.032222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2566737",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -337,7 +348,18 @@
       "hotel_class": "luxury",
       "accepts_foreigners": true,
       "foreign_service": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.331326,
+          "lng": 120.103111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404269",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -398,7 +420,18 @@
       "intro_long_en": "Yiwu Museum (administered together with Yiwu Art Museum) preserves local ceramics, bronzes, calligraphy, and heritage tracing Yiwu's evolution into a trade center. Admission is free (closed Mondays), though the older Chengzhong North Rd venue paused operations during transition toward the new Qingbo Rd cultural complex—call 0579-85540405 to confirm active galleries.",
       "visit_minutes": 90,
       "best_time_zh": "周二至周日出行前先电话核实当前开放馆址与特展排期",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.318428,
+          "lng": 120.117508
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q142308316",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -508,7 +541,18 @@
       "hotel_class": "luxury",
       "accepts_foreigners": true,
       "foreign_service": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.327837,
+          "lng": 120.101897
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404272",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

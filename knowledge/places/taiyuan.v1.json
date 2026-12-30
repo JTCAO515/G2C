@@ -54,7 +54,18 @@
           "https://www.ihg.com/intercontinental/hotels/us/en/taiyuan/tynha/hoteldetail/rooms"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.802898,
+          "lng": 112.523915
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404542",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -430,7 +441,18 @@
       "intro_long_en": "Overlooking the Fen River at 13 Binhe West Road, Shanxi Museum traces five millennia of Jin culture through seven historical galleries—crowned by the Western Zhou Marquis of Jin Bird-Shaped Bronze Vessel, Northern Qi tomb murals, Buddhist sculptures, and Shanxi merchant bank artifacts. Free with advance booking; closed Mondays.",
       "visit_minutes": 180,
       "best_time_zh": "周二至周日提前3日预约早场入馆，旺季门票抢手切勿临场扑空",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.864872,
+          "lng": 112.524853
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11046984",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -497,7 +519,18 @@
         "For Pingyao, book high-speed trains from Taiyuan South to Pingyao Ancient City Station (~30 minutes) on 12306.",
         "Verify your ticket says Taiyuan South (太原南站) vs. Taiyuan Station (太原站), and bring your passport."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.791389,
+          "lng": 112.605
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10941043",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -643,7 +676,18 @@
         "Metro Line 1 makes air-to-rail transfers at Taiyuan South seamless for onward bullet trains to Pingyao Ancient City or Datong.",
         "Confirm T1 vs. T2 before departure and allow extra time during T3 expansion works."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.746944,
+          "lng": 112.628333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2361055",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

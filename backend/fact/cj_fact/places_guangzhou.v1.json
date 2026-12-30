@@ -2039,6 +2039,52 @@
       }
     },
     {
+      "id": "pl_gz_guangzhou_beijing_road_info",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "北京路旅游信息咨询中心",
+      "name_en": "Beijing Road Tourist Information Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "越秀区北京路名盛广场西门前广场南侧",
+      "address_en": "South side of the forecourt by the west gate of Mingsheng Plaza, Beijing Road, Yuexiu",
+      "address_source": null,
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "官方名录发布时间为2022年3月，未现场确认。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "北京路逛街途中，可到名盛广场西门外的咨询点问路。",
+      "intro_short_en": "Look outside the west gate of Mingsheng Plaza for visitor information on Beijing Road.",
+      "intro_long_zh": "北京路逛街途中，可到名盛广场西门外的咨询点问路。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Look outside the west gate of Mingsheng Plaza for visitor information on Beijing Road. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "北京路逛街途中，可到名盛广场西门外的咨询点问路。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_guangzhou_beijing_road_info); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_gz_guangzhou_book_tianhe_extra",
       "city": "guangzhou",
       "category": "shopping",
@@ -2364,6 +2410,191 @@
       }
     },
     {
+      "id": "pl_gz_guangzhou_east_station_info",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "广州火车东站旅游信息咨询中心",
+      "name_en": "Guangzhou East Station Tourist Information Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "天河区广州火车东站到达层2号门附近",
+      "address_en": "Near Gate 2 on the arrivals level of Guangzhou East Station, Tianhe",
+      "address_source": null,
+      "district_zh": "天河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "官方名录发布时间为2022年3月，未现场确认。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在广州东站出站后，旅行咨询点靠近到达层2号门。",
+      "intro_short_en": "After leaving your train at Guangzhou East, look for visitor help near Arrivals Gate 2.",
+      "intro_long_zh": "在广州东站出站后，旅行咨询点靠近到达层2号门。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "After leaving your train at Guangzhou East, look for visitor help near Arrivals Gate 2. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "在广州东站出站后，旅行咨询点靠近到达层2号门。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_guangzhou_east_station_info); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_gz_guangzhou_friendship_theatre",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "广东省友谊剧院",
+      "name_en": "Guangdong Friendship Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "越秀区人民北路696号",
+      "address_en": "696 Renmin North Road, Yuexiu District",
+      "address_source": "official",
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zfcj.gz.gov.cn/zjdt/ztzl/ygdzt/gzslsjzygd/whss/content/post_2581233.html",
+        "https://wglj.gz.gov.cn/gkmlpt/content/10/10198/post_10198998.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "人民北路的老剧场，曾接待外事演出团体，也上演话剧。",
+      "intro_short_en": "A theatre on Renmin North Road with a history of hosting visiting troupes and plays.",
+      "intro_long_zh": "人民北路的老剧场，曾接待外事演出团体，也上演话剧。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "A theatre on Renmin North Road with a history of hosting visiting troupes and plays. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_guangzhou_friendship_theatre); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_gz_guangzhou_grandbuy_beijing_road",
+      "city": "guangzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "广百百货（北京路店）",
+      "name_en": "Grandbuy Department Store, Beijing Road",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州北京路广百百货北京路店",
+      "address_en": "Grandbuy Department Store, Beijing Road, Guangzhou",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sfj.gz.gov.cn/ztlm/gzsswflfw/xwzx/gz/content/post_10641269.html",
+        "https://sw.gz.gov.cn/xxgk/tzgg/tz/content/post_10334566.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "department_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在北京路购物，可向广百百货咨询商圈集中退税。",
+      "intro_short_en": "Ask about the area's instant tax refund counter while shopping on Beijing Road.",
+      "intro_long_zh": "在北京路购物，可向广百百货咨询商圈集中退税。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Ask about the area's instant tax refund counter while shopping on Beijing Road. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_guangzhou_grandbuy_beijing_road); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_gz_guangzhou_huacheng_info",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "花城广场旅游信息咨询中心",
+      "name_en": "Huacheng Square Tourist Information Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "天河区花城广场，广州市第二少年宫东面附近",
+      "address_en": "By the east side of Guangzhou Second Children's Palace, Huacheng Square, Tianhe",
+      "address_source": null,
+      "district_zh": "天河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "官方名录发布时间为2022年3月，未现场确认。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在花城广场找旅游咨询点，认准第二少年宫东侧。",
+      "intro_short_en": "For tourist information at Huacheng Square, head east of the Second Children's Palace.",
+      "intro_long_zh": "在花城广场找旅游咨询点，认准第二少年宫东侧。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "For tourist information at Huacheng Square, head east of the Second Children's Palace. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "在花城广场找旅游咨询点，认准第二少年宫东侧。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_guangzhou_huacheng_info); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_gz_guangzhou_meishuguan",
       "city": "guangzhou",
       "category": "attraction",
@@ -2491,6 +2722,52 @@
       }
     },
     {
+      "id": "pl_gz_guangzhou_south_station_info",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "广州南站到达厅旅游信息咨询中心",
+      "name_en": "Guangzhou South Station Arrivals Tourist Information Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "番禺区石壁街广州南站首层15号到达口附近",
+      "address_en": "Near Arrivals Gate 15, ground floor, Guangzhou South Station, Panyu",
+      "address_source": "official",
+      "district_zh": "番禺区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "官方名录发布时间为2022年3月，未现场确认。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "坐高铁抵达广州南站，可在首层15号到达口附近找旅游咨询点。",
+      "intro_short_en": "Find visitor information near Arrivals Gate 15 on the station's ground floor.",
+      "intro_long_zh": "坐高铁抵达广州南站，可在首层15号到达口附近找旅游咨询点。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "The municipal tourism directory from March 2022 lists the arrivals desk near Gate 15. Confirm the location with station staff before relying on the desk.",
+      "services_zh": "坐高铁抵达广州南站，可在首层15号到达口附近找旅游咨询点。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_guangzhou_south_station_info); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_gz_guangzhou_ta",
       "city": "guangzhou",
       "category": "attraction",
@@ -2570,6 +2847,49 @@
       }
     },
     {
+      "id": "pl_gz_guangzhou_wanguo_outlets",
+      "city": "guangzhou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "海珠万国奥特莱斯",
+      "name_en": "Wanguo Outlets, Haizhu",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "海珠区万国奥特莱斯商场",
+      "address_en": "Wanguo Outlets, Haizhu District",
+      "address_source": null,
+      "district_zh": "海珠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sfj.gz.gov.cn/ztlm/gzsswflfw/xwzx/gz/content/post_10641269.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "outlet",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海珠区的奥特莱斯商场，可向参与店铺询问发票和退税单同开。",
+      "intro_short_en": "Ask participating outlet shops to issue your invoice and tax refund form together.",
+      "intro_long_zh": "海珠区的奥特莱斯商场，可向参与店铺询问发票和退税单同开。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Ask participating outlet shops to issue your invoice and tax refund form together. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_guangzhou_wanguo_outlets); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_gz_guangzhou_wenhuaguan",
       "city": "guangzhou",
       "category": "attraction",
@@ -2638,6 +2958,54 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "省文化馆公共展馆页面核对海珠区新滘中路288号，复查高德匹配新馆"
+      }
+    },
+    {
+      "id": "pl_gz_guangzhou_xinghai_concert_hall",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "广东省星海音乐厅",
+      "name_en": "Xinghai Concert Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "越秀区二沙岛晴波路33号",
+      "address_en": "33 Qingbo Road, Ersha Island, Yuexiu District",
+      "address_source": "official",
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wglj.gz.gov.cn/gkmlpt/content/10/10254/post_10254843.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "二沙岛上的音乐厅，曾安排西班牙弗拉门戈舞剧演出。",
+      "intro_short_en": "A concert hall on Ersha Island whose past listings include Spanish flamenco.",
+      "intro_long_zh": "二沙岛上的音乐厅，曾安排西班牙弗拉门戈舞剧演出。演出日期和入场要求以当场公告为准。",
+      "intro_long_en": "A concert hall on Ersha Island whose past listings include Spanish flamenco. Check the date and entry rules for the specific performance.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_guangzhou_xinghai_concert_hall); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -3276,7 +3644,18 @@
       "intro_short_en": "Zhujiang New Town mall above Liede Metro with an instant tax-refund service desk.",
       "intro_long_zh": "地处猎德地铁站上盖、紧邻珠江新城江畔，L2层顾客服务中心设有广州市离境退税“即买即退”集中退付点，方便外籍旅客在购物后现场领款。",
       "intro_long_en": "Directly above Liede Metro (Line 5), igc combines international retail and Cantonese/global dining with a centralized L2 instant tax-refund counter for overseas shoppers.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.1185,
+          "lng": 113.3265
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q55718737",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4792,7 +5171,18 @@
           "https://m.whiteswanguangzhou.cn/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.108585,
+          "lng": 113.237043
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q986382",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

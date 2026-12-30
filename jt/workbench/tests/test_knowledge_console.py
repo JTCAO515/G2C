@@ -1023,3 +1023,83 @@ def test_snapshot_cache_overwrites_in_place_across_days_and_p2_hardening(tmp_pat
     finally:
         for client, _ in clients.values():
             client.close()
+
+
+def test_wgs84_reference_coords_never_labeled_as_gcj02(tmp_path):
+    """P1-1 (#3747): WGS-84 Wikidata reference points must be clearly distinguished from GCJ-02 in list & detail."""
+    root = tmp_path / "coords"
+    (root / "places").mkdir(parents=True)
+    (root / "attractions").mkdir(parents=True)
+    (root / "places" / "shanghai.v1.json").write_text(
+        json.dumps({
+            "version": "g2c-places.1",
+            "city": "shanghai",
+            "places": [
+                {
+                    "id": "pl_sh_gcj_demo",
+                    "city": "shanghai",
+                    "category": "attraction",
+                    "name_zh": "外滩GCJ示例",
+                    "name_en": "Bund GCJ Demo",
+                    "location": {
+                        "gcj02": {"lat": 31.240000, "lng": 121.490000},
+                        "amap_id": "B000A8UIN8",
+                        "amap_name": "外滩",
+                        "method": "amap-poi-search",
+                        "geocoded_on": "2026-12-28",
+                    },
+                    "sources": ["https://english.shanghai.gov.cn/"],
+                },
+                {
+                    "id": "pl_sh_wgs_demo",
+                    "city": "shanghai",
+                    "category": "attraction",
+                    "name_zh": "玉佛禅寺WGS示例",
+                    "name_en": "Jade Buddha WGS Demo",
+                    "location": {
+                        "wgs84": {"lat": 31.243333, "lng": 121.440278},
+                        "method": "wikidata-cc0",
+                        "coord_source": "wikidata_cc0",
+                        "license": "CC0-1.0",
+                        "wikidata_qid": "Q967601",
+                        "geocoded_on": "2026-12-29",
+                        "verified_at": "2026-12-29",
+                    },
+                    "sources": ["https://english.shanghai.gov.cn/"],
+                },
+            ],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (root / "attractions" / "booking-rules.v1.json").write_text(
+        json.dumps({"version": "attraction-booking-rules.1", "review_days": 30, "rules": []}),
+        encoding="utf-8",
+    )
+
+    snap = knowledge_console.load_knowledge_snapshot(TODAY, knowledge_root=root)
+    by_id = {p.place_id: p for p in snap.places}
+    assert by_id["pl_sh_gcj_demo"].coord_system == "GCJ-02"
+    assert by_id["pl_sh_wgs_demo"].coord_system == "WGS-84"
+
+    app, store = _mount_fixture_app(root)
+    clients = _make_clients(app, store)
+    try:
+        admin = clients[Role.ADMIN][0]
+        lst = admin.get(f"{knowledge_console.PATH}?tab=places&city=shanghai")
+        assert lst.status_code == 200
+        assert "含 GCJ-02" in lst.text
+        assert "WGS-84 参考" in lst.text
+
+        wgs_detail = admin.get(f"{knowledge_console.PATH}/place/shanghai/pl_sh_wgs_demo")
+        assert wgs_detail.status_code == 200
+        assert "坐标 (WGS-84 参考点，非 GCJ-02)" in wgs_detail.text
+        assert "坐标 (GCJ-02)" not in wgs_detail.text
+        assert "31.243333, 121.440278（wikidata_cc0）" in wgs_detail.text
+
+        gcj_detail = admin.get(f"{knowledge_console.PATH}/place/shanghai/pl_sh_gcj_demo")
+        assert gcj_detail.status_code == 200
+        assert "坐标 (GCJ-02)" in gcj_detail.text
+        assert "坐标 (WGS-84 参考点，非 GCJ-02)" not in gcj_detail.text
+    finally:
+        for client, _ in clients.values():
+            client.close()

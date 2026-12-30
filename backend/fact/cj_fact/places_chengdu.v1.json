@@ -517,6 +517,201 @@
       }
     },
     {
+      "id": "pl_cd_chengdu_city_concert_hall",
+      "city": "chengdu",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "成都城市音乐厅",
+      "name_en": "Chengdu City Concert Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "武侯区一环路南一段45号",
+      "address_en": "45 South Section 1, First Ring Road, Wuhou District",
+      "address_source": "official",
+      "district_zh": "武侯区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sccm.edu.cn/ky_yyszzdyjs/show-22.html",
+        "https://www.mct.gov.cn/vipchat/home/site/2/428/message.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "音乐厅内另有戏剧厅，买票时留意厅名和座区。",
+      "intro_short_en": "The venue also has a drama hall. Check the hall and seating area on your ticket.",
+      "intro_long_zh": "音乐厅内另有戏剧厅，买票时留意厅名和座区。演出日期和入场要求以当场公告为准。",
+      "intro_long_en": "The venue also has a drama hall. Check the hall and seating area on your ticket. Check the date and entry rules for the specific performance.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.638549,
+          "lng": 104.07718
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q85880151",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chengdu_city_concert_hall); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_cd_chengdu_ctu_t1_luggage",
+      "city": "chengdu",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "成都双流机场T1行李寄存点",
+      "name_en": "Chengdu Shuangliu Airport T1 Left Luggage",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都双流国际机场1号航站楼B安检区北侧",
+      "address_en": "North of security zone B, Terminal 1, Chengdu Shuangliu International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.cdairport.com/guide3.aspx?cid=19&t=16",
+      "sources": [
+        "https://www.cdairport.com/guide3.aspx?cid=19&t=16"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "以双流机场服务页标注为准。南航成都指南所列旧点位不同，寄存前请核对现场标识。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在双流机场T1寄取行李，找B安检区北侧的服务点。",
+      "intro_short_en": "For bag storage at Shuangliu T1, look north of security zone B.",
+      "intro_long_zh": "在双流机场T1寄取行李，找B安检区北侧的服务点。交存前先核对尺寸、收费和最晚取件时间。",
+      "intro_long_en": "For bag storage at Shuangliu T1, look north of security zone B. Ask about size limits, charges and the last collection time before leaving bags.",
+      "services_zh": "在双流机场T1寄取行李，找B安检区北侧的服务点。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chengdu_ctu_t1_luggage); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_cd_chengdu_ctu_t2_luggage",
+      "city": "chengdu",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "成都双流机场T2行李寄存点",
+      "name_en": "Chengdu Shuangliu Airport T2 Left Luggage",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都双流国际机场2号航站楼P值机岛后侧",
+      "address_en": "Behind check-in island P, Terminal 2, Chengdu Shuangliu International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.cdairport.com/guide3.aspx?cid=19&t=16",
+      "sources": [
+        "https://www.cdairport.com/guide3.aspx?cid=19&t=16"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "以双流机场服务页标注为准。南航成都指南所列旧点位不同，寄存前请核对现场标识。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在双流机场T2寄存行李，认准P值机岛后方。",
+      "intro_short_en": "Use the desk behind check-in island P to leave or collect bags in Shuangliu T2.",
+      "intro_long_zh": "在双流机场T2寄存行李，认准P值机岛后方。交存前先核对尺寸、收费和最晚取件时间。",
+      "intro_long_en": "Use the desk behind check-in island P to leave or collect bags in Shuangliu T2. Ask about size limits, charges and the last collection time before leaving bags.",
+      "services_zh": "在双流机场T2寄存行李，认准P值机岛后方。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chengdu_ctu_t2_luggage); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_cd_chengdu_florentia",
+      "city": "chengdu",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "成都佛罗伦萨小镇名品奥特莱斯",
+      "name_en": "Florentia Village Chengdu",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "郫都区银杏路888号",
+      "address_en": "888 Yinxing Road, Pidu District",
+      "address_source": "official",
+      "district_zh": "郫都区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.florentiavillage.com/chengdu",
+      "sources": [
+        "https://www.florentiavillage.com/chengdu"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "outlet",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "郫都区的奥特莱斯，出发前可查望丛祠站D口购物班车安排。",
+      "intro_short_en": "Check the outlet shuttle schedule from Exit D of Wangcongci Station.",
+      "intro_long_zh": "郫都区的奥特莱斯，出发前可查望丛祠站D口购物班车安排。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Check the outlet shuttle schedule from Exit D of Wangcongci Station. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chengdu_florentia); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_cd_chengdu_huanlegu",
       "city": "chengdu",
       "category": "attraction",
@@ -633,13 +828,163 @@
       "intro_short_en": "Chunxi Road luxury landmark famed for its giant climbing panda sculpture and tax refunds.",
       "intro_long_zh": "与成都太古里隔街相望的九龙仓旗舰商业，建筑外墙的巨型爬墙熊猫装置是成都必拍城市符号，馆内支持众多一线国际品牌离境退税服务。",
       "intro_long_en": "Facing Taikoo Li above Chunxi Road Metro, Chengdu IFS is famous for Lawrence Argent's giant climbing panda on its 7F rooftop garden plus luxury boutiques with departure tax refunds.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.657782,
+          "lng": 104.078942
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q12255787",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cd_chengdu_ifs_refund",
+      "city": "chengdu",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "成都IFS三楼离境退税集中退付点",
+      "name_en": "Chengdu IFS Instant Tax Refund Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "春熙路商圈成都IFS商场三楼",
+      "address_en": "3F, Chengdu IFS, Chunxi Road shopping area",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242924/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在春熙路购物，可向IFS三楼退付点询问即买即退。",
+      "intro_short_en": "Ask about instant refunds on the third floor of Chengdu IFS near Chunxi Road.",
+      "intro_long_zh": "在春熙路购物，可向IFS三楼退付点询问即买即退。限符合条件的旅客和商户。请核对受理范围及离境手续。",
+      "intro_long_en": "Ask about instant refunds on the third floor of Chengdu IFS near Chunxi Road. Confirm the shop and purchase qualify, and check what to do at departure.",
+      "services_zh": "在春熙路购物，可向IFS三楼退付点询问即买即退。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chengdu_ifs_refund); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_cd_chengdu_parkson_chunxi",
+      "city": "chengdu",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "百盛百货（春熙路）",
+      "name_en": "Parkson, Chunxi Road",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都春熙路步行街",
+      "address_en": "Chunxi Road pedestrian street, Chengdu",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://czt.xinjiang.gov.cn/xjczt/c114970/202501/c7f0945d53b748ca8653bb5ad85578bf.shtml",
+        "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/ltyfzc/cssy/202407/t20240730_6491947.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "department_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "春熙路沿街百货，打算用境外支付方式时可先问收银台。",
+      "intro_short_en": "At this department store on Chunxi Road, ask the cashier about overseas payment methods.",
+      "intro_long_zh": "春熙路沿街百货，打算用境外支付方式时可先问收银台。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "At this department store on Chunxi Road, ask the cashier about overseas payment methods. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chengdu_parkson_chunxi); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_cd_chengdu_sichuan_grand_theatre",
+      "city": "chengdu",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "四川大剧院",
+      "name_en": "Sichuan Grand Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都天府广场",
+      "address_en": "Tianfu Square, Chengdu",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.scspc.gov.cn/gq70_hh70n/201909/168067.html",
+        "https://www.mct.gov.cn/vipchat/home/site/2/428/message.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "天府广场旁的剧院，曾列入中国京剧艺术节演出场馆。",
+      "intro_short_en": "This theatre by Tianfu Square was selected for the China Peking Opera Art Festival.",
+      "intro_long_zh": "天府广场旁的剧院，曾列入中国京剧艺术节演出场馆。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "This theatre by Tianfu Square was selected for the China Peking Opera Art Festival. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chengdu_sichuan_grand_theatre); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -694,6 +1039,96 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cd_chengdu_tfu_help",
+      "city": "chengdu",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "成都天府机场外宾服务中心",
+      "name_en": "Chengdu Tianfu Airport International Visitor Service Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都天府国际机场外宾服务中心",
+      "address_en": "International Visitor Service Center, Chengdu Tianfu International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.scspc.gov.cn/hyzhdbd/202606/152534.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "初到天府机场，可向外宾服务中心咨询通信、换汇和移动支付。",
+      "intro_short_en": "Ask the visitor centre at Tianfu Airport about mobile access, exchange and payments.",
+      "intro_long_zh": "初到天府机场，可向外宾服务中心咨询通信、换汇和移动支付。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Ask the visitor centre at Tianfu Airport about mobile access, exchange and payments. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "初到天府机场，可向外宾服务中心咨询通信、换汇和移动支付。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chengdu_tfu_help); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_cd_chengdu_yanlord_duty_free",
+      "city": "chengdu",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "仁恒置地广场免税店",
+      "name_en": "Yanlord Landmark Duty Free Store",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都仁恒置地广场",
+      "address_en": "Yanlord Landmark, Chengdu",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.scspc.gov.cn/hyzhdbd/202606/152534.html",
+        "https://fzzx.jl.gov.cn/yjcg/202608/t20260824_9686614.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "duty_free",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "市区免税购物点，购物时可咨询免税商品和离境退税的区别。",
+      "intro_short_en": "At this downtown shop, ask which purchases are duty-free and which use tax refunds.",
+      "intro_long_zh": "市区免税购物点，购物时可咨询免税商品和离境退税的区别。购物前确认离境行程、购买资格及提货方式。",
+      "intro_long_en": "At this downtown shop, ask which purchases are duty-free and which use tax refunds. Confirm eligibility, itinerary requirements and collection arrangements before buying.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_chengdu_yanlord_duty_free); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -3657,7 +4092,18 @@
           "https://www.shangri-la.com/chengdu/shangrila/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.645616,
+          "lng": 104.083299
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404240",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4257,7 +4703,18 @@
           "https://www.thesetcollection.com/upper-house-chengdu/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.662679,
+          "lng": 104.078747
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404230",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

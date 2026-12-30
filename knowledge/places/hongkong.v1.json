@@ -186,7 +186,18 @@
           "https://www.hyatt.com/grand-hyatt/en-US/hkggh-grand-hyatt-hong-kong/rooms"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.281111,
+          "lng": 114.171944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5594657",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -252,7 +263,18 @@
       "intro_long_en": "Located at Penny's Bay on Lantau Island—directly connected via the MTR Disneyland Resort Line from Sunny Bay and 15–20 min by taxi from HKG Airport—Hong Kong Disneyland features unique lands including World of Frozen and Mystic Manor. Tickets follow tiered HKD calendar pricing and require advance park reservation via the official website or app.",
       "visit_minutes": 480,
       "best_time_zh": "周二至周四非公众假期入园排队较少，建议提前下载官方App查等候时间",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.313333,
+          "lng": 114.043333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q605959",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -321,7 +343,18 @@
       "intro_long_en": "Situated at the western waterfront of the West Kowloon Cultural District, HKPM displays rotating treasures loaned from Beijing's Palace Museum alongside blockbuster international exhibitions in Galleries 8–9. Full Access adult tickets are HK$180 (fixed-date) or HK$220 (flex); note it opens on Mondays and closes on Tuesdays (opposite M+ next door).",
       "visit_minutes": 180,
       "best_time_zh": "周一游香港故宫避开闭馆坑，傍晚于西九海滨长廊顺看维港日落",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.3021,
+          "lng": 114.1556
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q28121712",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -400,13 +433,432 @@
         "Pick up a physical Octopus Card on arrival (or add Tourist Octopus in Apple Wallet); contactless Visa/Mastercard also works at designated blue MTR gates.",
         "Transferring to Mainland High-Speed Rail? Take Airport Express to Kowloon Station, walk 8–15 min via ELEMENTS mall to West Kowloon Station, and allow 45–60 min for dual immigration."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.308889,
+          "lng": 113.914444
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q17704",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_city_hall",
+      "city": "hongkong",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "香港大会堂",
+      "name_en": "Hong Kong City Hall",
+      "aliases_zh": [
+        "香港大會堂"
+      ],
+      "aliases_en": [],
+      "address_zh": "香港中环爱丁堡广场5号",
+      "address_en": "5 Edinburgh Place, Central, Hong Kong",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.lcsd.gov.hk/clpss/tc/webApp/PVenue.do?cat=92&dist=1",
+        "https://www.lcsd.gov.hk/tc/hkch/aboutus/location.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在中环看戏剧、舞蹈或歌剧，可查大会堂低座剧院的节目表。",
+      "intro_short_en": "Check the Low Block theatre listings for drama, dance and opera in Central.",
+      "intro_long_zh": "在中环看戏剧、舞蹈或歌剧，可查大会堂低座剧院的节目表。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "The theatre is in the Low Block of Hong Kong City Hall in Central. Look for listings for drama, dance and opera.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.282,
+          "lng": 114.16128
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q837115",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hongkong_city_hall); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_cityplaza",
+      "city": "hongkong",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "太古城中心",
+      "name_en": "Cityplaza",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "香港太古城太古城道18号",
+      "address_en": "18 Taikoo Shing Road, Taikoo Shing, Hong Kong",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.swireproperties.com/zh-hk/portfolio/current-developments/taikoo-place-and-cityplaza/cityplaza/cityplaza-mall/",
+      "sources": [
+        "https://www.swireproperties.com/zh-hk/portfolio/current-developments/taikoo-place-and-cityplaza/cityplaza/cityplaza-mall/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "太古站上盖的购物中心，逛店后还可以看电影或室内溜冰。",
+      "intro_short_en": "Shop above Tai Koo Station and combine the trip with a film or indoor skating.",
+      "intro_long_zh": "太古站上盖的购物中心，逛店后还可以看电影或室内溜冰。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Shop above Tai Koo Station and combine the trip with a film or indoor skating. Check accepted payment methods and return terms with the individual shop.",
+      "location": {
+        "wgs84": {
+          "lat": 22.285833,
+          "lng": 114.217778
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5124085",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hongkong_cityplaza); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_cultural_centre",
+      "city": "hongkong",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "香港文化中心",
+      "name_en": "Hong Kong Cultural Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "九龙尖沙咀梳士巴利道10号",
+      "address_en": "10 Salisbury Road, Tsim Sha Tsui, Kowloon",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.lcsd.gov.hk/tc/hkcc/aboutus/location.html",
+      "sources": [
+        "https://www.lcsd.gov.hk/tc/hkcc/aboutus/location.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "尖沙咀演出场地，音乐厅、大剧院与剧场分开，出发前看清厅名。",
+      "intro_short_en": "Check the ticket for the Concert Hall, Grand Theatre or Studio Theatre in Tsim Sha Tsui.",
+      "intro_long_zh": "尖沙咀演出场地，音乐厅、大剧院与剧场分开，出发前看清厅名。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Check the ticket for the Concert Hall, Grand Theatre or Studio Theatre in Tsim Sha Tsui. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.293949,
+          "lng": 114.170387
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q598086",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hongkong_cultural_centre); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_hang_lung",
+      "city": "hongkong",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "恒隆中心",
+      "name_en": "Hang Lung Centre",
+      "aliases_zh": [
+        "恆隆中心"
+      ],
+      "aliases_en": [],
+      "address_zh": "香港铜锣湾百德新街2至20号",
+      "address_en": "2–20 Paterson Street, Causeway Bay, Hong Kong",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hanglung.com/zh-hk/properties/hong-kong-properties/causeway-bay/hang-lung-centre",
+      "sources": [
+        "https://www.hanglung.com/zh-hk/properties/hong-kong-properties/causeway-bay/hang-lung-centre"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "铜锣湾逛街去处，低层有美妆、服饰和生活科技用品。",
+      "intro_short_en": "Check the lower floors for beauty products, clothing and everyday electronics.",
+      "intro_long_zh": "铜锣湾逛街去处，低层有美妆、服饰和生活科技用品。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Check the lower floors for beauty products, clothing and everyday electronics. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hongkong_hang_lung); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_hkg_left_luggage",
+      "city": "hongkong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "香港国际机场一号客运大楼行李寄存处",
+      "name_en": "Hong Kong Airport Terminal 1 Baggage Storage",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "香港国际机场一号客运大楼抵港层L5接机大堂A",
+      "address_en": "Arrivals Hall A, Level 5, Terminal 1, Hong Kong International Airport",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hongkongairport.com/tc/passenger-guide/airport-facilities-services/baggage-storage",
+      "sources": [
+        "https://www.hongkongairport.com/tc/passenger-guide/airport-facilities-services/baggage-storage"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "官方咨询电话：+852 2261 0110。",
+      "subcategory": "luggage",
+      "hours_zh": "05:30–次日01:30",
+      "hours_source": "https://www.hongkongairport.com/tc/passenger-guide/airport-facilities-services/baggage-storage",
+      "intro_short_zh": "一号客运大楼抵港层A大堂可寄包，费用与时间、体积及重量有关。",
+      "intro_short_en": "Find storage in Arrivals Hall A. Charges depend on time, bag dimensions and weight.",
+      "intro_long_zh": "一号客运大楼抵港层A大堂可寄包，费用与时间、体积及重量有关。交存前先核对尺寸、收费和最晚取件时间。",
+      "intro_long_en": "Find storage in Arrivals Hall A. Charges depend on time, bag dimensions and weight. Ask about size limits, charges and the last collection time before leaving bags.",
+      "services_zh": "一号客运大楼抵港层A大堂可寄包，费用与时间、体积及重量有关。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hongkong_hkg_left_luggage); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_pacific_place",
+      "city": "hongkong",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "太古广场",
+      "name_en": "Pacific Place",
+      "aliases_zh": [
+        "太古廣場"
+      ],
+      "aliases_en": [],
+      "address_zh": "香港金钟道88号",
+      "address_en": "88 Queensway, Hong Kong",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.swireproperties.com/zh-hk/portfolio/current-developments/pacific-place/pacific-place-mall/",
+      "sources": [
+        "https://www.swireproperties.com/zh-hk/portfolio/current-developments/pacific-place/pacific-place-mall/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "金钟道上的购物中心，时装精品、百货与餐饮集中在一起。",
+      "intro_short_en": "Browse fashion boutiques and department stores, then stop for a meal on Queensway.",
+      "intro_long_zh": "金钟道上的购物中心，时装精品、百货与餐饮集中在一起。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Browse fashion boutiques and department stores, then stop for a meal on Queensway. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hongkong_pacific_place); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_sha_tin_hall",
+      "city": "hongkong",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "沙田大会堂",
+      "name_en": "Sha Tin Town Hall",
+      "aliases_zh": [
+        "沙田大會堂"
+      ],
+      "aliases_en": [],
+      "address_zh": "香港新界沙田源禾路1号",
+      "address_en": "1 Yuen Wo Road, Sha Tin, New Territories",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.lcsd.gov.hk/tc/stth/abouttownhall/contactus.html",
+      "sources": [
+        "https://www.lcsd.gov.hk/tc/stth/abouttownhall/contactus.html",
+        "https://www.lcsd.gov.hk/tc/stth/abouttownhall/introduction.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在新界东看舞蹈、戏剧或音乐演出，可留意沙田大会堂节目单。",
+      "intro_short_en": "Look for dance, theatre and music programmes in the eastern New Territories.",
+      "intro_long_zh": "在新界东看舞蹈、戏剧或音乐演出，可留意沙田大会堂节目单。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Look for dance, theatre and music programmes in the eastern New Territories. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hongkong_sha_tin_hall); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_hk_hongkong_west_kowloon_luggage",
+      "city": "hongkong",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "香港西九龙站行李寄存处",
+      "name_en": "Hong Kong West Kowloon Station Left Luggage",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "香港西九龙站地面层近B出口G-2铺",
+      "address_en": "Shop G-2, ground level near Exit B, Hong Kong West Kowloon Station",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.highspeed.mtr.com.hk/tc/services-facilities/station-facilities.html",
+      "sources": [
+        "https://www.highspeed.mtr.com.hk/tc/services-facilities/station-facilities.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "高铁站地面层B出口附近可寄存行李，也设自助寄存柜。",
+      "intro_short_en": "Use the storage service or self-service lockers near Exit B at ground level.",
+      "intro_long_zh": "高铁站地面层B出口附近可寄存行李，也设自助寄存柜。交存前先核对尺寸、收费和最晚取件时间。",
+      "intro_long_en": "Use the storage service or self-service lockers near Exit B at ground level. Ask about size limits, charges and the last collection time before leaving bags.",
+      "services_zh": "高铁站地面层B出口附近可寄存行李，也设自助寄存柜。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_hongkong_west_kowloon_luggage); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -662,7 +1114,18 @@
       "intro_long_en": "Designed by Herzog & de Meuron on the West Kowloon waterfront, M+ is Asia's global museum of 20th- and 21st-century visual art, design, architecture, and moving image. Standard adult admission is HK$190 (concessions HK$100; 6 and under free), while the harbour-facing Roof Garden is free to enter. Closed Mondays; extended Friday nights until 22:00.",
       "visit_minutes": 180,
       "best_time_zh": "周五傍晚18:00后利用夜场避开人流，顺赏M+幕墙灯光与维港夜景",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.300958,
+          "lng": 114.159645
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10851500",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -731,7 +1194,18 @@
           "https://www.discoverhongkong.com/eng/travel-guide/accommodation/results/details.id57.the-peninsula-hong-kong.html"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.295292,
+          "lng": 114.171531
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1757744",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

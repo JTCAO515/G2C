@@ -54,7 +54,18 @@
       "intro_long_en": "Designed like a desert beacon tower, Dunhuang Museum displays Han-dynasty bamboo slips, Silk Road artifacts, and a full-scale replica of Mogao Cave 45. Free entry by real-name booking (closed Mondays)—an ideal midday heat refuge before visiting Mogao.",
       "visit_minutes": 90,
       "best_time_zh": "正午 12:00-15:00 躲避沙漠日晒暴晒，周二至周日开放",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.12863,
+          "lng": 94.66041
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5315277",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -304,7 +315,18 @@
       "intro_long_en": "Carved from AD 366, UNESCO-listed Mogao preserves 492 painted Buddhist grottoes. Book exclusively via mgk.org.cn or its WeChat mini program up to 30 days ahead: Class A tickets (CNY 238 peak / 140 off-peak) include 2 digital dome films, 8 caves (10 off-peak), guided tour, and shuttle; Class B emergency tickets (CNY 100) cover only 4 caves with no films.",
       "visit_minutes": 210,
       "best_time_zh": "提前30天早上08:00蹲守官方A类票；12月-次年3月淡季票价更低且可多看2个实体窟、人流稀少",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.037222,
+          "lng": 94.804167
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q43286",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -493,7 +515,18 @@
       "intro_long_en": "A UNESCO Silk Road component site in the stark Gobi desert, Yumenguan encompasses the rammed-earth Xiaofangpan fortress, Hecang granary, and Han-dynasty Great Wall remnants layered with desert reeds—best visited on the Dunhuang West Loop.",
       "visit_minutes": 120,
       "best_time_zh": "午后光线斜射夯土城墙质感最突出，顺路衔接雅丹日落",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.352172,
+          "lng": 93.863826
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1324562",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
