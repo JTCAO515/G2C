@@ -220,7 +220,18 @@
       "intro_long_en": "Funded in 1928 by Heshun's overseas-Chinese community in Myanmar, this remarkable village library pairs a traditional Chinese gatehouse with a colonnaded Western-influenced reading hall holding tens of thousands of volumes and historic periodicals.",
       "visit_minutes": 45,
       "best_time_zh": "上午09:00-11:00阳光洒进古庭院，安静翻阅或观览最惬意。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.01378,
+          "lng": 98.45747
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q856507",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -387,7 +398,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.940149,
+          "lng": 98.485136
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1433107",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

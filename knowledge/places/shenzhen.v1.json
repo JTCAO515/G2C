@@ -3727,6 +3727,52 @@
       }
     },
     {
+      "id": "pl_sz_shenzhen_airport_welcome",
+      "city": "shenzhen",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "深圳宝安国际机场境外来宾综合服务中心",
+      "name_en": "Shenzhen Airport International Visitor Service Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳宝安国际机场T3航站楼国际航班到达出口东侧",
+      "address_en": "East of the international arrivals exit, Terminal 3, Shenzhen Bao'an International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_12114303.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国际航班抵达T3后，可到出口东侧咨询支付、手机卡及交通。",
+      "intro_short_en": "Ask about payment apps, SIM cards and transport east of the T3 arrivals exit.",
+      "intro_long_zh": "国际航班抵达T3后，可到出口东侧咨询支付、手机卡及交通。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Ask about payment apps, SIM cards and transport east of the T3 arrivals exit. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "国际航班抵达T3后，可到出口东侧咨询支付、手机卡及交通。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shenzhen_airport_welcome); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_sz_shenzhen_bay_mixc",
       "city": "shenzhen",
       "category": "shopping",
@@ -3787,6 +3833,100 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "商务与税务部门公告确认深圳湾商场和科苑南路2888号，区别罗湖门店"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhen_bay_opera",
+      "city": "shenzhen",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "深圳滨海艺术中心",
+      "name_en": "Shenzhen Binhai Performing Arts Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "宝安区新安街道宝兴路欢乐港湾16号",
+      "address_en": "16 Oh Bay, Baoxing Road, Xin'an, Bao'an District",
+      "address_source": "official",
+      "district_zh": "宝安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wtl.sz.gov.cn/ggfw/whl/yccsylb/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "欢乐港湾内的演出场地，找宝兴路一侧的滨海艺术中心。",
+      "intro_short_en": "For performances at Oh Bay, look for the arts centre on Baoxing Road.",
+      "intro_long_zh": "欢乐港湾内的演出场地，找宝兴路一侧的滨海艺术中心。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "For performances at Oh Bay, look for the arts centre on Baoxing Road. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shenzhen_bay_opera); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhen_bay_port_welcome",
+      "city": "shenzhen",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "深圳湾口岸境外来宾综合服务中心",
+      "name_en": "Shenzhen Bay Port International Visitor Service Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳湾口岸旅检大楼入境厅外侧连廊",
+      "address_en": "Covered walkway outside the arrivals hall, Shenzhen Bay Port passenger building",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_12114303.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从深圳湾入境，出大厅后可到连廊咨询深圳通和移动支付。",
+      "intro_short_en": "Ask about transit cards and mobile payments on the walkway outside the arrivals hall.",
+      "intro_long_zh": "从深圳湾入境，出大厅后可到连廊咨询深圳通和移动支付。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Ask about transit cards and mobile payments on the walkway outside the arrivals hall. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "从深圳湾入境，出大厅后可到连廊咨询深圳通和移动支付。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shenzhen_bay_port_welcome); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -3855,6 +3995,259 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市文旅馆址资料和免预约公告核对金田路历史民俗馆，市民中心A区与高德同址。时段复核：馆方十月公告核对金田路馆常规时段及末次入馆；保留个人普通参观免预约"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhen_concert_hall",
+      "city": "shenzhen",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "深圳音乐厅",
+      "name_en": "Shenzhen Concert Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福田区福中一路2016号",
+      "address_en": "2016 Fuzhong 1st Road, Futian District",
+      "address_source": "official",
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wtl.sz.gov.cn/ggfw/whl/yccsylb/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "福田区的音乐会场地，和同街的少年宫门牌不同。",
+      "intro_short_en": "Check for number 2016 on Fuzhong 1st Road, as the Children's Palace is on the same road.",
+      "intro_long_zh": "深圳音乐厅在福田区福中一路2016号，同一条路上还有少年宫。如乘车前往，建议出示音乐厅的中文名和门牌。",
+      "intro_long_en": "Check for number 2016 on Fuzhong 1st Road, as the Children's Palace is on the same road. Check the date and entry rules for the specific performance.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.550348,
+          "lng": 114.051862
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q85800789",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shenzhen_concert_hall); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhen_downtown_duty_free",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "深圳市内免税店",
+      "name_en": "Shenzhen Downtown Duty Free Store",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福田区深业上城",
+      "address_en": "UpperHills, Futian District",
+      "address_source": null,
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12348849.html",
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12345007.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "duty_free",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "深业上城内可选本地电子产品和美妆，结账前分清免税及有税商品。",
+      "intro_short_en": "Browse local electronics and cosmetics. Check which goods qualify for duty-free sale.",
+      "intro_long_zh": "深业上城内可选本地电子产品和美妆，结账前分清免税及有税商品。购物前确认离境行程、购买资格及提货方式。",
+      "intro_long_en": "Browse local electronics and cosmetics. Check which goods qualify for duty-free sale. Confirm eligibility, itinerary requirements and collection arrangements before buying.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shenzhen_downtown_duty_free); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhen_grand_theatre",
+      "city": "shenzhen",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "深圳大剧院",
+      "name_en": "Shenzhen Grand Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "罗湖区深南东路5018号",
+      "address_en": "5018 Shennan East Road, Luohu District",
+      "address_source": "official",
+      "district_zh": "罗湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wtl.sz.gov.cn/ggfw/whl/yccsylb/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在罗湖看演出，深圳大剧院在深南东路，深圳戏院则在新园路。",
+      "intro_short_en": "For the Grand Theatre use Shennan East Road. Shenzhen Theatre is on Xinyuan Road.",
+      "intro_long_zh": "在罗湖看演出，深圳大剧院在深南东路，深圳戏院则在新园路。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "For the Grand Theatre use Shennan East Road. Shenzhen Theatre is on Xinyuan Road. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.545244,
+          "lng": 114.10047
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11153023",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shenzhen_grand_theatre); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhen_poly_theatre",
+      "city": "shenzhen",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "深圳保利剧院",
+      "name_en": "Shenzhen Poly Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南山区后海滨路3013号",
+      "address_en": "3013 Houhaibin Road, Nanshan District",
+      "address_source": "official",
+      "district_zh": "南山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wtl.sz.gov.cn/ggfw/whl/yccsylb/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "南山区后海滨路上的演出场馆，订车时可出示剧院中文名。",
+      "intro_short_en": "Show the Chinese venue name and Houhaibin Road address when booking a ride.",
+      "intro_long_zh": "南山区后海滨路上的演出场馆，订车时可出示剧院中文名。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Show the Chinese venue name and Houhaibin Road address when booking a ride. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shenzhen_poly_theatre); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhen_sun_plaza",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "东门太阳百货",
+      "name_en": "Sun Department Store, Dongmen",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "罗湖区东门商圈太阳百货",
+      "address_en": "Sun Department Store, Dongmen shopping area, Luohu District",
+      "address_source": null,
+      "district_zh": "罗湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://ka.sz.gov.cn/xxgk/qt/gzdt/content/post_12234923.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "department_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东门百货商场，设有面向指定商户的即买即退集中退付点。",
+      "intro_short_en": "Ask which fashion, beauty and watch retailers use the in-store instant refund desk.",
+      "intro_long_zh": "东门百货商场，设有面向指定商户的即买即退集中退付点。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Ask which fashion, beauty and watch retailers use the in-store instant refund desk. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_shenzhen_sun_plaza); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -4440,7 +4833,18 @@
       "duration_minutes": 240,
       "language_support": true,
       "price_cny": 220,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.535,
+          "lng": 113.983611
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3493681",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

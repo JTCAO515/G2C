@@ -229,6 +229,7 @@ class PlaceRecord:
     lat: float | None
     lng: float | None
     coord_source: str
+    coord_system: str
     hours_zh: str
     ticket_summary: str
     ticket_booking: str
@@ -644,20 +645,29 @@ def _parse_place_dict(
     aliases_zh = _str_tuple(raw.get("aliases_zh"))
     aliases_en = _str_tuple(raw.get("aliases_en"))
 
-    # Coordinates
+    # Coordinates (strictly distinguish GCJ-02 from WGS-84 reference points)
     lat: float | None = None
     lng: float | None = None
     coord_source = ""
+    coord_system = ""
     loc = raw.get("location")
     if isinstance(loc, dict):
         coord_source = _clean_str(loc.get("coord_source") or loc.get("method"))
-        pt = loc.get("gcj02") if isinstance(loc.get("gcj02"), dict) else (
-            loc.get("wgs84") if isinstance(loc.get("wgs84"), dict) else loc
-        )
+        if isinstance(loc.get("gcj02"), dict):
+            pt = loc["gcj02"]
+            inferred_system = "GCJ-02"
+        elif isinstance(loc.get("wgs84"), dict):
+            pt = loc["wgs84"]
+            inferred_system = "WGS-84"
+        else:
+            pt = loc
+            raw_sys = _clean_str(loc.get("coord_system")).upper()
+            inferred_system = "WGS-84" if raw_sys in ("WGS84", "WGS-84") else "GCJ-02"
         if isinstance(pt, dict):
             raw_lat, raw_lng = pt.get("lat"), pt.get("lng")
             if _is_real_number(raw_lat) and _is_real_number(raw_lng):
                 lat, lng = float(raw_lat), float(raw_lng)
+                coord_system = inferred_system
 
     # Ticket info
     ticket = raw.get("ticket") if isinstance(raw.get("ticket"), dict) else {}
@@ -766,6 +776,7 @@ def _parse_place_dict(
         lat=lat,
         lng=lng,
         coord_source=coord_source,
+        coord_system=coord_system,
         hours_zh=_clean_str(raw.get("hours_zh")),
         ticket_summary=ticket_summary,
         ticket_booking=ticket_booking,
@@ -1993,8 +2004,10 @@ def _render_places_tab(snapshot: KnowledgeSnapshot, filters: dict[str, str], pag
             badges.append('<span class="pk-badge kb-badge-official-only">零佣金 · 官方专属</span>')
         if p.lat is None or p.lng is None:
             badges.append('<span class="pk-badge pk-badge-warn">无坐标待补</span>')
+        elif p.coord_system == "WGS-84":
+            badges.append('<span class="pk-badge pk-badge-neutral">WGS-84 参考</span>')
         else:
-            badges.append('<span class="pk-badge pk-badge-ok">含坐标</span>')
+            badges.append('<span class="pk-badge pk-badge-ok">含 GCJ-02</span>')
         lang_badge = (
             f'<span class="pk-badge pk-badge-ok">{len(p.i18n_langs)}/8 语</span>'
             if len(p.i18n_langs) >= len(SUPPORTED_LANGS)
@@ -2333,6 +2346,11 @@ def _render_place_detail(session, snapshot: KnowledgeSnapshot, place: PlaceRecor
             f'<strong>{escape(pv.name)}</strong>{alias_line}{intro_line}</div>'
         )
 
+    coord_label = (
+        "坐标 (WGS-84 参考点，非 GCJ-02)"
+        if place.coord_system == "WGS-84"
+        else "坐标 (GCJ-02)"
+    )
     coord_text = (
         f"{place.lat:.6f}, {place.lng:.6f}" + (f"（{place.coord_source}）" if place.coord_source else "")
         if place.lat is not None and place.lng is not None
@@ -2377,7 +2395,7 @@ def _render_place_detail(session, snapshot: KnowledgeSnapshot, place: PlaceRecor
         f'<dt>中文地址</dt><dd>{escape(place.address_zh or "—")}</dd>'
         f'<dt>英文地址</dt><dd>{escape(place.address_en or "—")}</dd>'
         f'<dt>最近地铁</dt><dd>{escape(place.nearest_metro or "—")}</dd>'
-        f'<dt>坐标 (GCJ-02)</dt><dd><code>{escape(coord_text)}</code></dd>'
+        f'<dt>{escape(coord_label)}</dt><dd><code>{escape(coord_text)}</code></dd>'
         f'<dt>中英文别名</dt><dd>{escape(" / ".join((*place.aliases_zh, *place.aliases_en)) or "—")}</dd>'
         '</dl></section>'
         '<section class="panel kb-detail-card"><h2>营业、票务与合规元数据</h2><dl class="kb-dl">'

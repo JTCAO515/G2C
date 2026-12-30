@@ -116,7 +116,18 @@
       "intro_long_en": "Tracing Ili's crossroads heritage from Saka and Wusun nomads to the Chagatai Khanate and Qing frontier garrisons, this free museum highlights the jewel-inlaid gold funerary mask from Boma Tomb alongside steppe bronzes. Closed Mondays; convenient near Yining Airport.",
       "visit_minutes": 90,
       "best_time_zh": "周二至周日上午抵达伊宁或离境前往机场前顺路免费参观",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.912669,
+          "lng": 81.260361
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q136458012",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

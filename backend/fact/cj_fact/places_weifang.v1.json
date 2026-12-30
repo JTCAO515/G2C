@@ -42,7 +42,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.795419,
+          "lng": 119.189418
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q60147113",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -154,7 +165,18 @@
       "intro_long_en": "Once one of ancient China's Nine Provinces, Qingzhou Ancient City preserves Ming and Qing street grids still inhabited by local families. Highlights include Zhaode Ancient Street, classical Ouyuan Garden, the imperial examination hall, historic mosques, and renowned Longsheng traditional halal pastries.",
       "visit_minutes": 180,
       "best_time_zh": "春秋两季最佳；清晨走昭德古街感受原住民市井气息，傍晚赏古城灯火。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.67713,
+          "lng": 118.47364
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q139679534",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -219,7 +241,18 @@
       "intro_long_en": "Housed since 2023 in a monumental Han–Tang style new complex, Qingzhou Museum holds over 60,000 artifacts. Its crown jewels are the exquisite painted limestone Buddhist statues from the Longxing Temple hoard (celebrated globally for the serene 'Qingzhou Smile'), the 1598 Zhuangyuan imperial examination paper of Zhao Bingzhong, and the Eastern Han 'Yizisun' jade bi disc.",
       "visit_minutes": 150,
       "best_time_zh": "强烈建议提前3天07:00准点在“青州博物馆”公众号约早场，避开周一闭馆及节假日满额。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.67735,
+          "lng": 118.44577
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10565959",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -378,7 +411,18 @@
       "intro_long_en": "Opened in 1989 in central Weifang, the World Kite Museum showcases over two millennia of Chinese kite history, regional craftsmanship, and international entries from the annual Weifang International Kite Festival inside a building modeled after a dragon-centipede kite.",
       "visit_minutes": 90,
       "best_time_zh": "全年适合室内参观（避开周一闭馆）；每年4月国际风筝会期间尤为热闹。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.70379,
+          "lng": 119.11502
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q55698056",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

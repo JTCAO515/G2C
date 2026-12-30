@@ -112,7 +112,18 @@
           "https://www.banyantree.com/cn/china/banyan-tree-jiuzhaigou"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 33.230378,
+          "lng": 104.225644
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404636",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -551,7 +562,18 @@
       "intro_long_en": "A UNESCO World Heritage masterpiece of turquoise lakes, tiered waterfalls, and snow peaks arranged in a Y-shaped valley (2,000–3,060 m). Tickets are NEVER sold at the gate: book online in advance with your passport (peak Apr 1–Nov 15: 190 CNY entry + 90 CNY mandatory bus = 280 CNY; off-peak Nov 16–Mar 31: 160 CNY total). Last entry is 14:00, closing 18:00, and overnight stays inside the valley are prohibited.",
       "visit_minutes": 480,
       "best_time_zh": "10月中旬-11月上旬彩林最盛（须提前抢票），6-9月水量丰沛；07:30首批入园体验最佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 33.25936,
+          "lng": 104.24103
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q29622119",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

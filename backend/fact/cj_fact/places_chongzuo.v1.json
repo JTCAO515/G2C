@@ -181,7 +181,18 @@
       "intro_long_en": "Rising from rocky Aotou Island in the swirling Zuojiang River, the nationally protected Zuojiang (Guilong) Leaning Pagoda dates to 1621 (raised to five octagonal brick stories in 1696). Unlike Pisa's accidental tilt, Ming craftsmen deliberately angled the masonry ~4°24' (~1.41 m off-plumb) into the incoming river current to counterbalance floodwaters and wind pressure—an engineering feat that has withstood four centuries of seasonal torrents.",
       "visit_minutes": 60,
       "best_time_zh": "上午或傍晚柔和光线拍摄江心石岛与斜塔倒影",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.43884,
+          "lng": 107.36512
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11057222",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -242,7 +253,18 @@
       "intro_long_en": "Inscribed on the UNESCO World Heritage List in 2016, the Zuojiang Huashan Rock Art Cultural Landscape spans sheer karst cliffs above the Mingjiang and Zuojiang rivers. Created between the 5th century BCE and 2nd century CE by the ancient Luoyue people (ancestors of today's Zhuang), thousands of giant ochre-red figures, bronze drums, and ritual motifs remain vividly legible high above the water.",
       "visit_minutes": 150,
       "best_time_zh": "上午09:00-10:30或午后非正午顺光船次，避开烈日逆光且易看清崖壁赭红人像细节",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.248327,
+          "lng": 107.042276
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1632877",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -301,7 +323,18 @@
       "intro_long_en": "Tucked on Limin Street in borderland Longzhou, this nationally protected heritage site preserves Guangxi's earliest foreign consulate. Established by France in 1889 after Sino-French treaties opened Longzhou as an inland trade port, its two matching ochre-yellow two-story colonial buildings (~1,560 sq m) feature sweeping masonry arches, wide verandas, and spiral timber staircases.",
       "visit_minutes": 45,
       "best_time_zh": "晴朗上午或午后拍摄明黄色法式拱廊建筑外立面光影",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.33807,
+          "lng": 106.85789
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q133309469",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -472,7 +505,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.357872,
+          "lng": 107.391031
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q124628233",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

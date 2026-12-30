@@ -133,7 +133,18 @@
         "Check whether your 12306 ticket uses central 'Changchun' or western 'Changchun West' (~10 km apart).",
         "Take the 14-minute C-series train directly from here to Longjia Airport instead of battling traffic."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.908933,
+          "lng": 125.317767
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2617209",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -199,7 +210,18 @@
         "Few trains run directly from Changchun West to Longjia Airport—connect via Changchun Station or taxi.",
         "Harbin is only ~1 hour away by high-speed rail, making an easy Northeast winter twin-city trip."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.874111,
+          "lng": 125.195028
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5071742",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -333,7 +355,18 @@
       "intro_long_en": "Preserving the palace where Last Emperor Puyi lived as puppet ruler of Manchukuo (1932–1945), this 5A national first-class museum encompasses Jixi Building, Qinmin Hall, Tongde Hall, and the sobering Museum of the Japanese Occupation of Northeast China. Direct access via Light Rail Lines 3 & 4; advance real-name booking (~CNY 70) required.",
       "visit_minutes": 180,
       "best_time_zh": "上午08:30-09:30首批入馆，留足3小时细看宫廷建筑群与东北沦陷史陈列馆",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.903611,
+          "lng": 125.342222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q83332",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -400,7 +433,18 @@
       "intro_long_en": "Located at 1666 Yongshun Road near Jingyuetan Park, Jilin Provincial Museum is one of Northeast China's finest free museums—renowned for Goguryeo, Balhae, and Liao-Jin treasures plus classical paintings and Northeast history. Real-name booking required; closed Mondays.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周日上午或午后，与净月潭国家森林公园组成净月线一日游",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.765969,
+          "lng": 125.425981
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q18111051",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

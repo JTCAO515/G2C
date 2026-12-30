@@ -54,7 +54,18 @@
       "intro_long_en": "Inscribed in the UNESCO Silk Roads Chang'an–Tianshan Corridor, sprawling Gaochang flourished for over 1,300 years as a major oasis capital and Buddhist center where Xuanzang lectured in AD 630. Set beneath the Flaming Mountains, its vast mud-brick ruins are best explored by shuttle bus outside midday heat.",
       "visit_minutes": 90,
       "best_time_zh": "傍晚或清晨气温较低时参观；相比交河故城若时间有限二选一，通常优先交河故城",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 42.846796,
+          "lng": 89.520586
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q16078256",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -298,7 +309,18 @@
       "intro_long_en": "Perched atop a sheer 30-meter willow-leaf plateau between two rivers 10 km west of Turpan, UNESCO-listed Jiaohe is the world's largest and best-preserved earthen city—remarkably carved downward into the loess earth rather than built up. Entry is ~CNY 70 (shuttle ~CNY 25 extra); visit at sunrise or late afternoon.",
       "visit_minutes": 150,
       "best_time_zh": "清晨开园或傍晚17:30-19:30斜阳金色时刻，务必避开夏季午间极端酷暑",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 42.950517,
+          "lng": 89.063931
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1330939",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -360,7 +382,18 @@
         "Book 'Turpan North' (HSR), never the distant conventional 'Turpan' station 45 km away.",
         "Keep your passport handy and arrive at least 45 minutes early for station security checks."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.021389,
+          "lng": 89.107917
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q19852109",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

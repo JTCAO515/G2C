@@ -115,7 +115,18 @@
       "intro_long_en": "Established in 1954 as the first provincial general museum founded in the PRC, Shandong Museum traces Qilu civilization from Dawenkou and Longshan Neolithic cultures through the Han and Ming dynasties. Highlights include paper-thin Longshan black pottery and inscribed Shang bronzes, now directly accessible via Jinan Metro Line 4.",
       "visit_minutes": 180,
       "best_time_zh": "工作日上午09:00开馆时段参观体验更佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.65885,
+          "lng": 117.096133
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4132844",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -167,7 +178,18 @@
       "hotel_class": null,
       "accepts_foreigners": true,
       "foreign_service": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.659573,
+          "lng": 117.01611
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111650512",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -276,7 +298,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.668889,
+          "lng": 116.886944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4391478",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

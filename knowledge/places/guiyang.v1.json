@@ -55,7 +55,18 @@
         "Do not confuse Guiyang East with Guiyang North—there is no direct metro here, so budget extra taxi time.",
         "Keep your booking passport ready for staffed ticket inspection."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.667947,
+          "lng": 106.740833
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q19853753",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -122,7 +133,18 @@
         "Distinguish carefully between Guiyang North (贵阳北站), Guiyang East (贵阳东站), and old Guiyang Station (贵阳站).",
         "Summer/holiday HSR tickets to Libo, Kaili South, and Anshun West sell out fast—book early on 12306 with your passport."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.6225,
+          "lng": 106.6725
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q18121548",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -188,7 +210,18 @@
       "intro_long_en": "At 107 Lincheng East Road along Metro Line 1 near Guiyang North, Guizhou Provincial Museum highlights extraordinary Miao embroidered robes, intricate silver headdresses, Dong architecture, and Triassic marine fossils. Free with advance booking; closed Mondays.",
       "visit_minutes": 150,
       "best_time_zh": "周二至周日上午开馆后参观，暑期旺季请提前数日预约名额",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.65069,
+          "lng": 106.63917
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q19853749",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -252,7 +285,18 @@
           "https://english.guiyang.gov.cn/2024-02/01/c_356004.htm"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.581473,
+          "lng": 106.724904
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111650417",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -332,7 +376,18 @@
         "Double-check whether your flight uses T2 or T3 before arriving.",
         "Direct trains from underground Longdongbao Rail Station to Guiyang North are infrequent—use Metro Line 2 -> Line 1 or a taxi instead."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.538611,
+          "lng": 106.800833
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3243613",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -397,7 +452,18 @@
       "intro_long_en": "An extraordinary downtown mountain forest reached by Metro Line 3, Qianlingshan blends misty karst trails, Qing-era Hongfu Temple, a giant panda house, and troops of bold free-roaming macaques. Park entry is free with advance real-name booking.",
       "visit_minutes": 180,
       "best_time_zh": "清晨08:00-10:30入园看晨练与熊猫，切忌携带外露食物与塑料袋",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.6,
+          "lng": 106.691
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7267643",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

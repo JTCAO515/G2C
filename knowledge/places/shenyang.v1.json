@@ -62,7 +62,18 @@
       "intro_long_en": "Marked by its monumental broken-calendar granite memorial at 46 Wanghua South Street, the 9.18 Historical Museum presents archival exhibits and historical reconstructions chronicling the 1931 Mukden Incident and the 14-year resistance in Northeast China. Free with real-name booking; closed Mondays.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周日上午参观，入馆请保持庄重肃穆",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.832222,
+          "lng": 123.460361
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10878634",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -124,7 +135,18 @@
       "intro_long_en": "Built inside the cavernous halls of a historic Shenyang foundry at 14 Weigong North Street, China Industrial Museum displays towering overhead cranes, historic machine tools, and early Chinese industrial milestones—an unforgettable window into Dongbei's manufacturing soul. Free entry; closed Mondays.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周日游览，可与铁西红梅文创园顺路串联工业美学半日游",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.819944,
+          "lng": 123.349325
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10873668",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -260,7 +282,18 @@
       "intro_long_en": "Founded in 1625 at 171 Shenyang Road by Nurhaci and Hong Taiji, Mukden Palace is China's only intact imperial palace outside Beijing. Its octagonal Dazheng Hall, Ten Princes Pavilions, and Phoenix Tower blend Manchu, Han, and Mongol styles—especially striking under winter snow.",
       "visit_minutes": 150,
       "best_time_zh": "周二至周日开馆第一时间入内避团客；冬季雪后红墙金瓦最佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.795833,
+          "lng": 123.45
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q852429",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -327,7 +360,18 @@
       "intro_long_en": "At 157 Zhihui 3rd Street right along Airport Metro Line 2, Liaoning Provincial Museum showcases nearly 120,000 artifacts—highlighted by Hongshan jades, Liao dynasty ceramics, silk tapestries, and classical calligraphy. Free walk-in admission with ID/passport; closed Mondays.",
       "visit_minutes": 180,
       "best_time_zh": "周二至周日半日深度游，或往返桃仙机场途中乘2号线顺路参观",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.6758,
+          "lng": 123.4544
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3330767",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -526,7 +570,18 @@
         "Show drivers 沈阳北站 clearly so you do not end up at Shenyang Station.",
         "Shenyang Marriott sits right next to the station area, convenient for early HSR departures."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.8168,
+          "lng": 123.4296
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q988013",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -592,7 +647,18 @@
         "Check your 12306 ticket carefully to distinguish Shenyang Station (沈阳站), Shenyang North (沈阳北站), and Shenyang South (沈阳南站).",
         "Bring the exact passport used for booking and use the staffed channel if e-gates fail to read it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.7921,
+          "lng": 123.3885
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q6130416",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -667,7 +733,18 @@
         "Ignore older guides mentioning Hunnan Tram Line 2 to the airport—it has closed; take Metro Line 2 directly from T3 B1.",
         "Check-in typically closes 45 min before international flights and 30 min before domestic flights."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.64,
+          "lng": 123.483611
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1144167",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

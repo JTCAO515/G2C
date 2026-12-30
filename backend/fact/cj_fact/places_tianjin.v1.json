@@ -60,7 +60,18 @@
       "intro_long_en": "Stretching along the Haihe River around the historic Tianhou Palace, this free 5A pedestrian street showcases Tianjin folk heritage—Clay Figurine Zhang sculptures, Yangliuqing woodblock prints, and traditional snacks—near Haihe cruise piers.",
       "visit_minutes": 90,
       "best_time_zh": "上午 09:30-11:30 逛非遗老店与天后宫，避开周末午后拥堵",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.142003,
+          "lng": 117.1867
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3121449",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -127,7 +138,18 @@
           "https://astorhoteltianjin.com/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.120063,
+          "lng": 117.210292
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10939967",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -515,7 +537,18 @@
           "https://www.ritzcarlton.com/en/hotels/tsnrz-the-ritz-carlton-tianjin/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.120445,
+          "lng": 117.208267
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404988",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -583,7 +616,18 @@
       "intro_long_en": "Built directly atop Yongle Bridge over the Haihe River, the Tianjin Eye completes one rotation in ~28 minutes with panoramic city views. Reserve timed tickets ahead on the official WeChat account (day ~CNY 80 / night ~CNY 100); closed daytime Mondays for maintenance.",
       "visit_minutes": 60,
       "best_time_zh": "日落蓝调时段乘座舱，或晚间于永乐桥南侧金刚桥免费拍摄摩天轮倒影",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.153364,
+          "lng": 117.180262
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q750548",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -650,7 +694,18 @@
       "intro_long_en": "Located inside Tianjin Cultural Center, this free Grade-1 museum houses nearly 200,000 artifacts—including the Western Zhou Taibao bronze ding and imperial Qing enamels—alongside a sweeping exhibition on modern China's history through Tianjin.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周日上午或午后，适合雨雪天气或盛夏酷暑室内深度游览",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.084167,
+          "lng": 117.205694
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q936345",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -719,7 +774,18 @@
         "For a Beijing–Tianjin day trip, book C-series trains from Beijing South to Tianjin Station (天津)—not suburban Tianjin South (天津南).",
         "Bring your original booking passport and use staffed gates if automated scanners cannot read it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.134722,
+          "lng": 117.203056
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q944738",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -783,7 +849,18 @@
         "Tianjin West connects to Metro Lines 1, 4, and 6 (not Line 2 directly; transfer at Xi'nanjiao for Line 2 to TSN Airport).",
         "Carry your original booking passport and use staffed gates if automated scanners cannot read it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.157289,
+          "lng": 117.15685
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1073646",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -862,7 +939,18 @@
         "International flights use T1 and domestic flights use T2; follow 'Metro' signs to reach Line 2.",
         "To travel onward to Beijing, ride Metro Line 2 to Tianjin Station and board a 30-minute HSR train to Beijing South."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.124444,
+          "lng": 117.346111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q774669",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -931,7 +1019,18 @@
       "intro_long_en": "Encompassing Machang, Munan, Dali, Changde, and Chongqing avenues around Minyuan Square, Wudadao preserves over 2,000 early-20th-century European villas and former residences of statesmen—best explored on foot or by shared bicycle.",
       "visit_minutes": 150,
       "best_time_zh": "4月初大理道海棠花季或秋日银杏季；上午至午后漫步并顺路在桂园餐厅吃津菜",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.1095,
+          "lng": 117.1967
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5455997",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

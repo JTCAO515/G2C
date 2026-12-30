@@ -177,7 +177,18 @@
       "intro_long_en": "Just 420 meters from Ocean Kingdom, Chimelong Spaceship is an enormous all-indoor, air-conditioned marine conservation and ride park—an ideal rain-or-heat-proof pairing for a two-day Hengqin family trip.",
       "visit_minutes": 300,
       "best_time_zh": "适合排在台风雨天或午后酷热时段游览",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.097175,
+          "lng": 113.535963
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q137970396",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -482,7 +493,18 @@
         "Verify whether your flight uses T1 or T2 before heading to the airport.",
         "Intercity rail tickets to Zhuhai Station or Chimelong require booking on 12306 with your original passport."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.0105,
+          "lng": 113.3749
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2733031",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -731,7 +753,18 @@
         "Before crossing into Macau, verify your China visa entries—a single-entry visa cannot be reused to re-enter Zhuhai.",
         "Gongbei Port runs roughly 06:00-01:00; use 24-hour Hengqin Port for overnight crossings."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.21796,
+          "lng": 113.54388
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q8071212",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
