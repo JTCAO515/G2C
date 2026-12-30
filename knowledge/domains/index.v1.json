@@ -4,14 +4,14 @@
   "total_domains": 16,
   "total_files": 63,
   "total_entries": 804,
-  "corpus_sha256": "eb6ea620e8ed3f67a1e2a5fcad59385edbb1495c14ae646589f5b17acd4e11c8",
+  "corpus_sha256": "a70fb989e8c615f30122fb824de2ffd18b1e5320dcd43710a07e8208956487d3",
   "evidence_counts": {
     "official_fact": 612,
     "community_experience": 192
   },
   "source_tier_counts": {
-    "S1": 553,
-    "S2": 59,
+    "S1": 552,
+    "S2": 60,
     "S3": 192
   },
   "domains": [
@@ -95,7 +95,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "2437cab1c8ee4ff6fcfbeb930ca63210829634bfe4d5197c7e489eb06aaf47b8"
+          "sha256": "04a1e462c2b893738fad4424a8fe69d44f4898a982039039c99d4beabcea4135"
         },
         {
           "path": "attractions-booking-master/theme-parks-and-shows-foreign-passport.v1.json",
@@ -131,7 +131,7 @@
             "official_fact": 18,
             "community_experience": 0
           },
-          "sha256": "ffb45422f85c7e48492b93c4b46a6a1c9f280d3c7d6901cc072d3aa0458e567f"
+          "sha256": "0403d040933616d7458f253cb60cde049c262f7b433fec48a5f98eb9c702bd3d"
         }
       ]
     },
@@ -335,7 +335,7 @@
             "official_fact": 9,
             "community_experience": 5
           },
-          "sha256": "45690a9166f7c810fd3769cb9098932a7079a9ce9e88b573ebc21f9c64a2cb75"
+          "sha256": "eb26401eb88c41bf2ad9a797147cf8c32e5690109329c26356d86836e85423cf"
         },
         {
           "path": "events-cruise-gba/gba-hk-macau-northbound-guide.v1.json",
@@ -659,7 +659,7 @@
             "official_fact": 13,
             "community_experience": 1
           },
-          "sha256": "abb8cb6346981aa6386630b34df2b3cc32e54b5161210d57a223257fa9a79682"
+          "sha256": "0f3c06ba08bbd28db05904be12c92d7768f01ca70f3118dc7031949a36d9988a"
         }
       ]
     },
@@ -839,7 +839,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "ef63422472aada2253afe47ff7f3a3fbcdea5a93e2a99b300d176b99ea805c9f"
+          "sha256": "90e9f414a63a389222e8b1bd80166774bba28ed773af2bbb84e449a8346d54f0"
         }
       ]
     },
@@ -923,7 +923,7 @@
             "official_fact": 11,
             "community_experience": 1
           },
-          "sha256": "d7229659a010cde89f7b11fa696ed3a7a57337e181d8212a6fb463e06deb9714"
+          "sha256": "b8d467324d52d4c79fe2e9e76f333d3282b9052ebac51f8949b65492cbcf5697"
         },
         {
           "path": "winter-ski-and-outdoor/high-altitude-permits-and-outdoor-safety.v1.json",
