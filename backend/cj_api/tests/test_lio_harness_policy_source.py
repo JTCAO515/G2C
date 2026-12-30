@@ -618,7 +618,7 @@ class NonEntryPolicySource(unittest.TestCase):
         self.assertIn('booking.passport_booking.beijing-badaling-passport', gaps)
         self.assertIn('attraction.booking.beijing-palace-museum', gaps)
         self.assertEqual(gaps['attraction.booking.xian-beilin-museum']['missing_fields'],
-                         ('publisher', 'published_on', 'url'))
+                         ('publisher', 'published_on'))
 
         complete = _synthetic_policy_card(
             self.by_key['payment.mainland-payment-options'],

@@ -250,6 +250,9 @@ class LioV4GeoProjectionTests(unittest.TestCase):
             'https://www.ctnews.com.cn/dongtai/unrelated.html',
             'https://cq.cnr.cn/unrelated.shtml',
             'https://m.tibetcti.com/unrelated',
+            'https://wlt.xizang.gov.cn/unrelated.html',
+            'https://www.cq.gov.cn/unrelated.html',
+            'https://news.xmnn.cn/unrelated.html',
         ):
             self.assertIsNone(
                 self.official_gate.match(destination_url=unrelated_url),
@@ -262,7 +265,7 @@ class LioV4GeoProjectionTests(unittest.TestCase):
             ('hangzhou.lingyin-feilaifeng', 'https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm'),
             ('lhasa.potala-palace', 'https://www.xizang.gov.cn/zwgk/xxfb/gsgg_428/201902/t20190223_61151.html'),
             ('beijing.lama-temple', 'https://english.beijing.gov.cn/latest/news/202201/t20220106_2584077.html'),
-            ('lijiang.jade-dragon-snow-mountain-cableway', 'https://www.lijiang.cn/article/133126.html'),
+            ('lijiang.jade-dragon-snow-mountain-cableway', 'https://www.lijiang.cn/news/travel/article/180993.html'),
             ('guangzhou.guangdong-museum', 'https://www.gz.gov.cn/zwgk/zdly/shgysyjs/ggwhty/ggwh/content/post_9864493.html'),
             ('nanjing.sun-yat-sen-mausoleum', 'https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html'),
         ):
@@ -270,6 +273,30 @@ class LioV4GeoProjectionTests(unittest.TestCase):
             self.assertIsNotNone(matched, msg=f'Missed exact shared-host URL for {exact_rule_id}')
             assert matched is not None
             self.assertEqual(matched.rule_id, exact_rule_id)
+
+    def test_official_exclusive_gate_fails_closed_on_adr0018_official_only_mismatch(self) -> None:
+        import copy
+        import json
+        import tempfile
+        from pathlib import Path
+        from cj_api.lio_v4_geo import BOOKING_RULES_PATH
+
+        base = json.loads(BOOKING_RULES_PATH.read_text(encoding='utf-8'))
+        cases = [
+            ('both_true', lambda r: r.update(partner_links=True, official_only=True)),
+            ('both_false', lambda r: r.update(partner_links=False, official_only=False)),
+            ('missing_official_only', lambda r: r.pop('official_only', None)),
+            ('non_bool_official_only', lambda r: r.update(official_only='true')),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            for label, mutate in cases:
+                with self.subTest(case=label):
+                    bad = copy.deepcopy(base)
+                    mutate(bad['rules'][0])
+                    p = Path(tmp) / f'{label}.json'
+                    p.write_text(json.dumps(bad, ensure_ascii=False), encoding='utf-8')
+                    with self.assertRaises(ValueError):
+                        OfficialExclusiveNeutralityGate.load_default(booking_rules_path=p)
 
     def test_tier2_amap_whitelist_hardening_coords_unboxed_collision_and_name_p1_1(self) -> None:
         # Legitimate boxed Tier 2 (Zhangjiajie) + unboxed Tier 2 (Wuhan & Foshan) succeed

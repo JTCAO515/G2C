@@ -290,9 +290,8 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
             yulong_rafting_hits = [e for e in packed_res.verified_entities if '遇龙河' in e.name_zh and '竹筏' in e.name_zh]
             self.assertLessEqual(len(yulong_rafting_hits), 1, msg=f'duplicate Yulong rafting in {slug}: {yulong_rafting_hits}')
 
-        # P1-3 / P2-2: Open districts and Potala Palace (closed_weekdays: []) must NOT be falsely marked closed on Mondays.
+        # P1-3 / P2-2: Open districts must NOT be falsely marked closed on Mondays.
         for open_pid in (
-            'pl_ls_potala_palace',
             'pl_czh_qingguo_lane',
             'pl_jdz_taoyangli_historic_district',
             'pl_mo_taipa_village_cunha',
@@ -302,6 +301,11 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
             rec = self.catalog.get(open_pid)
             assert rec is not None, open_pid
             self.assertEqual(rec.closed_weekdays, frozenset(), msg=f'false closed_weekdays on {open_pid}: {rec.closed_weekdays}')
+
+        # #2740: Potala Palace closes Mondays year-round since 2026-09-21 (except public holidays).
+        potala = self.catalog.get('pl_ls_potala_palace')
+        assert potala is not None
+        self.assertEqual(potala.closed_weekdays, frozenset({1}))
 
     def test_tier1_hard_constraints_wheelchair_closed_day_dietary_allergy_and_determinism(self) -> None:
         # 1. Closed Monday hard constraint: start_date=2026-12-28 (Monday), must_include pl_bj_gugong
