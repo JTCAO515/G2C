@@ -240,13 +240,13 @@ test("the page stops a request with any box unticked, and sends one with all fou
   assert.equal(message, T.en.sr.ok);
   assert.equal(requests.length, 1);
   assert.equal(requests[0].url, "/api/service-request");
-  assert.equal(requests[0].body.policyVersion, "1.8");
+  assert.equal(requests[0].body.policyVersion, "2.0");
   for (const name of CONSENTS) assert.equal(requests[0].body[name], true, name);
   // What the page sends is what the server accepts.
   assert.equal(validate(requests[0].body).ok, true);
 
   // Displays anonymous refId in receipt and prevents duplicate submissions after success.
-  const receipt = await submitPage(CONSENTS, { ok: true, refId: "G2C-SR-112233AABBCC", policyVersion: "1.8" });
+  const receipt = await submitPage(CONSENTS, { ok: true, refId: "G2C-SR-112233AABBCC", policyVersion: "2.0" });
   assert.ok(receipt.message.includes("G2C-SR-112233AABBCC"), "receipt should display refId");
   const form = receipt.find("#sr-form");
   for (const fn of form.listeners.submit) await fn({ preventDefault() {} });
@@ -291,25 +291,27 @@ test("the reply address hello@go2china.space is shown as plain, selectable text 
 test("a valid request is delivered once, with the city, service, anonymous refId and policyVersion set by the server", async (t) => {
   const { delivered, destination } = recorder();
   const fn = createHandler({ enabled: true, destination, now: () => NOW });
-  const body = { ...request, city: "Beijing", passport: "E12345678", policyVersion: "1.8", website: "", elapsedMs: 30000 };
+  const body = { ...request, city: "Beijing", passport: "E12345678", policyVersion: "2.0", website: "", elapsedMs: 30000 };
   const res = await submit(fn, { body, headers: { "content-type": "application/json; charset=utf-8" } });
   assert.equal(res.status, 200);
   assert.equal(res.result.ok, true);
   assert.match(res.result.refId, /^G2C-SR-[0-9A-F]{12}$/);
-  assert.equal(res.result.policyVersion, "1.8");
+  assert.equal(res.result.policyVersion, "2.0");
   assert.deepEqual(delivered, [{
     service: SERVICE, city: "Guangzhou", name: "Sam", email: "guest@example.com", date: "2026-12-03",
     note: "Factory visit in Panyu, two meetings", lang: "zh",
     consents: ["readPolicy", "consentTravel", "consentCompanion", "consentCrossBorder"],
-    policyVersion: "1.8",
+    policyVersion: "2.0",
     refId: res.result.refId,
     receivedAt: "2026-11-26T20:00:00.000Z"
   }]);
-  // Mismatched policy version fails closed with 400.
-  assert.deepEqual(
-    await submit(fn, { body: { ...request, policyVersion: "1.0" } }).then(({ status, result }) => ({ status, result })),
-    { status: 400, result: { ok: false, error: "policy_version_mismatch", field: "policyVersion", expectedPolicyVersion: "1.8" } }
-  );
+  // Mismatched or retired policy versions (including 1.8) fail closed with 400.
+  for (const staleVersion of ["1.0", "1.8"]) {
+    assert.deepEqual(
+      await submit(fn, { body: { ...request, policyVersion: staleVersion } }).then(({ status, result }) => ({ status, result })),
+      { status: 400, result: { ok: false, error: "policy_version_mismatch", field: "policyVersion", expectedPolicyVersion: "2.0" } }
+    );
+  }
 });
 
 test("rejects missing or invalid fields without delivering", async (t) => {
@@ -406,7 +408,7 @@ test("the log-only stand-in logs non-PII refId, policyVersion and field lengths 
   const [label, detail] = logs.info.mock.calls[0].arguments;
   assert.equal(label, "service-request: received (log-only destination)");
   assert.deepEqual(JSON.parse(detail), {
-    refId: res.result.refId, policyVersion: "1.8",
+    refId: res.result.refId, policyVersion: "2.0",
     service: SERVICE, city: "Guangzhou", lang: "zh",
     nameLength: 3, emailLength: 17, noteLength: request.note.length, hasDate: true
   });
