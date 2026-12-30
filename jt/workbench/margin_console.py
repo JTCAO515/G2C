@@ -37,7 +37,7 @@ from fastapi.responses import JSONResponse, RedirectResponse, Response
 
 from . import commerce_console, pages
 from .auth import AccessDenied, Auth
-from .commerce_console import _format_minor, scrub_pii
+from .commerce_console import _currency_exponent, _format_minor, scrub_pii
 from .picks_protocol import china_today
 from .rbac import (
     AUDIT_READ_ROLES,
@@ -65,6 +65,7 @@ MAX_IMPORT_BYTES = 64 * 1024
 MAX_IMPORT_FORM_BYTES = 256 * 1024
 MAX_MINOR = 10_000_000_000_000
 MAX_ORDERS = 100_000_000
+MAX_BATCHES = 1_000_000
 DEFAULT_VARIANCE_TOLERANCE_MINOR = 100  # $1.00 / ¥1.00
 
 LEGAL_ENTITIES: tuple[str, ...] = ("CN_GZ", "HK", "US_NM")
@@ -384,7 +385,7 @@ class TripPassRailComparison:
 
 @dataclass(frozen=True)
 class MarginReport:
-    status: str  # "unconfigured" | "live" | "snapshots"
+    status: str  # "unconfigured" | "unavailable" | "live" | "snapshots"
     source_note: str
     total_orders: int
     currencies: tuple[str, ...]
@@ -420,7 +421,7 @@ def _format_bps_pct(bps: int | None) -> str:
 def _validate_no_pii_string(value: str, field_name: str) -> None:
     if "@" in value or _IPV4_RE.search(value) or "::" in value:
         raise MarginError(f"pii_forbidden:{field_name}")
-    if scrub_pii(value, max_len=512) != " ".join(value.split()):
+    if scrub_pii(value, max_len=len(value) * 4 + 256) != " ".join(value.split()):
         raise MarginError(f"pii_forbidden:{field_name}")
 
 
@@ -554,7 +555,12 @@ def validate_margin_snapshot_batch(raw_json: str) -> tuple[list[MarginSnapshotRo
             val = item[key]
             if not _is_real_int(val) or val < 0:
                 raise MarginError(f"invalid_amount:{key}")
-            max_cap = MAX_ORDERS if key in ("orders_count", "reconciled_batches_count") else MAX_MINOR
+            if key == "orders_count":
+                max_cap = MAX_ORDERS
+            elif key == "reconciled_batches_count":
+                max_cap = MAX_BATCHES
+            else:
+                max_cap = MAX_MINOR
             if val > max_cap:
                 raise MarginError(f"amount_out_of_range:{key}")
             nums[key] = val
@@ -637,12 +643,19 @@ def compute_margin_report(
         filtered.append(r)
 
     if not filtered:
-        status = "live" if live_available else "unconfigured"
-        source_note = (
-            "OPS-MARGIN.1 实时通道已连接，当前筛选条件下无结算记录（0 条）。"
-            if live_available
-            else "五维净毛利实时通道未接入且暂无已导入对账快照（Unconfigured Empty State — 绝不伪造任何营收、通道费或净毛利数字）。"
-        )
+        if live_available:
+            status = "live"
+            source_note = "OPS-MARGIN.1 实时通道已连接，当前筛选条件下无结算记录（0 条）。"
+        elif live_configured:
+            status = "unavailable"
+            source_note = (
+                "OPS-MARGIN.1 实时通道已配置但当前不可用（fail-closed），且暂无已导入对账快照（绝不伪造任何营收或净毛利数字）。"
+            )
+        else:
+            status = "unconfigured"
+            source_note = (
+                "五维净毛利实时通道未接入且暂无已导入对账快照（Unconfigured Empty State — 绝不伪造任何营收、通道费或净毛利数字）。"
+            )
         return MarginReport(
             status=status,
             source_note=source_note,
@@ -1024,8 +1037,10 @@ def compute_margin_report(
                 missing_fx.append(curr)
                 continue
             rate = Decimal(rate_str)
-            usd_rev += Decimal(tot["net_revenue_minor"]) * rate
-            usd_margin += Decimal(tot["net_margin_minor"]) * rate
+            # fx_rates[curr] is USD per 1 major unit of `curr`; scale minor units into USD minor units (exp=2).
+            scale = Decimal(10) ** (2 - _currency_exponent(curr))
+            usd_rev += Decimal(tot["net_revenue_minor"]) * rate * scale
+            usd_margin += Decimal(tot["net_margin_minor"]) * rate * scale
         if not missing_fx:
             usd_memo = {
                 "as_of": fx_as_of_date,
@@ -1039,6 +1054,8 @@ def compute_margin_report(
         source_note=(
             "数据源：OPS-MARGIN.1 只读实时通道"
             if live_available
+            else "OPS-MARGIN.1 实时通道暂不可用，已降级展示 PostgreSQL 已导入聚合对账快照（零用户 PII）"
+            if live_configured
             else "数据源：PostgreSQL 已导入聚合对账快照（零用户 PII）"
         ),
         total_orders=sum(r.orders_count for r in filtered),
@@ -1081,12 +1098,15 @@ class MarginClient:
             raise MarginUnavailable("malformed_response") from None
         if type(doc) is not dict or doc.get("outcome") != "ok":
             raise MarginUnavailable("upstream_refused")
+        raw_rows = doc.get("rows")
+        if type(raw_rows) is not list:
+            raise MarginUnavailable("malformed_rows")
+        if not raw_rows:
+            return ()
         payload = json.dumps({
             "schema_version": "g2c-margin-snapshot.1",
-            "rows": doc.get("rows") or [],
+            "rows": raw_rows,
         })
-        if not doc.get("rows"):
-            return ()
         try:
             validated, _, _ = validate_margin_snapshot_batch(payload)
         except MarginError:
@@ -1103,6 +1123,14 @@ class MarginStore:
         self._snapshots: dict[tuple[date, str, str, str, str, str], MarginSnapshotRow] = {}
         self._schedules: list[MarginCostScheduleRow] = []
         self._audit: list[MarginAuditEntry] = []
+        self._fx_rates: dict[str, str] | None = None
+        self._fx_as_of_date: str | None = None
+
+    def latest_fx_memo(self) -> tuple[dict[str, str] | None, str | None]:
+        with self._lock:
+            if self._fx_rates and self._fx_as_of_date:
+                return dict(self._fx_rates), self._fx_as_of_date
+            return None, None
 
     def _db(self):
         assert self._pg is not None
@@ -1193,7 +1221,7 @@ class MarginStore:
                 try:
                     clean_reason = _scrub_reason_strict(reason, required=True)
                     assert clean_reason is not None
-                    validated, _fx, _fx_date = validate_margin_snapshot_batch(raw_payload)
+                    validated, fx_rates, fx_as_of = validate_margin_snapshot_batch(raw_payload)
                 except MarginError as exc:
                     code = str(exc)
                     self._record_audit(now, actor, "snapshot_import", "margin:invalid", "invalid", code)
@@ -1204,88 +1232,128 @@ class MarginStore:
                     ))
                     rejection = exc
                 else:
+                    # Enforce identical mode-immutability on upsert across both PostgreSQL and memory store.
+                    mode_conflict = False
+                    seen_batch_modes: dict[tuple[date, str, str, str, str, str], str] = {}
                     for row in validated:
+                        rkey = (
+                            row.period_day, row.legal_entity, row.revenue_line,
+                            row.rail_code, row.currency, row.source_label,
+                        )
+                        prev_in_batch = seen_batch_modes.get(rkey)
+                        if prev_in_batch is not None and prev_in_batch != row.mode:
+                            mode_conflict = True
+                            break
+                        seen_batch_modes[rkey] = row.mode
                         if self._pg is not None:
-                            self._db().execute(
-                                "INSERT INTO jt_workbench.margin_reconciliation_snapshots ("
-                                "period_day, legal_entity, revenue_line, rail_code, mode, currency, "
-                                "orders_count, gross_amount_minor, refund_amount_minor, indirect_tax_minor, "
-                                "channel_fee_minor, fulfillment_cogs_minor, fx_bank_fee_minor, promo_subsidy_minor, "
-                                "non_withdrawable_credit_minor, bank_net_received_minor, reconciled_batches_count, "
-                                "cost_basis, reconciliation_state, overdue_receivable_days, medical_commission_minor, "
-                                "sub_category, source_label, imported_by, imported_at"
-                                ") VALUES ("
-                                "%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s"
-                                ") ON CONFLICT (period_day, legal_entity, revenue_line, rail_code, currency, source_label) "
-                                "DO UPDATE SET "
-                                "orders_count = EXCLUDED.orders_count, "
-                                "gross_amount_minor = EXCLUDED.gross_amount_minor, "
-                                "refund_amount_minor = EXCLUDED.refund_amount_minor, "
-                                "indirect_tax_minor = EXCLUDED.indirect_tax_minor, "
-                                "channel_fee_minor = EXCLUDED.channel_fee_minor, "
-                                "fulfillment_cogs_minor = EXCLUDED.fulfillment_cogs_minor, "
-                                "fx_bank_fee_minor = EXCLUDED.fx_bank_fee_minor, "
-                                "promo_subsidy_minor = EXCLUDED.promo_subsidy_minor, "
-                                "non_withdrawable_credit_minor = EXCLUDED.non_withdrawable_credit_minor, "
-                                "bank_net_received_minor = EXCLUDED.bank_net_received_minor, "
-                                "reconciled_batches_count = EXCLUDED.reconciled_batches_count, "
-                                "cost_basis = EXCLUDED.cost_basis, "
-                                "reconciliation_state = EXCLUDED.reconciliation_state, "
-                                "overdue_receivable_days = EXCLUDED.overdue_receivable_days, "
-                                "medical_commission_minor = EXCLUDED.medical_commission_minor, "
-                                "sub_category = EXCLUDED.sub_category, "
-                                "imported_by = EXCLUDED.imported_by, "
-                                "imported_at = EXCLUDED.imported_at",
-                                (
-                                    row.period_day, row.legal_entity, row.revenue_line, row.rail_code, row.mode, row.currency,
-                                    row.orders_count, row.gross_amount_minor, row.refund_amount_minor, row.indirect_tax_minor,
-                                    row.channel_fee_minor, row.fulfillment_cogs_minor, row.fx_bank_fee_minor, row.promo_subsidy_minor,
-                                    row.non_withdrawable_credit_minor, row.bank_net_received_minor, row.reconciled_batches_count,
-                                    row.cost_basis, row.reconciliation_state, row.overdue_receivable_days, row.medical_commission_minor,
-                                    row.sub_category, row.source_label, actor, now,
-                                ),
-                            )
+                            existing_row = self._db().execute(
+                                "SELECT mode FROM jt_workbench.margin_reconciliation_snapshots "
+                                "WHERE period_day = %s AND legal_entity = %s AND revenue_line = %s "
+                                "AND rail_code = %s AND currency = %s AND source_label = %s",
+                                rkey,
+                            ).fetchone()
+                            if existing_row is not None and existing_row[0] != row.mode:
+                                mode_conflict = True
+                                break
                         else:
-                            stored = MarginSnapshotRow(
-                                period_day=row.period_day,
-                                legal_entity=row.legal_entity,
-                                revenue_line=row.revenue_line,
-                                rail_code=row.rail_code,
-                                mode=row.mode,
-                                currency=row.currency,
-                                orders_count=row.orders_count,
-                                gross_amount_minor=row.gross_amount_minor,
-                                refund_amount_minor=row.refund_amount_minor,
-                                indirect_tax_minor=row.indirect_tax_minor,
-                                channel_fee_minor=row.channel_fee_minor,
-                                fulfillment_cogs_minor=row.fulfillment_cogs_minor,
-                                fx_bank_fee_minor=row.fx_bank_fee_minor,
-                                promo_subsidy_minor=row.promo_subsidy_minor,
-                                non_withdrawable_credit_minor=row.non_withdrawable_credit_minor,
-                                bank_net_received_minor=row.bank_net_received_minor,
-                                reconciled_batches_count=row.reconciled_batches_count,
-                                cost_basis=row.cost_basis,
-                                reconciliation_state=row.reconciliation_state,
-                                overdue_receivable_days=row.overdue_receivable_days,
-                                medical_commission_minor=row.medical_commission_minor,
-                                sub_category=row.sub_category,
-                                source_label=row.source_label,
-                                imported_by=actor,
-                                imported_at=now,
-                            )
-                            self._snapshots[(
-                                row.period_day, row.legal_entity, row.revenue_line,
-                                row.rail_code, row.currency, row.source_label,
-                            )] = stored
-                    imported_count = len(validated)
-                    safe_ref = f"batch:{validated[0].period_day.strftime('%Y%m%d')}:{imported_count}"
-                    audit_note = f"rows={imported_count} {clean_reason}"[:280]
-                    self._record_audit(now, actor, "snapshot_import", safe_ref, "success", audit_note)
-                    auth.store.append_audit(AuditEvent(
-                        now, AuditAction.MARGIN_SNAPSHOT_IMPORT, actor,
-                        result=AuditResult.SUCCESS, margin_ref=safe_ref,
-                        margin_reason=audit_note,
-                    ))
+                            existing_mem = self._snapshots.get(rkey)
+                            if existing_mem is not None and existing_mem.mode != row.mode:
+                                mode_conflict = True
+                                break
+                    if mode_conflict:
+                        self._record_audit(now, actor, "snapshot_import", "margin:mode_conflict", "conflict", "mode_immutable_on_upsert")
+                        auth.store.append_audit(AuditEvent(
+                            now, AuditAction.MARGIN_SNAPSHOT_IMPORT, actor,
+                            result=AuditResult.DENIED, margin_ref="margin:mode_conflict",
+                            margin_reason="mode_immutable_on_upsert",
+                        ))
+                        rejection = MarginConflict("mode_immutable_on_upsert")
+                    else:
+                        for row in validated:
+                            if self._pg is not None:
+                                self._db().execute(
+                                    "INSERT INTO jt_workbench.margin_reconciliation_snapshots ("
+                                    "period_day, legal_entity, revenue_line, rail_code, mode, currency, "
+                                    "orders_count, gross_amount_minor, refund_amount_minor, indirect_tax_minor, "
+                                    "channel_fee_minor, fulfillment_cogs_minor, fx_bank_fee_minor, promo_subsidy_minor, "
+                                    "non_withdrawable_credit_minor, bank_net_received_minor, reconciled_batches_count, "
+                                    "cost_basis, reconciliation_state, overdue_receivable_days, medical_commission_minor, "
+                                    "sub_category, source_label, imported_by, imported_at"
+                                    ") VALUES ("
+                                    "%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s"
+                                    ") ON CONFLICT (period_day, legal_entity, revenue_line, rail_code, currency, source_label) "
+                                    "DO UPDATE SET "
+                                    "orders_count = EXCLUDED.orders_count, "
+                                    "gross_amount_minor = EXCLUDED.gross_amount_minor, "
+                                    "refund_amount_minor = EXCLUDED.refund_amount_minor, "
+                                    "indirect_tax_minor = EXCLUDED.indirect_tax_minor, "
+                                    "channel_fee_minor = EXCLUDED.channel_fee_minor, "
+                                    "fulfillment_cogs_minor = EXCLUDED.fulfillment_cogs_minor, "
+                                    "fx_bank_fee_minor = EXCLUDED.fx_bank_fee_minor, "
+                                    "promo_subsidy_minor = EXCLUDED.promo_subsidy_minor, "
+                                    "non_withdrawable_credit_minor = EXCLUDED.non_withdrawable_credit_minor, "
+                                    "bank_net_received_minor = EXCLUDED.bank_net_received_minor, "
+                                    "reconciled_batches_count = EXCLUDED.reconciled_batches_count, "
+                                    "cost_basis = EXCLUDED.cost_basis, "
+                                    "reconciliation_state = EXCLUDED.reconciliation_state, "
+                                    "overdue_receivable_days = EXCLUDED.overdue_receivable_days, "
+                                    "medical_commission_minor = EXCLUDED.medical_commission_minor, "
+                                    "sub_category = EXCLUDED.sub_category, "
+                                    "imported_by = EXCLUDED.imported_by, "
+                                    "imported_at = EXCLUDED.imported_at",
+                                    (
+                                        row.period_day, row.legal_entity, row.revenue_line, row.rail_code, row.mode, row.currency,
+                                        row.orders_count, row.gross_amount_minor, row.refund_amount_minor, row.indirect_tax_minor,
+                                        row.channel_fee_minor, row.fulfillment_cogs_minor, row.fx_bank_fee_minor, row.promo_subsidy_minor,
+                                        row.non_withdrawable_credit_minor, row.bank_net_received_minor, row.reconciled_batches_count,
+                                        row.cost_basis, row.reconciliation_state, row.overdue_receivable_days, row.medical_commission_minor,
+                                        row.sub_category, row.source_label, actor, now,
+                                    ),
+                                )
+                            else:
+                                stored = MarginSnapshotRow(
+                                    period_day=row.period_day,
+                                    legal_entity=row.legal_entity,
+                                    revenue_line=row.revenue_line,
+                                    rail_code=row.rail_code,
+                                    mode=row.mode,
+                                    currency=row.currency,
+                                    orders_count=row.orders_count,
+                                    gross_amount_minor=row.gross_amount_minor,
+                                    refund_amount_minor=row.refund_amount_minor,
+                                    indirect_tax_minor=row.indirect_tax_minor,
+                                    channel_fee_minor=row.channel_fee_minor,
+                                    fulfillment_cogs_minor=row.fulfillment_cogs_minor,
+                                    fx_bank_fee_minor=row.fx_bank_fee_minor,
+                                    promo_subsidy_minor=row.promo_subsidy_minor,
+                                    non_withdrawable_credit_minor=row.non_withdrawable_credit_minor,
+                                    bank_net_received_minor=row.bank_net_received_minor,
+                                    reconciled_batches_count=row.reconciled_batches_count,
+                                    cost_basis=row.cost_basis,
+                                    reconciliation_state=row.reconciliation_state,
+                                    overdue_receivable_days=row.overdue_receivable_days,
+                                    medical_commission_minor=row.medical_commission_minor,
+                                    sub_category=row.sub_category,
+                                    source_label=row.source_label,
+                                    imported_by=actor,
+                                    imported_at=now,
+                                )
+                                self._snapshots[(
+                                    row.period_day, row.legal_entity, row.revenue_line,
+                                    row.rail_code, row.currency, row.source_label,
+                                )] = stored
+                        if fx_rates and fx_as_of:
+                            self._fx_rates = dict(fx_rates)
+                            self._fx_as_of_date = fx_as_of
+                        imported_count = len(validated)
+                        safe_ref = f"batch:{validated[0].period_day.strftime('%Y%m%d')}:{imported_count}"
+                        audit_note = f"rows={imported_count} {clean_reason}"[:280]
+                        self._record_audit(now, actor, "snapshot_import", safe_ref, "success", audit_note)
+                        auth.store.append_audit(AuditEvent(
+                            now, AuditAction.MARGIN_SNAPSHOT_IMPORT, actor,
+                            result=AuditResult.SUCCESS, margin_ref=safe_ref,
+                            margin_reason=audit_note,
+                        ))
         if rejection is not None:
             raise rejection
         return imported_count
@@ -1493,6 +1561,8 @@ def _render_margin_page(
         if report.status == "live"
         else '<span class="pk-badge pk-badge-ok">PostgreSQL 已导入快照</span>'
         if report.status == "snapshots"
+        else '<span class="pk-badge pk-badge-danger">实时通道暂不可用 (Unavailable)</span>'
+        if report.status == "unavailable"
         else '<span class="pk-badge pk-badge-warn">未接入空态 (Unconfigured)</span>'
     )
     notice_html = f'<p class="notice" role="status">{escape(notice)}</p>' if notice else ""
@@ -1516,7 +1586,15 @@ def _render_margin_page(
     )
 
     # Empty state or KPI cards
-    if report.status == "unconfigured":
+    if report.status == "unavailable":
+        kpi_section = (
+            '<section class="panel mg-empty-banner" role="alert">'
+            '<strong>OPS-MARGIN.1 实时通道暂不可用（Fail-Closed）</strong>'
+            f'<p class="muted">{escape(report.source_note)}</p>'
+            '<p class="muted">请检查 <code>JT_WORKBENCH_MARGIN_SOCKET</code> 后端进程与权限，或由授权角色导入真实聚合对账 JSON 快照作为只读备援。</p>'
+            '</section>'
+        )
+    elif report.status == "unconfigured":
         kpi_section = (
             '<section class="panel mg-empty-banner" role="status">'
             '<strong>五维净毛利实时通道未接入且暂无已导入对账快照</strong>'
@@ -1846,11 +1924,14 @@ def register_margin_console(
                 live_available = True
             except MarginUnavailable:
                 live_available = False
+        fx_rates: dict[str, str] | None = None
+        fx_as_of: str | None = None
         if live_available:
             all_rows = live_rows
         else:
             with auth.store.locked(), store._lock:
                 all_rows = store.list_snapshots()
+                fx_rates, fx_as_of = store.latest_fx_memo()
         available_currencies = tuple(sorted({r.currency for r in all_rows}))
         report = compute_margin_report(
             all_rows,
@@ -1862,6 +1943,8 @@ def register_margin_console(
             anomaly_only=anomaly_only,
             live_configured=client is not None,
             live_available=live_available,
+            fx_rates=fx_rates,
+            fx_as_of_date=fx_as_of,
         )
         return report, available_currencies
 
@@ -1967,6 +2050,8 @@ def register_margin_console(
                 )
             except AccessDenied as exc:
                 rejection = exc
+            except MarginConflict as exc:
+                rejection = HTTPException(409, f"净毛利快照冲突：{exc}")
             except MarginError as exc:
                 rejection = HTTPException(400, f"净毛利快照导入失败：{exc}")
             if rejection is not None:

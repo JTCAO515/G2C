@@ -2183,8 +2183,10 @@ class KbTriageStore:
         updated: KbTriageTicket | None = None
         with auth.store.locked(), self._lock:
             now = int(auth.clock())
+            valid_actions = ("claim", "resolve", "dismiss", "reopen")
+            audit_action = action if action in valid_actions else "claim"
             if role not in KNOWLEDGE_TRIAGE_WRITE_ROLES:
-                self._record_audit(now, actor, "claim", "triage:denied_role", "denied", "role_not_allowed")
+                self._record_audit(now, actor, audit_action, "triage:denied_role", "denied", "role_not_allowed")
                 auth.store.append_audit(AuditEvent(
                     now, AuditAction.KB_TRIAGE_TRANSITION, actor,
                     result=AuditResult.DENIED, kb_triage_ref="triage:denied_role",
@@ -2192,14 +2194,14 @@ class KbTriageStore:
                 ))
                 rejection = AccessDenied()
             elif not HEX32_RE.fullmatch(ticket_id):
-                self._record_audit(now, actor, "claim", "invalid_id", "invalid", "invalid_ticket_id")
+                self._record_audit(now, actor, audit_action, "invalid_id", "invalid", "invalid_ticket_id")
                 auth.store.append_audit(AuditEvent(
                     now, AuditAction.KB_TRIAGE_TRANSITION, actor,
                     result=AuditResult.DENIED, kb_triage_ref="invalid_id",
                     kb_triage_reason="invalid_ticket_id",
                 ))
                 rejection = KbTriageError("invalid_ticket_id")
-            elif action not in ("claim", "resolve", "dismiss", "reopen"):
+            elif action not in valid_actions:
                 safe_ref = f"triage:{ticket_id[:16]}"
                 self._record_audit(now, actor, "claim", safe_ref, "invalid", "invalid_action")
                 auth.store.append_audit(AuditEvent(
@@ -3821,7 +3823,27 @@ def build_summary_payload(snapshot: KnowledgeSnapshot) -> dict[str, Any]:
                 "conflicts_count": len(e.conflicts),
                 "expires_on": e.expires_on.isoformat() if e.expires_on else None,
             })
-    conflict_items.sort(key=lambda x: (-x["conflicts_count"], x["domain"], x["id"]))
+    for p in snapshot.places:
+        if p.conflicts:
+            conflict_items.append({
+                "kind": "place",
+                "id": p.place_id,
+                "city": p.city,
+                "conflicts_count": len(p.conflicts),
+                "expires_on": p.expires_on.isoformat() if p.expires_on else None,
+            })
+    for r in snapshot.bookings:
+        if r.conflicts:
+            conflict_items.append({
+                "kind": "booking",
+                "id": r.rule_id,
+                "city": r.city_slug,
+                "conflicts_count": len(r.conflicts),
+                "expires_on": r.expires_on.isoformat() if r.expires_on else None,
+            })
+    conflict_items.sort(
+        key=lambda x: (-x["conflicts_count"], x["kind"], x.get("domain") or x.get("city") or "", x["id"])
+    )
 
     return {
         "version": "g2c-knowledge-summary.1",

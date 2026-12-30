@@ -107,7 +107,7 @@ def _assert_strict_csp(res) -> None:
 
 
 def test_cross_module_consistency_with_backend_commerce_adr0018_constants():
-    """Verify self-contained jt/workbench mirrors stay a strict superset of backend/cj_api/commerce SSOT."""
+    """Verify self-contained jt/workbench mirrors stay a strict 1:1 superset of backend/cj_api/commerce SSOT."""
     from cj_api.commerce import ranking, trip_pass
     from cj_api.commerce.affiliate import links
 
@@ -116,6 +116,15 @@ def test_cross_module_consistency_with_backend_commerce_adr0018_constants():
     assert len(backend_ids) >= 30
     assert STATIC_OFFICIAL_ONLY_IDS >= backend_ids
     assert set(IOS_IN_APP_STEERING_TERMS) >= set(trip_pass.IOS_IN_APP_STEERING_TERMS)
+
+    wb_by_id = {v.venue_id: v for v in experiments_console.STATIC_OFFICIAL_ONLY_RULES}
+    for rule in links._STATIC_OFFICIAL_ONLY_RULES:
+        wb = wb_by_id[rule.venue_id]
+        assert set(wb.aliases) >= set(rule.keywords), f"missing keywords for {rule.venue_id}"
+        assert set(wb.exact_keywords) >= set(rule.exact_keywords), f"missing exact_keywords for {rule.venue_id}"
+        assert wb.official_hosts >= rule.official_hosts, f"missing official_hosts for {rule.venue_id}"
+        assert set(wb.official_url_prefixes) >= set(rule.official_url_prefixes), f"missing official_url_prefixes for {rule.venue_id}"
+
     live_venues = load_official_only_venues()
     assert len(live_venues) >= 30
     assert backend_ids <= set(live_venues)
@@ -442,3 +451,253 @@ def test_live_activate_and_kill_switch_via_unix_socket():
             srv.close()
             for tc, _ in clients.values():
                 tc.close()
+
+
+def test_r2_p0_nested_hiding_multi_venue_empty_hosts_audio_urls_and_expanded_affiliates():
+    venues = load_official_only_venues()
+
+    # 1. Nested dict hiding partner_links / cta_url on official venue -> 422!
+    for idx, nested_param in enumerate((
+        {"headline_key": {"partner_links": True}},
+        {"headline_key": {"partner_links": "true"}},
+        {"headline_key": {"partner_links": 1}},
+        {"headline_key": {"cta_url": "https://evil-ota.example/palace"}},
+    )):
+        bad = _valid_proposal(
+            experiment_key=f"exp_nested_off_{idx}",
+            target_venues=["beijing.palace-museum"],
+            variants=[
+                {"key": "control", "weight_bps": 5000, "params": {"headline_key": "v1"}},
+                {"key": "treat", "weight_bps": 5000, "params": nested_param},
+            ],
+        )
+        with pytest.raises(ExperimentComplianceError) as exc:
+            validate_experiment_proposal(json.dumps(bad, ensure_ascii=False), official_venues=venues)
+        assert exc.value.rule_code == "official_only_affiliate_blocked"
+
+    # Benign nested dict (non-scalar param) rejected cleanly with 400!
+    non_scalar = _valid_proposal(
+        experiment_key="exp_non_scalar",
+        variants=[
+            {"key": "control", "weight_bps": 5000, "params": {"headline_key": "v1"}},
+            {"key": "treat", "weight_bps": 5000, "params": {"headline_key": {"nested": "ok"}}},
+        ],
+    )
+    with pytest.raises(experiments_console.ExperimentError, match="invalid_variant_param_value"):
+        validate_experiment_proposal(json.dumps(non_scalar, ensure_ascii=False), official_venues=venues)
+
+    # 2. audio_guide_preview with valid disclaimers BUT external cta_urls -> 422!
+    bad_audio_url = _valid_proposal(
+        experiment_key="exp_audio_ext_url",
+        surface="audio_guide_preview",
+        target_venues=["beijing.palace-museum"],
+        variants=[
+            {
+                "key": "control", "weight_bps": 5000,
+                "params": {"preview_seconds": 30, "ticket_included": False, "partner_links": False, "official_ticket_disclaimer": True},
+            },
+            {
+                "key": "treat", "weight_bps": 5000,
+                "params": {"preview_seconds": 60, "ticket_included": False, "partner_links": False, "official_ticket_disclaimer": True},
+                "cta_urls": ["https://third-party-tickets.example/palace"],
+            },
+        ],
+    )
+    with pytest.raises(ExperimentComplianceError) as exc:
+        validate_experiment_proposal(json.dumps(bad_audio_url, ensure_ascii=False), official_venues=venues)
+    assert exc.value.rule_code == "official_only_affiliate_blocked"
+
+    # 3. Empty official_hosts venues (Potala Palace, Mao Mausoleum, Suzhou Museum Main): fail-closed on non-prefix,
+    #    scheme-less, HTTP, or credentialed URLs; allow exact official_url_prefixes!
+    for idx, bad_url in enumerate((
+        "https://third-party.example/potala",
+        "https://wlt.xizang.gov.cn/unrelated-path",
+        "evil-ota.example/potala",
+        "//evil-ota.example/potala",
+        "http://wlt.xizang.gov.cn/xccx/lytg/202609/t20260907_557022.html",
+    )):
+        bad_potala = _valid_proposal(
+            experiment_key=f"exp_potala_bad_{idx}",
+            surface="trip_readiness_ux",
+            target_venues=["shanghai.normal-park", "lhasa.potala-palace"],
+            variants=[
+                {"key": "control", "weight_bps": 5000, "params": {}},
+                {"key": "treat", "weight_bps": 5000, "params": {"cta_url": bad_url}},
+            ],
+        )
+        with pytest.raises(ExperimentComplianceError) as exc:
+            validate_experiment_proposal(json.dumps(bad_potala, ensure_ascii=False), official_venues=venues)
+        assert exc.value.rule_code == "official_only_affiliate_blocked", bad_url
+
+    # Credentialed URL is blocked BOTH by PII wall ('@') AND directly by _is_allowed_official_url!
+    cred_url = "https://user:pass@wlt.xizang.gov.cn/xccx/lytg/202609/t20260907_557022.html"
+    assert not experiments_console._is_allowed_official_url(cred_url, (venues["lhasa.potala-palace"],))
+    cred_potala = _valid_proposal(
+        experiment_key="exp_potala_cred",
+        surface="trip_readiness_ux",
+        target_venues=["lhasa.potala-palace"],
+        variants=[
+            {"key": "control", "weight_bps": 5000, "params": {}},
+            {"key": "treat", "weight_bps": 5000, "params": {"cta_url": cred_url}},
+        ],
+    )
+    with pytest.raises(experiments_console.ExperimentError, match="pii_forbidden"):
+        validate_experiment_proposal(json.dumps(cred_potala, ensure_ascii=False), official_venues=venues)
+
+    good_potala = _valid_proposal(
+        experiment_key="exp_potala_official_prefix",
+        surface="trip_readiness_ux",
+        target_venues=["lhasa.potala-palace"],
+        variants=[
+            {"key": "control", "weight_bps": 5000, "params": {}},
+            {
+                "key": "treat", "weight_bps": 5000,
+                "params": {"cta_url": "https://wlt.xizang.gov.cn/xccx/lytg/202609/t20260907_557022.html"},
+            },
+        ],
+    )
+    assert validate_experiment_proposal(json.dumps(good_potala), official_venues=venues).experiment_key == "exp_potala_official_prefix"
+
+    # 4. Expanded affiliate markers (separator-folded & in keys), Russian 8-locale & exact_keywords venues -> 422!
+    for idx, (v_ref, marker) in enumerate((
+        ("beijing.palace-museum", "getyourguide"),
+        ("beijing.palace-museum", "g-e-t-y-o-u-r-g-u-i-d-e"),
+        ("beijing.palace-museum", "kkday"),
+        ("beijing.palace-museum", "tiqets"),
+        ("beijing.palace-museum", "booking.com"),
+        ("beijing.palace-museum", "agoda"),
+        ("beijing.palace-museum", "expedia"),
+        ("музей провинции чжэцзян", "klook"),
+        ("Suzhou Museum", "viator"),
+        ("National Museum", "k-l-o-o-k"),
+    )):
+        bad_aff = _valid_proposal(
+            experiment_key=f"exp_aff_{idx}",
+            target_venues=[v_ref],
+            hypothesis=f"Try {marker} booking flow",
+        )
+        with pytest.raises(ExperimentComplianceError) as exc:
+            validate_experiment_proposal(json.dumps(bad_aff, ensure_ascii=False), official_venues=venues)
+        assert exc.value.rule_code == "official_only_affiliate_blocked", (v_ref, marker)
+
+    # 5. Benign identifiers (`trip_completion_rate`, `card_margin_compact`) MUST NOT false-positive!
+    benign_ui = _valid_proposal(
+        experiment_key="exp_benign_ui_margin",
+        surface="audio_guide_preview",
+        target_venues=["beijing.palace-museum"],
+        metrics={"primary": "trip_completion_rate", "guardrails": ["official_free_channel_click_share"]},
+        variants=[
+            {
+                "key": "control", "weight_bps": 5000,
+                "params": {
+                    "map_card_style": "card_margin_compact",
+                    "ticket_included": False, "partner_links": False, "official_ticket_disclaimer": True,
+                },
+            },
+            {
+                "key": "treat", "weight_bps": 5000,
+                "params": {
+                    "map_card_style": "card_margin_relaxed",
+                    "ticket_included": False, "partner_links": False, "official_ticket_disclaimer": True,
+                },
+            },
+        ],
+    )
+    assert validate_experiment_proposal(json.dumps(benign_ui), official_venues=venues).experiment_key == "exp_benign_ui_margin"
+
+
+def test_r2_p0_p0_emergency_free_recursive_ios_steering_keys_and_pii_beyond_2048():
+    # 1. p0_emergency_free != True anywhere in tree (false / 0 / "false" / None / nested) -> 422!
+    for idx, bad_val in enumerate((False, 0, "false", None)):
+        bad_nt = _valid_proposal(
+            experiment_key=f"exp_p0_nt_{idx}",
+            surface="notification_timing",
+            variants=[
+                {"key": "control", "weight_bps": 5000, "params": {"lead_hours": 24, "p0_emergency_free": True}},
+                {"key": "treat", "weight_bps": 5000, "params": {"lead_hours": 12, "p0_emergency_free": bad_val}},
+            ],
+        )
+        with pytest.raises(ExperimentComplianceError) as exc:
+            validate_experiment_proposal(json.dumps(bad_nt))
+        assert exc.value.rule_code == "p0_emergency_redline"
+
+        bad_nested = _valid_proposal(
+            experiment_key=f"exp_p0_nest_{idx}",
+            surface="onboarding_copy",
+            variants=[
+                {"key": "control", "weight_bps": 5000, "params": {"headline_key": "v1"}},
+                {"key": "treat", "weight_bps": 5000, "params": {"headline_key": {"p0EmergencyFree": bad_val}}},
+            ],
+        )
+        with pytest.raises(ExperimentComplianceError) as exc:
+            validate_experiment_proposal(json.dumps(bad_nested))
+        assert exc.value.rule_code == "p0_emergency_redline"
+
+    # 2. Apple 3.1.1 iOS steering hidden inside JSON keys -> 422!
+    for bad_key in ("buyOnWeb", "avoid_apple_iap", "go2china_space_checkout"):
+        bad_ios_k = _valid_proposal(
+            experiment_key="exp_ios_key",
+            platform="ios_native",
+            variants=[
+                {"key": "control", "weight_bps": 5000, "params": {"headline_key": "v1"}},
+                {"key": "treat", "weight_bps": 5000, "params": {"headline_key": {bad_key: True}}},
+            ],
+        )
+        with pytest.raises(ExperimentComplianceError) as exc:
+            validate_experiment_proposal(json.dumps(bad_ios_k))
+        assert exc.value.rule_code == "ios_iap_steering_blocked", bad_key
+
+    # 3. PII beyond 2048 characters MUST still be caught (no truncation bypass)!
+    for pii_tail in ("E12345678", "13812345678"):
+        long_val = ("x" * 2300) + " " + pii_tail
+        bad_long = _valid_proposal(
+            experiment_key="exp_long_pii",
+            variants=[
+                {"key": "control", "weight_bps": 5000, "params": {"headline_key": "v1"}},
+                {"key": "treat", "weight_bps": 5000, "params": {"headline_key": long_val}},
+            ],
+        )
+        with pytest.raises(experiments_console.ExperimentError, match="pii_forbidden"):
+            validate_experiment_proposal(json.dumps(bad_long))
+
+    # 4. Metrics source_label PII (passport token / mobile phone matching SOURCE_LABEL_RE) rejected!
+    for bad_src in ("e12345678", "13812345678"):
+        raw = json.dumps({
+            "rows": [{
+                "variant_key": "control",
+                "day": "2027-01-06",
+                "exposures": 100,
+                "primary_conversions": 10,
+                "source_label": bad_src,
+            }]
+        })
+        with pytest.raises(experiments_console.ExperimentError, match="pii_forbidden:source_label"):
+            experiments_console.validate_experiment_metrics_batch(
+                raw, exp_id="a" * 32, allowed_variants=frozenset(("control",)),
+            )
+
+
+def test_r2_p1_case_folded_four_eyes_and_kill_fail_closed_when_unconfigured():
+    store = MemoryStore()
+    auth = Auth(store, clock=lambda: NOW, monotonic=lambda: NOW)
+    exp_store = ExperimentsStore()
+    store.save_account(Account("ops1", Role.OPS))
+    store.save_account(Account("OPS1", Role.OPS))
+    store.save_account(Account("ops2", Role.OPS))
+
+    rec = exp_store.propose(auth, "ops1", Role.OPS, raw_payload=json.dumps(_valid_proposal()), reason="test")
+    # Case-folded self-review MUST be blocked (AccessDenied)!
+    with pytest.raises(experiments_console.AccessDenied):
+        exp_store.decide(auth, "OPS1", Role.OPS, rec.exp_id, "approve", "case bypass")
+
+    # Approve by ops2, put into running state, then attempt kill with client=None -> MUST fail-closed (503)!
+    approved = exp_store.decide(auth, "ops2", Role.OPS, rec.exp_id, "approve", "ok")
+    running = experiments_console.replace(approved, state="running", activated_by="ops2", activated_at=NOW + 1)
+    exp_store._experiments[rec.exp_id] = running
+
+    with pytest.raises(experiments_console.ExperimentsUnavailable, match="experiments_delivery_unconfigured"):
+        exp_store.kill(auth, "ops2", Role.OPS, rec.exp_id, confirm="1", reason="abort", client=None)
+    # State MUST remain 'running' and unavailable/denied audit MUST be persisted!
+    assert exp_store.get(rec.exp_id).state == "running"
+    assert any(a.action == "kill" and a.outcome == "unavailable" for a in exp_store.recent_audit())
+    assert any(ev.action is AuditAction.EXPERIMENT_KILL and ev.result is AuditResult.DENIED for ev in store.audit_events())

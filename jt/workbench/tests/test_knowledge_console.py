@@ -1555,3 +1555,82 @@ def test_real_repo_snapshot_v2_counts_conflicts_recheck_wgs84_and_hotels():
     assert snap.counts["hotels_total"] >= 200
     assert snap.counts["hotels_with_ops_card"] >= 200
 
+
+def test_r2_p2_summary_conflicts_includes_places_and_bookings_and_triage_audit_action(tmp_path):
+    root = tmp_path / "kb-r2"
+    (root / "places").mkdir(parents=True)
+    (root / "attractions").mkdir(parents=True)
+    (root / "domains" / "rail").mkdir(parents=True)
+    (root / "places" / "beijing.v1.json").write_text(
+        json.dumps({
+            "version": 1, "city": "beijing",
+            "places": [{
+                "id": "pl_bj_conflict", "city": "beijing", "category": "attraction",
+                "name_zh": "冲突地点", "name_en": "Conflict Place",
+                "conflicts": ["地点营业时间与官方不一致"],
+                "sources": ["https://www.beijing.gov.cn/"], "checked_on": "2026-12-20",
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (root / "attractions" / "booking-rules.v1.json").write_text(
+        json.dumps({
+            "version": "attraction-booking-rules.1", "review_days": 30,
+            "rules": [{
+                "id": "beijing.conflict-booking",
+                "name": {"zh": "冲突景区", "en": "Conflict Booking"},
+                "city": {"zh": "北京", "en": "Beijing"},
+                "requirement": "required",
+                "conflicts": ["放票时间两来源差 1 小时"],
+                "sources": ["https://www.beijing.gov.cn/"], "checked_on": "2026-12-20",
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (root / "domains" / "rail" / "pack.v1.json").write_text(
+        json.dumps({
+            "version": 1, "domain": "rail", "pack_id": "rail-p1", "generated_on": "2026-12-29",
+            "entries": [{
+                "id": "rail.conflict.1", "domain": "rail", "subtopic": "tickets",
+                "cities": ["beijing"], "evidence_type": "official_fact", "source_tier": "S1",
+                "confidence": "high", "checked_on": "2026-12-20", "expires_on": "2027-03-20",
+                "title_zh": "冲突高铁", "title_en": "Conflict Rail",
+                "summary_zh": "摘要", "summary_en": "Summary",
+                "conflicts": ["预售天数存在差异"],
+                "sources": ["https://www.12306.cn/"],
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    store = MemoryStore()
+    auth = Auth(store, clock=lambda: NOW, monotonic=lambda: NOW)
+    triage_store = knowledge_console.KbTriageStore()
+    app = create_app(auth, knowledge_desk=False, facts_desk=True)
+    knowledge_console.register_knowledge_console(
+        app, auth, knowledge_root=root, origin=ORIGIN, triage_store=triage_store,
+    )
+    clients = _make_clients(app, store)
+    try:
+        admin, _ = clients[Role.ADMIN]
+        support, csrf_sup = clients[Role.SUPPORT]
+        sj = admin.get(knowledge_console.SUMMARY_JSON_PATH).json()
+        assert sj["counts"]["conflicts_entries"] == 3
+        summary_conflicts = sj["triage_summary"]["conflicts"]
+        assert len(summary_conflicts) == 3
+        assert {item["kind"] for item in summary_conflicts} == {"domain_entry", "place", "booking"}
+
+        # Denied transitions record the ACTUAL requested action (resolve/dismiss/reopen), not hardcoded 'claim'!
+        for act in ("resolve", "dismiss", "reopen"):
+            res = support.post(
+                f"{knowledge_console.TRIAGE_TICKETS_PATH}/{'a' * 32}/transition",
+                headers={"Origin": ORIGIN},
+                data={"action": act, "note": "nope", "csrf": csrf_sup},
+            )
+            assert res.status_code == 403
+        audit_actions = [a.action for a in triage_store.recent_audit(limit=10)]
+        assert set(audit_actions) >= {"resolve", "dismiss", "reopen"}
+    finally:
+        for client, _ in clients.values():
+            client.close()
+

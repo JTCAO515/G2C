@@ -8,7 +8,7 @@ import sys
 import time
 from asyncio import run
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from multiprocessing import get_context
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -1439,7 +1439,7 @@ def test_v3_migration_011_roundtrip_grants_adr0018_trigger_and_triage_tickets(da
                  '{"target_venues":["beijing.palace-museum"],"variants":[{"key":"t","params":{"partner_links":true}}]}',
                  "0" * 64, ADMIN),
             )
-        # 4) PostgreSQL CHECK four-eyes blocks reviewer == author!
+        # 4) PostgreSQL CHECK four-eyes blocks reviewer == author (including case/whitespace) and unapproved running/paused!
         with pytest.raises(psycopg.errors.CheckViolation):
             db.execute(
                 "INSERT INTO jt_workbench.experiments ("
@@ -1450,6 +1450,58 @@ def test_v3_migration_011_roundtrip_grants_adr0018_trigger_and_triage_tickets(da
                 "'2027-01-05','2027-01-20','{\"variants\":[]}'::jsonb,%s,true,false,false,'approved',%s,1,%s,2,'self')",
                 ("d" * 32, "0" * 64, ADMIN, ADMIN),
             )
+        # Running without reviewer OR without activated_by/activated_at -> CheckViolation!
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.experiments ("
+                "exp_id, experiment_key, title, surface, platform, hypothesis, bucket_unit, traffic_bps, "
+                "start_date, end_date, config_json, config_sha256, neutrality_verified, uses_commission_features, "
+                "targets_official_only_affiliate, state, author, created_at, activated_by, activated_at"
+                ") VALUES (%s,'exp_run_norev','ok','onboarding_copy','ios_native','h','hmac_account_bucket',1000,"
+                "'2027-01-05','2027-01-20','{\"variants\":[]}'::jsonb,%s,true,false,false,'running',%s,1,%s,2)",
+                ("e" * 32, "0" * 64, ops_user, second_admin),
+            )
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.experiments ("
+                "exp_id, experiment_key, title, surface, platform, hypothesis, bucket_unit, traffic_bps, "
+                "start_date, end_date, config_json, config_sha256, neutrality_verified, uses_commission_features, "
+                "targets_official_only_affiliate, state, author, created_at, reviewer, reviewed_at, review_note"
+                ") VALUES (%s,'exp_run_noact','ok','onboarding_copy','ios_native','h','hmac_account_bucket',1000,"
+                "'2027-01-05','2027-01-20','{\"variants\":[]}'::jsonb,%s,true,false,false,'running',%s,1,%s,2,'ok')",
+                ("f" * 32, "0" * 64, ops_user, second_admin),
+            )
+
+        # 5) R2 P0-4 PG trigger hardening: NFKC full-width, soft-hyphen, word-joiner, bidi, promoted/cpa/cpc/ecpm,
+        #    Traditional CJK + getyourguide, English official venue + kkday/booking.com -> ALL blocked (42501)!
+        for idx, cfg_str in enumerate((
+            '{"variants":[{"key":"t","ranking_weights":{"ｃｏｍｍｉｓｓｉｏｎ＿ｂｐｓ":50}}]}',
+            '{"variants":[{"key":"t","ranking_weights":{"comm\u00adission_bps":50}}]}',
+            '{"variants":[{"key":"t","ranking_weights":{"comm\u2060ission_bps":50}}]}',
+            '{"variants":[{"key":"t","ranking_weights":{"comm\u200eission_bps":50}}]}',
+            '{"variants":[{"key":"t","params":{"promoted":true}}]}',
+            '{"variants":[{"key":"t","params":{"cpa":50}}]}',
+            '{"variants":[{"key":"t","params":{"cpc":20}}]}',
+            '{"variants":[{"key":"t","params":{"ecpm":300}}]}',
+            '{"target_venues":["故宮博物院"],"variants":[{"key":"t","cta_urls":["https://www.getyourguide.com/x"]}]}',
+            '{"target_venues":["Jade Dragon Snow Mountain Cableway"],"variants":[{"key":"t","cta_urls":["https://www.kkday.com/x"]}]}',
+            '{"target_venues":["Tian\'anmen Square"],"variants":[{"key":"t","cta_urls":["https://www.booking.com/x"]}]}',
+        )):
+            with pytest.raises(psycopg.errors.InsufficientPrivilege, match="ADR-0018"):
+                db.execute(
+                    base_exp_sql,
+                    (f"{idx:032x}", f"exp_pg_r2_{idx}", "bad", "trip_readiness_ux", cfg_str, "0" * 64, ADMIN),
+                )
+
+        # 6) R2 P2 #10: benign CSS/UI param value `card_margin_compact` MUST NOT false-positive trigger!
+        db.execute(
+            base_exp_sql,
+            ("1" * 32, "exp_pg_benign_margin_ui", "卡片排版测试", "audio_guide_preview",
+             '{"variants":[{"key":"control","params":{"map_card_style":"card_margin_compact"}}]}', "0" * 64, ADMIN),
+        )
+        # Clean up benign probe row via owner before empty rollback test below.
+    with psycopg.connect(owner, autocommit=True) as db:
+        db.execute("DELETE FROM jt_workbench.experiments WHERE exp_id = %s", ("1" * 32,))
 
     # check_ready catches unsafe grants on all v3 tables!
     with psycopg.connect(owner, autocommit=True) as db:
@@ -1510,6 +1562,23 @@ def test_v3_migration_011_roundtrip_grants_adr0018_trigger_and_triage_tickets(da
         }],
     })
     assert mg_store.import_snapshots(auth, ADMIN, Role.ADMIN, raw_payload=valid_mg, reason="daily close") == 1
+    # Re-importing same composite key with different mode raises MarginConflict (consistent across PG & memory)!
+    conflict_mg = json.dumps({
+        "schema_version": "g2c-margin-snapshot.1",
+        "rows": [{
+            "period_day": "2026-12-30", "legal_entity": "HK", "revenue_line": "trip_pass",
+            "rail_code": "web_airwallex_hk", "mode": "L2", "currency": "USD",
+            "orders_count": 8, "gross_amount_minor": 12000, "refund_amount_minor": 0,
+            "indirect_tax_minor": 0, "channel_fee_minor": 588, "fulfillment_cogs_minor": 880,
+            "fx_bank_fee_minor": 0, "promo_subsidy_minor": 0, "non_withdrawable_credit_minor": 0,
+            "bank_net_received_minor": 11412, "reconciled_batches_count": 1,
+            "cost_basis": "actual", "reconciliation_state": "reconciled",
+            "source_label": "airwallex-hk-20261230",
+        }],
+    })
+    with pytest.raises(margin_console.MarginConflict, match="mode_immutable_on_upsert"):
+        mg_store.import_snapshots(auth, ADMIN, Role.ADMIN, raw_payload=conflict_mg, reason="mode change attempt")
+
     sched = mg_store.append_schedule_version(
         auth, ADMIN, Role.ADMIN,
         rail_code="web_airwallex_hk", legal_entity="HK", currency="USD",
@@ -1518,7 +1587,8 @@ def test_v3_migration_011_roundtrip_grants_adr0018_trigger_and_triage_tickets(da
     )
     assert sched.version_num == 1
 
-    # Experiments: ADR-0018 guard block commits audit; valid proposal + four-eyes approval persist in PG!
+    # Experiments: ADR-0018 guard block commits audit; PG 42501 savepoint converts to 422 + commits audit;
+    # valid proposal + four-eyes approval persist in PG!
     bad_exp = json.dumps({
         "schema_version": "g2c-experiment-proposal.1", "experiment_key": "exp_pg_bad", "title": "bad",
         "surface": "neutral_ranking_tiebreak", "platform": "ios_native", "hypothesis": "bad",
@@ -1535,6 +1605,44 @@ def test_v3_migration_011_roundtrip_grants_adr0018_trigger_and_triage_tickets(da
     })
     with pytest.raises(experiments_console.ExperimentComplianceError):
         exp_store.propose(auth, ADMIN, Role.ADMIN, raw_payload=bad_exp, reason="attempt")
+
+    # Simulate Python layer passing a config that PG trigger rejects with 42501 -> savepoint rolls back & commits audit!
+    orig_validate = experiments_console.validate_experiment_proposal
+    pg_trigger_hit = experiments_console.ValidatedProposal(
+        experiment_key="exp_pg_savepoint_42501",
+        title="PG Trigger Savepoint Probe",
+        surface="onboarding_copy",
+        platform="ios_native",
+        hypothesis="Probe PG 42501 savepoint handling",
+        bucket_unit="hmac_account_bucket",
+        traffic_bps=1000,
+        start_date=date(2027, 1, 5),
+        end_date=date(2027, 1, 20),
+        config_json={"variants": [{"key": "control", "params": {"promoted": True}}]},
+        config_sha256="2" * 64,
+        variant_keys=("control",),
+        target_venues=(),
+    )
+    experiments_console.validate_experiment_proposal = lambda *a, **kw: pg_trigger_hit
+    try:
+        with pytest.raises(experiments_console.ExperimentComplianceError) as sp_exc:
+            exp_store.propose(auth, ADMIN, Role.ADMIN, raw_payload="{}", reason="probe pg 42501")
+        assert sp_exc.value.rule_code == "pg_adr0018_trigger_blocked"
+    finally:
+        experiments_console.validate_experiment_proposal = orig_validate
+
+    # Case/whitespace-folded four-eyes CHECK in PostgreSQL evaluates before FK and rejects ' V3-OPS ' reviewing 'v3-ops'!
+    with psycopg.connect(runtime, autocommit=True) as db:
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute(
+                "INSERT INTO jt_workbench.experiments ("
+                "exp_id, experiment_key, title, surface, platform, hypothesis, bucket_unit, traffic_bps, "
+                "start_date, end_date, config_json, config_sha256, neutrality_verified, uses_commission_features, "
+                "targets_official_only_affiliate, state, author, created_at, reviewer, reviewed_at, review_note"
+                ") VALUES (%s,'exp_case_4eyes','ok','onboarding_copy','ios_native','h','hmac_account_bucket',1000,"
+                "'2027-01-05','2027-01-20','{\"variants\":[]}'::jsonb,%s,true,false,false,'approved',%s,1,' V3-OPS ',2,'case')",
+                ("9" * 32, "0" * 64, ops_user),
+            )
 
     good_exp = json.dumps({
         "schema_version": "g2c-experiment-proposal.1", "experiment_key": "exp_pg_good", "title": "引导文案测试",
@@ -1575,6 +1683,18 @@ def test_v3_migration_011_roundtrip_grants_adr0018_trigger_and_triage_tickets(da
         assert len(experiments_console.ExperimentsStore(pg=reopened).list_experiments()) == 1
         assert knowledge_console.KbTriageStore(pg=reopened).list_tickets()[0].state == "resolved"
     assert any(ev.action is AuditAction.EXPERIMENT_GUARD_BLOCKED and ev.result is AuditResult.DENIED for ev in wb_audits)
+    assert any(
+        ev.action is AuditAction.EXPERIMENT_GUARD_BLOCKED
+        and ev.experiment_reason is not None
+        and "pg_adr0018_trigger_blocked" in ev.experiment_reason
+        for ev in wb_audits
+    )
+    assert any(
+        ev.action is AuditAction.MARGIN_SNAPSHOT_IMPORT
+        and ev.result is AuditResult.DENIED
+        and ev.margin_reason == "mode_immutable_on_upsert"
+        for ev in wb_audits
+    )
     assert any(ev.action is AuditAction.EXPERIMENT_APPROVE and ev.result is AuditResult.DENIED for ev in wb_audits)
     assert any(ev.action is AuditAction.KB_TRIAGE_TRANSITION and ev.result is AuditResult.SUCCESS for ev in wb_audits)
 

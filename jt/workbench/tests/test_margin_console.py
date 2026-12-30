@@ -12,6 +12,7 @@ import tempfile
 import threading
 from zoneinfo import ZoneInfo
 
+import pytest
 from fastapi.testclient import TestClient
 
 from jt.workbench import margin_console
@@ -323,8 +324,112 @@ def test_live_ops_margin_unix_socket_and_fail_closed_fallback():
         finally:
             t.join(timeout=2)
             srv.close()
-            # After socket closes, degrades cleanly without 500 to unconfigured/snapshots
+            # After configured socket closes, degrades cleanly without 500 to unavailable (distinct from unconfigured)!
             sj2 = clients[Role.ADMIN][0].get(margin_console.SUMMARY_JSON_PATH).json()
-            assert sj2["status"] == "unconfigured"
+            assert sj2["status"] == "unavailable"
+            html_down = clients[Role.ADMIN][0].get(margin_console.PATH)
+            assert html_down.status_code == 200
+            assert "实时通道暂不可用 (Unavailable)" in html_down.text
             for tc, _ in clients.values():
                 tc.close()
+
+
+def test_r2_p1_usd_fx_memo_currency_exponents_and_reconciled_batches_cap():
+    # Verify ISO-4217 exponent scaling (0-decimal JPY/KRW, 2-decimal CNY/USD, 3-decimal KWD) in USD Equivalent Memo.
+    raw_rows = [
+        _base_row(currency="JPY", gross_amount_minor=10000, channel_fee_minor=0, fulfillment_cogs_minor=0,
+                  bank_net_received_minor=10000, source_label="jpy-fx"),
+        _base_row(currency="KRW", gross_amount_minor=100000, channel_fee_minor=0, fulfillment_cogs_minor=0,
+                  bank_net_received_minor=100000, source_label="krw-fx"),
+        _base_row(currency="KWD", gross_amount_minor=10000, channel_fee_minor=0, fulfillment_cogs_minor=0,
+                  bank_net_received_minor=10000, source_label="kwd-fx"),
+        _base_row(currency="CNY", gross_amount_minor=10000, channel_fee_minor=0, fulfillment_cogs_minor=0,
+                  bank_net_received_minor=10000, source_label="cny-fx"),
+    ]
+    payload = json.dumps({
+        "schema_version": "g2c-margin-snapshot.1",
+        "fx_rates": {"JPY": "0.0067", "KRW": "0.00075", "KWD": "3.25", "CNY": "0.14"},
+        "fx_as_of_date": "2026-12-30",
+        "rows": raw_rows,
+    })
+    rows, fx_rates, fx_date = margin_console.validate_margin_snapshot_batch(payload)
+    rep = margin_console.compute_margin_report(rows, fx_rates=fx_rates, fx_as_of_date=fx_date)
+    assert rep.usd_equivalent_memo is not None
+    # JPY 10,000 * 0.0067 = $67.00 (6700)
+    # KRW 100,000 * 0.00075 = $75.00 (7500)
+    # KWD 10.000 * 3.25 = $32.50 (3250)
+    # CNY 100.00 * 0.14 = $14.00 (1400)
+    # Total = $188.50 = 18850 USD cents!
+    assert rep.usd_equivalent_memo["net_revenue_usd_minor"] == 18850
+    assert rep.usd_equivalent_memo["net_margin_usd_minor"] == 18850
+
+    # reconciled_batches_count cap matches 011_up.sql CHECK (<= 1_000_000) -> 1_000_001 returns 400!
+    ok_batch = json.dumps({"schema_version": "g2c-margin-snapshot.1", "rows": [_base_row(reconciled_batches_count=1_000_000)]})
+    assert len(margin_console.validate_margin_snapshot_batch(ok_batch)[0]) == 1
+    bad_batch = json.dumps({"schema_version": "g2c-margin-snapshot.1", "rows": [_base_row(reconciled_batches_count=1_000_001)]})
+    with pytest.raises(margin_console.MarginError, match="amount_out_of_range:reconciled_batches_count"):
+        margin_console.validate_margin_snapshot_batch(bad_batch)
+
+
+def test_r2_p2_margin_client_strict_rows_fx_memo_retention_and_mode_conflict():
+    # 1. MarginClient.fetch_rows rejects null / non-list rows instead of treating as empty!
+    with tempfile.TemporaryDirectory(prefix="jt-mg-null-", dir="/tmp") as tmp:
+        sock_path = Path(tmp) / "margin.sock"
+        srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        srv.bind(str(sock_path))
+        srv.listen(2)
+
+        def _serve_bad():
+            for body in ({"outcome": "ok", "rows": None}, {"outcome": "ok"}):
+                conn, _ = srv.accept()
+                with conn:
+                    conn.recv(4096)
+                    conn.sendall((json.dumps(body) + "\n").encode("utf-8"))
+
+        t = threading.Thread(target=_serve_bad, daemon=True)
+        t.start()
+        client = MarginClient(sock_path)
+        try:
+            with pytest.raises(margin_console.MarginUnavailable, match="malformed_rows"):
+                client.fetch_rows("admin")
+            with pytest.raises(margin_console.MarginUnavailable, match="malformed_rows"):
+                client.fetch_rows("admin")
+        finally:
+            t.join(timeout=2)
+            srv.close()
+
+    # 2. Imported fx_rates retained for USD Equivalent Memo + mode conflict returns 409 with denied audit!
+    app, store, _mg, clients = _setup_app()
+    try:
+        admin, csrf = clients[Role.ADMIN]
+        imp_fx = json.dumps({
+            "schema_version": "g2c-margin-snapshot.1",
+            "fx_rates": {"JPY": "0.0067"},
+            "fx_as_of_date": "2026-12-30",
+            "rows": [
+                _base_row(currency="JPY", gross_amount_minor=10000, channel_fee_minor=0,
+                          fulfillment_cogs_minor=0, bank_net_received_minor=10000, mode="L3", source_label="jpy-live"),
+            ],
+        })
+        assert admin.post(margin_console.IMPORT_PATH, data={"payload": imp_fx, "reason": "jpy close", "csrf": csrf}).status_code == 303
+        sj = admin.get(margin_console.SUMMARY_JSON_PATH).json()
+        assert sj["usd_equivalent_memo"]["net_margin_usd_minor"] == 6700
+        assert "USD Equivalent Memo" in admin.get(margin_console.PATH).text
+
+        # Same natural key with DIFFERENT mode ('L2' vs 'L3') -> 409 Conflict + DENIED audit!
+        conflict_mode = json.dumps({
+            "schema_version": "g2c-margin-snapshot.1",
+            "rows": [
+                _base_row(currency="JPY", gross_amount_minor=10000, channel_fee_minor=0,
+                          fulfillment_cogs_minor=0, bank_net_received_minor=10000, mode="L2", source_label="jpy-live"),
+            ],
+        })
+        assert admin.post(margin_console.IMPORT_PATH, data={"payload": conflict_mode, "reason": "bad mode", "csrf": csrf}).status_code == 409
+        assert any(
+            ev.action is AuditAction.MARGIN_SNAPSHOT_IMPORT and ev.result is AuditResult.DENIED
+            and ev.margin_reason == "mode_immutable_on_upsert"
+            for ev in store.audit_events()
+        )
+    finally:
+        for tc, _ in clients.values():
+            tc.close()

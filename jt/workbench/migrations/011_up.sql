@@ -215,9 +215,10 @@ CREATE TABLE IF NOT EXISTS jt_workbench.experiments (
     killed_at bigint,
     kill_reason text CHECK (kill_reason IS NULL OR char_length(kill_reason) BETWEEN 1 AND 280),
     CHECK (end_date > start_date AND (end_date - start_date) <= 90),
-    CHECK (reviewer IS NULL OR reviewer <> author),
+    CHECK (reviewer IS NULL OR pg_catalog.lower(pg_catalog.btrim(reviewer)) <> pg_catalog.lower(pg_catalog.btrim(author))),
     CHECK (state <> 'pending_review' OR (reviewer IS NULL AND reviewed_at IS NULL AND review_note IS NULL)),
-    CHECK (state NOT IN ('approved', 'rejected') OR (reviewer IS NOT NULL AND reviewed_at IS NOT NULL AND review_note IS NOT NULL)),
+    CHECK (state NOT IN ('approved', 'rejected', 'running', 'paused', 'ended') OR (reviewer IS NOT NULL AND reviewed_at IS NOT NULL AND review_note IS NOT NULL)),
+    CHECK (state NOT IN ('running', 'paused', 'ended') OR (activated_by IS NOT NULL AND activated_at IS NOT NULL)),
     CHECK (state <> 'killed' OR (killed_by IS NOT NULL AND killed_at IS NOT NULL AND kill_reason IS NOT NULL))
 );
 CREATE INDEX IF NOT EXISTS experiments_state_idx ON jt_workbench.experiments (state, created_at DESC);
@@ -228,12 +229,19 @@ LANGUAGE plpgsql
 SET search_path = pg_catalog
 AS $$
 DECLARE
+    trad_chars text := '宮館陝歷歴東廣広場樓澤沢紀記國華門陽陰萬壽園臺區藝術號開關體實預約購搶黃無書畫廟廳專會長進運這個為與來從後裡內觀覽證請買賣網鐵務經線蘇廈嶼輪靈霊隱隠飛峯遺峽慶漢馬達龍竜麗學殺難軍島薩粵臨寢孫寶仏氷纜遊際跡';
+    simp_chars text := '宫馆陕历历东广广场楼泽泽纪记国华门阳阴万寿园台区艺术号开关体实预约购抢黄无书画庙厅专会长进运这个为与来从后里内观览证请买卖网铁务经线苏厦屿轮灵灵隐隐飞峰遗峡庆汉马达龙龙丽学杀难军岛萨粤临寝孙宝佛冰缆游际迹';
+    invis_re text := U&'[[:space:]\00AD\200B\200C\200D\200E\200F\202A-\202E\2060\2066-\2069\FEFF]+';
     cfg_norm text;
     cfg_scrubbed text;
+    cfg_nohyphen text;
+    cfg_compact text;
     meta_norm text;
+    meta_compact text;
     revenue_pat text;
     official_pat text;
     affiliate_pat text;
+    affiliate_compact_pat text;
 BEGIN
     IF NEW.neutrality_verified IS DISTINCT FROM true
        OR NEW.uses_commission_features IS DISTINCT FROM false
@@ -241,75 +249,95 @@ BEGIN
         RAISE EXCEPTION 'ADR-0018 neutrality columns violated' USING ERRCODE = '42501';
     END IF;
 
-    cfg_norm := pg_catalog.regexp_replace(
-        pg_catalog.lower(NEW.config_json::text),
-        U&'[[:space:]\200B\200C\200D\FEFF]+',
-        '',
-        'g'
+    cfg_norm := pg_catalog.translate(
+        pg_catalog.regexp_replace(
+            pg_catalog.lower(pg_catalog.normalize(NEW.config_json::text, 'NFKC')),
+            invis_re,
+            '',
+            'g'
+        ),
+        trad_chars,
+        simp_chars
     );
     -- Remove explicit benign compliance declaration literals before scanning for forbidden yield/affiliate tokens.
     cfg_scrubbed := pg_catalog.replace(cfg_norm, '"neutrality_invariant":"zero_commission_bias"', '');
     cfg_scrubbed := pg_catalog.replace(cfg_scrubbed, '"uses_commission_features":false', '');
     cfg_scrubbed := pg_catalog.replace(cfg_scrubbed, '"partner_links_on_official_venues":false', '');
     cfg_scrubbed := pg_catalog.replace(cfg_scrubbed, '"partner_links":false', '');
+    cfg_nohyphen := pg_catalog.replace(cfg_scrubbed, '-', '');
+    cfg_compact := pg_catalog.regexp_replace(cfg_nohyphen, '[''’_]+', '', 'g');
 
     revenue_pat := '(commission_?(rate|bps|pct|amount)?|expected_?commission|confirmed_?commission|'
-        || 'margin_?(bps|rate|amount)?|markup_?(bps|rate)?|partner_?(priority|boost|rank)|'
-        || 'sponsor(ed|_?rank)|is_?sponsored|is_?promoted|boost_?score|kickback|rebate(_?bps)?|'
+        || '"margin"|margin_?(bps|rate|amount|pct|lift|yield)|(net|gross|profit|unit)_?margin|'
+        || '"markup"|markup_?(bps|rate|amount)|partner_?(priority|boost|rank)|'
+        || 'sponsor(ed|_?rank)|is_?sponsored|"promoted"|is_?promoted|promoted_?(rank|boost|score|slot)|'
+        || '"cpa"|"cpc"|"ecpm"|(cpa|cpc|ecpm)_?(bps|rate|minor|target|bid|score)|(target|max|avg|expected)_?(cpa|cpc|ecpm)|'
+        || 'boost_?score|kickback|"rebate"|rebate_?(bps|rate|amount)|'
         || 'affiliate_?(rate|commission)|revenue_?share|payout_?bps|yield_?score|'
         || '佣金|返佣|回扣|加价排序|合作加权|推广加权|赞助置顶|分润排序)';
 
-    IF cfg_scrubbed ~* revenue_pat THEN
+    IF cfg_scrubbed ~* revenue_pat OR cfg_nohyphen ~* revenue_pat THEN
         RAISE EXCEPTION 'ADR-0018 commission or revenue yield feature forbidden in experiments'
             USING ERRCODE = '42501';
     END IF;
 
-    meta_norm := pg_catalog.regexp_replace(
-        pg_catalog.lower(NEW.title || ' ' || NEW.hypothesis),
-        U&'[[:space:]\200B\200C\200D\FEFF]+',
-        '',
-        'g'
+    meta_norm := pg_catalog.translate(
+        pg_catalog.regexp_replace(
+            pg_catalog.lower(pg_catalog.normalize(NEW.title || ' ' || NEW.hypothesis, 'NFKC')),
+            invis_re,
+            '',
+            'g'
+        ),
+        trad_chars,
+        simp_chars
     );
-    IF meta_norm ~* '(返佣排序|加价排序|合作加权|推广加权|赞助置顶|分润排序|ticket_proxy|代抢|代约加价)' THEN
+    meta_compact := pg_catalog.regexp_replace(meta_norm, '[''’_-]+', '', 'g');
+
+    IF meta_norm ~* '(返佣排序|加价排序|合作加权|推广加权|赞助置顶|分润排序|ticket_proxy|代抢|代约加价)'
+       OR meta_compact ~* '(返佣排序|加价排序|合作加权|推广加权|赞助置顶|分润排序|ticketproxy|代抢|代约加价)' THEN
         RAISE EXCEPTION 'ADR-0018 forbidden monetization objective in experiment metadata'
             USING ERRCODE = '42501';
     END IF;
 
-    official_pat := '(beijing\.palace-museum|故宫|紫禁城|forbiddencity|palacemuseum|dpm\.org\.cn|'
-        || 'beijing\.national-museum|国家博物馆|chnmuseum\.cn|'
-        || 'beijing\.mao-mausoleum|毛主席纪念堂|maomausoleum|'
-        || 'beijing\.tiananmen-rostrum|天安门城楼|tiananmenchenglou|'
-        || 'beijing\.tiananmen-square|天安门广场|tiananmensquare|'
-        || 'beijing\.prince-gong-mansion|恭王府|pgm\.org\.cn|'
-        || 'xian\.shaanxi-history-museum|陕西历史博物馆|陕历博|sxhm\.com|'
-        || 'xian\.beilin-museum|西安碑林|碑林博物馆|beilin-museum\.com|'
-        || 'chengdu\.museum|成都博物馆|cdmuseum\.com|'
-        || 'shanghai\.museum-east|上海博物馆东馆|shanghaimuseum|'
-        || 'suzhou\.suzhou-museum-main|苏州博物馆|苏博本馆|szmuseum\.com|'
-        || 'deyang\.sanxingdui-museum|三星堆|sxd\.cn|'
-        || 'nanjing\.nanjing-museum|南京博物院|njmuseum\.com|'
-        || 'nanjing\.sun-yat-sen-mausoleum|中山陵|'
-        || 'nanjing\.nanjing-massacre-memorial|南京大屠杀|19371213\.com\.cn|'
-        || 'xiamen\.gulangyu-ferry|鼓浪屿轮渡|xmferry\.com|'
-        || 'xiamen\.xiamen-university|厦门大学|baowei\.xmu\.edu\.cn|'
-        || 'hangzhou\.lingyin-feilaifeng|灵隐寺|飞来峰|lingyinsi\.org|'
-        || 'hangzhou\.liangzhu-archaeological-ruins|良渚|liangzhusite\.com|'
-        || 'hangzhou\.zhejiang-provincial-museum|浙江省博物馆|zjmuseum\.com\.cn|'
-        || 'wuhan\.hubei-provincial-museum|湖北省博物馆|hbww\.org\.cn|'
-        || 'changsha\.hunan-museum|湖南博物院|hnmuseum\.com|'
-        || 'dunhuang\.mogao-caves|莫高窟|mgk\.org\.cn|'
-        || 'lhasa\.potala-palace|布达拉宫|'
-        || 'beijing\.lama-temple|雍和宫|'
-        || 'shanghai\.astronomy-museum|上海天文馆|sstm-sam\.org\.cn|'
-        || 'guangzhou\.guangdong-museum|广东省博物馆|gdmuseum\.com|'
-        || 'zhengzhou\.henan-museum|河南博物院|chnmus\.net|'
-        || 'lijiang\.jade-dragon-snow-mountain-cableway|玉龙雪山大索道|'
-        || 'chongqing\.three-gorges-museum|三峡博物馆|3gmuseum\.cn)';
+    official_pat := '(beijing\.palacemuseum|故宫|紫禁城|forbiddencity|palacemuseum|dpm\.org\.cn|'
+        || 'beijing\.nationalmuseum|国家博物馆|国博|nationalmuseumofchina|chinanationalmuseum|chnmuseum\.cn|'
+        || 'beijing\.maomausoleum|毛主席纪念堂|毛泽东纪念堂|毛主席纪念馆|maomausoleum|chairmanmaomemorial|maozedongmemorial|cpc\.people\.com\.cn/gb/143527|'
+        || 'beijing\.tiananmenrostrum|天安门城楼|天安门楼|tiananmenrostrum|tiananmengatetower|tiananmenchenglou|'
+        || 'beijing\.tiananmensquare|天安门广场|tiananmensquare|tamgw\.beijing\.gov\.cn|'
+        || 'beijing\.princegongmansion|恭王府|princegongmansion|princegongsmansion|princekungsmansion|pgm\.org\.cn|'
+        || 'xian\.shaanxihistorymuseum|陕西历史博物馆|陕历博|shaanxihistorymuseum|sxhm\.com|'
+        || 'xian\.beilinmuseum|西安碑林|碑林博物馆|beilinmuseum|forestofstonesteles|forestofsteles|xablbwg\.cn|'
+        || 'chengdu\.museum|成都博物馆|成都市博物馆|chengdumuseum|cdmuseum\.com|'
+        || 'shanghai\.museumeast|上海博物馆东馆|上博东馆|shanghaimuseumeast|shanghaimuseum\.net|shanghaimuseum\.cn/mu/frontend/pg/service/visiteast|'
+        || 'suzhou\.suzhoumuseummain|苏州博物馆|苏博本馆|suzhoumuseum|impeimuseum|szmuseum\.com|'
+        || 'deyang\.sanxingduimuseum|三星堆|sanxingdui|sxd\.cn|'
+        || 'nanjing\.nanjingmuseum|南京博物院|南京博物馆|nanjingmuseum|nanjingbowuyuan|njmuseum\.com|'
+        || 'nanjing\.sunyatsenmausoleum|中山陵|孙文陵|sunyatsenmausoleum|zhongshanmausoleum|zschina\.nanjing\.gov\.cn|'
+        || 'nanjing\.nanjingmassacrememorial|南京大屠杀|江东门纪念馆|nanjingmassacrememorial|nankingmassacrememorial|19371213\.com\.cn|'
+        || 'xiamen\.gulangyuferry|鼓浪屿轮渡|鼓浪屿船票|厦门轮渡|gulangyuferry|kulangsuferry|xiamenferry|xmferry\.com|'
+        || 'xiamen\.xiamenuniversity|厦门大学|厦大|xiamenuniversity|baowei\.xmu\.edu\.cn|'
+        || 'hangzhou\.lingyinfeilaifeng|灵隐寺|飞来峰|灵隐飞来峰|lingyintemple|feilaipeak|feilaifeng|lingyinsi\.org|'
+        || 'hangzhou\.liangzhuarchaeologicalruins|良渚|liangzhuruins|liangzhuarchaeologicalruins|liangzhuancientcity|ruinsofliangzhu|liangzhusite\.com|'
+        || 'hangzhou\.zhejiangprovincialmuseum|浙江省博物馆|浙博|zhejiangprovincialmuseum|zhejiangmuseum|zjmuseum\.com\.cn|'
+        || 'wuhan\.hubeiprovincialmuseum|湖北省博物馆|湖北省博|hubeiprovincialmuseum|hubeimuseum|hbww\.org\.cn|'
+        || 'changsha\.hunanmuseum|湖南博物院|湖南省博物馆|马王堆博物馆|hunanmuseum|hunanprovincialmuseum|mawangduimuseum|hnmuseum\.com|'
+        || 'dunhuang\.mogaocaves|莫高窟|千佛洞|mogaocaves|mogaogrottoes|dunhuangmogao|mgk\.org\.cn|dha\.ac\.cn|'
+        || 'lhasa\.potalapalace|布达拉宫|potalapalace|wlt\.xizang\.gov\.cn|'
+        || 'beijing\.lamatemple|雍和宫|lamatemple|yonghetemple|yonghegong|yonghepalace|'
+        || 'shanghai\.astronomymuseum|上海天文馆|临港天文馆|shanghaiastronomymuseum|shanghaiplanetarium|sstmsam\.org\.cn|'
+        || 'guangzhou\.guangdongmuseum|广东省博物馆|广东博物馆|guangdongprovincialmuseum|guangdongmuseum|gdmuseum\.com|gdmuseum\.org\.cn|'
+        || 'zhengzhou\.henanmuseum|河南博物院|河南省博物馆|henanmuseum|henanprovincialmuseum|chnmus\.net|'
+        || 'lijiang\.jadedragonsnowmountaincableway|玉龙雪山大索道|玉龙雪山冰川公园|冰川公园索道|冰川公园大索道|jadedragonsnowmountain|yulongsnowmountaincableway|glacierparkcableway|jadedragoncableway|'
+        || 'chongqing\.threegorgesmuseum|三峡博物馆|重庆博物馆|threegorgesmuseum|chongqingmuseum|3gmuseum\.cn)';
 
-    affiliate_pat := '("partner_links":true|tp\.media|travelpayouts|klook|viator|ticket_proxy|'
-        || 'affiliate|partner_id|marker=|sub_id=|代抢|代约加价)';
+    affiliate_pat := '("partner_links":true|tp\.media|travelpayouts|klook|viator|trip\.com|ctrip|'
+        || 'getyourguide|kkday|tiqets|booking\.com|agoda|expedia|ticket_proxy|affiliate|'
+        || 'partner_id|marker=|sub_id=|代抢|代约加价)';
+    affiliate_compact_pat := '(travelpayouts|klook|viator|ctrip|getyourguide|kkday|tiqets|'
+        || 'agoda|expedia|ticketproxy|affiliate|partnerid|代抢|代约加价)';
 
-    IF (cfg_norm ~* official_pat OR meta_norm ~* official_pat) AND cfg_scrubbed ~* affiliate_pat THEN
+    IF (cfg_compact ~* official_pat OR meta_compact ~* official_pat)
+       AND (cfg_scrubbed ~* affiliate_pat OR cfg_compact ~* affiliate_compact_pat) THEN
         RAISE EXCEPTION 'ADR-0018 official-only venue affiliate link forbidden in experiments'
             USING ERRCODE = '42501';
     END IF;

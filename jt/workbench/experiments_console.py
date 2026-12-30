@@ -194,6 +194,12 @@ AFFILIATE_MARKERS: tuple[str, ...] = (
     "viator",
     "trip.com",
     "ctrip",
+    "getyourguide",
+    "kkday",
+    "tiqets",
+    "booking.com",
+    "agoda",
+    "expedia",
     "marker=",
     "sub_id=",
     "affiliate",
@@ -202,6 +208,71 @@ AFFILIATE_MARKERS: tuple[str, ...] = (
     "代抢",
     "代约加价",
 )
+
+# Domain-shaped affiliate markers matched with word boundaries so benign words like `trip_completion` never collide.
+_AFFILIATE_DOMAIN_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"(?<![a-z0-9])tp[\s._-]*media(?![a-z0-9])"),
+    re.compile(r"(?<![a-z0-9])trip[\s._-]*com(?![a-z0-9])"),
+    re.compile(r"(?<![a-z0-9])booking[\s._-]*com(?![a-z0-9])"),
+)
+_AFFILIATE_COMPACT_MARKERS: tuple[str, ...] = (
+    "travelpayouts",
+    "klook",
+    "viator",
+    "ctrip",
+    "getyourguide",
+    "kkday",
+    "tiqets",
+    "agoda",
+    "expedia",
+    "marker=",
+    "subid=",
+    "affiliate",
+    "partnerid",
+    "ticketproxy",
+    "代抢",
+    "代约加价",
+)
+_URL_KEY_NAMES: frozenset[str] = frozenset((
+    "cta_url", "cta_urls", "url", "urls", "redirect_url", "booking_url",
+    "ticket_url", "affiliate_url", "href", "link", "links",
+))
+_URL_LOOKALIKE_RE = re.compile(r"(?i)(?:[a-z][a-z0-9+.-]*://|^\s*//|\b(?:https?|javascript|data):)")
+_APOSTROPHE_FOLD_TABLE = str.maketrans({
+    "\u2018": "'",
+    "\u2019": "'",
+    "\u02bc": "'",
+    "\uff07": "'",
+    "`": "'",
+})
+_GENERIC_GOV_HOSTS: frozenset[str] = frozenset((
+    "english.beijing.gov.cn", "cpc.people.com.cn", "www.gov.cn", "gov.cn",
+    "shanghaimuseum.cn", "www.shanghaimuseum.cn",
+    "szmuseum.com", "www.szmuseum.com",
+    "hzzx.gov.cn", "www.hzzx.gov.cn",
+    "xizang.gov.cn", "www.xizang.gov.cn", "wlt.xizang.gov.cn",
+    "lijiang.cn", "www.lijiang.cn",
+    "gz.gov.cn", "www.gz.gov.cn",
+    "cq.gov.cn", "www.cq.gov.cn",
+    "zschina.nanjing.gov.cn",
+    "xinhuanet.com", "www.xinhuanet.com",
+    "xhby.net", "www.xhby.net",
+    "hznews.hangzhou.com.cn",
+    "ctnews.com.cn", "www.ctnews.com.cn",
+    "news.xmnn.cn", "xmnn.cn",
+    "cq.cnr.cn", "cnr.cn", "www.cnr.cn",
+    "m.tibetcti.com", "tibetcti.com",
+))
+_EXACT_ONLY_ALIASES: frozenset[str] = frozenset((
+    "national museum",
+    "the national museum",
+    "suzhou museum",
+    "苏州博物馆",
+    "guangdong museum",
+    "nanjing museum",
+    "南博",
+    "xmu",
+))
 
 ALLOWED_EXPERIMENT_SURFACES: dict[str, str] = {
     "onboarding_copy": "引导流与新手文案",
@@ -277,164 +348,563 @@ class OfficialOnlyVenue:
     name_en: str
     aliases: tuple[str, ...]
     official_hosts: frozenset[str] = frozenset()
+    exact_keywords: tuple[str, ...] = ()
+    official_url_prefixes: tuple[tuple[str, str], ...] = ()
 
 
-# Complete 30/30 static official-only zero-commission venues aligned 1:1 with
-# `backend/cj_api/commerce/affiliate/links.py` & `knowledge/attractions/booking-rules.v1.json`.
+# Complete 30/30 static official-only zero-commission venues mirrored 1:1 with
+# `backend/cj_api/commerce/affiliate/links.py` `_STATIC_OFFICIAL_ONLY_RULES` & `knowledge/attractions/booking-rules.v1.json`.
 STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialOnlyVenue, ...] = (
     OfficialOnlyVenue(
-        "beijing.palace-museum", "故宫博物院", "The Palace Museum",
-        ("故宫", "紫禁城", "北京故宫", "palace museum", "forbidden city", "cite interdite", "musee du palais",
-         "verbotene stadt", "ciudad prohibida", "запретный город", "자금성", "고궁박물원", "フォビドゥンシティ"),
+        "beijing.palace-museum",
+        "故宫博物院",
+        "The Palace Museum",
+        (
+            "故宫", "故宫博物院", "紫禁城", "北京故宫", "フォビドゥンシティ",
+            "the palace museum", "palace museum", "forbidden city", "palacemuseum", "forbiddencity",
+            "verbotene stadt", "palastmuseum peking", "palastmuseum",
+            "cite interdite", "musee du palais", "palais imperial de pekin",
+            "ciudad prohibida", "museo del palacio",
+            "запретный город", "дворец гугун", "гугун", "музей гугун",
+            "자금성", "고궁박물원", "고궁",
+        ),
         frozenset(("dpm.org.cn", "ticket.dpm.org.cn", "www.dpm.org.cn")),
     ),
     OfficialOnlyVenue(
-        "beijing.national-museum", "中国国家博物馆", "National Museum of China",
-        ("国家博物馆", "国博", "china national museum", "musee national de chine", "chinesisches nationalmuseum",
-         "museo nacional de china", "национальный музей китая", "중국국가박물관"),
+        "beijing.national-museum",
+        "中国国家博物馆",
+        "National Museum of China",
+        (
+            "国家博物馆", "中国国家博物馆", "国博", "national museum of china", "china national museum",
+            "beijing national museum", "chinesisches nationalmuseum", "nationalmuseum chinas",
+            "musee national de chine", "museo nacional de china", "национальный музей китая",
+            "중국국가박물관", "중국 국가박물관",
+        ),
         frozenset(("chnmuseum.cn", "www.chnmuseum.cn", "pcticket.chnmuseum.cn")),
+        exact_keywords=("national museum", "the national museum"),
     ),
     OfficialOnlyVenue(
-        "beijing.mao-mausoleum", "毛主席纪念堂", "Chairman Mao Memorial Hall",
-        ("毛泽东纪念堂", "毛主席纪念馆", "mao mausoleum", "mausoleum of mao zedong", "mausolee de mao zedong",
-         "мавзолей мао цзэдуна", "마오쩌둥 기념당"),
+        "beijing.mao-mausoleum",
+        "毛主席纪念堂",
+        "Chairman Mao Memorial Hall",
+        (
+            "毛主席纪念堂", "毛泽东纪念堂", "毛主席纪念馆", "毛泽东纪念馆",
+            "毛主席记念堂", "毛泽东记念堂",
+            "chairman mao memorial hall", "chairman mao memorial", "chairman mao mausoleum",
+            "mao mausoleum", "mausoleum of mao zedong", "mao zedong memorial hall",
+            "mausoleum mao zedongs", "mao-zedong-mausoleum", "gedenkhalle des vorsitzenden mao",
+            "mausolee de mao zedong", "memorial du president mao",
+            "mausoleo de mao zedong", "salon conmemorativo del presidente mao",
+            "мавзолей мао цзэдуна", "마오쩌둥 기념당", "모주석 기념당", "마오쩌둥기념당",
+        ),
         frozenset(),
+        official_url_prefixes=(
+            ("cpc.people.com.cn", "/gb/143527/143528"),
+            ("cpc.people.com.cn", "/n1/2023/1118/c143528-40121116.html"),
+        ),
     ),
     OfficialOnlyVenue(
-        "beijing.tiananmen-rostrum", "天安门城楼", "Tian'anmen Rostrum",
-        ("天安门楼", "tiananmen rostrum", "tiananmen gate tower", "tribune de tiananmen", "천안문 성루"),
+        "beijing.tiananmen-rostrum",
+        "天安门城楼",
+        "Tian'anmen Rostrum",
+        (
+            "天安门城楼", "天安门楼", "天安門の城楼",
+            "tiananmen rostrum", "tian'anmen rostrum", "tiananmen gate tower", "tian'anmen gate tower",
+            "tiananmen-tor", "tribune am tiananmen", "tor des himmlischen friedens",
+            "tribune de tiananmen", "tribune de tian'anmen", "porte tiananmen",
+            "tribuna de tiananmen", "puerta de tiananmen",
+            "трибуна тяньаньмэнь", "ворота тяньаньмэнь",
+            "천안문 성루", "톈안먼 성루", "천안문성루",
+        ),
         frozenset(("tiananmenchenglou.com", "www.tiananmenchenglou.com")),
+        official_url_prefixes=(
+            ("english.beijing.gov.cn", "/latest/news/202509/t20250906_4192380.html"),
+        ),
     ),
     OfficialOnlyVenue(
-        "beijing.tiananmen-square", "天安门广场", "Tian'anmen Square",
-        ("天安门", "tiananmen square", "place tiananmen", "площадь тяньаньмэнь", "천안문 광장"),
+        "beijing.tiananmen-square",
+        "天安门广场",
+        "Tian'anmen Square",
+        (
+            "天安门广场", "天安门",
+            "tiananmen square", "tian'anmen square", "tiananmen", "tian'anmen",
+            "tiananmen-platz", "platz des himmlischen friedens",
+            "place tiananmen", "place tian'anmen", "plaza de tiananmen",
+            "площадь тяньаньмэнь", "천안문 광장", "톈안먼 광장", "천안문광장",
+        ),
         frozenset(("tamgw.beijing.gov.cn",)),
+        official_url_prefixes=(
+            ("english.beijing.gov.cn", "/latest/news/202409/t20240923_3903395.html"),
+        ),
     ),
     OfficialOnlyVenue(
-        "beijing.prince-gong-mansion", "恭王府博物馆", "Prince Gong's Mansion",
-        ("恭王府", "prince gong mansion", "prince kung's mansion", "residence du prince gong", "공왕부"),
+        "beijing.prince-gong-mansion",
+        "恭王府博物馆",
+        "Prince Gong's Mansion",
+        (
+            "恭王府博物馆", "恭王府",
+            "prince gong's mansion", "prince gong mansion", "prince kung's mansion",
+            "prince gong's mansion museum", "prince kung's palace museum", "princegongmansion",
+            "residenz des prinzen gong", "prinz-gong-palast", "prinzenpalast gong",
+            "residence du prince gong", "palais du prince gong", "demeure du prince gong",
+            "mansion del principe gong", "palacio del principe gong",
+            "дворец князя гуна", "резиденция князя гуна",
+            "공왕부", "공왕부 박물관", "공왕부박물관",
+        ),
         frozenset(("pgm.org.cn", "www.pgm.org.cn")),
     ),
     OfficialOnlyVenue(
-        "xian.shaanxi-history-museum", "陕西历史博物馆", "Shaanxi History Museum",
-        ("陕历博", "陕西历史博物馆本馆", "shaanxi history museum", "musee d'histoire du shaanxi",
-         "исторический музей шэньси", "산시역사박물관"),
+        "xian.shaanxi-history-museum",
+        "陕西历史博物馆",
+        "Shaanxi History Museum",
+        (
+            "陕西历史博物馆", "陕西历史博物馆本馆", "陕西历史博物馆小寨馆", "陕历博",
+            "shaanxi history museum", "shaanxihistorymuseum",
+            "shaanxi-geschichtsmuseum", "geschichtsmuseum shaanxi", "historisches museum shaanxi",
+            "musee d'histoire du shaanxi", "musee historique du shaanxi",
+            "museo de historia de shaanxi",
+            "исторический музей шэньси", "산시역사박물관", "섬서역사박물관", "산시 역사박물관",
+        ),
         frozenset(("sxhm.com", "www.sxhm.com", "en.sxhm.com")),
     ),
     OfficialOnlyVenue(
-        "xian.beilin-museum", "西安碑林博物馆", "Xi'an Beilin Museum",
-        ("西安碑林", "碑林博物馆", "beilin museum", "forest of stone steles", "비림박물관"),
-        frozenset(("beilin-museum.com", "www.beilin-museum.com", "pcticket.xablbwg.cn")),
+        "xian.beilin-museum",
+        "西安碑林博物馆",
+        "Xi'an Beilin Museum",
+        (
+            "西安碑林博物馆", "西安碑林", "碑林博物馆", "碑林",
+            "xi'an beilin museum", "xian beilin museum", "beilin museum", "beilinmuseum",
+            "forest of stone steles", "forest of steles",
+            "beilin-museum", "stelenwald-museum", "stelenwald-museum xi'an",
+            "musee de la foret de steles", "musee beilin de xi'an", "musee beilin",
+            "museo del bosque de estelas", "museo beilin de xi'an", "museo beilin",
+            "музей бэйлинь", "лес стел", "сианьский музей бэйлинь",
+            "시안 비림박물관", "비림박물관", "서안 비림박물관",
+        ),
+        frozenset(("beilin-museum.com", "www.beilin-museum.com", "pcticket.xablbwg.cn", "xablbwg.cn")),
     ),
     OfficialOnlyVenue(
-        "chengdu.museum", "成都博物馆", "Chengdu Museum",
-        ("成博", "成都市博物馆", "chengdu museum", "musee de chengdu", "청두박물관"),
+        "chengdu.museum",
+        "成都博物馆",
+        "Chengdu Museum",
+        (
+            "成都博物馆", "成都博物馆新馆", "成都市博物馆", "成博",
+            "chengdu museum", "chengdumuseum", "chengdu-museum", "museum chengdu",
+            "musee de chengdu", "museo de chengdu", "музей чэнду",
+            "청두박물관", "청두 박물관", "성도박물관",
+        ),
         frozenset(("cdmuseum.com", "www.cdmuseum.com")),
     ),
     OfficialOnlyVenue(
-        "shanghai.museum-east", "上海博物馆东馆", "Shanghai Museum East",
-        ("上博东馆", "shanghai museum east", "musee de shanghai est", "상하이박물관 동관"),
+        "shanghai.museum-east",
+        "上海博物馆东馆",
+        "Shanghai Museum East",
+        (
+            "上海博物馆东馆", "上博东馆", "上海博物馆(东馆)", "上海博物馆（东馆）", "上博(东馆)", "上博（东馆）",
+            "上海博物馆 东馆",
+            "shanghai museum east", "shanghai museum (east)", "shanghai museum east wing",
+            "shanghaimuseumeast", "shanghai-museum ost", "shanghai museum ost",
+            "musee de shanghai est", "musee de shanghai (est)",
+            "museo de shanghai este", "museo de shanghai (este)",
+            "шанхайский музей восточный корпус", "шанхайский музей (восточный корпус)",
+            "상하이박물관 동관", "상하이 박물관 동관",
+        ),
         frozenset(("reservation.shanghaimuseum.net", "shanghaimuseum.net")),
+        official_url_prefixes=(
+            ("shanghaimuseum.cn", "/mu/frontend/pg/service/visit-east"),
+            ("www.shanghaimuseum.cn", "/mu/frontend/pg/service/visit-east"),
+        ),
     ),
     OfficialOnlyVenue(
-        "suzhou.suzhou-museum-main", "苏州博物馆本馆", "Suzhou Museum (Main Branch)",
-        ("苏博本馆", "苏州博物馆", "suzhou museum main", "i.m. pei museum", "쑤저우박물관 본관"),
-        frozenset(("szmuseum.com", "www.szmuseum.com")),
+        "suzhou.suzhou-museum-main",
+        "苏州博物馆本馆",
+        "Suzhou Museum (Main Branch)",
+        (
+            "苏州博物馆本馆", "苏博本馆", "苏州博物馆 本馆",
+            "suzhou museum (main branch)", "suzhou museum main", "i.m. pei museum", "im pei museum",
+            "musee de suzhou (site principal)", "musee de suzhou principal", "musee de suzhou batiment principal",
+            "музей сучжоу (главный корпус)", "музей сучжоу главный корпус", "главный корпус музея сучжоу",
+            "museo de suzhou (sede principal)", "museo de suzhou sede principal",
+            "쑤저우박물관 본관", "쑤저우 박물관 본관", "소주박물관 본관",
+            "suzhou-museum hauptgebaude", "suzhou museum hauptgebaude", "suzhou-museum (hauptgebaude)",
+        ),
+        frozenset(),
+        exact_keywords=(
+            "苏州博物馆", "suzhou museum", "musee de suzhou", "museo de suzhou",
+            "музей сучжоу", "쑤저우박물관", "쑤저우 박물관", "소주박물관",
+            "suzhou-museum", "museum suzhou",
+        ),
+        official_url_prefixes=(
+            ("www.szmuseum.com", "/news/index/openguide"),
+            ("szmuseum.com", "/news/index/openguide"),
+            ("www.szmuseum.com", "/other/reservationtip"),
+            ("szmuseum.com", "/other/reservationtip"),
+            ("www.szmuseum.com", "/news/details/0aa7486c-1d6a-49d1-8fe5-9ac80a915623"),
+            ("szmuseum.com", "/news/details/0aa7486c-1d6a-49d1-8fe5-9ac80a915623"),
+        ),
     ),
     OfficialOnlyVenue(
-        "deyang.sanxingdui-museum", "三星堆博物馆", "Sanxingdui Museum",
-        ("三星堆", "广汉三星堆博物馆", "sanxingdui", "musee de sanxingdui", "삼성퇴박물관"),
+        "deyang.sanxingdui-museum",
+        "三星堆博物馆",
+        "Sanxingdui Museum",
+        (
+            "三星堆博物馆", "三星堆", "广汉三星堆博物馆",
+            "sanxingdui museum", "sanxingdui", "sanxingduimuseum",
+            "musee de sanxingdui", "musee sanxingdui",
+            "музей саньсиндуй", "саньсиндуй",
+            "museo de sanxingdui", "museo sanxingdui",
+            "삼성퇴박물관", "삼성퇴 박물관", "싼싱두이 박물관", "싼싱두이박물관", "삼성퇴",
+            "sanxingdui-museum", "museum sanxingdui",
+        ),
         frozenset(("sxd.cn", "www.sxd.cn")),
     ),
     OfficialOnlyVenue(
-        "nanjing.nanjing-museum", "南京博物院", "Nanjing Museum",
-        ("南博", "nanjing bowuyuan", "난징박물원"),
+        "nanjing.nanjing-museum",
+        "南京博物院",
+        "Nanjing Museum",
+        (
+            "南京博物院",
+            "nanjing bowuyuan", "nanjing museum (main)", "nanjing museum zhongshan",
+            "musee provincial de nanjing", "musee de nanjing (nanjing bowuyuan)",
+            "нанкинский исторический музей", "нанкинский музей (наньбо)",
+            "museo provincial de nanjing", "museo de nanjing (nanjing bowuyuan)",
+            "난징박물원", "난징 박물원", "남경박물원",
+            "provinzmuseum nanjing", "nanjing-museum (nanjing bowuyuan)",
+        ),
         frozenset(("njmuseum.com", "www.njmuseum.com")),
+        exact_keywords=(
+            "nanjing museum", "南京博物馆", "南博",
+            "musee de nanjing", "musee de nankin",
+            "museo de nanjing", "museo de nankin",
+            "нанкинский музей", "музей нанкина",
+            "난징박물관", "난징 박물관",
+            "nanjing-museum", "museum nanjing",
+        ),
+        official_url_prefixes=(
+            ("www.xhby.net", "/content/s669868a9e4b03f2293aa7e38.html"),
+            ("xhby.net", "/content/s669868a9e4b03f2293aa7e38.html"),
+        ),
     ),
     OfficialOnlyVenue(
-        "nanjing.sun-yat-sen-mausoleum", "南京中山陵", "Sun Yat-sen Mausoleum",
-        ("中山陵", "zhongshan mausoleum", "mausolee de sun yat-sen", "중산릉"),
+        "nanjing.sun-yat-sen-mausoleum",
+        "南京中山陵",
+        "Sun Yat-sen Mausoleum",
+        (
+            "南京中山陵", "中山陵", "中山陵陵寝", "孙文陵",
+            "sun yat-sen mausoleum", "sun yatsen mausoleum", "zhongshan mausoleum", "dr. sun yat-sen's mausoleum",
+            "mausolee de sun yat-sen", "mausolee sun yat-sen",
+            "мавзолей сунь ятсена", "мавзолей чжуншань",
+            "mausoleo de sun yat-sen",
+            "중산릉", "난징 중산릉", "쑨원 능묘", "손문릉",
+            "sun-yat-sen-mausoleum", "mausoleum von sun yat-sen",
+        ),
         frozenset(),
+        official_url_prefixes=(
+            ("zschina.nanjing.gov.cn", "/zszx/dtxx/202506/t20250626_5593899.html"),
+        ),
     ),
     OfficialOnlyVenue(
-        "nanjing.nanjing-massacre-memorial", "侵华日军南京大屠杀遇难同胞纪念馆", "Memorial Hall of the Victims in Nanjing Massacre",
-        ("南京大屠杀纪念馆", "江东门纪念馆", "nanjing massacre memorial", "난징대학살기념관"),
+        "nanjing.nanjing-massacre-memorial",
+        "侵华日军南京大屠杀遇难同胞纪念馆",
+        "Memorial Hall of the Victims in Nanjing Massacre",
+        (
+            "侵华日军南京大屠杀遇难同胞纪念馆", "南京大屠杀遇难同胞纪念馆", "江东门纪念馆", "南京大屠杀纪念馆",
+            "南京大虐杀纪念馆", "侵华日军南京大虐杀遭难同胞纪念馆", "南京大虐杀记念馆", "江东门记念馆",
+            "memorial hall of the victims in nanjing massacre", "nanjing massacre memorial",
+            "nanjing massacre memorial hall", "nanking massacre memorial",
+            "memorial du massacre de nankin", "memorial du massacre de nanjing",
+            "memorial des victimes du massacre de nankin",
+            "мемориал жертвам нанкинской резни", "мемориальный зал жертв нанкинской резни",
+            "мемориал нанкинской резни",
+            "memorial de la masacre de nankin", "memorial de la masacre de nanjing",
+            "salon conmemorativo de la masacre de nanjing",
+            "난징대학살기념관", "난징 대학살 기념관", "난징대학살 희생동포 기념관", "남경대학살기념관",
+            "gedenkstatte des massakers von nanjing", "gedenkstatte des massakers von nanking",
+            "nanjing-massaker-gedenkstatte",
+        ),
         frozenset(("19371213.com.cn", "www.19371213.com.cn")),
+        official_url_prefixes=(
+            ("www.xinhuanet.com", "/politics/2020-03/19/c_1125735841.htm"),
+            ("xinhuanet.com", "/politics/2020-03/19/c_1125735841.htm"),
+        ),
     ),
     OfficialOnlyVenue(
-        "xiamen.gulangyu-ferry", "鼓浪屿轮渡游客航线（厦门轮渡有限公司）", "Gulangyu Island Official Tourist Ferry (Xiamen Ferry)",
-        ("鼓浪屿轮渡", "鼓浪屿船票", "厦门轮渡", "gulangyu ferry", "xiamen ferry", "구랑위 페리"),
+        "xiamen.gulangyu-ferry",
+        "鼓浪屿轮渡游客航线（厦门轮渡有限公司）",
+        "Gulangyu Island Official Tourist Ferry (Xiamen Ferry)",
+        (
+            "鼓浪屿轮渡游客航线（厦门轮渡有限公司）", "鼓浪屿船票", "鼓浪屿轮渡", "厦门轮渡", "屿见厦门轮渡",
+            "コロンス岛フェリー", "鼓浪屿フェリー", "厦门フェリー", "鼓浪屿渡轮",
+            "gulangyu island official tourist ferry (xiamen ferry)", "gulangyu island official tourist ferry",
+            "gulangyu ferry", "kulangsu ferry", "xiamen ferry", "gulangyu ferry ticket",
+            "ferry de gulangyu", "ferry pour gulangyu", "ferry ile de gulangyu", "traversee gulangyu",
+            "паром на гуланъюй", "паром гуланъюй", "сямыньский паром",
+            "ferri a gulangyu", "ferry a la isla gulangyu", "ferry de xiamen",
+            "구랑위 페리", "구랑위 여객선", "구랑위 배표", "샤먼 페리", "고랑서 페리",
+            "gulangyu-fahre", "fahre nach gulangyu", "xiamen-fahre",
+        ),
         frozenset(("xmferry.com", "www.xmferry.com", "m.xmferry.com")),
     ),
     OfficialOnlyVenue(
-        "xiamen.xiamen-university", "厦门大学思明校区", "Xiamen University (Siming Campus)",
-        ("厦门大学", "厦大", "xiamen university", "샤먼대학교"),
+        "xiamen.xiamen-university",
+        "厦门大学思明校区",
+        "Xiamen University (Siming Campus)",
+        (
+            "厦门大学思明校区", "厦门大学", "厦大", "アモイ大学", "厦门大学思明キャンパス",
+            "xiamen university (siming campus)", "xiamen university", "xiamen university siming campus",
+            "universite de xiamen",
+            "сямыньский университет",
+            "universidad de xiamen",
+            "샤먼대학교", "샤먼 대학교", "샤먼대학", "하문대학교",
+            "universitat xiamen", "xiamen-universitat",
+        ),
         frozenset(("baowei.xmu.edu.cn",)),
+        exact_keywords=("xmu",),
+        official_url_prefixes=(
+            ("news.xmnn.cn", "/xmxw/202601/t20260118_389334.html"),
+        ),
     ),
     OfficialOnlyVenue(
-        "hangzhou.lingyin-feilaifeng", "杭州灵隐飞来峰景区（含灵隐寺）", "Lingyin Temple & Feilai Peak Scenic Area",
-        ("灵隐寺", "飞来峰", "灵隐飞来峰", "lingyin temple", "feilai peak", "영은사"),
+        "hangzhou.lingyin-feilaifeng",
+        "杭州灵隐飞来峰景区（含灵隐寺）",
+        "Lingyin Temple & Feilai Peak Scenic Area",
+        (
+            "杭州灵隐飞来峰景区（含灵隐寺）", "灵隐寺", "飞来峰", "灵隐飞来峰景区", "灵隐飞来峰",
+            "lingyin temple & feilai peak scenic area", "lingyin temple", "feilai peak", "feilaifeng",
+            "temple lingyin", "temple de lingyin", "pic feilai",
+            "храм линьинь", "храм линьиньсы", "пик фэйлайфэн",
+            "templo lingyin", "templo de lingyin", "pico feilai",
+            "영은사", "링인사", "링인쓰", "비래봉", "항저우 영은사",
+            "lingyin-tempel", "lingyin tempel", "feilai-gipfel",
+        ),
         frozenset(("lingyinsi.org", "www.lingyinsi.org", "en.lingyinsi.org")),
+        official_url_prefixes=(
+            ("www.hzzx.gov.cn", "/cshz/content/2025-11/20/content_9127903.htm"),
+            ("hzzx.gov.cn", "/cshz/content/2025-11/20/content_9127903.htm"),
+            ("www.hzzx.gov.cn", "/cshz/content/2025-11/24/content_9130285.htm"),
+            ("hzzx.gov.cn", "/cshz/content/2025-11/24/content_9130285.htm"),
+        ),
     ),
     OfficialOnlyVenue(
-        "hangzhou.liangzhu-archaeological-ruins", "良渚古城遗址公园", "Archaeological Ruins of Liangzhu City",
-        ("良渚古城", "良渚遗址公园", "liangzhu ruins", "량주 고성 유적"),
+        "hangzhou.liangzhu-archaeological-ruins",
+        "良渚古城遗址公园",
+        "Archaeological Ruins of Liangzhu City",
+        (
+            "良渚古城遗址公园", "良渚遗址公园", "良渚古城", "良渚古城遗址",
+            "良渚古城遗迹公园", "良渚古城遗迹", "良渚遗迹",
+            "archaeological ruins of liangzhu city", "liangzhu ruins",
+            "liangzhu archaeological ruins", "liangzhu ancient city",
+            "ruines archeologiques de liangzhu", "cite antique de liangzhu", "ruines de liangzhu",
+            "археологические руины лянчжу", "древний город лянчжу", "руины лянчжу",
+            "ruinas arqueologicas de liangzhu", "ciudad antigua de liangzhu", "ruinas de liangzhu",
+            "량주 고성 유적 공원", "량주 고성 유적", "량주유적공원", "양저고성유적",
+            "archaologische ruinen von liangzhu", "ruinenstadt liangzhu", "liangzhu-ruinen",
+        ),
         frozenset(("liangzhusite.com", "www.liangzhusite.com")),
     ),
     OfficialOnlyVenue(
-        "hangzhou.zhejiang-provincial-museum", "浙江省博物馆之江馆区", "Zhejiang Provincial Museum (Zhijiang Branch)",
-        ("浙江省博物馆", "浙博", "zhejiang provincial museum", "저장성박물관"),
+        "hangzhou.zhejiang-provincial-museum",
+        "浙江省博物馆之江馆区",
+        "Zhejiang Provincial Museum (Zhijiang Branch)",
+        (
+            "浙江省博物馆之江馆区", "浙博之江馆", "浙江省博物馆", "浙博", "浙江省博物馆之江馆",
+            "zhejiang provincial museum (zhijiang branch)", "zhejiang provincial museum", "zhejiang museum",
+            "musee provincial du zhejiang", "musee du zhejiang",
+            "музей провинции чжэцзян", "чжэцзянский музей",
+            "museo provincial de zhejiang", "museo de zhejiang",
+            "저장성박물관", "저장성 박물관", "절강성박물관", "저장박물관",
+            "provinzmuseum zhejiang", "zhejiang-provinzmuseum", "zhejiang-museum",
+        ),
         frozenset(("zjmuseum.com.cn", "www.zjmuseum.com.cn", "zjpc.zjmuseum.com.cn")),
     ),
     OfficialOnlyVenue(
-        "wuhan.hubei-provincial-museum", "湖北省博物馆", "Hubei Provincial Museum",
-        ("鄂博", "湖北省博", "hubei provincial museum", "후베이성박물관"),
+        "wuhan.hubei-provincial-museum",
+        "湖北省博物馆",
+        "Hubei Provincial Museum",
+        (
+            "湖北省博物馆", "鄂博", "湖北省博",
+            "hubei provincial museum", "hubei museum",
+            "musee provincial du hubei", "musee du hubei",
+            "музей провинции хубэй", "хубэйский музей",
+            "museo provincial de hubei", "museo de hubei",
+            "후베이성박물관", "후베이성 박물관", "호북성박물관", "후베이박물관",
+            "provinzmuseum hubei", "hubei-provinzmuseum", "hubei-museum",
+        ),
         frozenset(("hbww.org.cn", "www.hbww.org.cn", "pcticket.hbww.org.cn")),
     ),
     OfficialOnlyVenue(
-        "changsha.hunan-museum", "湖南博物院", "Hunan Museum",
-        ("湖南省博物馆", "湘博", "马王堆博物馆", "hunan museum", "후난박물원"),
+        "changsha.hunan-museum",
+        "湖南博物院",
+        "Hunan Museum",
+        (
+            "湖南博物院", "湖南省博物馆", "湘博", "马王堆博物馆",
+            "hunan museum", "hunan provincial museum", "mawangdui museum",
+            "musee du hunan", "musee provincial du hunan",
+            "музей хунань", "музей провинции хунань", "хунаньский музей",
+            "museo de hunan", "museo provincial de hunan",
+            "후난박물원", "후난 박물원", "후난성박물관", "호남박물원", "호남성박물관",
+            "hunan-museum", "provinzmuseum hunan", "museum hunan",
+        ),
         frozenset(("yuyues.hnmuseum.com", "hnmuseum.com", "www.hnmuseum.com")),
     ),
     OfficialOnlyVenue(
-        "dunhuang.mogao-caves", "敦煌莫高窟", "Mogao Caves (Dunhuang)",
-        ("莫高窟", "千佛洞", "mogao caves", "mogao grottoes", "막고굴"),
-        frozenset(("mgk.org.cn", "www.mgk.org.cn", "dha.ac.cn")),
+        "dunhuang.mogao-caves",
+        "敦煌莫高窟",
+        "Mogao Caves (Dunhuang)",
+        (
+            "敦煌莫高窟", "莫高窟", "千佛洞",
+            "mogao caves (dunhuang)", "mogao caves", "mogao grottoes",
+            "caves of the thousand buddhas", "dunhuang mogao",
+            "grottes de mogao", "grottes de dunhuang",
+            "пещеры могао", "гроты могао", "могао",
+            "cuevas de mogao", "grutas de mogao",
+            "막고굴", "둔황 막고굴", "모가오 석굴", "모가오 동굴",
+            "mogao-grotten", "mogao-hohlen", "mogao grotten",
+        ),
+        frozenset(("mgk.org.cn", "www.mgk.org.cn", "dha.ac.cn", "www.dha.ac.cn")),
     ),
     OfficialOnlyVenue(
-        "lhasa.potala-palace", "拉萨布达拉宫", "Potala Palace",
-        ("布达拉宫", "potala palace", "palais du potala", "포탈라궁"),
+        "lhasa.potala-palace",
+        "拉萨布达拉宫",
+        "Potala Palace",
+        (
+            "拉萨布达拉宫", "布达拉宫", "ポタラ宫", "ポタラきゅう",
+            "potala palace", "potalapalace",
+            "palais du potala", "palais de potala",
+            "дворец потала", "потала",
+            "palacio de potala", "palacio potala",
+            "포탈라궁", "포탈라 궁", "라싸 포탈라궁",
+            "potala-palast", "potala palast",
+        ),
         frozenset(),
+        official_url_prefixes=(
+            ("wlt.xizang.gov.cn", "/xccx/lytg/202609/t20260907_557022.html"),
+            ("wlt.xizang.gov.cn", "/xccx/lytg/202612/t20261211_572983.html"),
+            ("www.xizang.gov.cn", "/zwgk/xxfb/gsgg_428/201902/t20190223_61151.html"),
+            ("xizang.gov.cn", "/zwgk/xxfb/gsgg_428/201902/t20190223_61151.html"),
+        ),
     ),
     OfficialOnlyVenue(
-        "beijing.lama-temple", "北京雍和宫", "Lama Temple (Yonghegong)",
-        ("雍和宫", "lama temple", "yonghegong", "용화궁"),
+        "beijing.lama-temple",
+        "北京雍和宫",
+        "Lama Temple (Yonghegong)",
+        (
+            "北京雍和宫", "雍和宫", "ラマ教寺院雍和宫",
+            "lama temple (yonghegong)", "lama temple", "yonghe temple", "yonghegong", "yonghe palace",
+            "temple des lamas", "temple yonghe", "palais yonghe",
+            "храм юнхэгун", "юнхэгун", "ламаистский храм юнхэгун",
+            "templo del lama", "templo de los lamas", "templo yonghe",
+            "용화궁", "융허궁", "라마사원", "베이징 용화궁", "베이징 융허궁",
+            "lamatempel", "lama-tempel", "yonghe-tempel", "yonghegong-tempel",
+        ),
         frozenset(),
+        official_url_prefixes=(
+            ("english.beijing.gov.cn", "/latest/news/202201/t20220106_2584077.html"),
+        ),
     ),
     OfficialOnlyVenue(
-        "shanghai.astronomy-museum", "上海天文馆", "Shanghai Astronomy Museum",
-        ("临港天文馆", "shanghai astronomy museum", "shanghai planetarium", "상하이천문관"),
+        "shanghai.astronomy-museum",
+        "上海天文馆",
+        "Shanghai Astronomy Museum",
+        (
+            "上海天文馆", "上海科技馆分馆天文馆", "临港天文馆", "上海プラネタリウム",
+            "shanghai astronomy museum", "shanghai planetarium",
+            "musee d'astronomie de shanghai", "planetarium de shanghai",
+            "шанхайский музей астрономии", "шанхайский планетарий",
+            "museo de astronomia de shanghai", "planetario de shanghai",
+            "상하이천문관", "상하이 천문관",
+            "astronomie-museum shanghai", "astronomiemuseum shanghai",
+            "shanghai-astronomiemuseum", "planetarium shanghai",
+        ),
         frozenset(("sstm-sam.org.cn", "www.sstm-sam.org.cn")),
     ),
     OfficialOnlyVenue(
-        "guangzhou.guangdong-museum", "广东省博物馆", "Guangdong Museum",
-        ("粤博", "广东博物馆", "guangdong provincial museum", "광둥성박물관"),
-        frozenset(("gdmuseum.com", "www.gdmuseum.com", "gdmuseum.org.cn")),
+        "guangzhou.guangdong-museum",
+        "广东省博物馆",
+        "Guangdong Museum",
+        (
+            "广东省博物馆", "粤博", "广东博物馆",
+            "guangdong provincial museum",
+            "musee provincial du guangdong",
+            "музей провинции гуандун", "гуандунский провинциальный музей",
+            "museo provincial de guangdong",
+            "광둥성박물관", "광둥성 박물관", "광동성박물관",
+            "provinzmuseum guangdong", "guangdong-provinzmuseum",
+        ),
+        frozenset(("gdmuseum.com", "www.gdmuseum.com", "gdmuseum.org.cn", "www.gdmuseum.org.cn")),
+        exact_keywords=(
+            "guangdong museum", "musee du guangdong", "museo de guangdong",
+            "музей гуандуна", "광둥박물관", "광둥 박물관",
+            "guangdong-museum", "museum guangdong",
+        ),
+        official_url_prefixes=(
+            ("www.gz.gov.cn", "/zwgk/zdly/shgysyjs/ggwhty/ggwh/content/post_9864493.html"),
+            ("gz.gov.cn", "/zwgk/zdly/shgysyjs/ggwhty/ggwh/content/post_9864493.html"),
+        ),
     ),
     OfficialOnlyVenue(
-        "zhengzhou.henan-museum", "河南博物院", "Henan Museum",
-        ("豫博", "河南省博物馆", "henan museum", "허난박물원"),
+        "zhengzhou.henan-museum",
+        "河南博物院",
+        "Henan Museum",
+        (
+            "河南博物院", "豫博", "河南省博物馆",
+            "henan museum", "henan provincial museum",
+            "musee du henan", "musee provincial du henan",
+            "музей хэнань", "музей провинции хэнань", "хэнаньский музей",
+            "museo de henan", "museo provincial de henan",
+            "허난박물원", "허난 박물원", "하남박물원", "허난성박물관",
+            "henan-museum", "provinzmuseum henan", "museum henan",
+        ),
         frozenset(("chnmus.net", "www.chnmus.net")),
     ),
     OfficialOnlyVenue(
-        "lijiang.jade-dragon-snow-mountain-cableway", "丽江玉龙雪山冰川公园大索道", "Jade Dragon Snow Mountain Glacier Park Cableway",
-        ("玉龙雪山大索道", "玉龙雪山冰川公园索道", "jade dragon snow mountain cableway", "옥룡설산 케이블카"),
+        "lijiang.jade-dragon-snow-mountain-cableway",
+        "丽江玉龙雪山冰川公园大索道",
+        "Jade Dragon Snow Mountain Glacier Park Cableway",
+        (
+            "丽江玉龙雪山冰川公园大索道", "玉龙雪山大索道", "玉龙雪山冰川公园索道", "冰川公园索道", "冰川公园大索道",
+            "玉龙雪山冰河公园ロープウェイ", "玉龙雪山大ロープウェイ", "玉龙雪山ロープウェイ", "冰河公园ロープウェイ",
+            "jade dragon snow mountain glacier park cableway", "jade dragon snow mountain cableway",
+            "yulong snow mountain cableway", "glacier park cableway", "jade dragon cableway",
+            "telepherique de la montagne enneigee du dragon de jade", "telepherique du parc glaciaire yulong",
+            "telepherique montagne du dragon de jade",
+            "канатная дорога снежной горы нефритового дракона", "канатная дорога юйлун",
+            "канатная дорога ледникового парка",
+            "teleferico de la montana nevada del dragon de jade", "teleferico del parque glaciar yulong",
+            "teleferico dragon de jade",
+            "옥룡설산 빙하공원 케이블카", "옥룡설산 대케이블카", "옥룡설산 케이블카", "위룽설산 케이블카",
+            "seilbahn jadedrachen-schneeberg", "jadedrachen-schneeberg gletscherpark-seilbahn",
+            "yulong-schneeberg-seilbahn",
+        ),
         frozenset(),
+        official_url_prefixes=(
+            ("www.lijiang.cn", "/news/travel/article/180993.html"),
+            ("lijiang.cn", "/news/travel/article/180993.html"),
+            ("www.ctnews.com.cn", "/dongtai/content/2025-06/25/content_175505.html"),
+            ("ctnews.com.cn", "/dongtai/content/2025-06/25/content_175505.html"),
+        ),
     ),
     OfficialOnlyVenue(
-        "chongqing.three-gorges-museum", "重庆中国三峡博物馆", "Chongqing China Three Gorges Museum",
-        ("中国三峡博物馆", "三峡博物馆", "three gorges museum", "삼협박물관"),
+        "chongqing.three-gorges-museum",
+        "重庆中国三峡博物馆",
+        "Chongqing China Three Gorges Museum",
+        (
+            "重庆中国三峡博物馆", "中国三峡博物馆", "三峡博物馆", "重庆博物馆",
+            "chongqing china three gorges museum", "china three gorges museum",
+            "three gorges museum", "chongqing museum",
+            "musee des trois gorges", "musee des trois gorges de chongqing", "musee de chongqing",
+            "музей трех ущелий", "музей трех ущелий чунцина", "чунцинский музей трех ущелий",
+            "museo de las tres gargantas", "museo de las tres gargantas de chongqing", "museo de chongqing",
+            "충칭 중국삼협박물관", "충칭 삼협박물관", "삼협박물관", "중경삼협박물관",
+            "drei-schluchten-museum", "drei-schluchten-museum chongqing", "chinesisches drei-schluchten-museum",
+        ),
         frozenset(("3gmuseum.cn", "www.3gmuseum.cn")),
+        official_url_prefixes=(
+            ("www.cq.gov.cn", "/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202607/t20260722_15842998.html"),
+            ("cq.gov.cn", "/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202607/t20260722_15842998.html"),
+            ("www.cq.gov.cn", "/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html"),
+            ("cq.gov.cn", "/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html"),
+        ),
     ),
 )
 
@@ -535,9 +1005,10 @@ class ExperimentAuditEntry:
 
 
 def _normalize_text(raw: str) -> str:
-    """NFKC -> strip zero-width/control -> NFKD strip diacritics -> Trad->Simp CJK -> lower."""
+    """NFKC -> strip zero-width/control -> fold apostrophes -> NFKD strip diacritics -> Trad->Simp CJK -> lower."""
     s = unicodedata.normalize("NFKC", raw)
     s = "".join(ch for ch in s if unicodedata.category(ch) not in ("Cf", "Cc"))
+    s = s.translate(_APOSTROPHE_FOLD_TABLE)
     s = "".join(ch for ch in unicodedata.normalize("NFKD", s) if unicodedata.category(ch) != "Mn")
     s = s.translate(_TRAD_TO_SIMP_TABLE)
     return s.lower()
@@ -546,6 +1017,7 @@ def _normalize_text(raw: str) -> str:
 def _normalize_key_snake(raw: str) -> str:
     s = unicodedata.normalize("NFKC", raw)
     s = "".join(ch for ch in s if unicodedata.category(ch) not in ("Cf", "Cc"))
+    s = s.translate(_APOSTROPHE_FOLD_TABLE)
     s = "".join(ch for ch in unicodedata.normalize("NFKD", s) if unicodedata.category(ch) != "Mn")
     s = s.translate(_TRAD_TO_SIMP_TABLE)
     s = _CAMEL_2.sub(r"\1_\2", _CAMEL_1.sub(r"\1_\2", s.strip()))
@@ -581,65 +1053,187 @@ def load_official_only_venues(knowledge_root: Path | None = None) -> dict[str, O
         name_obj = item.get("name") if isinstance(item.get("name"), dict) else {}
         n_zh = str(name_obj.get("zh") or "").strip()
         n_en = str(name_obj.get("en") or "").strip()
-        raw_aliases = tuple(str(a).strip() for a in (item.get("aliases") or []) if isinstance(a, str) and a.strip())
-        hosts: set[str] = set()
+        prev = venues.get(vid)
+        aliases_list: list[str] = list(prev.aliases) if prev else []
+        exact_list: list[str] = list(prev.exact_keywords) if prev else []
+        for cand in (n_zh, n_en, *(item.get("aliases") or ()), *(item.get("match") or ())):
+            text = str(cand or "").strip()
+            if not text:
+                continue
+            if text.casefold() in _EXACT_ONLY_ALIASES:
+                if text not in exact_list:
+                    exact_list.append(text)
+            elif text not in aliases_list:
+                aliases_list.append(text)
+        hosts: set[str] = set(prev.official_hosts) if prev else set()
+        prefixes: list[tuple[str, str]] = list(prev.official_url_prefixes) if prev else []
         ch = item.get("official_channel")
-        if isinstance(ch, dict) and isinstance(ch.get("url"), str):
-            h = (urlsplit(ch["url"]).hostname or "").lower()
-            if h and not h.endswith(".gov.cn") and h != "cpc.people.com.cn":
+        candidate_urls = [ch.get("url") if isinstance(ch, dict) else None, *(item.get("sources") or ())]
+        for raw_u in candidate_urls:
+            if not isinstance(raw_u, str) or not raw_u.strip():
+                continue
+            try:
+                parsed_u = urlsplit(raw_u.strip())
+            except ValueError:
+                continue
+            h = (parsed_u.hostname or "").lower()
+            if not h:
+                continue
+            bare = h[4:] if h.startswith("www.") else h
+            if h in _GENERIC_GOV_HOSTS or bare in _GENERIC_GOV_HOSTS or h.endswith(".gov.cn"):
+                p = (parsed_u.path or "").lower()
+                if p and p != "/":
+                    for h_var in dict.fromkeys((h, bare)):
+                        if (h_var, p) not in prefixes:
+                            prefixes.append((h_var, p))
+            else:
                 hosts.add(h)
-        if vid in venues:
-            prev = venues[vid]
-            venues[vid] = OfficialOnlyVenue(
-                venue_id=vid,
-                name_zh=prev.name_zh or n_zh,
-                name_en=prev.name_en or n_en,
-                aliases=tuple(dict.fromkeys((*prev.aliases, *raw_aliases))),
-                official_hosts=prev.official_hosts | frozenset(hosts),
-            )
-        else:
-            venues[vid] = OfficialOnlyVenue(
-                venue_id=vid,
-                name_zh=n_zh or vid,
-                name_en=n_en,
-                aliases=raw_aliases,
-                official_hosts=frozenset(hosts),
-            )
+                if h.startswith("www."):
+                    hosts.add(bare)
+        venues[vid] = OfficialOnlyVenue(
+            venue_id=vid,
+            name_zh=(prev.name_zh if prev else "") or n_zh or vid,
+            name_en=(prev.name_en if prev else "") or n_en,
+            aliases=tuple(aliases_list),
+            official_hosts=frozenset(hosts),
+            exact_keywords=tuple(exact_list),
+            official_url_prefixes=tuple(prefixes),
+        )
     return venues
 
 
-def _matches_official_venue(texts: list[str], official_venues: Mapping[str, OfficialOnlyVenue]) -> str | None:
-    """Return matched venue_id if any normalized text/URL references an official-only zero-commission venue."""
+def _exact_keyword_matches(norm_text: str, kw: str) -> bool:
+    nkw = _normalize_text(kw)
+    if not nkw:
+        return False
+    if norm_text.strip() == nkw:
+        return True
+    if nkw.isascii():
+        return bool(re.search(rf"(?<![a-z0-9]){re.escape(nkw)}(?![a-z0-9])", norm_text))
+    return nkw in norm_text
+
+
+def _matches_official_venues(
+    texts: list[str],
+    official_venues: Mapping[str, OfficialOnlyVenue],
+) -> tuple[str, ...]:
+    """Return ALL matched official-only zero-commission venue IDs referenced anywhere in `texts`."""
     norm_texts = [_normalize_text(t) for t in texts if t]
     compact_texts = [_compact_token(t) for t in texts if t]
+    parsed_urls: list[tuple[str, str]] = []
     url_hosts: set[str] = set()
     for t in norm_texts:
         if "://" in t:
             try:
-                host = (urlsplit(t).hostname or "").lower()
+                pu = urlsplit(t)
+                host = (pu.hostname or "").lower()
+                path = (pu.path or "").lower()
             except ValueError:
-                host = ""
+                host, path = "", ""
             if host:
                 url_hosts.add(host)
+                parsed_urls.append((host, path))
 
+    matched: list[str] = []
     for vid, venue in official_venues.items():
+        hit = False
         if venue.official_hosts and (url_hosts & venue.official_hosts):
-            return vid
-        for host in venue.official_hosts:
-            if any(host in nt for nt in norm_texts):
-                return vid
-        candidates = (vid, venue.name_zh, venue.name_en, *venue.aliases)
-        for cand in candidates:
-            if not cand:
-                continue
-            nc = _normalize_text(cand)
-            cc = _compact_token(cand)
-            if len(cc) < 2:
-                continue
-            for nt, ct in zip(norm_texts, compact_texts):
-                if nc in nt or cc in ct:
-                    return vid
-    return None
+            hit = True
+        if not hit:
+            for host in venue.official_hosts:
+                if any(host in nt for nt in norm_texts):
+                    hit = True
+                    break
+        if not hit and venue.official_url_prefixes:
+            for pref_host, pref_path in venue.official_url_prefixes:
+                ph = pref_host.lower()
+                pp = pref_path.lower()
+                if any(u_host == ph and u_path.startswith(pp) for u_host, u_path in parsed_urls):
+                    hit = True
+                    break
+                if any(f"{ph}{pp}" in nt for nt in norm_texts):
+                    hit = True
+                    break
+        if not hit:
+            candidates = (vid, venue.name_zh, venue.name_en, *venue.aliases)
+            for cand in candidates:
+                if not cand:
+                    continue
+                nc = _normalize_text(cand)
+                cc = _compact_token(cand)
+                if len(cc) < 2:
+                    continue
+                if any(nc in nt or cc in ct for nt, ct in zip(norm_texts, compact_texts)):
+                    hit = True
+                    break
+        if not hit and venue.exact_keywords:
+            for ekw in venue.exact_keywords:
+                if any(_exact_keyword_matches(nt, ekw) for nt in norm_texts):
+                    hit = True
+                    break
+        if hit:
+            matched.append(vid)
+    return tuple(matched)
+
+
+def _has_affiliate_marker(text: str) -> bool:
+    nt = _normalize_text(text)
+    ct = _compact_token(text)
+    if any(pat.search(nt) for pat in _AFFILIATE_DOMAIN_PATTERNS):
+        return True
+    if any(_normalize_text(m) in nt for m in AFFILIATE_MARKERS):
+        return True
+    return any(cm in ct for cm in _AFFILIATE_COMPACT_MARKERS)
+
+
+def _is_allowed_official_url(raw_url: str, venues: tuple[OfficialOnlyVenue, ...]) -> bool:
+    """Strict fail-closed official URL allowlist (HTTPS only, no credentials, host or exact prefix match)."""
+    u = raw_url.strip()
+    if not u:
+        return False
+    try:
+        parts = urlsplit(u)
+    except ValueError:
+        return False
+    if parts.scheme.lower() != "https" or not parts.hostname or parts.username or parts.password:
+        return False
+    host = parts.hostname.lower()
+    path = (parts.path or "").lower()
+    for venue in venues:
+        if host in venue.official_hosts:
+            return True
+        for pref_host, pref_path in venue.official_url_prefixes:
+            if host == pref_host.lower() and path.startswith(pref_path.lower()):
+                return True
+    return False
+
+
+def _iter_tree_kv(obj: Any) -> list[tuple[str, Any]]:
+    out: list[tuple[str, Any]] = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            out.append((str(k), v))
+            out.extend(_iter_tree_kv(v))
+    elif isinstance(obj, list):
+        for item in obj:
+            out.extend(_iter_tree_kv(item))
+    return out
+
+
+def _extract_strings_recursive(obj: Any) -> list[str]:
+    if isinstance(obj, str):
+        return [obj]
+    if isinstance(obj, dict):
+        out: list[str] = []
+        for v in obj.values():
+            out.extend(_extract_strings_recursive(v))
+        return out
+    if isinstance(obj, list):
+        out = []
+        for item in obj:
+            out.extend(_extract_strings_recursive(item))
+        return out
+    return []
 
 
 def _contains_forbidden_revenue_key(key: str) -> bool:
@@ -670,7 +1264,7 @@ def _assert_no_pii_recursive(obj: Any, *, path: str = "root") -> None:
     if isinstance(obj, str):
         if "@" in obj or _IPV4_RE.search(obj):
             raise ExperimentError(f"pii_forbidden:{path}")
-        scrubbed = scrub_pii(obj, max_len=2048)
+        scrubbed = scrub_pii(obj, max_len=len(obj) * 4 + 256)
         if any(tok in scrubbed for tok in _PII_REDACTION_TOKENS):
             raise ExperimentError(f"pii_forbidden:{path}")
     elif isinstance(obj, dict):
@@ -766,10 +1360,28 @@ def validate_experiment_proposal(
     # PII scan across entire proposal before compliance evaluation.
     _assert_no_pii_recursive(parsed, path="proposal")
 
-    # 1. Compliance declarations check
+    # 1. Compliance declarations check (closed key set; scan unexpected keys for compliance evasion first)
     decls = parsed["compliance_declarations"]
     if type(decls) is not dict:
         raise ExperimentError("invalid_compliance_declarations")
+    allowed_decl_keys = {
+        "p0_emergency_free",
+        "neutrality_invariant",
+        "official_free_priority",
+        "uses_commission_features",
+        "partner_links_on_official_venues",
+    }
+    extra_decl_keys = set(decls) - allowed_decl_keys
+    if extra_decl_keys:
+        for ek in extra_decl_keys:
+            if _contains_forbidden_revenue_key(ek):
+                raise ExperimentComplianceError("commission_feature_forbidden", f"检测到禁止的佣金/收益键：{ek[:40]}")
+            if platform in ("ios_native", "all") and any(
+                _normalize_text(st) in _normalize_text(ek) or _compact_token(st) in _compact_token(ek)
+                for st in IOS_IN_APP_STEERING_TERMS
+            ):
+                raise ExperimentComplianceError("ios_iap_steering_blocked", f"违反 Apple 3.1.1：禁止导流键 {ek[:40]}")
+        raise ExperimentError("unexpected_compliance_declaration_fields")
     if decls.get("p0_emergency_free") is not True:
         raise ExperimentComplianceError("p0_emergency_redline", "所有实验必须声明 p0_emergency_free=true")
     if decls.get("neutrality_invariant") != "zero_commission_bias":
@@ -817,6 +1429,16 @@ def validate_experiment_proposal(
     sanitized_variants: list[dict[str, Any]] = []
     all_scan_keys: list[str] = []
     all_scan_strings: list[str] = [title, hypothesis, primary_metric, *clean_guardrails, *target_venues]
+    variant_kv_pairs: list[tuple[str, Any]] = []
+    collected_urls: list[str] = []
+
+    # Recursive P0 emergency redline scan across ENTIRE parsed payload (any surface, any nesting depth).
+    for tk, tv in _iter_tree_kv(parsed):
+        if _normalize_key_snake(tk) == "p0_emergency_free" and tv is not True:
+            raise ExperimentComplianceError(
+                "p0_emergency_redline",
+                "所有实验严禁关闭、限流或篡改 p0_emergency_free（必须严格为布尔 true）",
+            )
 
     for var in raw_variants:
         if type(var) is not dict or not set(var) <= allowed_variant_keys:
@@ -843,7 +1465,7 @@ def validate_experiment_proposal(
         if type(v_urls) is not list or any(type(x) is not str for x in v_urls):
             raise ExperimentError("invalid_variant_cta_urls")
 
-        # Scan all keys and values inside variant BEFORE allowlist check so revenue bypasses always emit 422!
+        # Scan all keys and values inside variant BEFORE allowlist & scalar checks so compliance bypasses always emit 422!
         v_keys: list[str] = []
         v_vals: list[str] = []
         _collect_all_keys_and_strings(params, v_keys, v_vals)
@@ -852,6 +1474,16 @@ def validate_experiment_proposal(
         _collect_all_keys_and_strings(v_urls, v_keys, v_vals)
         all_scan_keys.extend(v_keys)
         all_scan_strings.extend(v_vals)
+
+        v_kv = _iter_tree_kv(params) + _iter_tree_kv(r_weights)
+        variant_kv_pairs.extend(v_kv)
+        collected_urls.extend(v_urls)
+        for pk, pv in v_kv:
+            if _normalize_key_snake(pk) in _URL_KEY_NAMES:
+                collected_urls.extend(_extract_strings_recursive(pv))
+        for s in v_vals:
+            if _URL_LOOKALIKE_RE.search(s):
+                collected_urls.append(s)
 
         # Check revenue/commission keys immediately (422)
         for k in v_keys:
@@ -871,20 +1503,6 @@ def validate_experiment_proposal(
                 if type(rv) is not int or not (0 <= rv <= 1000):
                     raise ExperimentError("invalid_ranking_weight_value")
 
-        # Notification timing p0_emergency_free guard
-        if surface == "notification_timing" and params.get("p0_emergency_free") is False:
-            raise ExperimentComplianceError("p0_emergency_redline", "禁止限流或关闭 P0 急救通知")
-
-        # Check surface params allowlist (after checking compliance so malicious keys get 422 first)
-        allowed_p = ALLOWED_SURFACE_PARAMS[surface]
-        for pk in params:
-            if pk not in allowed_p:
-                # If param looks like an attempt to inject partner/affiliate/medical/p0 override, 422; else 400.
-                n_pk = _normalize_key_snake(pk)
-                if any(t in n_pk for t in ("partner", "affiliate", "ticket_proxy", "hospital", "rx_", "diagnosis", "p0_emergency")):
-                    raise ExperimentComplianceError("forbidden_compliance_param", f"参数违反合规红线：{pk}")
-                raise ExperimentError(f"unsupported_surface_param:{pk}")
-
         clean_var: dict[str, Any] = {"key": vkey, "weight_bps": wbps, "params": params}
         if r_weights:
             clean_var["ranking_weights"] = r_weights
@@ -894,18 +1512,21 @@ def validate_experiment_proposal(
             clean_var["cta_urls"] = [u.strip() for u in v_urls if u.strip()]
         sanitized_variants.append(clean_var)
 
-    if "control" not in seen_vkeys:
-        raise ExperimentError("control_variant_required")
-    if weight_sum != 10_000:
-        raise ExperimentError("variant_weights_must_sum_to_10000")
-
-    # 5. Global compliance scans across all collected keys & strings
+    # 5. Global compliance scans across all collected keys & strings (BEFORE scalar/allowlist 400 checks!)
     for k in all_scan_keys:
         if _contains_forbidden_revenue_key(k):
             raise ExperimentComplianceError("commission_feature_forbidden", f"检测到禁止的佣金/收益键：{k[:40]}")
         nk = _normalize_key_snake(k)
+        ck = _compact_token(k)
         if any(term in nk for term in FORBIDDEN_MEDICAL_OR_P0_TERMS):
             raise ExperimentComplianceError("medical_or_p0_redline_blocked", f"检测到医疗/P0 红线键：{k[:40]}")
+        if platform in ("ios_native", "all"):
+            for steer in IOS_IN_APP_STEERING_TERMS:
+                if _normalize_text(steer) in _normalize_text(k) or _compact_token(steer) in ck:
+                    raise ExperimentComplianceError(
+                        "ios_iap_steering_blocked",
+                        f"违反 Apple 3.1.1：iOS 站内实验键名严禁导流至网页购买数字 Pass（命中 {steer}）",
+                    )
 
     for s in all_scan_strings:
         if _contains_forbidden_revenue_text(s):
@@ -922,21 +1543,22 @@ def validate_experiment_proposal(
                         f"违反 Apple 3.1.1：iOS 站内实验严禁导流至网页购买数字 Pass（命中 {steer}）",
                     )
 
-    # 6. Official-only 30+ zero-commission venue physical isolation guard
+    # 6. Official-only 30+ zero-commission venue physical isolation guard (ALL matched venues, ALL surfaces, fail-closed!)
     venues_map = official_venues if official_venues is not None else load_official_only_venues(knowledge_root)
-    matched_official = _matches_official_venue(all_scan_strings, venues_map)
-    if matched_official is not None:
-        has_affiliate_marker = any(
-            any(_normalize_text(m) in _normalize_text(s) for m in AFFILIATE_MARKERS)
-            for s in all_scan_strings
+    matched_official_ids = _matches_official_venues([*all_scan_strings, *all_scan_keys], venues_map)
+    if matched_official_ids:
+        matched_label = ",".join(matched_official_ids[:3])
+        matched_venue_objs = tuple(venues_map[vid] for vid in matched_official_ids)
+        has_affiliate_marker = any(_has_affiliate_marker(item) for item in (*all_scan_strings, *all_scan_keys))
+        has_partner_links_enabled = any(
+            _normalize_key_snake(k) in ("partner_links", "partner_link", "partner_links_on_official_venues")
+            and v is not False
+            for k, v in variant_kv_pairs
         )
-        has_partner_links_true = any(
-            v["params"].get("partner_links") is True for v in sanitized_variants
-        )
-        if has_affiliate_marker or has_partner_links_true:
+        if has_affiliate_marker or has_partner_links_enabled:
             raise ExperimentComplianceError(
                 "official_only_affiliate_blocked",
-                f"ADR-0018 §2.5 硬阻断：官方独家零佣金场馆 ({matched_official}) 严禁挂载任何返佣/代理/第三方抢票链接。",
+                f"ADR-0018 §2.5 硬阻断：官方独家零佣金场馆 ({matched_label}) 严禁挂载任何返佣/代理/第三方抢票链接。",
             )
         if surface == "audio_guide_preview":
             for v in sanitized_variants:
@@ -944,22 +1566,32 @@ def validate_experiment_proposal(
                 if p.get("ticket_included") is not False or p.get("partner_links") is not False or p.get("official_ticket_disclaimer") is not True:
                     raise ExperimentComplianceError(
                         "official_only_audio_guide_disclaimer_required",
-                        f"涉及官方场馆 ({matched_official}) 的语音导览试听实验必须显式声明 ticket_included=false, partner_links=false, official_ticket_disclaimer=true。",
+                        f"涉及官方场馆 ({matched_label}) 的语音导览试听实验必须显式声明 ticket_included=false, partner_links=false, official_ticket_disclaimer=true。",
                     )
-        else:
-            # Non-audio surfaces touching an official venue must never leave partner_links unset as truthy or supply external non-official cta_urls.
-            for v in sanitized_variants:
-                urls = list(v.get("cta_urls") or [])
-                if isinstance(v["params"].get("cta_url"), str):
-                    urls.append(v["params"]["cta_url"])
-                venue_hosts = venues_map[matched_official].official_hosts
-                for u in urls:
-                    host = (urlsplit(u).hostname or "").lower()
-                    if host and venue_hosts and host not in venue_hosts:
-                        raise ExperimentComplianceError(
-                            "official_only_affiliate_blocked",
-                            f"官方场馆 ({matched_official}) 禁止替换为非官方域名链接 ({host})。",
-                        )
+        # Fail-closed URL verification across ALL surfaces (including audio_guide_preview!) and even when official_hosts is empty.
+        for raw_u in collected_urls:
+            if not _is_allowed_official_url(raw_u, matched_venue_objs):
+                raise ExperimentComplianceError(
+                    "official_only_affiliate_blocked",
+                    f"官方场馆 ({matched_label}) 严禁使用非官方域名/非 HTTPS/非白名单路径链接。",
+                )
+
+    # 7. Strict structural validation on surface params (allowlist keys + scalar-only values) and variant weights.
+    allowed_p = ALLOWED_SURFACE_PARAMS[surface]
+    for v in sanitized_variants:
+        for pk, pv in v["params"].items():
+            if pk not in allowed_p:
+                n_pk = _normalize_key_snake(pk)
+                if any(t in n_pk for t in ("partner", "affiliate", "ticket_proxy", "hospital", "rx_", "diagnosis", "p0_emergency")):
+                    raise ExperimentComplianceError("forbidden_compliance_param", f"参数违反合规红线：{pk}")
+                raise ExperimentError(f"unsupported_surface_param:{pk}")
+            if not (pv is None or type(pv) in (str, int, bool)):
+                raise ExperimentError(f"invalid_variant_param_value:{pk}")
+
+    if "control" not in seen_vkeys:
+        raise ExperimentError("control_variant_required")
+    if weight_sum != 10_000:
+        raise ExperimentError("variant_weights_must_sum_to_10000")
 
     # Sanitized machine config stored in PostgreSQL `config_json` (commission boolean lives in typed DB column).
     sanitized_config: dict[str, Any] = {
@@ -1048,6 +1680,9 @@ def validate_experiment_metrics_batch(
         src = item["source_label"]
         if type(src) is not str or not SOURCE_LABEL_RE.fullmatch(src) or "@" in src or _IPV4_RE.search(src):
             raise ExperimentError("invalid_source_label")
+        scrubbed_src = scrub_pii(src, max_len=len(src) * 4 + 256)
+        if any(tok in scrubbed_src for tok in _PII_REDACTION_TOKENS):
+            raise ExperimentError("pii_forbidden:source_label")
         out.append(ExperimentMetricRow(
             exp_id=exp_id,
             variant_key=vkey,
@@ -1354,32 +1989,48 @@ class ExperimentsStore:
                             created_at=now,
                         )
                         if self._pg is not None:
+                            import psycopg
                             from psycopg.types.json import Jsonb
-                            self._db().execute(
-                                "INSERT INTO jt_workbench.experiments ("
-                                "exp_id, experiment_key, title, surface, platform, hypothesis, bucket_unit, "
-                                "traffic_bps, start_date, end_date, config_json, config_sha256, "
-                                "neutrality_verified, uses_commission_features, targets_official_only_affiliate, "
-                                "state, author, created_at"
-                                ") VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,true,false,false,'pending_review',%s,%s)",
-                                (
-                                    rec.exp_id, rec.experiment_key, rec.title, rec.surface, rec.platform,
-                                    rec.hypothesis, rec.bucket_unit, rec.traffic_bps, rec.start_date, rec.end_date,
-                                    Jsonb(rec.config_json), rec.config_sha256, rec.author, rec.created_at,
-                                ),
-                            )
+                            try:
+                                with self._db().transaction():
+                                    self._db().execute(
+                                        "INSERT INTO jt_workbench.experiments ("
+                                        "exp_id, experiment_key, title, surface, platform, hypothesis, bucket_unit, "
+                                        "traffic_bps, start_date, end_date, config_json, config_sha256, "
+                                        "neutrality_verified, uses_commission_features, targets_official_only_affiliate, "
+                                        "state, author, created_at"
+                                        ") VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,true,false,false,'pending_review',%s,%s)",
+                                        (
+                                            rec.exp_id, rec.experiment_key, rec.title, rec.surface, rec.platform,
+                                            rec.hypothesis, rec.bucket_unit, rec.traffic_bps, rec.start_date, rec.end_date,
+                                            Jsonb(rec.config_json), rec.config_sha256, rec.author, rec.created_at,
+                                        ),
+                                    )
+                            except psycopg.errors.InsufficientPrivilege:
+                                detail = "数据库 ADR-0018 触发器阻断了实验写入（SQLSTATE 42501）"
+                                self._record_audit(
+                                    now, actor, "guard_blocked", "exp:guard_blocked", "blocked",
+                                    detail, guard_rule_code="pg_adr0018_trigger_blocked",
+                                )
+                                auth.store.append_audit(AuditEvent(
+                                    now, AuditAction.EXPERIMENT_GUARD_BLOCKED, actor,
+                                    result=AuditResult.DENIED, experiment_ref="exp:guard_blocked",
+                                    experiment_reason=f"pg_adr0018_trigger_blocked: {detail}",
+                                ))
+                                rejection = ExperimentComplianceError("pg_adr0018_trigger_blocked", detail)
                         else:
                             self._experiments[exp_id] = rec
                             self._by_key[rec.experiment_key] = exp_id
-                        safe_ref = f"exp:{exp_id[:16]}"
-                        note = f"surface={rec.surface} key={rec.experiment_key} {clean_reason}"[:280]
-                        self._record_audit(now, actor, "propose", safe_ref, "success", note)
-                        auth.store.append_audit(AuditEvent(
-                            now, AuditAction.EXPERIMENT_PROPOSE, actor,
-                            result=AuditResult.SUCCESS, experiment_ref=safe_ref,
-                            experiment_reason=note,
-                        ))
-                        created = rec
+                        if rejection is None:
+                            safe_ref = f"exp:{exp_id[:16]}"
+                            note = f"surface={rec.surface} key={rec.experiment_key} {clean_reason}"[:280]
+                            self._record_audit(now, actor, "propose", safe_ref, "success", note)
+                            auth.store.append_audit(AuditEvent(
+                                now, AuditAction.EXPERIMENT_PROPOSE, actor,
+                                result=AuditResult.SUCCESS, experiment_ref=safe_ref,
+                                experiment_reason=note,
+                            ))
+                            created = rec
         if rejection is not None:
             raise rejection
         assert created is not None
@@ -1461,7 +2112,7 @@ class ExperimentsStore:
                         ))
                         rejection = ExperimentError("experiment_not_found")
                     elif decision == "cancel":
-                        if rec.author != actor:
+                        if rec.author.strip().lower() != actor.strip().lower():
                             self._record_audit(now, actor, "cancel", safe_ref, "denied", "cancel_author_only")
                             auth.store.append_audit(AuditEvent(
                                 now, AuditAction.EXPERIMENT_CANCEL, actor,
@@ -1501,7 +2152,7 @@ class ExperimentsStore:
                                 experiment_reason="already_decided",
                             ))
                             rejection = ExperimentConflict("already_decided")
-                        elif rec.author == actor:
+                        elif rec.author.strip().lower() == actor.strip().lower():
                             self._record_audit(now, actor, local_action, safe_ref, "denied", "four_eyes_self_review_denied")
                             auth.store.append_audit(AuditEvent(
                                 now, audit_action, actor,
@@ -1774,10 +2425,17 @@ class ExperimentsStore:
                             experiment_reason="not_running_or_paused",
                         ))
                         rejection = ExperimentConflict("not_running_or_paused")
+                    elif client is None:
+                        self._record_audit(now, actor, "kill", safe_ref, "unavailable", "experiments_delivery_unconfigured")
+                        auth.store.append_audit(AuditEvent(
+                            now, AuditAction.EXPERIMENT_KILL, actor,
+                            result=AuditResult.DENIED, experiment_ref=safe_ref,
+                            experiment_reason="experiments_delivery_unconfigured",
+                        ))
+                        rejection = ExperimentsUnavailable("experiments_delivery_unconfigured")
                     else:
                         try:
-                            if client is not None:
-                                client.kill(actor, rec, clean_reason)
+                            client.kill(actor, rec, clean_reason)
                         except ExperimentsUnavailable as exc:
                             self._record_audit(now, actor, "kill", safe_ref, "unavailable", str(exc))
                             auth.store.append_audit(AuditEvent(
