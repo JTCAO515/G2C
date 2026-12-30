@@ -212,10 +212,19 @@ class TestSwitchesAndZeroPII(unittest.TestCase):
                 with self.assertRaises(Proactive2PrivacyError):
                     assert_zero_pii_payload({'note': sample})
 
-        for forbidden_key in ('passport_no', 'roomNumber', 'iccid', 'lpa_payload', 'seat_number', 'dateOfBirth', 'dosage_advice'):
+        for forbidden_key in (
+            'passport_no', 'roomNumber', 'iccid', 'lpa_payload', 'seat_number', 'dateOfBirth', 'dosage_advice',
+            'ｐａｓｓｐｏｒｔ', 'Room\u034fNo', 'R\u043e\u043emNo', '房\u200b号',
+        ):
             with self.subTest(key=forbidden_key):
                 with self.assertRaises(Proactive2PrivacyError):
                     assert_zero_pii_payload({forbidden_key: 'clean'})
+
+        # Combining mark / CGJ evasion in value
+        with self.assertRaises(Proactive2PrivacyError):
+            assert_zero_pii_payload({'note': 'Room\u034f 1208'})
+        with self.assertRaises(Proactive2PrivacyError):
+            assert_zero_pii_payload({'note': 'R\u006fo\u0301m 808'})
 
     def test_deep_link_allowlist_and_opaque_ids(self) -> None:
         self.assertEqual(
@@ -246,9 +255,13 @@ class TestSwitchesAndZeroPII(unittest.TestCase):
             validate_platform_color('pink')
 
     def test_compliance_copy_blocks_vpn_gfw_and_medical_dosage(self) -> None:
-        for bad in ('一键翻墙直连', 'bypass GFW with VPN', 'data routing region HK', '推荐用药剂量 500mg'):
-            with self.assertRaises(Proactive2ComplianceError):
-                assert_compliant_copy(bad)
+        for bad in (
+            '一键翻墙直连', '翻\u200b墙', 'bypass GFW with VPN', 'ＶＰＮ', 'V\u0420N',
+            'data routing region HK', '推荐用药剂量 500mg',
+        ):
+            with self.subTest(bad=bad):
+                with self.assertRaises(Proactive2ComplianceError):
+                    assert_compliant_copy(bad)
 
 
 class TestRegistryAnd8LangParity(unittest.TestCase):
@@ -312,6 +325,14 @@ class TestTenScenarioEvaluators(unittest.TestCase):
             estimated_arrival=datetime(2026, 12, 30, 15, 0, tzinfo=BEIJING_TZ),
             has_saved_hotel_tonight=True,
             now=datetime(2026, 12, 30, 12, 0, tzinfo=BEIJING_TZ),
+        ))
+        # P2-1: Already expired flight past D+1 06:00 CST -> returns None
+        self.assertIsNone(evaluate_s01_flight_delay_midnight(
+            flight_code='CA982',
+            planned_arrival=planned,
+            estimated_arrival=est,
+            has_saved_hotel_tonight=True,
+            now=datetime(2026, 12, 31, 6, 30, tzinfo=BEIJING_TZ),
         ))
 
     def test_s02_weather_indoor_swap_and_zero_commission_ranking(self) -> None:
@@ -446,6 +467,19 @@ class TestTenScenarioEvaluators(unittest.TestCase):
         self.assertTrue(t6.bypass_quiet_hours)
         self.assertEqual(t6.payload['nia_hotline'], '12367')
 
+        # P2-2: 10 full calendar days stamp (arrival + 10d = 2027-01-11) honored, and overstay flight clamped to statutory deadline
+        overstay = evaluate_s05_transit_240h_exit(
+            arrival_day=arrival,
+            stamped_exit_day=date(2027, 1, 11),
+            departure_flight_at=datetime(2027, 1, 12, 10, 0, tzinfo=BEIJING_TZ),
+            now=datetime(2027, 1, 11, 19, 0, tzinfo=BEIJING_TZ),
+        )
+        self.assertIsNotNone(overstay)
+        assert overstay is not None
+        self.assertTrue(overstay.payload['flight_exceeds_statutory_deadline'])
+        self.assertEqual(overstay.payload['exit_deadline_cst'], '2027-01-11T23:59:00+08:00')
+        self.assertEqual(overstay.payload['stage'], 't_minus_6h')
+
     def test_s06_hsr_t45_five_color_live_activity(self) -> None:
         dep = datetime(2027, 1, 2, 10, 0, tzinfo=BEIJING_TZ)
         now = datetime(2027, 1, 2, 9, 15, tzinfo=BEIJING_TZ)
@@ -465,7 +499,23 @@ class TestTenScenarioEvaluators(unittest.TestCase):
         self.assertEqual(cs['gateCode'], '14B')
         self.assertTrue(cs['manualLaneHint'])
         self.assertEqual(cs['languageCode'], 'de')
+        self.assertIn('Gate zu -5 Min.', cs['primaryTitle'])
+        self.assertIn('Grüne Markierung', cs['secondarySubtitle'])
         self.assertEqual(cs['countdownTargetEpoch'], int((dep - timedelta(minutes=5)).timestamp()))
+
+        # P1-5: All 8 locales produce localized S06 primaryTitle & secondarySubtitle (no English fallback for non-EN)
+        en_cand = evaluate_s06_hsr_t45_live_activity(
+            train_code='G12', departure_at=dep, now=now, gate_code='14B', platform_color='green', locale='en',
+        )
+        assert en_cand is not None
+        for loc in PROACTIVE_SUPPORTED_LOCALES:
+            c_loc = evaluate_s06_hsr_t45_live_activity(
+                train_code='G12', departure_at=dep, now=now, gate_code='14B', platform_color='green', locale=loc,
+            )
+            assert c_loc is not None
+            if loc != 'en':
+                self.assertNotEqual(c_loc.payload['content_state']['primaryTitle'], en_cand.payload['content_state']['primaryTitle'])
+                self.assertNotEqual(c_loc.payload['content_state']['secondarySubtitle'], en_cand.payload['content_state']['secondarySubtitle'])
 
         # Unknown platform color stays None (never guessed)
         cand_no_color = evaluate_s06_hsr_t45_live_activity(
@@ -557,6 +607,37 @@ class TestTenScenarioEvaluators(unittest.TestCase):
         self.assertIsNotNone(adv)
         assert adv is not None
         self.assertEqual(adv.payload['conflict_type'], 'crowd_limit')
+
+        # P2-3: Dirty advisory (missing https:// source_urls) must NOT swallow routine Monday closure,
+        # and multi-day valid advisories must be excluded from open_swap_days.
+        dirty_and_multiday = evaluate_s08_venue_conflict_48h(
+            venue_rule_id='beijing.palace-museum',
+            visit_day=mon,
+            now=now,
+            trip_days=(mon, tue, wed),
+            advisories=[
+                {
+                    'venue_rule_id': 'beijing.palace-museum',
+                    'advisory_type': 'temp_closure',
+                    'effective_from': '2027-01-11T00:00:00+08:00',
+                    'effective_until': '2027-01-11T23:59:59+08:00',
+                    'expires_on': '2027-01-20',
+                    'source_urls': ['http://insecure.invalid'],  # invalid!
+                },
+                {
+                    'venue_rule_id': 'beijing.palace-museum',
+                    'advisory_type': 'crowd_limit',
+                    'effective_from': '2027-01-12T00:00:00+08:00',
+                    'effective_until': '2027-01-12T23:59:59+08:00',
+                    'expires_on': '2027-01-20',
+                    'source_urls': ['https://www.dpm.org.cn/Visit.html'],
+                },
+            ],
+        )
+        self.assertIsNotNone(dirty_and_multiday)
+        assert dirty_and_multiday is not None
+        self.assertEqual(dirty_and_multiday.payload['conflict_type'], 'monday_closed')
+        self.assertEqual(dirty_and_multiday.payload['open_swap_days'], ['2027-01-13'])
 
     def test_s09_departure_tax_refund_quiet_shift(self) -> None:
         # Departure at 10:00 -> T-12h is 22:00 previous night (inside quiet hours) -> shifts to 20:30!
@@ -734,6 +815,70 @@ class TestStateMachineFrequencyCapsAndApns(unittest.TestCase):
         self.assertEqual(cap_all.state, 'SUPPRESSED_CAP')
         self.assertEqual(cap_all.reason, 'daily_hard_cap_6_reached')
 
+        # P1-3: P0 crisis is exempt from daily hard cap of 6
+        p0_exempt = evaluate_delivery_gate(
+            scenario_id='S05',
+            priority='P0',
+            dedupe_key='crisis:p0',
+            requested_channel='apns_alert',
+            now=datetime(2027, 1, 6, 16, 0, tzinfo=BEIJING_TZ),
+            expires_at=datetime(2027, 1, 6, 20, 0, tzinfo=BEIJING_TZ),
+            prefs=prefs,
+            history=six_all,
+        )
+        self.assertEqual(p0_exempt.state, 'DISPATCH_PENDING')
+
+        # P1-3: in_app_only history records do NOT consume remote push daily/hourly quota
+        six_in_app = tuple(
+            DispatchHistoryRecord(
+                scenario_id='S10', priority='P2', dedupe_key=f'ia:{i}',
+                dispatched_at=datetime(2027, 1, 6, 11, 40 + i, tzinfo=BEIJING_TZ),
+                delivery_channel='in_app_only',
+            )
+            for i in range(6)
+        )
+        not_blocked = evaluate_delivery_gate(
+            scenario_id='S02',
+            priority='P2',
+            dedupe_key='weather:notblocked',
+            requested_channel='apns_alert',
+            now=noon,
+            expires_at=noon + timedelta(hours=3),
+            prefs=prefs,
+            history=six_in_app,
+        )
+        self.assertEqual(not_blocked.state, 'DISPATCH_PENDING')
+
+        # P2-5: Non-consecutive dismisses separated by feedback_action=None must NOT trip 72h cooldown
+        non_consec = (
+            DispatchHistoryRecord(
+                scenario_id='S02', priority='P2', dedupe_key='nc:1',
+                dispatched_at=noon - timedelta(hours=30),
+                feedback_action='dismissed', feedback_at=noon - timedelta(hours=29),
+            ),
+            DispatchHistoryRecord(
+                scenario_id='S02', priority='P2', dedupe_key='nc:2',
+                dispatched_at=noon - timedelta(hours=15),
+                feedback_action=None,
+            ),
+            DispatchHistoryRecord(
+                scenario_id='S02', priority='P2', dedupe_key='nc:3',
+                dispatched_at=noon - timedelta(hours=5),
+                feedback_action='dismissed', feedback_at=noon - timedelta(hours=4),
+            ),
+        )
+        nc_res = evaluate_delivery_gate(
+            scenario_id='S02',
+            priority='P2',
+            dedupe_key='nc:4',
+            requested_channel='apns_alert',
+            now=noon,
+            expires_at=noon + timedelta(hours=3),
+            prefs=prefs,
+            history=non_consec,
+        )
+        self.assertEqual(nc_res.state, 'DISPATCH_PENDING')
+
         # 2 consecutive dismisses -> 72h cooldown & downgrade suggestion
         dismissed_twice = (
             DispatchHistoryRecord(
@@ -767,18 +912,22 @@ class TestStateMachineFrequencyCapsAndApns(unittest.TestCase):
     def test_apns_es256_jwt_cache_and_live_activity_push_to_start_contract(self) -> None:
         priv_pem, pub_pem = _generate_ephemeral_ec_p256_pem()
         fake_now = [1_700_000_000.0]
-        provider = ApnsTokenProvider(
-            ApnsAuthConfig(key_id='KEY1234567', team_id='TEAM123456', private_key_pem=priv_pem),
-            clock=lambda: fake_now[0],
-        )
+        auth_cfg = ApnsAuthConfig(key_id='KEY1234567', team_id='TEAM123456', private_key_pem=priv_pem)
+        # P1-4: ApnsAuthConfig repr never exposes private key PEM
+        self.assertNotIn('PRIVATE KEY', repr(auth_cfg))
+        provider = ApnsTokenProvider(auth_cfg, clock=lambda: fake_now[0])
         tok1 = provider.get_bearer_token()
         fake_now[0] += 1800  # +30 min -> still cached
         self.assertEqual(provider.get_bearer_token(), tok1)
         fake_now[0] += 1000  # +46.6 min -> rotates cleanly
         tok2 = provider.get_bearer_token()
         self.assertNotEqual(tok1, tok2)
+        # P2-4: Clock rollback forces immediate rotation instead of serving future-iat cached token
+        fake_now[0] -= 500
+        tok3 = provider.get_bearer_token()
+        self.assertNotEqual(tok2, tok3)
 
-        decoded = jwt.decode(tok2, pub_pem, algorithms=['ES256'])
+        decoded = jwt.decode(tok3, pub_pem, algorithms=['ES256'])
         self.assertEqual(decoded['iss'], 'TEAM123456')
 
         now = datetime(2027, 1, 2, 9, 15, tzinfo=BEIJING_TZ)
@@ -806,9 +955,29 @@ class TestStateMachineFrequencyCapsAndApns(unittest.TestCase):
         self.assertEqual(env.headers['apns-topic'], APNS_LIVE_ACTIVITY_TOPIC)
         self.assertEqual(env.headers['apns-push-type'], 'liveactivity')
         self.assertEqual(env.headers['apns-priority'], '10')
+        # P1-4: ApnsEnvelope repr never exposes raw device token or bearer JWT
+        env_repr = repr(env)
+        self.assertNotIn(VALID_APNS_TOKEN, env_repr)
+        self.assertNotIn(tok2, env_repr)
         dry = validate_envelope_dry_run(env)
         self.assertEqual(dry.status, 'dry_run_valid')
         self.assertLess(dry.envelope_bytes, 1500)
+
+        # P2-4: NaN rejected fail-closed & languageCode normalized
+        with self.assertRaises(ApnsContractError):
+            build_alert_envelope(
+                device_token=VALID_APNS_TOKEN,
+                apns_env='sandbox',
+                scenario_id='S01',
+                dedupe_key='nan:1',
+                priority='P1',
+                expires_at=dep,
+                title_loc_key='T',
+                body_loc_key='B',
+                g2c_payload={'deep_link': 'go2china://proactive/late-hotel-card', 'bad_num': float('nan')},
+            )
+        norm_state = validate_live_activity_content_state({**cand.payload['content_state'], 'languageCode': 'de-DE'})
+        self.assertEqual(norm_state['languageCode'], 'de')
 
         # Update & End contracts validate cleanly
         upd_env = build_live_activity_envelope(
@@ -887,12 +1056,64 @@ class TestStateMachineFrequencyCapsAndApns(unittest.TestCase):
         self.assertEqual(res1.status, 'retryable_failure')
         self.assertEqual(ev.state, 'FAILED_RETRYABLE')
 
-        # 2nd attempt -> 410 revokes token immediately & dead-letters event
+        # P1-3: Calling dispatch_event before backoff window expires returns None (does not spin)
+        self.assertIsNone(svc.dispatch_event(scope, ev.event_id, now=now + timedelta(seconds=10)))
+        self.assertEqual(ev.attempt_count, 1)
+
+        # 2nd attempt after backoff -> 410 revokes token immediately & dead-letters event
         res2 = svc.dispatch_event(scope, ev.event_id, now=now + timedelta(minutes=2))
         assert res2 is not None
         self.assertTrue(res2.revoke_token)
         self.assertEqual(ev.state, 'DEAD_LETTER')
         self.assertIsNotNone(svc._tokens[reg['token_id']].revoked_at)
+
+        # P1-3: Quiet-deferred event respects latest pause preference on wake-up (zero APNs call)
+        quiet_time = datetime(2027, 1, 5, 23, 0, tzinfo=BEIJING_TZ)
+        s02_cand = evaluate_s02_weather_indoor_swap(
+            city_id='beijing',
+            stop_item_id='q_item',
+            stop_subcategory='park',
+            stop_starts_at=datetime(2027, 1, 6, 0, 30, tzinfo=BEIJING_TZ),
+            now=quiet_time,
+            district_zh='东城区',
+            hourly_next_2h=[{'precipitation_percent': 85, 'condition': 'Rainstorm', 'temperature_c': 28}],
+            indoor_pool=[{'place_id': 'p_m', 'city_id': 'beijing', 'district_zh': '东城区', 'subcategory': 'mall', 'distance_km': 0.5, 'name_zh': '王府中环', 'name_en': 'WF'}],
+        )
+        assert s02_cand is not None
+        # Extend expiry past 07:30 so it queues as SUPPRESSED_QUIET
+        from dataclasses import replace as dc_replace
+        quiet_cand = dc_replace(s02_cand, expires_at=datetime(2027, 1, 6, 12, 0, tzinfo=BEIJING_TZ))
+        q_ev = svc.submit_candidate(scope, quiet_cand, now=quiet_time)
+        self.assertEqual(q_ev.state, 'SUPPRESSED_QUIET')
+        # User pauses all pushes overnight before 07:30 wake-up
+        svc.set_preferences(UserProactivePreferences(
+            scope=scope, remote_push_enabled=True, all_push_paused=True,
+        ))
+        wake_res = svc.dispatch_event(scope, q_ev.event_id, now=datetime(2027, 1, 6, 7, 35, tzinfo=BEIJING_TZ))
+        self.assertIsNone(wake_res)
+        self.assertEqual(q_ev.delivery_channel, 'in_app_only')
+
+        # P1-3: Active DISPATCH_PENDING remote event reserves rolling 60m quota against concurrent submissions
+        svc.set_preferences(UserProactivePreferences(scope=scope, remote_push_enabled=True, all_push_paused=False))
+        noon_day = datetime(2027, 1, 7, 12, 0, tzinfo=BEIJING_TZ)
+        p2_a = evaluate_s02_weather_indoor_swap(
+            city_id='beijing', stop_item_id='p_a', stop_subcategory='park',
+            stop_starts_at=datetime(2027, 1, 7, 13, 0, tzinfo=BEIJING_TZ), now=noon_day, district_zh='东城区',
+            hourly_next_2h=[{'precipitation_percent': 85, 'condition': 'Rainstorm', 'temperature_c': 28}],
+            indoor_pool=[{'place_id': 'p_m', 'city_id': 'beijing', 'district_zh': '东城区', 'subcategory': 'mall', 'distance_km': 0.5, 'name_zh': '王府中环', 'name_en': 'WF'}],
+        )
+        p2_b = evaluate_s02_weather_indoor_swap(
+            city_id='beijing', stop_item_id='p_b', stop_subcategory='park',
+            stop_starts_at=datetime(2027, 1, 7, 13, 30, tzinfo=BEIJING_TZ), now=noon_day + timedelta(minutes=10), district_zh='东城区',
+            hourly_next_2h=[{'precipitation_percent': 85, 'condition': 'Rainstorm', 'temperature_c': 28}],
+            indoor_pool=[{'place_id': 'p_m', 'city_id': 'beijing', 'district_zh': '东城区', 'subcategory': 'mall', 'distance_km': 0.5, 'name_zh': '王府中环', 'name_en': 'WF'}],
+        )
+        assert p2_a is not None and p2_b is not None
+        ev_a = svc.submit_candidate(scope, p2_a, now=noon_day)
+        self.assertEqual(ev_a.state, 'DISPATCH_PENDING')
+        ev_b = svc.submit_candidate(scope, p2_b, now=noon_day + timedelta(minutes=10))
+        self.assertEqual(ev_b.state, 'SUPPRESSED_CAP')
+        self.assertEqual(ev_b.reason, 'hourly_p2_p3_cap_1_reached')
 
         # One-tap mute returns X-Lio-Muted-Reminders token
         mute_res = svc.mute_scenario_one_tap(scope, 'S02', now=now)
@@ -902,7 +1123,7 @@ class TestStateMachineFrequencyCapsAndApns(unittest.TestCase):
         erased = svc.erase_account_data(scope, now=now + timedelta(minutes=5))
         self.assertEqual(erased['tokens_erased'], 1)
         self.assertEqual(erased['preferences_deleted'], 1)
-        self.assertEqual(erased['events_erased'], 1)
+        self.assertEqual(erased['events_erased'], 4)
         self.assertIsNone(svc._tokens[reg['token_id']].apns_token)
         self.assertEqual(ev.payload, {})
 
@@ -970,20 +1191,33 @@ class TestMigration0087Postgres17RLS(unittest.TestCase):
                             """,
                             (eid_a, scope_a),
                         )
-                        # Zero-PII DB trigger rejects nested forbidden key
-                        with self.assertRaises(psycopg.errors.CheckViolation):
-                            with conn.transaction():
-                                conn.execute(
-                                    """
-                                    INSERT INTO public.cj_proactive_events
-                                        (event_id, scope, scenario_id, dedupe_key, priority, state,
-                                         delivery_channel, payload_json, expires_at)
-                                    VALUES (%s, %s, 'S01', 'bad:pii', 'P1', 'CANDIDATE', 'apns_alert',
-                                            '{"nested":{"room_number":"1208"}}'::jsonb,
-                                            clock_timestamp() + interval '1 hour')
-                                    """,
-                                    (generate_event_id(), scope_a),
-                                )
+                        # Zero-PII DB trigger rejects nested snake_case, camelCase, zero-width, Chinese keys & scalar PII values
+                        for bad_json in (
+                            '{"nested":{"room_number":"1208"}}',
+                            '{"nested":{"roomNumber":"1208"}}',
+                            '{"nested":{"passportNo":"E123"}}',
+                            '{"nested":{"cardNumber":"4111"}}',
+                            '{"nested":{"fullName":"Jane"}}',
+                            '{"nested":{"dob":"1990-01-01"}}',
+                            '{"nested":{"房\u200b号":"808"}}',
+                            '{"note":"contact alice@example.com"}',
+                            '{"note":"LPA:1$smdp.example.com$ABC"}',
+                            '{"note":"89860012345678901234"}',
+                            '{"note":"call 138-0013-8000"}',
+                        ):
+                            with self.assertRaises(psycopg.errors.CheckViolation):
+                                with conn.transaction():
+                                    conn.execute(
+                                        """
+                                        INSERT INTO public.cj_proactive_events
+                                            (event_id, scope, scenario_id, dedupe_key, priority, state,
+                                             delivery_channel, payload_json, expires_at)
+                                        VALUES (%s, %s, 'S01', %s, 'P1', 'CANDIDATE', 'apns_alert',
+                                                %s::jsonb,
+                                                clock_timestamp() + interval '1 hour')
+                                        """,
+                                        (generate_event_id(), scope_a, f'bad:{generate_event_id()}', bad_json),
+                                    )
                         # Runtime cannot TRUNCATE
                         with self.assertRaises(psycopg.Error):
                             with conn.transaction():
@@ -1018,6 +1252,24 @@ class TestMigration0087Postgres17RLS(unittest.TestCase):
                         """,
                         (adv_live, adv_exp),
                     )
+                    for bad_urls in (
+                        ['http://insecure.example/a'],
+                        ['https://localhost/a'],
+                        ['https://www.dpm.org.cn/a b'],
+                        ['https://www.dpm.org.cn/a\nb'],
+                    ):
+                        with self.assertRaises(psycopg.errors.CheckViolation):
+                            conn.execute(
+                                """
+                                INSERT INTO public.cj_proactive_advisories
+                                    (advisory_id, city_id, advisory_type, effective_from, effective_until,
+                                     title_zh, title_en, summary_zh, summary_en, source_urls, checked_on, expires_on)
+                                VALUES (%s, 'beijing', 'temp_closure', clock_timestamp(), clock_timestamp() + interval '1 day',
+                                        'x', 'x', 'x', 'x', %s, CURRENT_DATE, CURRENT_DATE + 5)
+                                """,
+                                (generate_advisory_id(), bad_urls),
+                            )
+                    # P1-2: 2-D source_urls array rejected by array_ndims = 1 CHECK
                     with self.assertRaises(psycopg.errors.CheckViolation):
                         conn.execute(
                             """
@@ -1025,7 +1277,7 @@ class TestMigration0087Postgres17RLS(unittest.TestCase):
                                 (advisory_id, city_id, advisory_type, effective_from, effective_until,
                                  title_zh, title_en, summary_zh, summary_en, source_urls, checked_on, expires_on)
                             VALUES (%s, 'beijing', 'temp_closure', clock_timestamp(), clock_timestamp() + interval '1 day',
-                                    'x', 'x', 'x', 'x', ARRAY['http://insecure.example/a'], CURRENT_DATE, CURRENT_DATE + 5)
+                                    'x', 'x', 'x', 'x', ARRAY[ARRAY['https://www.dpm.org.cn/Visit.html']], CURRENT_DATE, CURRENT_DATE + 5)
                             """,
                             (generate_advisory_id(),),
                         )

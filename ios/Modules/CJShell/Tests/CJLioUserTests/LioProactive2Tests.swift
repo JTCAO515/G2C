@@ -82,7 +82,11 @@ final class LioProactive2Tests: XCTestCase {
         XCTAssertNil(v1.gateCode)
         XCTAssertFalse(v1.manualLaneHint)
         XCTAssertNil(v1.proactiveRouteKey)
-        XCTAssertEqual(v1.languageCode, "de-DE")
+        XCTAssertEqual(v1.languageCode, "de")
+
+        // P2-7: Missing mandatory kind or primaryTitle throws DecodingError
+        let malformedJSON = #"{"transitCode":"G12"}"#.data(using: .utf8)!
+        XCTAssertThrowsError(try JSONDecoder().decode(LioProactive2HSRLiveActivityState.self, from: malformedJSON))
 
         let v2JSON = """
         {
@@ -215,6 +219,18 @@ final class LioProactive2Tests: XCTestCase {
         )
         XCTAssertEqual(t24?.backend, .timeSensitiveNotificationFallback)
         XCTAssertEqual(t6?.backend, .alarmKitSilenceBypass)
+
+        // P1-6: Runtime capability detection checks NSAlarmKitUsageDescription and degrades cleanly
+        XCTAssertEqual(
+            LioProactive2Alarm15mAdapter.detectRuntimeCapability(infoDictionary: [:]),
+            .missingUsageDescription
+        )
+        XCTAssertEqual(
+            LioProactive2Alarm15mAdapter.selectBackend(
+                for: LioProactive2Alarm15mAdapter.detectRuntimeCapability(infoDictionary: [:])
+            ),
+            .timeSensitiveNotificationFallback
+        )
     }
 
     // MARK: - 4. 1.8s Captive-Portal Auto-Offline Survival Coordinator
@@ -249,6 +265,20 @@ final class LioProactive2Tests: XCTestCase {
         XCTAssertEqual(recovered, .online)
         XCTAssertFalse(coord.usesOfflineSurvival)
         XCTAssertEqual(coord.probeCount, 2)
+
+        // P1-6: If OS path drops to `.offline` mid-probe, stale healthy probe result must NOT overwrite `.offline`
+        let staleResult = await coord.runAutomaticProbeIfAllowed(
+            at: t0.addingTimeInterval(10),
+            force: true,
+            probe: {
+                await MainActor.run {
+                    coord.handleSystemPathChange(satisfied: false, at: t0.addingTimeInterval(10.1))
+                }
+                return .healthy(statusCode: 200, latencySeconds: 0.1)
+            }
+        )
+        XCTAssertEqual(staleResult, .offline)
+        XCTAssertTrue(coord.usesOfflineSurvival)
     }
 
     // MARK: - 5. Store: Fail-Closed Defaults, Quiet Hours, Caps, 72h Cooldown, Mute & Sign-Out Purge
@@ -275,7 +305,10 @@ final class LioProactive2Tests: XCTestCase {
             XCTAssertTrue(bodyHits.isEmpty, "Unexpected concrete PII in \(card.scenario) body: \(bodyHits)")
         }
 
-        // Verify S06 Lock Screen Live Activity state passes full LioLiveActivityPrivacyGuard across all 8 languages
+        // Verify S06 Lock Screen Live Activity state & ALL 10 cards' checklistItems/tripDiffPreview
+        // localize cleanly across all 8 languages with ZERO English fallback (P1-5)
+        let enStore = LioProactive2Store(language: .english)
+        let enCards = Dictionary(uniqueKeysWithValues: LioProactive2ScenarioID.allCases.map { ($0, enStore.buildCard(for: $0)) })
         for lang in LioLanguage.allCases {
             let langStore = LioProactive2Store(language: lang)
             let s06 = langStore.buildCard(for: .s06HSRBoardingT45, hsrTrainCode: "G12", hsrGateCode: "14B", hsrPlatformColor: .green)
@@ -286,30 +319,94 @@ final class LioProactive2Tests: XCTestCase {
             XCTAssertNotNil(hsr.secondarySubtitle, "Lock-screen subtitle must not be stripped in \(lang.rawValue)")
             XCTAssertTrue(LioLiveActivityPrivacyGuard.matchedCategories(in: hsr.primaryTitle).isEmpty)
             XCTAssertTrue(LioLiveActivityPrivacyGuard.matchedCategories(in: hsr.secondarySubtitle ?? "").isEmpty)
+            XCTAssertEqual(hsr.languageCode, lang.wireCode)
+
+            if lang != .english {
+                XCTAssertNotEqual(hsr.primaryTitle, enCards[.s06HSRBoardingT45]?.hsrState?.primaryTitle)
+                XCTAssertNotEqual(hsr.secondarySubtitle, enCards[.s06HSRBoardingT45]?.hsrState?.secondarySubtitle)
+                for sid in [LioProactive2ScenarioID.s04CheckoutEveLuggage, .s05Transit240hExit, .s09DepartureTaxRefund12h, .s10LandingFirstHour] {
+                    let localized = langStore.buildCard(for: sid)
+                    XCTAssertEqual(localized.checklistItems.count, enCards[sid]?.checklistItems.count)
+                    XCTAssertNotEqual(localized.checklistItems, enCards[sid]?.checklistItems, "Checklist fell back to English for \(sid) in \(lang.rawValue)")
+                }
+                let s02 = langStore.buildCard(for: .s02WeatherIndoorSwap)
+                XCTAssertNotEqual(s02.tripDiffPreview?.originalStopTitle, enCards[.s02WeatherIndoorSwap]?.tripDiffPreview?.originalStopTitle)
+                XCTAssertNotEqual(s02.tripDiffPreview?.proposedStopTitle, enCards[.s02WeatherIndoorSwap]?.tripDiffPreview?.proposedStopTitle)
+            }
         }
 
-        // Enable feature & test quiet hours (23:00 CST)
+        // Enable feature & test remotePushEnabled, P3 daily cap = 1, and cross-midnight 60m rolling window (P1-6)
         store.preferences.featureEnabled = true
+        store.preferences.remotePushEnabled = false
+        let noon = LioBeijingAlarmClock.date(year: 2027, month: 1, day: 6, hour: 12, minute: 0)!
+        XCTAssertFalse(store.canDeliverPush(for: .s01FlightDelayMidnight, at: noon))
+
         store.preferences.remotePushEnabled = true
+        store.preferences.scenarioLevels[.s04CheckoutEveLuggage] = .inAppAndNotify
+        XCTAssertTrue(store.canDeliverPush(for: .s04CheckoutEveLuggage, at: noon))
+        store.recordDispatched(scenario: .s04CheckoutEveLuggage, at: noon)
+        // P3 daily cap = 1 blocks 2nd P3 push even 3 hours later
+        XCTAssertFalse(store.canDeliverPush(for: .s04CheckoutEveLuggage, at: noon.addingTimeInterval(3 * 3600)))
+
+        // Cross-midnight 60m rolling cap: P2 at 23:45 blocks next P2 at 00:15 next day (even if quiet hours disabled)
+        let crossStore = LioProactive2Store(language: .english)
+        crossStore.preferences.featureEnabled = true
+        crossStore.preferences.remotePushEnabled = true
+        crossStore.preferences.quietStartMinute = 0
+        crossStore.preferences.quietEndMinute = 0
+        let t2345 = LioBeijingAlarmClock.date(year: 2027, month: 1, day: 6, hour: 23, minute: 45)!
+        let t0015 = LioBeijingAlarmClock.date(year: 2027, month: 1, day: 7, hour: 0, minute: 15)!
+        crossStore.recordDispatched(scenario: .s02WeatherIndoorSwap, at: t2345)
+        XCTAssertFalse(crossStore.canDeliverPush(for: .s08VenueClosureConflict48h, at: t0015))
+
         let night = LioBeijingAlarmClock.date(year: 2027, month: 1, day: 5, hour: 23, minute: 0)!
         XCTAssertTrue(store.isInQuietHours(at: night))
         XCTAssertTrue(store.canDeliverPush(for: .s01FlightDelayMidnight, at: night)) // P1 bypasses quiet
         XCTAssertFalse(store.canDeliverPush(for: .s02WeatherIndoorSwap, at: night))  // P2 blocked in quiet
 
         // 2 consecutive dismisses on P2 -> 72h cooldown + downgrade suggestion
-        let noon = LioBeijingAlarmClock.date(year: 2027, month: 1, day: 6, hour: 12, minute: 0)!
         store.dismissCard(.s02WeatherIndoorSwap, at: noon)
         store.dismissCard(.s02WeatherIndoorSwap, at: noon.addingTimeInterval(60))
         XCTAssertFalse(store.canDeliverPush(for: .s02WeatherIndoorSwap, at: noon.addingTimeInterval(3600)))
 
-        // One-tap mute returns X-Lio-Muted-Reminders wire token
+        // One-tap mute returns X-Lio-Muted-Reminders wire token AND cancels S03/S05/S09 alarms accurately (P1-6)
+        let s03Plan = LioProactive2Alarm15mAdapter.planOfficialVenueTicketDrop15m(
+            venue: LioProactive2OfficialVenueCatalog.flagshipVenues[0],
+            visitYear: 2027, visitMonth: 1, visitDay: 10,
+            now: LioBeijingAlarmClock.date(year: 2027, month: 1, day: 2, hour: 12, minute: 0)!,
+            capability: .alarmKitAuthorized
+        )!
+        let s05Plan = LioProactive2Alarm15mAdapter.planTransit240hExit(
+            exitDeadline: LioBeijingAlarmClock.date(year: 2027, month: 1, day: 9, hour: 23, minute: 59)!,
+            hoursBefore: 6,
+            now: LioBeijingAlarmClock.date(year: 2027, month: 1, day: 2, hour: 12, minute: 0)!,
+            capability: .alarmKitAuthorized
+        )!
+        let s09Plan = LioProactive2Alarm15mAdapter.planTaxRefundCheck12h(
+            departureDate: LioBeijingAlarmClock.date(year: 2027, month: 1, day: 12, hour: 10, minute: 0)!,
+            now: LioBeijingAlarmClock.date(year: 2027, month: 1, day: 2, hour: 12, minute: 0)!,
+            capability: .alarmKitAuthorized
+        )!
+        store.trackScheduledAlarm(s03Plan)
+        store.trackScheduledAlarm(s05Plan)
+        store.trackScheduledAlarm(s09Plan)
+        XCTAssertEqual(store.scheduledAlarmIDs.count, 3)
+
+        _ = store.muteKind(.s03TicketDropAlarm15m)
+        XCTAssertFalse(store.scheduledAlarmIDs.contains(s03Plan.alarmID))
+        _ = store.muteKind(.s05Transit240hExit)
+        XCTAssertFalse(store.scheduledAlarmIDs.contains(s05Plan.alarmID))
+        _ = store.muteKind(.s09DepartureTaxRefund12h)
+        XCTAssertFalse(store.scheduledAlarmIDs.contains(s09Plan.alarmID))
+        XCTAssertTrue(store.scheduledAlarmIDs.isEmpty)
+
         let header = store.muteKind(.s08VenueClosureConflict48h)
         XCTAssertTrue(header.contains("venue_conflict_48h"))
         XCTAssertEqual(store.preferences.level(for: .s08VenueClosureConflict48h), .off)
 
         // Four-step atomic sign-out purge wipes tokens, alarms, cards, cooldowns & resets preferences
         store.registerPushTokenID("pt_a1b2c3d4e5f6a7b8c9d0e1f2")
-        store.trackScheduledAlarmID("g2c.proactive2.alarm15.beijing.palace-museum.2027-01-10")
+        store.trackScheduledAlarm(s03Plan)
         store.handleSignOut()
         XCTAssertTrue(store.registeredPushTokenIDs.isEmpty)
         XCTAssertTrue(store.scheduledAlarmIDs.isEmpty)

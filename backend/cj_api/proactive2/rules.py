@@ -24,6 +24,7 @@ from .registry import (
     PriorityLevel,
     SCENARIO_REGISTRY,
     ScenarioID,
+    format_hsr_live_activity_copy,
     load_verified_attraction_rules,
     normalize_proactive_locale,
 )
@@ -106,6 +107,8 @@ def evaluate_s01_flight_delay_midnight(
     midnight_cutoff = datetime.combine(arrival_day, time(23, 30), tzinfo=BEIJING_TZ)
     next_day_0600 = datetime.combine(arrival_day + timedelta(days=1), time(6, 0), tzinfo=BEIJING_TZ)
     next_day_0000 = datetime.combine(arrival_day + timedelta(days=1), time(0, 0), tzinfo=BEIJING_TZ)
+    if now_bj >= next_day_0600:
+        return None
     est_hotel_arrival = est_bj + timedelta(minutes=airport_to_hotel_buffer_min)
 
     planned_before_2300 = (planned_bj.hour, planned_bj.minute) <= (23, 0)
@@ -116,7 +119,7 @@ def evaluate_s01_flight_delay_midnight(
 
     dedupe_key = f'flight_delay_midnight:{code}:{arrival_day.isoformat()}'
     deep_link = SCENARIO_REGISTRY['S01'].deep_link
-    expires_at = max(next_day_0600, now_bj + timedelta(hours=1))
+    expires_at = next_day_0600
     payload = {
         'schema': PROACTIVE2_SCHEMA_VERSION,
         'scenario_id': 'S01',
@@ -446,15 +449,23 @@ def evaluate_s05_transit_240h_exit(
     if now_bj.date() >= rules_review_due:
         return None
 
+    # NIA 240h rule: 10 full calendar days starting from 00:00 the day after entry (`arrival + 10d`);
+    # conservative uncalibrated default stays `arrival + 9d` (Day-1 inclusive), while an explicit
+    # immigration stamp date up to `arrival + 10d` is honored verbatim.
     conservative_last_day = arrival_day + timedelta(days=9)
-    effective_exit_day = (
-        min(conservative_last_day, stamped_exit_day) if stamped_exit_day is not None else conservative_last_day
-    )
-    deadline_bj = (
-        ensure_beijing_dt(departure_flight_at)
-        if departure_flight_at is not None
-        else datetime.combine(effective_exit_day, time(23, 59), tzinfo=BEIJING_TZ)
-    )
+    statutory_max_day = arrival_day + timedelta(days=10)
+    if stamped_exit_day is not None:
+        effective_exit_day = min(statutory_max_day, stamped_exit_day)
+    else:
+        effective_exit_day = conservative_last_day
+    statutory_deadline = datetime.combine(effective_exit_day, time(23, 59), tzinfo=BEIJING_TZ)
+    flight_exceeds_statutory = False
+    if departure_flight_at is not None:
+        flight_bj = ensure_beijing_dt(departure_flight_at)
+        flight_exceeds_statutory = flight_bj > statutory_deadline
+        deadline_bj = min(statutory_deadline, flight_bj)
+    else:
+        deadline_bj = statutory_deadline
     remaining_hours = (deadline_bj - now_bj).total_seconds() / 3600.0
     if remaining_hours <= 0 or remaining_hours > 24.5:
         return None
@@ -480,6 +491,8 @@ def evaluate_s05_transit_240h_exit(
         'deep_link': deep_link,
         'policy_id': 'transit-240h',
         'exit_deadline_cst': deadline_bj.isoformat(),
+        'statutory_deadline_cst': statutory_deadline.isoformat(),
+        'flight_exceeds_statutory_deadline': flight_exceeds_statutory,
         'remaining_hours': max(1, int(round(remaining_hours))),
         'entry_stamp_supersedes': True,
         'nia_hotline': '12367',
@@ -534,14 +547,12 @@ def evaluate_s06_hsr_t45_live_activity(
     deep_link = SCENARIO_REGISTRY['S06'].deep_link
     activity_id = generate_activity_id('hsr')
 
-    subtitle_parts: list[str] = []
-    if safe_gate:
-        subtitle_parts.append(f'Gate {safe_gate}')
-    if safe_color:
-        subtitle_parts.append(f'{safe_color.title()} platform marker')
-    else:
-        subtitle_parts.append('Check overhead LED platform color')
-    subtitle_parts.append('Manual passport lane')
+    primary_title, secondary_subtitle = format_hsr_live_activity_copy(
+        train_code=code,
+        gate_code=safe_gate,
+        platform_color=safe_color,
+        locale=loc,
+    )
 
     payload = {
         'schema': PROACTIVE2_SCHEMA_VERSION,
@@ -553,8 +564,8 @@ def evaluate_s06_hsr_t45_live_activity(
         'activity_id': activity_id,
         'content_state': {
             'kind': 'transit_countdown',
-            'primaryTitle': f'{code} · Gate closes -5m',
-            'secondarySubtitle': ' · '.join(subtitle_parts)[:64],
+            'primaryTitle': primary_title,
+            'secondarySubtitle': secondary_subtitle,
             'transitCode': code,
             'progress': progress,
             'countdownTargetEpoch': int(gate_close_bj.timestamp()),
@@ -673,7 +684,8 @@ def evaluate_s08_venue_conflict_48h(
     source_urls: list[str] = []
     closed_weekdays: set[str] = set()
 
-    # 1. Check active unexpired temporary advisories first
+    # 1. Collect active unexpired valid advisories (skip malformed advisories without valid https:// URLs)
+    valid_advisories: list[tuple[datetime, datetime, str, list[str]]] = []
     for adv in advisories:
         if adv.get('venue_rule_id') != venue_rule_id:
             continue
@@ -681,16 +693,23 @@ def evaluate_s08_venue_conflict_48h(
         exp_date = date.fromisoformat(exp_on) if isinstance(exp_on, str) else exp_on
         if not isinstance(exp_date, date) or now_bj.date() >= exp_date:
             continue
+        adv_urls = [u for u in (adv.get('source_urls') or ()) if isinstance(u, str) and u.startswith('https://')]
+        if not adv_urls:
+            continue
         eff_from = ensure_beijing_dt(
             datetime.fromisoformat(adv['effective_from']) if isinstance(adv['effective_from'], str) else adv['effective_from']
         )
         eff_until = ensure_beijing_dt(
             datetime.fromisoformat(adv['effective_until']) if isinstance(adv['effective_until'], str) else adv['effective_until']
         )
-        visit_noon = datetime.combine(visit_day, time(12, 0), tzinfo=BEIJING_TZ)
+        adv_type = str(adv.get('advisory_type', 'temp_closure'))
+        valid_advisories.append((eff_from, eff_until, adv_type, adv_urls))
+
+    visit_noon = datetime.combine(visit_day, time(12, 0), tzinfo=BEIJING_TZ)
+    for eff_from, eff_until, adv_type, adv_urls in valid_advisories:
         if eff_from <= visit_noon <= eff_until:
-            conflict_type = str(adv.get('advisory_type', 'temp_closure'))
-            source_urls = [u for u in (adv.get('source_urls') or ()) if isinstance(u, str) and u.startswith('https://')]
+            conflict_type = adv_type
+            source_urls = adv_urls
             break
 
     # 2. Check routine weekday closure rule (respecting Monday vs Tuesday venues & public holidays)
@@ -713,10 +732,17 @@ def evaluate_s08_venue_conflict_48h(
     if conflict_type is None or not source_urls:
         return None
 
+    def _covered_by_advisory(day: date) -> bool:
+        day_noon = datetime.combine(day, time(12, 0), tzinfo=BEIJING_TZ)
+        return any(eff_from <= day_noon <= eff_until for eff_from, eff_until, _, _ in valid_advisories)
+
     open_swap_days = [
         d.isoformat()
         for d in sorted(set(trip_days))
-        if d != visit_day and d >= now_bj.date() and _WEEKDAY_NAMES[d.weekday()] not in closed_weekdays
+        if d != visit_day
+        and d >= now_bj.date()
+        and _WEEKDAY_NAMES[d.weekday()] not in closed_weekdays
+        and not _covered_by_advisory(d)
     ]
 
     dedupe_key = f'venue_conflict_48h:{venue_rule_id}:{visit_day.isoformat()}:{conflict_type}'

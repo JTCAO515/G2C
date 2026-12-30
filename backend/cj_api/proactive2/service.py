@@ -90,6 +90,7 @@ class ProactiveEventRecord:
     erased_at: datetime | None = None
     reason: str = ''
     suggest_in_app_downgrade: bool = False
+    bypass_quiet_hours: bool = False
 
 
 class Proactive2Service:
@@ -272,18 +273,27 @@ class Proactive2Service:
     # Candidate Ingestion & Outbox Dispatch
     # ------------------------------------------------------------------
 
-    def _history_for_scope(self, scope: str) -> tuple[DispatchHistoryRecord, ...]:
+    def _history_for_scope(
+        self,
+        scope: str,
+        *,
+        exclude_event_id: str | None = None,
+    ) -> tuple[DispatchHistoryRecord, ...]:
+        """Collect remote-channel dispatched & active pending/retryable reservations for cap checks."""
         records: list[DispatchHistoryRecord] = []
         for ev in self._events_by_id.values():
-            if ev.scope != scope or ev.erased_at is not None:
+            if ev.scope != scope or ev.erased_at is not None or ev.event_id == exclude_event_id:
                 continue
-            if ev.state in ('DISPATCHED', 'ACTIONED', 'DISMISSED'):
+            if ev.delivery_channel == 'in_app_only':
+                continue
+            if ev.state in ('DISPATCHED', 'ACTIONED', 'DISMISSED', 'DISPATCH_PENDING', 'FAILED_RETRYABLE'):
                 records.append(
                     DispatchHistoryRecord(
                         scenario_id=ev.scenario_id,
                         priority=ev.priority,
                         dedupe_key=ev.dedupe_key,
                         dispatched_at=ev.dispatched_at or ev.scheduled_at,
+                        delivery_channel=ev.delivery_channel,
                         feedback_action=ev.feedback_action,
                         feedback_at=ev.feedback_at,
                     )
@@ -333,6 +343,7 @@ class Proactive2Service:
             expires_at=ensure_beijing_dt(candidate.expires_at),
             reason=decision.reason,
             suggest_in_app_downgrade=decision.suggest_in_app_downgrade,
+            bypass_quiet_hours=candidate.bypass_quiet_hours,
         )
         self._events_by_id[event_id] = record
         self._dedupe_index[key] = event_id
@@ -352,7 +363,7 @@ class Proactive2Service:
         return matches[0]
 
     def dispatch_event(self, scope: str, event_id: str, *, now: datetime) -> ApnsDispatchResult | None:
-        """Dispatch a single due event via APNs (respecting fail-closed switches & dry-run)."""
+        """Dispatch a single due event via APNs (re-checking latest prefs, quiet hours, backoff & caps)."""
         self.switches.require_enabled(scope)
         ev = self._events_by_id.get(event_id)
         if ev is None or ev.scope != scope or ev.erased_at is not None:
@@ -365,18 +376,61 @@ class Proactive2Service:
                 ev.state = 'EXPIRED'
             return None
 
-        if ev.state == 'SUPPRESSED_QUIET' and now_bj >= ev.scheduled_at:
+        # Respect scheduled wake-up for quiet-deferred and retry-backoff events
+        if ev.state in ('SUPPRESSED_QUIET', 'FAILED_RETRYABLE'):
+            if now_bj < ev.scheduled_at:
+                return None
             assert_valid_transition(ev.state, 'DISPATCH_PENDING')
             ev.state = 'DISPATCH_PENDING'
 
-        if ev.state not in ('DISPATCH_PENDING', 'FAILED_RETRYABLE'):
+        if ev.state != 'DISPATCH_PENDING':
             return None
 
-        if ev.state == 'FAILED_RETRYABLE':
-            assert_valid_transition(ev.state, 'DISPATCH_PENDING')
-            ev.state = 'DISPATCH_PENDING'
-
         if ev.delivery_channel == 'in_app_only':
+            assert_valid_transition(ev.state, 'DISPATCHED')
+            ev.state = 'DISPATCHED'
+            ev.dispatched_at = now_bj
+            return None
+
+        # Re-evaluate latest user preferences, mute state, quiet hours & caps right before APNs dispatch
+        prefs = self.get_preferences(scope)
+        history = self._history_for_scope(scope, exclude_event_id=ev.event_id)
+        recheck = evaluate_delivery_gate(
+            scenario_id=ev.scenario_id,
+            priority=ev.priority,
+            dedupe_key=ev.dedupe_key,
+            requested_channel=ev.delivery_channel,
+            now=now_bj,
+            expires_at=ev.expires_at,
+            prefs=prefs,
+            history=history,
+            bypass_quiet_override=ev.bypass_quiet_hours,
+        )
+        if recheck.state == 'SUPPRESSED_MUTED':
+            assert_valid_transition(ev.state, 'SUPPRESSED_MUTED')
+            ev.state = 'SUPPRESSED_MUTED'
+            ev.reason = recheck.reason
+            return None
+        if recheck.state == 'SUPPRESSED_QUIET':
+            assert_valid_transition(ev.state, 'SUPPRESSED_QUIET')
+            ev.state = 'SUPPRESSED_QUIET'
+            ev.scheduled_at = recheck.scheduled_at
+            ev.reason = recheck.reason
+            return None
+        if recheck.state == 'SUPPRESSED_CAP':
+            assert_valid_transition(ev.state, 'SUPPRESSED_CAP')
+            ev.state = 'SUPPRESSED_CAP'
+            ev.reason = recheck.reason
+            return None
+        if recheck.state == 'EXPIRED':
+            assert_valid_transition(ev.state, 'EXPIRED')
+            ev.state = 'EXPIRED'
+            ev.reason = recheck.reason
+            return None
+        if recheck.delivery_channel == 'in_app_only':
+            # User paused pushes, revoked remote opt-in, or switched scenario to inApp after enqueueing
+            ev.delivery_channel = 'in_app_only'
+            ev.reason = recheck.reason
             assert_valid_transition(ev.state, 'DISPATCHED')
             ev.state = 'DISPATCHED'
             ev.dispatched_at = now_bj

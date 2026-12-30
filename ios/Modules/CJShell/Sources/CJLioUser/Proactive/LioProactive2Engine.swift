@@ -1,5 +1,8 @@
 import Foundation
 import Observation
+#if canImport(AlarmKit) && os(iOS)
+import AlarmKit
+#endif
 
 // MARK: - Verified Official-Only Venue Catalog (ADR-0018 Zero Commission)
 
@@ -87,6 +90,12 @@ public enum LioProactive2AlarmCapability: Equatable, Sendable {
     case legacyOSBelow26
 }
 
+public enum LioProactive2AlarmKitAuthState: Equatable, Sendable {
+    case authorized
+    case denied
+    case notDetermined
+}
+
 public struct LioProactive2ScheduledAlarmPlan: Equatable, Sendable {
     public let alarmID: String
     public let dedupeKey: String
@@ -104,6 +113,39 @@ public struct LioProactive2ScheduledAlarmPlan: Equatable, Sendable {
 
 public enum LioProactive2Alarm15mAdapter {
     public static let defaultTicketDropLeadMinutes = 15
+    public static let usageDescriptionKey = "NSAlarmKitUsageDescription"
+
+    /// Deterministic scenario prefix used in every scheduled alarm identifier so `muteKind` cancels cleanly.
+    public static func alarmPrefix(for scenario: LioProactive2ScenarioID) -> String {
+        "g2c.proactive2.\(scenario.rawValue.lowercased())."
+    }
+
+    /// Detects runtime AlarmKit capability against Info.plist `NSAlarmKitUsageDescription`, OS version (>= iOS 26),
+    /// and authorization state, gracefully degrading to `.timeSensitiveNotificationFallback` whenever unavailable.
+    public static func detectRuntimeCapability(
+        infoDictionary: [String: Any]? = Bundle.main.infoDictionary,
+        authorizationState: LioProactive2AlarmKitAuthState? = nil
+    ) -> LioProactive2AlarmCapability {
+        let rawDesc = (infoDictionary?[usageDescriptionKey] as? String)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !rawDesc.isEmpty else {
+            return .missingUsageDescription
+        }
+        #if canImport(AlarmKit) && os(iOS)
+        if #available(iOS 26.0, *) {
+            switch authorizationState {
+            case .authorized:
+                return .alarmKitAuthorized
+            case .denied, .notDetermined, .none:
+                return .alarmKitDenied
+            }
+        } else {
+            return .legacyOSBelow26
+        }
+        #else
+        return .legacyOSBelow26
+        #endif
+    }
 
     public static func selectBackend(for capability: LioProactive2AlarmCapability) -> LioProactive2AlarmDeliveryBackend {
         switch capability {
@@ -152,7 +194,7 @@ public enum LioProactive2Alarm15mAdapter {
         let visitDayISO = String(format: "%04d-%02d-%02d", visitYear, visitMonth, visitDay)
         let dedupe = "booking_release_alarm15:\(venue.id):\(visitDayISO)"
         return LioProactive2ScheduledAlarmPlan(
-            alarmID: "g2c.proactive2.alarm15.\(venue.id).\(visitDayISO)",
+            alarmID: "\(alarmPrefix(for: .s03TicketDropAlarm15m))alarm15.\(venue.id).\(visitDayISO)",
             dedupeKey: dedupe,
             scenario: .s03TicketDropAlarm15m,
             backend: selectBackend(for: capability),
@@ -195,7 +237,7 @@ public enum LioProactive2Alarm15mAdapter {
         guard fireDate > now else { return nil }
         let depDay = LioBeijingAlarmClock.formatDay(departureDate)
         return LioProactive2ScheduledAlarmPlan(
-            alarmID: "g2c.proactive2.taxrefund.\(depDay)",
+            alarmID: "\(alarmPrefix(for: .s09DepartureTaxRefund12h))taxrefund.\(depDay)",
             dedupeKey: "tax_refund_exit_12h:\(depDay)",
             scenario: .s09DepartureTaxRefund12h,
             backend: selectBackend(for: capability),
@@ -226,7 +268,7 @@ public enum LioProactive2Alarm15mAdapter {
             ? selectBackend(for: capability)
             : .timeSensitiveNotificationFallback
         return LioProactive2ScheduledAlarmPlan(
-            alarmID: "g2c.proactive2.transit240h.\(dayKey).\(hoursBefore)h",
+            alarmID: "\(alarmPrefix(for: .s05Transit240hExit))transit240h.\(dayKey).\(hoursBefore)h",
             dedupeKey: "transit240h_exit:\(dayKey):\(hoursBefore)h",
             scenario: .s05Transit240hExit,
             backend: backend,
@@ -251,6 +293,7 @@ public final class LioProactive2OfflineCaptiveCoordinator {
     public private(set) var isProbeInFlight = false
     public private(set) var lastFailureReason: LioCaptiveFailureReason?
     public private(set) var probeCount = 0
+    private var stateGeneration: UInt64 = 0
 
     public init(initialState: LioConnectivityState = .online) {
         self.breaker = LioCaptivePortalBreaker(initialState: initialState)
@@ -261,6 +304,7 @@ public final class LioProactive2OfflineCaptiveCoordinator {
     }
 
     public func handleSystemPathChange(satisfied: Bool, at now: Date = .now) {
+        stateGeneration &+= 1
         let next = breaker.applySystemPath(satisfied: satisfied, at: now)
         if case .captiveOrDegraded(let reason) = next {
             lastFailureReason = reason
@@ -269,8 +313,8 @@ public final class LioProactive2OfflineCaptiveCoordinator {
         }
     }
 
-    /// Runs a bounded 1.8s probe with re-entry and exponential-backoff protection.
-    /// Cancellation never trips the circuit breaker.
+    /// Runs a bounded 1.8s probe with re-entry, generation staleness, and exponential-backoff protection.
+    /// If the OS path transitions to `.offline` (or changes generation) while suspended, stale probe results are discarded.
     @discardableResult
     public func runAutomaticProbeIfAllowed(
         at now: Date = .now,
@@ -284,6 +328,7 @@ public final class LioProactive2OfflineCaptiveCoordinator {
         guard !isProbeInFlight, breaker.canProbe(at: now, force: force) else {
             return breaker.state
         }
+        let capturedGeneration = stateGeneration
         isProbeInFlight = true
         probeCount += 1
         defer { isProbeInFlight = false }
@@ -293,6 +338,10 @@ public final class LioProactive2OfflineCaptiveCoordinator {
             probe: probe,
             sleep: sleep
         )
+        // Guard against stale results overwriting a newer `.offline` or path transition that occurred mid-probe.
+        guard stateGeneration == capturedGeneration, breaker.state != .offline else {
+            return breaker.state
+        }
         switch result {
         case .outcome(let outcome):
             let state = breaker.applyProbeOutcome(outcome, at: now)
@@ -442,6 +491,7 @@ public enum LioProactive2ShowCardFactory {
 public final class LioProactive2Store {
     public static let dailyHardCapAll = 6
     public static let dailyCapP2P3 = 4
+    public static let dailyCapP3 = 1
     public static let negativeFeedbackThreshold = 2
     public static let negativeFeedbackCooldownSeconds: TimeInterval = 72 * 3600
 
@@ -453,6 +503,7 @@ public final class LioProactive2Store {
     public private(set) var activeMicroStates: [LioProactive2MicroState] = [.idle]
     public private(set) var cards: [LioProactive2ActionCardModel] = []
     public private(set) var scheduledAlarmIDs: Set<String> = []
+    public private(set) var scheduledAlarmScenarios: [String: LioProactive2ScenarioID] = [:]
     public private(set) var registeredPushTokenIDs: Set<String> = []
     public private(set) var dismissCounts: [LioProactive2ScenarioID: Int] = [:]
     public private(set) var cooldownUntilByScenario: [LioProactive2ScenarioID: Date] = [:]
@@ -482,23 +533,39 @@ public final class LioProactive2Store {
         return minute >= start || minute < end
     }
 
-    public func canDeliverPush(for scenario: LioProactive2ScenarioID, at now: Date) -> Bool {
+    public func canDeliverPush(
+        for scenario: LioProactive2ScenarioID,
+        at now: Date,
+        isLiveActivityPush: Bool = false
+    ) -> Bool {
         guard preferences.featureEnabled, !preferences.allPushPaused else { return false }
+        if isLiveActivityPush {
+            guard preferences.liveActivityPushEnabled else { return false }
+        } else {
+            guard preferences.remotePushEnabled else { return false }
+        }
         guard preferences.level(for: scenario) == .inAppAndNotify else { return false }
         if let until = cooldownUntilByScenario[scenario], now < until {
             return false
         }
-        if !scenario.bypassesQuietHoursByDefault && isInQuietHours(at: now) {
+        if scenario.priority != .p0 && !scenario.bypassesQuietHoursByDefault && isInQuietHours(at: now) {
             return false
         }
         let todayKey = LioBeijingAlarmClock.formatDay(now)
         let todayRecords = dispatchedTimestampsToday.filter { LioBeijingAlarmClock.formatDay($0.1) == todayKey }
-        if todayRecords.count >= Self.dailyHardCapAll { return false }
+        if scenario.priority != .p0 && todayRecords.count >= Self.dailyHardCapAll {
+            return false
+        }
         if scenario.priority == .p2 || scenario.priority == .p3 {
             let p23Count = todayRecords.filter { $0.0 == .p2 || $0.0 == .p3 }.count
             if p23Count >= Self.dailyCapP2P3 { return false }
+            if scenario.priority == .p3 {
+                let p3Count = todayRecords.filter { $0.0 == .p3 }.count
+                if p3Count >= Self.dailyCapP3 { return false }
+            }
+            // Rolling 60-minute window spans midnight cleanly across all recorded timestamps.
             let oneHourAgo = now.addingTimeInterval(-3600)
-            if todayRecords.contains(where: { ($0.0 == .p2 || $0.0 == .p3) && $0.1 > oneHourAgo }) {
+            if dispatchedTimestampsToday.contains(where: { ($0.0 == .p2 || $0.0 == .p3) && $0.1 > oneHourAgo && $0.1 <= now }) {
                 return false
             }
         }
@@ -520,12 +587,21 @@ public final class LioProactive2Store {
         }
     }
 
-    /// Two-tap unsubscribe: mutes scenario, removes active card, cancels scheduled alarm IDs, updates muted header.
+    /// Two-tap unsubscribe: mutes scenario, removes active card, cancels all alarms mapped to this scenario, updates muted header.
     @discardableResult
     public func muteKind(_ scenario: LioProactive2ScenarioID) -> String {
         preferences.mute(scenario)
         cards.removeAll { $0.scenario == scenario }
-        scheduledAlarmIDs = scheduledAlarmIDs.filter { !$0.contains(scenario.rawValue.lowercased()) }
+        let prefix = LioProactive2Alarm15mAdapter.alarmPrefix(for: scenario)
+        let toRemove = scheduledAlarmIDs.filter { id in
+            scheduledAlarmScenarios[id] == scenario
+                || id.hasPrefix(prefix)
+                || id.lowercased().contains(".\(scenario.rawValue.lowercased()).")
+        }
+        for id in toRemove {
+            scheduledAlarmIDs.remove(id)
+            scheduledAlarmScenarios.removeValue(forKey: id)
+        }
         return preferences.mutedHeaderValue
     }
 
@@ -534,15 +610,27 @@ public final class LioProactive2Store {
         registeredPushTokenIDs.insert(tokenID)
     }
 
-    public func trackScheduledAlarmID(_ alarmID: String) {
+    public func trackScheduledAlarmID(_ alarmID: String, scenario: LioProactive2ScenarioID? = nil) {
         guard !alarmID.isEmpty else { return }
         scheduledAlarmIDs.insert(alarmID)
+        if let scenario {
+            scheduledAlarmScenarios[alarmID] = scenario
+        } else if let inferred = LioProactive2ScenarioID.allCases.first(where: {
+            alarmID.hasPrefix(LioProactive2Alarm15mAdapter.alarmPrefix(for: $0))
+        }) {
+            scheduledAlarmScenarios[alarmID] = inferred
+        }
+    }
+
+    public func trackScheduledAlarm(_ plan: LioProactive2ScheduledAlarmPlan) {
+        trackScheduledAlarmID(plan.alarmID, scenario: plan.scenario)
     }
 
     /// Four-step atomic sign-out / account-deletion purge (spec §5.2).
     public func handleSignOut() {
         registeredPushTokenIDs.removeAll()
         scheduledAlarmIDs.removeAll()
+        scheduledAlarmScenarios.removeAll()
         cards.removeAll()
         dismissCounts.removeAll()
         cooldownUntilByScenario.removeAll()
@@ -600,8 +688,8 @@ public final class LioProactive2Store {
                 offlineReady: true,
                 tripDiffPreview: LioProactive2TripDiffPreview(
                     scenario: .s02WeatherIndoorSwap,
-                    originalStopTitle: "Temple of Heaven Park",
-                    proposedStopTitle: "National Museum of China",
+                    originalStopTitle: LioProactive2Localization.s02SampleOutdoorStop.text(lang),
+                    proposedStopTitle: LioProactive2Localization.s02SampleIndoorStop.text(lang),
                     reasonSummary: LioProactive2Localization.title(for: scenario).text(lang),
                     requiresExplicitConfirmation: true
                 ),
@@ -637,11 +725,7 @@ public final class LioProactive2Store {
                 body: LioProactive2Localization.body(for: scenario).text(lang),
                 primaryActionTitle: LioProactive2Localization.primaryCTA(for: scenario).text(lang),
                 trustBadges: [zeroPII, offline],
-                checklistItems: [
-                    "1. Passport required (real-name postal rule)",
-                    "2. Keep suitcase unlocked for open-box inspection",
-                    "3. No power banks in air parcels · Zero room numbers"
-                ],
+                checklistItems: LioProactive2Localization.s04Checklist.map { $0.text(lang) },
                 deepLinkURL: scenario.deepLinkURL,
                 offlineReady: true,
                 showCard: LioProactive2ShowCardFactory.sfLuggageFrontDeskCard(language: lang),
@@ -658,12 +742,7 @@ public final class LioProactive2Store {
                 primaryActionTitle: LioProactive2Localization.primaryCTA(for: scenario).text(lang),
                 secondaryActionTitle: "NIA 12367",
                 trustBadges: [zeroPII, offline],
-                checklistItems: [
-                    "1. Original physical passport & immigration stamp date",
-                    "2. Confirmed onward flight to third country/region",
-                    "3. Stayed within permitted port/province zones",
-                    "4. Arrive at international port >= 3h early"
-                ],
+                checklistItems: LioProactive2Localization.s05Checklist.map { $0.text(lang) },
                 deepLinkURL: scenario.deepLinkURL,
                 officialURL: URL(string: "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html"),
                 offlineReady: true,
@@ -674,7 +753,7 @@ public final class LioProactive2Store {
             let gateCloseEpoch = now.addingTimeInterval(40 * 60).timeIntervalSince1970
             var subtitleParts: [String] = []
             if let safeGate = LioProactive2HSRLiveActivityState.sanitizedGateCode(hsrGateCode) {
-                subtitleParts.append("Gate \(safeGate)")
+                subtitleParts.append("\(LioProactive2Localization.hsrGatePrefix.text(lang)) \(safeGate)")
             }
             if let color = hsrPlatformColor {
                 subtitleParts.append(LioProactive2Localization.platformColorLabel(color).text(lang))
@@ -682,7 +761,7 @@ public final class LioProactive2Store {
             subtitleParts.append(LioProactive2Localization.manualLaneShortLockScreen.text(lang))
             let hsrState = LioProactive2HSRLiveActivityState(
                 kind: .transitCountdown,
-                primaryTitle: "\(hsrTrainCode) · Gate closes -5m",
+                primaryTitle: "\(hsrTrainCode) · \(LioProactive2Localization.hsrGateClosesShort.text(lang))",
                 secondarySubtitle: subtitleParts.joined(separator: " · "),
                 transitCode: hsrTrainCode,
                 progress: 0.25,
@@ -767,12 +846,7 @@ public final class LioProactive2Store {
                 body: LioProactive2Localization.body(for: scenario).text(lang),
                 primaryActionTitle: LioProactive2Localization.primaryCTA(for: scenario).text(lang),
                 trustBadges: [zeroPII, offline],
-                checklistItems: [
-                    "1. Pack checked tax-free items at the top (keep sealed)",
-                    "2. Est. net refund (~9%): \(estNetText) (Customs decides final)",
-                    "3. Close 28-day instant-refund card pre-authorization",
-                    "4. Arrive 30-60m early: Landside Customs -> Bag Drop -> Airside Counter"
-                ],
+                checklistItems: LioProactive2Localization.s09Checklist(estimatedNetText: estNetText, language: lang),
                 deepLinkURL: scenario.deepLinkURL,
                 offlineReady: true,
                 showCard: LioProactive2ShowCardFactory.customsTaxRefundCard(language: lang),
@@ -782,6 +856,7 @@ public final class LioProactive2Store {
         case .s10LandingFirstHour:
             let feeCalc = LioForeignCardFeeCalculator.calculate(amountCNY: foreignCardSampleCNY)
             let feeText = LioForeignCardFeeCalculator.formatCNY(fen: feeCalc.singleChargeFeeFen)
+            let amountText = LioForeignCardFeeCalculator.formatCNY(fen: feeCalc.amountFen)
             return LioProactive2ActionCardModel(
                 id: "card.S10",
                 scenario: scenario,
@@ -794,7 +869,12 @@ public final class LioProactive2Store {
                     accommodationChoice == .hotel
                         ? LioProactive2Localization.hotelAutoRegisteredNote.text(lang)
                         : LioProactive2Localization.homestay24hRequiredNote.text(lang),
-                    "¥200 rule example (\(LioForeignCardFeeCalculator.formatCNY(fen: feeCalc.amountFen))): 3% single-charge fee = \(feeText) -> split into \(feeCalc.splitCount)x <= ¥200 saves \(feeText)"
+                    LioProactive2Localization.s10FeeExampleLine(
+                        amountText: amountText,
+                        feeText: feeText,
+                        splitCount: feeCalc.splitCount,
+                        language: lang
+                    )
                 ],
                 deepLinkURL: scenario.deepLinkURL,
                 officialURL: URL(string: "https://s.nia.gov.cn"),

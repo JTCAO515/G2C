@@ -23,6 +23,20 @@ public struct LioProactive2HSRIslandPreview: View {
                     .foregroundStyle(LioTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: LioTheme.Spacing.xs)
+                if let targetEpoch = state.countdownTargetEpoch {
+                    let targetDate = Date(timeIntervalSince1970: targetEpoch)
+                    let now = Date()
+                    if targetDate > now {
+                        let urgent = targetDate.timeIntervalSince(now) <= 10 * 60
+                        Text(timerInterval: now...targetDate, countsDown: true)
+                            .font(.subheadline.monospacedDigit().weight(.bold))
+                            .foregroundStyle(urgent ? LioTheme.vermilion : LioTheme.porcelain)
+                    } else if !state.countdownLabel.isEmpty {
+                        Text(state.countdownLabel)
+                            .font(.subheadline.monospacedDigit().weight(.semibold))
+                            .foregroundStyle(LioTheme.inkSecondary)
+                    }
+                }
                 if let gate = state.gateCode {
                     Text(gate)
                         .font(.subheadline.weight(.semibold))
@@ -37,8 +51,8 @@ public struct LioProactive2HSRIslandPreview: View {
                 let palette = LioProactive2PlatformBadgePalette.palette(for: color)
                 HStack(spacing: LioTheme.Spacing.xs) {
                     Circle()
-                        .fill(palette.backgroundColor)
-                        .frame(width: 10, height: 10)
+                        .fill(palette.foregroundColor)
+                        .frame(width: 8, height: 8)
                     Text(LioProactive2Localization.platformColorLabel(color).text(language))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(palette.foregroundColor)

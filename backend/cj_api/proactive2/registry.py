@@ -785,6 +785,81 @@ SCENARIO_REGISTRY: Mapping[ScenarioID, ScenarioDefinition] = MappingProxyType({
 })
 
 
+HSR_GATE_CLOSES_I18N: Mapping[str, str] = _i18n(
+    zh='发车前5分钟停检',
+    en='Gate closes -5m',
+    fr='Fermeture -5 min',
+    ja='発車5分前締切',
+    ru='Закрытие -5 мин',
+    es='Cierra -5 min',
+    ko='출발 5분 전 마감',
+    de='Gate zu -5 Min.',
+)
+
+HSR_GATE_LABEL_I18N: Mapping[str, str] = _i18n(
+    zh='检票口',
+    en='Gate',
+    fr='Porte',
+    ja='改札口',
+    ru='Выход',
+    es='Puerta',
+    ko='개찰구',
+    de='Gate',
+)
+
+HSR_PLATFORM_COLOR_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
+    'green': _i18n(zh='绿色地标', en='Green marker', fr='Repère vert', ja='緑の乗車位置', ru='Зелёная разметка', es='Marca verde', ko='초록색 표지', de='Grüne Markierung'),
+    'blue': _i18n(zh='蓝色地标', en='Blue marker', fr='Repère bleu', ja='青の乗車位置', ru='Синяя разметка', es='Marca azul', ko='파란색 표지', de='Blaue Markierung'),
+    'yellow': _i18n(zh='黄色地标', en='Yellow marker', fr='Repère jaune', ja='黄の乗車位置', ru='Жёлтая разметка', es='Marca amarilla', ko='노란색 표지', de='Gelbe Markierung'),
+    'purple': _i18n(zh='紫色地标', en='Purple marker', fr='Repère violet', ja='紫の乗車位置', ru='Фиолетовая разметка', es='Marca morada', ko='보라색 표지', de='Violette Markierung'),
+    'orange': _i18n(zh='橙色地标', en='Orange marker', fr='Repère orange', ja='橙の乗車位置', ru='Оранжевая разметка', es='Marca naranja', ko='주황색 표지', de='Orange Markierung'),
+})
+
+HSR_CHECK_LED_I18N: Mapping[str, str] = _i18n(
+    zh='看站台LED色标',
+    en='Check LED color',
+    fr='Voir LED quai',
+    ja='ホームLED色確認',
+    ru='См. цвет на табло',
+    es='Ver color LED',
+    ko='승강장 LED 색상',
+    de='LED-Farbe prüfen',
+)
+
+HSR_MANUAL_LANE_I18N: Mapping[str, str] = _i18n(
+    zh='最右侧人工通道',
+    en='Manual lane',
+    fr='Voie manuelle',
+    ja='右端有人通路',
+    ru='Ручной проход',
+    es='Carril manual',
+    ko='유인 통로',
+    de='Manueller Durchgang',
+)
+
+
+def format_hsr_live_activity_copy(
+    *,
+    train_code: str,
+    gate_code: str | None,
+    platform_color: str | None,
+    locale: str,
+) -> tuple[str, str]:
+    """Return 8-language Zero-PII `(primaryTitle, secondarySubtitle)` for S06 Live Activity."""
+    loc = normalize_proactive_locale(locale)
+    primary = f'{train_code} · {HSR_GATE_CLOSES_I18N[loc]}'[:48]
+    parts: list[str] = []
+    if gate_code:
+        parts.append(f'{HSR_GATE_LABEL_I18N[loc]} {gate_code}')
+    if platform_color and platform_color in HSR_PLATFORM_COLOR_I18N:
+        parts.append(HSR_PLATFORM_COLOR_I18N[platform_color][loc])
+    else:
+        parts.append(HSR_CHECK_LED_I18N[loc])
+    parts.append(HSR_MANUAL_LANE_I18N[loc])
+    secondary = ' · '.join(parts)[:64]
+    return primary, secondary
+
+
 @lru_cache(maxsize=1)
 def load_verified_attraction_rules() -> tuple[dict[str, Any], ...]:
     """Load the 49 verified attraction booking rules from `cj_fact`."""

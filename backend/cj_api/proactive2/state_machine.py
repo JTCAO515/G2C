@@ -54,7 +54,10 @@ VALID_STATE_TRANSITIONS: Mapping[EventState, frozenset[EventState]] = {
     'SUPPRESSED_QUIET': frozenset(('DISPATCH_PENDING', 'EXPIRED', 'SUPPRESSED_MUTED')),
     'SUPPRESSED_MUTED': frozenset(),
     'SUPPRESSED_CAP': frozenset(('EXPIRED',)),
-    'DISPATCH_PENDING': frozenset(('DISPATCHED', 'FAILED_RETRYABLE', 'DEAD_LETTER', 'EXPIRED', 'SUPPRESSED_MUTED')),
+    'DISPATCH_PENDING': frozenset((
+        'DISPATCHED', 'FAILED_RETRYABLE', 'DEAD_LETTER', 'EXPIRED',
+        'SUPPRESSED_MUTED', 'SUPPRESSED_QUIET', 'SUPPRESSED_CAP',
+    )),
     'FAILED_RETRYABLE': frozenset(('DISPATCH_PENDING', 'DEAD_LETTER', 'EXPIRED')),
     'DISPATCHED': frozenset(('ACTIONED', 'DISMISSED', 'EXPIRED')),
     'DEAD_LETTER': frozenset(),
@@ -252,6 +255,7 @@ class DispatchHistoryRecord:
     priority: PriorityLevel
     dedupe_key: str
     dispatched_at: datetime
+    delivery_channel: DeliveryChannel = 'apns_alert'
     feedback_action: Literal['actioned', 'dismissed', 'muted_kind'] | None = None
     feedback_at: datetime | None = None
 
@@ -305,7 +309,7 @@ def evaluate_delivery_gate(
         if not prefs.allows_remote_push(scenario_id):
             return GateDecision(state='DISPATCH_PENDING', delivery_channel='in_app_only', scheduled_at=now_bj, reason='remote_push_not_opted_in')
 
-    # 2. Negative feedback 72h cooldown for P2/P3
+    # 2. Negative feedback 72h cooldown for P2/P3 (breaks on any non-dismissed record, including None)
     suggest_downgrade = False
     if priority in ('P2', 'P3'):
         same_scenario = sorted(
@@ -320,7 +324,7 @@ def evaluate_delivery_gate(
                 consecutive_dismisses += 1
                 if latest_dismiss_at is None:
                     latest_dismiss_at = ensure_beijing_dt(rec.feedback_at or rec.dispatched_at)
-            elif rec.feedback_action == 'actioned':
+            else:
                 break
         if consecutive_dismisses >= NEGATIVE_FEEDBACK_DISMISS_THRESHOLD and latest_dismiss_at is not None:
             cooldown_until = latest_dismiss_at + timedelta(hours=NEGATIVE_FEEDBACK_COOLDOWN_HOURS)
@@ -354,10 +358,11 @@ def evaluate_delivery_gate(
             suggest_in_app_downgrade=suggest_downgrade,
         )
 
-    # 4. Daily & rolling 60m frequency caps (Beijing calendar day)
+    # 4. Daily & rolling 60m frequency caps (remote push channels only; P0 crisis exempt from daily cap)
+    remote_history = [r for r in history if r.delivery_channel != 'in_app_only']
     today_bj = now_bj.date()
-    today_pushes = [r for r in history if ensure_beijing_dt(r.dispatched_at).date() == today_bj]
-    if len(today_pushes) >= DAILY_HARD_CAP_ALL:
+    today_pushes = [r for r in remote_history if ensure_beijing_dt(r.dispatched_at).date() == today_bj]
+    if priority != 'P0' and len(today_pushes) >= DAILY_HARD_CAP_ALL:
         return GateDecision(
             state='SUPPRESSED_CAP',
             delivery_channel='in_app_only',
@@ -388,7 +393,7 @@ def evaluate_delivery_gate(
                 )
         one_hour_ago = now_bj - timedelta(minutes=60)
         recent_p23 = [
-            r for r in history
+            r for r in remote_history
             if r.priority in ('P2', 'P3') and ensure_beijing_dt(r.dispatched_at) > one_hour_ago
         ]
         if len(recent_p23) >= HOURLY_CAP_P2_P3:

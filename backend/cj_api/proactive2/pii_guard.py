@@ -100,15 +100,40 @@ _FORBIDDEN_ESIM_COMPLIANCE_RE = re.compile(
 )
 
 _DASH_CHARS = frozenset('\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe58\ufe63\uff0d')
+_INVISIBLE_CHARS = frozenset('\u034f\u00ad\u115f\u1160\u17b4\u17b5\u180e\u200b\u200c\u200d\u200e\u200f\u2060\u2061\u2062\u2063\u2064\ufeff')
 _HOMOGLYPH_TABLE = str.maketrans({
-    '\u0410': 'A', '\u0430': 'a',  # Cyrillic A/a
-    '\u0412': 'B', '\u0415': 'E', '\u0435': 'e',
-    '\u041a': 'K', '\u043a': 'k', '\u041c': 'M',
-    '\u041d': 'H', '\u041e': 'O', '\u043e': 'o',
-    '\u0420': 'P', '\u0440': 'p', '\u0421': 'C', '\u0441': 'c',
-    '\u0422': 'T', '\u0425': 'X', '\u0445': 'x',
-    '\u0391': 'A', '\u0392': 'B', '\u0395': 'E', '\u039f': 'O',
-    '\u03a1': 'P', '\u03a4': 'T', '\u03a7': 'X',
+    # Cyrillic uppercase & lowercase lookalikes
+    '\u0410': 'A', '\u0430': 'a',
+    '\u0412': 'B', '\u0432': 'b',
+    '\u0421': 'C', '\u0441': 'c',
+    '\u0415': 'E', '\u0435': 'e',
+    '\u0401': 'E', '\u0451': 'e',
+    '\u041d': 'H', '\u043d': 'h',
+    '\u0406': 'I', '\u0456': 'i',
+    '\u0408': 'J', '\u0458': 'j',
+    '\u041a': 'K', '\u043a': 'k',
+    '\u041c': 'M', '\u043c': 'm',
+    '\u041e': 'O', '\u043e': 'o',
+    '\u0420': 'P', '\u0440': 'p',
+    '\u0405': 'S', '\u0455': 's',
+    '\u0422': 'T', '\u0442': 't',
+    '\u0423': 'Y', '\u0443': 'y',
+    '\u0425': 'X', '\u0445': 'x',
+    # Greek uppercase & lowercase lookalikes
+    '\u0391': 'A', '\u03b1': 'a',
+    '\u0392': 'B', '\u03b2': 'b',
+    '\u0395': 'E', '\u03b5': 'e',
+    '\u0396': 'Z', '\u03b6': 'z',
+    '\u0397': 'H', '\u03b7': 'n',
+    '\u0399': 'I', '\u03b9': 'i',
+    '\u039a': 'K', '\u03ba': 'k',
+    '\u039c': 'M', '\u03bc': 'm',
+    '\u039d': 'N', '\u03bd': 'v',
+    '\u039f': 'O', '\u03bf': 'o',
+    '\u03a1': 'P', '\u03c1': 'p',
+    '\u03a4': 'T', '\u03c4': 't',
+    '\u03a5': 'Y', '\u03c5': 'u',
+    '\u03a7': 'X', '\u03c7': 'x',
 })
 
 _SAFE_PROACTIVE_ID_KEYS = frozenset((
@@ -154,19 +179,36 @@ def generate_activity_id(kind_tag: str = 'hsr') -> str:
     return generate_safe_opaque_id(f'la_{tag}', nbytes=8)
 
 
+def _is_variation_selector(ch: str) -> bool:
+    cp = ord(ch)
+    return (0xFE00 <= cp <= 0xFE0F) or (0xE0100 <= cp <= 0xE01EF)
+
+
 def _normalize_variants(raw: str) -> tuple[str, ...]:
     stripped = ''.join(
         ' ' if ch in '\r\n\t' else ch
         for ch in raw
-        if unicodedata.category(ch) not in ('Cf', 'Cc') or ch in '\r\n\t'
+        if (
+            ch not in _INVISIBLE_CHARS
+            and not _is_variation_selector(ch)
+            and (unicodedata.category(ch) not in ('Cf', 'Cc') or ch in '\r\n\t')
+        )
     ).strip()
     if not stripped:
         return ()
     nfkc = ''.join('-' if ch in _DASH_CHARS else ch for ch in unicodedata.normalize('NFKC', stripped))
-    folded = nfkc.translate(_HOMOGLYPH_TABLE)
-    compact = folded.replace(' ', '')
+    # Strip combining marks (Mn, including diacritics/combining joiners) via NFD -> NFC
+    no_marks = unicodedata.normalize(
+        'NFC',
+        ''.join(
+            ch for ch in unicodedata.normalize('NFD', nfkc)
+            if unicodedata.category(ch) != 'Mn' and ch not in _INVISIBLE_CHARS and not _is_variation_selector(ch)
+        ),
+    )
+    folded = no_marks.translate(_HOMOGLYPH_TABLE)
+    compact = re.sub(r'\s+', '', folded)
     seen: list[str] = []
-    for candidate in (stripped, nfkc, folded, compact):
+    for candidate in (stripped, nfkc, no_marks, folded, compact):
         if candidate and candidate not in seen:
             seen.append(candidate)
     return tuple(seen)
@@ -215,20 +257,23 @@ def assert_zero_pii_payload(value: Any, *, context: str = 'proactive_payload') -
     if isinstance(value, Mapping):
         for key, item in value.items():
             key_str = str(key).strip()
-            snake = normalize_key_snake(key_str)
-            lower = key_str.lower()
-            if (
-                is_dob_key(key_str)
-                or _ROOM_KEY_RE.search(key_str)
-                or _ROOM_KEY_RE.search(snake)
-                or _EXTRA_FORBIDDEN_KEY_RE.search(lower)
-                or _EXTRA_FORBIDDEN_KEY_RE.search(snake)
-            ):
-                raise Proactive2PrivacyError(f'forbidden PII key in {context}: {lower}')
-            try:
-                assert_no_sensitive_data({key_str: ''}, context=context)
-            except SensitiveDataError as exc:
-                raise Proactive2PrivacyError(str(exc)) from exc
+            key_variants = _normalize_variants(key_str) or (key_str,)
+            lower = key_variants[-1].lower()
+            for kv in key_variants:
+                snake = normalize_key_snake(kv)
+                kv_lower = kv.lower()
+                if (
+                    is_dob_key(kv)
+                    or _ROOM_KEY_RE.search(kv)
+                    or _ROOM_KEY_RE.search(snake)
+                    or _EXTRA_FORBIDDEN_KEY_RE.search(kv_lower)
+                    or _EXTRA_FORBIDDEN_KEY_RE.search(snake)
+                ):
+                    raise Proactive2PrivacyError(f'forbidden PII key in {context}: {kv_lower}')
+                try:
+                    assert_no_sensitive_data({kv: ''}, context=context)
+                except SensitiveDataError as exc:
+                    raise Proactive2PrivacyError(str(exc)) from exc
             if (
                 lower in _SAFE_PROACTIVE_ID_KEYS
                 and isinstance(item, str)
@@ -244,13 +289,14 @@ def assert_zero_pii_payload(value: Any, *, context: str = 'proactive_payload') -
 
 
 def assert_compliant_copy(text: str, *, context: str = 'proactive_copy') -> None:
-    """Reject forbidden eSIM/VPN/GFW wording or medical dosage advice."""
-    if not isinstance(text, str):
+    """Reject forbidden eSIM/VPN/GFW wording or medical dosage advice (full NFKC/homoglyph normalized)."""
+    if not isinstance(text, str) or not text:
         return
-    if _FORBIDDEN_ESIM_COMPLIANCE_RE.search(text):
-        raise Proactive2ComplianceError(f'forbidden connectivity wording in {context}')
-    if _ALLERGY_MEDICAL_RE.search(text):
-        raise Proactive2ComplianceError(f'forbidden medical/dosage wording in {context}')
+    for variant in _normalize_variants(text):
+        if _FORBIDDEN_ESIM_COMPLIANCE_RE.search(variant):
+            raise Proactive2ComplianceError(f'forbidden connectivity wording in {context}')
+        if _ALLERGY_MEDICAL_RE.search(variant):
+            raise Proactive2ComplianceError(f'forbidden medical/dosage wording in {context}')
 
 
 def validate_deep_link(raw: str) -> str:

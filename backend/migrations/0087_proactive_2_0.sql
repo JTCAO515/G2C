@@ -145,7 +145,9 @@ CREATE TABLE public.cj_proactive_advisories (
     title_en text NOT NULL CHECK (char_length(btrim(title_en)) BETWEEN 1 AND 200),
     summary_zh text NOT NULL CHECK (char_length(btrim(summary_zh)) BETWEEN 1 AND 1000),
     summary_en text NOT NULL CHECK (char_length(btrim(summary_en)) BETWEEN 1 AND 1000),
-    source_urls text[] NOT NULL CHECK (cardinality(source_urls) >= 1),
+    source_urls text[] NOT NULL CHECK (
+        pg_catalog.array_ndims(source_urls) = 1 AND cardinality(source_urls) >= 1
+    ),
     checked_on date NOT NULL,
     expires_on date NOT NULL CHECK (expires_on > checked_on),
     created_at timestamptz NOT NULL DEFAULT pg_catalog.clock_timestamp() CHECK (pg_catalog.isfinite(created_at))
@@ -206,6 +208,7 @@ CREATE FUNCTION public.cj_proactive_guard_event_payload() RETURNS trigger
     LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $$
 DECLARE
     bad_key text;
+    bad_val text;
 BEGIN
     IF TG_OP = 'UPDATE' AND OLD.erased_at IS NOT NULL THEN
         IF NEW.payload_json IS DISTINCT FROM '{}'::jsonb
@@ -217,7 +220,8 @@ BEGIN
         END IF;
     END IF;
 
-    -- Fail-closed Zero-PII check over top-level and nested object keys in payload_json.
+    -- Fail-closed Zero-PII check over top-level and nested object keys (camelCase + zero-width normalized)
+    -- and scalar string values (email / LPA / ICCID / CN mobile).
     WITH RECURSIVE nodes(val) AS (
         SELECT NEW.payload_json
         UNION ALL
@@ -233,21 +237,78 @@ BEGIN
             WHERE pg_catalog.jsonb_typeof(nodes.val) = 'array'
         ) sub
     ),
-    keys(k) AS (
-        SELECT lower(kv.key)
+    norm_keys(k) AS (
+        SELECT pg_catalog.lower(
+            pg_catalog.regexp_replace(
+                pg_catalog.regexp_replace(
+                    pg_catalog.regexp_replace(
+                        kv.key,
+                        '[[:space:][:cntrl:]\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u034F\u00AD]+',
+                        '',
+                        'g'
+                    ),
+                    '([A-Z]+)([A-Z][a-z])',
+                    '\1_\2',
+                    'g'
+                ),
+                '([a-z0-9])([A-Z])',
+                '\1_\2',
+                'g'
+            )
+        )
         FROM nodes
         CROSS JOIN LATERAL pg_catalog.jsonb_each(nodes.val) AS kv(key, value)
         WHERE pg_catalog.jsonb_typeof(nodes.val) = 'object'
     )
     SELECT k INTO bad_key
-    FROM keys
-    WHERE k ~ '(^|[_.-])(passport|passport_no|passport_number|national_id|id_number|card_number|credit_card|debit_card|pan|cvv2?|cvc2?|phone|mobile|email|room_no|room_number|hotel_room|guest_name|full_name|passenger_name|iccid|imsi|lpa|lpa_payload|confirmation_code|booking_ref|allergy|dosage_advice|seat_number|coach_number)($|[_.-])'
+    FROM norm_keys
+    WHERE k ~ '(^|[_.-])(passport|passport_no|passport_number|passport_id|national_id|id_number|card_number|credit_card|debit_card|pan|cvv2?|cvc2?|phone|mobile|tel|telephone|email|room_no|room_number|hotel_room|guest_name|full_name|passenger_name|real_name|dob|date_of_birth|birth_date|birthday|pnr|confirmation_code|booking_ref|iccid|imsi|lpa|lpa_payload|allergy|dosage_advice|prescription|private_note|seat_number|coach_number)($|[_.-])'
+       OR k ~ '(房号|房间号|客房号|护照号|身份证号|手机号|联系电话|银行卡号)'
     LIMIT 1;
 
     IF bad_key IS NOT NULL THEN
         RAISE EXCEPTION USING
             ERRCODE = '23514',
             MESSAGE = 'proactive event payload violates zero-PII key policy';
+    END IF;
+
+    WITH RECURSIVE nodes(val) AS (
+        SELECT NEW.payload_json
+        UNION ALL
+        SELECT elem
+        FROM nodes
+        CROSS JOIN LATERAL (
+            SELECT value AS elem
+            FROM pg_catalog.jsonb_each(nodes.val)
+            WHERE pg_catalog.jsonb_typeof(nodes.val) = 'object'
+            UNION ALL
+            SELECT value AS elem
+            FROM pg_catalog.jsonb_array_elements(nodes.val)
+            WHERE pg_catalog.jsonb_typeof(nodes.val) = 'array'
+        ) sub
+    ),
+    scalar_vals(v) AS (
+        SELECT pg_catalog.regexp_replace(
+            nodes.val #>> '{}',
+            '[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u034F\u00AD]+',
+            '',
+            'g'
+        )
+        FROM nodes
+        WHERE pg_catalog.jsonb_typeof(nodes.val) = 'string'
+    )
+    SELECT v INTO bad_val
+    FROM scalar_vals
+    WHERE v ~ '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+       OR v ~* '(^|[^A-Za-z0-9])LPA:1\$'
+       OR v ~ '(^|[^0-9])89[0-9]{16,18}([^0-9]|$)'
+       OR v ~ '(^|[^0-9])1[3-9][0-9][[:space:].-]?[0-9]{4}[[:space:].-]?[0-9]{4}([^0-9]|$)'
+    LIMIT 1;
+
+    IF bad_val IS NOT NULL THEN
+        RAISE EXCEPTION USING
+            ERRCODE = '23514',
+            MESSAGE = 'proactive event payload violates zero-PII value policy';
     END IF;
 
     RETURN NEW;
@@ -264,7 +325,9 @@ DECLARE
     u text;
 BEGIN
     FOREACH u IN ARRAY NEW.source_urls LOOP
-        IF u IS NULL OR u !~ '^https://[A-Za-z0-9.-]+(/.*)?$' THEN
+        IF u IS NULL
+           OR u ~ '[[:space:][:cntrl:]]'
+           OR u !~ '^https://([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,}(:[0-9]{1,5})?(/[^[:space:][:cntrl:]]*)?$' THEN
             RAISE EXCEPTION USING
                 ERRCODE = '23514',
                 MESSAGE = 'proactive advisory source_urls must contain valid https:// URLs';
@@ -433,7 +496,7 @@ GRANT UPDATE (payload_json, apns_id, erased_at, updated_at) ON public.cj_proacti
 CREATE POLICY proactive_advisories_runtime_read ON public.cj_proactive_advisories
     FOR SELECT TO cj_m1_runtime
     USING (
-        expires_on > CURRENT_DATE
+        expires_on > (pg_catalog.clock_timestamp() AT TIME ZONE 'Asia/Shanghai')::date
         AND nullif(pg_catalog.current_setting('cj.message_scope', true), '') IS NOT NULL
         AND public.cj_account_scope_current(nullif(pg_catalog.current_setting('cj.message_scope', true), ''))
     );

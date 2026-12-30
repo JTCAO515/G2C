@@ -550,4 +550,187 @@ public enum LioProactive2Localization {
             return LioProactive2Copy(en: "Orange marker", zh: "橙色地标", fr: "Repère orange", ja: "橙の乗車位置", ru: "Оранжевая разметка", es: "Marca naranja", ko: "주황색 표지", de: "Orange Markierung")
         }
     }
+
+    public static let hsrGateClosesShort = LioProactive2Copy(
+        en: "Gate closes -5m",
+        zh: "发车前5分钟停检",
+        fr: "Fermeture -5 min",
+        ja: "発車5分前締切",
+        ru: "Закрытие -5 мин",
+        es: "Cierra -5 min",
+        ko: "출발 5분 전 마감",
+        de: "Gate zu -5 Min."
+    )
+
+    public static let hsrGatePrefix = LioProactive2Copy(
+        en: "Gate",
+        zh: "检票口",
+        fr: "Porte",
+        ja: "改札口",
+        ru: "Выход",
+        es: "Puerta",
+        ko: "개찰구",
+        de: "Gate"
+    )
+
+    public static let s02SampleOutdoorStop = LioProactive2Copy(
+        en: "Temple of Heaven Park",
+        zh: "天坛公园",
+        fr: "Parc du Temple du Ciel",
+        ja: "天壇公園",
+        ru: "Парк Храма Неба",
+        es: "Parque del Templo del Cielo",
+        ko: "천단 공원",
+        de: "Himmelstempel-Park"
+    )
+
+    public static let s02SampleIndoorStop = LioProactive2Copy(
+        en: "National Museum of China",
+        zh: "中国国家博物馆",
+        fr: "Musée national de Chine",
+        ja: "中国国家博物館",
+        ru: "Национальный музей Китая",
+        es: "Museo Nacional de China",
+        ko: "중국국가박물관",
+        de: "Chinesisches Nationalmuseum"
+    )
+
+    public static let s04Checklist: [LioProactive2Copy] = [
+        LioProactive2Copy(
+            en: "1. Physical passport required (real-name postal rule)",
+            zh: "1. 携实体护照实名寄递（法定寄递规范）",
+            fr: "1. Passeport physique requis (règle postale nominative)",
+            ja: "1. 実物パスポート必須（法定実名発送ルール）",
+            ru: "1. Нужен паспорт (правило именной пересылки)",
+            es: "1. Pasaporte físico obligatorio (envío nominal)",
+            ko: "1. 실물 여권 필수 (실명 택배 발송 규정)",
+            de: "1. Physischer Reisepass erforderlich (Klarnamenpflicht)"
+        ),
+        LioProactive2Copy(
+            en: "2. Keep suitcase unlocked for open-box inspection",
+            zh: "2. 先不锁死行李箱，方便快递员依法开箱验视",
+            fr: "2. Laissez la valise déverrouillée pour le contrôle ouvert",
+            ja: "2. 開封検査のためスーツケースを施錠しないでください",
+            ru: "2. Не запирайте чемодан до обязательного досмотра",
+            es: "2. No cierres la maleta antes de la inspección abierta",
+            ko: "2. 개봉 검사를 위해 캐리어를 잠그지 마세요",
+            de: "2. Koffer für die Öffnungskontrolle unverschlossen lassen"
+        ),
+        LioProactive2Copy(
+            en: "3. No power banks in air parcels · Zero room numbers",
+            zh: "3. 充电宝禁寄航空件 · 严禁写入酒店房号",
+            fr: "3. Pas de batterie externe par avion · Zéro numéro de chambre",
+            ja: "3. モバイルバッテリー空輸禁止 · 部屋番号記載厳禁",
+            ru: "3. Без пауэрбанков авиапочтой · Без номера комнаты",
+            es: "3. Sin baterías externas por aire · Nunca el número de habitación",
+            ko: "3. 보조배터리 항공 발송 금지 · 객실 번호 기재 금지",
+            de: "3. Keine Powerbanks per Luftfracht · Keine Zimmernummern"
+        )
+    ]
+
+    public static let s05Checklist: [LioProactive2Copy] = [
+        LioProactive2Copy(
+            en: "1. Physical passport & immigration stamp exit date",
+            zh: "1. 实体护照在手，并核对边检印章截止日期",
+            fr: "1. Passeport physique et date limite du tampon d’entrée",
+            ja: "1. 実物パスポートと入国印の滞在期限日を確認",
+            ru: "1. Паспорт при себе и проверка даты в штампе въезда",
+            es: "1. Pasaporte físico y fecha límite del sello migratorio",
+            ko: "1. 실물 여권 소지 및 입국 도장 만료일 확인",
+            de: "1. Physischer Pass & Ausreisedatum auf dem Stempel prüfen"
+        ),
+        LioProactive2Copy(
+            en: "2. Confirmed onward ticket to a third country/region",
+            zh: "2. 确认离境前往第三国或地区的联程机票未跨日延误",
+            fr: "2. Billet confirmé vers un pays ou une région tiers",
+            ja: "2. 第三国・地域への乗継出国便の確定状況を確認",
+            ru: "2. Подтверждённый билет в третью страну или регион",
+            es: "2. Billete confirmado hacia un tercer país o región",
+            ko: "2. 제3국·지역행 연결 출국 항공권 확정 확인",
+            de: "2. Bestätigtes Weiterreiseticket in ein Drittland/Gebiet"
+        ),
+        LioProactive2Copy(
+            en: "3. Stayed within permitted port and province zones",
+            zh: "3. 确认全程未越过 240h 过境免签允许停留区域边界",
+            fr: "3. Séjour respecté dans les provinces et ports autorisés",
+            ja: "3. 240時間トランジット許可エリア内の滞在を確認",
+            ru: "3. Пребывание строго в разрешённых провинциях и зонах",
+            es: "3. Estancia dentro de las provincias y puertos permitidos",
+            ko: "3. 240시간 환승 허용 성·출입국항 구역 준수 확인",
+            de: "3. Aufenthalt innerhalb der erlaubten Provinzen & Häfen"
+        ),
+        LioProactive2Copy(
+            en: "4. Arrive at the international port >= 3h before departure",
+            zh: "4. 建议提前至少 3 小时抵达国际口岸值机与边检",
+            fr: "4. Arrivez au port international au moins 3 h avant le départ",
+            ja: "4. 国際線出発の3時間以上前に空港・口岸へ到着",
+            ru: "4. Прибудьте в международный пункт минимум за 3 ч до вылета",
+            es: "4. Llega al puerto internacional al menos 3 h antes de salir",
+            ko: "4. 국제선 출발 최소 3시간 전 출국장 도착 권장",
+            de: "4. Mindestens 3 Std. vor Abflug am internationalen Terminal sein"
+        )
+    ]
+
+    public static func s09Checklist(estimatedNetText: String, language: LioLanguage) -> [String] {
+        [
+            LioProactive2Copy(
+                en: "1. Pack checked tax-free items at the top (keep sealed)",
+                zh: "1. 拟托运退税商品放在箱顶，保持「一单一包」未拆封",
+                fr: "1. Placez les achats détaxés en haut du bagage (scellés)",
+                ja: "1. 預け入れ免税品はスーツケース上部へ（未開封のまま）",
+                ru: "1. Положите товары Tax-Free сверху чемодана (не вскрывать)",
+                es: "1. Coloca los artículos Tax-Free arriba (sin abrir el sello)",
+                ko: "1. 위탁 면세품은 캐리어 맨 위에 미개봉 상태로 보관",
+                de: "1. Tax-Free-Waren ganz oben verpacken (versiegelt lassen)"
+            ).text(language),
+            LioProactive2Copy(
+                en: "2. Estimated net refund (~9%): \(estimatedNetText) (Customs decides final)",
+                zh: "2. 估算净退约 9%：\(estimatedNetText)（最终以海关与窗口为准）",
+                fr: "2. Remboursement net estimé (~9 %) : \(estimatedNetText) (douane décisionnaire)",
+                ja: "2. 推定実質還付額（約9%）：\(estimatedNetText)（最終額は税関・窓口決定）",
+                ru: "2. Оценка чистого возврата (~9%): \(estimatedNetText) (итог решает таможня)",
+                es: "2. Reembolso neto estimado (~9 %): \(estimatedNetText) (decisión final de Aduanas)",
+                ko: "2. 예상 순 환급액(약 9%): \(estimatedNetText) (최종 금액은 세관·창구 기준)",
+                de: "2. Geschätzte Netto-Erstattung (~9 %): \(estimatedNetText) (Zoll entscheidet)"
+            ).text(language),
+            LioProactive2Copy(
+                en: "3. Close any 28-day instant-refund card pre-authorization",
+                zh: "3. 若办过「即买即退」，备好担保卡并在 28 天内离境核销",
+                fr: "3. Clôturez toute préautorisation de remboursement immédiat sous 28 j",
+                ja: "3. 「即買即退」利用時は28日以内に出国消込を完了",
+                ru: "3. Закройте преавторизацию мгновенного возврата в срок 28 дней",
+                es: "3. Cierra la preautorización de reembolso inmediato en 28 días",
+                ko: "3. 즉시 환급 이용 시 28일 이내 출국 정산으로 가승인 해제",
+                de: "3. 28-Tage-Vorautorisierung bei Soforterstattung abschließen"
+            ).text(language),
+            LioProactive2Copy(
+                en: "4. Arrive 30–60m early: Landside Customs -> Bag Drop -> Airside Counter",
+                zh: "4. 预留 30–60 分钟：先陆侧海关验核盖章 -> 办托运 -> 安检后领款",
+                fr: "4. Prévoyez 30–60 min : Douane -> Dépôt bagages -> Guichet après sécurité",
+                ja: "4. 30〜60分余裕を：出発ロビー税関 -> 受託手荷物 -> 保安通過後窓口",
+                ru: "4. Заложите 30–60 мин: Таможня -> Сдача багажа -> Стойка за досмотром",
+                es: "4. Llega 30–60 min antes: Aduanas -> Facturación -> Mostrador tras seguridad",
+                ko: "4. 30~60분 여유 확보: 출국장 세관 -> 수하물 위탁 -> 보안검색 후 환급 창구",
+                de: "4. 30–60 Min. extra einplanen: Zoll -> Gepäckaufgabe -> Schalter nach Kontrolle"
+            ).text(language)
+        ]
+    }
+
+    public static func s10FeeExampleLine(
+        amountText: String,
+        feeText: String,
+        splitCount: Int,
+        language: LioLanguage
+    ) -> String {
+        LioProactive2Copy(
+            en: "¥200 rule example (\(amountText)): 3% single-charge fee = \(feeText); splitting into \(splitCount)x <= ¥200 saves \(feeText)",
+            zh: "¥200 规则示例（\(amountText)）：单笔 3% 手续费约 \(feeText)；按需拆为 \(splitCount) 笔 ≤¥200 可省 \(feeText)",
+            fr: "Exemple seuil 200 ¥ (\(amountText)) : frais 3 % = \(feeText) ; diviser en \(splitCount) paiements ≤ 200 ¥ économise \(feeText)",
+            ja: "200元ルール例（\(amountText)）：1回3%手数料 \(feeText)／200元以下×\(splitCount)回に分けると \(feeText) 節約",
+            ru: "Пример правила 200 ¥ (\(amountText)): комиссия 3% = \(feeText); разбиение на \(splitCount) чека ≤ 200 ¥ экономит \(feeText)",
+            es: "Ejemplo regla 200 ¥ (\(amountText)): comisión 3 % = \(feeText); dividir en \(splitCount) pagos ≤ 200 ¥ ahorra \(feeText)",
+            ko: "200위안 규칙 예시(\(amountText)): 단일 결제 3% 수수료 \(feeText) · 200위안 이하 \(splitCount)회 분할 시 \(feeText) 절약",
+            de: "200-¥-Beispiel (\(amountText)): 3 % Einzelgebühr = \(feeText); Aufteilen in \(splitCount)x ≤ 200 ¥ spart \(feeText)"
+        ).text(language)
+    }
 }

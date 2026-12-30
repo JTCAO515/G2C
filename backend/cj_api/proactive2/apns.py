@@ -11,10 +11,11 @@ Supports:
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import re
 import time
 from typing import Any, Callable, Literal, Mapping
@@ -31,7 +32,7 @@ from .pii_guard import (
     validate_proactive_route_key,
     validate_transit_code,
 )
-from .registry import PROACTIVE2_LIVE_ACTIVITY_VERSION, PriorityLevel
+from .registry import PROACTIVE2_LIVE_ACTIVITY_VERSION, PriorityLevel, normalize_proactive_locale
 
 APNS_BUNDLE_ID = 'space.go2china.app'
 APNS_LIVE_ACTIVITY_TOPIC = f'{APNS_BUNDLE_ID}.push-type.liveactivity'
@@ -61,11 +62,11 @@ class ApnsContractError(ValueError):
 class ApnsAuthConfig:
     key_id: str
     team_id: str
-    private_key_pem: str
+    private_key_pem: str = field(repr=False)
 
 
 class ApnsTokenProvider:
-    """ES256 JWT bearer signer with 45-minute in-memory token reuse."""
+    """ES256 JWT bearer signer with 45-minute in-memory token reuse (clock-rollback safe)."""
 
     def __init__(self, config: ApnsAuthConfig, *, clock: Callable[[], float] = time.time) -> None:
         if not config.key_id.strip() or not config.team_id.strip() or 'PRIVATE KEY' not in config.private_key_pem:
@@ -77,7 +78,8 @@ class ApnsTokenProvider:
 
     def get_bearer_token(self) -> str:
         now = self._clock()
-        if self._cached_token is not None and (now - self._cached_at) < APNS_JWT_REFRESH_SECONDS:
+        elapsed = now - self._cached_at
+        if self._cached_token is not None and 0.0 <= elapsed < APNS_JWT_REFRESH_SECONDS:
             return self._cached_token
         iat = int(now)
         token = jwt.encode(
@@ -93,16 +95,23 @@ class ApnsTokenProvider:
 
 @dataclass(frozen=True)
 class ApnsEnvelope:
-    """Validated wire-ready APNs HTTP/2 envelope (never holds raw PII)."""
+    """Validated wire-ready APNs HTTP/2 envelope (never exposes device token or bearer JWT in repr)."""
 
     contract_version: str
-    endpoint_url: str
+    endpoint_url: str = field(repr=False)
     device_token_sha16: str
-    headers: Mapping[str, str]
-    payload: Mapping[str, Any]
-    payload_bytes: bytes
+    headers: Mapping[str, str] = field(repr=False)
+    payload: Mapping[str, Any] = field(repr=False)
+    payload_bytes: bytes = field(repr=False)
     push_type: Literal['alert', 'liveactivity']
     event_kind: LiveActivityEventKind | None = None
+
+    def __repr__(self) -> str:
+        return (
+            f'ApnsEnvelope(contract_version={self.contract_version!r}, '
+            f'push_type={self.push_type!r}, event_kind={self.event_kind!r}, '
+            f'device_token_sha16={self.device_token_sha16!r}, bytes={len(self.payload_bytes)})'
+        )
 
 
 @dataclass(frozen=True)
@@ -141,7 +150,7 @@ def validate_live_activity_content_state(raw: Mapping[str, Any]) -> dict[str, An
     secondary = None if secondary_raw is None else str(secondary_raw).strip()[:64] or None
     transit_code = validate_transit_code(raw.get('transitCode'))
     progress = float(raw.get('progress', 0.0))
-    progress = max(0.0, min(1.0, progress))
+    progress = max(0.0, min(1.0, progress)) if math.isfinite(progress) else 0.0
     deep_link = validate_deep_link(str(raw.get('deepLinkPath', '')))
     platform_color = validate_platform_color(raw.get('platformColor'))
     gate_code = validate_gate_code(raw.get('gateCode'))
@@ -159,7 +168,7 @@ def validate_live_activity_content_state(raw: Mapping[str, Any]) -> dict[str, An
         'remainingStayDays': max(0, int(raw.get('remainingStayDays', 0))),
         'isStayOverdue': bool(raw.get('isStayOverdue', False)),
         'overdueDays': max(0, int(raw.get('overdueDays', 0))),
-        'languageCode': str(raw.get('languageCode', 'en')),
+        'languageCode': normalize_proactive_locale(str(raw.get('languageCode', 'en'))),
         'deepLinkPath': deep_link,
         'updatedAtEpoch': int(raw.get('updatedAtEpoch', 0)),
         'platformColor': platform_color,
@@ -173,7 +182,10 @@ def validate_live_activity_content_state(raw: Mapping[str, Any]) -> dict[str, An
 
 def _serialize_and_check_budget(payload: Mapping[str, Any]) -> bytes:
     assert_zero_pii_payload(payload, context='apns.payload')
-    raw = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    try:
+        raw = json.dumps(payload, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
+    except ValueError as exc:
+        raise ApnsContractError(f'non-JSON-safe numeric value in APNs payload: {exc}') from exc
     if len(raw) > MAX_APNS_PAYLOAD_BYTES:
         raise ApnsContractError(f'APNs payload exceeds 4096 bytes ({len(raw)} bytes)')
     return raw

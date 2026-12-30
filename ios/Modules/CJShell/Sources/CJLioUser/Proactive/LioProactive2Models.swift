@@ -445,7 +445,7 @@ public struct LioProactive2HSRLiveActivityState: Codable, Equatable, Hashable, S
         self.remainingStayDays = safeSnapshot.remainingStayDays
         self.isStayOverdue = safeSnapshot.isStayOverdue
         self.overdueDays = safeSnapshot.overdueDays
-        self.languageCode = safeSnapshot.language.rawValue
+        self.languageCode = safeSnapshot.language.wireCode
         let chosenDeepLink = deepLinkURL.flatMap(LioProactive2DeepLink.validated) ?? safeSnapshot.deepLinkURL
         self.deepLinkPath = chosenDeepLink.absoluteString
         self.updatedAtEpoch = safeSnapshot.updatedAtEpoch
@@ -464,26 +464,26 @@ public struct LioProactive2HSRLiveActivityState: Codable, Equatable, Hashable, S
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        let kind = (try? c.decode(LioJourneyLiveActivityKind.self, forKey: .kind)) ?? .transitCountdown
-        let rawTitle = (try? c.decodeIfPresent(String.self, forKey: .primaryTitle)) ?? ""
-        let rawSub = try? c.decodeIfPresent(String.self, forKey: .secondarySubtitle)
-        let rawTransit = try? c.decodeIfPresent(String.self, forKey: .transitCode)
-        let rawProgress = (try? c.decodeIfPresent(Double.self, forKey: .progress)) ?? 0
-        let rawTarget = try? c.decodeIfPresent(TimeInterval.self, forKey: .countdownTargetEpoch)
-        let rawCountdown = (try? c.decodeIfPresent(String.self, forKey: .countdownLabel)) ?? ""
-        let rawRemaining = (try? c.decodeIfPresent(Int.self, forKey: .remainingStayDays)) ?? 0
-        let rawOverdue = (try? c.decodeIfPresent(Bool.self, forKey: .isStayOverdue)) ?? false
-        let rawOverdueDays = (try? c.decodeIfPresent(Int.self, forKey: .overdueDays)) ?? 0
-        let rawLang = (try? c.decodeIfPresent(String.self, forKey: .languageCode)) ?? "en"
-        let rawDeepLink = try? c.decodeIfPresent(String.self, forKey: .deepLinkPath)
-        let rawUpdated = (try? c.decodeIfPresent(TimeInterval.self, forKey: .updatedAtEpoch)) ?? 0
+        let kind = try c.decode(LioJourneyLiveActivityKind.self, forKey: .kind)
+        let rawTitle = try c.decode(String.self, forKey: .primaryTitle)
+        let rawSub = try c.decodeIfPresent(String.self, forKey: .secondarySubtitle)
+        let rawTransit = try c.decodeIfPresent(String.self, forKey: .transitCode)
+        let rawProgress = (try c.decodeIfPresent(Double.self, forKey: .progress)) ?? 0
+        let rawTarget = try c.decodeIfPresent(TimeInterval.self, forKey: .countdownTargetEpoch)
+        let rawCountdown = (try c.decodeIfPresent(String.self, forKey: .countdownLabel)) ?? ""
+        let rawRemaining = (try c.decodeIfPresent(Int.self, forKey: .remainingStayDays)) ?? 0
+        let rawOverdue = (try c.decodeIfPresent(Bool.self, forKey: .isStayOverdue)) ?? false
+        let rawOverdueDays = (try c.decodeIfPresent(Int.self, forKey: .overdueDays)) ?? 0
+        let rawLang = (try c.decodeIfPresent(String.self, forKey: .languageCode)) ?? "en"
+        let rawDeepLink = try c.decodeIfPresent(String.self, forKey: .deepLinkPath)
+        let rawUpdated = (try c.decodeIfPresent(TimeInterval.self, forKey: .updatedAtEpoch)) ?? 0
 
         // v2 optional fields (absent in v1 JSON -> cleanly nil / false)
-        let rawColorStr = (try? c.decodeIfPresent(String.self, forKey: .platformColor))?.lowercased()
+        let rawColorStr = (try c.decodeIfPresent(String.self, forKey: .platformColor))?.lowercased()
         let parsedColor = rawColorStr.flatMap(LioRailPlatformMarkerColor.init(rawValue:))
-        let rawGate = try? c.decodeIfPresent(String.self, forKey: .gateCode)
-        let parsedManual = (try? c.decodeIfPresent(Bool.self, forKey: .manualLaneHint)) ?? false
-        let rawRouteStr = (try? c.decodeIfPresent(String.self, forKey: .proactiveRouteKey))?.lowercased()
+        let rawGate = try c.decodeIfPresent(String.self, forKey: .gateCode)
+        let parsedManual = (try c.decodeIfPresent(Bool.self, forKey: .manualLaneHint)) ?? false
+        let rawRouteStr = (try c.decodeIfPresent(String.self, forKey: .proactiveRouteKey))?.lowercased()
         let parsedRoute = rawRouteStr.flatMap(LioProactive2RouteKey.init(rawValue:))
 
         self.init(
