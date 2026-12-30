@@ -330,11 +330,29 @@ class TestB113BWalletPass(unittest.TestCase):
         self.assertFalse(pkg_no_wwdr.installable_in_apple_wallet)
         self.assertEqual(pkg_no_wwdr.fallback_mode, 'brightface_show_card')
 
-        # Signing WITH WWDR sets signed=True, installable_in_apple_wallet=True.
-        wwdr_cert, _ = _generate_test_cert(cn='Apple WWDR Test CA')
+        # P1-1: Signing WITH WWDR requires a real CA that issued the signing cert!
+        bad_wwdr_cert, _ = _generate_test_cert(cn='Not A Real CA')
+        with self.assertRaisesRegex(wp.WalletPassError, 'not a CA'):
+            wp.Pkcs7CertificatePassSigner(
+                signer_cert_pem=cert_a,
+                signer_key_pem=key_a,
+                wwdr_cert_pem=bad_wwdr_cert,
+            )
+        wwdr_cert, _, leaf_cert, leaf_key = _generate_test_ca_and_leaf(
+            ca_cn='Apple WWDR Test CA',
+            leaf_cn='Go2China Signed Leaf',
+            leaf_key_type='rsa',
+        )
+        # Unrelated leaf cert issued by someone else MUST be rejected against WWDR CA.
+        with self.assertRaisesRegex(wp.WalletPassError, 'issuer'):
+            wp.Pkcs7CertificatePassSigner(
+                signer_cert_pem=cert_a,
+                signer_key_pem=key_a,
+                wwdr_cert_pem=wwdr_cert,
+            )
         signer_full = wp.Pkcs7CertificatePassSigner(
-            signer_cert_pem=cert_a,
-            signer_key_pem=key_a,
+            signer_cert_pem=leaf_cert,
+            signer_key_pem=leaf_key,
             wwdr_cert_pem=wwdr_cert,
         )
         pkg_full = wp.package_pkpass_bundle(card, signer=signer_full, env=enabled, allow_unsigned_preview=False)
@@ -342,7 +360,12 @@ class TestB113BWalletPass(unittest.TestCase):
         self.assertTrue(pkg_full.has_wwdr_chain)
         self.assertTrue(pkg_full.installable_in_apple_wallet)
         self.assertEqual(pkg_full.fallback_mode, 'apple_wallet')
-        verified = wp.verify_pkpass_archive(pkg_full.archive_bytes, require_signature=True, trusted_cert_pem=cert_a)
+        verified = wp.verify_pkpass_archive(
+            pkg_full.archive_bytes,
+            require_signature=True,
+            trusted_cert_pem=leaf_cert,
+            trusted_wwdr_pem=wwdr_cert,
+        )
         self.assertGreaterEqual(verified['certificate_count'], 2)
 
         # Wrong trusted cert fails verification.
@@ -633,6 +656,187 @@ class TestB113BWalletPass(unittest.TestCase):
         })
         with self.assertRaises(wp.WalletPassError):
             wp.verify_pkpass_archive(trailing_zip, require_signature=True, trusted_cert_pem=leaf_pem)
+
+    def test_r1_ca_path_length_embedded_non_ca_cms_v3_ski_multi_signer_and_oid_vlq(self):
+        """R1 P1-1, P1-2, P2-1 cryptographic hardening regression tests."""
+        import hashlib
+        import warnings
+        from cryptography.hazmat.primitives.asymmetric import padding as asym_padding
+
+        def _der_len(n: int) -> bytes:
+            if n < 0x80:
+                return bytes([n])
+            raw = n.to_bytes((n.bit_length() + 7) // 8, 'big')
+            return bytes([0x80 | len(raw)]) + raw
+
+        def _der_tlv(tag: int, val: bytes) -> bytes:
+            return bytes([tag]) + _der_len(len(val)) + val
+
+        def _der_int(v: int) -> bytes:
+            if v == 0:
+                return _der_tlv(0x02, b'\x00')
+            b = v.to_bytes((v.bit_length() + 8) // 8, 'big', signed=True)
+            return _der_tlv(0x02, b)
+
+        now = datetime.now(timezone.utc)
+        nb, na = now - timedelta(days=1), now + timedelta(days=30)
+        manifest_bytes = b'{"pass.json":"0123456789abcdef0123456789abcdef01234567"}'
+
+        def _make_cert(cn: str, *, issuer_cert=None, issuer_key=None, ca: bool = False, path_length=None, add_ski: bool = False):
+            key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+            subj = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, cn)])
+            builder = (
+                x509.CertificateBuilder()
+                .subject_name(subj)
+                .issuer_name(issuer_cert.subject if issuer_cert else subj)
+                .public_key(key.public_key())
+                .serial_number(x509.random_serial_number())
+                .not_valid_before(nb)
+                .not_valid_after(na)
+                .add_extension(x509.BasicConstraints(ca=ca, path_length=path_length), critical=True)
+            )
+            if add_ski:
+                builder = builder.add_extension(
+                    x509.SubjectKeyIdentifier.from_public_key(key.public_key()),
+                    critical=False,
+                )
+            cert = builder.sign(issuer_key or key, hashes.SHA256())
+            return cert, key
+
+        # P2-1b: X.690 §8.19 multi-byte VLQ first subidentifier decoding (2.999.3 -> 80+999=1079 -> 0x88 0x37).
+        self.assertEqual(wp._decode_der_oid(bytes([0x88, 0x37, 0x03])), '2.999.3')
+        self.assertEqual(wp._decode_der_oid(bytes([0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x07, 0x02])), '1.2.840.113549.1.7.2')
+
+        # P1-1a: Without trusted_wwdr_pem, embedded non-CA issuer (ca=False) MUST fail closed!
+        fake_issuer_cert, fake_issuer_key = _make_cert('Non-CA Leaf Acting As Issuer', ca=False)
+        child_cert, child_key = _make_cert('Spoofed Child', issuer_cert=fake_issuer_cert, issuer_key=fake_issuer_key, ca=False)
+        sig_non_ca = (
+            pkcs7.PKCS7SignatureBuilder()
+            .set_data(manifest_bytes)
+            .add_signer(child_cert, child_key, hashes.SHA256())
+            .add_certificate(fake_issuer_cert)
+            .sign(serialization.Encoding.DER, [pkcs7.PKCS7Options.DetachedSignature, pkcs7.PKCS7Options.Binary])
+        )
+        with self.assertRaisesRegex(wp.WalletPassError, 'CA constraint|signature verification'):
+            wp._validate_der_pkcs7_signature(sig_non_ca, manifest_bytes=manifest_bytes)
+
+        # P1-1b: BasicConstraints.path_length enforcement on 2-hop chains!
+        # Case 1: root(path_length=0) -> intermediate(ca=True) -> leaf MUST FAIL!
+        root0_cert, root0_key = _make_cert('Root PathLen 0', ca=True, path_length=0)
+        inter0_cert, inter0_key = _make_cert('Intermediate Under PathLen0', issuer_cert=root0_cert, issuer_key=root0_key, ca=True, path_length=0)
+        leaf0_cert, leaf0_key = _make_cert('Leaf Under PathLen0', issuer_cert=inter0_cert, issuer_key=inter0_key, ca=False)
+        sig_pathlen0 = (
+            pkcs7.PKCS7SignatureBuilder()
+            .set_data(manifest_bytes)
+            .add_signer(leaf0_cert, leaf0_key, hashes.SHA256())
+            .add_certificate(inter0_cert)
+            .sign(serialization.Encoding.DER, [pkcs7.PKCS7Options.DetachedSignature, pkcs7.PKCS7Options.Binary])
+        )
+        with self.assertRaisesRegex(wp.WalletPassError, 'path_length'):
+            wp._validate_der_pkcs7_signature(
+                sig_pathlen0,
+                manifest_bytes=manifest_bytes,
+                trusted_wwdr_pem=root0_cert.public_bytes(serialization.Encoding.PEM),
+            )
+
+        # Case 2: root(path_length=1) -> intermediate(ca=True, path_length=0) -> leaf MUST PASS!
+        root1_cert, root1_key = _make_cert('Root PathLen 1', ca=True, path_length=1)
+        inter1_cert, inter1_key = _make_cert('Intermediate Under PathLen1', issuer_cert=root1_cert, issuer_key=root1_key, ca=True, path_length=0)
+        leaf1_cert, leaf1_key = _make_cert('Leaf Under PathLen1', issuer_cert=inter1_cert, issuer_key=inter1_key, ca=False)
+        sig_pathlen1 = (
+            pkcs7.PKCS7SignatureBuilder()
+            .set_data(manifest_bytes)
+            .add_signer(leaf1_cert, leaf1_key, hashes.SHA256())
+            .add_certificate(inter1_cert)
+            .sign(serialization.Encoding.DER, [pkcs7.PKCS7Options.DetachedSignature, pkcs7.PKCS7Options.Binary])
+        )
+        certs_ok = wp._validate_der_pkcs7_signature(
+            sig_pathlen1,
+            manifest_bytes=manifest_bytes,
+            trusted_cert_pem=leaf1_cert.public_bytes(serialization.Encoding.PEM),
+            trusted_wwdr_pem=root1_cert.public_bytes(serialization.Encoding.PEM),
+        )
+        self.assertEqual(len(certs_ok), 2)
+
+        # P2-1c: Multi-signer piggybacking attack (`multi_signer_selfsigned_attacker_no_wwdr`) MUST FAIL!
+        attacker_cert, attacker_key = _make_cert('Self-Signed Attacker', ca=False)
+        multi_sig = (
+            pkcs7.PKCS7SignatureBuilder()
+            .set_data(manifest_bytes)
+            .add_signer(leaf1_cert, leaf1_key, hashes.SHA256())
+            .add_signer(attacker_cert, attacker_key, hashes.SHA256())
+            .sign(serialization.Encoding.DER, [pkcs7.PKCS7Options.DetachedSignature, pkcs7.PKCS7Options.Binary])
+        )
+        with self.assertRaisesRegex(wp.WalletPassError, 'exactly one SignerInfo'):
+            wp._validate_der_pkcs7_signature(
+                multi_sig,
+                manifest_bytes=manifest_bytes,
+                trusted_cert_pem=leaf1_cert.public_bytes(serialization.Encoding.PEM),
+            )
+
+        # P1-2 & P2-1a: Real CMS v3 `-keyid` (SubjectKeyIdentifier) detached SignedData parsed directly via DER
+        # with ZERO cryptography BER UserWarnings, AND invalid SignedData.version=2 rejected!
+        ski_ca_cert, ski_ca_key = _make_cert('SKI Root CA', ca=True, path_length=0, add_ski=True)
+        ski_leaf_cert, ski_leaf_key = _make_cert('SKI Leaf', issuer_cert=ski_ca_cert, issuer_key=ski_ca_key, ca=False, add_ski=True)
+        leaf_ski = ski_leaf_cert.extensions.get_extension_for_class(x509.SubjectKeyIdentifier).value.digest
+
+        oid_signed_data = _der_tlv(0x06, bytes([0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x07, 0x02]))
+        oid_data = _der_tlv(0x06, bytes([0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x07, 0x01]))
+        oid_sha256 = _der_tlv(0x06, bytes([0x60, 0x86, 0x48, 0x01, 0x65, 0x03, 0x04, 0x02, 0x01]))
+        oid_rsa = _der_tlv(0x06, bytes([0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x01, 0x01]))
+        oid_ct = _der_tlv(0x06, bytes([0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x09, 0x03]))
+        oid_md = _der_tlv(0x06, bytes([0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x09, 0x04]))
+        alg_sha256 = _der_tlv(0x30, oid_sha256 + _der_tlv(0x05, b''))
+        alg_rsa = _der_tlv(0x30, oid_rsa + _der_tlv(0x05, b''))
+
+        attr_ct = _der_tlv(0x30, oid_ct + _der_tlv(0x31, oid_data))
+        attr_md = _der_tlv(0x30, oid_md + _der_tlv(0x31, _der_tlv(0x04, hashlib.sha256(manifest_bytes).digest())))
+        attrs_sorted = b''.join(sorted([attr_ct, attr_md]))
+        signed_attrs_set = _der_tlv(0x31, attrs_sorted)
+        signed_attrs_implicit = _der_tlv(0xA0, attrs_sorted)
+        raw_sig = ski_leaf_key.sign(signed_attrs_set, asym_padding.PKCS1v15(), hashes.SHA256())
+
+        signer_info_v3 = _der_tlv(
+            0x30,
+            _der_int(3)
+            + _der_tlv(0x80, leaf_ski)
+            + alg_sha256
+            + signed_attrs_implicit
+            + alg_rsa
+            + _der_tlv(0x04, raw_sig),
+        )
+        certs_bag = _der_tlv(
+            0xA0,
+            ski_leaf_cert.public_bytes(serialization.Encoding.DER)
+            + ski_ca_cert.public_bytes(serialization.Encoding.DER),
+        )
+
+        def _build_cms_v3(sd_ver: int) -> bytes:
+            sd = _der_tlv(
+                0x30,
+                _der_int(sd_ver)
+                + _der_tlv(0x31, alg_sha256)
+                + _der_tlv(0x30, oid_data)
+                + certs_bag
+                + _der_tlv(0x31, signer_info_v3),
+            )
+            return _der_tlv(0x30, oid_signed_data + _der_tlv(0xA0, sd))
+
+        cms_v3_valid = _build_cms_v3(3)
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter('always')
+            v3_certs = wp._validate_der_pkcs7_signature(
+                cms_v3_valid,
+                manifest_bytes=manifest_bytes,
+                trusted_cert_pem=ski_leaf_cert.public_bytes(serialization.Encoding.PEM),
+                trusted_wwdr_pem=ski_ca_cert.public_bytes(serialization.Encoding.PEM),
+            )
+        self.assertEqual(len(v3_certs), 2)
+        self.assertEqual([w for w in caught if issubclass(w.category, UserWarning)], [])
+
+        # Invalid SignedData.version=2 MUST fail closed!
+        with self.assertRaisesRegex(wp.WalletPassError, 'unsupported PKCS#7 SignedData version'):
+            wp._validate_der_pkcs7_signature(_build_cms_v3(2), manifest_bytes=manifest_bytes)
 
 
 if __name__ == '__main__':

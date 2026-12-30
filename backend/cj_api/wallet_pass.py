@@ -1603,8 +1603,19 @@ class Pkcs7CertificatePassSigner:
                     wwdr = x509.load_pem_x509_certificate(wwdr_bytes)
             except Exception as exc:  # noqa: BLE001
                 raise WalletPassError('invalid WWDR intermediate certificate PEM') from exc
-            if wwdr is not None and (check_time < wwdr.not_valid_before_utc or check_time > wwdr.not_valid_after_utc):
-                raise WalletPassError('WWDR intermediate certificate expired or not yet valid')
+            if wwdr is not None:
+                if check_time < wwdr.not_valid_before_utc or check_time > wwdr.not_valid_after_utc:
+                    raise WalletPassError('WWDR intermediate certificate expired or not yet valid')
+                if not _is_ca_certificate(wwdr):
+                    raise WalletPassError('WWDR intermediate certificate is not a CA (BasicConstraints.ca != True)')
+                if cert.fingerprint(hashes.SHA256()) == wwdr.fingerprint(hashes.SHA256()):
+                    raise WalletPassError('signing certificate must be issued by WWDR CA, not the CA itself')
+                if cert.issuer != wwdr.subject:
+                    raise WalletPassError('signing certificate issuer does not match WWDR intermediate certificate')
+                try:
+                    cert.verify_directly_issued_by(wwdr)
+                except Exception as exc:  # noqa: BLE001
+                    raise WalletPassError('signing certificate failed WWDR issuer signature verification') from exc
 
         self._cert = cert
         self._key = key
@@ -1743,15 +1754,11 @@ def _read_der_children(value: bytes, *, depth: int = 0) -> list[_DerElement]:
 
 
 def _decode_der_oid(value: bytes) -> str:
+    """Decode DER OBJECT IDENTIFIER per ITU-T X.690 §8.19 (VLQ for all subidentifiers including first)."""
     if not value:
         raise WalletPassError('empty DER OID in PKCS#7 signature')
-    first = value[0]
-    first_arc, second_arc = divmod(first, 40)
-    if first_arc > 2:
-        first_arc = 2
-        second_arc = first - 80
-    arcs = [str(first_arc), str(second_arc)]
-    i = 1
+    subids: list[int] = []
+    i = 0
     n = len(value)
     while i < n:
         if value[i] == 0x80:
@@ -1765,7 +1772,15 @@ def _decode_der_oid(value: bytes) -> str:
             sub = (sub << 7) | (b & 0x7F)
             if not (b & 0x80):
                 break
-        arcs.append(str(sub))
+        subids.append(sub)
+    first_sub = subids[0]
+    if first_sub < 40:
+        first_arc, second_arc = 0, first_sub
+    elif first_sub < 80:
+        first_arc, second_arc = 1, first_sub - 40
+    else:
+        first_arc, second_arc = 2, first_sub - 80
+    arcs = [str(first_arc), str(second_arc), *(str(s) for s in subids[1:])]
     return '.'.join(arcs)
 
 
@@ -1789,12 +1804,17 @@ def _parse_algorithm_oid(el: _DerElement, *, depth: int) -> str:
     return _decode_der_oid(parts[0].value)
 
 
-def _is_ca_certificate(cert: x509.Certificate) -> bool:
+def _get_ca_constraints(cert: x509.Certificate) -> tuple[bool, int | None]:
     try:
         bc = cert.extensions.get_extension_for_class(x509.BasicConstraints).value
-        return bool(bc.ca)
+        return bool(bc.ca), bc.path_length
     except x509.ExtensionNotFound:
-        return False
+        return False, None
+
+
+def _is_ca_certificate(cert: x509.Certificate) -> bool:
+    is_ca, _ = _get_ca_constraints(cert)
+    return is_ca
 
 
 def _verify_cert_time_window(cert: x509.Certificate, check_time: datetime, label: str) -> None:
@@ -1809,17 +1829,24 @@ def _verify_signer_issuer_chain(
     trust_anchor: x509.Certificate | None,
     check_time: datetime,
 ) -> None:
-    """Cryptographically verify signer certificate chain against WWDR anchor or embedded issuer."""
+    """Cryptographically verify signer certificate chain + BasicConstraints (ca + path_length)."""
     if trust_anchor is not None:
         _verify_cert_time_window(trust_anchor, check_time, 'trusted WWDR CA certificate')
-        if not _is_ca_certificate(trust_anchor):
+        anchor_is_ca, anchor_path_len = _get_ca_constraints(trust_anchor)
+        if not anchor_is_ca:
             raise WalletPassError('trusted WWDR anchor certificate is not a CA (BasicConstraints.ca != True)')
         if signer_cert.fingerprint(hashes.SHA256()) == trust_anchor.fingerprint(hashes.SHA256()):
             raise WalletPassError('PKCS#7 signer certificate must be issued by WWDR CA, not the CA itself')
         current = signer_cert
         visited_fps: set[bytes] = {current.fingerprint(hashes.SHA256())}
+        intermediates_below = 0
         for _ in range(4):
             if current.issuer == trust_anchor.subject:
+                if anchor_path_len is not None and intermediates_below > anchor_path_len:
+                    raise WalletPassError(
+                        f'PKCS#7 certificate chain violates WWDR CA path_length constraint '
+                        f'({intermediates_below} > {anchor_path_len})'
+                    )
                 try:
                     current.verify_directly_issued_by(trust_anchor)
                 except Exception as exc:  # noqa: BLE001
@@ -1830,22 +1857,32 @@ def _verify_signer_issuer_chain(
                 fp = cand.fingerprint(hashes.SHA256())
                 if fp in visited_fps:
                     continue
-                if cand.subject == current.issuer and _is_ca_certificate(cand):
-                    _verify_cert_time_window(cand, check_time, 'PKCS#7 intermediate CA certificate')
-                    try:
-                        current.verify_directly_issued_by(cand)
-                    except Exception:  # noqa: BLE001
-                        continue
-                    next_issuer = cand
-                    visited_fps.add(fp)
-                    break
+                if cand.subject != current.issuer:
+                    continue
+                cand_is_ca, cand_path_len = _get_ca_constraints(cand)
+                if not cand_is_ca:
+                    continue
+                if cand_path_len is not None and intermediates_below > cand_path_len:
+                    raise WalletPassError(
+                        f'PKCS#7 intermediate CA violates path_length constraint '
+                        f'({intermediates_below} > {cand_path_len})'
+                    )
+                _verify_cert_time_window(cand, check_time, 'PKCS#7 intermediate CA certificate')
+                try:
+                    current.verify_directly_issued_by(cand)
+                except Exception:  # noqa: BLE001
+                    continue
+                next_issuer = cand
+                visited_fps.add(fp)
+                intermediates_below += 1
+                break
             if next_issuer is None:
                 break
             current = next_issuer
         raise WalletPassError('PKCS#7 signer certificate does not chain to trusted WWDR CA')
 
     # Without an explicit WWDR anchor, if the signer is non-self-signed and its issuer is embedded,
-    # still cryptographically verify the embedded issuer signature (blocks forged chains).
+    # enforce BasicConstraints.ca == True + validity window + direct issuer signature verification.
     if signer_cert.issuer != signer_cert.subject:
         signer_fp = signer_cert.fingerprint(hashes.SHA256())
         matching_issuers = [
@@ -1854,13 +1891,15 @@ def _verify_signer_issuer_chain(
         ]
         if matching_issuers:
             for issuer_cand in matching_issuers:
+                if not _is_ca_certificate(issuer_cand):
+                    continue
                 try:
                     _verify_cert_time_window(issuer_cand, check_time, 'PKCS#7 embedded issuer certificate')
                     signer_cert.verify_directly_issued_by(issuer_cand)
                     return
                 except Exception:  # noqa: BLE001
                     continue
-            raise WalletPassError('PKCS#7 embedded issuer certificate failed signature verification')
+            raise WalletPassError('PKCS#7 embedded issuer certificate failed CA constraint or signature verification')
 
 
 def _match_signer_certificate(
@@ -1968,7 +2007,7 @@ def _validate_der_pkcs7_signature(
     if sig_bytes[0] != 0x30 or _PKCS7_SIGNED_DATA_OID_DER not in sig_bytes[:64]:
         raise WalletPassError('invalid PKCS#7 DER SignedData structure')
 
-    # Strict DER ContentInfo -> SignedData parsing first (rejects trailing garbage & BER before Rust parser).
+    # Strict DER ContentInfo -> SignedData parsing (zero trailing garbage, zero BER fallback).
     outer = _read_der_tlv(sig_bytes, 0, len(sig_bytes))
     if outer.tag != 0x30 or outer.end != len(sig_bytes):
         raise WalletPassError('invalid PKCS#7 outer ContentInfo or trailing bytes')
@@ -1977,14 +2016,6 @@ def _validate_der_pkcs7_signature(
         raise WalletPassError('malformed PKCS#7 ContentInfo')
     if _decode_der_oid(ci_children[0].value) != _OID_PKCS7_SIGNED_DATA:
         raise WalletPassError('PKCS#7 ContentInfo contentType is not signedData')
-
-    # Cross-check certificate bag with cryptography's Rust PKCS#7 parser.
-    try:
-        certs = pkcs7.load_der_pkcs7_certificates(sig_bytes)
-    except Exception as exc:  # noqa: BLE001
-        raise WalletPassError('corrupt or non-PKCS#7 signature bytes') from exc
-    if not certs:
-        raise WalletPassError('PKCS#7 signature contains zero X.509 signer certificates')
 
     sd_wrapper = _read_der_children(ci_children[1].value, depth=2)
     if len(sd_wrapper) != 1 or sd_wrapper[0].tag != 0x30:
@@ -1996,7 +2027,9 @@ def _validate_der_pkcs7_signature(
     idx = 0
     if sd_fields[idx].tag != 0x02:
         raise WalletPassError('PKCS#7 SignedData missing version INTEGER')
-    _decode_der_integer(sd_fields[idx].value)
+    sd_version = _decode_der_integer(sd_fields[idx].value)
+    if sd_version not in (1, 3, 4, 5):
+        raise WalletPassError(f'unsupported PKCS#7 SignedData version: {sd_version}')
     idx += 1
 
     # digestAlgorithms SET OF AlgorithmIdentifier
@@ -2022,18 +2055,33 @@ def _validate_der_pkcs7_signature(
         raise WalletPassError('attached eContent forbidden in detached PKCS#7 signature')
     idx += 1
 
-    # Optional certificates [0] IMPLICIT and crls [1] IMPLICIT
+    # Extract embedded X.509 certificates directly from DER `certificates [0] IMPLICIT CertificateSet`
+    # (supports both CMS v1 IssuerAndSerialNumber and OpenSSL CMS v3 `-keyid` SKI without cryptography BER warnings).
+    certs: list[x509.Certificate] = []
     if idx < len(sd_fields) and sd_fields[idx].tag == 0xA0:
+        for cert_el in _read_der_children(sd_fields[idx].value, depth=4):
+            if cert_el.tag != 0x30:
+                raise WalletPassError('unsupported non-X.509 entry in PKCS#7 certificates set')
+            try:
+                certs.append(x509.load_der_x509_certificate(cert_el.raw))
+            except Exception as exc:  # noqa: BLE001
+                raise WalletPassError('corrupt X.509 certificate in PKCS#7 SignedData') from exc
         idx += 1
+    if not certs:
+        raise WalletPassError('PKCS#7 signature contains zero X.509 signer certificates')
+
+    # Optional crls [1] IMPLICIT
     if idx < len(sd_fields) and sd_fields[idx].tag == 0xA1:
         idx += 1
 
-    # signerInfos SET OF SignerInfo (must be final field and non-empty)
+    # signerInfos SET OF SignerInfo (Apple PassKit requires exactly 1 SignerInfo; blocks multi-signer piggybacking).
     if idx != len(sd_fields) - 1 or sd_fields[idx].tag != 0x31:
         raise WalletPassError('PKCS#7 SignedData missing valid signerInfos SET')
     signer_info_els = _read_der_children(sd_fields[idx].value, depth=4)
-    if not signer_info_els:
-        raise WalletPassError('PKCS#7 SignedData contains zero SignerInfo entries')
+    if len(signer_info_els) != 1:
+        raise WalletPassError(
+            f'PKCS#7 SignedData for Apple PassKit must contain exactly one SignerInfo (found {len(signer_info_els)})'
+        )
 
     expected_cert: x509.Certificate | None = None
     if trusted_cert_pem is not None:

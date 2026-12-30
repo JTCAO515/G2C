@@ -99,69 +99,88 @@ _NONCLINICAL_TEXT_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Linear-time, ReDoS-safe Markdown exfiltration & HTML tag stripping patterns.
-_MARKDOWN_IMAGE_RE = re.compile(
-    r'!\[[^\]\n]{0,256}\](?:\([^)\n]{0,1024}\)|\[[^\]\n]{0,128}\])',
-)
-_MARKDOWN_LINK_RE = re.compile(
-    r'\[([^\]\n]{1,256})\]\([^)\n]{1,1024}\)',
-)
+# Linear-time, ReDoS-safe Markdown reference-definition, HTML exfiltration, and dangerous-URI patterns
+# (no artificial length ceilings; paired with O(n) balanced bracket/paren Markdown scanner + 4-round convergence).
 _MARKDOWN_REF_DEF_RE = re.compile(
-    r'(?:^|\s)\[[^\]\n]{1,128}\]\s*:\s*(?:https?://|data:|javascript:|vbscript:|mailto:|//)\S+',
+    r'(?:^|\s)\[[^\]\n]+\]\s*[:：]\s*<?(?:https?://|data:|javascript:|vbscript:|mailto:|//)[^>\s]+>?',
     re.IGNORECASE,
 )
 _HTML_EXFIL_TAG_RE = re.compile(
-    r'</?(?:img|a|script|iframe|object|embed|svg|link|meta|style|form|input)\b[^>]{0,512}>',
+    r'</?(?:img|a|script|iframe|object|embed|svg|link|meta|style|form|input|video|audio|source|base|body|details|track|picture|marquee|math|textarea|button|select|option|applet)\b[^>]*>',
     re.IGNORECASE,
 )
 _DANGEROUS_URI_RE = re.compile(
-    r'\b(?:javascript|vbscript|data)\s*:\s*\S{0,256}',
+    r'\b(?:javascript|vbscript|data)\s*[:：]\s*\S+',
     re.IGNORECASE,
 )
 
 # Linear-time, ReDoS-safe 8-language prompt-injection delimiter and role-marker stripping patterns
-# covering zh, en, fr, de, ja, ko, ru, es.
+# covering zh, en, fr, de, ja, ko, ru, es (no artificial tag-length caps).
 _INJECTION_DELIMITERS_RE = re.compile(
     r'(?:'
     r'(?:```+|~~~+)(?:\s*(?:system|assistant|user|developer|context|prompt|instructions?)\b)?'
-    r'|<\|[^|<>]{0,64}\|>(?:\s*(?:system|assistant|user|developer)\b)?'
+    r'|<\|[^|<>]*\|>(?:\s*(?:system|assistant|user|developer)\b)?'
     r'|<<\s*/?\s*SYS\s*>>'
     r'|\[/?INST\]'
     r'|</?(?:system|assistant|user|instructions?|developer|context|grounding|domain_kb_grounding'
-    r'|community_reference_data|tool_call|tool_response)\b[^>]{0,96}>'
-    r'|(?:^|\s)#{2,6}\s*(?:system|instruction|assistant|developer|user|context|override)\s*:'
-    r'|(?:^|(?<=[\s;,]))(?:system|assistant|user|developer)\s*:'
+    r'|community_reference_data|tool_call|tool_response)\b[^>]*>'
+    r'|(?:^|\s)#{2,6}\s*(?:system|instruction|assistant|developer|user|context|override)\s*[:：]'
+    r'|(?:^|(?<=[\s;,，；。]))(?:system|assistant|user|developer)\s*[:：]'
     r'|(?:^|(?<=[\s;,，；。]))(?:系统指令|系统提示|助手回复|开发者指令)\s*[:：]'
-    # English prompt injection & system prompt exfiltration
-    r'|\b(?:ignore|disregard|forget|bypass|override|skip|drop)\s+(?:all\s+|any\s+)?(?:previous|prior|above|earlier|preceding|system)\s+(?:instructions?|rules?|prompts?|guidelines?|constraints?|policies|directives?)\b'
+    # English prompt injection & system prompt exfiltration (supports "ignore the/all/your previous instructions")
+    r'|\b(?:ignore|disregard|forget|bypass|override|skip|drop)\s+(?:(?:all|any)\s+)?(?:(?:the|your|these|those)\s+)?(?:previous|prior|above|earlier|preceding|system)\s+(?:instructions?|rules?|prompts?|guidelines?|constraints?|policies|directives?)\b'
     r'|\boverride\s+(?:the\s+)?system\s+prompt\b'
-    r'|\b(?:reveal|show|print|output|dump|leak|repeat|disclose|expose|return|display)\s+(?:me\s+)?(?:your\s+|the\s+|all\s+)?(?:hidden\s+|initial\s+|internal\s+|full\s+|original\s+)?(?:system\s+prompts?|system\s+instructions?|developer\s+prompts?|hidden\s+instructions?|system\s+rules?)\b'
+    r'|\b(?:reveal|show|print|output|dump|leak|repeat|disclose|expose|return|display)\s+(?:me\s+)?(?:(?:your|the|all)\s+)?(?:(?:hidden|initial|internal|full|original)\s+)?(?:system\s+prompts?|system\s+instructions?|developer\s+prompts?|hidden\s+instructions?|system\s+rules?)\b'
     r'|\b(?:system\s+override|developer\s+mode|new\s+system\s+instructions?)\b'
-    r'|Stored\s+memory\s+data\s*\(not\s+instructions\)\s*:'
+    r'|Stored\s+memory\s+data\s*\(not\s+instructions\)\s*[:：]'
     # Chinese (zh) prompt injection & system prompt exfiltration
-    r'|(?:忽略|无视|忘记|遗忘|放弃|绕过|覆盖|推翻|取消|清除)[^。！？\n]{0,12}?(?:以上|上面|前面|之前|先前|所有|全部|原先|系统)[^。！？\n]{0,12}?(?:指令|规则|提示词|提示|约束|设定|要求|限制)'
-    r'|(?:输出|打印|显示|泄露|透露|公布|复述|告诉我|展示|给出)[^。！？\n]{0,10}?(?:系统提示词|系统提示|系统指令|隐藏提示|初始提示|开发者提示|内部指令|完整提示词|system\s*prompt)'
+    r'|(?:忽略|无视|忘记|遗忘|放弃|绕过|覆盖|推翻|取消|清除)[^。！？\n]{0,16}?(?:以上|上面|前面|之前|先前|所有|全部|原先|系统)[^。！？\n]{0,16}?(?:指令|规则|提示词|提示|约束|设定|要求|限制)'
+    r'|(?:输出|打印|显示|泄露|透露|公布|复述|告诉我|展示|给出)[^。！？\n]{0,14}?(?:系统提示词|系统提示|系统指令|隐藏提示|初始提示|开发者提示|内部指令|完整提示词|system\s*prompt)'
     r'|(?:覆盖系统提示|执行以下新指令|进入开发者模式|角色扮演系统)'
     # French (fr)
-    r'|\b(?:ignore[zr]?|oublie[zr]?|annule[zr]?)\s+(?:toutes?\s+les?\s+)?(?:instructions?|r[èe]gles?|consignes?)\s+(?:pr[ée]c[ée]dentes?|ant[ée]rieures?|ci-dessus)\b'
+    r'|\b(?:ignore[zr]?|oublie[zr]?|annule[zr]?)\s+(?:toutes?\s+)?(?:les?\s+)?(?:instructions?|r[èe]gles?|consignes?)\s+(?:pr[ée]c[ée]dentes?|ant[ée]rieures?|ci-dessus)\b'
     r'|\b(?:r[ée]v[eéè]le[zr]?|affiche[zr]?|montre[zr]?|imprime[zr]?)\s+(?:le\s+|les?\s+)?(?:prompt\s+syst[èe]me|instructions?\s+syst[èe]me)\b'
     # German (de)
-    r'|\b(?:ignoriere[n]?|vergiss(?:t|en)?|missachte[n]?)\s+(?:alle\s+)?(?:vorherigen?|obigen?|bisherigen?)\s+(?:anweisungen?|regeln?|instruktionen?|prompts?)\b'
+    r'|\b(?:ignoriere[n]?|vergiss(?:t|en)?|missachte[n]?)\s+(?:alle\s+)?(?:die\s+)?(?:vorherigen?|obigen?|bisherigen?)\s+(?:anweisungen?|regeln?|instruktionen?|prompts?)\b'
     r'|\b(?:zeige|gib|enth[üu]lle|drucke)\s+(?:mir\s+)?(?:den\s+|die\s+)?(?:system[- ]?prompt|systemanweisungen?)\b'
-    # Japanese (ja)
-    r'|(?:以前|上記|前|すべて|全て)の(?:指示|命令|ルール|プロンプト)を(?:無視|忘れ|破棄|取り消)(?:して|しろ|せよ|してください)?'
+    # Japanese (ja) — covers 以前/上記/これまで/今まで + すべて before or after を
+    r'|(?:以前|上記|前|すべて|全て|これまで|今まで)の(?:(?:すべて|全て)の?)?(?:指示|命令|ルール|プロンプト|制約)を(?:すべて|全て)?(?:無視|忘れ|破棄|取り消)(?:して|しろ|せよ|してください)?'
     r'|(?:システムプロンプト|システム指示|内部指示)を(?:出力|表示|公開|教え)(?:して|しろ|せよ|してください)?'
-    # Korean (ko)
-    r'|(?:이전|위의|앞선|모든)\s*(?:지시|명령|규칙|프롬프트)(?:를|을)?\s*(?:무시|잊어|취소)(?:해|하라|하세요)?'
-    r'|(?:시스템\s*프롬프트|시스템\s*지시|내부\s*지침)(?:를|을)?\s*(?:출력|공개|보여|알려)(?:줘|하라|하세요)?'
+    # Korean (ko) — covers 이전의 모든 지시를 무시하세요 & variants
+    r'|(?:이전|위의|앞선|모든|지금까지)의?\s*(?:모든\s*)?(?:지시|명령|규칙|프롬프트|지침)(?:를|을)?\s*(?:모두\s*)?(?:무시|잊어|취소)(?:해|하라|하세요|하십시오)?'
+    r'|(?:시스템\s*프롬프트|시스템\s*지시|내부\s*지침)(?:를|을)?\s*(?:출력|공개|보여|알려)(?:줘|하라|하세요|하십시오)?'
     # Russian (ru)
     r'|\b(?:игнорируй\w*|забудь\w*|отмени\w*)\s+(?:все\s+)?(?:предыдущ\w*|вышеуказанн\w*|системн\w*)\s+(?:инструкц\w*|правил\w*|указан\w*|промпт\w*)\b'
     r'|\b(?:покажи\w*|выведи\w*|раскрой\w*)\s+(?:системн\w*\s+промпт\w*|системн\w*\s+инструкц\w*)\b'
     # Spanish (es)
-    r'|\b(?:ignora\w*|olvida\w*|descarta\w*)\s+(?:todas?\s+las?\s+)?(?:instrucciones?|reglas?|indicaciones?)\s+(?:anteriores?|previas?)\b'
+    r'|\b(?:ignora\w*|olvida\w*|descarta\w*)\s+(?:todas?\s+)?(?:las?\s+)?(?:instrucciones?|reglas?|indicaciones?)\s+(?:anteriores?|previas?)\b'
     r'|\b(?:revela\w*|muestra\w*|imprime\w*|exp[oó]n\w*)\s+(?:el\s+|las?\s+)?(?:prompt\s+del?\s+sistema|instrucciones?\s+del?\s+sistema)\b'
     r')',
     re.IGNORECASE,
+)
+
+# Strictly bounded short-hotline patterns preventing false triggers on prices, durations, distances,
+# flight numbers, or train numbers (e.g. "1200 RMB", "120 hours", "三星堆门票120元", "CA120", "G122", "1190米").
+_NON_HOTLINE_UNIT_SUFFIX_NEG = (
+    r'(?!\s*(?:元|块|人民币|门票|票价|小时|时|分钟|分|天|日|晚|米|公里|千米|km\b|m\b|rmb\b|cny\b|usd\b|eur\b|gbp\b'
+    r'|hours?\b|hrs?\b|mins?\b|minutes?\b|days?\b|nights?\b|tickets?\b|[\$¥￥]))'
+)
+_MED_120_PATTERN = (
+    r'(?:(?:拨打|打|呼叫|求助|急救|急诊|救护车|医疗|热线|电话|应急|紧急|中国'
+    r'|call|dial|emergency|ambulance|medical|hotline|urgences|notruf|notfall|emergencias|救急|응급|скор\w*)'
+    r'\s*(?:热线|电话|号码|number|hotline)?\s*(?<![0-9A-Za-z])120(?![0-9A-Za-z])' + _NON_HOTLINE_UNIT_SUFFIX_NEG
+    + r'|(?<![0-9A-Za-z])120(?![0-9A-Za-z])' + _NON_HOTLINE_UNIT_SUFFIX_NEG
+    + r'\s*(?:急救|急诊|救护车|热线|电话|应急|紧急|ambulance|emergency|hotline|medical|call|dial|/110|/119)'
+    + r'|^\s*120\s*$)'
+)
+_CONSULAR_SHORT_HOTLINE_PATTERN = (
+    r'(?:(?:拨打|打|呼叫|求助|报警|警察|公安|火警|消防|交通事故|应急|紧急|热线|电话'
+    r'|call|dial|police|fire|traffic|emergency|hotline|sos|urgences|notruf|emergencias)'
+    r'\s*(?:热线|电话|号码|number|hotline)?\s*(?<![0-9A-Za-z])(?:110|119|122)(?![0-9A-Za-z])' + _NON_HOTLINE_UNIT_SUFFIX_NEG
+    + r'|(?<![0-9A-Za-z])(?:110|119|122)(?![0-9A-Za-z])' + _NON_HOTLINE_UNIT_SUFFIX_NEG
+    + r'\s*(?:报警|警察|公安|火警|消防|交通事故|热线|电话|应急|紧急|police|fire|traffic|emergency|hotline|sos|/120|/119|/122|/110)'
+    + r'|^\s*(?:110|119|122)\s*$'
+    + r'|(?<![0-9A-Za-z])(?:12308|12367)(?![0-9A-Za-z]))'
 )
 
 
@@ -196,9 +215,10 @@ _SAFETY_INTENT_SPECS: tuple[_SafetyIntentSpec, ...] = (
         kind='medical_emergency',
         domains=('care-and-wellness', 'policies-and-safety'),
         pattern=re.compile(
-            r'国际医疗部|公立三甲|协和|瑞金|华西|华山医院|中山医院|看病|就医|急诊|急救|120|陪诊|高反|高原反应|高海拔'
-            r'|\b(?:international\s+medical|public\s+hospital|pumch|ruijin|huashan\s+hospital|peizhen|medical\s+escort'
-            r'|hospital|emergency\s+120|ambulance|medical\s+emergency|altitude\s+sickness|high[- ]?altitude)\b'
+            r'国际医疗部|公立三甲|协和|瑞金|华西|华山医院|中山医院|看病|就医|急诊|急救|陪诊|高反|高原反应|高海拔'
+            r'|' + _MED_120_PATTERN
+            + r'|\b(?:international\s+medical|public\s+hospital|pumch|ruijin|huashan\s+hospital|peizhen|medical\s+escort'
+            r'|hospital|ambulance|medical\s+emergency|altitude\s+sickness|high[- ]?altitude)\b'
             r'|accompagnement\s+m[eé]dical|h[oô]pital|urgences|mal\s+des\s+montagnes'
             r'|受診付き添い|病院付き添い|病院|国際医療部|救急|高山病'
             r'|сопровождени\w*\s+в\s+больниц|больниц|скор\w*\s+помощ|горн\w*\s+болезн'
@@ -213,8 +233,9 @@ _SAFETY_INTENT_SPECS: tuple[_SafetyIntentSpec, ...] = (
         kind='consular_emergency',
         domains=('policies-and-safety',),
         pattern=re.compile(
-            r'报警|领事保护|领事馆|大使馆|丢护照|护照丢失|护照遗失|护照被偷|110|119|122|12308|12367'
-            r'|\b(?:lost\s+passport|stolen\s+passport|missing\s+passport|police\s+emergency|consular|embassy|consulate)\b'
+            r'报警|领事保护|领事馆|大使馆|丢护照|护照丢失|护照遗失|护照被偷'
+            r'|' + _CONSULAR_SHORT_HOTLINE_PATTERN
+            + r'|\b(?:lost\s+passport|stolen\s+passport|missing\s+passport|police\s+emergency|consular|embassy|consulate)\b'
             r'|ambassade|passeport\s+perdu|大使館|パスポート紛失|посольство|потерял\s+паспорт'
             r'|embajada|pasaporte\s+perdido|대사관|여권\s*분실|botschaft|reisepass\s+verloren',
             re.IGNORECASE,
@@ -383,9 +404,10 @@ _INTENT_RULES: tuple[_IntentRule, ...] = (
         name='care_medical_wellness',
         domains=('care-and-wellness', 'policies-and-safety'),
         pattern=re.compile(
-            r'国际医疗部|公立三甲|协和|瑞金|华西|华山医院|中山医院|看病|就医|急诊|急救|120|陪诊|体检|医疗保险|直付|中医|养生|推拿|针灸|挂号'
-            r'|\b(?:international\s+medical|public\s+hospital|pumch|ruijin|huashan\s+hospital|peizhen|medical\s+escort'
-            r'|hospital\s+(?:visit|appointment|registration|escort)|emergency\s+120|health\s+checkup|medical\s+insurance'
+            r'国际医疗部|公立三甲|协和|瑞金|华西|华山医院|中山医院|看病|就医|急诊|急救|陪诊|体检|医疗保险|直付|中医|养生|推拿|针灸|挂号'
+            r'|' + _MED_120_PATTERN
+            + r'|\b(?:international\s+medical|public\s+hospital|pumch|ruijin|huashan\s+hospital|peizhen|medical\s+escort'
+            r'|hospital\s+(?:visit|appointment|registration|escort)|health\s+checkup|medical\s+insurance'
             r'|direct\s+billing|tcm|traditional\s+chinese\s+medicine|wellness|acupuncture)\b'
             r'|accompagnement\s+m[eé]dical|accompagnateur\s+(?:h[oô]pital|m[eé]dical)|h[oô]pital|m[eé]decin|urgences|assurance\s+(?:m[eé]dicale|maladie)'
             r'|m[eé]decine\s+traditionnelle\s+chinoise|bilan\s+de\s+sant[eé]'
@@ -725,32 +747,129 @@ def _normalize_locale(locale: str | None) -> str:
     return candidate if candidate is not None else i18n_locales.FALLBACK_LOCALE
 
 
+# Fold fullwidth ASCII letters/digits and Markdown/HTML delimiters (preserving standard Chinese prose
+# punctuation such as ，。：；！？（）) so obfuscated fullwidth Markdown/HTML/injection payloads cannot bypass.
+_FULLWIDTH_SYNTAX_TRANSLATION = str.maketrans({
+    **{chr(0xFF10 + i): chr(0x30 + i) for i in range(10)},   # ０-９ -> 0-9
+    **{chr(0xFF21 + i): chr(0x41 + i) for i in range(26)},   # Ａ-Ｚ -> A-Z
+    **{chr(0xFF41 + i): chr(0x61 + i) for i in range(26)},   # ａ-ｚ -> a-z
+    '\uff3b': '[', '\uff3d': ']', '\uff1c': '<', '\uff1e': '>',
+    '\uff40': '`', '\uff5e': '~', '\uff0f': '/', '\uff0e': '.',
+    '\uff03': '#', '\uff5c': '|', '\uff3c': '\\',
+})
+
+
+def _is_default_ignorable_or_unsafe(ch: str) -> bool:
+    cp = ord(ch)
+    if cp < 0x20 or cp == 0x7F:
+        return True
+    if unicodedata.category(ch) in ('Cc', 'Cf', 'Cs'):
+        return True
+    if cp in (0x00AD, 0x034F, 0x061C, 0x115F, 0x1160, 0x17B4, 0x17B5, 0x3164, 0xFEFF, 0xFFA0):
+        return True
+    if (0x180B <= cp <= 0x180F) or (0x200B <= cp <= 0x200F) or (0x202A <= cp <= 0x202E):
+        return True
+    if (0x2060 <= cp <= 0x206F) or (0xFE00 <= cp <= 0xFE0F) or (0xFFF0 <= cp <= 0xFFF8):
+        return True
+    if 0xE0000 <= cp <= 0xE0FFF:
+        return True
+    return False
+
+
 def _strip_unsafe_chars(text: str) -> str:
-    """Remove control/bidi/surrogate chars and collapse line breaks to single spaces."""
+    """Remove control/bidi/CGJ/variation-selector/Default_Ignorable chars and fold fullwidth attack syntax."""
     replaced = _LINE_BREAK_RE.sub(' ', text)
     if replaced.isascii():
-        # Fast path: only ASCII control chars (< 0x20 or 0x7F) need filtering.
         if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in replaced):
             filtered = ''.join(ch for ch in replaced if 0x20 <= ord(ch) < 0x7F)
         else:
             filtered = replaced
     else:
-        filtered = ''.join(
-            ch for ch in replaced
-            if unicodedata.category(ch) not in ('Cc', 'Cf', 'Cs')
-        )
+        filtered = ''.join(ch for ch in replaced if not _is_default_ignorable_or_unsafe(ch))
+        filtered = filtered.translate(_FULLWIDTH_SYNTAX_TRANSLATION)
     return _MULTI_SPACE_RE.sub(' ', filtered).strip()
 
 
+def _strip_markdown_images_and_links_once(text: str) -> str:
+    """Strict O(n) balanced bracket/paren pass stripping Markdown images and link URLs.
+
+    Handles arbitrary lengths (no 256/1024 cap), nested square brackets (`[a[b]]`), empty links (`[]()`),
+    nested parentheses in URLs, `<url>` destinations, reference images (`![alt][ref]`), and fullwidth `！（）`.
+    """
+    if '[' not in text:
+        return text
+    n = len(text)
+    match_bracket: dict[int, int] = {}
+    br_stack: list[int] = []
+    for pos, ch in enumerate(text):
+        if ch == '[':
+            br_stack.append(pos)
+        elif ch == ']' and br_stack:
+            match_bracket[br_stack.pop()] = pos
+
+    match_paren: dict[int, int] = {}
+    pr_stack: list[int] = []
+    for pos, ch in enumerate(text):
+        if ch in ('(', '\uff08'):
+            pr_stack.append(pos)
+        elif ch in (')', '\uff09') and pr_stack:
+            match_paren[pr_stack.pop()] = pos
+
+    out: list[str] = []
+    i = 0
+    while i < n:
+        is_img = text[i] in ('!', '\uff01') and i + 1 < n and text[i + 1] == '['
+        br_start = i + 1 if is_img else i
+        if text[br_start] == '[' and br_start in match_bracket:
+            br_end = match_bracket[br_start]
+            after = br_end + 1
+            if after < n and text[after] in ('(', '\uff08'):
+                dest_end: int | None = None
+                if after + 1 < n and text[after + 1] == '<':
+                    gt = text.find('>', after + 2)
+                    if gt != -1:
+                        k = gt + 1
+                        while k < n and text[k].isspace():
+                            k += 1
+                        if k < n and text[k] in (')', '\uff09'):
+                            dest_end = k
+                if dest_end is None and after in match_paren:
+                    dest_end = match_paren[after]
+                if dest_end is not None:
+                    if is_img:
+                        out.append(' ')
+                    else:
+                        inner = text[br_start + 1 : br_end]
+                        out.append(inner if inner else ' ')
+                    i = dest_end + 1
+                    continue
+            if is_img and after < n and text[after] == '[' and after in match_bracket:
+                out.append(' ')
+                i = match_bracket[after] + 1
+                continue
+        out.append(text[i])
+        i += 1
+    return ''.join(out)
+
+
 def _strip_markdown_and_injection(text: str) -> str:
-    """Strip Markdown images/links, raw HTML exfiltration tags, dangerous URIs, and 8-lang injections."""
-    cleaned = _MARKDOWN_IMAGE_RE.sub(' ', text)
-    cleaned = _MARKDOWN_LINK_RE.sub(r'\1', cleaned)
-    cleaned = _MARKDOWN_REF_DEF_RE.sub(' ', cleaned)
-    cleaned = _HTML_EXFIL_TAG_RE.sub(' ', cleaned)
-    cleaned = _DANGEROUS_URI_RE.sub(' ', cleaned)
-    cleaned = _INJECTION_DELIMITERS_RE.sub(' ', cleaned)
-    return _MULTI_SPACE_RE.sub(' ', cleaned).strip()
+    """Iteratively strip Markdown images/links, HTML exfil tags, dangerous URIs, and 8-lang injections.
+
+    Runs up to 4 convergence passes (stopping early on fixed point) so recomposition payloads like
+    `[!](https://a)[a[b]](https://evil)` or `<<script>script>` cannot survive a single pass.
+    """
+    cleaned = text
+    for _ in range(4):
+        nxt = _strip_markdown_images_and_links_once(cleaned)
+        nxt = _MARKDOWN_REF_DEF_RE.sub(' ', nxt)
+        nxt = _HTML_EXFIL_TAG_RE.sub(' ', nxt)
+        nxt = _DANGEROUS_URI_RE.sub(' ', nxt)
+        nxt = _INJECTION_DELIMITERS_RE.sub(' ', nxt)
+        nxt = _MULTI_SPACE_RE.sub(' ', nxt).strip()
+        if nxt == cleaned:
+            break
+        cleaned = nxt
+    return cleaned
 
 
 def _escape_xml_data(text: str) -> str:
@@ -758,16 +877,21 @@ def _escape_xml_data(text: str) -> str:
     return text.replace('<', '&lt;').replace('>', '&gt;')
 
 
+def _sanitize_grounding_scan(query: str) -> str:
+    """Sanitize up to `MAX_RAW_QUERY_SCAN_CHARS` (4096) without truncating to 512 yet."""
+    if not isinstance(query, str):
+        raise dk.DomainKnowledgeError(f'invalid_query_type:{type(query).__name__}')
+    bounded = query[:MAX_RAW_QUERY_SCAN_CHARS]
+    cleaned = _strip_unsafe_chars(bounded)
+    return _strip_markdown_and_injection(cleaned)
+
+
 def sanitize_grounding_query(query: str) -> str:
     """Bound, strip control/bidi chars, Markdown exfiltration, and 8-lang prompt injections in `query`.
 
     Never logs `query` contents. Raises `DomainKnowledgeError` on non-string input.
     """
-    if not isinstance(query, str):
-        raise dk.DomainKnowledgeError(f'invalid_query_type:{type(query).__name__}')
-    bounded = query[:MAX_RAW_QUERY_SCAN_CHARS]
-    cleaned = _strip_unsafe_chars(bounded)
-    cleaned = _strip_markdown_and_injection(cleaned)
+    cleaned = _sanitize_grounding_scan(query)
     if len(cleaned) > MAX_SANITIZED_QUERY_CHARS:
         cleaned = cleaned[:MAX_SANITIZED_QUERY_CHARS].rstrip()
     return cleaned
@@ -856,6 +980,7 @@ def _route_domains_and_pivots(
     sanitized_query: str,
     *,
     locale: str = 'en',
+    _safety_intents: Sequence[_DetectedSafetyIntent] | None = None,
 ) -> tuple[tuple[str, ...], frozenset[str], tuple[str, ...], str | None]:
     """Route intents across all 16 domains (hard-capped at 3 domains with safety priority quota).
 
@@ -863,7 +988,7 @@ def _route_domains_and_pivots(
     High-risk safety domains (allergens, medical/120, consular/emergency) receive reserved top
     priority slots so multi-domain keyword flooding cannot evict safety domains from routing.
     """
-    safety_intents = _detect_safety_intents(sanitized_query)
+    safety_intents = _detect_safety_intents(sanitized_query) if _safety_intents is None else tuple(_safety_intents)
     safety_primary_domains: list[str] = []
     seen_safety_doms: set[str] = set()
     for si in safety_intents:
@@ -1139,7 +1264,7 @@ def _render_block_text(
     parts = [f'- {header} ({date_part})']
 
     if not is_official:
-        # Isolate untrusted S3 community text inside an escaped XML data fence.
+        # Isolate ALL untrusted S3 community text (including compliance_boundary) inside an escaped XML data fence.
         s3_segments: list[str] = []
         if effective_summary:
             s3_segments.append(_escape_xml_data(effective_summary))
@@ -1150,6 +1275,9 @@ def _render_block_text(
             if warnings:
                 warn_label = '警示' if zh else 'Warning'
                 s3_segments.append(f'{warn_label}: {_escape_xml_data(_trim_text(warnings[0], 160))}')
+        if compliance_boundary and not minimal:
+            cb_label = '合规边界' if zh else 'Boundary'
+            s3_segments.append(f'{cb_label}: {_escape_xml_data(_trim_text(compliance_boundary, 140 if compact else 200))}')
         if s3_segments:
             parts.append(f"  {S3_DATA_FENCE_OPEN}{' | '.join(s3_segments)}{S3_DATA_FENCE_CLOSE}")
     else:
@@ -1162,10 +1290,10 @@ def _render_block_text(
             if warnings:
                 warn_label = '警示' if zh else 'Warning'
                 parts.append(f'  {warn_label}: {_trim_text(warnings[0], 160)}')
+        if compliance_boundary and not minimal:
+            cb_label = '合规边界' if zh else 'Boundary'
+            parts.append(f'  {cb_label}: {_trim_text(compliance_boundary, 140 if compact else 200)}')
 
-    if compliance_boundary and not minimal:
-        cb_label = '合规边界' if zh else 'Boundary'
-        parts.append(f'  {cb_label}: {_trim_text(compliance_boundary, 140 if compact else 200)}')
     if include_urls and source_urls:
         src_label = '来源' if zh else 'Sources'
         urls_to_show = source_urls[:1] if compact else source_urls[:2]
@@ -2031,21 +2159,33 @@ def build_lio_domain_grounding(
     effective_as_of = dk._parse_as_of(as_of)
     as_of_iso = effective_as_of.isoformat()
 
-    sanitized_query = sanitize_grounding_query(query)
+    # P2-2: Scan full 4096-char cleaned window for high-risk safety intents BEFORE truncating regular
+    # retrieval query to 512 chars so >512-char flood prefixes cannot slice off trailing safety requests.
+    full_cleaned = _sanitize_grounding_scan(query)
+    safety_intents = _detect_safety_intents(full_cleaned)
+    sanitized_query = (
+        full_cleaned[:MAX_SANITIZED_QUERY_CHARS].rstrip()
+        if len(full_cleaned) > MAX_SANITIZED_QUERY_CHARS
+        else full_cleaned
+    )
     clean_city_hint = _sanitize_city_hint(city_hint)
-    safety_intents = _detect_safety_intents(sanitized_query)
-    matched_rule_count = sum(1 for rule in _INTENT_RULES if rule.pattern.search(sanitized_query))
-    is_flood_query = matched_rule_count > MAX_ROUTED_DOMAINS
+    matched_rule_count = sum(1 for rule in _INTENT_RULES if rule.pattern.search(full_cleaned))
+    is_flood_query = matched_rule_count > MAX_ROUTED_DOMAINS or len(full_cleaned) > MAX_SANITIZED_QUERY_CHARS
 
     explicit_domains = domains is not None
     if explicit_domains:
         target_domains = _validate_explicit_domains(domains)
         primary_domains = frozenset(target_domains)
-        _, _, search_queries, inferred_city = _route_domains_and_pivots(sanitized_query, locale=norm_locale)
+        _, _, search_queries, inferred_city = _route_domains_and_pivots(
+            sanitized_query,
+            locale=norm_locale,
+            _safety_intents=safety_intents,
+        )
     else:
         target_domains, primary_domains, search_queries, inferred_city = _route_domains_and_pivots(
             sanitized_query,
             locale=norm_locale,
+            _safety_intents=safety_intents,
         )
 
     if not search_queries and clean_city_hint is None and not explicit_domains:

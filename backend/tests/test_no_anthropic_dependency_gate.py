@@ -46,18 +46,37 @@ def _iter_declared_requirements(pyproject_data: dict) -> list[tuple[str, str]]:
     return found
 
 
+def _is_anthropic_module_name(name: str) -> bool:
+    clean = name.strip().lower()
+    return clean == 'anthropic' or clean.startswith('anthropic.')
+
+
 def _has_anthropic_import(source: str, filename: str) -> list[str]:
     tree = ast.parse(source, filename=filename)
     hits: list[str] = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
-                if alias.name == 'anthropic' or alias.name.startswith('anthropic.'):
+                if _is_anthropic_module_name(alias.name):
                     hits.append(f'{filename}:{node.lineno}: import {alias.name}')
         elif isinstance(node, ast.ImportFrom):
             mod = node.module or ''
-            if mod == 'anthropic' or mod.startswith('anthropic.'):
+            if _is_anthropic_module_name(mod):
                 hits.append(f'{filename}:{node.lineno}: from {mod} import ...')
+        elif isinstance(node, ast.Call):
+            fn = node.func
+            is_dyn_import = (
+                (isinstance(fn, ast.Name) and fn.id in ('__import__', 'import_module'))
+                or (isinstance(fn, ast.Attribute) and fn.attr == 'import_module')
+            )
+            if is_dyn_import:
+                first_arg = node.args[0] if node.args else next(
+                    (kw.value for kw in node.keywords if kw.arg == 'name'),
+                    None,
+                )
+                if isinstance(first_arg, ast.Constant) and isinstance(first_arg.value, str):
+                    if _is_anthropic_module_name(first_arg.value):
+                        hits.append(f'{filename}:{node.lineno}: dynamic import {first_arg.value!r}')
     return hits
 
 
@@ -99,13 +118,25 @@ def test_eval_judges_have_zero_anthropic_sdk_or_keychain_residue():
     assert 'claude' not in ENTRY_JUDGES
 
 
-def test_backend_non_test_code_never_imports_anthropic_sdk():
-    backend_dir = ROOT / 'backend'
+def test_backend_and_eval_non_test_code_never_imports_anthropic_sdk():
     hits: list[str] = []
-    for py_file in sorted(backend_dir.rglob('*.py')):
-        rel = py_file.relative_to(ROOT).as_posix()
-        parts = py_file.relative_to(ROOT).parts
-        if 'tests' in parts or py_file.name.startswith('test_') or '.venv' in parts:
-            continue
-        hits.extend(_has_anthropic_import(py_file.read_text(encoding='utf-8'), rel))
-    assert hits == [], f'Forbidden anthropic SDK imports in backend/: {hits}'
+    for top in ('backend', 'eval'):
+        top_dir = ROOT / top
+        for py_file in sorted(top_dir.rglob('*.py')):
+            rel = py_file.relative_to(ROOT).as_posix()
+            parts = py_file.relative_to(ROOT).parts
+            if 'tests' in parts or py_file.name.startswith('test_') or '.venv' in parts:
+                continue
+            hits.extend(_has_anthropic_import(py_file.read_text(encoding='utf-8'), rel))
+    assert hits == [], f'Forbidden anthropic SDK imports in backend/ or eval/: {hits}'
+
+
+def test_dynamic_import_detector_catches_importlib_and_dunder_import():
+    sample = (
+        "import importlib\n"
+        "a = importlib.import_module('anthropic')\n"
+        "b = __import__('anthropic.types')\n"
+        "c = importlib.import_module(name='anthropic')\n"
+    )
+    hits = _has_anthropic_import(sample, 'synthetic.py')
+    assert len(hits) == 3, hits
