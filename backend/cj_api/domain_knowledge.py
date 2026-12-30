@@ -192,12 +192,16 @@ _CITY_ALIASES: dict[str, str] = {
     'xianyang': 'xianyang', '咸阳': 'xianyang',
     'yanan': 'yanan', '延安': 'yanan',
     'yanbian': 'yanbian', '延边': 'yanbian',
+    'yangzhou': 'yangzhou', '扬州': 'yangzhou',
     'yili': 'yili', 'ili': 'yili', '伊犁': 'yili',
     'yixian': 'yixian', '黟县': 'yixian',
     'zhangjiakou': 'zhangjiakou', '张家口': 'zhangjiakou',
     'zhangzhou': 'zhangzhou', '漳州': 'zhangzhou',
     'zhanjiang': 'zhanjiang', '湛江': 'zhanjiang',
     'zhengzhou': 'zhengzhou', '郑州': 'zhengzhou',
+    'zhenjiang': 'zhenjiang', '镇江': 'zhenjiang',
+    'changzhou': 'changzhou', '常州': 'changzhou',
+    'nantong': 'nantong', '南通': 'nantong',
     'hong_kong': 'hong_kong', 'hongkong': 'hong_kong', 'hong kong': 'hong_kong',
     'hk': 'hong_kong', '香港': 'hong_kong',
     'macau': 'macau', 'macao': 'macau', 'mo': 'macau', '澳门': 'macau', '澳門': 'macau',
@@ -224,8 +228,16 @@ _REGION_CITY_SETS: dict[str, frozenset[str]] = {
     )),
     'hubei': frozenset(('hubei', 'wuhan')),
     '湖北': frozenset(('hubei', 'wuhan')),
-    'yangtze_delta': frozenset(('shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wuxi', 'wenzhou', 'zhoushan')),
-    '长三角': frozenset(('shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wuxi', 'wenzhou', 'zhoushan')),
+    'yangtze_delta': frozenset((
+        'shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wenzhou', 'zhoushan',
+        'hefei', 'jiaxing', 'ningbo', 'shaoxing', 'tongxiang',
+        'wuxi', 'yangzhou', 'zhenjiang', 'changzhou', 'nantong',
+    )),
+    '长三角': frozenset((
+        'shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wenzhou', 'zhoushan',
+        'hefei', 'jiaxing', 'ningbo', 'shaoxing', 'tongxiang',
+        'wuxi', 'yangzhou', 'zhenjiang', 'changzhou', 'nantong',
+    )),
 }
 
 _APOSTROPHE_IN_WORD_RE = re.compile(r"(?<=[a-z0-9])['’](?=[a-z0-9])")
