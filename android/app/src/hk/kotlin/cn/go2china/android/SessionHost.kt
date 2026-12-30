@@ -369,5 +369,5 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
             )
         }
     }
-    if (help.value) SupportOverlay(language == "zh", null) { help.value = false }
+    if (help.value) SupportOverlay(language == "zh", null, language = language) { help.value = false }
 }

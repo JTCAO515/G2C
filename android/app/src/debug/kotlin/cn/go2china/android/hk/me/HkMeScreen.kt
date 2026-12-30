@@ -30,7 +30,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import cn.go2china.android.R
+import cn.go2china.android.hk.commerce.TripPassComplianceGate
 import cn.go2china.android.hk.core.HkClient
+import cn.go2china.android.i18n.G2CCopy
+import cn.go2china.android.i18n.G2CLocale
 import cn.go2china.android.shell.*
 import kotlinx.coroutines.*
 
@@ -207,6 +210,14 @@ private fun MeContent(client: HkClient,language: String,onSignedOut: () -> Unit,
                 }
                 MeRow(t("Privacy & memory","隐私与记忆"),Icons.Default.Lock) { open(Page.PRIVACY) }
                 MeRow(t("Feedback","反馈"),Icons.Default.Email) { open(Page.FEEDBACK) }
+                val meLocale = G2CLocale.normalize(language)
+                if (!TripPassComplianceGate.canShowExternalWebCheckoutForDigitalPass()) {
+                    MeSurface {
+                        Text(G2CCopy.tripPassTitle(meLocale), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text(G2CCopy.tripPassSyncOnlyBadge(meLocale), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        Text(G2CCopy.tripPassPolicyNotice(meLocale), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
                 TextButton(onClick = { open(Page.USAGE) }) { Text(t("Check usage","查询用量")) }
                 TextButton(onClick = onSignedOut) { Text(t("Sign out on this device","退出本机登录")) }
             }

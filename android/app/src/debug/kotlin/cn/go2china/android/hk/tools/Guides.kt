@@ -10,7 +10,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import android.content.res.AssetManager
 import androidx.compose.ui.platform.LocalContext
+import cn.go2china.android.hk.commerce.CustomTabsL1Router
 import cn.go2china.android.hk.core.HkClient
+import cn.go2china.android.hk.lio.OfficialExclusiveZeroCommissionBadge
 import cn.go2china.android.hk.trips.AlertChoices
 import cn.go2china.android.hk.trips.InMemoryReminderScheduler
 import cn.go2china.android.hk.trips.Kind
@@ -256,6 +258,10 @@ private fun Toolkit.Directory(hubs: Boolean, initialExpandedId: String? = null, 
 
 @Composable
 private fun Toolkit.Sight(row: JsonObject, reviewDays: Long = DEFAULT_REVIEW_DAYS, initialVisitDay: String? = null) {
+    val sightId = row.text("id")
+    if (CustomTabsL1Router.matchOfficialExclusive(venueId = sightId) != null) {
+        OfficialExclusiveZeroCommissionBadge(language = language)
+    }
     Note(t("仅供核对规则与设置放票提醒，未预约或付款。", "Guide & local release alert only. No reservation or payment has been made."))
     val checked = LocalDate.parse(row.text("checked_on"))
     if (freshRule(checked, today(), reviewDays)) {

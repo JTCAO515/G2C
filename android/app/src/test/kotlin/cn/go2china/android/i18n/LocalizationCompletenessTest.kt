@@ -9,12 +9,22 @@ class LocalizationCompletenessTest {
     private val expectedLocales = listOf(
         "en" to "values/strings.xml",
         "zh" to "values-zh/strings.xml",
+        "zh-rCN" to "values-zh-rCN/strings.xml",
         "ja" to "values-ja/strings.xml",
         "ko" to "values-ko/strings.xml",
         "fr" to "values-fr/strings.xml",
         "es" to "values-es/strings.xml",
         "ru" to "values-ru/strings.xml",
         "de" to "values-de/strings.xml",
+    )
+
+    private val extraForbiddenTerms = listOf(
+        "unlimited",
+        "无限",
+        "无限制",
+        "假货",
+        "保证正品",
+        "anthropic",
     )
 
     private fun resDir(): File {
@@ -29,6 +39,17 @@ class LocalizationCompletenessTest {
 
     private fun parseStringsXml(file: File): LinkedHashMap<String, String> {
         assertTrue("Missing localization resource: ${file.path}", file.isFile)
+        val rawXml = file.readText(Charsets.UTF_8)
+        // Android AAPT2 rejects unescaped straight apostrophes inside <string> text nodes.
+        val stringTagRe = Regex("""<string\s+name="([^"]+)">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
+        for (m in stringTagRe.findAll(rawXml)) {
+            val key = m.groupValues[1]
+            val body = m.groupValues[2]
+            assertFalse(
+                "Unescaped apostrophe in ${file.path} key '$key': $body",
+                Regex("""(?<!\\)'""").containsMatchIn(body),
+            )
+        }
         val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)
         val nodes = doc.getElementsByTagName("string")
         val map = linkedMapOf<String, String>()
@@ -54,12 +75,22 @@ class LocalizationCompletenessTest {
             code to parseStringsXml(File(root, relPath))
         }
         val baseEn = parsed.getValue("en")
-        assertTrue("Expected at least 35 localized string keys", baseEn.size >= 35)
+        assertTrue("Expected at least 55 localized string keys", baseEn.size >= 55)
+
+        // values-zh and values-zh-rCN must stay 100% synchronized.
+        assertEquals("values-zh and values-zh-rCN drift detected", parsed.getValue("zh"), parsed.getValue("zh-rCN"))
 
         val mustTranslateKeys = listOf(
             "trip_plan_e_now", "trip_plan_e_full_plan", "tab_trips", "tab_toolkit",
             "esim_title", "emergency_title", "ai_report_reply", "account_delete_entry",
+            "blocks1_trip_schedule_title", "blocks1_trip_diff_review",
+            "blocks1_official_zero_commission_note", "blocks1_official_open_channel",
+            "brightface_show_fullscreen", "emergency_120_label",
+            "emergency_12367_non_emergency_note", "allergy_cross_contamination_title",
+            "non_clinical_disclaimer_title", "trip_pass_title",
+            "trip_pass_policy_notice", "esim_real_world_exemption_note",
         )
+        val allForbidden = G2CCopy.FORBIDDEN_COMPLIANCE_TERMS + extraForbiddenTerms
 
         for ((code, strings) in parsed) {
             assertEquals("Key parity mismatch in locale '$code'", baseEn.keys, strings.keys)
@@ -70,7 +101,7 @@ class LocalizationCompletenessTest {
                     placeholders(value),
                 )
                 val lowered = value.lowercase()
-                for (forbidden in G2CCopy.FORBIDDEN_COMPLIANCE_TERMS) {
+                for (forbidden in allForbidden) {
                     assertFalse(
                         "Forbidden term '$forbidden' leaked in locale '$code' key '$key'",
                         forbidden in lowered,
@@ -102,6 +133,10 @@ class LocalizationCompletenessTest {
             assertEquals(listOf("110", "120", "119", "122", "12308", "12367"), numbers.map { it.number })
             assertTrue(G2CCopy.cityLabel("CN_110000", locale).isNotBlank())
             assertTrue(G2CCopy.aiDisclaimer(locale).isNotBlank())
+            assertTrue(G2CCopy.allergyCrossContaminationBanner(locale).isNotBlank())
+            assertTrue(G2CCopy.nonClinicalDisclaimerBanner(locale).isNotBlank())
+            assertTrue(G2CCopy.officialZeroCommissionNote(locale).isNotBlank())
+            assertTrue(G2CCopy.tripPassPolicyNotice(locale).isNotBlank())
         }
     }
 }

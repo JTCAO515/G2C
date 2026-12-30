@@ -440,6 +440,8 @@ private fun CatalogCardItem(
                 is AnswerCard.Allergy -> {
                     Text(t("核对过敏原", "Review possible allergens"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     if (card.options.isNotEmpty()) Text(card.options.joinToString(" · ") { if (zh) it.zh else it.en })
+                    AllergyCrossContaminationBanner(language = language)
+                    NonClinicalDisclaimerBanner(language = language)
                     Text(t("这些只是待核对的选项。没有确认或保存任何过敏信息。", "These are suggestions only. No allergy has been confirmed or saved."),
                         style = MaterialTheme.typography.bodySmall)
                     Button(onOpenWallet, Modifier.heightIn(min = 48.dp)) { Text(t("到我的卡包自行核对", "Review in My cards")) }

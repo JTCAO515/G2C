@@ -20,6 +20,8 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.findViewTreeLifecycleOwner
+import cn.go2china.android.hk.lio.AllergyCrossContaminationBanner
+import cn.go2china.android.hk.lio.NonClinicalDisclaimerBanner
 import cn.go2china.android.hk.me.Food
 import cn.go2china.android.hk.me.MenuDietCards
 import cn.go2china.android.hk.me.WARNING_ZH
@@ -198,8 +200,8 @@ internal fun Toolkit.MenuDietStaff(diet: MenuDiet,order: MenuOrder) {
                     Text(order.chinese)
                     Text(t("以下个人选择会显示给店员。","Staff will see these personal choices."),fontWeight = FontWeight.Bold)
                     Text(pending.choices.summary(zh))
-                    Text(t("菜名和配料可能有误，无法排除交叉接触。请直接向店员核实。",
-                        "Menu information can be wrong. Cross-contact is possible. Confirm directly with staff."))
+                    AllergyCrossContaminationBanner(language = language)
+                    NonClinicalDisclaimerBanner(language = language)
                 }
             },
             dismissButton = { TextButton(::cancel) { Text(t("取消","Cancel")) } },
@@ -239,7 +241,7 @@ internal fun Toolkit.DishDietCheck(diet: MenuDiet,dish: Dish) {
             style = MaterialTheme.typography.bodyMedium)
     }
     if (selected.any { it.request == null }) {
-        Note(t("菜单没写也可能含有。请询问调料、酱汁和高汤，以及是否共用锅具或油。",
-            "An ingredient may be unlisted. Ask about seasonings, sauces, stock and shared pans or oil."))
+        AllergyCrossContaminationBanner(language = language)
+        NonClinicalDisclaimerBanner(language = language)
     }
 }

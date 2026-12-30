@@ -38,4 +38,21 @@
     <string name="account_delete_entry">アカウントとデータの削除</string>
     <string name="settings_language">言語</string>
     <string name="custom_tabs_partner_notice">確認済みパートナーページ（%1$s）をブラウザで開きます</string>
+    <string name="blocks1_trip_schedule_title">%1$d日間の旅程ドラフト</string>
+    <string name="blocks1_trip_diff_review">変更を確認</string>
+    <string name="blocks1_official_zero_commission_note">公式専売施設（ADR-0018）：手数料ゼロ・転売なし。必ず公式窓口からご予約ください。</string>
+    <string name="blocks1_official_open_channel">公式予約ページを開く</string>
+    <string name="brightface_show_fullscreen">中国語カード全画面表示</string>
+    <string name="brightface_pure_chinese_hint">現地の方向けの簡体字中国語専用画面です。個人情報や外国語は表示しません。</string>
+    <string name="emergency_120_label">120 · 救急・医療緊急</string>
+    <string name="emergency_12367_label">12367 · 国家移民管理局</string>
+    <string name="emergency_12367_non_emergency_note">12367はビザ・出入国相談専用です。医療・緊急時は120または110へ通報してください。</string>
+    <string name="allergy_cross_contamination_title">アレルギー・交差接触の注意</string>
+    <string name="allergy_cross_contamination_banner">メニュー未記載の食材や、調味料・出汁・共用鍋や油による交差接触の可能性は排除できません。必ず店員へ直接ご確認ください。</string>
+    <string name="non_clinical_disclaimer_title">非医療・免責事項</string>
+    <string name="non_clinical_disclaimer_banner">旅行中の意思疎通と参考情報のみを目的としており、医療診断や薬剤・民間医院の推奨は行いません。緊急時は直ちに120へ通報してください。</string>
+    <string name="trip_pass_title">Trip Pass・会員特典</string>
+    <string name="trip_pass_sync_only_badge">アカウント同期対応 · Android MVPではアプリ内課金なし</string>
+    <string name="trip_pass_policy_notice">無料版には緊急カード（110/120/12367）、オフライン旅のしおり、公式手数料なし予約案内が恒久含まれます。Trip Passの高上限（適正利用）特典はアカウント連携で同期されます。</string>
+    <string name="esim_real_world_exemption_note">旅行用eSIM・物理SIMは実世界の通信サービスであり、デジタルTrip Passとは分離されています。互換チェックと空港SIM案内は無料・オフラインで利用可能です。</string>
 </resources>

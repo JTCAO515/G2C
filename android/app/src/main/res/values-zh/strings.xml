@@ -38,4 +38,21 @@
     <string name="account_delete_entry">注销账号与删除数据</string>
     <string name="settings_language">语言</string>
     <string name="custom_tabs_partner_notice">正在浏览器标签页中打开合作方页面（%1$s）</string>
+    <string name="blocks1_trip_schedule_title">%1$d 天行程日程草案</string>
+    <string name="blocks1_trip_diff_review">核对行程改动</string>
+    <string name="blocks1_official_zero_commission_note">官方独家预约场馆（ADR-0018）：零返佣、无代购加价，仅展示官方直连预约渠道。</string>
+    <string name="blocks1_official_open_channel">前往官方预约渠道</string>
+    <string name="brightface_show_fullscreen">全屏纯中文出示</string>
+    <string name="brightface_pure_chinese_hint">纯简体中文高对比度出示面，仅保留单一致谢，零外文干扰与个人隐私。</string>
+    <string name="emergency_120_label">120 · 医疗急救</string>
+    <string name="emergency_12367_label">12367 · 国家移民管理局</string>
+    <string name="emergency_12367_non_emergency_note">12367 仅受理出入境及签证政策咨询；如遇医疗急救或人身险情请直接拨打 120 或 110。</string>
+    <string name="allergy_cross_contamination_title">过敏与交叉污染警示</string>
+    <string name="allergy_cross_contamination_banner">菜单可能遗漏配料，无法排除酱料、调料、高汤、共用锅具或共用烹调油带来的交叉接触风险。请直接与店员或后厨核实。</string>
+    <string name="non_clinical_disclaimer_title">非临床医疗免责声明</string>
+    <string name="non_clinical_disclaimer_banner">仅作旅行沟通与信息参考，不构成医疗建议或临床诊断，不推荐药物或商业诊所。如遇严重过敏或急症请立即拨打 120。</string>
+    <string name="trip_pass_title">Trip Pass 权益说明</string>
+    <string name="trip_pass_sync_only_badge">跨端权益同步 · Android MVP 暂不提供站内数字付费</string>
+    <string name="trip_pass_policy_notice">免费版永久包含 110/120/12367 急救卡、离线路书与 10 大官方零返佣预约规则；已购 Trip Pass 的高额度（合理使用）权益随账号跨端同步。</string>
+    <string name="esim_real_world_exemption_note">旅行 eSIM / 实体卡属于现实世界通信服务，与数字 Trip Pass 权益严格隔离；兼容自检与机场实体卡指引永久免费离线可用。</string>
 </resources>

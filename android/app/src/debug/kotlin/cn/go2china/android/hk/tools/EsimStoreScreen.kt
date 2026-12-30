@@ -58,6 +58,7 @@ internal fun Toolkit.EsimStorePanel(
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
         )
+        Note(G2CCopy.esimRealWorldExemptionNote(locale))
 
         when (decision) {
             is EsimCompatibilityDecision.RouteToAirportSimAndPlus86 -> {

@@ -494,4 +494,313 @@ object G2CCopy {
 
     fun cityLabel(cityKey: String, locale: G2CLocale): String =
         CITY_NAMES[cityKey]?.get(locale) ?: CITY_NAMES[cityKey]?.get(G2CLocale.EN) ?: cityKey
+
+    fun officialZeroCommissionNote(l: G2CLocale): String = pick(
+        l,
+        en = "Official-only venue (ADR-0018): zero commission, no reseller markup. Book exclusively through the official channel.",
+        zh = "官方独家预约场馆（ADR-0018）：零返佣、无代购加价，仅展示官方直连预约渠道。",
+        ja = "公式専売施設（ADR-0018）：手数料ゼロ・転売なし。必ず公式窓口からご予約ください。",
+        ko = "공식 전용 예약 시설(ADR-0018): 수수료 없음, 대행 마진 없음. 공식 채널에서만 예약하세요.",
+        fr = "Site officiel exclusif (ADR-0018) : sans commission ni intermédiaire. Réservez uniquement via le canal officiel.",
+        es = "Recinto oficial exclusivo (ADR-0018): sin comisión ni recargo de intermediarios. Reserva solo en el canal oficial.",
+        ru = "Только официальная площадка (ADR-0018): без комиссии и наценок посредников. Бронируйте напрямую.",
+        de = "Offizieller Exklusiv-Standort (ADR-0018): provisionsfrei, ohne Vermittleraufschlag. Nur über den offiziellen Kanal buchen.",
+    )
+
+    fun officialOpenChannelButton(l: G2CLocale): String = pick(
+        l,
+        en = "Open official channel",
+        zh = "前往官方预约渠道",
+        ja = "公式予約ページを開く",
+        ko = "공식 예약 채널 열기",
+        fr = "Ouvrir le canal officiel",
+        es = "Abrir canal oficial",
+        ru = "Открыть официальный канал",
+        de = "Offiziellen Kanal öffnen",
+    )
+
+    fun reviewSourceButton(l: G2CLocale): String = pick(
+        l,
+        en = "Review verified source",
+        zh = "查看核验来源",
+        ja = "確認済みソースを見る",
+        ko = "검증된 출처 확인",
+        fr = "Consulter la source vérifiée",
+        es = "Ver fuente verificada",
+        ru = "Проверить источник",
+        de = "Geprüfte Quelle ansehen",
+    )
+
+    fun reviewPartnerButton(l: G2CLocale): String = pick(
+        l,
+        en = "Review partner offer",
+        zh = "查看合作方详情",
+        ja = "提携プランを確認",
+        ko = "제휴 상품 확인",
+        fr = "Voir l'offre partenaire",
+        es = "Ver oferta de socio",
+        ru = "Посмотреть предложение",
+        de = "Partnerangebot prüfen",
+    )
+
+    fun tripScheduleTitle(dayCount: Int, l: G2CLocale): String = when (l) {
+        G2CLocale.EN -> "$dayCount-day itinerary draft"
+        G2CLocale.ZH -> "${dayCount} 天行程日程草案"
+        G2CLocale.JA -> "${dayCount}日間の旅程ドラフト"
+        G2CLocale.KO -> "${dayCount}일 일정 초안"
+        G2CLocale.FR -> "Ébauche d'itinéraire ($dayCount j)"
+        G2CLocale.ES -> "Borrador de itinerario ($dayCount días)"
+        G2CLocale.RU -> "Черновик маршрута ($dayCount дн.)"
+        G2CLocale.DE -> "Reiseplan-Entwurf ($dayCount Tage)"
+    }
+
+    fun tripScheduleDayLabel(day: Int, l: G2CLocale): String = when (l) {
+        G2CLocale.EN -> "Day $day"
+        G2CLocale.ZH -> "第 $day 天"
+        G2CLocale.JA -> "${day}日目"
+        G2CLocale.KO -> "${day}일차"
+        G2CLocale.FR -> "Jour $day"
+        G2CLocale.ES -> "Día $day"
+        G2CLocale.RU -> "День $day"
+        G2CLocale.DE -> "Tag $day"
+    }
+
+    fun tripSegmentPurpose(purposeWire: String, l: G2CLocale): String = when (purposeWire) {
+        "visit" -> pick(l, "Sightseeing", "游览", "観光", "관광", "Visite", "Visita", "Осмотр", "Besichtigung")
+        "transfer" -> pick(l, "Transfer", "跨城交通", "移動", "이동", "Transfert", "Traslado", "Переезд", "Transfer")
+        "rest" -> pick(l, "Rest", "休整", "休憩", "휴식", "Repos", "Descanso", "Отдых", "Erholung")
+        "arrival" -> pick(l, "Arrival", "抵达", "到着", "도착", "Arrivée", "Llegada", "Прибытие", "Ankunft")
+        "departure" -> pick(l, "Departure", "离境/返程", "出発", "출발", "Départ", "Salida", "Вылет", "Abreise")
+        else -> purposeWire
+    }
+
+    fun tripStopsCount(count: Int, l: G2CLocale): String = when (l) {
+        G2CLocale.EN -> if (count == 1) "1 stop" else "$count stops"
+        G2CLocale.ZH -> "$count 个行程点"
+        G2CLocale.JA -> "${count}件のスポット"
+        G2CLocale.KO -> "${count}곳 일정"
+        G2CLocale.FR -> if (count == 1) "1 étape" else "$count étapes"
+        G2CLocale.ES -> if (count == 1) "1 parada" else "$count paradas"
+        G2CLocale.RU -> "$count точек"
+        G2CLocale.DE -> if (count == 1) "1 Station" else "$count Stationen"
+    }
+
+    fun tripDiffChangesSummary(count: Int, l: G2CLocale): String = when (l) {
+        G2CLocale.EN -> if (count == 1) "1 proposed itinerary change" else "$count proposed itinerary changes"
+        G2CLocale.ZH -> "共 $count 项行程改动建议"
+        G2CLocale.JA -> "旅程の変更案（${count}件）"
+        G2CLocale.KO -> "일정 변경 제안 ${count}건"
+        G2CLocale.FR -> if (count == 1) "1 modification d'itinéraire proposée" else "$count modifications d'itinéraire proposées"
+        G2CLocale.ES -> if (count == 1) "1 cambio de itinerario propuesto" else "$count cambios de itinerario propuestos"
+        G2CLocale.RU -> "Предложено изменений маршрута: $count"
+        G2CLocale.DE -> if (count == 1) "1 vorgeschlagene Reiseplan-Änderung" else "$count vorgeschlagene Reiseplan-Änderungen"
+    }
+
+    fun tripDiffReviewAction(l: G2CLocale): String = pick(
+        l,
+        en = "Review changes",
+        zh = "核对行程改动",
+        ja = "変更を確認",
+        ko = "변경 사항 확인",
+        fr = "Examiner les modifications",
+        es = "Revisar cambios",
+        ru = "Проверить изменения",
+        de = "Änderungen prüfen",
+    )
+
+    fun placeActionLabel(actionWire: String, l: G2CLocale): String = when (actionWire) {
+        "propose_stop" -> pick(l, "Add to plan", "加入行程草案", "旅程に追加", "일정에 추가", "Ajouter au plan", "Añadir al plan", "Добавить в план", "Zum Plan hinzufügen")
+        "propose_wish" -> pick(l, "Save wish", "加入想去清单", "行きたいに追加", "위시리스트 저장", "Enregistrer", "Guardar deseo", "В избранное", "Merken")
+        "show_driver" -> pick(l, "Show driver", "出示给司机", "運転手に見せる", "기사님께 보여주기", "Montrer au chauffeur", "Mostrar al conductor", "Показать водителю", "Fahrer zeigen")
+        "navigate" -> pick(l, "Navigate", "地图导航", "ナビ", "길찾기", "Itinéraire", "Navegar", "Маршрут", "Navigation")
+        "focus" -> pick(l, "Focus", "聚焦此地", "注目", "포커스", "Cibler", "Enfocar", "Выбрать", "Fokus")
+        else -> actionWire.replace('_', ' ')
+    }
+
+    fun widgetTitle(widgetWire: String, l: G2CLocale): String = when (widgetWire) {
+        "weather" -> pick(l, "Weather snapshot", "天气实况", "天気情報", "날씨 정보", "Météo", "Clima", "Погода", "Wetter")
+        "fx" -> pick(l, "Reference exchange rate", "参考汇率", "参考為替レート", "참고 환율", "Taux de change", "Tipo de cambio", "Курс валют", "Wechselkurs")
+        "route" -> pick(l, "Route estimate", "路线参考", "ルート目安", "경로 안내", "Itinéraire", "Ruta estimada", "Маршрут", "Route")
+        "reminder" -> pick(l, "Trip reminder", "行程提醒", "リマインダー", "일정 알림", "Rappel", "Recordatorio", "Напоминание", "Erinnerung")
+        else -> widgetWire.uppercase()
+    }
+
+    fun observedCaption(timestamp: String, l: G2CLocale): String = when (l) {
+        G2CLocale.EN -> "Observed: $timestamp"
+        G2CLocale.ZH -> "核对时间：$timestamp"
+        G2CLocale.JA -> "確認時刻：$timestamp"
+        G2CLocale.KO -> "확인 시각: $timestamp"
+        G2CLocale.FR -> "Relevé : $timestamp"
+        G2CLocale.ES -> "Verificado: $timestamp"
+        G2CLocale.RU -> "Проверено: $timestamp"
+        G2CLocale.DE -> "Stand: $timestamp"
+    }
+
+    fun brightFaceFullscreenButton(l: G2CLocale): String = pick(
+        l,
+        en = "Show pure Chinese card",
+        zh = "全屏纯中文出示",
+        ja = "中国語カード全画面表示",
+        ko = "중국어 전용 카드 전체 화면",
+        fr = "Afficher la carte en chinois",
+        es = "Mostrar tarjeta en chino",
+        ru = "Показать карточку на китайском",
+        de = "Reine Chinesisch-Karte zeigen",
+    )
+
+    fun brightFacePureChineseHint(l: G2CLocale): String = pick(
+        l,
+        en = "Pure Simplified Chinese bright face for local staff — single polite closing, zero personal info.",
+        zh = "纯简体中文高对比度出示面，仅保留单一致谢，零外文干扰与个人隐私。",
+        ja = "現地の方向けの簡体字中国語専用画面です。個人情報や外国語は表示しません。",
+        ko = "현지 직원·기사님용 간체 중국어 전용 화면입니다. 개인정보와 외국어는 표시되지 않습니다.",
+        fr = "Écran clair en chinois simplifié uniquement — sans texte étranger ni données privées.",
+        es = "Pantalla clara solo en chino simplificado — sin texto extranjero ni datos personales.",
+        ru = "Чистый экран только на упрощённом китайском — без личных данных и иностранного текста.",
+        de = "Reine Anzeige auf vereinfachtem Chinesisch — ohne Fremdtext und ohne persönliche Daten.",
+    )
+
+    fun emergencyTitle(l: G2CLocale): String = pick(
+        l,
+        en = "China Emergency Card (Offline)",
+        zh = "中国离线紧急求助卡",
+        ja = "中国オフライン緊急カード",
+        ko = "중국 오프라인 긴급 카드",
+        fr = "Carte d'urgence Chine (Hors ligne)",
+        es = "Tarjeta de emergencia China (Sin conexión)",
+        ru = "Экстренная карточка Китая (Офлайн)",
+        de = "China-Notfallkarte (Offline)",
+    )
+
+    fun emergencyOfflineBadge(l: G2CLocale): String = pick(
+        l,
+        en = "Works offline · Instant access",
+        zh = "断网可用 · 零等待秒开",
+        ja = "オフライン対応 · 即時表示",
+        ko = "오프라인 사용 가능 · 즉시 열림",
+        fr = "Disponible hors ligne · Instantané",
+        es = "Funciona sin conexión · Al instante",
+        ru = "Работает офлайн · Мгновенно",
+        de = "Offline verfügbar · Sofort bereit",
+    )
+
+    fun emergencyDisclaimer(l: G2CLocale): String = pick(
+        l,
+        en = "Official mainland China emergency numbers only. Does not diagnose symptoms or recommend clinics.",
+        zh = "仅提供中国大陆官方紧急电话，不作医学诊断，不推荐药物或商业医院。",
+        ja = "中国本土の公式緊急番号のみ掲載しています。診断や民間病院の推奨は行いません。",
+        ko = "중국 본토 공식 긴급 번호만 안내하며 의학적 진단이나 민간 병원을 추천하지 않습니다.",
+        fr = "Numéros officiels en Chine continentale uniquement. Aucun diagnostic ni recommandation de clinique.",
+        es = "Solo números oficiales de China continental. No diagnostica ni recomienda clínicas comerciales.",
+        ru = "Только официальные экстренные номера Китая. Не ставит диагнозы и не рекомендует клиники.",
+        de = "Nur offizielle Notrufnummern für Festlandchina. Keine Diagnose und keine Klinikempfehlung.",
+    )
+
+    fun emergency12367NonEmergencyNote(l: G2CLocale): String = pick(
+        l,
+        en = "12367 handles visa & entry inquiries only — for medical or safety emergencies dial 120 or 110.",
+        zh = "12367 仅受理出入境及签证政策咨询；如遇医疗急救或人身险情请直接拨打 120 或 110。",
+        ja = "12367はビザ・出入国相談専用です。医療・緊急時は120または110へ通報してください。",
+        ko = "12367은 비자·입출국 문의 전용입니다. 응급 의료나 위급 상황에는 120 또는 110으로 전화하세요.",
+        fr = "Le 12367 traite uniquement les visas et l'entrée — pour toute urgence médicale ou policière, composez le 120 ou le 110.",
+        es = "El 12367 solo atiende consultas de visado y entrada; para emergencias médicas o policiales llama al 120 o 110.",
+        ru = "12367 — только вопросы виз и въезда; для медицинской помощи или полиции звоните 120 или 110.",
+        de = "12367 gilt nur für Visa- und Einreisefragen — bei medizinischen Notfällen oder Gefahr 120 oder 110 wählen.",
+    )
+
+    fun allergyCrossContaminationTitle(l: G2CLocale): String = pick(
+        l,
+        en = "Allergy & cross-contact warning",
+        zh = "过敏与交叉污染警示",
+        ja = "アレルギー・交差接触の注意",
+        ko = "알레르기 및 교차 오염 주의",
+        fr = "Alerte allergie et contamination croisée",
+        es = "Aviso de alergia y contaminación cruzada",
+        ru = "Предупреждение об аллергенах и перекрёстном контакте",
+        de = "Allergie- & Kreuzkontaminationshinweis",
+    )
+
+    fun allergyCrossContaminationBanner(l: G2CLocale): String = pick(
+        l,
+        en = "Menus may omit ingredients. Cross-contact via sauces, seasonings, stock, shared woks, or shared oil cannot be ruled out. Confirm directly with kitchen staff; this card cannot guarantee food safety.",
+        zh = "菜单可能遗漏配料，无法排除酱料、调料、高汤、共用锅具或共用烹调油带来的交叉接触风险。请直接与后厨或店员确认，本提示不构成食品安全保证。",
+        ja = "メニューに記載がない食材や、調味料・出汁・共用鍋や油による交差接触の可能性は排除できません。必ず店員へ直接ご確認ください。本表示は安全を保証するものではありません。",
+        ko = "메뉴에 표기되지 않은 재료나 소스·육수·공용 조리기구 및 기름을 통한 교차 접촉 가능성을 배제할 수 없습니다. 반드시 직원에게 직접 확인하세요.",
+        fr = "Les menus peuvent omettre des ingrédients. Une contamination croisée (sauces, bouillons, ustensiles ou huiles partagés) reste possible. Vérifiez directement auprès du personnel.",
+        es = "Los menús pueden omitir ingredientes. No se descarta la contaminación cruzada por salsas, caldos, sartenes o aceite compartido. Confirma directamente con el personal.",
+        ru = "В меню могут быть указаны не все ингредиенты. Не исключён перекрёстный контакт через соусы, бульоны, общую посуду или масло. Уточняйте напрямую у персонала.",
+        de = "Speisekarten können Zutaten auslassen. Kreuzkontamination über Soßen, Brühen, geteilte Pfannen oder Öle ist nicht ausgeschlossen. Bitte direkt beim Personal nachfragen.",
+    )
+
+    fun nonClinicalDisclaimerTitle(l: G2CLocale): String = pick(
+        l,
+        en = "Non-clinical information notice",
+        zh = "非临床医疗免责声明",
+        ja = "非医療・免責事項",
+        ko = "비의료 안내 및 면책 고지",
+        fr = "Avis non médical",
+        es = "Aviso no clínico",
+        ru = "Не является медицинской консультацией",
+        de = "Kein medizinischer Rat",
+    )
+
+    fun nonClinicalDisclaimerBanner(l: G2CLocale): String = pick(
+        l,
+        en = "For travel communication and reference only — not medical advice or diagnosis, and does not recommend drugs or commercial clinics. For severe reactions or emergencies, call 120 immediately.",
+        zh = "仅作旅行沟通与信息参考，不构成医疗建议或临床诊断，不推荐药物或商业诊所。如遇严重过敏或急症请立即拨打 120。",
+        ja = "旅行中の意思疎通と参考情報のみを目的としており、医療診断や薬剤・民間医院の推奨は行いません。緊急時は直ちに120へ通報してください。",
+        ko = "여행 중 의사소통 및 참고용이며 의학적 진단이나 약물·민간 병원 추천이 아닙니다. 심한 알레르기나 응급 상황 시 즉시 120에 연락하세요.",
+        fr = "Uniquement à titre d'aide à la communication — ne constitue ni un diagnostic ni une recommandation de médicaments ou cliniques. En cas d'urgence grave, appelez le 120.",
+        es = "Solo para comunicación y referencia de viaje; no constituye diagnóstico médico ni recomienda fármacos o clínicas. Ante una emergencia grave, llama de inmediato al 120.",
+        ru = "Только для общения в поездке — не является диагнозом и не рекомендует лекарства или клиники. При тяжёлом состоянии немедленно звоните 120.",
+        de = "Nur als Kommunikationshilfe auf Reisen — keine medizinische Diagnose und keine Empfehlung von Medikamenten oder Kliniken. Bei akuten Notfällen sofort 120 rufen.",
+    )
+
+    fun tripPassTitle(l: G2CLocale): String = pick(
+        l,
+        en = "Trip Pass & Membership",
+        zh = "Trip Pass 权益说明",
+        ja = "Trip Pass・会員特典",
+        ko = "Trip Pass 및 멤버십 안내",
+        fr = "Trip Pass et avantages",
+        es = "Trip Pass y membresía",
+        ru = "Trip Pass и права доступа",
+        de = "Trip Pass & Mitgliedschaft",
+    )
+
+    fun tripPassSyncOnlyBadge(l: G2CLocale): String = pick(
+        l,
+        en = "Cross-device sync · No in-app digital checkout in Android MVP",
+        zh = "跨端权益同步 · Android MVP 暂不提供站内数字付费",
+        ja = "アカウント同期対応 · Android MVPではアプリ内課金なし",
+        ko = "계정 혜택 동기화 · Android MVP 앱 내 디지털 결제 미제공",
+        fr = "Synchronisation du compte · Aucun achat numérique intégré en MVP Android",
+        es = "Sincronización de cuenta · Sin compra digital en la app en MVP Android",
+        ru = "Синхронизация аккаунта · Без цифровых покупок в Android MVP",
+        de = "Konto-Synchronisierung · Kein In-App-Digitalkauf im Android-MVP",
+    )
+
+    fun tripPassPolicyNotice(l: G2CLocale): String = pick(
+        l,
+        en = "Free access permanently includes emergency 110/120/12367 cards, offline roadbooks, and official zero-commission booking rules. High-limit (fair use) Trip Pass entitlements sync with your account; no external digital web checkout is used inside Android.",
+        zh = "免费版永久包含 110/120/12367 急救卡、离线路书与 10 大官方零返佣预约规则；已购 Trip Pass 的高额度（合理使用）权益随账号跨端同步，Android 端严格遵守 Google Play 政策，不提供外部网页数字结账。",
+        ja = "無料版には緊急カード（110/120/12367）、オフライン旅のしおり、公式手数料なし予約案内が恒久含まれます。Trip Passの高上限（適正利用）特典はアカウント連携で同期されます。",
+        ko = "무료 버전에는 긴급 카드(110/120/12367), 오프라인 로드북, 공식 무수수료 예약 안내가 영구 포함됩니다. Trip Pass 높은 한도(공정 이용) 혜택은 계정으로 동기화됩니다.",
+        fr = "L'accès gratuit inclut en permanence les cartes d'urgence 110/120/12367, le carnet hors ligne et les règles officielles sans commission. Les droits Trip Pass (usage équitable) se synchronisent via votre compte.",
+        es = "El acceso gratuito incluye siempre tarjetas de emergencia 110/120/12367, guía sin conexión y reglas oficiales sin comisión. Los derechos Trip Pass (uso razonable) se sincronizan con tu cuenta.",
+        ru = "Бесплатный доступ всегда включает экстренную карточку 110/120/12367, офлайн-путеводитель и официальные правила без комиссии. Права Trip Pass (разумное использование) синхронизируются с аккаунтом.",
+        de = "Die kostenlose Version enthält dauerhaft Notfallkarten (110/120/12367), Offline-Roadbooks und offizielle provisionsfreie Regeln. Trip-Pass-Rechte (Fair Use) werden über Ihr Konto synchronisiert.",
+    )
+
+    fun esimRealWorldExemptionNote(l: G2CLocale): String = pick(
+        l,
+        en = "Travel SIM/eSIM connectivity is a real-world telecom service, separate from digital Trip Pass membership. Compatibility checks and airport physical SIM guides are free offline.",
+        zh = "旅行 eSIM / 实体卡属于现实世界通信服务，与数字 Trip Pass 权益严格隔离；本机兼容自检与机场实体卡指引永久免费离线可用。",
+        ja = "旅行用eSIM・物理SIMは実世界の通信サービスであり、デジタルTrip Passとは分離されています。互換チェックと空港SIM案内は無料・オフラインで利用可能です。",
+        ko = "여행용 eSIM·물리 SIM은 실물 통신 서비스로 디지털 Trip Pass와 분리됩니다. 호환성 자가 점검과 공항 유심 안내는 무료 오프라인으로 제공됩니다.",
+        fr = "La connectivité eSIM/SIM est un service télécom réel, distinct du Trip Pass numérique. Le contrôle de compatibilité et le guide SIM aéroport sont gratuits hors ligne.",
+        es = "La conectividad eSIM/SIM es un servicio real de telecomunicaciones, separado del Trip Pass digital. La verificación de compatibilidad y la guía de SIM en aeropuerto son gratuitas sin conexión.",
+        ru = "eSIM и физические SIM — это реальные телеком-услуги, отделённые от цифрового Trip Pass. Проверка совместимости и гид по SIM в аэропортах доступны бесплатно офлайн.",
+        de = "Reise-eSIM/SIM ist ein realer Mobilfunkdienst, getrennt vom digitalen Trip Pass. Kompatibilitätsprüfung und Flughafen-SIM-Leitfaden sind kostenlos offline verfügbar.",
+    )
 }

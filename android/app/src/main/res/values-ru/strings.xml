@@ -38,4 +38,21 @@
     <string name="account_delete_entry">Удалить аккаунт и данные</string>
     <string name="settings_language">Язык</string>
     <string name="custom_tabs_partner_notice">Открытие проверенной страницы партнёра (%1$s) во вкладке браузера</string>
+    <string name="blocks1_trip_schedule_title">Черновик маршрута (%1$d дн.)</string>
+    <string name="blocks1_trip_diff_review">Проверить изменения</string>
+    <string name="blocks1_official_zero_commission_note">Только официальная площадка (ADR-0018): без комиссии и наценок посредников. Бронируйте напрямую.</string>
+    <string name="blocks1_official_open_channel">Открыть официальный канал</string>
+    <string name="brightface_show_fullscreen">Показать карточку на китайском</string>
+    <string name="brightface_pure_chinese_hint">Чистый экран только на упрощённом китайском — без личных данных и иностранного текста.</string>
+    <string name="emergency_120_label">120 · Скорая помощь</string>
+    <string name="emergency_12367_label">12367 · Миграционная линия NIA</string>
+    <string name="emergency_12367_non_emergency_note">12367 — только вопросы виз и въезда; для медицинской помощи или полиции звоните 120 или 110.</string>
+    <string name="allergy_cross_contamination_title">Предупреждение об аллергенах и перекрёстном контакте</string>
+    <string name="allergy_cross_contamination_banner">В меню могут быть указаны не все ингредиенты. Не исключён перекрёстный контакт через соусы, бульоны, общую посуду или масло. Уточняйте напрямую у персонала.</string>
+    <string name="non_clinical_disclaimer_title">Не является медицинской консультацией</string>
+    <string name="non_clinical_disclaimer_banner">Только для общения в поездке — не является диагнозом и не рекомендует лекарства или клиники. При тяжёлом состоянии немедленно звоните 120.</string>
+    <string name="trip_pass_title">Trip Pass и права доступа</string>
+    <string name="trip_pass_sync_only_badge">Синхронизация аккаунта · Без цифровых покупок в Android MVP</string>
+    <string name="trip_pass_policy_notice">Бесплатный доступ всегда включает экстренную карточку 110/120/12367, офлайн-путеводитель и официальные правила без комиссии. Права Trip Pass (разумное использование) синхронизируются с аккаунтом.</string>
+    <string name="esim_real_world_exemption_note">eSIM и физические SIM — реальные телеком-услуги, отделённые от цифрового Trip Pass. Проверка совместимости и гид по SIM в аэропортах бесплатны офлайн.</string>
 </resources>
