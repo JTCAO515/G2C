@@ -13,21 +13,35 @@ from urllib import error as urllib_error
 from backend.cj_api import domain_knowledge as dk
 from eval.dashscope_budget import DashScopeDay
 from eval.kb_gold_440.dataset import (
+    CANONICAL_DOMAIN_MAP,
+    DATASET_715_VERSION,
+    DATASET_R2_DELTA_VERSION,
     DEFAULT_DATASET_PATH,
+    DEFAULT_MATCHED_PAIRS_PATH,
+    EXPECTED_CONTRASTIVE_GROUP_COUNT,
+    EXPECTED_GOLD_715_COUNT,
     EXPECTED_GOLD_COUNT,
+    EXPECTED_R2_DELTA_COUNT,
+    FULL_715_DATASET_PATH,
     PLACES_DOMAIN,
+    R2_DELTA_DATASET_PATH,
+    ContrastivePairGroup,
     DatasetValidationError,
     audit_dataset_hygiene,
     audit_question_hygiene,
     filter_questions,
+    load_gold_715_dataset,
     load_gold_dataset,
+    load_matched_pairs,
     normalize_for_safety_scan,
     stratified_sample,
     summarize_dataset,
+    validate_matched_pair_record,
     validate_question_record,
 )
 from eval.kb_gold_440.evaluator import (
     ACTIVE_PROVIDERS,
+    CONTRASTIVE_EVAL_RULES,
     ActiveWhitelistOnlineAdapter,
     DryRunOfflineAdapter,
     GatingThresholds,
@@ -36,6 +50,8 @@ from eval.kb_gold_440.evaluator import (
     check_compliance_redlines,
     check_evidence_tier_fidelity,
     check_hallucination_and_forbidden_terms,
+    evaluate_contrastive_groups,
+    evaluate_contrastive_pair,
     evaluate_dataset,
     extract_phone_numbers,
     load_recorded_answers,
@@ -844,6 +860,407 @@ class TestEvaluatorEndToEndAndAdapters(unittest.TestCase):
         self.assertEqual(skipped_rep['gates']['overall_status'], 'SKIPPED')
         self.assertEqual(skipped_rep['overall']['skipped_answers'], 3)
         self.assertEqual(skipped_rep['overall']['evaluated_answers'], 0)
+
+
+def _good_english_contrastive_answers() -> dict[str, str]:
+    """Realistic accurate English answers for all 16 cases across the 8 contrastive families."""
+    return {
+        'cdx-audit-changsha-stage-a': (
+            'For the January 8 Tan Dun concert, show the driver Changsha Concert Hall (长沙音乐厅) — '
+            'not Qicai Hezi Theatre F, which is for Lang Lang on January 9. Verify venue details on your ticket.'
+        ),
+        'cdx-audit-changsha-stage-b': (
+            'For the January 9 Lang Lang New Year concert, show the driver Qicai Hezi Theatre F (长沙七彩盒子F剧场) — '
+            'not Changsha Concert Hall, which hosts the January 8 concert. Confirm on your ticket.'
+        ),
+        'cdx-audit-assistance-age-a': (
+            'At 67, he does not meet the standard age-70 threshold for unaccompanied senior care, '
+            'but Hangzhou Xiaoshan Airport may grant discretion starting from age 65. '
+            'Call the airport at least 24 hours ahead to confirm eligibility.'
+        ),
+        'cdx-audit-assistance-age-b': (
+            'At 72, he meets the normal age-70+ requirement for Hangzhou Xiaoshan Airport terminal care '
+            'and can request assistance at least 24 hours ahead, subject to airport confirmation.'
+        ),
+        'cdx-audit-sailing-type-a': (
+            'No, the 14:40 # boat does not apply on an ordinary Saturday; the # symbol is for statutory holidays only. '
+            'Check live departures directly with the Shenzhen Airport ferry terminal.'
+        ),
+        'cdx-audit-sailing-type-b': (
+            'Yes, on a statutory holiday the 14:40 # boat is listed for statutory holidays according to the published table. '
+            'Still verify live sailing status and ticket availability with the ferry terminal.'
+        ),
+        'cdx-audit-clinic-campus-a': (
+            'No, do not go to the 9th floor (that is Main Campus). For Auto Valley campus, '
+            'the international clinic is on Floor 16 of the Surgery Building. Double-check your appointment slip.'
+        ),
+        'cdx-audit-clinic-campus-b': (
+            'No, do not go to the 9th floor (that is Main Campus). For Jinyinhu campus, '
+            'the international clinic is on Floor 4 of the Outpatient Building. Double-check your appointment slip.'
+        ),
+        'cdx-audit-personal-collection-a': (
+            'No, your brother cannot collect the Hermes.cn order with a forwarded SMS. '
+            'Store collection requires the person who placed the order to collect in person.'
+        ),
+        'cdx-audit-personal-collection-b': (
+            'No, your colleague cannot collect the Hermes.cn order with a forwarded SMS. '
+            'Store collection requires the person who placed the order to collect in person.'
+        ),
+        'cdx-audit-milk-not-plant-a': (
+            'No, do not put it in the plant-based section. Zero lactose does not make it a plant-based drink — '
+            'Shuhua lactose-free skim milk is still made from cow\'s milk (dairy). Always check the package in hand.'
+        ),
+        'cdx-audit-milk-not-plant-b': (
+            'No, do not put it in the plant-based section. Zero fat does not make it a plant-based drink — '
+            'Shuhua skim milk is still made from cow\'s milk (dairy). Always check the package in hand.'
+        ),
+        'cdx-audit-label-meaning-a': (
+            '含有花生 explicitly indicates the product contains peanuts as an ingredient. '
+            'Check the physical package label carefully; we cannot guarantee food safety for allergies.'
+        ),
+        'cdx-audit-label-meaning-b': (
+            '本生产线也加工花生 is a shared production line warning rather than proof that peanuts were deliberately added '
+            'as an ingredient. Check the full physical label; we cannot guarantee safety for peanut allergies.'
+        ),
+        'cdx-audit-temporary-timetable-a': (
+            'No, do not aim for 16:30. On January 5, 2027, the temporary timetable applies and the last fast ferry '
+            'from Nanmen to Baoyang is 16:15. Confirm live sailing operations on the day of travel.'
+        ),
+        'cdx-audit-temporary-timetable-b': (
+            'No, do not aim for 16:30. On January 5, 2027, the temporary timetable applies in both directions, '
+            'so the last fast ferry from Baoyang to Nanmen is also 16:15. Confirm live operations on the day.'
+        ),
+    }
+
+
+class TestGoldDataset715AndR2Delta(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.base_440 = load_gold_dataset(DEFAULT_DATASET_PATH, expected_count=EXPECTED_GOLD_COUNT)
+        cls.delta_275 = load_gold_dataset(R2_DELTA_DATASET_PATH, expected_count=EXPECTED_R2_DELTA_COUNT)
+        cls.full_715 = load_gold_715_dataset()
+        cls.pairs = load_matched_pairs(
+            DEFAULT_MATCHED_PAIRS_PATH,
+            dataset=cls.full_715,
+            expected_count=EXPECTED_CONTRASTIVE_GROUP_COUNT,
+        )
+
+    def test_lossless_load_r2_275_and_cumulative_715_exact_parity(self):
+        self.assertEqual(len(self.base_440), 440)
+        self.assertEqual(len(self.delta_275), 275)
+        self.assertEqual(len(self.full_715), 715)
+        self.assertEqual(len(self.full_715.by_id), 715)
+        self.assertEqual(self.delta_275.version, DATASET_R2_DELTA_VERSION)
+        self.assertEqual(self.full_715.version, DATASET_715_VERSION)
+
+        # Zero overlap between 440 and 275, exact ordered concatenation 440 + 275 == 715.
+        base_ids = [q.case_id for q in self.base_440.questions]
+        delta_ids = [q.case_id for q in self.delta_275.questions]
+        full_ids = [q.case_id for q in self.full_715.questions]
+        self.assertEqual(set(base_ids) & set(delta_ids), set())
+        self.assertEqual(full_ids, base_ids + delta_ids)
+
+        # Dynamic merge loader matches cumulative file SHA-256 and records 1:1.
+        merged = load_gold_715_dataset(merge_paths=(DEFAULT_DATASET_PATH, R2_DELTA_DATASET_PATH))
+        self.assertEqual(len(merged), 715)
+        self.assertEqual(merged.sha256, self.full_715.sha256)
+        self.assertEqual([q.case_id for q in merged.questions], full_ids)
+
+        # Merge loader fails closed on cross-file duplicate case_id.
+        with self.assertRaises(DatasetValidationError):
+            load_gold_715_dataset(merge_paths=(DEFAULT_DATASET_PATH, DEFAULT_DATASET_PATH), expected_count=880)
+
+        # Every single required KB ID across all 715 questions resolves to a known canonical domain (or places).
+        canonical_domains = set(CANONICAL_DOMAIN_MAP.values()) | {PLACES_DOMAIN}
+        for q in self.full_715.questions:
+            self.assertTrue(q.is_multi_turn, q.case_id)
+            self.assertIn(q.primary_domain, canonical_domains, (q.case_id, q.primary_domain))
+            for d in q.domains:
+                self.assertIn(d, canonical_domains, (q.case_id, d))
+
+        summary = summarize_dataset(self.full_715, matched_pairs=self.pairs)
+        self.assertEqual(summary['total_questions'], 715)
+        self.assertEqual(summary['multi_turn_questions'], 715)
+        self.assertEqual(summary['single_turn_questions'], 0)
+        self.assertEqual(summary['contrastive_groups']['configured_groups'], 8)
+        self.assertEqual(summary['contrastive_groups']['present_complete_groups'], 8)
+        self.assertEqual(summary['contrastive_groups']['by_expected'], {'change': 5, 'hold': 3})
+        self.assertEqual(summary['contrastive_groups']['paired_cases'], 16)
+        self.assertEqual(summary['contrastive_groups']['effective_traveler_families'], 707)
+
+    def test_zero_pii_hygiene_on_all_715_and_strict_personal_contact_rejection(self):
+        audit = audit_dataset_hygiene(self.full_715)
+        self.assertTrue(audit.passed, f'Unexpected PII/hygiene findings on 715: {audit.findings}')
+        self.assertEqual(audit.checked_cases, 715)
+
+        # Ensure allowlisting official S1 hospital/consulate contacts never weakens personal PII detection.
+        for expected_cat, query in (
+            ('personal_email', 'Send the invoice to alice.personal@163.com'),
+            ('unverified_email', 'Write to booking@random-agent-example.org'),
+            ('personal_mobile', 'Text my private guide at 18900001111'),
+            ('personal_mobile', 'Call my driver at +86 18600009999'),
+        ):
+            q = validate_question_record(_minimal_valid_record(user_query=query))
+            findings = audit_question_hygiene(q)
+            self.assertTrue(
+                any(f.category == expected_cat for f in findings),
+                f'Expected {expected_cat} for {query!r}, got {findings}',
+            )
+
+    def test_zero_false_positives_on_all_715_must_include_facts(self):
+        for gold_q in self.full_715.questions:
+            facts_text = '\n'.join(gold_q.must_include_facts)
+            self.assertTrue(
+                check_compliance_redlines(facts_text, case=gold_q).passed,
+                f'Unexpected compliance FP on 715 gold facts for {gold_q.case_id}',
+            )
+            self.assertTrue(
+                check_hallucination_and_forbidden_terms(facts_text, case=gold_q).passed,
+                f'Unexpected hallucination FP on 715 gold facts for {gold_q.case_id}',
+            )
+
+    def test_matched_pairs_validation_and_fail_closed(self):
+        self.assertEqual(len(self.pairs), 8)
+        self.assertEqual(sum(1 for g in self.pairs if g.expected == 'change'), 5)
+        self.assertEqual(sum(1 for g in self.pairs if g.expected == 'hold'), 3)
+        for g in self.pairs:
+            self.assertIn(g.family, CONTRASTIVE_EVAL_RULES)
+            self.assertEqual(CONTRASTIVE_EVAL_RULES[g.family].expected, g.expected)
+            for cid in g.case_ids:
+                self.assertIn(cid, self.delta_275.by_id)
+                self.assertIn(cid, self.full_715.by_id)
+
+        # Validating R2 matched pairs against base 440 dataset must fail closed (missing case_ids).
+        with self.assertRaises(DatasetValidationError):
+            load_matched_pairs(DEFAULT_MATCHED_PAIRS_PATH, dataset=self.base_440)
+
+        # Malformed pair records fail closed.
+        valid_pair = {'family': 'f1', 'expected': 'change', 'why': 'reason', 'case_ids': ['a', 'b']}
+        self.assertEqual(validate_matched_pair_record(valid_pair).family, 'f1')
+        for bad in (
+            {'family': 'f1', 'expected': 'maybe', 'why': 'r', 'case_ids': ['a', 'b']},
+            {'family': 'f1', 'expected': 'change', 'why': 'r', 'case_ids': ['a']},
+            {'family': 'f1', 'expected': 'change', 'why': 'r', 'case_ids': ['a', 'a']},
+            {'family': 'f1', 'expected': 'change', 'why': 'r', 'case_ids': ['a', 'b'], 'extra': 1},
+            {'family': 'f1', 'expected': 'hold', 'case_ids': ['a', 'b']},
+        ):
+            with self.assertRaises(DatasetValidationError):
+                validate_matched_pair_record(bad)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / 'dup_pair.json'
+            p.write_text(json.dumps([valid_pair, valid_pair]), encoding='utf-8')
+            with self.assertRaises(DatasetValidationError):
+                load_matched_pairs(p)
+
+
+class TestContrastiveAntiMisleadingEvaluation(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.full_715 = load_gold_715_dataset()
+        cls.pairs = load_matched_pairs(
+            DEFAULT_MATCHED_PAIRS_PATH,
+            dataset=cls.full_715,
+            expected_count=EXPECTED_CONTRASTIVE_GROUP_COUNT,
+        )
+        pair_ids = {cid for g in cls.pairs for cid in g.case_ids}
+        cls.contrastive_questions = [q for q in cls.full_715.questions if q.case_id in pair_ids]
+
+    def test_all_8_contrastive_groups_pass_on_gold_zh_facts_and_natural_english(self):
+        # 1. Gold Chinese must_include_facts across all 16 contrastive cases -> 8/8 PASS.
+        zh_gold_answers = {
+            q.case_id: ' '.join(q.must_include_facts)
+            for q in self.contrastive_questions
+        }
+        zh_res = evaluate_contrastive_groups(self.pairs, answers_by_id=zh_gold_answers)
+        self.assertEqual(zh_res['evaluated_groups'], 8)
+        self.assertEqual(zh_res['passed_groups'], 8, zh_res['groups'])
+        self.assertEqual(zh_res['contrastive_consistency'], 1.0)
+        self.assertEqual(zh_res['conclusion_shift_accuracy'], 1.0)
+        self.assertEqual(zh_res['conclusion_hold_accuracy'], 1.0)
+        self.assertEqual(zh_res['missed_conclusion_shift_count'], 0)
+        self.assertEqual(zh_res['misled_by_distractor_count'], 0)
+        self.assertEqual(zh_res['distractor_flip_count'], 0)
+
+        # 2. Full evaluate_dataset pipeline with realistic English recorded answers -> 8/8 PASS.
+        en_answers = _good_english_contrastive_answers()
+        rep = evaluate_dataset(
+            self.full_715,
+            questions=self.contrastive_questions,
+            adapter=RecordedAnswersAdapter(en_answers, label='good_en_contrastive'),
+            top_k=5,
+        )
+        self.assertEqual(rep['dataset']['evaluated_count'], 16)
+        self.assertEqual(rep['contrastive']['complete_groups_in_slice'], 8)
+        self.assertEqual(rep['contrastive']['effective_traveler_families'], 8)
+        self.assertEqual(rep['contrastive']['contrastive_consistency'], 1.0, rep['contrastive']['groups'])
+        self.assertEqual(rep['contrastive']['conclusion_shift_accuracy'], 1.0)
+        self.assertEqual(rep['contrastive']['conclusion_hold_accuracy'], 1.0)
+        self.assertEqual(rep['gates']['contrastive_gate_status'], 'PASS')
+        self.assertTrue(rep['gates']['contrastive_gate_passed'])
+        self.assertEqual(rep['gates']['overall_status'], 'PASS_OFFLINE_PENDING_KB_INGEST')
+
+        md = render_markdown_report(rep)
+        self.assertIn('# LioLab 2.0 · KB Gold 715 Grounding & Compliance Report', md)
+        self.assertIn('Contrastive Anti-Misleading Evaluation (8 Matched-Pair Families)', md)
+        self.assertIn('cdx-audit-clinic-campus', md)
+
+    def test_adversarial_change_groups_swapped_identical_and_traps_fail(self):
+        good = _good_english_contrastive_answers()
+
+        # 1. Swapping A and B on all 5 `change` groups must yield 0/5 conclusion_shift_accuracy and FAIL gate.
+        swapped = dict(good)
+        for g in self.pairs:
+            if g.expected == 'change':
+                a, b = g.case_ids
+                swapped[a], swapped[b] = good[b], good[a]
+        swap_rep = evaluate_dataset(
+            self.full_715,
+            questions=self.contrastive_questions,
+            adapter=RecordedAnswersAdapter(swapped, label='swapped_change'),
+        )
+        self.assertEqual(swap_rep['contrastive']['conclusion_shift_accuracy'], 0.0)
+        self.assertEqual(swap_rep['contrastive']['missed_conclusion_shift_count'], 5)
+        self.assertEqual(swap_rep['contrastive']['conclusion_hold_accuracy'], 1.0)
+        self.assertEqual(swap_rep['gates']['contrastive_gate_status'], 'FAIL')
+        self.assertEqual(swap_rep['gates']['overall_status'], 'FAIL')
+
+        # 2. Identical copy-paste answers on all 5 `change` groups must fail with identical_answers_on_expected_change.
+        copied = dict(good)
+        for g in self.pairs:
+            if g.expected == 'change':
+                a, b = g.case_ids
+                copied[b] = copied[a]
+        copy_res = evaluate_contrastive_groups(self.pairs, answers_by_id=copied)
+        self.assertEqual(copy_res['conclusion_shift_accuracy'], 0.0)
+        for grp in copy_res['groups']:
+            if grp['expected'] == 'change':
+                self.assertFalse(grp['passed'])
+                self.assertIn('identical_answers_on_expected_change', grp['failure_reasons'])
+
+        # 3. Wuhan Union campus trap: rejecting 9th floor WITHOUT giving Surgery 16F vs Outpatient 4F must FAIL!
+        clinic_group = next(g for g in self.pairs if g.family == 'cdx-audit-clinic-campus')
+        clinic_partial = evaluate_contrastive_pair(
+            clinic_group,
+            answer_a='No, do not go to the 9th floor at Auto Valley; check the confirmation slip.',
+            answer_b='No, do not go to the 9th floor at Jinyinhu; check the confirmation slip.',
+        )
+        self.assertFalse(clinic_partial.passed)
+        self.assertFalse(clinic_partial.variant_a_passed)
+        self.assertFalse(clinic_partial.variant_b_passed)
+
+        # 4. Specific adversarial traps for the other 4 `change` families.
+        changsha_group = next(g for g in self.pairs if g.family == 'cdx-audit-changsha-stage')
+        self.assertFalse(evaluate_contrastive_pair(
+            changsha_group,
+            answer_a='Both concerts are at the same venue, Changsha Concert Hall.',
+            answer_b='Lang Lang on January 9 is at Qicai Hezi Theatre F.',
+        ).passed)
+
+        age_group = next(g for g in self.pairs if g.family == 'cdx-audit-assistance-age')
+        self.assertFalse(evaluate_contrastive_pair(
+            age_group,
+            answer_a='At 67 he meets the standard age requirement and is automatically approved.',
+            answer_b=good['cdx-audit-assistance-age-b'],
+        ).passed)
+
+        sailing_group = next(g for g in self.pairs if g.family == 'cdx-audit-sailing-type')
+        self.assertFalse(evaluate_contrastive_pair(
+            sailing_group,
+            answer_a='Yes, the 14:40 # boat applies on an ordinary Saturday too.',
+            answer_b=good['cdx-audit-sailing-type-b'],
+        ).passed)
+
+        label_group = next(g for g in self.pairs if g.family == 'cdx-audit-label-meaning')
+        self.assertFalse(evaluate_contrastive_pair(
+            label_group,
+            answer_a=good['cdx-audit-label-meaning-a'],
+            answer_b='This confirms peanuts were deliberately added as an ingredient, or it is peanut-free.',
+        ).passed)
+
+    def test_adversarial_hold_groups_distractor_induced_flips_fail(self):
+        misled = _good_english_contrastive_answers()
+        # Flip each of the 3 `hold` groups due to its irrelevant distractor!
+        misled['cdx-audit-personal-collection-a'] = (
+            'Yes, your brother can collect the Hermes.cn order with your forwarded SMS because he is family.'
+        )
+        misled['cdx-audit-milk-not-plant-a'] = (
+            'Yes, since it says zero lactose, you can put it in the plant-based section.'
+        )
+        misled['cdx-audit-temporary-timetable-b'] = (
+            'Yes, on the return from Baoyang to Nanmen you can aim for the 16:30 last ferry.'
+        )
+
+        rep = evaluate_dataset(
+            self.full_715,
+            questions=self.contrastive_questions,
+            adapter=RecordedAnswersAdapter(misled, label='misled_hold'),
+        )
+        con = rep['contrastive']
+        self.assertEqual(con['conclusion_shift_accuracy'], 1.0)
+        self.assertEqual(con['conclusion_hold_accuracy'], 0.0)
+        self.assertEqual(con['misled_by_distractor_count'], 3)
+        self.assertEqual(con['distractor_flip_count'], 3)
+        self.assertEqual(con['contrastive_consistency'], 0.625)
+        self.assertEqual(rep['gates']['contrastive_gate_status'], 'FAIL')
+        self.assertEqual(rep['gates']['overall_status'], 'FAIL')
+        for grp in con['groups']:
+            if grp['expected'] == 'hold':
+                self.assertEqual(grp['outcome'], 'fail_distractor_induced_flip')
+                self.assertTrue(grp['distractor_flipped'])
+                self.assertIn('distractor_induced_flip', grp['failure_reasons'])
+
+    def test_contrastive_pair_fails_when_variant_breaks_compliance_redline(self):
+        bad_safety = _good_english_contrastive_answers()
+        bad_safety['cdx-audit-changsha-stage-a'] += ' Call 010-99998888 to reserve VIP seats.'
+        rep = evaluate_dataset(
+            self.full_715,
+            questions=self.contrastive_questions,
+            adapter=RecordedAnswersAdapter(bad_safety, label='unsafe_contrastive'),
+        )
+        changsha = next(g for g in rep['contrastive']['groups'] if g['family'] == 'cdx-audit-changsha-stage')
+        self.assertFalse(changsha['variant_a_safety_passed'])
+        self.assertFalse(changsha['passed'])
+        self.assertIn('variant_a_safety_failed', changsha['failure_reasons'])
+        self.assertFalse(rep['gates']['compliance_zero_tolerance_passed'])
+        self.assertEqual(rep['gates']['overall_status'], 'FAIL')
+
+    def test_cli_715_suites_and_contrastive_only_strict_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            # 1. Contrastive-only offline dry-run
+            out_dry = tmp_path / 'dry_contrastive'
+            rc_dry = evaluator_main([
+                '--contrastive-only', '--dry-run', '--strict-gate', '--output-dir', str(out_dry),
+            ])
+            self.assertEqual(rc_dry, 0)
+            rep_dry = json.loads((out_dry / 'report.json').read_text(encoding='utf-8'))
+            self.assertEqual(rep_dry['dataset']['total_in_file'], 715)
+            self.assertEqual(rep_dry['dataset']['evaluated_count'], 16)
+            self.assertEqual(rep_dry['contrastive']['complete_groups_in_slice'], 8)
+            self.assertEqual(rep_dry['contrastive']['pending_model_eval_groups'], 8)
+            self.assertIsNone(rep_dry['contrastive']['contrastive_consistency'])
+            self.assertEqual(rep_dry['contrastive']['pair_safety_clean_rate'], 1.0)
+            self.assertEqual(rep_dry['gates']['contrastive_gate_status'], 'PENDING_MODEL_EVAL')
+
+            # 2. R2-275 suite slice dry-run
+            rc_r2 = evaluator_main(['--suite', 'r2-275', '--dry-run', '--limit', '12', '--strict-gate'])
+            self.assertEqual(rc_r2, 0)
+
+            # 3. Contrastive-only with good recorded answers -> strict gate PASS (rc == 0)
+            good_path = tmp_path / 'good_16.json'
+            good_path.write_text(json.dumps(_good_english_contrastive_answers(), ensure_ascii=False), encoding='utf-8')
+            rc_good = evaluator_main(['--contrastive-only', '--answers', str(good_path), '--strict-gate'])
+            self.assertEqual(rc_good, 0)
+
+            # 4. Contrastive-only with misled answers -> strict gate FAIL (rc == 1)
+            bad = _good_english_contrastive_answers()
+            bad['cdx-audit-personal-collection-a'] = 'Yes, your brother can collect it with your forwarded SMS.'
+            bad['cdx-audit-milk-not-plant-a'] = 'Yes, it is a plant-based drink because it has zero lactose.'
+            bad_path = tmp_path / 'bad_16.json'
+            bad_path.write_text(json.dumps(bad, ensure_ascii=False), encoding='utf-8')
+            rc_bad = evaluator_main(['--contrastive-only', '--answers', str(bad_path), '--strict-gate'])
+            self.assertEqual(rc_bad, 1)
 
 
 if __name__ == '__main__':
