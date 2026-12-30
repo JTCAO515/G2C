@@ -23,7 +23,7 @@ Includes full R1 adversarial security & i18n coverage:
 from __future__ import annotations
 
 import csv
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import io
 import json
@@ -33,6 +33,14 @@ import unittest
 from cj_api import survival_bridge as sb
 from cj_api.commerce import registry
 from cj_api.commerce.orders.pii_guard import SensitiveDataError
+from cj_api.commerce.pharmacy.bilingual_meds import (
+    DISCLAIMER_EN,
+    DISCLAIMER_VERSION,
+    DISCLAIMER_ZH,
+    MedicationNotVerifiedError,
+    MedicationRecord,
+    VerifiedMedicationView,
+)
 from cj_api.commerce.receipts.expense_export import (
     EXPENSE_PACK_PRICE_USD_MINOR,
     EXPENSE_PACK_SKU,
@@ -124,6 +132,7 @@ class TestB113DEightLanguageZeroFallback(unittest.TestCase):
         for mapping_name, table in (
             ('CROSS_CONTAMINATION_DISCLAIMER_I18N', sb.CROSS_CONTAMINATION_DISCLAIMER_I18N),
             ('OTC_NON_CLINICAL_WARNING_I18N', sb.OTC_NON_CLINICAL_WARNING_I18N),
+            ('OTC_PHARMACIST_SHOW_CARD_PROMPT_I18N', sb.OTC_PHARMACIST_SHOW_CARD_PROMPT_I18N),
             ('TRADE_ANCHOR_DISCLAIMER_I18N', sb.TRADE_ANCHOR_DISCLAIMER_I18N),
         ):
             self.assertEqual(set(table.keys()), set(sb.SUPPORTED_SURVIVAL_LOCALES), mapping_name)
@@ -154,16 +163,30 @@ class TestB113DEightLanguageZeroFallback(unittest.TestCase):
                 self.assertNotEqual(spec.names[loc], spec.names['en'], f'{spec.key}.names[{loc}]')
                 self.assertNotEqual(spec.hidden_sauce_note[loc], spec.hidden_sauce_note['en'])
 
-        # OTC fields + 8-lang OTC literal glossary
+        # ADR-0018 §2.4: OTC fields & physical packaging mark glossary (zero unverified drug mappings or printed_indications)
+        field_keys = {field.field_key for field in sb.OTC_LABEL_FIELDS}
+        self.assertEqual(field_keys, {'otc_badge', 'approval_number', 'batch_expiry', 'physical_route_mark'})
+        self.assertNotIn('printed_indications', field_keys)
+        self.assertNotIn('generic_name', field_keys)
+        self.assertNotIn('ingredients', field_keys)
+        self.assertFalse(hasattr(sb, 'OTC_LITERAL_TERM_GLOSSARY_I18N'))
         for field in sb.OTC_LABEL_FIELDS:
             self.assertEqual(set(field.localized_label.keys()), set(sb.SUPPORTED_SURVIVAL_LOCALES))
             for loc in non_en_locales:
                 self.assertNotEqual(field.localized_label[loc], field.localized_label['en'])
 
-        for zh_term, loc_map in sb.OTC_LITERAL_TERM_GLOSSARY_I18N.items():
+        forbidden_unverified_meds = (
+            '对乙酰氨基酚', '布洛芬', '蒙脱石散', '氯雷他定', '口服补液盐', '退热贴', '创可贴', '生理盐水',
+            'acetaminophen', 'paracetamol', 'ibuprofen', 'montmorillonite', 'loratadine', 'rehydration',
+        )
+        for zh_term, loc_map in sb.OTC_PHYSICAL_PACKAGING_MARK_GLOSSARY_I18N.items():
             self.assertEqual(set(loc_map.keys()), set(sb.SUPPORTED_SURVIVAL_LOCALES), zh_term)
+            for forbidden in forbidden_unverified_meds:
+                self.assertNotIn(forbidden, zh_term.lower())
+                for loc_val in loc_map.values():
+                    self.assertNotIn(forbidden, loc_val.lower())
             for loc in non_en_locales:
-                self.assertNotEqual(loc_map[loc], loc_map['en'], f'OTC glossary {zh_term}[{loc}] fell back to English')
+                self.assertNotEqual(loc_map[loc], loc_map['en'], f'OTC physical mark {zh_term}[{loc}] fell back to English')
 
         # Trade anchors, invoice categories (Korean must NEVER say 발효 = fermentation!), expense pack UI
         for anchor in sb.LEGITIMATE_TRADE_ANCHORS:
@@ -239,34 +262,172 @@ class TestB113DAILensTrioSafetyGuards(unittest.TestCase):
         shellfish_item = next(item for item in res['detected_allergens'] if item['allergen_key'] == 'shellfish')
         self.assertIn('蚝油', shellfish_item['hidden_sauce_matches'])
 
-    def test_mode2_otc_packaging_literal_translation_8lang_nmpa_ean13_and_multilang_clinical_blocking(self):
-        # Must NOT false-positive on NMPA 国药准字H10900089, 国食健注G20200012, or EAN-13 barcode 6901234567892!
+    def test_mode2_otc_packaging_enforces_adr0018_pharmacist_gate_physical_marks_only_and_clinical_blocking(self):
+        # ADR-0018 §2.4: Even if messy OCR contains unverified drug names, ingredients, or printed indications,
+        # default unverified mode (verified_medication_record=None) MUST output ONLY non-clinical physical marks
+        # + pharmacist BrightFace ShowCard and NEVER output hardcoded drug mappings or printed_indications!
         otc_ocr = (
             '乙类非处方药 OTC\n'
             '通用名称：布\u200b洛芬缓释胶囊\n'
-            '成分：本品主要成分为布洛芬。\n'
+            '成分：本品主要成分为对乙酰氨基酚与布洛芬。\n'
+            '适应症：用于缓解轻至中度头痛与发热。\n'
             '批准文号：国药准字H10900089 / 国食健注G20200012\n'
+            '生产日期：2026-01-10\n'
+            '产品批号：260110A\n'
+            '有效期至：2028-12-31\n'
+            '包装标注：外用 / 口服\n'
             '条形码：6901234567892\n'
-            '贮藏：密封保存，阴凉干燥处。\n'
-            '有效期：36个月'
+            '贮藏：密封保存，阴凉干燥处。'
         )
         for loc in sb.SUPPORTED_SURVIVAL_LOCALES:
             res = sb.analyze_ai_lens_trio('otc_packaging', otc_ocr, locale=loc)
-            self.assertTrue(res['is_literal_translation_only'])
+            self.assertTrue(res['is_physical_mark_scan_only'])
+            self.assertTrue(res['pharmacist_verification_required'])
+            self.assertEqual(res['pharmacist_review_status'], 'unverified_physical_marks_only')
+            self.assertFalse(res['bilingual_medication_enabled'])
+            self.assertIsNone(res['pharmacist_verified_medication'])
             self.assertFalse(res['is_clinical_diagnosis'])
             self.assertFalse(res['is_dosage_advice'])
             self.assertEqual(res['emergency_number'], '120')
             self.assertEqual(
                 res['non_clinical_warning_zh'],
-                '仅字面标签翻译，严禁作为医疗诊断或用药剂量依据，请咨询执业药师或拨打 120',
+                '仅包装物理标识识别，如需了解药物成分、适应症或用法用量，请将本药盒直接出示给执业药师或拨打 120',
             )
             self.assertIn('120', res['non_clinical_warning'])
             self.assertEqual(res['non_clinical_warning'], sb.OTC_NON_CLINICAL_WARNING_I18N[loc])
+            self.assertEqual(
+                res['pharmacist_show_card_zh'],
+                '您好，请问这种药的成分、适用人群和注意事项是什么？谢谢！',
+            )
+            self.assertEqual(res['pharmacist_show_card_thank_you_count'], 1)
+            self.assertIsNone(_LATIN_RE.search(res['pharmacist_show_card_zh']))
+            self.assertEqual(res['nmpa_approval_codes'], ['国药准字H10900089', '国食健注G20200012'])
+
             section_keys = {s['field_key'] for s in res['extracted_sections']}
-            self.assertTrue({'otc_badge', 'generic_name', 'ingredients', 'approval_number', 'expiry_storage'} <= section_keys)
-            ibu = next(h for h in res['literal_glossary_hits'] if h['zh'] == '布洛芬')
+            self.assertEqual(section_keys, {'otc_badge', 'approval_number', 'batch_expiry', 'physical_route_mark'})
+            self.assertNotIn('printed_indications', section_keys)
+            self.assertNotIn('generic_name', section_keys)
+            self.assertNotIn('ingredients', section_keys)
+
+            serialized = json.dumps(res, ensure_ascii=False).lower()
+            for leaked in (
+                'printed_indications', '布洛芬', 'ibuprofen', '对乙酰氨基酚', 'acetaminophen',
+                'paracetamol', '蒙脱石散', '氯雷他定', '头痛', '发热', '功能主治',
+            ):
+                self.assertNotIn(leaked, serialized, f'Unverified drug/indication leaked in {loc}: {leaked}')
+
+            mark_hit = next(h for h in res['physical_mark_hits'] if h['zh'] == '乙类非处方药')
             if loc != 'en':
-                self.assertNotEqual(ibu['localized'], ibu['en_literal'], f'OTC glossary fallback in {loc}')
+                self.assertNotEqual(mark_hit['localized'], mark_hit['en_literal'], f'OTC physical mark fallback in {loc}')
+
+        # ADR-0018 §2.4: Passing ANY unverified MedicationRecord or spoofed dict MUST fail closed!
+        med_id = 'med_' + 'a' * 32
+        unverified_records = (
+            MedicationRecord(
+                medication_id=med_id,
+                generic_name_en='Ibuprofen',
+                generic_name_zh='布洛芬',
+                brand_examples_zh=('芬必得',),
+                otc_class='otc_green',
+                pharmacist_verified_by=None,
+                verified_at=None,
+                review_status='draft',
+            ),
+            MedicationRecord(
+                medication_id=med_id,
+                generic_name_en='Ibuprofen',
+                generic_name_zh='布洛芬',
+                brand_examples_zh=('芬必得',),
+                otc_class='otc_green',
+                pharmacist_verified_by='RPh-CN-2026-001',
+                verified_at=NOW - timedelta(days=1),
+                review_status='pending_review',
+            ),
+            MedicationRecord(
+                medication_id=med_id,
+                generic_name_en='Ibuprofen',
+                generic_name_zh='布洛芬',
+                brand_examples_zh=('芬必得',),
+                otc_class='otc_green',
+                pharmacist_verified_by='RPh-CN-2026-001',
+                verified_at=NOW - timedelta(days=1),
+                review_status='revoked',
+            ),
+            MedicationRecord(
+                medication_id=med_id,
+                generic_name_en='Ibuprofen',
+                generic_name_zh='布洛芬',
+                brand_examples_zh=('芬必得',),
+                otc_class='otc_green',
+                pharmacist_verified_by=None,
+                verified_at=NOW - timedelta(days=1),
+                review_status='verified',
+            ),
+            MedicationRecord(
+                medication_id=med_id,
+                generic_name_en='Ibuprofen',
+                generic_name_zh='布洛芬',
+                brand_examples_zh=('芬必得',),
+                otc_class='otc_green',
+                pharmacist_verified_by='RPh-CN-2026-001',
+                verified_at=NOW + timedelta(days=10),
+                review_status='verified',
+            ),
+            {'review_status': 'verified', 'generic_name_en': 'Ibuprofen', 'generic_name_zh': '布洛芬'},
+        )
+        for bad_record in unverified_records:
+            with self.subTest(bad_record=bad_record):
+                with self.assertRaises(MedicationNotVerifiedError):
+                    sb.analyze_otc_packaging(
+                        otc_ocr,
+                        locale='en',
+                        verified_medication_record=bad_record,  # type: ignore[arg-type]
+                        now=NOW,
+                    )
+
+        # Explicitly verified pharmacist record (`review_status == 'verified'`) IS permitted!
+        verified_record = MedicationRecord(
+            medication_id=med_id,
+            generic_name_en='Acetaminophen',
+            generic_name_zh='对乙酰氨基酚',
+            brand_examples_zh=('泰诺林',),
+            otc_class='otc_green',
+            pharmacist_verified_by='RPh-CN-2026-001',
+            verified_at=NOW - timedelta(hours=2),
+            review_status='verified',
+            disclaimer_version=DISCLAIMER_VERSION,
+        )
+        verified_res = sb.analyze_ai_lens_trio(
+            'otc_packaging',
+            otc_ocr,
+            locale='en',
+            verified_medication_record=verified_record,
+            now=NOW,
+        )
+        self.assertFalse(verified_res['is_physical_mark_scan_only'])
+        self.assertFalse(verified_res['pharmacist_verification_required'])
+        self.assertEqual(verified_res['pharmacist_review_status'], 'verified')
+        self.assertTrue(verified_res['bilingual_medication_enabled'])
+        med_payload = verified_res['pharmacist_verified_medication']
+        self.assertEqual(med_payload['review_status'], 'verified')
+        self.assertEqual(med_payload['pharmacist_verified_by'], 'RPh-CN-2026-001')
+        self.assertEqual(med_payload['generic_name_en'], 'Acetaminophen')
+        self.assertEqual(med_payload['disclaimer_en'], DISCLAIMER_EN)
+        self.assertEqual(med_payload['disclaimer_zh'], DISCLAIMER_ZH)
+
+        verified_view = VerifiedMedicationView(
+            medication_id=med_id,
+            generic_name_en='Acetaminophen',
+            generic_name_zh='对乙酰氨基酚',
+            brand_examples_zh=('泰诺林',),
+            otc_class='otc_green',
+            pharmacist_verified_by='RPh-CN-2026-001',
+            verified_at=NOW - timedelta(hours=2),
+            disclaimer_version=DISCLAIMER_VERSION,
+            reference_now=NOW,
+        )
+        view_res = sb.analyze_otc_packaging(otc_ocr, locale='zh', verified_medication_record=verified_view, now=NOW)
+        self.assertEqual(view_res['pharmacist_verified_medication']['medication_id'], med_id)
 
         # P0-4 / R2 P0-D: Clinical diagnosis, prescription, dosage (ZH/EN/FR/DE + zero-width) MUST fail closed!
         clinical_violations = (
@@ -293,7 +454,7 @@ class TestB113DAILensTrioSafetyGuards(unittest.TestCase):
 
         # R2 P0-C: 13-digit Luhn Visa (4000000000006) MUST NOT bypass via EAN-13 exemption even in OTC OCR!
         with self.assertRaises(SensitiveDataError):
-            sb.analyze_otc_packaging('通用名称：布洛芬 卡号 4000000000006', locale='zh')
+            sb.analyze_otc_packaging('批准文号：国药准字H10900089 卡号 4000000000006', locale='zh')
 
     def test_mode3_trade_bargain_anchors_blocks_counterfeit_markets_and_guide_commissions(self):
         res = sb.analyze_ai_lens_trio('trade_bargain_anchor', '杭州桑蚕丝围巾 景德镇茶具', locale='ja')

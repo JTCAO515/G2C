@@ -18,9 +18,14 @@ Pure local / offline-first backend logic with zero new external paid APIs:
   4. **AI Lens Trio Offline Structured Analysis Contract & Safety Guards**:
      - Mode 1 (`menu_ingredients`): NFKC + Cf-stripped China GB 7718 priority allergen + hidden-sauce
        highlighter with mandatory cross-contamination disclaimer (`allergen_guarantee=False`).
-     - Mode 2 (`otc_packaging`): Pure literal ZH -> 8-lang packaging label translation ONLY, rejecting any
-       clinical diagnosis / prescription / dosage / cure claim (ZH/EN/FR/DE/ES/JA/KO/RU) and mandatorily attaching:
-       `仅字面标签翻译，严禁作为医疗诊断或用药剂量依据，请咨询执业药师或拨打 120` (plus full 8-language parity).
+     - Mode 2 (`otc_packaging`): ADR-0018 §2.4 pharmacist-gated OTC packaging scanner. In default unverified
+       mode (`verified_medication_record=None`, strictly fail-closed), extracts ONLY non-clinical physical
+       packaging marks (OTC red/green badge, NMPA `国药准字` approval code, manufacture date/batch/expiry,
+       physical box route mark `外用`/`口服`) — NEVER outputs unverified bilingual drug/ingredient mappings or
+       `printed_indications` — and mandatorily attaches both the physical-marks-only warning and a pure
+       Simplified Chinese pharmacist BrightFace ShowCard (`您好，请问这种药的成分、适用人群和注意事项是什么？谢谢！`).
+       Bilingual medication details are exposed ONLY when an explicitly pharmacist-verified
+       `MedicationRecord` (`review_status == 'verified'`) or `VerifiedMedicationView` is supplied.
      - Mode 3 (`trade_bargain_anchor`): Legitimate specialty & trade reference price bands + polite
        bargaining ShowCard (single thank-you == 1), strictly rejecting counterfeit / replica / fake-market
        queries AND guide commission / kickback / rebate steering.
@@ -33,7 +38,7 @@ Pure local / offline-first backend logic with zero new external paid APIs:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from decimal import Decimal
 import os
 import re
@@ -44,7 +49,15 @@ from cj_fact.policy import FactFailure
 from cj_fact.sourcing import assert_no_counterfeit_content
 
 from .commerce.orders.pii_guard import SensitiveDataError, assert_no_sensitive_data
-from .commerce.pharmacy.bilingual_meds import MedicalRedlineError, assert_no_medical_redline
+from .commerce.pharmacy.bilingual_meds import (
+    MedicalRedlineError,
+    MedicationNotVerifiedError,
+    MedicationRecord,
+    VerifiedMedicationView,
+    assert_medication_verified,
+    assert_no_medical_redline,
+    gate_verified_medication,
+)
 from .commerce.receipts.expense_export import (
     EXPENSE_PACK_NON_TAX_DISCLAIMER_EN,
     EXPENSE_PACK_PRICE_USD_MINOR,
@@ -173,7 +186,10 @@ _OTC_CLINICAL_FORBIDDEN_RE = re.compile(
     r')'
 )
 
-OTC_NON_CLINICAL_WARNING_ZH = '仅字面标签翻译，严禁作为医疗诊断或用药剂量依据，请咨询执业药师或拨打 120'
+OTC_NON_CLINICAL_WARNING_ZH = (
+    '仅包装物理标识识别，如需了解药物成分、适应症或用法用量，请将本药盒直接出示给执业药师或拨打 120'
+)
+OTC_PHARMACIST_BRIGHTFACE_CARD_ZH = '您好，请问这种药的成分、适用人群和注意事项是什么？谢谢！'
 
 
 class SurvivalBridgeError(ValueError):
@@ -372,13 +388,45 @@ CROSS_CONTAMINATION_DISCLAIMER_I18N: Mapping[str, str] = MappingProxyType({
 
 OTC_NON_CLINICAL_WARNING_I18N: Mapping[str, str] = MappingProxyType({
     'zh': OTC_NON_CLINICAL_WARNING_ZH,
-    'en': 'Literal label translation only — strictly never for medical diagnosis or dosage guidance. Please consult a licensed pharmacist or dial 120.',
-    'fr': 'Traduction littérale de l’étiquette uniquement — strictement jamais pour un diagnostic médical ou une posologie. Consulte un pharmacien agréé ou compose le 120.',
-    'ja': '外箱表示の逐語訳のみであり、医療診断や服用量の根拠として絶対に使用しないでください。必ず薬剤師に相談するか、緊急時は 120 にご連絡ください。',
-    'ru': 'Только буквальный перевод этикетки — строго не для медицинской диагностики или подбора дозировки. Обратись к лицензированному фармацевту или звони 120.',
-    'es': 'Solo traducción literal de la etiqueta — estrictamente nunca para diagnóstico médico ni dosificación. Consulta a un farmacéutico autorizado o llama al 120.',
-    'ko': '포장 문구 직역 전용이며 의료 진단이나 복용량 근거로 절대 사용할 수 없습니다. 반드시 면허 약사와 상담하거나 응급 시 120에 전화하세요.',
-    'de': 'Nur wörtliche Etikettenübersetzung — strikt niemals als Grundlage für medizinische Diagnose oder Dosierung. Bitte konsultiere eine zugelassene Apotheke oder wähle 120.',
+    'en': (
+        'Physical packaging marks only — no unverified drug or ingredient translation. '
+        'To learn active ingredients, indications, or dosage, show this box directly to a licensed pharmacist or dial 120.'
+    ),
+    'fr': (
+        'Identification des marquages physiques uniquement — aucune traduction non vérifiée de médicament ou d’ingrédient. '
+        'Pour connaître la composition, les indications ou la posologie, montre cette boîte à un pharmacien agréé ou compose le 120.'
+    ),
+    'ja': (
+        '外箱の物理表示のみ認識します（未審定の薬品名・成分翻訳は行いません）。'
+        '成分・効能・用法用量を確認するには、この箱を薬剤師へ直接提示するか 120 にご連絡ください。'
+    ),
+    'ru': (
+        'Распознаются только физические маркировки упаковки — без непроверенного перевода лекарств и состава. '
+        'Чтобы узнать состав, показания или дозировку, покажи коробку лицензированному фармацевту или звони 120.'
+    ),
+    'es': (
+        'Solo marcas físicas del envase — sin traducción no verificada de medicamentos ni ingredientes. '
+        'Para conocer ingredientes, indicaciones o dosis, muestra esta caja a un farmacéutico autorizado o llama al 120.'
+    ),
+    'ko': (
+        '포장 물리 표시만 인식하며 미검증 약품명·성분 번역은 제공하지 않습니다. '
+        '성분·효능·복용법은 이 약 상자를 면허 약사에게 직접 보여주고 확인하거나 응급 시 120에 전화하세요.'
+    ),
+    'de': (
+        'Nur Erkennung physischer Packungsmerkmale — keine ungeprüfte Übersetzung von Wirkstoffen oder Medikamenten. '
+        'Für Inhaltsstoffe, Anwendungsgebiete oder Dosierung zeige diese Packung einer zugelassenen Apotheke oder wähle 120.'
+    ),
+})
+
+OTC_PHARMACIST_SHOW_CARD_PROMPT_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '向执业药师出示中文大字卡',
+    'en': 'Show Chinese Card to Licensed Pharmacist',
+    'fr': 'Montrer la carte chinoise au pharmacien agréé',
+    'ja': '薬剤師へ中国語大文字カードを提示',
+    'ru': 'Показать фармацевту карточку на китайском',
+    'es': 'Mostrar tarjeta en chino al farmacéutico autorizado',
+    'ko': '면허 약사에게 중국어 큰 글씨 카드 보여주기',
+    'de': 'Chinesische Großschrift-Karte in der Apotheke zeigen',
 })
 
 TRADE_ANCHOR_DISCLAIMER_I18N: Mapping[str, str] = MappingProxyType({
@@ -1284,203 +1332,95 @@ class OTCLabelFieldSpec:
     localized_label: Mapping[str, str]
 
 
+# ADR-0018 §2.4: Unverified OTC mode extracts ONLY non-clinical physical packaging marks.
+# Hardcoded bilingual drug/active-ingredient mappings and `printed_indications` are strictly prohibited.
 OTC_LABEL_FIELDS: tuple[OTCLabelFieldSpec, ...] = (
-    OTCLabelFieldSpec(
-        field_key='generic_name',
-        zh_headers=('通用名称', '通用名', '药品名称', '品名'),
-        en_literal_label='Generic / Product Name (Literal)',
-        localized_label=MappingProxyType({
-            'zh': '通用名称（字面标签）',
-            'en': 'Generic / Product Name (Literal)',
-            'fr': 'Nom générique (traduction littérale)',
-            'ja': '一般名・製品名（外箱記載の直訳）',
-            'ru': 'Непатентованное название (дословно)',
-            'es': 'Nombre genérico (traducción literal)',
-            'ko': '일반명·제품명(포장 문구 직역)',
-            'de': 'Wirkstoff-/Produktname (wörtlich)',
-        }),
-    ),
     OTCLabelFieldSpec(
         field_key='otc_badge',
         zh_headers=('乙类非处方药', '甲类非处方药', '非处方药', 'OTC'),
-        en_literal_label='OTC Classification Mark (Green=Class B / Red=Class A)',
+        en_literal_label='OTC Classification Mark (Red=Class A / Green=Class B)',
         localized_label=MappingProxyType({
-            'zh': 'OTC 标识（绿底乙类 / 红底甲类）',
-            'en': 'OTC Classification Mark (Green=Class B / Red=Class A)',
-            'fr': 'Marquage OTC (Vert = Classe B / Rouge = Classe A)',
-            'ja': 'OTC区分表示（緑=乙類 / 赤=甲類）',
-            'ru': 'Маркировка OTC (зелёная = класс B / красная = класс A)',
-            'es': 'Marca OTC (Verde = Clase B / Rojo = Clase A)',
-            'ko': 'OTC 구분 표시(녹색=을류 / 적색=갑류)',
-            'de': 'OTC-Kennzeichnung (Grün = Klasse B / Rot = Klasse A)',
-        }),
-    ),
-    OTCLabelFieldSpec(
-        field_key='ingredients',
-        zh_headers=('成份', '成分', '主要成分'),
-        en_literal_label='Printed Ingredients (Literal Only)',
-        localized_label=MappingProxyType({
-            'zh': '包装标注成分（仅字面）',
-            'en': 'Printed Ingredients (Literal Only)',
-            'fr': 'Ingrédients imprimés (littéral uniquement)',
-            'ja': '記載成分（直訳のみ）',
-            'ru': 'Состав на упаковке (только дословно)',
-            'es': 'Ingredientes impresos (solo literal)',
-            'ko': '표기 성분(직역 전용)',
-            'de': 'Aufgedruckte Inhaltsstoffe (nur wörtlich)',
-        }),
-    ),
-    OTCLabelFieldSpec(
-        field_key='printed_indications',
-        zh_headers=('适应症', '功能主治'),
-        en_literal_label='Printed Box Label Text (Literal — Not a Diagnosis)',
-        localized_label=MappingProxyType({
-            'zh': '包装标注适应范围（仅字面翻译，非诊断）',
-            'en': 'Printed Box Label Text (Literal — Not a Diagnosis)',
-            'fr': 'Texte imprimé sur la boîte (littéral — non un diagnostic)',
-            'ja': '外箱記載の効能表記（直訳のみ・診断ではありません）',
-            'ru': 'Текст на упаковке (дословно — не диагноз)',
-            'es': 'Texto impreso en la caja (literal — no es diagnóstico)',
-            'ko': '포장 표기 문구(직역 전용 · 진단 아님)',
-            'de': 'Packungstext (wörtlich — keine Diagnose)',
+            'zh': 'OTC 红/绿分类标识（甲类红标 / 乙类绿标）',
+            'en': 'OTC Classification Mark (Red=Class A / Green=Class B)',
+            'fr': 'Marquage OTC (Rouge = Classe A / Vert = Classe B)',
+            'ja': 'OTC赤・緑区分表示（甲類=赤 / 乙類=緑）',
+            'ru': 'Маркировка OTC (красная = класс A / зелёная = класс B)',
+            'es': 'Marca OTC (Rojo = Clase A / Verde = Clase B)',
+            'ko': 'OTC 적·녹 구분 표시(갑류=적색 / 을류=녹색)',
+            'de': 'OTC-Kennzeichnung (Rot = Klasse A / Grün = Klasse B)',
         }),
     ),
     OTCLabelFieldSpec(
         field_key='approval_number',
         zh_headers=('批准文号', '国药准字', '国食健注'),
-        en_literal_label='NMPA Approval Number (国药准字)',
+        en_literal_label='NMPA Approval Code (国药准字)',
         localized_label=MappingProxyType({
-            'zh': '批准文号（国药准字）',
-            'en': 'NMPA Approval Number (国药准字)',
-            'fr': 'Numéro d’autorisation NMPA (国药准字)',
+            'zh': '国药准字批准文号',
+            'en': 'NMPA Approval Code (国药准字)',
+            'fr': 'Code d’autorisation NMPA (国药准字)',
             'ja': 'NMPA承認番号（国薬準字）',
-            'ru': 'Регистрационный номер NMPA (国药准字)',
-            'es': 'Número de aprobación NMPA (国药准字)',
-            'ko': 'NMPA 허가번호(국약준자)',
-            'de': 'NMPA-Zulassungsnummer (国药准字)',
+            'ru': 'Регистрационный код NMPA (国药准字)',
+            'es': 'Código de aprobación NMPA (国药准字)',
+            'ko': '중국 NMPA 허가번호(국약준자)',
+            'de': 'NMPA-Zulassungscode (国药准字)',
         }),
     ),
     OTCLabelFieldSpec(
-        field_key='expiry_storage',
-        zh_headers=('有效期', '贮藏', '储藏', '生产日期'),
-        en_literal_label='Expiry & Storage Label',
+        field_key='batch_expiry',
+        zh_headers=('生产日期', '有效期', '有效期至', '产品批号', '生产批号', '批号', '贮藏', '储藏'),
+        en_literal_label='Manufacture Date, Batch & Expiry / Storage',
         localized_label=MappingProxyType({
-            'zh': '有效期与贮藏条件',
-            'en': 'Expiry & Storage Label',
-            'fr': 'Date de péremption et conservation',
-            'ja': '使用期限・保管方法',
-            'ru': 'Срок годности и хранение',
-            'es': 'Caducidad y conservación',
-            'ko': '유효기간 및 보관 방법',
-            'de': 'Haltbarkeit & Lagerung',
+            'zh': '生产日期 / 批号 / 有效期与贮藏标识',
+            'en': 'Manufacture Date, Batch & Expiry / Storage',
+            'fr': 'Date de fabrication, lot, péremption et conservation',
+            'ja': '製造日・ロット番号・使用期限・保管表示',
+            'ru': 'Дата выпуска, серия, срок годности и хранение',
+            'es': 'Fecha de fabricación, lote, caducidad y conservación',
+            'ko': '제조일자·제조번호·유효기간 및 보관 표시',
+            'de': 'Herstellungsdatum, Charge, Haltbarkeit & Lagerung',
+        }),
+    ),
+    OTCLabelFieldSpec(
+        field_key='physical_route_mark',
+        zh_headers=('外用', '口服'),
+        en_literal_label='Physical Box Mark (External / Oral — Confirm with Pharmacist)',
+        localized_label=MappingProxyType({
+            'zh': '纯物理通用包装标识（外用 / 口服，具体请询药师）',
+            'en': 'Physical Box Mark (External / Oral — Confirm with Pharmacist)',
+            'fr': 'Marquage physique (usage externe / voie orale — confirme avec le pharmacien)',
+            'ja': '外箱物理表示（外用／経口 — 詳細は薬剤師へ確認）',
+            'ru': 'Физическая отметка коробки (наружно / внутрь — уточни у фармацевта)',
+            'es': 'Marca física del envase (uso externo / oral — confirma con el farmacéutico)',
+            'ko': '포장 물리 표기(외용 / 경구 — 상세 내용은 약사에게 확인)',
+            'de': 'Physischer Packungshinweis (äußerlich / oral — in der Apotheke klären)',
         }),
     ),
 )
 
-# Full 8-language literal OTC box-label glossary (zero English fallback).
-OTC_LITERAL_TERM_GLOSSARY_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
-    '对乙酰氨基酚': MappingProxyType({
-        'zh': '对乙酰氨基酚（成分字面名）',
-        'en': 'Acetaminophen / Paracetamol (literal ingredient)',
-        'fr': 'Paracétamol / Acétaminophène (ingrédient littéral)',
-        'ja': 'アセトアミノフェン（成分直訳）',
-        'ru': 'Парацетамол / Ацетаминофен (дословный состав)',
-        'es': 'Paracetamol / Acetaminofén (ingrediente literal)',
-        'ko': '아세트아미노펜 / 파라세타몰 (성분 직역)',
-        'de': 'Paracetamol / Acetaminophen (wörtlicher Wirkstoff)',
-    }),
-    '布洛芬': MappingProxyType({
-        'zh': '布洛芬（成分字面名）',
-        'en': 'Ibuprofen (literal ingredient)',
-        'fr': 'Ibuprofène (ingrédient littéral)',
-        'ja': 'イブプロフェン（成分直訳）',
-        'ru': 'Ибупрофен (дословный состав)',
-        'es': 'Ibuprofeno (ingrediente literal)',
-        'ko': '이부프로펜 (성분 직역)',
-        'de': 'Ibuprofen (wörtlicher Wirkstoff)',
-    }),
-    '蒙脱石散': MappingProxyType({
-        'zh': '蒙脱石散（品名字面译）',
-        'en': 'Montmorillonite Powder (literal product name)',
-        'fr': 'Poudre de montmorillonite (nom littéral)',
-        'ja': 'モンモリロナイト散（製品名直訳）',
-        'ru': 'Порошок монтмориллонита (дословное название)',
-        'es': 'Polvo de montmorillonita (nombre literal)',
-        'ko': '몬모릴로나이트 산제 (품명 직역)',
-        'de': 'Montmorillonit-Pulver (wörtlicher Produktname)',
-    }),
-    '氯雷他定': MappingProxyType({
-        'zh': '氯雷他定（成分字面名）',
-        'en': 'Loratadine (literal ingredient)',
-        'fr': 'Loratadine (ingrédient littéral)',
-        'ja': 'ロラタジン（成分直訳）',
-        'ru': 'Лоратадин (дословный состав)',
-        'es': 'Loratadina (ingrediente literal)',
-        'ko': '로라타딘 (성분 직역)',
-        'de': 'Loratadin (wörtlicher Wirkstoff)',
-    }),
-    '口服补液盐': MappingProxyType({
-        'zh': '口服补液盐（品名字面译）',
-        'en': 'Oral Rehydration Salts (literal product name)',
-        'fr': 'Sels de réhydratation orale (nom littéral)',
-        'ja': '経口補水塩（製品名直訳）',
-        'ru': 'Соли для пероральной регидратации (дословно)',
-        'es': 'Sales de rehidratación oral (nombre literal)',
-        'ko': '경구 수액염 (품명 직역)',
-        'de': 'Orale Rehydratationssalze (wörtlicher Name)',
-    }),
-    '退热贴': MappingProxyType({
-        'zh': '退热贴（品名字面译）',
-        'en': 'Cooling Gel Patch (literal product name)',
-        'fr': 'Patch gel rafraîchissant (nom littéral)',
-        'ja': '冷却ジェルシート（製品名直訳）',
-        'ru': 'Охлаждающий гелевый пластырь (дословно)',
-        'es': 'Parche de gel refrescante (nombre literal)',
-        'ko': '쿨링 젤 패치 (품명 직역)',
-        'de': 'Kühlendes Gel-Pflaster (wörtlicher Name)',
-    }),
-    '创可贴': MappingProxyType({
-        'zh': '创可贴（品名字面译）',
-        'en': 'Adhesive Bandage (literal product name)',
-        'fr': 'Pansement adhésif (nom littéral)',
-        'ja': '絆創膏（製品名直訳）',
-        'ru': 'Бактерицидный пластырь (дословно)',
-        'es': 'Tirita adhesiva (nombre literal)',
-        'ko': '일회용 밴드 (품명 직역)',
-        'de': 'Wundpflaster (wörtlicher Name)',
-    }),
-    '生理盐水': MappingProxyType({
-        'zh': '生理盐水（品名字面译）',
-        'en': 'Saline Solution (literal product name)',
-        'fr': 'Sérum physiologique (nom littéral)',
-        'ja': '生理食塩水（製品名直訳）',
-        'ru': 'Физиологический раствор (дословно)',
-        'es': 'Solución salina fisiológica (nombre literal)',
-        'ko': '생리식염수 (품명 직역)',
-        'de': 'Kochsalzlösung (wörtlicher Name)',
-    }),
+# ADR-0018 §2.4: Strictly non-clinical physical packaging marks ONLY (zero unverified drugs/ingredients).
+OTC_PHYSICAL_PACKAGING_MARK_GLOSSARY_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
     '乙类非处方药': MappingProxyType({
-        'zh': '乙类非处方药（绿色 OTC 标识）',
-        'en': 'Class B OTC (Green OTC badge)',
-        'fr': 'OTC Classe B (logo OTC vert)',
-        'ja': '乙類OTC医薬品（緑色OTC表示）',
+        'zh': '乙类非处方药（绿色 OTC 物理标识）',
+        'en': 'Class B OTC (Green OTC physical badge)',
+        'fr': 'OTC Classe B (badge OTC vert)',
+        'ja': '乙類OTC医薬品（緑色OTC物理表示）',
         'ru': 'Безрецептурный класс B (зелёный знак OTC)',
-        'es': 'OTC Clase B (distintivo OTC verde)',
-        'ko': '을류 일반의약품 (녹색 OTC 표시)',
+        'es': 'OTC Clase B (distintivo físico OTC verde)',
+        'ko': '을류 일반의약품 (녹색 OTC 물리 표시)',
         'de': 'OTC Klasse B (grünes OTC-Zeichen)',
     }),
     '甲类非处方药': MappingProxyType({
-        'zh': '甲类非处方药（红色 OTC 标识）',
-        'en': 'Class A OTC (Red OTC badge)',
-        'fr': 'OTC Classe A (logo OTC rouge)',
-        'ja': '甲類OTC医薬品（赤色OTC表示）',
+        'zh': '甲类非处方药（红色 OTC 物理标识）',
+        'en': 'Class A OTC (Red OTC physical badge)',
+        'fr': 'OTC Classe A (badge OTC rouge)',
+        'ja': '甲類OTC医薬品（赤色OTC物理表示）',
         'ru': 'Безрецептурный класс A (красный знак OTC)',
-        'es': 'OTC Clase A (distintivo OTC rojo)',
-        'ko': '갑류 일반의약품 (적색 OTC 표시)',
+        'es': 'OTC Clase A (distintivo físico OTC rojo)',
+        'ko': '갑류 일반의약품 (적색 OTC 물리 표시)',
         'de': 'OTC Klasse A (rotes OTC-Zeichen)',
     }),
     '国药准字': MappingProxyType({
-        'zh': '中国药监局药品批准文号前缀',
+        'zh': '中国药监局药品批准文号物理前缀',
         'en': 'NMPA Drug Approval Prefix',
         'fr': 'Préfixe d’autorisation NMPA',
         'ja': 'NMPA医薬品承認番号の接頭表記',
@@ -1489,8 +1429,58 @@ OTC_LITERAL_TERM_GLOSSARY_I18N: Mapping[str, Mapping[str, str]] = MappingProxyTy
         'ko': '중국 NMPA 의약품 허가번호 접두어',
         'de': 'NMPA-Arzneimittelzulassungs-Präfix',
     }),
+    '外用': MappingProxyType({
+        'zh': '外用（纯物理包装标识，详情请出示药盒咨询药师）',
+        'en': 'External use (physical box mark only — confirm with pharmacist)',
+        'fr': 'Usage externe (marquage physique uniquement — confirme avec le pharmacien)',
+        'ja': '外用（外箱物理表示のみ — 詳細は薬剤師へ確認）',
+        'ru': 'Наружное применение (только отметка на упаковке — уточни у фармацевта)',
+        'es': 'Uso externo (marca física del envase — confirma con el farmacéutico)',
+        'ko': '외용 (포장 물리 표시 전용 — 상세 내용은 약사에게 확인)',
+        'de': 'Äußerliche Anwendung (nur Packungsmerkmal — in der Apotheke klären)',
+    }),
+    '口服': MappingProxyType({
+        'zh': '口服（纯物理包装标识，详情请出示药盒咨询药师）',
+        'en': 'Oral box mark (physical box mark only — confirm with pharmacist)',
+        'fr': 'Voie orale (marquage physique uniquement — confirme avec le pharmacien)',
+        'ja': '経口（外箱物理表示のみ — 詳細は薬剤師へ確認）',
+        'ru': 'Внутрь (только отметка на упаковке — уточни у фармацевта)',
+        'es': 'Vía oral (marca física del envase — confirma con el farmacéutico)',
+        'ko': '경구 (포장 물리 표시 전용 — 상세 내용은 약사에게 확인)',
+        'de': 'Orale Kennzeichnung (nur Packungsmerkmal — in der Apotheke klären)',
+    }),
+    '生产日期': MappingProxyType({
+        'zh': '包装印刷生产日期标识',
+        'en': 'Manufacture date mark',
+        'fr': 'Date de fabrication imprimée',
+        'ja': '製造年月日表示',
+        'ru': 'Дата изготовления',
+        'es': 'Fecha de fabricación impresa',
+        'ko': '제조일자 표시',
+        'de': 'Herstellungsdatum-Kennzeichnung',
+    }),
+    '有效期': MappingProxyType({
+        'zh': '包装印刷有效期标识',
+        'en': 'Expiry date / shelf-life mark',
+        'fr': 'Date de péremption / durée de validité',
+        'ja': '使用期限表示',
+        'ru': 'Срок годности',
+        'es': 'Fecha de caducidad / validez',
+        'ko': '유효기간 표시',
+        'de': 'Haltbarkeits-Kennzeichnung',
+    }),
+    '批号': MappingProxyType({
+        'zh': '包装印刷生产批号标识',
+        'en': 'Lot / batch number mark',
+        'fr': 'Numéro de lot imprimé',
+        'ja': '製造ロット番号表示',
+        'ru': 'Номер партии / серии',
+        'es': 'Número de lote impreso',
+        'ko': '제조번호(로트) 표시',
+        'de': 'Chargennummer-Kennzeichnung',
+    }),
     '密封保存': MappingProxyType({
-        'zh': '密封保存（贮藏字面标注）',
+        'zh': '密封保存（物理贮藏标识）',
         'en': 'Store tightly sealed',
         'fr': 'Conserver hermétiquement fermé',
         'ja': '密閉して保管',
@@ -1500,7 +1490,7 @@ OTC_LITERAL_TERM_GLOSSARY_I18N: Mapping[str, Mapping[str, str]] = MappingProxyTy
         'de': 'Dicht verschlossen lagern',
     }),
     '避光': MappingProxyType({
-        'zh': '避光保存（贮藏字面标注）',
+        'zh': '避光保存（物理贮藏标识）',
         'en': 'Protect from light',
         'fr': 'À l’abri de la lumière',
         'ja': '遮光して保管',
@@ -1510,7 +1500,7 @@ OTC_LITERAL_TERM_GLOSSARY_I18N: Mapping[str, Mapping[str, str]] = MappingProxyTy
         'de': 'Vor Licht schützen',
     }),
     '阴凉干燥处': MappingProxyType({
-        'zh': '阴凉干燥处存放',
+        'zh': '阴凉干燥处存放（物理贮藏标识）',
         'en': 'Cool, dry place',
         'fr': 'Endroit frais et sec',
         'ja': '冷暗所の乾燥した場所に保管',
@@ -1519,17 +1509,15 @@ OTC_LITERAL_TERM_GLOSSARY_I18N: Mapping[str, Mapping[str, str]] = MappingProxyTy
         'ko': '서늘하고 건조한 곳 보관',
         'de': 'Kühl und trocken lagern',
     }),
-    '有效期': MappingProxyType({
-        'zh': '包装标注有效期',
-        'en': 'Expiry period',
-        'fr': 'Durée de validité',
-        'ja': '使用期限',
-        'ru': 'Срок годности',
-        'es': 'Periodo de validez',
-        'ko': '유효기간',
-        'de': 'Haltbarkeitsdauer',
-    }),
 })
+
+_OTC_NMPA_CODE_EXTRACT_RE = re.compile(r'(?:国药准字[A-Za-z]{1,2}\s*[0-9]{7,8}|国食健注[A-Za-z]\s*[0-9]{8})')
+_OTC_MFG_DATE_EXTRACT_RE = re.compile(r'生产日期\s*[:：]?\s*[0-9]{4}(?:[./年-][0-9]{1,2}(?:[./月-][0-9]{1,2}日?)?)?')
+_OTC_EXPIRY_EXTRACT_RE = re.compile(
+    r'有效期(?:至)?\s*[:：]?\s*(?:[0-9]{4}[./年-][0-9]{1,2}(?:[./月-][0-9]{1,2}日?)?|[0-9]{1,3}\s*(?:个月|月|年|天))'
+)
+_OTC_BATCH_EXTRACT_RE = re.compile(r'(?:产品|生产)?批号\s*[:：]?\s*[A-Za-z0-9._-]{2,24}')
+_OTC_WORD_RE = re.compile(r'(?i)\bOTC\b')
 
 
 @dataclass(frozen=True)
@@ -1735,14 +1723,60 @@ def analyze_menu_ingredients(
     }
 
 
+def _dedupe_preserve_order(items: Sequence[str]) -> list[str]:
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for raw in items:
+        clean = raw.strip()
+        if clean and clean not in seen:
+            seen.add(clean)
+            ordered.append(clean)
+    return ordered
+
+
+def _resolve_pharmacist_verified_medication(
+    verified_medication_record: MedicationRecord | VerifiedMedicationView | None,
+    *,
+    now: datetime | None = None,
+) -> dict[str, Any] | None:
+    """ADR-0018 §2.4 fail-closed gate: expose bilingual medication data ONLY for verified pharmacist records."""
+    if verified_medication_record is None:
+        return None
+    if isinstance(verified_medication_record, VerifiedMedicationView):
+        if now is not None:
+            current = now.astimezone(timezone.utc) if now.tzinfo is not None else now.replace(tzinfo=timezone.utc)
+            if verified_medication_record.verified_at.astimezone(timezone.utc) > current:
+                raise MedicationNotVerifiedError('verified_at cannot be in the future')
+        return verified_medication_record.to_dict()
+    if isinstance(verified_medication_record, MedicationRecord):
+        assert_medication_verified(verified_medication_record, now=now)
+        gated = gate_verified_medication(verified_medication_record, now=now)
+        if gated is None:
+            raise MedicationNotVerifiedError('medication entry is not pharmacist-verified; access refused (fail-closed)')
+        return gated.to_dict()
+    raise MedicationNotVerifiedError(
+        'verified_medication_record must be a pharmacist-verified MedicationRecord or VerifiedMedicationView'
+    )
+
+
 def analyze_otc_packaging(
     ocr_text: str,
     locale: str = 'en',
     *,
+    verified_medication_record: MedicationRecord | VerifiedMedicationView | None = None,
+    now: datetime | None = None,
     enforce_switch: bool = False,
     env: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    """AI Lens Trio Mode 2: OTC packaging pure literal label translation + hard non-clinical guard."""
+    """AI Lens Trio Mode 2: ADR-0018 §2.4 pharmacist-gated OTC physical packaging mark scanner.
+
+    In default unverified mode (`verified_medication_record=None`, strictly fail-closed):
+      - Extracts ONLY non-clinical physical packaging marks (OTC red/green badge, NMPA `国药准字` approval code,
+        manufacture date / lot / expiry / storage, and physical route mark `外用` / `口服`).
+      - NEVER outputs unverified bilingual drug/active-ingredient mappings or `printed_indications`.
+      - Mandatorily attaches the non-clinical physical-marks-only warning and a pure Simplified Chinese
+        BrightFace card to hand directly to a licensed pharmacist (`谢谢` count == 1).
+    """
     if enforce_switch:
         require_ai_lens_trio_enabled(env)
     if not isinstance(ocr_text, str) or not ocr_text.strip():
@@ -1759,45 +1793,80 @@ def analyze_otc_packaging(
     if _OTC_CLINICAL_FORBIDDEN_RE.search(normalized):
         raise SurvivalComplianceError('otc_clinical_or_dosage_prohibited')
 
+    verified_med_dict = _resolve_pharmacist_verified_medication(verified_medication_record, now=now)
     loc = normalize_locale(locale)
-    lines = [ln.strip() for ln in normalized.splitlines() if ln.strip()]
 
+    badge_marks: list[str] = []
+    if '甲类非处方药' in normalized:
+        badge_marks.append('甲类非处方药（红标 OTC）')
+    if '乙类非处方药' in normalized:
+        badge_marks.append('乙类非处方药（绿标 OTC）')
+    if not badge_marks and ('非处方药' in normalized or _OTC_WORD_RE.search(normalized)):
+        badge_marks.append('非处方药（OTC）')
+
+    nmpa_approval_codes = _dedupe_preserve_order([
+        re.sub(r'\s+', '', m.group(0))
+        for m in _OTC_NMPA_CODE_EXTRACT_RE.finditer(normalized)
+    ])
+
+    batch_expiry_marks = _dedupe_preserve_order([
+        *[m.group(0) for m in _OTC_MFG_DATE_EXTRACT_RE.finditer(normalized)],
+        *[m.group(0) for m in _OTC_BATCH_EXTRACT_RE.finditer(normalized)],
+        *[m.group(0) for m in _OTC_EXPIRY_EXTRACT_RE.finditer(normalized)],
+        *[kw for kw in ('密封保存', '避光', '阴凉干燥处') if kw in normalized],
+    ])
+
+    route_marks = _dedupe_preserve_order([
+        mark for mark in ('外用', '口服') if mark in normalized
+    ])
+
+    extracted_by_key: dict[str, list[str]] = {
+        'otc_badge': badge_marks,
+        'approval_number': nmpa_approval_codes,
+        'batch_expiry': batch_expiry_marks,
+        'physical_route_mark': route_marks,
+    }
     extracted_sections: list[dict[str, Any]] = []
     for spec in OTC_LABEL_FIELDS:
-        matched_lines = [
-            ln for ln in lines
-            if any(hdr in ln for hdr in spec.zh_headers)
-        ]
-        if matched_lines:
+        matched_marks = extracted_by_key.get(spec.field_key, [])
+        if matched_marks:
             extracted_sections.append({
                 'field_key': spec.field_key,
                 'label': spec.localized_label[loc],
                 'label_en': spec.en_literal_label,
-                'raw_zh_lines': matched_lines,
+                'matched_marks': matched_marks,
             })
 
-    literal_glossary_hits = [
+    physical_mark_hits = [
         {
             'zh': zh_term,
             'en_literal': localized_map['en'],
             'localized': localized_map[loc],
         }
-        for zh_term, localized_map in OTC_LITERAL_TERM_GLOSSARY_I18N.items()
+        for zh_term, localized_map in OTC_PHYSICAL_PACKAGING_MARK_GLOSSARY_I18N.items()
         if zh_term in normalized
     ]
 
     result = {
-        'schema_version': 'g2c-ai-lens-otc.v1',
+        'schema_version': 'g2c-ai-lens-otc.v2',
         'mode': 'otc_packaging',
         'locale': loc,
-        'is_literal_translation_only': True,
+        'is_physical_mark_scan_only': verified_med_dict is None,
+        'pharmacist_verification_required': verified_med_dict is None,
+        'pharmacist_review_status': 'verified' if verified_med_dict is not None else 'unverified_physical_marks_only',
+        'bilingual_medication_enabled': verified_med_dict is not None,
+        'pharmacist_verified_medication': verified_med_dict,
         'is_clinical_diagnosis': False,
         'is_dosage_advice': False,
         'emergency_number': '120',
         'non_clinical_warning_zh': OTC_NON_CLINICAL_WARNING_ZH,
         'non_clinical_warning': OTC_NON_CLINICAL_WARNING_I18N[loc],
+        'pharmacist_show_card_zh': OTC_PHARMACIST_BRIGHTFACE_CARD_ZH,
+        'pharmacist_show_card_thank_you_count': OTC_PHARMACIST_BRIGHTFACE_CARD_ZH.count('谢谢'),
+        'pharmacist_show_card_prompt': OTC_PHARMACIST_SHOW_CARD_PROMPT_I18N[loc],
+        'nmpa_approval_codes': nmpa_approval_codes,
         'extracted_sections': extracted_sections,
-        'literal_glossary_hits': literal_glossary_hits,
+        'physical_mark_hits': physical_mark_hits,
         'offline_only': True,
     }
     assert_no_medical_redline(
@@ -1805,14 +1874,14 @@ def analyze_otc_packaging(
             'extracted_sections': [
                 {
                     **sec,
-                    'raw_zh_lines': [
-                        _strip_exempt_tokens(ln, allow_nmpa_and_ean13=True)
-                        for ln in sec['raw_zh_lines']
+                    'matched_marks': [
+                        _strip_exempt_tokens(mk, allow_nmpa_and_ean13=True)
+                        for mk in sec['matched_marks']
                     ],
                 }
                 for sec in extracted_sections
             ],
-            'literal_glossary_hits': literal_glossary_hits,
+            'physical_mark_hits': physical_mark_hits,
         },
         context='ai_lens.otc_packaging.output',
     )
@@ -1875,6 +1944,8 @@ def analyze_ai_lens_trio(
     text: str,
     locale: str = 'en',
     *,
+    verified_medication_record: MedicationRecord | VerifiedMedicationView | None = None,
+    now: datetime | None = None,
     enforce_switch: bool = False,
     env: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
@@ -1884,7 +1955,14 @@ def analyze_ai_lens_trio(
     if mode == 'menu_ingredients':
         return analyze_menu_ingredients(text, locale=locale, enforce_switch=enforce_switch, env=env)
     if mode == 'otc_packaging':
-        return analyze_otc_packaging(text, locale=locale, enforce_switch=enforce_switch, env=env)
+        return analyze_otc_packaging(
+            text,
+            locale=locale,
+            verified_medication_record=verified_medication_record,
+            now=now,
+            enforce_switch=enforce_switch,
+            env=env,
+        )
     return analyze_trade_bargain_anchor(text, locale=locale, enforce_switch=enforce_switch, env=env)
 
 
@@ -2034,9 +2112,11 @@ __all__ = [
     'LEGITIMATE_TRADE_ANCHORS',
     'LENS_TRIO_MODES',
     'OTC_LABEL_FIELDS',
-    'OTC_LITERAL_TERM_GLOSSARY_I18N',
     'OTC_NON_CLINICAL_WARNING_I18N',
     'OTC_NON_CLINICAL_WARNING_ZH',
+    'OTC_PHARMACIST_BRIGHTFACE_CARD_ZH',
+    'OTC_PHARMACIST_SHOW_CARD_PROMPT_I18N',
+    'OTC_PHYSICAL_PACKAGING_MARK_GLOSSARY_I18N',
     'SUPPORTED_SURVIVAL_LOCALES',
     'SWITCH_AI_LENS_TRIO_ENABLED',
     'SWITCH_EXPENSE_PACK_ENABLED',
@@ -2047,12 +2127,15 @@ __all__ = [
     'ExpenseReceiptError',
     'InvoiceCategory',
     'LensTrioMode',
+    'MedicationNotVerifiedError',
+    'MedicationRecord',
     'OTCLabelFieldSpec',
     'SurvivalBridgeDisabledError',
     'SurvivalBridgeError',
     'SurvivalComplianceError',
     'TableQRGlossaryItem',
     'TradeAnchorSpec',
+    'VerifiedMedicationView',
     'WalletExpenseEntry',
     'analyze_ai_lens_trio',
     'analyze_menu_ingredients',

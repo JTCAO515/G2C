@@ -75,6 +75,7 @@ struct LioSurvivalBridgeTests {
             ("ocrNoTextFoundNotice", LioSurvivalBridgeCopy.ocrNoTextFoundNotice),
             ("ocrLoadFailedNotice", LioSurvivalBridgeCopy.ocrLoadFailedNotice),
             ("showBrightFaceButton", LioSurvivalBridgeCopy.showBrightFaceButton),
+            ("showPharmacistCardButton", LioSurvivalBridgeCopy.showPharmacistCardButton),
             ("loadSampleButton", LioSurvivalBridgeCopy.loadSampleButton),
             ("scanScreenshotButton", LioSurvivalBridgeCopy.scanScreenshotButton),
         ]
@@ -121,9 +122,20 @@ struct LioSurvivalBridgeTests {
         for kind in LioTravelExpenseKind.allCases {
             for lang in nonEnglish { #expect(kind.label(lang) != kind.label(.english)) }
         }
-        for entry in LioSurvivalBridgeData.otcLiteralGlossary {
+        // ADR-0018 §2.4: OTC marks are strictly non-clinical physical packaging marks (zero unverified drugs/ingredients).
+        let forbiddenUnverifiedDrugs = [
+            "对乙酰氨基酚", "布洛芬", "蒙脱石散", "氯雷他定", "口服补液盐", "退热贴", "创可贴", "生理盐水",
+            "acetaminophen", "paracetamol", "ibuprofen", "montmorillonite", "loratadine", "rehydration",
+        ]
+        for entry in LioSurvivalBridgeData.otcPhysicalPackagingMarks {
+            for forbidden in forbiddenUnverifiedDrugs {
+                #expect(!entry.zh.lowercased().contains(forbidden), "Unverified drug in OTC marks: \(entry.zh)")
+                for lang in LioLanguage.allCases {
+                    #expect(!entry.localized.localized(lang).lowercased().contains(forbidden))
+                }
+            }
             for lang in nonEnglish {
-                #expect(entry.localized.localized(lang) != entry.localized.en, "OTC glossary \(entry.zh) \(lang.wireCode)")
+                #expect(entry.localized.localized(lang) != entry.localized.en, "OTC physical mark \(entry.zh) \(lang.wireCode)")
             }
         }
         for anchor in LioSurvivalBridgeData.tradeBargainAnchors {
@@ -211,30 +223,62 @@ struct LioSurvivalBridgeTests {
         let shellfish = menuRes.matches.first { $0.id == "shellfish" }
         #expect(shellfish?.hiddenSauceMatches.contains("蚝油") == true)
 
-        // Mode 2: OTC Packaging (exempts NMPA 国药准字H10900089, 国食健注G20200012 & EAN-13 6901234567892)
-        let otcWithNMPAAndEAN = """
+        // Mode 2: ADR-0018 §2.4 Pharmacist-gated OTC Packaging (ONLY non-clinical physical marks + Pharmacist BrightFace Card;
+        // zero unverified drug/ingredient mappings and zero printed_indications; exempts NMPA & PRC 69... EAN-13)
+        let otcWithUnverifiedDrugAndIndications = """
         乙类非处方药 OTC
         通用名称：布\u{200B}洛芬缓释胶囊
-        成分：本品主要成分为布洛芬。
+        成分：本品主要成分为对乙酰氨基酚与布洛芬。
+        适应症：用于缓解轻至中度头痛与发热。
         批准文号：国药准字H10900089 / 国食健注G20200012
+        生产日期：2026-01-10
+        产品批号：260110A
+        有效期至：2028-12-31
+        包装标注：外用 / 口服
         条形码：6901234567892
         贮藏：密封保存，阴凉干燥处。
-        有效期：36个月
         """
         for lang in LioLanguage.allCases {
-            let otcRes = LioSurvivalBridgeData.analyzeOTCPackaging(ocrText: otcWithNMPAAndEAN, language: lang)
+            let otcRes = LioSurvivalBridgeData.analyzeOTCPackaging(ocrText: otcWithUnverifiedDrugAndIndications, language: lang)
             #expect(otcRes.blockedForPII == false)
             #expect(otcRes.blockedForClinicalRedline == false)
-            #expect(otcRes.isLiteralTranslationOnly == true)
+            #expect(otcRes.pharmacistVerificationRequired == true)
+            #expect(otcRes.isPhysicalMarkScanOnly == true)
             #expect(otcRes.isClinicalDiagnosis == false)
             #expect(otcRes.isDosageAdvice == false)
-            #expect(otcRes.nonClinicalWarningZH == "仅字面标签翻译，严禁作为医疗诊断或用药剂量依据，请咨询执业药师或拨打 120")
+            #expect(otcRes.nonClinicalWarningZH == "仅包装物理标识识别，如需了解药物成分、适应症或用法用量，请将本药盒直接出示给执业药师或拨打 120")
             #expect(otcRes.nonClinicalWarning.contains("120"))
-            #expect(otcRes.sections.count >= 4)
-            let ibu = otcRes.glossaryHits.first { $0.zh == "布洛芬" }
-            #expect(ibu != nil)
+            #expect(otcRes.nmpaApprovalCodes == ["国药准字H10900089", "国食健注G20200012"])
+
+            let sectionIDs = Set(otcRes.sections.map(\.id))
+            #expect(sectionIDs == ["otc_badge", "approval_number", "batch_expiry", "physical_route_mark"])
+            #expect(!sectionIDs.contains("printed_indications"))
+            #expect(!sectionIDs.contains("generic_name"))
+            #expect(!sectionIDs.contains("ingredients"))
+
+            let renderedOutput = (
+                otcRes.sections.flatMap(\.matchedMarks)
+                + otcRes.physicalMarkHits.flatMap { [$0.zh, $0.enLiteral, $0.localized.localized(lang)] }
+            ).joined(separator: "\n").lowercased()
+            for leaked in ["布洛芬", "ibuprofen", "对乙酰氨基酚", "acetaminophen", "paracetamol", "头痛", "发热", "功能主治", "printed_indications"] {
+                #expect(!renderedOutput.contains(leaked), "Unverified drug/indication leaked in \(lang.wireCode): \(leaked)")
+            }
+
+            // Pure Simplified Chinese BrightFace card for licensed pharmacist (single 谢谢 == 1, VoiceOver locale parity)
+            #expect(otcRes.pharmacistCardZH == "您好，请问这种药的成分、适用人群和注意事项是什么？谢谢！")
+            #expect(otcRes.pharmacistCardThankYouCount == 1)
+            #expect(Self.containsHan(otcRes.pharmacistCardZH))
+            #expect(!Self.containsLatin(otcRes.pharmacistCardZH))
+            let cardContent = otcRes.pharmacistShowCardContent(language: lang)
+            #expect(cardContent.brightFace.greeting == nil)
+            #expect(cardContent.brightFaceClosing == nil)
+            #expect(cardContent.travelerNoteLanguage == lang)
+            #expect(cardContent.brightFace.main.components(separatedBy: "谢谢").count - 1 == 1)
+
+            let badgeHit = otcRes.physicalMarkHits.first { $0.zh == "乙类非处方药" }
+            #expect(badgeHit != nil)
             if lang != .english {
-                #expect(ibu?.localized.localized(lang) != ibu?.enLiteral)
+                #expect(badgeHit?.localized.localized(lang) != badgeHit?.enLiteral)
             }
         }
 
@@ -553,6 +597,13 @@ struct LioSurvivalBridgeTests {
 
             if fileName == "LioSurvivalBridgeModels.swift" {
                 foundCompleteFileProtection = source.contains(".completeFileProtection")
+            }
+            if fileName == "LioSurvivalBridgeData.swift" {
+                #expect(!source.contains("printed_indications"), "ADR-0018 §2.4 forbids printed_indications extraction")
+                #expect(!source.contains("otcLiteralGlossary"), "ADR-0018 §2.4 forbids hardcoded unverified drug glossary")
+                for forbiddenDrug in ["对乙酰氨基酚", "Acetaminophen", "Paracetamol", "Ibuprofen", "Montmorillonite", "Loratadine", "蒙脱石散", "氯雷他定", "口服补液盐"] {
+                    #expect(!source.contains(forbiddenDrug), "ADR-0018 §2.4 forbids hardcoded unverified drug in \(fileName): \(forbiddenDrug)")
+                }
             }
             if fileName == "LioExpensePackView.swift" {
                 foundOnDisappearCleanup = source.contains(".onDisappear") && source.contains("cleanupTempFiles()")

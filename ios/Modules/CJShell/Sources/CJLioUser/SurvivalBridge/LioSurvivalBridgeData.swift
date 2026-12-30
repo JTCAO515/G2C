@@ -4,7 +4,8 @@ import Foundation
 /// Zero binary `.text(en, zh)` fallbacks; Spanish uses informal `tú`; French uses consistent `tu`;
 /// Russian uses CLDR plural forms.
 public enum LioSurvivalBridgeCopy {
-    public static let otcNonClinicalWarningZH = "仅字面标签翻译，严禁作为医疗诊断或用药剂量依据，请咨询执业药师或拨打 120"
+    public static let otcNonClinicalWarningZH = "仅包装物理标识识别，如需了解药物成分、适应症或用法用量，请将本药盒直接出示给执业药师或拨打 120"
+    public static let otcPharmacistCardZH = "您好，请问这种药的成分、适用人群和注意事项是什么？谢谢！"
 
     public static func hubTitle(_ l: LioLanguage) -> String {
         l.pick(
@@ -86,14 +87,27 @@ public enum LioSurvivalBridgeCopy {
 
     public static func otcNonClinicalWarning(_ l: LioLanguage) -> String {
         l.pick(
-            en: "Literal packaging label translation only — strictly never for medical diagnosis or dosage guidance. Consult a licensed pharmacist or dial 120.",
+            en: "Physical packaging marks only — no unverified drug or ingredient translation. To learn ingredients, indications, or dosage, show this box directly to a licensed pharmacist or dial 120.",
             zh: otcNonClinicalWarningZH,
-            fr: "Traduction littérale de la boîte uniquement — strictement jamais pour un diagnostic médical ou une posologie. Consulte un pharmacien agréé ou appelle le 120.",
-            ja: "外箱表示の逐語訳のみであり、医療診断や服用量の根拠として絶対に使用しないでください。必ず薬剤師に相談するか、緊急時は 120 にご連絡ください。",
-            ru: "Только буквальный перевод упаковки — строго не для медицинской диагностики или подбора дозировки. Обратись к лицензированному фармацевту или звони 120.",
-            es: "Solo traducción literal de la caja — estrictamente nunca para diagnóstico médico ni dosificación. Consulta a un farmacéutico autorizado o llama al 120.",
-            ko: "포장 문구 직역 전용이며 의료 진단이나 복용량 근거로 절대 사용할 수 없습니다. 반드시 면허 약사와 상담하거나 응급 시 120에 전화하세요.",
-            de: "Nur wörtliche Packungsübersetzung — strikt niemals als Grundlage für medizinische Diagnose oder Dosierung. Bitte konsultiere eine Apotheke oder wähle 120."
+            fr: "Marquages physiques uniquement — aucune traduction non vérifiée de médicament ou d’ingrédient. Pour connaître la composition, les indications ou la posologie, montre cette boîte à un pharmacien agréé ou appelle le 120.",
+            ja: "外箱の物理表示のみ認識します（未審定の薬品名・成分翻訳は行いません）。成分・効能・用法用量はこの箱を薬剤師へ直接提示するか 120 へご連絡ください。",
+            ru: "Распознаются только физические маркировки упаковки — без непроверенного перевода лекарств и состава. Чтобы узнать состав, показания или дозировку, покажи коробку лицензированному фармацевту или звони 120.",
+            es: "Solo marcas físicas del envase — sin traducción no verificada de medicamentos ni ingredientes. Para conocer ingredientes, indicaciones o dosis, muestra esta caja a un farmacéutico autorizado o llama al 120.",
+            ko: "포장 물리 표시만 인식하며 미검증 약품명·성분 번역은 제공하지 않습니다. 성분·효능·복용법은 이 약 상자를 면허 약사에게 직접 보여주고 확인하거나 응급 시 120에 전화하세요.",
+            de: "Nur Erkennung physischer Packungsmerkmale — keine ungeprüfte Übersetzung von Wirkstoffen oder Medikamenten. Für Inhaltsstoffe, Anwendungsgebiete oder Dosierung zeige diese Packung einer Apotheke oder wähle 120."
+        )
+    }
+
+    public static func showPharmacistCardButton(_ l: LioLanguage) -> String {
+        l.pick(
+            en: "Show Chinese Card to Pharmacist",
+            zh: "向执业药师出示中文大字卡",
+            fr: "Montrer la carte chinoise au pharmacien",
+            ja: "薬剤師へ中国語大文字カードを提示",
+            ru: "Показать фармацевту карточку на китайском",
+            es: "Mostrar tarjeta en chino al farmacéutico",
+            ko: "약사에게 중국어 큰 글씨 카드 보여주기",
+            de: "Chinesische Karte in der Apotheke zeigen"
         )
     }
 
@@ -190,14 +204,14 @@ public enum LioSurvivalBridgeCopy {
 
     public static func otcClinicalBlockedNotice(_ l: LioLanguage) -> String {
         l.pick(
-            en: "Blocked: clinical diagnosis, prescription, dosage, or cure wording is not allowed here. Only literal OTC packaging labels are supported.",
-            zh: "已拦截：严禁临床诊断、处方推荐、用药剂量或疗效保证内容；此处仅支持 OTC 包装印刷文字的纯字面翻译。",
-            fr: "Bloqué : aucun diagnostic clinique, prescription, posologie ou promesse de guérison n’est autorisé ici ; seule la traduction littérale de la boîte est permise.",
-            ja: "ブロック：臨床診断・処方・服用量・治癒保証に関する内容は扱えません。OTC外箱の字面翻訳のみ対応します。",
-            ru: "Заблокировано: клиническая диагностика, рецепты, дозировки и обещания излечения запрещены; поддерживается только буквальный перевод упаковки.",
-            es: "Bloqueado: no se admiten diagnósticos clínicos, recetas, dosis ni promesas de cura; solo traducción literal del envase OTC.",
-            ko: "차단됨: 임상 진단·처방·복용량·치료 보장 문구는 허용되지 않습니다. OTC 포장 문구 직역만 지원합니다.",
-            de: "Blockiert: Klinische Diagnosen, Rezepte, Dosierungen oder Heilversprechen sind hier unzulässig; nur wörtliche Packungstexte."
+            en: "Blocked: clinical diagnosis, prescription, dosage, or cure wording is not allowed. Only non-clinical physical packaging marks are supported; show this box directly to a licensed pharmacist.",
+            zh: "已拦截：严禁临床诊断、处方推荐、用药剂量或疗效保证内容；此处仅支持非临床包装物理标识识别，请将药盒直接出示给执业药师。",
+            fr: "Bloqué : aucun diagnostic clinique, prescription, posologie ou promesse de guérison n’est autorisé ; seuls les marquages physiques non cliniques sont reconnus. Montre la boîte à un pharmacien agréé.",
+            ja: "ブロック：臨床診断・処方・服用量・治癒保証に関する内容は扱えません。非臨床の外箱物理表示のみ対応します。箱を薬剤師へ提示してください。",
+            ru: "Заблокировано: клиническая диагностика, рецепты, дозировки и обещания излечения запрещены; распознаются только физические маркировки упаковки. Покажи коробку фармацевту.",
+            es: "Bloqueado: no se admiten diagnósticos clínicos, recetas, dosis ni promesas de cura; solo marcas físicas del envase. Muestra la caja a un farmacéutico autorizado.",
+            ko: "차단됨: 임상 진단·처방·복용량·치료 보장 문구는 허용되지 않으며 비임상 포장 물리 표시만 인식합니다. 약 상자를 면허 약사에게 보여주세요.",
+            de: "Blockiert: Klinische Diagnosen, Rezepte, Dosierungen oder Heilversprechen sind unzulässig; nur nicht-klinische Packungsmerkmale werden erkannt. Zeige die Packung in einer Apotheke."
         )
     }
 
@@ -812,205 +826,93 @@ public enum LioSurvivalBridgeData {
         ),
     ]
 
-    // MARK: - 3. OTC Literal Label Translation Definitions (Full 8 Languages)
+    // MARK: - 3. ADR-0018 §2.4 Non-Clinical OTC Physical Packaging Mark Definitions (Full 8 Languages)
 
     private struct OTCFieldRule {
         let id: String
-        let zhHeaders: [String]
         let label: LioSurvivalBridgeText
     }
 
     private static let otcFieldRules: [OTCFieldRule] = [
         OTCFieldRule(
-            id: "generic_name",
-            zhHeaders: ["通用名称", "通用名", "药品名称", "品名"],
-            label: LioSurvivalBridgeText(
-                en: "Generic / Product Name (Literal)",
-                zh: "通用名称（字面标签）",
-                fr: "Nom générique (littéral)",
-                ja: "一般名・製品名（直訳）",
-                ru: "Непатентованное название (дословно)",
-                es: "Nombre genérico (literal)",
-                ko: "일반명·제품명 (직역)",
-                de: "Wirkstoff-/Produktname (wörtlich)"
-            )
-        ),
-        OTCFieldRule(
             id: "otc_badge",
-            zhHeaders: ["乙类非处方药", "甲类非处方药", "非处方药", "OTC"],
             label: LioSurvivalBridgeText(
-                en: "OTC Badge (Green = Class B / Red = Class A)",
-                zh: "OTC 标识（绿底乙类 / 红底甲类）",
-                fr: "Marquage OTC (Vert = B / Rouge = A)",
-                ja: "OTC区分表示（緑=乙類 / 赤=甲類）",
-                ru: "Маркировка OTC (зелёная B / красная A)",
-                es: "Marca OTC (Verde = B / Rojo = A)",
-                ko: "OTC 표시 (녹색=을류 / 적색=갑류)",
-                de: "OTC-Marke (Grün = B / Rot = A)"
-            )
-        ),
-        OTCFieldRule(
-            id: "ingredients",
-            zhHeaders: ["成份", "成分", "主要成分"],
-            label: LioSurvivalBridgeText(
-                en: "Printed Ingredients (Literal Only)",
-                zh: "包装标注成分（仅字面）",
-                fr: "Ingrédients imprimés (littéral)",
-                ja: "記載成分（直訳のみ）",
-                ru: "Состав на упаковке (дословно)",
-                es: "Ingredientes impresos (literal)",
-                ko: "표기 성분 (직역 전용)",
-                de: "Aufgedruckte Inhaltsstoffe (wörtlich)"
-            )
-        ),
-        OTCFieldRule(
-            id: "printed_indications",
-            zhHeaders: ["适应症", "功能主治"],
-            label: LioSurvivalBridgeText(
-                en: "Printed Box Label (Literal — Not a Diagnosis)",
-                zh: "包装标注适应范围（仅字面，非诊断）",
-                fr: "Texte de la boîte (littéral — non un diagnostic)",
-                ja: "外箱記載表記（直訳のみ・診断不可）",
-                ru: "Текст на коробке (дословно — не диагноз)",
-                es: "Texto de la caja (literal — sin diagnóstico)",
-                ko: "포장 표기 문구 (직역 · 진단 아님)",
-                de: "Packungstext (wörtlich — keine Diagnose)"
+                en: "OTC Classification Mark (Red = Class A / Green = Class B)",
+                zh: "OTC 红/绿分类标识（甲类红标 / 乙类绿标）",
+                fr: "Marquage OTC (Rouge = A / Vert = B)",
+                ja: "OTC赤・緑区分表示（甲類=赤 / 乙類=緑）",
+                ru: "Маркировка OTC (красная A / зелёная B)",
+                es: "Marca OTC (Rojo = A / Verde = B)",
+                ko: "OTC 적·녹 구분 표시 (갑류=적색 / 을류=녹색)",
+                de: "OTC-Marke (Rot = A / Grün = B)"
             )
         ),
         OTCFieldRule(
             id: "approval_number",
-            zhHeaders: ["批准文号", "国药准字", "国食健注"],
             label: LioSurvivalBridgeText(
-                en: "NMPA Approval Number (国药准字)",
-                zh: "批准文号（国药准字）",
-                fr: "Numéro NMPA (国药准字)",
+                en: "NMPA Approval Code (国药准字)",
+                zh: "国药准字批准文号",
+                fr: "Code NMPA (国药准字)",
                 ja: "NMPA承認番号（国薬準字）",
-                ru: "Рег. номер NMPA (国药准字)",
-                es: "Número NMPA (国药准字)",
-                ko: "NMPA 허가번호 (국약준자)",
-                de: "NMPA-Zulassungsnummer (国药准字)"
+                ru: "Рег. код NMPA (国药准字)",
+                es: "Código NMPA (国药准字)",
+                ko: "중국 NMPA 허가번호 (국약준자)",
+                de: "NMPA-Zulassungscode (国药准字)"
             )
         ),
         OTCFieldRule(
-            id: "expiry_storage",
-            zhHeaders: ["有效期", "贮藏", "储藏", "生产日期"],
+            id: "batch_expiry",
             label: LioSurvivalBridgeText(
-                en: "Expiry & Storage Label",
-                zh: "有效期与贮藏条件",
-                fr: "Péremption & conservation",
-                ja: "使用期限・保管方法",
-                ru: "Срок годности и хранение",
-                es: "Caducidad y conservación",
-                ko: "유효기간 및 보관",
-                de: "Haltbarkeit & Lagerung"
+                en: "Manufacture Date, Batch & Expiry / Storage",
+                zh: "生产日期 / 批号 / 有效期与贮藏标识",
+                fr: "Fabrication, lot, péremption & conservation",
+                ja: "製造日・ロット番号・使用期限・保管表示",
+                ru: "Дата выпуска, серия, срок годности и хранение",
+                es: "Fabricación, lote, caducidad y conservación",
+                ko: "제조일자·제조번호·유효기간 및 보관",
+                de: "Herstellungsdatum, Charge, Haltbarkeit & Lagerung"
+            )
+        ),
+        OTCFieldRule(
+            id: "physical_route_mark",
+            label: LioSurvivalBridgeText(
+                en: "Physical Box Mark (External / Oral — Ask Pharmacist)",
+                zh: "纯物理通用包装标识（外用 / 口服，详情请询药师）",
+                fr: "Marquage physique (externe / oral — demande au pharmacien)",
+                ja: "外箱物理表示（外用／経口 — 詳細は薬剤師へ）",
+                ru: "Физическая отметка коробки (наружно / внутрь — спроси фармацевта)",
+                es: "Marca física del envase (externo / oral — consulta al farmacéutico)",
+                ko: "포장 물리 표기 (외용 / 경구 — 약사에게 확인)",
+                de: "Physischer Packungshinweis (äußerlich / oral — Apotheke fragen)"
             )
         ),
     ]
 
-    public static let otcLiteralGlossary: [(zh: String, localized: LioSurvivalBridgeText)] = [
-        ("对乙酰氨基酚", LioSurvivalBridgeText(
-            en: "Acetaminophen / Paracetamol (literal ingredient)",
-            zh: "对乙酰氨基酚（成分字面名）",
-            fr: "Paracétamol / Acétaminophène (ingrédient littéral)",
-            ja: "アセトアミノフェン（成分直訳）",
-            ru: "Парацетамол / Ацетаминофен (дословно)",
-            es: "Paracetamol / Acetaminofén (ingrediente literal)",
-            ko: "아세트아미노펜 / 파라세타몰 (성분 직역)",
-            de: "Paracetamol / Acetaminophen (wörtlicher Wirkstoff)"
-        )),
-        ("布洛芬", LioSurvivalBridgeText(
-            en: "Ibuprofen (literal ingredient)",
-            zh: "布洛芬（成分字面名）",
-            fr: "Ibuprofène (ingrédient littéral)",
-            ja: "イブプロフェン（成分直訳）",
-            ru: "Ибупрофен (дословно)",
-            es: "Ibuprofeno (ingrediente literal)",
-            ko: "이부프로펜 (성분 직역)",
-            de: "Ibuprofen (wörtlicher Wirkstoff)"
-        )),
-        ("蒙脱石散", LioSurvivalBridgeText(
-            en: "Montmorillonite Powder (literal name)",
-            zh: "蒙脱石散（品名字面译）",
-            fr: "Poudre de montmorillonite (nom littéral)",
-            ja: "モンモリロナイト散（品名直訳）",
-            ru: "Порошок монтмориллонита (дословно)",
-            es: "Polvo de montmorillonita (nombre literal)",
-            ko: "몬모릴로나이트 산제 (품명 직역)",
-            de: "Montmorillonit-Pulver (wörtlicher Name)"
-        )),
-        ("氯雷他定", LioSurvivalBridgeText(
-            en: "Loratadine (literal ingredient)",
-            zh: "氯雷他定（成分字面名）",
-            fr: "Loratadine (ingrédient littéral)",
-            ja: "ロラタジン（成分直訳）",
-            ru: "Лоратадин (дословно)",
-            es: "Loratadina (ingrediente literal)",
-            ko: "로라타딘 (성분 직역)",
-            de: "Loratadin (wörtlicher Wirkstoff)"
-        )),
-        ("口服补液盐", LioSurvivalBridgeText(
-            en: "Oral Rehydration Salts (literal name)",
-            zh: "口服补液盐（品名字面译）",
-            fr: "Sels de réhydratation orale (nom littéral)",
-            ja: "経口補水塩（品名直訳）",
-            ru: "Соли для пероральной регидратации (дословно)",
-            es: "Sales de rehidratación oral (nombre literal)",
-            ko: "경구 수액염 (품명 직역)",
-            de: "Orale Rehydratationssalze (wörtlicher Name)"
-        )),
-        ("退热贴", LioSurvivalBridgeText(
-            en: "Cooling Gel Patch (literal name)",
-            zh: "退热贴（品名字面译）",
-            fr: "Patch gel rafraîchissant (nom littéral)",
-            ja: "冷却ジェルシート（品名直訳）",
-            ru: "Охлаждающий гелевый пластырь (дословно)",
-            es: "Parche de gel refrescante (nombre literal)",
-            ko: "쿨링 젤 패치 (품명 직역)",
-            de: "Kühlendes Gel-Pflaster (wörtlicher Name)"
-        )),
-        ("创可贴", LioSurvivalBridgeText(
-            en: "Adhesive Bandage (literal name)",
-            zh: "创可贴（品名字面译）",
-            fr: "Pansement adhésif (nom littéral)",
-            ja: "絆創膏（品名直訳）",
-            ru: "Бактерицидный пластырь (дословно)",
-            es: "Tirita adhesiva (nombre literal)",
-            ko: "일회용 밴드 (품명 직역)",
-            de: "Wundpflaster (wörtlicher Name)"
-        )),
-        ("生理盐水", LioSurvivalBridgeText(
-            en: "Saline Solution (literal name)",
-            zh: "生理盐水（品名字面译）",
-            fr: "Sérum physiologique (nom littéral)",
-            ja: "生理食塩水（品名直訳）",
-            ru: "Физиологический раствор (дословно)",
-            es: "Solución salina fisiológica (nombre literal)",
-            ko: "생리식염수 (품명 직역)",
-            de: "Kochsalzlösung (wörtlicher Name)"
-        )),
+    /// Strictly non-clinical physical packaging marks ONLY (ADR-0018 §2.4: zero unverified drug or ingredient mappings).
+    public static let otcPhysicalPackagingMarks: [(zh: String, localized: LioSurvivalBridgeText)] = [
         ("乙类非处方药", LioSurvivalBridgeText(
-            en: "Class B OTC (Green OTC badge)",
-            zh: "乙类非处方药（绿色 OTC 标识）",
-            fr: "OTC Classe B (logo OTC vert)",
-            ja: "乙類OTC医薬品（緑色OTC表示）",
+            en: "Class B OTC (Green OTC physical badge)",
+            zh: "乙类非处方药（绿色 OTC 物理标识）",
+            fr: "OTC Classe B (badge OTC vert)",
+            ja: "乙類OTC医薬品（緑色OTC物理表示）",
             ru: "Безрецептурный класс B (зелёный OTC)",
-            es: "OTC Clase B (distintivo OTC verde)",
-            ko: "을류 일반의약품 (녹색 OTC 표시)",
+            es: "OTC Clase B (distintivo físico OTC verde)",
+            ko: "을류 일반의약품 (녹색 OTC 물리 표시)",
             de: "OTC Klasse B (grünes OTC-Zeichen)"
         )),
         ("甲类非处方药", LioSurvivalBridgeText(
-            en: "Class A OTC (Red OTC badge)",
-            zh: "甲类非处方药（红色 OTC 标识）",
-            fr: "OTC Classe A (logo OTC rouge)",
-            ja: "甲類OTC医薬品（赤色OTC表示）",
+            en: "Class A OTC (Red OTC physical badge)",
+            zh: "甲类非处方药（红色 OTC 物理标识）",
+            fr: "OTC Classe A (badge OTC rouge)",
+            ja: "甲類OTC医薬品（赤色OTC物理表示）",
             ru: "Безрецептурный класс A (красный OTC)",
-            es: "OTC Clase A (distintivo OTC rojo)",
-            ko: "갑류 일반의약품 (적색 OTC 표시)",
+            es: "OTC Clase A (distintivo físico OTC rojo)",
+            ko: "갑류 일반의약품 (적색 OTC 물리 표시)",
             de: "OTC Klasse A (rotes OTC-Zeichen)"
         )),
         ("国药准字", LioSurvivalBridgeText(
             en: "NMPA Drug Approval Prefix",
-            zh: "中国药监局药品批准文号前缀",
+            zh: "中国药监局药品批准文号物理前缀",
             fr: "Préfixe d’autorisation NMPA",
             ja: "NMPA医薬品承認番号の接頭表記",
             ru: "Префикс регистрации NMPA",
@@ -1018,9 +920,59 @@ public enum LioSurvivalBridgeData {
             ko: "중국 NMPA 의약품 허가번호 접두어",
             de: "NMPA-Arzneimittelzulassungs-Präfix"
         )),
+        ("外用", LioSurvivalBridgeText(
+            en: "External use (physical box mark only — confirm with pharmacist)",
+            zh: "外用（纯物理包装标识，详情请出示药盒咨询药师）",
+            fr: "Usage externe (marquage physique uniquement — confirme avec le pharmacien)",
+            ja: "外用（外箱物理表示のみ — 詳細は薬剤師へ確認）",
+            ru: "Наружное применение (только отметка на коробке — уточни у фармацевта)",
+            es: "Uso externo (marca física del envase — confirma con el farmacéutico)",
+            ko: "외용 (포장 물리 표시 전용 — 상세 내용은 약사에게 확인)",
+            de: "Äußerliche Anwendung (nur Packungsmerkmal — in der Apotheke klären)"
+        )),
+        ("口服", LioSurvivalBridgeText(
+            en: "Oral box mark (physical box mark only — confirm with pharmacist)",
+            zh: "口服（纯物理包装标识，详情请出示药盒咨询药师）",
+            fr: "Voie orale (marquage physique uniquement — confirme avec le pharmacien)",
+            ja: "経口（外箱物理表示のみ — 詳細は薬剤師へ確認）",
+            ru: "Внутрь (только отметка на коробке — уточни у фармацевта)",
+            es: "Vía oral (marca física del envase — confirma con el farmacéutico)",
+            ko: "경구 (포장 물리 표시 전용 — 상세 내용은 약사에게 확인)",
+            de: "Orale Kennzeichnung (nur Packungsmerkmal — in der Apotheke klären)"
+        )),
+        ("生产日期", LioSurvivalBridgeText(
+            en: "Manufacture date mark",
+            zh: "包装印刷生产日期标识",
+            fr: "Date de fabrication imprimée",
+            ja: "製造年月日表示",
+            ru: "Дата изготовления",
+            es: "Fecha de fabricación impresa",
+            ko: "제조일자 표시",
+            de: "Herstellungsdatum-Kennzeichnung"
+        )),
+        ("有效期", LioSurvivalBridgeText(
+            en: "Expiry date / shelf-life mark",
+            zh: "包装印刷有效期标识",
+            fr: "Date de péremption / durée de validité",
+            ja: "使用期限表示",
+            ru: "Срок годности",
+            es: "Fecha de caducidad / validez",
+            ko: "유효기간 표시",
+            de: "Haltbarkeits-Kennzeichnung"
+        )),
+        ("批号", LioSurvivalBridgeText(
+            en: "Lot / batch number mark",
+            zh: "包装印刷生产批号标识",
+            fr: "Numéro de lot imprimé",
+            ja: "製造ロット番号表示",
+            ru: "Номер партии / серии",
+            es: "Número de lote impreso",
+            ko: "제조번호(로트) 표시",
+            de: "Chargennummer-Kennzeichnung"
+        )),
         ("密封保存", LioSurvivalBridgeText(
             en: "Store tightly sealed",
-            zh: "密封保存（贮藏字面标注）",
+            zh: "密封保存（物理贮藏标识）",
             fr: "Conserver hermétiquement fermé",
             ja: "密閉して保管",
             ru: "Хранить плотно закрытым",
@@ -1030,7 +982,7 @@ public enum LioSurvivalBridgeData {
         )),
         ("避光", LioSurvivalBridgeText(
             en: "Protect from light",
-            zh: "避光保存（贮藏字面标注）",
+            zh: "避光保存（物理贮藏标识）",
             fr: "À l’abri de la lumière",
             ja: "遮光して保管",
             ru: "Беречь от света",
@@ -1040,7 +992,7 @@ public enum LioSurvivalBridgeData {
         )),
         ("阴凉干燥处", LioSurvivalBridgeText(
             en: "Cool, dry place",
-            zh: "阴凉干燥处存放",
+            zh: "阴凉干燥处存放（物理贮藏标识）",
             fr: "Endroit frais et sec",
             ja: "冷暗所の乾燥した場所に保管",
             ru: "В прохладном сухом месте",
@@ -1049,6 +1001,27 @@ public enum LioSurvivalBridgeData {
             de: "Kühl und trocken lagern"
         )),
     ]
+
+    private static let otcNMPACodeExtractRegex = try! NSRegularExpression(
+        pattern: #"(?:国药准字[A-Za-z]{1,2}\s*[0-9]{7,8}|国食健注[A-Za-z]\s*[0-9]{8})"#,
+        options: []
+    )
+    private static let otcMfgDateExtractRegex = try! NSRegularExpression(
+        pattern: #"生产日期\s*[:：]?\s*[0-9]{4}(?:[./年-][0-9]{1,2}(?:[./月-][0-9]{1,2}日?)?)?"#,
+        options: []
+    )
+    private static let otcExpiryExtractRegex = try! NSRegularExpression(
+        pattern: #"有效期(?:至)?\s*[:：]?\s*(?:[0-9]{4}[./年-][0-9]{1,2}(?:[./月-][0-9]{1,2}日?)?|[0-9]{1,3}\s*(?:个月|月|年|天))"#,
+        options: []
+    )
+    private static let otcBatchExtractRegex = try! NSRegularExpression(
+        pattern: #"(?:产品|生产)?批号\s*[:：]?\s*[A-Za-z0-9._-]{2,24}"#,
+        options: []
+    )
+    private static let otcWordRegex = try! NSRegularExpression(
+        pattern: #"\bOTC\b"#,
+        options: [.caseInsensitive]
+    )
 
     // MARK: - 4. Legitimate Specialty & Trade Reference Anchors (Zero Counterfeit / Zero Kickback)
 
@@ -1209,7 +1182,7 @@ public enum LioSurvivalBridgeData {
 
     public static let sampleTableQROCR = "桌号 A12 | 堂食 / 外带 | 口味：免辣 少冰 少糖 不要香菜 | 选好了 -> 提交订单 -> 结账 开发票"
     public static let sampleMenuOCR = "宫保鸡丁（花生米、生抽酱油）\n蚝油生菜\n芝麻酱拌面（小麦面粉、香油）"
-    public static let sampleOTCOCR = "乙类非处方药 OTC\n通用名称：布洛芬缓释胶囊\n成分：本品主要成分为布洛芬。\n批准文号：国药准字H10900089\n条形码：6901234567892\n贮藏：密封保存，阴凉干燥处。\n有效期：36个月"
+    public static let sampleOTCOCR = "乙类非处方药 OTC\n批准文号：国药准字H10900089\n生产日期：2026-01-10\n产品批号：260110A\n有效期至：2028-12-31\n条形码：6901234567892\n外用 / 密封保存，阴凉干燥处"
     public static let sampleTradeOCR = "杭州正规桑蚕丝围巾 景德镇旅行茶具"
 
     // MARK: - Deterministic Pure-Local Analyzers (NFKC + Cf-stripped)
@@ -1361,16 +1334,40 @@ public enum LioSurvivalBridgeData {
         )
     }
 
+    private static func extractMatches(_ regex: NSRegularExpression, in text: String, compactWhitespace: Bool = false) -> [String] {
+        let ns = text as NSString
+        let hits = regex.matches(in: text, options: [], range: NSRange(location: 0, length: ns.length))
+        var seen = Set<String>()
+        var ordered: [String] = []
+        for hit in hits {
+            var token = ns.substring(with: hit.range).trimmingCharacters(in: .whitespacesAndNewlines)
+            if compactWhitespace {
+                token = token.components(separatedBy: .whitespacesAndNewlines).joined()
+            }
+            if !token.isEmpty, seen.insert(token).inserted {
+                ordered.append(token)
+            }
+        }
+        return ordered
+    }
+
     public static func analyzeOTCPackaging(ocrText: String, language: LioLanguage) -> LioOTCLensResult {
         let warningZH = LioSurvivalBridgeCopy.otcNonClinicalWarningZH
         let warningLoc = LioSurvivalBridgeCopy.otcNonClinicalWarning(language)
+        let cardZH = LioSurvivalBridgeCopy.otcPharmacistCardZH
+        let cardThanks = cardZH.components(separatedBy: "谢谢").count - 1
+
         if LioSurvivalBridgeComplianceGuard.containsOCRPersonalPII(ocrText) {
             return LioOTCLensResult(
                 sections: [],
-                glossaryHits: [],
+                physicalMarkHits: [],
+                nmpaApprovalCodes: [],
+                pharmacistCardZH: cardZH,
+                pharmacistCardThankYouCount: cardThanks,
                 nonClinicalWarningZH: warningZH,
                 nonClinicalWarning: warningLoc,
-                isLiteralTranslationOnly: true,
+                pharmacistVerificationRequired: true,
+                isPhysicalMarkScanOnly: true,
                 isClinicalDiagnosis: false,
                 isDosageAdvice: false,
                 blockedForClinicalRedline: false,
@@ -1380,10 +1377,14 @@ public enum LioSurvivalBridgeData {
         if LioSurvivalBridgeComplianceGuard.containsOTCClinicalRedline(ocrText) {
             return LioOTCLensResult(
                 sections: [],
-                glossaryHits: [],
+                physicalMarkHits: [],
+                nmpaApprovalCodes: [],
+                pharmacistCardZH: cardZH,
+                pharmacistCardThankYouCount: cardThanks,
                 nonClinicalWarningZH: warningZH,
                 nonClinicalWarning: warningLoc,
-                isLiteralTranslationOnly: true,
+                pharmacistVerificationRequired: true,
+                isPhysicalMarkScanOnly: true,
                 isClinicalDiagnosis: false,
                 isDosageAdvice: false,
                 blockedForClinicalRedline: true,
@@ -1391,27 +1392,60 @@ public enum LioSurvivalBridgeData {
             )
         }
         let normalized = LioSurvivalBridgeComplianceGuard.normalizeForSecurityScan(ocrText)
-        let lines = normalized
-            .components(separatedBy: .newlines)
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
 
-        let sections: [LioOTCLiteralSection] = otcFieldRules.compactMap { rule in
-            let hits = lines.filter { line in rule.zhHeaders.contains { line.contains($0) } }
-            guard !hits.isEmpty else { return nil }
-            return LioOTCLiteralSection(id: rule.id, label: rule.label, rawZHLines: hits)
+        var badgeMarks: [String] = []
+        if normalized.contains("甲类非处方药") {
+            badgeMarks.append("甲类非处方药（红标 OTC）")
         }
-        let glossaryHits: [LioOTCLiteralHit] = otcLiteralGlossary.compactMap { entry in
+        if normalized.contains("乙类非处方药") {
+            badgeMarks.append("乙类非处方药（绿标 OTC）")
+        }
+        if badgeMarks.isEmpty {
+            let fullRange = NSRange(normalized.startIndex..<normalized.endIndex, in: normalized)
+            if normalized.contains("非处方药") || otcWordRegex.firstMatch(in: normalized, options: [], range: fullRange) != nil {
+                badgeMarks.append("非处方药（OTC）")
+            }
+        }
+
+        let nmpaCodes = extractMatches(otcNMPACodeExtractRegex, in: normalized, compactWhitespace: true)
+
+        var batchExpiryMarks: [String] = []
+        var seenBatch = Set<String>()
+        let candidateBatchMarks = extractMatches(otcMfgDateExtractRegex, in: normalized)
+            + extractMatches(otcBatchExtractRegex, in: normalized)
+            + extractMatches(otcExpiryExtractRegex, in: normalized)
+            + ["密封保存", "避光", "阴凉干燥处"].filter { normalized.contains($0) }
+        for mark in candidateBatchMarks where seenBatch.insert(mark).inserted {
+            batchExpiryMarks.append(mark)
+        }
+
+        let routeMarks = ["外用", "口服"].filter { normalized.contains($0) }
+
+        let marksByID: [String: [String]] = [
+            "otc_badge": badgeMarks,
+            "approval_number": nmpaCodes,
+            "batch_expiry": batchExpiryMarks,
+            "physical_route_mark": routeMarks,
+        ]
+        let sections: [LioOTCPhysicalMarkSection] = otcFieldRules.compactMap { rule in
+            guard let marks = marksByID[rule.id], !marks.isEmpty else { return nil }
+            return LioOTCPhysicalMarkSection(id: rule.id, label: rule.label, matchedMarks: marks)
+        }
+        let physicalMarkHits: [LioOTCPhysicalMarkHit] = otcPhysicalPackagingMarks.compactMap { entry in
             normalized.contains(entry.zh)
-                ? LioOTCLiteralHit(zh: entry.zh, enLiteral: entry.localized.en, localized: entry.localized)
+                ? LioOTCPhysicalMarkHit(zh: entry.zh, enLiteral: entry.localized.en, localized: entry.localized)
                 : nil
         }
         return LioOTCLensResult(
             sections: sections,
-            glossaryHits: glossaryHits,
+            physicalMarkHits: physicalMarkHits,
+            nmpaApprovalCodes: nmpaCodes,
+            pharmacistCardZH: cardZH,
+            pharmacistCardThankYouCount: cardThanks,
             nonClinicalWarningZH: warningZH,
             nonClinicalWarning: warningLoc,
-            isLiteralTranslationOnly: true,
+            pharmacistVerificationRequired: true,
+            isPhysicalMarkScanOnly: true,
             isClinicalDiagnosis: false,
             isDosageAdvice: false,
             blockedForClinicalRedline: false,

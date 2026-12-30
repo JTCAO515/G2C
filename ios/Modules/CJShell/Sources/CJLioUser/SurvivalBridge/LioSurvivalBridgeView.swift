@@ -661,6 +661,23 @@ public struct LioSurvivalBridgeView: View {
             }
             .accessibilityIdentifier("lio.survival.lens.otc.red-box")
 
+            Button {
+                presentedCard = PresentedCard(
+                    title: LioSurvivalBridgeCopy.showPharmacistCardButton(language),
+                    content: res.pharmacistShowCardContent(language: language),
+                    identifierPrefix: "lio.survival.lens.otc.pharmacist-card"
+                )
+            } label: {
+                Label(
+                    LioSurvivalBridgeCopy.showPharmacistCardButton(language),
+                    systemImage: "rectangle.portrait.and.arrow.right"
+                )
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(LioPrimaryButtonStyle())
+            .accessibilityIdentifier("lio.survival.lens.otc.pharmacist-card-button")
+
             if res.blockedForPII {
                 Text(LioSurvivalBridgeCopy.piiBlockedNotice(language))
                     .font(.caption.weight(.semibold))
@@ -678,7 +695,7 @@ public struct LioSurvivalBridgeView: View {
                             .font(.caption.weight(.bold))
                             .foregroundStyle(LioTheme.porcelain)
                             .fixedSize(horizontal: false, vertical: true)
-                        Text(section.rawZHLines.joined(separator: "\n"))
+                        Text(section.matchedMarks.joined(separator: "\n"))
                             .font(.footnote)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -686,7 +703,7 @@ public struct LioSurvivalBridgeView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
                 }
-                ForEach(res.glossaryHits) { hit in
+                ForEach(res.physicalMarkHits) { hit in
                     ViewThatFits(in: .horizontal) {
                         HStack(alignment: .top) {
                             Text(hit.zh)

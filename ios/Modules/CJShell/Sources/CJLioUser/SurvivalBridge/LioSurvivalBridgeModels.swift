@@ -549,14 +549,14 @@ public enum LioLensTrioMode: String, CaseIterable, Identifiable, Hashable, Senda
             )
         case .otcPackaging:
             return language.pick(
-                en: "OTC Box",
-                zh: "OTC 药盒字面译",
-                fr: "Boîte OTC",
-                ja: "OTC外箱訳",
-                ru: "Упаковка OTC",
-                es: "Caja OTC",
-                ko: "OTC 포장 번역",
-                de: "OTC-Packung"
+                en: "OTC Box Marks",
+                zh: "OTC 包装标识",
+                fr: "Marques OTC",
+                ja: "OTC外箱表示",
+                ru: "Маркировка OTC",
+                es: "Marcas OTC",
+                ko: "OTC 포장 표시",
+                de: "OTC-Merkmale"
             )
         case .tradeBargainAnchor:
             return language.pick(
@@ -590,13 +590,13 @@ public struct LioMenuLensResult: Equatable, Sendable {
     public let blockedForPII: Bool
 }
 
-public struct LioOTCLiteralSection: Identifiable, Equatable, Sendable {
+public struct LioOTCPhysicalMarkSection: Identifiable, Equatable, Sendable {
     public let id: String
     public let label: LioSurvivalBridgeText
-    public let rawZHLines: [String]
+    public let matchedMarks: [String]
 }
 
-public struct LioOTCLiteralHit: Identifiable, Equatable, Sendable {
+public struct LioOTCPhysicalMarkHit: Identifiable, Equatable, Sendable {
     public var id: String { zh }
     public let zh: String
     public let enLiteral: String
@@ -604,15 +604,46 @@ public struct LioOTCLiteralHit: Identifiable, Equatable, Sendable {
 }
 
 public struct LioOTCLensResult: Equatable, Sendable {
-    public let sections: [LioOTCLiteralSection]
-    public let glossaryHits: [LioOTCLiteralHit]
+    public let sections: [LioOTCPhysicalMarkSection]
+    public let physicalMarkHits: [LioOTCPhysicalMarkHit]
+    public let nmpaApprovalCodes: [String]
+    public let pharmacistCardZH: String
+    public let pharmacistCardThankYouCount: Int
     public let nonClinicalWarningZH: String
     public let nonClinicalWarning: String
-    public let isLiteralTranslationOnly: Bool
+    public let pharmacistVerificationRequired: Bool
+    public let isPhysicalMarkScanOnly: Bool
     public let isClinicalDiagnosis: Bool
     public let isDosageAdvice: Bool
     public let blockedForClinicalRedline: Bool
     public let blockedForPII: Bool
+
+    internal func pharmacistShowCardContent(language: LioLanguage) -> LioShowCardContent {
+        let englishGloss = "Hello, could you please tell me the active ingredients, who this medicine is suitable for, and key precautions? Thank you."
+        let localizedGloss = language.pick(
+            en: englishGloss,
+            zh: pharmacistCardZH,
+            fr: "Bonjour, peux-tu m’indiquer la composition de ce médicament, à qui il convient et les précautions importantes ? Merci.",
+            ja: "こんにちは、この薬の成分・対象者・注意点を教えていただけますか？ありがとうございます。",
+            ru: "Здравствуйте, подскажите, пожалуйста, состав этого лекарства, кому оно подходит и важные меры предосторожности. Спасибо.",
+            es: "Hola, ¿puedes indicarme los ingredientes de este medicamento, para quién es adecuado y las precauciones clave? Gracias.",
+            ko: "안녕하세요, 이 약의 성분과 복용 가능 대상, 주의사항을 알려주실 수 있나요? 감사합니다.",
+            de: "Hallo, könnten Sie mir bitte die Inhaltsstoffe, geeignete Personengruppen und wichtige Hinweise zu diesem Mittel erklären? Danke."
+        )
+        let useGloss = language != .english && language != .chinese
+        return LioShowCardContent(
+            leadZH: nil,
+            mainZH: pharmacistCardZH,
+            detailsZH: [],
+            english: [englishGloss],
+            noteZH: nonClinicalWarningZH,
+            noteEN: LioSurvivalBridgeCopy.otcNonClinicalWarning(.english),
+            presentation: .allergy,
+            gloss: useGloss ? [localizedGloss] : [],
+            glossLanguage: language,
+            noteLocalized: nonClinicalWarning
+        )
+    }
 }
 
 public struct LioTradeBargainAnchor: Identifiable, Equatable, Hashable, Sendable {
