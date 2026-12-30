@@ -7,10 +7,10 @@
     # 基线（真模型，需批准记录）
     CJ_ENV=local uv run --locked python -B -m eval.multiturn run --chain local --profile hk-live \
         --mode live --live-approval '<总控批准的消息时间与上限>' --splits optimize validate \
-        --reps 3 --judge claude --out <目录>
+        --reps 3 --judge <评委厂商> --out <目录>
 
     # 只评判：拿已跑完的作答结果换评委重判，不再作答（#2648；作答用 run --judge none）
-    uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge claude \
+    uv run --locked python -B -m eval.multiturn judge <作答结果目录> --judge <评委厂商> \
         --live-approval '<批准记录>' --max-cny 5 --out <目录>
 
     # 只看题集数量与分类
@@ -87,7 +87,7 @@ OUTBOUND_CHAINS = ('local', 'fake')
 
 
 def check_outbound(judge, chain):
-    """出境数据（#2648）：送给境外评委（Claude、ChatGPT）的只能是合成题和本机产品链路的作答、工具返回、事实卡，
+    """出境数据（#2648）：送给境外评委（ChatGPT）的只能是合成题和本机产品链路的作答、工具返回、事实卡，
     不能含任何香港真实用户数据。只认两种链路：``local``（组装时已断言合成号、CJ_ENV=local、本次起的私有 PG，
     见 local_chain.assert_synthetic_only）和 ``fake``；自定义链路、读别处结果的一律拒跑。逐行原话另在 rejudge 里核对。"""
     if judge_lib.VENDORS.get(judge, {}).get('abroad') and chain not in OUTBOUND_CHAINS:
@@ -110,10 +110,7 @@ def make_judge(args):
             return judge_lib.SkippedJudge(args.judge, args.judge_skipped)
         raise SystemExit(f"钥匙串里没有评测专用密钥 {spec['keychain']}（不打印）；不用现网密钥评测") from None
     try:
-        if spec['kind'] == 'anthropic':
-            judge = judge_lib.ClaudeJudge(args.judge_model, key)
-        else:
-            judge = judge_lib.ChatJudge(args.judge, args.judge_model, key)
+        judge = judge_lib.ChatJudge(args.judge, args.judge_model, key)
     except ValueError as error:
         raise SystemExit(str(error)) from None
     args.judge_wire = judge.wire_model
@@ -123,7 +120,7 @@ def make_judge(args):
 def check_judge_allowed(args):
     """千问评委已停用（总控 1227，JT：只换评委）。被测回答仍可以用百炼生成。"""
     if args.judge == 'dashscope':
-        raise SystemExit('千问评委已停用（总控 1227）：评委只用 Claude 或 ChatGPT')
+        raise SystemExit('千问评委已停用（总控 1227）：评委只用 ChatGPT')
 
 
 def command_run(args):

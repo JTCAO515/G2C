@@ -10,7 +10,8 @@ import zipfile
 
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.hazmat.primitives.asymmetric import ec, rsa
+from cryptography.hazmat.primitives.serialization import pkcs7
 from cryptography.x509.oid import NameOID
 
 from cj_api import wallet_pass as wp
@@ -47,6 +48,71 @@ def _generate_test_cert(
         serialization.NoEncryption(),
     )
     return cert_pem, key_pem
+
+
+def _generate_test_ca_and_leaf(
+    *,
+    ca_cn: str = 'Apple WWDR Test CA',
+    leaf_cn: str = 'Go2China Pass Signer',
+    leaf_key_type: str = 'rsa',
+    not_before: datetime | None = None,
+    not_after: datetime | None = None,
+) -> tuple[bytes, bytes, bytes, bytes]:
+    """Generate a real CA certificate (BasicConstraints ca=True) and a leaf certificate signed by that CA."""
+    now = datetime.now(timezone.utc)
+    nb = not_before or (now - timedelta(days=1))
+    na = not_after or (now + timedelta(days=30))
+
+    ca_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    ca_name = x509.Name([
+        x509.NameAttribute(NameOID.COMMON_NAME, ca_cn),
+        x509.NameAttribute(NameOID.ORGANIZATION_NAME, 'Go2China Test CA'),
+    ])
+    ca_cert = (
+        x509.CertificateBuilder()
+        .subject_name(ca_name)
+        .issuer_name(ca_name)
+        .public_key(ca_key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(nb)
+        .not_valid_after(na)
+        .add_extension(x509.BasicConstraints(ca=True, path_length=1), critical=True)
+        .sign(ca_key, hashes.SHA256())
+    )
+
+    if leaf_key_type == 'ec':
+        leaf_key = ec.generate_private_key(ec.SECP256R1())
+    else:
+        leaf_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    leaf_name = x509.Name([
+        x509.NameAttribute(NameOID.COMMON_NAME, leaf_cn),
+        x509.NameAttribute(NameOID.ORGANIZATION_NAME, 'Go2China'),
+    ])
+    leaf_cert = (
+        x509.CertificateBuilder()
+        .subject_name(leaf_name)
+        .issuer_name(ca_name)
+        .public_key(leaf_key.public_key())
+        .serial_number(x509.random_serial_number())
+        .not_valid_before(nb)
+        .not_valid_after(na)
+        .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
+        .sign(ca_key, hashes.SHA256())
+    )
+
+    ca_cert_pem = ca_cert.public_bytes(serialization.Encoding.PEM)
+    ca_key_pem = ca_key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    )
+    leaf_cert_pem = leaf_cert.public_bytes(serialization.Encoding.PEM)
+    leaf_key_pem = leaf_key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    )
+    return ca_cert_pem, ca_key_pem, leaf_cert_pem, leaf_key_pem
 
 
 class TestB113BWalletPass(unittest.TestCase):
@@ -367,6 +433,206 @@ class TestB113BWalletPass(unittest.TestCase):
         # P0-2: Corrupt non-ZIP bytes convert cleanly to WalletPassError.
         with self.assertRaises(wp.WalletPassError):
             wp.verify_pkpass_archive(b'not a zip archive')
+
+    def test_redteam_audit7_real_cms_pkcs7_cryptographic_verification_and_tamper_rejection(self):
+        """Audit #7 / §3.1: Real detached CMS/PKCS#7 cryptographic verification over exact manifest.json bytes."""
+        enabled = {'CJ_WALLET_PASS_ENABLED': 'on'}
+        card = wp.build_hotel_taxi_card(
+            hotel_name_zh='北京王府井希尔顿酒店',
+            hotel_address_zh='北京市东城区王府井东街8号',
+            locale='en',
+        )
+
+        def _extract_zip(archive: bytes) -> dict[str, bytes]:
+            with zipfile.ZipFile(io.BytesIO(archive), 'r') as zf:
+                return {name: zf.read(name) for name in zf.namelist()}
+
+        def _pack_zip(files: dict[str, bytes]) -> bytes:
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
+                for name, data in sorted(files.items()):
+                    zf.writestr(name, data)
+            return buf.getvalue()
+
+        # 1. Valid RSA and ECDSA certificates issued by a real WWDR test CA MUST PASS full verification.
+        for key_type in ('rsa', 'ec'):
+            with self.subTest(key_type=key_type):
+                wwdr_pem, _, leaf_pem, leaf_key_pem = _generate_test_ca_and_leaf(
+                    ca_cn=f'Apple WWDR {key_type.upper()} CA',
+                    leaf_cn=f'Pass Signer {key_type.upper()}',
+                    leaf_key_type=key_type,
+                )
+                signer = wp.Pkcs7CertificatePassSigner(
+                    signer_cert_pem=leaf_pem,
+                    signer_key_pem=leaf_key_pem,
+                    wwdr_cert_pem=wwdr_pem,
+                )
+                pkg = wp.package_pkpass_bundle(card, signer=signer, env=enabled, allow_unsigned_preview=False)
+                verified = wp.verify_pkpass_archive(
+                    pkg.archive_bytes,
+                    require_signature=True,
+                    trusted_cert_pem=leaf_pem,
+                    trusted_wwdr_pem=wwdr_pem,
+                )
+                self.assertTrue(verified['signed'])
+                self.assertTrue(verified['signature_verified'])
+                self.assertTrue(verified['wwdr_chain_verified'])
+
+        # Use RSA CA+leaf archive for all red-team forgery & tampering vectors below.
+        wwdr_pem, _, leaf_pem, leaf_key_pem = _generate_test_ca_and_leaf(
+            ca_cn='Apple WWDR RedTeam CA',
+            leaf_cn='Go2China Legit Pass Signer',
+            leaf_key_type='rsa',
+        )
+        other_wwdr_pem, _, _, _ = _generate_test_ca_and_leaf(
+            ca_cn='Rogue Unrelated CA',
+            leaf_cn='Rogue Leaf',
+            leaf_key_type='rsa',
+        )
+        legit_signer = wp.Pkcs7CertificatePassSigner(
+            signer_cert_pem=leaf_pem,
+            signer_key_pem=leaf_key_pem,
+            wwdr_cert_pem=wwdr_pem,
+        )
+        legit_pkg = wp.package_pkpass_bundle(card, signer=legit_signer, env=enabled, allow_unsigned_preview=False)
+        legit_entries = _extract_zip(legit_pkg.archive_bytes)
+
+        # 2. Red-Team Vector A: Tamper pass.json (1 byte / changed text) AND recompute manifest.json,
+        #    reusing the legitimate `signature` file -> MUST 100% FAIL (previously bypassed!).
+        tampered_pass = legit_entries['pass.json'].replace(b'Go2China', b'EvilSite')
+        self.assertNotEqual(tampered_pass, legit_entries['pass.json'])
+        recomputed_files = {
+            k: v for k, v in legit_entries.items() if k not in ('manifest.json', 'signature')
+        }
+        recomputed_files['pass.json'] = tampered_pass
+        tampered_manifest = json.dumps(
+            wp.build_pkpass_manifest(recomputed_files),
+            sort_keys=True,
+            separators=(',', ':'),
+        ).encode('utf-8')
+        replayed_sig_zip = _pack_zip({
+            **recomputed_files,
+            'manifest.json': tampered_manifest,
+            'signature': legit_entries['signature'],
+        })
+        with self.assertRaisesRegex(wp.WalletPassError, 'messageDigest|tampered'):
+            wp.verify_pkpass_archive(
+                replayed_sig_zip,
+                require_signature=True,
+                trusted_cert_pem=leaf_pem,
+                trusted_wwdr_pem=wwdr_pem,
+            )
+
+        # 3. Red-Team Vector B: Tamper 1 byte of manifest.json (append single trailing space — still valid JSON
+        #    with identical SHA-1 hashes) while reusing legitimate `signature` -> MUST FAIL!
+        whitespace_manifest_zip = _pack_zip({
+            **legit_entries,
+            'manifest.json': legit_entries['manifest.json'] + b' ',
+        })
+        with self.assertRaisesRegex(wp.WalletPassError, 'messageDigest|tampered'):
+            wp.verify_pkpass_archive(
+                whitespace_manifest_zip,
+                require_signature=True,
+                trusted_cert_pem=leaf_pem,
+            )
+
+        # 4. Red-Team Vector C: Tamper 1 byte of pass.json WITHOUT touching manifest.json -> MUST FAIL!
+        raw_pass_tamper_zip = _pack_zip({
+            **legit_entries,
+            'pass.json': legit_entries['pass.json'] + b' ',
+        })
+        with self.assertRaisesRegex(wp.WalletPassError, 'SHA-1 manifest mismatch'):
+            wp.verify_pkpass_archive(raw_pass_tamper_zip, require_signature=True, trusted_cert_pem=leaf_pem)
+
+        # 5. Red-Team Vector D: Flip 1 bit in the cryptographic signature tail -> MUST FAIL!
+        corrupted_sig = bytearray(legit_entries['signature'])
+        corrupted_sig[-5] ^= 0x01
+        bitflip_zip = _pack_zip({
+            **legit_entries,
+            'signature': bytes(corrupted_sig),
+        })
+        with self.assertRaises(wp.WalletPassError):
+            wp.verify_pkpass_archive(bitflip_zip, require_signature=True, trusted_cert_pem=leaf_pem)
+
+        # 6. Red-Team Vector E: Cert-bag stuffing attack — attacker signs tampered manifest with attacker's
+        #    key and embeds the legitimate `trusted_cert_pem` as an extra certificate in the PKCS#7 bag!
+        attacker_cert_pem, attacker_key_pem = _generate_test_cert(cn='Attacker Key')
+        attacker_cert = x509.load_pem_x509_certificate(attacker_cert_pem)
+        attacker_key = serialization.load_pem_private_key(attacker_key_pem, password=None)
+        legit_cert_obj = x509.load_pem_x509_certificate(leaf_pem)
+        stuffed_sig = (
+            pkcs7.PKCS7SignatureBuilder()
+            .set_data(tampered_manifest)
+            .add_signer(attacker_cert, attacker_key, hashes.SHA256())
+            .add_certificate(legit_cert_obj)  # Stuff trusted cert into PKCS#7 certificate bag!
+            .sign(
+                serialization.Encoding.DER,
+                [pkcs7.PKCS7Options.DetachedSignature, pkcs7.PKCS7Options.Binary],
+            )
+        )
+        stuffed_zip = _pack_zip({
+            **recomputed_files,
+            'manifest.json': tampered_manifest,
+            'signature': stuffed_sig,
+        })
+        with self.assertRaisesRegex(wp.WalletPassError, 'verified signer certificate does not match'):
+            wp.verify_pkpass_archive(
+                stuffed_zip,
+                require_signature=True,
+                trusted_cert_pem=leaf_pem,
+            )
+
+        # 7. Red-Team Vector F: Unrelated WWDR CA anchor MUST fail chain verification!
+        with self.assertRaisesRegex(wp.WalletPassError, 'WWDR CA'):
+            wp.verify_pkpass_archive(
+                legit_pkg.archive_bytes,
+                require_signature=True,
+                trusted_cert_pem=leaf_pem,
+                trusted_wwdr_pem=other_wwdr_pem,
+            )
+
+        # 8. Red-Team Vector G: Non-CA certificate passed as trusted_wwdr_pem MUST fail!
+        with self.assertRaisesRegex(wp.WalletPassError, 'not a CA'):
+            wp.verify_pkpass_archive(
+                legit_pkg.archive_bytes,
+                require_signature=True,
+                trusted_wwdr_pem=leaf_pem,
+            )
+
+        # 9. Red-Team Vector H: Expired signer certificate at verification time `now` MUST fail!
+        future_now = datetime.now(timezone.utc) + timedelta(days=365)
+        with self.assertRaisesRegex(wp.WalletPassError, 'expired'):
+            wp.verify_pkpass_archive(
+                legit_pkg.archive_bytes,
+                require_signature=True,
+                trusted_cert_pem=leaf_pem,
+                now=future_now,
+            )
+
+        # 10. Red-Team Vector I: Attached (non-detached) PKCS#7 signature MUST be rejected fail-closed!
+        attached_sig = (
+            pkcs7.PKCS7SignatureBuilder()
+            .set_data(legit_entries['manifest.json'])
+            .add_signer(legit_cert_obj, serialization.load_pem_private_key(leaf_key_pem, password=None), hashes.SHA256())
+            .sign(
+                serialization.Encoding.DER,
+                [pkcs7.PKCS7Options.Binary],  # Missing DetachedSignature!
+            )
+        )
+        attached_zip = _pack_zip({
+            **legit_entries,
+            'signature': attached_sig,
+        })
+        with self.assertRaisesRegex(wp.WalletPassError, 'attached eContent forbidden'):
+            wp.verify_pkpass_archive(attached_zip, require_signature=True, trusted_cert_pem=leaf_pem)
+
+        # 11. Red-Team Vector J: Trailing garbage bytes after valid DER signature MUST be rejected!
+        trailing_zip = _pack_zip({
+            **legit_entries,
+            'signature': legit_entries['signature'] + b'\x00\x01',
+        })
+        with self.assertRaises(wp.WalletPassError):
+            wp.verify_pkpass_archive(trailing_zip, require_signature=True, trusted_cert_pem=leaf_pem)
 
 
 if __name__ == '__main__':
