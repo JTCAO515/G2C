@@ -606,6 +606,14 @@ struct LioToolsView: View {
                 ) {
                     LioTransitFlashView(language: language)
                 }
+                essentialLink(
+                    title: LioCareBridgeData.entryTitle.text(language),
+                    subtitle: LioCareBridgeData.entrySubtitle.text(language),
+                    symbol: "cross.case.fill",
+                    id: "lio.tools.essential.care-bridge"
+                ) {
+                    LioCareBridgeView(language: language)
+                }
                 if LioAppStoreReleaseFeature.showsESIMToolkitEntry() {
                     essentialLink(
                         title: language.pick(

@@ -1,0 +1,390 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { getToolChromeCopy } from '../data/tools-chrome';
+import { TOOLS_UI } from '../data/tools-ui';
+import { CARE_BRIDGE_UI } from '../data/care-bridge-i18n';
+import {
+  CARE_CITY_ORDER,
+  CARE_HOSPITALS,
+  CARE_HOTLINES,
+  CARE_PREP_ORDER,
+  CARE_SHOW_CARDS,
+  PEIZHEN_NEGATIVE_IDS,
+  PEIZHEN_POSITIVE_IDS,
+  PEIZHEN_STANDARD_META,
+  type CarePrepCategoryId,
+} from '../lib/care-bridge';
+import {
+  PAGE_LOCALES,
+  SITE_URL,
+  TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
+  alternateLinksForSubpath,
+  canonicalUrl,
+  localizedSubpath,
+  toolLangRoutesFor,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const siteCopy = getToolChromeCopy(locale);
+const toolsUi = TOOLS_UI[locale];
+const copy = CARE_BRIDGE_UI[locale];
+const subpath = '/care';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const langRoutes = toolLangRoutesFor(subpath);
+const homeHref = PAGE_LOCALES[locale].path;
+const toolsHref = localizedSubpath(locale, '/tools');
+const guideLocale = locale === 'zh' ? 'en' : locale;
+const emergencyGuideHref = localizedSubpath(guideLocale, '/guides/china-emergency-numbers-embassies');
+const meta = PAGE_LOCALES[locale];
+
+const prepCategoryOrder: readonly CarePrepCategoryId[] = [
+  'gop_direct_billing',
+  'pay_and_claim',
+  'checkup_admin',
+  'cultural_wellness',
+];
+
+const initialCard = CARE_SHOW_CARDS[0];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Go2China',
+      url: `${SITE_URL}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/assets/g2c-logo.png`,
+        width: 192,
+        height: 192,
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: 'Go2China',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'WebApplication',
+      '@id': `${canonical}#webapp`,
+      url: canonical,
+      name: copy.heading,
+      description: copy.seoDesc,
+      applicationCategory: 'TravelApplication',
+      operatingSystem: 'All',
+      inLanguage: meta.htmlLang,
+      dateModified: '2026-12-30',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Go2China', item: canonicalUrl(homeHref) },
+        { '@type': 'ListItem', position: 2, name: toolsUi.toolsLabel, item: canonicalUrl(toolsHref) },
+        { '@type': 'ListItem', position: 3, name: copy.heading, item: canonical },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      inLanguage: meta.htmlLang,
+      isPartOf: { '@id': `${canonical}#webapp` },
+      mainEntity: copy.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ],
+};
+---
+<BaseLayout
+  locale={locale}
+  title={copy.seoTitle}
+  description={copy.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{toolsUi.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsHref}>{toolsUi.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{copy.heading}</span>
+    </nav>
+
+    <article class="doc-card care-shell" data-care-root data-care-locale={locale}>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{copy.eyebrow}</span>
+        <span class="verified-chip">{copy.chipBadge}</span>
+      </div>
+      <h1>{copy.heading}</h1>
+      <p class="doc-lede">{copy.lede}</p>
+
+      <aside class="care-disclaimer" role="note" id="care-nonclinical-disclaimer">
+        <strong>{copy.nonClinicalDisclaimer}</strong>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{copy.hotlinesHeading}</h2>
+        <div class="care-hotline-grid">
+          {CARE_HOTLINES.map((hl) => {
+            const locHl = copy.hotlines[hl.number];
+            return (
+              <div class={`care-hotline-card ${hl.isEmergency ? 'care-hotline-card--sos' : ''}`}>
+                <div class="care-card-head">
+                  <strong>{locHl.title}</strong>
+                  <a class="care-phone-pill" href={`tel:${hl.number}`} dir="ltr">{hl.number}</a>
+                </div>
+                <p>{locHl.purpose}</p>
+                <p class="care-meta">{locHl.tip}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>{copy.hospitalsHeading}</h2>
+        <aside class="care-adr-banner" role="note">{copy.adr0018Notice}</aside>
+
+        <div class="care-city-pills" role="group" aria-label={copy.hospitalsHeading}>
+          <button type="button" class="btn btn-glass btn-sm care-city-btn" data-care-city="all" aria-pressed="true">
+            {copy.allCitiesLabel}
+          </button>
+          {CARE_CITY_ORDER.map((city) => (
+            <button type="button" class="btn btn-glass btn-sm care-city-btn" data-care-city={city} aria-pressed="false">
+              {copy.cities[city]}
+            </button>
+          ))}
+        </div>
+
+        <div class="care-hospital-grid" id="care-hospital-grid">
+          {CARE_HOSPITALS.map((h) => {
+            const locH = copy.hospitals[h.id];
+            return (
+              <div class="care-hospital-card" data-hospital-city={h.city} data-hospital-id={h.id}>
+                <div class="care-badge-row">
+                  <span class="verified-chip">{copy.officialPublicBadge}</span>
+                  {h.directBillingDesk && <span class="care-chip-info">{copy.gopDeskBadge}</span>}
+                  {h.englishDeskAvailable && <span class="care-chip-info">{copy.englishDeskBadge}</span>}
+                </div>
+                <h3>{locH.name}</h3>
+                {locale !== 'zh' && <p class="care-meta" lang="zh-CN" dir="ltr">{h.nameZh}</p>}
+                <p class="care-addr" lang="zh-CN" dir="ltr">{h.addressZh}</p>
+                <p class="care-meta" dir="ltr">{h.addressEn}</p>
+                {h.publicPhones.length > 0 && (
+                  <div class="care-phone-list">
+                    {h.publicPhones.map((phone) => (
+                      <span class="care-phone-chip" dir="ltr">{phone}</span>
+                    ))}
+                  </div>
+                )}
+                {h.officialEmail && (
+                  <p class="care-meta"><span dir="ltr">{h.officialEmail}</span></p>
+                )}
+                <p>{locH.bookingNote}</p>
+                <p class="care-meta">{locH.gopNote}</p>
+                <p class="care-warn-box">{locH.warning}</p>
+                <a class="care-official-link" href={h.officialUrl} target="_blank" rel="noopener noreferrer">
+                  {copy.officialPortalLabel} (<span dir="ltr">{h.officialUrl.replace(/^https:\/\//, '').split('/')[0]}</span>)
+                </a>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>{copy.showCardsHeading}</h2>
+        <p>{copy.showCardsIntro}</p>
+        <div class="care-showcard-grid">
+          {CARE_SHOW_CARDS.map((card) => {
+            const locCard = copy.showCards[card.id];
+            return (
+              <div class="care-showcard-preview">
+                <h3>{locCard.title}</h3>
+                <p class="care-meta">{locCard.subtitle}</p>
+                <p class="care-zh-sample" lang="zh-CN" dir="ltr">{card.mainZh}</p>
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  data-care-card-id={card.id}
+                >
+                  {copy.showCardOpenBtn}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>{copy.peizhenHeading}</h2>
+        <p class="care-meta">
+          <strong dir="ltr">{PEIZHEN_STANDARD_META.code}</strong>
+          {' · '}
+          <span dir="ltr">{PEIZHEN_STANDARD_META.releaseDate} / {PEIZHEN_STANDARD_META.effectiveDate}</span>
+        </p>
+        <p>{copy.peizhenIntro}</p>
+        <div class="care-peizhen-columns">
+          <div class="care-peizhen-col care-peizhen-col--allow">
+            <h3>{copy.positiveHeading}</h3>
+            <ol class="care-rule-list">
+              {PEIZHEN_POSITIVE_IDS.map((id) => {
+                const item = copy.positiveList[id];
+                return (
+                  <li>
+                    <strong>{item.title}</strong>
+                    <p>{item.detail}</p>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+          <div class="care-peizhen-col care-peizhen-col--deny">
+            <h3>{copy.negativeHeading}</h3>
+            <ol class="care-rule-list">
+              {PEIZHEN_NEGATIVE_IDS.map((id) => {
+                const item = copy.negativeList[id];
+                return (
+                  <li>
+                    <strong>{item.title}</strong>
+                    <p>{item.detail}</p>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <div class="care-prep-head">
+          <h2>{copy.prepHeading}</h2>
+          <div class="care-prep-controls">
+            <span class="verified-chip" id="care-prep-progress" dir="auto">
+              {copy.prepProgressLabel}: 0 / {CARE_PREP_ORDER.length}
+            </span>
+            <button type="button" class="btn btn-glass btn-sm" id="care-prep-reset">{copy.prepResetBtn}</button>
+          </div>
+        </div>
+        <p class="care-meta">{copy.zeroPiiNotice}</p>
+
+        {prepCategoryOrder.map((cat) => {
+          const items = CARE_PREP_ORDER.filter((it) => it.category === cat);
+          return (
+            <div class="care-prep-group">
+              <h3>{copy.prepCategories[cat]}</h3>
+              <div class="care-prep-list">
+                {items.map((spec) => {
+                  const locItem = copy.prepItems[spec.id];
+                  return (
+                    <label class="care-prep-item">
+                      <input type="checkbox" data-care-prep-check={spec.id} />
+                      <span>
+                        <strong>{locItem.title}</strong>
+                        <span class="care-prep-detail">{locItem.detail}</span>
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
+      <section class="doc-section care-guard-panel">
+        <h2>{copy.guardHeading}</h2>
+        <p class="care-meta">{copy.guardIntro}</p>
+        <form id="care-guard-form" class="care-guard-form">
+          <input
+            type="text"
+            id="care-guard-input"
+            class="care-guard-input"
+            placeholder={copy.guardPlaceholder}
+            aria-label={copy.guardHeading}
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary btn-sm">{copy.guardCheckBtn}</button>
+        </form>
+        <p id="care-guard-result" class="care-guard-result" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <aside class="tool-callout">
+        <h2>{copy.ctaHeading}</h2>
+        <p>{copy.ctaDesc}</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-primary btn-sm" href={toolsHref}>{copy.ctaToolsBtn} <span class="dir-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-glass btn-sm" href={emergencyGuideHref}>{copy.ctaEmergencyBtn} <span class="dir-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{copy.faqHeading}</h2>
+        <div class="faq-list">
+          {copy.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <dialog id="care-brightface-dialog" class="driver-modal allergy-modal" aria-label={copy.showCardsHeading}>
+    <div class="driver-modal-card allergy-modal-card care-brightface-card">
+      <div class="care-brightface-zh" id="care-brightface-content" lang="zh-CN" dir="ltr">
+        <p class="care-bf-polite" id="care-bf-greeting">{initialCard.greetingZh}</p>
+        <p class="care-bf-main" id="care-bf-main">{initialCard.mainZh}</p>
+        <div id="care-bf-details">
+          {initialCard.detailsZh.map((line) => (
+            <p class="care-bf-detail">{line}</p>
+          ))}
+        </div>
+        <p class="care-bf-note" id="care-bf-note">{initialCard.noteZh}</p>
+        <p class="care-bf-polite" id="care-bf-closing">{initialCard.closingZh}</p>
+      </div>
+      <p class="result-meta" id="care-bf-gloss">{copy.showCards[initialCard.id].gloss}</p>
+      <p class="result-meta">{copy.showCardHint}</p>
+      <div class="allergy-actions" style="justify-content:center;">
+        <button type="button" class="btn btn-glass" id="care-bf-speak">{copy.showCardSpeakBtn}</button>
+        <button type="button" class="btn btn-primary" id="care-bf-close">{copy.showCardCloseBtn}</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script is:inline id="care-i18n-data" type="application/json" set:html={JSON.stringify(copy).replace(/</g, '\\u003c')} />
+  <script src="../scripts/care-bridge-client.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>

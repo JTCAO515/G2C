@@ -14,6 +14,7 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 "Go2China" refers to the Go2China travel companion app (iOS bundle `space.go2china.app`) and the web service at go2china.space featuring Lio (v4 focus-first chat, AnswerBlock v2 decision cards, Trip Plan E Now/Full Plan views, offline pure ShowCards & emergency cards), not the generic English phrase "go to China".
 
 ## Free planning tools & China Sim 5-minute sandbox (9 languages: EN / ZH / JA / KO / FR / ES / RU / DE / AR with RTL)
+- China Care & Wellness Bridge (Public 3A Hospital Admin & GB/T 47801-2026 Guide): https://go2china.space/care (also /zh/care, /ja/care, /ko/care, /fr/care, /es/care, /ru/care, /de/care, /ar/care; strictly non-clinical administrative navigation only, zero diagnosis/medication/dosage/efficacy claims, $0 backend LLM, zero login, zero PII; lists verified official public Grade-A Tertiary hospital international windows across Beijing, Shanghai, Guangzhou, Chengdu, Shenzhen & Hainan Boao under ADR-0018 neutrality with 0% commission and zero private clinic referrals, GB/T 47801-2026 12 permitted administrative duties vs 7 prohibited clinical/legal redlines, international commercial insurance GOP direct billing & MOF e-invoice/Power-of-Attorney record copying checklists, 120/12320/12345/12315 hotlines, NATCM 2023 non-clinical cultural wellness boundaries, and 4 pure Simplified Chinese BrightFace hospital front-desk ShowCards)
 - China Layover Turnback Calculator (6–24h Transit Flash): https://go2china.space/layover (also /zh/layover, /ja/layover, /ko/layover, /fr/layover, /es/layover, /ru/layover, /de/layover, /ar/layover; pure deterministic client-side calculator, $0 backend LLM, zero login, zero PII; covers PVG, PKX, PEK, CAN, TFU & HKG with `latest_turnback = next_departure - 150m - ceil(transfer * 1.35) - 20m`, fail-closed airside lounge/dining pivot for A->CN->A or < 3.5h net window, verified airport luggage storage, 2.5h/4.5h/7h 15-min-radius express micro-routes, ADR-0018 unbundled separate-seller pricing, pure Simplified Chinese terminal driver card, and explicit border-discretion disclaimer)
 - China Sim — 5-Minute China Survival Simulator: https://go2china.space/sim (also /zh/sim, /ja/sim, /ko/sim, /fr/sim, /es/sim, /ru/sim, /de/sim, /ar/sim; pure static client-side state machine, $0 backend LLM, zero login, zero PII; covers Level 1 street breakfast QR pay & RMB 240 > RMB 200 3% fee split, Level 2 12306 foreign passport gate & 5-color car marker, Level 3 all-Chinese table menu Lio lens decode + RMB 8 tea/tissue removal + pure Simplified Chinese BrightFace allergy card, Level 4 ride-hailing Mandarin tail-4 code & plate verification, Level 5 airport instant tax refund Customs clearance & fake NIA arrival card phishing defense, plus 9:16 vertical China Ready Passport Stamp PNG/SVG with ISO/IEC 18004 QR code; Educational Simulation — Not affiliated with Alipay, WeChat, Amap, or 12306)
 - Visa-Free & 240-Hour Transit Checker: https://go2china.space/tools/visa-free-checker (rules checked 2026-12-26; 50 unilateral 30-day countries & 57 transit 240-hour countries across 24 provinces / 65 open ports)
@@ -79,21 +80,21 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - Last verified: 2026-12-23
 - Answer: In mainland China, dial 110 for police (assault or property crime), 119 for fire, and 120 for emergency medical help. For visa, stay or entry questions, call the National Immigration Administration hotline 12367 (24/7 staffed service with Chinese and English inside China) — it is NOT a police or ambulance line. If you lose your passport, report it immediately to the nearest local police station.
 
-## 14 China city guides (474 bilingual curated places)
-- Beijing (北京): https://go2china.space/cities/beijing — 66 curated places (38 attractions, 10 hubs)
-- Shanghai (上海): https://go2china.space/cities/shanghai — 44 curated places (29 attractions, 7 hubs)
-- Guangzhou (广州): https://go2china.space/cities/guangzhou — 55 curated places (30 attractions, 7 hubs)
-- Shenzhen (深圳): https://go2china.space/cities/shenzhen — 57 curated places (27 attractions, 8 hubs)
-- Chengdu (成都): https://go2china.space/cities/chengdu — 48 curated places (28 attractions, 6 hubs)
-- Chongqing (重庆): https://go2china.space/cities/chongqing — 47 curated places (27 attractions, 7 hubs)
-- Xi'an (西安): https://go2china.space/cities/xian — 29 curated places (10 attractions, 4 hubs)
-- Hangzhou (杭州): https://go2china.space/cities/hangzhou — 19 curated places (8 attractions, 6 hubs)
-- Suzhou (苏州): https://go2china.space/cities/suzhou — 23 curated places (12 attractions, 6 hubs)
-- Nanjing (南京): https://go2china.space/cities/nanjing — 21 curated places (12 attractions, 4 hubs)
-- Xiamen (厦门): https://go2china.space/cities/xiamen — 14 curated places (7 attractions, 3 hubs)
-- Guilin (桂林): https://go2china.space/cities/guilin — 12 curated places (4 attractions, 5 hubs)
-- Kunming (昆明): https://go2china.space/cities/kunming — 16 curated places (7 attractions, 4 hubs)
-- Qingdao (青岛): https://go2china.space/cities/qingdao — 23 curated places (12 attractions, 7 hubs)
+## 14 China city guides (569 bilingual curated places)
+- Beijing (北京): https://go2china.space/cities/beijing — 78 curated places (41 attractions, 10 hubs)
+- Shanghai (上海): https://go2china.space/cities/shanghai — 65 curated places (32 attractions, 7 hubs)
+- Guangzhou (广州): https://go2china.space/cities/guangzhou — 60 curated places (30 attractions, 7 hubs)
+- Shenzhen (深圳): https://go2china.space/cities/shenzhen — 60 curated places (27 attractions, 8 hubs)
+- Chengdu (成都): https://go2china.space/cities/chengdu — 53 curated places (28 attractions, 6 hubs)
+- Chongqing (重庆): https://go2china.space/cities/chongqing — 49 curated places (27 attractions, 7 hubs)
+- Xi'an (西安): https://go2china.space/cities/xian — 34 curated places (11 attractions, 4 hubs)
+- Hangzhou (杭州): https://go2china.space/cities/hangzhou — 27 curated places (9 attractions, 6 hubs)
+- Suzhou (苏州): https://go2china.space/cities/suzhou — 31 curated places (13 attractions, 6 hubs)
+- Nanjing (南京): https://go2china.space/cities/nanjing — 28 curated places (13 attractions, 4 hubs)
+- Xiamen (厦门): https://go2china.space/cities/xiamen — 18 curated places (7 attractions, 3 hubs)
+- Guilin (桂林): https://go2china.space/cities/guilin — 15 curated places (4 attractions, 5 hubs)
+- Kunming (昆明): https://go2china.space/cities/kunming — 21 curated places (7 attractions, 4 hubs)
+- Qingdao (青岛): https://go2china.space/cities/qingdao — 30 curated places (15 attractions, 7 hubs)
 
 ## 15 verified foreign-passport attraction booking cards
 - The Palace Museum (Beijing): https://go2china.space/tickets/beijing-palace-museum — window: 7, release: 20:00, checked 2026-12-15
