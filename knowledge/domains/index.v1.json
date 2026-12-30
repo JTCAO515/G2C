@@ -2,29 +2,41 @@
   "version": "g2c-domain-knowledge-index.1",
   "schema": "schema.json",
   "total_domains": 16,
-  "total_files": 63,
-  "total_entries": 804,
-  "corpus_sha256": "245e399613893cc123009303135e3e1ae97ec605effd50734d3cd3453200af14",
+  "total_files": 98,
+  "total_entries": 1461,
+  "corpus_sha256": "2d754988c1e760b7f95b8c11f29aaf5e527e050b0cbec5b3baf2637b4033ca7d",
   "evidence_counts": {
-    "official_fact": 612,
-    "community_experience": 192
+    "official_fact": 1258,
+    "community_experience": 203
   },
   "source_tier_counts": {
-    "S1": 552,
-    "S2": 60,
-    "S3": 192
+    "S1": 1197,
+    "S2": 61,
+    "S3": 203
   },
   "domains": [
     {
       "domain_dir": "accessibility-senior-and-solo-travel",
       "domain": "accessibility_senior_solo",
-      "file_count": 4,
-      "entry_count": 55,
+      "file_count": 5,
+      "entry_count": 67,
       "evidence_counts": {
-        "official_fact": 46,
+        "official_fact": 58,
         "community_experience": 9
       },
       "files": [
+        {
+          "path": "accessibility-senior-and-solo-travel/codex-ext-h2.v1.json",
+          "pack_id": "codex-ext-h2",
+          "domain": "accessibility_senior_solo",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 0
+          },
+          "sha256": "19c7d89f0dee5d9e4acddfe413ca006c56e50e954938ad3339b65478cba83490"
+        },
         {
           "path": "accessibility-senior-and-solo-travel/compliant-telecom-sim-esim-and-wifi.v1.json",
           "pack_id": "kb31-compliant-telecom-sim-esim-and-wifi",
@@ -78,13 +90,61 @@
     {
       "domain_dir": "attractions-booking-master",
       "domain": "booking_rules",
-      "file_count": 4,
-      "entry_count": 62,
+      "file_count": 8,
+      "entry_count": 122,
       "evidence_counts": {
-        "official_fact": 62,
+        "official_fact": 122,
         "community_experience": 0
       },
       "files": [
+        {
+          "path": "attractions-booking-master/codex-ext-a.v1.json",
+          "pack_id": "codex-ext-a",
+          "domain": "booking_rules",
+          "generated_on": "2026-12-29",
+          "entry_count": 24,
+          "evidence_counts": {
+            "official_fact": 24,
+            "community_experience": 0
+          },
+          "sha256": "e9cc179ff0c7338789fcf66a1b88ca2a78b7e0437821cfe7dea9700c7fc53e49"
+        },
+        {
+          "path": "attractions-booking-master/codex-wave2-a.v1.json",
+          "pack_id": "codex-wave2-a",
+          "domain": "booking_rules",
+          "generated_on": "2026-12-29",
+          "entry_count": 17,
+          "evidence_counts": {
+            "official_fact": 17,
+            "community_experience": 0
+          },
+          "sha256": "695c6ce24ea21e0b7af58a978711e317cfd0a1e524c9b87fae93c121302cc97e"
+        },
+        {
+          "path": "attractions-booking-master/codex-wave3-a.v1.json",
+          "pack_id": "codex-wave3-a",
+          "domain": "booking_rules",
+          "generated_on": "2026-12-30",
+          "entry_count": 16,
+          "evidence_counts": {
+            "official_fact": 16,
+            "community_experience": 0
+          },
+          "sha256": "5c448e01e403e2d71cfb2d02bc0cd3dbdd9ca234d6e20cf07a9ad63edeb0d4f4"
+        },
+        {
+          "path": "attractions-booking-master/codex-wave3-x.v1.json",
+          "pack_id": "codex-wave3-x",
+          "domain": "booking_rules",
+          "generated_on": "2026-12-30",
+          "entry_count": 3,
+          "evidence_counts": {
+            "official_fact": 3,
+            "community_experience": 0
+          },
+          "sha256": "fd881b1a591f37312bfc5b82052e3fa3a424538b98ca9134773bff06cf33e8f6"
+        },
         {
           "path": "attractions-booking-master/historic-sites-grottoes-and-towns.v1.json",
           "pack_id": "kb20-historic-sites-grottoes-and-towns",
@@ -138,13 +198,25 @@
     {
       "domain_dir": "care-and-wellness",
       "domain": "care_and_wellness",
-      "file_count": 4,
-      "entry_count": 45,
+      "file_count": 5,
+      "entry_count": 57,
       "evidence_counts": {
-        "official_fact": 41,
+        "official_fact": 53,
         "community_experience": 4
       },
       "files": [
+        {
+          "path": "care-and-wellness/codex-ext-f2.v1.json",
+          "pack_id": "codex-ext-f2",
+          "domain": "care_and_wellness",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 0
+          },
+          "sha256": "c77c3b8f50db9751b40302269b0659adb6be37ca8de12f1a971db4fb433cd69d"
+        },
         {
           "path": "care-and-wellness/health-checkup-logistics-and-insurance.v1.json",
           "pack_id": "kb16-health-checkup-logistics-and-insurance",
@@ -198,13 +270,25 @@
     {
       "domain_dir": "community-and-pitfalls",
       "domain": "community_pitfalls",
-      "file_count": 4,
-      "entry_count": 48,
+      "file_count": 5,
+      "entry_count": 81,
       "evidence_counts": {
-        "official_fact": 11,
-        "community_experience": 37
+        "official_fact": 35,
+        "community_experience": 46
       },
       "files": [
+        {
+          "path": "community-and-pitfalls/codex-etiquette-scams-and-cultural-survival.v1.json",
+          "pack_id": "codex-etiquette-scams-and-cultural-survival",
+          "domain": "community_pitfalls",
+          "generated_on": "2026-12-29",
+          "entry_count": 33,
+          "evidence_counts": {
+            "official_fact": 24,
+            "community_experience": 9
+          },
+          "sha256": "a422e706bdcb90834b6facc7953142855fb35eac2920251f09107e13bf0da1cf"
+        },
         {
           "path": "community-and-pitfalls/connectivity-apps-and-payment-traps.v1.json",
           "pack_id": "kb08-connectivity-apps-and-payment-traps",
@@ -258,10 +342,10 @@
     {
       "domain_dir": "corridors-and-decisions",
       "domain": "corridors_decisions",
-      "file_count": 4,
-      "entry_count": 48,
+      "file_count": 5,
+      "entry_count": 80,
       "evidence_counts": {
-        "official_fact": 29,
+        "official_fact": 61,
         "community_experience": 19
       },
       "files": [
@@ -276,6 +360,18 @@
             "community_experience": 5
           },
           "sha256": "ee3ed435c6efa825d51c213ec96216681a1a72313716e4a8cc5aa01142c52961"
+        },
+        {
+          "path": "corridors-and-decisions/codex-holiday-rail-weather-and-expos.v1.json",
+          "pack_id": "codex-holiday-rail-weather-and-expos",
+          "domain": "corridors_decisions",
+          "generated_on": "2026-12-29",
+          "entry_count": 32,
+          "evidence_counts": {
+            "official_fact": 32,
+            "community_experience": 0
+          },
+          "sha256": "6c64aeac874354436a4227379a09622c2a0b1d1b3ca94d913b625881b1f004fe"
         },
         {
           "path": "corridors-and-decisions/layover-flash-corridors-6-24h.v1.json",
@@ -318,13 +414,25 @@
     {
       "domain_dir": "events-cruise-gba",
       "domain": "events_cruise_gba",
-      "file_count": 3,
-      "entry_count": 42,
+      "file_count": 4,
+      "entry_count": 54,
       "evidence_counts": {
-        "official_fact": 32,
+        "official_fact": 44,
         "community_experience": 10
       },
       "files": [
+        {
+          "path": "events-cruise-gba/codex-ext-t2.v1.json",
+          "pack_id": "codex-ext-t2",
+          "domain": "events_cruise_gba",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 0
+          },
+          "sha256": "88b786444a5918bee5b8253e13ca252bbdb020c8fda756e81c3868f0755fe886"
+        },
         {
           "path": "events-cruise-gba/cruise-port-visa-free-shore-excursions.v1.json",
           "pack_id": "kb18-cruise-port-visa-free-shore-excursions",
@@ -366,13 +474,25 @@
     {
       "domain_dir": "experiences-nightlife-family",
       "domain": "experiences_nightlife_family",
-      "file_count": 4,
-      "entry_count": 53,
+      "file_count": 5,
+      "entry_count": 65,
       "evidence_counts": {
-        "official_fact": 37,
+        "official_fact": 49,
         "community_experience": 16
       },
       "files": [
+        {
+          "path": "experiences-nightlife-family/codex-ext-a2.v1.json",
+          "pack_id": "codex-ext-a2",
+          "domain": "experiences_nightlife_family",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 0
+          },
+          "sha256": "6098d291e9070ec5a2983e0f3f2bf958d9067afe150da91a38aeb0f25689a14c"
+        },
         {
           "path": "experiences-nightlife-family/contemporary-art-and-design-districts.v1.json",
           "pack_id": "kb23-contemporary-art-design-districts",
@@ -426,13 +546,49 @@
     {
       "domain_dir": "food-and-allergens",
       "domain": "food_and_allergens",
-      "file_count": 4,
-      "entry_count": 54,
+      "file_count": 7,
+      "entry_count": 112,
       "evidence_counts": {
-        "official_fact": 16,
+        "official_fact": 74,
         "community_experience": 38
       },
       "files": [
+        {
+          "path": "food-and-allergens/codex-ext-f.v1.json",
+          "pack_id": "codex-ext-f",
+          "domain": "food_and_allergens",
+          "generated_on": "2026-12-29",
+          "entry_count": 24,
+          "evidence_counts": {
+            "official_fact": 24,
+            "community_experience": 0
+          },
+          "sha256": "b531ff4e589d0667fa5755912f08e65dedc82c009796579d89c91b652b31b1f2"
+        },
+        {
+          "path": "food-and-allergens/codex-wave2-f.v1.json",
+          "pack_id": "codex-wave2-f",
+          "domain": "food_and_allergens",
+          "generated_on": "2026-12-29",
+          "entry_count": 18,
+          "evidence_counts": {
+            "official_fact": 18,
+            "community_experience": 0
+          },
+          "sha256": "a66e78545e0348ff6c1508cde721a3a390afd3e0c540b8ffd018a2de33f9b87d"
+        },
+        {
+          "path": "food-and-allergens/codex-wave3-f.v1.json",
+          "pack_id": "codex-wave3-f",
+          "domain": "food_and_allergens",
+          "generated_on": "2026-12-30",
+          "entry_count": 16,
+          "evidence_counts": {
+            "official_fact": 16,
+            "community_experience": 0
+          },
+          "sha256": "cd6b43d09ac260fe90babb052ecff52758fa5d339b548ff3a18b1fdfaa035338"
+        },
         {
           "path": "food-and-allergens/halal-and-muslim-dining-china.v1.json",
           "pack_id": "kb15-halal-and-muslim-dining-china",
@@ -486,10 +642,10 @@
     {
       "domain_dir": "living-and-expat-ops",
       "domain": "living_and_expat_ops",
-      "file_count": 4,
-      "entry_count": 53,
+      "file_count": 11,
+      "entry_count": 163,
       "evidence_counts": {
-        "official_fact": 45,
+        "official_fact": 155,
         "community_experience": 8
       },
       "files": [
@@ -504,6 +660,90 @@
             "community_experience": 2
           },
           "sha256": "97d70c1fabe78c8ff2e5a2ed1d02f3f1ede4cdc9269a9c1ac62f4d3c765b9285"
+        },
+        {
+          "path": "living-and-expat-ops/codex-ext-h.v1.json",
+          "pack_id": "codex-ext-h",
+          "domain": "living_and_expat_ops",
+          "generated_on": "2026-12-29",
+          "entry_count": 30,
+          "evidence_counts": {
+            "official_fact": 30,
+            "community_experience": 0
+          },
+          "sha256": "0cb0609dd4a7a6a4db1a2cc27ce7852deec647ac4fa0c697456338e155f5556b"
+        },
+        {
+          "path": "living-and-expat-ops/codex-stay-registration-and-reservations.v1.json",
+          "pack_id": "codex-stay-registration-and-reservations",
+          "domain": "living_and_expat_ops",
+          "generated_on": "2026-12-29",
+          "entry_count": 32,
+          "evidence_counts": {
+            "official_fact": 32,
+            "community_experience": 0
+          },
+          "sha256": "516ebd726718310ab5448f6b3da17ce242d0b2d974cb147c2bd0678d00d672c2"
+        },
+        {
+          "path": "living-and-expat-ops/codex-wave2-h.v1.json",
+          "pack_id": "codex-wave2-h",
+          "domain": "living_and_expat_ops",
+          "generated_on": "2026-12-29",
+          "entry_count": 18,
+          "evidence_counts": {
+            "official_fact": 18,
+            "community_experience": 0
+          },
+          "sha256": "62cab83676f2e90367d2a9ae9134e4ed273c207a7a2466fa0d118253adf9d52c"
+        },
+        {
+          "path": "living-and-expat-ops/codex-wave3-bjsh.v1.json",
+          "pack_id": "codex-wave3-bjsh",
+          "domain": "living_and_expat_ops",
+          "generated_on": "2026-12-30",
+          "entry_count": 5,
+          "evidence_counts": {
+            "official_fact": 5,
+            "community_experience": 0
+          },
+          "sha256": "9b316c937257de1195e81ca3f56768cc48af180a63913093155f3527a954f024"
+        },
+        {
+          "path": "living-and-expat-ops/codex-wave3-cdcq.v1.json",
+          "pack_id": "codex-wave3-cdcq",
+          "domain": "living_and_expat_ops",
+          "generated_on": "2026-12-30",
+          "entry_count": 5,
+          "evidence_counts": {
+            "official_fact": 5,
+            "community_experience": 0
+          },
+          "sha256": "6a45d64f68cf603e12a8c569135a9198d64bf2e1073a2d41b764d917f2378563"
+        },
+        {
+          "path": "living-and-expat-ops/codex-wave3-gzsz.v1.json",
+          "pack_id": "codex-wave3-gzsz",
+          "domain": "living_and_expat_ops",
+          "generated_on": "2026-12-30",
+          "entry_count": 4,
+          "evidence_counts": {
+            "official_fact": 4,
+            "community_experience": 0
+          },
+          "sha256": "90ef309215eb1ce0162467628c9279008b17e8c30fc8f00f97abee2e9001824f"
+        },
+        {
+          "path": "living-and-expat-ops/codex-wave3-h.v1.json",
+          "pack_id": "codex-wave3-h",
+          "domain": "living_and_expat_ops",
+          "generated_on": "2026-12-30",
+          "entry_count": 16,
+          "evidence_counts": {
+            "official_fact": 16,
+            "community_experience": 0
+          },
+          "sha256": "27e496eb071ffeb82bf95b2694dab2eed80dd2ed21053f563a551d911fe900aa"
         },
         {
           "path": "living-and-expat-ops/driving-pets-family-and-expat-admin.v1.json",
@@ -546,10 +786,10 @@
     {
       "domain_dir": "payments-tax-refund-and-shopping",
       "domain": "payments_tax_shopping",
-      "file_count": 4,
-      "entry_count": 47,
+      "file_count": 7,
+      "entry_count": 106,
       "evidence_counts": {
-        "official_fact": 43,
+        "official_fact": 102,
         "community_experience": 4
       },
       "files": [
@@ -564,6 +804,42 @@
             "community_experience": 1
           },
           "sha256": "7c937e979e4cbb5de29607ff142bd8636336c01d850836c6a6ed0e4caafffb04"
+        },
+        {
+          "path": "payments-tax-refund-and-shopping/codex-ext-s.v1.json",
+          "pack_id": "codex-ext-s",
+          "domain": "payments_tax_shopping",
+          "generated_on": "2026-12-29",
+          "entry_count": 25,
+          "evidence_counts": {
+            "official_fact": 25,
+            "community_experience": 0
+          },
+          "sha256": "a62dc7bdd7a6d9dcd4a5273847c8029f19a9f5d204b8abcd47833c43b4f202bb"
+        },
+        {
+          "path": "payments-tax-refund-and-shopping/codex-wave2-s.v1.json",
+          "pack_id": "codex-wave2-s",
+          "domain": "payments_tax_shopping",
+          "generated_on": "2026-12-29",
+          "entry_count": 18,
+          "evidence_counts": {
+            "official_fact": 18,
+            "community_experience": 0
+          },
+          "sha256": "6ec296215810352af728776b78fb772b2d46d9320ab5a07823c0675d5115e4fa"
+        },
+        {
+          "path": "payments-tax-refund-and-shopping/codex-wave3-s.v1.json",
+          "pack_id": "codex-wave3-s",
+          "domain": "payments_tax_shopping",
+          "generated_on": "2026-12-30",
+          "entry_count": 16,
+          "evidence_counts": {
+            "official_fact": 16,
+            "community_experience": 0
+          },
+          "sha256": "540c6af5be414d0d3a529250db69e1cb0c9289ffc186b1cf01292b71de8c18ab"
         },
         {
           "path": "payments-tax-refund-and-shopping/departure-tax-refund-instant-buy.v1.json",
@@ -606,13 +882,25 @@
     {
       "domain_dir": "policies-and-safety",
       "domain": "policies_safety",
-      "file_count": 4,
-      "entry_count": 57,
+      "file_count": 5,
+      "entry_count": 90,
       "evidence_counts": {
-        "official_fact": 48,
+        "official_fact": 81,
         "community_experience": 9
       },
       "files": [
+        {
+          "path": "policies-and-safety/codex-embassies-lost-passport-and-crisis-playbooks.v1.json",
+          "pack_id": "codex-embassies-lost-passport-and-crisis-playbooks",
+          "domain": "policies_safety",
+          "generated_on": "2026-12-29",
+          "entry_count": 33,
+          "evidence_counts": {
+            "official_fact": 33,
+            "community_experience": 0
+          },
+          "sha256": "b49084245d61a62e5b36ead8a3226916e73e1259f1223687a09d6cc69ef5806b"
+        },
         {
           "path": "policies-and-safety/customs-tax-refund-and-caac.v1.json",
           "pack_id": "kb05-customs-tax-refund-and-caac",
@@ -666,13 +954,73 @@
     {
       "domain_dir": "services-and-channels",
       "domain": "services_channels",
-      "file_count": 4,
-      "entry_count": 48,
+      "file_count": 9,
+      "entry_count": 178,
       "evidence_counts": {
-        "official_fact": 34,
-        "community_experience": 14
+        "official_fact": 162,
+        "community_experience": 16
       },
       "files": [
+        {
+          "path": "services-and-channels/codex-ext-r.v1.json",
+          "pack_id": "codex-ext-r",
+          "domain": "services_channels",
+          "generated_on": "2026-12-29",
+          "entry_count": 28,
+          "evidence_counts": {
+            "official_fact": 28,
+            "community_experience": 0
+          },
+          "sha256": "446b19f41fb859fb55c712453e8f93fc25613111f372e63ae494ba6722dbb05c"
+        },
+        {
+          "path": "services-and-channels/codex-luggage-laundry-and-on-trip-logistics.v1.json",
+          "pack_id": "codex-luggage-laundry-and-on-trip-logistics",
+          "domain": "services_channels",
+          "generated_on": "2026-12-29",
+          "entry_count": 36,
+          "evidence_counts": {
+            "official_fact": 34,
+            "community_experience": 2
+          },
+          "sha256": "a6e96841dc2033c39331ab7d2bf38c68a0c03d35eb3a8e1825bfa37cc21091ef"
+        },
+        {
+          "path": "services-and-channels/codex-visitor-apps-and-mini-programs.v1.json",
+          "pack_id": "codex-visitor-apps-and-mini-programs",
+          "domain": "services_channels",
+          "generated_on": "2026-12-29",
+          "entry_count": 32,
+          "evidence_counts": {
+            "official_fact": 32,
+            "community_experience": 0
+          },
+          "sha256": "d806a11c8503a018df0fe282ad6efae2043ac48741f4f38c2f6be2b3a08e361e"
+        },
+        {
+          "path": "services-and-channels/codex-wave2-r.v1.json",
+          "pack_id": "codex-wave2-r",
+          "domain": "services_channels",
+          "generated_on": "2026-12-29",
+          "entry_count": 18,
+          "evidence_counts": {
+            "official_fact": 18,
+            "community_experience": 0
+          },
+          "sha256": "465d2194660b2f4852e2b125088be86e14f35476f69a1eb515dcd9131b8e6229"
+        },
+        {
+          "path": "services-and-channels/codex-wave3-r.v1.json",
+          "pack_id": "codex-wave3-r",
+          "domain": "services_channels",
+          "generated_on": "2026-12-30",
+          "entry_count": 16,
+          "evidence_counts": {
+            "official_fact": 16,
+            "community_experience": 0
+          },
+          "sha256": "9f2d1ea51d655d5cc022d549dd76b3680654216b568c8bc3167e1765fa503b6f"
+        },
         {
           "path": "services-and-channels/connectivity-esim-sim-and-plus86.v1.json",
           "pack_id": "kb07-connectivity-esim-sim-and-plus86",
@@ -726,10 +1074,10 @@
     {
       "domain_dir": "sourcing-and-trade-fairs",
       "domain": "sourcing_and_trade_fairs",
-      "file_count": 4,
-      "entry_count": 46,
+      "file_count": 5,
+      "entry_count": 58,
       "evidence_counts": {
-        "official_fact": 39,
+        "official_fact": 51,
         "community_experience": 7
       },
       "files": [
@@ -744,6 +1092,18 @@
             "community_experience": 2
           },
           "sha256": "633eaf6e198fed7e7d7d905e818b24b6bc072d5878d84757e7d02eac31af3ff4"
+        },
+        {
+          "path": "sourcing-and-trade-fairs/codex-ext-s2.v1.json",
+          "pack_id": "codex-ext-s2",
+          "domain": "sourcing_and_trade_fairs",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 0
+          },
+          "sha256": "3b1df32b2b6e98d77200cab23b38699bd4324e397e3912c3ed4e30e23d591227"
         },
         {
           "path": "sourcing-and-trade-fairs/customs-samples-fapiao-and-payments.v1.json",
@@ -786,13 +1146,25 @@
     {
       "domain_dir": "transit-hubs-and-ports-240h",
       "domain": "transit_hubs_240h",
-      "file_count": 4,
-      "entry_count": 48,
+      "file_count": 5,
+      "entry_count": 60,
       "evidence_counts": {
-        "official_fact": 42,
+        "official_fact": 54,
         "community_experience": 6
       },
       "files": [
+        {
+          "path": "transit-hubs-and-ports-240h/codex-ext-x.v1.json",
+          "pack_id": "codex-ext-x",
+          "domain": "transit_hubs_240h",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 0
+          },
+          "sha256": "63f64fd5414a6e5df9921c23e5c0658b2a3baf9144765b3b5319802af01e4a5e"
+        },
         {
           "path": "transit-hubs-and-ports-240h/gba-hk-macau-crossings-and-ferries.v1.json",
           "pack_id": "kb29-gba-hk-macau-crossings-ferries",
@@ -846,10 +1218,10 @@
     {
       "domain_dir": "transport",
       "domain": "transport",
-      "file_count": 4,
-      "entry_count": 52,
+      "file_count": 7,
+      "entry_count": 110,
       "evidence_counts": {
-        "official_fact": 44,
+        "official_fact": 102,
         "community_experience": 8
       },
       "files": [
@@ -876,6 +1248,42 @@
             "community_experience": 1
           },
           "sha256": "384c099c5e8343c1057a3adc6aea5dd9e865e0c0499471a1dd206bb50326d2d7"
+        },
+        {
+          "path": "transport/codex-ext-t.v1.json",
+          "pack_id": "codex-ext-t",
+          "domain": "transport",
+          "generated_on": "2026-12-29",
+          "entry_count": 26,
+          "evidence_counts": {
+            "official_fact": 26,
+            "community_experience": 0
+          },
+          "sha256": "db85acae59a607a5e7d2ce7c8c7c46f4368b9d3aede6ea35f8e15fef566c8c56"
+        },
+        {
+          "path": "transport/codex-wave2-t.v1.json",
+          "pack_id": "codex-wave2-t",
+          "domain": "transport",
+          "generated_on": "2026-12-29",
+          "entry_count": 16,
+          "evidence_counts": {
+            "official_fact": 16,
+            "community_experience": 0
+          },
+          "sha256": "661ad3780e1f751d5eff5750ef432d253d0d055d621501945040d37c487fcdf9"
+        },
+        {
+          "path": "transport/codex-wave3-t.v1.json",
+          "pack_id": "codex-wave3-t",
+          "domain": "transport",
+          "generated_on": "2026-12-30",
+          "entry_count": 16,
+          "evidence_counts": {
+            "official_fact": 16,
+            "community_experience": 0
+          },
+          "sha256": "83850c4242be01888a31b7a9065ff815c0d78b75840ebf5138bd27291bae6d4f"
         },
         {
           "path": "transport/hsr-mega-stations-guide.v1.json",
@@ -906,10 +1314,10 @@
     {
       "domain_dir": "winter-ski-and-outdoor",
       "domain": "winter_ski_and_outdoor",
-      "file_count": 4,
-      "entry_count": 46,
+      "file_count": 5,
+      "entry_count": 58,
       "evidence_counts": {
-        "official_fact": 43,
+        "official_fact": 55,
         "community_experience": 3
       },
       "files": [
@@ -924,6 +1332,18 @@
             "community_experience": 1
           },
           "sha256": "426d7dea48a7af8b60aa5052aff7068699a3a5d2e19e5d35e2bde48beff1c8d1"
+        },
+        {
+          "path": "winter-ski-and-outdoor/codex-ext-r2.v1.json",
+          "pack_id": "codex-ext-r2",
+          "domain": "winter_ski_and_outdoor",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 0
+          },
+          "sha256": "e9a51591eb39b3b5dfae9939d3583aad5c60c9a76bebc78b1b3b8ca9f22eea89"
         },
         {
           "path": "winter-ski-and-outdoor/high-altitude-permits-and-outdoor-safety.v1.json",

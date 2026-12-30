@@ -1,0 +1,1543 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "codex-ext-a",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_a.booking_rules.palace-moat-route",
+      "domain": "booking_rules",
+      "subtopic": "wrong_gate",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "故宫走到东华门或西华门，怎么去午门？",
+      "title_en": "At Donghuamen or Xihuamen? Walk to the Meridian Gate",
+      "summary_zh": "故宫观众从南面的午门进入。东华门和神武门是出口，西华门平时供工作人员通行。只约故宫可走筒子河沿线，另约天安门广场时按故宫时段从广场周边安检口前往。",
+      "summary_en": "Enter the Forbidden City at Wumen, the Meridian Gate on the south side. Donghuamen and Shenwumen are exits. Xihuamen normally serves staff. This side route is for Palace Museum-only bookings. With both square and museum reservations, use the square security checkpoints for your museum slot.",
+      "applicability": {
+        "who": "已预约观众",
+        "when": "抵达侧门后、验票前",
+        "conditions": [
+          "仅预约北京故宫，常规开放日走侧门外路线"
+        ],
+        "limitations": [
+          "同约天安门广场和故宫时按故宫时段经广场周边安检口前往，临时管控听从现场指引。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在东华门沿东筒子河路走，在西华门沿西筒子河路走，找午门标志。",
+        "到午门出示预约所用证件原件。"
+      ],
+      "actionable_steps_en": [
+        "From Donghuamen follow East Tongzihe Road. From Xihuamen follow West Tongzihe Road. Look for 午门 (Wumen).",
+        "Show the original ID used for your booking at Wumen."
+      ],
+      "pitfalls_or_warnings": [
+        "同约天安门广场和故宫时按故宫时段经广场周边安检口前往，临时管控听从现场指引。"
+      ],
+      "structured_facts": {
+        "venue_zh": "故宫博物院",
+        "venue_en": "The Palace Museum (Forbidden City)",
+        "official_only": true,
+        "partner_links": false,
+        "entrance_zh": "午门",
+        "entrance_en": "Meridian Gate",
+        "exit_only": [
+          "东华门",
+          "神武门"
+        ],
+        "approach_by_gate": {
+          "东华门": "东筒子河路",
+          "西华门": "西筒子河路"
+        },
+        "dual_booking_approach": "天安门广场周边安检口"
+      },
+      "sources": [
+        {
+          "url": "https://www.dpm.org.cn/Visit.html?isappinstalled=0",
+          "publisher": "故宫博物院",
+          "tier": "S1",
+          "excerpt": "从东华门或西华门沿东、西筒子河路前行均可到达"
+        },
+        {
+          "url": "https://www.dpm.org.cn/subject_booking/",
+          "publisher": "故宫博物院",
+          "tier": "S1",
+          "excerpt": "午门为唯一参观入口。观众务必携带预约时使用的有效证件原件检票入院"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.palace-bag-transfer",
+      "domain": "booking_rules",
+      "subtopic": "baggage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "故宫带箱到午门，离开时到哪儿取？",
+      "title_en": "Where to collect a bag checked at the Forbidden City",
+      "summary_zh": "行李箱不能带进故宫。符合寄存条件、经安检收存并办理转运的行李，在午门交存，到北面的神武门领取。",
+      "summary_en": "Suitcases cannot go inside. For bags accepted after screening for gate-to-gate transfer, drop off at Wumen and collect at Shenwumen on the north side.",
+      "applicability": {
+        "who": "拖箱观众",
+        "when": "安检前及规划出口时",
+        "conditions": [
+          "仅适用于午门办理的转运行李"
+        ],
+        "limitations": [
+          "东华门可还语音导览器，不能据此认定能取转运行李。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在午门问箱子能否收存，取出贵重物品，确认取包点。",
+        "如已办转运，离院前按神武门方向走。走到东华门先问工作人员再出门。"
+      ],
+      "actionable_steps_en": [
+        "Ask at Wumen if staff can accept your case. Keep valuables with you and confirm the collection gate.",
+        "For a transferred bag head to Shenwumen. If at Donghuamen, ask staff before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "东华门可还语音导览器，不能据此认定能取转运行李。"
+      ],
+      "structured_facts": {
+        "venue_zh": "故宫博物院",
+        "venue_en": "The Palace Museum (Forbidden City)",
+        "official_only": true,
+        "partner_links": false,
+        "prohibited_inside": [
+          "行李箱"
+        ],
+        "transfer_dropoff": "午门",
+        "transfer_pickup": "神武门",
+        "acceptance": "安检及存包标准均须满足"
+      },
+      "sources": [
+        {
+          "url": "https://www.dpm.org.cn/singles_detail/259832.html",
+          "publisher": "故宫博物院",
+          "tier": "S1",
+          "excerpt": "晾衣杆、行李箱、逗猫杆"
+        },
+        {
+          "url": "https://young.dpm.org.cn/node/123",
+          "publisher": "故宫博物院青少网站",
+          "tier": "S1",
+          "excerpt": "午门（南门）为存包处，神武门（北门）为取包处"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.nmc-north-slot",
+      "domain": "booking_rules",
+      "subtopic": "entry_gate",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "国博在广场东侧，核验入口在北门",
+      "title_en": "National Museum of China entry is at the North Gate",
+      "summary_zh": "天安门广场东侧是国博所在位置。到馆后要找北门观众入口，在预约时段核验原件和预约成功信息。",
+      "summary_en": "The museum is east of Tian’anmen Square. Head to the North Gate visitor entrance for your reserved slot with your original booking ID and confirmation.",
+      "applicability": {
+        "who": "持有效预约的散客",
+        "when": "入馆前",
+        "conditions": [
+          "预约信息与本人证件一致"
+        ],
+        "limitations": [
+          "错过时段或证件不符无法核验，换队不能补救。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把会合地点写成“中国国家博物馆北门观众入口”。",
+        "拿出预约凭证和证件原件，有疑问到北门入口服务咨询台询问。"
+      ],
+      "actionable_steps_en": [
+        "Send your group 中国国家博物馆北门观众入口 (North Gate visitor entrance).",
+        "Have both documents ready. Ask at the North Gate information desk if unsure."
+      ],
+      "pitfalls_or_warnings": [
+        "错过时段或证件不符无法核验，换队不能补救。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国国家博物馆",
+        "venue_en": "National Museum of China",
+        "official_only": true,
+        "partner_links": false,
+        "entrance_zh": "北门观众参观入口",
+        "entrance_en": "North Gate",
+        "requirements": [
+          "预约证件原件",
+          "预约成功信息",
+          "预约时段内"
+        ],
+        "help_point": "北门入口服务咨询台"
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmuseum.cn/cg/",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "从北门观众参观入口有序排队核验入馆"
+        },
+        {
+          "url": "https://en.chnmuseum.cn/visit_692/admission_695/202508/t20250807_272333.html",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "original IDs used for the reservation along with the confirmation message"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.nmc-exterior-bag-desk",
+      "domain": "booking_rules",
+      "subtopic": "baggage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "国博拖箱先去北门外存包处",
+      "title_en": "Check suitcases outside the National Museum’s North Gate",
+      "summary_zh": "拉杆箱和行李箱须寄存。北门外有面向当日观众的收费存包处，进馆后的智能柜供临时存放随身物品。",
+      "summary_en": "Rolling cases and suitcases must be checked. The paid desk outside the North Gate serves that day’s visitors. Indoor lockers are for temporary storage of personal items.",
+      "applicability": {
+        "who": "携行李的当日观众",
+        "when": "进馆前",
+        "conditions": [
+          "中国国家博物馆北门外存包处"
+        ],
+        "limitations": [
+          "现金、首饰和易碎贵重物品不收存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "进核验队伍前先把箱子送到北门外存包处接受安检。",
+        "保管好手牌，取件时交给存包处前台。"
+      ],
+      "actionable_steps_en": [
+        "Take your case to the outside desk for screening before joining the admission queue.",
+        "Keep the claim token and present it at the counter for collection."
+      ],
+      "pitfalls_or_warnings": [
+        "现金、首饰和易碎贵重物品不收存。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国国家博物馆",
+        "venue_en": "National Museum of China",
+        "official_only": true,
+        "partner_links": false,
+        "bag_desk": "北门外",
+        "must_check": [
+          "拉杆箱",
+          "行李箱"
+        ],
+        "paid": true,
+        "claim_item": "存包手牌"
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmuseum.cn/cg/",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "北门外设有存包处"
+        },
+        {
+          "url": "https://www.chnmuseum.cn/cg/cgxz/gzcbxz/",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "观众携带的拉杆箱、行李箱及所有尺寸大于40厘米的包裹等物品须寄存"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.nmc-ancient-china-guide",
+      "domain": "booking_rules",
+      "subtopic": "meeting_point",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "国博“古代中国”分段讲解在哪儿等？",
+      "title_en": "Joining an Ancient China section tour at the National Museum",
+      "summary_zh": "“古代中国”分段公益讲解在展厅内对应单元标题处集合。其他公益讲解通常在相应展厅入口会合。",
+      "summary_en": "For a free tour of one section of Ancient China, meet inside by that section’s title sign. Other public tours meet at the relevant gallery entrance.",
+      "applicability": {
+        "who": "已预约入馆的公益讲解听众",
+        "when": "入馆后，场次开始前",
+        "conditions": [
+          "核对当天公益讲解表中的场次类型和单元"
+        ],
+        "limitations": [
+          "仅限公益讲解，语言和场次以当天安排为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查当日讲解表，分段场直接到对应标题牌找红马甲。",
+        "若讲解已开始但尚未结束，进展厅找不发耳机的红马甲跟听。"
+      ],
+      "actionable_steps_en": [
+        "Check the daily schedule. For a section tour look for a red vest at the unit title sign.",
+        "If the talk is underway, look inside the gallery for the red-vested guide who does not hand out headsets."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限公益讲解，语言和场次以当天安排为准。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国国家博物馆",
+        "venue_en": "National Museum of China",
+        "official_only": true,
+        "partner_links": false,
+        "tour": "古代中国分段式公益讲解",
+        "meet_at": "展厅内相应单元标题处",
+        "other_public_tours": "相应展厅入口",
+        "guide_marker": "红色马甲"
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmuseum.cn/cg/cjwt/202504/t20250429_271559.shtml",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "展厅内相应单元标题处"
+        },
+        {
+          "url": "https://www.chnmuseum.cn/fw/wzgbjww/shjj/",
+          "publisher": "中国国家博物馆",
+          "tier": "S1",
+          "excerpt": "表中为讲解开始时间"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.capital-museum-north",
+      "domain": "booking_rules",
+      "subtopic": "wrong_gate",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "首都博物馆复兴门馆址从北门登记",
+      "title_en": "Capital Museum on Fuxingmenwai Street uses the North Gate",
+      "summary_zh": "北京市西城区复兴门外大街16号的首都博物馆从北门登记入馆，地下一层东门已改为观众出口。",
+      "summary_en": "At the Capital Museum, 16 Fuxingmenwai Street in Xicheng, register at the North Gate. The east door on B1 is an exit.",
+      "applicability": {
+        "who": "到首博复兴门外大街馆址的观众",
+        "when": "常规开放日抵达时",
+        "conditions": [
+          "适用馆方自2025年12月20日起的公告"
+        ],
+        "limitations": [
+          "仅限该地址，不适用于北京大运河博物馆。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如果已到地下一层东门，请工作人员指路去北门。",
+        "拿出本人有效身份证件，按引导登记。"
+      ],
+      "actionable_steps_en": [
+        "If you are at the B1 east exit, ask for directions to 北门 (North Gate).",
+        "Have your valid ID ready and follow the registration instructions."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限该地址，不适用于北京大运河博物馆。"
+      ],
+      "structured_facts": {
+        "venue_zh": "首都博物馆",
+        "venue_en": "Capital Museum",
+        "official_only": true,
+        "partner_links": false,
+        "address_zh": "北京市西城区复兴门外大街16号",
+        "entry": "北门",
+        "exit": "地下一层东门",
+        "effective_from": "2025-12-20"
+      },
+      "sources": [
+        {
+          "url": "https://www.capitalmuseum.org.cn/news/6f5b571224214a1fa2c5019cea051080",
+          "publisher": "首都博物馆",
+          "tier": "S1",
+          "excerpt": "自北门有序登记入馆，地下一层东门调整为观众出口"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.shmuseum-east-level",
+      "domain": "booking_rules",
+      "subtopic": "wrong_gate",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上博东馆散客从丁香路一侧下到B1",
+      "title_en": "Shanghai Museum East individual entrance is on B1",
+      "summary_zh": "东馆普通散客走近丁香路的B1东门。靠世纪大道的1楼北门有预约团队和符合条件者的优先通道。",
+      "summary_en": "At Shanghai Museum East, individual visitors use the B1 East Gate near Dingxiang Road. The 1F North Gate near Century Avenue has lanes for booked groups and eligible priority visitors.",
+      "applicability": {
+        "who": "普通散客",
+        "when": "东馆常规入馆时",
+        "conditions": [
+          "未使用优先通道，非团队"
+        ],
+        "limitations": [
+          "数字馆、探索宫等互动空间另需预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若到了1楼北门，按散客指引转去B1东门。",
+        "带有效身份证件原件，先安检再验件。"
+      ],
+      "actionable_steps_en": [
+        "If you reach the 1F North Gate, follow signs for individual visitors to B1 东门.",
+        "Bring your original valid ID for verification after security."
+      ],
+      "pitfalls_or_warnings": [
+        "数字馆、探索宫等互动空间另需预约。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆东馆",
+        "venue_en": "Shanghai Museum East",
+        "official_only": true,
+        "partner_links": false,
+        "individual_entry": "B1东门（近丁香路）",
+        "booked_group_entry": "1楼北门（近世纪大道）",
+        "interactive_spaces_separate_reservation": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "从B1层东门（近丁香路）通过安检后刷证入馆"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.shmuseum-east-luggage",
+      "domain": "booking_rules",
+      "subtopic": "baggage",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上博东馆B1柜放不下箱子，去哪儿？",
+      "title_en": "Large bags at Shanghai Museum East go to 1F",
+      "summary_zh": "B1自助柜仅放小件。东馆1层有自助及人工寄存，可办理大件行李和衣帽寄存。",
+      "summary_en": "B1 lockers only take small items. Level 1 has staffed and self-service storage for coats and larger luggage.",
+      "applicability": {
+        "who": "带大件行李的东馆观众",
+        "when": "行李安检及寄存时",
+        "conditions": [
+          "仅适用于上海博物馆东馆"
+        ],
+        "limitations": [
+          "须先通过安检，寄存空间以现场为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告诉安检人员需要寄存大件，按指引接受检查。",
+        "通过安检后到1层人工寄存处，贵重物品随身保管。"
+      ],
+      "actionable_steps_en": [
+        "Tell security you need large-bag storage and have the bag screened.",
+        "Once cleared, go to the staffed counter on 1F. Keep valuables with you."
+      ],
+      "pitfalls_or_warnings": [
+        "须先通过安检，寄存空间以现场为准。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆东馆",
+        "venue_en": "Shanghai Museum East",
+        "official_only": true,
+        "partner_links": false,
+        "small_lockers": "B1",
+        "large_bag_service": "1层",
+        "staffed_counter": "1层",
+        "screening_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-east",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "B1为自助寄物柜，仅支持小件行李存放"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.shmuseum-square-south",
+      "domain": "booking_rules",
+      "subtopic": "entry_gate",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上博人民广场馆的入口在武胜路",
+      "title_en": "Use Wusheng Road for Shanghai Museum at People’s Square",
+      "summary_zh": "馆址写人民大道201号，入馆走武胜路南门。散客与预约团队在南门分流。",
+      "summary_en": "The postal address is 201 Renmin Avenue. The entrance is on Wusheng Road. Individuals and booked groups use different lanes at the South Gate.",
+      "applicability": {
+        "who": "已办妥参观手续的观众",
+        "when": "前往人民广场馆时",
+        "conditions": [
+          "凭证显示人民广场馆"
+        ],
+        "limitations": [
+          "东馆属于另一馆址，勿套用东馆B1入口指引。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "给司机看“上海博物馆人民广场馆武胜路南门”。",
+        "散客持有效证件原件走散客通道，已约团队去南门西侧团队通道。"
+      ],
+      "actionable_steps_en": [
+        "Show your driver 上海博物馆人民广场馆武胜路南门.",
+        "Individuals should take original ID to the individual lane. Booked groups use the lane on the west side of the South Gate."
+      ],
+      "pitfalls_or_warnings": [
+        "东馆属于另一馆址，勿套用东馆B1入口指引。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆人民广场馆",
+        "venue_en": "Shanghai Museum (People’s Square)",
+        "official_only": true,
+        "partner_links": false,
+        "address_zh": "人民大道201号",
+        "entry": "武胜路南门",
+        "group_lane": "南门西侧",
+        "branch_en": "People’s Square"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "上海市人民大道201号（从武胜路南门入馆）"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.panda-gate-shuttles",
+      "domain": "booking_rules",
+      "subtopic": "meeting_point",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "成都熊猫基地约在哪个门？两条地铁接驳不同",
+      "title_en": "Chengdu Panda Base shuttles serve different gates",
+      "summary_zh": "地铁3号线熊猫大道站A口接408到南门，军区总医院站B口附近接409到西门。两处都有游客中心。",
+      "summary_en": "On Metro Line 3, Panda Avenue Exit A connects to shuttle 408 for the South Gate. Near 军区总医院 (Military General Hospital) Exit B, shuttle 409 serves the West Gate. Both gates have visitor centers.",
+      "applicability": {
+        "who": "乘地铁接驳的同行游客",
+        "when": "上摆渡车前",
+        "conditions": [
+          "成都大熊猫繁育研究基地常规公交接驳"
+        ],
+        "limitations": [
+          "接驳调整看当日站牌，切勿只约“游客中心”。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先把会合点写全为南大门游客中心或西大门游客中心。",
+        "核对站名、出口和车号。若已分到两门，先互报所在门再重新约点。"
+      ],
+      "actionable_steps_en": [
+        "Agree on 南大门游客中心 (South) or 西大门游客中心 (West).",
+        "Match the station, exit and shuttle number. If separated, share your actual gate names before choosing where to regroup."
+      ],
+      "pitfalls_or_warnings": [
+        "接驳调整看当日站牌，切勿只约“游客中心”。"
+      ],
+      "structured_facts": {
+        "venue_zh": "成都大熊猫繁育研究基地",
+        "venue_en": "Chengdu Research Base of Giant Panda Breeding",
+        "official_only": true,
+        "partner_links": false,
+        "metro_line": "3",
+        "south_gate": {
+          "station": "熊猫大道",
+          "exit": "A",
+          "shuttle": "408"
+        },
+        "west_gate": {
+          "station": "军区总医院",
+          "exit": "B",
+          "shuttle": "409"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/cn/service/transit/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "从 A 口出站换乘 408路摆渡车直达基地南门"
+        },
+        {
+          "url": "https://www.panda.org.cn/cn/service/opentime/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "西、南大门游客中心"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.panda-after-hours-collection",
+      "domain": "booking_rules",
+      "subtopic": "baggage",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "成都熊猫基地取行李时游客中心已下班",
+      "title_en": "Collecting luggage after the Panda Base desk closes",
+      "summary_zh": "西、南大门游客中心提供寄存。工作人员下班后仍需取行李或归还便民设备，可向现场安保人员求助。",
+      "summary_en": "The West and South Gate visitor centers offer storage. If the desk has closed, ask on-site security for help collecting a bag or returning borrowed equipment.",
+      "applicability": {
+        "who": "已寄存或借用设备的游客",
+        "when": "离园前，游客中心人员已下班",
+        "conditions": [
+          "人在园区现场，知道经办游客中心"
+        ],
+        "limitations": [
+          "安保协助不保证即时取回或跨门转送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "存包时记下经办游客中心的门名和取件安排。",
+        "若柜台已关，向现场安保说明原寄存点和所需协助。"
+      ],
+      "actionable_steps_en": [
+        "Note the gate name and pickup instructions when leaving your bag.",
+        "If the desk is closed, tell on-site security which center took your bag and what you need."
+      ],
+      "pitfalls_or_warnings": [
+        "安保协助不保证即时取回或跨门转送。"
+      ],
+      "structured_facts": {
+        "venue_zh": "成都大熊猫繁育研究基地",
+        "venue_en": "Chengdu Research Base of Giant Panda Breeding",
+        "official_only": true,
+        "partner_links": false,
+        "service_points": [
+          "西大门游客中心",
+          "南大门游客中心"
+        ],
+        "after_desk_closure": "现场安保人员",
+        "assistance_for": [
+          "领取行李",
+          "退还便民设备"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/cn/service/opentime/",
+          "publisher": "成都大熊猫繁育研究基地",
+          "tier": "S1",
+          "excerpt": "如在游客中心工作人员下班后需要办理领取行李、退还便民设备等业务，可寻求现场安保人员协助处理"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.hubei-passport-scan",
+      "domain": "booking_rules",
+      "subtopic": "passport_check",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "湖北省博物馆用护照预约，检票时还要打开二维码",
+      "title_en": "Hubei Provincial Museum checks the booking QR code with your passport",
+      "summary_zh": "护照预约成功会生成二维码。检票时出示预约所用护照原件，由工作人员用手持设备扫码。",
+      "summary_en": "A passport booking generates a QR code. Present it with the original passport used to book so staff can scan the code with a handheld reader.",
+      "applicability": {
+        "who": "使用护照预约成功的散客",
+        "when": "预约时段核验时",
+        "conditions": [
+          "武汉湖北省博物馆，非居民身份证订单"
+        ],
+        "limitations": [
+          "北门用途在官方页面间有分歧，按当日公告和现场分流走。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开本人预约二维码，把同一本护照原件拿在手上。",
+        "若排到身份证闸机，向工作人员出示“护照预约，请问在哪里扫二维码？”"
+      ],
+      "actionable_steps_en": [
+        "Open your booking QR code and have the same physical passport ready.",
+        "If you reach an ID-card gate, show staff 护照预约，请问在哪里扫二维码？ (Where can staff scan my passport booking code?)"
+      ],
+      "pitfalls_or_warnings": [
+        "北门用途在官方页面间有分歧，按当日公告和现场分流走。"
+      ],
+      "structured_facts": {
+        "venue_zh": "湖北省博物馆",
+        "venue_en": "Hubei Provincial Museum",
+        "official_only": true,
+        "partner_links": false,
+        "document": "预约所用护照原件",
+        "qr_required": true,
+        "verification": "工作人员手持设备扫码"
+      },
+      "sources": [
+        {
+          "url": "https://www.hbww.org.cn/yyxz/p/9085.html",
+          "publisher": "湖北省博物馆",
+          "tier": "S1",
+          "excerpt": "凭预约证件（护照、港澳台通行证）原件通过手持设备刷二维码进馆"
+        },
+        {
+          "url": "https://m-www.hbww.org.cn/fuwu",
+          "publisher": "湖北省博物馆",
+          "tier": "S1",
+          "excerpt": "使用非身份证（护照、港澳台通行证）预约的观众，门票预约成功后会生成二维码"
+        }
+      ],
+      "conflicts": [
+        "官网预约须知列散客可经南北门，移动服务页列北门为出口。两页护照核验流程相同，本条不指定北门。"
+      ],
+      "needs_recheck_fields": [
+        "north_gate_access"
+      ]
+    },
+    {
+      "id": "cdx_a.booking_rules.zhengyangmen-two-towers",
+      "domain": "booking_rules",
+      "subtopic": "wrong_gate",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "正阳门城楼走西门，箭楼走北门",
+      "title_en": "Zhengyangmen Gate Tower or Archery Tower? Check the last two characters",
+      "summary_zh": "城楼（Gate Tower）入口在天安门广场南端的城楼西侧。箭楼（Archery Tower）入口在前门大街北端的箭楼北门。",
+      "summary_en": "For the Gate Tower (城楼), use its west entrance at the south end of Tian’anmen Square. The Archery Tower (箭楼) uses its north entrance at the north end of Qianmen Street.",
+      "applicability": {
+        "who": "持正阳门相关预约的观众",
+        "when": "到前门一带后",
+        "conditions": [
+          "先看预约全名，区分城楼与箭楼"
+        ],
+        "limitations": [
+          "不可把两处的入口、预约或安检要求混用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "城楼预约走广场安检，按指引去城楼西门，备好证件原件和预约凭证。",
+        "箭楼预约从前门东大街路南按标识绕到箭楼北门。走错时先向工作人员出示预约名称。"
+      ],
+      "actionable_steps_en": [
+        "For 城楼, clear square security and head to the west entrance with original ID and booking proof.",
+        "For 箭楼, follow signs from the south side of Qianmen East Street around to the north entrance. If unsure, show staff the booking name."
+      ],
+      "pitfalls_or_warnings": [
+        "不可把两处的入口、预约或安检要求混用。"
+      ],
+      "structured_facts": {
+        "venue_zh": "正阳门城楼",
+        "venue_en": "Zhengyangmen Gate Tower",
+        "official_only": true,
+        "partner_links": false,
+        "routes": [
+          {
+            "zh": "正阳门城楼",
+            "en": "Zhengyangmen Gate Tower",
+            "entrance": "广场安检后至城楼西门"
+          },
+          {
+            "zh": "正阳门箭楼",
+            "en": "Zhengyangmen Archery Tower",
+            "entrance": "前门大街北端箭楼北门"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html",
+          "publisher": "北京市人民政府门户网站（北京发布）",
+          "tier": "S1",
+          "excerpt": "行至天安门广场安检口进入广场，再行至正阳门城楼西侧入口处"
+        },
+        {
+          "url": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1729986/1729998/index.html",
+          "publisher": "北京市文物局（北京中轴线遗产保护中心）",
+          "tier": "S1",
+          "excerpt": "绕行至正阳门箭楼北门入口处"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.zhengyangmen-claim-before-exit",
+      "domain": "booking_rules",
+      "subtopic": "baggage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "正阳门城楼须先取包再离场",
+      "title_en": "Collect belongings before leaving Zhengyangmen Gate Tower",
+      "summary_zh": "包、食品、充电宝、云台、自拍杆和婴儿车等要寄存。出场后无法返回寄存处。",
+      "summary_en": "Bags, food, power banks, gimbals, selfie sticks and strollers must be checked. You cannot return to the storage desk after exiting.",
+      "applicability": {
+        "who": "携物登城楼的观众",
+        "when": "入场安检和离场前",
+        "conditions": [
+          "正阳门城楼开放日常规寄存"
+        ],
+        "limitations": [
+          "寄存停止受理时间早于服务结束，不能等出门后再取。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在安检处确认寄存点，存好指定物品。",
+        "看到出口先停下，核对随身清单并取回物品，再离开。"
+      ],
+      "actionable_steps_en": [
+        "Ask security for the storage desk and check the required items.",
+        "Before crossing the exit, check your list and collect everything."
+      ],
+      "pitfalls_or_warnings": [
+        "寄存停止受理时间早于服务结束，不能等出门后再取。"
+      ],
+      "structured_facts": {
+        "venue_zh": "正阳门城楼",
+        "venue_en": "Zhengyangmen Gate Tower",
+        "official_only": true,
+        "partner_links": false,
+        "must_check_examples": [
+          "包",
+          "食品",
+          "充电宝",
+          "云台",
+          "自拍杆",
+          "婴儿车"
+        ],
+        "return_to_desk_after_exit": false
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/renwen/zt/pwzz/zx/202607/t20260727_4791752.html",
+          "publisher": "北京市人民政府门户网站（北京发布）",
+          "tier": "S1",
+          "excerpt": "从出口离开场馆后，将无法回到寄存处"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.zhihua-tour-or-music",
+      "domain": "booking_rules",
+      "subtopic": "meeting_point",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "智化寺讲解与京音乐展演在不同地点",
+      "title_en": "Zhihua Temple talks and music have different meeting points",
+      "summary_zh": "志愿讲解在智化门前集合。听京音乐展演则去二进院。",
+      "summary_en": "Meet the volunteer guide in front of Zhihua Gate. The traditional Beijing music performance takes place in the second courtyard.",
+      "applicability": {
+        "who": "参加馆内活动的观众",
+        "when": "入馆后找活动地点时",
+        "conditions": [
+          "按恢复开馆公告的常规安排"
+        ],
+        "limitations": [
+          "临时活动可能调整场次和地点，先查馆方当日通知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "听讲解时向工作人员出示“请问智化门在哪儿？”",
+        "若在门前等演出，先确认当日场次，再去二进院。"
+      ],
+      "actionable_steps_en": [
+        "For the talk, show staff 请问智化门在哪儿？ (Where is Zhihua Gate?)",
+        "If waiting by the gate for music, confirm the performance is on and head to 二进院."
+      ],
+      "pitfalls_or_warnings": [
+        "临时活动可能调整场次和地点，先查馆方当日通知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京文博交流馆（智化寺）",
+        "venue_en": "Zhihua Temple",
+        "official_only": true,
+        "partner_links": false,
+        "volunteer_tour": "智化门前",
+        "music_performance": "二进院"
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261211_4984608.html",
+          "publisher": "智化寺（北京市人民政府门户网站）",
+          "tier": "S1",
+          "excerpt": "集合地点：智化门前。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.universal-pre-screening-lockers",
+      "domain": "booking_rules",
+      "subtopic": "baggage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球城市大道安检外哪里有柜子？",
+      "title_en": "Finding lockers before security at Universal CityWalk Beijing",
+      "summary_zh": "安检前有两处付费寄存柜，分别在地铁广场左侧和人行枢纽二层左侧。公园主入口附近另有园内柜。",
+      "summary_en": "Before security, paid lockers are on the left of Metro Plaza and on the left on level 2 of the pedestrian hub. Other lockers are inside the park near its main entrance.",
+      "applicability": {
+        "who": "尚未过安检的游客",
+        "when": "城市大道当日运营时段",
+        "conditions": [
+          "北京环球度假区，按实际到达方向找柜"
+        ],
+        "limitations": [
+          "柜子有大小限制，园内柜不适合解决安检前须寄存的问题。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "地铁到达先看地铁广场左侧，经人行枢纽则看二层左侧。",
+        "柜子装不下时，向工作人员询问人行枢纽一层或二层的行李寄存服务。"
+      ],
+      "actionable_steps_en": [
+        "From the metro look left at the plaza. At the pedestrian hub look left on level 2.",
+        "If the bag will not fit, ask for luggage service on level 1 or 2 of the pedestrian hub."
+      ],
+      "pitfalls_or_warnings": [
+        "柜子有大小限制，园内柜不适合解决安检前须寄存的问题。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京环球度假区",
+        "venue_en": "Universal Beijing Resort",
+        "official_only": true,
+        "partner_links": false,
+        "before_security": [
+          "地铁广场左侧",
+          "人行枢纽二层左侧"
+        ],
+        "staff_service_floors": [
+          1,
+          2
+        ],
+        "paid_lockers": true
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/service/jicunguidetiekou",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "位于安检区前，地铁广场的左侧"
+        },
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/contact/faq",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "位于安检区前，人行枢纽2楼的左侧"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.universal-wheel-rule",
+      "domain": "booking_rules",
+      "subtopic": "baggage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球小登机箱带轮也要寄存吗？",
+      "title_en": "Even small wheeled suitcases need storage at Universal Beijing",
+      "summary_zh": "带轮行李箱需要寄存。无轮普通箱、包或容器超过56 × 36 × 23厘米也须寄存。",
+      "summary_en": "Store wheeled suitcases regardless of size. Ordinary non-wheeled cases, bags and containers over 56 × 36 × 23 cm also require storage.",
+      "applicability": {
+        "who": "携带普通行李的游客",
+        "when": "到安检口前",
+        "conditions": [
+          "限北京环球度假区普通行李"
+        ],
+        "limitations": [
+          "无轮行李的尺寸标准不能套给拉杆箱，婴儿车和辅助设备另有规定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看是否带轮，无轮再核对三个尺寸。",
+        "需寄存时找寄存柜或行李寄存服务中心，例如城市大道游客服务大厅旁。"
+      ],
+      "actionable_steps_en": [
+        "Check for wheels first. For non-wheeled bags compare all three dimensions.",
+        "Use a locker or luggage service center if required. One center is beside the CityWalk guest services hall."
+      ],
+      "pitfalls_or_warnings": [
+        "无轮行李的尺寸标准不能套给拉杆箱，婴儿车和辅助设备另有规定。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京环球度假区",
+        "venue_en": "Universal Beijing Resort",
+        "official_only": true,
+        "partner_links": false,
+        "wheeled_suitcase_must_store": true,
+        "non_wheeled_limit_cm": [
+          56,
+          36,
+          23
+        ],
+        "service_point": "城市大道游客服务大厅旁"
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/contact/faq",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "不带轮的普通行李箱或包或容器，若尺寸超过56cm x 36cm x23cm"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.mutianyu-passport-reader",
+      "domain": "booking_rules",
+      "subtopic": "passport_check",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "慕田峪用护照买票，是否先换纸票？",
+      "title_en": "Passport entry at Mutianyu without exchanging a ticket",
+      "summary_zh": "按景区一日游指南，用护照实名购票的游客可直接刷护照入园，无需先换票。入园、乘车要出示护照原件。",
+      "summary_en": "The site’s day guide allows direct passport scanning for passport bookings. No ticket exchange is needed. Show the original passport for entry and boarding.",
+      "applicability": {
+        "who": "用护照实名购票的外籍游客",
+        "when": "入园检票及乘车时",
+        "conditions": [
+          "限慕田峪景区护照实名订单"
+        ],
+        "limitations": [
+          "刷证入园不代表已包含摆渡车或缆车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对订单中的景区名和已购项目，取出预约用护照。",
+        "到检票处刷护照，读证失败请现场人员核查订单。"
+      ],
+      "actionable_steps_en": [
+        "Check that the order says Mutianyu and confirm which rides it includes. Take out the passport used to book.",
+        "Scan your passport at the checkpoint. If the reader fails, ask staff to check the booking."
+      ],
+      "pitfalls_or_warnings": [
+        "刷证入园不代表已包含摆渡车或缆车。"
+      ],
+      "structured_facts": {
+        "venue_zh": "慕田峪长城",
+        "venue_en": "Mutianyu Great Wall",
+        "official_only": true,
+        "partner_links": false,
+        "passport_direct_scan": true,
+        "exchange_required": false,
+        "document": "护照原件"
+      },
+      "sources": [
+        {
+          "url": "https://en.mutianyugreatwall.com/pdf/one-day#page=5",
+          "publisher": "慕田峪长城景区英文官网",
+          "tier": "S1",
+          "excerpt": "持护照可直接刷证入园，无需换票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.mutianyu-north-split",
+      "domain": "booking_rules",
+      "subtopic": "meeting_point",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "慕田峪北检票口会合后，步道和缆车到不同敌楼",
+      "title_en": "Mutianyu’s north checkpoint leads to two different towers",
+      "summary_zh": "景区推荐线路中，北登城步道通往10号敌台，封闭式缆车上到14号敌楼。都说“北边上去”可能错过同行人。",
+      "summary_en": "From the north checkpoint, the suggested north walking route reaches Tower 10. The enclosed cable car reaches Tower 14. Agree on a tower before splitting up.",
+      "applicability": {
+        "who": "同行者分别步行、乘缆车的游客",
+        "when": "日间登城前",
+        "conditions": [
+          "按景区推荐线路，相关步道及缆车正常开放"
+        ],
+        "limitations": [
+          "不能把两个登城点当同一地点，临时关闭按现场指引。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先约在北检票口，确认步行或缆车路线。",
+        "若已分开，互报敌楼编号，按开放情况再约会合处。"
+      ],
+      "actionable_steps_en": [
+        "Meet at 北检票口 (North Checkpoint) and confirm how each person will go up.",
+        "If separated, exchange tower numbers and choose an accessible meeting point on an open route."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把两个登城点当同一地点，临时关闭按现场指引。"
+      ],
+      "structured_facts": {
+        "venue_zh": "慕田峪长城",
+        "venue_en": "Mutianyu Great Wall",
+        "official_only": true,
+        "partner_links": false,
+        "checkpoint": "北检票口",
+        "north_walk_tower": 10,
+        "enclosed_cable_car_tower": 14
+      },
+      "sources": [
+        {
+          "url": "https://en.mutianyugreatwall.com/pdf/one-day#page=5",
+          "publisher": "慕田峪长城景区英文官网",
+          "tier": "S1",
+          "excerpt": "北检票口-北登城步道至 10 号敌台"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.jiuzhai-passport-lane",
+      "domain": "booking_rules",
+      "subtopic": "passport_check",
+      "cities": [
+        "jiuzhaigou",
+        "aba"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "九寨沟护照专道能自助核验，失败再找人工",
+      "title_en": "Jiuzhaigou has passport self-check and staffed verification",
+      "summary_zh": "州政府公布景区已开通护照专属通道，可以自助核验，仍保留人工核验。",
+      "summary_en": "The prefecture reports a dedicated passport lane with self-service checks. Staff verification remains available.",
+      "applicability": {
+        "who": "持护照的已订票游客",
+        "when": "九寨沟景区入园核验时",
+        "conditions": [
+          "限景区检票，不含车站和其他景区"
+        ],
+        "limitations": [
+          "当日专道是否开放听从现场分流，不保证所有证件都能自动读取。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找“护照”通道，按设备提示核验。",
+        "设备无法读证时问“请问护照人工核验在哪里？”"
+      ],
+      "actionable_steps_en": [
+        "Look for the 护照 (passport) lane and follow the reader prompts.",
+        "If scanning fails, show staff 请问护照人工核验在哪里？ (Where is manual passport verification?)"
+      ],
+      "pitfalls_or_warnings": [
+        "当日专道是否开放听从现场分流，不保证所有证件都能自动读取。"
+      ],
+      "structured_facts": {
+        "venue_zh": "九寨沟风景名胜区",
+        "venue_en": "Jiuzhaigou Valley",
+        "official_only": true,
+        "partner_links": false,
+        "passport_dedicated_lane": true,
+        "passport_self_check": true,
+        "manual_verification_available": true,
+        "notice_date": "2026-10-27"
+      },
+      "sources": [
+        {
+          "url": "https://abazhou.gov.cn/abazhou/c101960/202610/93b4b258dbff4653ae44c708d259f40b.shtml",
+          "publisher": "阿坝藏族羌族自治州人民政府",
+          "tier": "S1",
+          "excerpt": "开通护照专属通行通道，实现护照自助核验入园并保留人工核验兜底"
+        }
+      ],
+      "conflicts": [
+        "已有预约资料侧重人工窗口。州政府2026-10-27明示自助与人工并存，不能要求所有旅客先换票。"
+      ],
+      "needs_recheck_fields": [
+        "passport_self_check"
+      ]
+    },
+    {
+      "id": "cdx_a.booking_rules.qingcheng-front-staffed",
+      "domain": "booking_rules",
+      "subtopic": "passport_check",
+      "cities": [
+        "chengdu",
+        "dujiangyan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "青城山前山护照检票与优惠手续分开办",
+      "title_en": "Passport lane and concession desk at Mount Qingcheng’s Front Mountain",
+      "summary_zh": "护照购票走人工通道检票。需办理优惠或免票手续的游客先带有效证件去综合服务窗口。",
+      "summary_en": "For a passport booking, use the staffed admission lane. Visitors who need a concession or waiver processed should take valid documentation to the comprehensive service window first.",
+      "applicability": {
+        "who": "前山护照订单游客及需办理优免手续者",
+        "when": "检票前",
+        "conditions": [
+          "订单或参观目的地为青城山前山"
+        ],
+        "limitations": [
+          "不延伸到后山。前山门票不含观光车、索道和渡船。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对“青城山前山”字样。涉及优惠先到综合服务窗口核实资格。",
+        "已办妥护照购票的游客找“人工通道”，出示对应证件。"
+      ],
+      "actionable_steps_en": [
+        "Check for 青城山前山. If claiming a concession, verify eligibility at 综合服务窗口.",
+        "For a completed passport booking look for 人工通道 (staffed lane) and present the matching document."
+      ],
+      "pitfalls_or_warnings": [
+        "不延伸到后山。前山门票不含观光车、索道和渡船。"
+      ],
+      "structured_facts": {
+        "venue_zh": "青城山前山景区",
+        "venue_en": "Mount Qingcheng (Front Mountain)",
+        "official_only": true,
+        "partner_links": false,
+        "section": "前山",
+        "passport_check_lane": "人工通道",
+        "concession_processing": "综合服务窗口",
+        "excluded": [
+          "观光车",
+          "索道",
+          "渡船"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.djy517.com/online.html?channelCode=mpyd",
+          "publisher": "青城山都江堰景区（都江堰市都江堰旅游商务有限责任公司）",
+          "tier": "S1",
+          "excerpt": "请选择护照或外国人居留证购票，通过人工通道检票入园"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.taishan-bus-direction",
+      "domain": "booking_rules",
+      "subtopic": "wrong_gate",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "泰山站坐3路，红门与天外村是两个方向",
+      "title_en": "Bus 3 from Taishan Station goes to two different trailheads",
+      "summary_zh": "从泰山站出发，3路一个方向到徒步起点红门，另一方向到乘旅游车上山的天外村。后者从天外村广场出发，经旅游车到中天门。",
+      "summary_en": "From Taishan Station one direction of bus 3 goes to Hongmen for hiking. The other leads to Tianwaicun Square for the mountain bus to Zhongtianmen.",
+      "applicability": {
+        "who": "从泰山站出发的游客",
+        "when": "上公交前或到错进山口时",
+        "conditions": [
+          "泰山站出发的3路指引，不是泰安高铁站"
+        ],
+        "limitations": [
+          "按预约进山口出行，二次入园也要匹配预约口和时段。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看预约进山口，再核对站牌终点是“红门”还是“天外村”。",
+        "若坐反，先向站务核实回到预约入口的走法，不要直接在另一口验票。"
+      ],
+      "actionable_steps_en": [
+        "Match your booked entrance to the bus destination 红门 (Hongmen) or 天外村 (Tianwaicun).",
+        "If you went the wrong way, ask for directions back to the booked entrance before attempting check-in."
+      ],
+      "pitfalls_or_warnings": [
+        "按预约进山口出行，二次入园也要匹配预约口和时段。"
+      ],
+      "structured_facts": {
+        "venue_zh": "泰山风景名胜区",
+        "venue_en": "Mount Tai",
+        "official_only": true,
+        "partner_links": false,
+        "origin": "泰山站",
+        "local_bus": "3",
+        "hiking_terminus": "红门",
+        "mountain_bus_start": "天外村广场",
+        "mountain_bus_destination": "中天门"
+      },
+      "sources": [
+        {
+          "url": "https://tsgw.taian.gov.cn/art/2026/1/21/art_363479_10320191.html",
+          "publisher": "泰山风景名胜区管理委员会",
+          "tier": "S1",
+          "excerpt": "一个方向的终点站是红门（徒步登山起点），另一个方向的终点站是天外村（乘坐旅游车上山）"
+        },
+        {
+          "url": "https://tsgw.taian.gov.cn/art/2025/4/7/art_77180_5653044.html",
+          "publisher": "泰山风景名胜区管理委员会",
+          "tier": "S1",
+          "excerpt": "预约成功后须按预约时段和进山口检票进山"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.namoc-checked-parcels",
+      "domain": "booking_rules",
+      "subtopic": "baggage",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "中国美术馆用护照进馆，包裹在哪里寄存？",
+      "title_en": "Passport check and parcel storage at the National Art Museum of China",
+      "summary_zh": "用护照预约的观众在预约通道出示证件原件，安检入馆后去展厅前台寄存包裹，贵重物品自行保管。",
+      "summary_en": "For passport bookings use the reservation lane with the original passport. After security, leave parcels at the exhibition hall front desk and keep valuables with you.",
+      "applicability": {
+        "who": "使用护照预约的国外观众",
+        "when": "中国美术馆入场时",
+        "conditions": [
+          "已成功预约，携带包裹"
+        ],
+        "limitations": [
+          "须当日17时前取走，展览临时变更按馆方通知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先取出预约护照，凭原件核验并过安检。",
+        "到展厅前台办寄存，记好位置，当日17时前回来领取。"
+      ],
+      "actionable_steps_en": [
+        "Take out the original passport used for booking before the ID and security checks.",
+        "Check parcels at the gallery front desk. Note the location and return before 17:00 the same day."
+      ],
+      "pitfalls_or_warnings": [
+        "须当日17时前取走，展览临时变更按馆方通知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "中国美术馆",
+        "venue_en": "National Art Museum of China",
+        "official_only": true,
+        "partner_links": false,
+        "document": "预约护照原件",
+        "storage_after_security": true,
+        "storage_desk": "展厅前台",
+        "collect_before_local": "17:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.namoc.cn/namoc/cglx/dl.shtml",
+          "publisher": "中国美术馆",
+          "tier": "S1",
+          "excerpt": "安检进馆后，请将随身携带包裹寄存在展厅前台"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a.booking_rules.shmuseum-east-english-bronze",
+      "domain": "booking_rules",
+      "subtopic": "venue_disambiguation",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上博英文青铜讲解在哪个馆？",
+      "title_en": "Which Shanghai Museum hosts the English bronze tour?",
+      "summary_zh": "馆方人工讲解页列出的英文讲解在东馆青铜馆。讲解费不含门票，服务台位置图见同页。",
+      "summary_en": "The museum lists its English guided tour at the Bronze Gallery in Shanghai Museum East. Admission is separate. The guide service page includes a desk map.",
+      "applicability": {
+        "who": "已订或准备参加东馆英文人工讲解的游客",
+        "when": "确定目的馆及集合点前",
+        "conditions": [
+          "仅限馆方列出的英文青铜馆人工讲解"
+        ],
+        "limitations": [
+          "展厅是讲解内容所在处，实际集合点按预约通知。不能据此推断其他展厅有英文场。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单是否写“东馆”和“青铜馆”，不要前往人民广场馆。",
+        "按预约通知集合。位置不清可看官网“东馆人工讲解服务台位置”图，到服务台询问。"
+      ],
+      "actionable_steps_en": [
+        "Check for 东馆 (East) and 青铜馆 (Bronze Gallery) before travelling. Avoid the People’s Square location.",
+        "Follow the meeting instructions in your confirmation. If unclear, use the desk map on the official guide page to ask staff."
+      ],
+      "pitfalls_or_warnings": [
+        "展厅是讲解内容所在处，实际集合点按预约通知。不能据此推断其他展厅有英文场。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆东馆",
+        "venue_en": "Shanghai Museum East",
+        "official_only": true,
+        "partner_links": false,
+        "language": "en",
+        "service": "人工讲解",
+        "gallery": "东馆青铜馆",
+        "includes_admission": false,
+        "desk_map_label": "东馆人工讲解服务台位置"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/guide",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "以及青铜馆英文讲解服务"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

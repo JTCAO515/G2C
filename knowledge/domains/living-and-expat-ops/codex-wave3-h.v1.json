@@ -1,0 +1,1162 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave3-h",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_h4.living_and_expat_ops.nb-park-hyatt-dongqian-overnight-hold",
+      "domain": "living_and_expat_ops",
+      "subtopic": "overnight_hold",
+      "cities": [
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "宁波柏悦酒店｜怎样确认跨午夜整夜留房",
+      "title_en": "Park Hyatt Ningbo Resort and Spa — Securing an overnight room hold",
+      "summary_zh": "本店前台全天值守，可以午夜后办理入住。酒店要求深夜抵达者提前告知预计到店时间，并明确会保留房间整晚。入住时需交押金，可用银行卡、移动支付或现金。 入住前或退房后可在礼宾部免费存包，取件要出示寄存凭证。",
+      "summary_en": "The 24-hour desk accepts post-midnight arrivals. Notify the hotel of your expected arrival time in advance and it says it will hold your room all night. A deposit is due at check-in by bank card, mobile payment or cash. Concierge storage is free before check-in or after checkout. Keep the receipt for collection.",
+      "applicability": {
+        "who": "夜航或晚班车抵达的住客",
+        "when": "预计跨午夜时，出发前联系",
+        "conditions": [
+          "预订须覆盖实际抵达的那一晚，提前报当地到店时间。"
+        ],
+        "limitations": [
+          "次日正常入住从 15:00 开始，整夜留房不等于提前一天进房。官网未给出押金释放时限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把订单房晚、抵达日期和时间一起报给酒店，索取留房回复。",
+        "询问押金金额和退回方式，备好可用支付手段。"
+      ],
+      "actionable_steps_en": [
+        "Send the booked night and local arrival date and time together. Get confirmation of the hold.",
+        "Ask about the deposit amount and return process. A booking starting at 3 pm later that day does not establish overnight access."
+      ],
+      "pitfalls_or_warnings": [
+        "次日正常入住从 15:00 开始，整夜留房不等于提前一天进房。官网未给出押金释放时限。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_nb_park_hyatt_dongqian",
+        "name_zh": "宁波柏悦酒店",
+        "name_en": "Park Hyatt Ningbo Resort and Spa",
+        "scope": "property",
+        "front_desk_24h": true,
+        "after_midnight_checkin": true,
+        "overnight_hold_condition": "notify estimated arrival time in advance",
+        "standard_check_in": "15:00",
+        "deposit_required": true,
+        "deposit_methods": [
+          "bank card",
+          "mobile payment",
+          "cash"
+        ],
+        "concierge_storage_before_after": "free",
+        "storage_receipt_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/en-US/ninph-park-hyatt-ningbo-resort-and-spa/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "晚到需预告抵达时间，酒店整夜保留房间。前台全天接待，入住押金可用卡、移动支付或现金。 入住前后礼宾部免费存包，凭单取件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "front_desk_24h",
+        "after_midnight_checkin",
+        "overnight_hold_condition",
+        "standard_check_in",
+        "deposit_required",
+        "deposit_methods",
+        "concierge_storage_before_after",
+        "storage_receipt_required"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.hf-grand-hyatt-midnight-notice",
+      "domain": "living_and_expat_ops",
+      "subtopic": "midnight_notice",
+      "cities": [
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "合肥君悦酒店｜夜里抵达要打哪个电话",
+      "title_en": "Grand Hyatt Hefei — Where to report an arrival after midnight",
+      "summary_zh": "酒店要求预计午夜后抵达的住客提前致电 +86 551 62821234。未成年人须有成人陪同。入住前与退房后可寄存行李。",
+      "summary_en": "For arrival after midnight the hotel asks for advance notice by phone at +86 551 62821234. Minors need an adult companion. Luggage storage is available before check-in and after checkout.",
+      "applicability": {
+        "who": "跨午夜抵达或与未成年人同行的住客",
+        "when": "预计抵达日期改变时",
+        "conditions": [
+          "按合肥当地时间告知本店，未成年人有成人陪同。"
+        ],
+        "limitations": [
+          "通知要求没有承诺房间自动保留，提前进房取决于空房。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "致电报预订姓名、房晚与抵达时刻，问清是否保留该晚客房。",
+        "若属于当天提前抵达，另问能否先寄放行李。"
+      ],
+      "actionable_steps_en": [
+        "Call with the booking name, reserved night and local arrival time. Confirm that the room will be held.",
+        "For an early arrival, ask for bag storage while waiting for an available room."
+      ],
+      "pitfalls_or_warnings": [
+        "通知要求没有承诺房间自动保留，提前进房取决于空房。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hf_grand_hyatt",
+        "name_zh": "合肥君悦酒店",
+        "name_en": "Grand Hyatt Hefei",
+        "scope": "property",
+        "post_midnight_notice": "call in advance",
+        "hotel_phone": "+86 551 62821234",
+        "adult_required_for_minors": true,
+        "storage_before_and_after_stay": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/grand-hyatt/en-US/hfegh-grand-hyatt-hefei/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "午夜后到店请提前致电所列号码，未成年人由成人陪同，入住前后可存行李。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "post_midnight_notice",
+        "hotel_phone",
+        "adult_required_for_minors",
+        "storage_before_and_after_stay"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.qd-hyatt-regency-late-checkin",
+      "domain": "living_and_expat_ops",
+      "subtopic": "late_checkin",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "青岛鲁商凯悦酒店｜午夜后入住与清早寄存怎样区分",
+      "title_en": "Hyatt Regency Qingdao — Late check-in versus early bag drop",
+      "summary_zh": "本店说明前台全天值守，午夜后仍可办理已订房晚的入住。正常入住从 14:00 开始，退房截至 12:00，入住前和退房后均可存包。酒店不提供机场班车。",
+      "summary_en": "The hotel confirms post-midnight check-in at its 24-hour desk. Standard check-in begins at 2 pm and checkout is by noon. Bags can be stored before and after the stay. There is no hotel airport shuttle.",
+      "applicability": {
+        "who": "夜航或清晨从机场抵达的住客",
+        "when": "选房晚和安排机场交通时",
+        "conditions": [
+          "核对预订覆盖的夜晚及抵达日期。"
+        ],
+        "limitations": [
+          "夜间可办手续不表示当天 14:00 开始的订单能在凌晨进房，寄存费用未核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "订好机场到店交通，向酒店确认实际到店时对应哪一晚。",
+        "若房晚尚未开始，先确认可否寄存及领取时间。"
+      ],
+      "actionable_steps_en": [
+        "Arrange your own airport transfer and confirm which night covers your arrival.",
+        "If the stay has not started, ask about storage and collection instead of counting on immediate room access."
+      ],
+      "pitfalls_or_warnings": [
+        "夜间可办手续不表示当天 14:00 开始的订单能在凌晨进房，寄存费用未核实。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_qd_hyatt_regency",
+        "name_zh": "青岛鲁商凯悦酒店",
+        "name_en": "Hyatt Regency Qingdao",
+        "scope": "property",
+        "front_desk_24h": true,
+        "after_midnight_checkin": true,
+        "standard_check_in": "14:00",
+        "standard_check_out": "12:00",
+        "storage_before_and_after_stay": true,
+        "airport_shuttle": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/qinhr-hyatt-regency-qingdao/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "问答确认过午夜仍能入住，下午两点起住、中午退房，可在入住前后存包，不设机场班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "front_desk_24h",
+        "after_midnight_checkin",
+        "standard_check_in",
+        "standard_check_out",
+        "storage_before_and_after_stay",
+        "airport_shuttle"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.lz-hyatt-regency-family-after-midnight",
+      "domain": "living_and_expat_ops",
+      "subtopic": "family_after_midnight",
+      "cities": [
+        "lanzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "兰州凯悦酒店｜夜到带孩子入住，哪些用品要申请",
+      "title_en": "Hyatt Regency Lanzhou — Arriving late with children and requesting baby supplies",
+      "summary_zh": "酒店确认前台全天可办午夜后入住。未成年人须由成人陪同，婴儿床和儿童高脚椅可免费申请。二楼 Market Café 内的儿童活动区须由家长或监护人看护。",
+      "summary_en": "The 24-hour desk accepts arrivals after midnight. Minors must have an adult with them. Baby cots and high chairs are complimentary on request. A parent or guardian must supervise children in the play area inside Market Café on level 2.",
+      "applicability": {
+        "who": "带孩子跨午夜抵达的家庭",
+        "when": "行前安排房晚和婴儿用品时",
+        "conditions": [
+          "已订对应房晚，办理入住者须年满 18 岁。"
+        ],
+        "limitations": [
+          "可申请不等于有库存，儿童活动区不提供替代家长的看护。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报实际抵达日期与孩子年龄，请酒店确认当晚留房和婴儿床。",
+        "另问高脚椅在哪领取，去活动区时安排家长全程陪同。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the booked night, arrival date and cot request with the hotel. An adult aged at least 18 must check in.",
+        "Ask where to obtain a high chair and plan for a parent to stay in the play area."
+      ],
+      "pitfalls_or_warnings": [
+        "可申请不等于有库存，儿童活动区不提供替代家长的看护。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_lz_hyatt_regency",
+        "name_zh": "兰州凯悦酒店",
+        "name_en": "Hyatt Regency Lanzhou",
+        "scope": "property",
+        "front_desk_24h": true,
+        "after_midnight_checkin": true,
+        "min_check_in_age": 18,
+        "adult_required_for_minors": true,
+        "complimentary_on_request": [
+          "baby cot",
+          "high chair"
+        ],
+        "play_area": "Market Café, level 2",
+        "guardian_supervision": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/lhwrl-hyatt-regency-lanzhou/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "分店说明可在午夜后办理，未成年人须成人陪同。婴儿床和高脚椅按需免费提供，二楼活动区须监护。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "front_desk_24h",
+        "after_midnight_checkin",
+        "min_check_in_age",
+        "adult_required_for_minors",
+        "complimentary_on_request",
+        "play_area",
+        "guardian_supervision"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.hrb-shangri-la-airport-pickup",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_pickup",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "哈尔滨香格里拉｜太平机场接机至少提前几天订",
+      "title_en": "Shangri-La Harbin — How early to book a Taiping Airport pickup",
+      "summary_zh": "酒店要求至少提前两天预订礼宾车接机。在线预订时提供航班详情及预计抵达时间，也可致电 +86 451 8485 8888 转 6408。",
+      "summary_en": "Reserve the hotel limousine at least two days ahead. Provide flight details and estimated arrival time when booking online or call +86 451 8485 8888 extension 6408.",
+      "applicability": {
+        "who": "需预订哈尔滨太平机场接机的住客",
+        "when": "至少提前两天",
+        "conditions": [
+          "适用于友谊路这家香格里拉的礼宾车接机。"
+        ],
+        "limitations": [
+          "机场巴士与酒店礼宾车分列，不能将巴士票价套给专车，接机也不包含留房确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提供航班、时间、人数及行李量，请酒店确认车型和总价。",
+        "问清见面地点，跨午夜时另确认房晚。"
+      ],
+      "actionable_steps_en": [
+        "Give flight, arrival time, passenger count and bag count. Confirm vehicle and total fare.",
+        "Verify the meeting point and confirm the room hold separately for a late arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "机场巴士与酒店礼宾车分列，不能将巴士票价套给专车，接机也不包含留房确认。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hrb_shangri_la",
+        "name_zh": "哈尔滨香格里拉",
+        "name_en": "Shangri-La Harbin",
+        "scope": "property",
+        "service": "hotel limousine pickup",
+        "advance_days_min": 2,
+        "online_booking_details": [
+          "flight",
+          "estimated arrival time"
+        ],
+        "phone": "+86 451 8485 8888",
+        "extension": "6408"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/harbin/shangrila/about/map-directions/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "酒店礼宾车须至少提前两天订，网上填航班和预计抵达时间，电话可转 6408。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service",
+        "advance_days_min",
+        "online_booking_details",
+        "phone",
+        "extension"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.nj-shangrila-gulou-group-pickup",
+      "domain": "living_and_expat_ops",
+      "subtopic": "group_pickup",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "南京香格里拉｜家庭或多人接机怎样提前预约",
+      "title_en": "Shangri-La Nanjing — Arranging airport transport for a group",
+      "summary_zh": "禄口机场礼宾车或团队接送可在网上预订时至少提前一天提交航班及预计抵达时间。也可直接联系 +86 25 8630 8888 或 nanjing@shangri-la.com。",
+      "summary_en": "For a limousine or group transfer from Lukou Airport, submit flight details and estimated arrival time online at least one day ahead. Alternatively, contact +86 25 8630 8888 or nanjing@shangri-la.com.",
+      "applicability": {
+        "who": "带孩子或多人一起到店的住客",
+        "when": "在线安排车辆至少提前一天",
+        "conditions": [
+          "仅适用南京香格里拉的礼宾车和团队交通。"
+        ],
+        "limitations": [
+          "直接联系不保证当天派车，未核实座位数、儿童座椅或免费接送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "列出各航班和预计到达时间，说明同行人数及所需儿童座椅。",
+        "请酒店书面确认车辆数量、费用和集合点。"
+      ],
+      "actionable_steps_en": [
+        "List flights, arrival times, group size and any child seat needs.",
+        "Get the number of vehicles, charges and meeting point confirmed. Same-day dispatch is not guaranteed."
+      ],
+      "pitfalls_or_warnings": [
+        "直接联系不保证当天派车，未核实座位数、儿童座椅或免费接送。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_nj_shangrila_gulou",
+        "name_zh": "南京香格里拉",
+        "name_en": "Shangri-La Nanjing",
+        "scope": "property",
+        "services": [
+          "limousine",
+          "group transfer"
+        ],
+        "online_notice_days_min": 1,
+        "phone": "+86 25 8630 8888",
+        "email": "nanjing@shangri-la.com"
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/nanjing/shangrila/about/map-directions/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "交通页列明专车及团体用车网上预约提前一天，附航班与预计到达时间，另提供分店电话和邮箱。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "services",
+        "online_notice_days_min",
+        "phone",
+        "email"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.sy-ritz-carlton-yalong-airport-shuttle",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_shuttle",
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "金茂三亚亚龙湾丽思卡尔顿酒店｜机场班车是否和免税店班车一样免费",
+      "title_en": "The Ritz-Carlton Sanya, Yalong Bay — Airport versus duty-free mall shuttle",
+      "summary_zh": "凤凰机场班车须预约，官网列单程 550 元、往返 1,100 元，预约电话 +86 898 8858 6021。另有前往三亚免税店的免费班车。",
+      "summary_en": "The Phoenix Airport shuttle requires a reservation. The hotel lists CNY 550 one way or CNY 1,100 return. Call +86 898 8858 6021. A separate shuttle to the Sanya duty-free mall is complimentary.",
+      "applicability": {
+        "who": "从三亚凤凰机场到亚龙湾的家庭",
+        "when": "比较接机报价时",
+        "conditions": [
+          "价格仅对应官网机场接驳栏目。"
+        ],
+        "limitations": [
+          "页面未说明按人还是按车计价，不能按人数直接推算总价或套用购物班车待遇。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "电话说明航班、人数和行李量，核实计价单位及总费用。",
+        "获得预约确认后再按约定时间和地点候车。"
+      ],
+      "actionable_steps_en": [
+        "Call with the flight, passenger count and luggage quantity. Check whether rates apply per person or per vehicle and confirm the total.",
+        "Obtain a confirmed pickup time and meeting point before relying on the shuttle."
+      ],
+      "pitfalls_or_warnings": [
+        "页面未说明按人还是按车计价，不能按人数直接推算总价或套用购物班车待遇。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sy_ritz_carlton_yalong",
+        "name_zh": "金茂三亚亚龙湾丽思卡尔顿酒店",
+        "name_en": "The Ritz-Carlton Sanya, Yalong Bay",
+        "scope": "property",
+        "airport": "SYX",
+        "reservation_required": true,
+        "listed_one_way_cny": 550,
+        "listed_return_cny": 1100,
+        "reservation_phone": "+86 898 8858 6021",
+        "mall_shuttle_complimentary": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ritzcarlton.com/en/hotels/syxrz-the-ritz-carlton-sanya-yalong-bay/overview/",
+          "publisher": "The Ritz-Carlton",
+          "tier": "S1",
+          "excerpt": "凤凰机场接驳列单程 550 元、往返 1100 元，须提前预约。免税店班车另列免费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport",
+        "reservation_required",
+        "listed_one_way_cny",
+        "listed_return_cny",
+        "reservation_phone",
+        "mall_shuttle_complimentary"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.xa-hilton-city-wall-child-breakfast",
+      "domain": "living_and_expat_ops",
+      "subtopic": "child_breakfast",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "西安城墙希尔顿酒店｜孩子满六岁或十二岁后早餐怎样计费",
+      "title_en": "Hilton Xi'an City Wall — Breakfast pricing at ages six and twelve",
+      "summary_zh": "0–5 岁儿童早餐免费，6–11 岁半价，满 12 岁按成人餐价计。分店列有婴儿床，额外加床可能收费且需确认，不提供儿童看护。",
+      "summary_en": "Breakfast is free for ages 0–5 and half price for ages 6–11. Guests aged 12 and up pay adult meal rates. Cribs are listed. Extra beds may be available for a fee. Childcare is unavailable.",
+      "applicability": {
+        "who": "带不同年龄孩子的家庭",
+        "when": "比较含早房价和加床费用时",
+        "conditions": [
+          "仅适用于西安城墙希尔顿酒店家庭政策，儿童年龄按实际用餐情况向酒店确认。"
+        ],
+        "limitations": [
+          "餐费优惠不保证免费加床，婴儿床库存须另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "列出每位孩子年龄，核对房价已含早餐人数后再问补差。",
+        "说明要婴儿床还是加床，请酒店确认库存和费用。"
+      ],
+      "actionable_steps_en": [
+        "Give each child’s age and check how many breakfasts the rate covers before asking about supplements.",
+        "Specify a crib or extra bed and confirm availability and cost."
+      ],
+      "pitfalls_or_warnings": [
+        "餐费优惠不保证免费加床，婴儿床库存须另核。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xa_hilton_city_wall",
+        "name_zh": "西安城墙希尔顿酒店",
+        "name_en": "Hilton Xi'an City Wall",
+        "scope": "property",
+        "breakfast_discount_percent_by_age": {
+          "0-5": 100,
+          "6-11": 50,
+          "12+": 0
+        },
+        "cribs_listed": true,
+        "extra_bed": "subject to availability and fee",
+        "childcare_available": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hilton.com/en/hotels/xiyhihi-hilton-xian-city-wall/hotel-info/",
+          "publisher": "Hilton",
+          "tier": "S1",
+          "excerpt": "家庭政策列三档儿童餐费，另说明可能有收费加床。儿童服务栏有婴儿床，无看护。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "breakfast_discount_percent_by_age",
+        "cribs_listed",
+        "extra_bed",
+        "childcare_available"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.wh-marco-polo-deposit-release",
+      "domain": "living_and_expat_ops",
+      "subtopic": "deposit_release",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "武汉马哥孛罗酒店｜加床费用和退房后仍显示的预授权怎样核对",
+      "title_en": "Marco Polo Wuhan — Checking extra-bed charges and a lingering card hold",
+      "summary_zh": "本店可提前申请婴儿床，1 米 × 1.9 米的加床另收费。前台全天值守。酒店在退房时立即解除预授权，账户何时反映取决于银行。",
+      "summary_en": "Request a baby cot in advance. A 1 × 1.9 m extra bed costs extra. The desk is staffed 24 hours. The hotel releases a pre-authorised deposit at checkout, but the bank determines when the change appears in your account.",
+      "applicability": {
+        "who": "加床入住或退房后仍见冻结额度的住客",
+        "when": "预订床位、跨夜抵达及结账时",
+        "conditions": [
+          "仅指武汉马哥孛罗的加床和预授权押金，银行入账进度单独核实。"
+        ],
+        "limitations": [
+          "全天值守不等于自动留房，立即解除不承诺银行即时恢复额度。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向预订部确认加床价格及晚到留房，未满 18 岁须由父母或法定监护人陪同。",
+        "结账时把实际加床费和预授权分开核对，保留账单。如仍显示冻结，凭解除记录向银行查询。"
+      ],
+      "actionable_steps_en": [
+        "Confirm extra-bed charges and the room hold. Guests under 18 must stay with a parent or legal guardian.",
+        "Separate the bed charge from the hold on the final bill. Keep the folio and ask your bank about any remaining hold using the hotel’s release confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "全天值守不等于自动留房，立即解除不承诺银行即时恢复额度。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_wh_marco_polo",
+        "name_zh": "武汉马哥孛罗酒店",
+        "name_en": "Marco Polo Wuhan",
+        "scope": "property",
+        "extra_bed_m": [
+          1,
+          1.9
+        ],
+        "extra_bed_surcharge": true,
+        "crib_request": "in advance",
+        "front_desk_24h": true,
+        "parent_or_legal_guardian_required_under": 18,
+        "preauthorisation_release": "immediate at checkout by hotel",
+        "account_update": "bank processing time"
+      },
+      "sources": [
+        {
+          "url": "https://www.marcopolohotels.com/en/marco-polo-wuhan/faqs/rooms-and-suites",
+          "publisher": "Marco Polo Hotels",
+          "tier": "S1",
+          "excerpt": "客房问答列加床长宽、额外收费及预订部确认方式，婴儿床须事先提出。"
+        },
+        {
+          "url": "https://www.marcopolohotels.com/en/marco-polo-wuhan/faqs/pricing-and-payment",
+          "publisher": "Marco Polo Hotels",
+          "tier": "S1",
+          "excerpt": "付款问答说明退房即由酒店解除预授权，账户显示时间取决于银行处理。"
+        },
+        {
+          "url": "https://www.marcopolohotels.com/en/marco-polo-wuhan/faqs/concierge-and-special-requests",
+          "publisher": "Marco Polo Hotels",
+          "tier": "S1",
+          "excerpt": "客务团队和前台每周七天、每天二十四小时提供协助。"
+        },
+        {
+          "url": "https://www.marcopolohotels.com/en/marco-polo-wuhan/faqs/policies",
+          "publisher": "Marco Polo Hotels",
+          "tier": "S1",
+          "excerpt": "未满十八岁办理入住和住宿均须由父母或法定监护人陪同。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "extra_bed_m",
+        "extra_bed_surcharge",
+        "crib_request",
+        "front_desk_24h",
+        "parent_or_legal_guardian_required_under",
+        "preauthorisation_release",
+        "account_update"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.wh-fairmont-family-capacity",
+      "domain": "living_and_expat_ops",
+      "subtopic": "family_capacity",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "武汉泛海费尔蒙酒店｜费尔蒙无烟大床房加床后能否住四人",
+      "title_en": "Fairmont Wuhan — Can an extra bed make the Fairmont King a room for four",
+      "summary_zh": "Fairmont King Non Smoking 最多入住 3 人，配 1 张特大床。官网分别列出可申请儿童加床、成人加床和婴儿床。",
+      "summary_en": "The Fairmont King Non Smoking has one king bed and a three-person maximum. A child extra bed, adult extra bed or crib can be requested.",
+      "applicability": {
+        "who": "想用一间大床房安排全家的住客",
+        "when": "选择武汉泛海费尔蒙房型时",
+        "conditions": [
+          "人数上限和床型仅针对 Fairmont King Non Smoking。"
+        ],
+        "limitations": [
+          "加床申请不会自动增加人数上限，未公布婴儿是否另计或各项收费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "列出所有成人、儿童和婴儿，请酒店按实际人数确认房型。",
+        "超过三人时先询问其他房型或分房，再安排加床。"
+      ],
+      "actionable_steps_en": [
+        "Give the hotel the full party count, including infants, and confirm occupancy.",
+        "For more than three people, ask about a larger room type or separate rooms before arranging beds."
+      ],
+      "pitfalls_or_warnings": [
+        "加床申请不会自动增加人数上限，未公布婴儿是否另计或各项收费。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_wh_fairmont",
+        "name_zh": "武汉泛海费尔蒙酒店",
+        "name_en": "Fairmont Wuhan",
+        "scope": "property",
+        "room_type": "Fairmont King Non Smoking",
+        "king_beds": 1,
+        "max_guests": 3,
+        "on_request": [
+          "child extra bed",
+          "adult extra bed",
+          "crib"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://all.accor.com/hotel/A7Z9/index.en.shtml",
+          "publisher": "Accor",
+          "tier": "S1",
+          "excerpt": "雅高房型栏列一张特大床、最多三人，成人加床、儿童加床及婴儿床可申请。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "room_type",
+        "king_beds",
+        "max_guests",
+        "on_request"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.hk-eaton-hk-deposit-by-method",
+      "domain": "living_and_expat_ops",
+      "subtopic": "deposit_by_method",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港逸东酒店｜现金和信用卡押金何时退回",
+      "title_en": "Eaton HK — Cash versus credit card deposit returns",
+      "summary_zh": "每间每晚押金 500 港元，每间整个住宿期上限 2,000 港元。无额外消费或损坏时，现金押金在退房时以现金全退。信用卡押金预计退房后约 14 个工作日退回账户。",
+      "summary_en": "The deposit is HKD 500 per room per night, capped at HKD 2,000 per room per stay. With no incidental charges or damage, cash deposits are returned in full at checkout. Credit card refunds take approximately 14 working days after checkout.",
+      "applicability": {
+        "who": "在香港逸东连续住多晚或预订多间房的家庭",
+        "when": "选择现金或信用卡交押金前",
+        "conditions": [
+          "只适用香港逸东，按每间房计算上限，币种为港元。"
+        ],
+        "limitations": [
+          "14 个工作日是估计时间。产生杂费或损坏时须按实际结算核对，不能承诺全退。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐间按晚数核算押金，入住时核对支付方式和收据。",
+        "退房时核实扣项，现金当场点收，刷卡保留退款记录。"
+      ],
+      "actionable_steps_en": [
+        "Calculate the deposit for each room separately and keep the receipt.",
+        "Review deductions at checkout. Count any cash returned or keep the card refund record."
+      ],
+      "pitfalls_or_warnings": [
+        "14 个工作日是估计时间。产生杂费或损坏时须按实际结算核对，不能承诺全退。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hk_eaton_hk",
+        "name_zh": "香港逸东酒店",
+        "name_en": "Eaton HK",
+        "scope": "property",
+        "currency": "HKD",
+        "per_room_per_night": 500,
+        "per_room_per_stay_cap": 2000,
+        "cash_full_refund_condition": "no incidentals or damage",
+        "cash_refund_at": "checkout",
+        "credit_card_estimated_working_days": 14
+      },
+      "sources": [
+        {
+          "url": "https://www.eatonworkshop.com/en-us/hong-kong/amenities-services/",
+          "publisher": "Eaton HK",
+          "tier": "S1",
+          "excerpt": "酒店押金条款写明每间每晚五百港元、每间全程封顶两千，现金无扣项退房即退，信用卡预计约十四个工作日。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "currency",
+        "per_room_per_night",
+        "per_room_per_stay_cap",
+        "cash_full_refund_condition",
+        "cash_refund_at",
+        "credit_card_estimated_working_days"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.bs-park-hyatt-cbs-child-beds-and-transfer",
+      "domain": "living_and_expat_ops",
+      "subtopic": "child_beds_and_transfer",
+      "cities": [
+        "baishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "长白山柏悦酒店｜儿童床怎么订，机场和西站接驳有何不同",
+      "title_en": "Park Hyatt Changbaishan — Children’s beds and different airport and station pickup rules",
+      "summary_zh": "未满 18 个月可提前申请免费婴儿床，未满 12 岁可申请约 1 米 × 1.95 米加床，均视库存和房况而定。无床围栏。住客机场直达拼车每人免费接送各一次，长白山西站定班车无需预约。",
+      "summary_en": "Free cribs for children under 18 months require advance booking. Extra beds of about 1 × 1.95 m are offered for children under 12. Both depend on stock and room availability. Bed rails are unavailable. Each guest gets one free shared nonstop airport pickup and drop-off. The scheduled Changbaishan West Station bus needs no reservation.",
+      "applicability": {
+        "who": "带婴儿或儿童到长白山度假的住客",
+        "when": "订房和确定航班或车次时",
+        "conditions": [
+          "限长白山柏悦住客，接送条件按机场和西站分别适用。"
+        ],
+        "limitations": [
+          "加床费用须向前台核实，机场拼车不等于包车，西站免预约不代表全天运行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先报孩子月龄、人数与房型，核实床位和费用。",
+        "机场接送在预订时提供电话和航班，或至少提前一天拨 0439-6981234 转礼宾部。西站出站后按现场指引找定班车。"
+      ],
+      "actionable_steps_en": [
+        "Give ages, guest count and room type to confirm beds and any charges.",
+        "For airport service, give a phone number and flight at booking or call 0439-6981234 for the concierge at least one day ahead. For the station bus, follow signs after exiting."
+      ],
+      "pitfalls_or_warnings": [
+        "加床费用须向前台核实，机场拼车不等于包车，西站免预约不代表全天运行。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_bs_park_hyatt_cbs",
+        "name_zh": "长白山柏悦酒店",
+        "name_en": "Park Hyatt Changbaishan",
+        "scope": "property",
+        "crib_free_under_months": 18,
+        "crib_advance_booking": true,
+        "extra_bed_under_years": 12,
+        "approx_extra_bed_m": [
+          1,
+          1.95
+        ],
+        "bed_rails": false,
+        "airport_transfer": "shared nonstop",
+        "free_airport_rides_per_guest": {
+          "pickup": 1,
+          "dropoff": 1
+        },
+        "airport_phone_booking_days_min": 1,
+        "concierge_via": "0439-6981234",
+        "west_station_scheduled_shuttle_reservation_required": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/en-US/nbsph-park-hyatt-changbaishan/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "分店问答分别列婴儿床及加床年龄、尺寸、库存与床栏限制，机场免费拼车须预订，西站定班车不用预订。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "crib_free_under_months",
+        "crib_advance_booking",
+        "extra_bed_under_years",
+        "approx_extra_bed_m",
+        "bed_rails",
+        "airport_transfer",
+        "free_airport_rides_per_guest",
+        "airport_phone_booking_days_min",
+        "concierge_via",
+        "west_station_scheduled_shuttle_reservation_required"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.sy-atlantis-sanya-child-without-extra-bed",
+      "domain": "living_and_expat_ops",
+      "subtopic": "child_without_extra_bed",
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "三亚·亚特兰蒂斯｜未满十二岁与父母同住，哪些条件下免房费",
+      "title_en": "Atlantis Sanya — When children under twelve stay free with parents",
+      "summary_zh": "按 2026–2027 客房条款，0–11 岁儿童和父母同房、不加床且不超过房型人数上限，可免费同住，并可在 Kaleidoscope 或 Saffron 享用免费早餐。第三位成人的附加费不含加床费。",
+      "summary_en": "Under the 2026–2027 room terms, children aged 0–11 stay free when sharing with parents without an extra bed and within room capacity. Breakfast is included for them at Kaleidoscope or Saffron. The third-adult supplement does not cover an extra bed.",
+      "applicability": {
+        "who": "比较家庭房、同床和加床的住客",
+        "when": "订房前确认实际同行人数时",
+        "conditions": [
+          "限适用本店 2026–2027 客房条款的预订，儿童与父母同住。"
+        ],
+        "limitations": [
+          "不能把免费同住当作免费加床，也不能将网页中只标 2026 年的加床报价用于 2027 年。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "给酒店完整人数和儿童年龄，先按房型核对容量。",
+        "需要加床时另问所订日期、床型是否允许及费用，并把第三位成人费用单独列出。"
+      ],
+      "actionable_steps_en": [
+        "Give all guest counts and child ages to verify room capacity.",
+        "If a bed is needed, check eligibility and rates for your specific dates separately from the third-adult supplement. Do not carry 2026 prices into 2027."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把免费同住当作免费加床，也不能将网页中只标 2026 年的加床报价用于 2027 年。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sy_atlantis_sanya",
+        "name_zh": "三亚·亚特兰蒂斯",
+        "name_en": "Atlantis Sanya",
+        "scope": "property",
+        "terms_years": [
+          2026,
+          2027
+        ],
+        "child_stay_free_age_inclusive": [
+          0,
+          11
+        ],
+        "conditions": [
+          "with parents",
+          "no extra bed",
+          "within room capacity"
+        ],
+        "child_breakfast_venues": [
+          "Kaleidoscope",
+          "Saffron"
+        ],
+        "third_adult_charge_includes_extra_bed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.atlantissanya.com/terms-property",
+          "publisher": "Atlantis Sanya",
+          "tier": "S1",
+          "excerpt": "客房条款限定未满十二岁同房且不加床和不超员，指定餐厅早餐免费。第三位成人费用与加床费分开。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "terms_years",
+        "child_stay_free_age_inclusive",
+        "conditions",
+        "child_breakfast_venues",
+        "third_adult_charge_includes_extra_bed"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.cs-grand-hyatt-late-family-departure",
+      "domain": "living_and_expat_ops",
+      "subtopic": "late_family_departure",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "长沙君悦酒店｜过午夜才到，旺日能否顺延退房",
+      "title_en": "Grand Hyatt Changsha — Does a late arrival extend checkout on peak dates",
+      "summary_zh": "酒店确认全天前台可为午夜后抵达的住客办理入住。正常 15:00 起入住、12:00 前退房，高峰日期不提供延迟退房。可在退房后存包，婴儿床和高脚椅可免费申请。",
+      "summary_en": "The 24-hour desk confirms check-in after midnight. Regular hours are check-in from 3 pm and checkout by noon. Late checkout is unavailable on peak dates. Bags can be stored after checkout, and complimentary cribs and high chairs are available on request.",
+      "applicability": {
+        "who": "深夜抵达、次日仍有安排的家庭",
+        "when": "确定房晚和离店时间前",
+        "conditions": [
+          "预订覆盖深夜抵达的房晚，未成年人须由成人陪同。"
+        ],
+        "limitations": [
+          "晚到不自动延长房晚，高峰日期和婴儿用品库存需向酒店确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告知具体到店日期及时间，请酒店确认留房和所需用品。",
+        "先核对是否属于高峰日，按中午退房安排寄取行李。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the reserved night, arrival time and baby supplies with the hotel. Minors need an accompanying adult.",
+        "Ask whether the date is a peak date and arrange storage around noon checkout."
+      ],
+      "pitfalls_or_warnings": [
+        "晚到不自动延长房晚，高峰日期和婴儿用品库存需向酒店确认。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cs_grand_hyatt",
+        "name_zh": "长沙君悦酒店",
+        "name_en": "Grand Hyatt Changsha",
+        "scope": "property",
+        "front_desk_24h": true,
+        "after_midnight_checkin": true,
+        "standard_check_in": "15:00",
+        "standard_check_out": "12:00",
+        "peak_date_late_checkout": false,
+        "post_checkout_storage": true,
+        "complimentary_on_request": [
+          "crib",
+          "high chair"
+        ],
+        "adult_required_for_minors": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/grand-hyatt/en-US/csxgh-grand-hyatt-changsha/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "前台全天接待午夜后入住，正常退房为中午，旺日无延退。分店提供退房后行李寄存及按需免费婴儿用品。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "front_desk_24h",
+        "after_midnight_checkin",
+        "standard_check_in",
+        "standard_check_out",
+        "peak_date_late_checkout",
+        "post_checkout_storage",
+        "complimentary_on_request",
+        "adult_required_for_minors"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.hk-grand-hyatt-hong-kong-guarantee-card",
+      "domain": "living_and_expat_ops",
+      "subtopic": "guarantee_card",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "香港君悦酒店｜担保卡不在身边，入住前要核实什么",
+      "title_en": "Grand Hyatt Hong Kong — What to check if you will not have the guarantee card",
+      "summary_zh": "香港君悦要求入住时出示有效带照片证件及预订担保所用信用卡，并另收杂费押金。前台全天值守，入住前和退房后可在礼宾台免费寄存行李。",
+      "summary_en": "Grand Hyatt Hong Kong asks for valid photo ID and the credit card used to guarantee the reservation. An incidental deposit is due at check-in. The desk is staffed 24 hours and the concierge stores bags free before check-in or after checkout.",
+      "applicability": {
+        "who": "由家人担保预订或深夜到港的旅客",
+        "when": "订房人、担保卡持有人与到店人可能不同时",
+        "conditions": [
+          "限香港君悦，未满 18 岁须由父母或监护人陪同。"
+        ],
+        "limitations": [
+          "未核实能否换卡担保，全天值守也不证明无需确认房晚即可入住。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若持卡人不同行，出发前向酒店确认所需手续及押金安排。",
+        "核对实际抵达的房晚，随身带好证件和担保卡。同行未成年人应由父母或监护人陪同。"
+      ],
+      "actionable_steps_en": [
+        "If the cardholder will not travel, confirm requirements and deposit arrangements directly before departure.",
+        "Verify the reserved night and carry your ID and guarantee card. Under-18s must be with a parent or guardian."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实能否换卡担保，全天值守也不证明无需确认房晚即可入住。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hk_grand_hyatt_hong_kong",
+        "name_zh": "香港君悦酒店",
+        "name_en": "Grand Hyatt Hong Kong",
+        "scope": "property",
+        "photo_id_required": true,
+        "guarantee_card_requested": true,
+        "incidentals_deposit_required": true,
+        "front_desk_24h": true,
+        "free_concierge_storage_before_after": true,
+        "parent_or_guardian_required_under": 18
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/grand-hyatt/en-US/hkggh-grand-hyatt-hong-kong/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "分店入住清单列带照证件、担保信用卡和杂费押金。未成年人须有父母或监护人陪同，礼宾台入住前后免费存包。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "photo_id_required",
+        "guarantee_card_requested",
+        "incidentals_deposit_required",
+        "front_desk_24h",
+        "free_concierge_storage_before_after",
+        "parent_or_guardian_required_under"
+      ]
+    },
+    {
+      "id": "cdx_h4.living_and_expat_ops.mo-venetian-macao-family-bunk-suite",
+      "domain": "living_and_expat_ops",
+      "subtopic": "family_bunk_suite",
+      "cities": [
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "澳门威尼斯人｜哪种套房自带儿童上下铺",
+      "title_en": "The Venetian Macao — Which suite has a children’s bunk bed",
+      "summary_zh": "Famiglia Suite 配一张特大床和一组儿童上下铺，儿童活动区另有电视。该房型页面还列有儿童洗漱用品、连通房选项和免费行李寄存。",
+      "summary_en": "The Famiglia Suite has a king bed and a children’s bunk bed, with a separate TV in the play area. The suite page also lists children’s toiletries, a connecting-room option and free luggage storage.",
+      "applicability": {
+        "who": "希望父母和孩子分床或另接一间房的家庭",
+        "when": "选房和安排行李时",
+        "conditions": [
+          "仅指澳门威尼斯人 Famiglia Suite。"
+        ],
+        "limitations": [
+          "床位配置不代表任意年龄或人数均可入住，未确认跨夜寄存或连通房库存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对订单英文房型，说明孩子年龄并请酒店确认上下铺适用条件及总人数。",
+        "如要连通房，先取得确认，同时核实行李寄存和领取时段。"
+      ],
+      "actionable_steps_en": [
+        "Check the suite name and give the children’s ages. Confirm bunk restrictions and maximum occupancy.",
+        "Request confirmation of any connecting room and verify luggage drop-off and collection hours."
+      ],
+      "pitfalls_or_warnings": [
+        "床位配置不代表任意年龄或人数均可入住，未确认跨夜寄存或连通房库存。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_mo_venetian_macao",
+        "name_zh": "澳门威尼斯人",
+        "name_en": "The Venetian Macao",
+        "scope": "property",
+        "suite": "Famiglia Suite",
+        "king_beds": 1,
+        "child_bunk_bed_units": 1,
+        "play_area_separate_tv": true,
+        "children_toiletries": true,
+        "connecting_room_option": true,
+        "free_luggage_storage": true
+      },
+      "sources": [
+        {
+          "url": "https://www.venetianmacao.com/hotel/famiglia.html",
+          "publisher": "The Venetian Macao",
+          "tier": "S1",
+          "excerpt": "该套房列一张特大床、儿童上下铺、独立电视和儿童用品，另列连通房与免费行李寄存。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "suite",
+        "king_beds",
+        "child_bunk_bed_units",
+        "play_area_separate_tv",
+        "children_toiletries",
+        "connecting_room_option",
+        "free_luggage_storage"
+      ]
+    }
+  ]
+}

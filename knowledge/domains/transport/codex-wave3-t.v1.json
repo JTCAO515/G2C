@@ -1,0 +1,1138 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "codex-wave3-t",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_t4.transport.beijing-main-north-entrance",
+      "domain": "transport",
+      "subtopic": "rail_passport_entry",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京站的北侧入口和北京北站是一回事吗",
+      "title_en": "Beijing Railway Station’s north entrance or Beijing North?",
+      "summary_zh": "票面写“北京”时，北京站的进站口在站楼正北侧。北京北站（Beijingbei）在西直门，是另一座车站。北京站指引要求持机器无法识别的护照到人工通道做实名核验。",
+      "summary_en": "For a ticket marked 北京 (Beijing Railway Station), the entrance is on the north side of the building. Beijing North (北京北, Beijingbei) is a different station at Xizhimen. If your passport cannot be read, use staffed identity verification at Beijing Railway Station.",
+      "applicability": {
+        "who": "持护照从北京站出发的人",
+        "when": "定位车站或自助识别失败时",
+        "conditions": [
+          "订单出发站为北京，使用护照购票"
+        ],
+        "limitations": [
+          "北侧指入口方位。行程单不能代替购票证件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把订单上的“北京”给司机看，目的地选北京站。",
+        "到站楼北侧，带购票所用有效护照原件去人工实名核验通道。"
+      ],
+      "actionable_steps_en": [
+        "Show the driver 北京站 and check the destination against your booking.",
+        "At the north entrance take the original valid passport used to book to the staffed ID lane. An itinerary alone will not work."
+      ],
+      "pitfalls_or_warnings": [
+        "北侧指入口方位。行程单不能代替购票证件。"
+      ],
+      "structured_facts": {
+        "station": "北京站",
+        "station_en": "Beijing Railway Station",
+        "entry_side": "北",
+        "passport_if_unreadable": "人工实名验证通道",
+        "distinct_station": "北京北站（西直门）"
+      },
+      "sources": [
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjzdq/bjzzqyd/202009/t20200907_1999131.html",
+          "publisher": "北京市重点站区管理委员会",
+          "tier": "S1",
+          "excerpt": "北京站入口位于站楼北侧，非自动可识别证件须持购票原件人工验证。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/easyliving/202412/t20241211_3963022.html",
+          "publisher": "北京市政府英文网",
+          "tier": "S1",
+          "excerpt": "市政府英文站将Beijingbei定位在西直门枢纽。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "entry_side",
+        "passport_if_unreadable"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.chaoyang-two-passport-checks",
+      "domain": "transport",
+      "subtopic": "rail_passport_entry",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京朝阳站进了候车厅，为什么还要出示护照",
+      "title_en": "Beijing Chaoyang, keep your passport handy after entering",
+      "summary_zh": "北京朝阳站外宾指引分两步。入口先由工作人员核对护照，候车后再到本车次检票口的人工通道核票。指引照片里的 6B 是示例。",
+      "summary_en": "At Beijing Chaoyang, staff can check your passport at the entrance ID desk. Later, present it again in the staffed lane at your train’s boarding gate. Gate 6B in the guide is an example.",
+      "applicability": {
+        "who": "从北京朝阳站乘车的护照旅客",
+        "when": "已购票准备进站或已过安检时",
+        "conditions": [
+          "车票出发站为北京朝阳"
+        ],
+        "limitations": [
+          "通过实名核验仍需按车次检票，不能照示例图片固定找 6B。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在身份验证台出示购票护照，过安检后把护照放在随手可取处。",
+        "用车次查当日检票口，开始检票后把护照交给该口工作人员核验。"
+      ],
+      "actionable_steps_en": [
+        "Present the booking passport at the ID desk and keep it accessible after security.",
+        "Find the gate by train number on the live board and show the passport to staff there when boarding starts."
+      ],
+      "pitfalls_or_warnings": [
+        "通过实名核验仍需按车次检票，不能照示例图片固定找 6B。"
+      ],
+      "structured_facts": {
+        "station": "北京朝阳站",
+        "station_en": "Beijing Chaoyang",
+        "sequence": [
+          "身份验证台",
+          "按车次到人工检票通道"
+        ],
+        "gate_assignment": "按车次动态查询"
+      },
+      "sources": [
+        {
+          "url": "https://wb.beijing.gov.cn/en/center_for_international_exchanges/information/202406/t20240604_3704058.html",
+          "publisher": "北京市人民政府外事办公室",
+          "tier": "S1",
+          "excerpt": "外事办实拍分别演示身份验证台和列车人工检票，6B仅为示例。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "sequence",
+        "gate_assignment"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.beijingbei-or-qinghe",
+      "domain": "transport",
+      "subtopic": "rail_cross_station",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "京张高铁票写 Beijingbei 还是 Qinghe，在哪下地铁",
+      "title_en": "Beijingbei or Qinghe, where should I leave the subway?",
+      "summary_zh": "北京北站和清河站都办理京张高铁业务。Beijingbei 也写作 Beijing North，在西直门枢纽。Qinghe 指清河站。地铁 13 号线能接两站，仅凭线路号无法选站。",
+      "summary_en": "Both stations serve the Beijing–Zhangjiakou railway. Beijingbei (Beijing North, 北京北) is at Xizhimen. Qinghe (清河) has its own hub. Subway line 13 serves both.",
+      "applicability": {
+        "who": "搭京张方向列车或在两站间换车的人",
+        "when": "选地铁下车站或核对两段订单时",
+        "conditions": [
+          "票面写北京北或清河"
+        ],
+        "limitations": [
+          "同条走廊不代表所订车次在两站都可上车。换站须重算进站时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "票面是北京北，在西直门下地铁，找 A 口方向的北京北站指引，前往负一层入口。",
+        "票面是清河，按清河站换乘。若两段站名不同，可查 13 号线连接，另留安检检票时间。"
+      ],
+      "actionable_steps_en": [
+        "For Beijing North, get off at Xizhimen. Follow exit A signs for the Beijing North entrance on B1.",
+        "For Qinghe, transfer at Qinghe. If the two tickets name different stations, check line 13 and allow time for security and boarding."
+      ],
+      "pitfalls_or_warnings": [
+        "同条走廊不代表所订车次在两站都可上车。换站须重算进站时间。"
+      ],
+      "structured_facts": {
+        "stations": [
+          {
+            "zh": "北京北",
+            "en": [
+              "Beijingbei",
+              "Beijing North"
+            ],
+            "metro": "西直门",
+            "entrance": "A口方向至B1"
+          },
+          {
+            "zh": "清河",
+            "en": [
+              "Qinghe"
+            ],
+            "metro": "清河站"
+          }
+        ],
+        "shared_metro_line": 13
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/easyliving/202412/t20241211_3963022.html",
+          "publisher": "北京市政府英文网",
+          "tier": "S1",
+          "excerpt": "北京北和清河同属京张客运枢纽，分别位于西直门和清河。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/easyliving/202412/t20241225_3973428.html",
+          "publisher": "北京市政府英文网",
+          "tier": "S1",
+          "excerpt": "北京北与清河的英文对照和地铁接驳线均列有13号线。"
+        },
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202310/t20231012_3276142.html",
+          "publisher": "北京市重点站区管理委员会",
+          "tier": "S1",
+          "excerpt": "从西直门按A口及北京北站指示可至负一层进站口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "stations",
+        "shared_metro_line"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.fengtai-conventional-only",
+      "domain": "transport",
+      "subtopic": "rail_station_access",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京丰台站赶高铁，可以走地下快速进站厅吗",
+      "title_en": "Beijing Fengtai, can I use the underground express hall for high-speed rail?",
+      "summary_zh": "丰台站地下换乘层西侧的快速进站厅面向发车前 30 分钟内的普速旅客。高铁旅客按正常进站指引去二层候车，三层才是高铁站台。普速站台在一层。",
+      "summary_en": "The express hall on the west side of the underground interchange is for conventional trains within 30 minutes of departure. For high-speed rail follow regular entry signs to the level 2 waiting hall. High-speed platforms are on level 3 and conventional platforms on level 1.",
+      "applicability": {
+        "who": "从地铁换乘北京丰台站列车的人",
+        "when": "从地铁 16 号线 A1 口等出口到站时",
+        "conditions": [
+          "北京丰台站，按所乘列车类别分流"
+        ],
+        "limitations": [
+          "30 分钟是快速厅适用范围，不能当作到站建议或延长停检的承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向工作人员核对车次是普速还是高铁。",
+        "满足条件的普速旅客按地下西侧标志找快速厅，其他旅客走常规入口并核对检票口。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the train type with staff if unsure.",
+        "Eligible conventional passengers can follow signs west on the interchange level. Otherwise use regular entry and check the gate. The 30-minute window does not extend boarding."
+      ],
+      "pitfalls_or_warnings": [
+        "30 分钟是快速厅适用范围，不能当作到站建议或延长停检的承诺。"
+      ],
+      "structured_facts": {
+        "station": "北京丰台站",
+        "station_en": "Beijing Fengtai",
+        "express_hall": "地下换乘层西侧",
+        "eligible_trains": "普速",
+        "window_minutes_before_departure": 30,
+        "waiting_level": 2,
+        "high_speed_platform_level": 3,
+        "conventional_platform_level": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202605/t20260512_4647498.html",
+          "publisher": "北京市政府门户·北京丰台站进站指引",
+          "tier": "S1",
+          "excerpt": "站方说明地下快速厅适用普速近发车旅客，普通候车和两类站台分层。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "express_hall",
+        "eligible_trains",
+        "window_minutes_before_departure"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.beijingnan-gate-24b",
+      "domain": "transport",
+      "subtopic": "rail_station_access",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京南站显示 24B，行李多还要上二楼吗",
+      "title_en": "Beijing South, finding gate 24B with heavy bags",
+      "summary_zh": "北京南站启用二层 24 号检票口后，南侧一层原检票口保留并改标 24B。需要无障碍通行的旅客可乘直梯到一层。",
+      "summary_en": "Beijing South added gate 24 on level 2. The existing gate on the south side of level 1 is now marked 24B. A lift serves the lower level.",
+      "applicability": {
+        "who": "在北京南站找 24 号或 24B 检票口的旅客",
+        "when": "核对候车层和检票口时",
+        "conditions": [
+          "当前车次屏幕或工作人员指向该检票口"
+        ],
+        "limitations": [
+          "不能仅凭目的地是天津就默认 24B，也不能假定两口随时互通。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按车次确认检票口编号，保留字母后缀。",
+        "显示 24B 时去南侧一层，携箱或行动不便可问直梯位置。若屏幕只写 24，先确认当班开放口。"
+      ],
+      "actionable_steps_en": [
+        "Check your train number and the full gate label including the letter.",
+        "For 24B go to level 1 on the south side and ask for the lift if needed. If the display only says 24, confirm which gate is open."
+      ],
+      "pitfalls_or_warnings": [
+        "不能仅凭目的地是天津就默认 24B，也不能假定两口随时互通。"
+      ],
+      "structured_facts": {
+        "station": "北京南站",
+        "station_en": "Beijing South",
+        "gate_24_level": 2,
+        "gate_24B": "南侧一层",
+        "lift_to_level": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202607/t20260727_4790854.html",
+          "publisher": "北京市政府门户·北京南站客运车间说明",
+          "tier": "S1",
+          "excerpt": "车站启用二层24号口，一层南侧旧口保留并改为24B，可乘直梯。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "gate_24_level",
+        "gate_24B"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.baiyun-guangqing-hall",
+      "domain": "transport",
+      "subtopic": "rail_interchange",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "广州白云站接广清城际，为什么高铁候车厅找不到车次",
+      "title_en": "Guangzhou Baiyun, where to board the Guangqing Intercity",
+      "summary_zh": "广清城际在广州白云站东面一楼设安检进站区域，与国铁高架候车厅分开。若从地铁来，站方指引列 12 号线广州白云站 E、D、B2 口，就近可往城际进站区。",
+      "summary_en": "Guangqing Intercity uses a separate security and entry area on level 1 on the east side of Guangzhou Baiyun. The national railway waiting hall is elevated. From metro line 12 at Guangzhou Baiyun, look for exits E, D or B2.",
+      "applicability": {
+        "who": "从国铁或地铁接广清城际的旅客",
+        "when": "下车后找往清远方向城际列车时",
+        "conditions": [
+          "后段为广清城际且从广州白云站出发"
+        ],
+        "limitations": [
+          "不要把地铁的 B2 出口编号误当作城际进站楼层。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认后段票面写广清城际，向站员询问东面一楼城际入口。",
+        "若在地铁里，按 12 号线广州白云站的城际接驳标识走。到安检口复核方向和停站。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the onward operator and ask for the east-side level 1 Guangqing entrance.",
+        "From the metro follow intercity signs at Guangzhou Baiyun on line 12. B2 is an exit label. Check the stops before entry."
+      ],
+      "pitfalls_or_warnings": [
+        "不要把地铁的 B2 出口编号误当作城际进站楼层。"
+      ],
+      "structured_facts": {
+        "station": "广州白云站",
+        "station_en": "Guangzhou Baiyun",
+        "operator_line": "广清城际",
+        "entry": "东面一楼",
+        "metro_line": 12,
+        "nearby_exits": [
+          "E",
+          "D",
+          "B2"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10666883.html",
+          "publisher": "广州市政府门户·广东城际运营公司站方指引",
+          "tier": "S1",
+          "excerpt": "广东城际站方说明广清城际入口在东面一楼，列出12号线接驳出口。"
+        },
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_9403764.html",
+          "publisher": "广州市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "国铁进站口和候车大厅在高架候车层。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "entry",
+        "nearby_exits"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.huadu-guangzhoubei",
+      "domain": "transport",
+      "subtopic": "rail_interchange",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "城际花都站接国铁广州北站，先找换乘通道",
+      "title_en": "Huadu to Guangzhou North, find the intercity transfer passage",
+      "summary_zh": "城际花都站（Huadu）与国铁广州北站（Guangzhou North）名称不同，但有便捷换乘通道。花都站换乘指引给出的走法是经换乘通道内的 1 站台便捷通道到一楼，再上二楼候车厅。",
+      "summary_en": "Huadu (花都) on Guangdong Intercity and Guangzhou North (广州北) on the national railway have a connecting passage. The Huadu guide directs transferring passengers through the platform 1 passage to level 1, then up to the level 2 waiting hall.",
+      "applicability": {
+        "who": "坐广东城际抵达花都后接国铁的人",
+        "when": "下车后尚未走普通出站口时",
+        "conditions": [
+          "从城际花都站换到国铁广州北站，已持下一程有效车票"
+        ],
+        "limitations": [
+          "1 站台是换乘路线标志，下一程站台以车次信息为准。安检互认也要配合现场查验。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核实后段写“广州北”，不要跟地铁广州北站的进闸队伍走。",
+        "按便捷换乘标志找 1 站台通道。到候车厅查本车次实际检票口，通道调整时听从站务引导。"
+      ],
+      "actionable_steps_en": [
+        "Check that the next ticket says 广州北 and avoid joining the metro entrance queue.",
+        "Follow the transfer signs for the platform 1 passage. Check your actual departure gate in the hall and follow any checks or rerouting by staff."
+      ],
+      "pitfalls_or_warnings": [
+        "1 站台是换乘路线标志，下一程站台以车次信息为准。安检互认也要配合现场查验。"
+      ],
+      "structured_facts": {
+        "arrival": "花都站",
+        "departure": "广州北站",
+        "system_change": [
+          "广东城际",
+          "国铁"
+        ],
+        "passage_landmark": "1站台便捷通道",
+        "levels": [
+          "1F",
+          "2F候车厅"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.huadu.gov.cn/gzhdjt/gkmlpt/content/9/9611/post_9611778.html",
+          "publisher": "广州市花都区交通运输局",
+          "tier": "S1",
+          "excerpt": "区交通运输局列出花都经1站台便捷通道到一楼、再到二楼候车厅的走法。"
+        },
+        {
+          "url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_8494489.html",
+          "publisher": "广州市交通运输局",
+          "tier": "S1",
+          "excerpt": "市交通运输局确认国铁广州北与城际花都设换乘通道，另接地铁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passage_landmark",
+        "levels"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.fuzhounan-platform-split",
+      "domain": "transport",
+      "subtopic": "rail_interchange",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "福州南站换下一趟高铁，3、4、5、8 号口怎么选",
+      "title_en": "Fuzhou South, which exit numbers lead to the train transfer passage?",
+      "summary_zh": "在福州南站（Fuzhou South）先看下车站台号。1–12 站台对应西站房一层，只有 3 号出站口设中转换乘通道。13–26 站台对应东站房二层，5、8 号出站口都有换乘通道。",
+      "summary_en": "At Fuzhou South, use your arrival platform number. From platforms 1–12 the train transfer passage is only at exit 3 in the west building on level 1. From platforms 13–26 use exit 5 or 8 in the east building on level 2.",
+      "applicability": {
+        "who": "两张车票都写福州南的旅客",
+        "when": "列车停稳下车后",
+        "conditions": [
+          "同站换乘国铁列车，尚未走出普通出站闸机"
+        ],
+        "limitations": [
+          "4 号出站口虽在西站房，但不在铁路中转换乘口清单内。票面写福州站时不适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 1–12 站台看地贴去 3 号口方向，13–26 站台看吊牌去 5 或 8 号口方向。",
+        "在出站前找“便捷换乘”分流，向工作人员出示后段车次，按引导查验。"
+      ],
+      "actionable_steps_en": [
+        "Follow floor markings toward exit 3 from platforms 1–12, or overhead signs toward exit 5 or 8 from platforms 13–26.",
+        "Before exiting, take the branch marked 便捷换乘. Show staff your next train and follow the checks. This does not connect to Fuzhou Station."
+      ],
+      "pitfalls_or_warnings": [
+        "4 号出站口虽在西站房，但不在铁路中转换乘口清单内。票面写福州站时不适用。"
+      ],
+      "structured_facts": {
+        "station": "福州南站",
+        "station_en": "Fuzhou South",
+        "by_arrival_platform": [
+          {
+            "platforms": [
+              1,
+              12
+            ],
+            "building": "西",
+            "level": 1,
+            "transfer_exits": [
+              3
+            ],
+            "sign": "地贴"
+          },
+          {
+            "platforms": [
+              13,
+              26
+            ],
+            "building": "东",
+            "level": 2,
+            "transfer_exits": [
+              5,
+              8
+            ],
+            "sign": "吊牌"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fzcangshan.gov.cn/xjwz/xxgk/tzgg/bmgg/202610/t20261021_5384468.htm",
+          "publisher": "福州市仓山区人民政府",
+          "tier": "S1",
+          "excerpt": "区政府出站指南第4节按站台分组标明铁路换乘口和地贴、吊牌的区别。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "by_arrival_platform"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.jinanxi-lift-id",
+      "domain": "transport",
+      "subtopic": "rail_interchange",
+      "cities": [
+        "jinan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "济南西站拖箱换车，哪部直梯能回候车厅",
+      "title_en": "Jinan West, choose the transfer lift and verify your passport",
+      "summary_zh": "中国铁路以济南西站为例，提醒换车旅客分清换乘电梯和出站无障碍电梯。持电子客票在换乘口出示购票证件，机器不能识读时请工作人员核验。",
+      "summary_en": "China Railway’s Jinan West example distinguishes the lift for transfers from the accessible lift for exiting. Show the ID used for your e-ticket at the transfer checkpoint. Ask staff to verify it if the reader cannot read your passport.",
+      "applicability": {
+        "who": "带箱子或需要电梯的护照旅客",
+        "when": "在济南西站站台下车后",
+        "conditions": [
+          "下段也从济南西站出发且可走站内换乘"
+        ],
+        "limitations": [
+          "济南站与济南西站不同。直梯图标本身不能说明电梯去候车厅。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "认准“便捷换乘”及电梯目的层，只有出站标志时先问站员。",
+        "在换乘口出示原件，通过核验后按第二段车次重新查检票口。"
+      ],
+      "actionable_steps_en": [
+        "Look for 便捷换乘 and the lift destination. If the sign only says Exit, ask first.",
+        "Show the original ID at the transfer checkpoint. Once verified, find the new boarding gate by the second train number."
+      ],
+      "pitfalls_or_warnings": [
+        "济南站与济南西站不同。直梯图标本身不能说明电梯去候车厅。"
+      ],
+      "structured_facts": {
+        "station": "济南西站",
+        "station_en": "Jinan West",
+        "sign": "便捷换乘",
+        "lift": "换乘电梯",
+        "avoid": "出站无障碍电梯",
+        "unreadable_document": "工作人员核验"
+      },
+      "sources": [
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/201912/25/452381/article.html",
+          "publisher": "中国铁路（中国政府网）",
+          "tier": "S1",
+          "excerpt": "铁路以济南西为例说明换乘与出站电梯分流，证件不可识读时联系工作人员。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "lift",
+        "sign",
+        "unreadable_document"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.suzhou-rail-name-pairs",
+      "domain": "transport",
+      "subtopic": "rail_cross_station",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "苏州园区、苏州新区怎么读英文，换站看哪条地铁",
+      "title_en": "Suzhou, Suzhou North, Yuanqu or Xinqu, match the station before changing trains",
+      "summary_zh": "苏州站（Suzhou）和苏州北站（Suzhou North）均接地铁 2 号线。苏州园区站（Suzhou Yuanqu）和苏州新区站（Suzhou Xinqu）均接 3 号线。英文中 Yuanqu 与 Xinqu 不能互换。",
+      "summary_en": "Suzhou and Suzhou North both connect to metro line 2. Suzhou Yuanqu (苏州园区) and Suzhou Xinqu (苏州新区) both connect to line 3. These are four different railway stations.",
+      "applicability": {
+        "who": "在苏州用英文车票找国铁换乘站的人",
+        "when": "核对上段到站与下段发站时",
+        "conditions": [
+          "车票为苏州、苏州北、苏州园区或苏州新区之一"
+        ],
+        "limitations": [
+          "同一地铁线能到两个站不代表能在原站候车。需核对地铁运营时段和下段停检。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把两段票的拼音后缀逐一对照汉字，确认是否需要出站。",
+        "苏州与苏州北之间查 2 号线，园区与新区之间查 3 号线。到目的站后按国铁进站标识重新进站。"
+      ],
+      "actionable_steps_en": [
+        "Compare the full names on both tickets, including any suffix. Different names here mean changing stations.",
+        "Check line 2 between Suzhou and Suzhou North, or line 3 between Yuanqu and Xinqu. Allow time to re-enter the railway station."
+      ],
+      "pitfalls_or_warnings": [
+        "同一地铁线能到两个站不代表能在原站候车。需核对地铁运营时段和下段停检。"
+      ],
+      "structured_facts": {
+        "city": "苏州",
+        "metro_pairs": [
+          {
+            "line": 2,
+            "stops": {
+              "苏州": "Suzhou",
+              "苏州北": "Suzhou North"
+            }
+          },
+          {
+            "line": 3,
+            "stops": {
+              "苏州园区": "Suzhou Yuanqu",
+              "苏州新区": "Suzhou Xinqu"
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.suzhou.gov.cn/szsenglish/ggzxclm/202411/df2987edc5d4490fb74c452dfb02c560.shtml",
+          "publisher": "苏州市政府英文网",
+          "tier": "S1",
+          "excerpt": "苏州英文政府网分别列出四座火车站的英文站名与地址。"
+        },
+        {
+          "url": "https://gonganju.suzhou.gov.cn/gaj/ghjh/202612/186c05b0345c461f82321ad14086cbb8.shtml",
+          "publisher": "苏州市公安局",
+          "tier": "S1",
+          "excerpt": "市公安局交通指南列四站的地铁线路，2号线接苏州和苏州北，3号线接园区和新区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "metro_pairs"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.shanghai-songjiang-old-names",
+      "domain": "transport",
+      "subtopic": "rail_cross_station",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "旧攻略说松江南站，车票写上海松江，去哪里",
+      "title_en": "An old guide says Songjiang South, your ticket says Shanghai Songjiang",
+      "summary_zh": "原松江南站（Songjiang South）更名为上海松江站（Shanghai Songjiang）。原松江站更名为松江北站（Songjiang North），后者于 2024 年 12 月 10 日结束客运。上海松江站的北区是站房方位。",
+      "summary_en": "Former Songjiang South is now Shanghai Songjiang (上海松江). The old Songjiang station was renamed Songjiang North (松江北) and ended passenger service on 10 December 2024. The north building at Shanghai Songjiang is part of the active station.",
+      "applicability": {
+        "who": "根据旧行程或英文接送单前往松江乘车的人",
+        "when": "约车或与同伴确认地点时",
+        "conditions": [
+          "国铁订单出发站是上海松江"
+        ],
+        "limitations": [
+          "不能把上海松江站北区缩写成松江北站。旧站名也不能决定当前检票口。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "给司机出示“上海松江站”完整名称，纠正旧订单里的松江北站。",
+        "到站后再按车次屏幕确认南区或北区。"
+      ],
+      "actionable_steps_en": [
+        "Show the driver 上海松江站 in full and correct any pickup marked Songjiang North.",
+        "At the station use the departure board to choose the south or north building."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把上海松江站北区缩写成松江北站。旧站名也不能决定当前检票口。"
+      ],
+      "structured_facts": {
+        "current": "上海松江站",
+        "station_en": "Shanghai Songjiang",
+        "former_name": "松江南站",
+        "other_station": "松江北站",
+        "other_former_name": "松江站",
+        "passenger_service_end_at_other": "2024-12-10"
+      },
+      "sources": [
+        {
+          "url": "https://www.songjiang.gov.cn/xwzx/001001/20261207/59bc4a16-2bb6-4983-9f28-b84415591877.html",
+          "publisher": "上海市松江区人民政府",
+          "tier": "S1",
+          "excerpt": "松江区政府回顾两组站名变更和上海松江站启用。"
+        },
+        {
+          "url": "https://www.songjiang.gov.cn/xwzx/001001/20241212/6febeb2e-200f-4cd8-b92b-299c90ea1094.html",
+          "publisher": "上海市松江区人民政府",
+          "tier": "S1",
+          "excerpt": "松江北站自2024年12月10日零时结束客运。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw15343/20250121/f6b721a8605443c093379957af0172ca.html",
+          "publisher": "上海市人民政府门户·上海松江站指引",
+          "tier": "S1",
+          "excerpt": "上海松江站本身有南、北两个站房。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current",
+        "other_station"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.songjiang-gate-bridge",
+      "domain": "transport",
+      "subtopic": "rail_station_access",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海松江站走错南北区，带大箱子怎么过去",
+      "title_en": "Shanghai Songjiang, changing buildings with a suitcase",
+      "summary_zh": "站方公布的分区是 1、2 号检票口在南区，3–15 号在北区。南北区间有换乘连廊，配有扶梯和无障碍电梯，可沿彩虹标识找路。",
+      "summary_en": "The station guide places gates 1–2 in the south building and 3–15 in the north building. A connecting corridor has escalators, an accessible lift and rainbow-colored signs.",
+      "applicability": {
+        "who": "已在上海松江站，需要换站房的旅客",
+        "when": "发现检票口在另一侧时",
+        "conditions": [
+          "车次对应的站房仍按现场屏幕所示分区"
+        ],
+        "limitations": [
+          "分区可能调整，按当天检票口和站房提示走。连廊不能通往另一座火车站。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看大屏的检票口号和站房提示，拿不准时向站员确认。",
+        "跟彩虹标识找两区连廊，推车或大箱子优先找无障碍电梯。"
+      ],
+      "actionable_steps_en": [
+        "Read both the gate number and building on the departure board. Confirm any change with staff.",
+        "Follow the rainbow signs to the connecting corridor. Look for the accessible lift with a stroller or large bag."
+      ],
+      "pitfalls_or_warnings": [
+        "分区可能调整，按当天检票口和站房提示走。连廊不能通往另一座火车站。"
+      ],
+      "structured_facts": {
+        "station": "上海松江站",
+        "south_gates": [
+          1,
+          2
+        ],
+        "north_gate_range": [
+          3,
+          15
+        ],
+        "connector": "南北区换乘连廊",
+        "facilities": [
+          "彩虹引导标识",
+          "无障碍电梯",
+          "自动扶梯"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw15343/20250121/f6b721a8605443c093379957af0172ca.html",
+          "publisher": "上海市人民政府门户·上海松江站指引",
+          "tier": "S1",
+          "excerpt": "车站指引按检票口号区分南区老站房与北区站房。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw4411/20260204/14fdc891b13349069ab2802f4dda35fd.html",
+          "publisher": "上海市人民政府门户·上海松江站服务更新",
+          "tier": "S1",
+          "excerpt": "2026年公告确认连廊升级后有自动扶梯、无障碍电梯和彩虹标识。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "south_gates",
+        "north_gate_range",
+        "connector",
+        "facilities"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.wuhan-hankou-missing-leg",
+      "domain": "transport",
+      "subtopic": "rail_cross_station",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "到武汉站，下一段却从汉口开，中间这段怎么查",
+      "title_en": "Arriving at Wuhan but leaving from Hankou, check the missing leg",
+      "summary_zh": "武汉站（Wuhan）、汉口站（Hankou）、武昌站（Wuchang）是三座火车站。若到武汉站后要从汉口走，可在 12306 单独查武汉到汉口的列车。两张长途票的时间间隔还要容纳这段跨站行程。",
+      "summary_en": "Wuhan, Hankou and Wuchang are three different railway stations. If you arrive at Wuhan and depart from Hankou, search 12306 separately for a Wuhan–Hankou train. The gap between your two long-distance trains must cover that extra journey.",
+      "applicability": {
+        "who": "前后两段国铁车票的武汉市内站名不同的旅客",
+        "when": "订票前或发现跨站时",
+        "conditions": [
+          "以武汉站到汉口站为例，按实际出行日查票"
+        ],
+        "limitations": [
+          "不能把节假日公布的车次密度当作常态。便捷换乘通道只解决本站内的衔接。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐字比较到站和下一程发站。希望不换站时，在 12306 网页中转查询勾选“同站换乘”。",
+        "如保留异站行程，先查中间段是否已有票、两端能否衔接。无合适车次时查市内交通并计入再次安检。"
+      ],
+      "actionable_steps_en": [
+        "Compare both names. To avoid a station change, choose 同站换乘 in the 12306 web transfer search.",
+        "If keeping the itinerary, verify the middle ticket and both connection margins. Otherwise check local transport and allow for re-entry and screening."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把节假日公布的车次密度当作常态。便捷换乘通道只解决本站内的衔接。"
+      ],
+      "structured_facts": {
+        "from_station": "武汉站",
+        "to_station": "汉口站",
+        "third_station": "武昌站",
+        "rail_query": [
+          "武汉",
+          "汉口"
+        ],
+        "same_station_filter": "同站换乘"
+      },
+      "sources": [
+        {
+          "url": "https://www.wuhan.gov.cn/sy/whyw/202604/t20260429_2759053.shtml",
+          "publisher": "武汉市人民政府门户·铁路出行提示",
+          "tier": "S1",
+          "excerpt": "武汉市铁路出行提示区分三站，建议在汉口与武汉站间查询直达列车。"
+        },
+        {
+          "url": "https://help.12306.cn/cms/answer/h5/001531826591882817363440b580b2e0",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "12306将接续时间定义为前程到达至后程发车间隔，网页提供同站换乘筛选。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "rail_query",
+        "same_station_filter"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.wuhan-security-dispatch",
+      "domain": "transport",
+      "subtopic": "rail_luggage",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "武汉三站安检后想寄走物品，去哪里问",
+      "title_en": "Sending items home at Wuhan, Hankou or Wuchang station",
+      "summary_zh": "12306 的高铁便民托运名单包括武汉、汉口和武昌。安检处发现物品不能随身上车时，可看安检处置台的便民托运指引。已过安检的旅客也可以到服务台咨询站到门寄送。",
+      "summary_en": "12306 lists Wuhan, Hankou and Wuchang for station-to-address parcel service. If security stops an item, look for 便民托运 at the screening desk. After screening, ask at the service counter about mailing accepted items.",
+      "applicability": {
+        "who": "带物品在武汉、汉口或武昌进站的旅客",
+        "when": "安检查验时或安检后候车期间",
+        "conditions": [
+          "现场开办该服务，物品经承运方验视可收寄，目的地址在服务范围内"
+        ],
+        "limitations": [
+          "限制携带不代表可以寄送。站到门寄件不随车到下一站，不能替代联程行李转运。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先让安检人员处理受限物品，询问是否可寄。已入站则找“高铁便民托运服务台”。",
+        "出示有效身份证件，配合验视，核对收件人姓名、地址和电话，确认费用及送达安排后再交寄。"
+      ],
+      "actionable_steps_en": [
+        "Follow security instructions and ask if the item can be shipped. Inside the station look for 高铁便民托运服务台.",
+        "Present valid ID, allow inspection and check the recipient, address, phone, cost and delivery terms. This is separate shipping to an address."
+      ],
+      "pitfalls_or_warnings": [
+        "限制携带不代表可以寄送。站到门寄件不随车到下一站，不能替代联程行李转运。"
+      ],
+      "structured_facts": {
+        "listed_stations": [
+          "武汉",
+          "汉口",
+          "武昌"
+        ],
+        "at_security": "安检处置台",
+        "after_security": "高铁便民托运服务台",
+        "delivery": "站到门",
+        "id_required": true,
+        "item_inspection_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.12306.cn/index/view/station/hand.html",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "12306车站表列武汉三站，区分安检处与通过安检后的办理位置，要求实名验视。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "listed_stations",
+        "at_security",
+        "after_security"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.nanjingnan-cancelled-first-leg",
+      "domain": "transport",
+      "subtopic": "rail_connection_disruption",
+      "cities": [
+        "shanghai",
+        "nanjing",
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海到南京南停运，去合肥南的第二张票要一起处理吗",
+      "title_en": "First train to Nanjing South cancelled, what about the Hefei South ticket?",
+      "summary_zh": "上海至南京南停运，若南京南至合肥南的后段也不再乘坐，先让 12306 核对联程资格。停运公告前已购买、符合联程条件的票，在联程列车开车前一并办理退票可免退票费。分开办理适用不同规则。",
+      "summary_en": "If Shanghai–Nanjing South is cancelled and you will also skip Nanjing South–Hefei South, ask 12306 to check the connection. Eligible linked tickets bought before the cancellation notice can be refunded together without a refund fee before the connecting train departs. Separate requests follow different rules.",
+      "applicability": {
+        "who": "尚未使用两段车票并决定取消行程的人",
+        "when": "第一段正式停运，后段尚未发车",
+        "conditions": [
+          "国铁境内行程，两段均在停运公告前购买并被铁路判定为联程车票"
+        ],
+        "limitations": [
+          "不要等待后段自动退款。旅客自己误车、普通晚点或跨境车票不能直接套用本条。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留两段订单，先别单退第一张。核对南京南到达、发车站名和后段日期。",
+        "后段发车前通过 12306 或车站窗口申请一并处理。如页面费用与预期不符，提交前让站员复核。"
+      ],
+      "actionable_steps_en": [
+        "Keep both bookings intact. Verify the Nanjing South connection and the onward date.",
+        "Before the onward train departs, request a joint refund through 12306 or a station window. Check the fee before submitting. Do not rely on an automatic refund for the connection."
+      ],
+      "pitfalls_or_warnings": [
+        "不要等待后段自动退款。旅客自己误车、普通晚点或跨境车票不能直接套用本条。"
+      ],
+      "structured_facts": {
+        "example": [
+          "上海",
+          "南京南",
+          "合肥南"
+        ],
+        "trigger": "首段停运",
+        "scope": "国铁境内，未乘联程票",
+        "purchased_before_notice": true,
+        "deadline": "联程列车开车前",
+        "joint_request": true,
+        "rule": "铁路旅客运输规程第五十二条"
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html",
+          "publisher": "中国铁路12306·铁路旅客运输规程",
+          "tier": "S1",
+          "excerpt": "国铁规程第五十二条区分公告前购买的联程车票一并退票与分别退票。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/xbhygq/20240919/aeddc747160245e9bfce467218980c79.html",
+          "publisher": "上海市人民政府门户·铁路停运答疑",
+          "tier": "S1",
+          "excerpt": "上海公开问答采用上海经南京南至合肥南示例，提示联程需主动一并办理。"
+        }
+      ],
+      "conflicts": [
+        "2024年上海问答另述24小时，核验时12306规程网页第三条未列该数值。是否构成联程以铁路判定为准。"
+      ],
+      "needs_recheck_fields": [
+        "deadline",
+        "joint_request",
+        "rule"
+      ]
+    },
+    {
+      "id": "cdx_t4.transport.west-kowloon-passport-vs-qr",
+      "domain": "transport",
+      "subtopic": "rail_passport_entry",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-02-28",
+      "update_cadence": "monthly",
+      "title_zh": "西九龙的乘车码截图刷不出，能改用购票护照吗",
+      "title_en": "Can I use my passport if my QR screenshot fails at West Kowloon?",
+      "summary_zh": "持护照购票的旅客先在 B1 票务大堂用购票护照完成实名验证和检票，可找职员辅助台，开车前 30 分钟停止办理。通关后到 B3 登车闸机，可用证件或符合条件的实时乘车码，截图无效。B3 闸机开车前 5 分钟关闭。",
+      "summary_en": "At B1 use the passport used to book at a gate or Staff Assistance Counter. Identity and ticket checks stop 30 minutes before departure. After clearance, use your ID or an eligible live boarding QR code at B3. Screenshots do not work. B3 gates close 5 minutes before departure.",
+      "applicability": {
+        "who": "用护照购买西九龙出发高铁票的旅客",
+        "when": "到站只有订单或乘车码截图时",
+        "conditions": [
+          "香港西九龙出发，持购票时使用的有效护照原件"
+        ],
+        "limitations": [
+          "B3 的 5 分钟截止时间不适用于 B1。乘车码不替代证件和出入境手续。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到 B1 出示购票护照，无法自助核验时找职员辅助台，预留安检和两地通关时间。",
+        "在 B3 用证件登车。若选择乘车码，须为已完成人证核验的注册用户，在中文版 12306 的“订单”内打开“本人车票”实时码。"
+      ],
+      "actionable_steps_en": [
+        "Show your booking passport on B1 and use the staffed counter if needed. Allow extra time for security and immigration.",
+        "At B3 use your ID. To use a live QR instead, open 本人车票 under 订单 in the Chinese 12306 app with a registered, facially verified account."
+      ],
+      "pitfalls_or_warnings": [
+        "B3 的 5 分钟截止时间不适用于 B1。乘车码不替代证件和出入境手续。"
+      ],
+      "structured_facts": {
+        "station": "香港西九龙",
+        "station_en": "Hong Kong West Kowloon",
+        "direction": "香港往内地",
+        "B1_staffed": "票务大堂职员辅助台",
+        "B1_cutoff_minutes": 30,
+        "B3_open_minutes": 15,
+        "B3_cutoff_minutes": 5,
+        "qr": "已完成人证核验的中文版12306实时乘车码",
+        "app_path": [
+          "订单",
+          "本人车票"
+        ],
+        "screenshot_accepted": false
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/guide/process-departure.html",
+          "publisher": "港铁高速铁路英文乘车指引",
+          "tier": "S1",
+          "excerpt": "港铁英文指引分列B1实名检票和B3登车的时限，规定乘车码须实时显示。"
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/sc/guide/process-departure.html",
+          "publisher": "港铁高速铁路中文乘车指引",
+          "tier": "S1",
+          "excerpt": "中文乘车流程同样列明B1可找职员辅助台，B3可用证件或动态码，禁止截图。"
+        }
+      ],
+      "conflicts": [
+        "原 transport 概览将30分钟写作闸机截止点，既有口岸专题已区分楼层。港铁明确区分B1实名验证及检票和B3登车闸机。"
+      ],
+      "needs_recheck_fields": [
+        "B1_staffed",
+        "B1_cutoff_minutes",
+        "B3_open_minutes",
+        "B3_cutoff_minutes",
+        "qr",
+        "app_path"
+      ]
+    }
+  ]
+}

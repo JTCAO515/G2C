@@ -1,0 +1,1230 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave2-h",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_h3.living_and_expat_ops.hz-park-hyatt-checkin-deposit",
+      "domain": "living_and_expat_ops",
+      "subtopic": "checkin_deposit",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "杭州柏悦酒店｜入住押金和提前寄到的包裹怎样办",
+      "title_en": "Park Hyatt Hangzhou — Check-in deposit and parcels sent ahead",
+      "summary_zh": "本店要求入住时交押金。住客到店前可寄包裹，须注明预订姓名和日期，抵达后向礼宾部提供对应信息领取。",
+      "summary_en": "A deposit is required at check-in. The hotel can receive parcels before you arrive. Mark the booking name and date and give the matching details to the concierge when collecting.",
+      "applicability": {
+        "who": "已订房、需准备押金或先寄物品的住客",
+        "when": "寄件及准备入住资金前",
+        "conditions": [
+          "只适用于杭州柏悦本店，入住押金与预付房费分别核对。"
+        ],
+        "limitations": [
+          "官网未指明金额、支付形式或解冻时间，不能把一般付款方式视为押金方式。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前询问押金数额、收取方式和退还条件，预付订单也要核实。",
+        "运单写预订姓名和入住日期，到店向礼宾部报相同信息。"
+      ],
+      "actionable_steps_en": [
+        "Ask how much is required, how the deposit is taken and when it is returned, even on a prepaid rate.",
+        "Put the booking name and arrival date on the label. Give the same details to the concierge."
+      ],
+      "pitfalls_or_warnings": [
+        "官网未指明金额、支付形式或解冻时间，不能把一般付款方式视为押金方式。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hz_park_hyatt",
+        "name_zh": "杭州柏悦酒店",
+        "name_en": "Park Hyatt Hangzhou",
+        "scope": "property",
+        "deposit_required_at_check_in": true,
+        "pre_arrival_parcels": true,
+        "parcel_label": [
+          "booking name",
+          "date"
+        ],
+        "collection": "concierge"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/en-US/hanph-park-hyatt-hangzhou/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "分店问答明确入住时需押金，提前寄件标记预订姓名及日期，到店由礼宾部核对交付。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "deposit_required_at_check_in",
+        "pre_arrival_parcels",
+        "parcel_label",
+        "collection"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.su-park-hyatt-late-arrival",
+      "domain": "living_and_expat_ops",
+      "subtopic": "late_arrival",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "苏州柏悦酒店｜过午夜抵达要先通知谁",
+      "title_en": "Park Hyatt Suzhou — How to notify the hotel of a post-midnight arrival",
+      "summary_zh": "本店前台全天值守，分店问答明确可在午夜后办理已订住宿，须事先发邮件或打电话告知。正常入住从 15:00 开始，早到可先在礼宾台寄存行李。",
+      "summary_en": "The desk is staffed around the clock. The hotel says guests arriving after midnight can check in and asks for advance notice by phone or email. Regular check-in starts at 3 pm. Early arrivals can leave bags at the concierge desk.",
+      "applicability": {
+        "who": "夜航延误或清晨抵达的住客",
+        "when": "预计跨过午夜时",
+        "conditions": [
+          "适用于已覆盖抵达当晚的有效预订，按苏州当地日期说明。"
+        ],
+        "limitations": [
+          "下一晚的预订不能凭全天前台提前到凌晨使用。未保证夜班英语或提前进房。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按当地时间写清日期和时刻，提前电话或邮件请酒店确认保留对应房晚。",
+        "如实际是提早抵达，先问礼宾台寄存，另行申请提前入住。"
+      ],
+      "actionable_steps_en": [
+        "Call or email in advance with the local date and time. Confirm that the reserved night covers your arrival.",
+        "For an early arrival, ask the concierge about storage. Access before 3 pm is not guaranteed."
+      ],
+      "pitfalls_or_warnings": [
+        "下一晚的预订不能凭全天前台提前到凌晨使用。未保证夜班英语或提前进房。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_su_park_hyatt",
+        "name_zh": "苏州柏悦酒店",
+        "name_en": "Park Hyatt Suzhou",
+        "scope": "property",
+        "front_desk_24h": true,
+        "after_midnight_check_in_listed": true,
+        "advance_notice_channels": [
+          "phone",
+          "email"
+        ],
+        "standard_check_in": "15:00",
+        "pre_check_in_storage": "concierge desk"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/en-US/suzph-park-hyatt-suzhou/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "午夜后抵达须提前通过电话或邮件通知。前台全天工作，可办理晚到入住。正常入住为下午三点，早到可在礼宾台存包。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "front_desk_24h",
+        "after_midnight_check_in_listed",
+        "advance_notice_channels",
+        "standard_check_in",
+        "pre_check_in_storage"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.hz-grand-hyatt-parcel-and-food",
+      "domain": "living_and_expat_ops",
+      "subtopic": "parcel_and_food",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "杭州君悦酒店｜快递和外卖应分别送到哪里",
+      "title_en": "Grand Hyatt Hangzhou — Parcel labels and food delivery lockers",
+      "summary_zh": "可在入住前代收包裹，运单须清楚标注预订姓名和入住日期。外卖柜在酒店入口外，外带餐食只允许在客房内食用。",
+      "summary_en": "Parcels can arrive before you do. Label them with the booking name and check-in date. Food delivery lockers are outside the hotel entrance. Outside food may be eaten only in the guest room.",
+      "applicability": {
+        "who": "提前网购或到店后点外卖的住客",
+        "when": "填写运单或外卖备注时",
+        "conditions": [
+          "适用于杭州君悦，普通包裹和外卖分开处理。"
+        ],
+        "limitations": [
+          "提前代收包裹的说明未涵盖冷链、到付和长期保管。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "快递按订单写姓名和入住日期，大件或需冷藏物品先询问。",
+        "外卖请骑手放入口外的外卖柜，领取后带回房间。"
+      ],
+      "actionable_steps_en": [
+        "Use the reservation name and check-in date. Ask first about oversized or refrigerated goods.",
+        "Direct food deliveries to the lockers outside the entrance and take the meal back to your room."
+      ],
+      "pitfalls_or_warnings": [
+        "提前代收包裹的说明未涵盖冷链、到付和长期保管。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hz_grand_hyatt",
+        "name_zh": "杭州君悦酒店",
+        "name_en": "Grand Hyatt Hangzhou",
+        "scope": "property",
+        "pre_arrival_parcels": true,
+        "parcel_label": [
+          "booking name",
+          "check-in date"
+        ],
+        "food_lockers": "outside hotel entrance",
+        "outside_food_consumption": "guest room only"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/grand-hyatt/en-US/hangz-grand-hyatt-hangzhou/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "本店问答给出提前代收件的姓名与日期要求，并指定入口外外卖柜和客房用餐范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pre_arrival_parcels",
+        "parcel_label",
+        "food_lockers",
+        "outside_food_consumption"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.nj-andaz-hexi-parcel-restrictions",
+      "domain": "living_and_expat_ops",
+      "subtopic": "parcel_restrictions",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "南京河西安达仕酒店｜能提前收快递，能否点外卖",
+      "title_en": "Andaz Nanjing Hexi — Parcels, meal deliveries and early bag drop",
+      "summary_zh": "入住前可接收普通包裹，标注预订姓名并附日期或确认号。酒店不允许外部餐饮配送。入住前和退房后可寄存行李，高峰日期不提供延迟退房。",
+      "summary_en": "The hotel accepts advance parcels labelled with the booking name and date or confirmation number. Outside food delivery is not allowed. Bags may be stored before check-in or after checkout. Late checkout is unavailable on peak dates.",
+      "applicability": {
+        "who": "先寄物品或想退房后轻装游览的住客",
+        "when": "下单配送或计划退房当天时",
+        "conditions": [
+          "仅限南京河西安达仕，提前收件适用于包裹。"
+        ],
+        "limitations": [
+          "普通包裹代收不涵盖外卖，行李寄存也不会延长房间使用时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先在运单写预订姓名和日期，外卖另作安排。",
+        "若遇高峰日，按中午 12 点退房计划，提前确认存取行李的时间。"
+      ],
+      "actionable_steps_en": [
+        "Use the booking name and date on the parcel. Plan meals without outside delivery.",
+        "On peak dates, plan to vacate by noon and confirm when you can drop off and retrieve bags."
+      ],
+      "pitfalls_or_warnings": [
+        "普通包裹代收不涵盖外卖，行李寄存也不会延长房间使用时间。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_nj_andaz_hexi",
+        "name_zh": "南京河西安达仕酒店",
+        "name_en": "Andaz Nanjing Hexi",
+        "scope": "property",
+        "pre_arrival_parcels": true,
+        "label_name_required": true,
+        "additional_reference": "date or confirmation number",
+        "outside_food_delivery": false,
+        "storage_before_and_after_stay": true,
+        "peak_date_late_checkout": false,
+        "standard_check_out": "12:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/andaz/en-US/nkgaz-andaz-nanjing-hexi/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "分店允许标注预订信息的提前包裹，不接受外卖，入住前后可寄存，旺日无延退，标准退房为中午。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pre_arrival_parcels",
+        "label_name_required",
+        "additional_reference",
+        "outside_food_delivery",
+        "storage_before_and_after_stay",
+        "peak_date_late_checkout",
+        "standard_check_out"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.sz-nanshanwanhao-parcel-receiving",
+      "domain": "living_and_expat_ops",
+      "subtopic": "parcel_receiving",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳中洲万豪酒店｜寄件前要先联系前台吗",
+      "title_en": "Shenzhen Marriott Hotel Nanshan — Contacting reception before shipping a parcel",
+      "summary_zh": "酒店提供邮件和包裹代收服务，明确要求提前联系前台。行李寄存另列为有安保监控。标准入住时间为 15:00。",
+      "summary_en": "The hotel asks guests to contact the front desk in advance for mail and parcel receipt. It separately lists security-monitored luggage storage. Standard check-in is at 3 pm.",
+      "applicability": {
+        "who": "需要快递代收或携行李早到的住客",
+        "when": "发件前及预计早到时",
+        "conditions": [
+          "仅限深圳中洲万豪南山分店，代收须事先联系。"
+        ],
+        "limitations": [
+          "官网未承诺入住前一定代收、免保管费或可过夜寄存。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向前台报预订姓名、寄达日期和物品类型，确认可收再发。",
+        "若本人早到，另问行李寄存的可用时段和取件办法。"
+      ],
+      "actionable_steps_en": [
+        "Tell reception your reservation name, expected delivery date and item type. Wait for acceptance before shipping.",
+        "For early arrival, ask separately about bag drop hours and retrieval."
+      ],
+      "pitfalls_or_warnings": [
+        "官网未承诺入住前一定代收、免保管费或可过夜寄存。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sz_nanshanwanhao",
+        "name_zh": "深圳中洲万豪酒店",
+        "name_en": "Shenzhen Marriott Hotel Nanshan",
+        "scope": "property",
+        "mail_parcel_receipt": true,
+        "advance_contact": "front desk",
+        "security_monitored_luggage_storage": true,
+        "standard_check_in": "15:00"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "收信件或包裹前要预先联系前台，行李存放设监控，入住时间为下午三点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "mail_parcel_receipt",
+        "advance_contact",
+        "security_monitored_luggage_storage",
+        "standard_check_in"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.cd-gaoxinwanhao-concierge-address",
+      "domain": "living_and_expat_ops",
+      "subtopic": "concierge_address",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都首座万豪酒店｜寄到酒店的包裹抬头写什么",
+      "title_en": "Chengdu Marriott Hotel Financial Centre — Addressing a package to the concierge",
+      "summary_zh": "服务页在邮件与包裹项下列出礼宾部抬头 Attn: Concierge，收件地址为成都高新区天府大道北段 999 号，邮编 610041。",
+      "summary_en": "The mail and package section specifies Attn: Concierge at 999 Tianfu Avenue North, High-Tech Zone, Chengdu, Sichuan 610041, China.",
+      "applicability": {
+        "who": "希望将物品寄至成都首座万豪的住客",
+        "when": "填写运单前",
+        "conditions": [
+          "仅对应成都首座万豪的礼宾部地址。"
+        ],
+        "limitations": [
+          "地址说明未承诺所有物品均可寄达或在入住前代收。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先向礼宾部确认可收物品、到件日期及识别住客所需信息。",
+        "获确认后按酒店全名、地址及 Attn: Concierge 填写运单，保留单号。"
+      ],
+      "actionable_steps_en": [
+        "Check accepted items, delivery date and how the concierge matches parcels to guests.",
+        "Once confirmed, use the full hotel name, address and Attn: Concierge. Save the tracking number."
+      ],
+      "pitfalls_or_warnings": [
+        "地址说明未承诺所有物品均可寄达或在入住前代收。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_cd_gaoxinwanhao",
+        "name_zh": "成都首座万豪酒店",
+        "name_en": "Chengdu Marriott Hotel Financial Centre",
+        "scope": "property",
+        "attention_line": "Attn: Concierge",
+        "postal_address_en": "999 Tianfu Avenue North, High-Tech Zone, Chengdu, Sichuan, China",
+        "postal_code": "610041"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/ctumc-chengdu-marriott-hotel-financial-centre/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "邮件及包裹栏将天府大道北段 999 号、邮编 610041 与礼宾部抬头列在一起。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "attention_line",
+        "postal_address_en",
+        "postal_code"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.km-grand-hyatt-accessible-room",
+      "domain": "living_and_expat_ops",
+      "subtopic": "accessible_room",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "昆明君悦酒店｜要带扶手的客房，怎样提前确认",
+      "title_en": "Grand Hyatt Kunming — Confirming a room with grab bars",
+      "summary_zh": "酒店提供带扶手的无障碍客房，数量有限，建议提前确认。若要先寄物品，酒店可在住客到店前接收包裹，须写预订姓名和日期。",
+      "summary_en": "Accessible guest rooms have grab bars and are limited, so confirm ahead. The hotel can receive parcels before arrival if the booking name and date are included.",
+      "applicability": {
+        "who": "需要扶手或计划先寄日用品的住客",
+        "when": "订房后及寄出物品前",
+        "conditions": [
+          "适用于昆明君悦酒店，无障碍房与寄件分别确认。"
+        ],
+        "limitations": [
+          "官网未说明扶手具体位置、淋浴门槛或能否代收大型辅具。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明所需扶手的位置，请酒店回复相应房型是否有房。",
+        "包裹注明姓名和入住日期，大件辅具先核实接收条件。"
+      ],
+      "actionable_steps_en": [
+        "Specify where grab bars are needed and get confirmation of the room type.",
+        "Label parcels with the booking name and date. Check acceptance of large mobility aids before dispatch."
+      ],
+      "pitfalls_or_warnings": [
+        "官网未说明扶手具体位置、淋浴门槛或能否代收大型辅具。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_km_grand_hyatt",
+        "name_zh": "昆明君悦酒店",
+        "name_en": "Grand Hyatt Kunming",
+        "scope": "property",
+        "accessible_room_grab_bars": true,
+        "accessible_inventory": "limited",
+        "pre_arrival_parcels": true,
+        "parcel_label": [
+          "reservation name",
+          "date"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/grand-hyatt/en-US/kmggh-grand-hyatt-kunming/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "分店问答提示带扶手的无障碍房有限，建议先确认。提前包裹需写预订姓名与日期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "accessible_room_grab_bars",
+        "accessible_inventory",
+        "pre_arrival_parcels",
+        "parcel_label"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.km-intercontinental-step-free-arrival",
+      "domain": "living_and_expat_ops",
+      "subtopic": "step_free_arrival",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "昆明洲际酒店｜从停车区到大门能否走平路",
+      "title_en": "InterContinental Kunming — Getting from the parking area to the entrance",
+      "summary_zh": "停车区至入口地面平坦，下客点紧邻入口，并设带标识的无障碍车位。酒店列有轮椅及 3 间无障碍客房。",
+      "summary_en": "The route from parking to the entrance is level. A drop-off point is next to the entrance and accessible spaces are signed. The property lists wheelchairs and three accessible rooms.",
+      "applicability": {
+        "who": "使用轮椅、自驾或由司机送达的住客",
+        "when": "订房和约定下客位置时",
+        "conditions": [
+          "仅对应昆明洲际停车区至入口路段。"
+        ],
+        "limitations": [
+          "三间是公布总量，无法代表余房。平坦路段不证明全部房型无门槛。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认无障碍房和抵达时能否提供轮椅。",
+        "请司机按酒店指引驶至入口旁下客点，自驾则先核实无障碍车位。"
+      ],
+      "actionable_steps_en": [
+        "Confirm an accessible room and request a wheelchair for arrival if needed.",
+        "Ask the driver to use the entrance drop-off point. If parking, verify accessible space availability."
+      ],
+      "pitfalls_or_warnings": [
+        "三间是公布总量，无法代表余房。平坦路段不证明全部房型无门槛。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_km_intercontinental",
+        "name_zh": "昆明洲际酒店",
+        "name_en": "InterContinental Kunming",
+        "scope": "property",
+        "parking_to_entrance": "level",
+        "drop_off": "adjacent to entrance",
+        "signed_accessible_parking": true,
+        "wheelchair_listed": true,
+        "accessible_room_count": 3
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/intercontinental/hotels/us/en/kunming/kmgyr/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "停车区与入口间地势平坦，有标识车位和邻门下客点，设施表列轮椅及三间无障碍客房。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "parking_to_entrance",
+        "drop_off",
+        "signed_accessible_parking",
+        "wheelchair_listed",
+        "accessible_room_count"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.xm-hotel-indigo-harbour-accessible-timing",
+      "domain": "living_and_expat_ops",
+      "subtopic": "accessible_timing",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "厦门海港英迪格酒店｜只有一间无障碍房，怎样衔接退房",
+      "title_en": "Hotel Indigo Xiamen Harbour — Planning departure around one accessible room",
+      "summary_zh": "分店列 1 间无障碍房，各层电梯可达，可提供轮椅。公布的入住时间为 15:00，退房时间为 11:45，另列可申请延迟退房。",
+      "summary_en": "The property lists one accessible room, lift access to all levels and wheelchair availability. Check-in is at 3 pm and checkout is at 11:45 am. Late checkout is an option to request.",
+      "applicability": {
+        "who": "依赖无障碍客房并要衔接轮渡或车辆的住客",
+        "when": "订房时及计划离店前",
+        "conditions": [
+          "仅指厦门海港英迪格，延迟退房另需确认。"
+        ],
+        "limitations": [
+          "房间总数不代表库存，不能按默认中午退房或自动延时安排。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "订房时明确要无障碍房并核对轮椅需求。",
+        "以 11:45 倒推收拾和接车时间，延退需先确认是否获批及费用。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the accessible room and wheelchair needs at booking.",
+        "Plan pickup around 11:45 am unless an extension and any charges have been confirmed."
+      ],
+      "pitfalls_or_warnings": [
+        "房间总数不代表库存，不能按默认中午退房或自动延时安排。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xm_hotel_indigo_harbour",
+        "name_zh": "厦门海港英迪格酒店",
+        "name_en": "Hotel Indigo Xiamen Harbour",
+        "scope": "property",
+        "accessible_room_count": 1,
+        "elevator_all_levels": true,
+        "wheelchair_listed": true,
+        "standard_check_in": "15:00",
+        "standard_check_out": "11:45",
+        "late_checkout_listed": true
+      },
+      "sources": [
+        {
+          "url": "https://www.ihg.com/hotelindigo/hotels/us/en/xiamen/xmnin/hoteldetail/amenities",
+          "publisher": "IHG Hotels & Resorts",
+          "tier": "S1",
+          "excerpt": "酒店资料列一间无障碍房、各层电梯和轮椅，下午三点入住、上午十一点四十五退房，另列延退选项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "accessible_room_count",
+        "elevator_all_levels",
+        "wheelchair_listed",
+        "standard_check_in",
+        "standard_check_out",
+        "late_checkout_listed"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.nj-ritz-carlton-visual-alerts",
+      "domain": "living_and_expat_ops",
+      "subtopic": "visual_alerts",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "南京丽思卡尔顿酒店｜需要闪光敲门提示和无障碍淋浴怎样选房",
+      "title_en": "The Ritz-Carlton, Nanjing — Requesting visual door alerts and a roll-in shower",
+      "summary_zh": "客房无障碍清单列有闪光敲门提示、带响铃的闹钟电话、轮椅可进入的淋浴间及转移式淋浴设施。",
+      "summary_en": "Guest accessibility features include flashing door knockers, alarm clock telephone ringers, roll-in showers and transfer showers.",
+      "applicability": {
+        "who": "需要视觉提示或特殊淋浴布局的住客",
+        "when": "选择具体房型前",
+        "conditions": [
+          "仅限南京丽思卡尔顿酒店列出的客房设施。"
+        ],
+        "limitations": [
+          "未确认这些设备同房配置，敲门闪光提示不等同于其他警示设备。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告知酒店需要闪光敲门提示和哪种淋浴布局。",
+        "请酒店核对能否安排在同一间房，并单独确认所需的其他提示设备。"
+      ],
+      "actionable_steps_en": [
+        "Ask for a flashing door knocker and specify roll-in or transfer shower access.",
+        "Confirm both in the same room. Verify any other alert equipment separately."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认这些设备同房配置，敲门闪光提示不等同于其他警示设备。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_nj_ritz_carlton",
+        "name_zh": "南京丽思卡尔顿酒店",
+        "name_en": "The Ritz-Carlton, Nanjing",
+        "scope": "property",
+        "visual_door_signal": "flashing door knocker",
+        "alarm_clock_telephone_ringers": true,
+        "shower_options": [
+          "roll-in",
+          "transfer"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ritzcarlton.com/en/hotels/nkgrz-the-ritz-carlton-nanjing/overview/",
+          "publisher": "The Ritz-Carlton",
+          "tier": "S1",
+          "excerpt": "无障碍客房清单分别列闪光敲门提示、闹钟电话响铃及两类淋浴设施。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "visual_door_signal",
+        "alarm_clock_telephone_ringers",
+        "shower_options"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.qd-st-regis-accessible-van",
+      "domain": "living_and_expat_ops",
+      "subtopic": "accessible_van",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "青岛瑞吉酒店｜无障碍厢式车到店，停车和房门设施怎么核实",
+      "title_en": "The St. Regis Qingdao — Arriving by accessible van and checking room controls",
+      "summary_zh": "酒店列有适合无障碍厢式车的店内停车设施和无障碍主入口。客房清单另列低位门镜、低位门锁及低位插座。",
+      "summary_en": "The hotel lists van-accessible parking on site and an accessible main entrance. Room features include lowered door viewers, deadbolts and electrical outlets.",
+      "applicability": {
+        "who": "使用轮椅、需厢式车停靠或低位设备的住客",
+        "when": "确定车型和订房时",
+        "conditions": [
+          "仅限青岛瑞吉，停车设施与客房设备分别确认。"
+        ],
+        "limitations": [
+          "未核实限高、侧向升降板空间及车位占用情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报车高、车长和升降板展开方向，确认可用车位及到入口的路线。",
+        "请酒店核对指定房间的门镜、门锁和插座高度。"
+      ],
+      "actionable_steps_en": [
+        "Send the vehicle height, length and lift deployment side. Verify parking clearance and the route to the entrance.",
+        "Check the viewer, lock and outlet heights in the assigned room."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实限高、侧向升降板空间及车位占用情况。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_qd_st_regis",
+        "name_zh": "青岛瑞吉酒店",
+        "name_en": "The St. Regis Qingdao",
+        "scope": "property",
+        "van_accessible_parking": true,
+        "accessible_main_entrance": true,
+        "lowered_features": [
+          "door viewer",
+          "deadbolt",
+          "outlets"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/taoxr-the-st-regis-qingdao/overview/",
+          "publisher": "Marriott Bonvoy",
+          "tier": "S1",
+          "excerpt": "本店列厢式车无障碍停车、无障碍主入口，客房清单有低位门镜、门锁及插座。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "van_accessible_parking",
+        "accessible_main_entrance",
+        "lowered_features"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.xa-sofitel-legend-xian-accessible-family-room",
+      "domain": "living_and_expat_ops",
+      "subtopic": "accessible_family_room",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "西安人民大厦索菲特传奇酒店｜哪种园景大床房可申请婴儿床",
+      "title_en": "Sofitel Legend Peoples Grand Hotel Xi'an — A garden-view king room with accessible facilities and crib requests",
+      "summary_zh": "官网将 Premium Room, 1 King Size Bed, Garden View 标为无障碍房，含无障碍浴室。最多 3 人，可申请儿童加床或婴儿床。",
+      "summary_en": "The Premium Room, 1 King Size Bed, Garden View is listed as accessible with an accessible bathroom. It sleeps up to three and offers a child extra bed or baby crib on request.",
+      "applicability": {
+        "who": "带幼儿且需要无障碍浴室的家庭",
+        "when": "对照房型和床位时",
+        "conditions": [
+          "只适用于该 Premium 园景大床房条目。"
+        ],
+        "limitations": [
+          "不能把房型描述延伸到其他房间，加床或婴儿床须确认，不能据此增加人数上限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对完整英文房型，告知成人和儿童人数。",
+        "请酒店确认婴儿床或加床、费用及放好床后轮椅转身空间。"
+      ],
+      "actionable_steps_en": [
+        "Match the full room name and provide adult and child counts.",
+        "Confirm bedding, cost and wheelchair turning space after the bed is set up."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把房型描述延伸到其他房间，加床或婴儿床须确认，不能据此增加人数上限。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_xa_sofitel_legend_xian",
+        "name_zh": "西安人民大厦索菲特传奇酒店",
+        "name_en": "Sofitel Legend Peoples Grand Hotel Xi'an",
+        "scope": "property",
+        "room_type": "Premium Room, 1 King Size Bed, Garden View",
+        "accessible_bathroom": true,
+        "max_guests": 3,
+        "bedding_on_request": [
+          "child extra bed",
+          "baby crib"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://all.accor.com/hotel/6156/index.en.shtml",
+          "publisher": "Accor",
+          "tier": "S1",
+          "excerpt": "该园景大床房标示无障碍客房及浴室，最多三人，儿童加床与婴儿床均需提出要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "room_type",
+        "accessible_bathroom",
+        "max_guests",
+        "bedding_on_request"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.hz-four-seasons-westlake-babysitting-notice",
+      "domain": "living_and_expat_ops",
+      "subtopic": "babysitting_notice",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "杭州西子湖四季酒店｜儿童活动与按小时看护要提前多久订",
+      "title_en": "Four Seasons Hotel Hangzhou at West Lake — Supervised activities and babysitting notice",
+      "summary_zh": "免费 Kids For All Seasons 活动面向 5 至 12 岁儿童，有工作人员带领。另约看护按小时收费，酒店请住客提前 24 小时通知礼宾部，临时需求会尽量协调。",
+      "summary_en": "The supervised Kids For All Seasons program is free for ages 5–12. Separate babysitting is billed hourly. Give the concierge 24 hours’ notice. The hotel will try to accommodate shorter requests.",
+      "applicability": {
+        "who": "带孩子入住且有单独行程的家庭",
+        "when": "计划看护时段至少一天前",
+        "conditions": [
+          "仅限杭州西子湖四季，儿童活动与另约看护分开安排。"
+        ],
+        "limitations": [
+          "临时看护没有保证，活动年龄范围不能当作看护年龄规则。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向礼宾部说明孩子年龄、人数和所需看护时段，确认小时费率及最低时长。",
+        "如选免费活动，另问当天日程与接送要求。"
+      ],
+      "actionable_steps_en": [
+        "Give the concierge the ages, number of children and hours needed. Confirm the hourly rate and any minimum booking.",
+        "For the free program, check the daily schedule and pickup arrangements."
+      ],
+      "pitfalls_or_warnings": [
+        "临时看护没有保证，活动年龄范围不能当作看护年龄规则。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_hz_four_seasons_westlake",
+        "name_zh": "杭州西子湖四季酒店",
+        "name_en": "Four Seasons Hotel Hangzhou at West Lake",
+        "scope": "property",
+        "program": "Kids For All Seasons",
+        "program_age_years": [
+          5,
+          12
+        ],
+        "program_free": true,
+        "program_supervised": true,
+        "babysitting_notice_hours": 24,
+        "babysitting_billing": "hourly",
+        "short_notice": "best effort"
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhou/services-and-amenities/family/",
+          "publisher": "Four Seasons Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "免费活动适用五至十二岁。看护按小时收费，提前二十四小时通知，较短通知仅尽量安排。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "program",
+        "program_age_years",
+        "program_free",
+        "program_supervised",
+        "babysitting_notice_hours",
+        "babysitting_billing",
+        "short_notice"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.su-four-seasons-kids-centres",
+      "domain": "living_and_expat_ops",
+      "subtopic": "kids_centres",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "苏州四季酒店｜四岁和八岁的孩子去同一个活动中心吗",
+      "title_en": "Four Seasons Hotel Suzhou — Which activity centre takes a four-year-old or an eight-year-old",
+      "summary_zh": "免费 Kids For All Seasons 项目分两个年龄段。4 至 7 岁去 Kids Centre，8 至 12 岁去 Teen Centre。",
+      "summary_en": "The complimentary Kids For All Seasons program splits by age. The Kids Centre is for ages 4–7 and the Teen Centre for ages 8–12.",
+      "applicability": {
+        "who": "不同年龄孩子同行的家庭",
+        "when": "预订家庭行程或办理入住时",
+        "conditions": [
+          "适用苏州四季的分龄项目，按官方公布的年龄确定中心。"
+        ],
+        "limitations": [
+          "不同年龄的兄弟姐妹未必能同组，免费项目没有承诺家长可以离店。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把每位孩子的年龄告诉酒店，分别确认对应中心和当天名额。",
+        "需要共同活动或家长离开时，先核对陪同和接送规定。"
+      ],
+      "actionable_steps_en": [
+        "Give each child’s age and verify the correct centre and daily availability.",
+        "Check supervision and collection rules before planning joint activities or leaving the property."
+      ],
+      "pitfalls_or_warnings": [
+        "不同年龄的兄弟姐妹未必能同组，免费项目没有承诺家长可以离店。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_su_four_seasons",
+        "name_zh": "苏州四季酒店",
+        "name_en": "Four Seasons Hotel Suzhou",
+        "scope": "property",
+        "program": "Kids For All Seasons",
+        "complimentary": true,
+        "age_ranges_inclusive": {
+          "kids_centre": [
+            4,
+            7
+          ],
+          "teen_centre": [
+            8,
+            12
+          ]
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/suzhou/services-and-amenities/",
+          "publisher": "Four Seasons Hotels and Resorts",
+          "tier": "S1",
+          "excerpt": "苏州四季将免费项目分为四至七岁儿童中心与八至十二岁青少年中心。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "program",
+        "complimentary",
+        "age_ranges_inclusive"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.qd-shangrila-child-buffet",
+      "domain": "living_and_expat_ops",
+      "subtopic": "child_buffet",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "青岛香格里拉｜一品堂自助餐哪些孩子免费，哪些半价",
+      "title_en": "Shangri-La Qingdao — Café Yum buffet rules for children",
+      "summary_zh": "已登记住客的孩子由付费用餐的香格里拉会会员陪同，未满 6 岁最多两名免自助餐费。超出两名的未满 6 岁儿童及满 6 岁未满 12 岁儿童享自助餐半价。",
+      "summary_en": "With a paying Shangri-La Circle member, up to two children under six of registered hotel guests eat free at the buffet. Additional under-sixes and children aged six to under twelve receive 50% off the buffet price.",
+      "applicability": {
+        "who": "带孩子入住并比较含早套餐的家庭",
+        "when": "选择早餐或自助餐前",
+        "conditions": [
+          "限青岛香格里拉 Café Yum 有供应自助餐时，须满足住店及会员陪同条件。"
+        ],
+        "limitations": [
+          "不能把自助餐优惠套用到单点、客房送餐或不符合条件的同行者。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按用餐时的年龄列出孩子人数，确认付费用餐会员资格。",
+        "核实当天供应自助餐，再比较已含早餐份数和需补费用。"
+      ],
+      "actionable_steps_en": [
+        "Count children by age and check that a paying member will accompany them.",
+        "Verify buffet availability and compare any supplements against the breakfasts included in the room rate."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把自助餐优惠套用到单点、客房送餐或不符合条件的同行者。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_qd_shangrila",
+        "name_zh": "青岛香格里拉",
+        "name_en": "Shangri-La Qingdao",
+        "scope": "property",
+        "venue": "Café Yum",
+        "registered_guest_children": true,
+        "paying_circle_member_required": true,
+        "free_under_years": 6,
+        "max_free_children": 2,
+        "discount_percent": 50,
+        "discount_groups": [
+          "additional children under 6",
+          "ages 6 to under 12"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/qingdao/shangrila/dining/restaurants/cafe-yum/",
+          "publisher": "Shangri-La",
+          "tier": "S1",
+          "excerpt": "餐厅儿童方案限定登记住客和付费会员陪同。六岁以下免两名，超额及六至未满十二岁半价，按自助餐供应情况执行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "venue",
+        "registered_guest_children",
+        "paying_circle_member_required",
+        "free_under_years",
+        "max_free_children",
+        "discount_percent",
+        "discount_groups"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.gl-banyan-tree-yangshuo-extra-bed",
+      "domain": "living_and_expat_ops",
+      "subtopic": "extra_bed",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "阳朔悦榕庄｜儿童加床是否另收费，怎么提前订",
+      "title_en": "Banyan Tree Yangshuo — Reserving a paid extra bed before arrival",
+      "summary_zh": "酒店确认加床另收费，可提前通过 +86 773 322 8888 或 reservations-yangshuo@banyantree.com 联系预订。酒店也列有适合亲子的纸杯蛋糕制作课，可事先咨询。",
+      "summary_en": "Extra beds cost more. Contact +86 773 322 8888 or reservations-yangshuo@banyantree.com to book ahead. The resort also lists a family cupcake class that can be arranged in advance.",
+      "applicability": {
+        "who": "带孩子入住阳朔度假村的家庭",
+        "when": "确定房型和亲子行程前",
+        "conditions": [
+          "适用于阳朔悦榕庄，地点库城市沿用桂林。"
+        ],
+        "limitations": [
+          "未列加床金额和适用房型，课程与加床须分别确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提供房型和孩子年龄，询问能否加床、每晚费用及是否含早餐。",
+        "如需参加课程，另问当日时段、年龄限制和费用。"
+      ],
+      "actionable_steps_en": [
+        "Give the room type and child’s age. Ask about eligibility, nightly charges and breakfast.",
+        "For the class, verify times, age limits and fees separately."
+      ],
+      "pitfalls_or_warnings": [
+        "未列加床金额和适用房型，课程与加床须分别确认。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_gl_banyan_tree_yangshuo",
+        "name_zh": "阳朔悦榕庄",
+        "name_en": "Banyan Tree Yangshuo",
+        "scope": "property",
+        "extra_bed_surcharge": true,
+        "advance_contact_phone": "+86 773 322 8888",
+        "advance_contact_email": "reservations-yangshuo@banyantree.com",
+        "family_class": "cupcake making"
+      },
+      "sources": [
+        {
+          "url": "https://www.banyantree.com/china/yangshuo",
+          "publisher": "Banyan Tree",
+          "tier": "S1",
+          "excerpt": "分店问答说明加床收费，列出提前预订电话和邮箱，另列亲子纸杯蛋糕课程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "extra_bed_surcharge",
+        "advance_contact_phone",
+        "advance_contact_email",
+        "family_class"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.wh-hyatt-optics-valley-rollaway-breakfast",
+      "domain": "living_and_expat_ops",
+      "subtopic": "rollaway_breakfast",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "武汉光谷凯悦酒店｜婴儿床和一米加床如何计费",
+      "title_en": "Hyatt Regency Wuhan Optics Valley — Free cribs and the breakfast included with a rollaway",
+      "summary_zh": "客房可申请免费婴儿床。1 米折叠加床另收费，费用含额外一份早餐。若提前寄包裹，写预订姓名和到达日期，入住时到礼宾部领取。",
+      "summary_en": "Guest room cribs are complimentary. The 1-metre rollaway costs extra and includes one additional breakfast. Advance parcels need the booking name and arrival date. Collect them at the concierge desk at check-in.",
+      "applicability": {
+        "who": "为孩子安排床位、预算早餐或寄送用品的家庭",
+        "when": "比较加床方案和填写运单时",
+        "conditions": [
+          "仅适用于武汉光谷凯悦，额外一份早餐随收费加床提供。"
+        ],
+        "limitations": [
+          "免费婴儿床未列附赠早餐，不能把折叠床待遇套用其上。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向宾客服务部说明要婴儿床还是折叠加床，核实房型、价格和早餐份数。",
+        "提前寄送用品时，按预订姓名和抵达日期填写运单，到店向礼宾部领取。"
+      ],
+      "actionable_steps_en": [
+        "Specify a crib or rollaway to Guest Services. Confirm room fit, price and breakfast count.",
+        "For parcels, use the booking name and arrival date and collect from the concierge when checking in."
+      ],
+      "pitfalls_or_warnings": [
+        "免费婴儿床未列附赠早餐，不能把折叠床待遇套用其上。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_wh_hyatt_optics_valley",
+        "name_zh": "武汉光谷凯悦酒店",
+        "name_en": "Hyatt Regency Wuhan Optics Valley",
+        "scope": "property",
+        "crib_free": true,
+        "rollaway_size_m": 1,
+        "rollaway_surcharge": true,
+        "extra_breakfasts_per_rollaway": 1,
+        "pre_arrival_parcels": true,
+        "parcel_label": [
+          "booking name",
+          "arrival date"
+        ],
+        "parcel_collection": "concierge at check-in"
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/hyatt-regency/en-US/wuhrw-hyatt-regency-wuhan-optics-valley/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "婴儿床免费，一米折叠加床收费并含一份额外早餐。寄件注明姓名及抵达日，入住时礼宾部取件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "crib_free",
+        "rollaway_size_m",
+        "rollaway_surcharge",
+        "extra_breakfasts_per_rollaway",
+        "pre_arrival_parcels",
+        "parcel_label",
+        "parcel_collection"
+      ]
+    },
+    {
+      "id": "cdx_h3.living_and_expat_ops.sy-park-hyatt-sunny-bay-early-family-arrival",
+      "domain": "living_and_expat_ops",
+      "subtopic": "early_family_arrival",
+      "cities": [
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "三亚太阳湾柏悦酒店｜带孩子早到能寄箱和借哪些用品",
+      "title_en": "Park Hyatt Sanya Sunny Bay Resort — Early bag drop and family amenities",
+      "summary_zh": "酒店通常 15:00 开始入住，入住前及退房后可寄存行李。可按需申请免费婴儿床、高脚椅和玩沙工具。家庭泳池在 Pool House 餐厅旁，设有滑梯。",
+      "summary_en": "Standard check-in starts at 3 pm. Bags can be stored before check-in and after checkout. Complimentary cribs, high chairs and sand toys are available on request. The family pool beside Pool House Restaurant has a slide.",
+      "applicability": {
+        "who": "带幼儿早到或退房后晚走的家庭",
+        "when": "安排行李和抵达当天活动时",
+        "conditions": [
+          "适用于三亚太阳湾柏悦，用品需提出申请。"
+        ],
+        "limitations": [
+          "可寄存不代表能提前进入客房或使用泳池，设施开放和滑梯限制另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵达前申请所需用品，确认库存和领取方法。",
+        "早到先约好寄取行李时间，再问办理入住前可用哪些设施。"
+      ],
+      "actionable_steps_en": [
+        "Request the items before travelling and confirm pickup and stock.",
+        "Arrange bag drop and collection, then ask which facilities can be used before check-in."
+      ],
+      "pitfalls_or_warnings": [
+        "可寄存不代表能提前进入客房或使用泳池，设施开放和滑梯限制另核。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sy_park_hyatt_sunny_bay",
+        "name_zh": "三亚太阳湾柏悦酒店",
+        "name_en": "Park Hyatt Sanya Sunny Bay Resort",
+        "scope": "property",
+        "standard_check_in": "15:00",
+        "storage_before_and_after_stay": true,
+        "complimentary_on_request": [
+          "crib",
+          "high chair",
+          "sand toys"
+        ],
+        "family_pool_location": "beside Pool House Restaurant",
+        "family_pool_slide": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hyatt.com/park-hyatt/en-US/sanph-park-hyatt-sanya/faqs",
+          "publisher": "Hyatt",
+          "tier": "S1",
+          "excerpt": "分店确认入住前后可存包，三点开始入住，可申请免费婴儿床、高脚椅和沙玩具，家庭泳池邻餐厅并有滑梯。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "standard_check_in",
+        "storage_before_and_after_stay",
+        "complimentary_on_request",
+        "family_pool_location",
+        "family_pool_slide"
+      ]
+    }
+  ]
+}

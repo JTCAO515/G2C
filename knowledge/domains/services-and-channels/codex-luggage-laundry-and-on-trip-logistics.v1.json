@@ -1,0 +1,1960 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-luggage-laundry-and-on-trip-logistics",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.airport.pudong-id",
+      "domain": "services_channels",
+      "subtopic": "airport",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "浦东机场隔天取箱，要不要带证件",
+      "title_en": "Collecting a bag the next day at Pudong Airport",
+      "summary_zh": "浦东机场提供两个月内的寄存、提取服务，存取均需出示有效证件。寄存物品要过X光安检。",
+      "summary_en": "Pudong Airport lists storage and retrieval within two months. Valid ID is needed at both handovers and bags undergo X-ray screening.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "浦东机场隔天取箱，要不要带证件",
+        "conditions": [
+          "Collecting a bag the next day at Pudong Airport"
+        ],
+        "limitations": [
+          "不要把取件证件锁在行李里。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "证件随身带，记清柜台和次日能否进入该区域。"
+      ],
+      "actionable_steps_en": [
+        "Keep your ID with you. Record the counter location and check access for the next day."
+      ],
+      "pitfalls_or_warnings": [
+        "不要把取件证件锁在行李里。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "浦东机场隔天取箱，要不要带证件",
+        "first_action_zh": "证件随身带，记清柜台和次日能否进入该区域。",
+        "first_action_en": "Keep your ID with you. Record the counter location and check access for the next day."
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaiairport.com/pudong/fuwusheshi/index_lcid_151.html",
+          "publisher": "上海机场集团",
+          "tier": "S1",
+          "excerpt": "浦东存取有效证件与X光安检要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.airport.baiyun-valuables",
+      "domain": "services_channels",
+      "subtopic": "airport",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州白云机场寄存前先拿出什么",
+      "title_en": "What to remove before storage at Guangzhou Baiyun",
+      "summary_zh": "南航的白云机场寄存说明列出不予寄存的货币、证券、珍贵或保密文件及易碎品。",
+      "summary_en": "China Southern’s Baiyun guide excludes money, securities, valuable or confidential documents and fragile goods from left luggage.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "广州白云机场寄存前先拿出什么",
+        "conditions": [
+          "What to remove before storage at Guangzhou Baiyun"
+        ],
+        "limitations": [
+          "机场寄存与航司托运行李的规则不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先取出现金和文件随身保管，有易碎品先问柜台。"
+      ],
+      "actionable_steps_en": [
+        "Carry cash and documents yourself. Flag fragile items at the counter."
+      ],
+      "pitfalls_or_warnings": [
+        "机场寄存与航司托运行李的规则不同。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "广州白云机场寄存前先拿出什么",
+        "first_action_zh": "先取出现金和文件随身保管，有易碎品先问柜台。",
+        "first_action_en": "Carry cash and documents yourself. Flag fragile items at the counter."
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/h5/cn/guonei/Guangzhou/1altk43u4cu6c.shtml",
+          "publisher": "中国南方航空",
+          "tier": "S1",
+          "excerpt": "白云机场行李寄存不受理的贵重物品等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.airport.kunming-night",
+      "domain": "services_channels",
+      "subtopic": "airport",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "昆明长水顺丰晚上能否收存行李",
+      "title_en": "Late-night storage with SF at Kunming Changshui",
+      "summary_zh": "顺丰列出的两个机场点位在F3国内出发A区和B1国内到达A出口。报道写明全天有人在岗，行李寄存服务为06:00至22:00。",
+      "summary_en": "SF lists F3 domestic departures Area A and B1 domestic arrivals Exit A. Its notice distinguishes 24-hour staffing from storage service between 06:00 and 22:00.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "昆明长水顺丰晚上能否收存行李",
+        "conditions": [
+          "Late-night storage with SF at Kunming Changshui"
+        ],
+        "limitations": [
+          "值班时间不能作为全天可寄存的承诺。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若深夜抵达，先向站点确认当晚能否新办或取件。"
+      ],
+      "actionable_steps_en": [
+        "Ask the branch about late drop-off or collection before relying on it."
+      ],
+      "pitfalls_or_warnings": [
+        "值班时间不能作为全天可寄存的承诺。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "昆明长水顺丰晚上能否收存行李",
+        "first_action_zh": "若深夜抵达，先向站点确认当晚能否新办或取件。",
+        "first_action_en": "Ask the branch about late drop-off or collection before relying on it."
+      },
+      "sources": [
+        {
+          "url": "https://www.sf-express.com/chn/sc/news/318",
+          "publisher": "顺丰速运",
+          "tier": "S1",
+          "excerpt": "昆明机场服务点、在岗时段和无忧行酒店寄存。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.station.beijing-south-manual",
+      "domain": "services_channels",
+      "subtopic": "station",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京南站智能柜放不下，去哪找人工寄存",
+      "title_en": "Staffed storage near Beijing South",
+      "summary_zh": "北京南站P3停车场E6通道有中铁快运营业部，官方指南列人工寄存时段为06:00至24:00。",
+      "summary_en": "The city lists staffed storage at China Railway Express in passage E6 of the P3 car park at Beijing South from 06:00 to midnight.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "北京南站智能柜放不下，去哪找人工寄存",
+        "conditions": [
+          "Staffed storage near Beijing South"
+        ],
+        "limitations": [
+          "不是所有大件都一定能收。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告诉工作人员最长一边的尺寸，先问总价和最晚取件时间。"
+      ],
+      "actionable_steps_en": [
+        "Give the longest side measurement and ask for the total charge and latest collection time."
+      ],
+      "pitfalls_or_warnings": [
+        "不是所有大件都一定能收。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "北京南站智能柜放不下，去哪找人工寄存",
+        "first_action_zh": "告诉工作人员最长一边的尺寸，先问总价和最晚取件时间。",
+        "first_action_en": "Give the longest side measurement and ask for the total charge and latest collection time."
+      },
+      "sources": [
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+          "publisher": "北京市重点站区管理委员会",
+          "tier": "S1",
+          "excerpt": "北京南、丰台等枢纽寄存点和进闸条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.station.fengtai-no-ticket",
+      "domain": "services_channels",
+      "subtopic": "station",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京丰台没刷票能去哪个柜子",
+      "title_en": "Storage before the ticket gate at Beijing Fengtai",
+      "summary_zh": "国铁北京丰台站B1换乘大厅寄存点无需刷票，二层候车室中央光廊服务台需刷票进闸。",
+      "summary_en": "At Beijing Fengtai railway station, the B1 transfer hall lockers are accessible without a ticket scan. The second-floor waiting hall point is behind ticket gates.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "北京丰台没刷票能去哪个柜子",
+        "conditions": [
+          "Storage before the ticket gate at Beijing Fengtai"
+        ],
+        "limitations": [
+          "地铁付费区有另外的柜子。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "未进闸先找国铁B1换乘大厅，记下回程路线。"
+      ],
+      "actionable_steps_en": [
+        "Start in the B1 railway transfer hall and note how to get back."
+      ],
+      "pitfalls_or_warnings": [
+        "地铁付费区有另外的柜子。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "北京丰台没刷票能去哪个柜子",
+        "first_action_zh": "未进闸先找国铁B1换乘大厅，记下回程路线。",
+        "first_action_en": "Start in the B1 railway transfer hall and note how to get back."
+      },
+      "sources": [
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+          "publisher": "北京市重点站区管理委员会",
+          "tier": "S1",
+          "excerpt": "北京南、丰台等枢纽寄存点和进闸条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.station.beijing-south-hours",
+      "domain": "services_channels",
+      "subtopic": "station",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京南站凌晨还能取小铁柜吗",
+      "title_en": "After-midnight pickup at Beijing South",
+      "summary_zh": "官方指南将北出入口附近的小铁柜单列为05:00至24:00，其他柜的时段可能不同。",
+      "summary_en": "The official guide gives 05:00 to midnight for XiaoIron lockers near the north entrance and exit. Other lockers have different hours.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "北京南站凌晨还能取小铁柜吗",
+        "conditions": [
+          "After-midnight pickup at Beijing South"
+        ],
+        "limitations": [
+          "不要用同一站另一品牌的营业时间推断。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看清运营商和本柜时段，过零点要先核对取件办法。"
+      ],
+      "actionable_steps_en": [
+        "Check the operator and the hours printed on that unit before planning a midnight pickup."
+      ],
+      "pitfalls_or_warnings": [
+        "不要用同一站另一品牌的营业时间推断。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "北京南站凌晨还能取小铁柜吗",
+        "first_action_zh": "看清运营商和本柜时段，过零点要先核对取件办法。",
+        "first_action_en": "Check the operator and the hours printed on that unit before planning a midnight pickup."
+      },
+      "sources": [
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+          "publisher": "北京市重点站区管理委员会",
+          "tier": "S1",
+          "excerpt": "北京南、丰台等枢纽寄存点和进闸条件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.metro.shanghai-shopping",
+      "domain": "services_channels",
+      "subtopic": "metro",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "南京东路或徐家汇逛街前先查空柜",
+      "title_en": "Checking for lockers near East Nanjing Road or Xujiahui",
+      "summary_zh": "上海地铁在这些商圈设有寄存柜。Metro大都会的服务页可以按线路和车站查位置、容量和空位。",
+      "summary_en": "Shanghai Metro lists lockers in these shopping areas. The Metro大都会 app shows location, capacity and current availability by line and station.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "南京东路或徐家汇逛街前先查空柜",
+        "conditions": [
+          "Checking for lockers near East Nanjing Road or Xujiahui"
+        ],
+        "limitations": [
+          "查到空柜不代表已经预约。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开服务页选寄存柜，记下柜子位置和车站运营时段。"
+      ],
+      "actionable_steps_en": [
+        "Choose storage cabinets under Services and note the location and station hours."
+      ],
+      "pitfalls_or_warnings": [
+        "查到空柜不代表已经预约。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "南京东路或徐家汇逛街前先查空柜",
+        "first_action_zh": "打开服务页选寄存柜，记下柜子位置和车站运营时段。",
+        "first_action_en": "Choose storage cabinets under Services and note the location and station hours."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Luggagestorage/20260813/943dd60dd8f24fe69c58a43f39880d53.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "上海地铁商圈寄存位置、运行时段、扫码和安检要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.metro.shanghai-screening",
+      "domain": "services_channels",
+      "subtopic": "metro",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "大箱只想寄存，也要过地铁安检吗",
+      "title_en": "Oversized luggage on the way to a Shanghai Metro locker",
+      "summary_zh": "上海地铁指南列出禁入情形，重量超过30公斤、体积超过0.2立方米或长宽高之和超过1.8米，任一超限都不能带入。",
+      "summary_en": "Shanghai Metro bars items over 30 kg, over 0.2 cubic metres or over 1.8 m in combined length, width and height. Exceeding any limit matters.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "大箱只想寄存，也要过地铁安检吗",
+        "conditions": [
+          "Oversized luggage on the way to a Shanghai Metro locker"
+        ],
+        "limitations": [
+          "这些是进站上限，柜格实际可能更小。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "进站前先量尺寸和重量。易燃、易爆等危险品不能带入。"
+      ],
+      "actionable_steps_en": [
+        "Measure and weigh the bag before entering. Keep flammables and explosives out of the system."
+      ],
+      "pitfalls_or_warnings": [
+        "这些是进站上限，柜格实际可能更小。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "大箱只想寄存，也要过地铁安检吗",
+        "first_action_zh": "进站前先量尺寸和重量。易燃、易爆等危险品不能带入。",
+        "first_action_en": "Measure and weigh the bag before entering. Keep flammables and explosives out of the system."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Luggagestorage/20260813/943dd60dd8f24fe69c58a43f39880d53.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "上海地铁商圈寄存位置、运行时段、扫码和安检要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.metro.shanghai-collection",
+      "domain": "services_channels",
+      "subtopic": "metro",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海虹桥地铁柜能否深夜再取",
+      "title_en": "Late collection from a Hongqiao metro locker",
+      "summary_zh": "地铁寄存仅在车站运营时段可用。小铁和丰巢等运营商提供微信或支付宝扫码操作。",
+      "summary_en": "Shanghai Metro lockers are accessible during station operating hours. Operators include XiaoIron and Hive Box, with WeChat or Alipay scanning.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "上海虹桥地铁柜能否深夜再取",
+        "conditions": [
+          "Late collection from a Hongqiao metro locker"
+        ],
+        "limitations": [
+          "机场或火车站仍在运营不能证明地铁柜可取。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存订单和柜号，按该地铁站的末班时间安排提前返回。"
+      ],
+      "actionable_steps_en": [
+        "Save the order and cabinet number. Return well before the station closes."
+      ],
+      "pitfalls_or_warnings": [
+        "机场或火车站仍在运营不能证明地铁柜可取。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "上海虹桥地铁柜能否深夜再取",
+        "first_action_zh": "保存订单和柜号，按该地铁站的末班时间安排提前返回。",
+        "first_action_en": "Save the order and cabinet number. Return well before the station closes."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Luggagestorage/20260813/943dd60dd8f24fe69c58a43f39880d53.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "上海地铁商圈寄存位置、运行时段、扫码和安检要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.metro.chongqing-eligibility",
+      "domain": "services_channels",
+      "subtopic": "metro",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "重庆轨道交通28寸箱子能存吗",
+      "title_en": "A 28-inch case on Chongqing Rail Transit",
+      "summary_zh": "重庆公布的智能柜有大中小三档，最大可放28寸行李箱。柜子在付费区内，使用需实名。",
+      "summary_en": "Chongqing lists three locker sizes, the largest for a 28-inch case. The lockers are in paid areas and require real-name verification.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "重庆轨道交通28寸箱子能存吗",
+        "conditions": [
+          "A 28-inch case on Chongqing Rail Transit"
+        ],
+        "limitations": [
+          "免押金不等于免费，护照核验支持未逐柜确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认实际外尺寸、空柜和所持证件能否核验。"
+      ],
+      "actionable_steps_en": [
+        "Check exterior dimensions, available slots and whether your ID can be verified."
+      ],
+      "pitfalls_or_warnings": [
+        "免押金不等于免费，护照核验支持未逐柜确认。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "重庆轨道交通28寸箱子能存吗",
+        "first_action_zh": "先确认实际外尺寸、空柜和所持证件能否核验。",
+        "first_action_en": "Check exterior dimensions, available slots and whether your ID can be verified."
+      },
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/ywdt/bmts/202604/t20260424_15635977.html",
+          "publisher": "重庆市人民政府",
+          "tier": "S1",
+          "excerpt": "轨道付费区智能柜大小、实名及转换顺丰寄递。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.express.chongqing-convert",
+      "domain": "services_channels",
+      "subtopic": "express",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "在重庆换了行程，能把存着的箱子改寄吗",
+      "title_en": "Converting a Chongqing locker deposit to delivery",
+      "summary_zh": "重庆部分轨道智能柜可在手机上把寄存改为顺丰寄递，需符合轨道安检和快递禁寄品要求。",
+      "summary_en": "Participating Chongqing rail lockers allow a mobile switch to SF delivery. Both transit screening and courier restrictions apply.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "在重庆换了行程，能把存着的箱子改寄吗",
+        "conditions": [
+          "Converting a Chongqing locker deposit to delivery"
+        ],
+        "limitations": [
+          "通过地铁安检不能保证快递收件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在原订单看有无寄递选项，确认收件人、地址和费用再提交。"
+      ],
+      "actionable_steps_en": [
+        "Look for shipping in the original order. Confirm recipient, address and cost before submitting."
+      ],
+      "pitfalls_or_warnings": [
+        "通过地铁安检不能保证快递收件。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "在重庆换了行程，能把存着的箱子改寄吗",
+        "first_action_zh": "在原订单看有无寄递选项，确认收件人、地址和费用再提交。",
+        "first_action_en": "Look for shipping in the original order. Confirm recipient, address and cost before submitting."
+      },
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/ywdt/bmts/202604/t20260424_15635977.html",
+          "publisher": "重庆市人民政府",
+          "tier": "S1",
+          "excerpt": "轨道付费区智能柜大小、实名及转换顺丰寄递。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.locker.hivebox-food",
+      "domain": "services_channels",
+      "subtopic": "locker",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "丰巢暂存能放生鲜和有气味的伴手礼吗",
+      "title_en": "Fresh food in Hive Box temporary storage",
+      "summary_zh": "丰巢暂存下单页禁止存放生鲜、有异味、易燃易爆、易变质损坏、违法或有毒物品。",
+      "summary_en": "Hive Box temporary storage excludes fresh, odorous, flammable, explosive, perishable, easily damaged, illegal or toxic items.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "丰巢暂存能放生鲜和有气味的伴手礼吗",
+        "conditions": [
+          "Fresh food in Hive Box temporary storage"
+        ],
+        "limitations": [
+          "仅指丰巢暂存服务，不能替其他品牌作判断。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先把这类物品取出，按柜机实际服务条款决定是否使用。"
+      ],
+      "actionable_steps_en": [
+        "Remove excluded items and check the terms for the specific cabinet."
+      ],
+      "pitfalls_or_warnings": [
+        "仅指丰巢暂存服务，不能替其他品牌作判断。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "丰巢暂存能放生鲜和有气味的伴手礼吗",
+        "first_action_zh": "先把这类物品取出，按柜机实际服务条款决定是否使用。",
+        "first_action_en": "Remove excluded items and check the terms for the specific cabinet."
+      },
+      "sources": [
+        {
+          "url": "https://edms.fcbox.com/staticResource/wechat/program/storage/output/pages/storageOrder.html",
+          "publisher": "丰巢",
+          "tier": "S1",
+          "excerpt": "暂存下单页列出取件号码、超时滞留费及禁存物。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.locker.hivebox-recipient",
+      "domain": "services_channels",
+      "subtopic": "locker",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "让同伴从丰巢暂存柜代取",
+      "title_en": "Leaving an item for a friend via Hive Box",
+      "summary_zh": "丰巢暂存下单要填写取件人手机号，逾期可能按滞留天数产生费用。",
+      "summary_en": "The Hive Box temporary-storage order asks for the collector’s mobile number. Overdue items may incur daily charges.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "让同伴从丰巢暂存柜代取",
+        "conditions": [
+          "Leaving an item for a friend via Hive Box"
+        ],
+        "limitations": [
+          "不保证海外号码被接受，也不要填写陌生人的号码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先让同伴确认号码可用，约好最迟取件时间。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the recipient’s number works in the form and agree on a pickup deadline."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证海外号码被接受，也不要填写陌生人的号码。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "让同伴从丰巢暂存柜代取",
+        "first_action_zh": "先让同伴确认号码可用，约好最迟取件时间。",
+        "first_action_en": "Confirm the recipient’s number works in the form and agree on a pickup deadline."
+      },
+      "sources": [
+        {
+          "url": "https://edms.fcbox.com/staticResource/wechat/program/storage/output/pages/storageOrder.html",
+          "publisher": "丰巢",
+          "tier": "S1",
+          "excerpt": "暂存下单页列出取件号码、超时滞留费及禁存物。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.rail.to-station",
+      "domain": "services_channels",
+      "subtopic": "rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "火车出发前，请人从酒店把箱子送到站",
+      "title_en": "Hotel to station with railway luggage assistance",
+      "summary_zh": "铁路“轻装行”试点的门到站为同城搬运，公布的预约窗口是开车前48小时至4小时。",
+      "summary_en": "The railway’s pilot 轻装行 door-to-station service is local. The published booking window runs from 48 to 4 hours before departure.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "火车出发前，请人从酒店把箱子送到站",
+        "conditions": [
+          "Hotel to station with railway luggage assistance"
+        ],
+        "limitations": [
+          "没有跨城直送到下一个酒店的承诺，以订单现行窗口为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "有票后在铁路12306或中铁快运小程序查车站、酒店地址和可约时间。"
+      ],
+      "actionable_steps_en": [
+        "After buying your ticket, check the station, hotel address and available times via 12306 or the China Railway Express mini program."
+      ],
+      "pitfalls_or_warnings": [
+        "没有跨城直送到下一个酒店的承诺，以订单现行窗口为准。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "火车出发前，请人从酒店把箱子送到站",
+        "first_action_zh": "有票后在铁路12306或中铁快运小程序查车站、酒店地址和可约时间。",
+        "first_action_en": "After buying your ticket, check the station, hotel address and available times via 12306 or the China Railway Express mini program."
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202601/t20260116_4436017.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "轻装行同城出发和抵达两种预约窗口及渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.rail.from-station",
+      "domain": "services_channels",
+      "subtopic": "rail",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "列车快到站，还能约人把箱子送到酒店吗",
+      "title_en": "Booking station-to-hotel assistance before arrival",
+      "summary_zh": "“轻装行”站到门试点公布的预约窗口为到站前24小时至1小时。",
+      "summary_en": "For the pilot 轻装行 station-to-door service, the published window runs from 24 hours to 1 hour before arrival.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "列车快到站，还能约人把箱子送到酒店吗",
+        "conditions": [
+          "Booking station-to-hotel assistance before arrival"
+        ],
+        "limitations": [
+          "临近到站可能已经过了预约时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在12306查同城地址是否覆盖，确认交接点和酒店代收安排。"
+      ],
+      "actionable_steps_en": [
+        "Check local address coverage on 12306 and confirm the handover point and hotel acceptance."
+      ],
+      "pitfalls_or_warnings": [
+        "临近到站可能已经过了预约时间。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "列车快到站，还能约人把箱子送到酒店吗",
+        "first_action_zh": "在12306查同城地址是否覆盖，确认交接点和酒店代收安排。",
+        "first_action_en": "Check local address coverage on 12306 and confirm the handover point and hotel acceptance."
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202601/t20260116_4436017.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "轻装行同城出发和抵达两种预约窗口及渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.express.hebei-hubs",
+      "domain": "services_channels",
+      "subtopic": "express",
+      "cities": [
+        "shijiazhuang",
+        "chengde",
+        "zhangjiakou",
+        "qinhuangdao",
+        "baoding",
+        "cangzhou",
+        "handan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "河北从车站寄到酒店，回程怎么寄回去",
+      "title_en": "Two-way hotel transfers for luggage in Hebei",
+      "summary_zh": "“轻松游河北”提供参与交通枢纽与酒店间双向寄递，河北顺丰参与。",
+      "summary_en": "The 轻松游河北 programme with SF Hebei offers two-way delivery between participating hubs and hotels.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "河北从车站寄到酒店，回程怎么寄回去",
+        "conditions": [
+          "Two-way hotel transfers for luggage in Hebei"
+        ],
+        "limitations": [
+          "并非全省所有酒店和车站都参加。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“乐游冀”小程序找“轻松游河北”，或在合作网点、酒店前台扫码，分别确认两个方向。"
+      ],
+      "actionable_steps_en": [
+        "Select 轻松游河北 in the 乐游冀 mini program or scan at a participating desk. Verify each direction separately."
+      ],
+      "pitfalls_or_warnings": [
+        "并非全省所有酒店和车站都参加。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "河北从车站寄到酒店，回程怎么寄回去",
+        "first_action_zh": "在“乐游冀”小程序找“轻松游河北”，或在合作网点、酒店前台扫码，分别确认两个方向。",
+        "first_action_en": "Select 轻松游河北 in the 乐游冀 mini program or scan at a participating desk. Verify each direction separately."
+      },
+      "sources": [
+        {
+          "url": "https://whly.hebei.gov.cn/c/2025-06-03/581038.html",
+          "publisher": "河北省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "轻松游河北双向寄送网点及下单渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.express.kunming-hotel",
+      "domain": "services_channels",
+      "subtopic": "express",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "昆明退房后让行李先去机场",
+      "title_en": "Sending a bag ahead to Kunming airport",
+      "summary_zh": "顺丰介绍过“顺丰无忧行”，在酒店下单，将行李送到长水机场顺丰站点寄存后自取。",
+      "summary_en": "SF describes a hotel pickup service called 顺丰无忧行 with collection at an SF point at Kunming Changshui Airport.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "昆明退房后让行李先去机场",
+        "conditions": [
+          "Sending a bag ahead to Kunming airport"
+        ],
+        "limitations": [
+          "行李不会自动托运到飞机上。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下单前确认酒店范围、机场取件点和预计可取时间，留足值机时间。"
+      ],
+      "actionable_steps_en": [
+        "Confirm hotel coverage, collection point and ready time, leaving a check-in buffer."
+      ],
+      "pitfalls_or_warnings": [
+        "行李不会自动托运到飞机上。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "昆明退房后让行李先去机场",
+        "first_action_zh": "下单前确认酒店范围、机场取件点和预计可取时间，留足值机时间。",
+        "first_action_en": "Confirm hotel coverage, collection point and ready time, leaving a check-in buffer."
+      },
+      "sources": [
+        {
+          "url": "https://www.sf-express.com/chn/sc/news/318",
+          "publisher": "顺丰速运",
+          "tier": "S1",
+          "excerpt": "昆明机场服务点、在岗时段和无忧行酒店寄存。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.express.cross-city",
+      "domain": "services_channels",
+      "subtopic": "express",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "换城市当天寄衣物，顺丰能当日到吗",
+      "title_en": "Sending clothes to the next city today",
+      "summary_zh": "顺丰半日达对部分跨市线路提供上午寄、当天到的服务，受收寄时段和具体地址限制。",
+      "summary_en": "SF offers same-day delivery for morning shipments on selected intercity routes, subject to coverage and cutoffs.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "换城市当天寄衣物，顺丰能当日到吗",
+        "conditions": [
+          "Sending clothes to the next city today"
+        ],
+        "limitations": [
+          "不要只凭“半日达”名称推断跨城几小时必到。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按两地完整地址查服务和报价，联系下一家酒店确认代收。"
+      ],
+      "actionable_steps_en": [
+        "Check the product and quote with both full addresses. Confirm the next hotel accepts parcels."
+      ],
+      "pitfalls_or_warnings": [
+        "不要只凭“半日达”名称推断跨城几小时必到。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "换城市当天寄衣物，顺丰能当日到吗",
+        "first_action_zh": "按两地完整地址查服务和报价，联系下一家酒店确认代收。",
+        "first_action_en": "Check the product and quote with both full addresses. Confirm the next hotel accepts parcels."
+      },
+      "sources": [
+        {
+          "url": "https://www.sf-express.com/chn/sc/express/delivery/sf_half_day",
+          "publisher": "顺丰速运",
+          "tier": "S1",
+          "excerpt": "半日达的同城与跨市时效按服务范围和寄件时间确定。"
+        },
+        {
+          "url": "https://www.sf-express.com/chn/sc/express/delivery/speedy",
+          "publisher": "顺丰速运",
+          "tier": "S1",
+          "excerpt": "顺丰特快按线路首重、续重，收派员确认。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.express.pickup-quote",
+      "domain": "services_channels",
+      "subtopic": "express",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "昆明机场想把伴手礼直接寄回家",
+      "title_en": "Sending souvenirs from Kunming airport",
+      "summary_zh": "顺丰公布了机场柜台和线上下单取件两种办法。特快费用按线路和首续重确定。",
+      "summary_en": "SF describes counter drop-off and online pickup requests in Kunming. Express pricing depends on route and initial and additional weight.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "昆明机场想把伴手礼直接寄回家",
+        "conditions": [
+          "Sending souvenirs from Kunming airport"
+        ],
+        "limitations": [
+          "不能随身登机的物品也可能无法快递。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "将物品逐项告知收派员，确认能寄、包装方式和实际报价。"
+      ],
+      "actionable_steps_en": [
+        "List the items for the courier and confirm acceptance, packing and the quote."
+      ],
+      "pitfalls_or_warnings": [
+        "不能随身登机的物品也可能无法快递。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "昆明机场想把伴手礼直接寄回家",
+        "first_action_zh": "将物品逐项告知收派员，确认能寄、包装方式和实际报价。",
+        "first_action_en": "List the items for the courier and confirm acceptance, packing and the quote."
+      },
+      "sources": [
+        {
+          "url": "https://www.sf-express.com/chn/sc/news/318",
+          "publisher": "顺丰速运",
+          "tier": "S1",
+          "excerpt": "昆明机场服务点、在岗时段和无忧行酒店寄存。"
+        },
+        {
+          "url": "https://www.sf-express.com/chn/sc/express/delivery/speedy",
+          "publisher": "顺丰速运",
+          "tier": "S1",
+          "excerpt": "顺丰特快按线路首重、续重，收派员确认。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.powerbank.credit-check",
+      "domain": "services_channels",
+      "subtopic": "powerbank",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "没有可用的信用分，怎么借共享充电宝",
+      "title_en": "Renting a power bank without credit eligibility",
+      "summary_zh": "街电将免押与信用条件挂钩。广州监管部门记录过付押金租借的个案，具体金额随服务而异。",
+      "summary_en": "Jiedian ties deposit waivers to credit eligibility. A Guangzhou regulator documents a deposit-based rental, but amounts vary by service.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "没有可用的信用分，怎么借共享充电宝",
+        "conditions": [
+          "Renting a power bank without credit eligibility"
+        ],
+        "limitations": [
+          "不保证外卡可用，也没有统一押金金额。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "只在官方订单确实提供押金选项时查看退还条件再付，否则向商场问普通充电点。"
+      ],
+      "actionable_steps_en": [
+        "Use a deposit only if offered in the official order and review the refund terms first. Otherwise ask the mall about charging points."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证外卡可用，也没有统一押金金额。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "没有可用的信用分，怎么借共享充电宝",
+        "first_action_zh": "只在官方订单确实提供押金选项时查看退还条件再付，否则向商场问普通充电点。",
+        "first_action_en": "Use a deposit only if offered in the official order and review the refund terms first. Otherwise ask the mall about charging points."
+      },
+      "sources": [
+        {
+          "url": "https://www.jiediankeji.com/",
+          "publisher": "街电",
+          "tier": "S1",
+          "excerpt": "符合信用分条件可免押金租借。"
+        },
+        {
+          "url": "https://www.zc.gov.cn/gzzcscjg/gkmlpt/content/9/9928/post_9928848.html",
+          "publisher": "广州市增城区市场监督管理局",
+          "tier": "S1",
+          "excerpt": "押金未退案例及留存证据建议。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.powerbank.return-still-running",
+      "domain": "services_channels",
+      "subtopic": "powerbank",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "充电宝插回去还在扣费",
+      "title_en": "The rental clock is still running after return",
+      "summary_zh": "广州增城市场监管部门提醒，归还时要确认服务结束，异常及时拍照。",
+      "summary_en": "Guangzhou’s Zengcheng regulator advises checking that the rental has ended and photographing any issue.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "充电宝插回去还在扣费",
+        "conditions": [
+          "The rental clock is still running after return"
+        ],
+        "limitations": [
+          "插回机柜不代表订单已结束，个案退款不保证同样结果。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留归还柜编号、时间、订单状态与扣费截图，先联系运营商。广州个案曾通过12345求助。"
+      ],
+      "actionable_steps_en": [
+        "Save the cabinet ID, time, order status and charge. Contact the operator. One Guangzhou case used 12345."
+      ],
+      "pitfalls_or_warnings": [
+        "插回机柜不代表订单已结束，个案退款不保证同样结果。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "充电宝插回去还在扣费",
+        "first_action_zh": "保留归还柜编号、时间、订单状态与扣费截图，先联系运营商。广州个案曾通过12345求助。",
+        "first_action_en": "Save the cabinet ID, time, order status and charge. Contact the operator. One Guangzhou case used 12345."
+      },
+      "sources": [
+        {
+          "url": "https://www.zc.gov.cn/gzzcscjg/gkmlpt/content/9/9928/post_9928848.html",
+          "publisher": "广州市增城区市场监督管理局",
+          "tier": "S1",
+          "excerpt": "押金未退案例及留存证据建议。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-MobileAndInternet/20260727/56b62a3a9d2f4ddaa8d77367c206b2ae.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "共享充电宝扫码租用、归还及按时长计费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.powerbank.qr-fake",
+      "domain": "services_channels",
+      "subtopic": "powerbank",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "扫共享充电宝后跳到陌生付款页",
+      "title_en": "An unfamiliar payment page after scanning a power bank",
+      "summary_zh": "警方曾提示仿冒充电宝和伪造租借码的风险。",
+      "summary_en": "Police have warned of lookalike power banks carrying fraudulent rental codes.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "扫共享充电宝后跳到陌生付款页",
+        "conditions": [
+          "An unfamiliar payment page after scanning a power bank"
+        ],
+        "limitations": [
+          "不要向来路不明的页面交支付密码。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "立即停止输入，留存二维码和截图。若已受骗，在内地拨110并尽快联系银行保护账户。"
+      ],
+      "actionable_steps_en": [
+        "Stop entering data and save evidence. If defrauded, call 110 in mainland China and contact your bank promptly."
+      ],
+      "pitfalls_or_warnings": [
+        "不要向来路不明的页面交支付密码。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "扫共享充电宝后跳到陌生付款页",
+        "first_action_zh": "立即停止输入，留存二维码和截图。若已受骗，在内地拨110并尽快联系银行保护账户。",
+        "first_action_en": "Stop entering data and save evidence. If defrauded, call 110 in mainland China and contact your bank promptly."
+      },
+      "sources": [
+        {
+          "url": "https://gaj.benxi.gov.cn/xqfj/bxsgajpsfj/jftx2/content_661561",
+          "publisher": "本溪市公安局",
+          "tier": "S1",
+          "excerpt": "假冒充电宝二维码及报警留证建议。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.laundry.shanghai-facility",
+      "domain": "services_channels",
+      "subtopic": "laundry",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "在上海住宿页面确认有自助洗衣房",
+      "title_en": "Checking a Shanghai hotel for self-service laundry",
+      "summary_zh": "雅高在 greet Hotel Shanghai Hetao Road Metro Station 的设施介绍明确列出自助洗衣。",
+      "summary_en": "Accor explicitly lists self-service laundry at greet Hotel Shanghai Hetao Road Metro Station.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "在上海住宿页面确认有自助洗衣房",
+        "conditions": [
+          "Checking a Shanghai hotel for self-service laundry"
+        ],
+        "limitations": [
+          "该页面不能证明其他分店也有，收费和开放时段需另问。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "订房前找“自助洗衣”字样，再问“有烘干机吗？洗衣液要自备吗？”"
+      ],
+      "actionable_steps_en": [
+        "Look for 自助洗衣 and ask about dryers and detergent before booking."
+      ],
+      "pitfalls_or_warnings": [
+        "该页面不能证明其他分店也有，收费和开放时段需另问。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "在上海住宿页面确认有自助洗衣房",
+        "first_action_zh": "订房前找“自助洗衣”字样，再问“有烘干机吗？洗衣液要自备吗？”",
+        "first_action_en": "Look for 自助洗衣 and ask about dryers and detergent before booking."
+      },
+      "sources": [
+        {
+          "url": "https://all.accor.com/hotel/C804/index.en.shtml",
+          "publisher": "Accor",
+          "tier": "S1",
+          "excerpt": "上海鹤涛路地铁站 greet 酒店列出自助洗衣。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.laundry.dryer-buffer",
+      "domain": "services_channels",
+      "subtopic": "laundry",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "明早赶车，今晚来得及自助洗烘吗",
+      "title_en": "Allowing time for hotel dryers",
+      "summary_zh": "社区里有人遇到酒店烘干耗时较长，洗衣液和设备配置也有差异。",
+      "summary_en": "Some travellers report slow hotel dryers and differences in equipment and detergent provision.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "明早赶车，今晚来得及自助洗烘吗",
+        "conditions": [
+          "Allowing time for hotel dryers"
+        ],
+        "limitations": [
+          "住客个案不能推算其他机器的烘干时长。",
+          "社区经验，地点和时间不同，做法可能不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看剩余时间和排队情况，留出重复烘干的时间，不要把明早唯一要穿的衣服最后才洗。"
+      ],
+      "actionable_steps_en": [
+        "Check queues and time remaining. Allow for an extra cycle and avoid washing tomorrow’s only outfit last."
+      ],
+      "pitfalls_or_warnings": [
+        "住客个案不能推算其他机器的烘干时长。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "明早赶车，今晚来得及自助洗烘吗",
+        "first_action_zh": "先看剩余时间和排队情况，留出重复烘干的时间，不要把明早唯一要穿的衣服最后才洗。",
+        "first_action_en": "Check queues and time remaining. Allow for an extra cycle and avoid washing tomorrow’s only outfit last."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1sfmtkp/laundry_services_in_chinahotels_in_china/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "住客谈烘干耗时、洗衣液及酒店设备差异。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.laundry.drop-off",
+      "domain": "services_channels",
+      "subtopic": "laundry",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "酒店只按件收费，街上怎么找洗衣店",
+      "title_en": "Looking for a drop-off laundry in Guangzhou",
+      "summary_zh": "社区指引提到广州社区有洗衣和干洗门店。有旅客提醒需要烘干时要明确说“洗烘”。",
+      "summary_en": "Community guides mention Guangzhou laundry and dry-cleaning shops. Travellers suggest explicitly asking for washing and drying.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "酒店只按件收费，街上怎么找洗衣店",
+        "conditions": [
+          "Looking for a drop-off laundry in Guangzhou"
+        ],
+        "limitations": [
+          "不能保证当天取或可自助操作。",
+          "社区经验，地点和时间不同，做法可能不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问“能洗烘吗？按件还是按重量？最晚几点取？”"
+      ],
+      "actionable_steps_en": [
+        "Ask for 洗烘, check whether pricing is per item or by weight and confirm pickup time."
+      ],
+      "pitfalls_or_warnings": [
+        "不能保证当天取或可自助操作。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "酒店只按件收费，街上怎么找洗衣店",
+        "first_action_zh": "问“能洗烘吗？按件还是按重量？最晚几点取？”",
+        "first_action_en": "Ask for 洗烘, check whether pricing is per item or by weight and confirm pickup time."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/guangzhou/comments/1c6vam5",
+          "publisher": "Reddit r/guangzhou",
+          "tier": "S3",
+          "excerpt": "广州讨论中有旅客建议用干洗等中文关键词寻找社区门店。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1x3l1d4/laundry_options_hotel_no_machines/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "旅客提及酒店按件收费及送洗时如何说明洗烘需求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.power.mains",
+      "domain": "services_channels",
+      "subtopic": "power",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "旅行插头能插上，电器能直接用吗",
+      "title_en": "Will a plug that fits also work electrically?",
+      "summary_zh": "内地常用交流电为220伏、50赫兹。插头形状可能和出发地不同。",
+      "summary_en": "Mainland supply is generally 220 V at 50 Hz. Socket shapes may differ from those at home.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "旅行插头能插上，电器能直接用吗",
+        "conditions": [
+          "Will a plug that fits also work electrically?"
+        ],
+        "limitations": [
+          "插头适配不能证明电压兼容。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看设备输入标识是否覆盖220V、50Hz。只标110V的设备不要仅靠插头转接直接使用。"
+      ],
+      "actionable_steps_en": [
+        "Check the input label for 220 V and 50 Hz. Do not connect a 110 V-only device using a plug adapter alone."
+      ],
+      "pitfalls_or_warnings": [
+        "插头适配不能证明电压兼容。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "旅行插头能插上，电器能直接用吗",
+        "first_action_zh": "查看设备输入标识是否覆盖220V、50Hz。只标110V的设备不要仅靠插头转接直接使用。",
+        "first_action_en": "Check the input label for 220 V and 50 Hz. Do not connect a 110 V-only device using a plug adapter alone."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-HigherEducation-PredepartureGuide/20260824/d373ee2436f44e9e8b5fa5708d05e362.html",
+          "publisher": "上海市人民政府",
+          "tier": "S1",
+          "excerpt": "旅行插头形状有差异，建议准备转接头。"
+        },
+        {
+          "url": "https://meeting.icm.sustech.edu.cn/",
+          "publisher": "南方科技大学会议访客指南",
+          "tier": "S1",
+          "excerpt": "中国标准电压220伏、频率50赫兹。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.power.train-socket",
+      "domain": "services_channels",
+      "subtopic": "power",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "动车上只有充电线，哪里找插口",
+      "title_en": "Finding power on a multiple-unit train",
+      "summary_zh": "列车指南列出220伏、50赫兹五孔插座。插座位置因车型而异，部分座位另有USB。",
+      "summary_en": "Rail guidance lists five-hole 220 V, 50 Hz sockets. Location varies by train and some seats also have USB.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "动车上只有充电线，哪里找插口",
+        "conditions": [
+          "Finding power on a multiple-unit train"
+        ],
+        "limitations": [
+          "不能假定每个座位都有USB。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带适配的充电头，复兴号商务座可先查看扶手，找不到请乘务员指引。"
+      ],
+      "actionable_steps_en": [
+        "Bring a compatible charger. In Fuxing business class check the armrest or ask the crew."
+      ],
+      "pitfalls_or_warnings": [
+        "不能假定每个座位都有USB。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "动车上只有充电线，哪里找插口",
+        "first_action_zh": "带适配的充电头，复兴号商务座可先查看扶手，找不到请乘务员指引。",
+        "first_action_en": "Bring a compatible charger. In Fuxing business class check the armrest or ask the crew."
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261201_4961912.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "动车组列车电源规格和座位查找提示。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.parcel.ems-declaration",
+      "domain": "services_channels",
+      "subtopic": "parcel",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "EMS寄礼物能只写“礼物”吗",
+      "title_en": "Declaring gifts on an EMS CN23",
+      "summary_zh": "EMS用户须知要求在适用的CN23申报中逐项列明具体品名、数量和价值。",
+      "summary_en": "EMS terms require specific item names, quantities and values where CN23 declarations apply.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "EMS寄礼物能只写“礼物”吗",
+        "conditions": [
+          "Declaring gifts on an EMS CN23"
+        ],
+        "limitations": [
+          "不能用“礼物”替代品名或故意低报价值。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按表格要求用英文或目的地通用文字写明品名并加注中文，数量写数字，价值按要求用美元填报。"
+      ],
+      "actionable_steps_en": [
+        "Follow the form. Give names in English or the destination language plus Chinese, numeric quantities and values in USD as specified."
+      ],
+      "pitfalls_or_warnings": [
+        "不能用“礼物”替代品名或故意低报价值。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "EMS寄礼物能只写“礼物”吗",
+        "first_action_zh": "按表格要求用英文或目的地通用文字写明品名并加注中文，数量写数字，价值按要求用美元填报。",
+        "first_action_en": "Follow the form. Give names in English or the destination language plus Chinese, numeric quantities and values in USD as specified."
+      },
+      "sources": [
+        {
+          "url": "https://my.ems.com.cn/pcp-web/static/pcp/html/register_protocol.html",
+          "publisher": "中国邮政速递物流",
+          "tier": "S1",
+          "excerpt": "国际邮件用户须知，含不予寄递、申报及计费条款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.parcel.ems-exclusions",
+      "domain": "services_channels",
+      "subtopic": "parcel",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "国际EMS什么时候会拒收",
+      "title_en": "When international EMS may refuse an item",
+      "summary_zh": "航空禁寄品、需运输许可但缺证的管制品、违反始发或目的地及经停地要求的物品不予寄递。",
+      "summary_en": "EMS excludes prohibited air cargo, controlled items lacking permits and goods violating origin, destination or transit rules.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "国际EMS什么时候会拒收",
+        "conditions": [
+          "When international EMS may refuse an item"
+        ],
+        "limitations": [
+          "包装可能污染或损坏其他邮件也可被拒收。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "告诉柜台物品、材质和目的国，先核对限制再包装。"
+      ],
+      "actionable_steps_en": [
+        "Tell the counter the item, material and destination. Check restrictions before packing."
+      ],
+      "pitfalls_or_warnings": [
+        "包装可能污染或损坏其他邮件也可被拒收。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "国际EMS什么时候会拒收",
+        "first_action_zh": "告诉柜台物品、材质和目的国，先核对限制再包装。",
+        "first_action_en": "Tell the counter the item, material and destination. Check restrictions before packing."
+      },
+      "sources": [
+        {
+          "url": "https://my.ems.com.cn/pcp-web/static/pcp/html/register_protocol.html",
+          "publisher": "中国邮政速递物流",
+          "tier": "S1",
+          "excerpt": "国际邮件用户须知，含不予寄递、申报及计费条款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.parcel.ems-address",
+      "domain": "services_channels",
+      "subtopic": "parcel",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "国际EMS只写邮政信箱够吗",
+      "title_en": "Using only a PO box for international EMS",
+      "summary_zh": "该EMS用户须知不接受仅把邮政信箱作为收件地址，并要求完整收寄件人信息。",
+      "summary_en": "The cited EMS terms require a full delivery address beyond a PO box and complete sender and recipient information.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "国际EMS只写邮政信箱够吗",
+        "conditions": [
+          "Using only a PO box for international EMS"
+        ],
+        "limitations": [
+          "向收件人确认当地可投递地址。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按单据用英文、法文或目的地通用文字填写姓名地址，避免简称。"
+      ],
+      "actionable_steps_en": [
+        "Use full names and addresses in English, French or the destination’s language as instructed."
+      ],
+      "pitfalls_or_warnings": [
+        "向收件人确认当地可投递地址。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "国际EMS只写邮政信箱够吗",
+        "first_action_zh": "按单据用英文、法文或目的地通用文字填写姓名地址，避免简称。",
+        "first_action_en": "Use full names and addresses in English, French or the destination’s language as instructed."
+      },
+      "sources": [
+        {
+          "url": "https://my.ems.com.cn/pcp-web/static/pcp/html/register_protocol.html",
+          "publisher": "中国邮政速递物流",
+          "tier": "S1",
+          "excerpt": "国际邮件用户须知，含不予寄递、申报及计费条款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.parcel.sf-restrictions",
+      "domain": "services_channels",
+      "subtopic": "parcel",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "顺丰国际寄膏状护肤品和带电物品",
+      "title_en": "Checking cosmetics and electronics with SF International",
+      "summary_zh": "顺丰国际的收寄查询按流向、寄收双方是个人还是公司、品名给条件，液体膏体、粉末、带磁带电物品需特别核对。",
+      "summary_en": "SF International checks the route, sender and recipient types and contents. Liquids, pastes, powders, magnets and battery-powered goods need specific review.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "顺丰国际寄膏状护肤品和带电物品",
+        "conditions": [
+          "Checking cosmetics and electronics with SF International"
+        ],
+        "limitations": [
+          "国内收件经验不能代替国际审核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“收寄标准”逐项查询，并核实目的国要求。"
+      ],
+      "actionable_steps_en": [
+        "Check each item under 收寄标准 and confirm destination rules."
+      ],
+      "pitfalls_or_warnings": [
+        "国内收件经验不能代替国际审核。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "顺丰国际寄膏状护肤品和带电物品",
+        "first_action_zh": "在“收寄标准”逐项查询，并核实目的国要求。",
+        "first_action_en": "Check each item under 收寄标准 and confirm destination rules."
+      },
+      "sources": [
+        {
+          "url": "https://www.sf-international.com/cn/sc/consign",
+          "publisher": "顺丰国际",
+          "tier": "S1",
+          "excerpt": "收寄标准按流向、身份和品名查询，文件有明确范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.parcel.sf-document",
+      "domain": "services_channels",
+      "subtopic": "parcel",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "顺丰国际能把纪念杂志按文件寄吗",
+      "title_en": "Sending a souvenir magazine as a document",
+      "summary_zh": "顺丰国际把无商业价值的文件与物品区分，杂志、期刊不在该文件分类内。",
+      "summary_en": "SF International’s document category excludes magazines and periodicals, even though they are printed on paper.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "顺丰国际能把纪念杂志按文件寄吗",
+        "conditions": [
+          "Sending a souvenir magazine as a document"
+        ],
+        "limitations": [
+          "分类为物品并不代表必然收寄。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向客服确认物品分类和目的地收寄要求，按真实内容申报。"
+      ],
+      "actionable_steps_en": [
+        "Confirm goods classification and destination acceptance and declare the actual contents."
+      ],
+      "pitfalls_or_warnings": [
+        "分类为物品并不代表必然收寄。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "顺丰国际能把纪念杂志按文件寄吗",
+        "first_action_zh": "向客服确认物品分类和目的地收寄要求，按真实内容申报。",
+        "first_action_en": "Confirm goods classification and destination acceptance and declare the actual contents."
+      },
+      "sources": [
+        {
+          "url": "https://www.sf-international.com/cn/sc/consign",
+          "publisher": "顺丰国际",
+          "tier": "S1",
+          "excerpt": "收寄标准按流向、身份和品名查询，文件有明确范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.parcel.sf-bulky",
+      "domain": "services_channels",
+      "subtopic": "parcel",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "寄轻但占空间的衣箱，为什么比称重贵",
+      "title_en": "Why a light suitcase can cost more to ship",
+      "summary_zh": "顺丰国际按体积重量与实际重量两者较高值计算，并要求品名、单价和原产地等资料。",
+      "summary_en": "SF International uses the higher of volumetric and actual weight. It asks for details including product names, unit prices and origin.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "寄轻但占空间的衣箱，为什么比称重贵",
+        "conditions": [
+          "Why a light suitcase can cost more to ship"
+        ],
+        "limitations": [
+          "报价不等于目的国完税总价。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按最终包装量尺寸、称重，确认估价和可能另收的税费。"
+      ],
+      "actionable_steps_en": [
+        "Measure and weigh the packed parcel. Confirm the estimate and any separate duties."
+      ],
+      "pitfalls_or_warnings": [
+        "报价不等于目的国完税总价。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "寄轻但占空间的衣箱，为什么比称重贵",
+        "first_action_zh": "按最终包装量尺寸、称重，确认估价和可能另收的税费。",
+        "first_action_en": "Measure and weigh the packed parcel. Confirm the estimate and any separate duties."
+      },
+      "sources": [
+        {
+          "url": "https://www.sf-international.com/cn/sc/consign",
+          "publisher": "顺丰国际",
+          "tier": "S1",
+          "excerpt": "收寄标准按流向、身份和品名查询，文件有明确范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.parcel.dhl-cash",
+      "domain": "services_channels",
+      "subtopic": "parcel",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "能用DHL把剩余人民币放进礼物寄走吗",
+      "title_en": "Putting spare yuan inside a DHL gift parcel",
+      "summary_zh": "DHL国际快递将现金、纸币、硬币和旅行支票列为禁寄品。",
+      "summary_en": "DHL Express prohibits cash, banknotes, coins and travellers’ cheques in international shipments.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "能用DHL把剩余人民币放进礼物寄走吗",
+        "conditions": [
+          "Putting spare yuan inside a DHL gift parcel"
+        ],
+        "limitations": [
+          "放进礼盒也不会改变禁寄属性。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "封箱前检查衣袋、钱包和信封，取走这些物品。"
+      ],
+      "actionable_steps_en": [
+        "Check pockets, wallets and envelopes and remove these items before sealing."
+      ],
+      "pitfalls_or_warnings": [
+        "放进礼盒也不会改变禁寄属性。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "能用DHL把剩余人民币放进礼物寄走吗",
+        "first_action_zh": "封箱前检查衣袋、钱包和信封，取走这些物品。",
+        "first_action_en": "Check pockets, wallets and envelopes and remove these items before sealing."
+      },
+      "sources": [
+        {
+          "url": "https://www.dhl.com/discover/zh-cn/ship-with-dhl/start-shipping/restricted-commodities",
+          "publisher": "DHL Express",
+          "tier": "S1",
+          "excerpt": "国际快递禁寄清单及液体、锂电池等受限品规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.parcel.dhl-battery",
+      "domain": "services_channels",
+      "subtopic": "parcel",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "DHL能寄备用锂电池或带电相机吗",
+      "title_en": "A spare lithium battery versus a camera with a battery",
+      "summary_zh": "DHL要求按电池单独寄送、内置或随设备寄送及瓦时数分别判断。",
+      "summary_en": "DHL distinguishes standalone batteries, batteries installed in equipment and batteries packed with it. Watt-hours also matter.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "DHL能寄备用锂电池或带电相机吗",
+        "conditions": [
+          "A spare lithium battery versus a camera with a battery"
+        ],
+        "limitations": [
+          "随身登机额度不适用于快递。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提供类型、数量和额定能量，向DHL核实可否收寄及包装、标签和文件条件。"
+      ],
+      "actionable_steps_en": [
+        "Give DHL the type, count and watt-hours and ask about acceptance, packaging, labels and documents."
+      ],
+      "pitfalls_or_warnings": [
+        "随身登机额度不适用于快递。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "DHL能寄备用锂电池或带电相机吗",
+        "first_action_zh": "提供类型、数量和额定能量，向DHL核实可否收寄及包装、标签和文件条件。",
+        "first_action_en": "Give DHL the type, count and watt-hours and ask about acceptance, packaging, labels and documents."
+      },
+      "sources": [
+        {
+          "url": "https://www.dhl.com/discover/zh-cn/ship-with-dhl/start-shipping/restricted-commodities",
+          "publisher": "DHL Express",
+          "tier": "S1",
+          "excerpt": "国际快递禁寄清单及液体、锂电池等受限品规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "luggage-laundry-and-on-trip-logistics.parcel.dhl-liquids",
+      "domain": "services_channels",
+      "subtopic": "parcel",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "DHL寄液体或膏体需要什么资料",
+      "title_en": "Documentation for liquids or creams with DHL",
+      "summary_zh": "DHL中国区公开指引提到液体、油状及膏状物的航空运输非危险品鉴定和保函要求。",
+      "summary_en": "DHL China guidance describes air-transport non-dangerous-goods certification and a guarantee letter for liquid, oily and paste items.",
+      "applicability": {
+        "who": "中国内地旅行者",
+        "when": "DHL寄液体或膏体需要什么资料",
+        "conditions": [
+          "Documentation for liquids or creams with DHL"
+        ],
+        "limitations": [
+          "有材料也不保证所有品种可寄。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "寄件前向出口口岸DHL确认适用鉴定机构、所需材料和目的地限制。"
+      ],
+      "actionable_steps_en": [
+        "Check approved assessors, paperwork and destination limits with DHL at the export point before shipment."
+      ],
+      "pitfalls_or_warnings": [
+        "有材料也不保证所有品种可寄。"
+      ],
+      "structured_facts": {
+        "applies_to": "中国内地旅行者",
+        "when": "DHL寄液体或膏体需要什么资料",
+        "first_action_zh": "寄件前向出口口岸DHL确认适用鉴定机构、所需材料和目的地限制。",
+        "first_action_en": "Check approved assessors, paperwork and destination limits with DHL at the export point before shipment."
+      },
+      "sources": [
+        {
+          "url": "https://www.dhl.com/discover/zh-cn/ship-with-dhl/start-shipping/restricted-commodities",
+          "publisher": "DHL Express",
+          "tier": "S1",
+          "excerpt": "国际快递禁寄清单及液体、锂电池等受限品规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

@@ -1,0 +1,824 @@
+{
+  "version": 1,
+  "domain": "sourcing_and_trade_fairs",
+  "pack_id": "codex-ext-s2",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.cps27-passport",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_buyer_badge",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2027 深圳国际橡塑展，护照观众能凭电子确认信进场吗",
+      "title_en": "CHINAPLAS 2027 admission with a foreign passport",
+      "summary_zh": "海外护照观众先到境外观众柜台本人换证，需出示护照、预登记确认信和两张名片。确认信可存手机或打印。",
+      "summary_en": "Foreign passport holders must collect their own badge at the Overseas Visitor Counter. Bring your passport, registration confirmation on your phone or paper, and two business cards.",
+      "applicability": {
+        "who": "持外国护照、年满18岁的业内预登记观众",
+        "when": "2027年4月13日至16日到深圳国际会展中心（宝安）时",
+        "conditions": [
+          "预登记有效，已按要求完成付款"
+        ],
+        "limitations": [
+          "不得请同事代领，确认信本身不能代替参观证。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "收不到确认邮件，可登录 MyChinaplas 调取确认信。",
+        "带齐三类材料本人换证，入场时同时出示参观证和护照。"
+      ],
+      "actionable_steps_en": [
+        "If the email is missing, retrieve the confirmation in MyChinaplas.",
+        "Present all three items in person. Show the issued badge and passport for admission."
+      ],
+      "pitfalls_or_warnings": [
+        "不得请同事代领，确认信本身不能代替参观证。"
+      ],
+      "structured_facts": {
+        "venue": "深圳国际会展中心（宝安）",
+        "event_dates": [
+          "2027-04-13",
+          "2027-04-16"
+        ],
+        "counter": "境外观众柜台",
+        "business_cards": 2,
+        "proxy_collection": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chinaplasonline.com/CPS/visitor/faq/simp",
+          "publisher": "CHINAPLAS 国际橡塑展主办方",
+          "tier": "S1",
+          "excerpt": "护照观众本人凭证件、确认信和两张名片换证，可从账户取回确认信。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "counter",
+        "business_cards",
+        "proxy_collection"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.cps27-correction",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_buyer_badge",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2027 橡塑展预登记姓名和护照不一致，能转给同事吗",
+      "title_en": "CHINAPLAS 2027 registration does not match your passport",
+      "summary_zh": "联系资料可在 MyChinaplas 修改。发现身份资料错误应在 2027 年 4 月 8 日或之前通知主办方。付款后不可退款，确认信或电子证不能转让。",
+      "summary_en": "You can edit contact details in MyChinaplas. Report identity errors to the organizer by April 8, 2027. Completed registration payments are nonrefundable and admission documents cannot be transferred.",
+      "applicability": {
+        "who": "计划到深圳参观国际橡塑展的已登记买家",
+        "when": "2027年展前发现错误或需要换人时",
+        "conditions": [
+          "仅适用本届观众预登记"
+        ],
+        "limitations": [
+          "不保证一定能改证。证件与登记不符可能被拒入场并需按正价重新登记。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先对照护照与确认信，联系信息在账户内更正，身份资料问题按官网期限联系主办方。",
+        "若换人参观，由新观众本人登记，不转发原确认信作入场凭证。"
+      ],
+      "actionable_steps_en": [
+        "Compare your passport with the confirmation. Update contact details in the account and report identity errors by the published deadline.",
+        "A substitute attendee must register separately and cannot use the original confirmation."
+      ],
+      "pitfalls_or_warnings": [
+        "不保证一定能改证。证件与登记不符可能被拒入场并需按正价重新登记。"
+      ],
+      "structured_facts": {
+        "venue": "深圳国际会展中心（宝安）",
+        "error_notice_deadline": "2027-04-08",
+        "contact": "prereg-payment@adsale.com.hk",
+        "transferable": false,
+        "registration_fee_refundable": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chinaplasonline.com/CPS/visitor/faq/simp",
+          "publisher": "CHINAPLAS 国际橡塑展主办方",
+          "tier": "S1",
+          "excerpt": "FAQ 区分联系资料自助修改与错误通知，列明4月8日、联系邮箱及不得转让退款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "error_notice_deadline",
+        "contact",
+        "transferable",
+        "registration_fee_refundable"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.copper27-shuttle",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "fair_shuttle",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2027 上海国际铜工业展，合作酒店班车停在哪",
+      "title_en": "COPPER CHINA 2027 hotel shuttle drop-off",
+      "summary_zh": "主办方安排合作酒店免费班车，车辆停在上海新国际博览中心 P7，靠近 3 号入口东厅。展会页面标注的展厅为 E7。",
+      "summary_en": "The organizer’s free partner-hotel shuttles park at SNIEC lot P7, near Entrance 3 at the East Hall. The event is listed in Hall E7.",
+      "applicability": {
+        "who": "参加 COPPER CHINA 的境外买家",
+        "when": "2027年7月7日至9日计划从酒店到馆时",
+        "conditions": [
+          "入住酒店须核实参与本届接驳及当天乘车安排"
+        ],
+        "limitations": [
+          "P7 是停车场编号，E7 是展厅编号。未确认班次及反向接送，不承诺所有酒店都有车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向住宿酒店核实是否参加本届班车、上车地点和出发时间。",
+        "抵达 P7 后找 3 号入口东厅方向标识，按展会指引去 E7。"
+      ],
+      "actionable_steps_en": [
+        "Ask the hotel to confirm participation, pickup point and departure time.",
+        "From P7 follow signs toward Entrance 3, East Hall, then use event signs for E7."
+      ],
+      "pitfalls_or_warnings": [
+        "P7 是停车场编号，E7 是展厅编号。未确认班次及反向接送，不承诺所有酒店都有车。"
+      ],
+      "structured_facts": {
+        "event_dates": [
+          "2027-07-07",
+          "2027-07-09"
+        ],
+        "service": "合作酒店到展馆免费班车",
+        "venue_parking": "P7",
+        "landmark": "3号入口东厅",
+        "hall": "E7"
+      },
+      "sources": [
+        {
+          "url": "https://www.copperexpo.com.cn/en-gb/visit0.html",
+          "publisher": "COPPER CHINA 主办方",
+          "tier": "S1",
+          "excerpt": "主办方访客页列合作酒店免费班车、P7 停车、东厅3号入口及 E7 展厅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service",
+        "venue_parking",
+        "hall"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.intertextile27-shuttle",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "fair_shuttle",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2027 上海春季家纺展，酒店班车表的年份怎么核对",
+      "title_en": "Checking the hotel shuttle year for Intertextile Shanghai Home Textiles Spring 2027",
+      "summary_zh": "主办方页面列出部分酒店与国家会展中心之间的免费往返班车。2027 春展是 3 月 10–12 日，当前班车附件标注的是 2026 年 3 月 11–13 日，不能照旧表候车。",
+      "summary_en": "The organizer lists free return shuttles between selected hotels and NECC. The spring 2027 fair runs March 10–12, but the linked timetable is dated March 11–13, 2026. Its times do not apply to this fair.",
+      "applicability": {
+        "who": "赴上海国家会展中心参观春季家纺展的境外买家",
+        "when": "筹备2027年3月10日至12日行程时",
+        "conditions": [
+          "仅针对主办方选定酒店及本届确认的接驳安排"
+        ],
+        "limitations": [
+          "未确认2027具体酒店名单、站点和班次。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从 Arrival & Stay 的 Free hotel shuttle bus 打开班车表，先核对表头年份和展期。",
+        "若仍为旧表，联系酒店确认本届双向停靠点与时段后再安排接驳。"
+      ],
+      "actionable_steps_en": [
+        "Open Free hotel shuttle bus under Arrival & Stay. Check the year and dates at the top first.",
+        "If the old file is still linked, confirm both directions and times with the hotel before relying on a shuttle."
+      ],
+      "pitfalls_or_warnings": [
+        "未确认2027具体酒店名单、站点和班次。"
+      ],
+      "structured_facts": {
+        "event_dates": [
+          "2027-03-10",
+          "2027-03-12"
+        ],
+        "scope": "指定酒店往返国家会展中心（上海）",
+        "linked_schedule_year": 2026,
+        "verified_2027_departures": null
+      },
+      "sources": [
+        {
+          "url": "https://intertextile-shanghai-hometextiles-spring.hk.messefrankfurt.com/shanghai/en/planning-preparation/arrival-stay.html",
+          "publisher": "法兰克福展览（上海春季家纺展）",
+          "tier": "S1",
+          "excerpt": "2027春展出行页列明指定酒店往返国家会展中心的免费班车。"
+        },
+        {
+          "url": "https://intertextile-shanghai-hometextiles-spring.hk.messefrankfurt.com/content/dam/messefrankfurt-redaktion/intertextile_shanghai_hometextiles_spring/download/itshs26/ITSHS26_Hotel_Shuttle_Schedule.pdf",
+          "publisher": "法兰克福展览（上海春季家纺展班车附件）",
+          "tier": "S1",
+          "excerpt": "所链排班表表头为2026年3月11至13日。"
+        }
+      ],
+      "conflicts": [
+        "2027活动页所链班车表仍为2026年版，未采纳附件中的车次或站点。"
+      ],
+      "needs_recheck_fields": [
+        "linked_schedule_year",
+        "verified_2027_departures",
+        "scope"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.canton-wan-chai",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_buyer_badge",
+      "cities": [
+        "hong_kong",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "经香港去广交会，湾仔领证需要带什么",
+      "title_en": "Collecting a Canton Fair buyer badge in Wan Chai",
+      "summary_zh": "广交会驻香港办事处全年提供领证服务，地点在湾仔港湾道 1 号会展广场办公大楼 31 楼 3106 室。办事处中文指引要求打印预登记二维码并带公司名片。",
+      "summary_en": "The Hong Kong office offers year-round collection at Room 3106, 31/F, Office Tower, Convention Plaza, 1 Harbour Road, Wan Chai. Its local guide asks for a printed registration QR code and a company business card.",
+      "applicability": {
+        "who": "经香港前往广州的外国护照采购商",
+        "when": "预登记后计划在香港领证时",
+        "conditions": [
+          "本人携登记使用的有效护照原件和领证通知"
+        ],
+        "limitations": [
+          "全年提供服务不代表每天开门，中文页面仍引用第140届指引，行前核实当届回执要求及开放日。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对领取通知，打印预登记二维码，准备护照原件和公司名片。",
+        "确认当日办证后前往湾仔 3106 室，注意网页底部另列的是广州展馆地址。"
+      ],
+      "actionable_steps_en": [
+        "Check your collection notice, print the registration QR code and bring the original passport and business card.",
+        "Confirm availability before going to Room 3106 in Wan Chai. The footer also lists the Guangzhou venue address."
+      ],
+      "pitfalls_or_warnings": [
+        "全年提供服务不代表每天开门，中文页面仍引用第140届指引，行前核实当届回执要求及开放日。"
+      ],
+      "structured_facts": {
+        "office": "香港湾仔港湾道1号会展广场办公大楼31楼3106室",
+        "service": "全年按开放日",
+        "local_checklist": [
+          "护照原件",
+          "二维码打印件",
+          "公司名片"
+        ],
+        "guide_session": 140
+      },
+      "sources": [
+        {
+          "url": "https://hk.cantonfair.org.cn/cn/commondetail.aspx?oid=58195",
+          "publisher": "中国对外贸易中心广交会驻香港办事处",
+          "tier": "S1",
+          "excerpt": "第140届通知要求本人带有效身份证件原件。"
+        },
+        {
+          "url": "https://hk.cantonfair.org.cn/cn/commondetail.aspx?oid=29164",
+          "publisher": "中国对外贸易中心广交会驻香港办事处",
+          "tier": "S1",
+          "excerpt": "全年办证，地址为湾仔3106室，中文指引列打印二维码与公司名片。"
+        },
+        {
+          "url": "https://hk.cantonfair.org.cn/en/commondetail.aspx?oid=18807",
+          "publisher": "广交会驻香港办事处英文办证指南",
+          "tier": "S1",
+          "excerpt": "香港预申请成功后接收领取通知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "office",
+        "service",
+        "local_checklist",
+        "guide_session"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.canton-hk-change",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_buyer_badge",
+      "cities": [
+        "hong_kong",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "香港预申请已获批，能改在广州领广交会证吗",
+      "title_en": "Switching an approved Canton Fair pickup to Guangzhou",
+      "summary_zh": "香港办事处英文指南规定，香港预申请已获受理后因行程变化改到广州展馆或指定酒店领证，页面列有每证人民币 200 元服务费。",
+      "summary_en": "The Hong Kong office lists a CNY 200 fee per badge for moving an accepted Hong Kong pre-application to the Guangzhou complex or a designated hotel due to an itinerary change. The guide is undated. Confirm the fee for your session first.",
+      "applicability": {
+        "who": "按香港办事处英文指南 Option 1 申请的境外买家",
+        "when": "原香港领取安排无法履行时",
+        "conditions": [
+          "申请已被香港办事处接受，拟改到指南列出的广州柜台"
+        ],
+        "limitations": [
+          "只针对该香港申请流程。英文页未标届次，需先确认本届改领安排及收费。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "找出香港办事处的领取通知，确认原申请状态。",
+        "改行程前请办事处核实广州受理点及改领收费，再按回复办理。"
+      ],
+      "actionable_steps_en": [
+        "Find the Hong Kong collection notice and check whether the application was accepted.",
+        "Before changing plans, confirm which Guangzhou desk can accept the transfer and check the charge with the office."
+      ],
+      "pitfalls_or_warnings": [
+        "只针对该香港申请流程。英文页未标届次，需先确认本届改领安排及收费。"
+      ],
+      "structured_facts": {
+        "application": "香港办事处 Option 1 已受理",
+        "alternative_pickup": [
+          "广州展馆",
+          "广州指定酒店"
+        ],
+        "listed_change_fee_cny_per_card": 200
+      },
+      "sources": [
+        {
+          "url": "https://hk.cantonfair.org.cn/en/commondetail.aspx?oid=18807",
+          "publisher": "广交会驻香港办事处英文办证指南",
+          "tier": "S1",
+          "excerpt": "英文 Option 1 说明获批后无法在香港领取改到广州指定柜台的费用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "application",
+        "alternative_pickup",
+        "listed_change_fee_cny_per_card"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.canton-damaged-card",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_buyer_badge",
+      "cities": [
+        "hong_kong",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "广交会旧卡损坏和遗失，补办有什么差别",
+      "title_en": "Damaged, lost or forgotten Canton Fair card?",
+      "summary_zh": "香港办事处英文指南把经核实损坏的卡列为免费补换。第 140 届广州展馆通知对遗失或忘带列出每证人民币 200 元补办费。",
+      "summary_en": "The Hong Kong office lists free replacement for verified damage. The 140th fair’s venue notice listed CNY 200 for replacing a lost or forgotten badge. Check current terms before visiting a different counter.",
+      "applicability": {
+        "who": "已办过实体采购商证的境外采购商",
+        "when": "旧卡失效、遗失或忘带时",
+        "conditions": [
+          "损坏须由办证方确认，旧卡尽量保留"
+        ],
+        "limitations": [
+          "香港办事处的核损条件不能直接套用每个广州酒店柜台，下届补办收费需复核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带旧卡、身份证件原件、近期正面彩照和名片，先问办事处哪里能核实损坏。",
+        "遗失或忘带则向当届办证处说明情况，确认补证地点及费用。"
+      ],
+      "actionable_steps_en": [
+        "Bring the damaged card, original ID, a recent front-facing color photo and a business card. Ask where damage can be verified.",
+        "For loss or a forgotten card, explain what happened and check the replacement point and fee for the session."
+      ],
+      "pitfalls_or_warnings": [
+        "香港办事处的核损条件不能直接套用每个广州酒店柜台，下届补办收费需复核。"
+      ],
+      "structured_facts": {
+        "damage_confirmation_required": true,
+        "hk_verified_damage_fee": 0,
+        "complex_lost_or_forgotten": {
+          "session": 140,
+          "cny_per_card": 200
+        }
+      },
+      "sources": [
+        {
+          "url": "https://hk.cantonfair.org.cn/cn/commondetail.aspx?oid=58195",
+          "publisher": "中国对外贸易中心广交会驻香港办事处",
+          "tier": "S1",
+          "excerpt": "第140届展馆遗失或忘带补证每证200元。"
+        },
+        {
+          "url": "https://hk.cantonfair.org.cn/en/commondetail.aspx?oid=18807",
+          "publisher": "广交会驻香港办事处英文办证指南",
+          "tier": "S1",
+          "excerpt": "补卡表区分已核实损坏与遗失，并列证件、照片与名片。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "damage_confirmation_required",
+        "hk_verified_damage_fee",
+        "complex_lost_or_forgotten"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.ecf35-card",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "overseas_buyer_badge",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2027 上海华交会凭确认信领证和现场注册分别怎么走",
+      "title_en": "Online approval or walk-in registration at the 35th East China Fair",
+      "summary_zh": "上海新国际博览中心 1 号入口或 2 号入口绿色通道可供线上获批者领证。现场注册要带有效证件和本人三张名片。",
+      "summary_en": "Approved online buyers can collect at Entrance 1 or the green channel at Entrance 2 of SNIEC. Walk-in registration requires valid ID and three personal business cards.",
+      "applicability": {
+        "who": "年满18岁的境外专业采购商",
+        "when": "第35届华交会，2027年3月1日至4日",
+        "conditions": [
+          "浦东龙阳路2345号上海新国际博览中心"
+        ],
+        "limitations": [
+          "线上提交后须等批准邮件，绿色通道按获批领证安排使用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "线上获批后打印确认信，携带登记时用的有效护照去领证。",
+        "现场注册则到 1 或 2 号入口，出示护照和本人三张名片。"
+      ],
+      "actionable_steps_en": [
+        "Once approved, print the confirmation letter and bring the valid passport used to register.",
+        "For on-site registration, take your passport and three business cards to Entrance 1 or 2."
+      ],
+      "pitfalls_or_warnings": [
+        "线上提交后须等批准邮件，绿色通道按获批领证安排使用。"
+      ],
+      "structured_facts": {
+        "session": 35,
+        "event_dates": [
+          "2027-03-01",
+          "2027-03-04"
+        ],
+        "venue": "上海新国际博览中心",
+        "approved_pickup": [
+          "1号入口",
+          "2号入口绿色通道"
+        ],
+        "onsite_cards": 3
+      },
+      "sources": [
+        {
+          "url": "https://www.ecf.org.cn/purchaser?id=50",
+          "publisher": "中国华东进出口商品交易会官网",
+          "tier": "S1",
+          "excerpt": "第35届领证表按线上与现场区分入口、确认信打印件、证件与名片。"
+        },
+        {
+          "url": "https://g.ecf.org.cn/",
+          "publisher": "中国华东进出口商品交易会海外采购商官网",
+          "tier": "S1",
+          "excerpt": "仅限专业买家，未满18岁不得入场，展期3月1至4日。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "session",
+        "event_dates",
+        "venue",
+        "approved_pickup",
+        "onsite_cards"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.canton-exhibit-release",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "fair_exhibit_release",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "广交会供应商愿意给展品，能直接搬出馆吗",
+      "title_en": "Does supplier permission let you remove a Canton Fair exhibit?",
+      "summary_zh": "第 140 届手册规定，运出展馆大门的展品凭交易团放行条由门卫验核。若谈妥的样品属于展品，先让参展企业确认出馆手续。",
+      "summary_en": "The 140th Canton Fair required gate staff to verify a trading delegation release slip for exhibits leaving the complex. If the promised sample is an exhibit, have the exhibitor confirm release formalities first. Check the new session’s manual before arranging a future pickup.",
+      "applicability": {
+        "who": "与广州展商洽谈取样的境外采购商",
+        "when": "复核第140届展品出馆流程或筹备后续届次时",
+        "conditions": [
+          "物品属于该届手册所管展品，交接由参展方协调"
+        ],
+        "limitations": [
+          "第140届已结束，下一届须查新手册。不得把本条扩大到所有随身物品，展馆放行也不替代出境申报。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "问参展企业该样品是否按展品管理，取样前核对当届参展手册。",
+        "若按展品管理，请参展方联系所属交易团落实放行条，经门岗核验再搬运。"
+      ],
+      "actionable_steps_en": [
+        "Ask the exhibitor whether the sample is classed as an exhibit and check the relevant session’s manual.",
+        "For an exhibit, ask the supplier to arrange the delegation slip under the applicable rules and present it for gate inspection before removal."
+      ],
+      "pitfalls_or_warnings": [
+        "第140届已结束，下一届须查新手册。不得把本条扩大到所有随身物品，展馆放行也不替代出境申报。"
+      ],
+      "structured_facts": {
+        "session": 140,
+        "session_ended": true,
+        "issuer": "所属交易团",
+        "gate_check": "门卫核验放行条",
+        "manual_pdf_pages": [
+          93,
+          153
+        ],
+        "next_session_confirmed": false
+      },
+      "sources": [
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202504/05/526129/article.html",
+          "publisher": "海关总署（中国政府网）",
+          "tier": "S1",
+          "excerpt": "携货样出境另有海关书面申报义务。"
+        },
+        {
+          "url": "https://cdn.cantonfair.org.cn/appFiles/2026/09/23/e7236b203e7648668270422ca1607259.pdf",
+          "publisher": "中国进出口商品交易会第140届《参展手册》",
+          "tier": "S1",
+          "excerpt": "PDF第93、153页规定展品凭交易团放行条出馆，门卫查验，交易团不得给空白条。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "session",
+        "issuer",
+        "gate_check",
+        "next_session_confirmed"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.hand-carry-samples",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "sample_customs",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "展会拿到商业货样，自己带出境走哪个通道",
+      "title_en": "Taking trade samples out of China in your luggage",
+      "summary_zh": "海关总署公告 2025 年第 43 号把出境携带货物、货样、广告品列为书面申报情形。填纸质申报单或电子数据，选择红色通道并接受验核。",
+      "summary_en": "Customs Announcement 43 of 2025 requires a written declaration for outbound goods, trade samples or advertising materials. Use a paper or electronic declaration and take the red channel for verification.",
+      "applicability": {
+        "who": "本人携带商业货样离开中国内地的采购商",
+        "when": "出境通关前",
+        "conditions": [
+          "物品按货物、货样或广告品管理"
+        ],
+        "limitations": [
+          "免费赠送不排除货样申报义务。电子预填仍需现场确认，申报不保证放行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "可用微信或支付宝「海关进出境人员指尖服务」预填电子数据，或如实填写纸质申报单。",
+        "选择红色通道，在申报台等指定地点确认数据并按海关要求出示样品。"
+      ],
+      "actionable_steps_en": [
+        "Pre-fill the declaration in the 海关进出境人员指尖服务 mini program on WeChat or Alipay, or complete a paper form accurately.",
+        "Take the red channel. Confirm the details at the designated declaration point and present samples as requested."
+      ],
+      "pitfalls_or_warnings": [
+        "免费赠送不排除货样申报义务。电子预填仍需现场确认，申报不保证放行。"
+      ],
+      "structured_facts": {
+        "authority": "海关总署公告2025年第43号第一、四、五项",
+        "effective_from": "2025-04-01",
+        "channel": "红色通道",
+        "forms": [
+          "纸质",
+          "电子预填并现场确认"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202504/05/526129/article.html",
+          "publisher": "海关总署（中国政府网）",
+          "tier": "S1",
+          "excerpt": "公告第4项将出境货样列入书面申报，第1、5项规定红色通道及电子数据现场确认。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "authority",
+        "channel",
+        "forms"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.sample-express-exclusions",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "sample_express",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "样品报价很低就能用 C 类快件寄出吗",
+      "title_en": "Does a low sample value guarantee Category C courier clearance?",
+      "summary_zh": "海关公告的低值货物类快件上限为人民币 5,000 元，运、保、杂费不计入。许可证件管制、出口退税或出口收汇需求等仍可能排除这条路径。",
+      "summary_en": "The Customs ceiling for Category C goods is CNY 5,000 excluding freight, insurance and incidental charges. Licensing controls, an export tax rebate or export proceeds settlement can still rule out this channel.",
+      "applicability": {
+        "who": "拟由供应商或快递运营人从中国内地寄出商业货样的买家",
+        "when": "选定出口快件方式前",
+        "conditions": [
+          "只讨论海关低值货物类快件的适用判断"
+        ],
+        "limitations": [
+          "货样广告品监管下依法需口岸检疫、一般贸易下依法需检验检疫等情形也排除。限值不等于免税额。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "让供应商向运营人说明真实货值、货物性质、监管方式和出口收汇或退税需求。",
+        "请运营人核对许可与检疫要求。落入排除项就另行确认合规报关方式。"
+      ],
+      "actionable_steps_en": [
+        "Have the supplier give the operator the actual goods value, item type, customs regime and any export proceeds or rebate requirements.",
+        "Ask the operator to check licensing and quarantine rules. If excluded, confirm an appropriate alternative declaration procedure."
+      ],
+      "pitfalls_or_warnings": [
+        "货样广告品监管下依法需口岸检疫、一般贸易下依法需检验检疫等情形也排除。限值不等于免税额。"
+      ],
+      "structured_facts": {
+        "authority": "海关总署公告2018年第119号",
+        "category": "C",
+        "max_goods_value_cny": 5000,
+        "value_excludes": [
+          "运费",
+          "保险费",
+          "杂费"
+        ],
+        "export_exclusions": [
+          "许可证件管制",
+          "需办理出口退税或出口收汇",
+          "一般贸易下依法应检验检疫",
+          "货样广告品方式下依法应口岸检疫"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2018/art_ab63d612cedb4119a3622ca74c690327.html",
+          "publisher": "海关总署（商务部公告库）",
+          "tier": "S1",
+          "excerpt": "第一条规定低值货物类快件价格口径、上限与四类排除条件。"
+        },
+        {
+          "url": "https://online.customs.gov.cn/static/pages/guides/000629017002/000629017002.html",
+          "publisher": "海关总署政务服务平台",
+          "tier": "S1",
+          "excerpt": "海关办事指南列运营人申报程序及C类单证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "authority",
+        "max_goods_value_cny",
+        "export_exclusions"
+      ]
+    },
+    {
+      "id": "cdx_s2.sourcing_and_trade_fairs.sample-express-file",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "sample_express",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "已确认用 C 类快件寄样，只有发票够吗",
+      "title_en": "Is an invoice enough for an approved Category C sample shipment?",
+      "summary_zh": "海关办事指南还列出 C 类快件报关单、代理报关委托书或代理报关协议、每票分运单及其他要求的单证。申报由快件运营人办理。",
+      "summary_en": "Customs also lists a Category C declaration, customs brokerage authorization or agreement, an individual waybill for each shipment, and any additional required documents. The express operator handles filing.",
+      "applicability": {
+        "who": "已与快递运营人确认 C 类路径的采购商和境内发货方",
+        "when": "交寄商业样品前核单时",
+        "conditions": [
+          "限运营人确认适用 C 类的快件"
+        ],
+        "limitations": [
+          "这些是中国海关申报材料，不能据此判断目的地进口要求或认定已经放行。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "请供应商逐票核对发票和分运单，与运营人确认由谁提供报关授权或协议。",
+        "请运营人确认报关单和其他材料是否齐备，保留运单跟进查验。"
+      ],
+      "actionable_steps_en": [
+        "Have the supplier match each invoice to its waybill and confirm who provides the authorization or brokerage agreement.",
+        "Check with the operator that the declaration and any extra documents are ready. Keep the waybill for follow-up."
+      ],
+      "pitfalls_or_warnings": [
+        "这些是中国海关申报材料，不能据此判断目的地进口要求或认定已经放行。"
+      ],
+      "structured_facts": {
+        "category": "C",
+        "filer": "快件运营人",
+        "documents": [
+          "C类快件报关单",
+          "代理报关委托书或代理报关协议",
+          "每票分运单",
+          "发票",
+          "海关要求的其他单证"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://online.customs.gov.cn/static/pages/guides/000629017002/000629017002.html",
+          "publisher": "海关总署政务服务平台",
+          "tier": "S1",
+          "excerpt": "办理流程列运营人提交舱单或清单，材料表列C类申报的授权、发票、分运单等。"
+        },
+        {
+          "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2018/art_ab63d612cedb4119a3622ca74c690327.html",
+          "publisher": "海关总署（商务部公告库）",
+          "tier": "S1",
+          "excerpt": "第四条要求运营人如实申报并提交材料。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "category",
+        "filer",
+        "documents"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1367 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-wave2-f",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_f3.food_and_allergens.ye-mochi",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_allergen",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "叶氏麻糍不裹黑芝麻粉，里面还有芝麻吗？",
+      "title_en": "Does Ye’s mochi still contain sesame without the black coating?",
+      "summary_zh": "鼓浪屿叶氏的做法分两层。糯米胚里包芝麻碎、花生碎和冰糖碎，外面再裹黑芝麻粉。去掉外粉仍有芝麻馅。",
+      "summary_en": "At Ye’s on Gulangyu, the sticky rice pocket holds crushed sesame, peanuts and rock sugar. Black sesame powder goes on the outside. Skipping that coating still leaves sesame in the filling.",
+      "applicability": {
+        "who": "需核对花生或芝麻的旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "厦门鼓浪屿叶氏麻糍 · 以老字号资料所载配方或产品描述为限，需核对门店当批用料"
+        ],
+        "limitations": [
+          "只适用于档案中的叶氏做法，其他摊位另问。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“麻糍”问店员：“请先别包，能看一下馅料吗？芝麻和花生已经拌好了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This is the brand’s documented recipe or product description. Check the current batch. Ask “Before you fill it, may I see the filling? Are the sesame and peanuts already mixed?”",
+        "Show staff the Chinese question if needed. 请先别包，能看一下馅料吗？芝麻和花生已经拌好了吗？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "只适用于档案中的叶氏做法，其他摊位另问。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "厦门鼓浪屿叶氏麻糍",
+        "venue_or_area_en": "Ye’s Mochi, Gulangyu, Xiamen",
+        "source_scope": "brand_archive",
+        "item_zh": "麻糍",
+        "item_en": "Mochi",
+        "documented_components_zh": [
+          "内馅芝麻碎",
+          "内馅花生碎",
+          "冰糖碎",
+          "外层黑芝麻粉"
+        ],
+        "confirm_before_order_zh": [
+          "预拌馅",
+          "共用装粉容器"
+        ],
+        "show_staff_zh": "请先别包，能看一下馅料吗？芝麻和花生已经拌好了吗？",
+        "staff_question_en": "Before you fill it, may I see the filling? Are the sesame and peanuts already mixed?"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/4299c62afe9b432e879b774fd252cab3",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "馅心含芝麻碎、花生碎和冰糖碎，成形后再裹黑芝麻粉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.huangzehe-peanut-soup",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_customization",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "黄则和花生汤能到盛碗时才决定加糖吗？",
+      "title_en": "Can Huang Ze He leave the sugar out when serving peanut soup?",
+      "summary_zh": "黄则和档案写的是花生和水一起熬，熄火焖过，出锅前加白糖。想喝不加糖的版本，先问整锅是否已经调味。",
+      "summary_en": "Huang Ze He’s documented method simmers peanuts in water, lets them rest in the pot, then adds white sugar before the soup leaves the pot. Ask if the whole batch has already been sweetened. Peanuts cook in the liquid, so straining out the pieces does not remove the exposure.",
+      "applicability": {
+        "who": "希望不额外加糖的顾客",
+        "when": "点单或购买前",
+        "conditions": [
+          "厦门黄则和 · 以老字号资料所载配方或产品描述为限，需核对门店当批用料"
+        ],
+        "limitations": [
+          "花生直接入锅，捞掉颗粒不能排除汤中的花生。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“花生汤”问店员：“糖已经下到整锅里了吗？今天有另外煮的没加糖的花生汤吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This is the brand’s documented recipe or product description. Check the current batch. Ask “Has sugar already gone into the whole pot? Do you have a separate batch made without adding sugar today?”",
+        "Show staff the Chinese question if needed. 糖已经下到整锅里了吗？今天有另外煮的没加糖的花生汤吗？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "花生直接入锅，捞掉颗粒不能排除汤中的花生。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "厦门黄则和",
+        "venue_or_area_en": "Huang Ze He, Xiamen",
+        "source_scope": "brand_archive",
+        "item_zh": "花生汤",
+        "item_en": "Sweet peanut soup",
+        "documented_components_zh": [
+          "花生",
+          "水",
+          "出锅前加白糖"
+        ],
+        "confirm_before_order_zh": [
+          "整锅加糖时间",
+          "有无另煮版本"
+        ],
+        "show_staff_zh": "糖已经下到整锅里了吗？今天有另外煮的没加糖的花生汤吗？",
+        "staff_question_en": "Has sugar already gone into the whole pot? Do you have a separate batch made without adding sugar today?"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/a634f3024bde409cbfcbcee9cda674a6",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "去膜花生加水熬煮、焖制，调味步骤在出锅前加入白糖。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.gulangyu-bean-pastry",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_label",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "鼓浪屿馅饼用了木糖醇，豆馅还加糖吗？",
+      "title_en": "Does a xylitol crust mean the Gulangyu pastry filling has no added sugar?",
+      "summary_zh": "厦门市鼓浪屿食品厂的档案把木糖醇写在饼皮配料里，豆馅工序另有糖水熬煮。档案只写饼皮用食用油，吃素还要看油脂来源。",
+      "summary_en": "The Xiamen factory profile lists xylitol in the crust and cooking in sugar syrup for the beans. It describes the crust oil only as edible oil. Check its source if you eat vegetarian food.",
+      "applicability": {
+        "who": "选购厦门伴手礼、需看糖或油脂来源的旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "厦门市鼓浪屿食品厂 · 以老字号资料所载配方或产品描述为限，需核对门店当批用料"
+        ],
+        "limitations": [
+          "仅限该品牌公开工艺，具体口味和批次以实物标签为准。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“鼓浪屿馅饼”问店员：“这盒馅饼的豆馅加糖了吗？饼皮用什么油？能看完整配料表吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This is the brand’s documented recipe or product description. Check the current batch. Ask “Is the bean filling in this box sweetened? What oil is in the crust? May I see the full ingredient list?”",
+        "Show staff the Chinese question if needed. 这盒馅饼的豆馅加糖了吗？饼皮用什么油？能看完整配料表吗？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限该品牌公开工艺，具体口味和批次以实物标签为准。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "厦门市鼓浪屿食品厂",
+        "venue_or_area_en": "Gulangyu Food Factory, Xiamen",
+        "source_scope": "brand_archive",
+        "item_zh": "鼓浪屿馅饼",
+        "item_en": "Gulangyu bean pastry",
+        "documented_components_zh": [
+          "饼皮用面粉、食用油和木糖醇",
+          "豆馅经糖水熬煮"
+        ],
+        "confirm_before_order_zh": [
+          "包装口味",
+          "馅料糖分来源",
+          "油脂来源"
+        ],
+        "show_staff_zh": "这盒馅饼的豆馅加糖了吗？饼皮用什么油？能看完整配料表吗？",
+        "staff_question_en": "Is the bean filling in this box sweetened? What oil is in the crust? May I see the full ingredient list?"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/08ac3fb6921746a59d44064abc3cb010",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "饼皮列面粉、食用油和木糖醇等，豆馅制作包含糖水熬煮。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.jianxinyuan-noodle-broth",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_vegetarian",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "建新园过桥米线不要肉片，汤还是荤的吗？",
+      "title_en": "Does skipping the sliced meat make Jianxinyuan rice noodles vegetarian?",
+      "summary_zh": "昆明建新园的高汤先用猪筒骨、火腿和鸡熬制。另配的片盘还列鱼肉和鹌鹑蛋。只退掉肉片，已经熬进汤里的肉料仍在。",
+      "summary_en": "Jianxinyuan’s recipe starts with pork marrow bones, ham and chicken in the stock. The side plate also lists fish and quail eggs. Declining the meat slices leaves the stock unchanged.",
+      "applicability": {
+        "who": "想点素米线的旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "昆明建新园 · 以老字号资料所载配方或产品描述为限，需核对门店当批用料"
+        ],
+        "limitations": [
+          "档案没有承诺可换素汤或拆配片盘。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“过桥米线”问店员：“有另外煮的素汤吗？配菜能只要蔬菜和豆腐皮，不要肉、鱼和蛋吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This is the brand’s documented recipe or product description. Check the current batch. Ask “Do you have separately prepared vegetable broth? Could I have just vegetables and tofu skin on the side, without meat, fish or eggs?”",
+        "Show staff the Chinese question if needed. 有另外煮的素汤吗？配菜能只要蔬菜和豆腐皮，不要肉、鱼和蛋吗？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "档案没有承诺可换素汤或拆配片盘。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "昆明建新园",
+        "venue_or_area_en": "Jianxinyuan, Kunming",
+        "source_scope": "brand_archive",
+        "item_zh": "过桥米线",
+        "item_en": "Crossing-the-bridge rice noodles",
+        "documented_components_zh": [
+          "汤底用猪筒骨、火腿和鸡",
+          "片盘列鱼肉和鹌鹑蛋"
+        ],
+        "confirm_before_order_zh": [
+          "独立素汤",
+          "片盘的鱼和蛋"
+        ],
+        "show_staff_zh": "有另外煮的素汤吗？配菜能只要蔬菜和豆腐皮，不要肉、鱼和蛋吗？",
+        "staff_question_en": "Do you have separately prepared vegetable broth? Could I have just vegetables and tofu skin on the side, without meat, fish or eggs?"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/b584cce5257d4eab9360a2a38bc78acf",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "高汤用猪筒骨、火腿和鸡熬制，片盘另列鱼肉与鹌鹑蛋等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.dianchi-mushroom-hotpot",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_vegetarian",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "滇池沿岸的菌子火锅，汤底也是菌汤吗？",
+      "title_en": "What is under the mushrooms in a Dianchi stone hot pot?",
+      "summary_zh": "文旅部昆明滇池线路以土鸡吊汤、鲜菌入石锅为例。若同桌有人吃素，约餐时先问底汤，等锅上桌后再挑掉鸡肉解决不了汤底问题。",
+      "summary_en": "The Ministry of Culture and Tourism’s Dianchi itinerary describes mushrooms cooked in a stone pot with chicken stock. If your group includes vegetarians, ask before the pot is prepared. Removing pieces of chicken later leaves the stock in place.",
+      "applicability": {
+        "who": "在昆明西山或晋宁一带合点火锅的素食旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "昆明西山、晋宁滇池沿岸美食线路 · 仅为文旅线路中的当地吃法，未核实具体商户"
+        ],
+        "limitations": [
+          "这是线路中的做法示例，不涉及野生菌鉴别、烹饪或食用安全判断。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“菌子火锅”问店员：“这个菌子锅的底汤是土鸡熬的吗？能不能另起一锅不用鸡汤和动物油？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This is a regional example from a travel guide. Check the shop’s version. Ask “Is the broth made with chicken? Can you start a separate pot without chicken stock or animal fat?”",
+        "Show staff the Chinese question if needed. 这个菌子锅的底汤是土鸡熬的吗？能不能另起一锅不用鸡汤和动物油？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "这是线路中的做法示例，不涉及野生菌鉴别、烹饪或食用安全判断。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "昆明西山、晋宁滇池沿岸美食线路",
+        "venue_or_area_en": "Dianchi lakeside route, Xishan and Jinning, Kunming",
+        "source_scope": "route",
+        "item_zh": "菌子火锅",
+        "item_en": "Mushroom hot pot",
+        "documented_components_zh": [
+          "土鸡高汤",
+          "鲜菌"
+        ],
+        "confirm_before_order_zh": [
+          "底汤来源",
+          "能否另锅"
+        ],
+        "show_staff_zh": "这个菌子锅的底汤是土鸡熬的吗？能不能另起一锅不用鸡汤和动物油？",
+        "staff_question_en": "Is the broth made with chicken? Can you start a separate pot without chicken stock or animal fat?"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_xcygj/yunnan/detail_g7yU_1058/7526.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "滇岸线路“菌子火锅”段描述土鸡高汤和新鲜野生菌同入石锅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.shilin-buckwheat-honey",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_vegan",
+      "cities": [
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "石林荞粑粑蘸蜂蜜，纯素点单先问哪一步？",
+      "title_en": "Shilin buckwheat cakes · Is the honey only a dip?",
+      "summary_zh": "文旅部石林线路把“荞粑粑蘸蜂蜜”列为当地吃法。蜂蜜作为蘸料出现，资料没有列饼浆和煎制用油。避开蜂蜜、蛋奶的人还要逐项问。",
+      "summary_en": "The official Shilin itinerary pairs buckwheat cakes with honey for dipping. It leaves the batter and cooking fat unspecified. Check both if you avoid honey, eggs and dairy.",
+      "applicability": {
+        "who": "在昆明石林游览并避开蜂蜜的纯素旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "昆明石林旅游线路 · 仅为文旅线路中的当地吃法，未核实具体商户"
+        ],
+        "limitations": [
+          "线路只列菜名和搭配，不能推断饼本身纯素或无麸质。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“荞粑粑蘸蜂蜜”问店员：“蜂蜜只用来蘸吗？饼浆里放蜂蜜、蛋或奶吗？用什么油煎的？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This is a regional example from a travel guide. Check the shop’s version. Ask “Is honey only for dipping? Does the batter contain honey, eggs or milk? What cooking oil do you use?”",
+        "Show staff the Chinese question if needed. 蜂蜜只用来蘸吗？饼浆里放蜂蜜、蛋或奶吗？用什么油煎的？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "线路只列菜名和搭配，不能推断饼本身纯素或无麸质。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "昆明石林旅游线路",
+        "venue_or_area_en": "Shilin travel route, Kunming",
+        "source_scope": "route",
+        "item_zh": "荞粑粑蘸蜂蜜",
+        "item_en": "Buckwheat cakes with honey",
+        "documented_components_zh": [
+          "荞粑粑",
+          "蘸食蜂蜜"
+        ],
+        "confirm_before_order_zh": [
+          "蜂蜜是否预拌",
+          "饼浆蛋奶",
+          "煎制用油"
+        ],
+        "show_staff_zh": "蜂蜜只用来蘸吗？饼浆里放蜂蜜、蛋或奶吗？用什么油煎的？",
+        "staff_question_en": "Is honey only for dipping? Does the batter contain honey, eggs or milk? What cooking oil do you use?"
+      },
+      "sources": [
+        {
+          "url": "https://zhuanti.mct.gov.cn/xcszbwg2022/yunnan/detail/1993.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "石林特色美食清单列有“荞粑粑蘸蜂蜜”，未列饼浆配方。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.gongcheng-oil-tea",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_allergen",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "恭城油茶里的花生是打进去的，还是端碗时加的？",
+      "title_en": "Gongcheng oil tea · Where do the peanuts go?",
+      "summary_zh": "国家非遗项目资料介绍，茶叶、姜、蒜等捶打后加热水熬煮，待客时碗里还可放炒米、糍粑和花生。店里的锅底和碗料要分开问。",
+      "summary_en": "The Gongcheng heritage account describes pounding tea leaves, ginger and garlic before simmering them in water. Toasted rice, sticky rice cakes and peanuts can go in the serving bowl. Ask about the pot and bowl separately.",
+      "applicability": {
+        "who": "在桂林恭城体验油茶且避开花生的游客",
+        "when": "点单或购买前",
+        "conditions": [
+          "桂林恭城瑶族油茶 · 仅为当地非遗习俗描述，需核对现场做法"
+        ],
+        "limitations": [
+          "非遗资料记录待客习俗，不能排除商家在锅底或油料中用花生。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“恭城油茶”问店员：“打油茶时用花生或花生油了吗？碗里的花生和炒米是分开装的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This describes a local custom. Ask how your host prepares it. Ask “Did you use peanuts or peanut oil to make the tea? Are the peanuts and toasted rice kept separately?”",
+        "Show staff the Chinese question if needed. 打油茶时用花生或花生油了吗？碗里的花生和炒米是分开装的吗？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "非遗资料记录待客习俗，不能排除商家在锅底或油料中用花生。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "桂林恭城瑶族油茶",
+        "venue_or_area_en": "Gongcheng Yao oil tea, Guilin",
+        "source_scope": "heritage",
+        "item_zh": "恭城油茶",
+        "item_en": "Gongcheng oil tea",
+        "documented_components_zh": [
+          "茶底列茶叶、姜、蒜等",
+          "茶碗可加炒米、糍粑和花生"
+        ],
+        "confirm_before_order_zh": [
+          "锅底用油",
+          "配料分装",
+          "共用勺"
+        ],
+        "show_staff_zh": "打油茶时用花生或花生油了吗？碗里的花生和炒米是分开装的吗？",
+        "staff_question_en": "Did you use peanuts or peanut oil to make the tea? Are the peanuts and toasted rice kept separately?"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/23894.html",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "tier": "S1",
+          "excerpt": "瑶族油茶习俗条目分别介绍打茶原料和待客茶碗中的炒米、糍粑、花生。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.shang-palace-swan",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_vegetarian",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "桂林香宫的天鹅酥里包的是什么？",
+      "title_en": "Shang Palace Guilin · What is inside the swan pastry?",
+      "summary_zh": "桂林香宫介绍的“天鹅”指造型，馅料是猫山王榴莲肉。若吃纯素，仍要问酥皮用油和表面是否刷蛋。",
+      "summary_en": "At Shang Palace Guilin, the swan is the shape. The menu identifies Musang King durian flesh as the filling. For a vegan order, check the pastry fat and any egg wash.",
+      "applicability": {
+        "who": "想点纯素甜品或不吃榴莲的旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "桂林香格里拉香宫 · 限官网所列菜品，需核对当日菜单与厨房做法"
+        ],
+        "limitations": [
+          "仅确认该餐厅公开的造型和主馅，未核实全配方。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“比翼双飞天鹅酥”问店员：“天鹅酥的酥皮用黄油或猪油吗？表面刷蛋液吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Check today’s version against the restaurant menu. Ask “Does the pastry use butter or lard? Is there egg wash on the outside?”",
+        "Show staff the Chinese question if needed. 天鹅酥的酥皮用黄油或猪油吗？表面刷蛋液吗？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "仅确认该餐厅公开的造型和主馅，未核实全配方。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "桂林香格里拉香宫",
+        "venue_or_area_en": "Shang Palace, Shangri-La Guilin",
+        "source_scope": "menu",
+        "item_zh": "比翼双飞天鹅酥",
+        "item_en": "Swan-shaped durian pastry",
+        "documented_components_zh": [
+          "猫山王榴莲肉馅"
+        ],
+        "confirm_before_order_zh": [
+          "酥皮油脂",
+          "刷面用蛋"
+        ],
+        "show_staff_zh": "天鹅酥的酥皮用黄油或猪油吗？表面刷蛋液吗？",
+        "staff_question_en": "Does the pastry use butter or lard? Is there egg wash on the outside?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/restaurants-bars/guilin/shangrila/shang-palace/",
+          "publisher": "桂林香格里拉酒店",
+          "tier": "S1",
+          "excerpt": "“比翼双飞天鹅酥”介绍天鹅造型及猫山王榴莲肉馅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.shang-palace-fish",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_menu_translation",
+      "cities": [
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "桂林香宫“浓汤过桥桂鱼”里的桂花鱼是什么？",
+      "title_en": "Guilin · What does guihua yu mean in Shang Palace’s soup?",
+      "summary_zh": "香宫用“桂花鱼”描述现片的鱼。若能吃鱼却避开其他海鲜，先核对浓汤原料。菜名和介绍都没有给出完整汤方。",
+      "summary_en": "Shang Palace describes fresh slices of guihua yu, or mandarin fish. If you eat fish but avoid other seafood, ask about the rich broth separately. Its full recipe is not listed. The ingredients in the question below are examples to check.",
+      "applicability": {
+        "who": "能吃鱼、需要另核虾蟹贝类的旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "桂林香格里拉香宫 · 限官网所列菜品，需核对当日菜单与厨房做法"
+        ],
+        "limitations": [
+          "提问中的虾蟹贝类及蚝油均为待核项，官网未确认使用。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“浓汤过桥桂鱼”问店员：“浓汤是用什么熬的？里面加了虾、蟹、干贝或蚝油吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Check today’s version against the restaurant menu. Ask “What is the broth made from? Does it include shrimp, crab, dried scallops or oyster sauce?”",
+        "Show staff the Chinese question if needed. 浓汤是用什么熬的？里面加了虾、蟹、干贝或蚝油吗？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "提问中的虾蟹贝类及蚝油均为待核项，官网未确认使用。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "桂林香格里拉香宫",
+        "venue_or_area_en": "Shang Palace, Shangri-La Guilin",
+        "source_scope": "menu",
+        "item_zh": "浓汤过桥桂鱼",
+        "item_en": "Sliced mandarin fish in rich broth",
+        "documented_components_zh": [
+          "现片桂花鱼",
+          "浓汤（配方未列）"
+        ],
+        "confirm_before_order_zh": [
+          "浓汤原料",
+          "海鲜调味料"
+        ],
+        "show_staff_zh": "浓汤是用什么熬的？里面加了虾、蟹、干贝或蚝油吗？",
+        "staff_question_en": "What is the broth made from? Does it include shrimp, crab, dried scallops or oyster sauce?",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shangri-la.com/cn/restaurants-bars/guilin/shangrila/shang-palace/",
+          "publisher": "桂林香格里拉酒店",
+          "tier": "S1",
+          "excerpt": "香宫的浓汤过桥桂鱼介绍列桂花鱼、活鱼现片。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.sanba-ice-pop",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_allergen",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "哈尔滨三八冰棍里为什么要查面粉？",
+      "title_en": "Harbin · Why check a Sanba ice pop for flour?",
+      "summary_zh": "老道外三八的工艺资料列出鲜奶、砂糖、白面、鲜鸡蛋和水。即使没有饼干外壳，这个版本的冰棍本身也用白面。",
+      "summary_en": "The Laodaowai Sanba profile lists fresh milk, sugar, white flour, eggs and water. The flour goes into the ice pop itself, even without a biscuit coating.",
+      "applicability": {
+        "who": "核对小麦、蛋或奶的冷饮顾客",
+        "when": "点单或购买前",
+        "conditions": [
+          "哈尔滨老道外三八 · 以老字号资料所载配方或产品描述为限，需核对门店当批用料"
+        ],
+        "limitations": [
+          "档案使用“白面”一词，具体粉种以当批标签或厂家说明为准。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“三八冰棍”问店员：“这款冰棍的冰体里也加了白面吗？是哪种面粉？能看包装上的蛋奶和小麦提示吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This is the brand’s documented recipe or product description. Check the current batch. Ask “Is white flour also in the frozen mixture? What kind is it? Can I see the egg, dairy and wheat information on the wrapper?”",
+        "Show staff the Chinese question if needed. 这款冰棍的冰体里也加了白面吗？是哪种面粉？能看包装上的蛋奶和小麦提示吗？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "档案使用“白面”一词，具体粉种以当批标签或厂家说明为准。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "哈尔滨老道外三八",
+        "venue_or_area_en": "Laodaowai Sanba, Harbin",
+        "source_scope": "brand_archive",
+        "item_zh": "三八冰棍",
+        "item_en": "Sanba milk ice pop",
+        "documented_components_zh": [
+          "鲜奶",
+          "砂糖",
+          "白面",
+          "鲜鸡蛋",
+          "水"
+        ],
+        "confirm_before_order_zh": [
+          "白面种类",
+          "当前口味和批次标签"
+        ],
+        "show_staff_zh": "这款冰棍的冰体里也加了白面吗？是哪种面粉？能看包装上的蛋奶和小麦提示吗？",
+        "staff_question_en": "Is white flour also in the frozen mixture? What kind is it? Can I see the egg, dairy and wheat information on the wrapper?"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/c8552a3c3e7c4808868162b55418aec7",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "三八饭店冰棍传统工艺以鲜奶、砂糖、白面、鲜鸡蛋和水制作。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.shangwei-red-sausage",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_menu_translation",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "哈尔滨商委红肠用的是什么肉？",
+      "title_en": "Harbin · What meat goes into Shangwei red sausage?",
+      "summary_zh": "商委品牌资料写明红肠用猪肉、果木烤制。若不吃猪肉，认准具体品名再问同柜的其他肠。品牌档案还列儿童肠等产品，未逐一说明其肉源。",
+      "summary_en": "The Shangwei profile identifies pork and fruitwood roasting for its red sausage. Other products, including children’s sausage, are listed separately without the same level of detail. Check the exact variety at the counter.",
+      "applicability": {
+        "who": "避开猪肉、在哈尔滨熟食柜选购的旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "哈尔滨商委 · 以老字号资料所载配方或产品描述为限，需核对门店当批用料"
+        ],
+        "limitations": [
+          "不将该品牌红肠的肉源推及所有产品，也不据此判断宗教认证。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“商委牌红肠”问店员：“我不吃猪肉。请问这根是哪款肠？能帮我查一下肉馅、脂肪和肠衣的来源吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This is the brand’s documented recipe or product description. Check the current batch. Ask “I avoid pork. Which sausage is this? Can you check the sources of the filling, fat and casing?”",
+        "Show staff the Chinese question if needed. 我不吃猪肉。请问这根是哪款肠？能帮我查一下肉馅、脂肪和肠衣的来源吗？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "不将该品牌红肠的肉源推及所有产品，也不据此判断宗教认证。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "哈尔滨商委",
+        "venue_or_area_en": "Shangwei, Harbin",
+        "source_scope": "brand_archive",
+        "item_zh": "商委牌红肠",
+        "item_en": "Shangwei red sausage",
+        "documented_components_zh": [
+          "商委红肠以猪肉为原料"
+        ],
+        "confirm_before_order_zh": [
+          "具体品种",
+          "脂肪和肠衣来源"
+        ],
+        "show_staff_zh": "我不吃猪肉。请问这根是哪款肠？能帮我查一下肉馅、脂肪和肠衣的来源吗？",
+        "staff_question_en": "I avoid pork. Which sausage is this? Can you check the sources of the filling, fat and casing?"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f255c88214134e9a8ff6a7a9789d0413",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "商委牌红肠以猪肉为原料，果木烤制；品牌另列儿童肠、烤肠等。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.jinsha-morel-soup",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_vegetarian",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杭州金沙厅羊肚菌炖汤里为什么要查干贝？",
+      "title_en": "Hangzhou Jin Sha · Does the morel soup contain scallops?",
+      "summary_zh": "金沙厅英文菜单给羊肚菌炖汤列了干贝和西葫芦。另列的蔬菜炖汤有黄耳和竹荪，想吃素可先核对那款的汤底。",
+      "summary_en": "At Jin Sha in Hangzhou, the menu lists dried scallop and courgette in its morel soup. The separate double-boiled vegetable soup lists yellow fungus and bamboo fungus. Ask what stock goes into the latter before ordering it as vegetarian.",
+      "applicability": {
+        "who": "想点素汤或需要避开贝类的旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "杭州西子湖四季酒店金沙厅 · 限官网所列菜品，需核对当日菜单与厨房做法"
+        ],
+        "limitations": [
+          "英文菜单的食材提示未覆盖全部高汤配料，中文仅供沟通。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“羊肚菌炖汤”问店员：“蔬菜炖汤是用什么汤底？有没有干贝、鸡汤或其他肉汤？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Check today’s version against the restaurant menu. Ask “What stock is used in the vegetable soup? Does it contain dried scallop, chicken stock or other meat broth?”",
+        "Show staff the Chinese question if needed. 蔬菜炖汤是用什么汤底？有没有干贝、鸡汤或其他肉汤？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "英文菜单的食材提示未覆盖全部高汤配料，中文仅供沟通。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "杭州西子湖四季酒店金沙厅",
+        "venue_or_area_en": "Jin Sha, Four Seasons Hangzhou at West Lake",
+        "source_scope": "menu",
+        "item_zh": "羊肚菌炖汤",
+        "item_en": "Double-Boiled Morel Mushroom Soup",
+        "documented_components_zh": [
+          "羊肚菌汤列干贝和西葫芦",
+          "蔬菜汤列黄耳和竹荪"
+        ],
+        "confirm_before_order_zh": [
+          "蔬菜汤底",
+          "干贝调味"
+        ],
+        "show_staff_zh": "蔬菜炖汤是用什么汤底？有没有干贝、鸡汤或其他肉汤？",
+        "staff_question_en": "What stock is used in the vegetable soup? Does it contain dried scallop, chicken stock or other meat broth?",
+        "menu_section": "Soup",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhou/dining/restaurants/jin_sha/jin_sha_main/",
+          "publisher": "杭州西子湖四季酒店",
+          "tier": "S1",
+          "excerpt": "Morel soup lists dried scallop and courgette. Vegetable soup lists yellow fungus and bamboo fungus."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.jinsha-crab-pastry",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_menu_translation",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "杭州金沙厅蟹形酥和芝士挞，哪款列了蟹肉？",
+      "title_en": "Jin Sha dim sum · Crab-shaped pastry or cheese tart?",
+      "summary_zh": "金沙厅午市点心的英文菜单在蟹形酥下写了火腿和葱，焗芝士挞下则列出大闸蟹钳、虾和洋葱。按馅料核对，别只看形状。",
+      "summary_en": "The lunch dim sum menu at Jin Sha in Hangzhou lists ham and spring onion under the crab-shaped pastry. The baked cheese tart lists hairy crab claw, prawn and onion. Ask about the fillings regardless of shape.",
+      "applicability": {
+        "who": "避开甲壳类或火腿的午市点心顾客",
+        "when": "点单或购买前",
+        "conditions": [
+          "杭州西子湖四季酒店金沙厅 · 限官网所列菜品，需核对当日菜单与厨房做法"
+        ],
+        "limitations": [
+          "蟹形酥未列蟹肉也不能排除甲壳类，中文名为英文菜单释义。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“蟹形酥与焗芝士挞”问店员：“能核对今天这两款的馅吗？蟹形酥除了火腿和葱，还有虾蟹成分吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Check today’s version against the restaurant menu. Ask “Can you check both fillings today? Besides ham and spring onion, does the crab-shaped pastry contain shrimp or crab ingredients?”",
+        "Show staff the Chinese question if needed. 能核对今天这两款的馅吗？蟹形酥除了火腿和葱，还有虾蟹成分吗？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "蟹形酥未列蟹肉也不能排除甲壳类，中文名为英文菜单释义。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "杭州西子湖四季酒店金沙厅",
+        "venue_or_area_en": "Jin Sha, Four Seasons Hangzhou at West Lake",
+        "source_scope": "menu",
+        "item_zh": "蟹形酥与焗芝士挞",
+        "item_en": "Crab-Shaped Pastry / Baked Cheese Tart",
+        "documented_components_zh": [
+          "蟹形酥列火腿和葱",
+          "芝士挞列蟹钳、虾和洋葱"
+        ],
+        "confirm_before_order_zh": [
+          "蟹形酥是否用甲壳类",
+          "芝士挞当日馅料"
+        ],
+        "show_staff_zh": "能核对今天这两款的馅吗？蟹形酥除了火腿和葱，还有虾蟹成分吗？",
+        "staff_question_en": "Can you check both fillings today? Besides ham and spring onion, does the crab-shaped pastry contain shrimp or crab ingredients?",
+        "menu_section": "Lunch Dim Sum",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fourseasons.com/hangzhou/dining/restaurants/jin_sha/jin_sha_main/",
+          "publisher": "杭州西子湖四季酒店",
+          "tier": "S1",
+          "excerpt": "Crab-Shaped Pastry lists ham and spring onion. Baked Cheese Tart lists hairy crab claw, prawn and onion."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.hangzhou-toon-walnut",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_allergen",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "杭州春菜里，香椿拌豆腐也会放核桃吗？",
+      "title_en": "Hangzhou · What else might be in Chinese toon and tofu salad?",
+      "summary_zh": "杭州英文春菜指南除了香椿炒蛋，还介绍了用油、柠檬汁和核桃拌豆腐的香椿吃法。避开坚果时，换成凉拌菜也要问拌料。",
+      "summary_en": "Hangzhou’s spring guide describes Chinese toon shoots with scrambled eggs and a tofu salad version with oil, lemon juice and walnuts. If avoiding nuts, check the dressing as well as any garnish.",
+      "applicability": {
+        "who": "春季在杭州吃香椿且需核对坚果的旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "杭州春季时蔬 · 春季菜单举例，当日供应与配方须逐店核对"
+        ],
+        "limitations": [
+          "这是杭州春菜的一种搭配，各店做法及季节供应不同。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“香椿拌豆腐”问店员：“这份香椿豆腐放核桃吗？核桃是最后撒的，还是已经拌在料里了？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This seasonal example can vary by restaurant. Ask “Does this toon and tofu salad contain walnuts? Are they sprinkled on top or already mixed into the dressing?”",
+        "Show staff the Chinese question if needed. 这份香椿豆腐放核桃吗？核桃是最后撒的，还是已经拌在料里了？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "这是杭州春菜的一种搭配，各店做法及季节供应不同。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "杭州春季时蔬",
+        "venue_or_area_en": "Spring vegetables in Hangzhou",
+        "source_scope": "seasonal",
+        "item_zh": "香椿拌豆腐",
+        "item_en": "Chinese toon and tofu salad",
+        "documented_components_zh": [
+          "香椿",
+          "豆腐",
+          "油",
+          "柠檬汁",
+          "核桃"
+        ],
+        "confirm_before_order_zh": [
+          "核桃加入环节",
+          "拌料是否预制"
+        ],
+        "show_staff_zh": "这份香椿豆腐放核桃吗？核桃是最后撒的，还是已经拌在料里了？",
+        "staff_question_en": "Does this toon and tofu salad contain walnuts? Are they sprinkled on top or already mixed into the dressing?"
+      },
+      "sources": [
+        {
+          "url": "https://www.ehangzhou.gov.cn/2022-03/10/c_279805.htm",
+          "publisher": "杭州市人民政府新闻办公室英文网站",
+          "tier": "S1",
+          "excerpt": "The guide describes tofu salad with Chinese toon, oil, lemon juice and walnuts."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.qifangge-jade-bun",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_vegetarian",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "南京奇芳阁“什锦素菜包”的工艺里列了虾米吗？",
+      "title_en": "Nanjing · Why ask about dried shrimp in Qifangge’s vegetable bun?",
+      "summary_zh": "奇芳阁档案同时使用“什锦素菜包”和“翡翠菜包”两个名称，切配步骤却列有虾米，白干还用清汤加工。需要吃素或避虾时，直接问这批馅料和清汤。",
+      "summary_en": "Qifangge’s archive uses both vegetarian and jade bun names, yet lists dried shrimp in the chopping step. The dried tofu is cooked with clear stock. Check the current filling and stock before ordering.",
+      "applicability": {
+        "who": "按“素”字选包子或避开虾的游客",
+        "when": "点单或购买前",
+        "conditions": [
+          "南京夫子庙奇芳阁 · 以老字号资料所载配方或产品描述为限，需核对门店当批用料"
+        ],
+        "limitations": [
+          "资料中的名称与切配描述有出入，不能凭名称判为素食，也不能推断今天每批都加虾。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“什锦菜包（什锦素菜包、翡翠菜包）”问店员：“今天的翡翠菜包里有虾米吗？白干用的清汤是素汤还是肉汤？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This is the brand’s documented recipe or product description. Check the current batch. Ask “Is there dried shrimp in today’s jade buns? Is the stock for the tofu vegetable or meat stock?”",
+        "Show staff the Chinese question if needed. 今天的翡翠菜包里有虾米吗？白干用的清汤是素汤还是肉汤？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "资料中的名称与切配描述有出入，不能凭名称判为素食，也不能推断今天每批都加虾。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "南京夫子庙奇芳阁",
+        "venue_or_area_en": "Qifangge, Confucius Temple area, Nanjing",
+        "source_scope": "brand_archive",
+        "item_zh": "什锦菜包（什锦素菜包、翡翠菜包）",
+        "item_en": "Assorted vegetable bun, also called the jade bun",
+        "documented_components_zh": [
+          "切配步骤列虾米",
+          "白干用清汤加工",
+          "馅料以麻油调和"
+        ],
+        "confirm_before_order_zh": [
+          "当批虾米",
+          "清汤来源"
+        ],
+        "show_staff_zh": "今天的翡翠菜包里有虾米吗？白干用的清汤是素汤还是肉汤？",
+        "staff_question_en": "Is there dried shrimp in today’s jade buns? Is the stock for the tofu vegetable or meat stock?"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f6caeae42d474cccb1c362dde09a2cfb",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "“什锦菜包”别名含“素”字，刀工段列虾米，打卤段写白干加清汤。"
+        }
+      ],
+      "conflicts": [
+        "同一工艺条目既列别名“什锦素菜包”，又在切配环节列出虾米，须让门店确认实际用料。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.qifangge-duck-fat",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_vegetarian",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "南京奇芳阁鸭油酥烧饼的鸭油只刷在表面吗？",
+      "title_en": "Nanjing Qifangge · Is duck fat only brushed on the shaobing?",
+      "summary_zh": "奇芳阁工艺写明鸭油参与和面、制酥，饼面另粘芝麻。即使表面看不见肉，鸭油也已揉进面层。",
+      "summary_en": "Qifangge’s method works duck fat into the dough and flaky layers. Sesame seeds go on the surface. The fat is part of the pastry even when there is no visible meat.",
+      "applicability": {
+        "who": "需要避开动物油脂或芝麻的旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "南京夫子庙奇芳阁 · 以老字号资料所载配方或产品描述为限，需核对门店当批用料"
+        ],
+        "limitations": [
+          "其他烧饼的油脂须按品种核对。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“鸭油酥烧饼（草鞋底酥烧饼）”问店员：“有哪款烧饼从和面到起酥都只用植物油？表面会粘芝麻吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This is the brand’s documented recipe or product description. Check the current batch. Ask “Which flatbread uses only vegetable oil in both the dough and flaky layers? Does it have sesame on the surface?”",
+        "Show staff the Chinese question if needed. 有哪款烧饼从和面到起酥都只用植物油？表面会粘芝麻吗？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "其他烧饼的油脂须按品种核对。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "南京夫子庙奇芳阁",
+        "venue_or_area_en": "Qifangge, Confucius Temple area, Nanjing",
+        "source_scope": "brand_archive",
+        "item_zh": "鸭油酥烧饼（草鞋底酥烧饼）",
+        "item_en": "Flaky flatbread made with duck fat",
+        "documented_components_zh": [
+          "面团和油酥用鸭油",
+          "饼面有芝麻"
+        ],
+        "confirm_before_order_zh": [
+          "替代品的面团和油酥",
+          "表面芝麻"
+        ],
+        "show_staff_zh": "有哪款烧饼从和面到起酥都只用植物油？表面会粘芝麻吗？",
+        "staff_question_en": "Which flatbread uses only vegetable oil in both the dough and flaky layers? Does it have sesame on the surface?"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f6caeae42d474cccb1c362dde09a2cfb",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "鸭油酥烧饼旧称草鞋底酥烧饼，鸭油入面起酥，糖稀用于粘芝麻。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.yongheyuan-huilugan",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_vegetarian",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "南京永和园的如意回卤干只用豆干和豆芽吗？",
+      "title_en": "Nanjing Yongheyuan · What simmers with the tofu and bean sprouts?",
+      "summary_zh": "永和园如意回卤干用豆腐干和黄豆芽，配料另列鸡汤和鸡汁。想吃素要在点单前问豆干已经用什么汤煮过。",
+      "summary_en": "Yongheyuan’s Ruyi braised tofu combines dried tofu and soybean sprouts with chicken stock and chicken seasoning. Ask how the tofu has already been cooked before choosing it as a vegetarian dish.",
+      "applicability": {
+        "who": "打算点豆制品作素菜的旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "南京永和园 · 以老字号资料所载配方或产品描述为限，需核对门店当批用料"
+        ],
+        "limitations": [
+          "只要求上桌时不浇汁，无法排除预煮时使用的鸡汤。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“如意回卤干”问店员：“这批回卤干已经用鸡汤煮过了吗？有没有单独用素汤做的，不加鸡汁？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This is the brand’s documented recipe or product description. Check the current batch. Ask “Has this batch already been cooked in chicken stock? Is there a separate batch with vegetable stock and no chicken seasoning?”",
+        "Show staff the Chinese question if needed. 这批回卤干已经用鸡汤煮过了吗？有没有单独用素汤做的，不加鸡汁？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "只要求上桌时不浇汁，无法排除预煮时使用的鸡汤。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "南京永和园",
+        "venue_or_area_en": "Yongheyuan, Nanjing",
+        "source_scope": "brand_archive",
+        "item_zh": "如意回卤干",
+        "item_en": "Ruyi braised dried tofu",
+        "documented_components_zh": [
+          "豆腐干",
+          "黄豆芽",
+          "鸡汤",
+          "鸡汁"
+        ],
+        "confirm_before_order_zh": [
+          "预煮用汤",
+          "鸡汁调味"
+        ],
+        "show_staff_zh": "这批回卤干已经用鸡汤煮过了吗？有没有单独用素汤做的，不加鸡汁？",
+        "staff_question_en": "Has this batch already been cooked in chicken stock? Is there a separate batch with vegetable stock and no chicken seasoning?"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/a31df0fa2d5c4c769da464f32ca82cc7",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "如意回卤干列豆腐干、黄豆芽、鸡汤和鸡汁，黄豆芽煸透后加入鸡汤。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f3.food_and_allergens.yongheyuan-four-pastries",
+      "domain": "food_and_allergens",
+      "subtopic": "local_menu_label",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "南京永和园四味酥饼换成豆沙馅就能避开猪油吗？",
+      "title_en": "Nanjing Yongheyuan · Does choosing red bean filling avoid lard?",
+      "summary_zh": "永和园工艺里，水油面用猪油，油酥面用猪板油。萝卜丝馅另配火腿丝，葱油馅也用猪板油。换成豆沙馅仍需核对外皮。",
+      "summary_en": "Yongheyuan’s recipe uses pork fat in both pastry doughs. The shredded radish filling adds ham, and the scallion filling uses pork fat too. Check the crust even if you choose red bean paste.",
+      "applicability": {
+        "who": "不吃猪肉、在挑选四味酥饼的旅客",
+        "when": "点单或购买前",
+        "conditions": [
+          "南京永和园 · 以老字号资料所载配方或产品描述为限，需核对门店当批用料"
+        ],
+        "limitations": [
+          "档案记录传统配方，不能外推到所有豆沙酥或同名礼盒。",
+          "公开资料未核实现场交叉接触情况。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "指着“四味酥饼”问店员：“豆沙酥也用同样的猪油酥皮吗？有没有皮和馅都不用猪油的？”",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。"
+      ],
+      "actionable_steps_en": [
+        "This is the brand’s documented recipe or product description. Check the current batch. Ask “Does the red bean pastry use the same lard crust? Do you have one without pork fat in either the crust or the filling?”",
+        "Show staff the Chinese question if needed. 豆沙酥也用同样的猪油酥皮吗？有没有皮和馅都不用猪油的？",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "档案记录传统配方，不能外推到所有豆沙酥或同名礼盒。",
+        "共用器具可能造成交叉接触。涉及过敏请事先说明，无法确认就先不点。",
+        "Shared utensils can cause cross-contact. Tell staff about allergies before ordering. If they cannot verify the ingredients or handling, skip the item."
+      ],
+      "structured_facts": {
+        "venue_or_area_zh": "南京永和园",
+        "venue_or_area_en": "Yongheyuan, Nanjing",
+        "source_scope": "brand_archive",
+        "item_zh": "四味酥饼",
+        "item_en": "Four-flavor flaky pastries",
+        "documented_components_zh": [
+          "水油面用猪油",
+          "油酥面用猪板油",
+          "萝卜丝馅含火腿丝",
+          "葱油馅含猪板油"
+        ],
+        "confirm_before_order_zh": [
+          "豆沙款饼皮",
+          "替代款的内馅和油酥"
+        ],
+        "show_staff_zh": "豆沙酥也用同样的猪油酥皮吗？有没有皮和馅都不用猪油的？",
+        "staff_question_en": "Does the red bean pastry use the same lard crust? Do you have one without pork fat in either the crust or the filling?"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/a31df0fa2d5c4c769da464f32ca82cc7",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "四味酥饼两种面团分别列猪油和猪板油，萝卜丝配火腿丝，葱油馅拌猪板油。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.documented_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

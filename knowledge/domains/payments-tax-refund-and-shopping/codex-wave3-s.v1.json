@@ -1,0 +1,1104 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "codex-wave3-s",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_s4.payments_tax_shopping.szt-deposit-no-slip",
+      "domain": "payments_tax_shopping",
+      "subtopic": "transport_deposit",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳通没有押金单，离深前能只退押金吗",
+      "title_en": "Returning a Shenzhen Tong card without a deposit receipt",
+      "summary_zh": "深圳通押金卡不提供押金单。带卡办理一次性退卡，押金和余额一起退，卡会被收回。丢卡后两项都不能退。",
+      "summary_en": "Shenzhen Tong issues no separate deposit slip. Surrender the card to claim the deposit and balance together. Neither is refundable if the card is lost.",
+      "applicability": {
+        "who": "持深圳通普通实体押金卡的境外旅客",
+        "when": "结束最后一程、准备离开深圳时",
+        "conditions": [
+          "本人持有可读的押金卡，非纪念卡或深港互通行卡"
+        ],
+        "limitations": [
+          "退卡后不能继续乘车。故障或表面损坏的卡另按检验结果处理。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认最后一程已完成，带卡去深圳通客服或有退卡标志的指定网点。",
+        "可去地铁 1 号线会展中心站内 D 出口旁客服点，交卡时核对押金与余额两项。"
+      ],
+      "actionable_steps_en": [
+        "Finish your last ride, then bring the card to Shenzhen Tong customer service or a designated refund outlet.",
+        "One option is the service point beside Exit D inside Convention & Exhibition Center station on Line 1. Check both amounts when surrendering the card."
+      ],
+      "pitfalls_or_warnings": [
+        "退卡后不能继续乘车。故障或表面损坏的卡另按检验结果处理。"
+      ],
+      "structured_facts": {
+        "instrument": "深圳通实体押金卡",
+        "slip_required": false,
+        "refund_components": [
+          "押金",
+          "余额"
+        ],
+        "card_surrendered": true,
+        "example_counter": "会展中心站内D出口旁",
+        "lost_card_refundable": false
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/zwgk/ztzl/ggqsydw/jt/szt/ywxx/cjwt/content/post_13100535.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "押金卡凭卡退，不另出押金单，押金与余额不可拆分，遗失不可退。"
+        },
+        {
+          "url": "https://jtys.sz.gov.cn/zwgk/ggqsydw/szt/",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "可读卡可在客服及指定网点退，网点表列会展中心站内D出口旁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "instrument",
+        "slip_required",
+        "refund_components",
+        "card_surrendered",
+        "example_counter",
+        "lost_card_refundable"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.szt-unreadable",
+      "domain": "payments_tax_shopping",
+      "subtopic": "transport_deposit",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳通芯片读不出，明天离深能领回余额吗",
+      "title_en": "Leaving Shenzhen with an unreadable transit card",
+      "summary_zh": "可读卡可即时办理退款。芯片不可读时要等离线乘车记录清分，余额退款需 10 天。押金另看卡面检验结果。",
+      "summary_en": "Refunds can be processed immediately for readable cards. An unreadable chip requires ten days to reconcile offline trips before returning the balance. The deposit depends on physical condition.",
+      "applicability": {
+        "who": "持有故障深圳通实体押金卡的旅客",
+        "when": "需要退卡且芯片无法读取时",
+        "conditions": [
+          "携卡到深圳通客服网点，由工作人员检验"
+        ],
+        "limitations": [
+          "10 天针对不可读卡余额。未确认境外银行卡可收款，也不保证旅客可用微信零钱。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带卡到深圳通客服网点。押金卡表面完好退押金，表面损坏扣 15 元工本费、退 5 元押金。",
+        "申请时确认能否选择本人深圳通 App 账户或微信零钱收余额，选妥后无需回柜台取款。"
+      ],
+      "actionable_steps_en": [
+        "Bring the card to a Shenzhen Tong service point. An intact surface qualifies for deposit return. Surface damage leaves CNY 5 after a CNY 15 replacement cost.",
+        "Ask whether your Shenzhen Tong app account or WeChat balance can receive the funds. If selected successfully, no return visit is needed."
+      ],
+      "pitfalls_or_warnings": [
+        "10 天针对不可读卡余额。未确认境外银行卡可收款，也不保证旅客可用微信零钱。"
+      ],
+      "structured_facts": {
+        "counter": "深圳通客服网点",
+        "balance_processing_days": 10,
+        "remote_options": [
+          "深圳通App账户",
+          "微信零钱"
+        ],
+        "damaged_surface_cost_cny": 15,
+        "damaged_surface_deposit_return_cny": 5
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/zwgk/ggqsydw/szt/",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "不可读卡退卡地点为深圳通客服网点。"
+        },
+        {
+          "url": "https://jtys.sz.gov.cn/zwgk/ztzl/ggqsydw/jt/szt/ywxx/cjwt/content/post_11591868.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "离线清分需10天，申请时可选深圳通App或微信零钱收款。"
+        },
+        {
+          "url": "https://jtys.sz.gov.cn/zwgk/ztzl/ggqsydw/jt/szt/ywxx/cjwt/content/post_11081056.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "故障押金卡按表面状况退押金，表面损坏收工本费15元并退5元。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "counter",
+        "balance_processing_days",
+        "remote_options",
+        "damaged_surface_cost_cny",
+        "damaged_surface_deposit_return_cny"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.szt-qr-double",
+      "domain": "payments_tax_shopping",
+      "subtopic": "transport_duplicate",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深圳通乘车码扣了两次，哪些情况会自动退",
+      "title_en": "Two Shenzhen Tong ride-code charges for one trip",
+      "summary_zh": "绑定的支付渠道导致重复扣费，深圳通核查后自动退款。若旅客操作造成多次扣费，规则按正常乘车处理，不自动退还。网络延迟也可能让扣款晚到。",
+      "summary_en": "Shenzhen Tong automatically refunds verified duplicates caused by the linked payment channel. Multiple fares caused by rider operation count as separate trips and are not refundable under this rule. Network delays can also cause late charges.",
+      "applicability": {
+        "who": "使用深圳通乘车码的旅客",
+        "when": "同一行程出现多条扣费提醒时",
+        "conditions": [
+          "使用深圳通乘车码，区别于银行卡直接拍闸"
+        ],
+        "limitations": [
+          "需由深圳通核查原因，未公布统一到账期限。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在深圳通 App 查最近交易，按行程匹配扣费，别只看推送到达时间。",
+        "对不上时通过 App 在线客服或 0755-86699000 请求核查行程及扣费来源。"
+      ],
+      "actionable_steps_en": [
+        "Compare recent transactions in the Shenzhen Tong app with actual rides, using more than notification times.",
+        "If the entries do not match, ask in-app support or call 0755-86699000 to check the trip and charging channel."
+      ],
+      "pitfalls_or_warnings": [
+        "需由深圳通核查原因，未公布统一到账期限。"
+      ],
+      "structured_facts": {
+        "instrument": "深圳通乘车码",
+        "verified_channel_duplicate": "核查后自动退款",
+        "rider_caused_multiple_fares": "按正常乘车处理，不退",
+        "support": [
+          "深圳通App在线客服",
+          "0755-86699000"
+        ],
+        "posting_days": null
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/zwgk/ggqsydw/szt/",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "乘车码规则第十、十四、十五及二十二至二十三条区分延迟、渠道重复和操作原因，列查询与客服入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "instrument",
+        "verified_channel_duplicate",
+        "rider_caused_multiple_fares",
+        "support",
+        "posting_days"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.rail-payment-interrupted",
+      "domain": "payments_tax_shopping",
+      "subtopic": "app_payment_failure",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "12306 付款时断网，卡扣了钱却没票怎么办",
+      "title_en": "Payment interrupted on 12306 and no ticket appeared",
+      "summary_zh": "中国铁路以订单查询结果确认购票、改签等是否成功。支付页断开后先对账，扣款成功但未出票应联系 12306。应退票款由系统退回。",
+      "summary_en": "Railway order status determines whether a purchase or change succeeded. If the payment page closed, check both records. Call 12306 if charged without a ticket. The system returns amounts due.",
+      "applicability": {
+        "who": "通过中国铁路12306官网或客户端购票的境外旅客",
+        "when": "付款页面关闭、网络中断或扣款却未出票时",
+        "conditions": [
+          "直接在12306下单，能查看订单和付款工具交易记录"
+        ],
+        "limitations": [
+          "不适用第三方代理订单。铁路问答未承诺境外卡到账日，收到扣款通知不能证明出票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在12306查订单，并到付款工具查扣款结果。付款最后一步不要反复提交或刷新。",
+        "若已扣款未出票，致电 12306 核对。重复付款或改签失败的应退票款未收到，也可向该客服查询。"
+      ],
+      "actionable_steps_en": [
+        "Check the order on 12306 and the debit in your payment account. Do not refresh or resubmit during final payment.",
+        "Call 12306 for a confirmed debit without a ticket. The same service handles missing returns after duplicate payments or failed changes."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用第三方代理订单。铁路问答未承诺境外卡到账日，收到扣款通知不能证明出票。"
+      ],
+      "structured_facts": {
+        "order_authority": "12306订单查询",
+        "debit_check": "原在线支付工具",
+        "railway_support": "12306",
+        "international_card_posting_days": null
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/onlinePay.html?no=17",
+          "publisher": "中国铁路12306",
+          "tier": "S1",
+          "excerpt": "支付问答第10、12至17项列付款中断、扣款未出票、改签失败和重复支付时的核对与联系方法。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "order_authority",
+        "debit_check",
+        "railway_support",
+        "international_card_posting_days"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.alipay-card-trace",
+      "domain": "payments_tax_shopping",
+      "subtopic": "wallet_refund_tracking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "支付宝显示退款成功，国际卡上还没看到怎么办",
+      "title_en": "Tracing an Alipay refund missing from an international card",
+      "summary_zh": "支付宝帮助页对 Visa、Mastercard、JCB 等国际卡列出 7 天参考时间，实际入账由银行确认。原卡已注销等原因导致退卡失败时，还需查看支付宝余额。",
+      "summary_en": "Alipay lists seven days for international cards such as Visa, Mastercard and JCB. Actual posting depends on the bank. If the original card cannot receive the refund, for example after closure, also check your Alipay balance.",
+      "applicability": {
+        "who": "通过支付宝使用国际卡的境外旅客",
+        "when": "退款或支付失败后资金暂不可用时",
+        "conditions": [
+          "原交易走支付宝银行卡通道，可进入本人交易详情"
+        ],
+        "limitations": [
+          "原文只写「7天」，未写工作日或保证期限。不能套用于微信、其他钱包或直接刷卡。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从支付宝帮助页的交易退款进度入口选「退款—查看」，核对退款明细、金额和状态。",
+        "对照原卡入账和支付宝余额，若平台已退而银行未显示，向发卡行核实入账。"
+      ],
+      "actionable_steps_en": [
+        "Use the refund progress link on Alipay’s help page and select 退款—查看 to check the details, amount and status.",
+        "Compare the original card and Alipay balance. If Alipay reports completion but no credit appears, ask the issuer to verify posting."
+      ],
+      "pitfalls_or_warnings": [
+        "原文只写「7天」，未写工作日或保证期限。不能套用于微信、其他钱包或直接刷卡。"
+      ],
+      "structured_facts": {
+        "channel": "支付宝国际卡",
+        "refund_lookup": "退款—查看",
+        "listed_time": "7天",
+        "posting_authority": "原卡银行",
+        "failed_card_return": "同时查支付宝余额"
+      },
+      "sources": [
+        {
+          "url": "https://cschannel.alipay.com/mobile/helpDetail.htm?help_id=255011",
+          "publisher": "支付宝服务中心",
+          "tier": "S1",
+          "excerpt": "国际卡表项为7天，银行实际入账为准，卡状态异常退卡失败时关注余额，进度页可查看明细。"
+        }
+      ],
+      "conflicts": [
+        "仅采用支付宝帮助页的国际卡口径，不将跨平台概述的工作日范围作为本渠道时限。"
+      ],
+      "needs_recheck_fields": [
+        "refund_lookup",
+        "listed_time",
+        "failed_card_return"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.wise-pos-failure",
+      "domain": "payments_tax_shopping",
+      "subtopic": "card_decline",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Wise 实体卡在店里拍卡失败，App 没记录怎么办",
+      "title_en": "A failed tap at a shop with no Wise activity",
+      "summary_zh": "Wise 首页交易记录能显示被拒的具体原因。如果连失败记录都没有，Wise 说明请求通常未到达发卡侧，可能是收银终端连接问题。",
+      "summary_en": "Open the declined payment on Wise Home to see the reason. If there is no entry, the request may not have reached Wise because of a terminal connection issue.",
+      "applicability": {
+        "who": "在中国内地使用境外 Wise 实体卡直接拍卡的旅客",
+        "when": "收银终端提示失败时",
+        "conditions": [
+          "商户支持该卡，交易未经扫码钱包中转"
+        ],
+        "limitations": [
+          "若已有待处理或成功记录，先与商户核对，别把它当作没有交易记录的失败。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 Wise 的 Home 查对应交易。有记录就点开看失败原因，没记录时请收银员核实订单及终端。",
+        "确认未收款后，可换终端。若仅拍卡失效，按提示插卡输入本人 PIN，并在 Card → Manage payment methods 查看 Contactless。"
+      ],
+      "actionable_steps_en": [
+        "Check Home in Wise. Open any declined entry for the reason. If none appears, ask the cashier to check the order and reader.",
+        "Once the cashier confirms no payment, try a different terminal. If only tapping fails, use chip and PIN when prompted and check Contactless under Card → Manage payment methods."
+      ],
+      "pitfalls_or_warnings": [
+        "若已有待处理或成功记录，先与商户核对，别把它当作没有交易记录的失败。"
+      ],
+      "structured_facts": {
+        "issuer_product": "Wise 实体卡",
+        "activity_path": "Home → 交易详情",
+        "contactless_path": "Card → Manage payment methods → Contactless",
+        "no_entry": "可能未送达 Wise，核对商户终端"
+      },
+      "sources": [
+        {
+          "url": "https://wise.com/help/articles/2899605/why-was-my-wise-card-declined",
+          "publisher": "Wise Help Centre",
+          "tier": "S1",
+          "excerpt": "首页点开被拒交易可查原因，无记录时请求可能未到达。"
+        },
+        {
+          "url": "https://wise.com/help/articles/2935789/contactless-payments-arent-working-for-my-wise-card",
+          "publisher": "Wise Help Centre",
+          "tier": "S1",
+          "excerpt": "无记录时检查终端连接，拍卡失效时可用芯片和PIN并查卡片设置。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "issuer_product",
+        "activity_path",
+        "contactless_path",
+        "no_entry"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.wise-merchant-duplicate",
+      "domain": "payments_tax_shopping",
+      "subtopic": "card_duplicate",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "同一家店只买一次，Wise 出现两笔怎么处理",
+      "title_en": "Two Wise entries for one purchase at the same shop",
+      "summary_zh": "一笔 Completed、另一笔 Pending，只有前者已到商家。若两笔都已完成，先请商家退多收的那笔。Wise 不能受理仍在等待处理的交易争议。",
+      "summary_en": "With one Completed entry and one Pending, only the completed payment has reached the merchant. If both completed, ask the shop to refund the extra payment. Wise cannot open a dispute on a pending entry.",
+      "applicability": {
+        "who": "在中国内地用 Wise 卡完成一次本人认可的消费后看到多笔记录的旅客",
+        "when": "同店同单疑似重复收款时",
+        "conditions": [
+          "核对过小票和订单，确认是同一次购买"
+        ],
+        "limitations": [
+          "不适用本人完全不认识的交易。申请争议不保证退款，不能把待处理金额当作已重复入账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 Home 逐笔点开。若一笔完成、其余待处理超过 7 天，联系商家取消多余授权。",
+        "多笔已完成且商家未解决时，保留小票和沟通记录。在 Activity 选多收的已完成交易，点右上角 ? → I want a refund → Report this transaction。"
+      ],
+      "actionable_steps_en": [
+        "Open each entry in Home. With one completed and others still pending after seven days, ask the shop to cancel the extra authorizations.",
+        "If multiple entries completed and the shop has not resolved it, keep the receipt and correspondence. In Activity open the extra completed payment and choose ? → I want a refund → Report this transaction."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用本人完全不认识的交易。申请争议不保证退款，不能把待处理金额当作已重复入账。"
+      ],
+      "structured_facts": {
+        "issuer_product": "Wise card",
+        "mixed_status_contact_after_days": 7,
+        "completed_duplicate_first_contact": "原商户",
+        "pending_disputable": false,
+        "dispute_path": "Activity → Completed transaction → ? → I want a refund → Report this transaction"
+      },
+      "sources": [
+        {
+          "url": "https://wise.com/help/articles/2978022/ive-been-charged-multiple-times-for-the-same-transaction",
+          "publisher": "Wise Help Centre",
+          "tier": "S1",
+          "excerpt": "区分一笔完成其余待定与多笔完成，分别向商家申请取消或退款。"
+        },
+        {
+          "url": "https://wise.com/help/articles/2977995/how-do-i-dispute-a-wise-card-transaction",
+          "publisher": "Wise Help Centre",
+          "tier": "S1",
+          "excerpt": "商户未解决时从已完成交易进入争议表，需提供联系记录等证据。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "issuer_product",
+        "mixed_status_contact_after_days",
+        "completed_duplicate_first_contact",
+        "pending_disputable",
+        "dispute_path"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.apple-pay-last-four",
+      "domain": "payments_tax_shopping",
+      "subtopic": "card_refund_at_store",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Apple Pay 退款时店员说卡号尾数不对",
+      "title_en": "The card digits don’t match at an Apple Pay return",
+      "summary_zh": "Apple Pay 的付款卡号与实体卡号不同。店员需要核对尾号时，在原付款设备的钱包里找 Apple Pay 卡号后四位。退款回到原支付卡，账单可能几天后才显示。",
+      "summary_en": "Apple Pay uses a different card number from the plastic card. If the shop needs the last four digits, look them up in Wallet on the device used to pay. A refund goes to the payment card and can take several days to appear.",
+      "applicability": {
+        "who": "通过 Apple Pay 在内地商店完成原交易的境外持卡人",
+        "when": "商户已同意退款，要求核对卡号或再次感应设备时",
+        "conditions": [
+          "原交易确实使用 Apple Pay，能访问原付款设备"
+        ],
+        "limitations": [
+          "仅适用 Apple Pay 付款，不适用支付宝或微信扫码。是否需要设备由商户决定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先出示小票。需要尾号时，iPhone 钱包选原卡，点更多 → 卡号。Apple Watch 钱包选原卡，下滑点卡片详细信息。",
+        "如需感应退款，在原设备选原卡，连按两下侧边按钮，按提示认证后靠近读卡器。"
+      ],
+      "actionable_steps_en": [
+        "Present your receipt. For the last four digits, select the card in iPhone Wallet and tap More → Card Number. On Apple Watch, select it in Wallet and scroll to Card Details.",
+        "If the merchant needs a tap, select the card on the original device, double-click the side button, authenticate if prompted and hold it near the reader."
+      ],
+      "pitfalls_or_warnings": [
+        "仅适用 Apple Pay 付款，不适用支付宝或微信扫码。是否需要设备由商户决定。"
+      ],
+      "structured_facts": {
+        "method": "Apple Pay",
+        "iphone": "Wallet → 原卡 → More → Card Number",
+        "watch": "Wallet → 原卡 → Card Details",
+        "digits_needed_if_requested": 4,
+        "refund_destination": "原支付卡"
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-us/118270",
+          "publisher": "Apple Support",
+          "tier": "S1",
+          "excerpt": "Apple 区分实体卡号与设备付款卡号，说明手机、手表查尾号及原设备感应退款流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "method",
+        "iphone",
+        "watch",
+        "digits_needed_if_requested",
+        "refund_destination"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.revolut-uk-pending",
+      "domain": "payments_tax_shopping",
+      "subtopic": "card_authorization",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Revolut 英国卡显示 Pending，在哪里查占款解除日期",
+      "title_en": "Finding the release date for a pending UK Revolut payment",
+      "summary_zh": "Pending 表示交易已获授权但尚未完成，金额暂不可用。商户可能完成或取消收款，未完成的授权也可能到期释放。App 的 Status 显示预计撤销日期。",
+      "summary_en": "Pending means the payment was authorized but has not settled. The amount is reserved. The merchant can complete or cancel it, or the authorization can expire. Status shows the estimated reversal date.",
+      "applicability": {
+        "who": "在中国消费的英国 Revolut 个人卡用户",
+        "when": "卡支付暂时占用余额时",
+        "conditions": [
+          "Revolut 英国个人账户的卡交易状态是 Pending"
+        ],
+        "limitations": [
+          "日期是预计撤销时间，不是已完成交易的退款日。Revolut 说明不能在所列日期之前代为取消该待处理款。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开 Revolut 交易列表，点开该笔付款，在 Status 看 reversal date。",
+        "仍待处理时联系商户核实是否会收款或撤销。若变为已完成，按实际入账核对，不再等授权释放。"
+      ],
+      "actionable_steps_en": [
+        "In Revolut, open the card payment in Transactions and look for the reversal date in Status.",
+        "If still pending, ask the merchant whether it will collect or cancel. If completed, reconcile the charge as settled instead of expecting the hold to lapse."
+      ],
+      "pitfalls_or_warnings": [
+        "日期是预计撤销时间，不是已完成交易的退款日。Revolut 说明不能在所列日期之前代为取消该待处理款。"
+      ],
+      "structured_facts": {
+        "market": "Revolut UK Personal",
+        "state": "Pending",
+        "lookup": "Transactions → card payment → Status",
+        "date_kind": "预计撤销日",
+        "outcomes": [
+          "完成",
+          "商家取消",
+          "到期释放"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://help.revolut.com/help/card-payments-withdrawals/cancel-or-revert-a-pending-payment/",
+          "publisher": "Revolut UK Help Centre",
+          "tier": "S1",
+          "excerpt": "待处理支付占用余额，在Status查预计撤销日，商户完成、取消或授权到期会改变状态。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "market",
+        "state",
+        "lookup",
+        "date_kind",
+        "outcomes"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.revolut-uk-waiting-funds",
+      "domain": "payments_tax_shopping",
+      "subtopic": "card_refund_tracking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "Revolut 英国卡退款写着 Waiting for funds，谁还在处理",
+      "title_en": "Who is processing a UK Revolut refund marked Waiting for funds?",
+      "summary_zh": "这表示商家正在处理退款。Revolut 英国帮助页列出的处理及入账时间从商家发起算起，可能需要 5 天。退款若显示 Declined 或 Reverted，应请商户重新处理。",
+      "summary_en": "The merchant is still processing the refund. Revolut UK says processing and crediting can take up to five days from merchant initiation. If the refund is Declined or Reverted, ask the merchant to process it again.",
+      "applicability": {
+        "who": "在中国购物后通过英国 Revolut 个人卡收退款的旅客",
+        "when": "商家称已发起退款、卡账户仍未入账时",
+        "conditions": [
+          "所查看的是退款条目，区别于原付款的 Pending 状态"
+        ],
+        "limitations": [
+          "5 天从商家发起退款算起，不能从提出退货申请时起算，其他发卡行不适用。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开 Upcoming payments 或 Transactions list，点退款条目查看 due date。",
+        "先分清是等待资金还是退款已失败或撤销。后两种情况联系原商户重办。"
+      ],
+      "actionable_steps_en": [
+        "Open Upcoming payments or Transactions list and tap the refund for its due date.",
+        "Distinguish Waiting for funds from a declined or reverted refund. Contact the original merchant to reissue the latter two."
+      ],
+      "pitfalls_or_warnings": [
+        "5 天从商家发起退款算起，不能从提出退货申请时起算，其他发卡行不适用。"
+      ],
+      "structured_facts": {
+        "market": "Revolut UK Personal",
+        "refund_lookup": [
+          "Upcoming payments",
+          "Transactions list"
+        ],
+        "reference_days_from_merchant_initiation": 5,
+        "merchant_reissue_states": [
+          "Declined",
+          "Reverted"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://help.revolut.com/help/card-payments-withdrawals/refunds/why-is-my-refund-pending/",
+          "publisher": "Revolut UK Help Centre",
+          "tier": "S1",
+          "excerpt": "退款待处理可查到期日，发起后可能需五天，退款被拒或撤销应找商家重办。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "market",
+        "refund_lookup",
+        "reference_days_from_merchant_initiation",
+        "merchant_reissue_states"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.weixin-visa-escalation",
+      "domain": "payments_tax_shopping",
+      "subtopic": "wallet_payment_failure",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "在店里用微信付不成，何时找微信，何时找 Visa 发卡行",
+      "title_en": "A failed Weixin Pay purchase with a US Visa card: who can check it?",
+      "summary_zh": "核对微信支付的扫码交易可拨英文服务电话 +86-571-95017。若美国 Visa 发卡行拒绝授权，具体原因由发卡行查询，可按卡面或背面的官方电话联络。",
+      "summary_en": "For the Weixin Pay side of a QR purchase, the published English support number is +86 571 95017. If your US Visa issuer declined authorization, contact the issuer using the official number on the card for the reason.",
+      "applicability": {
+        "who": "在中国内地门店通过微信支付使用美国发行 Visa 卡的旅客",
+        "when": "扫码付款失败、需要英文帮助时",
+        "conditions": [
+          "使用微信支付人民币钱包，区分钱包报错和发卡行明确拒绝"
+        ],
+        "limitations": [
+          "没有从钱包报错直接判定发卡行拒付。国际拨号可达性未实测，发卡行电话在境外可能有使用限制。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "记录商户、付款时间和页面提示。需要查扫码交易时向微信支付英文客服说明是扫店码还是店员扫你的码。",
+        "若提示发卡行拒绝，按卡上官方渠道请发卡行查该次授权，并核实交易状态。"
+      ],
+      "actionable_steps_en": [
+        "Note the shop, time and error. Tell Weixin Pay English support whether you scanned the shop code or the cashier scanned yours.",
+        "If the issuer declined it, use the official card contact to ask the issuer to check that authorization and its status."
+      ],
+      "pitfalls_or_warnings": [
+        "没有从钱包报错直接判定发卡行拒付。国际拨号可达性未实测，发卡行电话在境外可能有使用限制。"
+      ],
+      "structured_facts": {
+        "wallet": "微信支付人民币钱包",
+        "english_hotline": "+86-571-95017",
+        "issuer_example": "美国发行的 Visa",
+        "decline_reason_owner": "发卡行",
+        "issuer_contact": "卡正面或背面的官方电话"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/paymentservices/202408/t20240830_3785647.html",
+          "publisher": "北京市政府英文网站",
+          "tier": "S1",
+          "excerpt": "北京英文支付指南列微信扫码方式及含571的英文服务热线。"
+        },
+        {
+          "url": "https://taxfree.mofcom.gov.cn/taxfreeCnPc/tjfx/2025/11/ef5894d4ef2d4913838e288f0e5356dd88.html",
+          "publisher": "呼和浩特市人民政府外事办公室（商务部全国离境退税综合信息服务平台）",
+          "tier": "S1",
+          "excerpt": "呼和浩特外事办英文指南也列微信支付英文电话含571。"
+        },
+        {
+          "url": "https://usa.visa.com/support.html",
+          "publisher": "Visa 美国消费者支持",
+          "tier": "S1",
+          "excerpt": "Visa美国支持页指引持卡人按卡上电话向发卡行查拒绝原因。"
+        }
+      ],
+      "conflicts": [
+        "部分城市英文指南省略区号。采用北京英文网与呼和浩特外事办均列出的完整英文热线，未核实接通。"
+      ],
+      "needs_recheck_fields": [
+        "english_hotline",
+        "issuer_contact"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.alipay-vs-hk-help",
+      "domain": "payments_tax_shopping",
+      "subtopic": "wallet_payment_failure",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "看到支付宝标识却付款失败，Alipay 和 AlipayHK 客服怎么分",
+      "title_en": "Which support line handles a failed Alipay or AlipayHK purchase?",
+      "summary_zh": "先看实际使用的钱包。支付宝英文热线在中国大陆拨 0571-26886000，境外拨 +86-571-26886000。AlipayHK 用户在内地拨 400 103 2826，香港或海外拨 +852 2245 3201。",
+      "summary_en": "Identify the wallet you actually used. For Alipay in English call 0571 2688 6000 in mainland China or +86 571 2688 6000 from abroad. For AlipayHK call 400 103 2826 on the mainland or +852 2245 3201 from Hong Kong or overseas.",
+      "applicability": {
+        "who": "使用支付宝或 AlipayHK 在中国内地付款的境外旅客",
+        "when": "付款失败、查原交易或离境后需要继续跟进时",
+        "conditions": [
+          "按本人使用的 App 和拨号所在地选择渠道"
+        ],
+        "limitations": [
+          "AlipayHK 页面未保证所列电话提供英语服务。两套客服电话不代替发卡行确认最终入账。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "支付宝用户按英文热线公布的每日 08:00–24:00 咨询，核对失败提示和交易状态。",
+        "AlipayHK 用户可在每日 09:00–21:00 联系人工，或用 AlipayHK 扫其官网联络页二维码进入全天候 AI 客服。"
+      ],
+      "actionable_steps_en": [
+        "Alipay users can ask the English line about the error and transaction status during its listed daily hours of 08:00–24:00.",
+        "For AlipayHK, use live support from 09:00 to 21:00 daily or scan the official contact-page code in AlipayHK for round-the-clock AI assistance."
+      ],
+      "pitfalls_or_warnings": [
+        "AlipayHK 页面未保证所列电话提供英语服务。两套客服电话不代替发卡行确认最终入账。"
+      ],
+      "structured_facts": {
+        "alipay_english": {
+          "mainland": "0571-26886000",
+          "overseas": "+86-571-26886000",
+          "hours": "08:00–24:00 每日"
+        },
+        "alipayhk": {
+          "mainland": "4001032826",
+          "hong_kong_or_overseas": "+85222453201",
+          "human_hours": "09:00–21:00 每日",
+          "ai_support": "官网联络页二维码"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://cschannel.alipay.com/mobile/helpDetail.htm?help_id=212632",
+          "publisher": "支付宝服务中心",
+          "tier": "S1",
+          "excerpt": "英文专线区分内地与境外拨号，每日8时至24时。"
+        },
+        {
+          "url": "https://www.alipayhk.com/zh/support/contact-us/",
+          "publisher": "AlipayHK 客户服务",
+          "tier": "S1",
+          "excerpt": "AlipayHK 联络页列内地和香港及海外号码、人工时段与全天候AI入口。"
+        },
+        {
+          "url": "https://www.eguangzhou.gov.cn/gzservice/content/post_30498.html",
+          "publisher": "广州市政府英文网站",
+          "tier": "S1",
+          "excerpt": "广州官方手册列 AlipayHK 可在支持 Alipay+ 的商户付款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "alipay_english",
+        "alipayhk"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.tng-china-qr",
+      "domain": "payments_tax_shopping",
+      "subtopic": "wallet_payment_failure",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "马来西亚 TNG 在中国扫不出商户码，去哪排查",
+      "title_en": "Troubleshooting a Malaysian TNG eWallet scan in China",
+      "summary_zh": "Touch ’n Go eWallet 的跨境扫码付款要求受支持的商户账户。在内地使用 Alipay+ 受理点时，先核对收款方及相机权限。若显示 Connection is Weak，检查网络。",
+      "summary_en": "Touch ’n Go eWallet cross-border QR payments require a supported merchant account. At a mainland Alipay+ outlet, check merchant acceptance and camera permission. Check connectivity if you see Connection is Weak.",
+      "applicability": {
+        "who": "通过马来西亚 Touch ’n Go eWallet 在中国内地扫码的旅客",
+        "when": "跨境扫码未能完成时",
+        "conditions": [
+          "使用 TNG eWallet 跨境商户付款，未见已扣款记录"
+        ],
+        "limitations": [
+          "商户标识不能证明任意个人码都受理。已有扣款记录的，先查原交易状态。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员确认使用的是支持 Alipay+ 的商户收款码，检查 TNG App 版本、网络及相机权限。",
+        "仍无法支付，打开 TNG eWallet 内的帮助或聊天功能，说明商户和错误提示。"
+      ],
+      "actionable_steps_en": [
+        "Ask for a merchant code that supports Alipay+. Check the TNG app version, connection and camera access.",
+        "If it still fails, use Help or Chat inside TNG eWallet and describe the merchant and error."
+      ],
+      "pitfalls_or_warnings": [
+        "商户标识不能证明任意个人码都受理。已有扣款记录的，先查原交易状态。"
+      ],
+      "structured_facts": {
+        "wallet": "Touch ’n Go eWallet",
+        "acceptance": "受支持的Alipay+商户账户",
+        "troubleshooting": [
+          "版本",
+          "网络",
+          "商户码类型",
+          "相机权限"
+        ],
+        "support": "TNG eWallet App Help/Chat"
+      },
+      "sources": [
+        {
+          "url": "https://support.tngdigital.com.my/hc/en-my/articles/19917986778393-What-can-I-do-if-I-am-having-trouble-performing-a-cross-border-payment",
+          "publisher": "Touch ’n Go eWallet Help Centre",
+          "tier": "S1",
+          "excerpt": "跨境付款帮助列商户账户、相机权限、网络及版本核对，仍失败时用应用内帮助或聊天。"
+        },
+        {
+          "url": "https://www.eguangzhou.gov.cn/gzservice/content/post_30498.html",
+          "publisher": "广州市政府英文网站",
+          "tier": "S1",
+          "excerpt": "广州支付手册将Touch ’n Go列为可在支持的内地场景使用的Alipay+钱包。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "wallet",
+        "acceptance",
+        "troubleshooting",
+        "support"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.csair-no-ticket",
+      "domain": "payments_tax_shopping",
+      "subtopic": "app_payment_failure",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南航官网首次付款显示失败，第二次出票却扣了两笔",
+      "title_en": "Two charges after a second attempt on China Southern’s website",
+      "summary_zh": "南航说明，第一次付款结果可能因网络延迟未显示，第二次成功出票后，银行清算发现两次都成功。扣款没票或同一订单重复扣款，都由南航网站服务专线协助核查。",
+      "summary_en": "China Southern says network delays can hide a successful first payment. A retry can issue the ticket while both payments settle. Its website service line handles duplicate payments for one order and debits without a ticket.",
+      "applicability": {
+        "who": "在南航官网直接购票的境外旅客",
+        "when": "网页支付中断、扣款未出票或同一订单两次扣款时",
+        "conditions": [
+          "订单通过南航官网支付，非代理平台代购"
+        ],
+        "limitations": [
+          "两笔独立购票订单与同单重复付款不同。专线核查不等于已退款，不承诺具体到账日。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先查订单是否出票，再对照原支付账户两次交易的状态，避免继续重复购票。",
+        "向南航网站专线说明同一订单的付款先后和出票结果，内地拨 4006695539，国际拨 +86-20-22395539。"
+      ],
+      "actionable_steps_en": [
+        "Check ticket issuance and both payment entries before making another purchase.",
+        "Tell the website support team the order, payment sequence and ticket outcome. Call 4006695539 in mainland China or +86 20 22395539 internationally."
+      ],
+      "pitfalls_or_warnings": [
+        "两笔独立购票订单与同单重复付款不同。专线核查不等于已退款，不承诺具体到账日。"
+      ],
+      "structured_facts": {
+        "channel": "中国南方航空官方网站",
+        "mainland_phone": "4006695539",
+        "international_phone": "+86-20-22395539",
+        "cases": [
+          "扣款未出票",
+          "同单重复支付"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/reserve/online-payment.shtml",
+          "publisher": "中国南方航空官网",
+          "tier": "S1",
+          "excerpt": "网上支付第10至12问列出断网、扣款未出票和同一订单重复支付的核查方式。"
+        },
+        {
+          "url": "https://www.csair.com/sg/en/faq/wangshangzhifu.shtml",
+          "publisher": "中国南方航空新加坡站英文帮助",
+          "tier": "S1",
+          "excerpt": "南航新加坡站英文FAQ同列内地与国际网站热线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "mainland_phone",
+        "international_phone",
+        "cases"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.csair-card-refund",
+      "domain": "payments_tax_shopping",
+      "subtopic": "card_refund_tracking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "南航官网退票通过，外卡为什么还没收到",
+      "title_en": "China Southern approved a refund but the credit has not posted",
+      "summary_zh": "南航官网信用卡退票款退回原付款卡账户。南航说明，提交后 1 个工作日内审核，通过后 3 个工作日内把退款申请发给银行。实际入账取决于发卡行结算。",
+      "summary_en": "China Southern sends an eligible credit-card refund to the original payment account. Its site lists review within one business day of submission and forwarding to the bank within three business days after approval. Posting depends on the issuer.",
+      "applicability": {
+        "who": "通过南航官网用信用卡购买可退机票的境外旅客",
+        "when": "已发起退票，想查款项到哪一步时",
+        "conditions": [
+          "南航官网直接出票并支付，符合票价退票条件"
+        ],
+        "limitations": [
+          "两个期限都是航司操作时间，不能相加当作到账承诺。代理渠道或里程票另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在订票记录核对对应客票和申请，向航司确认是否已审核通过并发给银行。",
+        "已提交银行仍未见款时，核对原付款卡账单，联系该卡发卡行查询入账。"
+      ],
+      "actionable_steps_en": [
+        "Match the booking record to the request. Ask the airline whether it was approved and sent to the bank.",
+        "If it was sent but is missing, check the original card statement and ask that issuer to trace the credit."
+      ],
+      "pitfalls_or_warnings": [
+        "两个期限都是航司操作时间，不能相加当作到账承诺。代理渠道或里程票另查。"
+      ],
+      "structured_facts": {
+        "channel": "南航官网信用卡支付",
+        "refund_to": "原付款卡账户",
+        "review_business_days_from_request": 1,
+        "bank_submission_business_days_after_approval": 3,
+        "posting_owner": "发卡行",
+        "guaranteed_posting_days": null
+      },
+      "sources": [
+        {
+          "url": "https://www.csair.com/sg/en/faq/wangshangzhifu.shtml",
+          "publisher": "中国南方航空新加坡站英文帮助",
+          "tier": "S1",
+          "excerpt": "英文支付问答区分提交后审核、批准后递交银行和发卡行结算。"
+        },
+        {
+          "url": "https://www.csair.com/cn/tourguide/faq/reserve/online-payment.shtml",
+          "publisher": "中国南方航空官网",
+          "tier": "S1",
+          "excerpt": "第13至14问列原卡退款及审核和递交银行的工作日口径。"
+        },
+        {
+          "url": "https://www.csair.com/sg/zh/tourguide/faq/refund-and-change.shtml",
+          "publisher": "中国南方航空新加坡站中文帮助",
+          "tier": "S1",
+          "excerpt": "可从订票记录核对退票，款项回原支付账户，到账取决于银行。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "channel",
+        "refund_to",
+        "review_business_days_from_request",
+        "bank_submission_business_days_after_approval",
+        "posting_owner",
+        "guaranteed_posting_days"
+      ]
+    },
+    {
+      "id": "cdx_s4.payments_tax_shopping.shenzhen-hk-dual-purse",
+      "domain": "payments_tax_shopping",
+      "subtopic": "transport_deposit",
+      "cities": [
+        "shenzhen",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "深港互通行卡能在深圳把两个钱包和购卡费一起退吗",
+      "title_en": "Can one Shenzhen counter refund both purses on a cross-border transit card?",
+      "summary_zh": "深港互通行卡要分开处理两个钱包。深圳通客服办理深圳通钱包余额，购卡费不退。八达通钱包的退卡业务由香港的八达通客服网点办理。",
+      "summary_en": "For the specific 深港互通行卡, Shenzhen Tong service points handle the Shenzhen purse balance. The purchase price is not refundable. Octopus service points in Hong Kong handle the Octopus purse separately.",
+      "applicability": {
+        "who": "持有深港互通行卡的旅客",
+        "when": "准备结束深港行程或停用卡片时",
+        "conditions": [
+          "先核实卡名确为深港互通行卡，手上有实体卡"
+        ],
+        "limitations": [
+          "购卡费与普通押金卡的押金不同。退卡后不能继续充值使用，官方未指定双钱包先后顺序。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若两个钱包都有余额，办退卡前先向两边客服核对办理顺序和持卡要求。",
+        "深圳通部分持卡到深圳通客服网点，八达通部分向香港八达通客服网点办理。"
+      ],
+      "actionable_steps_en": [
+        "If both purses have funds, check the order of procedures and physical-card requirements with both operators before closing either.",
+        "Take the card to Shenzhen Tong customer service for the mainland purse. Handle the other purse with Octopus customer service in Hong Kong."
+      ],
+      "pitfalls_or_warnings": [
+        "购卡费与普通押金卡的押金不同。退卡后不能继续充值使用，官方未指定双钱包先后顺序。"
+      ],
+      "structured_facts": {
+        "card": "深港互通行卡",
+        "mainland_purse": "深圳通客服网点",
+        "hk_purse": "香港八达通客服网点",
+        "purchase_fee_refundable": false,
+        "post_return_reusable": false,
+        "required_order": null
+      },
+      "sources": [
+        {
+          "url": "https://jtys.sz.gov.cn/zwgk/ztzl/ggqsydw/jt/szt/ywxx/cjwt/content/post_12116900.html",
+          "publisher": "深圳市交通运输局",
+          "tier": "S1",
+          "excerpt": "深圳市交通运输局明确互通行卡两钱包分办，购卡费不退，退卡后不能再充值使用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "card",
+        "mainland_purse",
+        "hk_purse",
+        "purchase_fee_refundable",
+        "post_return_reusable",
+        "required_order"
+      ]
+    }
+  ]
+}

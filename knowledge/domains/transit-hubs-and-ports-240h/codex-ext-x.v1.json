@@ -1,0 +1,862 @@
+{
+  "version": 1,
+  "domain": "transit_hubs_240h",
+  "pack_id": "codex-ext-x",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_x.transit_hubs_240h.pingyao",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "taiyuan",
+        "datong",
+        "pingyao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "太原入境后能去平遥古城吗？",
+      "title_en": "Can I add Pingyao after arriving in Taiyuan?",
+      "summary_zh": "山西列太原、大同两市，平遥古城位于晋中市。仅凭本项过境免签不把平遥列入许可行程。",
+      "summary_en": "The Shanxi list covers Taiyuan and Datong. Pingyao Ancient City is in Jinzhong, outside that list.",
+      "applicability": {
+        "who": "仅按中国240小时过境免签规划、并已核对护照和国籍的旅客",
+        "when": "购买不可退行程或更改线路前",
+        "conditions": [
+          "核实普通护照、适用国籍及前往第三国或地区的确定日期和行程联程票。",
+          "仅判断所问口岸及地区，不代替完整入境资格判断。"
+        ],
+        "limitations": [
+          "不外推到一般签证、单方面免签、其他区域免签。以最新公告和边检查验为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方表第54行比对入境口岸和实际停留地。",
+        "若超出范围，改选允许区域或向主管部门核实其他入境方式后再订。"
+      ],
+      "actionable_steps_en": [
+        "Compare the actual crossing and places of stay against rows 54 in the official table.",
+        "Check nationality, confirmed onward itinerary, and the current border rules before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "范围内的停留地不一定也是适用的入境口岸。不保证登机或入境。"
+      ],
+      "structured_facts": {
+        "official_table_rows": "54",
+        "scope_result": "outside",
+        "decision_boundary": "geography_only",
+        "policy": "240h_transit",
+        "referenced_places": [
+          "taiyuan",
+          "datong",
+          "pingyao"
+        ],
+        "location_evidence": "晋中市平遥县"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026-08-20过境免签政策，限规定区域，目的地须为第三国或地区。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "适用口岸和停留活动区域表第54行，区分口岸与停留范围。"
+        },
+        {
+          "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34808",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "晋中市平遥县"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.jiuzhai",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "chengdu",
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "成都转机可否加九寨沟？",
+      "title_en": "Does a Chengdu stopover cover Jiuzhaigou?",
+      "summary_zh": "四川按11市列举，九寨沟景区在阿坝州。成都出发的直达团或车票不改变停留范围。",
+      "summary_en": "Sichuan lists eleven cities. Jiuzhaigou is in Aba, outside those cities. A direct tour or bus from Chengdu does not extend the permit.",
+      "applicability": {
+        "who": "仅按中国240小时过境免签规划、并已核对护照和国籍的旅客",
+        "when": "购买不可退行程或更改线路前",
+        "conditions": [
+          "核实普通护照、适用国籍及前往第三国或地区的确定日期和行程联程票。",
+          "仅判断所问口岸及地区，不代替完整入境资格判断。"
+        ],
+        "limitations": [
+          "不外推到一般签证、单方面免签、其他区域免签。以最新公告和边检查验为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方表第61–62行比对入境口岸和实际停留地。",
+        "若超出范围，改选允许区域或向主管部门核实其他入境方式后再订。"
+      ],
+      "actionable_steps_en": [
+        "Compare the actual crossing and places of stay against rows 61–62 in the official table.",
+        "Check nationality, confirmed onward itinerary, and the current border rules before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "范围内的停留地不一定也是适用的入境口岸。不保证登机或入境。"
+      ],
+      "structured_facts": {
+        "official_table_rows": "61–62",
+        "scope_result": "outside",
+        "decision_boundary": "geography_only",
+        "policy": "240h_transit",
+        "referenced_places": [
+          "chengdu",
+          "jiuzhaigou"
+        ],
+        "location_evidence": "四川省阿坝州九寨沟县"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026-08-20过境免签政策，限规定区域，目的地须为第三国或地区。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "适用口岸和停留活动区域表第61–62行，区分口岸与停留范围。"
+        },
+        {
+          "url": "https://abazhou.gov.cn/abazhou/c101960/202407/59fb93445a0f4abbba07c56b7fe2795f.shtml",
+          "publisher": "阿坝州人民政府",
+          "tier": "S1",
+          "excerpt": "四川省阿坝州九寨沟县"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.diqing",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "lijiang",
+        "shangrila"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "丽江转香格里拉是否在同一许可区？",
+      "title_en": "Can I continue from Lijiang to Shangri-La City?",
+      "summary_zh": "云南列丽江、大理等九个市州。香格里拉市属于未列的迪庆州。买到车票不能代替入境许可。",
+      "summary_en": "Lijiang and Dali are listed in Yunnan. Shangri-La City is in Diqing, which is not listed. A train ticket does not extend the entry permission.",
+      "applicability": {
+        "who": "仅按中国240小时过境免签规划、并已核对护照和国籍的旅客",
+        "when": "购买不可退行程或更改线路前",
+        "conditions": [
+          "核实普通护照、适用国籍及前往第三国或地区的确定日期和行程联程票。",
+          "仅判断所问口岸及地区，不代替完整入境资格判断。"
+        ],
+        "limitations": [
+          "不外推到一般签证、单方面免签、其他区域免签。以最新公告和边检查验为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方表第63–65行比对入境口岸和实际停留地。",
+        "若超出范围，改选允许区域或向主管部门核实其他入境方式后再订。"
+      ],
+      "actionable_steps_en": [
+        "Compare the actual crossing and places of stay against rows 63–65 in the official table.",
+        "Check nationality, confirmed onward itinerary, and the current border rules before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "范围内的停留地不一定也是适用的入境口岸。不保证登机或入境。"
+      ],
+      "structured_facts": {
+        "official_table_rows": "63–65",
+        "scope_result": "outside",
+        "decision_boundary": "geography_only",
+        "policy": "240h_transit",
+        "referenced_places": [
+          "lijiang",
+          "shangrila"
+        ],
+        "location_evidence": "迪庆藏族自治州东部"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026-08-20过境免签政策，限规定区域，目的地须为第三国或地区。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "适用口岸和停留活动区域表第63–65行，区分口岸与停留范围。"
+        },
+        {
+          "url": "https://www.xianggelila.gov.cn/ztgk.html",
+          "publisher": "香格里拉市人民政府",
+          "tier": "S1",
+          "excerpt": "迪庆藏族自治州东部"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.snow-town",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "harbin",
+        "mudanjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "哈尔滨的过境停留可去雪乡吗？",
+      "title_en": "Can a Harbin transit visitor go to China Snow Town?",
+      "summary_zh": "黑龙江的停留范围仅列哈尔滨市。中国雪乡在牡丹江地区，不能按哈尔滨市内游处理。",
+      "summary_en": "The Heilongjiang entry lists only Harbin. China Snow Town is in the Mudanjiang area, outside that scope.",
+      "applicability": {
+        "who": "仅按中国240小时过境免签规划、并已核对护照和国籍的旅客",
+        "when": "购买不可退行程或更改线路前",
+        "conditions": [
+          "核实普通护照、适用国籍及前往第三国或地区的确定日期和行程联程票。",
+          "仅判断所问口岸及地区，不代替完整入境资格判断。"
+        ],
+        "limitations": [
+          "不外推到一般签证、单方面免签、其他区域免签。以最新公告和边检查验为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方表第55行比对入境口岸和实际停留地。",
+        "若超出范围，改选允许区域或向主管部门核实其他入境方式后再订。"
+      ],
+      "actionable_steps_en": [
+        "Compare the actual crossing and places of stay against rows 55 in the official table.",
+        "Check nationality, confirmed onward itinerary, and the current border rules before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "范围内的停留地不一定也是适用的入境口岸。不保证登机或入境。"
+      ],
+      "structured_facts": {
+        "official_table_rows": "55",
+        "scope_result": "outside",
+        "decision_boundary": "geography_only",
+        "policy": "240h_transit",
+        "referenced_places": [
+          "harbin",
+          "mudanjiang"
+        ],
+        "location_evidence": "黑龙江省牡丹江市西南部"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026-08-20过境免签政策，限规定区域，目的地须为第三国或地区。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "适用口岸和停留活动区域表第55行，区分口岸与停留范围。"
+        },
+        {
+          "url": "https://zhuanti.mct.gov.cn/rxhmxjgn2022/heilongjiang/detail/2817.html",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "黑龙江省牡丹江市西南部"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.detian",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "nanning",
+        "chongzuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "南宁入境后想去德天瀑布",
+      "title_en": "Is Detian Falls covered from Nanning?",
+      "summary_zh": "广西指定12市不含崇左。德天跨国瀑布景区在崇左市大新县，不能根据从南宁发车判断可去。",
+      "summary_en": "The twelve listed cities in Guangxi exclude Chongzuo. Detian Falls is in Daxin County, Chongzuo. The bus origin does not determine eligibility.",
+      "applicability": {
+        "who": "仅按中国240小时过境免签规划、并已核对护照和国籍的旅客",
+        "when": "购买不可退行程或更改线路前",
+        "conditions": [
+          "核实普通护照、适用国籍及前往第三国或地区的确定日期和行程联程票。",
+          "仅判断所问口岸及地区，不代替完整入境资格判断。"
+        ],
+        "limitations": [
+          "不外推到一般签证、单方面免签、其他区域免签。以最新公告和边检查验为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方表第57–60行比对入境口岸和实际停留地。",
+        "若超出范围，改选允许区域或向主管部门核实其他入境方式后再订。"
+      ],
+      "actionable_steps_en": [
+        "Compare the actual crossing and places of stay against rows 57–60 in the official table.",
+        "Check nationality, confirmed onward itinerary, and the current border rules before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "范围内的停留地不一定也是适用的入境口岸。不保证登机或入境。"
+      ],
+      "structured_facts": {
+        "official_table_rows": "57–60",
+        "scope_result": "outside",
+        "decision_boundary": "geography_only",
+        "policy": "240h_transit",
+        "referenced_places": [
+          "nanning",
+          "chongzuo"
+        ],
+        "location_evidence": "崇左市大新县硕龙镇"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026-08-20过境免签政策，限规定区域，目的地须为第三国或地区。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "适用口岸和停留活动区域表第57–60行，区分口岸与停留范围。"
+        },
+        {
+          "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35021",
+          "publisher": "文化和旅游部",
+          "tier": "S1",
+          "excerpt": "崇左市大新县硕龙镇"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.jingdezhen",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "nanchang",
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "南昌入境与景德镇落地有何区别？",
+      "title_en": "Is Jingdezhen a listed transit entry airport?",
+      "summary_zh": "江西的停留城市为南昌和景德镇，指定入境口岸列南昌昌北国际机场。景德镇可作范围内的停留城市，不能由此推出当地机场可办理此项入境。",
+      "summary_en": "Nanchang and Jingdezhen are listed for stays. Jiangxi lists Nanchang Changbei Airport as the entry port. The two lists serve different purposes.",
+      "applicability": {
+        "who": "仅按中国240小时过境免签规划、并已核对护照和国籍的旅客",
+        "when": "购买不可退行程或更改线路前",
+        "conditions": [
+          "核实普通护照、适用国籍及前往第三国或地区的确定日期和行程联程票。",
+          "仅判断所问口岸及地区，不代替完整入境资格判断。"
+        ],
+        "limitations": [
+          "不外推到一般签证、单方面免签、其他区域免签。以最新公告和边检查验为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方表第56行比对入境口岸和实际停留地。",
+        "若超出范围，改选允许区域或向主管部门核实其他入境方式后再订。"
+      ],
+      "actionable_steps_en": [
+        "Compare the actual crossing and places of stay against rows 56 in the official table.",
+        "Check nationality, confirmed onward itinerary, and the current border rules before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "范围内的停留地不一定也是适用的入境口岸。不保证登机或入境。"
+      ],
+      "structured_facts": {
+        "official_table_rows": "56",
+        "scope_result": "stay_not_entry",
+        "decision_boundary": "geography_only",
+        "policy": "240h_transit",
+        "referenced_places": [
+          "nanchang",
+          "jingdezhen"
+        ],
+        "location_evidence": "江西省第56行"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026-08-20过境免签政策，限规定区域，目的地须为第三国或地区。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "适用口岸和停留活动区域表第56行，区分口岸与停留范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.datong",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "taiyuan",
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "大同能停留，就能从大同机场办理吗？",
+      "title_en": "Can I start the Shanxi transit stay at Datong Airport?",
+      "summary_zh": "大同在山西允许停留名单内，山西入境口岸列的是太原武宿机场。计划国际抵达时要对照入境口岸列。",
+      "summary_en": "Datong is a permitted city in Shanxi. The listed Shanxi port is Taiyuan Wusu Airport, so check the actual international arrival point.",
+      "applicability": {
+        "who": "仅按中国240小时过境免签规划、并已核对护照和国籍的旅客",
+        "when": "购买不可退行程或更改线路前",
+        "conditions": [
+          "核实普通护照、适用国籍及前往第三国或地区的确定日期和行程联程票。",
+          "仅判断所问口岸及地区，不代替完整入境资格判断。"
+        ],
+        "limitations": [
+          "不外推到一般签证、单方面免签、其他区域免签。以最新公告和边检查验为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方表第54行比对入境口岸和实际停留地。",
+        "若超出范围，改选允许区域或向主管部门核实其他入境方式后再订。"
+      ],
+      "actionable_steps_en": [
+        "Compare the actual crossing and places of stay against rows 54 in the official table.",
+        "Check nationality, confirmed onward itinerary, and the current border rules before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "范围内的停留地不一定也是适用的入境口岸。不保证登机或入境。"
+      ],
+      "structured_facts": {
+        "official_table_rows": "54",
+        "scope_result": "stay_not_entry",
+        "decision_boundary": "geography_only",
+        "policy": "240h_transit",
+        "referenced_places": [
+          "taiyuan",
+          "datong"
+        ],
+        "location_evidence": "山西省第54行"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026-08-20过境免签政策，限规定区域，目的地须为第三国或地区。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "适用口岸和停留活动区域表第54行，区分口岸与停留范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.leshan",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "chengdu",
+        "leshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "从成都去乐山看大佛，范围怎么核？",
+      "title_en": "Is Leshan in the Sichuan transit area?",
+      "summary_zh": "成都双流、天府都列为适用口岸，乐山市列在四川11市内。若继续往别处走，还要单独核对沿途停留地。",
+      "summary_en": "Both Chengdu airports are listed, and Leshan is among Sichuan’s eleven listed cities. Check every additional stop separately.",
+      "applicability": {
+        "who": "仅按中国240小时过境免签规划、并已核对护照和国籍的旅客",
+        "when": "购买不可退行程或更改线路前",
+        "conditions": [
+          "核实普通护照、适用国籍及前往第三国或地区的确定日期和行程联程票。",
+          "仅判断所问口岸及地区，不代替完整入境资格判断。"
+        ],
+        "limitations": [
+          "不外推到一般签证、单方面免签、其他区域免签。以最新公告和边检查验为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方表第61–62行比对入境口岸和实际停留地。",
+        "若超出范围，改选允许区域或向主管部门核实其他入境方式后再订。"
+      ],
+      "actionable_steps_en": [
+        "Compare the actual crossing and places of stay against rows 61–62 in the official table.",
+        "Check nationality, confirmed onward itinerary, and the current border rules before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "范围内的停留地不一定也是适用的入境口岸。不保证登机或入境。"
+      ],
+      "structured_facts": {
+        "official_table_rows": "61–62",
+        "scope_result": "listed_stop",
+        "decision_boundary": "geography_only",
+        "policy": "240h_transit",
+        "referenced_places": [
+          "chengdu",
+          "leshan"
+        ],
+        "location_evidence": "四川省第61至62行"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026-08-20过境免签政策，限规定区域，目的地须为第三国或地区。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "适用口岸和停留活动区域表第61–62行，区分口岸与停留范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.dali",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "kunming",
+        "dali",
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "昆明、大理、丽江能否连走？",
+      "title_en": "Can I include Dali between Kunming and Lijiang?",
+      "summary_zh": "三地均在云南允许停留的市州名单中。入境口岸列昆明长水、丽江三义与磨憨铁路，不应把大理机场当作同等入境选项。",
+      "summary_en": "All three destinations are in the listed Yunnan area. The listed ports are Kunming Changshui, Lijiang Sanyi and Mohan railway, not Dali Airport.",
+      "applicability": {
+        "who": "仅按中国240小时过境免签规划、并已核对护照和国籍的旅客",
+        "when": "购买不可退行程或更改线路前",
+        "conditions": [
+          "核实普通护照、适用国籍及前往第三国或地区的确定日期和行程联程票。",
+          "仅判断所问口岸及地区，不代替完整入境资格判断。"
+        ],
+        "limitations": [
+          "不外推到一般签证、单方面免签、其他区域免签。以最新公告和边检查验为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方表第63–65行比对入境口岸和实际停留地。",
+        "若超出范围，改选允许区域或向主管部门核实其他入境方式后再订。"
+      ],
+      "actionable_steps_en": [
+        "Compare the actual crossing and places of stay against rows 63–65 in the official table.",
+        "Check nationality, confirmed onward itinerary, and the current border rules before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "范围内的停留地不一定也是适用的入境口岸。不保证登机或入境。"
+      ],
+      "structured_facts": {
+        "official_table_rows": "63–65",
+        "scope_result": "stay_not_entry",
+        "decision_boundary": "geography_only",
+        "policy": "240h_transit",
+        "referenced_places": [
+          "kunming",
+          "dali",
+          "lijiang"
+        ],
+        "location_evidence": "云南省第63至65行"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026-08-20过境免签政策，限规定区域，目的地须为第三国或地区。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "适用口岸和停留活动区域表第63–65行，区分口岸与停留范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.shenzhen",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "shenzhen",
+        "guangzhou",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "广东出境口岸和入境口岸能互换吗？",
+      "title_en": "Does Guangdong allow arrival through every exit port?",
+      "summary_zh": "广东备注允许从全省所有对外开放口岸出境，入境仍查指定清单。横琴、港珠澳大桥珠海公路口岸及广深港高铁西九龙站口岸列在表内。",
+      "summary_en": "The Guangdong note allows departure via all its open ports. Arrival still uses the designated list, including Hengqin, the bridge’s Zhuhai road port and West Kowloon rail port.",
+      "applicability": {
+        "who": "仅按中国240小时过境免签规划、并已核对护照和国籍的旅客",
+        "when": "购买不可退行程或更改线路前",
+        "conditions": [
+          "核实普通护照、适用国籍及前往第三国或地区的确定日期和行程联程票。",
+          "仅判断所问口岸及地区，不代替完整入境资格判断。"
+        ],
+        "limitations": [
+          "不外推到一般签证、单方面免签、其他区域免签。以最新公告和边检查验为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方表第39–48行比对入境口岸和实际停留地。",
+        "若超出范围，改选允许区域或向主管部门核实其他入境方式后再订。"
+      ],
+      "actionable_steps_en": [
+        "Compare the actual crossing and places of stay against rows 39–48 in the official table.",
+        "Check nationality, confirmed onward itinerary, and the current border rules before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "范围内的停留地不一定也是适用的入境口岸。不保证登机或入境。"
+      ],
+      "structured_facts": {
+        "official_table_rows": "39–48",
+        "scope_result": "direction_specific",
+        "decision_boundary": "geography_only",
+        "policy": "240h_transit",
+        "referenced_places": [
+          "shenzhen",
+          "guangzhou",
+          "zhuhai"
+        ],
+        "location_evidence": "广东省第39至48行"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026-08-20过境免签政策，限规定区域，目的地须为第三国或地区。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "适用口岸和停留活动区域表第39–48行，区分口岸与停留范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.shanghai-jiangsu",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "shanghai",
+        "suzhou",
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上海入境后能把苏州和杭州连起来吗？",
+      "title_en": "May I include Suzhou and Hangzhou on a Shanghai transit stay?",
+      "summary_zh": "表内上海、江苏、浙江均为全域。跨区停留可在符合本政策的前提下组合，跨省不重置停留时长。",
+      "summary_en": "Shanghai, Jiangsu and Zhejiang are listed in full. Eligible visitors may combine permitted areas. Crossing a provincial boundary does not start another stay.",
+      "applicability": {
+        "who": "仅按中国240小时过境免签规划、并已核对护照和国籍的旅客",
+        "when": "购买不可退行程或更改线路前",
+        "conditions": [
+          "核实普通护照、适用国籍及前往第三国或地区的确定日期和行程联程票。",
+          "仅判断所问口岸及地区，不代替完整入境资格判断。"
+        ],
+        "limitations": [
+          "不外推到一般签证、单方面免签、其他区域免签。以最新公告和边检查验为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方表第10–22行比对入境口岸和实际停留地。",
+        "若超出范围，改选允许区域或向主管部门核实其他入境方式后再订。"
+      ],
+      "actionable_steps_en": [
+        "Compare the actual crossing and places of stay against rows 10–22 in the official table.",
+        "Check nationality, confirmed onward itinerary, and the current border rules before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "范围内的停留地不一定也是适用的入境口岸。不保证登机或入境。"
+      ],
+      "structured_facts": {
+        "official_table_rows": "10–22",
+        "scope_result": "listed_stop",
+        "decision_boundary": "geography_only",
+        "policy": "240h_transit",
+        "referenced_places": [
+          "shanghai",
+          "suzhou",
+          "hangzhou"
+        ],
+        "location_evidence": "上海江苏浙江第10至22行及表尾"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026-08-20过境免签政策，限规定区域，目的地须为第三国或地区。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "适用口岸和停留活动区域表第10–22行，区分口岸与停留范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_x.transit_hubs_240h.changsha",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_scope_counterfactual",
+      "cities": [
+        "changsha",
+        "zhangjiajie"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "长沙和张家界是否只有一个可用入境机场？",
+      "title_en": "Which Hunan airports are designated for this transit policy?",
+      "summary_zh": "湖南列长沙黄花、张家界荷花两处机场，停留范围为湖南省。机场名相近，核对国际到达航段而非酒店所在城市。",
+      "summary_en": "Hunan lists both Changsha Huanghua and Zhangjiajie Hehua airports, with the province as the stay area. Check the international arrival segment, not the hotel city.",
+      "applicability": {
+        "who": "仅按中国240小时过境免签规划、并已核对护照和国籍的旅客",
+        "when": "购买不可退行程或更改线路前",
+        "conditions": [
+          "核实普通护照、适用国籍及前往第三国或地区的确定日期和行程联程票。",
+          "仅判断所问口岸及地区，不代替完整入境资格判断。"
+        ],
+        "limitations": [
+          "不外推到一般签证、单方面免签、其他区域免签。以最新公告和边检查验为准。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方表第37–38行比对入境口岸和实际停留地。",
+        "若超出范围，改选允许区域或向主管部门核实其他入境方式后再订。"
+      ],
+      "actionable_steps_en": [
+        "Compare the actual crossing and places of stay against rows 37–38 in the official table.",
+        "Check nationality, confirmed onward itinerary, and the current border rules before paying."
+      ],
+      "pitfalls_or_warnings": [
+        "范围内的停留地不一定也是适用的入境口岸。不保证登机或入境。"
+      ],
+      "structured_facts": {
+        "official_table_rows": "37–38",
+        "scope_result": "alternate_ports",
+        "decision_boundary": "geography_only",
+        "policy": "240h_transit",
+        "referenced_places": [
+          "changsha",
+          "zhangjiajie"
+        ],
+        "location_evidence": "湖南省第37至38行"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "2026-08-20过境免签政策，限规定区域，目的地须为第三国或地区。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "适用口岸和停留活动区域表第37–38行，区分口岸与停留范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

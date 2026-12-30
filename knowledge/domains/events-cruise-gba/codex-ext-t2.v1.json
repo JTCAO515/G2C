@@ -1,0 +1,783 @@
+{
+  "version": 1,
+  "domain": "events_cruise_gba",
+  "pack_id": "codex-ext-t2",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_t2.events_cruise_gba.hkg-e2-before-arrivals",
+      "domain": "events_cruise_gba",
+      "subtopic": "skypier_transfer",
+      "cities": [
+        "hong_kong",
+        "macau",
+        "shenzhen",
+        "guangzhou",
+        "dongguan",
+        "zhongshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "香港落地接船，取托运行李前先到 E2",
+      "title_en": "Flying into Hong Kong and connecting to a ferry, go to E2 before baggage claim",
+      "summary_zh": "同日转海天快船要在入境前去 E2 快船柜台。有托运行李须至少提前 60 分钟到柜台并出示行李票，无托运行李为 30 分钟。时间从计划开船倒推。",
+      "summary_en": "For a same-day SkyPier ferry, reach the E2 ferry counter before immigration. Count back from scheduled sailing time. Allow at least 60 minutes with checked bags and show the bag receipt, or 30 minutes without checked bags.",
+      "applicability": {
+        "who": "乘机抵港后转船的旅客",
+        "when": "下机后尚未办香港入境时",
+        "conditions": [
+          "有当日到港凭证、有效船票和所需旅行证件，目的港有船"
+        ],
+        "limitations": [
+          "办完香港入境不能返回使用这项转船服务。航班跨日须重新核对同日条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先找 E2 快船柜台，不去行李转盘。",
+        "按实际抵达日出示航班和行李凭证，若已入境则改查市区码头或陆路服务。"
+      ],
+      "actionable_steps_en": [
+        "Follow signs to the E2 ferry desk before going to immigration or baggage claim.",
+        "Show flight and bag receipts for the actual arrival date. If already admitted to Hong Kong, check city ferry terminals or land routes instead."
+      ],
+      "pitfalls_or_warnings": [
+        "办完香港入境不能返回使用这项转船服务。航班跨日须重新核对同日条件。"
+      ],
+      "structured_facts": {
+        "counter": "E2",
+        "before_hk_immigration": true,
+        "minutes_before_sailing_with_checked_bags": 60,
+        "minutes_without_checked_bags": 30,
+        "same_day": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "机场规定同日转船在入境前到E2办理，托运行李与手提行李旅客所需提前量不同。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "counter",
+        "minutes_before_sailing_with_checked_bags",
+        "minutes_without_checked_bags",
+        "same_day"
+      ]
+    },
+    {
+      "id": "cdx_t2.events_cruise_gba.hkg-macau-ferry-status",
+      "domain": "events_cruise_gba",
+      "subtopic": "ferry_connection",
+      "cities": [
+        "hong_kong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "飞抵香港机场后去澳门，旧船期还能订吗",
+      "title_en": "Can I rely on a posted Hong Kong airport ferry to Macao?",
+      "summary_zh": "喷射飞航香港机场至澳门段标明目前只提供包船服务。香港机场的海天快船页也将氹仔标为暂不可用。未确认可售散客船票前，不要按旧时间安排接船。",
+      "summary_en": "TurboJET labels its HKIA–Macao service charter only. HKIA also marks Taipa ferry service temporarily unavailable. Confirm an individual ticket is actually on sale before relying on a displayed time.",
+      "applicability": {
+        "who": "飞抵香港准备海空转澳门的散客",
+        "when": "订票前或抵港后尚未入境",
+        "conditions": [
+          "目的地澳门，出发点为香港机场海天中转大楼"
+        ],
+        "limitations": [
+          "不适用于香港上环市区码头，也不代表永久停航。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对出发港是机场还是上环，查运营方当天可售班次。",
+        "未过入境检查时，可向 E2 中转客车柜台查询去澳门口岸的资格和余班。"
+      ],
+      "actionable_steps_en": [
+        "Check whether the departure point is HKIA or Sheung Wan and verify bookable sailings.",
+        "Before immigration, ask the E2 transfer coach desk about eligibility and availability to Macao Port."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于香港上环市区码头，也不代表永久停航。"
+      ],
+      "structured_facts": {
+        "operator": "TurboJET",
+        "segment": "HKIA–Macao",
+        "operator_notice": "charter only",
+        "taipa_ferry": "temporarily unavailable",
+        "alternative": "E2 SkyPier transfer coach to Macao Port"
+      },
+      "sources": [
+        {
+          "url": "https://www2.turbojet.com.hk/travel-with-us-sea-ferry/",
+          "publisher": "喷射飞航 TurboJET",
+          "tier": "S1",
+          "excerpt": "机场澳门航线的船期表上方列现阶段包船提示并说明固定航班可能暂停。"
+        },
+        {
+          "url": "https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "机场清单中氹仔有暂停标记，最新班次须询船公司。"
+        },
+        {
+          "url": "https://www.hongkongairport.com/en/transport/mainland-connection/transfer-coach-service.page",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "机场转车柜台设于E2，服务地点包括大桥澳门口岸。"
+        }
+      ],
+      "conflicts": [
+        "运营页同时保留时刻行和包船提示。仅采用服务状态，不据时刻行承诺开船。"
+      ],
+      "needs_recheck_fields": [
+        "operator_notice",
+        "taipa_ferry",
+        "alternative"
+      ]
+    },
+    {
+      "id": "cdx_t2.events_cruise_gba.skypier-next-day-flight",
+      "domain": "events_cruise_gba",
+      "subtopic": "skypier_transfer",
+      "cities": [
+        "hong_kong",
+        "macau",
+        "shenzhen",
+        "guangzhou",
+        "dongguan",
+        "zhongshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "前一晚搭船到香港机场，能接次日航班吗",
+      "title_en": "Can a ferry the night before connect to a flight the next day?",
+      "summary_zh": "海天快船接飞机通常要求参与航司的当日确认航班。要前一天乘船，需另核次日转机航司名单，且航班须在船抵达后的 24 小时内起飞。",
+      "summary_en": "SkyPier normally requires a confirmed same-day flight with a participating airline. To sail the day before, check the separate next-day airline list and ensure the flight leaves within 24 hours of ferry arrival.",
+      "applicability": {
+        "who": "从内地或澳门可用码头乘船去香港机场的人",
+        "when": "机票起飞时间在午夜后",
+        "conditions": [
+          "船票、机票及后续旅行证件有效，全程留在机场限制区"
+        ],
+        "limitations": [
+          "满足24小时仍须符合航司条件。不能借此进市区过夜。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照船到机场日和机票当地起飞日，跨日就在机场官网核对次日名单。",
+        "向船公司和航司确认最短衔接时间，未获确认前不要购买依赖该例外的行程。"
+      ],
+      "actionable_steps_en": [
+        "Compare the ferry arrival date with the local flight departure date. If different, check the next-day list.",
+        "Confirm minimum connection times with both operators before relying on the exception. Stay in the restricted area."
+      ],
+      "pitfalls_or_warnings": [
+        "满足24小时仍须符合航司条件。不能借此进市区过夜。"
+      ],
+      "structured_facts": {
+        "direction": "ferry to flight",
+        "next_day_airline_list_required": true,
+        "departure_within_hours_of_ferry_arrival": 24,
+        "restricted_area_only": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "机场对前一日乘船另设航司名单，时限从抵达海天起算。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "next_day_airline_list_required",
+        "departure_within_hours_of_ferry_arrival"
+      ]
+    },
+    {
+      "id": "cdx_t2.events_cruise_gba.skypier-coach-stored-bags",
+      "domain": "events_cruise_gba",
+      "subtopic": "skypier_transfer",
+      "cities": [
+        "hong_kong",
+        "macau",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "从澳门或珠海搭中转巴士，能去香港机场公共区取寄存箱吗",
+      "title_en": "Can a SkyPier coach passenger collect luggage stored landside at HKIA?",
+      "summary_zh": "从大桥澳门或珠海口岸搭海天中转客车去香港机场转机，全程在限制区，不能去公共区取寄存行李。持自行打印登机牌者须在海天航司柜台换正式登机牌。",
+      "summary_en": "On a SkyPier coach from Macao or Zhuhai Port to HKIA, you must stay in the restricted area and cannot collect bags stored landside. Exchange a self-printed boarding pass at the SkyPier airline desk.",
+      "applicability": {
+        "who": "经大桥口岸搭车去香港机场转机的人",
+        "when": "安排取包或办理登机前",
+        "conditions": [
+          "持中转客车票、符合航司和日期条件的确认机票及所需旅行证件"
+        ],
+        "limitations": [
+          "普通口岸穿梭巴士和海天中转客车的到达区域不同。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若必须本人到公共区取包，订车前另查符合入境条件的陆侧行程。",
+        "符合条件者至少提前 30 分钟到出发口岸，还要另留车程及航司要求的转机时间。"
+      ],
+      "actionable_steps_en": [
+        "If personal collection landside is essential, check entry requirements and a landside route before booking.",
+        "For this coach reach the departure control point at least 30 minutes early, then allow for the ride and airline connection requirements."
+      ],
+      "pitfalls_or_warnings": [
+        "普通口岸穿梭巴士和海天中转客车的到达区域不同。"
+      ],
+      "structured_facts": {
+        "departure_ports": [
+          "澳门口岸",
+          "珠海口岸"
+        ],
+        "to": "HKIA SkyPier",
+        "landside_collection": false,
+        "self_printed_pass_exchange": true,
+        "port_lead_minutes": 30
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/transport/mainland-connection/transfer-coach-service.page",
+          "publisher": "香港国际机场",
+          "tier": "S1",
+          "excerpt": "中转车旅客不可到非限制区取包，自印登机牌须换领，陆路口岸需提前到达。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "landside_collection",
+        "self_printed_pass_exchange",
+        "port_lead_minutes"
+      ]
+    },
+    {
+      "id": "cdx_t2.events_cruise_gba.szx-taipa-sailing",
+      "domain": "events_cruise_gba",
+      "subtopic": "ferry_connection",
+      "cities": [
+        "macau",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "澳门坐船赶深圳航班，旧外港地址还适用吗",
+      "title_en": "Flying from Shenzhen after a ferry from Macao, use Taipa",
+      "summary_zh": "喷射飞航深圳机场码头线自 2026 年 6 月 15 日由澳门外港转至氹仔。抵达深圳的是码头，去机场航站楼还有接驳巴士一段。",
+      "summary_en": "TurboJET moved its Shenzhen Airport ferry route from Outer Harbour to Taipa on 15 June 2026. The boat arrives at a ferry terminal. A shuttle connects the pier to the airport.",
+      "applicability": {
+        "who": "从澳门经深圳机场码头赶飞机的人",
+        "when": "核对旧行程或周中早船时",
+        "conditions": [
+          "乘坐喷射飞航氹仔往深圳机场码头航线"
+        ],
+        "limitations": [
+          "这条线的星号班次限周五至周日及节假日，不能把船到时间当到达值机柜台的时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认出发码头为氹仔，查实际乘船日是否有标星班次。",
+        "到深圳后按码头指示找机场接驳车，另留通关、候车和值机时间。"
+      ],
+      "actionable_steps_en": [
+        "Confirm Taipa and your sailing date. Starred trips on this route are special Friday, weekend and holiday sailings.",
+        "Follow airport shuttle signs at the pier. Allow for clearance, waiting and flight check-in."
+      ],
+      "pitfalls_or_warnings": [
+        "这条线的星号班次限周五至周日及节假日，不能把船到时间当到达值机柜台的时间。"
+      ],
+      "structured_facts": {
+        "from_terminal": "澳门氹仔客运码头",
+        "relocated_from": "澳门外港客运码头",
+        "effective": "2026-06-15",
+        "to": "深圳机场码头",
+        "airport_connection": "shuttle bus",
+        "special_sailings": "Fri/Sat/Sun/holidays"
+      },
+      "sources": [
+        {
+          "url": "https://www2.turbojet.com.hk/travel-with-us-sea-ferry/",
+          "publisher": "喷射飞航 TurboJET",
+          "tier": "S1",
+          "excerpt": "运营方列出澳门端搬迁日、特殊航班日期和深圳码头机场接驳。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "from_terminal",
+        "airport_connection",
+        "special_sailings"
+      ]
+    },
+    {
+      "id": "cdx_t2.events_cruise_gba.sheung-wan-macau-pier",
+      "domain": "events_cruise_gba",
+      "subtopic": "ferry_connection",
+      "cities": [
+        "hong_kong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "上环去澳门，外港夜船和氹仔夜船要分开查",
+      "title_en": "From Sheung Wan, check Outer Harbour and Taipa night sailings separately",
+      "summary_zh": "喷射飞航把上环至外港、上环至氹仔列在不同船期表。两条市区航线的星号表示非固定航班。上环港澳码头在信德中心三楼。",
+      "summary_en": "TurboJET has separate tables for Sheung Wan to Outer Harbour and to Taipa. Stars on these city routes indicate optional sailings. The Hong Kong Macau Ferry Terminal is on level 3 of Shun Tak Centre.",
+      "applicability": {
+        "who": "在香港市区搭夜船往澳门的人",
+        "when": "确认末船、接送或错过原船时",
+        "conditions": [
+          "从上环出发，票为喷射飞航"
+        ],
+        "limitations": [
+          "反向船期和另一座码头的末船不能代用，换码头先查票务条件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选择出行日生效的表，按上环出发和票面抵达港查夜航。",
+        "非固定班次须查当日是否开售，把外港或氹仔全名发给接船人。"
+      ],
+      "actionable_steps_en": [
+        "Use the table in effect on your date, then read the night row from Sheung Wan to your ticketed pier.",
+        "Confirm optional sailings are operating. Give the full arrival terminal to anyone meeting you."
+      ],
+      "pitfalls_or_warnings": [
+        "反向船期和另一座码头的末船不能代用，换码头先查票务条件。"
+      ],
+      "structured_facts": {
+        "from_terminal": "上环港澳码头",
+        "building": "信德中心3F",
+        "destinations": [
+          "澳门外港",
+          "澳门氹仔"
+        ],
+        "star_meaning": "optional sailings"
+      },
+      "sources": [
+        {
+          "url": "https://www2.turbojet.com.hk/travel-with-us-sea-ferry/",
+          "publisher": "喷射飞航 TurboJET",
+          "tier": "S1",
+          "excerpt": "上环两条澳门市区航线分列方向和夜航，星号注明非固定班次。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "destinations",
+        "star_meaning",
+        "building"
+      ]
+    },
+    {
+      "id": "cdx_t2.events_cruise_gba.turbojet-eboarding",
+      "domain": "events_cruise_gba",
+      "subtopic": "ferry_connection",
+      "cities": [
+        "hong_kong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "喷射飞航电子登船码，在哪一道闸出示",
+      "title_en": "Where to show a TurboJET eBoarding code",
+      "summary_zh": "选择 eBoarding 后，每位旅客在出入境检查前的第一道闸用手机出示确认二维码，并备妥身份证明。此票种不能去柜台或自助机取纸票。",
+      "summary_en": "With TurboJET eBoarding, each passenger shows the confirmation QR code on a mobile device at the first gate before immigration. Have identification ready. These tickets cannot be collected at a counter or kiosk.",
+      "applicability": {
+        "who": "已选择 eBoarding 的港澳船客",
+        "when": "订票后或进闸前",
+        "conditions": [
+          "持适用港澳航线的电子登船确认"
+        ],
+        "limitations": [
+          "普通网上预订不一定是 eBoarding。扫票后仍要办理出入境手续。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对确认邮件中的票种、姓名、航次和码头。",
+        "进闸前逐人准备好手机二维码和证件，不要排普通取票队。"
+      ],
+      "actionable_steps_en": [
+        "Check the product, names, sailing and terminal in the confirmation email.",
+        "Have each traveler’s code and ID ready at the first gate, then continue to immigration."
+      ],
+      "pitfalls_or_warnings": [
+        "普通网上预订不一定是 eBoarding。扫票后仍要办理出入境手续。"
+      ],
+      "structured_facts": {
+        "product": "TurboJET eBoarding",
+        "gate": "first gate before immigration",
+        "mobile_qr": true,
+        "identification": true,
+        "kiosk_collection": false
+      },
+      "sources": [
+        {
+          "url": "https://www2.turbojet.com.hk/promotions/turbojet-eboarding-service/",
+          "publisher": "喷射飞航 TurboJET",
+          "tier": "S1",
+          "excerpt": "电子登船条款规定凭手机确认码及证件过首闸，不能领取实体票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "gate",
+        "mobile_qr",
+        "kiosk_collection"
+      ]
+    },
+    {
+      "id": "cdx_t2.events_cruise_gba.hkmo-reboarding",
+      "domain": "events_cruise_gba",
+      "subtopic": "cross_boundary_coach",
+      "cities": [
+        "hong_kong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "港澳快线过关时行李要带走，车票要留好",
+      "title_en": "HKMO Express, take your bags and keep your ticket at the border",
+      "summary_zh": "港澳快线要求旅客自行携行李过关、再带上车，复乘还要验票。条款列明车辆等候上限 20 分钟，逾时安排下一班要看空位及运营方决定。",
+      "summary_en": "HKMO Express requires you to take your bags through clearance and back on board. Keep the ticket for reinspection. The stated wait limit is 20 minutes. A later seat depends on availability and staff discretion.",
+      "applicability": {
+        "who": "持港澳快线市区跨境车票的人",
+        "when": "上车前、过关及重新乘车时",
+        "conditions": [
+          "运营商为港澳快线"
+        ],
+        "limitations": [
+          "等候上限不代表通关耗时。不能保证免费改班或有空位。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按票面日期和上车点提前 15 分钟候车，记下复乘地点。",
+        "取齐行李和车票再过关。若原车已走，向站务确认后续安排。"
+      ],
+      "actionable_steps_en": [
+        "Arrive at the ticketed stop 15 minutes early on the booked date and note where to reboard.",
+        "Take all bags and your ticket through clearance. Ask staff about options if the vehicle has left."
+      ],
+      "pitfalls_or_warnings": [
+        "等候上限不代表通关耗时。不能保证免费改班或有空位。"
+      ],
+      "structured_facts": {
+        "operator": "港澳快线",
+        "initial_lead_minutes": 15,
+        "bring_bags_through_clearance": true,
+        "retain_ticket": true,
+        "wait_limit_minutes": 20,
+        "later_seat_guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://hkmoexpress.com/announcement/detail?newsId=2",
+          "publisher": "港澳快线 HKMO Express",
+          "tier": "S1",
+          "excerpt": "条款2、5、7分别规定首站验票、随身携行李过关与复乘等候限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "initial_lead_minutes",
+        "wait_limit_minutes",
+        "retain_ticket"
+      ]
+    },
+    {
+      "id": "cdx_t2.events_cruise_gba.hzmb-ticket-city-or-port",
+      "domain": "events_cruise_gba",
+      "subtopic": "cross_boundary_coach",
+      "cities": [
+        "hong_kong",
+        "macau",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "从香港去澳门，票上写市区站还是澳门口岸",
+      "title_en": "Hong Kong to Macao, does the ticket end in town or at the port?",
+      "summary_zh": "港澳市区跨境巴士按指定时刻和站点运行。口岸穿梭巴士的港澳线在香港口岸与澳门口岸之间运行，港珠线到珠海口岸。",
+      "summary_en": "Cross-boundary city coaches use designated stops and times. The Hong Kong–Macao bridge shuttle links the two ports. The Hong Kong–Zhuhai shuttle goes to Zhuhai Port.",
+      "applicability": {
+        "who": "在香港选择过桥车票的人",
+        "when": "买票或找候车处时",
+        "conditions": [
+          "经港珠澳大桥前往澳门"
+        ],
+        "limitations": [
+          "不能把口岸票当成到酒店或澳门市区的联程票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先找票面上下车站名。写市区站就按运营方指定地点候车。",
+        "票到澳门口岸时核对港澳线，并另查入境后去住宿地的接驳。"
+      ],
+      "actionable_steps_en": [
+        "Read both stop names. For a city coach use the operator’s designated stop.",
+        "For a Macao Port ticket check the Macao shuttle line and plan onward travel after clearance."
+      ],
+      "pitfalls_or_warnings": [
+        "不能把口岸票当成到酒店或澳门市区的联程票。"
+      ],
+      "structured_facts": {
+        "city_service": "指定市区站点",
+        "shuttle_hk_macao": "澳门口岸",
+        "shuttle_hk_zhuhai": "珠海口岸",
+        "origin": "香港"
+      },
+      "sources": [
+        {
+          "url": "https://www.dsat.gov.mo/hzmb/bus_cross.aspx",
+          "publisher": "澳门特别行政区政府交通事务局",
+          "tier": "S1",
+          "excerpt": "交通事务局将市区跨境客运定义为按指定站点及时刻运行。"
+        },
+        {
+          "url": "https://www.dsat.gov.mo/hzmb/bus_mac_hk.aspx",
+          "publisher": "澳门特别行政区政府交通事务局",
+          "tier": "S1",
+          "excerpt": "穿梭巴士有港澳与港珠两线，分别连接不同口岸。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "city_service",
+        "shuttle_hk_macao",
+        "shuttle_hk_zhuhai"
+      ]
+    },
+    {
+      "id": "cdx_t2.events_cruise_gba.hzmb-macao-east-west",
+      "domain": "events_cruise_gba",
+      "subtopic": "bridge_transfer",
+      "cities": [
+        "macau",
+        "zhuhai",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "澳门口岸离境后，去香港上车还是去珠海步行",
+      "title_en": "Leaving Macao at the bridge, board for Hong Kong or walk to Zhuhai Port",
+      "summary_zh": "澳门市区车辆在西区一楼落客。进边检大楼办离境后，往香港到东区地面上车，往珠海按楼内步行指引去珠海口岸。反向入境澳门后到西区地面接市区交通。",
+      "summary_en": "From town, get off on the first floor of the west area. After Macao departure clearance, use the east ground level for Hong Kong vehicles or follow the indoor walkway to Zhuhai Port. Arriving in Macao, use the west ground level for local rides.",
+      "applicability": {
+        "who": "在大桥澳门口岸找接驳的人",
+        "when": "从澳门出发或入境澳门后",
+        "conditions": [
+          "使用港珠澳大桥澳门口岸边检大楼"
+        ],
+        "limitations": [
+          "楼内步行仍须按目的地要求完成检查，不能据此判断入境资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照下一目的地确认香港或珠海方向，按边检标志完成手续。",
+        "在澳门约车碰面时说清西区地面上客还是一楼落客。"
+      ],
+      "actionable_steps_en": [
+        "Choose the Hong Kong or Zhuhai signs and complete the required checks.",
+        "For a local pickup specify west ground level. The first floor is for drop-offs."
+      ],
+      "pitfalls_or_warnings": [
+        "楼内步行仍须按目的地要求完成检查，不能据此判断入境资格。"
+      ],
+      "structured_facts": {
+        "local_dropoff": "西区一楼",
+        "local_pickup": "西区地面",
+        "after_exit_to_hk": "东区地面",
+        "after_exit_to_zhuhai": "楼内步行至珠海口岸"
+      },
+      "sources": [
+        {
+          "url": "https://www.dsat.gov.mo/hzmb/mac_area_info.aspx",
+          "publisher": "澳门特别行政区政府交通事务局",
+          "tier": "S1",
+          "excerpt": "澳门口岸交通设施图文按西区上落客层和东区跨境乘车区说明离境动线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local_dropoff",
+        "local_pickup",
+        "after_exit_to_hk",
+        "after_exit_to_zhuhai"
+      ]
+    },
+    {
+      "id": "cdx_t2.events_cruise_gba.hzmb-hk-feeders",
+      "domain": "events_cruise_gba",
+      "subtopic": "bridge_transfer",
+      "cities": [
+        "hong_kong",
+        "zhuhai",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "过桥到香港口岸，去机场、欣澳或东涌怎么分车",
+      "title_en": "Hong Kong Port connections for the airport, Sunny Bay or Tung Chung",
+      "summary_zh": "香港口岸本地接驳中，B4 接机场，B5 接欣澳站，B6 经东涌市中心。B5 只在指定时段服务迪士尼。凌晨可另查途经口岸的 NA 线或 N35。",
+      "summary_en": "From Hong Kong Port, B4 serves the airport, B5 connects to Sunny Bay Station and B6 serves Tung Chung town centre. B5 serves Disneyland only at specified times. In the small hours check NA routes or N35 serving the port.",
+      "applicability": {
+        "who": "经大桥抵港后要接本地交通的旅客",
+        "when": "完成香港入境手续后",
+        "conditions": [
+          "已经到香港口岸公共交通区"
+        ],
+        "limitations": [
+          "口岸穿梭车通宵不代表每条本地线通宵，地铁也须另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按目的地找 B4、B5 或 B6，换港铁时先核实末班。",
+        "若已过午夜，按实际日期查夜巴方向和停站，不要默认 NA 或 N35 去同一地点。"
+      ],
+      "actionable_steps_en": [
+        "Choose B4, B5 or B6 by destination and check the last train if changing to MTR.",
+        "After midnight check the night bus direction and stops for the actual date. Routes serve different destinations."
+      ],
+      "pitfalls_or_warnings": [
+        "口岸穿梭车通宵不代表每条本地线通宵，地铁也须另查。"
+      ],
+      "structured_facts": {
+        "origin": "港珠澳大桥香港口岸",
+        "B4": "机场",
+        "B5": "欣澳站",
+        "B6": "东涌市中心",
+        "overnight_options": [
+          "NA",
+          "N35"
+        ],
+        "disneyland_limited_period": true
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hzmb_hong_kong_port/",
+          "publisher": "香港特别行政区政府运输署",
+          "tier": "S1",
+          "excerpt": "运输署列明口岸接驳终点、迪士尼限时服务及凌晨路线类别。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "B4",
+        "B5",
+        "B6",
+        "overnight_options",
+        "disneyland_limited_period"
+      ]
+    },
+    {
+      "id": "cdx_t2.events_cruise_gba.shenzhen-bay-b2-last",
+      "domain": "events_cruise_gba",
+      "subtopic": "port_feeder_bus",
+      "cities": [
+        "hong_kong",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "深圳湾口岸 B2 的 00:20 末班从哪边开",
+      "title_en": "Which way does the 00:20 B2 run at Shenzhen Bay?",
+      "summary_zh": "运输署列 B2 从元朗站往深圳湾口岸至 22:30，口岸返元朗至次日 00:20。后者只适合已走完手续到香港侧车站的人，不能反推口岸开放时间。",
+      "summary_en": "The published last B2 from Yuen Long Station to Shenzhen Bay Port is 22:30. The return from the port runs to 00:20 the next day for travelers already through to the Hong Kong bus stop. This does not establish border opening hours.",
+      "applicability": {
+        "who": "往返元朗与深圳湾的旅客",
+        "when": "夜间或跨零点乘车时",
+        "conditions": [
+          "乘坐香港侧 B2 专营巴士"
+        ],
+        "limitations": [
+          "这是本地巴士时刻，不适用于 B2P 或跨境直通车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从元朗出发时看元朗开出一栏，另外核对口岸开放和过关时间。",
+        "从深圳抵港时按办完手续走到站台的日期与时间，核实口岸开出的 B2。"
+      ],
+      "actionable_steps_en": [
+        "Leaving Yuen Long, check the Yuen Long departure column and the port hours separately.",
+        "Arriving from Shenzhen, use the date and time you reach the stop after clearance to confirm the next port departure."
+      ],
+      "pitfalls_or_warnings": [
+        "这是本地巴士时刻，不适用于 B2P 或跨境直通车。"
+      ],
+      "structured_facts": {
+        "route": "B2",
+        "from_yuen_long_last": "22:30",
+        "from_port_last": "00:20",
+        "port_last_day_offset": 1,
+        "timezone": "Asia/Hong_Kong",
+        "service": "local feeder"
+      },
+      "sources": [
+        {
+          "url": "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_shenzhen_bay_port/index.html",
+          "publisher": "香港特别行政区政府运输署",
+          "tier": "S1",
+          "excerpt": "运输署B2表分列元朗与口岸始发，从口岸开出的回程车跨午夜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "from_yuen_long_last",
+        "from_port_last"
+      ]
+    }
+  ]
+}

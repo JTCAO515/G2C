@@ -208,13 +208,15 @@ assert sourcing.REPO_ROOT.resolve() == root
 assert resolver.GEO_CATALOG_PATH.resolve().is_relative_to(root)
 
 kb_loaded = domain_kb.load_domain_kb()
-assert len(kb_loaded.entries) == 804, f'expected 804 domain KB entries, got {len(kb_loaded.entries)}'
+assert len(kb_loaded.entries) == 1461, f'expected 1461 domain KB entries, got {len(kb_loaded.entries)}'
 assert len(domain_kb.list_domains()) == 16
-assert len(domain_kb.search_domain_entries(query='浦东机场', as_of='2026-12-29')) >= 1
-assert len(domain_kb.search_domain_entries(query='240小时过境免签 65个适用口岸', domain='transit-hubs-and-ports-240h', as_of='2026-12-29')) >= 1
-assert len(domain_kb.search_domain_entries(query='离境退税 即买即退 200元', domain='payments-tax-refund-and-shopping', as_of='2026-12-29')) >= 1
-assert len(domain_kb.search_domain_entries(query='雪具便利行', domain='winter-ski-and-outdoor', as_of='2026-12-29')) >= 1
-assert len(domain_kb.search_domain_entries(query='轮椅 重点旅客预约', domain='accessibility-senior-and-solo-travel', as_of='2026-12-29')) >= 1
+assert len(domain_kb.search_domain_entries(query='浦东机场', as_of='2026-12-30')) >= 1
+assert len(domain_kb.search_domain_entries(query='240小时过境免签 65个适用口岸', domain='transit-hubs-and-ports-240h', as_of='2026-12-30')) >= 1
+assert len(domain_kb.search_domain_entries(query='离境退税 即买即退 200元', domain='payments-tax-refund-and-shopping', as_of='2026-12-30')) >= 1
+assert len(domain_kb.search_domain_entries(query='雪具便利行', domain='winter-ski-and-outdoor', as_of='2026-12-30')) >= 1
+assert len(domain_kb.search_domain_entries(query='轮椅 重点旅客预约', domain='accessibility-senior-and-solo-travel', as_of='2026-12-30')) >= 1
+assert domain_kb.get_entry_by_id('cdx_a3.booking_rules.sun-mausoleum-chamber', as_of='2026-12-30') is not None
+assert domain_kb.get_entry_by_id('cdx_bjsh4.living_and_expat_ops.bj-waldorf-jinyu-self-parking', as_of='2026-12-30') is not None
 sourcing_hubs = sourcing.load_all_sourcing_hubs()
 assert set(sourcing_hubs.keys()) == {'guangzhou', 'shenzhen', 'foshan', 'yiwu'}
 

@@ -1,0 +1,1782 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "codex-ext-f",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_f.food-and-allergens.big-mac-sesame",
+      "domain": "food_and_allergens",
+      "subtopic": "allergen_information",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "麦当劳巨无霸的芝麻在哪里？",
+      "title_en": "McDonald’s China · Sesame on the Big Mac bun",
+      "summary_zh": "中国大陆版巨无霸的面包上有芝麻，夹层还有牛肉饼、芝士和酱汁。只去酱仍会留下芝麻面包。",
+      "summary_en": "The mainland China Big Mac has sesame on the bun as well as beef patties, cheese and sauce inside. Ordering it without sauce leaves the sesame bun in place.",
+      "applicability": {
+        "who": "需避开芝麻的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "中国大陆 · 仅限所引版本，点单前核对当店同名产品及当日供应"
+        ],
+        "limitations": [
+          "官网未说明替换面包或烘烤设备能否分开。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。",
+          "中国大陆官网介绍的产品不保证所有门店都有供应。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“这款面包上有芝麻吗？能帮我查一下其他面包的配料和是否共用烤面包机吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Does this bun have sesame on it? Could you check the other buns and whether they share a toaster?”",
+        "Show staff in Chinese: \"这款面包上有芝麻吗？能帮我查一下其他面包的配料和是否共用烤面包机吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "官网未说明替换面包或烘烤设备能否分开。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "中国大陆 · 麦当劳中国",
+        "reference_type": "brand_description",
+        "listed_components_zh": [
+          "芝麻面包",
+          "牛肉饼",
+          "芝士",
+          "酱汁"
+        ],
+        "confirm_before_order_zh": [
+          "替代面包配料",
+          "共用烤面包机"
+        ],
+        "show_staff_zh": "这款面包上有芝麻吗？能帮我查一下其他面包的配料和是否共用烤面包机吗？",
+        "staff_question_en": "Does this bun have sesame on it? Could you check the other buns and whether they share a toaster?"
+      },
+      "sources": [
+        {
+          "url": "https://www.mcdonalds.com.cn/product/Big-Mac",
+          "publisher": "麦当劳中国",
+          "tier": "S1",
+          "excerpt": "撒有鲜芝麻的松软面包"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.filet-o-fish-sauce",
+      "domain": "food_and_allergens",
+      "subtopic": "allergen_information",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "麦当劳麦香鱼的沙拉酱含蛋吗？",
+      "title_en": "McDonald’s China · Does the Filet-O-Fish sauce contain egg?",
+      "summary_zh": "官网写明鳕鱼饼配沙拉酱。页面的六项营养数据不回答酱料或鱼饼外层是否用蛋。",
+      "summary_en": "The mainland menu identifies a cod patty and salad dressing. Its six nutrient values do not establish whether the dressing or coating contains egg.",
+      "applicability": {
+        "who": "需核对鱼或蛋成分的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "中国大陆 · 仅限所引版本，点单前核对当店同名产品及当日供应"
+        ],
+        "limitations": [
+          "不能用营养成分表排除过敏原。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。",
+          "中国大陆官网介绍的产品不保证所有门店都有供应。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“能分别查一下麦香鱼的沙拉酱和鱼饼外层有没有蛋吗？鱼饼跟哪些东西共用炸油？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Could you check the dressing and fish coating separately for egg? What else is fried in the same oil?”",
+        "Show staff in Chinese: \"能分别查一下麦香鱼的沙拉酱和鱼饼外层有没有蛋吗？鱼饼跟哪些东西共用炸油？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "不能用营养成分表排除过敏原。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "中国大陆 · 麦当劳中国",
+        "reference_type": "brand_description",
+        "listed_components_zh": [
+          "鳕鱼饼",
+          "沙拉酱"
+        ],
+        "confirm_before_order_zh": [
+          "沙拉酱用蛋",
+          "鱼饼外层用蛋",
+          "共用炸油"
+        ],
+        "show_staff_zh": "能分别查一下麦香鱼的沙拉酱和鱼饼外层有没有蛋吗？鱼饼跟哪些东西共用炸油？",
+        "staff_question_en": "Could you check the dressing and fish coating separately for egg? What else is fried in the same oil?"
+      },
+      "sources": [
+        {
+          "url": "https://www.mcdonalds.com.cn/product/Filet-O-Fish",
+          "publisher": "麦当劳中国",
+          "tier": "S1",
+          "excerpt": "鳕鱼饼；鱼肉搭配滋味沙拉酱"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.sausage-mcmuffin-egg",
+      "domain": "food_and_allergens",
+      "subtopic": "brand_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "麦当劳早餐里的“猪柳蛋麦满分”用什么肉？",
+      "title_en": "McDonald’s China · What meat is in the Sausage McMuffin with Egg?",
+      "summary_zh": "中文菜单里的猪柳指猪肉。这个版本还配蒸鸡蛋和芝士，去掉鸡蛋仍有猪肉。",
+      "summary_en": "The Chinese name specifies pork. This mainland breakfast sandwich also comes with steamed egg and cheese. Removing the egg leaves the pork patty.",
+      "applicability": {
+        "who": "不吃猪肉的早餐顾客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "中国大陆 · 仅限所引版本，点单前核对当店同名产品及当日供应"
+        ],
+        "limitations": [
+          "其他早餐肉饼须逐款核实，不能推定清真认证。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。",
+          "中国大陆官网介绍的产品不保证所有门店都有供应。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“我不吃猪肉。能帮我查一下其他早餐肉饼和调味料里有没有猪肉或猪油吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “I do not eat pork. Could you check the other breakfast patties and seasonings for pork or lard?”",
+        "Show staff in Chinese: \"我不吃猪肉。能帮我查一下其他早餐肉饼和调味料里有没有猪肉或猪油吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "其他早餐肉饼须逐款核实，不能推定清真认证。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "中国大陆 · 麦当劳中国",
+        "reference_type": "brand_description",
+        "listed_components_zh": [
+          "猪柳",
+          "蒸鸡蛋",
+          "松饼",
+          "芝士"
+        ],
+        "confirm_before_order_zh": [
+          "其他肉饼肉源",
+          "调味料用油"
+        ],
+        "show_staff_zh": "我不吃猪肉。能帮我查一下其他早餐肉饼和调味料里有没有猪肉或猪油吗？",
+        "staff_question_en": "I do not eat pork. Could you check the other breakfast patties and seasonings for pork or lard?"
+      },
+      "sources": [
+        {
+          "url": "https://www.mcdonalds.com.cn/product/Sausage-McMuffin-With-Egg",
+          "publisher": "麦当劳中国",
+          "tier": "S1",
+          "excerpt": "猪柳、蒸鸡蛋、烘烤风味松饼及芝士"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.breakfast-congee-chicken",
+      "domain": "food_and_allergens",
+      "subtopic": "vegetarian_ordering",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "麦当劳的皮蛋粥和雪菜笋粥，哪款是素粥？",
+      "title_en": "McDonald’s China · Is either breakfast congee vegetarian?",
+      "summary_zh": "皮蛋鸡肉粥有松花蛋和鸡肉，雪菜脆笋鸡肉粥也有鸡肉。看中文全名，两款都不适合不吃肉的人。",
+      "summary_en": "Both mainland recipes list chicken. One pairs it with preserved egg, the other with pickled greens and bamboo shoots. Check the full name before choosing either bowl.",
+      "applicability": {
+        "who": "希望早餐点素粥的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "中国大陆 · 仅限所引版本，点单前核对当店同名产品及当日供应"
+        ],
+        "limitations": [
+          "官网没有承诺另备白粥或可以去肉重做。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。",
+          "中国大陆官网介绍的产品不保证所有门店都有供应。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“有单独用水煮、没放肉和肉汤的白粥吗？这两款的鸡肉是一起煮进去的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Do you have plain rice porridge cooked separately with water and no meat or meat stock? Is the chicken cooked into these two bowls?”",
+        "Show staff in Chinese: \"有单独用水煮、没放肉和肉汤的白粥吗？这两款的鸡肉是一起煮进去的吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "官网没有承诺另备白粥或可以去肉重做。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "中国大陆 · 麦当劳中国",
+        "reference_type": "brand_description",
+        "listed_components_zh": [
+          "皮蛋鸡肉粥含松花蛋和鸡肉",
+          "雪菜脆笋鸡肉粥含雪菜笋丝和鸡肉"
+        ],
+        "confirm_before_order_zh": [
+          "粥底",
+          "鸡肉加入环节",
+          "白粥供应"
+        ],
+        "show_staff_zh": "有单独用水煮、没放肉和肉汤的白粥吗？这两款的鸡肉是一起煮进去的吗？",
+        "staff_question_en": "Do you have plain rice porridge cooked separately with water and no meat or meat stock? Is the chicken cooked into these two bowls?"
+      },
+      "sources": [
+        {
+          "url": "https://www.mcdonalds.com.cn/product/Congee-with-Chicken-and-preserved-egg",
+          "publisher": "麦当劳中国",
+          "tier": "S1",
+          "excerpt": "精选松花蛋和健康鸡肉精制而成"
+        },
+        {
+          "url": "https://www.mcdonalds.com.cn/product/Congee-with-Pickled-cabbage-and-bamboo-shoot",
+          "publisher": "麦当劳中国",
+          "tier": "S1",
+          "excerpt": "搭配细嫩鸡肉和鲜美雪菜笋丝"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.starbucks-hazelnut-flavor",
+      "domain": "food_and_allergens",
+      "subtopic": "allergen_information",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克榛果风味拿铁能确认含榛子吗？",
+      "title_en": "Starbucks China · Does hazelnut flavor mean actual hazelnuts?",
+      "summary_zh": "产品页明确写了牛奶和榛果风味，未交代风味原料是否来自榛子。需要避开坚果时，把风味原料和奶分开问。",
+      "summary_en": "The China description names milk and hazelnut flavor. It does not establish whether the flavoring comes from hazelnuts. Check the flavoring separately from the milk.",
+      "applicability": {
+        "who": "需核实坚果来源的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "中国大陆 · 仅限所引版本，点单前核对当店同名产品及当日供应"
+        ],
+        "limitations": [
+          "“风味”两字无法证明含或不含真实坚果。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。",
+          "中国大陆官网介绍的产品不保证所有门店都有供应。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“能看一下榛果风味原料的标签吗？里面有没有榛子或其他坚果？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “May I see the flavoring label? Does it contain hazelnuts or any other nuts?”",
+        "Show staff in Chinese: \"能看一下榛果风味原料的标签吗？里面有没有榛子或其他坚果？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "“风味”两字无法证明含或不含真实坚果。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "中国大陆 · 星巴克中国",
+        "reference_type": "brand_description",
+        "listed_components_zh": [
+          "牛奶",
+          "浓缩咖啡",
+          "榛果风味"
+        ],
+        "confirm_before_order_zh": [
+          "风味原料来源",
+          "坚果提示"
+        ],
+        "show_staff_zh": "能看一下榛果风味原料的标签吗？里面有没有榛子或其他坚果？",
+        "staff_question_en": "May I see the flavoring label? Does it contain hazelnuts or any other nuts?"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/beverages/espresso/hazelnut-flavored-latte/",
+          "publisher": "星巴克中国",
+          "tier": "S1",
+          "excerpt": "榛果风味与醇厚的浓缩咖啡相得益彰，融合在蒸煮牛奶中"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.starbucks-berry-yoghurt",
+      "domain": "food_and_allergens",
+      "subtopic": "allergen_information",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克混合莓果酸奶的谷物里有巴旦木",
+      "title_en": "Starbucks China · Almonds in the mixed berry yogurt topping",
+      "summary_zh": "这款谷物组合希腊式风味酸奶以生牛乳发酵，谷物部分列出巴旦木、燕麦、南瓜籽和蔓越莓。先看整份包装再决定。",
+      "summary_en": "The mixed berry Greek-style yogurt uses cow’s milk. The grain mix includes almonds, oats, pumpkin seeds and cranberries. Check the packaging for both parts.",
+      "applicability": {
+        "who": "需核对坚果或乳品的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "中国大陆 · 仅限所引版本，点单前核对当店同名产品及当日供应"
+        ],
+        "limitations": [
+          "产品页没有说明两部分是否独立包装或分线制作。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。",
+          "中国大陆官网介绍的产品不保证所有门店都有供应。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“谷物包和酸奶分开装吗？能看一下两部分的配料和过敏提示吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Is the grain mix packed separately? May I see the ingredients and allergen statements for both parts?”",
+        "Show staff in Chinese: \"谷物包和酸奶分开装吗？能看一下两部分的配料和过敏提示吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "产品页没有说明两部分是否独立包装或分线制作。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "中国大陆 · 星巴克中国",
+        "reference_type": "brand_description",
+        "listed_components_zh": [
+          "生牛乳",
+          "巴旦木",
+          "燕麦",
+          "南瓜籽",
+          "蔓越莓"
+        ],
+        "confirm_before_order_zh": [
+          "包装方式",
+          "两部分标签"
+        ],
+        "show_staff_zh": "谷物包和酸奶分开装吗？能看一下两部分的配料和过敏提示吗？",
+        "staff_question_en": "Is the grain mix packed separately? May I see the ingredients and allergen statements for both parts?"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/food/yoghurt/greek-flavored-yoghurt-mixed-berry/",
+          "publisher": "星巴克中国",
+          "tier": "S1",
+          "excerpt": "谷物组合含燕麦、巴旦木、蔓越莓和南瓜籽；酸奶使用生牛乳。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.starbucks-shrimp-wrap",
+      "domain": "food_and_allergens",
+      "subtopic": "brand_menu",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "上海星巴克的炒蛋菌菇虾仁卷还放了培根",
+      "title_en": "Shanghai Starbucks · Bacon in the egg, mushroom and shrimp wrap",
+      "summary_zh": "官网将这款卷限定于江苏、浙江、上海门店。除了菜名中的炒蛋、菌菇和虾仁，配料描述还提到培根，未说明肉源。",
+      "summary_en": "The China page limits this wrap to Jiangsu, Zhejiang and Shanghai. It lists bacon alongside egg, mushrooms and shrimp without specifying the meat used for the bacon.",
+      "applicability": {
+        "who": "吃虾但避开某类肉食的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "官网限定江苏、浙江、上海门店，本条聚焦上海，需核对当日供应"
+        ],
+        "limitations": [
+          "江浙沪限定不代表上海各店当日都有货。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“这个虾仁卷的培根是什么肉做的？馅料已经拌好了吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “What meat is the bacon in this shrimp wrap made from? Is the filling already mixed?”",
+        "Show staff in Chinese: \"这个虾仁卷的培根是什么肉做的？馅料已经拌好了吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "江浙沪限定不代表上海各店当日都有货。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "上海 · 星巴克中国",
+        "reference_type": "regional_or_venue_menu",
+        "listed_components_zh": [
+          "炒蛋",
+          "菌菇",
+          "虾仁",
+          "培根"
+        ],
+        "confirm_before_order_zh": [
+          "培根肉源",
+          "预拌状态"
+        ],
+        "show_staff_zh": "这个虾仁卷的培根是什么肉做的？馅料已经拌好了吗？",
+        "staff_question_en": "What meat is the bacon in this shrimp wrap made from? Is the filling already mixed?"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/food/sandwich/eggs-mushroom-shrimp-wrap/",
+          "publisher": "星巴克中国",
+          "tier": "S1",
+          "excerpt": "嫩滑炒蛋以及秘制培根，搭配混合菌菇并点缀南美虾仁；仅江浙沪门店"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.starbucks-turkey-muffin",
+      "domain": "food_and_allergens",
+      "subtopic": "brand_menu",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "星巴克火鸡培根英式麦芬里的“蛋白饼”",
+      "title_en": "Starbucks China · Egg white in the turkey bacon English muffin",
+      "summary_zh": "这款全麦麦芬的夹层有火鸡培根、白车达芝士和蛋白饼。需要避开鸡蛋时，蛋白饼也要纳入核对。",
+      "summary_en": "The whole-wheat muffin comes with turkey bacon, white cheddar and an egg-white patty. Account for the egg white even if no yolk is visible.",
+      "applicability": {
+        "who": "避开蛋类或核对面包配方的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "中国大陆 · 仅限所引版本，点单前核对当店同名产品及当日供应"
+        ],
+        "limitations": [
+          "官网没有列出面包和所有夹料的完整配方。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。",
+          "中国大陆官网介绍的产品不保证所有门店都有供应。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“除了蛋白饼，麦芬面包和其他夹料也用蛋了吗？可以看原包装吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Apart from the egg-white patty, do the muffin or other fillings use egg? May I see the original package?”",
+        "Show staff in Chinese: \"除了蛋白饼，麦芬面包和其他夹料也用蛋了吗？可以看原包装吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "官网没有列出面包和所有夹料的完整配方。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "中国大陆 · 星巴克中国",
+        "reference_type": "brand_description",
+        "listed_components_zh": [
+          "全麦面粉",
+          "火鸡培根",
+          "白车达芝士",
+          "蛋白饼"
+        ],
+        "confirm_before_order_zh": [
+          "面包用蛋",
+          "其他夹料用蛋"
+        ],
+        "show_staff_zh": "除了蛋白饼，麦芬面包和其他夹料也用蛋了吗？可以看原包装吗？",
+        "staff_question_en": "Apart from the egg-white patty, do the muffin or other fillings use egg? May I see the original package?"
+      },
+      "sources": [
+        {
+          "url": "https://www.starbucks.com.cn/menu/food/sandwich/turkey-bacon-english-muffin/",
+          "publisher": "星巴克中国",
+          "tier": "S1",
+          "excerpt": "全麦面粉、火鸡培根肉、白车达芝士和纯蛋白饼"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.ikea-plant-ball-sides",
+      "domain": "food_and_allergens",
+      "subtopic": "vegetarian_ordering",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "宜家素肉丸配土豆泥和酱，整盘都纯素吗？",
+      "title_en": "IKEA China · Do the plant balls and sides have the same vegan status?",
+      "summary_zh": "宜家说明这款素肉丸本身不含动物性成分，原料包括豌豆蛋白、燕麦、马铃薯和苹果。餐厅搭配示例另列土豆泥和奶油沙司调味粉，整盘需分项确认。",
+      "summary_en": "IKEA describes the plant balls themselves as free of animal ingredients and names pea protein, oats, potatoes and apples. Check the mashed potatoes and cream sauce in its serving suggestion separately.",
+      "applicability": {
+        "who": "在宜家餐厅点纯素餐的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "中国大陆 · 仅限所引版本，点单前核对当店同名产品及当日供应"
+        ],
+        "limitations": [
+          "官网对丸子的说明不涵盖所有配菜、酱料或各店供应。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。",
+          "中国大陆官网介绍的产品不保证所有门店都有供应。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“我吃纯素。这是植物蛋白素肉丸吗？土豆泥和酱里有奶、黄油或肉汤吗？可以分开上吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “I eat vegan food. Are these the plant balls? Do the mash or sauce contain milk, butter or meat stock? Can you serve them separately?”",
+        "Show staff in Chinese: \"我吃纯素。这是植物蛋白素肉丸吗？土豆泥和酱里有奶、黄油或肉汤吗？可以分开上吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "官网对丸子的说明不涵盖所有配菜、酱料或各店供应。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "中国大陆 · 宜家中国",
+        "reference_type": "brand_description",
+        "listed_components_zh": [
+          "豌豆蛋白",
+          "燕麦",
+          "马铃薯",
+          "苹果"
+        ],
+        "confirm_before_order_zh": [
+          "丸子品种",
+          "土豆泥用奶",
+          "酱料用汤"
+        ],
+        "show_staff_zh": "我吃纯素。这是植物蛋白素肉丸吗？土豆泥和酱里有奶、黄油或肉汤吗？可以分开上吗？",
+        "staff_question_en": "I eat vegan food. Are these the plant balls? Do the mash or sauce contain milk, butter or meat stock? Can you serve them separately?"
+      },
+      "sources": [
+        {
+          "url": "https://www.ikea.cn/cn/zh/this-is-ikea/sustainable-everyday/mei2-you3-rou4-de-rou4-wan2-pub879b8290",
+          "publisher": "宜家中国",
+          "tier": "S1",
+          "excerpt": "素肉丸不包含任何动物性成分；餐厅搭配举例包括土豆泥、奶油沙司调味粉。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.man-ho-pea-shoots",
+      "domain": "food_and_allergens",
+      "subtopic": "vegetarian_ordering",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京 Man Ho 餐厅的素菜栏有咸蛋豆苗",
+      "title_en": "Man Ho at JW Marriott Hotel Beijing Central · Salted egg in the vegetarian section",
+      "summary_zh": "这份英文菜单的素菜栏列有咸蛋白和咸蛋黄煮豆苗。同栏另有蒜炒蔬菜，吃纯素时可先问炒菜用油和用汤。",
+      "summary_en": "The English vegetarian section includes pea shoots cooked with both salted egg white and yolk. It also lists garlic vegetables. Ask about the oil and stock before choosing those.",
+      "applicability": {
+        "who": "在这家酒店中餐厅找纯素菜的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "北京 · 仅限 JW Marriott Hotel Beijing Central 的 Man Ho 英文菜单，点单前核实当日版本"
+        ],
+        "limitations": [
+          "英文素菜分类不能用作纯素认证。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“我不吃蛋奶和肉汤。蒜炒蔬菜能只用植物油、不加高汤吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “I avoid eggs, dairy and meat stock. Can you cook the garlic vegetables with vegetable oil only and no stock?”",
+        "Show staff in Chinese: \"我不吃蛋奶和肉汤。蒜炒蔬菜能只用植物油、不加高汤吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "英文素菜分类不能用作纯素认证。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "北京 · JW Marriott Hotel Beijing Central · Man Ho",
+        "reference_type": "regional_or_venue_menu",
+        "listed_components_zh": [
+          "豆苗",
+          "咸蛋白",
+          "咸蛋黄"
+        ],
+        "confirm_before_order_zh": [
+          "炒菜用油",
+          "汤底",
+          "蛋奶"
+        ],
+        "show_staff_zh": "我不吃蛋奶和肉汤。蒜炒蔬菜能只用植物油、不加高汤吗？",
+        "staff_question_en": "I avoid eggs, dairy and meat stock. Can you cook the garlic vegetables with vegetable oil only and no stock?"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/content/dam/marriott-digital/jw/greater-china/hws/b/bjsjc/en_us/document/assets/jw-bjsjc-bjsjc-manho-menu-en-42026.pdf",
+          "publisher": "JW Marriott Hotel Beijing Central · Man Ho",
+          "tier": "S1",
+          "excerpt": "p. 9 · Vegetarian Dish / Poached pea sprout with salty egg white and yolk"
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/bjsjc-jw-marriott-hotel-beijing-central/dining/",
+          "publisher": "JW Marriott Hotel Beijing Central",
+          "tier": "S1",
+          "excerpt": "Man Ho 餐厅页面列明酒店及餐厅名称，并链接到该英文菜单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.man-ho-cashew-chicken",
+      "domain": "food_and_allergens",
+      "subtopic": "allergen_information",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京 Man Ho 餐厅的辣汁鸡丁用哪种坚果？",
+      "title_en": "Man Ho at JW Marriott Hotel Beijing Central · Cashews in the spicy diced chicken",
+      "summary_zh": "该店英文菜单明确列出腰果、洋葱和辣酱，并要求有食物过敏顾虑的客人在点单前告知服务员。辣酱的完整配料仍需问厨房。",
+      "summary_en": "The menu lists cashews, onion and spicy sauce with the diced chicken. It asks guests with food allergy concerns to notify the server before ordering. Check the sauce separately.",
+      "applicability": {
+        "who": "需避开腰果的食物过敏者",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "北京 · 仅限 JW Marriott Hotel Beijing Central 的 Man Ho 英文菜单，点单前核实当日版本"
+        ],
+        "limitations": [
+          "挑掉腰果不能排除交叉接触。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“我对腰果过敏。能在下单前请厨房查一下其他菜的酱料和共用炒锅情况吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “I am allergic to cashews. Before I order, could the kitchen check the sauces and shared woks for other dishes?”",
+        "Show staff in Chinese: \"我对腰果过敏。能在下单前请厨房查一下其他菜的酱料和共用炒锅情况吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "挑掉腰果不能排除交叉接触。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "北京 · JW Marriott Hotel Beijing Central · Man Ho",
+        "reference_type": "regional_or_venue_menu",
+        "listed_components_zh": [
+          "鸡丁",
+          "腰果",
+          "洋葱",
+          "辣酱"
+        ],
+        "confirm_before_order_zh": [
+          "其他菜酱料",
+          "共用炒锅"
+        ],
+        "show_staff_zh": "我对腰果过敏。能在下单前请厨房查一下其他菜的酱料和共用炒锅情况吗？",
+        "staff_question_en": "I am allergic to cashews. Before I order, could the kitchen check the sauces and shared woks for other dishes?"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/content/dam/marriott-digital/jw/greater-china/hws/b/bjsjc/en_us/document/assets/jw-bjsjc-bjsjc-manho-menu-en-42026.pdf",
+          "publisher": "JW Marriott Hotel Beijing Central · Man Ho",
+          "tier": "S1",
+          "excerpt": "p. 8 · Wok-fried diced chicken with cashew nuts, onion and spicy sauce. If you have any concerns regarding food allergies, please alert your server prior to ordering."
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/bjsjc-jw-marriott-hotel-beijing-central/dining/",
+          "publisher": "JW Marriott Hotel Beijing Central",
+          "tier": "S1",
+          "excerpt": "Man Ho 餐厅页面列明酒店及餐厅名称，并链接到该英文菜单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.man-ho-fried-rice",
+      "domain": "food_and_allergens",
+      "subtopic": "brand_menu",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "北京 Man Ho 餐厅两款炒饭的海鲜有何不同？",
+      "title_en": "Man Ho at JW Marriott Hotel Beijing Central · Comparing two seafood fried rice dishes",
+      "summary_zh": "一款用蛋白、干贝和海胆，另一款招牌炒饭配虾、腊肠和鲍汁。避开虾时仍要说明是否也避开贝类、海胆和海鲜调味汁。",
+      "summary_en": "One fried rice lists egg white, dried scallop and sea urchin. The signature rice lists shrimp, preserved sausage and abalone sauce. Specify separately which seafood and sauces you avoid.",
+      "applicability": {
+        "who": "需区分虾、贝类及海鲜酱汁的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "北京 · 仅限 JW Marriott Hotel Beijing Central 的 Man Ho 英文菜单，点单前核实当日版本"
+        ],
+        "limitations": [
+          "菜单还列有白米饭，但未注明煮饭用汤或用水。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“请帮我核对这两款炒饭的海鲜和酱汁。白米饭是单独用水煮的吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Could you check the seafood and sauces in both fried rice dishes? Is the steamed rice cooked separately in water?”",
+        "Show staff in Chinese: \"请帮我核对这两款炒饭的海鲜和酱汁。白米饭是单独用水煮的吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "菜单还列有白米饭，但未注明煮饭用汤或用水。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "北京 · JW Marriott Hotel Beijing Central · Man Ho",
+        "reference_type": "regional_or_venue_menu",
+        "listed_components_zh": [
+          "蛋白炒饭配干贝和海胆",
+          "招牌炒饭配虾和腊肠及鲍汁"
+        ],
+        "confirm_before_order_zh": [
+          "酱汁成分",
+          "米饭做法"
+        ],
+        "show_staff_zh": "请帮我核对这两款炒饭的海鲜和酱汁。白米饭是单独用水煮的吗？",
+        "staff_question_en": "Could you check the seafood and sauces in both fried rice dishes? Is the steamed rice cooked separately in water?"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/content/dam/marriott-digital/jw/greater-china/hws/b/bjsjc/en_us/document/assets/jw-bjsjc-bjsjc-manho-menu-en-42026.pdf",
+          "publisher": "JW Marriott Hotel Beijing Central · Man Ho",
+          "tier": "S1",
+          "excerpt": "p. 10 · Fried rice with egg white, dried scallop and sea urchin / Chef signature fried rice with shrimp, preserved sausage and abalone sauce"
+        },
+        {
+          "url": "https://www.marriott.com/en-us/hotels/bjsjc-jw-marriott-hotel-beijing-central/dining/",
+          "publisher": "JW Marriott Hotel Beijing Central",
+          "tier": "S1",
+          "excerpt": "Man Ho 餐厅页面列明酒店及餐厅名称，并链接到该英文菜单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.beijing-chaogan",
+      "domain": "food_and_allergens",
+      "subtopic": "local_dish",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京炒肝只有肝吗？",
+      "title_en": "Beijing · What else is in chaogan besides liver?",
+      "summary_zh": "北京官方介绍的炒肝用猪肝和猪大肠，加蒜、勾芡。即使英文菜名只译出肝，也要核对肠和汤。",
+      "summary_en": "The city guide describes chaogan as a thickened dish of pork liver and large intestine seasoned with garlic. A translation that only mentions liver leaves out the intestine.",
+      "applicability": {
+        "who": "能吃肝但不吃肠的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "北京 · 当地官方资料所述做法，其他餐厅需另核配方"
+        ],
+        "limitations": [
+          "介绍的是一种传统做法，各店下料不同。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“你们的炒肝里有猪大肠吗？肝和肠在同一锅汤里煮吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Does your chaogan contain pork intestine? Are the liver and intestine cooked in the same broth?”",
+        "Show staff in Chinese: \"你们的炒肝里有猪大肠吗？肝和肠在同一锅汤里煮吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "介绍的是一种传统做法，各店下料不同。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "北京 · 北京市政府门户网站日文版",
+        "reference_type": "regional_example",
+        "listed_components_zh": [
+          "猪肝",
+          "猪大肠",
+          "蒜"
+        ],
+        "confirm_before_order_zh": [
+          "内脏种类",
+          "共煮情况"
+        ],
+        "show_staff_zh": "你们的炒肝里有猪大肠吗？肝和肠在同一锅汤里煮吗？",
+        "staff_question_en": "Does your chaogan contain pork intestine? Are the liver and intestine cooked in the same broth?"
+      },
+      "sources": [
+        {
+          "url": "https://japanese.beijing.gov.cn/travellinginbeijing/dining/202007/t20200727_1962188.html",
+          "publisher": "北京市政府门户网站日文版",
+          "tier": "S1",
+          "excerpt": "豚の肝臓、大腸などを主な材料とし、ニンニクを味付けとして"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.beijing-luzhu",
+      "domain": "food_and_allergens",
+      "subtopic": "local_dish",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京卤煮火烧只点豆腐和火烧可以吃素吗？",
+      "title_en": "Beijing · Is the tofu in luzhu huoshao vegetarian?",
+      "summary_zh": "北京市英文介绍把豆腐、猪肉、猪肺、猪肠和猪肝列在同一道卤煮里。只挑豆腐或火烧前，先核对卤汤和浸泡方式。",
+      "summary_en": "The city guide lists tofu in the same stew as pork, lung, intestines and liver. If you want just the tofu or flatbread, ask what broth it has been sitting in.",
+      "applicability": {
+        "who": "吃素或不吃猪肉的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "北京 · 当地官方资料所述做法，其他餐厅需另核配方"
+        ],
+        "limitations": [
+          "未核实店家是否备有未入卤的豆腐或火烧。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“豆腐和火烧已经泡过肉卤了吗？有没有单独做、没接触肉汤的？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Have the tofu and flatbread already been soaked in the meat broth? Do you have any made separately without it?”",
+        "Show staff in Chinese: \"豆腐和火烧已经泡过肉卤了吗？有没有单独做、没接触肉汤的？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "未核实店家是否备有未入卤的豆腐或火烧。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "北京 · 北京市政府门户网站英文版",
+        "reference_type": "regional_example",
+        "listed_components_zh": [
+          "豆腐",
+          "猪肉",
+          "猪肺",
+          "猪肠",
+          "猪肝"
+        ],
+        "confirm_before_order_zh": [
+          "卤汤来源",
+          "浸泡环节"
+        ],
+        "show_staff_zh": "豆腐和火烧已经泡过肉卤了吗？有没有单独做、没接触肉汤的？",
+        "staff_question_en": "Have the tofu and flatbread already been soaked in the meat broth? Do you have any made separately without it?"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/travellinginbeijing/dining/202012/t20201215_2164562.html",
+          "publisher": "北京市政府门户网站英文版",
+          "tier": "S1",
+          "excerpt": "The main ingredients are pork, pork lung, pork intestines, pork liver, tofu"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.shanghai-kaiyang",
+      "domain": "food_and_allergens",
+      "subtopic": "local_dish",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海葱油拌面里的“开洋”是什么？",
+      "title_en": "Shanghai · What does kaiyang mean on a noodle menu?",
+      "summary_zh": "开洋就是虾干。上海市英文指南介绍的葱油拌面用葱油和酱油，有些店另加开洋。点单时连熬油的原料一起问。",
+      "summary_en": "Kaiyang means dried shrimp. The Shanghai guide describes noodles tossed with scallion oil and soy sauce. Some shops add dried shrimp. Ask how the oil itself is made.",
+      "applicability": {
+        "who": "避开虾或想点素面的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "上海 · 当地官方资料所述做法，其他餐厅需另核配方"
+        ],
+        "limitations": [
+          "官方仅说明部分店加虾干，未说明每家油料配方。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“这碗加开洋吗？熬葱油或调酱汁时也用过虾米吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Does this bowl come with dried shrimp? Were any used to make the scallion oil or sauce?”",
+        "Show staff in Chinese: \"这碗加开洋吗？熬葱油或调酱汁时也用过虾米吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "官方仅说明部分店加虾干，未说明每家油料配方。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "上海 · 上海市政府英文网站",
+        "reference_type": "regional_example",
+        "listed_components_zh": [
+          "葱油",
+          "酱油",
+          "部分店另加开洋（虾干）"
+        ],
+        "confirm_before_order_zh": [
+          "开洋浇头",
+          "葱油和酱汁用虾"
+        ],
+        "show_staff_zh": "这碗加开洋吗？熬葱油或调酱汁时也用过虾米吗？",
+        "staff_question_en": "Does this bowl come with dried shrimp? Were any used to make the scallion oil or sauce?"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-ShanghaiMust-Eat/20261211/c31f2e3d41fb4680ba24ef6cfd814de8.html",
+          "publisher": "上海市政府英文网站",
+          "tier": "S1",
+          "excerpt": "Some establishments add extra toppings like dried shrimp (开洋, kāi yáng)."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.shanghai-shengjian-aspic",
+      "domain": "food_and_allergens",
+      "subtopic": "local_dish",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海“清水生煎”是素馅吗？",
+      "title_en": "Shanghai · Does qingshui shengjian mean a meatless bun?",
+      "summary_zh": "上海市指南区分两种生煎。浑水生煎在猪肉馅里加猪皮冻，清水生煎省去皮冻，汁水来自肉馅。清水指做法。",
+      "summary_en": "The city guide describes hunshui buns with pork and pork-skin jelly. Qingshui buns omit the added jelly and get their juices from the meat. Both examples have meat fillings.",
+      "applicability": {
+        "who": "想避开猪肉或动物皮冻的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "上海 · 当地官方资料所述做法，其他餐厅需另核配方"
+        ],
+        "limitations": [
+          "两种传统做法不涵盖所有新式口味。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“这个生煎是什么馅？有没有猪肉、猪皮冻或肉汤？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “What is in this bun? Does it contain pork, pork-skin jelly or meat stock?”",
+        "Show staff in Chinese: \"这个生煎是什么馅？有没有猪肉、猪皮冻或肉汤？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "两种传统做法不涵盖所有新式口味。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "上海 · 上海市政府英文网站",
+        "reference_type": "regional_example",
+        "listed_components_zh": [
+          "浑水生煎含猪肉和猪皮冻",
+          "清水生煎用肉馅本身的汁水"
+        ],
+        "confirm_before_order_zh": [
+          "肉馅种类",
+          "皮冻来源"
+        ],
+        "show_staff_zh": "这个生煎是什么馅？有没有猪肉、猪皮冻或肉汤？",
+        "staff_question_en": "What is in this bun? Does it contain pork, pork-skin jelly or meat stock?"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-ShanghaiMust-Eat/20261211/01459f426c304dbe816ec68e4169ad98.html",
+          "publisher": "上海市政府英文网站",
+          "tier": "S1",
+          "excerpt": "Hunshui uses pork and pork-skin aspic. Qingshui skips added aspic and relies on meat juices."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.guangzhou-yinji-roll",
+      "domain": "food_and_allergens",
+      "subtopic": "local_dish",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州银记肠粉的米浆、内馅和豉油要分开问",
+      "title_en": "Guangzhou · Checking the rice sheet, filling and sauce at Yinji",
+      "summary_zh": "荔湾区介绍银记布拉肠粉用米磨浆，搭配馅料蒸制，再加秘制豉油。避开小麦时还需核对米浆添加物及豉油标签。",
+      "summary_en": "The district describes Yinji rice rolls made with ground rice batter, steamed with fillings and served with a special soy sauce. If avoiding wheat, check the batter additions and sauce label separately.",
+      "applicability": {
+        "who": "需核对小麦成分的早茶顾客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "广州 · 当地官方资料所述做法，其他餐厅需另核配方"
+        ],
+        "limitations": [
+          "米浆说明不能证明整份无麸质，分店用料待核。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“米浆里另加了什么粉？能看一下豉油有没有小麦吗？可以先不淋汁吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “What other flour or starch goes into the batter? Can you check the soy sauce for wheat and leave it off for now?”",
+        "Show staff in Chinese: \"米浆里另加了什么粉？能看一下豉油有没有小麦吗？可以先不淋汁吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "米浆说明不能证明整份无麸质，分店用料待核。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "广州 · 广州市荔湾区文化广电旅游体育局",
+        "reference_type": "regional_example",
+        "listed_components_zh": [
+          "米浆",
+          "馅料",
+          "秘制豉油"
+        ],
+        "confirm_before_order_zh": [
+          "米浆添加物",
+          "豉油用麦",
+          "馅料"
+        ],
+        "show_staff_zh": "米浆里另加了什么粉？能看一下豉油有没有小麦吗？可以先不淋汁吗？",
+        "staff_question_en": "What other flour or starch goes into the batter? Can you check the soy sauce for wheat and leave it off for now?"
+      },
+      "sources": [
+        {
+          "url": "https://www.lw.gov.cn/zjlw/lwdt/szlw/content/post_9142088.html",
+          "publisher": "广州市荔湾区文化广电旅游体育局",
+          "tier": "S1",
+          "excerpt": "专用肠粉米磨浆，配以馅料，即点即蒸，另加秘制豉油。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.guangzhou-ginger-curd",
+      "domain": "food_and_allergens",
+      "subtopic": "local_dish",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州沙湾的姜埋奶和姜撞奶有什么区别？",
+      "title_en": "Guangzhou · Two Shawan names for ginger milk curd",
+      "summary_zh": "沙湾把凝结叫作“埋”。当地的姜埋奶就是姜撞奶，主要原料为姜汁和牛奶。想点不含乳品的糖水时要换品种再问。",
+      "summary_en": "In Shawan, jiang mai nai is another name for jiang zhuang nai, a dessert made with ginger juice and milk. If avoiding dairy, ask about a different dessert.",
+      "applicability": {
+        "who": "不喝牛奶或吃纯素的甜品顾客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "广州 · 当地官方资料所述做法，其他餐厅需另核配方"
+        ],
+        "limitations": [
+          "地名文化介绍仅说明主要原料，未列完整甜品配方。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“姜埋奶是用牛奶做的吧？还有哪款糖水连底料和配料都不用乳制品？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Is this ginger curd made with milk? Which other dessert has no dairy in either its base or toppings?”",
+        "Show staff in Chinese: \"姜埋奶是用牛奶做的吧？还有哪款糖水连底料和配料都不用乳制品？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "地名文化介绍仅说明主要原料，未列完整甜品配方。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "广州 · 广州市民政局",
+        "reference_type": "regional_example",
+        "listed_components_zh": [
+          "姜汁",
+          "牛奶"
+        ],
+        "confirm_before_order_zh": [
+          "其他糖水底料",
+          "配料用乳"
+        ],
+        "show_staff_zh": "姜埋奶是用牛奶做的吧？还有哪款糖水连底料和配料都不用乳制品？",
+        "staff_question_en": "Is this ginger curd made with milk? Which other dessert has no dairy in either its base or toppings?"
+      },
+      "sources": [
+        {
+          "url": "https://mzj.gz.gov.cn/zt/2025/gzxcdmzdd/content/post_10288830.html",
+          "publisher": "广州市民政局",
+          "tier": "S1",
+          "excerpt": "姜撞奶以姜汁和牛奶为主要原料，在沙湾也叫“姜埋奶”。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.shenzhen-xiasha-basin",
+      "domain": "food_and_allergens",
+      "subtopic": "local_dish",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳下沙大盆菜最底层的萝卜能单独当素菜吗？",
+      "title_en": "Shenzhen · Radish beneath the meat and seafood in Xiasha basin dishes",
+      "summary_zh": "下沙大盆菜的传统做法把萝卜铺底，多道菜逐层叠放，同盆有鱿鱼、蚝和鸭肉，辅料还包括蚝油。需要素菜时，在装盆前问能否另做。",
+      "summary_en": "In the Xiasha banquet tradition, radish forms the bottom layer beneath other dishes. Squid, oysters, duck and oyster sauce feature in the preparation. Ask for a separate vegetable dish before assembly.",
+      "applicability": {
+        "who": "同桌聚餐的素食旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "深圳 · 当地官方资料所述做法，其他餐厅需另核配方"
+        ],
+        "limitations": [
+          "分层盛放无法隔开汁水，各宴席配料可能不同。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“能另外做一盘萝卜，不加蚝油、肉汤，也不放进大盆里吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Can you prepare radish separately without oyster sauce or meat stock and keep it out of the shared basin?”",
+        "Show staff in Chinese: \"能另外做一盘萝卜，不加蚝油、肉汤，也不放进大盆里吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "分层盛放无法隔开汁水，各宴席配料可能不同。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "深圳 · 深圳市文化广电旅游体育局",
+        "reference_type": "regional_example",
+        "listed_components_zh": [
+          "萝卜",
+          "鱿鱼",
+          "蚝",
+          "鸭肉",
+          "蚝油"
+        ],
+        "confirm_before_order_zh": [
+          "装盆前分餐",
+          "调味汁"
+        ],
+        "show_staff_zh": "能另外做一盘萝卜，不加蚝油、肉汤，也不放进大盆里吗？",
+        "staff_question_en": "Can you prepare radish separately without oyster sauce or meat stock and keep it out of the shared basin?"
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/cn/zjsz/szfy/intangible_items/gdsj/content/post_8055657.html",
+          "publisher": "深圳市文化广电旅游体育局",
+          "tier": "S1",
+          "excerpt": "下沙大盆菜以萝卜铺底，主料包括鱿鱼、蚝、鸭肉，辅料有蚝油。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.shenzhen-dameisha-chaguo",
+      "domain": "food_and_allergens",
+      "subtopic": "local_dish",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳大梅沙的无馅咸茶果也会用花生吗？",
+      "title_en": "Shenzhen · Peanuts in unfilled savory Hakka rice cakes",
+      "summary_zh": "大梅沙一次传统茶果制作活动中，甜味茶果包花生椰丝馅，咸味茶果没有馅，却把花生碎加进面团。询问时把皮和馅分开。",
+      "summary_en": "At a Dameisha community demonstration, the sweet rice cakes had peanut and coconut filling. The unfilled savory ones had crushed peanuts mixed into the dough. Ask about both layers.",
+      "applicability": {
+        "who": "需避开花生的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "深圳 · 当地官方资料所述做法，其他餐厅需另核配方"
+        ],
+        "limitations": [
+          "仅指该次社区示范，不能推断所有茶果都含花生。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“请问这批咸茶果的粉团有没有拌花生碎？甜咸两种用同一套工具吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Does this batch of savory cakes have crushed peanuts mixed into the dough? Do you use the same tools for both kinds?”",
+        "Show staff in Chinese: \"请问这批咸茶果的粉团有没有拌花生碎？甜咸两种用同一套工具吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "仅指该次社区示范，不能推断所有茶果都含花生。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "深圳 · 深圳市盐田区梅沙街道办事处",
+        "reference_type": "regional_example",
+        "listed_components_zh": [
+          "甜茶果用花生椰丝馅",
+          "咸茶果面团加花生碎"
+        ],
+        "confirm_before_order_zh": [
+          "粉团配料",
+          "工具共用"
+        ],
+        "show_staff_zh": "请问这批咸茶果的粉团有没有拌花生碎？甜咸两种用同一套工具吗？",
+        "staff_question_en": "Does this batch of savory cakes have crushed peanuts mixed into the dough? Do you use the same tools for both kinds?"
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/mpost_10529070.html",
+          "publisher": "深圳市盐田区梅沙街道办事处",
+          "tier": "S1",
+          "excerpt": "咸味无内馅的面团加入花生碎，甜味粄用花生椰丝馅。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.chengdu-zhong-dumplings",
+      "domain": "food_and_allergens",
+      "subtopic": "local_dish",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都钟水饺换成清汤会换掉猪肉馅吗？",
+      "title_en": "Chengdu · Does ordering Zhong dumplings in clear soup change the pork filling?",
+      "summary_zh": "商务部老字号资料介绍的钟水饺用猪肉馅，有红油和清汤两种代表吃法。清汤描述汤的做法，选它仍要核对馅料。",
+      "summary_en": "The heritage profile describes pork-filled Zhong dumplings served with chili oil or in clear soup. Switching the serving style alone does not establish a different filling.",
+      "applicability": {
+        "who": "避开猪肉或在找素饺子的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "成都 · 当地官方资料所述做法，其他餐厅需另核配方"
+        ],
+        "limitations": [
+          "仅限老字号所述工艺，其他品牌或新品另问。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“清汤和红油水饺用一样的猪肉馅吗？有单独的素馅和素汤吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Do the clear-soup and chili-oil dumplings have the same pork filling? Do you have vegetarian filling and broth prepared separately?”",
+        "Show staff in Chinese: \"清汤和红油水饺用一样的猪肉馅吗？有单独的素馅和素汤吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "仅限老字号所述工艺，其他品牌或新品另问。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "成都 · 商务部老字号数字博物馆",
+        "reference_type": "regional_example",
+        "listed_components_zh": [
+          "猪肉馅",
+          "红油或清汤"
+        ],
+        "confirm_before_order_zh": [
+          "饺子馅",
+          "清汤原料"
+        ],
+        "show_staff_zh": "清汤和红油水饺用一样的猪肉馅吗？有单独的素馅和素汤吗？",
+        "staff_question_en": "Do the clear-soup and chili-oil dumplings have the same pork filling? Do you have vegetarian filling and broth prepared separately?"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/8cf137a439d24c3a8ed22112e6243665",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "钟水饺传统做法以猪肉制馅，代表品类有红油水饺和清汤水饺。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.chengdu-lai-tangyuan",
+      "domain": "food_and_allergens",
+      "subtopic": "local_dish",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都赖汤圆的糯米皮里面还有什么？",
+      "title_en": "Chengdu · Lard and flour inside Lai glutinous rice balls",
+      "summary_zh": "赖汤圆传统制馅工序写有黑芝麻、面粉、糖和熟猪油。即使外皮用米浆制成，避开猪油或小麦时也要查馅心。",
+      "summary_en": "The traditional Lai filling method names black sesame, flour, sugar and cooked lard. The rice dough only describes the outside. If avoiding pork fat or wheat, check the filling too.",
+      "applicability": {
+        "who": "需要核对动物油脂或小麦的甜品顾客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "成都 · 当地官方资料所述做法，其他餐厅需另核配方"
+        ],
+        "limitations": [
+          "传统制法中的面粉种类及当批新品配方需另查。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“这批芝麻馅用了猪油吗？加的面粉是哪种粉？蘸碟里还有芝麻酱吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Does this sesame filling use lard? Which flour goes into it? Is there also sesame paste in the dipping dish?”",
+        "Show staff in Chinese: \"这批芝麻馅用了猪油吗？加的面粉是哪种粉？蘸碟里还有芝麻酱吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "传统制法中的面粉种类及当批新品配方需另查。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "成都 · 商务部老字号数字博物馆",
+        "reference_type": "regional_example",
+        "listed_components_zh": [
+          "黑芝麻",
+          "面粉",
+          "白糖",
+          "熟猪油"
+        ],
+        "confirm_before_order_zh": [
+          "馅心油脂",
+          "面粉种类",
+          "蘸碟"
+        ],
+        "show_staff_zh": "这批芝麻馅用了猪油吗？加的面粉是哪种粉？蘸碟里还有芝麻酱吗？",
+        "staff_question_en": "Does this sesame filling use lard? Which flour goes into it? Is there also sesame paste in the dipping dish?"
+      },
+      "sources": [
+        {
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/648dff99528f48218638ae94583ba474",
+          "publisher": "商务部老字号数字博物馆",
+          "tier": "S1",
+          "excerpt": "制馅工序列黑芝麻、面粉、白糖和熟猪油。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.chongqing-xiaomian-base",
+      "domain": "food_and_allergens",
+      "subtopic": "local_dish",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "重庆小面不加辣、不加浇头，碗底还有什么？",
+      "title_en": "Chongqing · What stays in plain noodles without chili or toppings?",
+      "summary_zh": "重庆市政府介绍的小面做法把猪油和熟花生仁列为常用调料。红油辣子和浇头可以不放，另两项仍需在打调料前确认。",
+      "summary_en": "The city description lists lard and cooked peanuts among common seasonings. Chili oil and toppings are optional. Check the bowl seasoning before it is mixed.",
+      "applicability": {
+        "who": "点清淡小面同时需避开猪油或花生的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "重庆 · 当地官方资料所述做法，其他餐厅需另核配方"
+        ],
+        "limitations": [
+          "这里只描述常用做法，不推定每家都使用同一调料。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“请先别打调料。碗底用猪油吗？花生是单放的，还是已经拌在调料里了？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Before you season the bowl, do you use lard? Are peanuts added separately or already mixed into the seasoning?”",
+        "Show staff in Chinese: \"请先别打调料。碗底用猪油吗？花生是单放的，还是已经拌在调料里了？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "这里只描述常用做法，不推定每家都使用同一调料。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "重庆 · 重庆市人民政府门户网站",
+        "reference_type": "regional_example",
+        "listed_components_zh": [
+          "常用猪油",
+          "常用熟花生仁",
+          "红油辣子可选",
+          "浇头可选"
+        ],
+        "confirm_before_order_zh": [
+          "碗底油脂",
+          "预拌花生"
+        ],
+        "show_staff_zh": "请先别打调料。碗底用猪油吗？花生是单放的，还是已经拌在调料里了？",
+        "staff_question_en": "Before you season the bowl, do you use lard? Are peanuts added separately or already mixed into the seasoning?"
+      },
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/ywdt/jrcq/202210/t20221013_11182901.html",
+          "publisher": "重庆市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "常用调料包括猪油、熟花生仁，红油辣子可不加，浇头可选。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    },
+    {
+      "id": "cdx_f.food-and-allergens.chongqing-hechuan-walnut",
+      "domain": "food_and_allergens",
+      "subtopic": "local_dish",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "重庆伴手礼“合川桃片”里的桃指什么？",
+      "title_en": "Chongqing · Look for walnuts in Hechuan taopian",
+      "summary_zh": "重庆地标目录把核桃仁列为合川桃片的核心原料之一，另有糯米、川白糖和蜜玫瑰。选椒盐口味也要核对核桃仁。",
+      "summary_en": "The city product directory names walnut kernels, glutinous rice, sugar and preserved rose as core ingredients in Hechuan taopian. Check the salt-and-pepper version for walnuts too.",
+      "applicability": {
+        "who": "需避开核桃或为他人选购伴手礼的旅客",
+        "when": "点单或扫码付款前",
+        "conditions": [
+          "重庆 · 当地官方资料所述做法，其他餐厅需另核配方"
+        ],
+        "limitations": [
+          "地标目录介绍产品类别，具体口味按原包装核实。",
+          "未核实门店交叉接触情况，未列出的成分仍待确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向店员出示这句话：“这包椒盐桃片也有核桃仁吗？能看一下原包装的配料表和过敏提示吗？”",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。"
+      ],
+      "actionable_steps_en": [
+        "Show staff the Chinese question below. It means “Does this salt-and-pepper pack contain walnuts too? May I see the ingredient list and allergen statement on the original packaging?”",
+        "Show staff in Chinese: \"这包椒盐桃片也有核桃仁吗？能看一下原包装的配料表和过敏提示吗？\"",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "pitfalls_or_warnings": [
+        "地标目录介绍产品类别，具体口味按原包装核实。",
+        "共用器具可能造成交叉接触。涉及过敏请点单前告知店员，无法核实就先不点。",
+        "Shared equipment can lead to cross-contact. Tell staff about allergies before ordering. If they cannot check, skip the item."
+      ],
+      "structured_facts": {
+        "scope_zh": "重庆 · 重庆市知识产权局",
+        "reference_type": "regional_example",
+        "listed_components_zh": [
+          "糯米",
+          "核桃仁",
+          "川白糖",
+          "蜜玫瑰"
+        ],
+        "confirm_before_order_zh": [
+          "当批配料表",
+          "过敏提示"
+        ],
+        "show_staff_zh": "这包椒盐桃片也有核桃仁吗？能看一下原包装的配料表和过敏提示吗？",
+        "staff_question_en": "Does this salt-and-pepper pack contain walnuts too? May I see the ingredient list and allergen statement on the original packaging?"
+      },
+      "sources": [
+        {
+          "url": "https://zscqj.cq.gov.cn/zwfw/bmfw/dlbzfw/cqdbml/202403/t20240313_13035638.html",
+          "publisher": "重庆市知识产权局",
+          "tier": "S1",
+          "excerpt": "合川桃片的核心原料包括糯米、核桃仁、川白糖、蜜玫瑰，有香甜、椒盐等风味。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.listed_components_zh",
+        "applicability.conditions",
+        "sources"
+      ]
+    }
+  ]
+}

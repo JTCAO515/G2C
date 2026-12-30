@@ -1,0 +1,722 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "codex-ext-r2",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_r2.winter_ski_and_outdoor.yanqing-gallery-winter",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "seasonal_closure",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "seasonal",
+      "title_zh": "北京延庆百里山水画廊，哪些站点冬季不开",
+      "title_en": "Winter closures along Yanqing’s Hundred-Mile Landscape Gallery",
+      "summary_zh": "2026 年 11 月 2 日至 2027 年 3 月 31 日，干沟咨询站、朝阳寺、硅化木、乌龙峡谷、滴水壶闭园歇业。冬季包车前逐个核对停靠点。",
+      "summary_en": "From 2 November 2026 through 31 March 2027, the Gangou information point, Chaoyang Temple, Petrified Wood, Wulong Gorge and Dishuihu are closed. Check the stops before booking a car.",
+      "applicability": {
+        "who": "延庆冬季自驾或包车游客",
+        "when": "2026-11-02 至 2027-03-31",
+        "conditions": [
+          "行程涉及公告所列五处"
+        ],
+        "limitations": [
+          "公告没有宣布整条道路封闭，也不能据此认定其他点位开放。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把这五处从计划入园和咨询点中划掉，另核实其余地点。",
+        "「行程里有硅化木和乌龙峡谷，冬季都关了。能改成已确认开放的站点吗？」"
+      ],
+      "actionable_steps_en": [
+        "Remove these five visitor stops from the itinerary and check the others separately.",
+        "“Petrified Wood and Wulong Gorge are closed for winter. Can we switch to stops confirmed open?”"
+      ],
+      "pitfalls_or_warnings": [
+        "公告没有宣布整条道路封闭，也不能据此认定其他点位开放。"
+      ],
+      "structured_facts": {
+        "closed_from": "2026-11-02",
+        "closed_through": "2027-03-31",
+        "closed_sites_zh": [
+          "干沟咨询站",
+          "朝阳寺",
+          "硅化木景区",
+          "乌龙峡谷景区",
+          "滴水壶景区"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202610/t20261030_4924674.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "冬季防火公告列出五处歇业点位，闭园期为2026年11月2日至2027年3月31日。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r2.winter_ski_and_outdoor.jiuzhai-winter-late-arrival",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "seasonal_closure",
+      "cities": [
+        "jiuzhaigou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "seasonal",
+      "title_zh": "九寨沟冬季下午抵达，别把闭园时间当最晚入园时间",
+      "title_en": "Late arrival at Jiuzhaigou in winter and the last entry cutoff",
+      "summary_zh": "2026 年 11 月 16 日至 2027 年 3 月 31 日，公告入园时段为 08:30–14:00，18:00 闭园。部分栈道和景点轮休，按预约时段和现场开放范围安排。",
+      "summary_en": "From 16 November 2026 through 31 March 2027, entry runs from 08:30 to 14:00 and the park closes at 18:00. Some paths and sights close for conservation. Check your reserved slot and the day’s open routes.",
+      "applicability": {
+        "who": "淡季到九寨沟景区的游客",
+        "when": "车晚点或预计下午抵达",
+        "conditions": [
+          "本季开放日，仍需符合预约要求"
+        ],
+        "limitations": [
+          "不承诺迟到放行或自动退改，不能走封闭栈道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按到检票口的时间核对票面时段，赶不上先问票务。",
+        "「我预计两点后才到检票口。这张票还能怎么处理？明天哪些栈道开放？」"
+      ],
+      "actionable_steps_en": [
+        "Compare your expected arrival at the gate with your slot. Contact ticket services if you will miss it.",
+        "“I expect to reach the gate after 2 pm. What can I do with this booking? Which paths are open tomorrow?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不承诺迟到放行或自动退改，不能走封闭栈道。"
+      ],
+      "structured_facts": {
+        "from": "2026-11-16",
+        "through": "2027-03-31",
+        "local_entry": [
+          "08:30",
+          "14:00"
+        ],
+        "local_close": "18:00",
+        "partial_trail_closures": true
+      },
+      "sources": [
+        {
+          "url": "https://www.jiuzhai.com/news/notice/11554-2026-11-10-00-53-01",
+          "publisher": "九寨沟管理局",
+          "tier": "S1",
+          "excerpt": "淡季通告第一段及第三节。部分景点、栈道轮休，入园08:30至14:00，闭园18:00。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r2.winter_ski_and_outdoor.ngong-ping-weather-refund",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "cable_car_disruption",
+      "cities": [
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-31",
+      "update_cadence": "monthly",
+      "title_zh": "香港昂坪缆车遇雷暴停运，普通票和全年通怎么办",
+      "title_en": "Ngong Ping cable car suspended in a storm with a ticket or annual pass",
+      "summary_zh": "先看昂坪 360 官网是否已停运。按单程或来回票条款，停运可向东涌或昂坪缆车站售票处申请改期或退票，也可电邮 info@np360.com.hk。天气或技术故障停运时，360 全年通不退款，可在有效期内再用。",
+      "summary_en": "Check Ngong Ping 360 for an actual suspension. For standard single or round-trip tickets ask either Tung Chung or Ngong Ping cable car ticket office for a date change or refund, or email info@np360.com.hk. Annual passes get no refund for weather or technical suspensions and remain usable within their validity.",
+      "applicability": {
+        "who": "持昂坪缆车票或360全年通者",
+        "when": "天气不佳，计划乘坐的缆车已暂停",
+        "conditions": [
+          "香港昂坪360官方对应票种"
+        ],
+        "limitations": [
+          "仅有天气预报不等于停运。套票、第三方订单或已用一程的金额须另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保存订单，说明票种和已乘的方向，再选现场或电邮办理。",
+        "「缆车已经停运，我还没用回程。这种票能改期还是可以退未用的部分？」"
+      ],
+      "actionable_steps_en": [
+        "Keep the order details and state the ticket type and any leg used when contacting the office or emailing.",
+        "“Service has stopped and I haven’t used the return trip. Can this ticket be rescheduled or the unused part refunded?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅有天气预报不等于停运。套票、第三方订单或已用一程的金额须另核。"
+      ],
+      "structured_facts": {
+        "operator": "Ngong Ping 360",
+        "offices": [
+          "Tung Chung",
+          "Ngong Ping"
+        ],
+        "ticket_email": "info@np360.com.hk",
+        "annual_pass_refund_for_weather_or_fault": false
+      },
+      "sources": [
+        {
+          "url": "https://www.np360.com.hk/tc/tickets-promotions/tickets-tours/other-tickets/single-round-trip-cable-car-ticket",
+          "publisher": "昂坪360",
+          "tier": "S1",
+          "excerpt": "单程及来回缆车票条款第2项。服务停止后可在两端售票处或通过官方电子邮箱办理退改。"
+        },
+        {
+          "url": "https://www.np360.com.hk/sc/visitor-information/faqs",
+          "publisher": "昂坪360",
+          "tier": "S1",
+          "excerpt": "常见问题区分恶劣天气暂停与全年通处理，全年通因天气或故障暂停不退款，可在有效期内再用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r2.winter_ski_and_outdoor.xishan-session-break",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ski_resort_operations",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "seasonal",
+      "title_zh": "北京西山滑雪场下午到，先看清场和末班车",
+      "title_en": "Arriving late at Beijing Xishan Ski Resort",
+      "summary_zh": "2026 年 12 月 10 日至 2027 年 2 月底为计划运营窗口。正常日场须在 17:00 清场前离场，17:00–18:00 整理雪道，夜场 18:00 开始。除夕只到 14:00，无夜场。",
+      "summary_en": "The planned season runs from 10 December 2026 through February 2027. Day visitors leave before grooming from 17:00 to 18:00. Night skiing normally starts at 18:00. On Lunar New Year’s Eve the resort closes at 14:00 with no night session.",
+      "applicability": {
+        "who": "去北京西山的日场或夜场客人",
+        "when": "2026–27雪季下午或节日出发前",
+        "conditions": [
+          "只针对北京西山滑雪场"
+        ],
+        "limitations": [
+          "天气会改变运营时间，不假定夜场结束还有公交车。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前核对雪场当天公告和回程公交末班，提前确定返程方式。",
+        "「我们快到清场时间了。今天夜场照常开吗？日场票几点必须离场？」"
+      ],
+      "actionable_steps_en": [
+        "Check the day’s resort update and last bus before leaving and plan the return.",
+        "“It’s nearly grooming time. Is night skiing on today? When do day-ticket holders need to leave?”"
+      ],
+      "pitfalls_or_warnings": [
+        "天气会改变运营时间，不假定夜场结束还有公交车。"
+      ],
+      "structured_facts": {
+        "planned_from": "2026-12-10",
+        "planned_through": "2027-02-28",
+        "grooming_local": [
+          "17:00",
+          "18:00"
+        ],
+        "lunar_new_year_eve_close": "14:00",
+        "weather_dependent": true
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261211_4984216.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "北京西山2026至2027雪季公告。17至18时整理雪道，除夕14时结束，天气可能调整，返程须核公交末班。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r2.winter_ski_and_outdoor.changbaishan-ski-station-bus",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ski_transfers",
+      "cities": [
+        "changbaishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "seasonal",
+      "title_zh": "长白山站去红松王或和平滑雪场，找定制班车",
+      "title_en": "From Changbaishan railway station to Hongsongwang or Heping ski area",
+      "summary_zh": "2026 年 12 月 16 日至 2027 年 2 月 20 日，长白山站去红松王和和平滑雪场有两条纳入「站点巴士」的定制线路。用滴滴出行 App 或微信小程序按目的地查班次、选上车点。",
+      "summary_en": "From 16 December 2026 to 20 February 2027, two scheduled services from Changbaishan railway station to Hongsongwang and Heping ski areas are listed under 站点巴士 in DiDi’s app or WeChat mini program. Search your resort and select the boarding point.",
+      "applicability": {
+        "who": "乘高铁到长白山站的滑雪旅客",
+        "when": "冬季接驳预订或列车晚点后",
+        "conditions": [
+          "去红松王或和平滑雪场，限公布运营期"
+        ],
+        "limitations": [
+          "班次、票价和站点看实时页面，不保证有座或可带超长雪板。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认下车的是长白山站，再按提示查余位和上车位置。",
+        "「我的高铁晚点了，下一班去和平滑雪场的车在哪上？这个长度的雪板包能带吗？」"
+      ],
+      "actionable_steps_en": [
+        "Confirm your train arrives at Changbaishan station and check availability and pickup details.",
+        "“My train is late. Where does the next bus to Heping leave from? Can it take a ski bag this long?”"
+      ],
+      "pitfalls_or_warnings": [
+        "班次、票价和站点看实时页面，不保证有座或可带超长雪板。"
+      ],
+      "structured_facts": {
+        "from": "2026-12-16",
+        "through": "2027-02-20",
+        "origin_zh": "长白山站",
+        "destinations_zh": [
+          "红松王滑雪场",
+          "和平滑雪场"
+        ],
+        "menu_zh": "站点巴士"
+      },
+      "sources": [
+        {
+          "url": "https://jtyst.jl.gov.cn/ygj/jtyw_5912/202612/t20261217_9765588.html",
+          "publisher": "吉林省交通运输厅",
+          "tier": "S1",
+          "excerpt": "吉林交通部门公布2026年12月16日至2027年2月20日十条定制班线，含高铁站至红松王、和平两座滑雪场。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r2.winter_ski_and_outdoor.miyun-train-ski-bus",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "rail_ski_equipment",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "seasonal",
+      "title_zh": "带雪板去北京南山，高铁和接驳车分开确认",
+      "title_en": "Taking skis to Beijing Nanshan by train and resort shuttle",
+      "summary_zh": "2026–27 雪季北京朝阳至密云部分列车支持「雪具便利行」。在 12306 购票成功页预约付费，雪具长宽高合计不超过 200 厘米。南山在密云高铁站提供免费接驳，班次另查。",
+      "summary_en": "In winter 2026–27 selected Beijing Chaoyang–Miyun trains offer 雪具便利行. Reserve and pay on the 12306 purchase confirmation page. The three dimensions together must not exceed 200 cm. Nanshan offers a free shuttle at Miyun railway station. Check its timetable separately.",
+      "applicability": {
+        "who": "自带雪板前往密云南山滑雪场的旅客",
+        "when": "2026–27雪季选车次和安排末段接驳时",
+        "conditions": [
+          "仅限12306显示可办的指定列车，雪具尺寸和包装需核验"
+        ],
+        "limitations": [
+          "普通火车票不含雪具服务，三边和超限需另办托运，接驳车装载空间另问。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按当日车次查服务选项，若找不到可向两站售票窗口或实名制验票口求助。接驳可在南山滑雪场官方微信服务号查约。",
+        "「这趟能订雪具服务吗？到密云后，去南山的接驳车在哪里等，能放下这个包吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check the train’s service options. Ask at either station’s ticket window or ID check if you cannot find them. Check shuttle bookings in Nanshan’s official WeChat service account.",
+        "“Can I add ski transport to this train? In Miyun, where do I catch the Nanshan shuttle and will it fit this bag?”"
+      ],
+      "pitfalls_or_warnings": [
+        "普通火车票不含雪具服务，三边和超限需另办托运，接驳车装载空间另问。"
+      ],
+      "structured_facts": {
+        "season": "2026-27",
+        "stations_zh": [
+          "北京朝阳",
+          "密云"
+        ],
+        "rail_add_on_zh": "雪具便利行",
+        "max_sum_cm": 200,
+        "resort_shuttle_origin_zh": "密云高铁站",
+        "resort_shuttle_fare_cny": 0
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261111_4941541.html",
+          "publisher": "北京市人民政府",
+          "tier": "S1",
+          "excerpt": "北京朝阳至密云新增指定车次。购票成功页预约雪具服务，两站查尺寸及包装。"
+        },
+        {
+          "publisher": "北京市密云区人民政府",
+          "url": "https://www.bjmy.gov.cn/stmy/mywl/jphd/202612/t20261209_643690.html",
+          "tier": "S1",
+          "excerpt": "2026–27雪季密云站有南山免费接驳，雪场官方微信服务号可查约交通及票务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r2.winter_ski_and_outdoor.harbin-ski-service-after-change",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "rail_ski_equipment",
+      "cities": [
+        "harbin",
+        "mudanjiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "seasonal",
+      "title_zh": "哈铁车票改签后，雪具订单还有效吗",
+      "title_en": "What happens to your Harbin Railway ski booking after a train change",
+      "summary_zh": "2026 年 11 月 10 日至 2027 年 4 月 20 日，哈铁指定列车退票或改签到不提供该服务的车次，系统自动退还相应雪具订单费用。另查新车次的可办状态。",
+      "summary_en": "From 10 November 2026 to 20 April 2027, Harbin Railway automatically refunds the ski service fee when you cancel the train ticket or switch to a train without the service. Check the new train separately.",
+      "applicability": {
+        "who": "持哈铁雪具便利行订单的旅客",
+        "when": "退票或改签后、进站前",
+        "conditions": [
+          "原订单属于本季哈铁指定服务列车"
+        ],
+        "limitations": [
+          "自动退款不等于新车允许携带。改到另一服务车次须重新核对订单状态。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对车票和雪具订单。有效订单走标识通道，硬包或有缓冲的软包三边合计不超过200厘米。",
+        "「我改签了。能查一下旧雪具订单是否退了、新车次还能不能办吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check both orders. With a valid booking, use the marked lane with a hard case or padded soft bag measuring at most 200 cm across all three dimensions combined.",
+        "“I changed trains. Could you check whether the original ski service was refunded and whether the new train offers it?”"
+      ],
+      "pitfalls_or_warnings": [
+        "自动退款不等于新车允许携带。改到另一服务车次须重新核对订单状态。"
+      ],
+      "structured_facts": {
+        "from": "2026-11-10",
+        "through": "2027-04-20",
+        "operator_zh": "哈尔滨局集团",
+        "auto_refund": [
+          "train ticket refund",
+          "change to nonparticipating train"
+        ],
+        "max_sum_cm": 200,
+        "packaging": [
+          "hard case",
+          "padded soft bag"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114169/202611/c00_31995052.shtml",
+          "publisher": "黑龙江省文化和旅游厅",
+          "tier": "S1",
+          "excerpt": "本雪季哈铁指定列车退票或改签至非服务车次，雪具订单费用自动退还。原服务须过专用标识通道验两单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r2.winter_ski_and_outdoor.cx-ski-length",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ski_air_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-31",
+      "update_cadence": "monthly",
+      "title_zh": "国泰计件票，雪板长度怎么量",
+      "title_en": "Measuring skis for a Cathay Pacific piece-based allowance",
+      "summary_zh": "国泰计件制把符合要求的个人滑雪器材计入托运行李额，单项器材长度上限为 203 厘米。还要核对每件重量和已有箱子的件数。",
+      "summary_en": "Under Cathay Pacific’s piece system, eligible personal ski equipment counts toward the checked allowance. Each item has a maximum length of 203 cm. Check the weight per piece and count your other bags too.",
+      "applicability": {
+        "who": "适用国泰计件制的滑雪旅客",
+        "when": "决定是否带自己的长雪板时",
+        "conditions": [
+          "先确认所乘航段按国泰计件制办理"
+        ],
+        "limitations": [
+          "203厘米指单项长度，非长宽高之和，也不代表赠送额外一件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "量器材本身长度，记下装袋外尺寸和重量，向国泰核实。",
+        "「这件是雪板，另有一个箱子。这张票能托运几件？这两件有没有超额？」"
+      ],
+      "actionable_steps_en": [
+        "Measure the equipment length and note packed dimensions and weight for Cathay.",
+        "“I have this ski bag and a suitcase. How many pieces does my ticket cover? Would either incur an extra charge?”"
+      ],
+      "pitfalls_or_warnings": [
+        "203厘米指单项长度，非长宽高之和，也不代表赠送额外一件。"
+      ],
+      "structured_facts": {
+        "carrier": "CX",
+        "allowance_basis": "piece",
+        "max_individual_equipment_length_cm": 203,
+        "counts_toward_checked_allowance": true
+      },
+      "sources": [
+        {
+          "url": "https://www.cathaypacific.com/cx/sc_CN/baggage/sports-equipment.html",
+          "publisher": "国泰航空",
+          "tier": "S1",
+          "excerpt": "运动器材件数制栏目。滑雪类个人便携器材计入托运件数，单项长度上限203厘米，每件仍有重量限制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r2.winter_ski_and_outdoor.zh-ski-versus-sled",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ski_air_baggage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-31",
+      "update_cadence": "monthly",
+      "title_zh": "深航托运滑雪用具和雪橇，先确认分类",
+      "title_en": "Skis and sleds fall into different Shenzhen Airlines categories",
+      "summary_zh": "深航实际承运的航班，普通滑雪用具可计入托运行李免费额，雪橇单列、不计入免费额。计重制和计件制的超额算法不同。",
+      "summary_en": "On flights operated by Shenzhen Airlines, regular ski gear counts toward the free checked allowance. Sleds are listed separately outside that allowance. Excess charges depend on whether your ticket uses weight or pieces.",
+      "applicability": {
+        "who": "带滑雪用具或雪橇的深航旅客",
+        "when": "订票前或值机时确认器材分类",
+        "conditions": [
+          "实际承运人为深圳航空，按该航班适用行李规则"
+        ],
+        "limitations": [
+          "不保证所有尺寸都能收运，代码共享先查实际承运人。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明器材具体用途，出示照片、包装尺寸和重量，询问计重或计件。",
+        "「请确认这件算滑雪用具还是雪橇。能用现有行李额吗？超出的部分怎么收？」"
+      ],
+      "actionable_steps_en": [
+        "Describe the equipment and show a photo, packed measurements and weight. Ask which allowance system applies.",
+        "“Is this classified as ski gear or a sled? Does my allowance cover it, and how is any excess charged?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证所有尺寸都能收运，代码共享先查实际承运人。"
+      ],
+      "structured_facts": {
+        "operating_carrier": "ZH",
+        "ski_gear_counts_toward_allowance": true,
+        "sled_counts_toward_allowance": false,
+        "allowance_systems": [
+          "weight",
+          "piece"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://globalpage.shenzhenair.com/zhair/cms/static/pages/wcm/static-navigation/Itinerary/BaggageServices/SpecialBaggage/SpecialBaggage_cn?language_id=103",
+          "publisher": "深圳航空",
+          "tier": "S1",
+          "excerpt": "深航实际承运特殊行李表第2类。普通滑雪用具计入免费额，雪橇另列且不计入，计重与计件分列。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r2.winter_ski_and_outdoor.nbs-departure-equipment-desk",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ski_air_baggage",
+      "cities": [
+        "changbaishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "seasonal",
+      "title_zh": "长白山机场带大雪板出发，去哪里办托运",
+      "title_en": "Checking a large ski bag at Changbaishan Airport",
+      "summary_zh": "2026–27 冬季可找「雪具一站式服务台」咨询托运和专用手推车，滑雪团队另有专属柜台。首件雪具免费政策涉及合作航司，先核对自己的航班。",
+      "summary_en": "In winter 2026–27 ask at Changbaishan Airport’s ski equipment service desk about check-in and special carts. Ski groups have a dedicated counter. Check whether your airline and flight qualify for the participating carriers’ first-item waiver.",
+      "applicability": {
+        "who": "从长白山机场出发的滑雪旅客",
+        "when": "本雪季到达出发大厅后",
+        "conditions": [
+          "长白山机场，带自有雪具"
+        ],
+        "limitations": [
+          "不推定所有航司、票种或超规雪具免费。散客先问服务台。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "报出实际承运航司、航班号、雪具件数和包装尺寸，确认交运点。",
+        "「我不是团队旅客，第一件雪具适用免费政策吗？贴好行李牌后到哪里交包？」"
+      ],
+      "actionable_steps_en": [
+        "Give the operating carrier, flight number, number of bags and dimensions to confirm the drop-off point.",
+        "“I’m travelling independently. Does my first ski bag qualify for the waiver? Where should I take it after tagging?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不推定所有航司、票种或超规雪具免费。散客先问服务台。"
+      ],
+      "structured_facts": {
+        "season": "2026-27",
+        "airport_zh": "长白山机场",
+        "desk_zh": "雪具一站式服务台",
+        "group_counter": true,
+        "waiver_condition": "participating airline confirmation required"
+      },
+      "sources": [
+        {
+          "url": "https://www.changbaishan.gov.cn/mtcbs/202611/t20261126_272427.html",
+          "publisher": "长白山保护开发区管理委员会",
+          "tier": "S1",
+          "excerpt": "长白山机场本季设置雪具一站式服务台、专用手推车和滑雪团队柜台，首件免费限合作航司政策。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r2.winter_ski_and_outdoor.cgq-ski-direct-delivery",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ski_transfers",
+      "cities": [
+        "changchun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "seasonal",
+      "title_zh": "长春龙嘉机场落地，雪具能直接送到雪场吗",
+      "title_en": "Ask about ski delivery from Changchun Longjia Airport",
+      "summary_zh": "长春龙嘉国际机场本雪季推出雪具直送都市圈内滑雪场服务。到机场的都市圈游客服务中心询问具体雪场、交接点和送达时间，再决定是否分开走。",
+      "summary_en": "Changchun Longjia Airport announced ski equipment delivery to resorts in its metropolitan region for winter 2026–27. Ask the airport’s metropolitan visitor center about your resort, handover point and timing before travelling separately from your gear.",
+      "applicability": {
+        "who": "抵达长春龙嘉机场、携带雪具的旅客",
+        "when": "2026–27雪季到达后",
+        "conditions": [
+          "目的地须在实际服务范围内"
+        ],
+        "limitations": [
+          "未公布全部可送雪场、费用或时效。不能假定航司会自动转送。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带上雪场中文名，先确认是否接单、费用和领取凭证，再决定是否交件。",
+        "「这个雪场能送吗？最早什么时候能取？请把取件位置和总费用写下来。」"
+      ],
+      "actionable_steps_en": [
+        "Show the resort’s Chinese name. Check availability, price and pickup documentation before handing over equipment.",
+        "“Do you deliver to this resort? When could I pick up my skis? Could you write down the collection point and total cost?”"
+      ],
+      "pitfalls_or_warnings": [
+        "未公布全部可送雪场、费用或时效。不能假定航司会自动转送。"
+      ],
+      "structured_facts": {
+        "season": "2026-27",
+        "origin_zh": "长春龙嘉国际机场",
+        "inquiry_zh": "都市圈游客服务中心",
+        "destination_scope_zh": "都市圈服务覆盖的滑雪场",
+        "automatic_airline_transfer": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202611/t20261111_3685489.html",
+          "publisher": "吉林省人民政府",
+          "tier": "S1",
+          "excerpt": "长春都市圈新雪季发布信息。长春龙嘉机场设都市圈游客服务中心，推出雪具直送圈内滑雪场服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r2.winter_ski_and_outdoor.nanshan-lesson-booking",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ski_resort_operations",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "seasonal",
+      "title_zh": "北京南山新手约课，先核对教练和雪票",
+      "title_en": "Booking a beginner lesson at Beijing Nanshan",
+      "summary_zh": "2026–27 雪季可提前 7 至 10 天用「南山约课」小程序筛选并预约指导员，有儿童滑雪课程。交通和雪票可通过南山滑雪场官方微信服务号查询和预约。",
+      "summary_en": "For winter 2026–27, use the 南山约课 mini program 7 to 10 days ahead to browse and reserve instructors. Children’s lessons are offered. Check transport and ski tickets via Nanshan’s official WeChat service account.",
+      "applicability": {
+        "who": "需要指导员的北京南山滑雪旅客",
+        "when": "2026–27雪季预约课程前",
+        "conditions": [
+          "北京密云南山滑雪场，按小程序实际可约时段"
+        ],
+        "limitations": [
+          "不保证可约英语指导员、当天有余位或课程费包含雪票和装备。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在小程序选单板或双板、上课日期，另核对雪票、租具和交通。",
+        "「孩子第一次滑双板。能预约用英语教学的指导员吗？课程含雪票、雪具吗？初级道当天开吗？」"
+      ],
+      "actionable_steps_en": [
+        "Check snowboard or ski instruction and lesson dates in the mini program. Verify lift tickets, rentals and transport separately.",
+        "“My child has never skied. Can we book an English-speaking ski instructor? Are the pass and equipment included, and will the beginner run be open?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不保证可约英语指导员、当天有余位或课程费包含雪票和装备。"
+      ],
+      "structured_facts": {
+        "season": "2026-27",
+        "booking_mini_program_zh": "南山约课",
+        "published_advance_days": [
+          7,
+          10
+        ],
+        "children_lessons": true
+      },
+      "sources": [
+        {
+          "publisher": "北京市密云区人民政府",
+          "url": "https://www.bjmy.gov.cn/stmy/mywl/jphd/202612/t20261209_643690.html",
+          "tier": "S1",
+          "excerpt": "2026–27雪季有南山约课小程序，提前7至10天可筛选、预约指导员。场地、交通和票务咨询另有官方微信服务号。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

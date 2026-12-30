@@ -1,4 +1,4 @@
-"""Comprehensive CI gate for all 16 ingested China vertical domain knowledge packs (804 entries),
+"""Comprehensive CI gate for all 16 ingested China vertical domain knowledge packs (1,461 entries),
 `knowledge/domains/domainlib.py`, `backend/cj_api/domain_knowledge.py`, and HK container packaging."""
 from __future__ import annotations
 
@@ -28,29 +28,29 @@ INDEX_PATH = DOMAINS_ROOT / 'index.v1.json'
 DOCKERFILE_PATH = REPO_ROOT / 'deploy' / 'Dockerfile'
 
 EXPECTED_DOMAIN_COUNTS = {
-    'accessibility-senior-and-solo-travel': 55,
-    'attractions-booking-master': 62,
-    'care-and-wellness': 45,
-    'community-and-pitfalls': 48,
-    'corridors-and-decisions': 48,
-    'events-cruise-gba': 42,
-    'experiences-nightlife-family': 53,
-    'food-and-allergens': 54,
-    'living-and-expat-ops': 53,
-    'payments-tax-refund-and-shopping': 47,
-    'policies-and-safety': 57,
-    'services-and-channels': 48,
-    'sourcing-and-trade-fairs': 46,
-    'transit-hubs-and-ports-240h': 48,
-    'transport': 52,
-    'winter-ski-and-outdoor': 46,
+    'accessibility-senior-and-solo-travel': 67,
+    'attractions-booking-master': 122,
+    'care-and-wellness': 57,
+    'community-and-pitfalls': 81,
+    'corridors-and-decisions': 80,
+    'events-cruise-gba': 54,
+    'experiences-nightlife-family': 65,
+    'food-and-allergens': 112,
+    'living-and-expat-ops': 163,
+    'payments-tax-refund-and-shopping': 106,
+    'policies-and-safety': 90,
+    'services-and-channels': 178,
+    'sourcing-and-trade-fairs': 58,
+    'transit-hubs-and-ports-240h': 60,
+    'transport': 110,
+    'winter-ski-and-outdoor': 58,
 }
 EXPECTED_TOTAL_DOMAINS = 16
-EXPECTED_TOTAL_FILES = 63
-EXPECTED_TOTAL_ENTRIES = 804
-EXPECTED_OFFICIAL_FACT_COUNT = 612
-EXPECTED_COMMUNITY_EXPERIENCE_COUNT = 192
-EXPECTED_SOURCE_TIER_COUNTS = {'S1': 552, 'S2': 60, 'S3': 192}
+EXPECTED_TOTAL_FILES = 98
+EXPECTED_TOTAL_ENTRIES = 1461
+EXPECTED_OFFICIAL_FACT_COUNT = 1258
+EXPECTED_COMMUNITY_EXPERIENCE_COUNT = 203
+EXPECTED_SOURCE_TIER_COUNTS = {'S1': 1197, 'S2': 61, 'S3': 203}
 
 
 def _load_domainlib():
@@ -86,7 +86,7 @@ def _copy_single_domain_fixture(tmp_path: Path, domain_dir: str, filename: str) 
 # 1. Corpus completeness, JSON Schema compliance, single-pass load & index drift
 # ---------------------------------------------------------------------------
 
-def test_all_16_domains_804_entries_pass_domainlib_and_index_zero_drift():
+def test_all_16_domains_1461_entries_pass_domainlib_and_index_zero_drift():
     index_doc, packs = domainlib.check_and_load_corpus(DOMAINS_ROOT, require_index=True)
     assert len(packs) == EXPECTED_TOTAL_FILES
     assert index_doc['total_domains'] == EXPECTED_TOTAL_DOMAINS
@@ -123,7 +123,7 @@ def test_all_16_domains_804_entries_pass_domainlib_and_index_zero_drift():
     assert cli_summary['corpus_sha256'] == index_doc['corpus_sha256']
 
 
-def test_all_63_packs_validate_against_formal_json_schema():
+def test_all_98_packs_validate_against_formal_json_schema():
     schema = json.loads(SCHEMA_PATH.read_text(encoding='utf-8'))
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
@@ -225,7 +225,7 @@ def test_corpus_invariants_zero_id_collision_no_s3_escalation_and_100pct_trusted
 
     assert len(seen_ids) == EXPECTED_TOTAL_ENTRIES
     assert len(seen_pack_ids) == EXPECTED_TOTAL_FILES
-    assert total_urls >= 2000
+    assert total_urls >= 3000
 
 
 @pytest.mark.parametrize(
@@ -403,7 +403,7 @@ def test_allergen_entries_require_explicit_cross_contamination_disclaimers(tmp_p
 
 def test_care_and_wellness_nonclinical_and_neutrality_redlines(tmp_path):
     care_packs = [p for p in domainlib.load_corpus(DOMAINS_ROOT) if p.domain_dir == 'care-and-wellness']
-    assert sum(len(p.doc['entries']) for p in care_packs) == 45
+    assert sum(len(p.doc['entries']) for p in care_packs) == EXPECTED_DOMAIN_COUNTS['care-and-wellness']
     imc_count = 0
     for pack in care_packs:
         for entry in pack.doc['entries']:
@@ -530,8 +530,8 @@ def test_bilingual_search_precision_word_boundaries_stopwords_and_anti_dos():
     assert len(en_hits) >= 1
     assert any('240' in (h['title_en'] + h['summary_en']) for h in en_hits[:3])
 
-    # "Xi'an" MUST match Xi'an precisely (apostrophe normalized to 'xian', NEVER splitting out 'an' -> 804/804!)
-    xian_hits = dk.search_domain_entries(query="Xi'an", as_of='2026-12-29', limit=1000)
+    # "Xi'an" MUST match Xi'an precisely (apostrophe normalized to 'xian', NEVER splitting out 'an' -> 1461/1461!)
+    xian_hits = dk.search_domain_entries(query="Xi'an", as_of='2026-12-29', limit=dk.MAX_LIMIT)
     assert 30 <= len(xian_hits) <= 150, f"Expected targeted Xi'an matches, got {len(xian_hits)}"
     assert any('xian' in h['cities'] or '西安' in h['title_zh'] for h in xian_hits[:5])
 
@@ -557,10 +557,11 @@ def test_bilingual_search_precision_word_boundaries_stopwords_and_anti_dos():
 
     med_hits = dk.search_domain_entries(query='北京协和国际', domain='care-and-wellness', as_of='2026-12-29')
     assert len(med_hits) >= 1
-    assert med_hits[0]['id'] == 'care.hospital.beijing-pumch-ims'
+    assert 'pumch' in med_hits[0]['id']
+    assert any(h['id'] == 'care.hospital.beijing-pumch-ims' for h in med_hits[:3])
     assert med_hits[0]['evidence_level'] == 'official_fact'
 
-    # Anti-CPU-DoS bounds: >512 chars or limit >1000 fail closed; exact 512-char CJK query stays bounded and fast.
+    # Anti-CPU-DoS bounds: >512 chars or limit >MAX_LIMIT fail closed; exact 512-char CJK query stays bounded and fast.
     with pytest.raises(dk.DomainKnowledgeError, match='exceeds_max_length'):
         dk.search_domain_entries(query='上' * (dk.MAX_QUERY_CHARS + 1), as_of='2026-12-29')
     with pytest.raises(dk.DomainKnowledgeError, match='invalid_limit'):
@@ -614,14 +615,14 @@ def test_new_8_domains_representative_bilingual_retrieval(
 
 
 def test_domain_city_region_and_exact_tags_filtering():
-    care_by_dir = dk.search_domain_entries(domain='care-and-wellness', limit=100, as_of='2026-12-29')
-    care_by_code = dk.search_domain_entries(domain='care_and_wellness', limit=100, as_of='2026-12-29')
-    assert len(care_by_dir) == 45
+    care_by_dir = dk.search_domain_entries(domain='care-and-wellness', limit=200, as_of='2026-12-29')
+    care_by_code = dk.search_domain_entries(domain='care_and_wellness', limit=200, as_of='2026-12-29')
+    assert len(care_by_dir) == EXPECTED_DOMAIN_COUNTS['care-and-wellness']
     assert [e['id'] for e in care_by_dir] == [e['id'] for e in care_by_code]
 
-    booking_by_dir = dk.search_domain_entries(domain='attractions-booking-master', limit=100, as_of='2026-12-29')
-    booking_by_code = dk.search_domain_entries(domain='booking_rules', limit=100, as_of='2026-12-29')
-    assert len(booking_by_dir) == 64  # 62 in attractions-booking-master + 2 booking_rules entries in events-cruise-gba
+    booking_by_dir = dk.search_domain_entries(domain='attractions-booking-master', limit=200, as_of='2026-12-29')
+    booking_by_code = dk.search_domain_entries(domain='booking_rules', limit=200, as_of='2026-12-29')
+    assert len(booking_by_dir) == 124  # 122 in attractions-booking-master + 2 booking_rules entries in events-cruise-gba
     assert [e['id'] for e in booking_by_dir] == [e['id'] for e in booking_by_code]
     assert all(e['domain'] == 'booking_rules' for e in booking_by_code)
 
@@ -743,20 +744,25 @@ def test_domain_city_region_and_exact_tags_filtering():
 
 
 def test_evidence_level_honesty_and_authority_ranking():
-    mixed = dk.search_domain_entries(domain='food-and-allergens', limit=100, as_of='2026-12-29')
+    mixed = dk.search_domain_entries(domain='food-and-allergens', limit=200, as_of='2026-12-29')
+    assert len(mixed) == EXPECTED_DOMAIN_COUNTS['food-and-allergens']
     levels = [e['evidence_level'] for e in mixed]
     first_community = levels.index('community_experience')
     assert all(lvl == 'official_fact' for lvl in levels[:first_community])
     assert all(lvl == 'community_experience' for lvl in levels[first_community:])
 
-    community_only = dk.search_domain_entries(evidence_level='community_experience', limit=1000, as_of='2026-12-29')
+    community_only = dk.search_domain_entries(
+        evidence_level='community_experience', limit=dk.MAX_LIMIT, as_of='2026-12-29'
+    )
     assert len(community_only) == EXPECTED_COMMUNITY_EXPERIENCE_COUNT
     for item in community_only:
         assert item['evidence_level'] == 'community_experience'
         assert item['evidence_type'] == 'community_experience'
         assert item['is_official'] is False
 
-    official_only = dk.search_domain_entries(evidence_level='official_fact', limit=1000, as_of='2026-12-29')
+    official_only = dk.search_domain_entries(
+        evidence_level='official_fact', limit=dk.MAX_LIMIT, as_of='2026-12-29'
+    )
     assert len(official_only) == EXPECTED_OFFICIAL_FACT_COUNT
     for item in official_only:
         assert item['evidence_level'] == 'official_fact'
@@ -765,13 +771,13 @@ def test_evidence_level_honesty_and_authority_ranking():
 
 
 def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
-    # On 2026-12-29 (check date), zero entries are expired.
-    fresh = dk.search_domain_entries(include_expired=False, as_of='2026-12-29', limit=1000)
+    # On 2026-12-29 (and 2026-12-30), zero entries are expired.
+    fresh = dk.search_domain_entries(include_expired=False, as_of='2026-12-29', limit=dk.MAX_LIMIT)
     assert len(fresh) == EXPECTED_TOTAL_ENTRIES
     assert all(e['is_expired'] is False for e in fresh)
 
     with_recheck = [e for e in fresh if e['needs_recheck_fields']]
-    assert len(with_recheck) >= 200
+    assert len(with_recheck) >= 700
 
     # Naive datetime MUST fail closed (aligned with cj_fact.visitor).
     with pytest.raises(dk.DomainKnowledgeError, match='timezone_aware_datetime_required'):
@@ -779,40 +785,53 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
     with pytest.raises(dk.DomainKnowledgeError, match='timezone_aware_datetime_required'):
         dk.get_entry_by_id('care.hospital.beijing-pumch-ims', as_of=datetime(2027, 1, 28, 12, 0))
 
-    # Just before earliest Shanghai expiry midnight (2027-01-21 15:59Z == 2027-01-21 23:59+08:00): zero expired!
-    before_jan22_utc = datetime(2027, 1, 21, 15, 59, tzinfo=timezone.utc)
-    active_before_jan22 = dk.search_domain_entries(include_expired=False, as_of=before_jan22_utc, limit=1000)
-    assert len(active_before_jan22) == EXPECTED_TOTAL_ENTRIES
+    # Just before earliest Shanghai expiry midnight (2026-12-31 15:59Z == 2026-12-31 23:59+08:00): zero expired!
+    before_jan1_utc = datetime(2026, 12, 31, 15, 59, tzinfo=timezone.utc)
+    active_before_jan1 = dk.search_domain_entries(include_expired=False, as_of=before_jan1_utc, limit=dk.MAX_LIMIT)
+    assert len(active_before_jan1) == EXPECTED_TOTAL_ENTRIES
 
-    # Across Shanghai midnight to 2027-01-22: Xiamen Gaoqi->Xiang'an relocation alert expires first.
+    # Across Shanghai midnight to 2027-01-01: Laoshan peak-season zone quota expires first.
+    jan1_utc = datetime(2026, 12, 31, 16, 30, tzinfo=timezone.utc)
+    jan1_sh = datetime(2027, 1, 1, 0, 30, tzinfo=ZoneInfo('Asia/Shanghai'))
+    res_jan1_utc = dk.search_domain_entries(include_expired=True, as_of=jan1_utc, limit=dk.MAX_LIMIT)
+    res_jan1_sh = dk.search_domain_entries(include_expired=True, as_of=jan1_sh, limit=dk.MAX_LIMIT)
+    assert [(e['id'], e['is_expired'], e['as_of']) for e in res_jan1_utc] == [
+        (e['id'], e['is_expired'], e['as_of']) for e in res_jan1_sh
+    ]
+    assert [e['id'] for e in res_jan1_utc if e['is_expired']] == ['cdx_a3.booking_rules.laoshan-zone-quota']
+
+    # Across Shanghai midnight to 2027-01-22: Xiamen Gaoqi->Xiang'an relocation alert newly expires (7 -> 8).
+    before_jan22_utc = datetime(2027, 1, 21, 15, 59, tzinfo=timezone.utc)
     jan22_utc = datetime(2027, 1, 21, 16, 30, tzinfo=timezone.utc)
     jan22_sh = datetime(2027, 1, 22, 0, 30, tzinfo=ZoneInfo('Asia/Shanghai'))
-    res_jan22_utc = dk.search_domain_entries(include_expired=True, as_of=jan22_utc, limit=1000)
-    res_jan22_sh = dk.search_domain_entries(include_expired=True, as_of=jan22_sh, limit=1000)
+    res_before_jan22 = dk.search_domain_entries(include_expired=True, as_of=before_jan22_utc, limit=dk.MAX_LIMIT)
+    res_jan22_utc = dk.search_domain_entries(include_expired=True, as_of=jan22_utc, limit=dk.MAX_LIMIT)
+    res_jan22_sh = dk.search_domain_entries(include_expired=True, as_of=jan22_sh, limit=dk.MAX_LIMIT)
     assert [(e['id'], e['is_expired'], e['as_of']) for e in res_jan22_utc] == [
         (e['id'], e['is_expired'], e['as_of']) for e in res_jan22_sh
     ]
-    expired_jan22 = [e for e in res_jan22_utc if e['is_expired']]
-    assert [e['id'] for e in expired_jan22] == ['transit240h.airport.xmn-relocation-jan2027-and-kmg-changshui']
+    expired_before_jan22 = {e['id'] for e in res_before_jan22 if e['is_expired']}
+    expired_jan22 = {e['id'] for e in res_jan22_utc if e['is_expired']}
+    assert expired_jan22 - expired_before_jan22 == {'transit240h.airport.xmn-relocation-jan2027-and-kmg-changshui'}
 
     # Same physical instant in UTC (2027-01-27 16:30Z) and Asia/Shanghai (2027-01-28 00:30+08:00)
     # MUST resolve identically to Shanghai date 2027-01-28.
     utc_instant = datetime(2027, 1, 27, 16, 30, tzinfo=timezone.utc)
     sh_instant = datetime(2027, 1, 28, 0, 30, tzinfo=ZoneInfo('Asia/Shanghai'))
-    mid_utc = dk.search_domain_entries(include_expired=True, as_of=utc_instant, limit=1000)
-    mid_sh = dk.search_domain_entries(include_expired=True, as_of=sh_instant, limit=1000)
+    mid_utc = dk.search_domain_entries(include_expired=True, as_of=utc_instant, limit=dk.MAX_LIMIT)
+    mid_sh = dk.search_domain_entries(include_expired=True, as_of=sh_instant, limit=dk.MAX_LIMIT)
     assert [(e['id'], e['is_expired'], e['as_of']) for e in mid_utc] == [
         (e['id'], e['is_expired'], e['as_of']) for e in mid_sh
     ]
     expired_on_jan28 = [e for e in mid_utc if e['is_expired']]
-    assert len(expired_on_jan28) == 23
+    assert len(expired_on_jan28) == 295
     assert all(e['as_of'] == '2027-01-28' and e['expires_on'] <= '2027-01-28' for e in expired_on_jan28)
 
     # Far future: all entries expired; include_expired=False returns empty.
-    far_all = dk.search_domain_entries(include_expired=True, as_of=date(2028, 1, 1), limit=1000)
+    far_all = dk.search_domain_entries(include_expired=True, as_of=date(2028, 1, 1), limit=dk.MAX_LIMIT)
     assert len(far_all) == EXPECTED_TOTAL_ENTRIES
     assert all(e['is_expired'] is True for e in far_all)
-    assert dk.search_domain_entries(include_expired=False, as_of='2028-01-01', limit=1000) == []
+    assert dk.search_domain_entries(include_expired=False, as_of='2028-01-01', limit=dk.MAX_LIMIT) == []
 
 
 @pytest.mark.parametrize(
@@ -831,7 +850,7 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
         {'as_of': datetime(2027, 1, 1, 0, 0)},
         {'limit': 0},
         {'limit': -1},
-        {'limit': 1001},
+        {'limit': dk.MAX_LIMIT + 1},
         {'limit': True},
         {'query': 'x' * 513},
         {'include_expired': 'yes'},

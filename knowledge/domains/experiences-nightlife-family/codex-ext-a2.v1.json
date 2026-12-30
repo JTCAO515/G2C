@@ -1,0 +1,806 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "codex-ext-a2",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cdx_a2.experiences_nightlife_family.ncpa-height-exception",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "child_admission",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "国家大剧院普通演出，刚好1.2米能进吗？",
+      "title_en": "Can a child exactly 120 cm tall attend a regular NCPA performance?",
+      "summary_zh": "国家大剧院普通演出谢绝身高1.2米及以下儿童入场，正好1.2米也在内。儿童专场和有特别说明的场次单独看售票说明。",
+      "summary_en": "Regular performances at Beijing’s NCPA exclude children 120 cm tall or shorter, including exactly 120 cm. Check the specific terms for children’s performances or other exceptions.",
+      "applicability": {
+        "who": "带孩子看演出的观众",
+        "when": "选场及购票前",
+        "conditions": [
+          "北京西长安街国家大剧院的常规演出"
+        ],
+        "limitations": [
+          "不适用于普通参观，儿童专场也不能推定免票。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先看演出是否标明儿童专场或特殊入场条件。",
+        "符合入场要求后按一人一票准备，按票面就座。"
+      ],
+      "actionable_steps_en": [
+        "Look for a children’s performance designation or event-specific conditions.",
+        "Once eligible, arrange one ticket per attendee and follow the seat assignments."
+      ],
+      "pitfalls_or_warnings": [
+        "不适用于普通参观，儿童专场也不能推定免票。"
+      ],
+      "structured_facts": {
+        "venue_zh": "国家大剧院",
+        "venue_en": "National Centre for the Performing Arts",
+        "official_only": true,
+        "partner_links": false,
+        "scope": "常规演出",
+        "excluded_height_cm_lte": 120,
+        "exception": "儿童专场及场次特别说明",
+        "ticket_per_attendee": true
+      },
+      "sources": [
+        {
+          "url": "https://www.chncpa.org/gywm0118/bzzx/gkyc_398/202203/t20220314_241190.shtml",
+          "publisher": "国家大剧院",
+          "tier": "S1",
+          "excerpt": "除儿童专场演出外，1.2米及以下的小朋友谢绝入场"
+        },
+        {
+          "url": "https://m.chncpa.org/gywm/zxdt/jyxw/202203/t20220314_241196.shtml",
+          "publisher": "国家大剧院",
+          "tier": "S1",
+          "excerpt": "一人一票，对号入座"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a2.experiences_nightlife_family.ncpa-single-piece",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "late_entry",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "国家大剧院音乐会迟到，单曲场可能无法再进",
+      "title_en": "Late arrival at an NCPA single-work concert",
+      "summary_zh": "迟到一般要等曲间或幕间，由工作人员引导就近就座。全场或某半场只有一曲时，迟到及中途离场者不能在这段演出中入场。",
+      "summary_en": "Latecomers normally wait for a suitable break and take a nearby seat as directed. If a whole concert or one half consists of a single piece, late entry and re-entry are barred during that portion.",
+      "applicability": {
+        "who": "晚场观众及可能带孩子中途离场的家庭",
+        "when": "开演后或准备离席时",
+        "conditions": [
+          "国家大剧院音乐会，核对当晚曲目安排"
+        ],
+        "limitations": [
+          "全场仅一曲时不能指望有下一次入场机会。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前查节目单，给检票和安检留时间。",
+        "迟到先到等候区，离席前问引座员还能否回来。"
+      ],
+      "actionable_steps_en": [
+        "Check the programme and allow time for ticket and security checks.",
+        "If late, wait in the designated area. Ask an usher about re-entry before stepping out."
+      ],
+      "pitfalls_or_warnings": [
+        "全场仅一曲时不能指望有下一次入场机会。"
+      ],
+      "structured_facts": {
+        "venue_zh": "国家大剧院",
+        "venue_en": "National Centre for the Performing Arts",
+        "official_only": true,
+        "partner_links": false,
+        "wait_point": "观众等候区",
+        "admission_breaks": [
+          "曲间",
+          "幕间"
+        ],
+        "single_piece_portion_late_entry": false,
+        "single_piece_portion_reentry": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chncpa.org/gywm0118/bzzx/gkyc_398/202203/t20220314_241190.shtml",
+          "publisher": "国家大剧院",
+          "tier": "S1",
+          "excerpt": "若音乐会全场或上/下半场只有一曲，迟到或中途离场的观众谢绝入场"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a2.experiences_nightlife_family.bpac-ticket-collection",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_collection",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京艺术中心晚场取票，别把取票处当演出地址",
+      "title_en": "Collecting tickets for an evening show at Beijing Performing Arts Centre",
+      "summary_zh": "选择自取的官方订单可在北京艺术中心售票处或西长安街国家大剧院北门售票大厅办理。北京艺术中心的音乐厅建议走东厅，戏剧场建议走西厅。",
+      "summary_en": "For eligible official pickup orders, use the Beijing Performing Arts Centre box office or the NCPA north ticket hall on West Chang’an Avenue. At the arts centre, use the east lobby for the Concert Hall or west lobby for the Drama Theatre.",
+      "applicability": {
+        "who": "已选现场自取的演出观众",
+        "when": "演出当天出发前",
+        "conditions": [
+          "演出地址是北京艺术中心，订单适用官方自取规则"
+        ],
+        "limitations": [
+          "两处可取票不代表两处都演出，其他渠道按原订单说明。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对票面场馆，在现场窗口提供订单号并准备核对订票人信息。",
+        "实名场携带购票证件原件和演出票。歌剧院观众可从东厅或西厅进入。"
+      ],
+      "actionable_steps_en": [
+        "Confirm the performance venue. Give the counter your order number and be ready to verify the booker’s details.",
+        "Bring the ticket and matching original ID for named admission. Opera House guests can use either lobby."
+      ],
+      "pitfalls_or_warnings": [
+        "两处可取票不代表两处都演出，其他渠道按原订单说明。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京艺术中心",
+        "venue_en": "Beijing Performing Arts Centre",
+        "official_only": true,
+        "partner_links": false,
+        "pickup_options": [
+          "北京艺术中心售票处",
+          "西长安街2号国家大剧院北门售票大厅"
+        ],
+        "counter_reference": "订单号",
+        "suggested_lobby": {
+          "音乐厅": "东厅",
+          "戏剧场": "西厅",
+          "歌剧院": "东厅或西厅"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://bpac.chncpa.org/cjwt/",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "上门自取的地点有两个"
+        },
+        {
+          "url": "https://bpac.chncpa.org/bzzx/202405/t20240506_263545.html",
+          "publisher": "北京艺术中心",
+          "tier": "S1",
+          "excerpt": "凭订单号在售票处取票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a2.experiences_nightlife_family.guangzhou-circus-infants",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "child_admission",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "广州长隆国际大马戏，抱着婴儿也要票吗？",
+      "title_en": "Does a baby need a ticket at Guangzhou’s Chimelong International Circus?",
+      "summary_zh": "剧场实行一人一票一座。未满3岁或不足1米不建议入场，如仍到场须买儿童票。未满16岁须有至少16岁的游客陪同。",
+      "summary_en": "Everyone needs a ticket and a seat. The theatre discourages attendance under age 3 or below 100 cm. A child ticket is still required if attending. Anyone under 16 needs a companion aged 16 or older.",
+      "applicability": {
+        "who": "计划观看广州长隆国际大马戏的家庭",
+        "when": "按观演当日年龄和身高选票时",
+        "conditions": [
+          "限广州长隆国际大马戏对应场次"
+        ],
+        "limitations": [
+          "不沿用其他乐园免票线，门票仅对应场次有效。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐人核对观演日期、场次和票数，婴儿也计入人数。",
+        "给未满16岁者安排符合年龄的陪同者，全程照看孩子。"
+      ],
+      "actionable_steps_en": [
+        "Match every attendee, including babies, to a ticket for the correct date and show.",
+        "Arrange a qualifying companion for anyone under 16 and keep children in sight."
+      ],
+      "pitfalls_or_warnings": [
+        "不沿用其他乐园免票线，门票仅对应场次有效。"
+      ],
+      "structured_facts": {
+        "venue_zh": "广州长隆国际大马戏",
+        "venue_en": "Chimelong International Circus, Guangzhou",
+        "official_only": true,
+        "partner_links": false,
+        "tickets_per_person": 1,
+        "discouraged_if_any": {
+          "age_lt": 3,
+          "height_cm_lt": 100
+        },
+        "child_ticket_if_attending": true,
+        "companion_required_age_lt": 16,
+        "companion_age_gte": 16
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/gz/circus/notice/",
+          "publisher": "广州长隆度假区",
+          "tier": "S1",
+          "excerpt": "所有人员入场观看演出均需购买门票"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a2.experiences_nightlife_family.universal-jurassic-thresholds",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ride_height",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球两项侏罗纪骑乘的身高线不同",
+      "title_en": "Two Jurassic rides at Universal Beijing have different height rules",
+      "summary_zh": "飞越侏罗纪低于100厘米禁乘，100至122厘米儿童须成人陪同。侏罗纪世界大冒险低于102厘米禁乘，102至122厘米儿童须成人陪同。",
+      "summary_en": "Jurassic Flyers bars riders under 100 cm and requires an adult for children in the 100–122 cm range. Jurassic World Adventure bars riders under 102 cm and requires an adult in the 102–122 cm range.",
+      "applicability": {
+        "who": "准备排队的家庭",
+        "when": "每个项目排队前",
+        "conditions": [
+          "仅比较两个项目官方公布的身高与陪同规则"
+        ],
+        "limitations": [
+          "身高达标不保证能乘坐，仍须遵守全部现场安全要求及测量结果。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先核对项目全名。101厘米的孩子不满足大冒险的最低身高。",
+        "到项目入口核对全部限制并请工作人员确认，需陪同时安排成人同乘。"
+      ],
+      "actionable_steps_en": [
+        "Check the full ride name. A child measuring 101 cm falls below the Adventure minimum.",
+        "Review all posted restrictions with staff at the ride. Arrange for an adult to ride when required."
+      ],
+      "pitfalls_or_warnings": [
+        "身高达标不保证能乘坐，仍须遵守全部现场安全要求及测量结果。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京环球度假区",
+        "venue_en": "Universal Beijing Resort",
+        "official_only": true,
+        "partner_links": false,
+        "rides": [
+          {
+            "name_zh": "飞越侏罗纪",
+            "min_height_cm": 100,
+            "adult_required_range_cm": "100–122"
+          },
+          {
+            "name_zh": "侏罗纪世界大冒险",
+            "min_height_cm": 102,
+            "adult_required_range_cm": "102–122"
+          }
+        ],
+        "scope": "单项乘坐限制"
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/accessibility-info/jurassic-flyers",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "身高介于100厘米至122厘米的儿童，必须由成人陪同"
+        },
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/accessibility-info/jurassic-world-adventure",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "身高介于102厘米至122厘米的儿童，必须由成人陪同"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a2.experiences_nightlife_family.universal-stroller-types",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "stroller",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球对童车看年龄、轮数和推行方式",
+      "title_en": "Universal Beijing stroller rules cover age, wheels and use",
+      "summary_zh": "童车须供当日同行的7岁及以下儿童使用，可从后方推行。行李箱式及三轮或更少轮的婴儿推车不允许携入。",
+      "summary_en": "The child using a stroller must be present and aged 7 or younger on the day. Use a rear-pushed model. Suitcase strollers and strollers with three or fewer wheels are barred.",
+      "applicability": {
+        "who": "自带童车的家庭",
+        "when": "出发前及入园安检时",
+        "conditions": [
+          "适用度假区及主题公园的普通童车"
+        ],
+        "limitations": [
+          "不能在身后拖车或只用于载物，行动辅助设备另有规定。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前核对孩子年龄、车型和轮数。",
+        "不确定车型能否入园，先向入口工作人员确认。"
+      ],
+      "actionable_steps_en": [
+        "Check the child’s age, stroller design and number of wheels before leaving.",
+        "Ask entrance staff before joining the queue if unsure about your model."
+      ],
+      "pitfalls_or_warnings": [
+        "不能在身后拖车或只用于载物，行动辅助设备另有规定。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京环球度假区",
+        "venue_en": "Universal Beijing Resort",
+        "official_only": true,
+        "partner_links": false,
+        "child_present": true,
+        "max_child_age": 7,
+        "disallowed_wheel_count_lte": 3,
+        "suitcase_stroller_allowed": false,
+        "cargo_only_allowed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/ubrbasepage/ruyuanxuzhi",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "游园当日由7岁及以下儿童使用的童车"
+        },
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/contact/faq",
+          "publisher": "北京环球度假区",
+          "tier": "S1",
+          "excerpt": "三轮或三轮以下的婴儿推车"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a2.experiences_nightlife_family.shmuseum-east-exploration",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_reservation",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上博东馆免预约，孩子能直接进探索宫吗？",
+      "title_en": "Does walk-in admission cover Shanghai Museum East’s exploration space?",
+      "summary_zh": "东馆散客可免预约入馆，古代文明探索宫仍须专项预约。探索宫在3、4层，主要面向6至18岁青少年和亲子家庭。未满12岁参观东馆须有成人全程陪同。",
+      "summary_en": "Walk-in entry to Shanghai Museum East does not cover the Ancient Civilizations exploration space on levels 3 and 4. It targets ages 6–18 and families. Children under 12 need an adult throughout the museum visit.",
+      "applicability": {
+        "who": "参观东馆并计划体验探索宫的家庭",
+        "when": "到馆前",
+        "conditions": [
+          "上博东馆普通散客及探索宫专项预约"
+        ],
+        "limitations": [
+          "6至18岁是主要服务对象，不能据此认定硬性入场年龄。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“上海博物馆参观预约”小程序进入东馆，选择“专项预约”并确认探索宫场次。",
+        "未满12岁安排成人全程同行，到馆后按专项预约指引前往。"
+      ],
+      "actionable_steps_en": [
+        "In the museum booking mini program select 东馆, then 专项预约 and confirm a slot for 古代文明探索宫.",
+        "Arrange continuous adult accompaniment for under-12s and follow the separate reservation directions."
+      ],
+      "pitfalls_or_warnings": [
+        "6至18岁是主要服务对象，不能据此认定硬性入场年龄。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆东馆",
+        "venue_en": "Shanghai Museum East",
+        "official_only": true,
+        "partner_links": false,
+        "space": "古代文明探索宫",
+        "floors": [
+          3,
+          4
+        ],
+        "target_age_years": [
+          6,
+          18
+        ],
+        "target_is_advisory": true,
+        "adult_throughout_age_lt": 12,
+        "separate_reservation": true
+      },
+      "sources": [
+        {
+          "url": "https://reservation.shanghaimuseum.net/",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "未满12周岁的未成年人，需由成年人全程陪同"
+        },
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/interact/interact-one",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "主要面向6-18岁青少年儿童和亲子家庭开放"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a2.experiences_nightlife_family.world-tree-child-limit",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "child_admission",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上博“世界树之巅”一名成人能带几名免票儿童？",
+      "title_en": "How many young children can one adult bring free to Shanghai Museum’s Americas exhibition?",
+      "summary_zh": "人民广场馆“世界树之巅”特展允许一名成人携带两名6周岁及以下的免票儿童。免票观众也需本人有效证件原件供现场核验。",
+      "summary_en": "For the ancient Americas exhibition at People’s Square, one adult can bring up to two children aged six or younger free. Each exempt visitor needs their own original valid ID.",
+      "applicability": {
+        "who": "携低龄儿童看特展的成人",
+        "when": "2026-07-09至2027-11-14展期内",
+        "conditions": [
+          "仅限人民广场馆“世界树之巅”特展"
+        ],
+        "limitations": [
+          "本条仅处理儿童免票。亲子票另有年龄说明，VR项目另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按同行成人数核对免票名额，另行办妥成人参观手续。",
+        "带齐每名儿童有效证件原件，到场按指引核验。"
+      ],
+      "actionable_steps_en": [
+        "Check the allowance per adult and arrange admission for the adults separately.",
+        "Take original valid ID for each child and present it as directed."
+      ],
+      "pitfalls_or_warnings": [
+        "本条仅处理儿童免票。亲子票另有年龄说明，VR项目另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆人民广场馆",
+        "venue_en": "Shanghai Museum (People’s Square)",
+        "official_only": true,
+        "partner_links": false,
+        "exhibition_zh": "世界树之巅：美洲古代文明大展",
+        "from": "2026-07-09",
+        "through": "2027-11-14",
+        "free_age_lte": 6,
+        "max_free_children_per_adult": 2,
+        "original_id_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00005037",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "一名成人可携带两名6周岁（含）以下的免票儿童"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a2.experiences_nightlife_family.world-tree-voucher",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_exchange",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上博“世界树之巅”已有早鸟兑换码，能直接排队吗？",
+      "title_en": "Redeem a Shanghai Museum Americas early-bird code before arrival",
+      "summary_zh": "该特展早鸟兑换码是未指定日期的参观权益，仍需在上博小程序实名兑换预约，每日兑换量有限。正价票则在购买时选日期和场次。",
+      "summary_en": "An early-bird voucher for this exhibition is undated. Redeem it for a named reservation in the museum mini program, subject to daily capacity. Standard bookings select the visit date and session at purchase.",
+      "applicability": {
+        "who": "已持有早鸟兑换码的游客",
+        "when": "2026-07-09至2027-11-14展期内，出发前",
+        "conditions": [
+          "人民广场馆“世界树之巅”早鸟票"
+        ],
+        "limitations": [
+          "不表示仍可购买早鸟票，有码不保证当天有名额。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开上博官方微信小程序，以兑换码为实际参观人实名预约。",
+        "核对已确认的日期和场次，再携本人有效证件前往人民广场馆。"
+      ],
+      "actionable_steps_en": [
+        "Open the official Shanghai Museum WeChat mini program and redeem the code in the visitor’s name.",
+        "Confirm the date and session before taking valid ID to the People’s Square branch."
+      ],
+      "pitfalls_or_warnings": [
+        "不表示仍可购买早鸟票，有码不保证当天有名额。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆人民广场馆",
+        "venue_en": "Shanghai Museum (People’s Square)",
+        "official_only": true,
+        "partner_links": false,
+        "exhibition_zh": "世界树之巅：美洲古代文明大展",
+        "from": "2026-07-09",
+        "through": "2027-11-14",
+        "ticket_type": "早鸟兑换码",
+        "redemption_required": true,
+        "daily_quota": true,
+        "regular_ticket_selects_slot_at_purchase": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00005037",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "可通过我馆微信小程序用兑换码进行参观人实名兑换预约"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a2.experiences_nightlife_family.world-tree-evening-cutoff",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "last_admission",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "上博人民广场馆有夜场时，几点停止入场？",
+      "title_en": "When does entry end on a Shanghai Museum People’s Square extended day?",
+      "summary_zh": "“世界树之巅”展期常规日场15:00停止入场、17:00闭馆。明确安排日场连夜场时，19:00停止入场、21:00闭馆。",
+      "summary_en": "During the Americas exhibition, regular daytime entry ends at 15:00 and the museum closes at 17:00. On confirmed combined day and evening dates, entry ends at 19:00 and closing is at 21:00.",
+      "applicability": {
+        "who": "傍晚计划入场的观众",
+        "when": "2026-07-09至2027-11-14展期内",
+        "conditions": [
+          "人民广场馆常规场次，排除特别安排"
+        ],
+        "limitations": [
+          "不可默认每天开放夜场，国定假日、专场和临时变动查当日通知。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "查看上博公众号和本人票面，确认当天是否为日场连夜场。",
+        "按票面时段提前抵达，留出核验时间，别把闭馆时间当最后入场时间。"
+      ],
+      "actionable_steps_en": [
+        "Check the museum’s official WeChat notice and your ticket for a combined day and evening opening.",
+        "Arrive for the booked slot with time for checks before the entry cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "不可默认每天开放夜场，国定假日、专场和临时变动查当日通知。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海博物馆人民广场馆",
+        "venue_en": "Shanghai Museum (People’s Square)",
+        "official_only": true,
+        "partner_links": false,
+        "exhibition_zh": "世界树之巅：美洲古代文明大展",
+        "from": "2026-07-09",
+        "through": "2027-11-14",
+        "day_local": {
+          "entry_cutoff": "15:00",
+          "close": "17:00"
+        },
+        "combined_day_evening_local": {
+          "entry_cutoff": "19:00",
+          "close": "21:00"
+        },
+        "evening_requires_schedule_check": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/visit-west",
+          "publisher": "上海博物馆",
+          "tier": "S1",
+          "excerpt": "日场连夜场：9:00-21:00（19:00停止入场）"
+        }
+      ],
+      "conflicts": [
+        "旧预约资料写日场16:00停入。采用人民广场馆当前参观须知15:00，专场另查。"
+      ],
+      "needs_recheck_fields": [
+        "day_local.entry_cutoff",
+        "combined_day_evening_local.entry_cutoff"
+      ]
+    },
+    {
+      "id": "cdx_a2.experiences_nightlife_family.mplus-friday-evening",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "last_admission",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "香港M+周五夜访，最晚几点进馆？",
+      "title_en": "How late can families enter M+ on a regular Friday?",
+      "summary_zh": "香港M+常规周五开放到22:00，提前30分钟停止入场，即21:30。普通参观时6岁及以下儿童无需票，7至11岁可用优惠票。",
+      "summary_en": "On a regular Friday, M+ in Hong Kong closes at 22:00. Last admission is 30 minutes earlier at 21:30. For museum admission, children aged six and under need no ticket. Ages 7–11 qualify for concessions.",
+      "applicability": {
+        "who": "计划周五晚到馆的家庭",
+        "when": "常规周五开放日",
+        "conditions": [
+          "香港M+普通参观，按香港当地时间"
+        ],
+        "limitations": [
+          "假日、特别开放安排及独立活动须另查，不能将21:30当作其他日期的截止时间。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前查馆方特别开放时间，按年龄备妥票证。",
+        "按21:30停止入场倒推，给排队留时间。"
+      ],
+      "actionable_steps_en": [
+        "Check special hours and arrange admission for each age group.",
+        "Allow for queues before the regular Friday 21:30 cutoff."
+      ],
+      "pitfalls_or_warnings": [
+        "假日、特别开放安排及独立活动须另查，不能将21:30当作其他日期的截止时间。"
+      ],
+      "structured_facts": {
+        "venue_zh": "M+博物馆",
+        "venue_en": "M+",
+        "official_only": true,
+        "partner_links": false,
+        "regular_weekday": "Friday",
+        "close_local": "22:00",
+        "last_entry_minutes_before_close": 30,
+        "calculated_last_entry_local": "21:30",
+        "no_ticket_age_lte": 6,
+        "concession_ages": [
+          7,
+          11
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mplus.org.hk/en/plan-your-visit/",
+          "publisher": "M+博物馆",
+          "tier": "S1",
+          "excerpt": "The last admission time is 30 minutes before closing."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_a2.experiences_nightlife_family.hkpm-family-counter",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ticket_counter",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "香港故宫晚到，先核售票处时间和儿童陪同",
+      "title_en": "Hong Kong Palace Museum evening visits with children",
+      "summary_zh": "香港故宫常规周五、周六开放至20:00，地面层（G/F）售票处提前一小时关闭，即19:00。6岁及以下免费，未满12岁须成人陪同。",
+      "summary_en": "On regular Fridays and Saturdays the Hong Kong Palace Museum closes at 20:00. The ground-floor ticket office closes one hour earlier at 19:00. Admission is free through age six. Under-12s need an adult.",
+      "applicability": {
+        "who": "计划现场购票的亲子游客",
+        "when": "常规周五、周六，香港当地时间",
+        "conditions": [
+          "西九文化区香港故宫文化博物馆普通参观"
+        ],
+        "limitations": [
+          "19:00为售票处关闭时间，不能推作最后入场时间。现场余票有限，活动另查。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按孩子年龄安排成人同行，备好票及所需资格证明。",
+        "如依赖现场购票，先查当天开放安排，赶在售票处关闭前到达。"
+      ],
+      "actionable_steps_en": [
+        "Arrange an adult companion for children under 12 and bring tickets and any required proof.",
+        "For walk-up tickets, check that day’s schedule and arrive before the counter closes."
+      ],
+      "pitfalls_or_warnings": [
+        "19:00为售票处关闭时间，不能推作最后入场时间。现场余票有限，活动另查。"
+      ],
+      "structured_facts": {
+        "venue_zh": "香港故宫文化博物馆",
+        "venue_en": "Hong Kong Palace Museum",
+        "official_only": true,
+        "partner_links": false,
+        "regular_days": [
+          "Friday",
+          "Saturday"
+        ],
+        "close_local": "20:00",
+        "ticket_office": "G/F",
+        "ticket_office_closes_minutes_before_museum": 60,
+        "calculated_ticket_office_close_local": "19:00",
+        "free_age_lte": 6,
+        "adult_required_age_lt": 12
+      },
+      "sources": [
+        {
+          "url": "https://www.hkpm.org.hk/en/visit/plan-your-visit",
+          "publisher": "香港故宫文化博物馆",
+          "tier": "S1",
+          "excerpt": "G/F Tickets will close one hour before the Museum closes"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

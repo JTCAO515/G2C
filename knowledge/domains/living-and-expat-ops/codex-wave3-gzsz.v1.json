@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "codex-wave3-gzsz",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_gzsz4.living_and_expat_ops.gz-baie-tan-pet-fee",
+      "domain": "living_and_expat_ops",
+      "subtopic": "pet_cleaning_fee",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "广州白鹅潭福朋喜来登酒店｜带两只小狗能住同一间房吗",
+      "title_en": "Four Points by Sheraton Guangzhou Bai’e Tan — Pet limits and nightly cleaning charges",
+      "summary_zh": "每间客房最多带一只宠物，体重上限20公斤。即使两只小狗合计不到20公斤，也超过单间数量限制。清洁费每间每晚100元，不予退还。",
+      "summary_en": "The hotel allows one pet per room, weighing up to 20 kg. Two small dogs exceed the room limit even if their combined weight is under 20 kg. The nonrefundable cleaning charge is CNY 100 per room per night.",
+      "applicability": {
+        "who": "准备带普通宠物入住广州白鹅潭福朋的住客",
+        "when": "确定房间数和住宿预算前",
+        "conditions": [
+          "按单间客房、每晚计费，限普通宠物。"
+        ],
+        "limitations": [
+          "服务动物另有规定。多房安排和可订房型须先向酒店核实。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "致电 +86 20 81976888，说明宠物数量、各自体重和入住晚数。",
+        "有多只宠物时，先问清分房安排、可订房型和总费用再预订。"
+      ],
+      "actionable_steps_en": [
+        "Call +86 20 81976888 with the number of pets, their individual weights and the length of stay.",
+        "If bringing several pets, confirm the room arrangement, availability and total charge before booking."
+      ],
+      "pitfalls_or_warnings": [
+        "服务动物另有规定。多房安排和可订房型须先向酒店核实。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_gz_baietanfupeng",
+        "name_zh": "广州白鹅潭福朋喜来登酒店",
+        "name_en": "Four Points by Sheraton Guangzhou Bai’e Tan",
+        "scope": "property",
+        "max_pets_per_room": 1,
+        "max_pet_weight_kg": 20,
+        "cleaning_fee_cny_per_room_per_night": 100,
+        "cleaning_fee_refundable": false,
+        "hotel_phone": "+86 20 81976888"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/canbu-four-points-guangzhou-baie-tan/overview/",
+          "publisher": "Marriott",
+          "tier": "S1",
+          "excerpt": "普通宠物每房限一只，上限20公斤，每房每晚收100元不可退清洁费。无障碍说明另列服务动物条款。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "max_pets_per_room",
+        "max_pet_weight_kg",
+        "cleaning_fee_cny_per_room_per_night",
+        "cleaning_fee_refundable",
+        "hotel_phone"
+      ]
+    },
+    {
+      "id": "cdx_gzsz4.living_and_expat_ops.gz-baiyun-metro-check-in",
+      "domain": "living_and_expat_ops",
+      "subtopic": "metro_and_checkin",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "广州白云国际会议中心越秀万豪酒店｜白云机场到店，地铁接哪一站",
+      "title_en": "Guangzhou Marriott Hotel Baiyun — Airport arrival and the metro connection",
+      "summary_zh": "酒店直连白云文化广场地铁站。广州白云国际机场距酒店约27.8公里，酒店不提供该机场班车。常规入住从15:00开始，办理入住最低年龄为18岁。",
+      "summary_en": "The hotel connects directly to Baiyun Culture Square metro station. Guangzhou Baiyun International Airport is about 27.8 km away and the hotel offers no shuttle for that airport. Standard check-in starts at 3 pm. The minimum check-in age is 18.",
+      "applicability": {
+        "who": "从广州白云国际机场前往白云国际会议中心越秀万豪的住客",
+        "when": "安排进城交通或提前抵达时",
+        "conditions": [
+          "以订单上的 Guangzhou Marriott Hotel Baiyun 为准。"
+        ],
+        "limitations": [
+          "直连地铁站不代表机场到店无需换乘。未核实指定出口、运营时间或提前入住资格。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对酒店英文名，乘地铁时查去白云文化广场站的当日路线。",
+        "若未满18岁要先于同行成人到达，或希望15:00前进房，致电 +86 20 88609999 核实安排。"
+      ],
+      "actionable_steps_en": [
+        "Check the hotel name on your booking and look up the route to Baiyun Culture Square for your travel date.",
+        "If a guest under 18 will arrive ahead of the adults or you need a room before 3 pm, ask the hotel at +86 20 88609999 about arrangements."
+      ],
+      "pitfalls_or_warnings": [
+        "直连地铁站不代表机场到店无需换乘。未核实指定出口、运营时间或提前入住资格。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_gz_baiyunwanhao",
+        "name_zh": "广州白云国际会议中心越秀万豪酒店",
+        "name_en": "Guangzhou Marriott Hotel Baiyun",
+        "scope": "property",
+        "direct_metro_station": "Baiyun Culture Square",
+        "can_distance_km": 27.8,
+        "can_hotel_shuttle": false,
+        "standard_check_in": "15:00",
+        "minimum_check_in_age": 18,
+        "hotel_phone": "+86 20 88609999"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/canbm-guangzhou-marriott-hotel-baiyun/overview/",
+          "publisher": "Marriott",
+          "tier": "S1",
+          "excerpt": "酒店直连白云文化广场站，白云机场距离约27.8公里，无酒店班车。入住时间15时，办理入住最低年龄18岁。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "direct_metro_station",
+        "can_distance_km",
+        "can_hotel_shuttle",
+        "standard_check_in",
+        "minimum_check_in_age",
+        "hotel_phone"
+      ]
+    },
+    {
+      "id": "cdx_gzsz4.living_and_expat_ops.sz-guangming-airport-scope",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_shuttle_scope",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳光明福朋喜来登酒店｜改降香港后还有免费班车吗",
+      "title_en": "Four Points by Sheraton Shenzhen Guangming — Which airport has the scheduled shuttle?",
+      "summary_zh": "光明区聚丰路7号这家福朋在深圳宝安国际机场一栏列有免费定时班车。香港国际机场和广州白云国际机场两栏均注明酒店不提供班车。",
+      "summary_en": "The Guangming property at 7 Jufeng Road lists a complimentary scheduled shuttle for Shenzhen Bao’an International Airport. It has no hotel shuttle for Hong Kong International Airport or Guangzhou Baiyun International Airport.",
+      "applicability": {
+        "who": "在不同机场间选择航班的深圳光明福朋住客",
+        "when": "订票前或改降其他机场后",
+        "conditions": [
+          "仅适用于光明区聚丰路7号分店，先核对航班实际起降机场。"
+        ],
+        "limitations": [
+          "未查到具体时刻、乘车方向、候车地点、预约要求或余位。夜间接机须先确认。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对机票上的机场。若为深圳宝安，致电酒店 +86 755 27638888，报日期、航班和所需乘车方向。",
+        "问清当日班次、等候点和是否要预约。抵达香港或广州时另行安排交通。"
+      ],
+      "actionable_steps_en": [
+        "Check the airport on your ticket. For Shenzhen Bao’an, call the hotel at +86 755 27638888 with your date, flight and intended direction of travel.",
+        "Ask about departures, pickup location and booking requirements. Arrange separate transport if landing in Hong Kong or Guangzhou."
+      ],
+      "pitfalls_or_warnings": [
+        "未查到具体时刻、乘车方向、候车地点、预约要求或余位。夜间接机须先确认。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sz_guangmingfupeng",
+        "name_zh": "深圳光明福朋喜来登酒店",
+        "name_en": "Four Points by Sheraton Shenzhen Guangming",
+        "scope": "property",
+        "szx_shuttle": "scheduled",
+        "szx_shuttle_complimentary": true,
+        "hkg_hotel_shuttle": false,
+        "can_hotel_shuttle": false,
+        "hotel_phone": "+86 755 27638888"
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/",
+          "publisher": "Marriott",
+          "tier": "S1",
+          "excerpt": "抵达指引在深圳宝安机场列免费定时班车，在香港机场和广州白云机场均注明无酒店班车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "szx_shuttle",
+        "szx_shuttle_complimentary",
+        "hkg_hotel_shuttle",
+        "can_hotel_shuttle",
+        "hotel_phone"
+      ]
+    },
+    {
+      "id": "cdx_gzsz4.living_and_expat_ops.sz-luohu-st-regis-transfer-rates",
+      "domain": "living_and_expat_ops",
+      "subtopic": "airport_transfer_rates",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-03-30",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳瑞吉酒店｜宝安与香港机场接驳如何询价预约",
+      "title_en": "The St. Regis Shenzhen — Booking the Shenzhen or Hong Kong airport shuttle",
+      "summary_zh": "罗湖的深圳瑞吉酒店列出两套机场班车报价。深圳宝安机场单程680元、往返1360元，香港机场单程2200元、往返4400元。两条线路均须致电 +86 755 83088888 预约。酒店大堂在京基100的96楼。",
+      "summary_en": "The St. Regis in Luohu lists airport shuttle rates of CNY 680 one way or 1,360 round trip for Shenzhen Bao’an, and CNY 2,200 one way or 4,400 round trip for Hong Kong International Airport. Both require a reservation at +86 755 83088888. The lobby is on floor 96 of KingKey 100.",
+      "applicability": {
+        "who": "准备从深圳宝安或香港机场前往罗湖深圳瑞吉的住客",
+        "when": "比较机票和地面接驳总费用时",
+        "conditions": [
+          "仅限酒店官网列明的机场班车，先确认机场及单程或往返。"
+        ],
+        "limitations": [
+          "官网未注明按人还是按车计价，另列的私人用车属于不同项目。预约不代表跨境手续已办妥。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向酒店报机场、日期、航班、人数及行李，说明要询问机场班车。",
+        "确认计价单位、总价、接车地点和可订情况后再预约。经香港出发时另核跨境手续。"
+      ],
+      "actionable_steps_en": [
+        "Give the hotel your airport, travel date, flight, party size and luggage count. Ask specifically for the airport shuttle.",
+        "Confirm the pricing unit, total, pickup point and availability before reserving. Check border requirements separately if travelling from Hong Kong."
+      ],
+      "pitfalls_or_warnings": [
+        "官网未注明按人还是按车计价，另列的私人用车属于不同项目。预约不代表跨境手续已办妥。"
+      ],
+      "structured_facts": {
+        "place_id": "pl_sz_luohuruiji",
+        "name_zh": "深圳瑞吉酒店",
+        "name_en": "The St. Regis Shenzhen",
+        "scope": "property",
+        "szx_shuttle_one_way_cny": 680,
+        "szx_shuttle_round_trip_cny": 1360,
+        "hkg_shuttle_one_way_cny": 2200,
+        "hkg_shuttle_round_trip_cny": 4400,
+        "shuttle_reservation_required": true,
+        "reservation_phone": "+86 755 83088888",
+        "lobby_floor": 96
+      },
+      "sources": [
+        {
+          "url": "https://www.marriott.com/en-us/hotels/szxxr-the-st-regis-shenzhen/overview/",
+          "publisher": "Marriott",
+          "tier": "S1",
+          "excerpt": "两地机场班车均需电话预约。宝安单程680元、往返1360元，香港单程2200元、往返4400元。大堂在京基100的96楼。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "szx_shuttle_one_way_cny",
+        "szx_shuttle_round_trip_cny",
+        "hkg_shuttle_one_way_cny",
+        "hkg_shuttle_round_trip_cny",
+        "shuttle_reservation_required",
+        "reservation_phone",
+        "lobby_floor"
+      ]
+    }
+  ]
+}

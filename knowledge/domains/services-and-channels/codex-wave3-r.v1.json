@@ -1,0 +1,1210 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "codex-wave3-r",
+  "generated_on": "2026-12-30",
+  "entries": [
+    {
+      "id": "cdx_r4.services_channels.nl-no-scan",
+      "domain": "services_channels",
+      "subtopic": "emergency_travel_document",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荷兰旅客没有丢失护照的照片，怎样先递交材料",
+      "title_en": "Start a Dutch emergency application without a passport scan",
+      "summary_zh": "护照遗失或被盗、行程无法推迟时，荷兰使领馆允许用全名、出生日期、签发机关和签发日期代替遗失证件的扫描件。先把材料作为附件放进一封邮件，不发网盘链接。",
+      "summary_en": "If travel cannot wait and your Dutch passport is missing or stolen, you can supply your full name, birth date, issuing authority and issue date instead of a scan. Attach the documents to one email. The mission cannot open cloud links.",
+      "applicability": {
+        "who": "荷兰籍成年旅客",
+        "when": "证件丢失且无扫描件，行程紧迫",
+        "conditions": [
+          "按荷兰外交部驻华申请页联系北京、上海或广州受理点"
+        ],
+        "limitations": [
+          "邮件仅供预审，仍须本人提交。获发证件后另向中方核实离境手续和航司登机要求。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打印签署申请表和 C2 声明，准备不能延期的证明、其他可用身份证明和两张符合荷方要求的照片。",
+        "从官网选受理点邮箱，附当前位置、电话和完整行程。等馆方确认面办地点和时间。",
+        "「我没有证件照片，已提供签发资料。还要哪些材料核实身份？」",
+        "若是单方面免签入境，请向中方边检核对身份、入境记录或报失证明、领馆证明和停留期限。过境免签与双边互免另查。"
+      ],
+      "actionable_steps_en": [
+        "Print and sign the application and C2 declaration. Gather proof of urgency, any other ID and two Dutch-standard photos.",
+        "Use the mission email listed on the official page. Include your location, phone and full itinerary. Wait for the in-person appointment details.",
+        "“I have no scan but have supplied the issue details. What else do you need to verify my identity?”",
+        "If you entered under unilateral visa exemption, ask Chinese border authorities to check your identity, entry record or loss confirmation, consular evidence and compliance with the stay limit. Transit exemptions and bilateral waivers have separate rules."
+      ],
+      "pitfalls_or_warnings": [
+        "邮件仅供预审，仍须本人提交。获发证件后另向中方核实离境手续和航司登机要求。",
+        "单方面免签换证须由中方核实身份、入境记录或报失证明、馆方材料并确认无超期等违法情形。过境免签或双边互免须另查。"
+      ],
+      "structured_facts": {
+        "nationality_code": "NL",
+        "boarding_guaranteed": false,
+        "scan_alternative_fields": [
+          "full name",
+          "date of birth",
+          "issuing authority",
+          "issue date"
+        ],
+        "declaration": "C2",
+        "cloud_links_accepted": false,
+        "personal_appearance": true,
+        "exit_rule_scope": "unilateral visa exemption only, subject to Chinese border checks"
+      },
+      "sources": [
+        {
+          "url": "https://www.netherlandsworldwide.nl/passport-id-card/emergency-document/apply-china",
+          "publisher": "荷兰外交部 NetherlandsWorldwide",
+          "tier": "S1",
+          "excerpt": "中国申请指南第1至3步。无证件扫描件可提供四项资料，材料用一封邮件附件提交，须本人赴约。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm",
+          "publisher": "中国驻美国大使馆",
+          "tier": "S1",
+          "excerpt": "2026年12月单方面免签政策问答第14项，换持旅行证件离境由中方边检核验。"
+        }
+      ],
+      "conflicts": [
+        "外方页面提及补签或出境许可。单方面免签入境换证时另有中方核验规则，按实际入境依据向中方确认。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.exit_rule_scope"
+      ]
+    },
+    {
+      "id": "cdx_r4.services_channels.nl-multi-country-return",
+      "domain": "services_channels",
+      "subtopic": "transit_document_acceptance",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "荷兰旅客返程经过多个国家，能用通行证吗",
+      "title_en": "Dutch return through several countries after passport loss",
+      "summary_zh": "荷兰 laissez-passer 只用于单程返荷。若要途经多国，向受理馆说明全程，询问能否加急办普通护照。馆方按行程和紧迫性决定签发哪一种。",
+      "summary_en": "A Dutch laissez-passer is for a one-way trip to the Netherlands. If your journey crosses several countries, ask whether an expedited regular passport is appropriate. The mission decides based on route and urgency.",
+      "applicability": {
+        "who": "荷兰籍遗失护照或遭窃者",
+        "when": "不能延期，原回程需跨国中转",
+        "conditions": [
+          "申请地在中国大陆，先确认各段过境要求"
+        ],
+        "limitations": [
+          "荷方网页的离境签证说明不可一概套用。单方面免签入境者须由中方核实身份、入境记录或报失证明及馆方证明，且无超期等违法情形。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把转机点、是否换机场和目的地逐段列给使领馆，再向承运人与各过境地主管机关核对拟发证件。",
+        "「我是按单方面免签入境的。请核实我换证后的离境材料，还要另办手续吗？」",
+        "若是单方面免签入境，请向中方边检核对身份、入境记录或报失证明、领馆证明和停留期限。过境免签与双边互免另查。"
+      ],
+      "actionable_steps_en": [
+        "Give the mission each connection, airport change and destination. Verify acceptance with carriers and transit authorities.",
+        "“I entered under unilateral visa exemption. What evidence must I show at exit with the replacement document? Do I need any additional clearance?”",
+        "If you entered under unilateral visa exemption, ask Chinese border authorities to check your identity, entry record or loss confirmation, consular evidence and compliance with the stay limit. Transit exemptions and bilateral waivers have separate rules."
+      ],
+      "pitfalls_or_warnings": [
+        "荷方网页的离境签证说明不可一概套用。单方面免签入境者须由中方核实身份、入境记录或报失证明及馆方证明，且无超期等违法情形。"
+      ],
+      "structured_facts": {
+        "nationality_code": "NL",
+        "boarding_guaranteed": false,
+        "single_trip_destination": "Netherlands",
+        "multi_country_option": "expedited regular passport subject to assessment",
+        "document_selected_by": "Dutch mission",
+        "exit_rule_scope": "unilateral visa exemption only, subject to Chinese border checks"
+      },
+      "sources": [
+        {
+          "url": "https://www.netherlandsworldwide.nl/passport-id-card/emergency-document/apply-china",
+          "publisher": "荷兰外交部 NetherlandsWorldwide",
+          "tier": "S1",
+          "excerpt": "驻华申请页按路线和紧迫性决定发通行证或护照。"
+        },
+        {
+          "url": "https://www.netherlandsworldwide.nl/passport-id-card/emergency-document/types-of-emergency-travel-documents",
+          "publisher": "荷兰外交部 NetherlandsWorldwide",
+          "tier": "S1",
+          "excerpt": "通行证仅供单程返荷，跨多国路线或所在国不承认通行证时可问加急普通护照。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm",
+          "publisher": "中国驻美国大使馆",
+          "tier": "S1",
+          "excerpt": "2026年12月单方面免签问答第14项规定换证出境的核验条件。"
+        }
+      ],
+      "conflicts": [
+        "外方页面提及补签或出境许可。单方面免签入境换证时另有中方核验规则，按实际入境依据向中方确认。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.exit_rule_scope"
+      ]
+    },
+    {
+      "id": "cdx_r4.services_channels.be-theft-after-hours",
+      "domain": "services_channels",
+      "subtopic": "consular_emergency",
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "比利时护照夜间被盗，什么情况打领事值班电话",
+      "title_en": "Belgian passport stolen outside office hours",
+      "summary_zh": "先到附近派出所报案，索取受案回执副本并核对是否写明护照被盗。确需紧急领事协助时，北京使馆值班电话 +86 138 1004 9154，上海总领馆 +86 139 0165 6117。",
+      "summary_en": "Report the theft to the nearest police station. Request a copy that records the passport theft. For a genuine after-hours emergency call the Beijing embassy at +86 138 1004 9154 or the Shanghai consulate at +86 139 0165 6117.",
+      "applicability": {
+        "who": "需要紧急协助的比利时公民",
+        "when": "非办公时间护照被盗且情况紧急",
+        "conditions": [
+          "按所在地向对应的北京或上海馆求助，其他地区查官网"
+        ],
+        "limitations": [
+          "紧急电话不处理常规换照。报警回执不能代替旅行证件或登机许可。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "「我的比利时护照被偷了，请在记录里注明被盗，能给我一份副本吗？」",
+        "值班电话说明所在城市、警方报案情况和紧迫原因，另按馆方要求在办公时间申请证件。"
+      ],
+      "actionable_steps_en": [
+        "“My Belgian passport was stolen. Could you record the theft explicitly and give me a copy?”",
+        "Tell the duty officer your city, police report status and reason for urgency. Arrange the passport application during office hours."
+      ],
+      "pitfalls_or_warnings": [
+        "紧急电话不处理常规换照。报警回执不能代替旅行证件或登机许可。"
+      ],
+      "structured_facts": {
+        "nationality_code": "BE",
+        "boarding_guaranteed": false,
+        "after_hours_only": true,
+        "trigger": "urgent theft of travel document",
+        "beijing": "+8613810049154",
+        "shanghai": "+8613901656117",
+        "police_record_must_specify": "passport theft"
+      },
+      "sources": [
+        {
+          "url": "https://china.diplomatie.belgium.be/en/consular-services/passport",
+          "publisher": "比利时驻华使领馆",
+          "tier": "S1",
+          "excerpt": "失窃须向派出所报告，索取回执副本，申请时提交写明护照被盗的警方记录。"
+        },
+        {
+          "url": "https://china.diplomatie.belgium.be/en/embassy-and-consulates/embassy-beijing/contact-details-belgians-distress-china",
+          "publisher": "比利时驻华使领馆",
+          "tier": "S1",
+          "excerpt": "非办公时间紧急页明确包括旅行证件被盗，列北京、上海值班号码，排除常规续照等咨询。"
+        },
+        {
+          "url": "https://china.diplomatie.belgium.be/en/travelling-china",
+          "publisher": "比利时驻华使领馆",
+          "tier": "S1",
+          "excerpt": "在华旅行页面另列北京及上海紧急号码，与专门联系页交叉核实。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r4.services_channels.be-loss-form-shanghai",
+      "domain": "services_channels",
+      "subtopic": "emergency_travel_document",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "比利时护照在上海遗失，Form of Loss 交给谁",
+      "title_en": "Where to file a Belgian Form of Loss in Shanghai",
+      "summary_zh": "在比利时市镇登记的短期旅客，可向领馆申请返家用临时护照。遗失声明交比利时领馆，上海领区还需向中方出入境部门报失。两边的材料用途不同。",
+      "summary_en": "Visitors registered in a Belgian municipality can request a temporary passport for the trip home. Submit the Form of Loss to the Belgian consulate and report the loss separately to Chinese Exit-Entry in the Shanghai district.",
+      "applicability": {
+        "who": "仍在比利时市镇登记的比利时公民",
+        "when": "单纯遗失而非失窃",
+        "conditions": [
+          "上海领区，按临时护照流程"
+        ],
+        "limitations": [
+          "可邮寄的是遗失声明，不能推断整套手续可邮办。中方可能要求报失证明，临时护照不保证登机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向领馆面交或邮寄 Form of Loss，另备签字申请表、身份证明及副本和两张白底证件照。",
+        "「我填了比利时的遗失声明，请问在这里怎样办中方的护照报失证明？」"
+      ],
+      "actionable_steps_en": [
+        "Deliver or mail the Form of Loss to the consulate. Prepare the signed application, proof of identity with a copy and two white-background passport photos.",
+        "“I completed Belgium’s Form of Loss. How can I get the Chinese passport loss confirmation here?”"
+      ],
+      "pitfalls_or_warnings": [
+        "可邮寄的是遗失声明，不能推断整套手续可邮办。中方可能要求报失证明，临时护照不保证登机。"
+      ],
+      "structured_facts": {
+        "nationality_code": "BE",
+        "boarding_guaranteed": false,
+        "incident": "loss without theft",
+        "registration": "Belgian municipality",
+        "form_delivery": [
+          "in person",
+          "mail"
+        ],
+        "china_report_to": "Exit-Entry Bureau",
+        "document": "temporary passport for return home"
+      },
+      "sources": [
+        {
+          "url": "https://china.diplomatie.belgium.be/en/consular-services/passport",
+          "publisher": "比利时驻华使领馆",
+          "tier": "S1",
+          "excerpt": "区分失窃与遗失。遗失声明可面交或邮寄，上海领区须向出入境部门报失。在比利时市镇登记的旅客可申请临时护照。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r4.services_channels.no-handwritten-transit",
+      "domain": "services_channels",
+      "subtopic": "transit_document_acceptance",
+      "cities": [
+        "shanghai",
+        "hangzhou",
+        "nanjing",
+        "nanchang",
+        "hefei",
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "挪威紧急护照需经美国或第三国转机怎么办",
+      "title_en": "Check a US or third-country connection on a Norwegian emergency passport",
+      "summary_zh": "挪威 nødpass 是手写、非生物识别的单次旅行证件。挪威驻华官网明确不能用它入境美国。若行程经美国，先核实是否涉及入境，再决定是否改线。其他转机地也须分别确认。",
+      "summary_en": "A Norwegian nødpass is handwritten, non-biometric and valid for one journey. Norway states it cannot be used to enter the US. Check whether your connection requires entry before choosing a new route. Confirm acceptance at each other transit point too.",
+      "applicability": {
+        "who": "护照遗失或被盗的挪威旅客",
+        "when": "申请急照或确定返程路线时",
+        "conditions": [
+          "上海总领馆负责上海、浙江、江苏、江西、安徽、福建"
+        ],
+        "limitations": [
+          "不能仅凭联程机票认定可以过境。另按实际入境方式核实中国出境手续。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "联系 cg.shanghai@mfa.no 预约。本人带签字申请、两张护照照片、当地警方报失材料和有效身份证明。",
+        "「这本挪威紧急护照是手写的。中转要入境吗？能否按这条路线承运？」",
+        "若是单方面免签入境，请向中方边检核对身份、入境记录或报失证明、领馆证明和停留期限。过境免签与双边互免另查。"
+      ],
+      "actionable_steps_en": [
+        "Book with cg.shanghai@mfa.no. Attend with a signed application, two passport photos, a local police loss report and valid ID.",
+        "“This is a handwritten Norwegian emergency passport. Does this connection require entry, and will you accept it on this route?”",
+        "If you entered under unilateral visa exemption, ask Chinese border authorities to check your identity, entry record or loss confirmation, consular evidence and compliance with the stay limit. Transit exemptions and bilateral waivers have separate rules."
+      ],
+      "pitfalls_or_warnings": [
+        "不能仅凭联程机票认定可以过境。另按实际入境方式核实中国出境手续。",
+        "单方面免签换证须由中方核实身份、入境记录或报失证明、馆方材料并确认无超期等违法情形。过境免签或双边互免须另查。"
+      ],
+      "structured_facts": {
+        "nationality_code": "NO",
+        "boarding_guaranteed": false,
+        "document": "nødpass",
+        "biometric": false,
+        "valid_journeys": 1,
+        "not_valid_for_entry": [
+          "US"
+        ],
+        "appointment_email": "cg.shanghai@mfa.no",
+        "mission_scope": [
+          "Shanghai",
+          "Zhejiang",
+          "Jiangsu",
+          "Jiangxi",
+          "Anhui",
+          "Fujian"
+        ],
+        "exit_rule_scope": "unilateral visa exemption only, subject to Chinese border checks"
+      },
+      "sources": [
+        {
+          "url": "https://www.norway.no/en/china/for-nordmenn/konsulart/nodpass/",
+          "publisher": "挪威驻华使领馆",
+          "tier": "S1",
+          "excerpt": "挪威驻华急照页说明手写非生物识别急照仅供一次行程，美国不接受入境。列本人申请和警察报失材料。"
+        },
+        {
+          "url": "https://www.norway.no/en/china/norway-china/shanghai/",
+          "publisher": "挪威驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "上海总领馆公布六省市范围、预约邮箱及要求。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm",
+          "publisher": "中国驻美国大使馆",
+          "tier": "S1",
+          "excerpt": "2026年12月单方面免签政策问答第14项，换持旅行证件离境由中方边检核验。"
+        }
+      ],
+      "conflicts": [
+        "外方页面提及补签或出境许可。单方面免签入境换证时另有中方核验规则，按实际入境依据向中方确认。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.exit_rule_scope"
+      ]
+    },
+    {
+      "id": "cdx_r4.services_channels.cz-no-id-witness",
+      "domain": "services_channels",
+      "subtopic": "emergency_travel_document",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "捷克护照和其他身份证明一起被盗，同行人能作证吗",
+      "title_en": "Can a companion help identify a Czech traveller after theft",
+      "summary_zh": "捷克驻北京使馆允许另一名持有效捷克旅行证件的捷克公民协助证明身份。也可出示过期护照或驾驶证等材料。使馆仍须核实身份和国籍。",
+      "summary_en": "The Czech embassy in Beijing allows another Czech citizen with a valid Czech travel document to attest to identity. An expired passport or driving licence can also help. The embassy still verifies identity and citizenship.",
+      "applicability": {
+        "who": "捷克籍旅客",
+        "when": "护照被盗且缺乏其他身份证明",
+        "conditions": [
+          "先联系驻北京使馆，按领事人员安排本人到场"
+        ],
+        "limitations": [
+          "不能委托同行人代办或邮寄领取。替代旅行证件一般仅供单次返捷，转机和离境要求另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "准备警方失窃记录及两张35×45毫米证件照，向使馆确认同行人如何参加核验。",
+        "「我的证件都被偷了。同行人持有效捷克护照，能否陪我到馆证明身份？」"
+      ],
+      "actionable_steps_en": [
+        "Prepare the police theft report and two 35 × 45 mm photos. Ask how the witness should take part.",
+        "“All my ID was stolen. Can my companion come with a valid Czech passport to confirm my identity?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能委托同行人代办或邮寄领取。替代旅行证件一般仅供单次返捷，转机和离境要求另核。"
+      ],
+      "structured_facts": {
+        "nationality_code": "CZ",
+        "boarding_guaranteed": false,
+        "applicant_in_person": true,
+        "proxy_application": false,
+        "postal_delivery": false,
+        "witness": "Czech citizen with valid Czech travel document",
+        "photo_count": 2,
+        "photo_mm": [
+          35,
+          45
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://mzv.gov.cz/beijing/cz/konzularni_informace/konzularni_sluzby_a_informace_pro_obcany/postup_pri_ztrate.html",
+          "publisher": "捷克驻华大使馆",
+          "tier": "S1",
+          "excerpt": "驻北京使馆说明本人到场、不得代办或邮寄。可由另一名持有效捷克旅行证件的公民证明身份，另需两张35×45毫米照片。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r4.services_channels.it-shanghai-return-residence",
+      "domain": "services_channels",
+      "subtopic": "emergency_travel_document",
+      "cities": [
+        "shanghai",
+        "hangzhou",
+        "nanjing",
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "意大利旅客在江浙沪皖丢护照，急返常住国",
+      "title_en": "Italian visitor in eastern China returning to a country of residence",
+      "summary_zh": "意大利驻上海总领馆负责上海、浙江、江苏和安徽。来不及换普通护照时，可申请单程返回意大利或长期居住国的 ETD。原来持中国签证者拿到新证件后还要向公安出入境申请补办签证。",
+      "summary_en": "Italy’s Shanghai consulate covers Shanghai, Zhejiang, Jiangsu and Anhui. If a regular replacement cannot be issued in time, ask about an ETD for one return trip to Italy or your country of permanent residence. If you lost a Chinese visa, apply to Chinese Exit-Entry for its replacement with the new document.",
+      "applicability": {
+        "who": "持中国签证的意大利短期旅客",
+        "when": "护照连同签证遗失或被盗，来不及办普通护照",
+        "conditions": [
+          "仅限上海、江苏、浙江、安徽领区的持签案例"
+        ],
+        "limitations": [
+          "其他目的地须馆方例外批准。领馆不能代办或缩短中方手续，勿凭 ETD 直接去登机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "写信给 consolare.shanghai@esteri.it 和 shanghai.passaporti@esteri.it 预约，说明现居国和紧急行程。",
+        "准备当地出入境部门出具的报失证明、身份证明、两张近期同版白底彩照和返程预订。",
+        "「我要回长期居住国，原签证也丢了。请核对临时证件和补签材料。」"
+      ],
+      "actionable_steps_en": [
+        "Request an appointment via consolare.shanghai@esteri.it and shanghai.passaporti@esteri.it. Explain where you live and why travel is urgent.",
+        "Prepare the local Exit-Entry loss certificate, identity evidence, two matching recent colour photos on white and the return booking.",
+        "“I’m returning to my country of residence and lost my visa too. Could you check the temporary document and visa replacement paperwork?”"
+      ],
+      "pitfalls_or_warnings": [
+        "其他目的地须馆方例外批准。领馆不能代办或缩短中方手续，勿凭 ETD 直接去登机。"
+      ],
+      "structured_facts": {
+        "nationality_code": "IT",
+        "boarding_guaranteed": false,
+        "mission": "Shanghai",
+        "district": [
+          "Shanghai",
+          "Zhejiang",
+          "Jiangsu",
+          "Anhui"
+        ],
+        "document": "ETD",
+        "normal_destinations": [
+          "Italy",
+          "country of permanent residence"
+        ],
+        "entry_basis": "Chinese visa"
+      },
+      "sources": [
+        {
+          "url": "https://consshanghai.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-italiano/emergency-travel-documents-etd/",
+          "publisher": "意大利驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "上海馆ETD页列明预约邮箱、出入境报失证明、身份材料、照片、回程预订及原持签证者须联系中方。"
+        },
+        {
+          "url": "https://consshanghai.esteri.it/it/chi-siamo/la-rete-consolare/",
+          "publisher": "意大利驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "上海领区包括上海、浙江、江苏、安徽。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n147715/c158215/content.html",
+          "publisher": "中国国家移民管理局",
+          "tier": "S1",
+          "excerpt": "签证遗失、被盗补发规定列出新有效旅行证件及报失证明或使领馆照会。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r4.services_channels.it-beijing-child-consent",
+      "domain": "services_channels",
+      "subtopic": "minor_travel_document",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "意大利孩子在北京丢护照，只有一位家长同行",
+      "title_en": "Italian child in Beijing with only one parent after passport loss",
+      "summary_zh": "意大利驻华大使馆要求未成年人的 EU ETD 由父母双方签署同意书。先报警，再向 consolare.pechino@esteri.it 预约。另一位家长不在场时，先询问馆方接受哪种签署方式。",
+      "summary_en": "Italy’s Beijing embassy requires both parents’ signed consent for a minor’s EU ETD. Report to police and request an appointment at consolare.pechino@esteri.it. Ask how an absent parent can sign before attending.",
+      "applicability": {
+        "who": "短期访华的意大利未成年人与家长",
+        "when": "北京领区遗失或被盗，急需单程返意",
+        "conditions": [
+          "按北京使馆 EU ETD 流程办理"
+        ],
+        "limitations": [
+          "不能推定一人代签或照片件有效。单方面免签者须接受中方换证离境核验，航司另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "备好申请和领事遗失声明、警方报案证明、旧护照复印件或其他身份证明、机票副本及两张35×40毫米正面白底照。",
+        "「孩子另一位家长在国外。请告诉我他或她应怎样签字和提交同意书。」",
+        "确认离境及登机材料。到意大利后按规定将 EU ETD 交边警或其他警署。",
+        "若是单方面免签入境，请向中方边检核对身份、入境记录或报失证明、领馆证明和停留期限。过境免签与双边互免另查。"
+      ],
+      "actionable_steps_en": [
+        "Prepare the application and consular declaration, police report, passport copy or other ID, ticket copy and two front-facing 35 × 40 mm photos on white.",
+        "“The other parent is abroad. How should they sign and submit consent?”",
+        "Check exit and boarding documents. On arrival in Italy, surrender the EU ETD to border police or another police station.",
+        "If you entered under unilateral visa exemption, ask Chinese border authorities to check your identity, entry record or loss confirmation, consular evidence and compliance with the stay limit. Transit exemptions and bilateral waivers have separate rules."
+      ],
+      "pitfalls_or_warnings": [
+        "不能推定一人代签或照片件有效。单方面免签者须接受中方换证离境核验，航司另核。",
+        "单方面免签换证须由中方核实身份、入境记录或报失证明、馆方材料并确认无超期等违法情形。过境免签或双边互免须另查。"
+      ],
+      "structured_facts": {
+        "nationality_code": "IT",
+        "boarding_guaranteed": false,
+        "mission": "Beijing",
+        "document": "EU ETD",
+        "parental_consent": "both parents",
+        "photo_mm": [
+          35,
+          40
+        ],
+        "appointment_email": "consolare.pechino@esteri.it",
+        "destination": "Italy",
+        "exit_rule_scope": "unilateral visa exemption only, subject to Chinese border checks"
+      },
+      "sources": [
+        {
+          "url": "https://ambpechino.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-italiano/emergency-travel-documents-etd/",
+          "publisher": "意大利驻华大使馆",
+          "tier": "S1",
+          "excerpt": "北京使馆EU ETD页列出报警、邮件预约、双亲同意、票据、证件照和到达后交还要求。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm",
+          "publisher": "中国驻美国大使馆",
+          "tier": "S1",
+          "excerpt": "单方面免签换证离境需核验身份、入境记录或报失证明、使领馆证明和停留合规情况。"
+        }
+      ],
+      "conflicts": [
+        "外方页面提及补签或出境许可。单方面免签入境换证时另有中方核验规则，按实际入境依据向中方确认。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.exit_rule_scope"
+      ]
+    },
+    {
+      "id": "cdx_r4.services_channels.at-notpass-office-scope",
+      "domain": "services_channels",
+      "subtopic": "consular_jurisdiction",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "kunming",
+        "guiyang",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "奥地利旅客急办 Notpass，成都和广州权限不同",
+      "title_en": "Austrian emergency passport services differ in Chengdu and Guangzhou",
+      "summary_zh": "成都总领馆覆盖四川、贵州、云南和重庆，可预约现场办理紧急护照。奥方名录明确广州馆没有紧急护照签发权，也不受理护照申请。在广州请先核对主管发证馆。",
+      "summary_en": "Austria’s Chengdu consulate covers Sichuan, Guizhou, Yunnan and Chongqing and offers emergency passport issuance by appointment. The Guangzhou office cannot issue emergency passports or take passport applications. Confirm the competent issuing post before travelling.",
+      "applicability": {
+        "who": "奥地利公民",
+        "when": "在西南或广州遗失护照，需要确认能签发急照的地点",
+        "conditions": [
+          "只比较奥方列明的两个办事点，不能推定成都受理广州案件"
+        ],
+        "limitations": [
+          "可现场签发不代表当天办妥。保留报警和中方出境材料，免签换证另核，不能凭预约登机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "成都领区可联系 chengdu-gk@bmeia.gv.at 预约，说明事发城市、原证件和预计出发日期。",
+        "「我在这里丢了奥地利护照。请确认哪个馆有权签发 Notpass，离境前还需中方哪些文件？」",
+        "若是单方面免签入境，请向中方边检核对身份、入境记录或报失证明、领馆证明和停留期限。过境免签与双边互免另查。"
+      ],
+      "actionable_steps_en": [
+        "Within the Chengdu district, request an appointment at chengdu-gk@bmeia.gv.at with the city of loss, document type and planned departure.",
+        "“I lost my Austrian passport here. Which post can issue a Notpass for my location, and what Chinese exit documents are still needed?”",
+        "If you entered under unilateral visa exemption, ask Chinese border authorities to check your identity, entry record or loss confirmation, consular evidence and compliance with the stay limit. Transit exemptions and bilateral waivers have separate rules."
+      ],
+      "pitfalls_or_warnings": [
+        "可现场签发不代表当天办妥。保留报警和中方出境材料，免签换证另核，不能凭预约登机。",
+        "单方面免签换证须由中方核实身份、入境记录或报失证明、馆方材料并确认无超期等违法情形。过境免签或双边互免须另查。"
+      ],
+      "structured_facts": {
+        "nationality_code": "AT",
+        "boarding_guaranteed": false,
+        "chengdu_district": [
+          "Sichuan",
+          "Guizhou",
+          "Yunnan",
+          "Chongqing"
+        ],
+        "chengdu_appointment": true,
+        "guangzhou_notpass_authority": false,
+        "guangzhou_passport_intake": false,
+        "exit_rule_scope": "unilateral visa exemption only, subject to Chinese border checks"
+      },
+      "sources": [
+        {
+          "url": "https://www.bmeia.gv.at/reise-services/reiseinformation/land/china",
+          "publisher": "奥地利联邦欧洲与国际事务部",
+          "tier": "S1",
+          "excerpt": "奥方中国页列成都馆四地领区、预约及现场急照权限。广州馆列明无护照和急照权限。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm",
+          "publisher": "中国驻美国大使馆",
+          "tier": "S1",
+          "excerpt": "单方面免签的换证离境按第14问接受边检核验。"
+        }
+      ],
+      "conflicts": [
+        "外方页面提及补签或出境许可。单方面免签入境换证时另有中方核验规则，按实际入境依据向中方确认。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.exit_rule_scope"
+      ]
+    },
+    {
+      "id": "cdx_r4.services_channels.ch-recovered-after-report",
+      "domain": "services_channels",
+      "subtopic": "recovered_document",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "瑞士护照已向领馆报失，找回后能拿来验身份吗",
+      "title_en": "Can a recovered Swiss passport still be used as ID after reporting it",
+      "summary_zh": "遗失或被盗应尽快通知当地警方和主管瑞士代表处。向瑞方报失登记后，即使找回原护照或身份证，也不能再用于身份查验或旅行，应尽快交瑞士机关销毁。",
+      "summary_en": "Notify local police and the relevant Swiss mission promptly. Once reported to a Swiss mission, a recovered passport or ID card cannot be used for identity checks or travel. Return it promptly to a Swiss authority for destruction.",
+      "applicability": {
+        "who": "已向瑞士代表处报失证件的瑞士公民",
+        "when": "准备申请临时护照，或已找回旧证",
+        "conditions": [
+          "针对已向瑞士代表处报失或报盗的证件"
+        ],
+        "limitations": [
+          "不能拿找回的旧证件值机。新证件申请、离境及过境条件另核。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "保留警方报失记录，补办临时护照等新证件会用到。无法确定主管馆时可向瑞士外交部热线 +41 58 465 33 33 求助。",
+        "常住上海、安徽、江苏、浙江的联系上海馆，常住广东、福建、海南、湖南、江西、广西的联系广州馆。短期游客先询问接案馆。",
+        "「这本证件已经向瑞方报失。请问在哪交还，补证期间应该出示什么材料？」"
+      ],
+      "actionable_steps_en": [
+        "Keep the police report for the replacement or temporary passport. Contact the Swiss FDFA Helpline at +41 58 465 33 33 for help identifying the responsible mission.",
+        "Residents of Shanghai, Anhui, Jiangsu or Zhejiang use the Shanghai post. Residents of Guangdong, Fujian, Hainan, Hunan, Jiangxi or Guangxi use Guangzhou. Visitors should ask which post handles their case.",
+        "“I reported this document to the Swiss authorities. Where do I surrender it and what evidence should I present while awaiting a replacement?”"
+      ],
+      "pitfalls_or_warnings": [
+        "不能拿找回的旧证件值机。新证件申请、离境及过境条件另核。"
+      ],
+      "structured_facts": {
+        "nationality_code": "CH",
+        "boarding_guaranteed": false,
+        "report_to": [
+          "local police",
+          "competent Swiss representation"
+        ],
+        "recovered_document_usable_for_identification": false,
+        "return_to": "Swiss authority",
+        "helpline": "+41584653333"
+      },
+      "sources": [
+        {
+          "url": "https://www.schweiz-china.eda.admin.ch/en/loss-or-theft-identity-document",
+          "publisher": "瑞士联邦外交部驻华代表机构",
+          "tier": "S1",
+          "excerpt": "瑞士驻华官网说明向当地警方及瑞士代表处双报。瑞方登记后找回的证件不得再用于身份检查或旅行，须交还。"
+        },
+        {
+          "url": "https://www.schweiz-china.eda.admin.ch/en/consular-assistance-emergencies-abroad",
+          "publisher": "瑞士联邦外交部驻华代表机构",
+          "tier": "S1",
+          "excerpt": "瑞士外交部领事协助页提供 Helpline 联系电话。"
+        },
+        {
+          "url": "https://www.schweiz-china.eda.admin.ch/en/consulate-general-of-switzerland-shanghai",
+          "publisher": "瑞士驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "常住上海、安徽、江苏和浙江的人员由上海馆提供领事服务。"
+        },
+        {
+          "url": "https://www.schweiz-china.eda.admin.ch/en/consulate-general-of-switzerland-guangzhou",
+          "publisher": "瑞士驻广州总领事馆",
+          "tier": "S1",
+          "excerpt": "广州馆常住地服务范围为广东、福建、海南、湖南、江西与广西。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r4.services_channels.nz-urgent-passport-or-etd",
+      "domain": "services_channels",
+      "subtopic": "urgent_passport_triage",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "新西兰旅客护照丢了，三天后飞该申请什么",
+      "title_en": "Lost New Zealand passport with a flight in three days",
+      "summary_zh": "新西兰使领馆不签发普通护照。离出发还有三天或以上，SafeTravel 建议申请护照。时间更短、普通护照确实赶不上时，尽快询问能否获发 ETD，只有部分办事点提供。",
+      "summary_en": "New Zealand missions do not issue regular passports. With three or more days before departure, SafeTravel advises applying for a passport. If less time remains and a passport cannot arrive in time, ask about an ETD. Only some offices issue one.",
+      "applicability": {
+        "who": "新西兰护照遗失或被盗的旅客",
+        "when": "需决定申请加急护照还是求助紧急旅行证件",
+        "conditions": [
+          "新西兰海外补证规则，驻华名录用于联系和转介"
+        ],
+        "limitations": [
+          "三天是申请路线的判断依据，不是签发或寄达承诺。ETD 可能影响签证资格，并非各国都接受。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官网申请加急护照或先咨询最近的新西兰驻华机构。北京使馆咨询邮箱 beijing.enquiries@mft.net.nz。",
+        "「距出发只剩两天，途中要转机。哪个办事点能评估 ETD？这条路线的签证要求会变吗？」",
+        "另核中国离境、承运人及各段证件要求。行程结束后交回 ETD 并申请新护照。"
+      ],
+      "actionable_steps_en": [
+        "Use the official urgent passport route or contact the nearest New Zealand mission. Beijing enquiries go to beijing.enquiries@mft.net.nz.",
+        "“I have two days before departure and a connection. Which office can assess an ETD, and could it change visa requirements on my route?”",
+        "Check Chinese exit formalities, carrier acceptance and all legs. Return the ETD after the trip and apply for a new passport."
+      ],
+      "pitfalls_or_warnings": [
+        "三天是申请路线的判断依据，不是签发或寄达承诺。ETD 可能影响签证资格，并非各国都接受。"
+      ],
+      "structured_facts": {
+        "nationality_code": "NZ",
+        "boarding_guaranteed": false,
+        "apply_for_passport_if_days_at_least": 3,
+        "threshold_is_turnaround_guarantee": false,
+        "regular_passports_issued_by_mission": false,
+        "etd_available_at_all_posts": false
+      },
+      "sources": [
+        {
+          "url": "https://www.safetravel.govt.nz/while-you-re-away/when-things-go-wrong/you-have-lost-your-passport-or-belongings",
+          "publisher": "新西兰外交贸易部 SafeTravel",
+          "tier": "S1",
+          "excerpt": "SafeTravel 区分普通急件与 ETD，三天或以上应申请护照，部分办事点才能签发 ETD，须核目的地要求。"
+        },
+        {
+          "url": "https://www.mfat.govt.nz/en/countries-and-regions/asia/china/new-zealand-embassy",
+          "publisher": "新西兰外交贸易部",
+          "tier": "S1",
+          "excerpt": "驻华机构名录列北京使馆及上海、广州总领馆联系方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r4.services_channels.ie-shanghai-duty",
+      "domain": "services_channels",
+      "subtopic": "consular_emergency",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "爱尔兰旅客在上海丢护照，闭馆时找不到人怎么办",
+      "title_en": "Irish passport lost in Shanghai when the consulate is closed",
+      "summary_zh": "先取得警方报告。若闭馆时确有领事紧急情况，上海总领馆公布的紧急号码为 +86 136 0167 6870，也可联系爱尔兰外交部值班人员 +353 1 408 2000。普通网页表单不用于紧急求助。",
+      "summary_en": "Get a police report. For a genuine consular emergency while the Shanghai consulate is closed, call +86 136 0167 6870 or the duty officer in Ireland at +353 1 408 2000. The general web form is not an emergency channel.",
+      "applicability": {
+        "who": "在上海的爱尔兰公民",
+        "when": "护照遗失且闭馆期间确需紧急领事协助",
+        "conditions": [
+          "使用上海总领馆专页所列紧急渠道"
+        ],
+        "limitations": [
+          "值班人员提供求助入口，不代表上海现场签发。普通预约和护照咨询请走常规渠道。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "说明目前所在城市、是否已报警和必须出发的原因。向使馆确认紧急旅行证件受理地点。",
+        "「我已取得警方报告，原定今晚离境。请告诉我在哪里申请紧急证件，还需核实哪些离境和转机要求？」"
+      ],
+      "actionable_steps_en": [
+        "State your current city, police report status and reason for urgent travel. Confirm with the embassy where to apply for an emergency travel document.",
+        "“I have a police report and was due to leave tonight. Where should I apply for an emergency document, and what exit and transit checks remain?”"
+      ],
+      "pitfalls_or_warnings": [
+        "值班人员提供求助入口，不代表上海现场签发。普通预约和护照咨询请走常规渠道。"
+      ],
+      "structured_facts": {
+        "nationality_code": "IE",
+        "boarding_guaranteed": false,
+        "shanghai_emergency_when_closed": "+8613601676870",
+        "ireland_duty_officer": "+35314082000",
+        "web_form_for_emergencies": false,
+        "police_report": true
+      },
+      "sources": [
+        {
+          "url": "https://api.ireland.ie/en/dfa/overseas-travel/advice/china/",
+          "publisher": "爱尔兰外交与贸易部",
+          "tier": "S1",
+          "excerpt": "爱尔兰中国旅行提示要求遗失护照者取得警方记录后联系使馆申请紧急旅行证件。"
+        },
+        {
+          "url": "https://api.ireland.ie/en/china/shanghai/contact/",
+          "publisher": "爱尔兰外交与贸易部",
+          "tier": "S1",
+          "excerpt": "上海总领馆联系页列闭馆紧急号码和爱尔兰值班电话，明确普通在线表单不适用于紧急情况。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.shanghai_emergency_when_closed",
+        "structured_facts.ireland_duty_officer"
+      ]
+    },
+    {
+      "id": "cdx_r4.services_channels.se-shanghai-home-route",
+      "domain": "services_channels",
+      "subtopic": "transit_document_acceptance",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "瑞典旅客在上海丢护照，还想去第三国出差",
+      "title_en": "Swedish visitor in Shanghai with an onward business trip after loss",
+      "summary_zh": "瑞典驻上海总领馆的 A4 临时护照注明旅程，只用于单程回瑞典或居住国。不能为了去第三国出差或旅游申领。若不急着回家，可咨询普通护照。",
+      "summary_en": "Shanghai’s Swedish consulate records the itinerary on the A4 provisional passport. It is for a single trip home to Sweden or your country of residence. It cannot be issued for business or tourism in a third country. Ask about a regular passport if you can wait.",
+      "applicability": {
+        "who": "瑞典公民",
+        "when": "遗失或被盗后需要改变后续多国行程",
+        "conditions": [
+          "在上海申请，向遗失地出入境部门申报"
+        ],
+        "limitations": [
+          "转机国是否接受须另核。持签和单方面免签的离境材料会有差别，不能单凭临时护照确认能飞。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先报警，持报警回执和护照副本或其他身份证明办报失证明。发邮件至 generalkonsulat.shanghai@gov.se 预约后，本人带证明原件、机票及瑞典身份证明到馆。",
+        "没有其他瑞典证件时问清认可的证明人条件。换证后请住宿方或原登记派出所更新住宿登记。",
+        "「我准备取消商务段，改为经第三国回居住地。这条路线能写在临时护照上吗？」",
+        "若是单方面免签入境，请向中方边检核对身份、入境记录或报失证明、领馆证明和停留期限。过境免签与双边互免另查。"
+      ],
+      "actionable_steps_en": [
+        "Report to police, then take the receipt and passport copy or other ID to Exit-Entry for loss confirmation. Book via generalkonsulat.shanghai@gov.se. Attend the consular appointment with the original confirmation, flight ticket and Swedish ID.",
+        "If you lack Swedish ID, ask who may attest to your identity in person. Update your accommodation registration with the hotel or the original police station after replacement.",
+        "“I plan to drop the business stop and connect through another country on my way home. Can this route be recorded on my provisional passport?”",
+        "If you entered under unilateral visa exemption, ask Chinese border authorities to check your identity, entry record or loss confirmation, consular evidence and compliance with the stay limit. Transit exemptions and bilateral waivers have separate rules."
+      ],
+      "pitfalls_or_warnings": [
+        "转机国是否接受须另核。持签和单方面免签的离境材料会有差别，不能单凭临时护照确认能飞。",
+        "单方面免签换证须由中方核实身份、入境记录或报失证明、馆方材料并确认无超期等违法情形。过境免签或双边互免须另查。"
+      ],
+      "structured_facts": {
+        "nationality_code": "SE",
+        "boarding_guaranteed": false,
+        "format": "A4 provisional passport",
+        "itinerary_recorded": true,
+        "eligible_destination": [
+          "Sweden",
+          "country of residence"
+        ],
+        "third_country_business_trip": false,
+        "original_loss_confirmation": true,
+        "exit_rule_scope": "unilateral visa exemption only, subject to Chinese border checks",
+        "consular_email": "generalkonsulat.shanghai@gov.se"
+      },
+      "sources": [
+        {
+          "url": "https://www.swedenabroad.se/sv/utlandsmyndigheter/kina-shanghai/service-till-svenskar-i-shanghai/pass-och-id-kort-shanghai/provisoriskt-pass/",
+          "publisher": "瑞典驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "驻上海总领馆要求护照报失证明原件、机票、身份证明或认可证明人到场。临时护照记录路线，限回瑞典或居住国。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/chn/lsfw/zj/qz/202412/t20241224_11516389.htm",
+          "publisher": "中国驻美国大使馆",
+          "tier": "S1",
+          "excerpt": "单方面免签旅客换证出境的核验规则见第14项。"
+        }
+      ],
+      "conflicts": [
+        "外方页面提及补签或出境许可。单方面免签入境换证时另有中方核验规则，按实际入境依据向中方确认。"
+      ],
+      "needs_recheck_fields": [
+        "structured_facts.exit_rule_scope"
+      ]
+    },
+    {
+      "id": "cdx_r4.services_channels.pl-shanghai-temporary",
+      "domain": "services_channels",
+      "subtopic": "consular_jurisdiction",
+      "cities": [
+        "shanghai",
+        "hangzhou",
+        "nanjing",
+        "hefei"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "波兰旅客在安徽丢护照，能找名誉领事补办吗",
+      "title_en": "Lost Polish passport in Anhui and considering an honorary consul",
+      "summary_zh": "安徽与上海、江苏、浙江同属波兰驻上海总领馆领区。名誉领事不能签发临时护照。经核实身份和个人资料，领事可评估签发返回常住地的临时护照。",
+      "summary_en": "Anhui, Shanghai, Jiangsu and Zhejiang fall under Poland’s Shanghai consulate. An honorary consul cannot issue a temporary passport. A consul may issue one for return to your permanent residence after checking your identity and details.",
+      "applicability": {
+        "who": "波兰公民",
+        "when": "护照遗失后急需返回常住地",
+        "conditions": [
+          "上海领区，预约按总领馆官方指引"
+        ],
+        "limitations": [
+          "报失的证件即失效，找回要交回主管机关或领事。临时护照不保证能按原路线登机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从总领馆页面进入 e-Konsulat 预约，准备一张彩色护照照片及申请表，表格可在馆内取得。",
+        "「我在安徽丢了护照，要返回常住地。请确认预约和身份证明要求，回程有转机还要核对什么？」"
+      ],
+      "actionable_steps_en": [
+        "Use e-Konsulat via the consulate page to book a visit. Prepare a colour passport photo and the application form, available at the consulate.",
+        "“I lost my passport in Anhui and need to return to my permanent residence. What appointment and ID do I need? What should I check for my connection?”"
+      ],
+      "pitfalls_or_warnings": [
+        "报失的证件即失效，找回要交回主管机关或领事。临时护照不保证能按原路线登机。"
+      ],
+      "structured_facts": {
+        "nationality_code": "PL",
+        "boarding_guaranteed": false,
+        "district": [
+          "Shanghai",
+          "Anhui",
+          "Jiangsu",
+          "Zhejiang"
+        ],
+        "booking": "e-Konsulat",
+        "honorary_consul_can_issue": false,
+        "colour_photos": 1,
+        "destination": "permanent residence"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.pl/web/chiny/przydatne--informacje-dla-przebywajacych-w-chinach",
+          "publisher": "波兰驻华使领馆",
+          "tier": "S1",
+          "excerpt": "领事核实数据与身份后可签发返回常住地的临时护照，需申请和一张彩照，名誉领事无签发权。"
+        },
+        {
+          "url": "https://www.gov.pl/web/chiny/konsulat-generalny-w-szanghaju",
+          "publisher": "波兰驻上海总领事馆",
+          "tier": "S1",
+          "excerpt": "上海总领馆公布上海、安徽、江苏、浙江领区和e-Konsulat预约入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cdx_r4.services_channels.in-visitor-ec",
+      "domain": "services_channels",
+      "subtopic": "emergency_travel_document",
+      "cities": [
+        "beijing",
+        "tianjin",
+        "chongqing",
+        "hefei",
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "印度短期旅客在北京丢护照，先保留哪份警方材料",
+      "title_en": "Indian visitor in Beijing seeking an Emergency Certificate after loss",
+      "summary_zh": "印度驻华使馆将持非居留类签证且不符合新护照签发条件的申请人引向 Emergency Certificate（EC）。先保留警方报告副本，再按使馆指引将原件交出入境部门取得护照报失证明。",
+      "summary_en": "India’s Beijing embassy directs visitors on non-residence visas who cannot obtain a new passport from the mission to the Emergency Certificate process. Keep a copy of the police report before giving the original to Exit-Entry for passport loss confirmation.",
+      "applicability": {
+        "who": "印度籍短期持签旅客",
+        "when": "护照和签证遗失且不符合驻外补发普通护照条件",
+        "conditions": [
+          "按印度驻北京使馆规定办理，含北京、天津、重庆、安徽、湖北等辖区"
+        ],
+        "limitations": [
+          "EC 不是新普通护照。原签证丢失还要办理中方手续，不能假定能按原路线转机。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从使馆 EC 页进入官方申请入口，填表后打印。准备警方和出入境材料、护照首页和末页及有效签证页副本、带照片的身份证明和三张白底照。",
+        "「请让我先留一份报警记录副本。拿到报失证明和紧急证书后，在哪里办理签证补发？」"
+      ],
+      "actionable_steps_en": [
+        "Follow the embassy’s EC application link and print the completed form. Prepare the police and Exit-Entry records, copies of the first, last and valid visa pages, photo ID and three white-background photos.",
+        "“May I keep a copy of the police report first? Where do I apply for visa replacement once I have the loss confirmation and EC?”"
+      ],
+      "pitfalls_or_warnings": [
+        "EC 不是新普通护照。原签证丢失还要办理中方手续，不能假定能按原路线转机。"
+      ],
+      "structured_facts": {
+        "nationality_code": "IN",
+        "boarding_guaranteed": false,
+        "document": "Emergency Certificate",
+        "eligibility": "not eligible for mission passport reissue",
+        "keep_police_copy": true,
+        "printed_ec_application": true,
+        "photo_count": 3
+      },
+      "sources": [
+        {
+          "url": "https://www.eoibeijing.gov.in/page/emergency-certificate/",
+          "publisher": "印度驻华大使馆",
+          "tier": "S1",
+          "excerpt": "紧急证书页要求保留警方报告副本，原件交出入境部门取得遗失证明，在线填表后带纸本等材料。"
+        },
+        {
+          "url": "https://www.eoibeijing.gov.in/page/reissue-of-passport-in-lieu-of-lost-damaged-passport/",
+          "publisher": "印度驻华大使馆",
+          "tier": "S1",
+          "excerpt": "补发页将持居留类签证者与其他签证申请人分开，后者走Emergency Certificate。"
+        },
+        {
+          "url": "https://www.eoibeijing.gov.in/page/jurisdiction/",
+          "publisher": "印度驻华大使馆",
+          "tier": "S1",
+          "excerpt": "北京馆辖区含北京、天津、重庆、安徽及湖北等。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n147715/c158215/content.html",
+          "publisher": "中国国家移民管理局",
+          "tier": "S1",
+          "excerpt": "原签证遗失或被盗后补发须持新有效证件及报失证明或馆方照会。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "photo dimensions with mission before appointment"
+      ]
+    },
+    {
+      "id": "cdx_r4.services_channels.in-resident-student-reissue",
+      "domain": "services_channels",
+      "subtopic": "passport_reissue",
+      "cities": [
+        "beijing",
+        "tianjin",
+        "chongqing",
+        "hefei",
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-01-29",
+      "update_cadence": "monthly",
+      "title_zh": "在华印度留学生补护照，学校英文证明要写什么",
+      "title_en": "What an Indian student’s university letter needs for passport reissue",
+      "summary_zh": "符合印度驻华使馆居留类补照条件的学生，需近期英文院校函，列出护照号码、现住址和课程时长。另填 Annexure F 说明遗失经过。先确认自己符合补照条件。",
+      "summary_en": "Students eligible for a replacement under the Indian embassy’s residence category need a recent university letter in English with the passport number, current residential address and course duration. Use Annexure F to explain the loss. Verify eligibility first.",
+      "applicability": {
+        "who": "符合驻华补照条件的印度籍在华学生",
+        "when": "遗失护照后准备申请新护照",
+        "conditions": [
+          "北京使馆办证指引，安徽归北京馆，浙江、江苏、上海归上海总领馆"
+        ],
+        "limitations": [
+          "仅有学生身份不能推定符合居留类条件。校函不能代替报警证明、报失证明或出境文件。"
+        ]
+      },
+      "actionable_steps_zh": [
+        "把校函与警方案件材料、出入境报失证明、旧护照和签证页复印件等一同准备，按使馆完整清单核对。",
+        "「能否给我开近期英文证明，写明原护照号、现在住址和课程起止时间及总时长？」"
+      ],
+      "actionable_steps_en": [
+        "Gather the letter, police complaint, Exit-Entry loss certificate, passport and visa copies. Review the embassy’s full checklist for the other items.",
+        "“Could the university issue a current letter in English listing my previous passport number, present address, course dates and total duration?”"
+      ],
+      "pitfalls_or_warnings": [
+        "仅有学生身份不能推定符合居留类条件。校函不能代替报警证明、报失证明或出境文件。"
+      ],
+      "structured_facts": {
+        "nationality_code": "IN",
+        "boarding_guaranteed": false,
+        "category": "residence eligibility confirmed by Indian mission",
+        "student_letter_language": "English",
+        "letter_fields": [
+          "passport number",
+          "current residential address",
+          "course duration"
+        ],
+        "loss_statement": "Annexure F",
+        "anhui_handled_by": "Beijing"
+      },
+      "sources": [
+        {
+          "url": "https://www.eoibeijing.gov.in/page/reissue-of-passport-in-lieu-of-lost-damaged-passport/",
+          "publisher": "印度驻华大使馆",
+          "tier": "S1",
+          "excerpt": "遗失补发清单要求学生提供近期英文院校函，含护照号、现住址及课程时长，并交Annexure F等。"
+        },
+        {
+          "url": "https://www.eoibeijing.gov.in/page/jurisdiction/",
+          "publisher": "印度驻华大使馆",
+          "tier": "S1",
+          "excerpt": "北京馆辖安徽、湖北、天津、重庆等，上海总领馆辖上海、浙江和江苏。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}
