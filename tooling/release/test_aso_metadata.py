@@ -34,14 +34,17 @@ class LiveAsoAndCppConfigTests(unittest.TestCase):
     def test_cli_exit_zero_and_json_output(self):
         self.assertEqual(validate_aso.main([]), 0)
 
-    def test_all_10_required_plus_2_expansion_locales_meet_exact_apple_limits(self):
+    def test_all_10_required_plus_2_expansion_locales_meet_exact_apple_limits_and_fallbacks(self):
         locales = self.meta['locales']
+        self.assertEqual(set(locales.keys()), set(validate_aso.EXPECTED_ALL_LOCALES))
         for loc in validate_aso.EXPECTED_ALL_LOCALES:
-            self.assertIn(loc, locales)
             entry = locales[loc]
             self.assertLessEqual(len(entry['app_name']), 30, f'{loc}.app_name')
             self.assertLessEqual(len(entry['subtitle']), 30, f'{loc}.subtitle')
+            self.assertLessEqual(len(entry['subtitle_trademark_free_fallback']), 30, f'{loc}.subtitle_tm_free')
             self.assertLessEqual(len(entry['keywords']), 100, f'{loc}.keywords chars')
+            self.assertLessEqual(len(entry['keywords_trademark_free_fallback']), 100, f'{loc}.keywords_tm_free chars')
+            self.assertLessEqual(len(entry['keywords_trademark_free_fallback'].encode('utf-8')), 100, f'{loc}.keywords_tm_free bytes')
             self.assertLessEqual(len(entry['promotional_text']), 170, f'{loc}.promotional_text')
             self.assertLessEqual(len(entry['description']), 4000, f'{loc}.description')
             self.assertLessEqual(len(entry['whats_new']), 4000, f'{loc}.whats_new')
@@ -51,8 +54,11 @@ class LiveAsoAndCppConfigTests(unittest.TestCase):
                 fb = entry['keywords_100b_fallback']
                 self.assertIsInstance(fb, str)
                 self.assertLessEqual(len(fb.encode('utf-8')), 100, f'{loc}.keywords_100b_fallback UTF-8 bytes')
+            # P2-1: non-English marketing URLs omit trailing slash to match web/vercel.json
+            if not loc.startswith('en-'):
+                self.assertFalse(entry['marketing_url'].endswith('/'), f'{loc}.marketing_url trailing slash')
 
-    def test_six_cpps_have_zero_cross_keyword_overlap_and_safe_aasa_links(self):
+    def test_six_cpps_have_zero_cross_keyword_overlap_safe_aasa_links_and_v1_scope(self):
         seen: set[str] = set()
         self.assertEqual(len(self.cpp['packs']), 6)
         for pack in self.cpp['packs']:
@@ -60,9 +66,12 @@ class LiveAsoAndCppConfigTests(unittest.TestCase):
             for kw in kws:
                 self.assertNotIn(kw, seen, f'overlapping CPP keyword {kw!r}')
                 seen.add(kw)
+            self.assertEqual(pack['app_deep_link_state'], validate_aso.REQUIRED_APP_DEEP_LINK_STATE)
             self.assertTrue(pack['app_deep_link_url'].startswith('https://go2china.space/plan?'))
-            self.assertNotIn('/concierge', pack['web_landing_url'])
-            self.assertNotIn('/checkout', pack['web_landing_url'])
+            for bad in ('/concierge', '/checkout', '/start', '/layover'):
+                self.assertNotIn(bad, pack['web_landing_url'])
+                for sec in pack['secondary_web_landing_urls']:
+                    self.assertNotIn(bad, sec)
             self.assertEqual(len(pack['screenshots']), 6)
             for scr in pack['screenshots']:
                 self.assertLessEqual(len(scr['ocr_headline']), 48)
@@ -75,25 +84,231 @@ class AdversarialValidatorMutationTests(unittest.TestCase):
         self.app_flags = validate_aso.load_json_strict(validate_aso.APP_FLAGS_PATH)
 
     def _meta_checks(self, mutated: dict) -> set[str]:
-        viols, _ = validate_aso.validate_aso_metadata(mutated, app_flags=self.app_flags)
+        viols, _ = validate_aso.validate_aso_metadata(
+            mutated,
+            app_flags=self.app_flags,
+            web_root=validate_aso.DEFAULT_WEB_ROOT,
+        )
         return {v.check for v in viols}
 
     def _cpp_checks(self, mutated: dict) -> set[str]:
-        viols, _ = validate_aso.validate_cpp_config(mutated, valid_locales=set(self.base_meta['locales'].keys()))
+        viols, _ = validate_aso.validate_cpp_config(
+            mutated,
+            valid_locales=set(self.base_meta['locales'].keys()),
+            web_root=validate_aso.DEFAULT_WEB_ROOT,
+        )
         return {v.check for v in viols}
 
+    # --- P0-1: Fail-closed on empty JSON {} & missing app_flags.json ---
+    def test_p0_1_empty_json_and_missing_app_flags_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            empty_meta = tmp_path / 'empty_meta.json'
+            empty_cpp = tmp_path / 'empty_cpp.json'
+            empty_meta.write_text('{}\n', encoding='utf-8')
+            empty_cpp.write_text('{}\n', encoding='utf-8')
+            report = validate_aso.run_validation(
+                metadata_path=empty_meta,
+                cpp_path=empty_cpp,
+                app_flags_path=tmp_path / 'nonexistent_app_flags.json',
+                web_root=validate_aso.DEFAULT_WEB_ROOT,
+            )
+            self.assertFalse(report['ok'])
+            checks = {v['check'] for v in report['violations']}
+            self.assertIn('schema', checks)
+            self.assertIn('cpp_count', checks)
+            self.assertIn('app_flags_missing', checks)
+
+            # Live files with missing app_flags_path must also fail closed
+            report_missing_flags = validate_aso.run_validation(
+                metadata_path=validate_aso.DEFAULT_METADATA_PATH,
+                cpp_path=validate_aso.DEFAULT_CPP_PATH,
+                app_flags_path=tmp_path / 'missing.json',
+            )
+            self.assertFalse(report_missing_flags['ok'])
+            self.assertIn('app_flags_missing', {v['check'] for v in report_missing_flags['violations']})
+
+    # --- P0-2: NFKC full-width & Unicode Cf/Cc/Cs/Co invisible obfuscation cannot bypass redlines ---
+    def test_p0_2_nfkc_fullwidth_and_invisible_unicode_cannot_bypass_redlines(self):
+        # Full-width ASCII VPN, http://, Unlimited, TripAdvisor, Stripe
+        obfuscations = [
+            ('vpn_gfw', 'Built-in ＶＰＮ for travel.'),
+            ('vpn_gfw', 'Built-in V\u00adP\u2060N with soft hyphen and word joiner.'),
+            ('https_only', 'Visit ｈｔｔｐ：／／go2china.space/support now.'),
+            ('unlimited_promise', 'Enjoy Ｕｎｌｉｍｉｔｅｄ chat access.'),
+            ('competitor_trademark', 'Better than ＴｒｉｐＡｄｖｉｓｏｒ guides.'),
+            ('apple_3_1_1', 'Pay at ｃｈｅｃｋｏｕｔ．ｓｔｒｉｐｅ．ｃｏｍ today.'),
+            ('pii_leak', 'Call １３８－１２３４－５６７８ anytime.'),
+        ]
+        for expected_check, payload in obfuscations:
+            with self.subTest(expected=expected_check, payload=payload):
+                m = copy.deepcopy(self.base_meta)
+                m['locales']['en-US']['description'] += '\n' + payload
+                self.assertIn(expected_check, self._meta_checks(m))
+
+        # Invisible Cf/variation selector characters rejected by utf8_hygiene
+        for ch_name, ch in (
+            ('soft_hyphen', '\u00ad'),
+            ('word_joiner', '\u2060'),
+            ('combining_grapheme_joiner', '\u034f'),
+            ('arabic_letter_mark', '\u061c'),
+            ('mongolian_vowel_sep', '\u180e'),
+            ('variation_selector', '\ufe0f'),
+        ):
+            with self.subTest(char=ch_name):
+                m = copy.deepcopy(self.base_meta)
+                m['locales']['en-US']['subtitle'] = f'Alipay, 240h{ch} Visa, Taxi'
+                self.assertIn('utf8_hygiene', self._meta_checks(m))
+
+    # --- P0-3: Apple 3.1.1 URL path normalization, traversal, locale-prefix & query bypasses ---
+    def test_p0_3_apple_311_url_path_traversal_encoding_locale_prefix_and_steering(self):
+        # 1. Embedded go2china.space /checkout, /concierge, /start in locale description (with/without locale prefix or encoding)
+        for bad_url in (
+            'https://go2china.space/checkout',
+            'https://go2china.space/zh/concierge',
+            'https://go2china.space/en/start',
+            'https://go2china.space/tools/../concierge',
+            'https://go2china.space/%63oncierge',
+            'https://go2china.space//checkout',
+        ):
+            with self.subTest(embedded_url=bad_url):
+                m = copy.deepcopy(self.base_meta)
+                m['locales']['en-US']['description'] += f'\nSee {bad_url}'
+                checks = self._meta_checks(m)
+                self.assertTrue(checks & {'apple_3_1_1', 'url_obfuscation'}, f'expected block for {bad_url}, got {checks}')
+
+        # 2. Expanded Apple 3.1.1 steering copy (bypass Apple tax, airwallex, bare path)
+        for steering in (
+            'Use web to bypass Apple tax on passes.',
+            '通过网页支付绕过苹果税更划算。',
+            'Pay via checkout.stripe.com or airwallex.com directly.',
+            'Open go2china.space/zh/start for web bundle.',
+            'Go directly to /checkout for passes.',
+        ):
+            with self.subTest(steering=steering):
+                m = copy.deepcopy(self.base_meta)
+                m['locales']['en-US']['description'] += '\n' + steering
+                self.assertIn('apple_3_1_1', self._meta_checks(m))
+
+        # 3. CPP deep link exact path (/planner must fail; /plan/../concierge must fail; spoofed ?cpp= must fail)
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][0]['app_deep_link_url'] = 'https://go2china.space/planner?cpp=cpp-1-240h-visa-transit'
+        self.assertIn('deep_link', self._cpp_checks(c))
+
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][0]['app_deep_link_url'] = 'https://go2china.space/plan/../concierge?cpp=cpp-1-240h-visa-transit'
+        self.assertIn('url_obfuscation', self._cpp_checks(c))
+
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][0]['app_deep_link_url'] = 'https://go2china.space/plan?xcpp=cpp-1-240h-visa-transit'
+        self.assertIn('attribution', self._cpp_checks(c))
+
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][0]['app_deep_link_url'] = 'https://go2china.space/plan?cpp=cpp-1-240h-visa-transit-evil'
+        self.assertIn('attribution', self._cpp_checks(c))
+
+    # --- P0-4: CPP /layover block, deep link gate, and offline web/ 404 route check ---
+    def test_p0_4_rejects_layover_missing_deep_link_gate_and_404_web_routes(self):
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][0]['secondary_web_landing_urls'] = ['https://go2china.space/layover']
+        self.assertIn('apple_3_1_1', self._cpp_checks(c))
+
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][0]['app_deep_link_state'] = 'live'
+        self.assertIn('deep_link_gate', self._cpp_checks(c))
+
+        # 404 non-existent route under web/ must fail closed
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][0]['web_landing_url'] = 'https://go2china.space/tools/does-not-exist-404'
+        self.assertIn('web_route_missing', self._cpp_checks(c))
+
+    # --- P1-1 & P1-2: CPP v1.0.0 scope guard + trademark-free fallbacks + non-affiliation notice ---
+    def test_p1_1_and_p1_2_cpp_v1_scope_trademark_fallbacks_and_non_affiliation(self):
+        # Unshipped concierge / bilingual phone support in active v1.0.0 CPP rejected
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][4]['target_keywords'] = c['packs'][4]['target_keywords'].replace('China trade fair', 'China concierge')
+        self.assertIn('v1_scope', self._cpp_checks(c))
+
+        c = copy.deepcopy(self.base_cpp)
+        c['packs'][4]['screenshots'][3]['ocr_headline'] = 'Bilingual Remote Chinese Phone Support'
+        self.assertIn('v1_scope', self._cpp_checks(c))
+
+        # Trademark inside trademark-free fallback must fail
+        m = copy.deepcopy(self.base_meta)
+        m['locales']['en-US']['subtitle_trademark_free_fallback'] = 'Alipay, 240h Visa & Taxi'
+        self.assertIn('trademark_fallback', self._meta_checks(m))
+
+        m = copy.deepcopy(self.base_meta)
+        m['locales']['en-US']['keywords_trademark_free_fallback'] = m['locales']['en-US']['keywords']
+        self.assertIn('trademark_fallback', self._meta_checks(m))
+
+        # Removing independent non-affiliation notice must fail
+        m = copy.deepcopy(self.base_meta)
+        m['locales']['en-US']['description'] = m['locales']['en-US']['description'].replace(
+            'Independent app; not affiliated with Alipay, WeChat, DiDi, Amap, Trip.com, or 12306.',
+            '',
+        )
+        self.assertIn('mandatory_disclaimer', self._meta_checks(m))
+
+    # --- P1-3: All 6 adversarial blind spots ---
+    def test_p1_3_six_adversarial_validation_blind_spots(self):
+        # 1. Dosage / medication guidance in CLINICAL_RX_RE
+        for snippet in (
+            'Recommended dosage: 500mg twice daily.',
+            '提供药品剂量与用药指导建议。',
+        ):
+            m = copy.deepcopy(self.base_meta)
+            m['locales']['en-US']['description'] += '\n' + snippet
+            self.assertIn('clinical_rx', self._meta_checks(m))
+
+        # 2. Unknown locale key outside EXPECTED_ALL_LOCALES
+        m = copy.deepcopy(self.base_meta)
+        m['locales']['ar-SA'] = copy.deepcopy(m['locales']['en-US'])
+        self.assertIn('unknown_locale', self._meta_checks(m))
+
+        # 3. CHN inside cross_locale_indexing_strategy
+        m = copy.deepcopy(self.base_meta)
+        m['cross_locale_indexing_strategy']['CHN'] = ['zh-Hans']
+        self.assertIn('storefront_policy', self._meta_checks(m))
+
+        # 4. keywords_100b_fallback ALWAYS validated even on Latin locale (primary <= 100B)
+        m = copy.deepcopy(self.base_meta)
+        m['locales']['en-US']['keywords_100b_fallback'] = 'Beijing,Shanghai,VPN,12306,train,metro,offline,Halal'
+        self.assertIn('vpn_gfw', self._meta_checks(m))
+
+        # 5. Non-dict v1_1_trip_pass_preview & recursive scan on non-locale top-level/nested strings
+        m = copy.deepcopy(self.base_meta)
+        m['v1_1_trip_pass_preview'] = 'invalid-string'
+        self.assertIn('schema', self._meta_checks(m))
+
+        m = copy.deepcopy(self.base_meta)
+        m['app_identity']['audience_note'] += ' Contact leaked@gmail.com or use TripAdvisor.'
+        checks = self._meta_checks(m)
+        self.assertIn('pii_leak', checks)
+        self.assertIn('competitor_trademark', checks)
+
+        # 6. Full-width comma & multi-word sub-word overlap (e.g. U-Bahn vs Bahn, China train vs China)
+        m = copy.deepcopy(self.base_meta)
+        m['locales']['zh-Hans']['keywords'] = m['locales']['zh-Hans']['keywords'].replace(',', '，', 1)
+        self.assertIn('keyword_hygiene', self._meta_checks(m))
+
+        m = copy.deepcopy(self.base_meta)
+        m['locales']['de-DE']['keywords'] = m['locales']['de-DE']['keywords'].replace('Metro', 'U-Bahn')
+        self.assertIn('keyword_overlap', self._meta_checks(m))
+
+        m = copy.deepcopy(self.base_meta)
+        m['locales']['en-US']['keywords'] = m['locales']['en-US']['keywords'].replace('Great Wall', 'AI guide')
+        self.assertIn('keyword_overlap', self._meta_checks(m))
+
     def test_rejects_apple_character_and_byte_overflows(self):
-        # Name > 30
         m = copy.deepcopy(self.base_meta)
         m['locales']['en-US']['app_name'] = 'Go2China: Super Long China Name'
         self.assertIn('asc_limit', self._meta_checks(m))
 
-        # Subtitle > 30
         m = copy.deepcopy(self.base_meta)
         m['locales']['fr-FR']['subtitle'] = 'Alipay, Sans Visa, Train, eSIM!'
         self.assertIn('asc_limit', self._meta_checks(m))
 
-        # Keywords > 100 chars
         m = copy.deepcopy(self.base_meta)
         m['locales']['en-US']['keywords'] = ','.join(f'word{i}' for i in range(25))
         self.assertIn('asc_limit', self._meta_checks(m))
@@ -107,38 +322,31 @@ class AdversarialValidatorMutationTests(unittest.TestCase):
         self.assertEqual(len(m['locales']['es-MX']['keywords'].encode('utf-8')), 101)
         self.assertIn('asc_byte_limit', self._meta_checks(m))
 
-        # Multi-byte fallback > 100 bytes
         m = copy.deepcopy(self.base_meta)
         m['locales']['ja']['keywords_100b_fallback'] = m['locales']['ja']['keywords']
         self.assertIn('asc_byte_limit', self._meta_checks(m))
 
-        # Promotional text > 170 chars
         m = copy.deepcopy(self.base_meta)
         m['locales']['en-US']['promotional_text'] = 'A' * 171
         self.assertIn('asc_limit', self._meta_checks(m))
 
-        # Description > 4000 chars
         m = copy.deepcopy(self.base_meta)
         m['locales']['en-US']['description'] += '\n' + ('x' * 2500)
         self.assertIn('asc_limit', self._meta_checks(m))
 
-        # What's New > 4000 chars
         m = copy.deepcopy(self.base_meta)
         m['locales']['en-US']['whats_new'] = 'Release note ' * 350
         self.assertIn('asc_limit', self._meta_checks(m))
 
     def test_rejects_keyword_spaces_duplicates_and_name_subtitle_overlap(self):
-        # Space after comma
         m = copy.deepcopy(self.base_meta)
         m['locales']['en-US']['keywords'] = m['locales']['en-US']['keywords'].replace(',', ', ', 1)
         self.assertIn('keyword_hygiene', self._meta_checks(m))
 
-        # Duplicate keyword
         m = copy.deepcopy(self.base_meta)
         m['locales']['en-US']['keywords'] = 'Beijing,beijing,Shanghai,eSIM,12306,WeChat,train,metro,allergy,offline,DiDi'
         self.assertIn('keyword_hygiene', self._meta_checks(m))
 
-        # Keyword overlaps with subtitle ("Alipay")
         m = copy.deepcopy(self.base_meta)
         m['locales']['en-US']['keywords'] = 'Beijing,Shanghai,Alipay,12306,WeChat,train,metro,allergy,offline,DiDi,Halal'
         self.assertIn('keyword_overlap', self._meta_checks(m))
@@ -173,34 +381,28 @@ class AdversarialValidatorMutationTests(unittest.TestCase):
         self.assertIn('trademark_slot', self._meta_checks(m))
 
     def test_rejects_missing_locale_placeholders_english_copy_and_utf8_anomalies(self):
-        # Missing mandatory locale
         m = copy.deepcopy(self.base_meta)
         del m['locales']['ko']
         self.assertIn('locale_coverage', self._meta_checks(m))
 
-        # Placeholder leak
         m = copy.deepcopy(self.base_meta)
         m['locales']['ja']['whats_new'] += ' TODO'
         self.assertIn('placeholder', self._meta_checks(m))
 
-        # Untranslated English copy in non-English locale
         m = copy.deepcopy(self.base_meta)
         m['locales']['fr-FR']['promotional_text'] = m['locales']['en-US']['promotional_text']
         checks = self._meta_checks(m)
         self.assertIn('untranslated_copy', checks)
         self.assertIn('english_leak', checks)
 
-        # Zero-width invisible character
         m = copy.deepcopy(self.base_meta)
         m['locales']['en-US']['subtitle'] = 'Alipay,\u200b 240h Visa'
         self.assertIn('utf8_hygiene', self._meta_checks(m))
 
-        # NFD decomposed Unicode
         m = copy.deepcopy(self.base_meta)
         m['locales']['fr-FR']['keywords'] = unicodedata.normalize('NFD', m['locales']['fr-FR']['keywords'])
         self.assertIn('utf8_hygiene', self._meta_checks(m))
 
-        # UTF-8 BOM rejection on strict JSON load
         with tempfile.TemporaryDirectory() as tmp:
             bom_file = Path(tmp) / 'bom.json'
             bom_file.write_bytes(b'\xef\xbb\xbf{}')
@@ -208,17 +410,14 @@ class AdversarialValidatorMutationTests(unittest.TestCase):
                 validate_aso.load_json_strict(bom_file)
 
     def test_rejects_cpp_keyword_overlap_ocr_overflow_and_checkout_links(self):
-        # Cross-CPP keyword overlap
         c = copy.deepcopy(self.base_cpp)
         c['packs'][1]['target_keywords'] = c['packs'][1]['target_keywords'].replace('cashless China', 'China visa free')
         self.assertIn('cpp_keyword_overlap', self._cpp_checks(c))
 
-        # OCR headline > 48 chars
         c = copy.deepcopy(self.base_cpp)
         c['packs'][0]['screenshots'][0]['ocr_headline'] = 'A' * 49
         self.assertIn('ocr_limit', self._cpp_checks(c))
 
-        # Forbidden /concierge URL in web_landing_url or app_deep_link_url (Apple 3.1.1 / AASA guard)
         c = copy.deepcopy(self.base_cpp)
         c['packs'][4]['web_landing_url'] = 'https://go2china.space/concierge'
         self.assertIn('apple_3_1_1', self._cpp_checks(c))
@@ -229,42 +428,35 @@ class AdversarialValidatorMutationTests(unittest.TestCase):
         self.assertIn('apple_3_1_1', checks)
         self.assertIn('deep_link', checks)
 
-        # Unknown target locale
         c = copy.deepcopy(self.base_cpp)
         c['packs'][0]['target_locales'].append('ar-SA')
         self.assertIn('cpp_locales', self._cpp_checks(c))
 
-        # Plain http:// URL in official references
         c = copy.deepcopy(self.base_cpp)
         c['official_references'].append('http://ticket.dpm.org.cn/')
         self.assertIn('https_only', self._cpp_checks(c))
 
     def test_rejects_storefront_drift_hotline_drift_review_contradiction_and_dup_json_keys(self):
-        # Removing CHN from excluded_storefronts must fail
         m = copy.deepcopy(self.base_meta)
         m['app_identity']['excluded_storefronts'] = []
         checks = self._meta_checks(m)
         self.assertIn('storefront_policy', checks)
         self.assertIn('app_flags_sync', checks)
 
-        # Activating v1.1 Trip Pass preview in v1.0.0 must fail
         m = copy.deepcopy(self.base_meta)
         m['v1_1_trip_pass_preview']['active_in_v1_0'] = True
         self.assertIn('v1_boundary', self._meta_checks(m))
 
-        # Contradictory review_status vs native_reviewed must fail
         m = copy.deepcopy(self.base_meta)
         m['locales']['ja']['native_reviewed'] = True
         self.assertIn('review_meta', self._meta_checks(m))
 
-        # Missing hotline (12367) or injected foreign emergency (911) must fail
         m = copy.deepcopy(self.base_meta)
         m['locales']['en-US']['description'] = m['locales']['en-US']['description'].replace('12367', '911')
         checks = self._meta_checks(m)
         self.assertIn('mandatory_hotlines', checks)
         self.assertIn('foreign_emergency', checks)
 
-        # Duplicate JSON keys rejected by load_json_strict & CLI exits 1 on bad file
         with tempfile.TemporaryDirectory() as tmp:
             dup_file = Path(tmp) / 'dup.json'
             dup_file.write_text('{"a": 1, "a": 2}\n', encoding='utf-8')

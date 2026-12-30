@@ -4,22 +4,25 @@
 Strictly read-only & offline ($0 cost, zero App Store Connect / network calls).
 Enforces:
   1. Apple App Store Connect hard char/UTF-8 byte limits & keyword hygiene (zero spaces around commas,
-     zero duplicates, zero overlap with App Name/Subtitle, 100B multi-byte fallback integrity).
+     zero full-width commas, zero duplicates, zero exact/sub-word overlap with App Name/Subtitle,
+     100B multi-byte fallback integrity, and trademark-free fallback integrity).
   2. Complete coverage of the 10 mandatory locales (en-US, en-GB, en-AU, zh-Hans, ja, ko, fr-FR,
-     de-DE, es-ES, ru) plus 2 spec cross-region expansion locales (es-MX, zh-Hant), UTF-8/NFC
-     cleanliness, script sanity, anti-placeholder, and zero untranslated English copy.
-  3. All 9 G2C/Apple compliance redlines:
-     - Apple 3.1.1 anti-steering (no external web pricing / checkout / /concierge deep links)
+     de-DE, es-ES, ru) plus 2 spec cross-region expansion locales (es-MX, zh-Hant), strict rejection
+     of unknown locale keys, UTF-8/NFC & Unicode Cc/Cf/Cs/Co hygiene, script sanity, anti-placeholder,
+     and zero untranslated English copy.
+  3. All 9 G2C/Apple compliance redlines scanned on BOTH raw and NFKC-stripped text recursively:
+     - Apple 3.1.1 anti-steering (no external web pricing / checkout / /concierge / /start / /layover)
      - Zero VPN / GFW / network circumvention terminology
-     - Zero clinical diagnosis / prescription / allergen-free guarantee promises
+     - Zero clinical diagnosis / prescription / dosage / medication guidance / allergen-free guarantees
      - Zero counterfeit / fake goods market promotion
      - Zero "unlimited" / "不限次" false promises
      - Zero ADR-0018 / ADR-0010 prohibited commission, scalping, brokering, or unlicensed bundling
-     - Zero http:// unencrypted URLs
+     - Zero http:// unencrypted URLs + strict canonical path & offline web/ route existence verification
      - Zero PII or secrets
-     - Zero competitor trademark stuffing
+     - Zero competitor trademark stuffing + independent non-affiliation disclosure per locale
   4. 6 organic-search CPP packs: exact 6 packs × 6 OCR screens (<=48 chars), zero cross-CPP keyword
-     overlap, valid locale referential integrity, and AASA-safe deep link / attribution hygiene.
+     overlap, v1.0.0 feature scope discipline, valid locale referential integrity, explicit
+     app_deep_link_state gate, and AASA-safe deep link / attribution hygiene.
 
 Usage:
     python3 -B tooling/release/aso/validate_aso.py
@@ -31,17 +34,19 @@ import argparse
 from dataclasses import dataclass
 import json
 from pathlib import Path
+import posixpath
 import re
 import sys
 from typing import Any
 import unicodedata
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 ASO_DIR = Path(__file__).resolve().parent
 REPO_ROOT = ASO_DIR.parents[2]
 DEFAULT_METADATA_PATH = ASO_DIR / 'app_store_metadata_10lang.v1.json'
 DEFAULT_CPP_PATH = ASO_DIR / 'custom_product_pages_6.v1.json'
 APP_FLAGS_PATH = REPO_ROOT / 'tooling/release/app_flags.json'
+DEFAULT_WEB_ROOT = REPO_ROOT / 'web'
 
 REQUIRED_10_LOCALES: tuple[str, ...] = (
     'en-US',
@@ -57,6 +62,7 @@ REQUIRED_10_LOCALES: tuple[str, ...] = (
 )
 SPEC_EXPANSION_LOCALES: tuple[str, ...] = ('es-MX', 'zh-Hant')
 EXPECTED_ALL_LOCALES: tuple[str, ...] = REQUIRED_10_LOCALES + SPEC_EXPANSION_LOCALES
+EXPECTED_ALL_LOCALES_SET: frozenset[str] = frozenset(EXPECTED_ALL_LOCALES)
 LATIN_LOCALES: frozenset[str] = frozenset({'en-US', 'en-GB', 'en-AU', 'de-DE', 'fr-FR', 'es-ES', 'es-MX'})
 NON_EN_LOCALES: frozenset[str] = frozenset({'zh-Hans', 'zh-Hant', 'ja', 'ko', 'fr-FR', 'de-DE', 'es-ES', 'es-MX', 'ru'})
 
@@ -79,6 +85,7 @@ EXPECTED_CPP_IDS: tuple[str, ...] = (
     'cpp-5-canton-fair-yiwu-business',
     'cpp-6-offline-menu-translation',
 )
+REQUIRED_APP_DEEP_LINK_STATE = 'pending_ios_ul_and_web_311_isolation'
 
 EXPECTED_EMERGENCY_HOTLINES: tuple[str, ...] = ('110', '120', '119', '122', '12308', '12367')
 PUBLIC_HOTLINES: frozenset[str] = frozenset({
@@ -95,117 +102,142 @@ ALLOWED_URL_HOSTS: frozenset[str] = frozenset({
     'kyfw.12306.cn',
     'ticket.dpm.org.cn',
 })
-ALLOWED_AASA_DEEP_LINK_PREFIXES: tuple[str, ...] = ('/plan', '/t/', '/c/', '/r/', '/h/')
-FORBIDDEN_CHECKOUT_OR_EXCLUDED_PREFIXES: tuple[str, ...] = (
-    '/concierge',
-    '/checkout',
-    '/start',
-    '/api/',
-    '/login',
-    '/chat',
-    '/privacy',
-)
 
+# Path segments forbidden ANYWHERE on go2china.space URLs inside ASO/CPP copy (Apple 3.1.1).
+APPLE_311_FORBIDDEN_SEGMENTS: frozenset[str] = frozenset({'concierge', 'checkout', 'start'})
+# Additional segments forbidden in CPP landing/deep-link URLs (AASA excluded or /start CTA surfaces).
+CPP_EXCLUDED_SEGMENTS: frozenset[str] = APPLE_311_FORBIDDEN_SEGMENTS | frozenset({
+    'layover',
+    'api',
+    'login',
+    'chat',
+    'privacy',
+})
+LOCALE_URL_PREFIXES: frozenset[str] = frozenset({'zh', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar'})
+ALLOWED_AASA_DEEP_LINK_EXACT_ROOTS: frozenset[str] = frozenset({'/plan'})
+ALLOWED_AASA_DEEP_LINK_DIR_PREFIXES: tuple[str, ...] = ('/plan/', '/t/', '/c/', '/r/', '/h/')
+
+# Aligned with web/vercel.json ("trailingSlash": false) and built page <link rel="canonical">.
 EXPECTED_MARKETING_URLS: dict[str, str] = {
     'en-US': 'https://go2china.space/',
     'en-GB': 'https://go2china.space/',
     'en-AU': 'https://go2china.space/',
-    'zh-Hans': 'https://go2china.space/zh/',
-    'zh-Hant': 'https://go2china.space/zh/',
-    'ja': 'https://go2china.space/ja/',
-    'ko': 'https://go2china.space/ko/',
-    'fr-FR': 'https://go2china.space/fr/',
-    'de-DE': 'https://go2china.space/de/',
-    'es-ES': 'https://go2china.space/es/',
-    'es-MX': 'https://go2china.space/es/',
-    'ru': 'https://go2china.space/ru/',
+    'zh-Hans': 'https://go2china.space/zh',
+    'zh-Hant': 'https://go2china.space/zh',
+    'ja': 'https://go2china.space/ja',
+    'ko': 'https://go2china.space/ko',
+    'fr-FR': 'https://go2china.space/fr',
+    'de-DE': 'https://go2china.space/de',
+    'es-ES': 'https://go2china.space/es',
+    'es-MX': 'https://go2china.space/es',
+    'ru': 'https://go2china.space/ru',
 }
+
+# Neutral function words ignored when checking multi-word keyword sub-word overlap with name/subtitle.
+SUBWORD_OVERLAP_STOPWORDS: frozenset[str] = frozenset({
+    'the', 'and', 'for', 'sin', 'con', 'por', 'para', 'del', 'las', 'los',
+    'les', 'des', 'aux', 'sur', 'und', 'mit', 'für', 'von', 'der', 'die', 'das',
+    'для', 'без', 'de', 'du', 'la', 'le', 'en', 'el', 'et', 'in', 'on', 'to',
+    'of', 'or', 'no', 'so', 'by', 'im', 'am', 'zu',
+})
 
 # Localized boundary cues required in every locale description.
 LOCALE_DESCRIPTION_CUES: dict[str, dict[str, tuple[str, ...]]] = {
     'en-US': {
         'ai_disclaimer': ('ai-generated', 'mistakes'),
-        'non_medical': ('not medical', 'communication aids only'),
+        'non_medical': ('not medical', 'immigration advice', 'communication aids only'),
         'no_in_app_pay': ('no in-app payments',),
         'passport_stamp': ('passport',),
+        'independent_app': ('independent app', 'not affiliated'),
     },
     'en-GB': {
         'ai_disclaimer': ('ai-generated', 'mistakes'),
-        'non_medical': ('not medical', 'communication aids only'),
+        'non_medical': ('not medical', 'immigration advice', 'communication aids only'),
         'no_in_app_pay': ('no in-app payments',),
         'passport_stamp': ('passport',),
+        'independent_app': ('independent app', 'not affiliated'),
     },
     'en-AU': {
         'ai_disclaimer': ('ai-generated', 'mistakes'),
-        'non_medical': ('not medical', 'communication aid only'),
+        'non_medical': ('not medical', 'immigration advice', 'communication aid only'),
         'no_in_app_pay': ('no in-app payments',),
         'passport_stamp': ('passport',),
+        'independent_app': ('independent app', 'not affiliated'),
     },
     'zh-Hans': {
         'ai_disclaimer': ('ai 生成', '误差'),
-        'non_medical': ('非医疗', '沟通辅助'),
+        'non_medical': ('非医疗', '出入境建议', '沟通辅助'),
         'no_in_app_pay': ('不在 app 内收取',),
         'passport_stamp': ('护照印章',),
+        'independent_app': ('独立应用声明', '无隶属'),
     },
     'zh-Hant': {
         'ai_disclaimer': ('ai 回覆', '誤差'),
-        'non_medical': ('非醫療', '溝通輔助'),
+        'non_medical': ('非醫療', '出入境建議', '溝通輔助'),
         'no_in_app_pay': ('不在 app 內收費',),
         'passport_stamp': ('護照入境章',),
+        'independent_app': ('獨立應用聲明', '無隸屬'),
     },
     'ja': {
         'ai_disclaimer': ('ai が生成', '誤り'),
-        'non_medical': ('医療', 'コミュニケーション補助'),
+        'non_medical': ('医療', '出入国判断', 'コミュニケーション補助'),
         'no_in_app_pay': ('アプリ内課金・直接予約なし',),
         'passport_stamp': ('パスポート',),
+        'independent_app': ('独立アプリ表記', '提携・関連していません'),
     },
     'ko': {
         'ai_disclaimer': ('ai가 생성', '오류'),
-        'non_medical': ('의료', '의사소통 보조'),
+        'non_medical': ('의료', '출입국 자문', '의사소통 보조'),
         'no_in_app_pay': ('앱 내 결제·예약 없음',),
         'passport_stamp': ('여권',),
+        'independent_app': ('독립 앱 안내', '제휴·관련이 없습니다'),
     },
     'fr-FR': {
         'ai_disclaimer': ('générées par ia', 'erreurs'),
-        'non_medical': ('pas un avis médical', 'communication uniquement'),
+        'non_medical': ('pas un avis médical', 'migratoire', 'communication uniquement'),
         'no_in_app_pay': ('aucun paiement',),
         'passport_stamp': ('passeport',),
+        'independent_app': ('application indépendante', 'non affiliée'),
     },
     'de-DE': {
         'ai_disclaimer': ('per ki erstellt', 'fehler'),
-        'non_medical': ('keine medizinische', 'kommunikationshilfen'),
+        'non_medical': ('keine medizinische', 'einwanderungsrechtliche', 'kommunikationshilfen'),
         'no_in_app_pay': ('keine in-app-zahlungen',),
         'passport_stamp': ('reisepass',),
+        'independent_app': ('unabhängige app', 'nicht verbunden'),
     },
     'es-ES': {
         'ai_disclaimer': ('generadas por ia', 'errores'),
-        'non_medical': ('no sustituye asesoramiento médico', 'ayudas de comunicación'),
+        'non_medical': ('no sustituye asesoramiento médico', 'migratorio', 'ayudas de comunicación'),
         'no_in_app_pay': ('sin pagos ni reservas',),
         'passport_stamp': ('pasaporte',),
+        'independent_app': ('app independiente', 'no está afiliada'),
     },
     'es-MX': {
         'ai_disclaimer': ('generadas por ia', 'errores'),
-        'non_medical': ('no es asesoría médica', 'apoyo de comunicación'),
+        'non_medical': ('no es asesoría médica', 'migratoria', 'apoyo de comunicación'),
         'no_in_app_pay': ('sin pagos ni reservas',),
         'passport_stamp': ('pasaporte',),
+        'independent_app': ('app independiente', 'no está afiliada'),
     },
     'ru': {
         'ai_disclaimer': ('создаются ии', 'ошибки'),
-        'non_medical': ('не является медицинской', 'только для общения'),
+        'non_medical': ('не является медицинской', 'миграционной', 'только для общения'),
         'no_in_app_pay': ('без встроенных платежей',),
         'passport_stamp': ('паспорте',),
+        'independent_app': ('независимое приложение', 'не связано'),
     },
 }
 
 # --- Regex Patterns ---
 
-FORBIDDEN_INVISIBLE_RE = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff\ufffd]')
 FORBIDDEN_PLACEHOLDER_RE = re.compile(
     r'(?<![A-Za-z])(?:TODO|FIXME|TBD|PLACEHOLDER|LOREM IPSUM|INSERT[_ ]HERE)(?![A-Za-z])'
     r'|待\s*#\d+|(?i:pending\s+#\d+)|\{\{[^}]+\}\}|\[TBD\]'
 )
 HTTP_PLAIN_RE = re.compile(r'http://', re.IGNORECASE)
-URL_EXTRACT_RE = re.compile(r'https?://[^\s\])>,"\'`]+', re.IGNORECASE)
+URL_EXTRACT_RE = re.compile(r'https?://[^\s\])>,"\'`））」】》。、，；：·]+', re.IGNORECASE)
+RAW_PATH_TRAVERSAL_RE = re.compile(r'(?:\.\.|//|\\|%2e|%2f|%5c|%00)', re.IGNORECASE)
 
 HOTLINE_RE = re.compile(
     r'(?<!\d)(?:\+86-(?:10-)?)?(?:110|120|119|122|12301|12308|12315|12345|12356|12367)(?!\d)'
@@ -229,16 +261,19 @@ ENGLISH_ONLY_WORDS_RE = re.compile(
     re.IGNORECASE,
 )
 
-# 1. Apple 3.1.1 external purchase / pricing steering
+# 1. Apple 3.1.1 external purchase / pricing steering & bare checkout/concierge/start paths
 APPLE_311_STEERING_RE = re.compile(
     r'(?:cheaper\s+on\s+(?:our\s+)?web(?:site)?'
     r'|save\s+\d+%\s+(?:on\s+(?:our\s+)?web|online|outside\s+the\s+app)'
     r'|buy\s+(?:directly\s+)?on\s+(?:our\s+)?web(?:site)?'
     r'|subscribe\s+on\s+(?:our\s+)?web(?:site)?'
-    r'|avoid\s+apple\s+(?:fee|commission|tax)'
-    r'|skip\s+apple\s+(?:fee|iap)'
-    r'|stripe\.com/pay|buy\.stripe\.com'
-    r'|官网更便宜|网页(?:端)?购买更(?:优惠|便宜)|去网页端付款|避开苹果抽成)',
+    r'|(?:avoid|skip|bypass)\s+apple\s+(?:tax|fee|fees|commission|iap)'
+    r'|(?:绕过|繞過|避开|避開)苹果(?:税|稅|抽成|手续费|手續費|内购|內購)'
+    r'|(?:checkout|buy)\.stripe\.com|stripe\.com/pay'
+    r'|(?:checkout\.)?airwallex\.com'
+    r'|go2china\.space/(?:[a-z]{2}/)?(?:checkout|concierge|start)(?:\b|/|\?|#|$)'
+    r'|(?<![A-Za-z0-9_.-])/(?:[a-z]{2}/)?(?:checkout|concierge|start)(?:\b|/|\?|#|$)'
+    r'|官网更便宜|网页(?:端)?购买更(?:优惠|便宜)|去网页端付款)',
     re.IGNORECASE,
 )
 
@@ -254,20 +289,23 @@ VPN_GFW_RE = re.compile(
     re.IGNORECASE,
 )
 
-# 3. Clinical diagnosis / prescription / allergen-free guarantee promises
+# 3. Clinical diagnosis / prescription / dosage / medication guidance / allergen-free guarantee promises
 CLINICAL_RX_RE = re.compile(
     r'(?:\bprescrib(?:e|es|ed|ing)\b|\bprescription(?:s)?\b|\bclinical\s+diagnosis\b'
     r'|\bdiagnos(?:e|es|ing)\s+(?:your|any|disease|illness|symptoms|allerg)'
     r'|\bcures?\s+(?:disease|illness|allergy)|\bmedical\s+treatment\b'
+    r'|\brecommended\s+dosage\b|\bdrug\s+dosage\b|\bmedication\s+guidance\b'
+    r'|\bdosage\s*[:：]?\s*\d+\s*(?:mg|ml|mcg|g|iu|tablets?|pills?|capsules?)\b'
+    r'|\btake\s+\d+\s*(?:mg|ml|mcg|tablets?|pills?|capsules?)\b'
     r'|\bguaranteed\s+(?:allergen|peanut|gluten|nut)-free\b|\b100%\s+allergen-free\b'
     r'|\bzero\s+cross-contamination\s+guarantee\b'
-    r'|临床诊断|臨床診斷|开处方|開處方|处方药推荐|處方藥推薦|包治百病|保证不过敏|保證不過敏|零过敏保证|零過敏保證'
-    r'|処方箋|처방전|verschreib(?:en|ung)|ordonnance\s+médicale|receta\s+médica|рецепт\s+врача)',
+    r'|临床诊断|臨床診斷|开处方|開處方|处方药推荐|處方藥推薦|包治百病'
+    r'|药品剂量|藥品劑量|用药指导|用藥指導|服用剂量|服用劑量|保证不过敏|保證不過敏|零过敏保证|零過敏保證'
+    r'|処方箋|推奨用量|처방전|복용량\s*안내|verschreib(?:en|ung)|Dosierungsempfehlung'
+    r'|ordonnance\s+médicale|posologie|receta\s+médica|dosis\s+recomendada|рецепт\s+врача|рекомендуемая\s+дозировка)',
     re.IGNORECASE,
 )
-# Affirmative guarantee check (flags unnegated guarantee/保证/担保 claims).
 AFFIRMATIVE_GUARANTEE_RE = re.compile(
-    r'(?<!\bnot\s)(?<!\bno\s)(?<!\bnever\s)(?<!\bzero\s)'
     r'(?:\bguarantee[ds]?\b|\b100%\s+safe\b|\bguaranteed\s+entry\b|\bguaranteed\s+visa\b'
     r'|保证入境|保證入境|包过签|包過簽|保证有票|保證有票|100%不过敏|100%不過敏)',
     re.IGNORECASE,
@@ -307,8 +345,13 @@ ADR0018_VIOLATION_RE = re.compile(
     r'|代签贸易合同|代簽貿易合同|代收货款|代收貨款|guaranteed\s+factory\s+inspection)',
     re.IGNORECASE,
 )
-# Affirmative scalping/markup check (flags unless negated by no/zero/never/without).
 SCALPING_WORD_RE = re.compile(r'\b(?:scalping|scalper|ticket\s+markup(?:s)?|in-app\s+markup(?:s)?)\b', re.IGNORECASE)
+
+# 6b. Active v1.0.0 CPP scope guard (forbids promising paid human concierge / remote phone support in v1.0.0 CPPs)
+CPP_V1_SCOPE_RE = re.compile(
+    r'(?:\bconcierge\b|\bbilingual\s+(?:remote\s+)?(?:chinese\s+)?phone\s+support\b|\bremote\s+bilingual\s+support\b)',
+    re.IGNORECASE,
+)
 
 # 7. Competitor trademarks (never allowed anywhere in ASO / CPP).
 COMPETITOR_TRADEMARK_RE = re.compile(
@@ -326,6 +369,12 @@ COMPETITOR_TRADEMARK_RE = re.compile(
 # Handoff-only external brands forbidden in discovery/ranking slots (name/subtitle/keywords/promo/CPP headlines).
 DISCOVERY_FORBIDDEN_PARTNER_RE = re.compile(
     r'(?:\bTrip\.com\b|\bAmap\b|高德地图|高德地圖|高徳地図)',
+    re.IGNORECASE,
+)
+# Third-party commercial marks forbidden inside trademark-free fallback fields.
+THIRD_PARTY_TRADEMARK_FALLBACK_RE = re.compile(
+    r'(?:\bAlipay\b|\bWeChat\b|\bWeixin\b|\bDiDi\b|\bAmap\b|\bTrip\.com\b|\bTenpay\b'
+    r'|支付宝|支付寶|微信|滴滴|高德|高徳|알리페이|위챗|디디)',
     re.IGNORECASE,
 )
 
@@ -397,6 +446,23 @@ def load_json_strict(path: Path) -> dict[str, Any]:
     return doc
 
 
+def _is_forbidden_unicode_char(ch: str, *, allow_newlines: bool) -> bool:
+    if allow_newlines and ch == '\n':
+        return False
+    cp = ord(ch)
+    if cp in (0x034F, 0x180E, 0xFFFD):
+        return True
+    if (0xFE00 <= cp <= 0xFE0F) or (0xE0100 <= cp <= 0xE01EF):
+        return True
+    return unicodedata.category(ch) in ('Cc', 'Cf', 'Cs', 'Co')
+
+
+def _strip_invisible_and_nfkc(text: str) -> str:
+    """Strip invisible/format/control/variation-selector codepoints and NFKC-normalize for redline scanning."""
+    cleaned = ''.join(ch for ch in text if not _is_forbidden_unicode_char(ch, allow_newlines=True))
+    return unicodedata.normalize('NFKC', cleaned)
+
+
 def _has_han(text: str) -> bool:
     return any('\u4e00' <= ch <= '\u9fff' for ch in text)
 
@@ -423,12 +489,21 @@ def _extract_hotlines(text: str) -> set[str]:
 
 def _check_utf8_hygiene(text: str, loc: str, *, allow_newlines: bool) -> list[Violation]:
     violations: list[Violation] = []
-    if FORBIDDEN_INVISIBLE_RE.search(text):
-        violations.append(Violation('utf8_hygiene', loc, 'contains forbidden control, zero-width, bidi, or replacement character'))
-    if not allow_newlines and ('\n' in text or '\r' in text):
-        violations.append(Violation('utf8_hygiene', loc, 'unexpected newline in single-line field'))
-    if '\r' in text:
-        violations.append(Violation('utf8_hygiene', loc, 'contains CR (\\r) line ending'))
+    for ch in text:
+        if _is_forbidden_unicode_char(ch, allow_newlines=allow_newlines):
+            if ch in ('\n', '\r') and not allow_newlines:
+                violations.append(Violation('utf8_hygiene', loc, 'unexpected newline/CR in single-line field'))
+            elif ch == '\r':
+                violations.append(Violation('utf8_hygiene', loc, 'contains CR (\\r) line ending'))
+            else:
+                violations.append(
+                    Violation(
+                        'utf8_hygiene',
+                        loc,
+                        f'contains forbidden Unicode char U+{ord(ch):04X} (category {unicodedata.category(ch)})',
+                    )
+                )
+            break
     if unicodedata.normalize('NFC', text) != text:
         violations.append(Violation('utf8_hygiene', loc, 'text is not Unicode NFC normalized'))
     if not allow_newlines and text != text.strip():
@@ -436,12 +511,129 @@ def _check_utf8_hygiene(text: str, loc: str, *, allow_newlines: bool) -> list[Vi
     return violations
 
 
-def _check_compliance_text(
+def _canonicalize_url_path(raw_path: str, loc: str) -> tuple[str | None, list[Violation]]:
+    """Decode percent-encoding to fixed point and normalize path; fail closed on traversal or obfuscation."""
+    violations: list[Violation] = []
+    path_nfkc = _strip_invisible_and_nfkc(raw_path or '/')
+    if RAW_PATH_TRAVERSAL_RE.search(path_nfkc):
+        violations.append(Violation('url_obfuscation', loc, f'forbidden traversal/encoded/double-slash sequence in {raw_path!r}'))
+        return None, violations
+
+    decoded = path_nfkc
+    for _ in range(8):
+        nxt = unquote(decoded)
+        if nxt == decoded:
+            break
+        decoded = nxt
+    else:
+        violations.append(Violation('url_obfuscation', loc, f'URL path failed to stabilize after repeated unquote: {raw_path!r}'))
+        return None, violations
+
+    decoded = _strip_invisible_and_nfkc(decoded)
+    if '..' in decoded or '//' in decoded or '\\' in decoded or '\x00' in decoded:
+        violations.append(Violation('url_obfuscation', loc, f'decoded path contains traversal or invalid slash: {decoded!r}'))
+        return None, violations
+
+    norm = posixpath.normpath(decoded if decoded.startswith('/') else '/' + decoded)
+    if not norm.startswith('/'):
+        norm = '/' + norm
+    return norm.lower(), violations
+
+
+def _check_web_route_exists(norm_path: str, loc: str, web_root: Path) -> list[Violation]:
+    if norm_path == '/':
+        if (web_root / 'index.html').is_file():
+            return []
+        return [Violation('web_route_missing', loc, f'missing web root index.html for {norm_path!r}')]
+    rel = norm_path.lstrip('/')
+    if (web_root / rel / 'index.html').is_file() or (web_root / f'{rel}.html').is_file():
+        return []
+    return [Violation('web_route_missing', loc, f'go2china.space path {norm_path!r} has no built page under {web_root}')]
+
+
+def _check_g2c_url(
+    raw_url: str,
+    loc: str,
+    *,
+    forbidden_segments: frozenset[str] = APPLE_311_FORBIDDEN_SEGMENTS,
+    require_aasa_deep_link: bool = False,
+    expected_cpp_id: str | None = None,
+    forbid_non_root_trailing_slash: bool = True,
+    web_root: Path | None = None,
+) -> list[Violation]:
+    violations: list[Violation] = []
+    if not isinstance(raw_url, str) or not raw_url.strip():
+        return [Violation('url_policy', loc, 'URL must be a non-empty string')]
+
+    violations.extend(_check_utf8_hygiene(raw_url, loc, allow_newlines=False))
+    url_norm = _strip_invisible_and_nfkc(raw_url).strip()
+    parsed = urlparse(url_norm)
+
+    if parsed.scheme.lower() != 'https':
+        violations.append(Violation('https_only', loc, f'non-HTTPS URL {raw_url!r}'))
+        return violations
+    if parsed.username or parsed.password or parsed.port is not None:
+        violations.append(Violation('url_obfuscation', loc, f'userinfo or explicit port forbidden in {raw_url!r}'))
+        return violations
+    if (parsed.hostname or '').lower() != 'go2china.space':
+        violations.append(Violation('url_policy', loc, f'URL host must be go2china.space: {raw_url!r}'))
+        return violations
+
+    raw_path = parsed.path or '/'
+    if forbid_non_root_trailing_slash and raw_path != '/' and raw_path.endswith('/'):
+        violations.append(Violation('url_canonical', loc, f'non-root URL must omit trailing slash per vercel.json: {raw_url!r}'))
+
+    norm_path, path_viols = _canonicalize_url_path(raw_path, loc)
+    violations.extend(path_viols)
+    if norm_path is None:
+        return violations
+
+    segments = [seg for seg in norm_path.split('/') if seg]
+    checked_segments: list[str] = []
+    if segments:
+        checked_segments.append(segments[0])
+        if len(segments) >= 2 and (segments[0] in LOCALE_URL_PREFIXES or re.fullmatch(r'[a-z]{2}', segments[0])):
+            checked_segments.append(segments[1])
+    for seg in set(checked_segments) | set(segments):
+        if seg in forbidden_segments:
+            check_name = 'apple_3_1_1' if seg in (APPLE_311_FORBIDDEN_SEGMENTS | {'layover'}) else 'url_policy'
+            violations.append(Violation(check_name, loc, f'forbidden path segment {seg!r} in {raw_url!r} (normalized {norm_path!r})'))
+            break
+
+    if require_aasa_deep_link:
+        is_allowed_aasa = (
+            norm_path in ALLOWED_AASA_DEEP_LINK_EXACT_ROOTS
+            or any(norm_path.startswith(prefix) for prefix in ALLOWED_AASA_DEEP_LINK_DIR_PREFIXES)
+        )
+        if not is_allowed_aasa:
+            violations.append(
+                Violation(
+                    'deep_link',
+                    loc,
+                    f'normalized path {norm_path!r} not in exact AASA allowlist ({sorted(ALLOWED_AASA_DEEP_LINK_EXACT_ROOTS)} or {ALLOWED_AASA_DEEP_LINK_DIR_PREFIXES})',
+                )
+            )
+        if expected_cpp_id is not None:
+            qs = parse_qs(parsed.query, keep_blank_values=True)
+            if qs.get('cpp') != [expected_cpp_id]:
+                violations.append(
+                    Violation('attribution', loc, f'query param cpp={qs.get("cpp")!r} must equal {[expected_cpp_id]!r}')
+                )
+
+    if web_root is not None and web_root.is_dir():
+        violations.extend(_check_web_route_exists(norm_path, loc, web_root))
+
+    return violations
+
+
+def _scan_compliance_single(
     text: str,
     loc: str,
     *,
-    is_discovery_slot: bool = False,
-    allow_handoff_partners: bool = False,
+    is_discovery_slot: bool,
+    allow_handoff_partners: bool,
+    is_v1_cpp_active_copy: bool,
+    web_root: Path | None,
 ) -> list[Violation]:
     violations: list[Violation] = []
 
@@ -454,10 +646,21 @@ def _check_compliance_text(
     for url_m in URL_EXTRACT_RE.finditer(text):
         raw_url = url_m.group(0).rstrip('.,;:·。；，')
         parsed = urlparse(raw_url)
-        if parsed.scheme != 'https':
+        host = (parsed.hostname or '').lower()
+        if parsed.scheme.lower() != 'https':
             violations.append(Violation('https_only', loc, f'non-HTTPS URL {raw_url!r}'))
-        elif parsed.hostname not in ALLOWED_URL_HOSTS:
-            violations.append(Violation('url_allowlist', loc, f'unapproved URL host {parsed.hostname!r} in {raw_url!r}'))
+        elif host not in ALLOWED_URL_HOSTS:
+            violations.append(Violation('url_allowlist', loc, f'unapproved URL host {host!r} in {raw_url!r}'))
+        elif host == 'go2china.space':
+            violations.extend(
+                _check_g2c_url(
+                    raw_url,
+                    loc,
+                    forbidden_segments=APPLE_311_FORBIDDEN_SEGMENTS,
+                    forbid_non_root_trailing_slash=False,
+                    web_root=web_root,
+                )
+            )
 
     if APPLE_311_STEERING_RE.search(text):
         violations.append(Violation('apple_3_1_1', loc, 'matches Apple 3.1.1 external web pricing/checkout steering'))
@@ -468,7 +671,7 @@ def _check_compliance_text(
 
     rx_m = CLINICAL_RX_RE.search(text)
     if rx_m:
-        violations.append(Violation('clinical_rx', loc, f'contains forbidden clinical diagnosis/prescription term {rx_m.group(0)!r}'))
+        violations.append(Violation('clinical_rx', loc, f'contains forbidden clinical diagnosis/prescription/dosage term {rx_m.group(0)!r}'))
 
     for gm in AFFIRMATIVE_GUARANTEE_RE.finditer(text):
         prefix = text[max(0, gm.start() - 24):gm.start()]
@@ -492,6 +695,11 @@ def _check_compliance_text(
         if not re.search(r'(?:no|zero|never|without|anti-?)\b[^.!?\n]*$', prefix, re.IGNORECASE):
             violations.append(Violation('adr_0018', loc, f'affirmative scalping/markup claim {sm.group(0)!r}'))
 
+    if is_v1_cpp_active_copy:
+        scope_m = CPP_V1_SCOPE_RE.search(text)
+        if scope_m:
+            violations.append(Violation('v1_scope', loc, f'v1.0.0 CPP copy must not promise unshipped service {scope_m.group(0)!r}'))
+
     tm_m = COMPETITOR_TRADEMARK_RE.search(text)
     if tm_m:
         violations.append(Violation('competitor_trademark', loc, f'contains competitor trademark {tm_m.group(0)!r}'))
@@ -511,7 +719,6 @@ def _check_compliance_text(
         if not FOREIGN_NEGATION_RE.search(prefix):
             violations.append(Violation('foreign_emergency', loc, f'forbidden non-mainland emergency number {m.group(0)!r}'))
 
-    # Secrets & PII scan
     for kind, pat in SECRET_PATTERNS:
         if pat.search(text):
             violations.append(Violation('secret_leak', loc, f'matched secret pattern {kind}'))
@@ -541,6 +748,39 @@ def _check_compliance_text(
     return violations
 
 
+def _check_compliance_text(
+    text: str,
+    loc: str,
+    *,
+    is_discovery_slot: bool = False,
+    allow_handoff_partners: bool = False,
+    is_v1_cpp_active_copy: bool = False,
+    web_root: Path | None = None,
+) -> list[Violation]:
+    """Scan BOTH raw text and NFKC+invisible-stripped form so full-width/Cf obfuscation cannot bypass redlines."""
+    violations = _scan_compliance_single(
+        text,
+        loc,
+        is_discovery_slot=is_discovery_slot,
+        allow_handoff_partners=allow_handoff_partners,
+        is_v1_cpp_active_copy=is_v1_cpp_active_copy,
+        web_root=web_root,
+    )
+    nfkc_clean = _strip_invisible_and_nfkc(text)
+    if nfkc_clean != text:
+        violations.extend(
+            _scan_compliance_single(
+                nfkc_clean,
+                loc,
+                is_discovery_slot=is_discovery_slot,
+                allow_handoff_partners=allow_handoff_partners,
+                is_v1_cpp_active_copy=is_v1_cpp_active_copy,
+                web_root=web_root,
+            )
+        )
+    return violations
+
+
 def _check_keywords_hygiene(
     keywords: str,
     loc: str,
@@ -555,6 +795,9 @@ def _check_keywords_hygiene(
     if not keywords.strip():
         violations.append(Violation('asc_limit', loc, 'keywords must be non-empty'))
         return [], violations
+
+    if any(bad in keywords for bad in ('，', '、', ';', '；')):
+        violations.append(Violation('keyword_hygiene', loc, 'forbidden non-ASCII comma or semicolon delimiter in keywords'))
 
     char_len = len(keywords)
     byte_len = len(keywords.encode('utf-8'))
@@ -593,6 +836,20 @@ def _check_keywords_hygiene(
                 violations.append(
                     Violation('keyword_overlap', loc, f'keyword {tok!r} duplicates term already in app_name/subtitle')
                 )
+                continue
+            # Multi-word or hyphenated phrase sub-word overlap check (e.g. "U-Bahn" vs "Bahn", "AI guide" vs "AI").
+            subwords = [sw for sw in re.split(r'[\s\-·・/]+', tl) if sw]
+            if len(subwords) >= 2:
+                for sw in subwords:
+                    if len(sw) >= 2 and sw not in SUBWORD_OVERLAP_STOPWORDS and sw in ns_words:
+                        violations.append(
+                            Violation(
+                                'keyword_overlap',
+                                loc,
+                                f'keyword phrase {tok!r} repeats sub-word {sw!r} already in app_name/subtitle',
+                            )
+                        )
+                        break
 
     return [unicodedata.normalize('NFC', t).strip().lower() for t in tokens if t.strip()], violations
 
@@ -649,6 +906,7 @@ def validate_aso_metadata(
     meta: dict[str, Any],
     *,
     app_flags: dict[str, Any] | None = None,
+    web_root: Path | None = DEFAULT_WEB_ROOT,
 ) -> tuple[list[Violation], dict[str, Any]]:
     violations: list[Violation] = []
     metrics: dict[str, Any] = {}
@@ -659,7 +917,7 @@ def validate_aso_metadata(
     identity = meta.get('app_identity')
     if not isinstance(identity, dict):
         violations.append(Violation('schema', 'metadata.app_identity', 'missing app_identity object'))
-        return violations, metrics
+        return _dedupe_violations(violations), metrics
 
     expected_identity = {
         'bundle_id': 'space.go2china.app',
@@ -678,6 +936,18 @@ def validate_aso_metadata(
         if identity.get(k) != expected:
             violations.append(Violation('app_identity', f'app_identity.{k}', f'expected {expected!r}, got {identity.get(k)!r}'))
 
+    for url_key in ('privacy_policy_url', 'terms_url', 'support_url', 'marketing_url'):
+        uval = identity.get(url_key)
+        if isinstance(uval, str):
+            violations.extend(
+                _check_g2c_url(
+                    uval,
+                    f'app_identity.{url_key}',
+                    forbidden_segments=APPLE_311_FORBIDDEN_SEGMENTS,
+                    web_root=web_root,
+                )
+            )
+
     excluded = identity.get('excluded_storefronts', [])
     if not isinstance(excluded, list) or 'CHN' not in excluded:
         violations.append(Violation('storefront_policy', 'app_identity.excluded_storefronts', 'CHN must be excluded'))
@@ -691,20 +961,42 @@ def validate_aso_metadata(
         if set(excluded) != set(appstore_flags.get('excluded_storefronts', [])):
             violations.append(Violation('app_flags_sync', 'app_identity.excluded_storefronts', 'drifted from app_flags.json appstore.excluded_storefronts'))
 
-    # Validate v1.1 Trip Pass preview stays inactive in v1.0.0 and passes compliance.
-    preview = meta.get('v1_1_trip_pass_preview')
-    if isinstance(preview, dict):
-        if preview.get('active_in_v1_0') is not False:
-            violations.append(Violation('v1_boundary', 'v1_1_trip_pass_preview.active_in_v1_0', 'must be false for v1.0.0'))
-        disc = preview.get('en_US_disclosure', '')
-        if isinstance(disc, str) and disc:
-            violations.extend(_check_utf8_hygiene(disc, 'v1_1_trip_pass_preview.en_US_disclosure', allow_newlines=True))
-            violations.extend(_check_compliance_text(disc, 'v1_1_trip_pass_preview.en_US_disclosure'))
+    # Cross-locale indexing strategy must never include CHN and must reference valid locales only.
+    cross_strat = meta.get('cross_locale_indexing_strategy')
+    if not isinstance(cross_strat, dict) or not cross_strat:
+        violations.append(Violation('schema', 'metadata.cross_locale_indexing_strategy', 'missing cross_locale_indexing_strategy object'))
+    else:
+        for region_key, loc_list in cross_strat.items():
+            if 'chn' in _strip_invisible_and_nfkc(str(region_key)).lower():
+                violations.append(Violation('storefront_policy', f'cross_locale_indexing_strategy.{region_key}', 'CHN forbidden in cross_locale_indexing_strategy'))
+            if not isinstance(loc_list, list) or not loc_list:
+                violations.append(Violation('schema', f'cross_locale_indexing_strategy.{region_key}', 'must be non-empty list'))
+                continue
+            for item in loc_list:
+                if not isinstance(item, str) or 'chn' in _strip_invisible_and_nfkc(item).lower():
+                    violations.append(Violation('storefront_policy', f'cross_locale_indexing_strategy.{region_key}', f'CHN or invalid item {item!r} forbidden'))
+                elif item not in EXPECTED_ALL_LOCALES_SET:
+                    violations.append(Violation('unknown_locale', f'cross_locale_indexing_strategy.{region_key}', f'references unknown locale {item!r}'))
+
+    # Validate v1.1 Trip Pass preview: if key is present, MUST be a dict with active_in_v1_0 === False.
+    if 'v1_1_trip_pass_preview' in meta:
+        preview = meta['v1_1_trip_pass_preview']
+        if not isinstance(preview, dict):
+            violations.append(Violation('schema', 'metadata.v1_1_trip_pass_preview', 'v1_1_trip_pass_preview must be an object when present'))
+        else:
+            if preview.get('active_in_v1_0') is not False:
+                violations.append(Violation('v1_boundary', 'v1_1_trip_pass_preview.active_in_v1_0', 'must be false for v1.0.0'))
+            disc = preview.get('en_US_disclosure', '')
+            if not isinstance(disc, str) or not disc.strip():
+                violations.append(Violation('schema', 'v1_1_trip_pass_preview.en_US_disclosure', 'missing en_US_disclosure'))
+            else:
+                violations.extend(_check_utf8_hygiene(disc, 'v1_1_trip_pass_preview.en_US_disclosure', allow_newlines=True))
+                violations.extend(_check_compliance_text(disc, 'v1_1_trip_pass_preview.en_US_disclosure', web_root=web_root))
 
     locales = meta.get('locales')
     if not isinstance(locales, dict):
         violations.append(Violation('schema', 'metadata.locales', 'missing locales object'))
-        return violations, metrics
+        return _dedupe_violations(violations), metrics
 
     for req_loc in REQUIRED_10_LOCALES:
         if req_loc not in locales:
@@ -712,6 +1004,8 @@ def validate_aso_metadata(
     for exp_loc in SPEC_EXPANSION_LOCALES:
         if exp_loc not in locales:
             violations.append(Violation('locale_coverage', f'locales.{exp_loc}', f'missing spec expansion locale {exp_loc!r}'))
+    for extra_loc in sorted(set(locales.keys()) - EXPECTED_ALL_LOCALES_SET):
+        violations.append(Violation('unknown_locale', f'locales.{extra_loc}', f'unexpected locale key {extra_loc!r} outside allowlist'))
 
     en_entry = locales.get('en-US', {}) if isinstance(locales.get('en-US'), dict) else {}
     zh_hans_entry = locales.get('zh-Hans', {}) if isinstance(locales.get('zh-Hans'), dict) else {}
@@ -735,7 +1029,7 @@ def validate_aso_metadata(
         elif (status in ('baseline_for_signoff', 'native_reviewed')) != reviewed:
             violations.append(Violation('review_meta', base, f'contradictory review_status={status!r} vs native_reviewed={reviewed!r}'))
 
-        # Required URL fields & support_email
+        # Required URL fields, canonical check, web/ route existence & support_email
         if entry.get('support_url') != 'https://go2china.space/support':
             violations.append(Violation('url_policy', f'{base}.support_url', f'invalid support_url {entry.get("support_url")!r}'))
         if entry.get('privacy_policy_url') != 'https://go2china.space/privacy':
@@ -745,6 +1039,17 @@ def validate_aso_metadata(
         expected_mkt = EXPECTED_MARKETING_URLS.get(loc_code)
         if expected_mkt and entry.get('marketing_url') != expected_mkt:
             violations.append(Violation('url_policy', f'{base}.marketing_url', f'expected {expected_mkt!r}, got {entry.get("marketing_url")!r}'))
+        for url_field in ('support_url', 'privacy_policy_url', 'terms_url', 'marketing_url'):
+            uval = entry.get(url_field)
+            if isinstance(uval, str):
+                violations.extend(
+                    _check_g2c_url(
+                        uval,
+                        f'{base}.{url_field}',
+                        forbidden_segments=APPLE_311_FORBIDDEN_SEGMENTS,
+                        web_root=web_root,
+                    )
+                )
         if entry.get('support_email') != 'admin@go2china.space':
             violations.append(Violation('url_policy', f'{base}.support_email', f'invalid support_email {entry.get("support_email")!r}'))
 
@@ -769,6 +1074,7 @@ def validate_aso_metadata(
                     floc,
                     is_discovery_slot=is_discovery,
                     allow_handoff_partners=(field_name == 'description'),
+                    web_root=web_root,
                 )
             )
             if field_name != 'keywords':
@@ -800,7 +1106,7 @@ def validate_aso_metadata(
                         Violation('regional_parity', f'{base}.{diff_field}', f'zh-Hant verbatim copy of zh-Hans {diff_field}')
                     )
 
-        # Keywords hygiene + multi-byte 100B fallback enforcement
+        # Keywords hygiene + ALWAYS validate keywords_100b_fallback whenever non-None
         kw = entry.get('keywords', '')
         name_sub = f"{entry.get('app_name', '')} {entry.get('subtitle', '')}"
         if isinstance(kw, str) and kw:
@@ -815,11 +1121,13 @@ def validate_aso_metadata(
             violations.extend(kw_viols)
             kw_bytes = len(kw.encode('utf-8'))
             fb = entry.get('keywords_100b_fallback')
-            if kw_bytes > 100:
+            if kw_bytes > 100 and (not isinstance(fb, str) or not fb.strip()):
+                violations.append(
+                    Violation('asc_byte_limit', f'{base}.keywords_100b_fallback', f'keywords is {kw_bytes}B (>100B); must provide <=100B fallback')
+                )
+            elif fb is not None:
                 if not isinstance(fb, str) or not fb.strip():
-                    violations.append(
-                        Violation('asc_byte_limit', f'{base}.keywords_100b_fallback', f'keywords is {kw_bytes}B (>100B); must provide <=100B fallback')
-                    )
+                    violations.append(Violation('schema', f'{base}.keywords_100b_fallback', 'non-null fallback must be non-empty string'))
                 else:
                     _, fb_viols = _check_keywords_hygiene(
                         fb,
@@ -830,12 +1138,50 @@ def validate_aso_metadata(
                         name_and_subtitle=name_sub,
                     )
                     violations.extend(fb_viols)
-                    violations.extend(_check_compliance_text(fb, f'{base}.keywords_100b_fallback', is_discovery_slot=True))
-            elif fb is not None:
-                if not isinstance(fb, str) or not fb.strip():
-                    violations.append(Violation('schema', f'{base}.keywords_100b_fallback', 'non-null fallback must be non-empty string'))
+                    violations.extend(
+                        _check_compliance_text(fb, f'{base}.keywords_100b_fallback', is_discovery_slot=True, web_root=web_root)
+                    )
 
-        # Description mandatory safety, privacy, hotline, and disclaimer anchors
+        # Trademark-free fallback fields (P1-2: Apple 2.3.7 / 4.1 zero-friction backup)
+        tm_sub = entry.get('subtitle_trademark_free_fallback')
+        tm_kw = entry.get('keywords_trademark_free_fallback')
+        if not isinstance(tm_sub, str) or not tm_sub.strip():
+            violations.append(Violation('missing_field', f'{base}.subtitle_trademark_free_fallback', 'missing subtitle_trademark_free_fallback'))
+        else:
+            violations.extend(_check_utf8_hygiene(tm_sub, f'{base}.subtitle_trademark_free_fallback', allow_newlines=False))
+            if len(tm_sub) > 30:
+                violations.append(Violation('asc_limit', f'{base}.subtitle_trademark_free_fallback', f'exceeds 30 chars ({len(tm_sub)})'))
+            violations.extend(_check_locale_script(loc_code, 'subtitle', tm_sub, f'{base}.subtitle_trademark_free_fallback'))
+            violations.extend(
+                _check_compliance_text(tm_sub, f'{base}.subtitle_trademark_free_fallback', is_discovery_slot=True, web_root=web_root)
+            )
+            if THIRD_PARTY_TRADEMARK_FALLBACK_RE.search(_strip_invisible_and_nfkc(tm_sub)):
+                violations.append(
+                    Violation('trademark_fallback', f'{base}.subtitle_trademark_free_fallback', 'trademark-free fallback must omit third-party marks')
+                )
+
+        if not isinstance(tm_kw, str) or not tm_kw.strip():
+            violations.append(Violation('missing_field', f'{base}.keywords_trademark_free_fallback', 'missing keywords_trademark_free_fallback'))
+        else:
+            tm_name_sub = f"{entry.get('app_name', '')} {tm_sub or ''}"
+            _, tmkw_viols = _check_keywords_hygiene(
+                tm_kw,
+                f'{base}.keywords_trademark_free_fallback',
+                max_chars=100,
+                max_utf8_bytes=100,
+                min_tokens=8,
+                name_and_subtitle=tm_name_sub,
+            )
+            violations.extend(tmkw_viols)
+            violations.extend(
+                _check_compliance_text(tm_kw, f'{base}.keywords_trademark_free_fallback', is_discovery_slot=True, web_root=web_root)
+            )
+            if THIRD_PARTY_TRADEMARK_FALLBACK_RE.search(_strip_invisible_and_nfkc(tm_kw)):
+                violations.append(
+                    Violation('trademark_fallback', f'{base}.keywords_trademark_free_fallback', 'trademark-free fallback must omit third-party marks')
+                )
+
+        # Description mandatory safety, privacy, hotline, non-affiliation & disclaimer anchors
         desc = entry.get('description', '')
         if isinstance(desc, str) and desc:
             for anchor in ('https://go2china.space/privacy', 'admin@go2china.space', '2.0', '240', '18'):
@@ -856,27 +1202,29 @@ def validate_aso_metadata(
         locale_stats[loc_code] = {
             'app_name_chars': len(str(entry.get('app_name', ''))),
             'subtitle_chars': len(str(entry.get('subtitle', ''))),
+            'subtitle_tm_free_chars': len(str(entry.get('subtitle_trademark_free_fallback', ''))),
             'keywords_chars': len(str(entry.get('keywords', ''))),
             'keywords_bytes': len(str(entry.get('keywords', '')).encode('utf-8')),
             'keywords_100b_fallback_bytes': len(str(entry.get('keywords_100b_fallback') or '').encode('utf-8')),
+            'keywords_tm_free_bytes': len(str(entry.get('keywords_trademark_free_fallback', '')).encode('utf-8')),
             'promotional_text_chars': len(str(entry.get('promotional_text', ''))),
             'description_chars': len(str(entry.get('description', ''))),
             'whats_new_chars': len(str(entry.get('whats_new', ''))),
         }
 
-    # Global string-level sweep for raw http://, secrets, or forbidden circumvention/counterfeit tokens anywhere in JSON
+    # Recursive full UTF-8 + compliance + PII + secret sweep across ALL top-level and nested strings in JSON
     for path_key, text_val in _walk_all_strings(meta, 'metadata'):
-        if HTTP_PLAIN_RE.search(text_val):
-            violations.append(Violation('https_only', path_key, 'raw http:// found in JSON'))
-        if VPN_GFW_RE.search(text_val):
-            violations.append(Violation('vpn_gfw', path_key, 'forbidden VPN/GFW token found in JSON'))
-        if FAKE_GOODS_RE.search(text_val):
-            violations.append(Violation('fake_goods', path_key, 'forbidden counterfeit token found in JSON'))
-        if UNLIMITED_RE.search(text_val):
-            violations.append(Violation('unlimited_promise', path_key, 'forbidden unlimited token found in JSON'))
-        for kind, pat in SECRET_PATTERNS:
-            if pat.search(text_val):
-                violations.append(Violation('secret_leak', path_key, f'matched secret {kind}'))
+        allow_nl = path_key.endswith('.description') or path_key.endswith('.en_US_disclosure')
+        violations.extend(_check_utf8_hygiene(text_val, path_key, allow_newlines=allow_nl))
+        violations.extend(
+            _check_compliance_text(
+                text_val,
+                path_key,
+                is_discovery_slot=False,
+                allow_handoff_partners=True,
+                web_root=web_root,
+            )
+        )
 
     metrics['locales_count'] = len(locales)
     metrics['required_10_present'] = sum(1 for loc in REQUIRED_10_LOCALES if loc in locales)
@@ -889,6 +1237,7 @@ def validate_cpp_config(
     cpp_doc: dict[str, Any],
     *,
     valid_locales: set[str] | None = None,
+    web_root: Path | None = DEFAULT_WEB_ROOT,
 ) -> tuple[list[Violation], dict[str, Any]]:
     violations: list[Violation] = []
     metrics: dict[str, Any] = {}
@@ -912,13 +1261,19 @@ def validate_cpp_config(
         if not isinstance(ref_url, str) or not ref_url.startswith('https://'):
             violations.append(Violation('https_only', rloc, f'official reference must be HTTPS: {ref_url!r}'))
         else:
-            host = urlparse(ref_url).hostname
+            host = (urlparse(_strip_invisible_and_nfkc(ref_url)).hostname or '').lower()
             if host not in ALLOWED_URL_HOSTS:
                 violations.append(Violation('url_allowlist', rloc, f'unapproved official reference host {host!r}'))
 
     packs = cpp_doc.get('packs')
     if not isinstance(packs, list) or len(packs) != 6:
-        violations.append(Violation('cpp_count', 'cpp.packs', f'expected exactly 6 CPP packs, got {len(packs) if isinstance(packs, list) else type(packs).__name__}'))
+        violations.append(
+            Violation(
+                'cpp_count',
+                'cpp.packs',
+                f'expected exactly 6 CPP packs, got {len(packs) if isinstance(packs, list) else type(packs).__name__}',
+            )
+        )
         return _dedupe_violations(violations), metrics
 
     seen_ids: set[str] = set()
@@ -952,7 +1307,7 @@ def validate_cpp_config(
                 if unknown:
                     violations.append(Violation('cpp_locales', f'{base}.target_locales', f'references unknown locales {unknown}'))
 
-        # Target keywords: <=100 chars, <=100 UTF-8 bytes, zero cross-CPP overlap
+        # Target keywords: <=100 chars, <=100 UTF-8 bytes, zero cross-CPP overlap, v1.0.0 scope clean
         kws = pack.get('target_keywords', '')
         if not isinstance(kws, str) or not kws.strip():
             violations.append(Violation('missing_field', f'{base}.target_keywords', 'missing target_keywords'))
@@ -965,7 +1320,15 @@ def validate_cpp_config(
                 min_tokens=5,
             )
             violations.extend(kw_viols)
-            violations.extend(_check_compliance_text(kws, f'{base}.target_keywords', is_discovery_slot=True))
+            violations.extend(
+                _check_compliance_text(
+                    kws,
+                    f'{base}.target_keywords',
+                    is_discovery_slot=True,
+                    is_v1_cpp_active_copy=True,
+                    web_root=web_root,
+                )
+            )
             for tok in toks:
                 if tok in global_keywords:
                     violations.append(
@@ -988,9 +1351,17 @@ def validate_cpp_config(
                 violations.append(Violation('asc_limit', f'{base}.promotional_text', f'exceeds {CPP_PROMO_MAX} chars ({len(promo)})'))
             if len(promo) < 20:
                 violations.append(Violation('aso_quality', f'{base}.promotional_text', 'promotional_text too short'))
-            violations.extend(_check_compliance_text(promo, f'{base}.promotional_text', is_discovery_slot=True))
+            violations.extend(
+                _check_compliance_text(
+                    promo,
+                    f'{base}.promotional_text',
+                    is_discovery_slot=True,
+                    is_v1_cpp_active_copy=True,
+                    web_root=web_root,
+                )
+            )
 
-        # Web landing URLs (must be HTTPS go2china.space, NEVER checkout/concierge/start)
+        # Web landing URLs (must be HTTPS go2china.space, canonical, existing web/ route, NEVER excluded/checkout/layover)
         web_urls: list[tuple[str, Any]] = [(f'{base}.web_landing_url', pack.get('web_landing_url'))]
         sec_urls = pack.get('secondary_web_landing_urls', [])
         if not isinstance(sec_urls, list):
@@ -1000,31 +1371,35 @@ def validate_cpp_config(
                 web_urls.append((f'{base}.secondary_web_landing_urls[{s_idx}]', s_url))
 
         for uloc, uval in web_urls:
-            if not isinstance(uval, str) or not uval.startswith('https://go2china.space/'):
-                violations.append(Violation('url_policy', uloc, f'must start with https://go2china.space/: {uval!r}'))
-                continue
-            parsed = urlparse(uval)
-            for bad_prefix in FORBIDDEN_CHECKOUT_OR_EXCLUDED_PREFIXES:
-                if parsed.path.startswith(bad_prefix):
-                    violations.append(
-                        Violation('apple_3_1_1', uloc, f'forbidden checkout/excluded path {parsed.path!r} in CPP web URL')
-                    )
-
-        # App deep link URL (must be HTTPS go2china.space + AASA-allowed prefix + matching cpp param)
-        dl = pack.get('app_deep_link_url', '')
-        if not isinstance(dl, str) or not dl.startswith('https://go2china.space/'):
-            violations.append(Violation('deep_link', f'{base}.app_deep_link_url', f'must start with https://go2china.space/: {dl!r}'))
-        else:
-            parsed_dl = urlparse(dl)
-            if not any(parsed_dl.path.startswith(p) for p in ALLOWED_AASA_DEEP_LINK_PREFIXES):
-                violations.append(
-                    Violation('deep_link', f'{base}.app_deep_link_url', f'path {parsed_dl.path!r} not in AASA allowlist {ALLOWED_AASA_DEEP_LINK_PREFIXES}')
+            violations.extend(
+                _check_g2c_url(
+                    uval,
+                    uloc,
+                    forbidden_segments=CPP_EXCLUDED_SEGMENTS,
+                    require_aasa_deep_link=False,
+                    web_root=web_root,
                 )
-            for bad_prefix in FORBIDDEN_CHECKOUT_OR_EXCLUDED_PREFIXES:
-                if parsed_dl.path.startswith(bad_prefix):
-                    violations.append(Violation('apple_3_1_1', f'{base}.app_deep_link_url', f'forbidden path {parsed_dl.path!r}'))
-            if f'cpp={cid}' not in parsed_dl.query:
-                violations.append(Violation('attribution', f'{base}.app_deep_link_url', f'query missing cpp={cid}'))
+            )
+
+        # App deep link URL + mandatory pending activation gate
+        if pack.get('app_deep_link_state') != REQUIRED_APP_DEEP_LINK_STATE:
+            violations.append(
+                Violation(
+                    'deep_link_gate',
+                    f'{base}.app_deep_link_state',
+                    f'must be {REQUIRED_APP_DEEP_LINK_STATE!r}, got {pack.get("app_deep_link_state")!r}',
+                )
+            )
+        violations.extend(
+            _check_g2c_url(
+                pack.get('app_deep_link_url'),
+                f'{base}.app_deep_link_url',
+                forbidden_segments=CPP_EXCLUDED_SEGMENTS,
+                require_aasa_deep_link=True,
+                expected_cpp_id=cid,
+                web_root=web_root,
+            )
+        )
 
         # Attribution metadata
         attr = pack.get('attribution')
@@ -1061,21 +1436,36 @@ def validate_cpp_config(
                         violations.append(Violation('ocr_limit', f'{sloc}.ocr_headline', f'exceeds {CPP_OCR_HEADLINE_MAX} chars ({len(head)})'))
                     if len(head) < 10:
                         violations.append(Violation('aso_quality', f'{sloc}.ocr_headline', f'ocr_headline too short ({len(head)})'))
-                    violations.extend(_check_compliance_text(head, f'{sloc}.ocr_headline', is_discovery_slot=True))
+                    violations.extend(
+                        _check_compliance_text(
+                            head,
+                            f'{sloc}.ocr_headline',
+                            is_discovery_slot=True,
+                            is_v1_cpp_active_copy=True,
+                            web_root=web_root,
+                        )
+                    )
                 for sfield in ('subtitle', 'ui_storyboard_zh', 'compliance_guard_zh'):
                     sval = scr.get(sfield, '')
                     if not isinstance(sval, str) or not sval.strip():
                         violations.append(Violation('missing_field', f'{sloc}.{sfield}', f'missing {sfield}'))
                     else:
                         violations.extend(_check_utf8_hygiene(sval, f'{sloc}.{sfield}', allow_newlines=False))
-                        violations.extend(_check_compliance_text(sval, f'{sloc}.{sfield}'))
+                        violations.extend(
+                            _check_compliance_text(
+                                sval,
+                                f'{sloc}.{sfield}',
+                                is_v1_cpp_active_copy=(sfield == 'subtitle'),
+                                web_root=web_root,
+                            )
+                        )
 
         cnotes = pack.get('compliance_notes', '')
         if not isinstance(cnotes, str) or not cnotes.strip():
             violations.append(Violation('missing_field', f'{base}.compliance_notes', 'missing compliance_notes'))
         else:
             violations.extend(_check_utf8_hygiene(cnotes, f'{base}.compliance_notes', allow_newlines=False))
-            violations.extend(_check_compliance_text(cnotes, f'{base}.compliance_notes'))
+            violations.extend(_check_compliance_text(cnotes, f'{base}.compliance_notes', web_root=web_root))
 
         pack_stats[cid] = {
             'target_locales': len(target_locales) if isinstance(target_locales, list) else 0,
@@ -1090,19 +1480,18 @@ def validate_cpp_config(
     if missing_cpps:
         violations.append(Violation('cpp_coverage', 'cpp.packs', f'missing expected CPP IDs {missing_cpps}'))
 
-    # Global sweep on CPP JSON
+    # Recursive full UTF-8 + compliance + PII + secret sweep on ALL top-level and nested strings in CPP JSON
     for path_key, text_val in _walk_all_strings(cpp_doc, 'cpp'):
-        if HTTP_PLAIN_RE.search(text_val):
-            violations.append(Violation('https_only', path_key, 'raw http:// found in CPP JSON'))
-        if VPN_GFW_RE.search(text_val):
-            violations.append(Violation('vpn_gfw', path_key, 'forbidden VPN/GFW token found in CPP JSON'))
-        if FAKE_GOODS_RE.search(text_val):
-            violations.append(Violation('fake_goods', path_key, 'forbidden counterfeit token found in CPP JSON'))
-        if UNLIMITED_RE.search(text_val):
-            violations.append(Violation('unlimited_promise', path_key, 'forbidden unlimited token found in CPP JSON'))
-        for kind, pat in SECRET_PATTERNS:
-            if pat.search(text_val):
-                violations.append(Violation('secret_leak', path_key, f'matched secret {kind}'))
+        violations.extend(_check_utf8_hygiene(text_val, path_key, allow_newlines=False))
+        violations.extend(
+            _check_compliance_text(
+                text_val,
+                path_key,
+                is_discovery_slot=False,
+                allow_handoff_partners=True,
+                web_root=web_root,
+            )
+        )
 
     metrics['cpp_count'] = len(packs)
     metrics['unique_cpp_keywords'] = len(global_keywords)
@@ -1124,37 +1513,48 @@ def run_validation(
     metadata_path: Path = DEFAULT_METADATA_PATH,
     cpp_path: Path = DEFAULT_CPP_PATH,
     app_flags_path: Path | None = APP_FLAGS_PATH,
+    web_root: Path | None = DEFAULT_WEB_ROOT,
 ) -> dict[str, Any]:
     violations: list[Violation] = []
     meta_metrics: dict[str, Any] = {}
     cpp_metrics: dict[str, Any] = {}
 
+    meta: dict[str, Any] | None = None
+    cpp_doc: dict[str, Any] | None = None
+
     try:
         meta = load_json_strict(metadata_path)
     except Exception as exc:  # noqa: BLE001
         violations.append(Violation('json_parse', str(metadata_path), str(exc)))
-        meta = {}
 
     try:
         cpp_doc = load_json_strict(cpp_path)
     except Exception as exc:  # noqa: BLE001
         violations.append(Violation('json_parse', str(cpp_path), str(exc)))
-        cpp_doc = {}
 
     app_flags: dict[str, Any] | None = None
-    if app_flags_path is not None and app_flags_path.is_file():
-        try:
-            app_flags = load_json_strict(app_flags_path)
-        except Exception as exc:  # noqa: BLE001
-            violations.append(Violation('app_flags_parse', str(app_flags_path), str(exc)))
+    if app_flags_path is not None:
+        if not app_flags_path.is_file():
+            violations.append(Violation('app_flags_missing', str(app_flags_path), f'missing required app_flags file {app_flags_path}'))
+        else:
+            try:
+                app_flags = load_json_strict(app_flags_path)
+            except Exception as exc:  # noqa: BLE001
+                violations.append(Violation('app_flags_parse', str(app_flags_path), str(exc)))
 
-    if meta:
-        mv, meta_metrics = validate_aso_metadata(meta, app_flags=app_flags)
+    if web_root is not None and not web_root.is_dir():
+        violations.append(Violation('web_root_missing', str(web_root), f'missing web root directory {web_root}'))
+
+    if meta is not None:
+        mv, meta_metrics = validate_aso_metadata(meta, app_flags=app_flags, web_root=web_root)
         violations.extend(mv)
 
-    valid_locales = set(meta.get('locales', {}).keys()) if isinstance(meta.get('locales'), dict) else None
-    if cpp_doc:
-        cv, cpp_metrics = validate_cpp_config(cpp_doc, valid_locales=valid_locales)
+    valid_locales: set[str] | None = None
+    if meta is not None:
+        valid_locales = set(meta['locales'].keys()) if isinstance(meta.get('locales'), dict) else set()
+
+    if cpp_doc is not None:
+        cv, cpp_metrics = validate_cpp_config(cpp_doc, valid_locales=valid_locales, web_root=web_root)
         violations.extend(cv)
 
     violations = _dedupe_violations(violations)
@@ -1179,6 +1579,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--metadata', type=Path, default=DEFAULT_METADATA_PATH, help='Path to ASO metadata JSON.')
     parser.add_argument('--cpp', type=Path, default=DEFAULT_CPP_PATH, help='Path to 6 CPP config JSON.')
     parser.add_argument('--no-app-flags', action='store_true', help='Skip optional cross-check against app_flags.json.')
+    parser.add_argument('--no-web-root', action='store_true', help='Skip offline web/ route existence verification.')
     parser.add_argument('--json', action='store_true', dest='as_json', help='Emit machine-readable JSON report.')
     args = parser.parse_args(argv)
 
@@ -1186,6 +1587,7 @@ def main(argv: list[str] | None = None) -> int:
         metadata_path=args.metadata.resolve(),
         cpp_path=args.cpp.resolve(),
         app_flags_path=None if args.no_app_flags else APP_FLAGS_PATH,
+        web_root=None if args.no_web_root else DEFAULT_WEB_ROOT,
     )
 
     if args.as_json:
@@ -1200,7 +1602,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"({mm.get('required_10_present', 0)}/10 required + {mm.get('spec_expansion_present', 0)}/2 spec expansion), "
                 f"{cm.get('cpp_count', 0)} CPPs ({cm.get('unique_cpp_keywords', 0)} globally unique organic keywords, "
                 f"{cm.get('cpp_count', 0) * 6} OCR screens), "
-                'all Apple ASC limits, UTF-8/NFC hygiene, script parity & 9 compliance redlines verified.'
+                'all Apple ASC limits, UTF-8/NFC/NFKC hygiene, web/ routes, script parity & 9 compliance redlines verified.'
             )
         else:
             print(f"FAIL App Store ASO & CPP validator ({report['violation_count']} violation(s)):", file=sys.stderr)

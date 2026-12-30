@@ -44,15 +44,17 @@
       "/r/",
       "/h/"
     ],
-    "forbidden_deep_link_prefixes": [
-      "/concierge",
-      "/checkout",
-      "/start",
-      "/api/",
-      "/login",
-      "/chat",
-      "/privacy"
+    "forbidden_deep_link_segments": [
+      "concierge",
+      "checkout",
+      "start",
+      "layover",
+      "api",
+      "login",
+      "chat",
+      "privacy"
     ],
+    "app_deep_link_activation_gate": "pending_ios_ul_and_web_311_isolation: do not enter app_deep_link_url into App Store Connect until iOS handles Universal Links on the plan route and the web plan page removes all external purchase CTAs.",
     "pii_allowed": false
   },
   "official_references": [
@@ -85,10 +87,9 @@
       "target_keywords": "China 240h transit,China visa free,30 day China visa,NIA arrival card,China entry rules,layover",
       "promotional_text": "Check 30-day visa-free & 240-hour transit rules across 65 open ports, run a conservative on-device stay countdown, and open official free NIA arrival card links.",
       "web_landing_url": "https://go2china.space/tools/visa-free-checker",
-      "secondary_web_landing_urls": [
-        "https://go2china.space/layover"
-      ],
+      "secondary_web_landing_urls": [],
       "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-1-240h-visa-transit&scene=arrival_240h",
+      "app_deep_link_state": "pending_ios_ul_and_web_311_isolation",
       "attribution": {
         "utm_source": "app_store_cpp",
         "utm_medium": "organic_search",
@@ -140,7 +141,7 @@
           "compliance_guard_zh": "底部保留 AI 免责提示"
         }
       ],
-      "compliance_notes": "Conservative 10-day on-device countdown only; explicitly non-legal/non-immigration advice; directs travelers to official NIA notices, 12367 hotline, and passport stamp date."
+      "compliance_notes": "Conservative 10-day on-device countdown only; explicitly non-legal/non-immigration advice; directs travelers to official NIA notices, 12367 hotline, and passport stamp date. Removed secondary layover web URL to avoid external CTA exposure under Apple 3.1.1."
     },
     {
       "cpp_id": "cpp-2-alipay-wechat-foreign-card",
@@ -166,6 +167,7 @@
         "https://go2china.space/tools/china-tax-refund-calculator"
       ],
       "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-2-alipay-wechat-foreign-card&scene=payments",
+      "app_deep_link_state": "pending_ios_ul_and_web_311_isolation",
       "attribution": {
         "utm_source": "app_store_cpp",
         "utm_medium": "organic_search",
@@ -241,6 +243,7 @@
       "web_landing_url": "https://go2china.space/tools/china-train-vs-flight",
       "secondary_web_landing_urls": [],
       "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-3-high-speed-rail-12306&scene=rail_metro",
+      "app_deep_link_state": "pending_ios_ul_and_web_311_isolation",
       "attribution": {
         "utm_source": "app_store_cpp",
         "utm_medium": "organic_search",
@@ -316,6 +319,7 @@
       "web_landing_url": "https://go2china.space/tools/china-ticket-release-calculator",
       "secondary_web_landing_urls": [],
       "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-4-attraction-ticket-drops&scene=attractions",
+      "app_deep_link_state": "pending_ios_ul_and_web_311_isolation",
       "attribution": {
         "utm_source": "app_store_cpp",
         "utm_medium": "organic_search",
@@ -386,13 +390,14 @@
         "zh-Hant",
         "zh-Hans"
       ],
-      "target_keywords": "Canton Fair,Guangzhou business,Yiwu market,China eSIM check,Pazhou metro,China concierge",
-      "promotional_text": "Navigate Canton Fair, Guangzhou & Yiwu business trips with eSIM compatibility checks, offline Chinese taxi cards, bilingual phone support, and 11% tax-refund tools.",
+      "target_keywords": "Canton Fair,Guangzhou business,Yiwu market,China eSIM check,Pazhou metro,China trade fair",
+      "promotional_text": "Navigate Canton Fair, Guangzhou & Yiwu work trips with eSIM lock checks, offline Chinese venue taxi cards, face-to-face voice translation, and 11% tax-refund guides.",
       "web_landing_url": "https://go2china.space/tools/china-esim-compatibility-checker",
       "secondary_web_landing_urls": [
         "https://go2china.space/tools/china-tax-refund-calculator"
       ],
       "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-5-canton-fair-yiwu-business&scene=business",
+      "app_deep_link_state": "pending_ios_ul_and_web_311_isolation",
       "attribution": {
         "utm_source": "app_store_cpp",
         "utm_medium": "organic_search",
@@ -424,10 +429,10 @@
         },
         {
           "screen_order": 4,
-          "ocr_headline": "Bilingual Remote Chinese Phone Support",
-          "subtitle": "Need Mandarin calls to hotels, venues or restaurants? Clear help options",
-          "ui_storyboard_zh": "展示 Go2China 商旅本地沟通卡片与支持说明",
-          "compliance_guard_zh": "严守 ADR-0010：仅提供语言与行程协调，不参与贸易签约、货款托管或验货担保"
+          "ocr_headline": "Face-to-Face Voice & Booth Translation",
+          "subtitle": "Use two-way voice, photo & large-type Chinese cards at booths and hotels",
+          "ui_storyboard_zh": "展示面对面双语语音与拍照翻译界面、展馆双语大字出示卡及离线本地求助电话指引",
+          "compliance_guard_zh": "严格对齐 v1.0.0 免费已实装能力，严守 ADR-0010：不参与贸易签约、货款托管或验货背书"
         },
         {
           "screen_order": 5,
@@ -444,7 +449,7 @@
           "compliance_guard_zh": "与 PrivacyInfo.xcprivacy 100% 一致"
         }
       ],
-      "compliance_notes": "Tightened from upstream spec: replaced browser-only /concierge web URL with zero-checkout /tools/china-esim-compatibility-checker and AASA-allowed /plan Universal Link to enforce Apple 3.1.1 & AASA isolation. Strictly obeys ADR-0010 business boundaries and excludes all restricted network-tunneling terminology."
+      "compliance_notes": "Tightened from upstream spec: aligned copy strictly to shipped v1.0.0 free capabilities (removed paid human support promises), replaced browser-only external service page with zero-checkout eSIM checker tool, and gated the plan Universal Link behind iOS UL and web 3.1.1 isolation. Strictly obeys ADR-0010 boundaries and excludes all restricted network-tunneling terminology."
     },
     {
       "cpp_id": "cpp-6-offline-menu-translation",
@@ -474,6 +479,7 @@
         "https://go2china.space/tools/chinese-taxi-address-card"
       ],
       "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-6-offline-menu-translation&scene=dining_cards",
+      "app_deep_link_state": "pending_ios_ul_and_web_311_isolation",
       "attribution": {
         "utm_source": "app_store_cpp",
         "utm_medium": "organic_search",
