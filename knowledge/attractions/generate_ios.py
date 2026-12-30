@@ -32,7 +32,7 @@ PASSPORTS = {'accepted': 'accepted', 'not_stated': 'notStated'}
 WEEKDAYS = {'sunday': 1, 'monday': 2, 'tuesday': 3, 'wednesday': 4, 'thursday': 5, 'friday': 6, 'saturday': 7}
 RULE_KEYS = {'id', 'name', 'city', 'aliases', 'requirement', 'window_days', 'release_time', 'passport',
              'closed_weekdays', 'open_on_public_holidays', 'limits', 'notes', 'official_channel',
-             'partner_links', 'sources', 'checked_on'}
+             'official_only', 'partner_links', 'sources', 'checked_on'}
 
 
 class Invalid(ValueError):
@@ -114,6 +114,9 @@ def load(path=SOURCE):
         _pair(channel['name'], f'{where}.official_channel.name')
         _url(channel['url'], f'{where}.official_channel.url')
         _require(type(rule['partner_links']) is bool, f'{where}.partner_links')
+        _require(type(rule['official_only']) is bool, f'{where}.official_only')
+        _require(rule['official_only'] is (not rule['partner_links']),
+                 f'{where}: ADR-0018 official_only must equal not partner_links')
         _require(type(rule['sources']) is list and rule['sources'], f'{where}.sources: non-empty')
         _require(len(set(rule['sources'])) == len(rule['sources']), f'{where}.sources: unique')
         for url in rule['sources']:
@@ -160,7 +163,8 @@ def _rule(rule):
         f'              notesZH: {_list(rule["notes"]["zh"])},',
         f'              officialChannel: .init(nameEN: {_s(channel["name"]["en"])}, nameZH: {_s(channel["name"]["zh"])},',
         f'                                     url: URL(string: {_s(channel["url"])})!),',
-        f'              partnerLinks: {"true" if rule["partner_links"] else "false"},',
+        f'              partnerLinks: {"true" if rule["partner_links"] else "false"}, '
+        f'officialOnly: {"true" if rule["official_only"] else "false"},',
         '              sources: [' + ', '.join(f'URL(string: {_s(u)})!' for u in rule['sources']) + '],',
         f'              checkedOn: {_s(rule["checked_on"])}),',
     ]

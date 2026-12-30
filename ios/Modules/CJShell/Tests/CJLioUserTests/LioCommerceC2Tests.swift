@@ -645,7 +645,7 @@ struct LioCommerceC2Tests {
             "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
             "https://www.xizang.gov.cn/zwgk/xxfb/gsgg_428/201902/t20190223_61151.html",
             "https://english.beijing.gov.cn/latest/news/202201/t20220106_2584077.html",
-            "https://www.lijiang.cn/article/133126.html",
+            "https://www.lijiang.cn/news/travel/article/180993.html",
         ]
         for raw in fiveSharedHostURLs {
             let u = try #require(URL(string: raw))
@@ -663,6 +663,9 @@ struct LioCommerceC2Tests {
             "https://www.ctnews.com.cn/dongtai/unrelated.html",
             "https://cq.cnr.cn/news/unrelated.shtml",
             "https://m.tibetcti.com/unrelated",
+            "https://wlt.xizang.gov.cn/unrelated.html",
+            "https://www.cq.gov.cn/unrelated.html",
+            "https://news.xmnn.cn/unrelated.html",
         ]
         for raw in unrelatedSharedHostURLs {
             let u = try #require(URL(string: raw))

@@ -23,10 +23,18 @@ def test_review_period_matches_the_app_constant():
 
 
 def test_every_rule_has_sources_a_check_day_and_both_languages():
+    official_only_count = 0
     for rule in rules.load()['rules']:
         assert rule['sources'] and rule['checked_on'] >= '2026-11-01', rule['id']
+        assert all(url.startswith('https://') for url in rule['sources']), rule['id']
+        assert rule['official_channel']['url'].startswith('https://'), rule['id']
+        assert type(rule['partner_links']) is bool and type(rule['official_only']) is bool, rule['id']
+        assert rule['official_only'] is (not rule['partner_links']), rule['id']
+        if rule['official_only']:
+            official_only_count += 1
         assert len(rule['limits']['en']) == len(rule['limits']['zh']), rule['id']
         assert len(rule['notes']['en']) == len(rule['notes']['zh']), rule['id']
+    assert official_only_count == 30
 
 
 def _broken(tmp_path, change):
@@ -46,11 +54,73 @@ def _broken(tmp_path, change):
     lambda r: r.update(closed_weekdays=['funday']),
     lambda r: r.update(aliases=['Shanghai Museum']),  # already another rule's alias
     lambda r: r['sources'].append('ftp://example.invalid/x'),
+    lambda r: r.update(official_only=r['partner_links']),
+    lambda r: r.pop('official_only'),
     lambda r: r.update(extra=True),
 ])
 def test_invalid_source_is_rejected(tmp_path, change):
     with pytest.raises(rules.Invalid):
         rules.load(_broken(tmp_path, change))
+
+
+def test_kb_audit_fix_49_audited_booking_rule_corrections():
+    """#2740: spot-check the 13 audited booking conflicts + confirmed broken-link replacement."""
+    by_id = {r['id']: r for r in rules.load()['rules']}
+
+    sun = by_id['nanjing.sun-yat-sen-mausoleum']
+    assert sun['window_days'] is None and sun['release_time'] is None
+    assert any('墓室' in n and '不' in n for n in sun['notes']['zh'])
+
+    gulangyu = by_id['xiamen.gulangyu-ferry']
+    assert gulangyu['window_days'] == 15 and gulangyu['release_time'] == '09:00'
+    assert any('17:30' in n and '17:50' in n for n in gulangyu['notes']['zh'])
+
+    lingyin = by_id['hangzhou.lingyin-feilaifeng']
+    assert lingyin['window_days'] == 7 and lingyin['release_time'] == '08:00'
+    assert any('不含当天' in n for n in lingyin['notes']['zh'])
+    assert any('20:00' in n for n in lingyin['notes']['zh'])
+
+    zj = by_id['hangzhou.zhejiang-provincial-museum']
+    assert zj['requirement'] == 'not_required' and zj['passport'] == 'not_stated'
+
+    potala = by_id['lhasa.potala-palace']
+    assert potala['closed_weekdays'] == ['monday'] and potala['open_on_public_holidays'] is True
+    assert potala['window_days'] is None
+    assert all('tibetcti.com' not in u for u in potala['sources'])
+
+    harbin = by_id['harbin.ice-and-snow-world']
+    assert harbin['window_days'] is None
+
+    summer = by_id['beijing.summer-palace']
+    assert summer['requirement'] == 'booking_or_on_site'
+    assert summer['window_days'] is None and summer['release_time'] is None
+    assert all('summerpalace-china.com' not in u for u in summer['sources'])
+
+    henan = by_id['zhengzhou.henan-museum']
+    assert henan['window_days'] == 5 and henan['release_time'] == '17:00'
+    assert any('当天预约' in n for n in henan['notes']['zh'])
+
+    li_river = by_id['guilin.li-river-cruise']
+    assert li_river['window_days'] is None
+
+    laoshan = by_id['qingdao.laoshan-scenic-area']
+    assert laoshan['requirement'] == 'required' and laoshan['window_days'] == 7
+
+    three_gorges = by_id['chongqing.three-gorges-museum']
+    assert three_gorges['requirement'] == 'not_required'
+    assert any('16:00' in n and '16:30' in n for n in three_gorges['notes']['zh'])
+
+    dazu = by_id['chongqing.dazu-rock-carvings']
+    assert dazu['requirement'] == 'booking_or_on_site' and dazu['window_days'] is None
+    assert any('人工售票处' in n for n in dazu['notes']['zh'])
+
+    dujiangyan = by_id['chengdu.dujiangyan-irrigation-system']
+    assert dujiangyan['requirement'] == 'booking_or_on_site' and dujiangyan['window_days'] is None
+    assert any('17:30' in n and '17:00' in n for n in dujiangyan['notes']['zh'])
+
+    liangzhu = by_id['hangzhou.liangzhu-archaeological-ruins']
+    assert 'https://www.liangzhusite.com/class/2/index.html' in liangzhu['sources']
+    assert all('lzmuseum.cn/ZuiXinGongGao/2024934396935.html' not in u for u in liangzhu['sources'])
 
 
 def test_a_changed_fact_without_regeneration_is_detected(tmp_path):

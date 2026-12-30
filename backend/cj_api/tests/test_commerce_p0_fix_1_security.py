@@ -2313,6 +2313,7 @@ class TestR1P0AndP1RedTeamRegressions(unittest.TestCase):
             'xinhuanet.com', 'www.xinhuanet.com', 'xhby.net', 'www.xhby.net',
             'hznews.hangzhou.com.cn', 'ctnews.com.cn', 'www.ctnews.com.cn',
             'cq.cnr.cn', 'cnr.cn', 'www.cnr.cn', 'm.tibetcti.com', 'tibetcti.com',
+            'wlt.xizang.gov.cn', 'cq.gov.cn', 'www.cq.gov.cn', 'news.xmnn.cn', 'xmnn.cn',
         }
         for rule in OFFICIAL_ONLY_RULES:
             self.assertTrue(
@@ -2341,6 +2342,9 @@ class TestR1P0AndP1RedTeamRegressions(unittest.TestCase):
             'https://www.ctnews.com.cn/dongtai/unrelated.html',
             'https://cq.cnr.cn/news/unrelated.shtml',
             'https://m.tibetcti.com/other_guide',
+            'https://wlt.xizang.gov.cn/unrelated.html',
+            'https://www.cq.gov.cn/unrelated.html',
+            'https://news.xmnn.cn/unrelated.html',
         ):
             self.assertIsNone(
                 match_official_only(destination_url=unrelated_url),

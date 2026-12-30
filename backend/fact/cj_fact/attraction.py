@@ -19,7 +19,7 @@ RULES_PATH = Path(__file__).with_name('attraction_booking_rules.v1.json')
 VERSION = 'attraction-booking-rules.1'
 RULE_KEYS = frozenset({'id', 'name', 'city', 'aliases', 'requirement', 'window_days', 'release_time', 'passport',
                        'closed_weekdays', 'open_on_public_holidays', 'limits', 'notes', 'official_channel',
-                       'partner_links', 'sources', 'checked_on'})
+                       'official_only', 'partner_links', 'sources', 'checked_on'})
 MAX_BYTES = 262144
 
 
@@ -52,6 +52,9 @@ def load_rules(path=RULES_PATH):
         raise FactFailure('invalid_attraction_rules')
     for rule in doc['rules']:
         if type(rule) is not dict or rule.keys() != RULE_KEYS or not rule['sources']:
+            raise FactFailure('invalid_attraction_rules')
+        if (type(rule['partner_links']) is not bool or type(rule['official_only']) is not bool
+                or rule['official_only'] is not (not rule['partner_links'])):
             raise FactFailure('invalid_attraction_rules')
         _day(rule['checked_on'])
     return doc

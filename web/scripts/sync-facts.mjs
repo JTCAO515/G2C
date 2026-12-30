@@ -27,6 +27,7 @@ const SELECTED_MAINLAND_IDS = new Set([
   'visitor.mainland.passport-loss',
   'visitor.mainland.mobile-data',
   'visitor.mainland.immigration-hotline-12367',
+  'visitor.mainland.accommodation-registration',
 ]);
 
 const SELECTED_CITY_IDS = new Set([

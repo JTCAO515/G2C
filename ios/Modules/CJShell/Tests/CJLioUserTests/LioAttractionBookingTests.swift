@@ -20,10 +20,11 @@ struct LioAttractionBookingTests {
         for rule in rules {
             #expect(!rule.sources.isEmpty, "\(rule.id) needs a source")
             for source in rule.sources {
-                #expect(source.scheme == "https" || source.scheme == "http", "\(rule.id): \(source)")
+                #expect(source.scheme == "https", "\(rule.id): \(source)")
                 #expect(source.host?.isEmpty == false)
             }
-            #expect(rule.officialChannel.url.scheme?.hasPrefix("http") == true)
+            #expect(rule.officialChannel.url.scheme == "https", "\(rule.id): \(rule.officialChannel.url)")
+            #expect(rule.officialOnly == !rule.partnerLinks, "\(rule.id): officialOnly must equal !partnerLinks")
             let checked = try #require(LioAttractionBookingRule.day(rule.checkedOn), "\(rule.id) check date")
             #expect(checked >= LioAttractionBookingRule.day("2026-11-01")!, "\(rule.id): checks start with this table")
             for language in [LioLanguage.english, .chinese] {
@@ -115,9 +116,17 @@ struct LioAttractionBookingTests {
 
     @Test func partnerLinksAreOnlyMarkedWhereTheVenueAllowsThirdParties() {
         // Third-party ticket links wait for JT's approval; the data only records where they could go.
-        #expect(!rule("beijing.palace-museum").partnerLinks)
+        #expect(!rule("beijing.palace-museum").partnerLinks && rule("beijing.palace-museum").officialOnly)
         #expect(!rule("beijing.mao-mausoleum").partnerLinks && !rule("beijing.tiananmen-rostrum").partnerLinks)
-        #expect(rule("shanghai.museum-peoples-square").partnerLinks, "the museum names Trip.com for international visitors")
+        #expect(rule("shanghai.museum-peoples-square").partnerLinks && !rule("shanghai.museum-peoples-square").officialOnly, "the museum names Trip.com for international visitors")
+        #expect(rules.filter(\.officialOnly).count == 30)
+        // Spot-check #2740 audited fixes reflected in the generated Swift table.
+        #expect(rule("hangzhou.zhejiang-provincial-museum").requirement == .notRequired)
+        #expect(rule("lhasa.potala-palace").closedWeekdays == [2] && rule("lhasa.potala-palace").openOnPublicHolidays)
+        #expect(rule("beijing.summer-palace").requirement == .bookingOrOnSite && rule("beijing.summer-palace").windowDays == nil)
+        #expect(rule("qingdao.laoshan-scenic-area").requirement == .required && rule("qingdao.laoshan-scenic-area").windowDays == 7)
+        #expect(rule("chongqing.dazu-rock-carvings").requirement == .bookingOrOnSite && rule("chongqing.dazu-rock-carvings").windowDays == nil)
+        #expect(rule("chengdu.dujiangyan-irrigation-system").requirement == .bookingOrOnSite && rule("chengdu.dujiangyan-irrigation-system").windowDays == nil)
     }
 
     private func rule(_ id: String) -> LioAttractionBookingRule {

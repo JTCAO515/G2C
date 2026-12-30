@@ -57,6 +57,7 @@
         },
         "url": "https://ticket.dpm.org.cn/"
       },
+      "official_only": true,
       "partner_links": false,
       "sources": [
         "https://ticket.dpm.org.cn/",
@@ -118,6 +119,7 @@
         },
         "url": "https://www.chnmuseum.cn/"
       },
+      "official_only": true,
       "partner_links": false,
       "sources": [
         "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml",
@@ -174,10 +176,11 @@
         },
         "url": "https://cpc.people.com.cn/GB/143527/143528/index.html"
       },
+      "official_only": true,
       "partner_links": false,
       "sources": [
         "https://cpc.people.com.cn/GB/143527/143528/index.html",
-        "http://cpc.people.com.cn/n1/2023/1118/c143528-40121116.html"
+        "https://cpc.people.com.cn/n1/2023/1118/c143528-40121116.html"
       ],
       "checked_on": "2026-12-26"
     },
@@ -229,6 +232,7 @@
         },
         "url": "https://www.tiananmenchenglou.com/"
       },
+      "official_only": true,
       "partner_links": false,
       "sources": [
         "https://english.beijing.gov.cn/latest/news/202509/t20250906_4192380.html"
@@ -279,6 +283,7 @@
         },
         "url": "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html"
       },
+      "official_only": true,
       "partner_links": false,
       "sources": [
         "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html",
@@ -337,6 +342,7 @@
         },
         "url": "https://www.pgm.org.cn/"
       },
+      "official_only": true,
       "partner_links": false,
       "sources": [
         "https://www.pgm.org.cn/",
@@ -389,6 +395,7 @@
         },
         "url": "https://www.mutianyugreatwall.com/"
       },
+      "official_only": false,
       "partner_links": true,
       "sources": [
         "https://www.mutianyugreatwall.com/",
@@ -440,6 +447,7 @@
         },
         "url": "https://www.badaling.cn/"
       },
+      "official_only": false,
       "partner_links": true,
       "sources": [
         "https://www.badaling.cn/",
@@ -498,6 +506,7 @@
         },
         "url": "https://www.bmy.com.cn/guide.html"
       },
+      "official_only": false,
       "partner_links": true,
       "sources": [
         "https://www.bmy.com.cn/guide.html",
@@ -562,6 +571,7 @@
         },
         "url": "https://www.sxhm.com/guide.html"
       },
+      "official_only": true,
       "partner_links": false,
       "sources": [
         "https://www.sxhm.com/",
@@ -620,9 +630,10 @@
         },
         "url": "https://www.beilin-museum.com/"
       },
+      "official_only": true,
       "partner_links": false,
       "sources": [
-        "http://www.beilin-museum.com/",
+        "https://www.beilin-museum.com/",
         "https://www.beilin-museum.com/index.php?m=home&c=Lists&a=index&tid=68",
         "https://pcticket.xablbwg.cn/museum/"
       ],
@@ -684,6 +695,7 @@
         },
         "url": "https://www.panda.org.cn/"
       },
+      "official_only": false,
       "partner_links": true,
       "sources": [
         "https://www.panda.org.cn/cn/service/ticket/",
@@ -743,6 +755,7 @@
         },
         "url": "https://www.cdmuseum.com/zhinan/"
       },
+      "official_only": true,
       "partner_links": false,
       "sources": [
         "https://www.cdmuseum.com/zhinan/",
@@ -808,6 +821,7 @@
         },
         "url": "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west"
       },
+      "official_only": false,
       "partner_links": true,
       "sources": [
         "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west",
@@ -863,6 +877,7 @@
         },
         "url": "https://reservation.shanghaimuseum.net/"
       },
+      "official_only": true,
       "partner_links": false,
       "sources": [
         "https://reservation.shanghaimuseum.net/",

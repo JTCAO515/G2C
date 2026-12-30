@@ -59,9 +59,57 @@ struct LioAttractionBookingRule: Identifiable, Sendable {
     /// Whether a Klook / Trip.com search is offered. Off where the venue says it authorises no
     /// third-party agents or the ticket is only sold through its own channel.
     let partnerLinks: Bool
+    /// Explicit ADR-0018 official-channel-only flag (always `!partnerLinks`).
+    let officialOnly: Bool
     let sources: [URL]
     /// The day the sources were read, `yyyy-MM-dd` in Beijing time.
     let checkedOn: String
+
+    init(
+        id: String,
+        nameEN: String,
+        nameZH: String,
+        cityEN: String,
+        cityZH: String,
+        aliases: [String],
+        requirement: Requirement,
+        windowDays: Int?,
+        releaseTime: Clock?,
+        passport: Passport,
+        closedWeekdays: Set<Int>?,
+        openOnPublicHolidays: Bool,
+        limitsEN: [String],
+        limitsZH: [String],
+        notesEN: [String],
+        notesZH: [String],
+        officialChannel: Channel,
+        partnerLinks: Bool,
+        officialOnly: Bool? = nil,
+        sources: [URL],
+        checkedOn: String
+    ) {
+        self.id = id
+        self.nameEN = nameEN
+        self.nameZH = nameZH
+        self.cityEN = cityEN
+        self.cityZH = cityZH
+        self.aliases = aliases
+        self.requirement = requirement
+        self.windowDays = windowDays
+        self.releaseTime = releaseTime
+        self.passport = passport
+        self.closedWeekdays = closedWeekdays
+        self.openOnPublicHolidays = openOnPublicHolidays
+        self.limitsEN = limitsEN
+        self.limitsZH = limitsZH
+        self.notesEN = notesEN
+        self.notesZH = notesZH
+        self.officialChannel = officialChannel
+        self.partnerLinks = partnerLinks
+        self.officialOnly = officialOnly ?? !partnerLinks
+        self.sources = sources
+        self.checkedOn = checkedOn
+    }
 
     func name(_ language: LioLanguage) -> String { language.text(nameEN, nameZH) }
     func city(_ language: LioLanguage) -> String { language.text(cityEN, cityZH) }
