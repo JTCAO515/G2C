@@ -217,3 +217,30 @@ def test_jtadmin_loads_3142_domains_and_2525_places_zero_warnings():
     assert snap.domains_index.status == 'verified'
     assert snap.domains_index.total_files == EXPECTED_TOTAL_FILES
     assert snap.domains_index.total_entries == EXPECTED_TOTAL_ENTRIES
+
+
+def test_wave3_places_do_not_collide_with_reminder_known_names_checker():
+    """Prevent short/generic place aliases (e.g. bare 'KIN' inside 'booking'/'kind') from tripping reminder_text.check."""
+    from datetime import datetime
+    from cj_feasibility import reminder_text
+    from cj_trip import local_reminder_read
+
+    urumqi = json.loads((REPO_ROOT / 'knowledge/places/urumqi.v1.json').read_text(encoding='utf-8'))
+    kin = next(p for p in urumqi['places'] if p['id'] == 'pl_urc_urumqi_w7f_kin')
+    assert 'KIN' not in (kin.get('aliases_zh') or [])
+    assert 'KIN' not in (kin.get('aliases_en') or [])
+
+    local_reminder_read.known_names.cache_clear()
+    try:
+        known = local_reminder_read.known_names()
+        assert 'KIN' not in known
+        cases = json.loads((REPO_ROOT / 'eval/callsites/reminder_text_cases.v1.json').read_text(encoding='utf-8'))['cases']
+        for c in cases:
+            fixed = reminder_text.template(
+                c['record'], c['language'], name=c['name'], now=datetime.fromisoformat(c['now'])
+            )
+            assert reminder_text.check(
+                fixed, c['record'], c['language'], name=c['name'], known_names=known
+            ) == [], c['id']
+    finally:
+        local_reminder_read.known_names.cache_clear()
