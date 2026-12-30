@@ -38,6 +38,8 @@ _MEM_RE = re.compile(r'^([1-9][0-9]*)([mgMG])$')
 SIGNIN_WORKER_CONNECTIONS: int = 2
 TRACE_CONNECTIONS: int = 1
 LISTEN_CONNECTIONS: int = 1
+JT_WORKBENCH_MEM_MB: int = 512
+JT_WORKBENCH_BACKUP_MEM_MB: int = 192
 
 
 @dataclass(frozen=True)
@@ -209,6 +211,25 @@ def parse_mem_mb(raw: str) -> int:
     return amount * 1024 if unit == 'g' else amount
 
 
+def parse_jt_workbench_mem_mb(compose_path: Path) -> int:
+    """Parse x-workbench mem_limit from deploy/hk/jt-workbench/compose.yaml."""
+    raw_text = compose_path.read_text(encoding='utf-8')
+    in_anchor = False
+    for raw_line in raw_text.splitlines():
+        if not raw_line.strip() or raw_line.lstrip().startswith('#'):
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(' '))
+        stripped = raw_line.strip()
+        if indent == 0:
+            in_anchor = stripped.startswith('x-workbench:')
+            continue
+        if in_anchor and indent == 2:
+            key, sep, val = stripped.partition(':')
+            if sep and key.strip() == 'mem_limit':
+                return parse_mem_mb(val)
+    raise ValueError(f'missing_jt_workbench_mem_limit:{compose_path}')
+
+
 def parse_overlay_services(text: str) -> dict[str, dict[str, object]]:
     """Minimal deterministic parser for the flat compose.profile-*.yaml schema."""
     services: dict[str, dict[str, object]] = {}
@@ -289,9 +310,22 @@ def validate_profile_overlay(profile_name: str, *, hk_dir: Path = HK_DIR) -> dic
     if pg_shm < profile.pg.shared_buffers_mb + 128:
         raise ValueError('postgres_shm_size_below_shared_buffers_headroom')
 
-    # Validate RAM & PG headroom invariants.
+    # Validate RAM & PG headroom invariants (including co-hosted jt-workbench when present).
     if profile.total_container_mem_mb > int(profile.host_ram_mb * 0.80):
         raise ValueError('container_ram_exceeds_80pct_host_budget')
+    workbench_compose = hk_dir / 'jt-workbench' / 'compose.yaml'
+    jt_workbench_mem_mb = (
+        parse_jt_workbench_mem_mb(workbench_compose)
+        if workbench_compose.is_file()
+        else JT_WORKBENCH_MEM_MB
+    )
+    if jt_workbench_mem_mb < JT_WORKBENCH_MEM_MB:
+        raise ValueError(
+            f'jt_workbench_mem_below_oom_floor expected>={JT_WORKBENCH_MEM_MB} got={jt_workbench_mem_mb}'
+        )
+    total_cohosted_mem_mb = profile.total_container_mem_mb + jt_workbench_mem_mb
+    if total_cohosted_mem_mb > int(profile.host_ram_mb * 0.80):
+        raise ValueError('cohosted_container_ram_exceeds_80pct_host_budget')
     if profile.pg.shared_buffers_mb > int(profile.postgres.mem_mb * 0.25):
         raise ValueError('pg_shared_buffers_exceeds_25pct_container_mem')
     if profile.total_db_connections > profile.pg.max_connections:
@@ -333,7 +367,9 @@ def validate_profile_overlay(profile_name: str, *, hk_dir: Path = HK_DIR) -> dic
         'overlay': str(overlay_path.name),
         'host_ram_mb': profile.host_ram_mb,
         'total_container_mem_mb': profile.total_container_mem_mb,
-        'ram_headroom_mb': profile.host_ram_mb - profile.total_container_mem_mb,
+        'jt_workbench_mem_mb': jt_workbench_mem_mb,
+        'total_cohosted_mem_mb': total_cohosted_mem_mb,
+        'ram_headroom_mb': profile.host_ram_mb - total_cohosted_mem_mb,
         'postgres_shm_size_mb': pg_shm,
         'pg_shared_buffers_mb': profile.pg.shared_buffers_mb,
         'total_db_connections': profile.total_db_connections,

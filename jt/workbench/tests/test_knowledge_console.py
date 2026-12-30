@@ -1103,3 +1103,169 @@ def test_wgs84_reference_coords_never_labeled_as_gcj02(tmp_path):
     finally:
         for client, _ in clients.values():
             client.close()
+
+
+def test_snapshot_cache_evicts_old_snapshot_before_rebuild_on_rollover_and_force_refresh(tmp_path, monkeypatch):
+    """Audit #10 / §5.2: old KnowledgeSnapshot MUST be evicted & collected BEFORE constructing replacement."""
+    import gc
+    import weakref
+
+    root = tmp_path / "evict_before_build"
+    (root / "places").mkdir(parents=True)
+    (root / "attractions").mkdir(parents=True)
+    (root / "places" / "beijing.v1.json").write_text(
+        json.dumps({
+            "version": "g2c-places.1",
+            "city": "beijing",
+            "places": [{
+                "id": "pl_bj_cache_test",
+                "city": "beijing",
+                "category": "attraction",
+                "name_zh": "缓存释放测试点",
+                "name_en": "Cache Eviction Place",
+                "sources": ["https://www.beijing.gov.cn/"],
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (root / "attractions" / "booking-rules.v1.json").write_text(
+        json.dumps({"version": "attraction-booking-rules.1", "review_days": 30, "rules": []}),
+        encoding="utf-8",
+    )
+
+    knowledge_console.clear_snapshot_cache()
+    day1 = TODAY
+    day2 = TODAY + timedelta(days=1)
+
+    snap1 = knowledge_console.load_knowledge_snapshot(day1, knowledge_root=root)
+    old_ref = weakref.ref(snap1)
+    resolved_root = knowledge_console.resolve_knowledge_root(root)
+    resolved_fact = knowledge_console._resolve_fact_dir(root, None)
+    cache_key = (str(resolved_root), str(resolved_fact or ""))
+    with knowledge_console._CACHE_LOCK:
+        assert cache_key in knowledge_console._SNAPSHOT_CACHE
+
+    # Caller drops reference (end of HTTP request); only _SNAPSHOT_CACHE holds snap1.
+    del snap1
+    gc.collect()
+    assert old_ref() is not None
+
+    observed_during_build: list[tuple[bool, bool]] = []
+    real_build = knowledge_console._build_knowledge_snapshot
+
+    def spy_build(today, *, root, resolved_fact):
+        with knowledge_console._CACHE_LOCK:
+            still_cached = cache_key in knowledge_console._SNAPSHOT_CACHE
+        old_still_alive = old_ref() is not None
+        observed_during_build.append((still_cached, old_still_alive))
+        return real_build(today, root=root, resolved_fact=resolved_fact)
+
+    monkeypatch.setattr(knowledge_console, "_build_knowledge_snapshot", spy_build)
+
+    # 1) Cross-day rollover: old snapshot must ALREADY be evicted & freed before spy_build runs.
+    snap2 = knowledge_console.load_knowledge_snapshot(day2, knowledge_root=root)
+    assert snap2.today == day2
+    assert observed_during_build == [(False, False)]
+
+    # 2) Same-day force_refresh: snap2 must ALREADY be evicted & freed before replacement builds.
+    old_ref = weakref.ref(snap2)
+    del snap2
+    gc.collect()
+    assert old_ref() is not None
+
+    snap3 = knowledge_console.load_knowledge_snapshot(day2, knowledge_root=root, force_refresh=True)
+    assert snap3.today == day2
+    assert observed_during_build == [(False, False), (False, False)]
+
+    # 3) Explicit clear_snapshot_cache() releases the cached snapshot immediately.
+    ref3 = weakref.ref(snap3)
+    del snap3
+    gc.collect()
+    assert ref3() is not None
+    assert knowledge_console.clear_snapshot_cache() >= 1
+    assert ref3() is None
+
+
+def test_snapshot_cache_concurrent_rollover_single_flight_and_error_recovery(tmp_path, monkeypatch):
+    """Audit #10 / §5.2: concurrent midnight rollover requests coalesce into 1 build; build error never poisons cache."""
+    from concurrent.futures import ThreadPoolExecutor
+    import threading
+    import time
+
+    root = tmp_path / "concurrent_rollover"
+    (root / "places").mkdir(parents=True)
+    (root / "attractions").mkdir(parents=True)
+    (root / "places" / "beijing.v1.json").write_text(
+        json.dumps({
+            "version": "g2c-places.1",
+            "city": "beijing",
+            "places": [{
+                "id": "pl_bj_conc",
+                "city": "beijing",
+                "category": "attraction",
+                "name_zh": "并发测试点",
+                "name_en": "Concurrency Place",
+                "sources": ["https://www.beijing.gov.cn/"],
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (root / "attractions" / "booking-rules.v1.json").write_text(
+        json.dumps({"version": "attraction-booking-rules.1", "review_days": 30, "rules": []}),
+        encoding="utf-8",
+    )
+
+    knowledge_console.clear_snapshot_cache()
+    day1 = TODAY
+    day2 = TODAY + timedelta(days=1)
+    day3 = TODAY + timedelta(days=2)
+    knowledge_console.load_knowledge_snapshot(day1, knowledge_root=root)
+
+    real_build = knowledge_console._build_knowledge_snapshot
+    build_count = 0
+    count_lock = threading.Lock()
+    fail_once = {"armed": False}
+
+    def counted_build(today, *, root, resolved_fact):
+        nonlocal build_count
+        with count_lock:
+            build_count += 1
+        if fail_once["armed"]:
+            fail_once["armed"] = False
+            raise RuntimeError("injected transient build failure")
+        time.sleep(0.05)
+        return real_build(today, root=root, resolved_fact=resolved_fact)
+
+    monkeypatch.setattr(knowledge_console, "_build_knowledge_snapshot", counted_build)
+
+    # 8 threads hit midnight rollover at the exact same instant -> single-flight coalesces into 1 build.
+    workers = 8
+    barrier = threading.Barrier(workers)
+
+    def worker():
+        barrier.wait(timeout=5.0)
+        return knowledge_console.load_knowledge_snapshot(day2, knowledge_root=root)
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        results = [f.result(timeout=10.0) for f in [ex.submit(worker) for _ in range(workers)]]
+
+    assert build_count == 1
+    assert len({id(r) for r in results}) == 1
+    assert results[0].today == day2
+
+    # Subsequent same-day reads hit cache with zero additional builds.
+    again = knowledge_console.load_knowledge_snapshot(day2, knowledge_root=root)
+    assert again is results[0]
+    assert build_count == 1
+
+    # Failure resilience: transient failure leaves locks unlocked & cache clean for next caller.
+    fail_once["armed"] = True
+    try:
+        knowledge_console.load_knowledge_snapshot(day3, knowledge_root=root)
+        raise AssertionError("expected RuntimeError")
+    except RuntimeError as exc:
+        assert "injected transient build failure" in str(exc)
+
+    recovered = knowledge_console.load_knowledge_snapshot(day3, knowledge_root=root)
+    assert recovered.today == day3
+    assert build_count == 3
