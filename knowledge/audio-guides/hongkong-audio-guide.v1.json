@@ -1,0 +1,1950 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "audio-guide-w3-hongkong",
+  "city": "hongkong",
+  "city_zh": "香港",
+  "city_en": "Hong Kong",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide created for Go2China. Admission tickets, Peak Tram fares, Star Ferry fares, and Sky Terrace 428 passes are NOT included, and zero third-party partner, commission, or reseller links appear anywhere in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含任何景点门票、山顶缆车车票、天星小轮船票或凌霄阁入场券，严格遵守商业中立原则，零合作返佣及第三方代理购票外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_hk_central_peak",
+      "title_zh": "中环半山扶梯、大馆与太平山顶：殖民记忆与摩天建筑史",
+      "title_en": "Central Escalator, Tai Kwun & Victoria Peak: Colonial & Skyscraper History",
+      "subtitle_zh": "从 1939 年中环街市与世界最长户外扶梯出发，穿行石板街与大馆监狱古建群，读懂汇丰与中银大厦风水博弈，乘 1888 年山顶缆车登临卢吉道俯瞰维港",
+      "subtitle_en": "Ride the 800-meter Mid-Levels Escalator from Central Market past Pottinger Street and Tai Kwun, decode Central's skyscraper rivalry, and climb by 1888 Peak Tram to Lugard Road.",
+      "primary_place_id": "pl_hk_victoria_peak",
+      "official_only_venue": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含山顶缆车车票、凌霄阁摩天台 428 门票或任何场馆付费特展入场券。中环街市、石板街、大馆园区及卢吉道免费向公众开放；山顶缆车请经官方渠道购票或刷八达通。",
+      "ticket_notice_en": "Independent GPS audio guide only — Peak Tram fares, Sky Terrace 428 entry, and paid special exhibitions are NOT included, with zero commission links. Central Market, Pottinger Street, Tai Kwun grounds, and Lugard Road are free public spaces; buy Peak Tram tickets strictly via official channels.",
+      "recommended_duration_min": 180,
+      "walking_distance_km": 4.2,
+      "mobility_mode": "walking_plus_transit",
+      "difficulty": "moderate",
+      "start_point_zh": "中环街市与中环至半山自动扶梯起点（皇后大道中）",
+      "start_point_en": "Central Market & Central-Mid-Levels Escalator Start (Queen's Road Central)",
+      "end_point_zh": "太平山顶卢吉道观景栈道（山顶广场与凌霄阁旁）",
+      "end_point_en": "Lugard Road Panoramic Cliff Walk (beside The Peak Tower)",
+      "official_sources": [
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Central+Market",
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_53/index.html",
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_26/index.html",
+        "https://www.thepeak.com.hk/en"
+      ],
+      "city": "hongkong",
+      "partner_links": false,
+      "ticket_included": false,
+      "waypoint_count": 9,
+      "total_audio_sec": 969
+    },
+    {
+      "tour_id": "tour_hk_harbour_tst",
+      "title_zh": "尖沙咀天星小轮与星光大道：维多利亚港百年渡轮与银幕传奇",
+      "title_en": "Star Ferry & Avenue of Stars: Victoria Harbour Maritime & Cinema Saga",
+      "subtitle_zh": "自中环七号码头登上百年绿白双头渡轮横渡维港，在尖沙咀走过 1915 年九广铁路钟楼、文化中心、半岛酒店、香港艺术馆与李小龙铜像，守候八点维港灯影",
+      "subtitle_en": "Board the historic green-and-white Star Ferry at Central Pier 7, cross Victoria Harbour, and trace Kowloon's 1915 Clock Tower, Peninsula Hotel, HKMoA, Bruce Lee, and K11 MUSEA.",
+      "primary_place_id": "pl_hk_victoria_harbour_avenue_of_stars",
+      "official_only_venue": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含天星小轮船票、博物馆特展门票或任何商铺消费。尖沙咀钟楼、海滨长廊与星光大道全天免费开放；天星小轮请在码头官方闸机刷八达通、信用卡或购票乘船。",
+      "ticket_notice_en": "Independent GPS audio guide only — Star Ferry fares and paid museum exhibitions are NOT included, with zero partner links. The Clock Tower, Tsim Sha Tsui Promenade, and Avenue of Stars are free public waterfront spaces; pay ferry fares directly at official pier gates.",
+      "recommended_duration_min": 120,
+      "walking_distance_km": 2.4,
+      "mobility_mode": "ferry_and_walking",
+      "difficulty": "easy",
+      "start_point_zh": "中环七号码头（天星小轮中环—尖沙咀线）",
+      "start_point_en": "Central Pier 7 (Star Ferry Central to Tsim Sha Tsui Pier)",
+      "end_point_zh": "K11 MUSEA 维港文化汇海滨与星光大道东段",
+      "end_point_en": "K11 MUSEA Victoria Dockside Waterfront & East Avenue of Stars",
+      "official_sources": [
+        "https://www.starferry.com.hk/en/service",
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_43/index.html",
+        "https://www.avenueofstars.com.hk/",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tsim+Sha+Tsui+Promenade"
+      ],
+      "city": "hongkong",
+      "partner_links": false,
+      "ticket_included": false,
+      "waypoint_count": 8,
+      "total_audio_sec": 852
+    },
+    {
+      "tour_id": "tour_hk_temple_yaumatei",
+      "title_zh": "庙街与油麻地：港片取景地、天后古庙与九龙市井烟火",
+      "title_en": "Temple Street & Yau Ma Tei: Cinema Icons, Tin Hau & Kowloon Street Life",
+      "subtitle_zh": "从 1922 年旧油麻地警署步入百年果栏与粤剧老戏院，穿过榕树头天后古庙与美都餐室冰室转角，在庙街煲仔饭炭火香与广东道玉器霓虹间读懂最真实的老九龙",
+      "subtitle_en": "Walk from the 1922 Old Yau Ma Tei Police Station past the century-old Fruit Market, Yau Ma Tei Theatre, Tin Hau Temple, Mido Cafe, sizzling claypot rice stalls, and Jade Street.",
+      "primary_place_id": null,
+      "official_only_venue": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含任何餐饮食宿、粤剧演出票或夜市购物费用。油麻地街道、天后庙外院与庙街夜市为免费公共空间；油麻地戏院演出及餐饮消费请直接遵循官方或商户现场明码标价。",
+      "ticket_notice_en": "Independent GPS audio guide only — no food vouchers, opera tickets, or commission links are included. Yau Ma Tei streets, Yung Shue Tau square, and Temple Street Night Market are free public districts; follow official box office pricing for opera shows and clear posted menu prices at eateries.",
+      "recommended_duration_min": 120,
+      "walking_distance_km": 2.1,
+      "mobility_mode": "walking",
+      "difficulty": "easy",
+      "start_point_zh": "旧油麻地警署（广东道 627 号与众坊街交界）",
+      "start_point_en": "Old Yau Ma Tei Police Station (627 Canton Road & Public Square Street)",
+      "end_point_zh": "广东道玉器街与佐敦弥敦道霓虹旧街口",
+      "end_point_en": "Canton Road Jade Street & Jordan Nathan Road Corner",
+      "official_sources": [
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Yau+Ma+Tei+Wholesale+Fruit+Market",
+        "https://www.lcsd.gov.hk/en/ymtt/index.html",
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_126/index.html",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Temple+Street+Night+Market"
+      ],
+      "city": "hongkong",
+      "partner_links": false,
+      "ticket_included": false,
+      "waypoint_count": 8,
+      "total_audio_sec": 841
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.hongkong.central_peak.01_central_market_escalator",
+      "waypoint_id": "wp_hk_cp_01",
+      "tour_id": "tour_hk_central_peak",
+      "domain": "audio_guides",
+      "subtopic": "central_market_mid_levels_escalator",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 1,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "中环街市与半山自动扶梯起点",
+      "title_en": "Central Market & Mid-Levels Escalator Launch",
+      "summary_zh": "从 1939 年包豪斯风格中环街市启程，踏上 1993 年启用的世界最长户外有盖扶梯系统，读懂香港向立体山坡要空间的奇思。",
+      "summary_en": "Begin inside 1939 Bauhaus-influenced Central Market before stepping onto the 1993 Central-Mid-Levels Escalator, an 800-meter hillside commuter spine.",
+      "coordinates": {
+        "lat": 22.28403,
+        "lng": 114.15541,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q5061400"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 104,
+      "walking_cue_zh": "站在皇后大道中与域多利皇后街交界的中环街市二楼通道口，面向跨街延伸的半山自动扶梯起点开始收听。",
+      "walking_cue_en": "Pause on the upper walkway linking Central Market across Queen's Road Central, facing the covered silver tubes of the Central-Mid-Levels Escalator climbing uphill.",
+      "script_en": "Welcome to Central, where Hong Kong refuses to surrender to gravity. Take a quick look around the crisp horizontal lines, terrazzo staircase, and airy central courtyard of Central Market beneath your feet. Completed in 1939, this fourth-generation wet market was radical for its time: stripped of colonial ornament in favor of Streamline Moderne and Bauhaus-inspired efficiency, designed to pull cool breezes through bustling meat and fish stalls. After sitting shuttered for years, it reopened as a lively community marketplace while keeping its original red-tiled market stalls as heritage showcases. Now step onto the elevated walkway heading south toward the hill. Right ahead begins the Central-Mid-Levels Escalator and Walkway System, opened in October 1993 to ease brutal commuter traffic squeezing down narrow mountain roads. Stretching more than eight hundred meters and climbing roughly one hundred thirty-five meters in elevation through twenty escalators and three inclined moving walkways, it ranks among the longest outdoor covered escalator systems on Earth. Notice one crucial daily rhythm: from early morning until ten o'clock, the belts roll downhill to carry Mid-Levels residents smoothly toward Central's office towers; after ten o'clock until midnight, the entire ribbon reverses uphill, becoming an effortless vertical sightseeing conveyor belt. Film fans immediately recognize this metal corridor from Wong Kar-wai's 1994 classic Chungking Express, where Faye Wong peers down from the moving steps into Tony Leung's apartment window. Ride the first sections gently upward, watching skyscrapers yield to sloping alleys and dried-seafood scents, and hop off near Pottinger Street.",
+      "script_zh": "欢迎来到中环，一座拒绝向地心引力低头的立体城池。先低头看一眼脚下这座线条利落、水磨石楼梯与中庭采光通透的建筑——中环街市。这座第四代街市落成于一九三九年，在当时堪称前卫之作：它摒弃繁复的殖民装饰，以简洁的现代主义与包豪斯功能美学打造挑高通风空间，好让湿热的肉菜档口保持清爽。空置多年后，它在保留经典红砖鸡鸭鱼档与大阶梯的前提下活化重生，成为连接金融区与老城区的公共客厅。现在沿着二楼天桥向南迈步，眼前这条银灰色的空中长廊，便是一九九三年十月启用的中环至半山自动扶梯系统。它全长超过八百米，垂直爬升约一百三十五米，由二十条自动扶梯与三条斜行自动人行道串联而成，是全球最长的户外有盖自动扶梯系统之一。这里藏着一条绝妙的潮汐作息：每天清晨至上午十点，扶梯一律向下运转，帮半山居民省力通勤；上午十点过后直至午夜则调头向上，化作旅人最轻松的观光输送带。影迷一眼就会认出它——王家卫一九九四年的《重庆森林》里，主角正是乘着这条扶梯悄悄望进街角公寓。踏上第一步吧，看着玻璃幕墙逐渐退后，老石阶在下方铺开，我们在石板街旁停靠。",
+      "insider_fact_or_story_en": "Built in 1993 to cut Mid-Levels car congestion, the 800-meter escalator system runs downhill during the 06:00-10:00 morning rush and reverses uphill from 10:00 until midnight every single day.",
+      "family_kid_hook_en": "Ask kids to imagine riding twenty escalators in a row outdoors—like an airport moving sidewalk tilted right up a mountainside through apartment windows!",
+      "photo_spot_tip_en": "Look back from the elevated bridge crossing Queen's Road Central to frame neon shop signs, double-decker trams below, and glass office spires soaring directly behind.",
+      "applicability": {
+        "who": "All independent walkers, architecture enthusiasts, and Hong Kong film fans",
+        "when": "After 10:00 when the escalator switches to uphill mode for effortless climbing",
+        "conditions": [
+          "Free public access to both Central Market and the Mid-Levels Escalator",
+          "Covered canopy offers shade and light-rain protection along the climb"
+        ],
+        "limitations": [
+          "Escalator runs downhill between 06:00 and 10:00; walkers use adjacent stairs during morning rush",
+          "Audio guide only; individual shops and eateries inside Central Market are separate"
+        ]
+      },
+      "official_sources": [
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Central+Market",
+        "https://www.centralmarket.hk/en/about-us"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Central+Market",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official Hong Kong Fun in 18 Districts profile for Central Market, documenting its 1939 Bauhaus-influenced market architecture and adaptive revitalization."
+        },
+        {
+          "url": "https://www.centralmarket.hk/en/about-us",
+          "publisher": "Central Market Hong Kong",
+          "tier": "S1",
+          "excerpt": "Official heritage overview of Central Market (Grade III historic building) connecting Queen's Road Central with the Central-Mid-Levels Escalator."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.central_peak.02_pottinger_street",
+      "waypoint_id": "wp_hk_cp_02",
+      "tour_id": "tour_hk_central_peak",
+      "domain": "audio_guides",
+      "subtopic": "pottinger_street_granite_steps",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 2,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "石板街（砵典乍街）与开埠花岗岩阶梯",
+      "title_en": "Pottinger Street: Granite Slabs of Early Victoria City",
+      "summary_zh": "以香港首任港督砵典乍命名的陡峭花岗岩石板阶梯，高低交错的铺砌藏着防滑与暴雨排水的十九世纪工程智慧。",
+      "summary_en": "Step onto steep, uneven granite flagstones named for Hong Kong's first Governor, engineered in the 1840s for grip and monsoon drainage.",
+      "coordinates": {
+        "lat": 22.2833,
+        "lng": 114.15589,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q7235365"
+      },
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 105,
+      "walking_cue_zh": "从皇后大道中或士丹利街切入砵典乍街（石板街）南段石阶，停在两侧绿色铁皮小档口之间抬头仰望。",
+      "walking_cue_en": "Turn onto the stepped southern stretch of Pottinger Street between Queen's Road Central and Hollywood Road, pausing beside the green-painted tin stalls.",
+      "script_en": "Step off the sleek steel escalator and let your shoes feel a sudden leap back to the 1840s. Beneath you lie the thick, hand-hewn granite slabs of Pottinger Street—known universally to locals simply as Sek Baan Gaai, Stone Slab Street. Named in 1858 after Sir Henry Pottinger, who arrived in 1843 as Hong Kong's very first British Governor, this steep north-south lane once linked the waterfront straight up to the hillside terraces of early Victoria City. Look closely at how those gray granite flagstones are laid. They are not smooth or flat by accident—they were deliberately arranged in an alternating concave-and-convex pattern, one slab slightly recessed and the next slightly raised. On a tropical island battered by summer typhoons and torrential monsoon cloudbursts, that uneven rhythm served two clever nineteenth-century engineering purposes: it gave leather soles and sedan-chair porters crucial traction on the slick hillside, while the recessed channels whisked rushing rainwater straight down to the harbour. Flanking the stairs stand tiny emerald-green tin kiosks, licensed fixed-pitch hawker stalls that have sold sewing buttons, ribbons, festive lanterns, costumes, and watch-repair services for generations. Look up past the fluttering awnings: sheer stone retaining walls rise right toward Hollywood Road, while gleaming corporate towers jut above the skyline behind your shoulders. Every step here compresses nearly two centuries of Hong Kong ambition into fifty vertical yards. Watch your footing on the polished granite, climb steadily to Hollywood Road, and turn right toward the towering red-brick walls of Tai Kwun.",
+      "script_zh": "离开现代感十足的金属扶梯，双脚踩上这排厚重冰凉的花岗岩石板，时间仿佛瞬间倒流回十九世纪四十年代。这里是被老香港人亲切称为“石板街”的砵典乍街，一八五八年以香港首任港督亨利·砵典乍爵士命名。早年维多利亚城开埠时，这条陡峭的南北阶梯直接把海滨码头与半山街区连成一线。不妨低头仔细观察脚下石板的铺法：它们并非平整无瑕，而是一块略凹、一块略凸地交错咬合。在台风频发、骤雨倾盆的亚热带山城，这种看似粗犷的铺砌其实是极聪明的排水与防滑工程——凹槽能迅速把山坡暴雨导流排走，微凸的粗糙石面则让昔日脚夫、轿夫与行人在湿滑坡道上稳稳抓地。石阶两旁挤满漆成墨绿色的经典铁皮排档，几十年来默默售卖纽扣、花边、缝纫配件、节庆饰品与老派手工杂货，是高楼金融区里最顽强的草根肌理。抬头越过遮阳帆布望去，正前方是荷李活道的百年护土墙，背后则是中环摩天写字楼的冷峻玻璃。短短几十米陡坡，把香港近两百年的沧桑折叠进同一张取景框。留意脚下磨亮的石面，拾级而上到荷李活道右转，大馆的红砖高墙正等着你。",
+      "insider_fact_or_story_en": "The granite slabs of Pottinger Street were purposefully laid in an alternating raised-and-recessed sequence so rainwater could drain quickly while sedan-chair carriers kept their grip on the steep slope.",
+      "family_kid_hook_en": "Have kids test how one stone slab sits slightly lower like a mini rain gutter while the next sits higher like a giant stair tread—and count how many green tin shops line the climb!",
+      "photo_spot_tip_en": "Stand mid-staircase looking downhill with a slight zoom lens to compress the stepped granite slabs, emerald hawker stalls, and glass skyscrapers of Central into one iconic vertical frame.",
+      "applicability": {
+        "who": "Walkers comfortable with steep historic stone steps and street photographers",
+        "when": "Mid-morning to late afternoon when heritage hawker stalls are open and sunlit",
+        "conditions": [
+          "Free open public historic street",
+          "Step-free alternative available by remaining on the Mid-Levels Escalator to Hollywood Road"
+        ],
+        "limitations": [
+          "Uneven granite slabs can be slippery after rain and are not wheelchair- or stroller-accessible",
+          "Audio guide only; respect working stallholders when taking photographs"
+        ]
+      },
+      "official_sources": [
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/index.html",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Central+Market"
+      ],
+      "sources": [
+        {
+          "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/index.html",
+          "publisher": "Antiquities and Monuments Office, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official Hong Kong Antiquities and Monuments Office register of declared monuments and graded historic buildings across Hong Kong Island and Kowloon."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Central+Market",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official Hong Kong Fun in 18 Districts profile for Central Market, documenting its 1939 Bauhaus-influenced market architecture and adaptive revitalization."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.central_peak.03_tai_kwun_parade_ground",
+      "waypoint_id": "wp_hk_cp_03",
+      "tour_id": "tour_hk_central_peak",
+      "domain": "audio_guides",
+      "subtopic": "tai_kwun_former_police_compound",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 3,
+      "place_id": "pl_hk_tai_kwun",
+      "candidate_place_id": null,
+      "title_zh": "大馆·检阅广场与前中区警署建筑群",
+      "title_en": "Tai Kwun: Parade Ground & Former Central Police Station",
+      "summary_zh": "走进 1841 至 1925 年间兴建的十六幢法定古迹建筑群，看殖民执法重地如何经由赫尔佐格与德梅隆巧思化身为当代艺术殿堂。",
+      "summary_en": "Enter sixteen declared-monument buildings spanning 1841 to 1925, where Hong Kong's historic police headquarters was transformed into a vibrant arts campus.",
+      "coordinates": {
+        "lat": 22.281262,
+        "lng": 114.154045,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10871919"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "经荷李活道入口步入大馆检阅广场中央，面朝气势宏伟的红砖警署总部大楼与长排拱廊营房大楼收听。",
+      "walking_cue_en": "Step through the Hollywood Road archway into the sunlit Parade Ground of Tai Kwun, facing the red-brick Police Headquarters Block and white-trimmed Barrack Block.",
+      "script_en": "Step through the stone gate off Hollywood Road, and the roar of Central suddenly melts into an expansive sunlit courtyard. Welcome to Tai Kwun—literally 'Big Station' in Cantonese, the affectionate nickname locals gave this formidable walled compound for over a century. Standing in the Parade Ground, you are surrounded by one of Hong Kong's most extraordinary heritage complexes: sixteen historic buildings constructed between 1841 and 1925, encompassing the Former Central Police Station, the Central Magistracy, and Victoria Prison—an entire justice pipeline packed onto a single hillside terrace. Look north toward the stately 1919 Police Headquarters Block, dressed in warm red brick and granite trim in grand Neoclassical style, then swing your gaze to the long 1864 Barrack Block with its breezy tropical verandahs built to survive humid summers before air-conditioning existed. For more than one hundred sixty years, uniformed constables drilled across the exact flagstones beneath your feet. Declared a monument in 1995 and decommissioned as an active station in 2004, the compound underwent an ambitious decade-long conservation led by the Hong Kong Jockey Club and reopened in 2018 as Tai Kwun—Centre for Heritage and Arts. Now tilt your eyes toward the southwest corner, where two bold contemporary buildings clad in shimmering cast-aluminum bricks rise gently over the old rooflines. Designed by Swiss architects Herzog and de Meuron, those matte metallic blocks echo the granite masonry below without mimicking it, housing contemporary art galleries and a performing-arts theater. Cross the Parade Ground toward the upper terrace and step inside the heavy stone perimeter of Victoria Prison.",
+      "script_zh": "迈过荷李活道的拱门，中环的车水马龙瞬间被一道高墙隔在身后，眼前豁然开朗。欢迎来到“大馆”——老香港人对前中区警署建筑群沿用百年的亲切俗称。站在阳光洒落的检阅广场中央，你四周环绕着十六幢建于一八四一年至一九二五年间的法定古迹，将前中区警署、中央裁判司署与域多利监狱三大执法司法机构完整浓缩在同一片半山台地之上。先看向北面一九一九年落成的红砖警署总部大楼，花岗岩壁柱与新古典立面威严端庄；再望向一八六四年建成的营房大楼，宽阔敞廊正是没有空调年代专为亚热带湿热气候打造的通风巧思。一个多世纪以来，警员们就在你脚下的石板上每日操练列队。建筑群于一九九五年列为法定古迹、二零零四年正式退役，历经漫长精细保育后，于二零一八年活化为古迹及艺术馆重开。别错过西南角两座外墙闪烁哑光铸铝砖块的新建筑——由瑞士建筑名家赫尔佐格与德梅隆操刀，铝砖肌理呼应老花岗岩却毫不喧宾夺主，为当代美术馆与剧场注入新生。穿过广场拾阶而上，走进更深处的域多利监狱旧址。",
+      "insider_fact_or_story_en": "Tai Kwun unites three distinct colonial institutions on one hillside—police station, magistrate court, and prison—so an arrested suspect could theoretically be booked, tried, and jailed without leaving the compound.",
+      "family_kid_hook_en": "Challenge kids to compare the 1864 brick verandahs with the modern aluminum-brick art cube—can they spot how the shiny modern blocks imitate the exact size of the old granite stones?",
+      "photo_spot_tip_en": "Stand near the mango tree on the east edge of the Parade Ground to capture the symmetrical 1919 red-brick Headquarters facade framed by colonial arches in the foreground.",
+      "applicability": {
+        "who": "All visitors, heritage architecture fans, families, and contemporary art lovers",
+        "when": "Daytime for full architectural detail or early evening when courtyard lighting glows",
+        "conditions": [
+          "General admission to Tai Kwun outdoor courtyards and permanent heritage galleries is free",
+          "Elevator and ramp connections assist navigation across most compound levels"
+        ],
+        "limitations": [
+          "Audio guide only; special ticketed art exhibitions require separate booking via Tai Kwun official channels",
+          "Check official Tai Kwun notices for occasional crowd-flow registration during peak holidays"
+        ]
+      },
+      "official_sources": [
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_53/index.html",
+        "https://www.taikwun.hk/en/",
+        "https://www.taikwun.hk/en/taikwun/about/heritage",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tai+Kwun"
+      ],
+      "sources": [
+        {
+          "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_53/index.html",
+          "publisher": "Antiquities and Monuments Office, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official declared monument record for the Former Central Police Station Compound (Barrack Block 1864, Headquarters Block 1919, declared 1995)."
+        },
+        {
+          "url": "https://www.taikwun.hk/en/",
+          "publisher": "Tai Kwun — Centre for Heritage and Arts",
+          "tier": "S1",
+          "excerpt": "Official portal of Tai Kwun, revitalizing the 16 heritage buildings of the former Central Police Station, Central Magistracy, and Victoria Prison."
+        },
+        {
+          "url": "https://www.taikwun.hk/en/taikwun/about/heritage",
+          "publisher": "Tai Kwun — Centre for Heritage and Arts",
+          "tier": "S1",
+          "excerpt": "Official architectural and conservation chronicle of Tai Kwun's declared monuments and contemporary Herzog & de Meuron additions."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tai+Kwun",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR district guide to Tai Kwun — Centre for Heritage and Arts at 10 Hollywood Road, Central."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.central_peak.04_victoria_prison_hollywood",
+      "waypoint_id": "wp_hk_cp_04",
+      "tour_id": "tour_hk_central_peak",
+      "domain": "audio_guides",
+      "subtopic": "victoria_prison_hollywood_road",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 4,
+      "place_id": "pl_hk_tai_kwun",
+      "candidate_place_id": null,
+      "title_zh": "域多利监狱与荷李活道文武庙古今长廊",
+      "title_en": "Victoria Prison & Hollywood Road Heritage Corridor",
+      "summary_zh": "步入香港现存最古老的 1841 年域多利监狱牢房与操场，再顺荷李活道回望 1847 年文武庙的百年华人商绅议事传统。",
+      "summary_en": "Explore Hong Kong's earliest prison yard from 1841 inside Tai Kwun, then look down historic Hollywood Road toward 1847 Man Mo Temple.",
+      "coordinates": {
+        "lat": 22.2811,
+        "lng": 114.154,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10930180"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 111,
+      "walking_cue_zh": "在大馆南侧的监狱操场与 D 仓、F 仓历史牢房走廊驻足收听，结束前可眺望荷李活道西向老街延伸线。",
+      "walking_cue_en": "Stand inside Tai Kwun's quiet Prison Yard beside the granite-and-brick walls of D Hall and F Hall, with Hollywood Road stretching west beyond the compound gates.",
+      "script_en": "Walk from the breezy Parade Ground into the enclosed Prison Yard, and the emotional temperature shifts immediately. Thick granite walls, iron-barred windows, and narrow cellblocks surround you. Completed in its earliest form in 1841—the very year British administration began on Hong Kong Island—Victoria Prison is the oldest surviving prison site in the city, operating continuously for more than a century and a half until 2006. Step inside the conserved cell wings of D Hall or F Hall if they are open today: notice the tiny ventilation grilles, heavy riveted doors, and stark scale of cells designed under Victorian theories of solitary discipline. Remarkably, this sober complex also intersected with twentieth-century Asian history: Vietnamese revolutionary leader Ho Chi Minh, traveling under an alias, was detained inside Victoria Prison between 1931 and 1933 before winning release through a landmark legal appeal. Now picture the street running just outside the compound's northern wall: Hollywood Road. Built in 1844 as one of Hong Kong's earliest thoroughfares—decades before Hollywood, California even existed—it became the bustling spine where colonial law met Chinese merchant society. Just a short stroll west along Hollywood Road stands the declared monument of Man Mo Temple, built between 1847 and 1862 by prominent Chinese community leaders Loo Aqui and Tam Achoy. Underneath giant spiraling incense coils honoring the Gods of Literature and Martial Arts, Chinese elders once resolved commercial disputes by swearing solemn oaths before the deities rather than entering colonial courts. Ready for Central's grand civic and financial axis? Exit east toward Wyndham Street and descend gently toward Statue Square.",
+      "script_zh": "从明快的检阅广场转入四周高墙合围的监狱操场，空气里的氛围顿时沉静下来。眼前厚重的花岗岩围墙、铁栅栏与狭长牢仓，正是香港现存历史最悠久的惩教古迹——域多利监狱。它始建于一八四一年，与香港开埠几乎同步，一直运作至二零零六年才彻底关闭。走进开放参观的 D 仓与 F 仓旧牢房，铁门铆钉、窄小气窗与冷硬砖墙，仍忠实记录着维多利亚时代孤立监禁的建筑逻辑。鲜为人知的是，这座森严高墙还曾与亚洲近代史擦肩而过：一九三一年至一九三三年间，越南革命领袖胡志明曾以化名被羁押于此，最终借由轰动一时的法律诉讼获释离港。再把思绪延伸出大馆北墙之外的荷李活道。这条早于美国好莱坞数十年、建于一八四四年的香港早期干道，历来是中西社会交汇的动脉。沿荷李活道向西不远，便是建于一八四七至一八六二年间的法定古迹文武庙，由华人商绅卢亚贵、谭亚财筹建。在巨型盘香缭绕之下，昔日华人不只祭拜文昌与关帝，更常在神明前设誓调解商贸纠纷，构成了与大馆裁判司署并行的民间秩序。听完这段法与俗的对照，请向东离开大馆，缓步下坡前往皇后像广场。",
+      "insider_fact_or_story_en": "Hollywood Road in Hong Kong was completed in 1844—more than forty years before Hollywood, California was named—and links the colonial courts of Tai Kwun with the 1847 Chinese arbitration sanctuary of Man Mo Temple.",
+      "family_kid_hook_en": "Ask kids to look for the tiny peepholes and thick iron bolts inside the restored prison wing, then notice how quiet the walled yard feels compared with noisy Central just outside!",
+      "photo_spot_tip_en": "In the Prison Yard, frame the rhythmic white arched corridors of the historic cellblock against the gleaming contemporary aluminum facade rising directly behind it.",
+      "applicability": {
+        "who": "History buffs, curious families, and cultural heritage walkers",
+        "when": "During Tai Kwun daily opening hours for access to Prison Yard and conserved cell halls",
+        "conditions": [
+          "Prison Yard and permanent interpretive displays inside Tai Kwun are free to enter",
+          "Optional 7-minute westward detour along Hollywood Road reaches Man Mo Temple directly"
+        ],
+        "limitations": [
+          "Some interior heritage galleries close earlier than the outdoor courtyard; verify daily hours via Tai Kwun",
+          "Audio guide only; keep voices respectful inside historic cell spaces and temples"
+        ]
+      },
+      "official_sources": [
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_55/index.html",
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_96/index.html",
+        "https://www.taikwun.hk/en/taikwun/about/heritage"
+      ],
+      "sources": [
+        {
+          "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_55/index.html",
+          "publisher": "Antiquities and Monuments Office, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official declared monument record for the Former Victoria Prison Compound on Hollywood Road, Hong Kong's earliest prison facility."
+        },
+        {
+          "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_96/index.html",
+          "publisher": "Antiquities and Monuments Office, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official declared monument record for Man Mo Temple Compound on Hollywood Road (1847-1862), dedicated to the Gods of Literature and Martial Arts."
+        },
+        {
+          "url": "https://www.taikwun.hk/en/taikwun/about/heritage",
+          "publisher": "Tai Kwun — Centre for Heritage and Arts",
+          "tier": "S1",
+          "excerpt": "Official architectural and conservation chronicle of Tai Kwun's declared monuments and contemporary Herzog & de Meuron additions."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.central_peak.05_court_of_final_appeal",
+      "waypoint_id": "wp_hk_cp_05",
+      "tour_id": "tour_hk_central_peak",
+      "domain": "audio_guides",
+      "subtopic": "old_supreme_court_statue_square",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 5,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "终审法院大楼与皇后像广场殖民轴线",
+      "title_en": "Court of Final Appeal & Statue Square Civic Axis",
+      "summary_zh": "驻足 1912 年落成的花岗岩新古典主义前最高法院大楼，仰望蒙眼正义女神像，串联皇后像广场填海史与现代主义香港大会堂。",
+      "summary_en": "Admire the 1912 Neoclassical granite Former Supreme Court crowned by blindfolded Themis, overlooking reclaimed Statue Square and modernist City Hall.",
+      "coordinates": {
+        "lat": 22.28082,
+        "lng": 114.16034,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q6518233"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "步入遮打道与昃臣道交界的皇后像广场花园，正对拥有花岗岩柱廊与绿色穹顶的香港终审法院大楼驻足。",
+      "walking_cue_en": "Stand inside Statue Square along Jackson Road and Chater Road, looking squarely at the arched granite colonnade and central dome of the Court of Final Appeal Building.",
+      "script_en": "Emerging from the tight vertical alleys of hillside Central, you suddenly step onto an open neoclassical plaza that feels like a miniature European capital dropped into a canyon of glass skyscrapers. Directly ahead stands the Court of Final Appeal Building—one of the finest surviving Edwardian granite landmarks in Asia. Designed by renowned British architects Aston Webb and Ingress Bell, the same partnership behind the Victoria and Albert Museum facade in London, it opened in January 1912 as Hong Kong's Supreme Court. Look closely at its ingenious structural foundation: this entire square sits on nineteenth-century harbour reclamation, so engineers had to drive hundreds of sturdy Chinese fir tree trunks deep into the seabed mud to support the massive granite blocks! Tilt your chin toward the central triangular pediment and spot the calm stone figure of Themis, the Greek Goddess of Justice, holding sword and scales—her eyes firmly blindfolded to symbolize impartiality under common law. Over a century of change, this dignified hall has lived three public lives: Supreme Court until 1984, Hong Kong's Legislative Council chamber from 1985 to 2011, and since 2015, the seat of the Hong Kong Special Administrative Region's highest court. Its exterior was protected as a declared monument in 1984. Before moving on, glance northeast across Connaught Road toward the crisp white 1962 complex of Hong Kong City Hall—another declared monument representing Hong Kong's bold post-war shift from colonial stone to civic modernism. Now turn south just one block toward Hong Kong's most famous skyscraper duel.",
+      "script_zh": "走出中环半山曲折紧凑的街巷，视野在皇后像广场骤然铺展，宛如把一座古典欧洲广场嵌进了玻璃摩天楼峡谷之中。正前方这座拥有宏伟花岗岩柱廊与青铜穹顶的建筑，便是香港终审法院大楼。它由操刀伦敦维多利亚与阿尔伯特博物馆立面的英国建筑师阿斯顿·韦布与英格里斯·贝尔联手设计，于一九一二年一月正式启用，最初作为香港最高法院。令人称奇的是，你脚下整片广场源自十九世纪末的填海工程，当年工匠不得不把数百根粗壮杉木桩打入松软海泥，才稳稳托起这幢沉重的新古典巨石大楼。抬头细看中央三角形山花之上，矗立着希腊正义女神泰美斯雕像：一手持剑、一手提秤，双眼蒙布，寓意法律面前一视同仁。百年间，大楼历经三次公共使命转换——从最高法院、一九八五至二零一一年间的立法会大楼，到二零一五年起正式成为香港特别行政区终审法院，其建筑外观早在一九八四年已列为法定古迹。转眼望向东北方向的香港大会堂，那座一九六二年落成的白色现代主义法定古迹，正好与眼前花岗岩古典柱廊形成跨时代对话。现在向南走过一个街口，去看中环最著名的摩天楼对决。",
+      "insider_fact_or_story_en": "Because Statue Square sits on reclaimed harbour land, builders of the 1912 Old Supreme Court drove hundreds of Chinese fir timber piles into the marine mud to hold up its heavy granite colonnade.",
+      "family_kid_hook_en": "Challenge kids to find the statue perched high on top of the triangular roof—ask why she wears a blindfold while holding weighing scales and a sword!",
+      "photo_spot_tip_en": "Frame the classical granite dome from the west lawn of Statue Square so the towering geometric Bank of China Tower slices into the sky right behind the 1912 pediment.",
+      "applicability": {
+        "who": "Architecture fans, civic history enthusiasts, and Central heritage walkers",
+        "when": "Anytime; Sunday brings a vibrant social gathering of Hong Kong's domestic-worker community across Statue Square",
+        "conditions": [
+          "Exterior viewing from Statue Square and Chater Road is free 24 hours",
+          "Step-free flat paved access around the entire plaza"
+        ],
+        "limitations": [
+          "Audio guide only; interior guided tours of the Court of Final Appeal require separate official advance reservation",
+          "Respect working court decorum when approaching building entrances"
+        ]
+      },
+      "official_sources": [
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_26/index.html",
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_132/index.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_26/index.html",
+          "publisher": "Antiquities and Monuments Office, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official declared monument record for the Exterior of the Old Supreme Court in Central (opened 1912, designed by Aston Webb and Ingress Bell)."
+        },
+        {
+          "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/hong-kong-island/monuments_132/index.html",
+          "publisher": "Antiquities and Monuments Office, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official declared monument record for Hong Kong City Hall (1962), landmark civic modernism facing Central harbourfront."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.central_peak.06_hsbc_vs_boc",
+      "waypoint_id": "wp_hk_cp_06",
+      "tour_id": "tour_hk_central_peak",
+      "domain": "audio_guides",
+      "subtopic": "central_skyscraper_fengshui_rivalry",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 6,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "汇丰总行大厦与中银大厦：中环摩天楼“风水建筑战”",
+      "title_en": "HSBC vs. Bank of China Tower: Central's Skyscraper Duel",
+      "summary_zh": "仰望诺曼·福斯特 1985 年钢构外露汇丰总部与贝聿铭 1990 年竹节棱柱中银大厦，解读全球建筑史最津津乐道的天际线对话。",
+      "summary_en": "Compare Norman Foster's 1985 steel-exoskeleton HSBC headquarters with I.M. Pei's 1990 bamboo-inspired Bank of China Tower in Central's famous architectural rivalry.",
+      "coordinates": {
+        "lat": 22.280268,
+        "lng": 114.15953,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1372014"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 117,
+      "walking_cue_zh": "站在皇后大道中 1 号汇丰总行大厦底层的架空大堂广场，先摸摸铜狮，再转身向东仰望中银大厦锐利三角塔身。",
+      "walking_cue_en": "Stand inside the breezy open-air ground plaza underneath the HSBC Main Building at 1 Queen's Road Central, then step out toward Chater Garden to look up at Bank of China Tower.",
+      "script_en": "Walk right underneath the massive steel belly of One Queen's Road Central and look straight up through a soaring glass atrium. You are standing beneath Norman Foster's groundbreaking 1985 HSBC Main Building—a revolutionary piece of high-tech architecture that flipped conventional skyscraper design completely inside out. Instead of hiding steel columns in an opaque central core, Foster hung entire floor plates from huge external steel trusses like suspension bridges, leaving this breezy public ground plaza totally open so wind and positive chi could flow unobstructed from Victoria Peak straight down to Victoria Harbour. Guarding the street outside sit two famous bronze lions, Stephen and Stitt, cast in the 1930s for the bank's previous building; look closely at their flanks and you can still spot faint shrapnel scars from the 1941 Battle of Hong Kong! Now walk fifty paces east and tilt your head skyward toward Garden Road. Rising three hundred sixty-seven meters including its twin masts stands I.M. Pei's 1990 Bank of China Tower—seventy stories of crisp triangular glass prisms climbing in staggered sections like resilient bamboo shoots reaching for the sky. That structural geometry used far less steel than conventional towers while resisting ferocious typhoon winds. Yet in Hong Kong, no major skyline debate ends at pure engineering: local feng shui lore famously noted that the tower's razor-sharp triangular edges pointed straight like cleavers toward neighboring landmarks—including HSBC! In good-humored response, rooftop maintenance cranes atop HSBC were angled directly back toward the Bank of China like defensive cannons. Walk south up Garden Road past Cheung Kong Center, built cleanly between the two giants, toward the green arches of the Peak Tram Terminus.",
+      "script_zh": "直接走进皇后大道中一号汇丰总行大厦的架空底层，抬头穿过通透玻璃仰望挑高中庭，你会立刻明白为什么这座一九八五年落成的大楼改写了现代建筑史。英国大师诺曼·福斯特颠覆了传统核心筒摩天楼做法，把巨大钢桁架结构彻底外露，像悬索桥般将整层楼板凌空吊挂，并在地面留出全开放公共广场，让太平山脉的风与气一路畅通滑向维多利亚港。门外镇守的一对铜狮名为“史提芬”与“施迪”，铸于上世纪三十年代，细看狮身甚至还能辨认一九四一年香港保卫战留下的弹痕。现在向东走五十步，仰望花园道畔高耸入云的中银大厦。华裔建筑大师贝聿铭在一九九零年以节节拔高的竹笋为灵感，用极简三角形几何切面筑起七十层高楼，连同双天线桅杆高达三百六十七点四米，不仅大幅节省钢材，更轻松抵御强台风。而在讲究地气与风水的香港，这场建筑对话更衍生出脍炙人口的都市传说：由于中银大厦锐利棱角被戏称如“利刃”直指周边建筑，汇丰楼顶两台吊船维护机械臂竟巧合地像炮口般朝向中银，成为全球建筑迷津津乐道的风水趣味战。沿着花园道缓缓上坡，前往山顶缆车总站。",
+      "insider_fact_or_story_en": "HSBC's 1985 steel-truss design uses no central core so its ground floor stays completely open for harbour-to-peak feng shui airflow, while I.M. Pei's 1990 triangular Bank of China Tower cut structural steel weight dramatically.",
+      "family_kid_hook_en": "Ask kids to spot the two giant bronze lions outside HSBC and figure out which one has its mouth open roaring (Stephen) and which one stays calmly closed (Stitt)—then count the triangles stacked on Bank of China Tower!",
+      "photo_spot_tip_en": "From the pedestrian terrace beside Chater Garden, shoot straight up with a wide-angle lens to catch the diagonal X-braces of Bank of China Tower slicing sharply against passing clouds.",
+      "applicability": {
+        "who": "Skyscraper fans, architecture students, photography lovers, and urban culture walkers",
+        "when": "Daylight reveals crisp structural steel and geometric glass; after dark both towers glow dramatically",
+        "conditions": [
+          "HSBC ground-floor plaza and surrounding public streets are freely accessible",
+          "Short uphill walk along Garden Road leads directly to the Peak Tram Lower Terminus"
+        ],
+        "limitations": [
+          "Audio guide only; office upper floors inside both banks are private commercial spaces",
+          "Respect quiet work zones and security perimeters around financial headquarters"
+        ]
+      },
+      "official_sources": [
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=HSBC+Main+Building",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Bank+of+China+Tower"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=HSBC+Main+Building",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR landmark entry on the HSBC Main Building in Central, Norman Foster's 1985 high-tech steel exoskeleton headquarters."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Bank+of+China+Tower",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR landmark entry on I.M. Pei's Bank of China Tower (1990), noting its triangular faceted prism structure inspired by bamboo."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.central_peak.07_peak_tram_terminus",
+      "waypoint_id": "wp_hk_cp_07",
+      "tour_id": "tour_hk_central_peak",
+      "domain": "audio_guides",
+      "subtopic": "peak_tram_1888_funicular",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 7,
+      "place_id": "pl_hk_victoria_peak",
+      "candidate_place_id": null,
+      "title_zh": "花园道山顶缆车总站与 1888 年亚洲首条缆索铁路",
+      "title_en": "Garden Road Peak Tram Terminus: Asia's First Funicular",
+      "summary_zh": "走进 1888 年通车的亚洲首条缆索铁路起点，在第六代墨绿列车爬坡时亲身体验著名的“摩天楼倾斜视觉错觉”。",
+      "summary_en": "Board Asia's first cable funicular railway, operating up Victoria Peak's steep slope since May 1888, and test the famous tilting-skyscraper optical illusion.",
+      "coordinates": {
+        "lat": 22.2777,
+        "lng": 114.159,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q5522306"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "到达中环花园道 33 号山顶缆车总站入口或候车区开始收听；上车时尽量坐右侧靠窗位置欣赏斜坡天际线。",
+      "walking_cue_en": "Pause outside the Garden Road Peak Tram Terminus at 33 Garden Road before queuing; once aboard, aim for right-side windows heading uphill for dramatic harbour views.",
+      "script_en": "Step beneath the shaded entrance canopy at Thirty-Three Garden Road, where Hong Kong's skyline begins tilting into vertical adventure. On May thirtieth, 1888, Governor Sir William Des Voeux inaugurated the Peak Tram right here—making it Asia's very first cable funicular railway. Before this steel wire climbed the granite ridge, escaping Hong Kong's sweltering summer humidity meant enduring a grueling three-hour climb up steep footpaths in bamboo sedan chairs carried by perspiring coolies. Scottish entrepreneur Alexander Findlay Smith envisioned a mechanical lifeline modeled on European alpine funiculars: two linked carriages counterbalancing each other on heavy haulage cables, originally powered by coal-fired steam boilers before electrifying in 1926. Today you ride the sleek sixth-generation forest-green tramway introduced in 2022, carrying more than two hundred passengers per trip along a one-point-four-kilometer track rising nearly four hundred meters in mere minutes. As the tram pulls away and climbs past steep residential towers at gradients exceeding twenty-five degrees, pay close attention to what happens to your brain! Because your inner ear and window frame lock onto the steeply tilted cabin as 'level,' the perfectly vertical Mid-Levels skyscrapers rushing past the glass appear to lean crazily backward toward the hillside at an impossible angle. Psychologists even study this phenomenon under the name 'the Peak Tram illusion.' Relax, enjoy the cool mountain air rushing through the lush banyan canopy, and keep your audio ready as we disembark high inside The Peak Tower.",
+      "script_zh": "来到花园道三十三号绿荫掩映的候车大堂，准备开启香港最经典的爬坡奇旅。一八八八年五月三十日，港督德辅爵士在此主持了山顶缆车通车典礼，标志着亚洲第一条缆索铁路正式诞生。在此之前，每逢酷热潮湿的夏季，人们若想躲上清凉的太平山避暑，全靠轿夫抬着竹轿沿陡峭山路跋涉近三个小时。苏格兰商人亚历山大·芬莱·史密斯受欧洲高山铁路启发，引入双车厢钢缆配重牵引技术：早期靠燃煤蒸汽机驱动，一九二六年改为电力牵引，如今我们乘坐的是二零二二年投入服务的第六代墨绿色复古涂装列车。全长约一点四公里的轨道在短短数分钟内直攀近四百米高空，最大坡度超过二十五度。列车离站爬升时，千万留意窗外那场奇妙的感官魔术——由于你的身体和车窗框已经把倾斜车厢当成“水平参照系”，窗外原本笔直矗立的半山摩天住宅楼，瞬间会显得像违背物理定律般疯狂向山坡倾倒！心理学家甚至将它命名为“山顶缆车视觉错觉”。静静享受穿过浓密绿荫的凉风，我们在海拔近四百米的凌霄阁下车再续精彩。",
+      "insider_fact_or_story_en": "Because the Peak Tram climbs at gradients up to 25.7 degrees, passengers' brains treat the tilted cabin floor as horizontal—triggering the documented 'Peak Tram illusion' where vertical skyscrapers look wildly slanted.",
+      "family_kid_hook_en": "Tell kids to watch the tall apartment buildings outside the window as the tram gets steepest—do the towers look like they are about to fall sideways like giant dominoes?",
+      "photo_spot_tip_en": "Sit on the right-hand side going uphill to photograph Central's skyscrapers tilted dramatically against the tram's panoramic glass roof and forest canopy.",
+      "applicability": {
+        "who": "All visitors heading up to Victoria Peak",
+        "when": "Morning before 10:30 or weekday late afternoon for shorter boarding queues than sunset peak hours",
+        "conditions": [
+          "Separate official Peak Tram ticket or Octopus contactless payment is required to ride",
+          "Public Bus 15 from Central Exchange Square offers an alternative scenic road climb if queues are long"
+        ],
+        "limitations": [
+          "Audio guide only; Peak Tram tickets are NOT included and must be purchased via official channels",
+          "Occasional scheduled maintenance days are announced on thepeak.com.hk"
+        ]
+      },
+      "official_sources": [
+        "https://www.thepeak.com.hk/en"
+      ],
+      "sources": [
+        {
+          "url": "https://www.thepeak.com.hk/en",
+          "publisher": "The Peak Hong Kong (Peak Tramways Co.)",
+          "tier": "S1",
+          "excerpt": "Official visitor and heritage portal for The Peak Tram (operating since 1888), The Peak Tower, Sky Terrace 428, and Peak Circle Walk."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.central_peak.08_peak_tower_colonial_history",
+      "waypoint_id": "wp_hk_cp_08",
+      "tour_id": "tour_hk_central_peak",
+      "domain": "audio_guides",
+      "subtopic": "victoria_peak_colonial_hill_station",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 8,
+      "place_id": "pl_hk_victoria_peak",
+      "candidate_place_id": null,
+      "title_zh": "凌霄阁与太平山顶的殖民避暑史",
+      "title_en": "The Peak Tower & Colonial Hill-Station History",
+      "summary_zh": "登临海拔约四百米山顶平台，读懂英国建筑师法雷尔“巨碗”凌霄阁与 1904 至 1947 年山顶居住限制法案的百年社会变迁。",
+      "summary_en": "Arrive at Victoria Peak's dramatic terrace to unpack Terry Farrell's wok-shaped Peak Tower and the 1904-1947 hill-station reservation history.",
+      "coordinates": {
+        "lat": 22.2715,
+        "lng": 114.15,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q842535"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "走出山顶缆车上站，站在凌霄阁与山顶广场之间的露天广场，仰望标志性弧形碗状屋顶并眺望维港。",
+      "walking_cue_en": "Step outside the Upper Peak Tram Terminus onto the breezy plaza between the curved Peak Tower and Peak Galleria, facing the open harbour horizon.",
+      "script_en": "Take a deep breath of cool hillside breeze—up here near four hundred meters above sea level, temperatures routinely feel several degrees fresher than sticky Central below. Look up at the bold, curved silhouette behind you: The Peak Tower, designed by British architect Terry Farrell and completed in 1997. Its sweeping upward arc resembles a traditional Chinese wok or mountain pavilion lifting toward the clouds, crowned by Sky Terrace four-two-eight—named directly for its elevation of four hundred twenty-eight meters above sea level, still well below Victoria Peak's five-hundred-fifty-two-meter wooded summit rising behind you. Today this hilltop belongs to everyone: morning joggers, families walking dogs, and travelers from every continent. Yet for nearly half a century, Victoria Peak told a starkly different story of colonial hierarchy. Because its breezy ridge offered relief from summer heat and malaria, wealthy European residents lobbied for the Peak District Reservation Ordinance of 1904, later reinforced in 1918, which legally barred Chinese residents from living above the upper contour line unless granted explicit Governor-in-Council permission—even though Chinese sedan-chair bearers, masons, and domestic staff kept the hilltop running daily. Sir Robert Ho Tung, Hong Kong's famed Eurasian philanthropist, became the celebrated exception who challenged and broke that exclusive mold long before the ordinance was formally repealed in 1947. Pause for a moment to appreciate that quiet triumph of history: the very view once fenced off for a privileged colonial enclave now stands open to the world. Ready for the single best free view in Hong Kong? Walk right onto leafy Lugard Road beside the Peak Tower.",
+      "script_zh": "先深吸一口清凉的山风——站在海拔近四百米的太平山顶，气温往往比山下燥热的中环低上好几度。回头看看身后那座造型大胆的弧形建筑：由英国建筑师泰瑞·法雷尔设计、一九九七年落成的凌霄阁。它向上扬起的巨碗线条宛如传统中式炒锅或凌空飞檐，楼顶便是因海拔四百二十八米而得名的摩天台 428，而真正海拔五百五十二米的扯旗山主峰仍在你身后翠绿林间。今天的山顶属于所有市民与世界各地的旅人，然而在长达近半个世纪里，这里曾写满殖民时代的阶层隔阂。早年因山顶气候凉爽、少受疟疾侵扰，当局在一九零四年颁布《山顶区保留条例》并于一九一八年修订，规定非获总督会同行政局特许，华人不得在划定高程以上的山顶居住，尽管每天抬轿、砌石、持家的正是华人劳工。著名富商兼慈善家何东爵士当年打破惯例入住山顶，成为冲破藩篱的传奇身影，直至一九四七年该条例才正式废除。站在如今人人可及的广场上，历史的反差格外动人。想要零门票收获全香港最震撼的免费全景？请向右转入凌霄阁旁的卢吉道。",
+      "insider_fact_or_story_en": "From 1904 until its repeal in 1947, colonial ordinances restricted Chinese residency on Victoria Peak—making philanthropist Sir Robert Ho Tung's hilltop residence an early milestone in dismantling the barrier.",
+      "family_kid_hook_en": "Ask kids what shape The Peak Tower looks like—a giant floating cooking wok, a paper boat, or an ancient emperor's hat?—and notice how much cooler the breeze feels than down in Central!",
+      "photo_spot_tip_en": "For a free elevated view before heading onto Lugard Road, walk up to the free open-air rooftop terrace of Peak Galleria directly opposite The Peak Tower.",
+      "applicability": {
+        "who": "All Victoria Peak visitors, history enthusiasts, and skyline seekers",
+        "when": "Clear afternoons leading into golden hour and blue hour offer the sharpest harbour contrast",
+        "conditions": [
+          "Peak plaza, Peak Galleria viewing deck, and Lugard Road are completely free",
+          "Sky Terrace 428 atop The Peak Tower requires a separate paid official ticket"
+        ],
+        "limitations": [
+          "Low coastal clouds can briefly blanket Victoria Peak in spring; check visibility before buying deck tickets",
+          "Audio guide only; does not include Sky Terrace 428 admission"
+        ]
+      },
+      "official_sources": [
+        "https://www.thepeak.com.hk/en"
+      ],
+      "sources": [
+        {
+          "url": "https://www.thepeak.com.hk/en",
+          "publisher": "The Peak Hong Kong (Peak Tramways Co.)",
+          "tier": "S1",
+          "excerpt": "Official visitor and heritage portal for The Peak Tram (operating since 1888), The Peak Tower, Sky Terrace 428, and Peak Circle Walk."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.central_peak.09_lugard_road_panorama",
+      "waypoint_id": "wp_hk_cp_09",
+      "tour_id": "tour_hk_central_peak",
+      "domain": "audio_guides",
+      "subtopic": "lugard_road_victoria_harbour_finale",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 9,
+      "place_id": "pl_hk_victoria_peak",
+      "candidate_place_id": null,
+      "title_zh": "卢吉道悬空栈道与维港全景收官",
+      "title_en": "Lugard Road Cliffside Walk & Victoria Harbour Finale",
+      "summary_zh": "漫步 1913 年兴建的半悬空环山栈道，在百年印度榕树荫下将中环摩天森林、维多利亚港与九龙半岛尽收眼底。",
+      "summary_en": "Stroll the 1913 cantilevered cliff footpath beneath gnarled banyan trees for Hong Kong's ultimate 270-degree free panorama over Central and Victoria Harbour.",
+      "coordinates": {
+        "lat": 22.277579,
+        "lng": 114.144285,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q855957"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "沿凌霄阁西侧入口步入平坦树荫道卢吉道，步行约十五分钟抵达悬空混凝土栈道观景台，面向维港全景收听收官段落。",
+      "walking_cue_en": "Follow flat, tree-shaded Lugard Road west from The Peak Tower for roughly fifteen minutes until the canopy opens along the cantilevered balcony overlooking Victoria Harbour.",
+      "script_en": "Leave the crowded souvenir arcades behind and let the hush of subtropical rainforest wrap around you. You are strolling along Lugard Road, built between 1913 and 1914 and named after Sir Frederick Lugard, the fourteenth Governor of Hong Kong who also helped found the University of Hong Kong down on the western slope below. Look over the low stone balustrade at how audaciously this narrow path clings to the cliff: engineers literally cantilevered reinforced concrete slabs straight out over a sheer granite drop, anchored into the mountainside while giant Indian banyan trees drape cascades of aerial roots down the rock face like living curtains. Then, just as the leaves part, the curtain rises on arguably the most breathtaking urban panorama on Earth. Scan from left to right and spot every milestone you just conquered on foot: down in the dense concrete canyon sit the red roofs of Tai Kwun, the classical dome of the Court of Final Appeal, the steel skeleton of HSBC, and the razor-sharp triangles of I.M. Pei's Bank of China Tower. Beyond them gleams the deep-water channel of Victoria Harbour, dotted with tiny green-and-white Star Ferries tracing milky wakes toward Kowloon Peninsula and the distant silhouette of Lion Rock—the ridge that symbolizes Hong Kong's resilient 'can-do' spirit. You can continue looping around flat Harlech Road to complete the tranquil three-point-five-kilometer Peak Circle Walk, or return to the plaza for the tram or Bus Fifteen back to the harbour. Thank you for exploring Hong Kong's vertical century with Go2China!",
+      "script_zh": "把喧闹的商铺留在身后，让亚热带常绿林的清脆鸟鸣与湿润凉意轻轻包裹全身。脚下这条平坦幽静的环山步行道名为卢吉道，修筑于一九一三至一九一四年间，以任内推动创办香港大学的第十四任港督卢吉爵士命名。低头望向护栏外侧，你会惊叹当年筑路工匠的胆识：整条混凝土栈道犹如贴在花岗岩绝壁上的悬空走廊，巨型印度榕的垂须气根沿岩壁垂落成天然绿帘，行人在山风与云雾缭绕间竟有凌空御风之感。就在绿荫豁然敞开的瞬间，全香港最震撼的城市画卷在你眼前毫无保留地铺陈开来。自左向右细细辨认你刚刚亲脚走过的每一枚坐标：半山密林之下是大馆的红砖建筑群、终审法院的古典穹顶、汇丰总行的外露钢架与中银大厦的几何尖塔；越过波光粼粼的维多利亚港，绿色小巧的天星小轮正划出白色航迹驶向九龙半岛，更远处则是象征香港拼搏精神的狮子山轮廓。若时间充裕，可继续沿平缓的夏力道走完三点五公里山顶环回步行径，或原路折返乘缆车与十五号巴士下山。感谢与 Go2China 同行这段立体中环之旅！",
+      "insider_fact_or_story_en": "Built in 1913-1914 under Governor Sir Frederick Lugard, the dramatic cantilevered concrete ledge of Lugard Road forms the northern half of the flat 3.5-kilometer Peak Circle Walk.",
+      "family_kid_hook_en": "Turn the panoramic view into an aerial treasure hunt—help kids spot the tiny white dot of a Star Ferry crossing the harbour and trace the triangle skyscraper they stood beneath an hour ago!",
+      "photo_spot_tip_en": "Arrive twenty minutes before sunset at the open cliffside lookout about 1.1 km along Lugard Road; bring a mini tripod or steady your lens on the flat parapet for crisp blue-hour skyline shots.",
+      "applicability": {
+        "who": "All walkers, strollers, photographers, and nature-meets-skyline enthusiasts",
+        "when": "Late afternoon through sunset and blue hour; bring a light layer for cool hilltop breezes",
+        "conditions": [
+          "Completely free, paved, mostly flat walking path with streetlamps after dusk",
+          "Watch out for occasional local joggers and small service vehicles on the narrow road"
+        ],
+        "limitations": [
+          "Audio guide only; carry water as there are no convenience stores along Lugard Road itself",
+          "Dense fog or typhoon warnings reduce visibility and require postponing hillside walks"
+        ]
+      },
+      "official_sources": [
+        "https://www.thepeak.com.hk/en"
+      ],
+      "sources": [
+        {
+          "url": "https://www.thepeak.com.hk/en",
+          "publisher": "The Peak Hong Kong (Peak Tramways Co.)",
+          "tier": "S1",
+          "excerpt": "Official visitor and heritage portal for The Peak Tram (operating since 1888), The Peak Tower, Sky Terrace 428, and Peak Circle Walk."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.harbour_tst.01_central_pier_star_ferry",
+      "waypoint_id": "wp_hk_hb_01",
+      "tour_id": "tour_hk_harbour_tst",
+      "domain": "audio_guides",
+      "subtopic": "central_pier_7_star_ferry_heritage",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 1,
+      "place_id": "pl_hk_star_ferry",
+      "candidate_place_id": null,
+      "title_zh": "中环七号码头与百年天星小轮启航",
+      "title_en": "Central Pier 7 & Boarding the Historic Star Ferry",
+      "summary_zh": "走进绿白涂装的中环天星码头，读懂 1880 年波斯商人创办渡轮与可翻转木座椅的百年跨海通勤仪式。",
+      "summary_en": "Step onto Central Pier 7 to board Hong Kong's iconic green-and-white Star Ferry, tracing its 1880 founding and clever flip-over wooden benches.",
+      "coordinates": {
+        "lat": 22.287222,
+        "lng": 114.159167,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q843981"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 99,
+      "walking_cue_zh": "抵达中环七号码头（往尖沙咀方向）上层候船闸口，验票登船找一处靠边木椅坐下后开始收听。",
+      "walking_cue_en": "Walk down the covered pier promenade to Central Pier 7 (Tsim Sha Tsui route), pass through the upper-deck turnstile, and claim a slatted wooden bench facing the water.",
+      "script_en": "Hear the low thrum of diesel engines, the clank of heavy ropes, and the sharp clang of the deckhand's boarding bell? Welcome aboard the Star Ferry—one of the world's greatest urban boat rides, costing only a handful of Hong Kong dollars. Before four cross-harbour road and rail tunnels stitched Hong Kong Island to Kowloon, crossing this stretch of sea meant waiting on small wooden sampans until 1880, when a Parsi businessman from India named Dorabjee Naorojee Mithaiwala launched the regular steam-powered Kowloon Ferry Company. In 1898 the fleet was acquired and incorporated as the Star Ferry Company, giving every vessel a poetic celestial name—Morning Star, Celestial Star, Meridian Star, Night Star. Take a close look at the wooden bench you are sitting on right now. Give the slatted backrest a gentle push if nobody sits behind you, and notice how it flips smoothly over to face the opposite direction! Because every Star Ferry is double-ended with identical bows and dual wheelhouses at front and rear, the boat never wastes precious minutes turning around in busy harbour currents; instead, the captain simply walks to the opposite helm while passengers flip their seats for the return run. Watch the sailor heave the timber gangplank back with practiced muscle, feel the gentle shudder as we pull clear of Pier Seven, and keep your eyes wide as Hong Kong's skyline slides gracefully open behind our wake.",
+      "script_zh": "听见低沉的柴油机轰鸣、粗缆绳拍打木桩的闷响，还有水手清脆的开船铃声吗？欢迎登临中环七号码头，踏上被无数全球旅行杂志盛赞为人生必乘、票价却极其亲民的百年跨海渡轮——天星小轮。在四条过海行车隧道与海底港铁尚未贯通维港的年代，市民日常往返香港岛与九龙半岛全凭简陋木舢板摇橹摆渡，直到一八八零年，来自印度的帕西商人米泰华拉创办蒸汽渡轮“九龙渡海小轮公司”，一八九八年正式改组定名为天星小轮，此后每一艘经典绿白涂装的船身都拥有诗意星名，如晨星、天星、午星、世星与夜星号。低头看看你坐着的实木长凳吧，若是背后没人，试着轻轻推一下椅背——它会顺滑地翻转到另一面！原来每艘天星小轮都是前后对称的双头船，船首与船尾各设一间驾驶室，靠岸后无须在繁忙狭窄的海道费力掉头，船长只需步行至另一端掌舵，乘客顺手翻过木椅背即可轻松返航。看穿水手服的船员利落拉起木跳板、解开粗麻缆绳，船身微微一震稳稳驶离中环码头，整片中环摩天森林正随着雪白浪花在身后缓缓铺展。",
+      "insider_fact_or_story_en": "Every Star Ferry is a symmetrical double-ended vessel with identical wheelhouses at both ends and flip-over wooden bench backrests so it never has to make a U-turn inside crowded Victoria Harbour.",
+      "family_kid_hook_en": "Let kids safely flip an empty wooden backrest forward and backward—and ask them to guess which star name is painted on the green-and-white hull of today's boat!",
+      "photo_spot_tip_en": "Sit on the upper deck's open-window side facing east (right-hand side departing Central) for an unobstructed frame of the IFC Tower, Bank of China, and harbour swells.",
+      "applicability": {
+        "who": "All Hong Kong visitors, families, and budget-friendly sightseeing travelers",
+        "when": "Runs daily from early morning until late evening; dusk crossings around 17:30-19:30 are magical",
+        "conditions": [
+          "Pay modest official ferry fare via Octopus card, contactless card, or pier token machine",
+          "Lower deck offers closer water-level breeze; upper deck provides wider skyline photography"
+        ],
+        "limitations": [
+          "Audio guide only; Star Ferry fare is NOT included",
+          "Services suspend temporarily during Typhoon Signal No. 8 or higher"
+        ]
+      },
+      "official_sources": [
+        "https://www.starferry.com.hk/en/service",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Star+Ferry+Pier"
+      ],
+      "sources": [
+        {
+          "url": "https://www.starferry.com.hk/en/service",
+          "publisher": "The Star Ferry Company, Limited",
+          "tier": "S1",
+          "excerpt": "Official Star Ferry service and harbour crossing portal detailing the historic Central-Tsim Sha Tsui and Wan Chai ferry operations."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Star+Ferry+Pier",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to the Star Ferry Pier and Victoria Harbour crossing heritage connecting Kowloon and Hong Kong Island."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.harbour_tst.02_mid_harbour_reclamation",
+      "waypoint_id": "wp_hk_hb_02",
+      "tour_id": "tour_hk_harbour_tst",
+      "domain": "audio_guides",
+      "subtopic": "victoria_harbour_reclamation_skyline",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 2,
+      "place_id": "pl_hk_star_ferry",
+      "candidate_place_id": null,
+      "title_zh": "维多利亚港中流：填海史与两岸天际线",
+      "title_en": "Mid-Harbour Crossing: Reclamation & Twin Skylines",
+      "summary_zh": "置身维多利亚港深水航道中央，回溯 180 年两岸填海造陆与 1997 年《保护海港条例》，对比港岛山海纵深与九龙新地标。",
+      "summary_en": "Glide across the center of Victoria Harbour to trace 180 years of coastal reclamation, the 1997 harbour-protection law, and twin skylines rising from both shores.",
+      "coordinates": {
+        "lat": 22.29,
+        "lng": 114.17,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q155643"
+      },
+      "trigger_radius_m": 100,
+      "estimated_listen_sec": 104,
+      "walking_cue_zh": "当小轮驶入维多利亚港水域中央、两岸摩天楼等距展开时收听；若信号短暂漂移可手动点播。",
+      "walking_cue_en": "Listen midway across the open water as Hong Kong Island's steep skyline pulls back behind you and Kowloon's waterfront approaches dead ahead.",
+      "script_en": "Right now you are floating above the single geographic treasure that explains why Hong Kong exists at all: Victoria Harbour. Sheltered on every side by steep mountain ridges yet naturally deep enough to welcome giant ocean-going ships without constant dredging, this narrow strait between Hong Kong Island and Kowloon Peninsula became one of the finest natural ports on the Pacific rim. Yet what looks eternal from the wooden railing has actually shrunk dramatically over the last one hundred eighty years. Look back at Central behind us: Queen's Road Central—now several bustling city blocks inland—was originally the literal sandy beach! Generation after generation blasted granite from the hills and dumped it into the sea to create flat building plots for Statue Square, Connaught Road, Wan Chai, and on Kowloon's western flank ahead, the sprawling cultural reclamation of West Kowloon, home to M+ and the Hong Kong Palace Museum. By the 1990s, citizens feared the shrinking channel was losing its soul and turning rougher as waves bounced tightly between concrete seawalls. That civic passion led to the landmark Protection of the Harbour Ordinance in 1997, establishing a strong legal presumption against further harbour reclamation unless an overriding public need is proven. Glance once more left and right across the busy chop: container barges, Macau turbojets, red-sailed heritage junks, and sleek modern yachts weave around our timeless green-and-white ferry. Hold the handrail as the engines reverse with a bubbly roar, and step ashore in Tsim Sha Tsui.",
+      "script_zh": "此刻你正漂浮在造就整座香港传奇的地理心脏之上——维多利亚港。这里四周群山环抱、天然水深浪静，无需频繁疏浚即可停泊吃水极深的远洋巨轮，正因这片得天独厚的天然良港，小渔村才在一百八十余年间跃升为太平洋首屈一指的国际航运与金融枢纽。然而眼前这片看似永恒的蔚蓝海面，其实早已比开埠之初窄了整整一圈。回头望向中环繁华腹地：如今深居内陆的皇后大道中，当年正是浪花拍岸的原始沙滩！一代代香港人劈山填海，把花岗岩碎石推进大海，才填出皇后像广场、干诺道中、湾仔北岸，以及眼前九龙西侧承托起 M+ 视觉文化博物馆与香港故宫文化博物馆的西九龙文化新区。到了上世纪九十年代，市民担心海港越填越窄、风浪在笔直海堤间反射愈发汹涌，社会呼吁最终促成一九九七年《保护海港条例》立法，确立除非具凌驾性公众需要否则严禁再行填海的保护红线。放眼左右海面，货柜驳船、港澳快船、仿古红帆木船与现代游艇穿梭往来，而我们脚下的百年小轮依旧从容破浪。引擎轰鸣倒车靠岸，稳稳踏上尖沙咀的土地吧。",
+      "insider_fact_or_story_en": "Queen's Road Central was originally Hong Kong Island's 1841 shoreline—every skyscraper north of it, including Statue Square and IFC, stands on man-made land reclaimed from Victoria Harbour.",
+      "family_kid_hook_en": "Ask kids to imagine waves crashing all the way back at Queen's Road Central before people built new land out of mountain rocks—and see how many different types of boats they can spot right now!",
+      "photo_spot_tip_en": "Lean gently over the stern railing halfway across to capture the ferry's churning turquoise wake pointing straight back at Victoria Peak and Central's skyscraper wall.",
+      "applicability": {
+        "who": "All ferry riders crossing between Central and Tsim Sha Tsui",
+        "when": "Crossing takes approximately 8 to 10 minutes; ideal anytime with clear visibility",
+        "conditions": [
+          "GPS may drift briefly over open water; tap manual play right after leaving Central Pier 7",
+          "Hold hats and phones securely against breezy mid-harbour gusts"
+        ],
+        "limitations": [
+          "Audio guide only; ferry crossing duration varies slightly with harbour vessel traffic",
+          "Avoid leaning dangerously outside ferry railings while filming"
+        ]
+      },
+      "official_sources": [
+        "https://www.starferry.com.hk/en/service",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Star+Ferry+Pier",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tsim+Sha+Tsui+Promenade"
+      ],
+      "sources": [
+        {
+          "url": "https://www.starferry.com.hk/en/service",
+          "publisher": "The Star Ferry Company, Limited",
+          "tier": "S1",
+          "excerpt": "Official Star Ferry service and harbour crossing portal detailing the historic Central-Tsim Sha Tsui and Wan Chai ferry operations."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Star+Ferry+Pier",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to the Star Ferry Pier and Victoria Harbour crossing heritage connecting Kowloon and Hong Kong Island."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tsim+Sha+Tsui+Promenade",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to the Tsim Sha Tsui Promenade overlooking Victoria Harbour and the nightly A Symphony of Lights skyline show."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.harbour_tst.03_kcr_clock_tower",
+      "waypoint_id": "wp_hk_hb_03",
+      "tour_id": "tour_hk_harbour_tst",
+      "domain": "audio_guides",
+      "subtopic": "former_kcr_clock_tower_1915",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 3,
+      "place_id": "pl_hk_victoria_harbour_avenue_of_stars",
+      "candidate_place_id": null,
+      "title_zh": "前九广铁路钟楼：1915 年远东铁路终点站",
+      "title_en": "Former Kowloon-Canton Railway Clock Tower (1915)",
+      "summary_zh": "仰望 44 米红砖花岗岩法定古迹钟楼，回想 1916 年九广铁路终点站与昔日“乘火车直通西伯利亚与欧洲”的蒸汽时代记忆。",
+      "summary_en": "Stand beneath the 44-meter red-brick 1915 Clock Tower, the sole monument left from Kowloon's grand railway terminus where transcontinental journeys began.",
+      "coordinates": {
+        "lat": 22.293581,
+        "lng": 114.16955,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q692288"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "下船离开尖沙咀天星码头后向右前方步行两分钟，停在反射水池旁高耸的红砖尖顶钟楼前抬头收听。",
+      "walking_cue_en": "Exit Tsim Sha Tsui Star Ferry Pier and stroll two minutes east along the waterfront palm plaza to the reflecting pool beneath the red-brick Clock Tower.",
+      "script_en": "Step off the Star Ferry and lift your gaze to the unmistakable red-brick sentinel rising forty-four meters above the Tsim Sha Tsui waterfront—topped by a seven-meter lightning rod piercing the harbour sky. Built in 1915 out of crimson brick and warm local granite, the Clock Tower is the sole surviving survivor of the grand Kowloon Terminus of the Kowloon-Canton Railway, which officially opened in March 1916. Close your eyes for a second and replace the sleek modern concrete plaza behind it with billowing coal smoke, brass luggage carts, and the shriek of steam whistles. In its heyday, this exact waterfront tip was the dramatic eastern gateway of Eurasia: ocean-liner passengers stepping off ships from London, Sydney, or San Francisco could walk mere steps to the railway concourse, board express carriages bound north for Guangzhou, and—via mainland connections—eventually link all the way onto the Trans-Siberian Railway across Asia to Europe! For millions of twentieth-century Chinese migrants arriving in Hong Kong by train, this towering crimson silhouette was also the very first landmark welcoming them to a brand-new life. When the railway terminus moved to Hung Hom in 1975, the ornate colonial station building was demolished in 1978 despite fierce public outcry—yet preservationists successfully fought to save this tower, later protected as a declared monument in 1990. Listen closely at the top of the hour if you are lucky: its historic bronze bell, cast in 1920 and silenced for decades, resumed chiming in 2021 to mark its centenary. Next, walk just past the reflecting pools into the sweeping tiled curves of the Hong Kong Cultural Centre.",
+      "script_zh": "走出尖沙咀天星码头向右前方行进两分钟，眼前这座四十四米高、顶端配以七米避雷针的红砖花岗岩尖塔便赫然矗立在棕榈与倒影池畔——它正是建于一九一五年的前九广铁路钟楼。钟楼是当年九广铁路九龙总站唯一留存至今的地面建筑，宏伟的总站大楼于一九一六年三月正式启用。不妨闭眼想象一下没有现代广场的百年前：这里铁轨纵横、蒸汽缭绕、汽笛长鸣，来自欧洲、美洲与澳洲的邮轮旅客在海畔码头登岸后，步行几步便能步入气派的火车大堂，乘快车北上广州，再经内地铁路网一路接驳西伯利亚大铁路横贯欧亚直抵欧洲！而对无数上世纪乘火车南来香港打拼的移民而言，这尊红砖剪影同样是抵达新家园的第一座灯塔。一九七五年火车总站迁往红磡后，典雅的旧车站大楼虽在市民惋惜声中于一九七八年拆除，但社会奔走终于保住了这座钟楼，并于一九九零年将其列为法定古迹。若恰逢整点，留神侧耳倾听——钟楼内铸于一九二零年、曾沉寂数十年的铜钟已在二零二一年百周年之际重新敲响。绕过倒影池，我们走近身旁造型奇特的香港文化中心。",
+      "insider_fact_or_story_en": "After the 1916 Kowloon-Canton Railway Terminus was demolished in 1978, public advocacy saved this 44-meter 1915 Clock Tower, whose original 1920 bronze bell resumed chiming for its centenary in 2021.",
+      "family_kid_hook_en": "Ask kids to imagine giant chugging steam trains rolling right up to the edge of the sea where this fountain plaza sits today—and spot the four giant white clock faces watching every compass direction!",
+      "photo_spot_tip_en": "Crouch low beside the southern edge of the shallow reflecting pool to mirror the entire red-brick spire cleanly in the water with minimal crowds in frame.",
+      "applicability": {
+        "who": "All visitors, railway history enthusiasts, and waterfront walkers",
+        "when": "Open 24 hours; golden-hour sunlight turns the 1915 red bricks luminous amber",
+        "conditions": [
+          "Free public declared monument exterior and waterfront plaza",
+          "Flat barrier-free promenade connecting directly from Star Ferry Pier"
+        ],
+        "limitations": [
+          "Interior staircase of the Clock Tower is closed to the general public for conservation",
+          "Audio guide only; exterior viewing and acoustic bell chime appreciation only"
+        ]
+      },
+      "official_sources": [
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_43/index.html",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tsim+Sha+Tsui+Promenade"
+      ],
+      "sources": [
+        {
+          "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_43/index.html",
+          "publisher": "Antiquities and Monuments Office, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official declared monument record for the Former Kowloon-Canton Railway Clock Tower (erected 1915, 44m red brick and granite landmark)."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tsim+Sha+Tsui+Promenade",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to the Tsim Sha Tsui Promenade overlooking Victoria Harbour and the nightly A Symphony of Lights skyline show."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.harbour_tst.04_cultural_centre_space_museum",
+      "waypoint_id": "wp_hk_hb_04",
+      "tour_id": "tour_hk_harbour_tst",
+      "domain": "audio_guides",
+      "subtopic": "hk_cultural_centre_modern_waterfront",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 4,
+      "place_id": "pl_hk_hongkong_cultural_centre",
+      "candidate_place_id": null,
+      "title_zh": "香港文化中心与太空馆：尖沙咀现代海滨艺文群",
+      "title_en": "Hong Kong Cultural Centre & Space Museum Waterfront",
+      "summary_zh": "穿行 1989 年建于旧火车站原址的斜坡瓦顶与几何三角柱廊，旁观 1980 年半球形太空馆，解码香港现代公共建筑美学。",
+      "summary_en": "Walk beneath the dramatic ski-slope roof and geometric arches of the 1989 Hong Kong Cultural Centre beside the 1980 dome of the Hong Kong Space Museum.",
+      "coordinates": {
+        "lat": 22.293949,
+        "lng": 114.170387,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q598086"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "步入香港文化中心靠海一侧的露天几何柱廊长廊，抬头看粉米色瓷砖斜屋面与东侧球形太空馆穹顶。",
+      "walking_cue_en": "Walk beneath the bold triangular colonnade along the harbour side of the Hong Kong Cultural Centre, looking east toward the white golf-ball dome of the Space Museum.",
+      "script_en": "Step under these monumental geometric arches and look up at one of Hong Kong's most unmistakable—and once most fiercely debated—pieces of modern civic architecture: the Hong Kong Cultural Centre. Opened in November 1989 directly on the cleared footprint of the old Kowloon-Canton Railway terminal, its sweeping, ski-slope tiled roof was designed to echo a soaring bird's wing or billowing harbour sail. Yet when it opened, Hong Kong residents immediately asked one puzzled question: standing on arguably the finest waterfront site in the entire world, why does this massive building have almost zero windows looking out at Victoria Harbour? The answer comes down to strict acoustic engineering. Inside those thick, pinkish-beige tiled walls sit a two-thousand-seat Concert Hall—housing one of Southeast Asia's largest pipe organs with eight thousand pipes—plus a Grand Theatre and Studio Theatre. Blocking out ferry horns, helicopter chop, and traffic rumble required sealed double-shell sound insulation! Instead of sealing the public off from the water, architects carved these soaring open-air colonnades and wide seaside plazas outside, creating Hong Kong's favorite stage for wedding photos, shadow play, street dancers, and late-afternoon breezes. Now look just east across the plaza at the unmistakable white hemisphere resembling a giant dimpled egg or golf ball resting beside the harbour: the Hong Kong Space Museum, opened in 1980 with one of the earliest egg-shaped planetarium domes in the region. Before heading toward the water's edge, cross briefly toward Salisbury Road to meet Tsim Sha Tsui's reigning aristocratic legend—The Peninsula.",
+      "script_zh": "步入眼前这排气势磅礴的三角形水泥柱廊，你正置身于香港最具辨识度、当年落成时也曾引发全城热议的现代艺文地标——香港文化中心。它在一九八九年十一月落成于旧九广铁路九龙总站原址，大跨度弧形斜坡瓦顶宛如展翅飞鸟，亦如维港扬帆。但开放伊始，市民普遍心生疑惑：坐拥全世界最迷人的维多利亚港岸线，为何整座巨型建筑几乎不设面海观景窗？答案藏在严苛的建筑声学设计里。厚重粉米色瓷砖外墙内部包裹着可容纳两千余人的音乐厅、大剧院与小剧场，其中音乐厅更装有东南亚规模名列前茅的八千音管巨型管风琴，唯有采用完全密封的隔音双层壳体，才能彻底隔绝渡轮汽笛、直升机轰鸣与海滨车流噪音。建筑师转而在户外留出开阔海滨广场与戏剧性几何拱廊，反倒让这里成为全港最受摄影师、街头舞者与新婚伴侣青睐的光影长廊。再向右前方望去，那座宛如巨型白色鸡蛋或高尔夫球的半球体，便是一九八零年启用的香港太空馆天象厅。沿着梳士巴利道稍向北跨步，去拜访尖沙咀屹立近百年的酒店传奇——香港半岛酒店。",
+      "insider_fact_or_story_en": "The 1989 Hong Kong Cultural Centre intentionally omitted harbour-facing windows in its main auditorium blocks to achieve concert-grade acoustic isolation for its 8,000-pipe organ and symphony hall.",
+      "family_kid_hook_en": "Stand inside the giant concrete arches and watch how the slanted triangular shadows look like puzzle pieces on the floor—then challenge kids to guess what that giant white Space Museum 'golf ball' hides inside!",
+      "photo_spot_tip_en": "Walk midway along the seaside colonnade during sunny afternoon hours to shoot repeating triangular light-and-shadow tunnels framing distant sails on Victoria Harbour.",
+      "applicability": {
+        "who": "Architecture photographers, music lovers, and waterfront walkers",
+        "when": "Mid-afternoon sunlight casts sharp geometric shadows through the seaside colonnade",
+        "conditions": [
+          "Outdoor plazas, foyer areas, and waterfront arches are freely accessible",
+          "Completely flat, stroller- and wheelchair-friendly promenade"
+        ],
+        "limitations": [
+          "Audio guide only; concert hall performances and Space Museum Sky Shows require separate official LCSD tickets",
+          "Interior photography inside performance halls is prohibited during rehearsals and shows"
+        ]
+      },
+      "official_sources": [
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Hong+Kong+Cultural+Centre",
+        "https://www.lcsd.gov.hk/en/hkcc/aboutus/location.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Hong+Kong+Cultural+Centre",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR district guide to the Hong Kong Cultural Centre on the Tsim Sha Tsui waterfront."
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/en/hkcc/aboutus/location.html",
+          "publisher": "Leisure and Cultural Services Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official LCSD venue location and facility page for the Hong Kong Cultural Centre at 10 Salisbury Road, Tsim Sha Tsui."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.harbour_tst.05_peninsula_hong_kong",
+      "waypoint_id": "wp_hk_hb_05",
+      "tour_id": "tour_hk_harbour_tst",
+      "domain": "audio_guides",
+      "subtopic": "peninsula_hotel_1928_grande_dame",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 5,
+      "place_id": "pl_hk_peninsula_hong_kong",
+      "candidate_place_id": null,
+      "title_zh": "香港半岛酒店：“远东贵妇”的百年传奇",
+      "title_en": "The Peninsula Hong Kong: Grande Dame of the Far East",
+      "summary_zh": "站在梳士巴利道 1928 年新古典主义酒店喷泉前，细数劳斯莱斯绿车队、大堂英式下午茶与 1941 年战时风云。",
+      "summary_en": "Pause outside the 1928 Neoclassical fountain forecourt of The Peninsula Hong Kong, famed for its Rolls-Royce fleet, lobby afternoon tea, and 1941 wartime history.",
+      "coordinates": {
+        "lat": 22.295292,
+        "lng": 114.171531,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1757744"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "经地下人行隧道或斑马线抵达梳士巴利道北侧，站在香港半岛酒店标志性圆形喷泉车廊外人行道仰望历史主楼。",
+      "walking_cue_en": "Cross Salisbury Road via the subway to pause outside the circular fountain forecourt of The Peninsula Hong Kong, admiring the 1928 Neoclassical lower wing and 1994 tower behind it.",
+      "script_en": "Look across the gleaming granite fountain forecourt at the stately seven-story pale-stone facade rising behind white-gloved doormen and custom Brewster Green Rolls-Royces. Opened in December 1928 by the Kadoorie family's Hongkong and Shanghai Hotels, The Peninsula was christened 'the finest hotel east of Suez'—and it still wears its nickname, the Grande Dame of the Far East, with effortless poise. Notice why it was built on this exact Kowloon corner rather than over in Central: in 1928, luxury travelers arrived either by ocean liner at the adjacent Kowloon piers or by express train at the Kowloon-Canton Railway terminal right across the road. Stepping straight from ship or sleeper car into The Peninsula's soaring gilded Lobby became the ultimate ritual of interwar Asian travel. Even today, its live string quartet and tiered silver stands of classic afternoon tea remain an enduring Hong Kong institution—no wonder smart-casual dress codes are proudly preserved beneath those hand-carved plaster ceilings. Yet behind the champagne glamour lies a sober historic chapter: on Christmas Day, December twenty-fifth, 1941, after eighteen fierce days of the Battle of Hong Kong, British Governor Sir Mark Young walked into a candlelit third-floor suite inside this very building to sign the formal wartime surrender to Imperial Japanese forces. Reborn after 1945 and expanded in 1994 with a thirty-story tower crowned by a twin rooftop helipad, The Peninsula bridges nearly a century of Hong Kong resilience. Now head back toward the sparkling water to enter the pleated harbourfront facade of the Hong Kong Museum of Art.",
+      "script_zh": "望向眼前喷泉水花轻溅的圆形车廊、戴白手套的礼宾门童与一排定制“半岛绿”劳斯莱斯车队，你正凝视着尖沙咀最具传奇色彩的百年地标——香港半岛酒店。这座由嘉道理家族旗下香港上海大酒店斥资兴建的七层新古典主义建筑于一九二八年十二月盛大开业，一亮相便被盛赞为“苏伊士运河以东最华丽的酒店”，更赢得“远东贵妇”美称。为何它不建在繁华的中环而落子尖沙咀？全因一九二八年跨洲名流皆在眼前码头乘远洋邮轮抵港，或从对面九广铁路总站步出卧铺车厢，步行几步即可踏入半岛金色雕花大堂，在现场弦乐四重奏伴奏下享用三层银盘英式下午茶，成就了延续近百年的优雅旅行仪式。但在香槟与丝绒背后，这座大楼也铭刻着沉重历史：一九四一年圣诞节，历经十八日惨烈香港保卫战后，港督杨慕琦正是在大楼三层一间烛光摇曳的套房内签署了投降文件。战后半岛酒店涅槃重生，并于一九九四年增建三十层高楼及双机位屋顶停机坪，续写不朽传奇。现在重返梳士巴利道南侧海滨，走近波纹玻璃立面的香港艺术馆。",
+      "insider_fact_or_story_en": "Built in 1928 directly opposite the ocean-liner piers and railway terminus, The Peninsula also served as the historic site where Hong Kong's wartime surrender was signed on Christmas Day, 1941.",
+      "family_kid_hook_en": "See if kids can spot a gleaming dark-green Rolls-Royce parked beside the fountain—and look way up to the top of the tall 1994 tower behind the old building to imagine helicopters landing on the roof!",
+      "photo_spot_tip_en": "Frame the symmetrical 1928 facade from across Salisbury Road near the Space Museum steps so the circular fountain, flags, and historic stonework align cleanly.",
+      "applicability": {
+        "who": "Heritage hotel buffs, wartime history readers, and architectural walkers",
+        "when": "Daylight highlights the carved Neo-Classical facade; holiday seasons feature elaborate evening facade illuminations",
+        "conditions": [
+          "Exterior viewing from the public sidewalk along Salisbury Road is free",
+          "Smart-casual attire is expected if choosing to visit The Lobby for dining"
+        ],
+        "limitations": [
+          "Audio guide only; afternoon tea and hotel dining are separate commercial services with no commercial commission ties",
+          "Do not block hotel driveway traffic when photographing the forecourt"
+        ]
+      },
+      "official_sources": [
+        "https://www.peninsula.com/en/newsroom/hong-kong",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Hong+Kong+Cultural+Centre"
+      ],
+      "sources": [
+        {
+          "url": "https://www.peninsula.com/en/newsroom/hong-kong",
+          "publisher": "The Peninsula Hong Kong",
+          "tier": "S1",
+          "excerpt": "Official Peninsula Hong Kong heritage newsroom chronicling the 1928 landmark hotel on Salisbury Road."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Hong+Kong+Cultural+Centre",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR district guide to the Hong Kong Cultural Centre on the Tsim Sha Tsui waterfront."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.harbour_tst.06_hk_museum_of_art",
+      "waypoint_id": "wp_hk_hb_06",
+      "tour_id": "tour_hk_harbour_tst",
+      "domain": "audio_guides",
+      "subtopic": "hk_museum_of_art_salisbury_garden",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 6,
+      "place_id": "pl_hk_victoria_harbour_avenue_of_stars",
+      "candidate_place_id": null,
+      "title_zh": "香港艺术馆与梳士巴利花园海滨廊道",
+      "title_en": "Hong Kong Museum of Art & Salisbury Garden",
+      "summary_zh": "欣赏 1962 年创立、2019 年以波纹幕墙焕新重开的香港首座公立艺术馆，领略岭南水墨、外销画与维港窗景的策展巧思。",
+      "summary_en": "Pause by Hong Kong's first public art museum—founded in 1962 and redesigned in 2019 with a rippling concrete-and-glass facade facing Victoria Harbour.",
+      "coordinates": {
+        "lat": 22.293547,
+        "lng": 114.172025,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q908216"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "站在梳士巴利道 10 号香港艺术馆南侧海滨草坪与梳士巴利花园之间，面向起伏波纹灰白幕墙开始收听。",
+      "walking_cue_en": "Stand along the waterfront lawn beside Salisbury Garden looking at the rippling pale-gray architectural fins and soaring glass curtain wall of the Hong Kong Museum of Art.",
+      "script_en": "Just steps east of the windowless Cultural Centre, notice how dramatically Hong Kong's waterfront architecture opened its arms to the sea in the twenty-first century. This luminous structure clad in gently pleated gray panels—intentionally evoking wind-rippled harbour water—is the Hong Kong Museum of Art. Established back in 1962 inside Hong Kong City Hall across the water, it was Hong Kong's very first public art museum, before moving to this prime Tsim Sha Tsui promenade in 1991. Following a transformative four-year expansion that reopened in November 2019, architects replaced its once-heavy beige exterior with expansive floor-to-ceiling glass galleries so Victoria Harbour itself becomes a living framed painting behind classical ink scrolls and contemporary sculpture. Inside waits a remarkable public collection exceeding nineteen thousand treasures anchored by four signature curatorial pillars: Chinese antiquities, Chinese calligraphy and painting highlighted by the celebrated Xubaizhai Collection, Modern and Hong Kong Art, and China Trade Art. That fourth gallery offers an unforgettable window into the exact waters glittering beside you right now—eighteenth- and nineteenth-century Canton and Hong Kong export oil paintings, chased silver, and hand-painted porcelain created when Chinese master artisans merged European linear perspective with delicate Eastern brushwork for departing merchant ships. If you have an extra hour, permanent galleries are completely free to browse in cool air-conditioning. Otherwise, stroll gently through lush Salisbury Garden beside the museum, where seasonal outdoor art installations dot the green lawn, and step right onto the famous wooden handrails of Hong Kong's beloved Avenue of Stars.",
+      "script_zh": "紧邻几乎无窗的香港文化中心向东几步，二十一世纪的维港海滨建筑骤然向蔚蓝海面敞开怀抱。眼前这座外立面以细腻起伏灰白折板呼应维港微波的明快殿堂，便是香港艺术馆。它最初于一九六二年创立于对岸的香港大会堂内，是香港历史最悠久的第一座公立艺术馆，一九九一年迁至尖沙咀海滨，并于二零一九年十一月历经四年大规模扩建焕新重开。建筑师大胆拆除了昔日沉重的封闭瓷砖墙面，换上通透高挑的落地玻璃幕墙，让波光粼粼的维多利亚港本身化作展厅里一幅随晨昏流转的动态巨画。馆内珍藏逾一万九千件艺术瑰宝，围绕中国文物、以“虚白斋”闻名的中国书画、现代及香港艺术，以及外销艺术四大典藏核心展开。尤其动人的是外销艺术展厅——十八至十九世纪广州与香港画师融合西洋焦点透视与东方细腻笔墨创作的港口油画、银器与广彩瓷器，忠实定格了你身旁这片海域当年帆影如云的商贸盛景。馆内常设展览免费开放，走出艺术馆东侧绿意盎然、点缀户外雕塑的梳士巴利花园，我们即将步入享誉世界的尖沙咀星光大道。",
+      "insider_fact_or_story_en": "Founded in 1962 as Hong Kong's first public art museum, HKMoA reopened in 2019 with pleated facade panels echoing harbour ripples and floor-to-ceiling glass turning Victoria Harbour into an intentional gallery backdrop.",
+      "family_kid_hook_en": "Ask kids to walk past the museum's rippled gray wall and watch how the slanted fins seem to shimmer and move like ocean waves as they walk!",
+      "photo_spot_tip_en": "If you step inside the free general-admission galleries, the upper-floor Harbour View glass corners frame Central's skyscrapers through minimalist gallery architecture.",
+      "applicability": {
+        "who": "Art lovers, museum explorers, and rain-friendly harbourfront walkers",
+        "when": "Outdoor waterfront open 24 hours; museum closed Thursdays (except public holidays) — verify via official LCSD notices",
+        "conditions": [
+          "General admission to HKMoA permanent galleries is free (separate fee may apply to major special exhibitions)",
+          "Air-conditioned indoor refuge during hot summer afternoons or sudden tropical showers"
+        ],
+        "limitations": [
+          "Audio guide only; check official museum opening hours and holiday schedules before entering",
+          "Large backpacks must be checked at museum lockers when entering galleries"
+        ]
+      },
+      "official_sources": [
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Hong+Kong+Museum+of+Art",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tsim+Sha+Tsui+Promenade"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Hong+Kong+Museum+of+Art",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to the Hong Kong Museum of Art (established 1962), Hong Kong's first public art museum on the TST promenade."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tsim+Sha+Tsui+Promenade",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to the Tsim Sha Tsui Promenade overlooking Victoria Harbour and the nightly A Symphony of Lights skyline show."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.harbour_tst.07_avenue_of_stars_bruce_lee",
+      "waypoint_id": "wp_hk_hb_07",
+      "tour_id": "tour_hk_harbour_tst",
+      "domain": "audio_guides",
+      "subtopic": "avenue_of_stars_hk_cinema_golden_age",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 7,
+      "place_id": "pl_hk_victoria_harbour_avenue_of_stars",
+      "candidate_place_id": null,
+      "title_zh": "星光大道与李小龙铜像：香港电影黄金时代",
+      "title_en": "Avenue of Stars & Bruce Lee: Hong Kong Cinema's Golden Age",
+      "summary_zh": "沿 2019 年重塑的木质海滨扶手轻触影星掌印，在曹崇恩铸造的李小龙铜像前重温“东方好莱坞”风靡全球的银幕传奇。",
+      "summary_en": "Trace celebrity handprints set into the 2019 harbourfront wooden handrails and stand before Bruce Lee's bronze statue celebrating Hong Kong's global film legacy.",
+      "coordinates": {
+        "lat": 22.2931,
+        "lng": 114.175,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q782876"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "沿尖沙咀海滨星光大道向东缓行，在木质扶手影星掌印区与两米高的李小龙铜像水景台前驻足收听。",
+      "walking_cue_en": "Stroll east along the landscaped Avenue of Stars promenade, pausing by the timber handrail handprints and the two-meter bronze Bruce Lee statue overlooking the water.",
+      "script_en": "Welcome to the Avenue of Stars—Hong Kong's joyful open-air love letter to the craftspeople, martial artists, directors, and icons who turned a compact harbor city into 'the Hollywood of the East.' Originally opened in 2004 on the model of Hollywood's Walk of Fame, this promenade underwent a brilliant redesign by renowned landscape architect James Corner—co-creator of New York's High Line—and reopened in 2019. Notice the smartest detail right beneath your fingertips: instead of forcing visitors to stare down at plaques embedded in the pavement while blocking foot traffic, over one hundred bronze celebrity handprints were lifted straight onto these sleek, eco-friendly wooden handrails, so you can place your palm beside legends like Jackie Chan, Michelle Yeoh, Tony Leung, Maggie Cheung, and Wong Kar-wai while simultaneously gazing across Victoria Harbour! Walk just a little farther east to meet the electric centerpiece: sculpted by master artist Cao Chong-en and unveiled in 2005 for what would have been his sixty-fifth birthday, this two-meter bronze statue captures Bruce Lee mid-strike in his iconic Fist of Fury ready stance, surrounded by rippling water echoing his timeless philosophy—'Be water, my friend.' Nearby stands the radiant tribute to Cantopop and cinema icon Anita Mui, forever remembered as the 'Daughter of Hong Kong.' From Shaw Brothers swordplay epics and kung fu revolutions to neon-drenched art-house romance and heroic bloodshed thrillers, Hong Kong cinema punched wildly above its geographic weight, reshaping action choreography across the entire planet. Continue gently east toward the verdant tiered architecture of K11 MUSEA for our twilight finale.",
+      "script_zh": "欢迎踏上尖沙咀星光大道——香港献给“东方好莱坞”数代导演、武术指导、美术师与银幕巨星的露天情书。星光大道始建于二零零四年，并于二零一九年经纽约高线公园主创景观大师詹姆斯·科纳重新规划焕新重开。低头看看手边这个极其贴心的设计巧思：超过一百位电影名人的青铜掌印与签名不再嵌在地面让人低头拥堵，而是被巧妙抬升到流线型的环保木质海滨扶手之上，让你一边把手掌覆在成龙、杨紫琼、梁朝伟、张曼玉、王家卫的印记上，一边毫无遮挡地平视对岸璀璨的维多利亚港天际线！再向前走几步，便是整条大道最燃的焦点：由著名雕塑家曹崇恩铸造、二零零五年为纪念李小龙诞辰六十五周年揭幕的两米高铜像，定格了他在《精武门》中蓄势待发的经典武姿，底座环绕潺潺流水，恰如他留给世界的哲思——“如水般无形”。不远处还矗立着“香港女儿”梅艳芳铜像与金像奖女神雕塑。从邵氏武侠、功夫片风潮到港式警匪与文艺新浪潮，这座弹丸之城曾以澎湃创意改写全球电影动作美学。继续向东漫步几步，在绿意层叠的 K11 MUSEA 海滨静候维港暮色。",
+      "insider_fact_or_story_en": "In the 2019 redesign by High Line co-creator James Corner, celebrity handprints were moved off the pavement onto the waterfront wooden handrails—and Bruce Lee's bronze statue gained a shallow water ring honoring his 'Be water' motto.",
+      "family_kid_hook_en": "Have kids match their hand size against movie stars' bronze handprints along the railing, then strike their best safe kung fu pose beside the dramatic Bruce Lee statue!",
+      "photo_spot_tip_en": "Shoot the Bruce Lee statue from slightly low and to the southwest so his martial-arts silhouette stands cleanly against the shimmering harbour and Hong Kong Island skyline.",
+      "applicability": {
+        "who": "Film fans, families, casual strollers, and skyline photographers",
+        "when": "Open 24 hours; late afternoon through 20:00 light show is peak atmosphere",
+        "conditions": [
+          "Completely free public waterfront promenade with shaded pergolas and ample seating",
+          "Wheelchair- and stroller-accessible paved surface along the entire Avenue"
+        ],
+        "limitations": [
+          "Audio guide only; promenade becomes crowded 20 minutes before the nightly 20:00 light show",
+          "Do not climb on bronze statues or safety balustrades"
+        ]
+      },
+      "official_sources": [
+        "https://www.avenueofstars.com.hk/",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tsim+Sha+Tsui+Promenade"
+      ],
+      "sources": [
+        {
+          "url": "https://www.avenueofstars.com.hk/",
+          "publisher": "Avenue of Stars Management",
+          "tier": "S1",
+          "excerpt": "Official Avenue of Stars waterfront portal documenting Hong Kong film handprints, the Bruce Lee statue, and the 2019 harbourfront redesign."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tsim+Sha+Tsui+Promenade",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to the Tsim Sha Tsui Promenade overlooking Victoria Harbour and the nightly A Symphony of Lights skyline show."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.harbour_tst.08_k11_musea_symphony_of_lights",
+      "waypoint_id": "wp_hk_hb_08",
+      "tour_id": "tour_hk_harbour_tst",
+      "domain": "audio_guides",
+      "subtopic": "victoria_dockside_symphony_of_lights",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 8,
+      "place_id": "pl_hk_k11_musea",
+      "candidate_place_id": null,
+      "title_zh": "K11 MUSEA 维港文化汇与“幻彩咏香江”暮色时刻",
+      "title_en": "K11 MUSEA Victoria Dockside & A Symphony of Lights",
+      "summary_zh": "站在昔日蓝烟囱货仓码头遗址上的文化艺术地标海滨，仰望维港两岸四十余幢大厦在每晚八点奏响的“幻彩咏香江”光影交响。",
+      "summary_en": "Conclude at K11 MUSEA—built on the historic Holt's Wharf freight docks—with front-row views of Hong Kong's nightly 20:00 A Symphony of Lights harbour spectacle.",
+      "coordinates": {
+        "lat": 22.294465,
+        "lng": 114.174743,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q55615502"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "停步于 K11 MUSEA 维港文化汇海滨露天阶梯与星光大道交汇处，面朝港岛湾仔至中环绵延天际线收听收官段落。",
+      "walking_cue_en": "Find a seat along the terraced waterfront steps outside K11 MUSEA at Victoria Dockside, facing directly across Victoria Harbour toward Wan Chai and Central.",
+      "script_en": "Settle onto the sweeping limestone steps of Victoria Dockside as the sky deepens from warm apricot into electric cobalt blue. Rising right behind you with lush vertical greenery and warm Portuguese limestone stands K11 MUSEA, opened in 2019 as a museum-retail landmark—yet the soil beneath this sleek cultural complex carries one of Hong Kong's grittiest maritime backstories. Back in 1910, this exact Tsim Sha Tsui shoreline was Holt's Wharf, also known as Blue Funnel Wharf, one of the busiest deep-water freight godowns in all of East Asia. Here, cranes swung silk, tea, cotton, and machinery straight from British cargo ships onto Kowloon-Canton Railway boxcars linking southern China to global trade. When containerization shifted freight west to Kwai Chung in the 1970s, the site transformed first into New World Centre and now into this artistic harbourfront promenade—proving how Hong Kong perpetually reinvents its waterfront without ever abandoning the sea. If your watch is nearing eight o'clock in the evening, stay right here! Every night at twenty hundred hours, weather permitting, more than forty skyscrapers across both Hong Kong Island and Kowloon join forces for A Symphony of Lights—a ten-minute choreographed multimedia spectacle of searchlights, lasers, and LED facades dancing in rhythm to an orchestral score performed by the Hong Kong Philharmonic Orchestra, broadcast right through the waterfront speakers along this promenade. Whether you head inside for dinner, stroll up Nathan Road, or ride the Star Ferry back across glowing ripples to Central, thank you for sailing through Victoria Harbour's living saga with Go2China!",
+      "script_zh": "在维港文化汇临海的浅色石灰岩石阶上坐下，看维港暮色从暖橘缓缓沉入深邃迷人的钴蓝。你身后绿意垂落、宛如巨型艺术礼盒的 K11 MUSEA 落成于二零一九年，但它脚下这片金贵海滨土地却藏着老九龙最硬核的百年航运前世。早在一九一零年，这里曾是声名赫赫的蓝烟囱货仓码头，是整个远东最繁忙的深水货运枢纽之一：当年巨型吊臂日夜运转，把丝绸、茶叶、棉纱与重型工业机器从英国远洋货轮直接吊装到九广铁路货车厢，将华南腹地与全球贸易紧密相连。上世纪七十年代货柜航运西移葵涌后，这片码头先后蜕变为新世界中心与今日充满艺术雕塑与立体绿植的文化海滨，恰是香港永不停歇的城市自我更新缩影。如果此时已临近晚上八点，千万别急着离开！每晚八时正（恶劣天气除外），维港两岸超过四十幢地标摩天楼会同步点亮探照灯、激光与 LED 幕墙，伴随海滨扬声器播出的香港管弦乐团宏大配乐，上演十分钟“幻彩咏香江”光影交响。无论你稍后去品尝宵夜，还是乘夜班天星小轮踏浪返回中环，感谢与 Go2China 共度这段维港百年传奇！",
+      "insider_fact_or_story_en": "K11 MUSEA occupies the exact 1910 waterfront footprint of Holt's Wharf (Blue Funnel Wharf), where ocean freighters once transferred cargo directly onto Kowloon-Canton Railway boxcars.",
+      "family_kid_hook_en": "If staying for the 20:00 A Symphony of Lights show, challenge kids to count how many skyscrapers flash green, gold, or shoot laser beams in time with the orchestra music!",
+      "photo_spot_tip_en": "Position yourself along the waterfront railing directly outside K11 MUSEA or the adjacent elevated viewing deck ten minutes before 20:00 to capture both Wan Chai and Central illuminated across the water.",
+      "applicability": {
+        "who": "All Victoria Harbour visitors, dusk walkers, and architecture/nightscape photographers",
+        "when": "Best around 18:00-20:30 to catch sunset, blue hour, and the nightly 20:00 A Symphony of Lights show",
+        "conditions": [
+          "Outdoor Victoria Dockside promenade and A Symphony of Lights viewing are completely free",
+          "MTR East Tsim Sha Tsui Station Exit J connects directly beneath the promenade"
+        ],
+        "limitations": [
+          "A Symphony of Lights is cancelled if Tropical Cyclone Warning Signal No. 3 or higher or Red/Black Rainstorm is hoisted",
+          "Audio guide only; commercial retail and dining inside K11 MUSEA are independent businesses"
+        ]
+      },
+      "official_sources": [
+        "https://www.k11musea.com/",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tsim+Sha+Tsui+Promenade",
+        "https://www.avenueofstars.com.hk/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.k11musea.com/",
+          "publisher": "K11 MUSEA Victoria Dockside",
+          "tier": "S1",
+          "excerpt": "Official Victoria Dockside & K11 MUSEA cultural-retail landmark portal occupying the historic Holt's Wharf harbourfront site."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tsim+Sha+Tsui+Promenade",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to the Tsim Sha Tsui Promenade overlooking Victoria Harbour and the nightly A Symphony of Lights skyline show."
+        },
+        {
+          "url": "https://www.avenueofstars.com.hk/",
+          "publisher": "Avenue of Stars Management",
+          "tier": "S1",
+          "excerpt": "Official Avenue of Stars waterfront portal documenting Hong Kong film handprints, the Bruce Lee statue, and the 2019 harbourfront redesign."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.temple_yaumatei.01_old_ymt_police_station",
+      "waypoint_id": "wp_hk_ty_01",
+      "tour_id": "tour_hk_temple_yaumatei",
+      "domain": "audio_guides",
+      "subtopic": "old_yau_ma_tei_police_station_cinema",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 1,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "旧油麻地警署：百年爱德华警徽与港产警匪片圣地",
+      "title_en": "Old Yau Ma Tei Police Station: Icon of HK Cop Cinema",
+      "summary_zh": "仰望 1922 年落成的爱德华古典风格 V 字形二级历史建筑，解锁无数港产警匪大片与经典港剧的标志性外景门廊。",
+      "summary_en": "Stand before the 1922 Edwardian V-shaped Old Yau Ma Tei Police Station, a Grade II historic landmark immortalized across decades of Hong Kong police films.",
+      "coordinates": {
+        "lat": 22.309676,
+        "lng": 114.168704,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q8050314"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 104,
+      "walking_cue_zh": "从港铁油麻地站 C 出口步行约五分钟，站在广东道 627 号与众坊街交界的蓝色警徽标志与白色拱廊转角对面收听。",
+      "walking_cue_en": "Stand across the corner of 627 Canton Road and Public Square Street, facing the crisp white-and-slate Edwardian arched facade of Old Yau Ma Tei Police Station.",
+      "script_en": "Welcome to Yau Ma Tei—literally 'Sesame Oil Ground,' named after the nineteenth-century fishermen who dried sesame oil and tung oil along this once-coastal beach to waterproof their wooden junks. Right across the intersection stands one of Kowloon's most photographed historic landmarks: the Old Yau Ma Tei Police Station. Completed in 1922 in stately Edwardian classical style and now listed as a Grade II historic building, it looks immediately distinctive because of its bold V-shaped footprint hugging the corner of Canton Road and Public Square Street. Notice those deep shaded colonnades, Tuscan pillars, and traditional tiled roofs: colonial architects engineered thick masonry walls and airy wraparound verandahs to keep uniformed officers cool during brutal Kowloon summers, while positioning the main doorway diagonally at the street corner so police could monitor both busy avenues at once. Even if you have never visited Kowloon before, this exact facade probably feels eerily familiar. For decades, before operational policing moved to a modern station in 2016, this corner served as the ultimate cinematic shorthand for law and order in Hong Kong—appearing in countless television dramas and silver-screen thrillers from Jackie Chan's Rush Hour era to gritty triad-and-detective classics where undercover officers walk grimly past that iconic blue police crest under flickering streetlights. Look closely at the crisp geometric stonework and vintage lamp brackets before turning north along Canton Road: just two minutes ahead lies a century-old wholesale marketplace that wakes up when the rest of the city sleeps.",
+      "script_zh": "欢迎走进老九龙最富生命力与银幕氛围的传统街区——油麻地。它的地名源自十九世纪渔民常在昔日海滩晒制桐油与麻油以修补木船的营生。马路对面那座气派典雅的蓝白转角建筑，便是港片影迷一眼就能认出的旧油麻地警署。它落成于一九二二年，属爱德华时代古典风格二级历史建筑，最醒目的建筑巧思在于顺应广东道与众坊街交界建成的 V 字形双翼布局：厚实砖石墙体配以深邃托斯卡纳式圆拱游廊和传统瓦顶，既能在没有空调的年代遮阳通风，斜面正门更让当年值班警员居高临下同时俯瞰两条要道的动静。哪怕你是第一次踏足九龙，这扇挂着蓝色警徽的经典拱门也大概率深深刻在你的银幕记忆里。在二零一六年正式结束日常报案室使命之前，这里整整服役九十四年，几乎承包了无数港产警匪片与经典无线剧集的标志性取景——卧底探员低头步出大门、雨夜警车呼啸转角的画面，至今仍是影迷必来致敬的朝圣定格。欣赏完典雅的百年立面与复古铁灯，顺着广东道向北走两分钟，去看看一座越夜越清醒的百年批发老街。",
+      "insider_fact_or_story_en": "Completed in 1922 as a V-shaped Edwardian corner fortress with wraparound cooling verandahs, Old Yau Ma Tei Police Station served Kowloon for 94 years until 2016 and became Hong Kong cinema's most iconic station facade.",
+      "family_kid_hook_en": "Ask kids to look at the V-shaped corner doorway and guess why detectives in 1922 loved having windows facing two streets at once—just like a real-life lookout tower!",
+      "photo_spot_tip_en": "Stand on the opposite diagonal corner of Public Square Street and Canton Road to capture both symmetrical colonnaded wings and the central peaked gable cleanly in one frame.",
+      "applicability": {
+        "who": "Hong Kong film buffs, urban heritage walkers, and Kowloon explorers",
+        "when": "Daytime shows crisp architectural symmetry; dusk illuminates the historic facade warmly",
+        "conditions": [
+          "Exterior viewing from public sidewalks is free at any hour",
+          "Five-minute flat walk from MTR Yau Ma Tei Station Exit C"
+        ],
+        "limitations": [
+          "Historic station interior is generally closed to casual walk-in visitors except during special official open days or curated exhibitions",
+          "Audio guide only; mind turning traffic at the Canton Road intersection"
+        ]
+      },
+      "official_sources": [
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/index.html",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Yau+Ma+Tei+Wholesale+Fruit+Market"
+      ],
+      "sources": [
+        {
+          "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/index.html",
+          "publisher": "Antiquities and Monuments Office, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official Hong Kong Antiquities and Monuments Office register of declared monuments and graded historic buildings across Hong Kong Island and Kowloon."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Yau+Ma+Tei+Wholesale+Fruit+Market",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR profile of Yau Ma Tei Wholesale Fruit Market (established 1913, Grade II historic shophouse cluster)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.temple_yaumatei.02_ymt_fruit_market",
+      "waypoint_id": "wp_hk_ty_02",
+      "tour_id": "tour_hk_temple_yaumatei",
+      "domain": "audio_guides",
+      "subtopic": "yau_ma_tei_wholesale_fruit_market_1913",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 2,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "油麻地果栏：百年批发老街与凌晨市井律动",
+      "title_en": "Yau Ma Tei Wholesale Fruit Market: Century-Old Shophouses",
+      "summary_zh": "探访 1913 年创立的二级历史建筑低矮砖石果栏群，细读牌匾上的老派手写体商号，感受日夜截然不同的九龙批发脉搏。",
+      "summary_en": "Explore the 1913 Grade II historic brick shophouses of Yau Ma Tei Wholesale Fruit Market, where ornate Cantonese guild facades anchor Kowloon's nocturnal fruit trade.",
+      "coordinates": {
+        "lat": 22.3122,
+        "lng": 114.168,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q8050312"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 101,
+      "walking_cue_zh": "沿新填地街与窝打老道交界步入油麻地果栏外围步行街，抬头看一两层战前老砖屋顶的雕塑字号并留心手推车通行。",
+      "walking_cue_en": "Pause along the outer edge of the low-rise brick lanes where Waterloo Road meets Reclamation Street, looking up at the vintage hand-sculpted Cantonese shop plaques above stacked fruit crates.",
+      "script_en": "Suddenly the towering apartment blocks of Kowloon drop away, revealing a tight grid of weathered one- and two-story brick shophouses crowned with faded calligraphy signs and corrugated tin awnings. Welcome to the Yau Ma Tei Wholesale Fruit Market—known locally simply as Gwo Laan—a living piece of pre-war working-class Hong Kong operating continuously since 1913. Look up above the colorful towers of Japanese melons, Thai durians, and Californian oranges to admire the pre-war architecture: originally opened as the Government Vegetables Market selling produce, poultry, and fish right beside the old waterfront, the complex gradually shifted exclusively to wholesale fruit by the 1930s and was later recognized as a Grade II historic building cluster. Those raised plaster characters spelling historic family firm names along the parapets preserve classic Lingnan commercial art rarely seen anywhere else in hyper-modern Hong Kong. Notice how calm or bustling the lanes feel depending on your watch: by day, select outer stalls welcome retail browsers hunting sweet seasonal fruit; yet between midnight and six o'clock in the morning, these narrow alleys explode into choreographed adrenaline as trucks roar in from ports and wholesale buyers negotiate crates by flashlight and rapid-fire Cantonese shorthand! Please stay alert for wooden handcarts rolling past with heavy loads, take in the intoxicating sweet perfume of ripe mangoes and citrus hanging in the warm air, and cross Waterloo Road just steps east to discover a pre-war movie palace reborn for Cantonese opera.",
+      "script_zh": "走到窝打老道与新填地街交界，高耸入云的现代住宅大厦骤然退场，眼前豁然铺开一片低矮沧桑的一两层战前砖石平房——这就是自一九一三年运作至今的油麻地果栏，名列香港二级历史建筑群。先别急着只看堆成小山的日本蜜瓜、泰国榴莲和加州香橙，抬头细看老屋檐顶斑驳却神采奕奕的泥塑牌匾：那些讲究笔力的传统手写书法商号、雕花山墙与波纹铁皮雨棚，正是摩天都市里难得一见的岭南老商铺建筑遗存。早年这里紧邻旧九龙海滨，初建时称“政府蔬菜市场”，兼营蔬果鱼肉与家禽，上世纪三十年代起逐步专营鲜果批发，从此稳坐全港水果贸易的心脏。这座老市场拥有截然不同的昼夜双面孔：白天外围档口节奏从容，欢迎街坊与游人零买各国时令靓果；而每当午夜至清晨六点，整片窄巷瞬间化作灯火通明的战地，货车穿梭、木手推车飞驰，买手凭老练眼力与地道行话在电光石火间拍板整车鲜果。行经巷口请随时礼让运货木车，深吸一口空气中清甜馥郁的果香，转身跨过窝打老道，九龙硕果仅存的战前老戏院近在咫尺。",
+      "insider_fact_or_story_en": "Operating on this site since 1913, the low-rise pre-war brick shophouses of Yau Ma Tei Fruit Market still conduct Hong Kong's fiercest wholesale fruit trading between midnight and dawn.",
+      "family_kid_hook_en": "Ask kids to play fruit-geography detective—how many different countries can they read printed on the stacked cardboard fruit boxes lining these 1913 brick alleys?",
+      "photo_spot_tip_en": "Step slightly back along Waterloo Road to frame the ornate pre-war sculpted roof parapets against the towering high-rise apartment backdrop behind the market.",
+      "applicability": {
+        "who": "Urban explorers, food culture enthusiasts, and street-heritage photographers",
+        "when": "Mid-morning to late afternoon for safe, unhurried walking and retail fruit stalls; wholesale rush peaks overnight 00:00-06:00",
+        "conditions": [
+          "Free public historic streetscape",
+          "Keep clear of working trolleys and forklift pathways along narrow alleys"
+        ],
+        "limitations": [
+          "Active working wholesale hub—do not block unloading bays or touch stacked crates without asking",
+          "Audio guide only; fruit purchases are independent cash/local retail transactions"
+        ]
+      },
+      "official_sources": [
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Yau+Ma+Tei+Wholesale+Fruit+Market",
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/index.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Yau+Ma+Tei+Wholesale+Fruit+Market",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR profile of Yau Ma Tei Wholesale Fruit Market (established 1913, Grade II historic shophouse cluster)."
+        },
+        {
+          "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/index.html",
+          "publisher": "Antiquities and Monuments Office, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official Hong Kong Antiquities and Monuments Office register of declared monuments and graded historic buildings across Hong Kong Island and Kowloon."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.temple_yaumatei.03_ymt_theatre_red_brick",
+      "waypoint_id": "wp_hk_ty_03",
+      "tour_id": "tour_hk_temple_yaumatei",
+      "domain": "audio_guides",
+      "subtopic": "yau_ma_tei_theatre_cantonese_opera",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 3,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "油麻地戏院与红砖屋：昔日草根影院与粤剧新舞台",
+      "title_en": "Yau Ma Tei Theatre & Red Brick Building: From Cinema to Opera",
+      "summary_zh": "并赏 1930 年九龙唯一留存的战前影院与 1895 年一级古建红砖屋，见证老戏院活化为培育粤剧新秀的专属戏台。",
+      "summary_en": "Discover Kowloon's sole surviving pre-WWII cinema (1930) beside the 1895 Red Brick Building, revitalized into a dedicated training stage for Cantonese opera.",
+      "coordinates": {
+        "lat": 22.3124,
+        "lng": 114.169,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q8050344"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 105,
+      "walking_cue_zh": "站在窝打老道 6 号油麻地戏院正门柱廊与相邻上海街红砖屋拐角之间，仰望中西合璧建筑立面开始收听。",
+      "walking_cue_en": "Pause at the corner of 6 Waterloo Road and Shanghai Street where the pale Neoclassical portico of Yau Ma Tei Theatre meets the warm Victorian brickwork of the Red Brick Building.",
+      "script_en": "Right across the intersection from the booming fruit market stand two remarkably intimate survivors from two different eras of old Kowloon. First look at the graceful cream-colored theater facade with classical columns and a Chinese-style sloped pitched roof: Yau Ma Tei Theatre, opened in 1930 and celebrated today as the sole surviving pre-World War Two cinema building in urban Kowloon. For nearly seventy years, this neighborhood picture palace entertained dockworkers, rickshaw pullers, and fruit-market laborers—progressing from silent films with live narrators through Cantonese melodramas and martial-arts hits before closing its doors in 1998. Right next door on Shanghai Street glows its even older neighbor: the 1895 Red Brick Building, a Grade I historic landmark that originally served as the Engineer's Office of the former Pumping Station supplying fresh water to early Kowloon! Notice its exquisite red brickwork, arched verandah openings, and cast-iron rainwater downpipes. Rather than letting both gems fall to redevelopment, the Hong Kong Government preserved and paired them in 2012 under the Leisure and Cultural Services Department as a dedicated 'cradle of Cantonese opera'—offering rising young opera singers, percussionists, and stage designers a full professional theater to hone UNESCO-recognized intangible heritage craft right in the heart of a traditional community. Check whether Phase Two expansion updates are on display outside, admire how seamlessly 1895 industrial brick and 1930 cinema deco sit shoulder to shoulder, and stroll two blocks south down Shanghai Street toward the banyan shade of Yau Ma Tei's ancient Tin Hau Temple.",
+      "script_zh": "就在喧嚣果栏的马路对面，两座来自不同年代的小巧历史建筑比肩而立，默默守护着老九龙最温柔的文艺记忆。先看眼前这座融合西洋新古典门廊立柱与传统中式斜坡瓦顶的浅色建筑——油麻地戏院。它落成于一九三零年，是如今九龙市区唯一留存的战前电影院，评定为二级历史建筑。近七十年间，这座亲切草根的街坊戏院曾是码头苦力、车夫与果栏工人下班后的娱乐天堂，从配现场解说的黑白默片时代一路演到粤语长片与功夫电影热潮，直至一九九八年才正式结业。紧贴它身旁的上海街转角，是年代更早的一八九五年红砖屋——名列一级历史建筑，原为旧抽水站工程师办公室，鲜艳红砖拱廊与铸铁雨水管尽显维多利亚实用建筑美学。香港特区政府没有将两座老建筑拆除，而是在二零一二年将它们携手活化为康乐及文化事务署辖下的“粤剧新秀摇篮”，让列入联合国非遗的粤剧艺术与年轻锣鼓伶人在此薪火相传。欣赏完一八九五与一九三零两段建筑年代的温柔握手，沿上海街向南漫步两个街口，榕树头百年天后古庙的袅袅清香就在前方。",
+      "insider_fact_or_story_en": "Opened in 1930 as a working-class neighborhood cinema, Yau Ma Tei Theatre is urban Kowloon's sole surviving pre-WWII movie house—revitalized in 2012 beside the 1895 Water Pumping Station Red Brick Building as a Cantonese opera nursery.",
+      "family_kid_hook_en": "Ask kids to spot the difference between the older 1895 Red Brick water-pumping office and the 1930 movie theater next door—and imagine watching silent movies there before films even had spoken sound!",
+      "photo_spot_tip_en": "Cross to the corner of Shanghai Street and Waterloo Road to capture the vivid red brick arches juxtaposed directly against the pale pillars of Yau Ma Tei Theatre.",
+      "applicability": {
+        "who": "Performing-arts fans, architectural conservationists, and Kowloon culture walkers",
+        "when": "Exterior monuments are visible anytime; check LCSD ymtt official portal for live Cantonese opera performance calendars and Phase 2 reopening status",
+        "conditions": [
+          "Exterior heritage viewing along Waterloo Road and Shanghai Street is free",
+          "Flat urban sidewalks connect directly from the Fruit Market"
+        ],
+        "limitations": [
+          "Audio guide only; Cantonese opera performance tickets are sold separately through official LCSD/URBTIX channels",
+          "Verify ongoing expansion/renovation access notices on lcsd.gov.hk/en/ymtt before planning an interior visit"
+        ]
+      },
+      "official_sources": [
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Yau+Ma+Tei+Theatre+and+Red+Brick+Building",
+        "https://www.lcsd.gov.hk/en/ymtt/index.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Yau+Ma+Tei+Theatre+and+Red+Brick+Building",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR profile of the 1930 Yau Ma Tei Theatre (Grade II) and adjacent 1895 Red Brick Building (Grade I)."
+        },
+        {
+          "url": "https://www.lcsd.gov.hk/en/ymtt/index.html",
+          "publisher": "Leisure and Cultural Services Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official LCSD portal for Yau Ma Tei Theatre, revitalized from Kowloon's sole surviving pre-war cinema into a Cantonese opera venue."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.temple_yaumatei.04_tin_hau_temple_banyan",
+      "waypoint_id": "wp_hk_ty_04",
+      "tour_id": "tour_hk_temple_yaumatei",
+      "domain": "audio_guides",
+      "subtopic": "yau_ma_tei_tin_hau_temple_1878",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 4,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "油麻地天后庙建筑群与榕树头广场",
+      "title_en": "Yau Ma Tei Tin Hau Temple & Banyan Tree Square",
+      "summary_zh": "走进 2020 年列为法定古迹的九龙最大天后庙建筑群，在古榕树下揭秘昔日海岸线远推西移的填海奇观与书院议事传统。",
+      "summary_en": "Step beneath ancient banyans at Kowloon's largest surviving Tin Hau Temple complex (1870s-1920, declared monument 2020), once standing right beside the sea.",
+      "coordinates": {
+        "lat": 22.30983,
+        "lng": 114.17077,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q7807758"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 115,
+      "walking_cue_zh": "步入庙街中央绿荫如盖的榕树头广场，面朝五座一字排开的清代青砖庙宇建筑群驻足收听。",
+      "walking_cue_en": "Enter shaded Yung Shue Tau (Banyan Tree Square) off Temple Street, facing the continuous row of five green-tiled Qing-dynasty buildings of the Yau Ma Tei Tin Hau Temple Complex.",
+      "script_en": "Notice how the roaring bus lanes of Kowloon suddenly soften beneath a sprawling canopy of ancient Chinese banyan trees, where neighborhood elders lean intensely over wooden Chinese chessboards. You have arrived at Yung Shue Tau—Banyan Tree Square—and the spiritual heart that literally gave Temple Street its name. Stretching across the plaza stands the Tin Hau Temple and its adjoining buildings, Kowloon's largest surviving Qing-dynasty temple complex, honored as a declared monument in 2020. Dedicated to Tin Hau—known across southern China as Mazu, the compassionate Goddess of the Sea—the main central hall was completed around 1878 to replace an even earlier 1865 fishermen's shrine. Here is the geographic twist that blows most travelers' minds: every Tin Hau temple in coastal China was traditionally built facing directly onto the sea so boatpeople could disembark and pray for calm waters. Today you are standing nearly a full kilometer inland from Victoria Harbour—living proof of how massive West Kowloon reclamation pushed the shoreline far to the west! Look across the five linked pavilions added between 1894 and 1920: flanking the central Tin Hau Temple sit the Earth God shrine, a public guild hall called Kung Sor where community elders once mediated disputes, and two former Shu Yuen—free charity study halls backed by the Tung Wah Hospital to educate local children. If the temple doors are open during daylight, step respectfully beneath the hanging crimson incense coils and glance at the ornate Shiwan ceramic figurines dancing along the roof ridges. Then step out onto the south gate of the square—because as dusk falls, Temple Street transforms right outside these ancient walls.",
+      "script_zh": "踏入庙街中段这片枝繁叶茂的古榕树荫，老街坊正围坐在石凳旁全神贯注下着中国象棋，九龙的喧嚣仿佛在此慢了半拍。这里便是老香港人口中的“榕树头”，也是整条庙街得名的精神原点。正前方一字排开的五幢青砖绿瓦清代传统建筑，组成九龙规模最大的天后庙建筑群，于二零二零年正式列为法定古迹。正中主殿供奉护佑海上渔民的海神天后妈祖，大约落成于一八七八年，以取代更早一八六五年的原址简庙。最令旅人惊叹的是一个隐藏在城市地形里的秘密：传统华南天后庙历来紧贴海岸面海而建，方便渔船靠岸烧香祈福，而你此刻脚下距离维多利亚港竟已相隔将近一公里——这正是西九龙百年填海工程把海岸线远远推向西方的鲜活见证！细看一八九四至一九二零年间陆续增建的相邻殿宇，除天后庙与福德祠外，还包括昔日乡绅议事仲裁商业纠纷的“公所”，以及当年由东华医院资助、惠泽贫寒子弟免费读书的两座义学“书院”。白天若逢庙门敞开，不妨轻步入内仰望袅袅悬吊塔香与屋脊精美的石湾陶塑，随后步出广场南端，准备迎接夜幕降临后的庙街。",
+      "insider_fact_or_story_en": "Traditionally built facing directly onto the shoreline for fishermen, Yau Ma Tei's 1878 Tin Hau Temple now sits nearly a kilometer inland—dramatically revealing a century of West Kowloon reclamation.",
+      "family_kid_hook_en": "Look way up along the green ceramic roof ridges and ask kids to spot tiny colorful porcelain warriors, dragons, and auspicious animals sculpted onto the temple eaves!",
+      "photo_spot_tip_en": "Frame the five linked Qing-dynasty rooflines from beneath the gnarled banyan branches of Yung Shue Tau so old temple ceramics contrast vividly with Kowloon's pastel high-rises towering behind.",
+      "applicability": {
+        "who": "Cultural heritage seekers, families, and Kowloon neighborhood explorers",
+        "when": "Daylight hours to step inside the temple halls; late afternoon into dusk to watch Yung Shue Tau transition into night-market life",
+        "conditions": [
+          "Free entry to Yung Shue Tau square and Tin Hau Temple complex",
+          "Respect active worshippers; avoid flash photography inside sacred altars"
+        ],
+        "limitations": [
+          "Temple interior typically closes in the late afternoon; check posted Tung Wah Group of Hospitals temple hours",
+          "Audio guide only; modest, respectful demeanor requested inside active religious spaces"
+        ]
+      },
+      "official_sources": [
+        "https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_126/index.html",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tin+Hau+Temple,+Yau+Ma+Tei"
+      ],
+      "sources": [
+        {
+          "url": "https://www.amo.gov.hk/en/historic-buildings/monuments/kowloon/monuments_126/index.html",
+          "publisher": "Antiquities and Monuments Office, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official declared monument record for Tin Hau Temple and Adjoining Buildings in Yau Ma Tei (1870s-1920, declared monument 2020)."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tin+Hau+Temple,+Yau+Ma+Tei",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to Yau Ma Tei Tin Hau Temple and surrounding Yung Shue Tau public square."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.temple_yaumatei.05_temple_street_night_market",
+      "waypoint_id": "wp_hk_ty_05",
+      "tour_id": "tour_hk_temple_yaumatei",
+      "domain": "audio_guides",
+      "subtopic": "temple_street_archway_poor_mans_nightclub",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 5,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "庙街牌楼与命相档、粤曲摊：平民夜总会",
+      "title_en": "Temple Street Archway: Fortune-Tellers & Night Market",
+      "summary_zh": "穿行被天后庙分为南北两段的庙街，在牌楼灯海、榕树头命相占卜档与街头粤曲唱腔中，读懂香港独有的“平民夜总会”文化。",
+      "summary_en": "Walk under Temple Street's glowing archway past traditional palm-reading booths, open-air stalls, and Cantonese street singing—Hong Kong's historic 'Poor Man's Nightclub.'",
+      "coordinates": {
+        "lat": 22.30767,
+        "lng": 114.170291,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q7698673"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 99,
+      "walking_cue_zh": "沿庙街向南步行至佐敦道与甘肃街一带的彩灯牌楼下方，穿梭于灯火通明的露天排档长廊边走边听。",
+      "walking_cue_en": "Walk south along Temple Street past the glowing red-and-gold Temple Street Archway, weaving slowly between rows of open-air stalls coming alive under bare hanging bulbs.",
+      "script_en": "Wait until the sun drops behind Kowloon's rooftops, and watch a remarkable street theater unfold right in front of your eyes. Around four or five in the afternoon, metal frames rattle open, red canvas canopies unfurl, and bare bulbs flicker to life along Temple Street—splitting neatly into northern and southern sections around the Tin Hau Temple you just visited. For decades, locals affectionately nicknamed this vibrant stretch 'the Poor Man's Nightclub'—and also 'Men's Street,' complementing Mong Kok's famous Ladies' Market up the road—because working-class residents could gather here after dusk for free entertainment, cheap menswear, calligraphy fans, vintage watches, and endless conversation. Look just beside the edge of Banyan Tree Square as evening settles: you will spot cramped, brightly lit booths draped with hand-painted palm diagrams and astrological charts. Here, traditional fortune-tellers practice face reading, palmistry, and sometimes classic Chinese divination methods passed down across generations. Keep your ears open, too: on balmy evenings around the southern lanes, retired singers and hobbyists sometimes set up small microphones and speakers to belt out aching Cantonese opera arias or nostalgic 1970s Cantopop ballads for appreciative neighbors sitting on folding plastic stools. Stroll slowly beneath the ornate Temple Street Archway with zero rush—browsing, polite bargaining, and soaking up pure human energy are the whole point. Before diving into sizzling claypot rice, glance right back toward the famous green-tiled corner overlooking Banyan Tree Square.",
+      "script_zh": "只要等到夕阳缓缓滑落九龙楼群背后，一场属于香港市井百姓的露天夜戏便准时开锣。每天下午四五点钟起，铁架叮当作响、红白帆布篷逐一撑开，成排暖黄灯泡沿着以天后古庙为界自然分为南北两段的庙街依次点亮。几十年来，香港人把这里亲切称作“平民夜总会”，也因早年多售男装、皮带、怀旧手表与古董杂货而与旺角女人街相对呼应称作“男人街”——过去工薪阶层收工之后，不必花大钱进舞厅，来这里听曲、逛摊、聊天、淘件怀旧小玩意，便是最自在体面的夜生活。留心榕树头广场边缘那些挂满手绘掌纹与面相图谱的小帐篷，世代相传的命相师傅至今在此论掌相、看流年、解签文，构成了香港极具神秘色彩的传统民俗切片。竖起耳朵倾听，温润的夜晚常能听见街头歌档架起麦克风与伴奏，退休乐师与老街坊坐在折凳上摇扇欣赏高亢粤曲或七十年代怀旧金曲。在彩灯高挂的庙街牌楼下放慢脚步吧，自在闲逛、礼貌讲价、感受热腾腾的人情味才是精髓。开吃煲仔饭之前，先去榕树头转角那座碧绿瓷砖老冰室定格一段港片时空。",
+      "insider_fact_or_story_en": "Split into northern and southern sections by the 1878 Tin Hau Temple, Temple Street earned its nickname 'the Poor Man's Nightclub' for bringing together open-air hawkers, fortune-tellers, and Cantonese opera street singers after dusk.",
+      "family_kid_hook_en": "Challenge kids to spot traditional Chinese hand fans, miniature double-decker bus models, and colorful calligraphy scrolls glowing beneath the hanging market lights!",
+      "photo_spot_tip_en": "Stand centered beneath the glowing Temple Street Archway just after dusk (around 19:00) so the twilight blue sky still balances the vivid neon lanterns and bustling market corridor.",
+      "applicability": {
+        "who": "Night-market explorers, street photographers, and cultural travelers",
+        "when": "Stalls set up around 16:00-17:00 and peak between 18:30 and 22:30 nightly",
+        "conditions": [
+          "Free open-air pedestrian market after evening traffic closure",
+          "Bring small Hong Kong dollar notes for traditional cash-only hawker stalls"
+        ],
+        "limitations": [
+          "Audio guide only; keep personal belongings secure in lively crowds and confirm prices clearly before purchasing",
+          "Fortune-telling services are cultural folk entertainment and independent transactions"
+        ]
+      },
+      "official_sources": [
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Temple+Street+Night+Market",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tin+Hau+Temple,+Yau+Ma+Tei"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Temple+Street+Night+Market",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to Temple Street Night Market, traditional open-air stalls, fortune-tellers, and late-night street dining."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tin+Hau+Temple,+Yau+Ma+Tei",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to Yau Ma Tei Tin Hau Temple and surrounding Yung Shue Tau public square."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.temple_yaumatei.06_mido_cafe_bing_sutt",
+      "waypoint_id": "wp_hk_ty_06",
+      "tour_id": "tour_hk_temple_yaumatei",
+      "domain": "audio_guides",
+      "subtopic": "mido_cafe_1950_tong_lau_bing_sutt",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 6,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "美都餐室与油麻地旧冰室：港片里的霓虹时空",
+      "title_en": "Mido Cafe Corner & Kowloon's Classic Bing Sutt Architecture",
+      "summary_zh": "仰望 1950 年落成于榕树头转角的绿色马赛克唐楼冰室，读懂港式冰室演变为茶餐厅的饮食史与经典港产电影美学。",
+      "summary_en": "Admire the 1950 green-mosaic corner tong lau of Mido Cafe overlooking Yung Shue Tau, tracing Hong Kong's bing sutt heritage and nostalgic cinema atmosphere.",
+      "coordinates": {
+        "lat": 22.31024,
+        "lng": 114.17032,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q15943714"
+      },
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "站在庙街 63 号与众坊街交界的榕树头北侧转角，抬头欣赏这幢贴满浅绿马赛克与彩色钢窗的 1950 年战后唐楼。",
+      "walking_cue_en": "Pause at the corner of 63 Temple Street and Public Square Street overlooking Yung Shue Tau, looking up at the pastel-green mosaic facade and wraparound steel windows of Mido Cafe.",
+      "script_en": "Stand right on the corner facing Sixty-Three Temple Street and feel as if you just stepped through a cinema projector into 1950s Hong Kong. Wrapped around the curved edge of a classic post-war Kowloon tong lau—a traditional Cantonese tenement shophouse—sits Mido Cafe, founded in 1950 and instantly recognizable by its mint-green mosaic tiles, vintage neon-style typography, and sweeping second-floor steel-framed windows painted in bright turquoise and amber panes. Upstairs, wooden booth benches, spinning ceiling fans, and patterned terrazzo floors have remained a living time capsule overlooking the leafy canopy of Banyan Tree Square—which explains why film crews from The World of Suzie Wong to modern Hong Kong noir dramas repeatedly aimed their lenses right through those corner windows. Even from the sidewalk, this building tells one of Hong Kong's tastiest social histories: the birth of the bing sutt, literally 'ice room.' In the mid-twentieth century, western-style hotels were far beyond working-class budgets, so enterprising Cantonese shopkeepers created breezy neighborhood ice rooms serving affordable East-meets-West comforts—silk-stocking milk tea strained through cotton sacks, red-bean ice, pineapple buns with cold slabs of butter, and crispy French toast—before gradually adding hot wok dishes to evolve into Hong Kong's iconic cha chaan teng cafe culture. Take one lingering glance at those curved corner windows framing old Kowloon, then follow the smoky aroma of charcoal and sizzling soy sauce down toward Temple Street's famous claypot rice lanes.",
+      "script_zh": "站在庙街六十三号与众坊街交界的转角，你仿佛一脚踏进了上世纪五十年代的香港胶片电影。这幢圆弧形转角战后唐楼里，正是开业于一九五零年的美都餐室：满墙复古浅绿马赛克砖、醒目老式招牌字体，以及二楼一整排漆着翠绿与琥珀色方格的通透钢框折窗，构成了香港最具代表性的怀旧建筑定格。推门沿窄梯上到二楼，木卡座、老吊扇与彩色花阶砖几十年来宛如凝固的时光胶囊，窗外正对榕树头葱郁树冠，难怪从早年《苏丝黄的世界》到无数港产文艺与警匪佳作，都钟情于把摄影机位架在这片转角窗前。即便只在街角驻足仰望，这座唐楼也诉说着香港极富烟火气的饮食变迁——冰室与茶餐厅的诞生。二十世纪中叶，高级西餐厅对普通市民遥不可及，机敏的本地店主便开出亲民“冰室”，用纱袋冲滤的丝袜奶茶、红豆冰、夹厚切冻牛油的菠萝油与西多士融合中西风味，后来进一步加入镬气小炒与碟头饭，演变为遍布全港的茶餐厅文化。再回望一眼二楼摇曳的旧时光窗影，循着炭火与甜豉油的诱人焦香，走向庙街宵夜江湖吧。",
+      "insider_fact_or_story_en": "Opened in 1950 inside a curved post-war Kowloon tong lau overlooking Yung Shue Tau, Mido Cafe preserves the rare mid-century bing sutt aesthetic that evolved into modern Hong Kong's cha chaan teng.",
+      "family_kid_hook_en": "Ask kids to look up at the colorful square glass panes wrapping around the second-floor corner and imagine sitting up there sipping red-bean ice while spying on the chess players below!",
+      "photo_spot_tip_en": "Step back slightly into the edge of Yung Shue Tau square to frame the entire curved green-tiled corner building together with the surrounding banyan leaves.",
+      "applicability": {
+        "who": "Cinema nostalgia fans, mid-century architecture lovers, and Hong Kong food-history walkers",
+        "when": "Daylight shows the vivid green mosaic tiles and stained window panes; evening glow adds cinematic mood",
+        "conditions": [
+          "Exterior architectural viewing from the public street corner is free at all times",
+          "Operating hours of historic independent cafes can change periodically; verify locally on site"
+        ],
+        "limitations": [
+          "Audio guide only; no affiliation, reservation, or commercial endorsement with any specific eatery",
+          "Be courteous to diners and staff if photographing near doorways"
+        ]
+      },
+      "official_sources": [
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Temple+Street+Night+Market",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tin+Hau+Temple,+Yau+Ma+Tei"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Temple+Street+Night+Market",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to Temple Street Night Market, traditional open-air stalls, fortune-tellers, and late-night street dining."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Tin+Hau+Temple,+Yau+Ma+Tei",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to Yau Ma Tei Tin Hau Temple and surrounding Yung Shue Tau public square."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.temple_yaumatei.07_claypot_rice_daipaidong",
+      "waypoint_id": "wp_hk_ty_07",
+      "tour_id": "tour_hk_temple_yaumatei",
+      "domain": "audio_guides",
+      "subtopic": "temple_street_claypot_rice_daipaidong",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 7,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "庙街煲仔饭与大牌档：炭火锅气与港式宵夜哲学",
+      "title_en": "Temple Street Claypot Rice & Dai Pai Dong Heritage",
+      "summary_zh": "在庙街与吴松街飘香的露天宵夜街区，拆解战后“大牌档”铁皮牌照历史与瓦煲炭火焖出金黄焦香饭焦的港式美味密码。",
+      "summary_en": "Savor the story behind Temple Street's open-air dai pai dong supper culture and sizzling claypot rice cooked over fierce heat for golden crispy rice crust.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "沿庙街南段或并行一步之遥的吴松街露天宵夜食肆带慢步，感受蒸腾热气与瓦煲上桌的清脆碰撞声。",
+      "walking_cue_en": "Wander along the evening supper lanes around southern Temple Street and parallel Woosung Street, letting the roar of wok burners and fragrance of toasted rice guide your senses.",
+      "script_en": "Follow your nose just off the market stalls toward southern Temple Street and parallel Woosung Street, where folding tables spill out across the pavement and flames leap two feet high from thunderous wok burners. You have stepped straight into Hong Kong's cherished nocturnal dining theater: the heritage of the dai pai dong and sizzling claypot rice. Ever wonder where the Cantonese phrase dai pai dong comes from? Literally meaning 'big license stall,' it traces back to post-World War Two Hong Kong, when the government issued oversized printed street-hawker licenses—much larger than standard permits—to help war widows and struggling families earn an honest living cooking hot meals outdoors. Over decades, those humble green-painted stalls mastered wok hei—literally the 'breath of the wok,' that elusive smoky sear born only from blistering heat and lightning-fast tossing of typhoon-shelter garlic clams, salt-and-pepper squid, and oyster omelets. Yet the undisputed winter and late-night monarch of Yau Ma Tei is bo zai fan—claypot rice. Raw long-grain rice and water are cooked to order inside unglazed terracotta pots topped with glossy Chinese cured sausage, preserved duck, spare ribs, or tender chicken. Once the lid lifts in a cloud of fragrant steam, diners drizzle sweet aged soy sauce around the sizzling clay rim so it hisses against the bottom—creating the prized golden, crunchy caramelized crust locals call fan ziu. Every spoonful captures working-class Kowloon ingenuity: modest ingredients elevated by patience, fire, and shared laughter beneath the open sky. When you are ready for our final Kowloon chapter, stroll just two minutes west toward Canton Road's Jade Street.",
+      "script_zh": "顺着阵阵诱人焦香拐进庙街南段与一街之隔的吴松街，折桌与胶凳沿着路边整齐排开，猛火炒锅轰隆作响、火舌跃起半米高，你已步入老香港最迷人的夜间饮食江湖——大牌档与炭火煲仔饭的世界。好奇“大牌档”这个充满港味的名字从何而来吗？二战结束后，港英政府为协助阵亡公务员遗属与困难家庭维持生计，特别颁发了尺寸比普通小贩牌照大得多的露天熟食大牌照，民众于是顺口称作“大牌档”。几十年间，街边大厨练就了令全球食客痴迷的“镬气”——在猛火急炒间赋予避风塘炒蟹、豉椒炒蚬、椒盐鲜鱿与酥脆蚝饼难以复制的烟火灵魂。而称霸油麻地秋冬宵夜江湖的头号主角，非现点现煲的瓦煲煲仔饭莫属：生米落入粗陶砂煲明火慢焖，铺上油亮广式腊肠、腊肉、豉汁排骨或滑鸡，揭盖瞬间热气腾腾，再沿烫手锅边淋上一圈秘制甜豉油，“滋啦”声响起，锅底自然凝结出一层金黄酥脆、越嚼越香的焦脆“饭焦”。一煲热饭浓缩了九龙草根智慧：寻常食材凭火候与耐心，便化作满街欢笑的人间至味。饱览烟火之后，向西步行两分钟到广东道玉器街收官。",
+      "insider_fact_or_story_en": "The term 'dai pai dong' literally means 'big license stall,' originating from the oversized post-WWII street-food permits issued by Hong Kong authorities to help war-affected families earn a livelihood.",
+      "family_kid_hook_en": "Listen for the dramatic sizzle when sweet soy sauce hits a piping-hot claypot rim—and tell kids the crispy golden rice stuck to the bottom (fan ziu) is the secret prize locals love best!",
+      "photo_spot_tip_en": "Capture the warm cinematic steam rising from rows of terracotta pots or roaring woks from a respectful distance outside the kitchen line without obstructing servers carrying scalding dishes.",
+      "applicability": {
+        "who": "Food travelers, late-night explorers, and Hong Kong culinary-history fans",
+        "when": "Evening from 18:00 until late night; crisp autumn and winter nights are peak claypot-rice season",
+        "conditions": [
+          "Public street browsing is free; menus with clear posted pricing are displayed outside licensed eateries",
+          "Bring some cash as traditional street-side dining spots may prefer HKD cash or Octopus"
+        ],
+        "limitations": [
+          "Audio guide only; zero paid endorsements or restaurant commissions",
+          "Watch out for servers carrying extremely hot terracotta pots along narrow sidewalks"
+        ]
+      },
+      "official_sources": [
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Temple+Street+Night+Market"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Temple+Street+Night+Market",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to Temple Street Night Market, traditional open-air stalls, fortune-tellers, and late-night street dining."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.hongkong.temple_yaumatei.08_jade_street_neon_legacy",
+      "waypoint_id": "wp_hk_ty_08",
+      "tour_id": "tour_hk_temple_yaumatei",
+      "domain": "audio_guides",
+      "subtopic": "canton_road_jade_street_neon_legacy",
+      "city": "hongkong",
+      "cities": [
+        "hongkong"
+      ],
+      "order": 8,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "玉器街与佐敦霓虹余韵：传统手艺与当代转型",
+      "title_en": "Canton Road Jade Street & Jordan's Neon Legacy",
+      "summary_zh": "走过广东道玉器街与油麻地玉器小贩市场，再望向佐敦弥敦道天际，读懂东方玉石匠艺与手工霓虹灯招牌的时代转身。",
+      "summary_en": "Finish along Canton Road's Jade Street and Jordan's Nathan Road edge, connecting traditional jade carving lore with the preservation of Hong Kong's iconic handmade neon signs.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 105,
+      "walking_cue_zh": "步行至广东道与甘肃街交界的玉器街，随后向东行至佐敦弥敦道口，抬头仰望街头招牌与川流红的士收听终章。",
+      "walking_cue_en": "Stroll to Canton Road near Kansu Street along Jade Street, then walk two minutes east to the glowing canyon of Nathan Road in Jordan to hear our closing reflection.",
+      "script_en": "Step west onto Canton Road between Kansu Street and Jordan Road, and the clamorous tempo of Temple Street softens into the quiet concentration of jewelers' loupes and gleaming green stone. Known for generations as Jade Street—alongside the nearby covered Yau Ma Tei Jade Hawker Bazaar—this historic trade corridor grew out of Cantonese lapidary guilds that relocated to Kowloon after the mid-twentieth century. Look into the velvet-lined shop windows: translucent jadeite bangles, hand-carved peaches symbolizing longevity, tiny laughing Buddhas, and circular bi discs honoring harmony and safe journeys. In Chinese culture, jade is never mere ornament; folklore holds that a well-worn jade bangle absorbs its owner's warmth and even shatters to ward off misfortune. Now walk just two short blocks east to emerge onto grand Nathan Road at Jordan, and tilt your eyes upward. For half a century, this exact stretch of Kowloon was roofed in a breathtaking canopy of colossal, hand-bent glass neon signs—crimson pawnshop bats, glowing seafood dragons, and bold calligraphic towers projecting dramatically over double-decker buses, inspiring global cyberpunk cinema from Blade Runner to Wong Kar-wai's Fallen Angels. Over the last decade, stricter structural safety regulations have retired most giant overhanging neon frames in favor of flat LED displays, yet Hong Kong's master glass-benders and museums—including M+ just west along the harbour—are actively archiving surviving historic signs as treasured visual culture. From 1922 police brickwork to glowing Kowloon streets, thank you for walking the real heartbeat of Yau Ma Tei with Go2China!",
+      "script_zh": "向西跨入甘肃街与佐敦道之间的广东道，庙街的沸腾喧哗悄然化作珠宝放大镜与温润玉石的沉静光彩。这片连同相邻油麻地玉器小贩市场合称的“玉器街”，源自上世纪中叶落户九龙的广东玉雕商行与传统行会。细看橱窗绒布上陈列的翠绿翡翠手镯、寓意福寿延年的雕桃、笑口弥勒与圆满平安扣——在华人文化里，玉石远不止精美饰物，更有“人养玉、玉护人”的温情寄托与吉祥祈愿。接着向东走两个短街口，步入车水马龙的佐敦弥敦道，轻轻抬头仰望夜空吧。过去半个世纪里，这条九龙动脉曾被无数巨型手工屈管玻璃霓虹招牌层层覆盖：蝠鼠吊金钱当铺灯牌、红蓝海鲜酒楼与凌空书法霓虹悬于双层巴士之上，不仅塑造了王家卫《堕落天使》的迷幻港片美学，更启发了全球赛博朋克电影的视觉想象。近十余年来，随着楼宇安全规范收紧，昔日大型伸出式霓虹已大多卸下让位给平面 LED，但香港的霓虹老师傅与西九龙 M+ 等文化机构正致力抢救典藏这些城市光影遗产。从一九二二年的警署红砖到烟火缭绕的九龙街角，感谢与 Go2China 同行这段最真挚的油麻地漫步！",
+      "insider_fact_or_story_en": "As modern building safety codes retired Kowloon's colossal overhanging neon signs along Nathan Road, Hong Kong cultural institutions such as M+ began acquiring and archiving surviving hand-bent signs as heritage art.",
+      "family_kid_hook_en": "Challenge kids to look in the Jade Street windows for lucky animal carvings—like dragons, turtles, or peaches—and spot any rare glowing glass neon tubes still shining down side lanes off Nathan Road!",
+      "photo_spot_tip_en": "Stand safely behind the pedestrian guardrail along Nathan Road near Jordan MTR Station after dusk to frame glowing red taxis streaking beneath Kowloon's dense vertical signage.",
+      "applicability": {
+        "who": "Culture walkers, craft enthusiasts, and urban photography travelers",
+        "when": "Visit Jade Street/Jade Market daytime (typically morning through late afternoon) before evening Nathan Road strolls",
+        "conditions": [
+          "Public streetscape viewing is completely free; MTR Jordan Station sits directly at the tour's end",
+          "If buying jade as a souvenir, verify reputable certification independently for high-value purchases"
+        ],
+        "limitations": [
+          "Yau Ma Tei Jade Hawker Bazaar stalls close in the late afternoon while Nathan Road stays vibrant late into the night",
+          "Audio guide only; zero commercial affiliation with jade merchants"
+        ]
+      },
+      "official_sources": [
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Jade+Market+and+Jade+Street",
+        "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Temple+Street+Night+Market"
+      ],
+      "sources": [
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Jade+Market+and+Jade+Street",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to Canton Road Jade Street and Yau Ma Tei Jade Hawker Bazaar."
+        },
+        {
+          "url": "https://www.gohk.gov.hk/en/spots/spot_detail.php?spot=Temple+Street+Night+Market",
+          "publisher": "Home Affairs Department, HKSAR Government",
+          "tier": "S1",
+          "excerpt": "Official HKSAR guide to Temple Street Night Market, traditional open-air stalls, fortune-tellers, and late-night street dining."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

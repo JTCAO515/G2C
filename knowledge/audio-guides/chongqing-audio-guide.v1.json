@@ -1,0 +1,1541 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "audio-guide-w3-chongqing",
+  "city": "chongqing",
+  "city_zh": "重庆",
+  "city_en": "Chongqing",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap or Baidu coordinates.",
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide created for Go2China. No rail transit fares, museum or auditorium interior admission tickets, or skybridge passes are included, and zero third-party partner or commission links appear in this pack.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含重庆轨道交通车票、人民大礼堂或观景台等收费场馆门票，严格遵守商业中立原则，零合作返佣及代理购票外链。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_cq_yuzhong_8d",
+      "title_zh": "渝中半岛 8D 魔幻山城漫步：解放碑、十八梯、洪崖洞与千厮门",
+      "title_en": "Yuzhong 8D Mountain City Walk: Jiefangbei, Shibati, Hongyadong & Qiansimen",
+      "subtitle_zh": "从抗战精神堡垒解放碑出发，穿行上下半城石阶十八梯与山城巷，探秘宋代摩崖罗汉寺、“一楼即二十二楼”魁星楼与戴家巷崖壁，直抵十一层洪崖洞、千厮门大桥与两江交汇朝天门",
+      "subtitle_en": "Decode Chongqing's gravity-defying 8D geometry from Jiefangbei and Shibati stairs past Song-era Luohan Temple, Floor-1-is-Floor-22 Kuixinglou, Daijiaxiang cliffs, Hongyadong, Qiansimen Bridge, and Chaotianmen.",
+      "primary_place_id": "pl_cq_hongyadong",
+      "official_only_venue": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含任何门票或合作外链。解放碑、十八梯、山城巷、魁星楼、戴家巷步道、洪崖洞民俗风貌区、千厮门大桥人行道与朝天门广场均为免费公共空间；罗汉寺或来福士高空观景台等个别项目须按场馆官方公告另行购票。",
+      "ticket_notice_en": "Independent GPS audio guide only — no venue tickets or commission links are included. Jiefangbei, Shibati, Shancheng Alley, Kuixinglou, Daijiaxiang Trail, Hongyadong, Qiansimen Bridge walkways, and Chaotianmen are free public spaces; separate official tickets apply only for optional interiors.",
+      "recommended_duration_min": 210,
+      "walking_distance_km": 4.8,
+      "mobility_mode": "walking",
+      "difficulty": "moderate",
+      "start_point_zh": "渝中区解放碑步行街人民解放纪念碑下",
+      "start_point_en": "Jiefangbei Monument (Liberation Square, Yuzhong)",
+      "end_point_zh": "朝天门两江交汇观景广场与重庆来福士",
+      "end_point_en": "Chaotianmen Two-River Confluence & Raffles City Chongqing",
+      "official_sources": [
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982337.html",
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982330.html",
+        "https://zfcxjw.cq.gov.cn/zjzj/tszj/scbd/202211/t20221128_11339975.html",
+        "https://whlyw.cq.gov.cn/zjwl/yzq/"
+      ],
+      "city": "chongqing",
+      "partner_links": false,
+      "ticket_included": false,
+      "waypoint_count": 10,
+      "total_audio_sec": 1064
+    },
+    {
+      "tour_id": "tour_cq_liziba_eling",
+      "title_zh": "李子坝穿楼轻轨与鹅岭二厂：山城轨道工程史与百年印钞工业遗产",
+      "title_en": "Liziba Monorail & Eling Testbed 2: Rail Engineering & Industrial Heritage",
+      "subtitle_zh": "亲眼破解轨道二号线“先有楼还是先有轨”的工程奇迹，沿嘉陵江抗战旧址与佛图关崖线攀登鹅岭礼园与瞰胜楼，探访中央银行印钞厂蜕变的鹅岭贰厂，收官人民大礼堂与三峡博物馆",
+      "subtitle_en": "Uncover the engineering truth behind Liziba's train-through-building, climb Fotuguan cliffs to 1909 Eling Park and the former Central Bank Printing Works (Testbed 2), and conclude at People's Auditorium and Three Gorges Museum.",
+      "primary_place_id": "pl_cq_liziba",
+      "official_only_venue": false,
+      "ticket_notice_zh": "本产品为独立 GPS 语音导览，不含轨道二号线单轨车票、人民大礼堂内部参观票或任何商铺消费。李子坝观景平台、佛图关步道、鹅岭公园、鹅岭贰厂园区均免费开放；重庆中国三峡博物馆实行免费官方实名预约（周一闭馆），请经 3gmuseum.cn 官方渠道核实。",
+      "ticket_notice_en": "Independent GPS audio guide only — CRT Line 2 monorail fares and optional People's Auditorium interior tickets are NOT included, with zero partner links. Liziba platform, Fotuguan Trail, Eling Park, and Testbed 2 grounds are free; China Three Gorges Museum offers free official reservation via 3gmuseum.cn.",
+      "recommended_duration_min": 195,
+      "walking_distance_km": 4.5,
+      "mobility_mode": "walking_plus_metro",
+      "difficulty": "moderate",
+      "start_point_zh": "轨道交通二号线李子坝站穿楼观景平台",
+      "start_point_en": "Liziba Monorail Viewing Platform (CRT Line 2)",
+      "end_point_zh": "重庆人民广场与重庆中国三峡博物馆",
+      "end_point_en": "Chongqing People's Square & China Three Gorges Museum",
+      "official_sources": [
+        "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221005_11164443.html",
+        "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221011_11179145.html",
+        "https://www.cqdlt.cn/",
+        "https://www.3gmuseum.cn/"
+      ],
+      "city": "chongqing",
+      "partner_links": false,
+      "ticket_included": false,
+      "waypoint_count": 10,
+      "total_audio_sec": 1039
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.chongqing.yuzhong_8d.01_jiefangbei_monument",
+      "waypoint_id": "wp_cq_8d_01",
+      "tour_id": "tour_cq_yuzhong_8d",
+      "domain": "audio_guides",
+      "subtopic": "jiefangbei_wartime_monument_zero_point",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 1,
+      "place_id": "pl_cq_jiefangbei",
+      "candidate_place_id": null,
+      "title_zh": "解放碑：从抗战精神堡垒到山城零公里原点",
+      "title_en": "Jiefangbei Monument: Wartime Citadel to Mountain-City Hub",
+      "summary_zh": "仰望 27.5 米八角形人民解放纪念碑，回溯 1941 年抗战“精神堡垒”与 1947 年纪功碑历史，感受重庆商业步行街与摩天楼环抱的城市心脏。",
+      "summary_en": "Stand beneath the 27.5-meter octagonal clock tower that evolved from a 1941 wartime Spiritual Fortress into China's first major pedestrian commercial heart.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 102,
+      "walking_cue_zh": "站在渝中区解放碑步行街中心的人民解放纪念碑广场四周，抬头同时将古朴八角钟塔与周围三百米级摩天楼收入眼帘。",
+      "walking_cue_en": "Stand right in the pedestrian plaza facing the slender cream octagonal clock tower of Jiefangbei Monument, surrounded on every side by soaring glass skyscrapers.",
+      "script_en": "Welcome to Chongqing—China's most mind-bending three-dimensional metropolis, built straight across razor-backed sandstone ridges wedged between two mighty rivers, the Yangtze and the Jialing! Before we dive into Chongqing's famous eight-D vertical mazes, pause here at the exact geographic and emotional zero point of the city: Jiefangbei, the People's Liberation Monument. At twenty-seven-and-a-half meters tall, this dignified cream octagonal clock tower now looks delightfully petite beside the three-hundred-meter luxury glass towers soaring around it—yet when its ancestor first rose in 1941, it stood as the tallest, most defiant landmark on the Yuzhong skyline. Back then, Chongqing served as China's wartime provisional capital during World War Two, enduring years of devastating aerial bombardment. Authorities erected a wooden tower right on this crossroads called the 'Spiritual Fortress' to rally citizens' unbreakable morale after every air raid. Following victory, architects rebuilt it in durable reinforced concrete in 1947 as the Monument to Victory in the War of Resistance Against Japan—China's sole monument commemorating that historic victory—before renaming it the People's Liberation Monument in 1950. Notice also how this bustling plaza pioneered modern Chinese urban life: in 1997, Jiefangbei became China's first major commercial pedestrian street, turning historic downtown into a vibrant round-the-clock gathering place where thousands count down every New Year to the chime of those four clock faces. Ready to drop straight down Chongqing's dramatic cliffside layers? Head southwest down Minquan Road ten minutes to the historic staircases of Shibati.",
+      "script_zh": "欢迎来到中国地形最令人惊叹的三维立体大都市——重庆！整座母城建在长江与嘉陵江挟持而起的渝中半岛陡峭山脊之上，连导航软件在这里都常常迷失楼层。在开启八维魔幻山城探索之前，让我们先站在重庆当之无愧的城市零公里原点与精神心脏——人民解放纪念碑，也就是人人熟知的解放碑。如今这座高二十七点五米的米白色八角形钟楼，在四周三百米级摩天写字楼与巨型屏幕环抱下显得温润秀气，可回望一九四一年它诞生之初，却是整座战时陪都最为挺拔的精神象征。抗日战争时期，重庆承受了惨烈轰炸，市民们在这座十字路口筑起木质“精神堡垒”鼓舞全城不屈斗志；抗战胜利后，一九四七年原址以钢筋混凝土重筑为全国唯一一座抗战胜利纪功碑，并于一九五零年改名为人民解放纪念碑。一九九七年，解放碑片区率先建成长江上游最具代表性的大型商业步行街，每年跨年夜无数人都会汇聚在这四面大钟下齐声倒数。感受过渝中脊背上的百年风云，现在沿民权路向西南步行十分钟，顺着百年石阶走入连接上下半城的十八梯。",
+      "insider_fact_or_story_en": "Before being rebuilt in concrete in 1947 and renamed in 1950, Jiefangbei began in 1941 as a wooden 'Spiritual Fortress' rallying Chongqing residents during wartime air raids, and became China's first major commercial pedestrian street in 1997.",
+      "family_kid_hook_en": "Ask kids to look straight up past the little 1947 clock tower to the giant skyscrapers towering ten times taller around it—can they imagine when this small clock tower was the tallest building in downtown Chongqing?",
+      "photo_spot_tip_en": "Shoot with a wide-angle lens from a low angle at the southwest edge of the plaza so the cream octagonal monument stands proudly centered inside a dramatic canyon of glowing high-rises.",
+      "applicability": {
+        "who": "All Chongqing visitors, modern history buffs, and urban walkers",
+        "when": "Open 24 hours; lively all day and dazzlingly illuminated after sunset",
+        "conditions": [
+          "Completely free pedestrian square directly accessible via CRT Lines 1, 2, and 6 (Xiaoshizi / Linjiangmen / Jiaochangkou)",
+          "Flat ridge-top starting point before descending toward Shibati"
+        ],
+        "limitations": [
+          "Audio guide only; New Year's Eve and national holidays bring heavy pedestrian crowd-control routing",
+          "Watch out for busy cargo carts along side streets feeding the pedestrian mall"
+        ]
+      },
+      "official_sources": [
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982337.html",
+        "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12511619.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982337.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Chongqing Municipal Government guide to Jiefangbei (People's Liberation Monument) and its central pedestrian district."
+        },
+        {
+          "url": "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12511619.html",
+          "publisher": "Chongqing Local Chronicles Office",
+          "tier": "S1",
+          "excerpt": "Official historical chronicle of the People's Liberation Monument (1941 Spiritual Fortress, 1947 Victory Monument, 1950 renaming)."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.yuzhong_8d.02_shibati_eighteen_steps",
+      "waypoint_id": "wp_cq_8d_02",
+      "tour_id": "tour_cq_yuzhong_8d",
+      "domain": "audio_guides",
+      "subtopic": "shibati_upper_lower_city_steps",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 2,
+      "place_id": "pl_cq_shibati",
+      "candidate_place_id": null,
+      "title_zh": "十八梯传统风貌区：连接上半城与下半城的百年石阶",
+      "title_en": "Shibati (Eighteen Steps): Upper & Lower City Stairway",
+      "summary_zh": "沿七街六巷层层青石阶梯向下穿行，读懂老重庆“上半城”与“下半城”垂直分层格局、古井传说与大隧道抗战防空遗址。",
+      "summary_en": "Descend the terraced stone stairways of Shibati linking Chongqing's historic Upper and Lower cities, passing revitalized Bayu courtyards and wartime tunnel memorials.",
+      "coordinates": {
+        "lat": 29.554345,
+        "lng": 106.569094,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q32169345"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "从较场口十八梯北口牌坊步入层层向下的青石板阶梯，沿中轴长梯漫步至大隧道遗址与观景露台一带收听。",
+      "walking_cue_en": "Enter Shibati Traditional Style Area from the upper Jiaochangkou gate and begin stepping gently downhill along the wide bluestone stairway flanked by tiled Bayu eaves.",
+      "script_en": "Take one step down onto these broad, grey bluestone stairs, and you immediately feel why Chongqing locals divide old Yuzhong Peninsula into two distinct worlds: Shangbancheng—the Upper City perched high on the dry, breezy ridge around Jiefangbei—and Xiabancheng, the Lower City clinging down along the misty Yangtze River wharves. For centuries, there were no cars or elevators linking the ridge to the river docks; every bucket of river water, sack of rice, and sedan chair traveled up and down steep mountain stairways like this one! Welcome to Shibati—literally 'Eighteen Steps.' According to Ming- and Qing-dynasty folklore, the neighborhood earned its name from a deep natural stone well halfway up the slope whose cool water lay exactly eighteen stone steps from surrounding homes. Today, after careful urban regeneration that preserved the classic 'Seven Streets and Six Alleys' hillside layout, traditional grey-brick facades, carved wooden balconies, and lantern-lit tea courtyards tumble dramatically down the hillside, letting you walk effortlessly through reconstructed old Bayu architectural grammar. Yet pause with quiet reverence midway down the slope beside the somber stone entrance of the Chongqing Major Tunnel Site Memorial. Cut straight into solid sandstone bedrock during World War Two, subterranean air-raid tunnels like this sheltered hundreds of thousands of residents—and on June fifth, 1941, severe overcrowding and ventilation failure during a prolonged bombing raid caused a devastating wartime tragedy memorialized here so future generations never forget the price of peace. Continue gently west from the lower terrace onto an even more intimate hillside path: Shancheng Alley.",
+      "script_zh": "沿着较场口入口踏上宽阔的青石板长梯，向下俯望层层叠叠的青瓦灰墙与飞檐翘角，你立刻就能读懂老重庆人挂在嘴边的地理哲学——“上半城”与“下半城”。由于渝中半岛地势陡峻，古代官署与繁华商肆多居高爽干燥的“上半城”，而码头、货栈与挑水苦力聚居在紧邻长江的“下半城”，全靠十八梯这样顺山势蜿蜒的石梯动脉日夜挑夫上下、连通全城。关于“十八梯”地名由来，明清掌故相传山坡中段曾有一口清冽古井，附近居民汲水恰好要走十八级石阶，久而久之便成了整个街区的响亮名号。如今经城市更新复现的“七街六巷”传统格局里，吊脚楼、青砖院落、盖碗茶馆与巴渝非遗工坊错落排布，重现生动立体的老城肌理。行至长梯中段时，请在一处庄重肃穆的崖壁洞口放慢脚步——那就是重庆大隧道遗址纪念馆。抗战岁月里，重庆市民在坚硬砂岩山体下开凿出绵长防空洞抵御轰炸，一九四一年六月五日却曾因长时间空袭通风受阻酿成惨痛隧道惨案，今人在此留存记忆以铭记和平珍贵。走完石梯向西不远，去探访更具原生烟火气的山城巷。",
+      "insider_fact_or_story_en": "Shibati historically linked Chongqing's elevated 'Upper City' ridge with its riverside 'Lower City' docks and preserves the solemn wartime air-raid shelter memorial commemorating the June 5, 1941 tunnel tragedy.",
+      "family_kid_hook_en": "Tell kids the old stairs got their name from a neighborhood water well 18 steps away—and ask them to count how many floors of tiled roofs cascade downhill like giant stone waterfalls!",
+      "photo_spot_tip_en": "Pause near the upper-middle stone landing looking straight down the central axis of Shibati so lantern-hung eaves frame distant Yangtze River bridges in the valley below.",
+      "applicability": {
+        "who": "All Chongqing walkers, heritage architecture fans, and wartime history learners",
+        "when": "Daytime reveals carved woodwork and cliff topography; early evening lanterns illuminate the terraced stairs warmly",
+        "conditions": [
+          "Free entry to Shibati outdoor stairways, historic alleys, and the wartime tunnel memorial site (verify memorial closing days locally)",
+          "Starting from the upper Jiaochangkou entrance makes the entire traverse an easy downhill walk"
+        ],
+        "limitations": [
+          "Numerous stone stairs make this section challenging for strollers or mobility aids; elevators exist at select terrace junctions",
+          "Audio guide only; boutique shops and teahouses along the alleys are independent businesses"
+        ]
+      },
+      "official_sources": [
+        "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html",
+        "https://whlyw.cq.gov.cn/zjwl/yzq/"
+      ],
+      "sources": [
+        {
+          "url": "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official 2024 Chongqing tourism and leisure historic street guide covering Shibati Traditional Style Area and Shancheng Alley."
+        },
+        {
+          "url": "https://whlyw.cq.gov.cn/zjwl/yzq/",
+          "publisher": "Chongqing Municipal Commission of Culture and Tourism Development",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District tourism highlight portal covering Jiefangbei, Kuixinglou, Qiansimen Bridge, and Chaotianmen."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.yuzhong_8d.03_shancheng_alley_cliff_walk",
+      "waypoint_id": "wp_cq_8d_03",
+      "tour_id": "tour_cq_yuzhong_8d",
+      "domain": "audio_guides",
+      "subtopic": "shancheng_alley_cliff_boardwalk",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 3,
+      "place_id": "pl_cq_shancheng_xiang",
+      "candidate_place_id": null,
+      "title_zh": "山城巷与悬空栈道：明代古城墙上的垂直烟火",
+      "title_en": "Shancheng Alley: Cliffside Boardwalk & Old City Walls",
+      "summary_zh": "漫步重庆唯一以“山城”命名的崖壁老巷，踏上贴附明代古城墙的悬空木栈道，探访百年仁爱堂旧址与俯瞰长江大桥群。",
+      "summary_en": "Stroll the only lane in Chongqing literally named Mountain City Alley, following a cliff-hugging timber skywalk past Ming city-wall remnants, Ren'ai Hall, and Yangtze views.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "自南纪门中兴路或领事巷步入山城巷传统风貌区，沿贴崖而建的悬空木栈道漫步至仁爱堂旧址与观江台收听。",
+      "walking_cue_en": "Enter Shancheng Alley (Mountain City Alley) and walk out onto the suspended timber cliffside boardwalk clinging to the southern escarpment directly overlooking the Yangtze River.",
+      "script_en": "Step onto the weathered timber planks of this cliff-hugging skywalk, look over the iron railing at the broad brown curve of the Yangtze River gliding far below, and savor a quieter, earthier slice of old Chongqing. You are walking through Shancheng Xiang—the one and only alley in the entire municipality literally named 'Mountain City Alley.' Originally called Tiandeng Alley—'Heavenly Lamp Street'—after the bright oil lanterns hung by early-twentieth-century French missionaries to guide neighbors safely up these pitch-black sandstone stairs at night, the lane threads across a steep cliff face where centuries of urban layers stack right on top of each other. Look closely along the inner stone cliff beside your shoulder: those massive hand-dressed sandstone blocks gripping the hillside are surviving sections of Chongqing's Ming-dynasty city wall, wrapped in gnarled fig roots and ferns! Follow the winding alley past traditional cantilevered stilt houses and stone doorframes up toward the haunting, evocative brick-and-stone archway of Ren'ai Hall—built in the early 1900s as a charitable French hospital and later transformed into Chongqing's First People's Hospital before standing preserved today as an atmospheric heritage ruin and cultural courtyard. Notice how life slows right down here compared with neon downtown: residents still sit on bamboo chairs sipping fragrant Chongqing tuochá tea, while cats nap along sunny masonry walls overlooking massive double-deck bridges spanning the Yangtze below. From Shancheng Alley's upper exit, take a short stroll or single metro stop northeast back across the ridge toward a thousand-year-old temple completely surrounded by skyscrapers.",
+      "script_zh": "踏上这条紧贴悬崖绝壁架起的悬空木栈道，手扶栏杆俯瞰脚下奔流不息的长江与跨江巨桥，你正穿行于全城唯一以“山城”直接命名的历史老巷——山城巷。百余年前，这条依陡坡蜿蜒的小路曾名“天灯街”，源于清末民初法国传教士在漆黑山坡悬起高杆油灯，为夜归市民照亮崎岖石阶。放慢脚步细看内侧湿润长苔的岩壁：一块块厚重条石竟是历经数百年沧桑的明代重庆古城墙残基，重庆市树老黄葛树粗壮的根须像手掌般死死抱紧岩缝，展现出山城植物与古老石墙共生的顽强生命力。顺青石老巷缓步上行，穿过老式石库门院落、传统吊脚楼与百年梯坎，便来到古朴肃穆的仁爱堂旧址——它始建于二十世纪初，原为法国仁爱修女会创办的慈善医院，后曾作为重庆市第一人民医院院区，如今红砖拱窗与钟楼残韵被巧妙保留为文创与历史展示空间。相比商圈的喧嚣热闹，这里的慢生活格外动人：坝子里老茶客捧起盖碗沱茶，橘猫在暖阳石墙上打盹。走出山城巷上口，向东北穿回渝中核心，去拜访藏身摩天楼丛林中的千年古刹罗汉寺。",
+      "insider_fact_or_story_en": "Shancheng Alley is the only street in Chongqing literally named 'Mountain City Alley'—once called Heavenly Lamp Street after high lanterns hung by early-1900s charity hospital founders to light the dark cliff stairs.",
+      "family_kid_hook_en": "Ask kids to spot the giant tangled tree roots wrapping around the ancient cliff wall like octopus tentacles—Chongqing's city tree, the yellow banyan (Huangge), grows straight out of solid rock!",
+      "photo_spot_tip_en": "Shoot along the suspended cliff boardwalk looking east so the timber railing leads the eye directly across green banyan crowns toward the soaring towers and Yangtze bridges.",
+      "applicability": {
+        "who": "Heritage walkers, slow-travel photographers, and tea-culture lovers",
+        "when": "Morning through golden hour; lanterns along the cliff boardwalk light up romantically at dusk",
+        "conditions": [
+          "Completely free open heritage trail and cliffside skywalk",
+          "Accessible from CRT Line 1/2 Jiaochangkou or Line 1/10 Qixinggang stations"
+        ],
+        "limitations": [
+          "Steep stone alleys require comfortable walking shoes with non-slip soles",
+          "Audio guide only; respect neighborhood residents still living in adjoining lanes"
+        ]
+      },
+      "official_sources": [
+        "https://www.cqyz.gov.cn/zjyz/lyyz/ctjq/202210/t20221005_11164462.html",
+        "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cqyz.gov.cn/zjyz/lyyz/ctjq/202210/t20221005_11164462.html",
+          "publisher": "Yuzhong District People's Government, Chongqing",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District heritage overview of Shancheng Alley (Mountain City Alley), cliff boardwalk, and historic hillside architecture."
+        },
+        {
+          "url": "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official 2024 Chongqing tourism and leisure historic street guide covering Shibati Traditional Style Area and Shancheng Alley."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.yuzhong_8d.04_luohan_temple_skyscrapers",
+      "waypoint_id": "wp_cq_8d_04",
+      "tour_id": "tour_cq_yuzhong_8d",
+      "domain": "audio_guides",
+      "subtopic": "luohan_temple_song_cliff_carvings",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 4,
+      "place_id": "pl_cq_luohansi",
+      "candidate_place_id": null,
+      "title_zh": "罗汉寺：高楼森林里的千年宋代摩崖古刹",
+      "title_en": "Luohan Temple: Song-Dynasty Cliff Carvings Amid Skyscrapers",
+      "summary_zh": "穿行于摩天玻璃塔楼紧贴包围的北宋治平古刹，细赏入口长廊四百余尊千年摩崖造像与五百二十四尊泥塑罗汉的时空反差。",
+      "summary_en": "Discover a Northern Song monastery founded in 1064-1067 wedged directly inside a dense ring of modern glass skyscrapers, famed for its 400+ cliff sculptures and Arhat Hall.",
+      "coordinates": {
+        "lat": 29.5625,
+        "lng": 106.57787,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q21051738"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 105,
+      "walking_cue_zh": "步行至民族路与小什字旁罗汉寺街 7 号，站在朱红山门外先仰望飞檐与玻璃幕墙同框，再听取千年摩崖故事。",
+      "walking_cue_en": "Walk to No. 7 Luohansi Street near Xiaoshizi, pausing outside the vermilion entrance archway where upturned temple eaves stand framed directly against towering glass skyscrapers.",
+      "script_en": "Stand outside this vermilion temple gate on bustling Minzu Road and tilt your gaze straight up—you are looking at one of the most surreal urban contrasts in modern China! Hemmed tightly on all four sides by shimmering steel-and-glass office towers, roaring metro interchanges, and dense downtown traffic sits a tranquil Buddhist sanctuary nearly one thousand years old: Luohan Temple, originally founded as Zhiping Temple during the Northern Song Dynasty between 1064 and 1067. Before you even reach the main incense courtyard inside, the long covered entrance corridor reveals why cultural historians treasure this site far beyond its viral 'ancient temple versus cyberpunk skyscrapers' photos: stretching twenty meters along natural cliff bedrock stand over four hundred authentic Song-dynasty Buddhist rock carvings—known as the Ancient Buddha Cliff sculptures—depicting serene reclining Buddhas, Bodhisattvas, and celestial musicians chiseled directly into Chongqing sandstone nine centuries ago! Inside the iconic Arhat Hall wait five hundred twenty-four vivid, expressive clay statues of enlightened Arhats sculpted in late-Qing and reconstructed traditions—every single face showing a completely different human emotion, from mischievous grins to deep meditation. Film lovers also chuckle remembering how director Ning Hao filmed his cult 2006 dark comedy Crazy Stone right inside these courtyards! Notice the quiet architectural lesson written into every curved grey tile beneath towering glass reflections: Chongqing never erases its past to build the future; instead, the future literally grows up around it. Continue five minutes northwest along Linjiang Road to meet Chongqing's boldest contemporary architectural sculpture.",
+      "script_zh": "站在车水马龙的小什字罗汉寺街七号朱红山门前抬头仰望，眼前这一幕堪称现代中国最具魔幻张力的城市构图：四面八方被冷峻闪烁的超高层玻璃写字楼与繁忙轨道枢纽紧紧环抱，正中央却安然栖息着一座近千年香火不绝的北宋古刹——重庆罗汉寺。古寺始建于北宋治平年间（一零六四年至一零六七年），原名治平寺。千万别只被它“高楼夹古庙”的强烈视觉反差吸引，真正令文博界珍视的艺术国宝藏在山门内二十米长的古佛岩长廊：天然砂岩崖壁上完整保留着四百余尊北宋摩崖石刻造像，卧佛、观音与供养人历经九百余年风雨依旧线条柔美、神态安详。步入著名的罗汉堂内，五百二十四尊神态各异、喜怒哀乐栩栩如生的泥塑罗汉群像更令人叹为观止，而二零零六年导演宁浩执导的口碑神作喜剧电影《疯狂的石头》正是在这座院落取景拍摄。古朴飞檐斗拱与摩登玻璃幕墙咫尺相对，道出重庆最迷人的城市性格——它从不粗暴抹去历史，而是让未来在千年记忆身旁拔节生长。沿临江路向西北漫步五分钟，去看看重庆最吸睛的“红黑筷子楼”。",
+      "insider_fact_or_story_en": "Founded in 1064-1067 during the Northern Song Dynasty, Luohan Temple shelters a 20-meter sandstone cliff gallery of over 400 original Song Buddhist rock carvings completely surrounded by downtown skyscrapers.",
+      "family_kid_hook_en": "From outside the crimson gate, ask kids to compare the ancient curved tiled roof right next to the shiny futuristic skyscrapers behind it—and guess how many hundred years older the temple is!",
+      "photo_spot_tip_en": "Stand across the street slightly southwest of the crimson entrance portal to line up the traditional temple gateway cleanly with the futuristic glass towers soaring immediately behind.",
+      "applicability": {
+        "who": "Heritage architecture fans, film buffs, and urban-contrast photographers",
+        "when": "Daytime hours for entering the temple courtyard and viewing the Song cliff carvings",
+        "conditions": [
+          "Exterior urban-contrast street view is free; interior entry requires a modest official temple admission ticket purchased directly at the temple gate",
+          "Steps from CRT Line 1/6 Xiaoshizi Station Exit 6"
+        ],
+        "limitations": [
+          "Audio guide only; temple admission is NOT included",
+          "Respect active Buddhist worshippers and avoid photographing inside prayer halls where signs restrict cameras"
+        ]
+      },
+      "official_sources": [
+        "https://whlyw.cq.gov.cn/zwfwww/lyly/wwzy/zdww/202608/t20260827_15987819.html",
+        "https://whlyw.cq.gov.cn/zjwl/yzq/"
+      ],
+      "sources": [
+        {
+          "url": "https://whlyw.cq.gov.cn/zwfwww/lyly/wwzy/zdww/202608/t20260827_15987819.html",
+          "publisher": "Chongqing Municipal Commission of Culture and Tourism Development",
+          "tier": "S1",
+          "excerpt": "Official cultural heritage register entry documenting Chongqing Luohan Temple and its Song-dynasty Buddhist cliff carvings."
+        },
+        {
+          "url": "https://whlyw.cq.gov.cn/zjwl/yzq/",
+          "publisher": "Chongqing Municipal Commission of Culture and Tourism Development",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District tourism highlight portal covering Jiefangbei, Kuixinglou, Qiansimen Bridge, and Chaotianmen."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.yuzhong_8d.05_guotai_arts_center",
+      "waypoint_id": "wp_cq_8d_05",
+      "tour_id": "tour_cq_yuzhong_8d",
+      "domain": "audio_guides",
+      "subtopic": "guotai_arts_center_chongqing_art_museum",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 5,
+      "place_id": "pl_cq_chongqing_guotai",
+      "candidate_place_id": null,
+      "title_zh": "国泰艺术中心与“筷子楼”：巴渝穿斗建筑当代奇想",
+      "title_en": "Guotai Arts Center: Interlocking Beams & Chongqing Art Museum",
+      "summary_zh": "仰望崔恺设计的红黑交错悬挑钢构艺术殿堂，解码民间戏称“筷子楼”背后源自巴渝传统木构穿斗与篝火的建筑灵感。",
+      "summary_en": "Admire architect Cui Kai's blazing red-and-black cantilevered Guotai Arts Center—affectionately dubbed the 'Chopsticks Building'—housing Chongqing Art Museum.",
+      "coordinates": {
+        "lat": 29.560152,
+        "lng": 106.577109,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q85884867"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 102,
+      "walking_cue_zh": "步行至临江路与五四路交汇处，站在重庆国泰艺术中心大红与墨黑纵横交错的悬挑立面广场前抬头欣赏收听。",
+      "walking_cue_en": "Pause at the corner plaza of Linjiang Road and Wusi Road looking up at the blazing red-and-black criss-crossing steel cantilevers of Chongqing Guotai Arts Center.",
+      "script_en": "Round the corner onto Linjiang Road, and prepare for a jolt of fiery crimson energy! Rising boldly above the plaza like a giant pile of blazing embers—or, as cheeky Chongqing residents affectionately nicknamed it the moment scaffolding came down, 'the Chopsticks Tower' or 'the Giant Hotpot'—stands the Chongqing Guotai Arts Center. Opened in 2013 and designed by renowned Chinese architect Cui Kai, this unforgettable cultural landmark carries a deep homage to traditional Bayu architectural heritage hidden right inside its avant-garde silhouette. Look closely at how those massive red and charcoal-black steel beams stack and interlock without diagonal braces: Cui Kai drew direct inspiration from traditional Sichuan-Chongqing chuandou timber framing—the ingenious ancient interlocking mortise-and-tenon beam system that lets wooden mountain stilt houses cling flexibly to steep slopes—combined with the celebratory image of a roaring Bayu bonfire lighting the misty winter night! And its name, Guotai, honors the historic 1937 Guotai Grand Theatre that once stood nearby as wartime Chongqing's premier hub for spoken drama and resistance plays. Inside those dramatic cantilevered volumes sit both modern concert and drama stages and the Chongqing Art Museum, which hosts free public exhibitions of Sichuan-Chongqing printmaking, oil painting, and contemporary visual art (check official museum reservation notices if you want a cool air-conditioned art break). Now walk just three minutes north across the avenue to experience the viral optical riddle that made Chongqing's eight-D geography famous across the entire planet: Kuixinglou Plaza.",
+      "script_zh": "转过临江路街角，一团炙热奔放的红黑建筑火焰骤然撞进视野！眼前这座悬挑纵横、极具雕塑张力的现代文化地标，便是二零一三年正式落成的重庆国泰艺术中心。当年脚手架刚拆完时，幽默风趣的重庆市民便亲切地送给它“筷子楼”甚至“火锅楼”的绰号，可由中国工程院院士崔恺操刀的这份先锋造型里，其实深藏着对巴渝传统营造智慧的深情致敬。仔细端详那些大红与深黑交错咬合、不靠斜撑便层层出挑的巨型题梁构件——设计灵感正源自巴渝古建经典的“穿斗式”木构榫卯插接技艺，同时巧妙化用题梁堆叠如熊熊篝火的传统意象，在重庆湿润多雾的冬夜里燃起一簇炽烈温暖的城市文化之光。而“国泰”二字，更接续了一九三七年抗战陪都时期国泰大戏院作为大后方话剧演艺重镇的沧桑文脉。走入这座视觉奇观内部，除了专业剧场与音乐厅，还坐落着面向公众免费预约开放的重庆美术馆，常年展出川渝特色版画、油画与当代艺术精品。绕过艺术中心向北步行三分钟，迎接全网最令人怀疑地心引力的建筑名场面——魁星楼。",
+      "insider_fact_or_story_en": "Nicknamed the 'Chopsticks Building' by locals, Cui Kai's 2013 Guotai Arts Center reimagines traditional Bayu chuandou mortise-and-tenon timber framing in blazing red and black steel beams and houses Chongqing Art Museum.",
+      "family_kid_hook_en": "Ask kids what this wild red-and-black criss-crossing building looks like to them—a giant game of pick-up sticks, glowing campfire logs, or a colossal bundle of chopsticks?",
+      "photo_spot_tip_en": "Cross to the opposite sidewalk on Wusi Road and shoot slightly upward at dusk when interior gallery warmth glows vividly behind the dark cantilevered crimson lattice.",
+      "applicability": {
+        "who": "Contemporary architecture fans, art museum visitors, and downtown walkers",
+        "when": "Exterior open 24 hours; Chongqing Art Museum inside closes Mondays (verify via cqartmuseum.cn)",
+        "conditions": [
+          "Exterior plaza is completely free; Chongqing Art Museum offers free official public admission with ID/passport registration",
+          "Three-minute level walk northwest to Kuixinglou Plaza"
+        ],
+        "limitations": [
+          "Audio guide only; theater performances inside Guotai Arts Center require separate official tickets",
+          "Check cqartmuseum.cn for current exhibition schedules and Monday closure notices"
+        ]
+      },
+      "official_sources": [
+        "https://www.cqartmuseum.cn/",
+        "https://whlyw.cq.gov.cn/zjwl/yzq/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cqartmuseum.cn/",
+          "publisher": "Chongqing Art Museum (Guotai Arts Center)",
+          "tier": "S1",
+          "excerpt": "Official portal of Chongqing Art Museum located inside the interlocking red-and-black Guotai Arts Center in Jiefangbei."
+        },
+        {
+          "url": "https://whlyw.cq.gov.cn/zjwl/yzq/",
+          "publisher": "Chongqing Municipal Commission of Culture and Tourism Development",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District tourism highlight portal covering Jiefangbei, Kuixinglou, Qiansimen Bridge, and Chaotianmen."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.yuzhong_8d.06_kuixinglou_8d_geometry",
+      "waypoint_id": "wp_cq_8d_06",
+      "tour_id": "tour_cq_yuzhong_8d",
+      "domain": "audio_guides",
+      "subtopic": "kuixinglou_floor_1_or_floor_22_illusion",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 6,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "魁星楼广场：“你以为在一楼，其实在二十二楼”",
+      "title_en": "Kuixinglou Plaza: Floor 1 or Floor 22? — 8D Geometry",
+      "summary_zh": "站在临江门平街广场迈过两座高空连廊，亲眼见证脚下陡降六十余米的二十二层悬崖深谷，彻底读懂重庆 8D 魔幻立体城市规划逻辑。",
+      "summary_en": "Step onto a flat ground-level square, walk straight across twin skybridges into an office tower, and look down to realize you just entered on the 22nd floor!",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "沿临江路步行至高盛创富中心与魁星楼大广场，先踏上平街广场，再走上连接对面写字楼的双层空中连廊向下俯瞰收听。",
+      "walking_cue_en": "Walk onto the flat street-level plaza of Kuixinglou off Linjiang Road, then stroll safely across the twin pedestrian skybridges linking directly into the high-rise tower opposite.",
+      "script_en": "Ready for the moment that breaks every flat-city traveler's sense of space? You just strolled off ordinary, level Linjiang Road onto an ordinary open stone square surrounded by trees, commuters, and storefronts. Your brain confidently tells you: 'Great, I am standing solidly on Floor One.' Now walk ten calm steps forward onto either of these two sturdy open-air pedestrian skybridges linking straight into the glass commercial tower across the gap—and gently peek over the high safety glass railing straight down! Whoa! Far, far below your sneakers, traffic rolls past along Jialing Riverbank streets more than sixty meters down—because the 'ground floor' doorway you just walked straight into is actually Floor Twenty-Two of that skyscraper! Welcome to Kuixinglou Plaza—Chongqing's ultimate outdoor classroom in eight-D urbanism, immortalized globally in the film Better Days and countless viral traveler videos. Why on earth did Chongqing engineers build cities like a vertical labyrinth? Look closely at the geology beneath Yuzhong Peninsula: this narrow sandstone ridge plunges nearly seventy vertical meters toward the Jialing River in just a few horizontal city blocks. Instead of blasting away the entire mountain or forcing citizens to trudge up endless stairs, Chongqing planners embraced multi-datum ground levels—stacking roads, metro tunnels, plazas, and elevated skybridges seamlessly onto separate contour ledges so 'street level' simply depends on which cliff terrace you step out from! That is also why standard two-dimensional phone GPS maps get gloriously confused here. After catching your breath, walk just three minutes east to descend the cliff yourself along Daijiaxiang Cliffside Trail.",
+      "script_zh": "准备好迎接让所有平原城市旅人瞬间“怀疑人生”的名场面了吗？刚刚你明明沿着平平整整的临江路大马路走过来，脚下是绿树成荫、人来人往的露天石板广场，大脑毫不犹豫地告诉你：“没错，我正稳稳站在地面一楼。”现在请向前走十步，踏上通往对面写字楼的双层悬空人行连廊，扶稳安全护栏轻轻往脚下一瞥——天呐！整整六十多米深的悬崖之下，汽车正沿着嘉陵江畔的马路呼啸驶过，而你平步跨入的这座大厅，赫然是人家大楼的第二十二层！欢迎来到因电影《少年的你》与无数旅人惊叹而火遍全球的重庆立体城市教科书——魁星楼广场。为何重庆会把城市修成如此不可思议的八维迷宫？答案就写在渝中半岛的天然地貌里：狭窄砂岩山脊距离嘉陵江畔水平不过几百米，垂直落差却高达六七十米。重庆城市规划师没有粗暴推平大山，而是顺势创造出“多首层”立体城市系统，把车行道、轨道线、广场与天桥巧妙架在不同等高线台阶上，所以在这里，“一楼”取决于你从哪一层崖壁走出来！这也是为什么平面二维地图导航在重庆常常不知所措。收好惊叹，向东步行三分钟，亲自沿戴家巷崖壁步道走下这道悬崖吧。",
+      "insider_fact_or_story_en": "Built directly across Yuzhong Peninsula's 60-plus-meter sandstone drop toward the Jialing River, Kuixinglou's flat street-level plaza connects via aerial footbridges straight into the 22nd floor of the opposite tower.",
+      "family_kid_hook_en": "Ask kids to tap their feet on the flat square and agree they are on Floor 1—then walk across the bridge, look safely down twenty-two stories, and ask them which floor they think they're REALLY on!",
+      "photo_spot_tip_en": "Photograph diagonally from the outer corner of the plaza toward both skybridges so viewers clearly see people walking horizontally from a flat square straight into the 22nd floor of a skyscraper.",
+      "applicability": {
+        "who": "All Chongqing visitors, urban planning enthusiasts, and 8D architecture fans",
+        "when": "Daylight shows the dramatic 22-story vertical drop most clearly; illuminated at dusk as well",
+        "conditions": [
+          "Completely free public plaza and open-air pedestrian skybridges",
+          "Two-minute walk from CRT Line 2 Linjiangmen Station"
+        ],
+        "limitations": [
+          "Travelers with severe fear of heights may prefer staying back from the transparent bridge railings",
+          "Audio guide only; respect office workers entering and exiting the connected commercial building"
+        ]
+      },
+      "official_sources": [
+        "https://whlyw.cq.gov.cn/zjwl/yzq/",
+        "https://www.ichongqing.info/"
+      ],
+      "sources": [
+        {
+          "url": "https://whlyw.cq.gov.cn/zjwl/yzq/",
+          "publisher": "Chongqing Municipal Commission of Culture and Tourism Development",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District tourism highlight portal covering Jiefangbei, Kuixinglou, Qiansimen Bridge, and Chaotianmen."
+        },
+        {
+          "url": "https://www.ichongqing.info/",
+          "publisher": "iChongqing (Chongqing International Communication Center)",
+          "tier": "S2",
+          "excerpt": "Official Chongqing international media portal highlighting Yuzhong 8D landmarks, Liziba Station, and Testbed 2."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.yuzhong_8d.07_daijiaxiang_cliff_walk",
+      "waypoint_id": "wp_cq_8d_07",
+      "tour_id": "tour_cq_yuzhong_8d",
+      "domain": "audio_guides",
+      "subtopic": "daijiaxiang_750m_cliffside_walkway",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 7,
+      "place_id": "pl_cq_exp_daijiaxiang_cliff_walk",
+      "candidate_place_id": null,
+      "title_zh": "戴家巷崖壁步道与老城墙猫巷",
+      "title_en": "Daijiaxiang Cliffside Walk & Old City Wall",
+      "summary_zh": "沿洪崖洞西侧 750 米“之”字形悬崖钢木步道顺势而下，穿越六十米高差的老城墙黄葛古树，收获平视洪崖洞飞檐的绝佳机位。",
+      "summary_en": "Descend the 750-meter zigzag Daijiaxiang Cliffside Trail down a 60-meter vertical cliff next to Hongyadong, passing banyan-draped city walls and eye-level stilt views.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 98,
+      "walking_cue_zh": "从戴家巷老街文创猫巷步入贴崖悬挑的戴家巷崖壁步道，沿“之”字形钢架阶梯向嘉陵江滨江路缓缓下行收听。",
+      "walking_cue_en": "Turn from charming Daijiaxiang alley onto the steel-and-stone Daijiaxiang Cliffside Walk, zig-zagging gently down the sixty-meter cliff face toward Jialing Riverbank.",
+      "script_en": "Tucked immediately west of the bustling crowds at Hongyadong lies one of Chongqing's smartest urban-renewal gems—a quiet hillside secret longtime locals love and rushed tour buses almost always miss. Welcome to the Daijiaxiang Cliffside Walk! Before 2021, this steep sixty-meter sandstone precipice separating upper Daijiaxiang neighborhood from lower Jialing Binjiang Road was an overgrown, impassable cliff wall choked with tangled wild brush and crumbling rubble. Rather than demolishing the charming 1980s residential apartment blocks perched along the sunlit rim above, Chongqing's urban planners executed an acclaimed community-first 'micro-renewal': they left longtime neighbors living peacefully in their hillside apartments, transformed the quiet upper alleys into cozy indie cafes, artisan bakeries, and playful cat-themed neighborhood murals, and bolted this sweeping seven-hundred-fifty-meter zigzag steel-and-stone trail directly onto the living rock cliff! Pause halfway down on one of the cantilevered glass-and-timber balconies and look inward first: mammoth yellow banyan trees grip weathered Ming-Qing city-wall masonry and cool wartime air-raid tunnel doorways carved directly into solid sandstone. Now turn your gaze slightly east—boom! You are standing at exact eye level with the soaring cantilevered eaves and stacked wooden balconies of Hongyadong's stilt houses, completely free from shoulder-to-shoulder elevator queues! Feel the gentle cool breeze rising off the Jialing River, trace the sleek harp-like cables of Qiansimen Bridge gliding right past your elbow, and continue effortlessly downhill straight to the glowing waterfront foot of Hongyadong.",
+      "script_zh": "紧挨热闹非凡的洪崖洞西侧，藏着重庆近几年最受赞誉的城市“微更新”杰作，也是许多匆匆旅行团容易擦肩而过的宝藏视角——戴家巷崖壁步道。二零二一年以前，戴家巷老旧居民区与山脚嘉陵江滨江路之间隔着一道垂直落差高达六十米的陡峭荒崖，杂草丛生、上下往来极不方便。重庆规划师没有大拆大建赶走老街坊，而是温柔保留了崖顶充满烟火气的八十年代老社区、独立咖啡馆与俏皮可爱的猫咪涂鸦小巷，同时顺着天然崖壁地形凌空架起这条全长七百五十米的“之”字形钢木崖壁步道，将上半城老街与江畔步道无缝打通。行至步道中段悬挑观景台先向内看：粗壮的百年黄葛树根须紧紧咬住沧桑明清古城墙石块与崖壁抗战防空洞口，诉说山城数百年攻守往事；再缓缓转头向东望去——惊喜瞬间扑面而来！你正以绝佳平视高度直面洪崖洞层层叠叠的悬空吊脚楼飞檐，完全避开主楼内部漫长的电梯排队，身旁便是千厮门大桥斜拉钢索与宽阔嘉陵江面。顺着舒缓坡道一路走到江畔，洪崖洞十一层宏伟全景就在眼前展开。",
+      "insider_fact_or_story_en": "Opened in 2021 as an acclaimed urban micro-renewal project, the 750-meter Daijiaxiang Cliffside Trail descends a 60-meter vertical drop alongside Ming-Qing walls while offering crowd-free eye-level views of Hongyadong.",
+      "family_kid_hook_en": "Walk along the upper Daijiaxiang lane first to spot playful painted cat murals hiding on old apartment walls, then count how many zigzag switchbacks carry you all the way down to the river!",
+      "photo_spot_tip_en": "Stop at the second-to-last cantilevered deck heading downhill at blue hour—you get a dramatic diagonal side-profile of Hongyadong's illuminated eaves framed against Qiansimen Bridge.",
+      "applicability": {
+        "who": "All Chongqing walkers looking for the smartest, crowd-free downhill route from Jiefangbei to Hongyadong Floor 1",
+        "when": "Late afternoon into blue hour (around 17:30-19:30) as Hongyadong lights switch on",
+        "conditions": [
+          "Completely free public cliffside walkway with sturdy guardrails and evening lighting",
+          "Walking top-to-bottom from Daijiaxiang to Jialing Binjiang Road requires minimal exertion"
+        ],
+        "limitations": [
+          "Multiple stair switchbacks; travelers requiring elevators can ride public lifts inside nearby commercial buildings",
+          "Audio guide only; keep noise considerate near residential apartments at the top of Daijiaxiang"
+        ]
+      },
+      "official_sources": [
+        "https://zfcxjw.cq.gov.cn/zjzj/tszj/scbd/202211/t20221128_11339975.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202101/t20210130_8862569.html"
+      ],
+      "sources": [
+        {
+          "url": "https://zfcxjw.cq.gov.cn/zjzj/tszj/scbd/202211/t20221128_11339975.html",
+          "publisher": "Chongqing Municipal Commission of Housing and Urban-Rural Development",
+          "tier": "S1",
+          "excerpt": "Official Chongqing Mountain City Trail profile of the Daijiaxiang Cliffside Walk clinging to the 60-meter cliff beside Hongyadong."
+        },
+        {
+          "url": "https://www.cq.gov.cn/ywdt/jrcq/202101/t20210130_8862569.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal report detailing the 750-meter Daijiaxiang Cliffside Walkway and historic city-wall revitalization next to Hongyadong."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.yuzhong_8d.08_hongyadong_diaojiaolou",
+      "waypoint_id": "wp_cq_8d_08",
+      "tour_id": "tour_cq_yuzhong_8d",
+      "domain": "audio_guides",
+      "subtopic": "hongyadong_11_story_bayu_diaojiaolou",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 8,
+      "place_id": "pl_cq_hongyadong",
+      "candidate_place_id": null,
+      "title_zh": "洪崖洞民俗风貌区：十一层巴渝吊脚楼与千年洪崖门",
+      "title_en": "Hongyadong: 11-Story Bayu Stilt-House Spectacle",
+      "summary_zh": "仰望依崖叠建十一层、一楼与十一楼皆直通大马路的巴渝吊脚楼群，溯源明代“九开八闭”洪崖古门与崖壁飞瀑掌故。",
+      "summary_en": "Stand beneath the glowing 11-story Bayu stilt-house complex at ancient Hongya Gate, where both Floor 1 and Floor 11 open onto major city avenues.",
+      "coordinates": {
+        "lat": 29.56478,
+        "lng": 106.574223,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q32171478"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "站在嘉陵江滨江路洪崖洞一楼马路对面安全人行观景区，仰望十一层金碧辉煌的巴渝吊脚楼悬崖立面收听。",
+      "walking_cue_en": "Cross safely to the riverside sidewalk across Jialing Binjiang Road facing Floor 1 of Hongyadong, tilting your head way back to take in all eleven cantilevered stories.",
+      "script_en": "Tilt your chin all the way back and behold the glowing cliffside fantasy that put Chongqing on every traveler's bucket list: Hongyadong! Rising eleven staggering stories straight up a sheer seventy-five-meter cliff overlooking the Jialing River, its layered timber-style balconies, upturned dark-tiled roofs, and cascading golden illumination often remind international visitors of the magical bathhouse in Hayao Miyazaki's Spirited Away—even though its soul is one hundred percent homegrown Bayu heritage. Long before modern lights flickered on in 2006, this cliffside cavern bore the name Hongya Gate—one of old Chongqing's famous seventeen ancient city gates remembered in the local rhyme 'Nine Open, Eight Closed.' A natural waterfall once tumbled over the rock ledge here, earning the poetic Qing-dynasty scenic title 'Hongya Dripping Green,' while generations of boatmen and merchants built ingenious wooden diaojiaolou—cantilevered stilt houses braced by angled timber struts gripping bare cliff rock to win precious living space above seasonal floods. Today's eleven-story cultural complex translates that centuries-old vernacular brilliance into modern steel and concrete—and delivers Chongqing's ultimate architectural punchline: you are standing right now on Floor One beside riverside Jialing Binjiang Road, yet if you ride inside up to Floor Eleven and walk straight out the back door onto Cangbai Road, you step directly onto another bustling city highway! A quick insider tip: Hongyadong's exterior lights typically switch on around dusk and turn off late evening (seasonal schedules vary), and entry to the complex is completely free—never pay street touts claiming 'fast-track tickets.' Next, let's head up onto the pedestrian deck of Qiansimen Bridge for the supreme postcard panorama.",
+      "script_zh": "把头高高仰起，眼前这座拔地而起、层叠悬挑在七十五米陡崖之上的十一层金色殿宇群，便是让重庆火遍全球的超级名片——洪崖洞民俗风貌区。每当夜幕降临、灯火齐明，飞檐翘角与温暖金光倒映在嘉陵江面，令无数海外旅人惊叹宛如宫崎骏电影《千与千寻》的奇幻汤屋，其实它的建筑基因源自地地道道的巴渝古老智慧。早在二零零六年现今风貌区落成之前，这里便是重庆明清“九开八闭”十七座古城门之一的洪崖门旧址，清代更因崖壁悬泉滴翠获誉巴渝十二景之“洪崖滴翠”。千百年来，船工与商贩在寸土寸金的江畔陡坡发明了依山就势、斜木撑空的“吊脚楼”，既防江水涨落又通风防潮。今天的洪崖洞将这种传统营造放大至十一层立体奇观，更成就重庆最经典的段子：此刻你正站在临江滨江路的一楼平街，若乘电梯升至十一楼沧白路推门而出，迎接你的依然是车水马龙的大马路！贴心提醒：洪崖洞民俗风貌区为免费开放公共景区，千万不要轻信街边兜售所谓“快速通道票”的陌生人。接着走上千厮门大桥人行道，收割全网最震撼的跨江全景。",
+      "insider_fact_or_story_en": "Built at the site of ancient Hongya Gate (one of old Chongqing's 'Nine Open, Eight Closed' city gates), Hongyadong's 11-story stilt complex opens onto major city avenues at BOTH Floor 1 and Floor 11—and entry is completely free.",
+      "family_kid_hook_en": "Ask kids to count all eleven glowing roof layers stacked up the cliff like a magical wooden castle—and try figuring out how cars can drive right past BOTH the very bottom floor AND the very top floor!",
+      "photo_spot_tip_en": "Avoid standing right under the Floor 1 awning; cross safely to the opposite riverside pavement—or walk halfway across Qiansimen Bridge above—to capture all eleven glowing stories cleanly.",
+      "applicability": {
+        "who": "All Chongqing visitors, architecture buffs, and night-photography travelers",
+        "when": "Exterior illumination typically begins around 19:00-20:00 (later in summer, earlier in winter) and turns off around 23:00; verify seasonal municipal lighting notices",
+        "conditions": [
+          "Hongyadong Folk Custom Area is completely free to enter; no official 'fast-track' ticket exists",
+          "During major holidays, pedestrian access follows one-way municipal crowd management"
+        ],
+        "limitations": [
+          "Audio guide only; beware of unofficial street touts offering paid 'shortcut' entries or photo-spot fees",
+          "Internal elevators experience long queues after dusk—use Daijiaxiang Cliffside Trail instead to climb or descend smoothly"
+        ]
+      },
+      "official_sources": [
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982330.html",
+        "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
+        "https://www.cq.gov.cn/ywdt/bmts/202407/t20240726_13434309.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982330.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Chongqing Government attraction guide to Hongyadong Folk Custom Area and its 11-story Bayu diaojiaolou cliffside architecture."
+        },
+        {
+          "url": "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
+          "publisher": "Yuzhong District Culture and Tourism Commission",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District A-level scenic area directory covering Hongyadong, People's Auditorium, and heritage sites."
+        },
+        {
+          "url": "https://www.cq.gov.cn/ywdt/bmts/202407/t20240726_13434309.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal notice confirming reservation-free public access across major Chongqing urban attractions and riverfront viewpoints."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.yuzhong_8d.09_qiansimen_bridge",
+      "waypoint_id": "wp_cq_8d_09",
+      "tour_id": "tour_cq_yuzhong_8d",
+      "domain": "audio_guides",
+      "subtopic": "qiansimen_cable_stayed_bridge_nightscape",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 9,
+      "place_id": null,
+      "candidate_place_id": "pl_cq_qiansimen",
+      "title_zh": "千厮门嘉陵江大桥：跨江斜拉与“封桥宠粉”夜景传奇",
+      "title_en": "Qiansimen Bridge: Dual-Deck Cables & Golden Nightscape",
+      "summary_zh": "漫步 2015 年通车的单塔单索面公轨两用斜拉桥，俯瞰洪崖洞流光溢彩与江北嘴大剧院，聆听重庆节假日“封桥宠粉”佳话。",
+      "summary_en": "Walk across the 2015 single-pylon cable-stayed dual-deck Qiansimen Bridge for Chongqing's ultimate aerial view of illuminated Hongyadong and Jiangbeizui.",
+      "coordinates": {
+        "lat": 29.568618,
+        "lng": 106.575051,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10904903"
+      },
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 116,
+      "walking_cue_zh": "从洪崖洞十一层沧白路一侧踏上千厮门嘉陵江大桥人行步道，行至桥面中段靠洪崖洞一侧栏杆安全驻足收听。",
+      "walking_cue_en": "Walk from Cangbai Road (Hongyadong Floor 11 level) onto the wide southern pedestrian sidewalk of Qiansimen Jialing River Bridge, pausing near mid-span overlooking the glowing cliffs.",
+      "script_en": "Step out onto the breezy pedestrian deck of Qiansimen Jialing River Bridge, feel the faint hum beneath your boots as Rail Transit Line Six glides silently along the lower deck directly underneath the roadway, and soak in one of East Asia's grandest urban panoramas! Completed in 2015 together with its twin Dongshuimen Bridge across the Yangtze—forming Chongqing's celebrated 'Twin River Bridges'—Qiansimen takes its historic name from ancient Qiansi Gate, an old waterfront gate whose silk-and-grain trade blessed Chongqing for centuries. Look up at its dramatic architectural signature: a single soaring shuttle-shaped concrete pylon rising nearly two hundred meters above the Jialing River, fanning out crisp harp-like steel stay cables from a single central plane so views stay gloriously open on both sides. Swing your eyes southwest: from this elevated mid-river angle, the entire eleven-story golden cascade of Hongyadong reflects cleanly in the dark water beneath the dense neon towers of Jiefangbei. Now pivot north across the water to Jiangbeizui: the futuristic green crystalline shells belong to Chongqing Grand Theatre, flanked by the glowing Chongqing Science and Technology Museum and skyscrapers rising like luminous organ pipes. This bridge also starred in one of modern China's warmest civic tourism stories: during National Day and Spring Festival holidays, when hundreds of thousands of visitors flock to photograph Hongyadong, Chongqing authorities famously halt vehicle traffic across Qiansimen Bridge during evening peak hours—turning an entire major river bridge into a safe, joyful sky-high pedestrian viewing terrace, earning the playful online nickname 'Chongqing's ultimate guest-spoiling move'! From the bridge's south approach, stroll ten minutes east along the riverside toward the dramatic prow of Yuzhong Peninsula at Chaotianmen.",
+      "script_zh": "从沧白路踏上千厮门嘉陵江大桥宽阔的人行步道，脚下正隐隐传来轨道交通六号线列车穿行双层桥腹的低沉震动，眼前瞬间铺开全东亚最震撼的跨江夜画！这座二零一五年通车的公轨两用斜拉桥与长江上的东水门大桥合称“两江大桥”，名字承袭自重庆明清古城门之一的千厮门——昔日这里正是粮食与丝绸云集的繁忙商埠。抬头仰望桥塔，高达近两百米的独创“天梭形”单塔单索面斜拉设计如织布梭般凌空矗立，让大桥两侧几乎没有立柱遮挡视野。向左下方回望，十一层金光璀璨的洪崖洞倒映在嘉陵江柔波之中，与背后解放碑摩天霓虹交相辉映；向右前方望向江北嘴，璀璨如翡翠船帆的重庆大剧院与科技馆静静守望江岸。这座大桥还缔造了中国城市治理最暖心的文旅佳话：每逢国庆、春节等黄金周夜游高峰，重庆交管部门常常贴心实施临时交通管制，把整座跨江大桥的宽阔车行道腾给游人安全漫步拍照，被全国网友盛赞为重庆独一无二的“封桥宠粉”！欣赏完跨江华彩，从南桥头沿江向东步行约十分钟，奔赴两江汇流的朝天门收官。",
+      "insider_fact_or_story_en": "Built as a dual-deck road-and-rail bridge carrying CRT Line 6 underneath traffic, Qiansimen Bridge became famous across China for Chongqing's holiday 'bridge closures for pedestrians,' letting crowds safely photograph Hongyadong from mid-span.",
+      "family_kid_hook_en": "Have kids listen and feel gently through the soles of their shoes—can they tell when a hidden Line 6 metro train rumbles right underneath the cars on this double-decker bridge?",
+      "photo_spot_tip_en": "Walk roughly one-third of the way across the bridge on the upstream (west) sidewalk to align Hongyadong's glowing cliffside pyramid neatly with the curving riverside promenade.",
+      "applicability": {
+        "who": "All Chongqing visitors, bridge engineering enthusiasts, and nightscape photographers",
+        "when": "Open 24 hours; dusk through 22:30 captures both Hongyadong and Jiangbeizui illuminated",
+        "conditions": [
+          "Completely free pedestrian sidewalks on both sides of the bridge deck",
+          "Watch official Chongqing traffic alerts on major holidays when the full roadway opens to pedestrians"
+        ],
+        "limitations": [
+          "Breezy high above the river—keep firm grip on phones and lenses when photographing over railings",
+          "Audio guide only; never step into active vehicle lanes outside official pedestrian-only closures"
+        ]
+      },
+      "official_sources": [
+        "https://whlyw.cq.gov.cn/zjwl/yzq/",
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982330.html",
+        "https://www.ichongqing.info/"
+      ],
+      "sources": [
+        {
+          "url": "https://whlyw.cq.gov.cn/zjwl/yzq/",
+          "publisher": "Chongqing Municipal Commission of Culture and Tourism Development",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District tourism highlight portal covering Jiefangbei, Kuixinglou, Qiansimen Bridge, and Chaotianmen."
+        },
+        {
+          "url": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982330.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Chongqing Government attraction guide to Hongyadong Folk Custom Area and its 11-story Bayu diaojiaolou cliffside architecture."
+        },
+        {
+          "url": "https://www.ichongqing.info/",
+          "publisher": "iChongqing (Chongqing International Communication Center)",
+          "tier": "S2",
+          "excerpt": "Official Chongqing international media portal highlighting Yuzhong 8D landmarks, Liziba Station, and Testbed 2."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.yuzhong_8d.10_chaotianmen_raffles_city",
+      "waypoint_id": "wp_cq_8d_10",
+      "tour_id": "tour_cq_yuzhong_8d",
+      "domain": "audio_guides",
+      "subtopic": "chaotianmen_two_rivers_raffles_city",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 10,
+      "place_id": "pl_cq_raffles_chongqing_shops",
+      "candidate_place_id": "pl_cq_chaotianmen",
+      "title_zh": "朝天门两江汇流与来福士“横向摩天楼”",
+      "title_en": "Chaotianmen Confluence & Raffles City Horizontal Skyscraper",
+      "summary_zh": "立于渝中半岛船头般的朝天门两江交汇处，观赏翡翠嘉陵江与金黄长江相融的“鸳鸯锅”奇观，仰望萨夫迪设计的“朝天扬帆”横向水晶连廊。",
+      "summary_en": "Conclude at Yuzhong Peninsula's ship-prow tip where emerald Jialing meets ochre Yangtze beneath Moshe Safdie's eight sail-shaped towers and 300-meter horizontal skybridge.",
+      "coordinates": {
+        "lat": 29.568222,
+        "lng": 106.58375,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q55908607"
+      },
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "抵达渝中半岛最东端朝天门广场与重庆来福士临江观景露台，面向长江与嘉陵江交汇水面及八座帆形塔楼收听终章。",
+      "walking_cue_en": "Stand at the prow-like waterfront terrace of Chaotianmen beneath the curving glass sails of Raffles City Chongqing, gazing out where the Jialing and Yangtze rivers merge.",
+      "script_en": "You have reached the dramatic bow of the giant stone ship that is Yuzhong Peninsula—Chaotianmen, literally 'Gate Facing Heaven,' named centuries ago because imperial envoys carrying edicts from the emperor docked their riverboats right on these stone steps! Look directly out over the swirling water confluence: flowing in from the left comes the Jialing River, often clear and jade-green; sweeping in from the right surges the mighty Yangtze River, frequently carrying rich golden-ochre highland silt. Especially after summer rains, the two currents refuse to mix right away, drawing a crisp two-tone dividing line straight down midstream—which witty Chongqing locals instantly nicknamed 'the Natural Mandarin Duck Hotpot'! Now turn around and tilt your gaze straight up at the jaw-dropping silhouette towering behind this historic harbor: Raffles City Chongqing, designed by globally celebrated architect Moshe Safdie—the visionary behind Singapore's Marina Bay Sands—and opened in 2019. Drawing inspiration from Chongqing's proud heritage as an inland shipping powerhouse, Safdie curved eight slender glass skyscrapers forward like giant billowing sails catching the Yangtze wind—and crowned four of them two hundred fifty meters up with 'The Crystal,' a stunning three-hundred-meter-long horizontal enclosed skybridge holding gardens, pools, and observation walkways! Take a deep breath of river air as glowing cruise boats glide past the confluence toward the Three Gorges far downstream. From Jiefangbei's wartime tower down Shibati's stairs, past Song-dynasty cliffs, Floor Twenty-Two bridges, and glowing eleven-story Hongyadong, you have mastered Chongqing's eight-D magic. Thank you for walking the Mountain City with Go2China!",
+      "script_zh": "你已抵达渝中半岛形如巨轮船头的最东端——朝天门。自古这里是重庆最重要的水路门户，因昔日接迎京城圣旨的钦差官船总在此泊岸登阶，故得名“朝天门”。放眼望向眼前奔腾交汇的辽阔水面：左手边流来的是常呈翡翠碧绿的嘉陵江，右手边涌来的是携带着上游金黄泥沙的滚滚长江，尤其夏秋汛期两江相遇时清浊分明、泾渭立判，被幽默爱吃的重庆人趣称为大自然的“天然鸳鸯锅”！现在转身抬头仰望背后直插云霄的现代建筑奇观——由新加坡滨海湾金沙建筑师摩西·萨夫迪操刀、二零一九年落成的重庆来福士。建筑群以致敬千年航运基因的“朝天扬帆”为意象，八座微微前倾的弧面玻璃塔楼宛如蓄势破浪的巨型风帆，在两百五十米高空之上，更以一座长达三百米的“水晶连廊”横向贯通四座塔顶，构筑出震撼全球的空中横向摩天楼。深吸一口带着江水气息的晚风，看璀璨两江游船缓缓划过灯影驶向三峡方向。从解放碑的百年时钟走过十八梯、罗汉寺、二十二楼魁星楼与金色洪崖洞，你已亲脚破解了重庆八维山城的立体密码。感谢与 Go2China 同行魔幻山城！",
+      "insider_fact_or_story_en": "At Chaotianmen—where imperial river envoys once docked—the emerald Jialing and silt-rich Yangtze create a two-tone 'Mandarin Duck Hotpot' boundary right below Moshe Safdie's 300-meter skybridge perched 250 meters overhead.",
+      "family_kid_hook_en": "Challenge kids to look closely at the swirling river water where the two giant rivers crash together—can they spot a color difference between green Jialing water on the left and golden Yangtze water on the right?",
+      "photo_spot_tip_en": "Walk out toward the lower riverfront plaza steps—or view from Nanbin Road across the river—to capture all eight curving glass sail towers unified by the glowing horizontal skybridge overhead.",
+      "applicability": {
+        "who": "All Chongqing visitors, river-confluence sightseers, and modern engineering fans",
+        "when": "Daylight shows the dramatic two-tone river color contrast best; evenings showcase illuminated cruise boats and skyline reflections",
+        "conditions": [
+          "Chaotianmen waterfront plazas and mall public levels are free; CRT Line 1 Chaotianmen Station sits directly beneath Raffles City",
+          "Optional Exploration Deck atop The Crystal skybridge requires a separate official paid ticket"
+        ],
+        "limitations": [
+          "Audio guide only; skybridge admission and Two Rivers Night Cruise tickets are NOT included",
+          "High summer river levels occasionally submerge the lowest stone wharf steps—stay behind official safety barriers"
+        ]
+      },
+      "official_sources": [
+        "https://www.capitaland.com/cn/zh/find-a-property/global-property-listing/retail/raffles-city-chongqi.html",
+        "https://whlyw.cq.gov.cn/zjwl/yzq/",
+        "https://www.ichongqing.info/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.capitaland.com/cn/zh/find-a-property/global-property-listing/retail/raffles-city-chongqi.html",
+          "publisher": "CapitaLand Raffles City Chongqing",
+          "tier": "S1",
+          "excerpt": "Official architectural overview of Raffles City Chongqing at Chaotianmen confluence and its 300-meter horizontal skybridge."
+        },
+        {
+          "url": "https://whlyw.cq.gov.cn/zjwl/yzq/",
+          "publisher": "Chongqing Municipal Commission of Culture and Tourism Development",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District tourism highlight portal covering Jiefangbei, Kuixinglou, Qiansimen Bridge, and Chaotianmen."
+        },
+        {
+          "url": "https://www.ichongqing.info/",
+          "publisher": "iChongqing (Chongqing International Communication Center)",
+          "tier": "S2",
+          "excerpt": "Official Chongqing international media portal highlighting Yuzhong 8D landmarks, Liziba Station, and Testbed 2."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.liziba_eling.01_liziba_viewing_platform",
+      "waypoint_id": "wp_cq_le_01",
+      "tour_id": "tour_cq_liziba_eling",
+      "domain": "audio_guides",
+      "subtopic": "liziba_monorail_through_building_truth",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 1,
+      "place_id": "pl_cq_liziba",
+      "candidate_place_id": null,
+      "title_zh": "李子坝观景平台：轨道二号线“穿楼而过”的工程真相",
+      "title_en": "Liziba Viewing Platform: Truth Behind the Train-Through-Building",
+      "summary_zh": "立于 2018 年落成的专用观景平台，仰望单轨二号线丝滑吞入十九层商住楼六至八楼，揭晓“轨楼同步设计、二十厘米减震缝”的工程硬核真相。",
+      "summary_en": "Watch CRT Line 2 monorail glide straight through a 19-story residential tower and uncover the real engineering behind its simultaneous design and 20-cm isolation gap.",
+      "coordinates": {
+        "lat": 29.55555,
+        "lng": 106.53382,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q11095941"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 116,
+      "walking_cue_zh": "站在嘉陵新路北侧专为游人修建的李子坝轻轨穿楼观景平台，举头正对十九层商住楼中段敞开的巨大单轨洞口收听。",
+      "walking_cue_en": "Stand safely inside the dedicated Liziba Monorail Viewing Platform across Jialing New Road, looking up at the dark rectangular portal piercing floors six through eight of the nineteen-story apartment tower.",
+      "script_en": "Wait just two minutes, listen for a soft electric whirr gliding along the concrete guidebeam above the banyan trees—and watch a four-car straddle monorail train vanish effortlessly right into the belly of a nineteen-story residential apartment building! Welcome to Liziba Station on Chongqing Rail Transit Line Two, opened in 2005 as part of China's very first straddle-type monorail line and celebrated globally as the ultimate symbol of Chongqing's fearless engineering. Every traveler who stands on this dedicated viewing platform—built specially by the municipal government in 2018 so visitors could photograph trains safely off the roadway—immediately asks the same viral question: 'Wait, which came first, the apartment building or the railway?' Prepare to surprise your friends back home: NEITHER came first! Back in 1998, when planners realized Line Two had to thread a razor-thin wedge of land between sheer mountain rock and the Jialing River at the exact spot earmarked for a commercial-residential complex, Chongqing University architect Ye Tianyi's team pulled off a stroke of genius—designing the building and the rail station SIMULTANEOUSLY as a single integrated project! Even smarter: the station and the apartments do NOT even share structural columns. Six independent bridge piers carry the concrete rail beam right through the sixth to eighth floors, separated from the surrounding residential structure by an intentional twenty-centimeter seismic and vibration gap! Combined with quiet inflatable rubber tires instead of screeching steel wheels, interior noise inside the upstairs apartments stays roughly sixty decibels—about as loud as a running kitchen dishwasher. Ready to ride or step inside the engineering miracle itself? Walk across the pedestrian crosswalk into the station building right ahead.",
+      "script_zh": "静静等待两三分钟，当江畔绿荫上方传来一阵轻柔顺滑的电动嗡鸣，一列流线型跨座式单轨列车便会稳稳滑入对面十九层商住楼腹中！欢迎来到二零零五年开通的中国首条跨座式单轨——重庆轨道交通二号线李子坝站。站在这座市政府二零一八年专门修建的宽敞观景平台上，几乎每位世界各地的旅人都会抛出同一个灵魂拷问：“这里到底是先有楼，还是先有轻轨？”答案足以让你刷新朋友圈认知：既不是先有楼，也不是先有轨，而是“轨楼同步设计、同步施工”的杰作！一九九八年规划线路时，二号线恰好与商住楼选址在依山傍水的狭窄地段重叠，重庆大学叶天义教授团队大胆提出楼站一体方案。更硬核的是，轻轨桥梁与整栋住宅在结构上彻底脱开：六根独立桥墩直接托起轨道穿过六至八楼，与楼体之间严密留出二十厘米防震减噪安全空隙！加上跨座式单轨采用低噪音充气橡胶轮胎而非铿锵钢轨，列车穿楼时楼上居民家中噪音仅约六十分贝，大致相当于一台运转中的洗碗机。看够了穿楼奇观，过斑马线走进大楼内部，近距离揭开单轨爬坡密码。",
+      "insider_fact_or_story_en": "Neither the apartment tower nor Liziba Station came first: designed simultaneously by Chongqing University architect Ye Tianyi's team, the rail piers pass through floors 6-8 completely decoupled from the building by a 20-cm isolation gap.",
+      "family_kid_hook_en": "Get cameras ready as a train approaches—try the playful perspective trick of standing far back with your mouth wide open so it looks like you are 'swallowing' a speeding monorail train!",
+      "photo_spot_tip_en": "Stand near the far western end of the dedicated viewing platform to capture the sweeping curved elevated guidebeam leading the monorail cleanly into the building's dark portal.",
+      "applicability": {
+        "who": "All Chongqing visitors, transit engineering enthusiasts, and families",
+        "when": "CRT Line 2 runs every few minutes from early morning until late evening; daylight best reveals the decoupled piers",
+        "conditions": [
+          "Dedicated Liziba Viewing Platform is completely free and separated safely from road traffic",
+          "Trains pass in both directions every 3 to 6 minutes throughout the day"
+        ],
+        "limitations": [
+          "Audio guide only; remain strictly inside the paved viewing platform and never step onto Jialing New Road traffic lanes",
+          "Platform gets busy mid-morning through mid-afternoon; morning before 09:30 is calmest"
+        ]
+      },
+      "official_sources": [
+        "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221005_11164443.html",
+        "https://www.cq.gov.cn/ywdt/bmts/201808/t20180822_8655009.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221005_11164443.html",
+          "publisher": "Yuzhong District People's Government, Chongqing",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District landmark profile of Liziba Monorail Station passing through a 19-story residential building."
+        },
+        {
+          "url": "https://www.cq.gov.cn/ywdt/bmts/201808/t20180822_8655009.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal release on the opening of the dedicated Liziba Monorail Viewing Platform along Jialing Riverbank."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.liziba_eling.02_inside_liziba_monorail",
+      "waypoint_id": "wp_cq_le_02",
+      "tour_id": "tour_cq_liziba_eling",
+      "domain": "audio_guides",
+      "subtopic": "straddle_monorail_hill_engineering",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 2,
+      "place_id": "pl_cq_liziba",
+      "candidate_place_id": null,
+      "title_zh": "李子坝站内部体验与跨座式单轨爬坡密码",
+      "title_en": "Inside Liziba Station: Straddle Monorail Engineering",
+      "summary_zh": "穿行于一至五楼商业、六至八楼车站、九至十九楼住宅的垂直共存空间，解码重庆选用跨座式橡胶单轨攻克陡坡急弯的交通智慧。",
+      "summary_en": "Step inside Liziba's layered retail-transit-residential stack to understand why Chongqing pioneered straddle-type rubber-tire monorails to conquer steep grades and tight curves.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "走进李子坝站一层文旅展陈空间或乘电梯至站厅层，观察列车骑跨在单根预应力混凝土轨道梁上的独特构造。",
+      "walking_cue_en": "Step inside the ground-level concourse or ride up toward Liziba Station's elevated platform lobby, looking closely at how the train straddles a single slender concrete beam.",
+      "script_en": "Step right inside the nineteen-story building you just photographed from across the street, and trace its extraordinary vertical sandwich: Floors One through Five hold commercial spaces and a small transit heritage exhibition; Floors Six through Eight form the airy, fully operational concourse and boarding platforms of Liziba Station; and directly overhead, Floors Nine through Nineteen house everyday Chongqing families cooking hotpot and hanging laundry on their balconies! Now pause and look closely at the track itself—notice something completely different from London, New York, or Beijing subways? There are NO twin steel rails! Instead, Chongqing Rail Transit Line Two is a straddle-type monorail—the first ever built in mainland China, developed in technical partnership with Hitachi before China mastered full domestic production. Why did Chongqing embrace such an unusual transit system? Because standard steel-wheel subways struggle on slopes steeper than three or four percent and require wide, sweeping curves that simply do not fit along narrow sandstone cliffs hugging river bends. A straddle monorail literally hugs a single prestressed concrete beam with vertical load tires on top and horizontal guide wheels gripping both sides—giving it remarkable mountain-goat agility! It climbs brutal six-percent hill gradients effortlessly, slices through tight one-hundred-meter turning radii like a roller coaster along the cliff edge, costs far less to build than deep bedrock tunnels, and runs remarkably quietly past hillside homes. When you step back outside the building's western flank, walk just three minutes along the shaded riverfront to uncover Chongqing's dramatic wartime history at Liziba Anti-Japanese War Heritage Park.",
+      "script_zh": "走进你刚才仰望的十九层商住楼内部，亲身感受重庆最硬核的垂直空间“三明治”：一至五楼是热闹商铺与轨道交通文旅展示空间，六至八楼是宽敞通透的李子坝站站厅与乘车站台，九至十九楼则是日常阳台晒衣、火锅飘香的普通居民住宅，真正实现了现代交通与市民生活的立体共生。若搭乘扶梯看一眼轨道，你会发现它和北京、上海、伦敦地铁截然不同——脚下没有两条平行钢轨，而是一根修长厚实的预应力混凝土轨道梁！作为中国内地首条跨座式单轨线路，重庆二号线最初引入日立技术并逐步实现全链条国产化。为什么山城偏爱这种“骑在梁上跑”的独特列车？因为传统钢轮地铁爬坡能力有限、转弯半径大，很难在江崖夹缝的急弯陡坡间腾挪；而跨座式单轨用充气橡胶走行轮压顶、导向轮紧抱梁侧，宛如灵巧山羊——既能轻松征服千分之六十的陡坡，又能在半径仅百米的急弯间丝滑贴崖穿行，同时大幅降低开山掘洞造价、减少行车震动与噪音。走出大楼西侧，沿嘉陵江畔绿道步行三分钟，走进绿树掩映的李子坝抗战遗址公园。",
+      "insider_fact_or_story_en": "Chongqing selected straddle-type rubber-tire monorails for Line 2 because they effortlessly climb 6% mountain grades and navigate tight 100-meter cliffside curves where heavy steel-rail metros cannot easily squeeze.",
+      "family_kid_hook_en": "Explain to kids that instead of rolling on two metal rails like a normal train, this monorail grabs onto one giant concrete beam with rubber wheels on the top AND both sides—like a caterpillar hugging a tree branch!",
+      "photo_spot_tip_en": "If you ride one stop on Line 2 (for instance from Niujiaotuo into Liziba), stand right behind the front cab windshield for an unforgettable roller-coaster video entering the apartment tower.",
+      "applicability": {
+        "who": "Transit enthusiasts, engineering nerds, and curious independent travelers",
+        "when": "Station concourse open during daily CRT Line 2 operating hours",
+        "conditions": [
+          "Ground-floor cultural display and station entrance halls are free; riding Line 2 requires standard official CRT transit fare via Alipay/WeChat transit code or station ticket machine",
+          "Elevator access connects street level cleanly to the elevated station hall"
+        ],
+        "limitations": [
+          "Audio guide only; CRT monorail fares are NOT included",
+          "Please keep clear of yellow platform safety lines and never block commuters tapping through fare gates"
+        ]
+      },
+      "official_sources": [
+        "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221005_11164443.html",
+        "https://www.cq.gov.cn/ywdt/bmts/201808/t20180822_8655009.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221005_11164443.html",
+          "publisher": "Yuzhong District People's Government, Chongqing",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District landmark profile of Liziba Monorail Station passing through a 19-story residential building."
+        },
+        {
+          "url": "https://www.cq.gov.cn/ywdt/bmts/201808/t20180822_8655009.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal release on the opening of the dedicated Liziba Monorail Viewing Platform along Jialing Riverbank."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.liziba_eling.03_liziba_war_heritage_park",
+      "waypoint_id": "wp_cq_le_03",
+      "tour_id": "tour_cq_liziba_eling",
+      "domain": "audio_guides",
+      "subtopic": "liziba_wartime_capital_villas_park",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 3,
+      "place_id": null,
+      "candidate_place_id": null,
+      "title_zh": "李子坝抗战遗址公园与嘉陵江畔陪都旧影",
+      "title_en": "Liziba Anti-Japanese War Heritage Park: Wartime Villas",
+      "summary_zh": "步入紧邻李子坝站的嘉陵江畔林荫公园，探访高公馆、交通银行旧址等陪都历史建筑群，重温 1937 至 1946 年雾都山城岁月。",
+      "summary_en": "Stroll just west of Liziba Station through serene riverside wartime-capital residences, exploring how Chongqing's misty cliffs sheltered China's finances, press, and leadership from 1937 to 1946.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 98,
+      "walking_cue_zh": "从李子坝站向西沿嘉陵江滨江步道步行三分钟，步入绿树葱郁的李子坝抗战遗址公园，在灰砖拱廊历史洋楼前收听。",
+      "walking_cue_en": "Walk three minutes west of Liziba Station along the shaded riverside path into Liziba Anti-Japanese War Heritage Park, pausing beside the restored gray-brick Republican-era hillside villas.",
+      "script_en": "Walk barely three hundred meters west of the camera crowds at Liziba Station, and the clamor vanishes instantly into tranquil riverside gardens dappled with banyan shade. Welcome to Liziba Anti-Japanese War Heritage Park—a quiet open-air architectural museum honoring one of Chongqing's most heroic historical chapters. Between late 1937 and 1946, when coastal cities fell during World War Two, Chongqing became China's wartime provisional capital—sheltering ministries, universities, newspapers, banks, and millions of displaced citizens behind the formidable natural shield of Sichuan's mountain passes and winter fog. Stroll gently along the stone terraces and admire five distinct clusters of Republican-era villas preserved here—most notably the stately gray-brick Gao Residence, the historic Bank of Communications wartime branch site, and residences tied to wartime finance, military command, and journalism. Notice their fascinating hybrid architecture: thick local sandstone bases anchored into steep slopes, traditional pitched Chinese tile roofs, and sober Western arched verandahs—designed pragmatically during austerity yet carrying quiet dignity. Beneath these very cliffs, residents blasted deep stone air-raid shelters where printers kept setting type, bankers balanced national reserves, and schoolchildren studied by flickering oil lamps whenever sirens wailed across the Jialing River. That resilience explains why Chongqing's motto of endurance runs so deep beneath today's glittering cyberpunk skyline. Leave this peaceful riverside garden heading gently uphill toward the ancient cliff pass of Fotuguan, where monorail trains skim right through fragrant hillside blossoms.",
+      "script_zh": "从游人举着手机仰拍的李子坝观景台向西步行不过三百米，热闹喧嚣骤然退去，嘉陵江畔的青翠古树与静谧花园温柔环抱四周。这里便是李子坝抗战遗址公园，一座露天保存的民国陪都建筑史诗。一九三七年末至一九四六年，重庆作为抗日战争时期中国的战时首都，凭借巍峨群山与冬日浓雾构筑起天然大后方屏障，汇聚了全国内迁的政府机关、银行、报馆、高校与数百万流离民众。缓步走过修葺整洁的石砌台地，公园内完整保育着高公馆、交通银行旧址、刘湘公馆及抗战金库遗址等五组代表性陪都历史建筑。细细欣赏它们的独特建筑风貌：厚重本地条石基座稳稳嵌入陡坡，上方融合传统中式青瓦坡顶与民国西式砖砌拱廊，在战时物资紧缺的年代里透出质朴庄重与从容气度。当年每逢空袭警报长鸣，银行职员、印刷报人与学童便躲入崖壁深处的防空洞，在摇曳油灯光下坚守金融运转与文化薪火。正因拥有这份深植岩骨的不屈记忆，今日璀璨的赛博山城才更显厚重。离开静谧江畔，沿着半山绿道缓缓上攀，去邂逅佛图关绝壁与“开往春天的列车”。",
+      "insider_fact_or_story_en": "Steps west of busy Liziba Station, this peaceful riverside park preserves five clusters of 1937-1946 wartime-capital villas—including the Gao Residence and wartime Bank of Communications complex—anchored above cliffside air-raid shelters.",
+      "family_kid_hook_en": "Look at the quiet gray-brick arched houses tucked beside the river and ask kids to imagine students doing homework by lantern light inside rocky mountain caves whenever wartime airplanes flew overhead!",
+      "photo_spot_tip_en": "Frame the arched gray-brick galleries of the restored Republican villas beneath overarching green banyan limbs with the gleaming Line 2 monorail beam curving subtly in the background.",
+      "applicability": {
+        "who": "Modern Chinese history enthusiasts, architecture walkers, and travelers seeking peaceful shade near Liziba",
+        "when": "Daylight hours for touring the outdoor park grounds and historic building exteriors",
+        "conditions": [
+          "Completely free open riverside park just a 3-minute level walk west of Liziba Station",
+          "Shaded stone benches and waterfront breezes make it an ideal pause before climbing uphill"
+        ],
+        "limitations": [
+          "Audio guide only; select restored historic villas operate independently as cultural spaces or teahouses",
+          "Steep stone steps begin just south of the park if walking uphill toward Fotuguan"
+        ]
+      },
+      "official_sources": [
+        "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html",
+        "https://www.cqyz.gov.cn/bm_229/dcygwh/zwxx_97154/dt/202105/t20210506_9245989.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official report linking Fotuguan, Eling, and Liziba along Chongqing's scenic Half-Mountain Cliff Trails."
+        },
+        {
+          "url": "https://www.cqyz.gov.cn/bm_229/dcygwh/zwxx_97154/dt/202105/t20210506_9245989.html",
+          "publisher": "Yuzhong District People's Government, Chongqing",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District engineering report on the pedestrian cliffside trail linking Liziba Monorail Station up to Eling and Testbed 2."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.liziba_eling.04_fotuguan_cliff_trail",
+      "waypoint_id": "wp_cq_le_04",
+      "tour_id": "tour_cq_liziba_eling",
+      "domain": "audio_guides",
+      "subtopic": "fotuguan_ancient_pass_train_to_spring",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 4,
+      "place_id": "pl_cq_fotuguan",
+      "candidate_place_id": null,
+      "title_zh": "佛图关半山崖线步道与“开往春天的列车”",
+      "title_en": "Fotuguan Cliffside Trail & 'Train to Spring' Curve",
+      "summary_zh": "走上守卫渝中半岛陆路咽喉的古关隘半山崖线，细品摩崖题刻与李商隐巴山夜雨文脉，俯瞰单轨二号线穿行漫山花海与绿林。",
+      "summary_en": "Climb Chongqing's scenic Half-Mountain Cliff Trail around ancient Fotuguan Pass (388m), watching CRT Line 2 glide through hillside plum blossoms directly below your feet.",
+      "coordinates": {
+        "lat": 29.55071,
+        "lng": 106.52521,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q118323701"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 98,
+      "walking_cue_zh": "可乘轨道二号线至佛图关站 B 口或自半山崖线步道登临佛图关公园崖壁观景台，俯瞰下方单轨二号线大弯道收听。",
+      "walking_cue_en": "Reach Fotuguan Park along the Half-Mountain Cliff Trail (or exit CRT Line 2 Fotuguan Station Exit B), pausing on the elevated cliff walkway right above the sweeping monorail curve.",
+      "script_en": "Pause along the stone balustrade of Chongqing's acclaimed Half-Mountain Cliff Trail and let your eyes follow the sweeping concrete ribbon of Rail Transit Line Two gliding straight through the lush forested mountainside directly beneath your feet! Every February and March, when hundreds of hillside pink beauty-plum trees burst into cloud-like bloom right along this bend, photographers from across China flock to this exact cliff to capture Chongqing's poetic internet sensation: 'the Train Heading to Spring.' Even outside blossom season, emerald bamboo and subtropical greenery frame the bright monorail cars so vividly it feels like riding through a Miyazaki forest. Yet this elevated ridge—rising nearly three hundred eighty-eight meters above sea level—was strategically vital more than a thousand years before trains existed. You are standing at Fotuguan, ancient 'Buddha Map Pass,' the sole narrow land neck connecting Yuzhong Peninsula to the western hills! Surrounded on three sides by steep cliffs above both rivers, any army marching toward old Chongqing had to squeeze through this rocky choke point—which explains why ancient military commanders fortified its gates and why Tang-dynasty poet Li Shangyin's immortal verses about 'Night Rain in Bashan' resonate across these misty stones. Notice the weathered Song- and Ming-dynasty cliff carvings tucked along the historic stone path as you stroll gently east along the flat ridge toward Eling Park—one of the easiest, greenest sky-high walks in all of Chongqing.",
+      "script_zh": "靠在重庆半山崖线步道的石护栏旁向下俯瞰，你会瞬间爱上这座山城最富诗意的一幅动态画面：轨道交通二号线单轨列车正沿着优雅的混凝土弧线，悄无声息地从脚下繁茂山林间穿行而过！每年二三月份，山坡上成百上千株美人梅竞相怒放成一片绵延粉色花海，明快的单轨列车宛如穿行在漫天花雾之间，被海内外无数摄影师与旅人深情称作“开往春天的列车”；即便在盛夏与深秋，苍翠竹林与层叠浓荫同样把单轨勾勒得如宫崎骏动漫梦境般灵动清新。但远在轨道诞生的一千多年前，海拔近三百八十八米的佛图关早已是“一夫当关、万夫莫开”的兵家必争险隘——它牢牢扼守渝中半岛连接陆地的唯一狭窄咽喉，三面悬崖峭壁俯瞰长江与嘉陵江，古称“浮图关”，历代皆重兵把守。沿古朴石阶山道仔细搜寻，崖壁间至今留存着宋明历代摩崖石刻与古关遗韵，令人不禁遥想晚唐诗人李商隐笔下“何当共剪西窗烛，却话巴山夜雨时”的千古柔情。沿着修葺平坦的半山崖线步道向东悠闲漫步，绿荫清风相伴，十来分钟便直抵清末名园鹅岭公园。",
+      "insider_fact_or_story_en": "Guarding the sole narrow land neck of Yuzhong Peninsula at 388 meters elevation, ancient Fotuguan Pass now hosts Chongqing's celebrated 'Train to Spring' curve where Line 2 glides through hillside plum blossoms.",
+      "family_kid_hook_en": "Wait two minutes on the cliff path overlooking the curved concrete rail track—let kids count down 'three, two, one!' as a sleek monorail curves right beneath the treetops below!",
+      "photo_spot_tip_en": "Stand along the elevated Half-Mountain Cliff Walkway just east of Fotuguan Station looking west along the sweeping curve so the approaching train emerges directly out of lush foliage (or pink blossoms in Feb-Mar).",
+      "applicability": {
+        "who": "Nature-in-the-city walkers, rail photographers, and families",
+        "when": "Year-round greenery; mid-February to early March is peak pink plum-blossom season",
+        "conditions": [
+          "Completely free public cliffside park and paved Half-Mountain Cliff Trail",
+          "Taking CRT Line 2 one stop from Liziba to Fotuguan Station Exit B avoids the steep climb from the river"
+        ],
+        "limitations": [
+          "Audio guide only; remain strictly behind cliff trail railings and never climb onto rail easements or flowerbeds",
+          "Peak blossom weekends bring enthusiastic crowds along the viewing walkway"
+        ]
+      },
+      "official_sources": [
+        "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html",
+        "https://zfcxjw.cq.gov.cn/zwxx_166/zwyw/202511/t20251112_15158397.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official report linking Fotuguan, Eling, and Liziba along Chongqing's scenic Half-Mountain Cliff Trails."
+        },
+        {
+          "url": "https://zfcxjw.cq.gov.cn/zwxx_166/zwyw/202511/t20251112_15158397.html",
+          "publisher": "Chongqing Municipal Commission of Housing and Urban-Rural Development",
+          "tier": "S1",
+          "excerpt": "Official municipal infrastructure update covering Fotuguan Park cliffside trails and urban hillside transit integration."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.liziba_eling.05_eling_park_liyuan",
+      "waypoint_id": "wp_cq_le_05",
+      "tour_id": "tour_cq_liziba_eling",
+      "domain": "audio_guides",
+      "subtopic": "eling_park_1909_liyuan_private_garden",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 5,
+      "place_id": "pl_cq_eling_gongyuan",
+      "candidate_place_id": null,
+      "title_zh": "鹅岭公园与礼园：百年清末私家园林与陪都外交旧址",
+      "title_en": "Eling Park (1909 Liyuan): Late-Qing Hilltop Sanctuary",
+      "summary_zh": "漫步 1909 年重庆首座私家园林“礼园”，穿行绝壁绳桥石林与清雅亭榭，寻访抗战时期澳大利亚公使馆与土耳其大使馆旧址。",
+      "summary_en": "Wander Chongqing's earliest private landscaped garden—founded in 1909 as Liyuan atop Yuzhong's narrow 'Goose Neck'—featuring stone rope bridges and wartime diplomatic villas.",
+      "coordinates": {
+        "lat": 29.5497,
+        "lng": 106.5362,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10567057"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "自半山崖线步入鹅岭公园静谧园林，走过古朴绳桥与桐轩石亭，途经抗战外交使馆旧址石碑时开始收听。",
+      "walking_cue_en": "Enter leafy Eling Park along the hilltop ridge, strolling past the classical stone rope bridge, lotus ponds, and quiet wartime diplomatic villa markers.",
+      "script_en": "Step beneath the ancient camphor trees and weeping banyans of Eling Park, where morning tai chi masters sweep gracefully beside classical stone rockeries and lotus pools. Notice the playful geographic name: Eling means 'Goose Ridge'—historically called E'xiang, 'Goose Neck'—because right here Yuzhong Peninsula pinches to its narrowest waist, where the Yangtze and Jialing rivers curve closer together than anywhere else downtown! Founded in 1909 during the final years of the Qing Dynasty by Yunnan-born merchant and first Chongqing Chamber of Commerce president Li Yaoting, this hilltop sanctuary began life as Liyuan—Chongqing's very first private landscaped garden! Li spared no artistry, summoning skilled garden designers to carve winding cliff-edge stone trails, classical pavilions, and the iconic miniature stone suspension 'Rope Bridge' arching over tranquil water while framing breathtaking dual-river views on both flanks. Yet behind these poetic bamboo groves lies a chapter of international World War Two diplomacy: because Eling offered cool hilltop breezes and commanding vantage points during Chongqing's wartime-capital era, foreign embassies moved right into Liyuan's quiet stone villas! Look carefully as you stroll the garden paths and you will spot protected heritage villas that once served as the wartime Australian Legation and the Turkish Embassy—places where Allied diplomats watched river mists roll past while shaping twentieth-century Pacific history. Converted into a beloved free public park in 1958, Eling preserves old Chongqing's gentlest elegance. Now climb just two minutes up the gentle stone path to the crown jewel waiting at the very summit: Kansheng Tower.",
+      "script_zh": "穿过翠绿香樟与百年黄葛掩映的古朴园门，耳畔立刻响起晨练市民悠扬的太极配乐与清脆鸟鸣——欢迎步入重庆历史最悠久的清末私家园林：鹅岭公园。“鹅岭”古称“鹅项岭”，因狭长的渝中半岛在此处骤然收束成全城最窄的“鹅颈”，南北两侧奔腾的长江与嘉陵江在此贴得最近而得名。公园前身名为“礼园”，由云南富商、重庆首任商会会长李耀庭于清宣统元年（一九零九年）斥资兴建。园主巧借峻岭地势、引山水入园，请名匠精巧筑起莲池、艺卉园、桐轩以及横跨溪涧的标志性石刻“绳桥”，成就巴渝近代私家造园典范。更令人惊喜的是，这方清雅竹林间还藏着一段风云激荡的抗战国际外交史：陪都岁月里，因鹅岭地势清凉开阔、远眺两江视野绝佳，多国驻华外交机构先后入驻礼园内的石砌洋楼，漫步其间至今可见保育完好的原澳大利亚公使馆旧址与土耳其大使馆旧址，无声见证过二战东方战场的国际外交风云。一九五八年礼园正式辟为免费市民公园，细心留住老山城最温润的慢时光。再向前缓步攀登两分钟，登上最高处的七层瞰胜楼。",
+      "insider_fact_or_story_en": "Built in 1909 by merchant Li Yaoting as Liyuan—Chongqing's earliest private landscaped garden—Eling Park sits on Yuzhong's narrowest 'Goose Neck' and preserves wartime diplomatic sites including the former Australian Legation and Turkish Embassy.",
+      "family_kid_hook_en": "Walk across the charming antique stone 'Rope Bridge' over the garden pond and ask kids to imagine foreign ambassadors living inside these quiet hilltop villas during the 1940s!",
+      "photo_spot_tip_en": "Frame the classical curved tiled eaves of the garden pavilions alongside lush weeping bamboo, using morning sunlight filtering through giant camphor branches.",
+      "applicability": {
+        "who": "All Chongqing visitors, garden lovers, and wartime-history explorers",
+        "when": "Open daily; crisp mornings bring local tea drinkers and tai chi groups, while late afternoon sets up sunset panoramas",
+        "conditions": [
+          "Completely free public hilltop heritage park",
+          "Note: the separate adjacent Eling Skywalk undergoes routine weekly Monday maintenance closures per official municipal notice"
+        ],
+        "limitations": [
+          "Audio guide only; respect peaceful morning exercises and historic diplomatic villa markers",
+          "Check official municipal notices (cq.gov.cn) before planning to use the adjacent Eling Skywalk on Mondays"
+        ]
+      },
+      "official_sources": [
+        "https://admin.cq.gov.cn/ywdt/bmts/202512/t20251229_15276983.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html"
+      ],
+      "sources": [
+        {
+          "url": "https://admin.cq.gov.cn/ywdt/bmts/202512/t20251229_15276983.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal notice detailing Eling Park and Eling Skywalk visiting and routine maintenance schedules."
+        },
+        {
+          "url": "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official report linking Fotuguan, Eling, and Liziba along Chongqing's scenic Half-Mountain Cliff Trails."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.liziba_eling.06_kansheng_tower_panorama",
+      "waypoint_id": "wp_cq_le_06",
+      "tour_id": "tour_cq_liziba_eling",
+      "domain": "audio_guides",
+      "subtopic": "kansheng_tower_two_rivers_bridge_capital",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 6,
+      "place_id": "pl_cq_eling_gongyuan",
+      "candidate_place_id": null,
+      "title_zh": "瞰胜楼：360 度俯瞰两江四岸与“中国桥都”奇观",
+      "title_en": "Kansheng Tower: 360-Degree Two-Rivers & Bridge Panorama",
+      "summary_zh": "登临鹅岭之巅七层八角形观景名楼，南北同时俯瞰嘉陵江与长江双龙交汇，细数纵横江面的跨江大桥群如何成就“中国桥都”。",
+      "summary_en": "Ascend the seven-story octagonal Kansheng Tower crowning Eling Park for simultaneous 360-degree views of both the Yangtze and Jialing rivers and Chongqing's iconic bridges.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 101,
+      "walking_cue_zh": "登上鹅岭公园制高点七层八角重檐楼阁瞰胜楼顶层环廊，顺时针缓缓环顾长江、嘉陵江与九桥连珠全景收听。",
+      "walking_cue_en": "Climb to the open upper viewing gallery of seven-story octagonal Kansheng Tower atop Eling Park and turn a slow 360-degree circle overlooking both rivers simultaneously.",
+      "script_en": "Catch your breath as you step onto the breezy upper balustrade of Kansheng Tower—literally 'Tower Overlooking Victory'—a seven-story octagonal Chinese pavilion crowning the highest ridge of Eling Park at roughly three hundred eighty meters above sea level! Do a slow, unhurried full circle right here, because almost nowhere else in central Chongqing lets you witness the entire dramatic geography of Yuzhong Peninsula in a single glance. Look straight north: the graceful emerald ribbon curving past Li-zi-ba and curving east toward Jiangbeizui is the Jialing River. Now pivot one hundred eighty degrees south: the sweeping, broad golden-gray waterway rolling past towering South Bank hills is the mighty Yangtze River! Sitting right on the narrow rocky spine pinched between them, you can count bridge after astonishing bridge leaping across both canyons—arch bridges, cable-stayed bridges, suspension spans, and double-deck rail-and-road giants—immediately explaining why engineering associations honored Chongqing as 'the Bridge Capital of China,' with more than ten thousand bridges spanning its rivers, valleys, and multi-layer interchanges across the municipality! Wait until golden hour if your schedule allows: as warm amber sunlight slides behind the western hills, tens of thousands of hillside windows and sleek cross-river spans begin glittering simultaneously like a colossal three-dimensional galaxy unfolding on both banks. When you have soaked up every angle, descend the tower stairs and walk just five minutes along Eling Main Street straight into the creative brick alleyways of Testbed Two.",
+      "script_zh": "推开微风拂面的顶层廊门，站上雄踞鹅岭公园最高点、海拔约三百八十米的七层八角重檐观景名楼——瞰胜楼！请在这里不慌不忙地原地转足三百六十度，因为整个重庆中心城区几乎再无第二处免费高台，能让你在同一个瞬间将两江四岸的壮阔地理格局看得如此通透震撼。面朝北方，蜿蜒流过李子坝、奔向江北嘴的碧绿江水正是嘉陵江；转身一百八十度向南极目远眺，浩浩荡荡拍打南岸群山脚下的则是奔流万里的滚滚长江！立于两江夹持的狭窄山脊之上，你的视线轻易便能串起一座座凌空跨江飞虹：悬索桥、拱桥、斜拉桥与公轨两用巨桥纵横交织江面，瞬间令人信服重庆“中国桥都”的响亮美誉——全市跨越江河峡谷与立体立交的桥梁总数早已突破万座，数量与密度堪称世界桥梁史上的工程奇观！若恰逢日落黄昏，看夕阳熔金缓缓沉入群山背后，两江四岸万家灯火与跨江桥影次第亮起，宛如一幅铺展在天地间的三维璀璨星河。饱览全景后走下楼阁，沿鹅岭正街东行五分钟，走进昔日中央银行印钞厂蜕变而来的鹅岭贰厂。",
+      "insider_fact_or_story_en": "From the 7-story octagonal Kansheng Tower perched atop Yuzhong's narrowest ridge, visitors see both the Yangtze (south) and Jialing (north) rivers simultaneously—along with the towering spans earning Chongqing its 'Bridge Capital of China' title.",
+      "family_kid_hook_en": "Turn it into a sky-high counting game from the top balcony—how many giant bridges crossing BOTH the northern river and the southern river can kids count in sixty seconds?",
+      "photo_spot_tip_en": "Arrive thirty minutes before sunset on clear days; use a medium telephoto lens facing east along Yuzhong Peninsula to compress multiple glowing skyscrapers and cross-river bridges into one dramatic skyline shot.",
+      "applicability": {
+        "who": "Panoramic photographers, urban geography lovers, and all Chongqing travelers",
+        "when": "Daytime through evening (check posted tower opening hours at Eling Park; sunset and blue hour are peak times)",
+        "conditions": [
+          "Free entry inside Eling Park with sweeping 360-degree viewing decks",
+          "Five-minute flat ridge stroll east along Eling Main Street to Testbed 2"
+        ],
+        "limitations": [
+          "Climbing the seven-story octagonal pavilion requires using interior stairs",
+          "Audio guide only; hold phones and cameras securely in strong hilltop gusts"
+        ]
+      },
+      "official_sources": [
+        "https://admin.cq.gov.cn/ywdt/bmts/202512/t20251229_15276983.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html"
+      ],
+      "sources": [
+        {
+          "url": "https://admin.cq.gov.cn/ywdt/bmts/202512/t20251229_15276983.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal notice detailing Eling Park and Eling Skywalk visiting and routine maintenance schedules."
+        },
+        {
+          "url": "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official report linking Fotuguan, Eling, and Liziba along Chongqing's scenic Half-Mountain Cliff Trails."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.liziba_eling.07_testbed2_printing_factory",
+      "waypoint_id": "wp_cq_le_07",
+      "tour_id": "tour_cq_liziba_eling",
+      "domain": "audio_guides",
+      "subtopic": "testbed2_1937_central_bank_printing_works",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 7,
+      "place_id": "pl_cq_eling_erchang",
+      "candidate_place_id": null,
+      "title_zh": "鹅岭贰厂大门：民国中央银行印钞厂工业前世",
+      "title_en": "Testbed 2 Entrance: Former Central Bank Printing Works",
+      "summary_zh": "步入鹅岭正街 1 号红砖老厂门，揭秘这座文创潮流地标自 1937 年民国中央银行印钞厂到重庆印制二厂的八十年印艺沧桑。",
+      "summary_en": "Enter No. 1 Eling Main Street to uncover how this hip arts hub began in 1937-1941 as the Central Bank of China's wartime banknote printing factory before becoming Printing Plant No. 2.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "步入渝中区鹅岭正街 1 号鹅岭贰厂文创公园大门，停在裸露老红砖墙、粗粝水泥柱与工业厂房编号标牌之间收听。",
+      "walking_cue_en": "Walk through the brick gateway of Testbed 2 Arts Center at No. 1 Eling Main Street, pausing amid the weathered red-brick facades, steel trusses, and stenciled industrial workshop signs.",
+      "script_en": "Step past the bold industrial steel gateway at Number One Eling Main Street, and notice how the raw red brick, exposed concrete lintels, and lofty factory windows feel worlds apart from polished shopping malls. Today, young designers, craft coffee roasters, and indie bookshops pack these terraced hillside workshops—yet before a single espresso machine ever hissed here, this hilltop fortress printed the literal financial lifeblood of wartime China! Between 1937 and 1941, as the national capital moved inland to Chongqing, the Central Bank of China built its vital banknote printing factory right onto this sheltered Eling ridge—tucking heavy German and American engraving presses beneath misty mountain skies and deep rock air-raid shelters so wartime currency, postage stamps, treasury bonds, and official securities could keep rolling out even under aerial bombardment. After 1949, the complex became state-owned Chongqing Printing Factory Number Two—or Erchang, 'Factory Two'—a legendary printing giant of southwestern China! For more than sixty years, generations of skilled ink-stained technicians here printed virtually every colorful piece of paper in daily Chongqing life: food and cloth ration coupons of the planned-economy era, school textbooks, vivid New Year posters, colorful product packaging, and detailed maps of the Mountain City. When modern digital printing shifted operations to larger suburban plants in 2012, the silent 1950s and 1970s brick halls faced demolition—until an inspired conservation vision saved every scarred wall and iron stair. Step deeper into the terraced courtyards ahead to see how raw industrial heritage transformed into Chongqing's most photogenic creative playground.",
+      "script_zh": "迈入鹅岭正街一号粗粝厚重的老厂门，斑驳红砖墙、裸露水泥梁柱与高挑锯齿厂房窗棂扑面而来，与千篇一律的玻璃商场截然不同。如今这里遍布独立咖啡馆、设计师集合店与艺术展廊，但在第一杯手冲咖啡飘香之前，这座高踞山脊的工业堡垒曾印制着战时中国的经济命脉！一九三七年至一九四一年陪都时期，国民政府中央银行将印钞厂迁建于地形隐蔽、易掘防空洞的鹅岭之上，沉重的德美凹版印刷机在山城浓雾掩护下昼夜轰鸣，印出维系大后方运转的钞票、邮票与国家公债。新中国成立后，厂区更名为国营重庆印制二厂——也就是重庆人亲切唤作的“贰厂”。此后六十余年间，几代满手油墨的印刷工匠在这里承印了整个西南地区百姓生活的彩色记忆：计划经济年代的粮票布票、中小学课本、年画挂历、彩色商标与山城地图，几乎无一不出自这片山坡车间。二零一二年印厂整体搬迁后，沉寂的老车间一度面临拆除命运，幸得创意保护方案令老砖墙涅槃新生。继续步入层层叠叠的旧厂房院落，去读懂它的当代蜕变与电影天台。",
+      "insider_fact_or_story_en": "Before becoming a vibrant arts park, Testbed 2 began in 1937-1941 as the Central Bank of China's wartime banknote printing plant—and later spent six decades as Chongqing Printing Factory No. 2 producing stamps, ration coupons, and textbooks.",
+      "family_kid_hook_en": "Ask kids to imagine giant thundering printing machines inside these brick rooms churning out millions of real banknotes and colorful comic-book covers decades before printers sat on desks at home!",
+      "photo_spot_tip_en": "Frame the vintage stenciled factory workshop numbers and exposed brick walls along the narrow sloping central lane where hanging string lights contrast against gritty industrial steel.",
+      "applicability": {
+        "who": "Industrial heritage fans, creative-district explorers, and photographers",
+        "when": "Outdoor factory lanes open daily; indie studios and cafes typically open from 10:00 until evening",
+        "conditions": [
+          "Completely free entry to all public outdoor alleyways and courtyards of Testbed 2",
+          "Five-minute flat walk east from Eling Park's main entrance"
+        ],
+        "limitations": [
+          "Audio guide only; individual galleries, shops, and special rooftop exhibitions are independent businesses",
+          "Some historic factory staircases are narrow—watch steps carefully when taking photos"
+        ]
+      },
+      "official_sources": [
+        "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221011_11179145.html",
+        "https://www.ichongqing.info/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221011_11179145.html",
+          "publisher": "Yuzhong District People's Government, Chongqing",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District profile of Eling Testbed 2 Creative Park, revitalized from the Republican-era Central Bank Printing Factory."
+        },
+        {
+          "url": "https://www.ichongqing.info/",
+          "publisher": "iChongqing (Chongqing International Communication Center)",
+          "tier": "S2",
+          "excerpt": "Official Chongqing international media portal highlighting Yuzhong 8D landmarks, Liziba Station, and Testbed 2."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.liziba_eling.08_testbed2_rooftop_revival",
+      "waypoint_id": "wp_cq_le_08",
+      "tour_id": "tour_cq_liziba_eling",
+      "domain": "audio_guides",
+      "subtopic": "testbed2_will_alsop_adaptive_reuse_film",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 8,
+      "place_id": "pl_cq_eling_erchang",
+      "candidate_place_id": null,
+      "title_zh": "贰厂老厂房与天台：从废弃工业到山城文创地标",
+      "title_en": "Testbed 2 Factory Halls & Film-Fame Rooftop",
+      "summary_zh": "穿行英国建筑师阿尔索普概念指导下的“修旧如旧”连廊与粗粝厂房，打卡电影《从你的全世界路过》经典天台风貌。",
+      "summary_en": "Explore the adaptive-reuse courtyards shaped by British architect Will Alsop's concept, celebrating raw factory patina and the beloved rooftop from the film I Belonged to You.",
+      "coordinates": null,
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "漫步鹅岭贰厂中庭钢架连廊与高处露天观景平台，一面欣赏斑驳墙面与复古工业标语，一面眺望嘉陵江河谷收听。",
+      "walking_cue_en": "Wander through Testbed 2's elevated steel walkways and hillside courtyard terraces, admiring the deliberately preserved concrete patina while looking out over the Jialing River valley.",
+      "script_en": "Look closely at the weathered plaster flaking off these lofty workshop columns, the vintage steel window frames, and the playful cantilevered walkways stitching multiple hillside buildings into one flowing labyrinth. When revitalization of Printing Factory Number Two launched around 2015, project planners invited celebrated British experimental architect Will Alsop—famous for fearless, colorful adaptive reuse—to help shape its master concept as 'Testbed Two': a living laboratory where old industrial bones collide playfully with contemporary art, design, and local Chongqing street life. Instead of scrubbing the 1950s concrete clean or hiding aged water stains behind fake veneer, conservation architects embraced authenticity: leaving original crane beams, workshop stencil marks, and raw red-brick arches intact while inserting sleek glass bridges, outdoor sculpture terraces, and sunlit loft studios overlooking the misty valley below. Then in 2016, cinema catapulted these hillside brick rooftops into national pop-culture legend when the smash romantic film I Belonged to You—Cong Ni De Quan Shijie Lu Guo—shot its iconic late-night radio-station scenes right atop Testbed Two's breezy terrace, making these gritty brick stairs a beloved pilgrimage spot for young dreamers across China. Take your time browsing independent Chongqing printmaking studios, ceramic workshops, or sipping a local roast overlooking the river—proof that heritage thrives brightest when people keep creating inside it. Next, hop back onto nearby CRT Line Two or stroll downhill northeast to People's Square to witness Chongqing's grandest civic architectural pairing.",
+      "script_zh": "凑近看看老车间立柱上故意留存的斑驳石灰、老旧钢框大窗，以及把几栋高低错落的老厂房串联成立体迷宫的现代钢架天桥。二零一五年启动重庆印制二厂活化改造时，项目团队特邀以大胆色彩与工业再生闻名的英国实验建筑大师威尔·阿尔索普担纲概念指导，并将其命名为“TESTBED 2”——寓意一片让旧工业硬朗肌理与当代艺术、独立设计自由碰撞的城市活力实验场。改造拒绝把历史粉饰一新，而是秉持尊重时光的“修旧如旧”哲学，完好留存行车吊梁、老式车间编号标语与粗粝红砖拱券，仅轻巧植入玻璃连廊、艺术画廊与开放露台，让嘉陵江风自由穿堂而过。二零一六年，热映爱情电影《从你的全世界路过》更把片中经典深夜电台与山城天台镜头定格于此，让贰厂的红砖楼梯与江风露台瞬间成为无数年轻人奔赴重庆的浪漫朝圣地。不妨自在逛逛本地版画工坊、独立书店或手作陶艺小店，感受老厂房因持续创造而焕发的鲜活脉动。下一站，沿东北方向下坡或乘轨道二号线短途前往人民广场，仰望重庆最恢弘的“西南天坛”人民大礼堂。",
+      "insider_fact_or_story_en": "Shaped with adaptive-reuse concept guidance from British architect Will Alsop, Testbed 2 preserved raw 1950s concrete patina and printing-plant trusses before skyrocketing to fame in the 2016 film I Belonged to You.",
+      "family_kid_hook_en": "Challenge kids to spot remnants of the old factory hiding in plain sight—rusted metal window latches, painted workshop numbers, and giant iron beams that once held up heavy paper rolls!",
+      "photo_spot_tip_en": "Walk onto the open-air metal footbridge connecting the upper factory blocks to frame raw red-brick arches, tangled hillside banyans, and steep residential towers cascading toward the river.",
+      "applicability": {
+        "who": "Creative travelers, film buffs, coffee enthusiasts, and urban-renewal admirers",
+        "when": "Mid-morning before crowds build or late afternoon golden light over the brick terraces",
+        "conditions": [
+          "Public park walkways, courtyards, and most viewpoints are free to wander",
+          "Short walk downhill via Eling Second Road / Liziba connector or short transit hop reaches People's Square"
+        ],
+        "limitations": [
+          "Audio guide only; select private commercial rooftop decks or pop-up exhibitions may charge separate admission",
+          "Weekend afternoons are lively; allow extra time when exploring narrow workshop stairs"
+        ]
+      },
+      "official_sources": [
+        "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221011_11179145.html",
+        "https://www.cqyz.gov.cn/bm_229/dcygwh/zwxx_97154/dt/202105/t20210506_9245989.html",
+        "https://www.ichongqing.info/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221011_11179145.html",
+          "publisher": "Yuzhong District People's Government, Chongqing",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District profile of Eling Testbed 2 Creative Park, revitalized from the Republican-era Central Bank Printing Factory."
+        },
+        {
+          "url": "https://www.cqyz.gov.cn/bm_229/dcygwh/zwxx_97154/dt/202105/t20210506_9245989.html",
+          "publisher": "Yuzhong District People's Government, Chongqing",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District engineering report on the pedestrian cliffside trail linking Liziba Monorail Station up to Eling and Testbed 2."
+        },
+        {
+          "url": "https://www.ichongqing.info/",
+          "publisher": "iChongqing (Chongqing International Communication Center)",
+          "tier": "S2",
+          "excerpt": "Official Chongqing international media portal highlighting Yuzhong 8D landmarks, Liziba Station, and Testbed 2."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.liziba_eling.09_peoples_auditorium",
+      "waypoint_id": "wp_cq_le_09",
+      "tour_id": "tour_cq_liziba_eling",
+      "domain": "audio_guides",
+      "subtopic": "chongqing_peoples_auditorium_1954",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 9,
+      "place_id": "pl_cq_renmin_dalitang",
+      "candidate_place_id": null,
+      "title_zh": "重庆市人民大礼堂：1954 年“西南天坛”建筑奇观",
+      "title_en": "Chongqing People's Auditorium: 1954 Architectural Masterpiece",
+      "summary_zh": "站在开阔的人民广场中央，仰望建筑师张家德 1951 至 1954 年打造的孔雀蓝琉璃穹顶与朱红列柱，解码中西合璧的二十世纪亚洲建筑遗产。",
+      "summary_en": "Marvel at architect Zhang Jiade's 1954 People's Auditorium across People's Square, fusing Ming-Qing Temple of Heaven dome geometry with modern long-span concrete engineering.",
+      "coordinates": {
+        "lat": 29.564459,
+        "lng": 106.550293,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10563872"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "抵达渝中区人民路 173 号重庆人民广场中轴线，正对绿瓦红柱、气势恢宏的重庆市人民大礼堂正立面与牌坊驻足收听。",
+      "walking_cue_en": "Stand along the grand central axis of Chongqing People's Square facing the soaring peacock-green tiled dome, crimson colonnade, and ceremonial archway of Chongqing People's Auditorium.",
+      "script_en": "Step onto the vast, sun-washed granite expanse of Chongqing People's Square—a thrilling breath of open horizontal sky in the heart of steep Yuzhong—and behold one of twentieth-century Asia's grandest civic architectural masterpieces: Chongqing People's Auditorium! Constructed between 1951 and 1954 in just under three years during the dawn of modern China, this breathtaking landmark rises sixty-five meters high with a soaring triple-tiered circular dome clad in radiant peacock-green glazed tiles, supported by bright vermilion columns and framed by symmetrical classical winged pavilions. Look carefully and you will immediately recognize the brilliant design tribute crafted by architect Zhang Jiade: inspired by the Ming- and Qing-dynasty imperial harmony of Beijing's Temple of Heaven and ceremonial palace gateways, Zhang fused timeless Chinese timber-palace proportions with bold twentieth-century reinforced-concrete and steel-truss long-span engineering! Inside that colossal circular drum lies a column-free auditorium seating roughly four thousand spectators—built without giant cranes in the early 1950s through astonishing local craftsmanship and ingenious structural bracing. Its artistic achievement earned global acclaim: in 1987, the Royal Institute of British Architects and the University of London featured Chongqing People's Auditorium among China's top landmark architectural works in the authoritative A History of Architecture! Come back at dusk if you can, when warm golden floodlights turn the emerald dome into a jewel glowing above dancing local residents across People's Square. Now simply spin one hundred eighty degrees around on your heel—standing directly opposite across the plaza awaits the sweeping sandstone facade of our grand cultural finale: the China Three Gorges Museum.",
+      "script_zh": "踏入渝中区罕见开阔朗润的重庆人民广场，眼前瞬间被一座红墙绿瓦、气贯长虹的恢弘巨筑彻底震撼——这就是重庆当之无愧的城市地标：重庆市人民大礼堂！它兴建于一九五一年至一九五四年，由著名建筑师张家德主持设计，在短短不到三年间拔地而起。高达六十五米的主体圆形穹顶覆盖着晶莹翠绿的孔雀蓝琉璃瓦，与朱红列柱、重檐翼楼及高大牌坊共同构成严谨中轴对称，令旅人第一眼便惊呼宛如雄踞西南的“天坛”奇观。然而细看结构便知它绝非简单仿古：张家德巧妙将明清宫殿坛庙的礼制美学，与二十世纪现代大跨度钢桁架及钢筋混凝土工程技术融为一体，在五十年代初缺乏重型机械的艰苦条件下，成功打造出内部无柱遮挡、可容纳四千余名观众的巨型大会堂！一九八七年，它被英国皇家建筑师学会与伦敦大学合编的权威巨著《世界建筑史》收录为中国近现代经典代表作之一。傍晚华灯初上时，绿瓦金檐在广场舞乐声中流光溢彩。现在只需原地转身一百八十度，正对广场西侧波浪砂岩巨墙的重庆中国三峡博物馆，正为今天画上圆满句点。",
+      "insider_fact_or_story_en": "Built in 1951-1954 by architect Zhang Jiade, Chongqing People's Auditorium combines Temple of Heaven circular proportions with a column-free 4,000-seat steel-and-concrete dome featured in the authoritative History of Architecture.",
+      "family_kid_hook_en": "Ask kids to look at the shiny green triple-layered round roof and count the bright red pillars holding up the front archway—can they believe more than four thousand people can sit together inside with zero pillars blocking their view?",
+      "photo_spot_tip_en": "Stand dead-center on the western steps of People's Square outside the Three Gorges Museum to capture the entire symmetrical archway, twin wings, and emerald dome perfectly framed.",
+      "applicability": {
+        "who": "All Chongqing visitors, architecture lovers, and civic-square strollers",
+        "when": "People's Square exterior is open 24 hours; evening illumination turns the green dome spectacular after dusk",
+        "conditions": [
+          "Exterior square viewing is completely free; modest official daytime ticket applies if entering the interior auditorium hall (verify via cqdlt.cn)",
+          "Directly accessible via CRT Line 2 Zengjiayan Station or Line 10 Dalitang Station"
+        ],
+        "limitations": [
+          "Audio guide only; interior auditorium admission is NOT included and closes during official conferences or performances",
+          "Respect local evening dancers and community activities across People's Square"
+        ]
+      },
+      "official_sources": [
+        "https://www.cqdlt.cn/",
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982334.html",
+        "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cqdlt.cn/",
+          "publisher": "Chongqing People's Auditorium",
+          "tier": "S1",
+          "excerpt": "Official website of the 1954 Chongqing People's Auditorium detailing its architectural heritage and public visits."
+        },
+        {
+          "url": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982334.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Chongqing Government profile of Chongqing People's Auditorium (built 1951-1954, designed by Zhang Jiade)."
+        },
+        {
+          "url": "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
+          "publisher": "Yuzhong District Culture and Tourism Commission",
+          "tier": "S1",
+          "excerpt": "Official Yuzhong District A-level scenic area directory covering Hongyadong, People's Auditorium, and heritage sites."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.chongqing.liziba_eling.10_three_gorges_museum",
+      "waypoint_id": "wp_cq_le_10",
+      "tour_id": "tour_cq_liziba_eling",
+      "domain": "audio_guides",
+      "subtopic": "china_three_gorges_museum_bayu_epilogue",
+      "city": "chongqing",
+      "cities": [
+        "chongqing"
+      ],
+      "order": 10,
+      "place_id": "pl_cq_sanxia_bowuguan",
+      "candidate_place_id": null,
+      "title_zh": "重庆中国三峡博物馆：巴渝文明与大江记忆收官",
+      "title_en": "China Three Gorges Museum: Bayu Civilization & Yangtze Epilogue",
+      "summary_zh": "在人民广场西侧波浪砂岩巨墙前收官，走进国家一级博物馆，纵览三千年巴渝青铜虎钮錞于、汉阙石刻、陪都档案与三峡抢救文保史诗。",
+      "summary_en": "Conclude opposite People's Auditorium at the National First-Grade China Three Gorges Museum, preserving 3,000 years of Ba-state bronzes, Han stone pillars, and Three Gorges heritage.",
+      "coordinates": {
+        "lat": 29.564853,
+        "lng": 106.546982,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10872783"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 97,
+      "walking_cue_zh": "跨过人民广场西侧宽阔台阶，站在如大江波浪起伏的砂岩玻璃幕墙建筑——重庆中国三峡博物馆主入口前收听终章。",
+      "walking_cue_en": "Cross People's Square directly opposite the Auditorium and pause before the sweeping wave-curved sandstone facade of the China Three Gorges Museum.",
+      "script_en": "Turn away from the classical crimson-and-emerald grandeur of People's Auditorium, and admire the cool contemporary poise facing it across the square: the Chongqing China Three Gorges Museum. Opened in 2005 as a National First-Grade Museum, its sweeping architecture acts as a visual poem to the mighty river that sculpted this entire region—the huge gently curving golden-sandstone outer wall evokes both the ancient cliff walls of the Three Gorges and the colossal dam engineering downstream, while shimmering blue glass represents the swirling Yangtze waters rushing toward the sea. Better yet, permanent galleries inside are completely free with official real-name reservation via the museum's official website—and they tie every thread of your Chongqing journey together across three thousand years! Inside the 'Magnificent Three Gorges' hall, walk past authentic ancient stone hydrology tablets, cliff-coffin relics, and delicate Han-dynasty carved stone que gate pillars painstakingly rescued before the Three Gorges Reservoir rose. In 'Ancient Ba-Yu,' meet the fierce, mysterious bronze warrior culture that ruled Chongqing millennia before skyscrapers arrived—crowned by the iconic Warring States bronze tiger-knobbed chunyu percussion instrument and sharp willow-leaf bronze swords. Upstairs, 'Chongqing: The City's Path' and wartime archives illuminate the exact resilience you felt at Liziba's hillside villas and Testbed Two's old banknote printing presses. From a monorail piercing a living building to three millennia of Yangtze civilization, thank you for exploring Chongqing's bold heart with Go2China!",
+      "script_zh": "背对人民大礼堂的古典碧瓦朱檐，步入广场西侧这座气度沉雄的现代文化殿堂前——重庆中国三峡博物馆。这座二零零五年落成的国家一级博物馆，连建筑外观都是一首献给母亲河的壮美诗篇：迎面展开的巨大浅黄砂岩弧墙，既象征三峡巍峨峡谷崖壁与宏伟世纪水利工程，大片湛蓝玻璃幕墙则化作滚滚奔涌的长江碧水，与对面大礼堂古典绿瓦圆顶遥相呼应，构成重庆最具分量的城市中轴空间对话。更值得欣喜的是，博物馆基本陈列面向全球观众免费开放（须经官方渠道实名预约、逢周一闭馆），恰能把你在山城走过的所有历史碎片拼成三千年完整文明画卷！走进《壮丽三峡》展厅，可近距离瞻仰三峡蓄水前抢救性迁建保护的珍贵汉代石阙、巴渝悬棺文物、古栈道遗迹与纤夫石刻；步入《远古巴渝》，镇馆之宝战国青铜“虎钮錞于”与锋利巴式柳叶青铜剑诉说着神秘尚武的古巴国文明；楼上《重庆·城市之路》与抗战岁月展厅更将李子坝旧影与贰厂工业脉络一脉贯通。从穿楼单轨到三千年大江文脉，感谢与 Go2China 共度这场硬核山城之旅！",
+      "insider_fact_or_story_en": "Opened in 2005 directly opposite People's Auditorium, the National First-Grade China Three Gorges Museum preserves rescued Han-dynasty stone que gate pillars from the Three Gorges and the iconic Warring States Ba-state bronze tiger chunyu.",
+      "family_kid_hook_en": "Step inside the free galleries if open and challenge kids to hunt for the ancient bronze tiger perched right on top of a huge war drum (the Ba-state tiger chunyu) and gigantic fossilized Ice Age elephant tusks!",
+      "photo_spot_tip_en": "Stand at the top landing of the museum's entrance steps looking back east—you get an unobstructed, elevated wide shot of People's Square and the emerald People's Auditorium framed symmetrically.",
+      "applicability": {
+        "who": "All Chongqing visitors, museum lovers, and history-oriented travelers",
+        "when": "Museum open Tuesday through Sunday daytime (closed Mondays except public holidays — verify via 3gmuseum.cn)",
+        "conditions": [
+          "Permanent exhibitions are completely free with official real-name reservation (bring original passport)",
+          "Air-conditioned museum halls offer an ideal refuge during Chongqing's famous summer heat or rain"
+        ],
+        "limitations": [
+          "Audio guide only; this is an official-reservation public museum with zero third-party agency tickets",
+          "Check 3gmuseum.cn for temporary special exhibition rules and last-entry cutoffs"
+        ]
+      },
+      "official_sources": [
+        "https://www.3gmuseum.cn/",
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.3gmuseum.cn/",
+          "publisher": "Chongqing China Three Gorges Museum",
+          "tier": "S1",
+          "excerpt": "Official portal of the National First-Grade China Three Gorges Museum documenting Bayu civilization, wartime Chongqing, and Yangtze heritage."
+        },
+        {
+          "url": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html",
+          "publisher": "Chongqing Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Chongqing Government overview of China Three Gorges Museum facing People's Square."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

@@ -1,16 +1,22 @@
 {
   "version": "g2c-audio-guide-index.1",
   "schema": "schema.json",
-  "target_engine": "B113-E",
+  "target_engine": "B114",
   "checked_on": "2026-12-30",
   "expires_on": "2027-06-30",
-  "total_cities": 3,
-  "total_tours": 11,
-  "total_waypoints": 90,
-  "total_audio_sec": 10024,
-  "total_audio_min": 167.1,
-  "total_wikidata_cc0_coords": 41,
-  "corpus_sha256": "33d0c691dbd9dd3bcc949b5f00709496076072c1d778472a210fdd86ed548797",
+  "total_cities": 11,
+  "total_tours": 31,
+  "total_waypoints": 264,
+  "total_audio_sec": 29025,
+  "total_audio_min": 483.8,
+  "total_wikidata_cc0_coords": 139,
+  "corpus_sha256": "78b5597e818f7c60ce270b79b8844f5674af416d742f7852ae09760f22c7b81e",
+  "i18n_sha256": "36cfda99372e6551288067ae900c7fcfb2ad4efd3df6a793224c5c5fafe3b1d2",
+  "flagship_8lang_tours": [
+    "tour_bj_forbidden_city",
+    "tour_sh_bund",
+    "tour_xa_terracotta_warriors"
+  ],
   "compliance": {
     "adr_0018_compliant": true,
     "partner_links": false,
@@ -67,6 +73,228 @@
       ],
       "total_audio_sec": 2700,
       "wikidata_cc0_coords": 10,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "chengdu",
+      "city_en": "Chengdu",
+      "city_zh": "成都",
+      "pack_id": "kb33-audio-guide-chengdu",
+      "file": "chengdu-audio-guide.v1.json",
+      "sha256": "a26457720abe28af523440baa1376ce9dfbe3cd639c2b3aa36b09a2f11b88c8f",
+      "tours": 3,
+      "waypoints": 25,
+      "official_only_tours": [
+        "tour_cd_panda_base",
+        "tour_cd_wuhou_jinli"
+      ],
+      "total_audio_sec": 2708,
+      "wikidata_cc0_coords": 7,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "guangzhou",
+      "city_en": "Guangzhou",
+      "city_zh": "广州",
+      "pack_id": "kb33-audio-guide-guangzhou",
+      "file": "guangzhou-audio-guide.v1.json",
+      "sha256": "0753d348e77861f1081cf57724ca00ef94691eeca671a80fbb782dbecf2cfd23",
+      "tours": 3,
+      "waypoints": 25,
+      "official_only_tours": [
+        "tour_gz_chen_clan_hall"
+      ],
+      "total_audio_sec": 2771,
+      "wikidata_cc0_coords": 14,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "hangzhou",
+      "city_en": "Hangzhou",
+      "city_zh": "杭州",
+      "pack_id": "kb33-audio-guide-hangzhou",
+      "file": "hangzhou-audio-guide.v1.json",
+      "sha256": "7ce1e33edb4dbb7b01a380ed7fd7d27cbeb4b29ae9412b43926eaad9c768da1b",
+      "tours": 3,
+      "waypoints": 25,
+      "official_only_tours": [
+        "tour_hz_lingyin_feilaifeng"
+      ],
+      "total_audio_sec": 2885,
+      "wikidata_cc0_coords": 14,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "suzhou",
+      "city_en": "Suzhou",
+      "city_zh": "苏州",
+      "pack_id": "kb33-audio-guide-suzhou",
+      "file": "suzhou-audio-guide.v1.json",
+      "sha256": "0fde5fbea350042be1a7dd41c93fe431cb7865b803563dda3cab50e47f8d2212",
+      "tours": 2,
+      "waypoints": 18,
+      "official_only_tours": [
+        "tour_su_humble_administrator",
+        "tour_su_pingjiang_suzhou_museum"
+      ],
+      "total_audio_sec": 2045,
+      "wikidata_cc0_coords": 7,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "chongqing",
+      "city_en": "Chongqing",
+      "city_zh": "重庆",
+      "pack_id": "audio-guide-w3-chongqing",
+      "file": "chongqing-audio-guide.v1.json",
+      "sha256": "6e0d90bf72606e134452db236e0971d76723df8c20a3e8d4df1730f8df45530f",
+      "tours": 2,
+      "waypoints": 20,
+      "official_only_tours": [],
+      "total_audio_sec": 2103,
+      "wikidata_cc0_coords": 11,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "guilin",
+      "city_en": "Guilin",
+      "city_zh": "桂林",
+      "pack_id": "audio-guide-w3-guilin",
+      "file": "guilin-audio-guide.v1.json",
+      "sha256": "cb442366b59790dfee6cf1c19dfdbd127cbd1655209df4b65b1dd21b61944023",
+      "tours": 2,
+      "waypoints": 18,
+      "official_only_tours": [],
+      "total_audio_sec": 1938,
+      "wikidata_cc0_coords": 5,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "hongkong",
+      "city_en": "Hong Kong",
+      "city_zh": "香港",
+      "pack_id": "audio-guide-w3-hongkong",
+      "file": "hongkong-audio-guide.v1.json",
+      "sha256": "7337ac6fb47f410b91c98634dd2a788c5d2362146c1dc856ddec036e92c983ca",
+      "tours": 3,
+      "waypoints": 25,
+      "official_only_tours": [],
+      "total_audio_sec": 2662,
+      "wikidata_cc0_coords": 23,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "macau",
+      "city_en": "Macau",
+      "city_zh": "澳门",
+      "pack_id": "audio-guide-w3-macau",
+      "file": "macau-audio-guide.v1.json",
+      "sha256": "84bbf5b3082b49ef6b4e20d736e527e66c5f6fee9872b270d89fca75a4454345",
+      "tours": 2,
+      "waypoints": 18,
+      "official_only_tours": [],
+      "total_audio_sec": 1889,
+      "wikidata_cc0_coords": 17,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ],
+  "i18n_sidecars": [
+    {
+      "language": "de",
+      "tts_locale": "de-DE",
+      "pack_id": "kb33-audio-flagship-top3-de",
+      "file": "audio-flagship-top3.de.v1.json",
+      "sha256": "7f486c8ac81604d25604ff6c8540e21b9669f5da97401b99569dd1ed9a745348",
+      "tours": [
+        "tour_bj_forbidden_city",
+        "tour_sh_bund",
+        "tour_xa_terracotta_warriors"
+      ],
+      "waypoints": 28,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "es",
+      "tts_locale": "es-ES",
+      "pack_id": "kb33-audio-flagship-top3-es",
+      "file": "audio-flagship-top3.es.v1.json",
+      "sha256": "9bc450cf02cb992865cde3a004f47e71d12ebfff090408eaf876c769bd3643c3",
+      "tours": [
+        "tour_bj_forbidden_city",
+        "tour_sh_bund",
+        "tour_xa_terracotta_warriors"
+      ],
+      "waypoints": 28,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "fr",
+      "tts_locale": "fr-FR",
+      "pack_id": "kb33-audio-flagship-top3-fr",
+      "file": "audio-flagship-top3.fr.v1.json",
+      "sha256": "37ad3a324eca69c996457a611ae939d2fdb6ecb2d2e017ca469943cf5a412cc3",
+      "tours": [
+        "tour_bj_forbidden_city",
+        "tour_sh_bund",
+        "tour_xa_terracotta_warriors"
+      ],
+      "waypoints": 28,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ja",
+      "tts_locale": "ja-JP",
+      "pack_id": "kb33-audio-flagship-top3-ja",
+      "file": "audio-flagship-top3.ja.v1.json",
+      "sha256": "5653aefbb13aea066e71a7701d581797100d81f937f54560f59da0a2801d8560",
+      "tours": [
+        "tour_bj_forbidden_city",
+        "tour_sh_bund",
+        "tour_xa_terracotta_warriors"
+      ],
+      "waypoints": 28,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ko",
+      "tts_locale": "ko-KR",
+      "pack_id": "kb33-audio-flagship-top3-ko",
+      "file": "audio-flagship-top3.ko.v1.json",
+      "sha256": "b4d4e5bb6eb6a39e3a90d4387fdb0378f45f08b39d20e2e4b4170b278c972405",
+      "tours": [
+        "tour_bj_forbidden_city",
+        "tour_sh_bund",
+        "tour_xa_terracotta_warriors"
+      ],
+      "waypoints": 28,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "language": "ru",
+      "tts_locale": "ru-RU",
+      "pack_id": "kb33-audio-flagship-top3-ru",
+      "file": "audio-flagship-top3.ru.v1.json",
+      "sha256": "1231c808b0f196d80e1ce59afb25d109ee53c0f92265c42ceb09dda5084a2738",
+      "tours": [
+        "tour_bj_forbidden_city",
+        "tour_sh_bund",
+        "tour_xa_terracotta_warriors"
+      ],
+      "waypoints": 28,
       "checked_on": "2026-12-30",
       "expires_on": "2027-06-30"
     }

@@ -30,6 +30,8 @@ def exported(path):
         return len(path.parts)==3 and (path.name.endswith('.v1.json') or path.name=='city-boxes.amap.json')
     if path.parts[:2]==('knowledge','sourcing'):
         return len(path.parts)==3 and path.name.endswith('.v1.json')
+    if path.parts[:2]==('knowledge','audio-guides'):
+        return len(path.parts)==3 and path.name.endswith('.v1.json')
     if path.parts[:2]==('knowledge','domains'):
         if len(path.parts)==3:
             return path.name in ('index.v1.json','schema.json','domainlib.py')
@@ -46,7 +48,7 @@ def source_context(root, destination,revision='HEAD'):
         'contracts/ui/AnswerBlock-v2.schema.json',
         'contracts/ui/place-thumbs.v1.json',
         'knowledge/visitor/entries','knowledge/places','knowledge/attractions/booking-rules.v1.json',
-        'knowledge/sourcing','knowledge/domains'],cwd=root).split(b'\0')
+        'knowledge/sourcing','knowledge/domains','knowledge/audio-guides'],cwd=root).split(b'\0')
     exported_directories={destination}
     for entry in entries:
         if not entry:continue
