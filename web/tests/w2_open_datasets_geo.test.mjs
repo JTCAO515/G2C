@@ -480,14 +480,33 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
   }
   assert.equal(domainEntriesTotal, 3142, 'all 16 domain streams must sum to 3,142 bilingual entries');
 
-  // Verify PR #3766 P2 sanitization polish in sync-facts.mjs source & output:
-  // 1) `bag recheck` preserved (`(?<!bag\s)`), 2) sentence-initial `Recheck` -> `Confirm`, 3) `A != B` preserved (`!(?!=)`).
+  // Verify PR #3766 P2 & PR #3771 R1 P1-1 sanitization polish in sync-facts.mjs source & output:
+  // 1) Airline baggage recheck idioms preserved (bag/routine/reclaim and/reclaim, recheck),
+  // 2) Sentence-initial `Recheck` -> `Confirm`, 3) `A != B` preserved (`!(?!=)`).
   const syncSrc = fs.readFileSync(path.join(WEB, 'scripts/sync-facts.mjs'), 'utf8');
-  assert.ok(syncSrc.includes('(?<!bag\\s)\\brecheck\\b'), 'sync-facts.mjs must protect preceding "bag recheck"');
+  assert.ok(
+    syncSrc.includes('(?<!(?:bag|bags|baggage|luggage|routine|reclaim,|reclaim\\s+and)\\s)\\brecheck\\b'),
+    'sync-facts.mjs must protect airline baggage recheck idioms',
+  );
   assert.ok(syncSrc.includes("m[0].toUpperCase() ? 'Confirm' : 'confirm'"), 'sync-facts.mjs must preserve Recheck casing');
   assert.ok(syncSrc.includes('[,.;:?]|!(?!=)'), 'sync-facts.mjs must not strip space before != operator');
   const transit240hRaw = fs.readFileSync(path.join(WEB, 'datasets/domains/transit-hubs-and-ports-240h.json'), 'utf8');
   assert.ok(!transit240hRaw.includes('bag confirm'), 'bag recheck must never be corrupted into bag confirm');
+  assert.ok(transit240hRaw.includes('no routine recheck'), 'hgh-osaka-reprint must preserve "routine recheck"');
+  assert.ok(
+    transit240hRaw.includes('reclaim and recheck as instructed'),
+    'foc-inbound-reconfirm must preserve "reclaim and recheck"',
+  );
+  assert.ok(
+    transit240hRaw.includes('where to reclaim and recheck if not through'),
+    'hu-next-morning-query must preserve "reclaim and recheck"',
+  );
+  const transportRawCheck = fs.readFileSync(path.join(WEB, 'datasets/domains/transport.json'), 'utf8');
+  assert.ok(transportRawCheck.includes('bag recheck'), 'ctu-tfu-midnight must preserve "bag recheck"');
+  assert.ok(
+    transportRawCheck.includes('reclaim, recheck and complete onward check-in'),
+    'khn-no-bag-transfer must preserve "reclaim, recheck"',
+  );
 
   // Verify legitimate transit/airport/visa S1/S2/S3 tokens survived prose tier sanitization intact.
   const transportJson = fs.readFileSync(path.join(WEB, 'datasets/domains/transport.json'), 'utf8');

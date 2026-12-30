@@ -7,7 +7,7 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/winter-ski-and-outdoor.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
 - **Domain SHA-256**: `1a79fec7f41de2edf7d96e449cb4a364b417e20c19ffe7360bcced239c847a43`
 - **Entries**: 109 (9 packs · 106 official_fact · 3 community_experience · S1=96, S2=10, S3=3)
 - **Latest checked**: 2026-12-30

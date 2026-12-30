@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94",
-  "domain_sha256": "178c788a6a18fadeda6e6c5a14ee343d2b19f68a0ccd244458c6404250e36643",
+  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
+  "domain_sha256": "4fa68cfb9500e65713d3207aa8fbaef1c7059ae97ffecdb8785096d1e2b68e04",
   "pack_count": 20,
   "entry_count": 281,
   "latest_checked_on": "2026-12-30",
@@ -3796,7 +3796,7 @@
       ],
       "actionable_steps_en": [
         "Without bags ask the transfer desk first.",
-        "With bags verify the tag and through handling. If not through, reclaim, confirm and complete onward check-in."
+        "With bags verify the tag and through handling. If not through, reclaim, recheck and complete onward check-in."
       ],
       "pitfalls_or_warnings": [
         "同一订单不代表两人能走同一通道。"

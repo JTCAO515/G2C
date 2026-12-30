@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/services-and-channels.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
-- **Domain SHA-256**: `96e0122eadeae66eaac5ae7b10103921e07eedd890c0744357e0d6b5f818eb0c`
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
+- **Domain SHA-256**: `0ef5f9429a7439311018e49a860daf0fb02c7e34342ed55a40cf8bc1e902e489`
 - **Entries**: 335 (21 packs · 319 official_fact · 16 community_experience · S1=319, S2=0, S3=16)
 - **Latest checked**: 2026-12-30
 
@@ -1278,7 +1278,7 @@
   - Give the event locality and request the organiser's contact.
   - “The event is in Rongcheng. Can you confirm the organiser's contact details?”
 - **Pitfalls / warnings**:
-  - 官方通讯录为2023年公布，需复核，不保证外语、售票或投诉立案。
+  - 官方通讯录为2023年公布，出行前请核实当前号码，不保证外语、售票或投诉立案。
 - **Sources**:
   - [S1] 威海市文化和旅游局: https://wlj.weihai.gov.cn/art/2023/11/6/art_64053_424543.html
 

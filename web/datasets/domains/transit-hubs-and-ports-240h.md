@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/transit-hubs-and-ports-240h.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
-- **Domain SHA-256**: `5dc456ee88ee8fbd9af81b76ce7e0337b0f5e6099e1e296f512360bb97ef7420`
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
+- **Domain SHA-256**: `d939a2f3c8c5b444195ecfc4039d0ad59b68f6fede7ec82355e0c03c5aaa77f2`
 - **Entries**: 74 (6 packs · 68 official_fact · 6 community_experience · S1=65, S2=3, S3=6)
 - **Latest checked**: 2026-12-30
 
@@ -22,7 +22,7 @@
 - **Actionable steps**:
   - Confirm through travel on one ticket or booking, all flights operated by XiamenAir, and processing at origin. Codeshares and charters are excluded.
   - Check the bag tag and follow immigration and customs instructions.
-  - At the transfer waiting area confirm baggage clearance and the onward pass before domestic security. Without through handling, reclaim and confirm as instructed.
+  - At the transfer waiting area confirm baggage clearance and the onward pass before domestic security. Without through handling, reclaim and recheck as instructed.
 - **Pitfalls / warnings**:
   - 若未办直挂，普通流程包括提取行李、过海关及续程值机。不能凭行李条跳过查验。
 - **Sources**:
@@ -112,7 +112,7 @@
 ### Shenzhen via Hangzhou to Osaka, finding the international boarding pass desk (深圳经杭州去大阪，T3 到达后去哪里补国际登机牌)
 - **ID**: `cdx_t11.transit_hubs_240h.hgh-osaka-reprint` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-02-28
 - **Cities**: hangzhou
-- **Summary (EN)**: On eligible same-day XiamenAir services from Shenzhen via Hangzhou to Osaka, through bags need no routine confirm. Reprint the international pass at the XiamenAir desk in the T4 transfer hall. From T3 take the inter-terminal passage.
+- **Summary (EN)**: On eligible same-day XiamenAir services from Shenzhen via Hangzhou to Osaka, through bags need no routine recheck. Reprint the international pass at the XiamenAir desk in the T4 transfer hall. From T3 take the inter-terminal passage.
 - **Summary (ZH)**: 符合厦航深圳经杭州当日转大阪直挂条件时，不需自行提箱重托，但要在 T4 中转厅厦航国际值机柜台重打登机牌。若国内段到 T3，先走跨楼通道。
 - **Actionable steps**:
   - Confirm through travel on one ticket or booking, all flights operated by XiamenAir, and processing at origin. Codeshares and charters are excluded.
@@ -131,7 +131,7 @@
 - **Summary (ZH)**: 海航国际及地区行李直达查询按前段计划到达与后段计划起飞在同一天判断。部分次日凌晨出港班次例外。航线批准、两地保障能力和最短衔接时间都影响适用性。
 - **Actionable steps**:
   - Ask Hainan Airlines to check the exact revised flights and airports for an overnight exception.
-  - At origin confirm any customs inspection authorization and the bag tag destination. Ask where to reclaim and confirm if not through.
+  - At origin confirm any customs inspection authorization and the bag tag destination. Ask where to reclaim and recheck if not through.
 - **Pitfalls / warnings**:
   - 不能套厦航福州运行日定义。换季、变更航班号或时刻后须重新确认。
 - **Sources**:

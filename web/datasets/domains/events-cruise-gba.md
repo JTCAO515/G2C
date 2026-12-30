@@ -7,7 +7,7 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/events-cruise-gba.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
 - **Domain SHA-256**: `0672d3154e8414a7a7801c755f5898bd229ca8423ab261ccc75c1d84a794d20b`
 - **Entries**: 106 (8 packs · 96 official_fact · 10 community_experience · S1=93, S2=3, S3=10)
 - **Latest checked**: 2026-12-30

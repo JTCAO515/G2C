@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94",
-  "domain_sha256": "027df9014331736e92b7c4e9fe0c4f7dae25d852f4f1a3eebfe1a197d8f46d52",
+  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
+  "domain_sha256": "fe8a125c9a897119993b99e94e575598bbd00eb03dfffbfa71b94baf328500ea",
   "pack_count": 19,
   "entry_count": 261,
   "latest_checked_on": "2026-12-30",
@@ -2625,7 +2625,7 @@
           "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261008_2857383.shtml",
           "publisher": "武汉市商务局",
           "tier": "S1",
-          "excerpt": "2026年10月仍列五处集中点，需复核实际门店及材料。"
+          "excerpt": "2026年10月仍列五处集中点，出行前请核实实际门店及材料。"
         },
         {
           "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202507/t20250722_2623131.shtml",
@@ -3114,7 +3114,7 @@
           "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261008_2857383.shtml",
           "publisher": "武汉市商务局",
           "tier": "S1",
-          "excerpt": "2026年10月仍列五处集中点，需复核实际门店及材料。"
+          "excerpt": "2026年10月仍列五处集中点，出行前请核实实际门店及材料。"
         }
       ]
     },
@@ -3406,7 +3406,7 @@
           "url": "https://sw.wuhan.gov.cn/xwdt/gzdt/202610/t20261008_2857383.shtml",
           "publisher": "武汉市商务局",
           "tier": "S1",
-          "excerpt": "2026年10月仍列五处集中点，需复核实际门店及材料。"
+          "excerpt": "2026年10月仍列五处集中点，出行前请核实实际门店及材料。"
         }
       ]
     },

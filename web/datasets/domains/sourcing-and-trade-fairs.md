@@ -7,7 +7,7 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/sourcing-and-trade-fairs.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
 - **Domain SHA-256**: `2eb2b5bca782287958ad79bff097b57b1e7e10eaca6048a7a0b992f80c313b3a`
 - **Entries**: 97 (8 packs · 90 official_fact · 7 community_experience · S1=87, S2=3, S3=7)
 - **Latest checked**: 2026-12-30

@@ -7,7 +7,7 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/policies-and-safety.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
 - **Domain SHA-256**: `01fe5d68f20ad035a8053cb44a0f12d7735d57f6f0e0a2a275e8437989e21066`
 - **Entries**: 156 (10 packs · 147 official_fact · 9 community_experience · S1=147, S2=0, S3=9)
 - **Latest checked**: 2026-12-30

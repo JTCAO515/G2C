@@ -4,7 +4,7 @@
 
 Last updated: 2026-12-30
 Canonical domain: https://go2china.space/
-Open Datasets catalog (CC-BY-4.0): https://go2china.space/datasets (corpus SHA-256: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`)
+Open Datasets catalog (CC-BY-4.0): https://go2china.space/datasets (corpus SHA-256: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`)
 Apple Universal Links AASA: https://go2china.space/.well-known/apple-app-site-association
 Parent company & ecosystem: ContextJump Tech (https://contextjump.tech/)
 Legal operator: Guangzhou Chuangjing Technology Co., Ltd.

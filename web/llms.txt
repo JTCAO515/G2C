@@ -5,7 +5,7 @@
 ## Product overview (v4 / Build 109–110+ & 2026 Open Datasets)
 - Brand and app: Go2China (https://go2china.space/) — iOS bundle `space.go2china.app` with Universal Links (`https://go2china.space/.well-known/apple-app-site-association`)
 - AI travel adviser: Lio (focus-first chat with AnswerBlock v2 decision cards, Trip Plan E Now/Full Plan views, pure offline ShowCards & offline emergency cards)
-- Open Verified Datasets (CC-BY-4.0): https://go2china.space/datasets — 16 vertical domains (216 packs / 3142 bilingual entries), 49 attraction booking rules (30 official-only zero-commission under ADR-0018), 100 China cities (2525 bilingual places, 592 Wikidata CC0-1.0 reference coordinates), corpus SHA-256 `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
+- Open Verified Datasets (CC-BY-4.0): https://go2china.space/datasets — 16 vertical domains (216 packs / 3142 bilingual entries), 49 attraction booking rules (30 official-only zero-commission under ADR-0018), 100 China cities (2525 bilingual places, 592 Wikidata CC0-1.0 reference coordinates), corpus SHA-256 `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
 - Parent company & ecosystem: ContextJump Tech (Guangzhou Chuangjing Technology Co., Ltd.) — https://contextjump.tech/ (siblings: https://ipjump.space/, https://tokenjump.space/, https://cjtech.space/)
 - Registered address: Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China
 - Languages: 9 localized website entry routes (en, zh-Hans, ja, ko, fr, es, ru, de, ar with RTL); 9 languages across interactive web micro-tools; 8 full languages in the iOS app (en, zh-Hans, ja, ko, fr, es, ru, de)

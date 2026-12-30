@@ -120,7 +120,11 @@ def test_wave3_216_packs_3142_entries_inventory_and_kb40_hotels_domain_parity():
 def test_wave3_global_hygiene_zero_http_zero_thepaper_s1_zero_bare_zh_and_clean_kb40():
     has_cjk = re.compile(r'[\u4e00-\u9fff]')
     has_latin = re.compile(r'[A-Za-z]')
-    kb40_jargon_re = re.compile(r'(?:主知识库|原主库|main KB|待复核|needs_recheck_fields|\bS[123]\b|\bnull\b)', re.I)
+    starts_with_cjk = re.compile(r'^[\s"“‘\'【（(]*[\u4e00-\u9fff]')
+    kb40_jargon_re = re.compile(
+        r'(?:主知识库|原主库|主库|本卡|置信度|confidence\s+is\s+calibrated|LOW-CONFIDENCE|留空|CURL\s*ERR|main KB|待复核|needs_recheck_fields|未获\s+官方|均无\s+官方|\bS[123]\b|\bnull\b)',
+        re.I,
+    )
 
     packs = domainlib.load_corpus(DOMAINS_ROOT)
     seen_ids: set[str] = set()
@@ -144,7 +148,7 @@ def test_wave3_global_hygiene_zero_http_zero_thepaper_s1_zero_bare_zh_and_clean_
                 assert entry['source_tier'] in ('S1', 'S2'), eid
                 assert all(s['tier'] in ('S1', 'S2') for s in entry['sources']), eid
                 for step in entry['actionable_steps_en']:
-                    if has_cjk.search(step) and not has_latin.search(step):
+                    if (has_cjk.search(step) and not has_latin.search(step)) or starts_with_cjk.search(step):
                         bare_zh.append((eid, step))
                     if is_r7 and step.startswith('Show staff in Chinese: "'):
                         r7_wrapped += 1
@@ -157,7 +161,7 @@ def test_wave3_global_hygiene_zero_http_zero_thepaper_s1_zero_bare_zh_and_clean_
 
     assert len(seen_ids) == EXPECTED_TOTAL_ENTRIES
     assert bare_zh == [], f'bare Chinese in Wave-3 actionable_steps_en: {bare_zh[:5]}'
-    assert r7_wrapped == 198
+    assert r7_wrapped == 199
 
 
 def test_wave3_max_limit_all_23_new_cities_and_representative_retrieval():

@@ -906,7 +906,7 @@
       "structured_facts": {
         "basis": "同一计划日期",
         "exception": "部分次日凌晨国际或地区出港航班",
-        "recheck": [
+        "checklist": [
           "换季",
           "航班号",
           "时刻",
@@ -925,7 +925,7 @@
       "needs_recheck_fields": [
         "basis",
         "exception",
-        "recheck"
+        "checklist"
       ]
     },
     {

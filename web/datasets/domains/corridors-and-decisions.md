@@ -7,7 +7,7 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/corridors-and-decisions.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
 - **Domain SHA-256**: `f90451d217247b97abff0b2f429d4b3b868fa8d613a45cff0a8722050bcc4464`
 - **Entries**: 107 (7 packs · 88 official_fact · 19 community_experience · S1=80, S2=8, S3=19)
 - **Latest checked**: 2026-12-30

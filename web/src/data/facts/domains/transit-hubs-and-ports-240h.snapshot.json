@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94",
-  "domain_sha256": "5dc456ee88ee8fbd9af81b76ce7e0337b0f5e6099e1e296f512360bb97ef7420",
+  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
+  "domain_sha256": "d939a2f3c8c5b444195ecfc4039d0ad59b68f6fede7ec82355e0c03c5aaa77f2",
   "pack_count": 6,
   "entry_count": 74,
   "latest_checked_on": "2026-12-30",
@@ -59,7 +59,7 @@
       "actionable_steps_en": [
         "Confirm through travel on one ticket or booking, all flights operated by XiamenAir, and processing at origin. Codeshares and charters are excluded.",
         "Check the bag tag and follow immigration and customs instructions.",
-        "At the transfer waiting area confirm baggage clearance and the onward pass before domestic security. Without through handling, reclaim and confirm as instructed."
+        "At the transfer waiting area confirm baggage clearance and the onward pass before domestic security. Without through handling, reclaim and recheck as instructed."
       ],
       "pitfalls_or_warnings": [
         "若未办直挂，普通流程包括提取行李、过海关及续程值机。不能凭行李条跳过查验。"
@@ -473,7 +473,7 @@
       "title_zh": "深圳经杭州去大阪，T3 到达后去哪里补国际登机牌",
       "title_en": "Shenzhen via Hangzhou to Osaka, finding the international boarding pass desk",
       "summary_zh": "符合厦航深圳经杭州当日转大阪直挂条件时，不需自行提箱重托，但要在 T4 中转厅厦航国际值机柜台重打登机牌。若国内段到 T3，先走跨楼通道。",
-      "summary_en": "On eligible same-day XiamenAir services from Shenzhen via Hangzhou to Osaka, through bags need no routine confirm. Reprint the international pass at the XiamenAir desk in the T4 transfer hall. From T3 take the inter-terminal passage.",
+      "summary_en": "On eligible same-day XiamenAir services from Shenzhen via Hangzhou to Osaka, through bags need no routine recheck. Reprint the international pass at the XiamenAir desk in the T4 transfer hall. From T3 take the inter-terminal passage.",
       "applicability": {
         "who": "国内段到杭州后国际出发的人",
         "when": "抵达 T3 或 T4 后",
@@ -566,7 +566,7 @@
       ],
       "actionable_steps_en": [
         "Ask Hainan Airlines to check the exact revised flights and airports for an overnight exception.",
-        "At origin confirm any customs inspection authorization and the bag tag destination. Ask where to reclaim and confirm if not through."
+        "At origin confirm any customs inspection authorization and the bag tag destination. Ask where to reclaim and recheck if not through."
       ],
       "pitfalls_or_warnings": [
         "不能套厦航福州运行日定义。换季、变更航班号或时刻后须重新确认。"
@@ -574,7 +574,7 @@
       "structured_facts": {
         "basis": "同一计划日期",
         "exception": "部分次日凌晨国际或地区出港航班",
-        "recheck": [
+        "checklist": [
           "换季",
           "航班号",
           "时刻",

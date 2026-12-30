@@ -481,7 +481,7 @@
           "威海文化和旅游公共服务中心列0631-5312303"
         ],
         "limitations": [
-          "官方通讯录为2023年公布，需复核，不保证外语、售票或投诉立案。"
+          "官方通讯录为2023年公布，出行前请核实当前号码，不保证外语、售票或投诉立案。"
         ]
       },
       "actionable_steps_zh": [
@@ -493,7 +493,7 @@
         "“The event is in Rongcheng. Can you confirm the organiser's contact details?”"
       ],
       "pitfalls_or_warnings": [
-        "官方通讯录为2023年公布，需复核，不保证外语、售票或投诉立案。"
+        "官方通讯录为2023年公布，出行前请核实当前号码，不保证外语、售票或投诉立案。"
       ],
       "structured_facts": {
         "official_only": true,

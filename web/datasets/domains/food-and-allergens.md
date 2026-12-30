@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/food-and-allergens.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
-- **Domain SHA-256**: `0e4a9dcd2ddf46e5328ff6f259f9ea849fc38b88dfd1790a1d032bad651a815a`
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
+- **Domain SHA-256**: `42ba1f8e6707c05d4f8288cfe70370ec26096c3dfdd6ab2241fec3a674474b9d`
 - **Entries**: 311 (22 packs · 273 official_fact · 38 community_experience · S1=273, S2=0, S3=38)
 - **Latest checked**: 2026-12-30
 
@@ -1107,7 +1107,7 @@
 - **Summary (ZH)**: 香港表中两款都列小麦和大豆，冷面汁还勾鱼类。第戎酱有纯素标记，换它并不解决小麦或大豆限制。
 - **Actionable steps**:
   - Ask “Can you check fish, wheat and soy for the two dressings separately?”
-  - 可以分開查冷麵汁（Soba Noodle Sauce）和地庄醬（Dijon Dressing）的魚類、小麥和大豆欄嗎？
+  - Show staff in Chinese: "可以分開查冷麵汁（Soba Noodle Sauce）和地庄醬（Dijon Dressing）的魚類、小麥和大豆欄嗎？"
   - Shared equipment can cause cross-contact. Disclose allergies before ordering and skip the item if staff cannot check.
 - **Pitfalls / warnings**:
   - 只比较酱料行，不涵盖整碗。

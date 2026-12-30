@@ -870,7 +870,7 @@ def search_domain_entries(
       - include_expired: when False, excludes entries with `as_of >= expires_on`.
       - as_of: optional reference date (`date`, timezone-aware `datetime`, or `YYYY-MM-DD`);
                defaults to Asia/Shanghai today. Naive `datetime` raises DomainKnowledgeError.
-      - limit: maximum results to return (integer 1..3000, default 20).
+      - limit: maximum results to return (integer 1..5000, default 20).
     """
     if evidence_level is not None:
         if not isinstance(evidence_level, str) or evidence_level not in VALID_EVIDENCE_LEVELS:

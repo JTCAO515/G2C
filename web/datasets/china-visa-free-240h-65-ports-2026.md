@@ -8,7 +8,7 @@
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Canonical attribution**: Go2China Open Datasets (https://go2china.space/datasets)
 - **Last verified**: 2026-12-29
-- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
 - **Evidence counts**: 28 official_fact · 1 community_experience
 
 > **Scope & compliance notice**: Informational reference compiled from official NIA and MFA notices — not legal advice. Final admission is always decided by China Immigration Inspection officers at the port of entry (24/7 hotline: 12367).

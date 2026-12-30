@@ -47,7 +47,7 @@
         "酒店官网明确不提供机场接驳班车，且不提供可确认的连通房。",
         "禁烟房内严禁吸烟，官网明示违规吸烟可收取最高 500 元人民币清洁/违约费。",
         "希尔顿官网未列明前台支持的具体外卡卡种及押金金额，切勿默认现场可直接刷 Amex 或免押金入住。",
-        "官网地址载为 '12 Ganjiangyuan Avenue, Zhanggong District'，而主库记为赣江源大道与宁都路交汇处，打车建议核对中文酒店全称定位。"
+        "官网地址载为 '12 Ganjiangyuan Avenue, Zhanggong District'，部分地图标注为赣江源大道与宁都路交汇处，打车建议核对中文酒店全称定位。"
       ],
       "structured_facts": {
         "main_place_id": "pl_ganzhou_hampton_by_hilton_zhangjiang",
@@ -704,8 +704,7 @@
       ],
       "pitfalls_or_warnings": [
         "酒店不提供直营机场接驳班车，前往遥墙机场需预留约 50–60 分钟以上地面车程。",
-        "宠物政策、前台押金数额、免费行李寄存及婴儿床/加床费用未在 IHG 官网明示，须直接致电酒店核实。",
-        "主库旧链接指向 /rooms 子页面，规范官网主页路径应为 .../jinan/tnach/hoteldetail。"
+        "宠物政策、前台押金数额、免费行李寄存及婴儿床/加床费用未在 IHG 官网明示，须直接致电酒店核实。"
       ],
       "structured_facts": {
         "main_place_id": "pl_jn_intercontinental",
@@ -840,8 +839,7 @@
       ],
       "pitfalls_or_warnings": [
         "酒店礼车须至少提前 2 天预约；酒店门口直达遥墙机场的付费班车仅提供单向去程（机场赴酒店须乘市营机场大巴 1 号线至终点站后向西步行约 580 米，或改乘出租车/礼车）。",
-        "单店官网未逐一列明 Visa/Mastercard/Amex 外卡卡种、现场押金、停车是否免费、专用无障碍客房数量、加床及宠物条款。",
-        "主库旧链接指向 /about/ 子页，规范英文主网址为 https://www.shangri-la.com/jinan/shangrila/。"
+        "单店官网未逐一列明 Visa/Mastercard/Amex 外卡卡种、现场押金、停车是否免费、专用无障碍客房数量、加床及宠物条款。"
       ],
       "structured_facts": {
         "main_place_id": "pl_jn_shangrila",
@@ -1098,8 +1096,7 @@
       ],
       "pitfalls_or_warnings": [
         "不提供本地接驳班车，机场与高铁接送亦未在 IHG 官网确认提供；前往红谷滩西岸景点需跨赣江通行，早晚高峰预留拥堵时间。",
-        "原则上不允许携带宠物入住，如有服务动物需求须提前致电酒店核实。",
-        "主库旧链接指向英国区 /dining 子页，规范英文主页路径应为 .../us/en/nanchang/khnrs/hoteldetail。"
+        "原则上不允许携带宠物入住，如有服务动物需求须提前致电酒店核实。"
       ],
       "structured_facts": {
         "main_place_id": "pl_nc_crowne_plaza",
@@ -1231,8 +1228,7 @@
       ],
       "pitfalls_or_warnings": [
         "酒店不提供免费机场或高铁班车，礼车接送须提前至少 1 天预约且按趟计费（300–500 元/趟）。",
-        "单店官网未逐一列明外卡卡种、现场押金、停车是否免费、免费行李寄存、专用无障碍客房库存、加床及宠物政策。",
-        "主库旧链接指向 /about/map-directions/ 子页，规范英文主网址为 https://www.shangri-la.com/nanchang/shangrila/。"
+        "单店官网未逐一列明外卡卡种、现场押金、停车是否免费、免费行李寄存、专用无障碍客房库存、加床及宠物政策。"
       ],
       "structured_facts": {
         "main_place_id": "pl_nc_shangrila",
@@ -1618,8 +1614,7 @@
       ],
       "pitfalls_or_warnings": [
         "酒店往返曲阜东站与济宁大安机场的接送为付费礼车服务且须提前至少 1 天预约，不提供免费定点班车。",
-        "单店官网未逐一列明外卡卡种、现场押金、停车是否免费、免费行李寄存、专用无障碍客房数量、加床及宠物条款。",
-        "主库旧链接为中文版 (/cn/qufu/shangrila/)，本卡已统一规范为英文官方网址 https://www.shangri-la.com/qufu/shangrila/。"
+        "单店官网未逐一列明外卡卡种、现场押金、停车是否免费、免费行李寄存、专用无障碍客房数量、加床及宠物条款。"
       ],
       "structured_facts": {
         "main_place_id": "pl_qf_shangri_la_qufu",
@@ -1891,7 +1886,7 @@
         "雅高官网内部存在入住时间冲突：all.accor.com 服务栏与页面结构化数据标 14:00，而 pullman.accor.com FAQ 栏写 15:00。",
         "all.accor.com 交通模块误标“WEIFANG Railway station: 50 m”，实际按 Pullman 英文主页为 10–20 分钟车程（潍坊北高铁站约 35 分钟），切勿误以为可步行出站抵店。",
         "官网同时标有“Parking not included / Indoor parking”和“Complimentary and paid parking options are available”，自驾务必前台确认减免条件；另据酒店在 ALL 官方回复，客房送餐 22:00 打烊。",
-        "官网未公开具体外卡卡种、押金、免费行李寄存、连通房及宠物政策；主库旧链接为中文版 /zh/，已规范为英文版链接。"
+        "官网未公开具体外卡卡种、押金、免费行李寄存、连通房及宠物政策，到店前请直接联系酒店确认。"
       ],
       "structured_facts": {
         "main_place_id": "pl_wf_pullman_hotel",

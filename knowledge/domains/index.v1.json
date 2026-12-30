@@ -4,7 +4,7 @@
   "total_domains": 16,
   "total_files": 216,
   "total_entries": 3142,
-  "corpus_sha256": "dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94",
+  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
   "evidence_counts": {
     "official_fact": 2939,
     "community_experience": 203
@@ -983,7 +983,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "93f25d8f65272519fe13b392b0208e37c51a507a34a66967a9de84feec70009d"
+          "sha256": "f66c15f7ad7f79dfdc1188fa5e2b0c53b23c9dd8a5c55f51d351d6548724e6e3"
         },
         {
           "path": "food-and-allergens/codex-wave14-f.v1.json",
@@ -1547,7 +1547,7 @@
             "official_fact": 17,
             "community_experience": 0
           },
-          "sha256": "98b86fdc1511d5c0857f685854ed61f4393bd2522e31a30aaa35c6c8c0f7cc26"
+          "sha256": "da2411fd271dbc981a91e07ee0f5c78d1486bb0dc42f760047840e15079db0a5"
         },
         {
           "path": "living-and-expat-ops/kb40-hotels-north-northeast-nw.v1.json",
@@ -1559,7 +1559,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "4d3275f9a9de893fd5ed0a9cd3853b6f1727a1119bcdb38edaa373ecb6e0d15b"
+          "sha256": "8088229f6ecf0f26fbdcf859d420788d2690378544e78cbe3fed6253ec03a7d0"
         },
         {
           "path": "living-and-expat-ops/kb40-hotels-shandong-jiangxi.v1.json",
@@ -1571,7 +1571,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "3aea4cc32cdd6f9b236b5c02bb4201b985e2dd0baee5237d3dd12b6e2505ae7a"
+          "sha256": "7a9d4ea65947c9e50d73b1e536631adf32a6c9e2f3c362fdf973ecf5dce75f85"
         },
         {
           "path": "living-and-expat-ops/kb40-hotels-southwest.v1.json",
@@ -1583,7 +1583,7 @@
             "official_fact": 10,
             "community_experience": 0
           },
-          "sha256": "2ebc18c3d9249d863848271d2fe1104d3c0885b4a3f8b88f60c2fae2ec4379ad"
+          "sha256": "efe7495fcfbe25cd4f68d7b7624e2d7743a4c62e993d6ba808477448fbd45dd5"
         },
         {
           "path": "living-and-expat-ops/permits-registration-and-immigration.v1.json",
@@ -1643,7 +1643,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "399dc824568bd4c45a619f610dfbefffa8f3f0b678796682c4f53da6d11fc51d"
+          "sha256": "6ef00b550c77263dd5eff0a08016e8b1522129f60a43338135bbefc098d7e135"
         },
         {
           "path": "payments-tax-refund-and-shopping/codex-wave13-s.v1.json",
@@ -2027,7 +2027,7 @@
             "official_fact": 16,
             "community_experience": 0
           },
-          "sha256": "ab8e0fb7b6b0cdb65a81c743d95e21c1070343be663f9ade592e995d9071b170"
+          "sha256": "c37b313ffaf1b2e4194a971e215e895ab8814d93a0b7bd6a3be3e14240329add"
         },
         {
           "path": "services-and-channels/codex-wave12-r.v1.json",
@@ -2087,7 +2087,7 @@
             "official_fact": 12,
             "community_experience": 0
           },
-          "sha256": "fabc5b6981870dbb8b30ae89ee173981a038cdbafb783c491c2a2c8a6ca3d65c"
+          "sha256": "9270be5df926da5f0c26e2482b98ad73b9e3f143d6429bb3941be803a058ce25"
         },
         {
           "path": "services-and-channels/codex-wave2-r.v1.json",
@@ -2375,7 +2375,7 @@
             "official_fact": 14,
             "community_experience": 0
           },
-          "sha256": "06a8f77dffcc0f8a0afa414ea99f5223d9cadd6cb6741c1a896473acde93aee5"
+          "sha256": "e62b4b83df101534330ea9aea945cccf269dee0ea4866abfd49ffe76e00513f0"
         },
         {
           "path": "transit-hubs-and-ports-240h/gba-hk-macau-crossings-and-ferries.v1.json",

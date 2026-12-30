@@ -3,7 +3,7 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94",
+  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
   "total_domains": 16,
   "total_packs": 216,
   "total_entries": 3142,
@@ -176,7 +176,7 @@
         "S2": 0,
         "S3": 38
       },
-      "domain_sha256": "0e4a9dcd2ddf46e5328ff6f259f9ea849fc38b88dfd1790a1d032bad651a815a",
+      "domain_sha256": "42ba1f8e6707c05d4f8288cfe70370ec26096c3dfdd6ab2241fec3a674474b9d",
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
     },
     {
@@ -197,7 +197,7 @@
         "S2": 0,
         "S3": 8
       },
-      "domain_sha256": "6de6dcf5bf51b970b4eb8014e52b3788b39c3ac69ecde2645cfad1ab6d200fef",
+      "domain_sha256": "6716073cc43922e271dd12616d68d57343deb495c7266331b58b27904e719f1c",
       "scope_notice": "Informational reference compiled from official Chinese government notices — not formal legal or tax advice. Confirm binding requirements with NIA (12367) or local authorities."
     },
     {
@@ -218,7 +218,7 @@
         "S2": 1,
         "S3": 4
       },
-      "domain_sha256": "027df9014331736e92b7c4e9fe0c4f7dae25d852f4f1a3eebfe1a197d8f46d52"
+      "domain_sha256": "fe8a125c9a897119993b99e94e575598bbd00eb03dfffbfa71b94baf328500ea"
     },
     {
       "domain_dir": "policies-and-safety",
@@ -259,7 +259,7 @@
         "S2": 0,
         "S3": 16
       },
-      "domain_sha256": "96e0122eadeae66eaac5ae7b10103921e07eedd890c0744357e0d6b5f818eb0c"
+      "domain_sha256": "0ef5f9429a7439311018e49a860daf0fb02c7e34342ed55a40cf8bc1e902e489"
     },
     {
       "domain_dir": "sourcing-and-trade-fairs",
@@ -299,7 +299,7 @@
         "S2": 3,
         "S3": 6
       },
-      "domain_sha256": "5dc456ee88ee8fbd9af81b76ce7e0337b0f5e6099e1e296f512360bb97ef7420"
+      "domain_sha256": "d939a2f3c8c5b444195ecfc4039d0ad59b68f6fede7ec82355e0c03c5aaa77f2"
     },
     {
       "domain_dir": "transport",
@@ -319,7 +319,7 @@
         "S2": 10,
         "S3": 8
       },
-      "domain_sha256": "178c788a6a18fadeda6e6c5a14ee343d2b19f68a0ccd244458c6404250e36643"
+      "domain_sha256": "4fa68cfb9500e65713d3207aa8fbaef1c7059ae97ffecdb8785096d1e2b68e04"
     },
     {
       "domain_dir": "winter-ski-and-outdoor",

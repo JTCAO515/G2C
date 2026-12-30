@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
-  "corpus_sha256": "dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94",
-  "domain_sha256": "96e0122eadeae66eaac5ae7b10103921e07eedd890c0744357e0d6b5f818eb0c",
+  "corpus_sha256": "4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d",
+  "domain_sha256": "0ef5f9429a7439311018e49a860daf0fb02c7e34342ed55a40cf8bc1e902e489",
   "pack_count": 21,
   "entry_count": 335,
   "latest_checked_on": "2026-12-30",
@@ -989,7 +989,7 @@
         "item_en": "Satellite concourse delivery",
         "documented_components_zh": [
           "美团参与商户、卫星厅登机口",
-          "主楼覆盖、改送及当日时效均需复核"
+          "主楼覆盖、改送及当日时效均须出行前核实"
         ],
         "show_staff_zh": "我现在这个登机口属于卫星厅吗？换登机口后能否改送？",
         "staff_question_en": "Is my gate in the satellite concourse? Can delivery be redirected after a gate change?",
@@ -5563,7 +5563,7 @@
           "威海文化和旅游公共服务中心列0631-5312303"
         ],
         "limitations": [
-          "官方通讯录为2023年公布，需复核，不保证外语、售票或投诉立案。"
+          "官方通讯录为2023年公布，出行前请核实当前号码，不保证外语、售票或投诉立案。"
         ]
       },
       "actionable_steps_zh": [
@@ -5575,7 +5575,7 @@
         "“The event is in Rongcheng. Can you confirm the organiser's contact details?”"
       ],
       "pitfalls_or_warnings": [
-        "官方通讯录为2023年公布，需复核，不保证外语、售票或投诉立案。"
+        "官方通讯录为2023年公布，出行前请核实当前号码，不保证外语、售票或投诉立案。"
       ],
       "structured_facts": {
         "official_only": true,

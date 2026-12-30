@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/living-and-expat-ops.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
-- **Domain SHA-256**: `6de6dcf5bf51b970b4eb8014e52b3788b39c3ac69ecde2645cfad1ab6d200fef`
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
+- **Domain SHA-256**: `6716073cc43922e271dd12616d68d57343deb495c7266331b58b27904e719f1c`
 - **Entries**: 499 (31 packs · 491 official_fact · 8 community_experience · S1=491, S2=0, S3=8)
 - **Latest checked**: 2026-12-30
 
@@ -3108,7 +3108,7 @@
   - 酒店官网明确不提供机场接驳班车，且不提供可确认的连通房。
   - 禁烟房内严禁吸烟，官网明示违规吸烟可收取最高 500 元人民币清洁/违约费。
   - 希尔顿官网未列明前台支持的具体外卡卡种及押金金额，切勿默认现场可直接刷 Amex 或免押金入住。
-  - 官网地址载为 '12 Ganjiangyuan Avenue, Zhanggong District'，而主库记为赣江源大道与宁都路交汇处，打车建议核对中文酒店全称定位。
+  - 官网地址载为 '12 Ganjiangyuan Avenue, Zhanggong District'，部分地图标注为赣江源大道与宁都路交汇处，打车建议核对中文酒店全称定位。
 - **Sources**:
   - [S1] Hilton Worldwide: https://www.hilton.com/en/hotels/kowowhx-hampton-ganzhou-zhangjiang-new-area/
   - [S1] Hilton Worldwide: https://www.hilton.com/en/hotels/kowowhx-hampton-ganzhou-zhangjiang-new-area/hotel-info/
@@ -3218,8 +3218,8 @@
 ### The Langham, Hefei — Foreign Guest Arrival & Ops Card (合肥柏景朗廷酒店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）)
 - **ID**: `hotel_ops_w3.hefei.the-langham-hefei` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: hefei
-- **Summary (EN)**: The Langham, Hefei (No. 200 Huaining Road, Zhengwu District; +86 551 6568 8888) publishes transparent airport/rail transfer details on its official site: 40 km (~47 min) from Hefei Xinqiao Airport (taxi ~CNY 90–120; hotel limousine CNY 700 one-way / CNY 1,400 round-trip for up to 4 guests; 7-seater van CNY 500 one-way) and 7.6 km (~18 min) from Hefei South Railway Station. Official pages confirm SEASONS breakfast buffet hours (2F), The Langham Club (44F, private check-in, breakfast, evening drinks 17:30–20:00), and extra beds available upon request in Deluxe and Club rooms. Because standard check-in/out times, minimum check-in age, card networks, deposits, parking, luggage storage, accessible/connecting rooms, and pet rules are omitted on public official pages, confidence is calibrated to medium and direct confirmation is required.
-- **Summary (ZH)**: 合肥柏景朗廷酒店（政务区怀宁路 200 号，电话 +86 551 6568 8888）官网详列交通与付费礼车接机报价：距新桥国际机场 40 公里（约 47 分钟，出租车约 CNY 90–120，酒店豪华轿车单程 CNY 700 / 往返 CNY 1,400，七座商务车单程 CNY 500）、距合肥南站 7.6 公里（约 18 分钟）；官网确认 2 层 SEASONS 自助早餐时段、44 层朗廷会行政酒廊（私人入住、早茶及 17:30–20:00 晚间酒水）及豪华房/行政房可按需加床。因官网公开页面未明示标准入住/退房时间、最低入住年龄、具体外卡卡种、押金、停车、无障碍/连通房及宠物政策，本卡置信度定为 medium，抵店前须直接确认。
+- **Summary (EN)**: The Langham, Hefei (No. 200 Huaining Road, Zhengwu District; +86 551 6568 8888) publishes transparent airport/rail transfer details on its official site: 40 km (~47 min) from Hefei Xinqiao Airport (taxi ~CNY 90–120; hotel limousine CNY 700 one-way / CNY 1,400 round-trip for up to 4 guests; 7-seater van CNY 500 one-way) and 7.6 km (~18 min) from Hefei South Railway Station. Official pages confirm SEASONS breakfast buffet hours (2F), The Langham Club (44F, private check-in, breakfast, evening drinks 17:30–20:00), and extra beds available upon request in Deluxe and Club rooms. Because standard check-in/out times, minimum check-in age, card networks, deposits, parking, luggage storage, accessible/connecting rooms, and pet rules are omitted on public official pages, direct confirmation with the hotel is required before arrival.
+- **Summary (ZH)**: 合肥柏景朗廷酒店（政务区怀宁路 200 号，电话 +86 551 6568 8888）官网详列交通与付费礼车接机报价：距新桥国际机场 40 公里（约 47 分钟，出租车约 CNY 90–120，酒店豪华轿车单程 CNY 700 / 往返 CNY 1,400，七座商务车单程 CNY 500）、距合肥南站 7.6 公里（约 18 分钟）；官网确认 2 层 SEASONS 自助早餐时段、44 层朗廷会行政酒廊（私人入住、早茶及 17:30–20:00 晚间酒水）及豪华房/行政房可按需加床。因官网公开页面未明示标准入住/退房时间、最低入住年龄、具体外卡卡种、押金、停车、无障碍/连通房及宠物政策，上述条款抵店前须直接向酒店确认。
 - **Actionable steps**:
   - To book hotel airport transfers from Hefei Xinqiao Airport (HFE, 40 km / ~47 min), contact concierge via tlhfe.info@langhamhotels.com or +86 551 6568 8888 (limousine CNY 700 one-way / CNY 1,400 round-trip; 7-seater van CNY 500 one-way); metered taxis cost approx. CNY 90–120 one-way, or take Airport Bus Line 3 to Swan Lake Hotel + 10-min taxi.
   - Because public Langham Hefei web pages do not state standard check-in/out times, minimum check-in age, accepted foreign credit card networks, or deposit/pre-auth rules, confirm them directly after booking.
@@ -3371,7 +3371,6 @@
 - **Pitfalls / warnings**:
   - 酒店不提供直营机场接驳班车，前往遥墙机场需预留约 50–60 分钟以上地面车程。
   - 宠物政策、前台押金数额、免费行李寄存及婴儿床/加床费用未在 IHG 官网明示，须直接致电酒店核实。
-  - 主库旧链接指向 /rooms 子页面，规范官网主页路径应为.../jinan/tnach/hoteldetail。
 - **Sources**:
   - [S1] IHG Hotels & Resorts: https://www.ihg.com/intercontinental/hotels/us/en/jinan/tnach/hoteldetail/amenities
   - [S1] IHG Hotels & Resorts: https://www.ihg.com/intercontinental/hotels/us/en/jinan/tnach/hoteldetail/directions
@@ -3391,7 +3390,6 @@
 - **Pitfalls / warnings**:
   - 酒店礼车须至少提前 2 天预约；酒店门口直达遥墙机场的付费班车仅提供单向去程（机场赴酒店须乘市营机场大巴 1 号线至终点站后向西步行约 580 米，或改乘出租车/礼车）。
   - 单店官网未逐一列明 Visa/Mastercard/Amex 外卡卡种、现场押金、停车是否免费、专用无障碍客房数量、加床及宠物条款。
-  - 主库旧链接指向 /about/ 子页，规范英文主网址为 https://www.shangri-la.com/jinan/shangrila/。
 - **Sources**:
   - [S1] Shangri-La Hotels and Resorts: https://www.shangri-la.com/jinan/shangrila/about/
   - [S1] Shangri-La Hotels and Resorts: https://www.shangri-la.com/jinan/shangrila/about/services-facilities/
@@ -3506,15 +3504,15 @@
 - **ID**: `hotel_ops_w3.kunming.green-lake-hotel-kunming` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: kunming
 - **Summary (EN)**: [IMPORTANT SCAM-PROXY WARNING] Green Lake Hotel Kunming currently has NO standalone live HTTPS property website: the lookalike domain m.zhongweigreenlake.cn/en is an unofficial Guangzhou third-party booking proxy displaying a non-hotel hotline (+8620-86009099), legacy greenlakehotel.com is offline, and worldwidehotel.cn serves a broken/self-signed SSL certificate. Strictly verified via live HTTPS Chinese government records—SAFE Yunnan Branch's 2024 Authorized Foreign Currency Exchange List (safe.gov.cn) and Yunnan official foreign-affairs/conference notices (ynxc.gov.cn, yidaiyilu.gov.cn, ynrd.gov.cn)—the hotel's official address is No. 6 South Green Lake Road (Cuihu South Road), Kunming, its genuine switchboard is +86-871-65158888, it operates an authorized foreign currency exchange desk, and it actively hosted international diplomatic/trade conferences in 2026. All operational terms (check-in/out, transfers, foreign credit card networks, deposits, luggage storage, extra beds, breakfast, accessibility, connecting rooms, lounge, parking, pets, and 24/7 English front desk) lack live official hotel publication and must be confirmed directly via +86-871-65158888.
-- **Summary (ZH)**: 【重要防诈与官网缺位警示】昆明中维翠湖宾馆目前无独立在营的有效 HTTPS 官方网站：网传仿冒域名 m.zhongweigreenlake.cn/en 实为广州第三方代理订房站（标注“旅游服务商”及非酒店热线 +8620-86009099），旧域名 greenlakehotel.com 已离线，worldwidehotel.cn 存在无效/自签名 SSL 证书。经国家外汇管理局云南省分局 2024 年官方公示《云南省辖内外币代兑机构名单》（safe.gov.cn）及云南政务外事公告（ynxc.gov.cn、yidaiyilu.gov.cn、ynrd.gov.cn）核实：该宾馆官方登记地址为云南省昆明市翠湖南路 6 号（ZHONGWEI GREEN LAKE HOTEL, KUNMING），真实总机电话为 +86-871-65158888，具备外币代兑机构资质并于 2026 年持续承办国际经贸外事会议。所有未在官方来源明示的到店条款（入离时间、接驳、外卡卡种、押金、行李寄存、加床、早餐、无障碍、连通房、行政酒廊、停车、宠物及英语前台值班）均留空待直电核验。
+- **Summary (ZH)**: 【重要防诈与官网缺位警示】昆明中维翠湖宾馆目前无独立在营的有效 HTTPS 官方网站：网传仿冒域名 m.zhongweigreenlake.cn/en 实为广州第三方代理订房站（标注“旅游服务商”及非酒店热线 +8620-86009099），旧域名 greenlakehotel.com 已离线，worldwidehotel.cn 存在无效/自签名 SSL 证书。经国家外汇管理局云南省分局 2024 年官方公示《云南省辖内外币代兑机构名单》（safe.gov.cn）及云南政务外事公告（ynxc.gov.cn、yidaiyilu.gov.cn、ynrd.gov.cn）核实：该宾馆官方登记地址为云南省昆明市翠湖南路 6 号（ZHONGWEI GREEN LAKE HOTEL, KUNMING），真实总机电话为 +86-871-65158888，具备外币代兑机构资质并于 2026 年持续承办国际经贸外事会议。所有未在官方来源明示的到店条款（入离时间、接驳、外卡卡种、押金、行李寄存、加床、早餐、无障碍、连通房、行政酒廊、停车、宠物及英语前台值班）均未在官网公开，须行前直接致电总机核实。
 - **Actionable steps**:
   - [AVOID FAKE PROXY] Do NOT book, enter card details, or call the Guangzhou third-party proxy hotline (+8620-86009099) on m.zhongweigreenlake.cn or zhongweigreenlake.cn; contact the genuine Kunming hotel switchboard +86-871-65158888 (verified in SAFE Yunnan Branch official filings).
   - Before arrival, call +86-871-65158888 to confirm check-in/check-out times, foreign passport registration, English-speaking front desk shifts, Visa/Mastercard/Amex card terminal availability, and incidental deposit requirements.
   - Although SAFE Yunnan lists the hotel as an official authorized foreign currency exchange point, confirm current exchange hours, supported currencies, and passport documentation requirements directly before relying on it.
   - Confirm Kunming Changshui Airport (KMG) or HSR station car transfer options, breakfast inclusions/fees, complimentary luggage storage, extra beds/cribs, accessible or connecting rooms, parking, and pet policies directly with the hotel.
 - **Pitfalls / warnings**:
-  - 【高风险警告】主库原登记网址 m.zhongweigreenlake.cn/en（及 zhongweigreenlake.cn）并非酒店官网，而是标注“旅游服务商”的广州第三方代理订房网站，其联系电话 +8620-86009099 亦非昆明中维翠湖宾馆总机，存在误导订房及售后纠纷风险；旧域名 greenlakehotel.com 已离线，worldwidehotel.cn 存在无效/自签名 SSL 证书。务必认准昆明本地官方登记电话 +86-871-65158888。
-  - 因缺乏独立在营 HTTPS 官方网站，入住/退房时间、外卡网络（Visa/Mastercard/Amex）、押金、接送机、早餐、加床、无障碍客房、连通房、行政酒廊、停车与宠物政策均无 官方公开细则，切勿轻信非官方代理站或第三方搬运文案。
+  - 【高风险警告】网传仿冒网址 m.zhongweigreenlake.cn/en（及 zhongweigreenlake.cn）并非酒店官网，而是标注“旅游服务商”的广州第三方代理订房网站，其联系电话 +8620-86009099 亦非昆明中维翠湖宾馆总机，存在误导订房及售后纠纷风险；旧域名 greenlakehotel.com 已离线，worldwidehotel.cn 存在无效/自签名 SSL 证书。务必认准昆明本地官方登记电话 +86-871-65158888。
+  - 因缺乏独立在营 HTTPS 官方网站，入住/退房时间、外卡网络（Visa/Mastercard/Amex）、押金、接送机、早餐、加床、无障碍客房、连通房、行政酒廊、停车与宠物政策均无官方公开细则，切勿轻信非官方代理站或第三方搬运文案。
   - 假代理站页面标注的外卡支持与英语前台信息不可采信，须在出行前致电 +86-871-65158888 人工确认。
 - **Sources**:
   - [S1] State Administration of Foreign Exchange (SAFE), Yunnan Branch: https://www.safe.gov.cn/yunnan/file/file/20240327/6b36566060194c688626eedda9574ac5.pdf
@@ -3535,7 +3533,6 @@
 - **Pitfalls / warnings**:
   - 不提供本地接驳班车，机场与高铁接送亦未在 IHG 官网确认提供；前往红谷滩西岸景点需跨赣江通行，早晚高峰预留拥堵时间。
   - 原则上不允许携带宠物入住，如有服务动物需求须提前致电酒店核实。
-  - 主库旧链接指向英国区 /dining 子页，规范英文主页路径应为.../us/en/nanchang/khnrs/hoteldetail。
 - **Sources**:
   - [S1] IHG Hotels & Resorts: https://www.ihg.com/crowneplaza/hotels/us/en/nanchang/khnrs/hoteldetail/amenities
   - [S1] IHG Hotels & Resorts: https://www.ihg.com/crowneplaza/hotels/us/en/nanchang/khnrs/hoteldetail/directions
@@ -3555,7 +3552,6 @@
 - **Pitfalls / warnings**:
   - 酒店不提供免费机场或高铁班车，礼车接送须提前至少 1 天预约且按趟计费（300–500 元/趟）。
   - 单店官网未逐一列明外卡卡种、现场押金、停车是否免费、免费行李寄存、专用无障碍客房库存、加床及宠物政策。
-  - 主库旧链接指向 /about/map-directions/ 子页，规范英文主网址为 https://www.shangri-la.com/nanchang/shangrila/。
 - **Sources**:
   - [S1] Shangri-La Hotels and Resorts: https://www.shangri-la.com/nanchang/shangrila/about/services-facilities/
   - [S1] Shangri-La Hotels and Resorts: https://www.shangri-la.com/nanchang/shangrila/about/map-directions/
@@ -3584,8 +3580,8 @@
 ### Jinling Hotel Nanjing — Foreign Guest Arrival & Ops Card (南京金陵饭店｜外宾到店实操卡（入离/接驳/刷卡押金/房型条件）)
 - **ID**: `hotel_ops_w3.nanjing.jinling-hotel-nanjing` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: nanjing
-- **Summary (EN)**: [CRITICAL SCAM WARNING & LOW-CONFIDENCE NOTICE] The lookalike domain m.jinlingnanjing.cn is a fake Guangzhou third-party booking proxy (+8620-86009099), and the legacy standalone domain jinlinghotel.com currently fails HTTPS TLS validation. This card relies strictly on live HTTPS official sources: Jinling Hotels & Resorts group portal https://www.jinlinghotels.com/ (group hotline 400-828-9966), Shanghai Stock Exchange listing profile for Jinling Hotel Corp. (601007), and a Jiangsu Provincial CPPCC official notice—confirming the address No. 2 Hanzhong Road (Xinjiekou Square), Gulou District, Nanjing 210005 and corporate switchboard +86-25-84711888. Because no live HTTPS standalone property policy page publishes arrival/ops rules, all unverified operational fields (check-in/out times, shuttle, foreign cards, deposit, luggage storage, extra beds, breakfast, accessible/connecting rooms, lounge, parking, pets, and English desk) are not published officially and must be confirmed directly with the hotel.
-- **Summary (ZH)**: 【重要防骗纠偏与低置信说明】网传仿冒域名 m.jinlingnanjing.cn 系广州第三方代理假官网（客服 +8620-86009099），而旧单店域名 jinlinghotel.com 当前 HTTPS 证书验证失败，故本卡仅采信可验证 HTTPS 的官方权威来源：金陵连锁酒店集团官方预订网 https://www.jinlinghotels.com/（集团客服 400-828-9966）、上海证券交易所上市公司「金陵饭店 601007」官方档案及江苏省政协官网公告，核实饭店地址为南京市鼓楼区汉中路 2 号（新街口广场，邮编 210005）、公司总机 +86-25-84711888。因当前无公开 HTTPS 单店政策页披露入离时间、机场接驳、外卡卡种、押金、行李寄存、加床、早餐、无障碍/连通房、行政酒廊、停车、宠物及英语接待细则，上述未公开实操条款请行前直接致电官方总机确认。
+- **Summary (EN)**: [CRITICAL SCAM WARNING] The lookalike domain m.jinlingnanjing.cn is a fake Guangzhou third-party booking proxy (+8620-86009099), and the legacy standalone domain jinlinghotel.com currently fails HTTPS TLS validation. Verified details rely strictly on live HTTPS official sources: Jinling Hotels & Resorts group portal https://www.jinlinghotels.com/ (group hotline 400-828-9966), Shanghai Stock Exchange listing profile for Jinling Hotel Corp. (601007), and a Jiangsu Provincial CPPCC official notice—confirming the address No. 2 Hanzhong Road (Xinjiekou Square), Gulou District, Nanjing 210005 and corporate switchboard +86-25-84711888. Because no live HTTPS standalone property policy page publishes arrival/ops rules, all unverified operational fields (check-in/out times, shuttle, foreign cards, deposit, luggage storage, extra beds, breakfast, accessible/connecting rooms, lounge, parking, pets, and English desk) are not published officially and must be confirmed directly with the hotel.
+- **Summary (ZH)**: 【重要防骗提示】网传仿冒域名 m.jinlingnanjing.cn 系广州第三方代理假官网（客服 +8620-86009099），而旧单店域名 jinlinghotel.com 当前 HTTPS 证书验证失败，以下信息仅采信可验证 HTTPS 的官方权威来源：金陵连锁酒店集团官方预订网 https://www.jinlinghotels.com/（集团客服 400-828-9966）、上海证券交易所上市公司「金陵饭店 601007」官方档案及江苏省政协官网公告，核实饭店地址为南京市鼓楼区汉中路 2 号（新街口广场，邮编 210005）、公司总机 +86-25-84711888。因当前无公开 HTTPS 单店政策页披露入离时间、机场接驳、外卡卡种、押金、行李寄存、加床、早餐、无障碍/连通房、行政酒廊、停车、宠物及英语接待细则，上述未公开实操条款请行前直接致电官方总机确认。
 - **Actionable steps**:
   - Verify bookings ONLY through the official Jinling Hotels & Resorts group portal (https://www.jinlinghotels.com/, hotline 400-828-9966) or the SSE-verified corporate switchboard +86-25-84711888; NEVER book or pay via the fake proxy site m.jinlingnanjing.cn (+8620-86009099).
   - Confirm your exact tower assignment at No. 2 Hanzhong Road (Xinjiekou Square), Gulou District, Nanjing, along with check-in/out times and minimum check-in age directly by phone before travel.
@@ -3593,7 +3589,7 @@
   - Reconfirm luggage storage, extra beds/cribs, breakfast rates, accessible and connecting rooms, executive lounge access, and pet rules directly with the hotel before arrival.
 - **Pitfalls / warnings**:
   - 【高危防骗警告】网传仿冒链接 https://m.jinlingnanjing.cn/ 并非南京金陵饭店官网，而是标注「旅游服务商」的广州第三方订房代理（热线 +8620-86009099），切勿拨打或在线支付押金。
-  - 旧域名 https://www.jinlinghotel.com/ 存在 HTTPS TLS 证书校验失败（CURL ERR 60），请使用有效 HTTPS 的集团官网 https://www.jinlinghotels.com/ 或直接致电 +86-25-84711888 / 400-828-9966。
+  - 旧域名 https://www.jinlinghotel.com/ 存在 HTTPS TLS 证书校验异常，请使用有效 HTTPS 的集团官网 https://www.jinlinghotels.com/ 或直接致电 +86-25-84711888 / 400-828-9966。
   - 仿冒代理站标注的外卡受理与英语前台信息缺乏有效官方证据，外宾行前务必直接电话核实。
 - **Sources**:
   - [S1] Jinling Hotels & Resorts (金陵酒店管理有限公司): https://www.jinlinghotels.com/
@@ -3669,7 +3665,6 @@
 - **Pitfalls / warnings**:
   - 酒店往返曲阜东站与济宁大安机场的接送为付费礼车服务且须提前至少 1 天预约，不提供免费定点班车。
   - 单店官网未逐一列明外卡卡种、现场押金、停车是否免费、免费行李寄存、专用无障碍客房数量、加床及宠物条款。
-  - 主库旧链接为中文版 (/cn/qufu/shangrila/)，本卡已统一规范为英文官方网址 https://www.shangri-la.com/qufu/shangrila/。
 - **Sources**:
   - [S1] Shangri-La Hotels and Resorts: https://www.shangri-la.com/qufu/shangrila/about/
   - [S1] Shangri-La Hotels and Resorts: https://www.shangri-la.com/qufu/shangrila/about/services-facilities/
@@ -3711,7 +3706,7 @@
   - [CHECK-IN & PAYMENTS] Minimum check-in age is 18 (15:00 check-in / 12:00 check-out); Visa, MasterCard, American Express, China UnionPay, Diner's Club, and JCB are officially accepted. Confirmed Connecting Rooms and King Accessible Rooms are bookable on Hilton.com; avoid smoking in non-smoking rooms (CNY 600 penalty).
 - **Pitfalls / warnings**:
   - 【入藏与边境管制警示】外籍旅客赴日喀则必须持有有效护照及旅行社代办且行程一致的入藏函（Tibet Travel Permit），切勿绕过旅行社私自订房改线；此外，国家移民管理局 2026 年 8 月 28 日发布第 5 号公告因吉隆口岸泥石流暂停签发日喀则市电子边境管理区通行证（恢复时间另行公告），赴边境景区前必须向旅行社核实最新通行许可。
-  - 【高海拔供氧核实警示】主库提及酒店配备弥散供氧与加湿设施，但希尔顿官网索引页并未明示供氧设备参数、时段及是否免费；高反症状加重时切勿仅依赖室内供氧，须立即求助前台/导游就医或拨打 120。
+  - 【高海拔供氧核实警示】部分第三方渠道提及酒店配备弥散供氧与加湿设施，但希尔顿官网索引页并未明示供氧设备参数、时段及是否免费；高反症状加重时切勿仅依赖室内供氧，须立即求助前台/导游就医或拨打 120。
   - 官方明确不提供日喀则和平机场（约 52 公里）接送班车；场内免费自助停车不提供代客泊车、EV 充电及多次进出权限。
   - 非吸烟客房内吸烟将收取 600 元人民币罚款；携宠入住须支付 380 元不可退宠物费且限重 35 公斤以内。
   - 前台杂费押金数额、免费行李寄存、加床/婴儿床政策及自助早餐门市价未在希尔顿官网索引页明示，须到店前致电 +86 892 885 5888 确认。
@@ -3778,7 +3773,7 @@
   - 【高危仿冒警告】网传仿冒链接 `https://astorhoteltianjin.com/` 为广州第三方代理仿冒站（电话 +8620-86009099，底部声明“旅游服务商”），且虚假沿用已失效的万豪豪华精选品牌。请务必认准天津本地正规总机 +86 22 2331 1688 与国企母公司 jtg.cn。
   - 酒店已于 2018 年 11 月退出万豪体系，无法享受万豪旅享家精英待遇或积分房。
   - 注意辨别台儿庄路 33 号“天津利顺德大饭店”与台儿庄路 32 号“天津利顺德大厦”（四星级公寓），避免误订或打车走错门牌。
-  - 因酒店缺乏独立 HTTPS 官网，入离时间、外卡卡种、押金、接驳、早餐、停车、无障碍及宠物等全部实操条款均未获 官方核实，行前必须直接致电确认。
+  - 因酒店缺乏独立 HTTPS 官网，入离时间、外卡卡种、押金、接驳、早餐、停车、无障碍及宠物等全部实操条款均未获官方核实，行前必须直接致电确认。
 - **Sources**:
   - [S1] 天津市旅游（控股）集团有限公司 (jtg.cn): https://www.jtg.cn/
   - [S1] 天津市旅游（控股）集团有限公司 (jtg.cn): https://www.jtg.cn/lsddfd
@@ -3799,7 +3794,7 @@
   - 雅高官网内部存在入住时间冲突：all.accor.com 服务栏与页面结构化数据标 14:00，而 pullman.accor.com FAQ 栏写 15:00。
   - all.accor.com 交通模块误标“WEIFANG Railway station: 50 m”，实际按 Pullman 英文主页为 10–20 分钟车程（潍坊北高铁站约 35 分钟），切勿误以为可步行出站抵店。
   - 官网同时标有“Parking not included / Indoor parking”和“Complimentary and paid parking options are available”，自驾务必前台确认减免条件；另据酒店在 ALL 官方回复，客房送餐 22:00 打烊。
-  - 官网未公开具体外卡卡种、押金、免费行李寄存、连通房及宠物政策；主库旧链接为中文版 /zh/，已规范为英文版链接。
+  - 官网未公开具体外卡卡种、押金、免费行李寄存、连通房及宠物政策，到店前请直接联系酒店确认。
 - **Sources**:
   - [S1] Accor (Pullman Hotels and Resorts): https://pullman.accor.com/en/hotels/weifang/9590.html
   - [S1] Accor (ALL — Accor Live Limitless): https://all.accor.com/hotel/9590/index.en.shtml
@@ -4054,7 +4049,6 @@
 - **Pitfalls / warnings**:
   - 温德姆公开静态页面未呈现入住/退房时间、宠物政策、无障碍房型、外卡卡种及押金金额，切勿轻信第三方 OTA 页面抄录时间，务必在温德姆实时订房页或致电 +86-851-27633333 核实。
   - 酒店距遵义新舟机场（ZYI）达 44 公里且官网未标明机场/高铁接驳车，赶早晚航班请提前安排专车或出租车。
-  - 主库原登记链接尾缀 /overview 会自动跳转至规范根路径（无 /overview）。
 - **Sources**:
   - [S1] Wyndham Hotels & Resorts: https://www.wyndhamhotels.com/days-inn/zunyi-china/days-inn-zunyi-conference-site
 

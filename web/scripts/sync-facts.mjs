@@ -462,8 +462,9 @@ function sanitizePublicText(raw) {
     'confirm on the live official channel',
   );
   text = text.replace(/\bfor\s+(?:in-app\s+|live\s+)?recheck\b/gi, 'for live official confirmation');
-  text = text.replace(/(?<!bag\s)\brecheck\b(?!\s+(?:bag|luggage|your\s+bag))/gi, (m) =>
-    m[0] === m[0].toUpperCase() ? 'Confirm' : 'confirm',
+  text = text.replace(
+    /(?<!(?:bag|bags|baggage|luggage|routine|reclaim,|reclaim\s+and)\s)\brecheck\b(?!\s+(?:bag|luggage|your\s+bag))/gi,
+    (m) => (m[0] === m[0].toUpperCase() ? 'Confirm' : 'confirm'),
   );
 
   // 4. Strip internal S1/S2/S3 evidence-tier jargon from traveler prose while protecting

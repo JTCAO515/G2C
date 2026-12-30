@@ -7,8 +7,8 @@
 - **Markdown endpoint**: https://go2china.space/datasets/domains/transport.md
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
-- **Corpus SHA-256**: `dfad4e257e0f6fb5c814d2fc4110e5c887768299309d8b034745a93b39429e94`
-- **Domain SHA-256**: `178c788a6a18fadeda6e6c5a14ee343d2b19f68a0ccd244458c6404250e36643`
+- **Corpus SHA-256**: `4403dd43754c65dfb6e0cc53c35902407aade5301b060441a3819c409e50893d`
+- **Domain SHA-256**: `4fa68cfb9500e65713d3207aa8fbaef1c7059ae97ffecdb8785096d1e2b68e04`
 - **Entries**: 281 (20 packs · 273 official_fact · 8 community_experience · S1=263, S2=10, S3=8)
 - **Latest checked**: 2026-12-30
 
@@ -872,7 +872,7 @@
 - **Summary (ZH)**: 春秋南昌指引的国内转国内免二次安检服务限无托运行李旅客，先到中转柜台办理。带托运的同行人要另核票内是否含通程直挂及现场是否已办。
 - **Actionable steps**:
   - Without bags ask the transfer desk first.
-  - With bags verify the tag and through handling. If not through, reclaim, confirm and complete onward check-in.
+  - With bags verify the tag and through handling. If not through, reclaim, recheck and complete onward check-in.
 - **Pitfalls / warnings**:
   - 同一订单不代表两人能走同一通道。
 - **Sources**:
