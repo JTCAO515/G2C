@@ -305,13 +305,61 @@ struct LioSurvivalBridgeTests {
         }
 
         // Real passport PII & 13-digit Luhn Visa (4000000000006) in OTC still blocked!
-        for otcPII in ["通用名称：布洛芬 护照号 E-1234 5678", "通用名称：布洛芬 护照号：512345678", "通用名称：布洛芬 4000000000006"] {
+        for otcPII in ["批准文号：国药准字H10900089 护照号 E-1234 5678", "批准文号：国药准字H10900089 护照号：512345678", "批准文号：国药准字H10900089 4000000000006"] {
             let otcWithPII = LioSurvivalBridgeData.analyzeOTCPackaging(
                 ocrText: otcPII,
                 language: .english
             )
             #expect(otcWithPII.blockedForPII == true, "Missed OTC PII: \(otcPII)")
         }
+
+        // R4 P0-R4-1: Negated oral warnings on external boxes MUST NEVER invert to positive `口服` / Oral!
+        let negatedOralBoxes = [
+            "乙类非处方药 外用 严禁口服",
+            "仅供外用，不可口服",
+            "外用膏药，切勿口服",
+            "外用喷雾，严禁 口服",
+            "外用贴剂，切勿内服或口服",
+            "仅供外用，禁止口服 / 请勿口服 / 勿口服 / 忌口服 / 不得口服 / 不能口服 / 切忌口服",
+            "外用洗剂，非口服",
+        ]
+        for boxText in negatedOralBoxes {
+            for lang in LioLanguage.allCases {
+                let res = LioSurvivalBridgeData.analyzeOTCPackaging(ocrText: boxText, language: lang)
+                #expect(res.blockedForPII == false)
+                #expect(res.blockedForClinicalRedline == false)
+                let routeMarks = res.sections.first { $0.id == "physical_route_mark" }?.matchedMarks ?? []
+                #expect(routeMarks.contains("严禁口服"), "Missing do-not-swallow mark for \(boxText)")
+                #expect(routeMarks.contains("外用"), "Missing external mark for \(boxText)")
+                #expect(!routeMarks.contains("口服"), "Inverted negated oral to positive 口服 for \(boxText)")
+                let hitKeys = res.physicalMarkHits.map(\.zh)
+                #expect(hitKeys.contains("严禁口服"))
+                #expect(hitKeys.contains("外用"))
+                #expect(!hitKeys.contains("口服"))
+                for hit in res.physicalMarkHits {
+                    #expect(!hit.enLiteral.lowercased().contains("oral box mark"))
+                }
+            }
+        }
+
+        // Negated external warning MUST suppress positive `外用` while keeping valid `口服`.
+        for negExt in ["不可外用，口服 乙类OTC", "严禁外用 切勿外用 仅限口服", "不可 外用，口服"] {
+            let res = LioSurvivalBridgeData.analyzeOTCPackaging(ocrText: negExt, language: .english)
+            let routeMarks = res.sections.first { $0.id == "physical_route_mark" }?.matchedMarks ?? []
+            #expect(routeMarks == ["口服"], "Unexpected route marks for \(negExt): \(routeMarks)")
+            let hitKeys = res.physicalMarkHits.map(\.zh)
+            #expect(hitKeys.contains("口服"))
+            #expect(!hitKeys.contains("外用"))
+            #expect(!hitKeys.contains("严禁口服"))
+        }
+
+        // Normal positive oral OTC box MUST still match `口服`.
+        let normalOral = LioSurvivalBridgeData.analyzeOTCPackaging(ocrText: "口服 乙类OTC 国药准字H10900089", language: .english)
+        let normalOralRoute = normalOral.sections.first { $0.id == "physical_route_mark" }?.matchedMarks ?? []
+        #expect(normalOralRoute == ["口服"])
+        let normalOralHits = normalOral.physicalMarkHits.map(\.zh)
+        #expect(normalOralHits.contains("口服"))
+        #expect(!normalOralHits.contains("严禁口服"))
 
         // Mode 3: Legitimate Specialty & Trade Anchors (zero counterfeit + zero fake market + zero kickback)
         let tradeRes = LioSurvivalBridgeData.analyzeTradeBargainAnchor(

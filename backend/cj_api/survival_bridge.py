@@ -1429,6 +1429,16 @@ OTC_PHYSICAL_PACKAGING_MARK_GLOSSARY_I18N: Mapping[str, Mapping[str, str]] = Map
         'ko': '중국 NMPA 의약품 허가번호 접두어',
         'de': 'NMPA-Arzneimittelzulassungs-Präfix',
     }),
+    '严禁口服': MappingProxyType({
+        'zh': '严禁口服（外用物理警示标识，请勿吞服并向药师确认）',
+        'en': 'Do NOT swallow (external box warning mark — confirm with pharmacist)',
+        'fr': 'Ne PAS avaler (avertissement physique externe — confirme avec le pharmacien)',
+        'ja': '飲用・内服厳禁（外用物理警告表示 — 詳細は薬剤師へ確認）',
+        'ru': 'НЕ глотать (предупреждение для наружного средства — уточни у фармацевта)',
+        'es': 'NO ingerir (advertencia física externa — confirma con el farmacéutico)',
+        'ko': '복용 금지 (외용 물리 경고 표시 — 약사에게 확인)',
+        'de': 'NICHT einnehmen (äußerlicher Warnhinweis — in der Apotheke klären)',
+    }),
     '外用': MappingProxyType({
         'zh': '外用（纯物理包装标识，详情请出示药盒咨询药师）',
         'en': 'External use (physical box mark only — confirm with pharmacist)',
@@ -1518,6 +1528,18 @@ _OTC_EXPIRY_EXTRACT_RE = re.compile(
 )
 _OTC_BATCH_EXTRACT_RE = re.compile(r'(?:产品|生产)?批号\s*[:：]?\s*[A-Za-z0-9._-]{2,24}')
 _OTC_WORD_RE = re.compile(r'(?i)\bOTC\b')
+_OTC_NEGATED_ORAL_RE = re.compile(
+    r'(?:严禁|禁止|不可|不得|不能|切勿|请勿|切忌|禁供|不供|[勿禁忌不非])'
+    r'[\s:：、,/，]*'
+    r'(?:(?:用于|供|内服|吞服|食用|饮用|直接)[\s或及与、,/，]*)*'
+    r'(?:口服|内服|吞服)'
+)
+_OTC_NEGATED_EXTERNAL_RE = re.compile(
+    r'(?:严禁|禁止|不可|不得|不能|切勿|请勿|切忌|禁供|不供|[勿禁忌不非])'
+    r'[\s:：、,/，]*'
+    r'(?:(?:用于|供|涂抹|外敷|直接)[\s或及与、,/，]*)*'
+    r'外用'
+)
 
 
 @dataclass(frozen=True)
@@ -1816,9 +1838,21 @@ def analyze_otc_packaging(
         *[kw for kw in ('密封保存', '避光', '阴凉干燥处') if kw in normalized],
     ])
 
-    route_marks = _dedupe_preserve_order([
-        mark for mark in ('外用', '口服') if mark in normalized
-    ])
+    has_do_not_swallow = bool(_OTC_NEGATED_ORAL_RE.search(normalized))
+    has_negated_external = bool(_OTC_NEGATED_EXTERNAL_RE.search(normalized))
+    oral_scrubbed = _OTC_NEGATED_ORAL_RE.sub(' ', normalized)
+    external_scrubbed = _OTC_NEGATED_EXTERNAL_RE.sub(' ', normalized)
+    # Fail-safe: any negated-oral warning on the box strictly suppresses positive `口服`.
+    has_positive_oral = (not has_do_not_swallow) and ('口服' in oral_scrubbed)
+    has_positive_external = (not has_negated_external) and ('外用' in external_scrubbed)
+
+    route_marks: list[str] = []
+    if has_do_not_swallow:
+        route_marks.append('严禁口服')
+    if has_positive_external:
+        route_marks.append('外用')
+    if has_positive_oral:
+        route_marks.append('口服')
 
     extracted_by_key: dict[str, list[str]] = {
         'otc_badge': badge_marks,
@@ -1837,6 +1871,15 @@ def analyze_otc_packaging(
                 'matched_marks': matched_marks,
             })
 
+    def _matches_physical_mark(zh_term: str) -> bool:
+        if zh_term == '严禁口服':
+            return has_do_not_swallow
+        if zh_term == '口服':
+            return has_positive_oral
+        if zh_term == '外用':
+            return has_positive_external
+        return zh_term in normalized
+
     physical_mark_hits = [
         {
             'zh': zh_term,
@@ -1844,7 +1887,7 @@ def analyze_otc_packaging(
             'localized': localized_map[loc],
         }
         for zh_term, localized_map in OTC_PHYSICAL_PACKAGING_MARK_GLOSSARY_I18N.items()
-        if zh_term in normalized
+        if _matches_physical_mark(zh_term)
     ]
 
     result = {

@@ -920,6 +920,16 @@ public enum LioSurvivalBridgeData {
             ko: "중국 NMPA 의약품 허가번호 접두어",
             de: "NMPA-Arzneimittelzulassungs-Präfix"
         )),
+        ("严禁口服", LioSurvivalBridgeText(
+            en: "Do NOT swallow (external box warning mark — confirm with pharmacist)",
+            zh: "严禁口服（外用物理警示标识，请勿吞服并向药师确认）",
+            fr: "Ne PAS avaler (avertissement physique externe — confirme avec le pharmacien)",
+            ja: "飲用・内服厳禁（外用物理警告表示 — 詳細は薬剤師へ確認）",
+            ru: "НЕ глотать (предупреждение для наружного средства — уточни у фармацевта)",
+            es: "NO ingerir (advertencia física externa — confirma con el farmacéutico)",
+            ko: "복용 금지 (외용 물리 경고 표시 — 약사에게 확인)",
+            de: "NICHT einnehmen (äußerlicher Warnhinweis — in der Apotheke klären)"
+        )),
         ("外用", LioSurvivalBridgeText(
             en: "External use (physical box mark only — confirm with pharmacist)",
             zh: "外用（纯物理包装标识，详情请出示药盒咨询药师）",
@@ -1021,6 +1031,14 @@ public enum LioSurvivalBridgeData {
     private static let otcWordRegex = try! NSRegularExpression(
         pattern: #"\bOTC\b"#,
         options: [.caseInsensitive]
+    )
+    private static let otcNegatedOralRegex = try! NSRegularExpression(
+        pattern: #"(?:严禁|禁止|不可|不得|不能|切勿|请勿|切忌|禁供|不供|[勿禁忌不非])[\s:：、,/，]*(?:(?:用于|供|内服|吞服|食用|饮用|直接)[\s或及与、,/，]*)*(?:口服|内服|吞服)"#,
+        options: []
+    )
+    private static let otcNegatedExternalRegex = try! NSRegularExpression(
+        pattern: #"(?:严禁|禁止|不可|不得|不能|切勿|请勿|切忌|禁供|不供|[勿禁忌不非])[\s:：、,/，]*(?:(?:用于|供|涂抹|外敷|直接)[\s或及与、,/，]*)*外用"#,
+        options: []
     )
 
     // MARK: - 4. Legitimate Specialty & Trade Reference Anchors (Zero Counterfeit / Zero Kickback)
@@ -1419,7 +1437,35 @@ public enum LioSurvivalBridgeData {
             batchExpiryMarks.append(mark)
         }
 
-        let routeMarks = ["外用", "口服"].filter { normalized.contains($0) }
+        let fullNormalizedRange = NSRange(normalized.startIndex..<normalized.endIndex, in: normalized)
+        let hasDoNotSwallow = otcNegatedOralRegex.firstMatch(in: normalized, options: [], range: fullNormalizedRange) != nil
+        let hasNegatedExternal = otcNegatedExternalRegex.firstMatch(in: normalized, options: [], range: fullNormalizedRange) != nil
+        let oralScrubbed = otcNegatedOralRegex.stringByReplacingMatches(
+            in: normalized,
+            options: [],
+            range: fullNormalizedRange,
+            withTemplate: " "
+        )
+        let externalScrubbed = otcNegatedExternalRegex.stringByReplacingMatches(
+            in: normalized,
+            options: [],
+            range: fullNormalizedRange,
+            withTemplate: " "
+        )
+        // Fail-safe: any negated-oral warning on the box strictly suppresses positive `口服`.
+        let hasPositiveOral = !hasDoNotSwallow && oralScrubbed.contains("口服")
+        let hasPositiveExternal = !hasNegatedExternal && externalScrubbed.contains("外用")
+
+        var routeMarks: [String] = []
+        if hasDoNotSwallow {
+            routeMarks.append("严禁口服")
+        }
+        if hasPositiveExternal {
+            routeMarks.append("外用")
+        }
+        if hasPositiveOral {
+            routeMarks.append("口服")
+        }
 
         let marksByID: [String: [String]] = [
             "otc_badge": badgeMarks,
@@ -1432,7 +1478,18 @@ public enum LioSurvivalBridgeData {
             return LioOTCPhysicalMarkSection(id: rule.id, label: rule.label, matchedMarks: marks)
         }
         let physicalMarkHits: [LioOTCPhysicalMarkHit] = otcPhysicalPackagingMarks.compactMap { entry in
-            normalized.contains(entry.zh)
+            let isMatched: Bool
+            switch entry.zh {
+            case "严禁口服":
+                isMatched = hasDoNotSwallow
+            case "口服":
+                isMatched = hasPositiveOral
+            case "外用":
+                isMatched = hasPositiveExternal
+            default:
+                isMatched = normalized.contains(entry.zh)
+            }
+            return isMatched
                 ? LioOTCPhysicalMarkHit(zh: entry.zh, enLiteral: entry.localized.en, localized: entry.localized)
                 : nil
         }

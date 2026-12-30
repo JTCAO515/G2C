@@ -456,6 +456,50 @@ class TestB113DAILensTrioSafetyGuards(unittest.TestCase):
         with self.assertRaises(SensitiveDataError):
             sb.analyze_otc_packaging('批准文号：国药准字H10900089 卡号 4000000000006', locale='zh')
 
+        # R4 P0-R4-1: Negated oral warnings on external boxes MUST NEVER invert to positive `口服` / Oral!
+        negated_oral_boxes = (
+            '乙类非处方药 外用 严禁口服',
+            '仅供外用，不可口服',
+            '外用膏药，切勿口服',
+            '外用喷雾，严禁 口服',
+            '外用贴剂，切勿内服或口服',
+            '仅供外用，禁止口服 / 请勿口服 / 勿口服 / 忌口服 / 不得口服 / 不能口服 / 切忌口服',
+            '外用洗剂，非口服',
+        )
+        for box_text in negated_oral_boxes:
+            with self.subTest(box_text=box_text):
+                for loc in ('en', 'zh', 'de', 'fr', 'ja', 'ko', 'ru', 'es'):
+                    res = sb.analyze_otc_packaging(box_text, locale=loc)
+                    route_sec = next(s for s in res['extracted_sections'] if s['field_key'] == 'physical_route_mark')
+                    self.assertIn('严禁口服', route_sec['matched_marks'])
+                    self.assertIn('外用', route_sec['matched_marks'])
+                    self.assertNotIn('口服', route_sec['matched_marks'])
+                    hit_keys = [h['zh'] for h in res['physical_mark_hits']]
+                    self.assertIn('严禁口服', hit_keys)
+                    self.assertIn('外用', hit_keys)
+                    self.assertNotIn('口服', hit_keys)
+                    for hit in res['physical_mark_hits']:
+                        self.assertNotIn('oral box mark', hit['en_literal'].lower())
+
+        # Negated external warning MUST NOT emit positive `外用`, while keeping valid `口服`!
+        for neg_ext in ('不可外用，口服 乙类OTC', '严禁外用 切勿外用 仅限口服', '不可 外用，口服'):
+            with self.subTest(neg_ext=neg_ext):
+                res = sb.analyze_otc_packaging(neg_ext, locale='en')
+                route_sec = next(s for s in res['extracted_sections'] if s['field_key'] == 'physical_route_mark')
+                self.assertEqual(route_sec['matched_marks'], ['口服'])
+                hit_keys = [h['zh'] for h in res['physical_mark_hits']]
+                self.assertIn('口服', hit_keys)
+                self.assertNotIn('外用', hit_keys)
+                self.assertNotIn('严禁口服', hit_keys)
+
+        # Positive normal oral box MUST still recognize `口服` cleanly!
+        oral_res = sb.analyze_otc_packaging('口服 乙类OTC 国药准字H10900089', locale='en')
+        oral_route = next(s for s in oral_res['extracted_sections'] if s['field_key'] == 'physical_route_mark')
+        self.assertEqual(oral_route['matched_marks'], ['口服'])
+        oral_hit_keys = [h['zh'] for h in oral_res['physical_mark_hits']]
+        self.assertIn('口服', oral_hit_keys)
+        self.assertNotIn('严禁口服', oral_hit_keys)
+
     def test_mode3_trade_bargain_anchors_blocks_counterfeit_markets_and_guide_commissions(self):
         res = sb.analyze_ai_lens_trio('trade_bargain_anchor', '杭州桑蚕丝围巾 景德镇茶具', locale='ja')
         self.assertTrue(res['counterfeit_excluded'])
