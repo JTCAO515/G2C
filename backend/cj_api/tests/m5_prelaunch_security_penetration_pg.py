@@ -24,6 +24,7 @@ Covers:
 """
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 import sys
@@ -70,7 +71,9 @@ def _main() -> None:
     assert report['overall_passed'] is True, report
     assert report['environment']['external_cloud_llm_cost_usd'] == 0.0
     assert report['environment']['pg_listen_addresses'] == ''
-    assert report['environment']['migrations_applied'] == '0001..0085'
+    manifest = json.loads((ROOT / 'backend/migrations/manifest.json').read_text(encoding='utf-8'))
+    max_migration_v = max(int(m['version']) for m in manifest['migrations'])
+    assert report['environment']['migrations_applied'] == f'0001..{max_migration_v:04d}'
 
     # 1. Stepped Concurrency (6 / 8 / 10 / 12) + Pool Backpressure + Zero Dirty GUC
     d1 = report['drill_1_concurrency_stress']
