@@ -147,8 +147,8 @@ def _make_apple_x5c_ca_and_signer(
     inter_key = ec.generate_private_key(ec.SECP256R1())
     leaf_key = ec.generate_private_key(leaf_curve)
 
-    valid_from = datetime.now(timezone.utc) - timedelta(days=1)
-    valid_to = datetime.now(timezone.utc) + timedelta(days=30)
+    valid_from = min(NOW, datetime.now(timezone.utc)) - timedelta(days=1)
+    valid_to = max(NOW, datetime.now(timezone.utc)) + timedelta(days=30)
 
     ca_ku = lambda kcs: x509.KeyUsage(
         digital_signature=False,
