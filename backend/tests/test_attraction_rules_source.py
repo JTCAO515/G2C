@@ -142,15 +142,27 @@ def test_d05_cross_platform_booking_rules_are_in_sync_across_server_ios_android_
     assert len(canonical['rules']) == 49
     assert server_doc == canonical
     assert android_doc == canonical
-    # Web snapshot stays strictly frozen in KB-Ingest-1 (zero-diff `web/` boundary until follow-up Web PR
-    # rebuilds Astro `/tickets/<slug>` pages): verify exact field-level subset parity for all 15 Web rules.
+    # Web snapshot covers all 49 canonical rules (PR-W2) with explicit ADR-0018 commercial_policy metadata.
     assert web_snapshot['version'] == canonical['version']
     assert web_snapshot['review_days'] == canonical['review_days']
+    assert web_snapshot['total_rules'] == 49
+    assert web_snapshot['official_only_count'] == 30
     canonical_by_id = {r['id']: r for r in canonical['rules']}
-    assert len(web_snapshot['rules']) == 15
+    assert len(web_snapshot['rules']) == 49
+    assert {r['id'] for r in web_snapshot['rules']} == set(canonical_by_id)
+    official_only_web = 0
     for web_rule in web_snapshot['rules']:
-        assert web_rule['id'] in canonical_by_id, f'web rule missing from canonical: {web_rule["id"]}'
-        assert web_rule == canonical_by_id[web_rule['id']], f'web snapshot drifted on {web_rule["id"]}'
+        expected = dict(canonical_by_id[web_rule['id']])
+        is_official_only = bool(expected.get('official_only') is True or expected.get('partner_links') is False)
+        expected['official_only'] = is_official_only
+        expected['partner_links'] = False if is_official_only else bool(expected.get('partner_links'))
+        expected['commercial_policy'] = (
+            'official_only_zero_commission' if is_official_only else 'official_primary_optional_partner'
+        )
+        if is_official_only:
+            official_only_web += 1
+        assert web_rule == expected, f'web snapshot drifted on {web_rule["id"]}'
+    assert official_only_web == 30
     assert rules.ANDROID_COPY.read_text(encoding='utf-8').strip() == rules.render_android(canonical)
     assert rules.main(['--check']) == 0
 
