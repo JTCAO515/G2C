@@ -34,7 +34,8 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
                _v4_turns_execution_bridge=None, _v4_turns_plan_request_factory=None,
                _v4_turns_sse_token_service=None, _v4_turns_direct_sse_base_url=None,
                _v4_turns_account_active_checker=None,
-               _live_pulse_repository=None):
+               _live_pulse_repository=None,
+               _voice_lens_service=None):
     if os.environ.get("CJ_ENV") != "local":
         raise RuntimeError("CJ_ENV must explicitly be local; other environments are not configured")
     # Load the required native solver before creating/serving the API. Fail-fast
@@ -145,4 +146,6 @@ def create_app(*, _message_boundary=None, _max_body_bytes=None, _history_configu
         boundary=_message_boundary,
         repository=_live_pulse_repository,
     )
+    from .voice_lens_routes import register_voice_lens_routes
+    register_voice_lens_routes(app, _voice_lens_service)
     return app
