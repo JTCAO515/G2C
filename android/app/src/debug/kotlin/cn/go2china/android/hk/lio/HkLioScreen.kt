@@ -28,9 +28,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
+import cn.go2china.android.hk.commerce.CustomTabsL1Router
+import cn.go2china.android.hk.commerce.L1AttributionConfig
+import cn.go2china.android.hk.commerce.L1LinkResolution
 import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.core.HkSessionLost
 import cn.go2china.android.hk.lio.LioChat.Notice
+import cn.go2china.android.hk.lio.v4.AnswerBlockV2CommerceCategory
+import cn.go2china.android.hk.lio.v4.AnswerBlockV2PlaceAction
 import cn.go2china.android.hk.lio.v4.AnswerBlockV2Tool
 import cn.go2china.android.hk.lio.v4.Blocks1DriverSecondaryAction
 import cn.go2china.android.hk.lio.v4.Blocks1InlineToolActionKind
@@ -41,6 +46,12 @@ import cn.go2china.android.hk.lio.v4.LioV4FocusFrame
 import cn.go2china.android.hk.lio.v4.LioV4FocusMode
 import cn.go2china.android.hk.lio.v4.LioV4FocusRefs
 import cn.go2china.android.hk.lio.v4.LioV4ViewGeneration
+import cn.go2china.android.hk.tools.CustomTabsLauncher
+import cn.go2china.android.hk.trips.BrightFaceRejectReason
+import cn.go2china.android.hk.trips.BrightFaceResult
+import cn.go2china.android.hk.trips.BrightFaceShowCard
+import cn.go2china.android.i18n.G2CCopy
+import cn.go2china.android.i18n.G2CLocale
 import cn.go2china.android.shell.AppDestination
 import cn.go2china.android.shell.TodayTool
 import kotlinx.coroutines.*
@@ -66,7 +77,9 @@ private fun LioConversation(
     cardActions: LioCardActions,
 ) {
     if (!client.isCurrent()) return
-    val dir = LocalContext.current.noBackupFilesDir
+    val context = LocalContext.current
+    val dir = context.noBackupFilesDir
+    val locale = G2CLocale.normalize(language)
     val service = remember { LioChat(client, dir) }
     val jobs = rememberCoroutineScope()
     val list = rememberLazyListState()
@@ -106,6 +119,8 @@ private fun LioConversation(
     var readingHistory by remember { mutableStateOf(false) }
     var focusFrame by remember(client) { mutableStateOf<LioV4FocusFrame?>(null) }
     var focusRevision by remember(client) { mutableIntStateOf(1) }
+    var activePlaceBrightFace by remember(client) { mutableStateOf<BrightFaceShowCard?>(null) }
+    var cardNoticeMessage by remember(client) { mutableStateOf<String?>(null) }
     val userScroll = remember {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
@@ -241,9 +256,9 @@ private fun LioConversation(
                     when {
                         sending && !nav.canSendToLio -> LioChat.View(Notice.Refused)
                         sending -> service.send(text, language, requireNotNull(page))
-                        targetArchivedId != null -> LioChat.View(Notice.Ready, service.page(targetArchivedId, null, targetArchivedVersion))
-                        probe && page != null -> service.progress(page)
-                        else -> service.refresh()
+                        targetArchivedId != null -> LioChat.View(Notice.Ready, service.page(targetArchivedId, null, targetArchivedVersion, locale = locale))
+                        probe && page != null -> service.progress(page, locale = locale)
+                        else -> service.refresh(locale = locale)
                     }
                 }
             } catch (_: HkSessionLost) {
@@ -320,7 +335,7 @@ private fun LioConversation(
                 val step = schedule.next(turn, elapsed) ?: break
                 delay(step.waitMs)
                 val result = withContext(Dispatchers.IO) {
-                    if (step.probe) service.progress(previous) else service.continueReading(previous)
+                    if (step.probe) service.progress(previous, locale = locale) else service.continueReading(previous, locale = locale)
                 }
                 if (watching != target || snapshot !== previous || !client.isCurrent()) break
                 notice = result.notice
@@ -464,24 +479,24 @@ private fun LioConversation(
             Notice.Conflict -> tr("原问题与回执不符，已暂停发送。", "Receipt conflict. Sending is paused.")
             Notice.InvalidInput -> tr("请缩短或修改问题后再发送。", "Shorten or edit your question before sending.")
             Notice.Invalid -> tr("无法核实记录，请核对后继续。", "Couldn’t verify this record. Check again.")
-            Notice.Offline -> tr("无法读取，请稍后核对。", "Couldn’t load the conversation. Check again later.")
+            Notice.Offline -> G2CCopy.lioOfflineNotice(locale)
             Notice.Disabled -> tr("暂不支持进度查询，请核对对话。", "Progress unavailable. Check the conversation.")
             Notice.Expired -> tr("请重新登录。", "Please sign in again.")
         }
         if (pending && !keyboardVisible) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(if (paused) tr("已暂停查看", "Updates paused") else tr("等待回复", "Waiting for Lio"),
+                Text(if (paused) tr("已暂停查看", "Updates paused") else G2CCopy.lioWaiting(locale),
                     Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
                 TextButton({
                     if (watching == null) fetch(probe = true) else {
                         paused = true
                         watching = null
                     }
-                }, enabled = !busy) {
+                }, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp)) {
                     Text(when {
                         watching != null -> tr("暂停查看进度", "Pause updates")
                         paused -> tr("继续查看", "Resume updates")
-                        else -> tr("查看进度", "Progress")
+                        else -> G2CCopy.lioProgressButton(locale)
                     })
                 }
             }
@@ -494,7 +509,7 @@ private fun LioConversation(
             if (page != null && page.messages.isNotEmpty() && page.nextBefore != null && !pending && notice == Notice.Ready) {
                 item(key = "lio-earlier-messages") {
                     OutlinedButton(::loadEarlier, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Text(tr("更早的消息", "Earlier messages"))
+                        Text(G2CCopy.lioEarlierMessages(locale))
                     }
                 }
             }
@@ -503,7 +518,7 @@ private fun LioConversation(
                     if (hint != null) Text(hint, color = MaterialTheme.colorScheme.error)
                     if (page == null && !busy) {
                         Button({ fetch() }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                            Text(if (hint == null) tr("打开对话", "Open chat") else tr("核对", "Check"))
+                            Text(if (hint == null) G2CCopy.lioOpenChat(locale) else G2CCopy.lioCheckButton(locale))
                         }
                     }
                     if (hint == null && !busy && !inArchivedChat) ChatWelcome(language, compact, page != null, ::put)
@@ -559,7 +574,31 @@ private fun LioConversation(
                                     }
                                     is LioBlocks1UiAction.CallEmergencyNumber -> cardActions.onDial?.invoke(uiAction.number)
                                     is LioBlocks1UiAction.MemoryToastAction -> nav.privacy()
-                                    is LioBlocks1UiAction.OpenSource -> Unit
+                                    is LioBlocks1UiAction.OpenSource -> {
+                                        if (!nav.isProbe) {
+                                            val official = runCatching {
+                                                CustomTabsL1Router.matchOfficialExclusive(
+                                                    venueName = uiAction.source.title,
+                                                    destinationUrl = uiAction.source.url,
+                                                )
+                                            }.getOrNull()
+                                            val targetUrl = official?.officialUrl ?: uiAction.source.url
+                                            val safeHost = verifiedPublicHttpsHost(targetUrl)
+                                            if (safeHost != null) {
+                                                CustomTabsLauncher.launch(
+                                                    context,
+                                                    L1LinkResolution.OpenCustomTab(
+                                                        url = targetUrl,
+                                                        host = safeHost,
+                                                        partnerId = null,
+                                                        officialOnly = official != null,
+                                                        affiliateActive = false,
+                                                        disclosureRequired = false,
+                                                    ),
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                             },
                         )
@@ -579,8 +618,32 @@ private fun LioConversation(
                                             focusRefs = LioV4FocusRefs(subject = uiAction.place.placeRef),
                                         )
                                     }
-                                    is AnswerBlockV2UiAction.PlaceAction -> {
-                                        put(uiAction.place.name)
+                                    is AnswerBlockV2UiAction.PlaceAction -> when (uiAction.action) {
+                                        AnswerBlockV2PlaceAction.FOCUS -> {
+                                            val rev = ++focusRevision
+                                            focusFrame = LioV4FocusFrame(
+                                                view = LioV4ViewGeneration("android-lio", "v-lio", rev),
+                                                episodeId = "ep-$rev",
+                                                mode = LioV4FocusMode.INSPECT,
+                                                focusRefs = LioV4FocusRefs(subject = uiAction.place.placeRef),
+                                            )
+                                        }
+                                        AnswerBlockV2PlaceAction.SHOW_DRIVER -> {
+                                            when (val built = BrightFaceShowCard.buildDriverResult(uiAction.place.name)) {
+                                                is BrightFaceResult.Ready -> activePlaceBrightFace = built.card
+                                                is BrightFaceResult.Rejected -> {
+                                                    cardNoticeMessage = if (built.reason == BrightFaceRejectReason.PII_DETECTED) {
+                                                        G2CCopy.showCardUnavailable(locale)
+                                                    } else {
+                                                        G2CCopy.brightFaceNonChineseNotice(locale)
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        AnswerBlockV2PlaceAction.NAVIGATE -> nav.open(AppDestination.Ride)
+                                        AnswerBlockV2PlaceAction.PROPOSE_STOP,
+                                        AnswerBlockV2PlaceAction.PROPOSE_WISH,
+                                        -> put(uiAction.place.name)
                                     }
                                     is AnswerBlockV2UiAction.ReviewTripDraft,
                                     is AnswerBlockV2UiAction.ReviewTripDiff,
@@ -597,9 +660,45 @@ private fun LioConversation(
                                         AnswerBlockV2Tool.REMINDERS -> nav.reminders()
                                         else -> nav.open(AppDestination.Toolkit)
                                     }
-                                    is AnswerBlockV2UiAction.OpenOfficialOrSourceLink,
-                                    is AnswerBlockV2UiAction.ReviewPartnerOffer,
-                                    -> Unit
+                                    is AnswerBlockV2UiAction.OpenOfficialOrSourceLink -> {
+                                        if (!nav.isProbe && uiAction.card.isOfficialExclusive) {
+                                            val resolved = CustomTabsL1Router.resolve(
+                                                partnerId = "",
+                                                targetRef = uiAction.card.targetRef,
+                                                venueName = uiAction.card.label,
+                                                config = L1AttributionConfig.FAIL_CLOSED_DEFAULT,
+                                            )
+                                            if (resolved is L1LinkResolution.OpenCustomTab && resolved.officialOnly && !resolved.affiliateActive) {
+                                                CustomTabsLauncher.launch(context, resolved)
+                                            }
+                                        }
+                                    }
+                                    is AnswerBlockV2UiAction.ReviewPartnerOffer -> {
+                                        if (!nav.isProbe) {
+                                            val partnerId = when (uiAction.card.category) {
+                                                AnswerBlockV2CommerceCategory.HOTEL -> "tripcom_hotel"
+                                                AnswerBlockV2CommerceCategory.FLIGHT -> "tripcom_flight"
+                                                AnswerBlockV2CommerceCategory.PICKUP -> "klook"
+                                                AnswerBlockV2CommerceCategory.LOCAL_SERVICE -> "klook"
+                                                AnswerBlockV2CommerceCategory.CONNECTIVITY -> null
+                                            }
+                                            if (uiAction.card.category == AnswerBlockV2CommerceCategory.CONNECTIVITY) {
+                                                nav.openToolSlug("esim")
+                                            } else if (partnerId != null) {
+                                                val resolved = CustomTabsL1Router.resolve(
+                                                    partnerId = partnerId,
+                                                    targetRef = uiAction.card.targetRef,
+                                                    venueName = uiAction.card.seller,
+                                                    config = L1AttributionConfig(
+                                                        affiliateEnabled = cn.go2china.android.BuildConfig.G2C_COMMERCE_L1_AFFILIATE_ENABLED,
+                                                    ),
+                                                )
+                                                if (resolved is L1LinkResolution.OpenCustomTab) {
+                                                    CustomTabsLauncher.launch(context, resolved)
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             },
                         )
@@ -637,13 +736,25 @@ private fun LioConversation(
                             }
                         }
                     }
-                    key(page) {
+                    key(message.messageId) {
                         LioReplyActions(service, requireNotNull(page), message, language, enabled = !busy,
                             onInspect = { if (watching != null) paused = true; watching = null },
                             put = ::put, cardActions = cardActions)
                     }
                 }
             }
+        }
+        activePlaceBrightFace?.let { card ->
+            BrightFaceFullscreenDialog(card = card, language = language) { activePlaceBrightFace = null }
+        }
+        cardNoticeMessage?.let { msg ->
+            AlertDialog(
+                onDismissRequest = { cardNoticeMessage = null },
+                text = { Text(msg) },
+                confirmButton = {
+                    TextButton({ cardNoticeMessage = null }) { Text(G2CCopy.okButton(locale)) }
+                },
+            )
         }
         if (submitting) {
             Text(tr("正在发送…", "Sending…"), style = MaterialTheme.typography.bodyMedium,
@@ -652,14 +763,14 @@ private fun LioConversation(
         if (hint != null && !page?.messages.isNullOrEmpty()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(hint, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
-                TextButton({ fetch() }, enabled = !busy) { Text(tr("核对", "Check")) }
+                TextButton({ fetch() }, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp)) { Text(G2CCopy.lioCheckButton(locale)) }
             }
         }
         if (earlierFailed && page != null && !keyboardVisible) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(tr("暂时看不到更早的消息，请再试一次。", "Couldn’t show earlier messages. Try again."),
                     Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
-                TextButton(::loadEarlier, enabled = !busy) { Text(tr("重试", "Retry")) }
+                TextButton(::loadEarlier, enabled = !busy, modifier = Modifier.heightIn(min = 48.dp)) { Text(G2CCopy.retryButton(locale)) }
             }
         }
         if (readingHistory && page != null && !keyboardVisible) {
@@ -667,9 +778,9 @@ private fun LioConversation(
                 earlierTarget = null
                 readingHistory = false
                 followId = page.messages.lastOrNull()?.messageId
-            }, Modifier.align(Alignment.End), enabled = !busy) {
+            }, Modifier.align(Alignment.End).heightIn(min = 48.dp), enabled = !busy) {
                 Icon(Icons.Default.KeyboardArrowDown, null)
-                Text(tr("回到最新", "Latest"))
+                Text(G2CCopy.lioLatestButton(locale))
             }
         }
         LioComposer(language, draft, input, canSend, !busy,

@@ -1,6 +1,7 @@
 package cn.go2china.android.hk.tools
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -8,6 +9,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.commerce.*
@@ -55,6 +59,7 @@ internal fun Toolkit.EsimStorePanel(
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
         Text(
             text = G2CCopy.esimTitle(locale),
+            modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
         )
@@ -84,7 +89,8 @@ internal fun Toolkit.EsimStorePanel(
                 }
 
                 Text(
-                    text = t("机场实体 SIM 卡办理柜台", "Airport Physical SIM Counters"),
+                    text = G2CCopy.esimAirportSimHeading(locale),
+                    modifier = Modifier.semantics { heading() },
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
@@ -111,7 +117,8 @@ internal fun Toolkit.EsimStorePanel(
                 }
 
                 Text(
-                    text = t("合规 +86 副号与验证码指引", "Compliant +86 Companion Number Guide"),
+                    text = G2CCopy.esimPlus86Heading(locale),
+                    modifier = Modifier.semantics { heading() },
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
@@ -126,9 +133,9 @@ internal fun Toolkit.EsimStorePanel(
                         euiccStatus = refreshed
                         checklist = checklist.copy(hardwareSupportsEsim = refreshed.canInstallEsim)
                     },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 ) {
-                    Text(t("返回重新检测 eSIM 兼容性", "Back & re-check eSIM compatibility"))
+                    Text(G2CCopy.esimRecheckButton(locale))
                 }
             }
 
@@ -141,46 +148,63 @@ internal fun Toolkit.EsimStorePanel(
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
                             text = if (decision.checkoutEnabled) {
-                                t("已检测到 eSIM（eUICC）硬件支持", "eSIM (eUICC) hardware detected and ready")
+                                G2CCopy.esimHardwareSupported(locale)
                             } else {
-                                t("信息指引 · 站内购买未开启", "Info guide · In-app checkout not enabled")
+                                G2CCopy.esimInfoModeBadge(locale)
                             },
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             color = colors.primary,
                         )
                         Note(
-                            t(
-                                "建议覆盖天数：${decision.recommendedDays} 天（行程天数 + 1 天缓冲）。当前仅展示实时供应商报价，绝不展示虚构价格。",
-                                "Recommended coverage: ${decision.recommendedDays} days (trip days + 1 buffer). Prices are never simulated.",
+                            G2CCopy.pick(
+                                locale,
+                                en = "Recommended coverage: ${decision.recommendedDays} days (trip days + 1 buffer). Live supplier prices only — never simulated.",
+                                zh = "建议覆盖天数：${decision.recommendedDays} 天（行程天数 + 1 天缓冲）。当前仅展示实时供应商报价，绝不展示虚构价格。",
+                                ja = "推奨日数：${decision.recommendedDays} 日間（旅程日数 + 1日余裕）。実在する最新料金のみ表示します。",
+                                ko = "권장 이용 기간: ${decision.recommendedDays}일 (여행 일수 + 1일 여유). 실제 공급사 요금만 표시합니다.",
+                                fr = "Durée recommandée : ${decision.recommendedDays} jours (durée du voyage + 1 jour). Tarifs réels uniquement.",
+                                es = "Cobertura recomendada: ${decision.recommendedDays} días (días del viaje + 1 de margen). Solo precios reales.",
+                                ru = "Рекомендуемый срок: ${decision.recommendedDays} дн. (длительность поездки + 1 день). Только реальные тарифы.",
+                                de = "Empfohlene Laufzeit: ${decision.recommendedDays} Tage (Reisetage + 1 Tag Puffer). Nur echte Anbieterpreise.",
                             ),
                         )
                     }
                 }
 
-                Text(t("购前必查（3 项确认）", "Pre-purchase compatibility checks (3 required)"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    G2CCopy.esimPreflightHeading(locale),
+                    modifier = Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
                 ChecklistToggleRow(
-                    label = t("设备硬件支持 eSIM（eUICC 已检测）", "Android hardware supports eSIM (eUICC detected)"),
+                    label = G2CCopy.esimCheckHardware(locale),
                     checked = checklist.hardwareSupportsEsim,
                     onToggle = { checklist = checklist.copy(hardwareSupportsEsim = it) },
                 )
                 ChecklistToggleRow(
-                    label = t("非中国大陆双实体卡无 eSIM 机型", "Not a mainland China dual physical-SIM-only model"),
+                    label = G2CCopy.esimCheckNotMainlandDualSim(locale),
                     checked = checklist.notMainlandDualPhysicalSimOnly,
                     onToggle = { checklist = checklist.copy(notMainlandDualPhysicalSimOnly = it) },
                 )
                 ChecklistToggleRow(
-                    label = t("手机未锁定运营商（Carrier Unlocked）", "Device is carrier-unlocked"),
+                    label = G2CCopy.esimCheckCarrierUnlocked(locale),
                     checked = checklist.carrierUnlocked,
                     onToggle = { checklist = checklist.copy(carrierUnlocked = it) },
                 )
 
-                TextButton(onClick = { carrierLocked = true }) {
-                    Text(t("我的手机有运营商锁？查看机场实体卡与 +86 方案", "Carrier-locked phone? View Airport Physical SIM & +86 Guide"))
+                TextButton(onClick = { carrierLocked = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(G2CCopy.esimCarrierLockedPrompt(locale))
                 }
 
                 HorizontalDivider()
-                Text(t("已有 eSIM？手工解析 LPA 参数", "Already own an eSIM? Parse LPA parameters offline"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text(
+                    G2CCopy.esimLpaHeading(locale),
+                    modifier = Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
                 OutlinedTextField(
                     value = rawLpaInput,
                     onValueChange = { rawLpaInput = it },
@@ -193,7 +217,7 @@ internal fun Toolkit.EsimStorePanel(
                         Note("SM-DP+: ${parsedLpa.smdpAddress}\nActivation: ${parsedLpa.activationCode}")
                     } else {
                         Text(
-                            t("LPA 格式无效，请核对 LPA:1\$SM-DP+\$激活码。", "Invalid LPA format. Expected LPA:1\$SM-DP+\$ActivationCode."),
+                            G2CCopy.esimLpaInvalid(locale),
                             color = colors.error,
                             style = MaterialTheme.typography.bodySmall,
                         )
@@ -207,11 +231,15 @@ internal fun Toolkit.EsimStorePanel(
 @Composable
 private fun ChecklistToggleRow(label: String, checked: Boolean, onToggle: (Boolean) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clickable(role = Role.Checkbox) { onToggle(!checked) }
+            .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Checkbox(checked = checked, onCheckedChange = onToggle)
+        Checkbox(checked = checked, onCheckedChange = null)
         Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
     }
 }

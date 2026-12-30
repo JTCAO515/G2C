@@ -240,7 +240,7 @@ class LioBlocks1AndMvpComplianceTest {
             partnerIds = mapOf("klook" to "aid-test-99"),
             subIdSecret = "test-secret",
         )
-        assertEquals(10, CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES.size)
+        assertEquals(30, CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES.size)
         for (rule in CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES) {
             val pick = LioBlocks1Parser.parseBlock(
                 JsonParser.parseString(
@@ -617,7 +617,7 @@ class LioBlocks1AndMvpComplianceTest {
         assertTrue(gradle.contains("isDebuggable = false"))
         assertTrue(gradle.contains("\"space.go2china.app\""))
         assertTrue(gradle.contains("\"api.go2china.space\""))
-        assertTrue(gradle.contains("releaseApiHost == \"api-beta.go2china.space\""))
+        assertTrue(gradle.contains("releaseApiHost != \"api.go2china.space\""))
 
         val requiredKeepRules = listOf(
             "-keep class com.google.gson.reflect.TypeToken",

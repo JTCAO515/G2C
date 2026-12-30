@@ -55,4 +55,19 @@
     <string name="trip_pass_sync_only_badge">Синхронизация аккаунта · Без цифровых покупок в Android MVP</string>
     <string name="trip_pass_policy_notice">Бесплатный доступ всегда включает экстренную карточку 110/120/12367, офлайн-путеводитель и официальные правила без комиссии. Права Trip Pass (разумное использование) синхронизируются с аккаунтом.</string>
     <string name="esim_real_world_exemption_note">eSIM и физические SIM — реальные телеком-услуги, отделённые от цифрового Trip Pass. Проверка совместимости и гид по SIM в аэропортах бесплатны офлайн.</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_appearance">Оформление</string>
+    <string name="settings_privacy_permissions">Конфиденциальность и разрешения</string>
+    <string name="settings_ai_processing">Обработка ИИ</string>
+    <string name="settings_select_language">Выберите язык (8 языков)</string>
+    <string name="account_delete_web_cta">Открыть страницу удаления</string>
+    <string name="account_delete_summary">Отзовите согласие в разделе Профиль или запросите полное удаление аккаунта и данных (CLEANUP-API@1) на go2china.space/account-deletion.</string>
+    <string name="lio_ask_placeholder">Спросите Lio…</string>
+    <string name="lio_send_button">Отправить</string>
+    <string name="lio_offline_notice">Нет сети или сервис недоступен. Попробуйте позже — офлайн-карточки помощи и путеводитель работают.</string>
+    <string name="lio_answer_cards">Карточки ответа</string>
+    <string name="lio_reply_status">Статус ответа</string>
+    <string name="nav_back">Назад</string>
+    <string name="nav_local_support">Местная помощь</string>
+    <string name="action_skip">Пропустить</string>
 </resources>

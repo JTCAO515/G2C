@@ -55,4 +55,19 @@
     <string name="trip_pass_sync_only_badge">계정 혜택 동기화 · Android MVP 앱 내 디지털 결제 미제공</string>
     <string name="trip_pass_policy_notice">무료 버전에는 긴급 카드(110/120/12367), 오프라인 로드북, 공식 무수수료 예약 안내가 영구 포함됩니다. Trip Pass 높은 한도(공정 이용) 혜택은 계정으로 동기화됩니다.</string>
     <string name="esim_real_world_exemption_note">여행용 eSIM·물리 SIM은 실물 통신 서비스로 디지털 Trip Pass와 분리됩니다. 호환성 자가 점검과 공항 유심 안내는 무료 오프라인으로 제공됩니다.</string>
+    <string name="settings_title">설정</string>
+    <string name="settings_appearance">화면 테마</string>
+    <string name="settings_privacy_permissions">개인정보 및 권한</string>
+    <string name="settings_ai_processing">AI 처리</string>
+    <string name="settings_select_language">언어 선택 (8개 언어)</string>
+    <string name="account_delete_web_cta">공식 계정 삭제 페이지 열기</string>
+    <string name="account_delete_summary">내 정보에서 동의를 철회하거나 go2china.space/account-deletion에서 영구 계정 및 데이터 삭제(CLEANUP-API@1)를 요청할 수 있습니다.</string>
+    <string name="lio_ask_placeholder">Lio에게 물어보기…</string>
+    <string name="lio_send_button">보내기</string>
+    <string name="lio_offline_notice">오프라인이거나 일시적으로 불러올 수 없습니다. 오프라인 긴급 카드와 로드북은 계속 사용할 수 있습니다.</string>
+    <string name="lio_answer_cards">답변 카드</string>
+    <string name="lio_reply_status">답변 상태</string>
+    <string name="nav_back">뒤로</string>
+    <string name="nav_local_support">현지 지원</string>
+    <string name="action_skip">건너뛰기</string>
 </resources>

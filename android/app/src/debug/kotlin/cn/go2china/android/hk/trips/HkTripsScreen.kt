@@ -275,7 +275,16 @@ internal fun HkTripsScreen(
     LaunchedEffect(page, review, unresolved) {
         if (page != TripPage.Library || review != null || unresolved) savedMapGuide = null
     }
-    LaunchedEffect(nav.remindersRequested, nav.tool, busy) {
+    var sharedTripNotice by remember(client) { mutableStateOf<String?>(null) }
+    LaunchedEffect(nav.remindersRequested, nav.tool, nav.appLinkSharedTripSlug, busy) {
+        val sharedSlug = nav.appLinkSharedTripSlug
+        if (sharedSlug != null) {
+            sharedTripNotice = cn.go2china.android.i18n.G2CCopy.sharedTripBanner(
+                sharedSlug,
+                cn.go2china.android.i18n.G2CLocale.normalize(language),
+            )
+            nav.consumeAppLinkSharedTripSlug()
+        }
         if (!busy && nav.remindersRequested) {
             open(TripPage.Alerts)
             nav.consumeReminders()
@@ -325,6 +334,14 @@ internal fun HkTripsScreen(
         }
         val banner = if (review != null) t("请核对重新计算的改动", "Review the recalculated change") else message
         if (banner.isNotEmpty()) Text(banner, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), color = colors.primary)
+        sharedTripNotice?.let { noticeText ->
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Text(noticeText, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = colors.primary)
+                TextButton({ sharedTripNotice = null }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(cn.go2china.android.i18n.G2CCopy.closeButton(cn.go2china.android.i18n.G2CLocale.normalize(language)))
+                }
+            }
+        }
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         key(page, segment, focus, review, unresolved) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),

@@ -55,4 +55,19 @@
     <string name="trip_pass_sync_only_badge">Synchronisation du compte · Aucun achat numérique intégré en MVP Android</string>
     <string name="trip_pass_policy_notice">L\'accès gratuit inclut en permanence les cartes d\'urgence 110/120/12367, le carnet hors ligne et les règles officielles sans commission. Les droits Trip Pass (usage équitable) se synchronisent via votre compte.</string>
     <string name="esim_real_world_exemption_note">La connectivité eSIM/SIM est un service télécom réel, distinct du Trip Pass numérique. Le contrôle de compatibilité et le guide SIM aéroport sont gratuits hors ligne.</string>
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_appearance">Apparence</string>
+    <string name="settings_privacy_permissions">Confidentialité et autorisations</string>
+    <string name="settings_ai_processing">Traitement IA</string>
+    <string name="settings_select_language">Choisir la langue (8 langues)</string>
+    <string name="account_delete_web_cta">Ouvrir la page de suppression</string>
+    <string name="account_delete_summary">Retirez votre consentement dans Moi ou demandez la suppression définitive du compte et des données (CLEANUP-API@1) via go2china.space/account-deletion.</string>
+    <string name="lio_ask_placeholder">Demander à Lio…</string>
+    <string name="lio_send_button">Envoyer</string>
+    <string name="lio_offline_notice">Hors ligne ou indisponible. Réessayez plus tard ; les cartes d\'urgence et carnets hors ligne restent accessibles.</string>
+    <string name="lio_answer_cards">Cartes de réponse</string>
+    <string name="lio_reply_status">Statut de la réponse</string>
+    <string name="nav_back">Retour</string>
+    <string name="nav_local_support">Aide locale</string>
+    <string name="action_skip">Passer</string>
 </resources>

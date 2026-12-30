@@ -1074,4 +1074,511 @@ object G2CCopy {
         ru = "На этом устройстве недоступно приложение для звонков.",
         de = "Auf diesem Gerät ist keine Telefon-App verfügbar.",
     )
+
+    // --- Phase 2: Global 8-language Chrome, Settings, Privacy/Deletion, eSIM, Me & Lio copy ---
+
+    fun settingsTitle(l: G2CLocale): String = pick(
+        l, en = "Settings", zh = "设置", ja = "設定", ko = "설정",
+        fr = "Paramètres", es = "Ajustes", ru = "Настройки", de = "Einstellungen",
+    )
+
+    fun backButton(l: G2CLocale): String = pick(
+        l, en = "Back", zh = "返回", ja = "戻る", ko = "뒤로",
+        fr = "Retour", es = "Atrás", ru = "Назад", de = "Zurück",
+    )
+
+    fun localSupportTitle(l: G2CLocale): String = pick(
+        l, en = "Local support", zh = "本地协助", ja = "現地サポート", ko = "현지 지원",
+        fr = "Aide locale", es = "Ayuda local", ru = "Местная помощь", de = "Hilfe vor Ort",
+    )
+
+    fun accountTitle(l: G2CLocale): String = pick(
+        l, en = "Account", zh = "账号", ja = "アカウント", ko = "계정",
+        fr = "Compte", es = "Cuenta", ru = "Аккаунт", de = "Konto",
+    )
+
+    fun switchScenesTitle(l: G2CLocale): String = pick(
+        l, en = "Switch scenes", zh = "切换情境", ja = "シーン切替", ko = "시나리오 전환",
+        fr = "Changer de scène", es = "Cambiar escena", ru = "Сменить сценарий", de = "Szene wechseln",
+    )
+
+    fun skipButton(l: G2CLocale): String = pick(
+        l, en = "Skip", zh = "跳过", ja = "スキップ", ko = "건너뛰기",
+        fr = "Passer", es = "Omitir", ru = "Пропустить", de = "Überspringen",
+    )
+
+    fun doneButton(l: G2CLocale): String = pick(
+        l, en = "Done", zh = "完成", ja = "完了", ko = "완료",
+        fr = "Terminé", es = "Listo", ru = "Готово", de = "Fertig",
+    )
+
+    fun cancelButton(l: G2CLocale): String = pick(
+        l, en = "Cancel", zh = "取消", ja = "キャンセル", ko = "취소",
+        fr = "Annuler", es = "Cancelar", ru = "Отмена", de = "Abbrechen",
+    )
+
+    fun retryButton(l: G2CLocale): String = pick(
+        l, en = "Retry", zh = "重试", ja = "再試行", ko = "다시 시도",
+        fr = "Réessayer", es = "Reintentar", ru = "Повторить", de = "Erneut versuchen",
+    )
+
+    fun refreshButton(l: G2CLocale): String = pick(
+        l, en = "Refresh", zh = "刷新", ja = "更新", ko = "새로고침",
+        fr = "Actualiser", es = "Actualizar", ru = "Обновить", de = "Aktualisieren",
+    )
+
+    fun selectLanguageTitle(l: G2CLocale): String = pick(
+        l,
+        en = "Select language (8 languages)",
+        zh = "选择语言（8 语）",
+        ja = "言語を選択（8言語）",
+        ko = "언어 선택 (8개 언어)",
+        fr = "Choisir la langue (8 langues)",
+        es = "Seleccionar idioma (8 idiomas)",
+        ru = "Выберите язык (8 языков)",
+        de = "Sprache wählen (8 Sprachen)",
+    )
+
+    fun settingsLanguageLabel(l: G2CLocale): String = pick(
+        l, en = "Language", zh = "语言", ja = "言語", ko = "언어",
+        fr = "Langue", es = "Idioma", ru = "Язык", de = "Sprache",
+    )
+
+    fun settingsMyProfile(l: G2CLocale): String = pick(
+        l, en = "My profile", zh = "我的资料", ja = "プロフィール", ko = "내 프로필",
+        fr = "Mon profil", es = "Mi perfil", ru = "Мой профиль", de = "Mein Profil",
+    )
+
+    fun settingsManageAccount(l: G2CLocale): String = pick(
+        l, en = "Manage account", zh = "管理账号", ja = "アカウント管理", ko = "계정 관리",
+        fr = "Gérer le compte", es = "Gestionar cuenta", ru = "Управление аккаунтом", de = "Konto verwalten",
+    )
+
+    fun settingsSwitchDemoAccount(l: G2CLocale): String = pick(
+        l, en = "Switch demo account or trip", zh = "切换演示账号与行程", ja = "デモアカウント・旅程の切替", ko = "데모 계정·여행 전환",
+        fr = "Changer de compte démo", es = "Cambiar cuenta demo", ru = "Сменить демо-аккаунт", de = "Demo-Konto wechseln",
+    )
+
+    fun settingsDeleteAccountEntry(l: G2CLocale): String = pick(
+        l, en = "Delete account & data", zh = "注销账号与删除数据", ja = "アカウントとデータの削除", ko = "계정 및 데이터 삭제",
+        fr = "Supprimer le compte et les données", es = "Eliminar cuenta y datos", ru = "Удалить аккаунт и данные", de = "Konto & Daten löschen",
+    )
+
+    fun settingsAppearanceLabel(l: G2CLocale): String = pick(
+        l, en = "Appearance", zh = "外观", ja = "外観", ko = "화면 테마",
+        fr = "Apparence", es = "Apariencia", ru = "Оформление", de = "Erscheinungsbild",
+    )
+
+    fun appearanceSystem(l: G2CLocale): String = pick(
+        l, en = "System", zh = "系统", ja = "システム", ko = "시스템",
+        fr = "Système", es = "Sistema", ru = "Система", de = "System",
+    )
+
+    fun appearanceLight(l: G2CLocale): String = pick(
+        l, en = "Light", zh = "浅色", ja = "ライト", ko = "라이트",
+        fr = "Clair", es = "Claro", ru = "Светлая", de = "Hell",
+    )
+
+    fun appearanceDark(l: G2CLocale): String = pick(
+        l, en = "Dark", zh = "深色", ja = "ダーク", ko = "다크",
+        fr = "Sombre", es = "Oscuro", ru = "Тёмная", de = "Dunkel",
+    )
+
+    fun settingsPrivacyPermissions(l: G2CLocale): String = pick(
+        l, en = "Privacy and permissions", zh = "隐私与授权", ja = "プライバシーと権限", ko = "개인정보 및 권한",
+        fr = "Confidentialité et autorisations", es = "Privacidad y permisos", ru = "Конфиденциальность и разрешения", de = "Datenschutz & Berechtigungen",
+    )
+
+    fun settingsAiProcessing(l: G2CLocale): String = pick(
+        l, en = "AI processing", zh = "AI 处理", ja = "AI 処理", ko = "AI 처리",
+        fr = "Traitement IA", es = "Procesamiento IA", ru = "Обработка ИИ", de = "KI-Verarbeitung",
+    )
+
+    fun settingsSampleReplies(l: G2CLocale): String = pick(
+        l, en = "Sample replies", zh = "模拟问答", ja = "サンプル応答", ko = "샘플 답변",
+        fr = "Réponses d'exemple", es = "Respuestas de ejemplo", ru = "Примеры ответов", de = "Beispielantworten",
+    )
+
+    fun settingsTurnOn(l: G2CLocale): String = pick(
+        l, en = "Turn on", zh = "开启", ja = "オンにする", ko = "켜기",
+        fr = "Activer", es = "Activar", ru = "Включить", de = "Aktivieren",
+    )
+
+    fun settingsTurnOff(l: G2CLocale): String = pick(
+        l, en = "Turn off", zh = "关闭", ja = "オフにする", ko = "끄기",
+        fr = "Désactiver", es = "Desactivar", ru = "Выключить", de = "Deaktivieren",
+    )
+
+    fun settingsSaveError(l: G2CLocale): String = pick(
+        l,
+        en = "Couldn’t save this choice. Try again.",
+        zh = "本机未能保存选择，请重试。",
+        ja = "設定を保存できませんでした。もう一度お試しください。",
+        ko = "선택을 저장하지 못했습니다. 다시 시도해 주세요.",
+        fr = "Impossible d'enregistrer ce choix. Réessayez.",
+        es = "No se pudo guardar esta opción. Inténtalo de nuevo.",
+        ru = "Не удалось сохранить выбор. Попробуйте ещё раз.",
+        de = "Auswahl konnte nicht gespeichert werden. Bitte erneut versuchen.",
+    )
+
+    fun settingsMyWishlist(l: G2CLocale): String = pick(
+        l, en = "My wishlist", zh = "我的想去清单", ja = "行きたいリスト", ko = "위시리스트",
+        fr = "Mes envies", es = "Mi lista de deseos", ru = "Список желаний", de = "Meine Wunschliste",
+    )
+
+    fun settingsOfflineRoadbook(l: G2CLocale): String = pick(
+        l, en = "Offline roadbook", zh = "离线路书", ja = "オフライン旅のしおり", ko = "오프라인 로드북",
+        fr = "Carnet hors ligne", es = "Guía sin conexión", ru = "Офлайн-путеводитель", de = "Offline-Roadbook",
+    )
+
+    fun settingsTripReminders(l: G2CLocale): String = pick(
+        l, en = "Trip reminders", zh = "行程提醒", ja = "旅程リマインダー", ko = "여행 알림",
+        fr = "Rappels de voyage", es = "Recordatorios de viaje", ru = "Напоминания о поездке", de = "Reise-Erinnerungen",
+    )
+
+    fun settingsAbout(l: G2CLocale): String = pick(
+        l, en = "About Go2China", zh = "关于 Go2China", ja = "Go2China について", ko = "Go2China 정보",
+        fr = "À propos de Go2China", es = "Acerca de Go2China", ru = "О Go2China", de = "Über Go2China",
+    )
+
+    fun accountDeletionSummary(l: G2CLocale): String = pick(
+        l,
+        en = "Withdraw consent in Me → Privacy & memory, or initiate irreversible account & data deletion (CLEANUP-API@1) via go2china.space/account-deletion. Signing out also wipes local encrypted credentials and offline artifacts for this account.",
+        zh = "你可以在「我的 → 隐私与记忆」撤回授权，或通过官方页面 go2china.space/account-deletion 发起不可逆的账号与关联数据清除（CLEANUP-API@1）。在本机退出登录也会立即清理当前账号的加密凭据与离线副本。",
+        ja = "「マイページ → プライバシーと記憶」で同意を撤回するか、公式ページ go2china.space/account-deletion からアカウントとデータの完全削除（CLEANUP-API@1）を申請できます。サインアウト時も本端末の暗号化資格情報とオフラインデータを消去します。",
+        ko = "「내 정보 → 개인정보 및 기억」에서 동의를 철회하거나 공식 페이지 go2china.space/account-deletion에서 영구 계정 및 데이터 삭제(CLEANUP-API@1)를 요청할 수 있습니다. 로그아웃 시 이 기기의 암호화 자격 증명과 오프라인 데이터도 즉시 삭제됩니다.",
+        fr = "Retirez votre consentement dans Moi → Confidentialité et mémoire, ou lancez la suppression irréversible du compte et des données (CLEANUP-API@1) via go2china.space/account-deletion. La déconnexion efface aussi les identifiants chiffrés locaux.",
+        es = "Retira el consentimiento en Yo → Privacidad y memoria, o solicita la eliminación irreversible de cuenta y datos (CLEANUP-API@1) en go2china.space/account-deletion. Cerrar sesión también borra las credenciales cifradas locales.",
+        ru = "Отзовите согласие в разделе Профиль → Конфиденциальность или оформите необратимое удаление аккаунта и данных (CLEANUP-API@1) на go2china.space/account-deletion. Выход также очищает локальные зашифрованные данные.",
+        de = "Widerrufen Sie Einwilligungen unter Profil → Datenschutz oder starten Sie die unwiderrufliche Konto- und Datenlöschung (CLEANUP-API@1) unter go2china.space/account-deletion. Beim Abmelden werden lokale verschlüsselte Daten gelöscht.",
+    )
+
+    fun accountDeletionOpenWeb(l: G2CLocale): String = pick(
+        l,
+        en = "Open account deletion page",
+        zh = "打开官方账号注销页",
+        ja = "公式削除ページを開く",
+        ko = "공식 계정 삭제 페이지 열기",
+        fr = "Ouvrir la page de suppression",
+        es = "Abrir página de eliminación",
+        ru = "Открыть страницу удаления",
+        de = "Konto-Löschseite öffnen",
+    )
+
+    fun accountDeletionOpenPrivacy(l: G2CLocale): String = pick(
+        l,
+        en = "Open Privacy & memory",
+        zh = "前往隐私与记忆",
+        ja = "プライバシーと記憶を開く",
+        ko = "개인정보 및 기억 열기",
+        fr = "Ouvrir Confidentialité",
+        es = "Abrir Privacidad y memoria",
+        ru = "Открыть конфиденциальность",
+        de = "Datenschutz öffnen",
+    )
+
+    fun privacyPermanentDeletionNote(l: G2CLocale): String = pick(
+        l,
+        en = "You can pause or withdraw memory consent here at any time, or request permanent account & data deletion via Settings → Delete account & data (go2china.space/account-deletion).",
+        zh = "你可以随时在此暂停或撤回记忆授权，也可前往「设置 → 注销账号与删除数据」（go2china.space/account-deletion）发起永久账号与数据清除。",
+        ja = "ここでいつでも記憶の同意を一時停止・撤回でき、「設定 → アカウントとデータの削除」（go2china.space/account-deletion）から完全削除を申請できます。",
+        ko = "여기에서 언제든 기억 동의를 중지·철회할 수 있으며, 「설정 → 계정 및 데이터 삭제」(go2china.space/account-deletion)에서 영구 삭제를 요청할 수 있습니다.",
+        fr = "Vous pouvez suspendre ou retirer votre consentement ici, ou demander la suppression définitive via Paramètres → Supprimer le compte (go2china.space/account-deletion).",
+        es = "Puedes pausar o retirar tu consentimiento aquí, o solicitar la eliminación permanente en Ajustes → Eliminar cuenta (go2china.space/account-deletion).",
+        ru = "Здесь можно приостановить или отозвать согласие, а также запросить полное удаление в Настройках → Удалить аккаунт (go2china.space/account-deletion).",
+        de = "Sie können Einwilligungen hier pausieren oder widerrufen oder die endgültige Löschung unter Einstellungen → Konto löschen (go2china.space/account-deletion) anfordern.",
+    )
+
+    fun esimInfoModeBadge(l: G2CLocale): String = pick(
+        l,
+        en = "Info guide · In-app checkout not enabled",
+        zh = "信息指引 · 站内购买未开启",
+        ja = "情報ガイド · アプリ内決済は無効",
+        ko = "안내 모드 · 앱 내 결제 비활성화",
+        fr = "Guide d'information · Paiement intégré désactivé",
+        es = "Guía informativa · Pago en la app desactivado",
+        ru = "Справка · Оплата в приложении отключена",
+        de = "Infoguide · In-App-Kauf deaktiviert",
+    )
+
+    fun esimHardwareSupported(l: G2CLocale): String = pick(
+        l,
+        en = "eSIM (eUICC) hardware detected and ready",
+        zh = "已检测到本机支持 eSIM（eUICC）硬件",
+        ja = "eSIM（eUICC）ハードウェア対応を確認しました",
+        ko = "eSIM(eUICC) 하드웨어 지원이 확인되었습니다",
+        fr = "Matériel eSIM (eUICC) détecté et actif",
+        es = "Hardware eSIM (eUICC) detectado y listo",
+        ru = "Аппаратная поддержка eSIM (eUICC) обнаружена",
+        de = "eSIM-Hardware (eUICC) erkannt und aktiv",
+    )
+
+    fun esimAirportSimHeading(l: G2CLocale): String = pick(
+        l,
+        en = "Airport Physical SIM Counters",
+        zh = "机场实体 SIM 卡办理柜台",
+        ja = "空港の物理SIMカウンター",
+        ko = "공항 물리 SIM 개통 카운터",
+        fr = "Comptoirs SIM physique à l'aéroport",
+        es = "Mostradores de SIM física en aeropuertos",
+        ru = "Стойки физических SIM в аэропортах",
+        de = "SIM-Kartenschalter am Flughafen",
+    )
+
+    fun esimPlus86Heading(l: G2CLocale): String = pick(
+        l,
+        en = "Compliant +86 Companion Number Guide",
+        zh = "合规 +86 副号与验证码指引",
+        ja = "公式+86番号とSMS認証ガイド",
+        ko = "정식 +86 번호 및 인증 안내",
+        fr = "Guide du numéro local +86",
+        es = "Guía de número local +86",
+        ru = "Руководство по местному номеру +86",
+        de = "Leitfaden für lokale +86-Nummer",
+    )
+
+    fun esimPreflightHeading(l: G2CLocale): String = pick(
+        l,
+        en = "Pre-purchase compatibility checks (3 required)",
+        zh = "购前必查（3 项确认）",
+        ja = "購入前の互換チェック（3項目必須）",
+        ko = "구매 전 호환성 확인 (3가지 필수)",
+        fr = "Vérifications avant achat (3 requises)",
+        es = "Comprobaciones previas (3 obligatorias)",
+        ru = "Проверка совместимости (3 пункта)",
+        de = "Kompatibilitätsprüfung vor dem Kauf (3 Punkte)",
+    )
+
+    fun esimCheckHardware(l: G2CLocale): String = pick(
+        l,
+        en = "Android hardware supports eSIM (eUICC detected)",
+        zh = "设备硬件支持 eSIM（eUICC 已检测）",
+        ja = "端末ハードウェアが eSIM（eUICC）に対応",
+        ko = "Android 기기가 eSIM(eUICC) 하드웨어 지원",
+        fr = "L'appareil Android prend en charge l'eSIM (eUICC)",
+        es = "El dispositivo Android admite eSIM (eUICC)",
+        ru = "Устройство Android поддерживает eSIM (eUICC)",
+        de = "Android-Gerät unterstützt eSIM (eUICC)",
+    )
+
+    fun esimCheckNotMainlandDualSim(l: G2CLocale): String = pick(
+        l,
+        en = "Not a mainland China dual physical-SIM-only model",
+        zh = "非中国大陆双实体卡无 eSIM 机型",
+        ja = "中国本土向けデュアル物理SIM専用モデルではない",
+        ko = "중국 본토 듀얼 물리 SIM 전용 모델이 아님",
+        fr = "Pas un modèle Chine continentale double SIM physique uniquement",
+        es = "No es un modelo de China continental solo con doble SIM física",
+        ru = "Не модель для материкового Китая только с 2 физическими SIM",
+        de = "Kein Modell für Festlandchina mit reiner Dual-SIM ohne eSIM",
+    )
+
+    fun esimCheckCarrierUnlocked(l: G2CLocale): String = pick(
+        l,
+        en = "Device is carrier-unlocked",
+        zh = "手机未锁定运营商（Carrier Unlocked）",
+        ja = "SIMロック解除済み端末である",
+        ko = "통신사 잠금이 해제된 기기(언락폰)",
+        fr = "Appareil désimlocké (sans verrou opérateur)",
+        es = "Dispositivo libre de operador",
+        ru = "Устройство не привязано к оператору",
+        de = "Gerät ist ohne SIM-Lock (entsperrt)",
+    )
+
+    fun esimCarrierLockedPrompt(l: G2CLocale): String = pick(
+        l,
+        en = "Carrier-locked phone? View Airport Physical SIM & +86 Guide",
+        zh = "我的手机有运营商锁？查看机场实体卡与 +86 方案",
+        ja = "SIMロック端末ですか？空港物理SIMと+86案内を見る",
+        ko = "통신사 잠금 기기인가요? 공항 물리 SIM 및 +86 안내 보기",
+        fr = "Téléphone bloqué opérateur ? Voir le guide SIM aéroport et +86",
+        es = "¿Teléfono bloqueado por operador? Ver guía de SIM de aeropuerto y +86",
+        ru = "Телефон заблокирован оператором? Гид по SIM в аэропорту и +86",
+        de = "Gerät mit SIM-Lock? Flughafen-SIM- & +86-Leitfaden ansehen",
+    )
+
+    fun esimRecheckButton(l: G2CLocale): String = pick(
+        l,
+        en = "Back & re-check eSIM compatibility",
+        zh = "返回重新检测 eSIM 兼容性",
+        ja = "戻って eSIM 互換性を再確認",
+        ko = "돌아가서 eSIM 호환성 다시 확인",
+        fr = "Retour et revérifier la compatibilité eSIM",
+        es = "Volver y comprobar compatibilidad eSIM",
+        ru = "Назад и проверить совместимость eSIM",
+        de = "Zurück & eSIM-Kompatibilität erneut prüfen",
+    )
+
+    fun esimLpaHeading(l: G2CLocale): String = pick(
+        l,
+        en = "Already own an eSIM? Parse LPA parameters offline",
+        zh = "已有 eSIM？手工解析 LPA 参数（离线可用）",
+        ja = "すでに eSIM をお持ちですか？LPA パラメータをオフライン解析",
+        ko = "이미 eSIM이 있나요? 오프라인 LPA 파라미터 분석",
+        fr = "Vous avez déjà une eSIM ? Analyser le code LPA hors ligne",
+        es = "¿Ya tienes una eSIM? Analizar parámetros LPA sin conexión",
+        ru = "Уже есть eSIM? Проверить параметры LPA офлайн",
+        de = "Bereits eine eSIM? LPA-Parameter offline prüfen",
+    )
+
+    fun esimLpaInvalid(l: G2CLocale): String = pick(
+        l,
+        en = "Invalid LPA format. Expected LPA:1\$SM-DP+\$ActivationCode.",
+        zh = "LPA 格式无效，请核对 LPA:1\$SM-DP+\$激活码。",
+        ja = "LPA 形式が無効です。LPA:1\$SM-DP+\$ActivationCode をご確認ください。",
+        ko = "LPA 형식이 올바르지 않습니다. LPA:1\$SM-DP+\$활성화 코드를 확인하세요.",
+        fr = "Format LPA invalide. Attendu : LPA:1\$SM-DP+\$CodeActivation.",
+        es = "Formato LPA no válido. Se esperaba LPA:1\$SM-DP+\$CódigoActivación.",
+        ru = "Неверный формат LPA. Ожидается LPA:1\$SM-DP+\$КодАктивации.",
+        de = "Ungültiges LPA-Format. Erwartet: LPA:1\$SM-DP+\$Aktivierungscode.",
+    )
+
+    fun lioAskPlaceholder(l: G2CLocale): String = pick(
+        l, en = "Ask Lio…", zh = "问 Lio…", ja = "Lio に聞く…", ko = "Lio에게 물어보기…",
+        fr = "Demander à Lio…", es = "Pregunta a Lio…", ru = "Спросите Lio…", de = "Frag Lio…",
+    )
+
+    fun lioSendButton(l: G2CLocale): String = pick(
+        l, en = "Send", zh = "发送", ja = "送信", ko = "보내기",
+        fr = "Envoyer", es = "Enviar", ru = "Отправить", de = "Senden",
+    )
+
+    fun lioChatHistory(l: G2CLocale): String = pick(
+        l, en = "Chat history", zh = "历史消息", ja = "チャット履歴", ko = "대화 기록",
+        fr = "Historique du chat", es = "Historial del chat", ru = "История чата", de = "Chat-Verlauf",
+    )
+
+    fun lioOpenChat(l: G2CLocale): String = pick(
+        l, en = "Open chat", zh = "打开对话", ja = "チャットを開く", ko = "대화 열기",
+        fr = "Ouvrir le chat", es = "Abrir chat", ru = "Открыть чат", de = "Chat öffnen",
+    )
+
+    fun lioCheckButton(l: G2CLocale): String = pick(
+        l, en = "Check", zh = "核对", ja = "確認", ko = "확인",
+        fr = "Vérifier", es = "Verificar", ru = "Проверить", de = "Prüfen",
+    )
+
+    fun lioEarlierMessages(l: G2CLocale): String = pick(
+        l, en = "Earlier messages", zh = "更早的消息", ja = "以前のメッセージ", ko = "이전 메시지",
+        fr = "Messages précédents", es = "Mensajes anteriores", ru = "Ранние сообщения", de = "Ältere Nachrichten",
+    )
+
+    fun lioLatestButton(l: G2CLocale): String = pick(
+        l, en = "Latest", zh = "回到最新", ja = "最新へ", ko = "최신으로",
+        fr = "Derniers", es = "Últimos", ru = "К последним", de = "Neueste",
+    )
+
+    fun lioOfflineNotice(l: G2CLocale): String = pick(
+        l,
+        en = "Couldn’t load the conversation. Check again later — offline emergency cards and roadbooks remain available.",
+        zh = "当前无法连接网络，请稍后核对；离线紧急求助卡与离线路书仍可正常使用。",
+        ja = "会話を読み込めませんでした。後ほどご確認ください。オフライン緊急カードとしおりは利用できます。",
+        ko = "대화를 불러올 수 없습니다. 나중에 다시 확인하세요. 오프라인 긴급 카드와 로드북은 계속 사용할 수 있습니다.",
+        fr = "Impossible de charger la conversation. Réessayez plus tard — les cartes d'urgence et carnets hors ligne restent disponibles.",
+        es = "No se pudo cargar la conversación. Inténtalo más tarde; las tarjetas de emergencia y guías sin conexión siguen disponibles.",
+        ru = "Не удалось загрузить диалог. Проверьте позже — офлайн-карточки помощи и путеводитель доступны.",
+        de = "Unterhaltung konnte nicht geladen werden. Offline-Notfallkarten und Roadbooks bleiben verfügbar.",
+    )
+
+    fun lioAnswerCards(l: G2CLocale): String = pick(
+        l, en = "Answer cards", zh = "回答卡片", ja = "回答カード", ko = "답변 카드",
+        fr = "Cartes de réponse", es = "Tarjetas de respuesta", ru = "Карточки ответа", de = "Antwortkarten",
+    )
+
+    fun lioReplyStatus(l: G2CLocale): String = pick(
+        l, en = "Reply status", zh = "回答状态", ja = "回答ステータス", ko = "답변 상태",
+        fr = "Statut de la réponse", es = "Estado de respuesta", ru = "Статус ответа", de = "Antwortstatus",
+    )
+
+    fun lioAiOffSettings(l: G2CLocale): String = pick(
+        l,
+        en = "AI processing is off · Settings",
+        zh = "AI 处理已关闭 · 前往设置",
+        ja = "AI 処理はオフです · 設定へ",
+        ko = "AI 처리가 꺼져 있습니다 · 설정",
+        fr = "Traitement IA désactivé · Paramètres",
+        es = "Procesamiento IA desactivado · Ajustes",
+        ru = "Обработка ИИ отключена · Настройки",
+        de = "KI-Verarbeitung aus · Einstellungen",
+    )
+
+    fun lioTravelTools(l: G2CLocale): String = pick(
+        l, en = "Travel tools", zh = "旅行工具", ja = "旅行ツール", ko = "여행 도구",
+        fr = "Outils de voyage", es = "Herramientas de viaje", ru = "Инструменты поездки", de = "Reise-Werkzeuge",
+    )
+
+    fun lioWaiting(l: G2CLocale): String = pick(
+        l, en = "Waiting for Lio", zh = "等待回复", ja = "Lio の返答を待機中", ko = "Lio 답변 대기 중",
+        fr = "En attente de Lio", es = "Esperando a Lio", ru = "Ожидание ответа Lio", de = "Warten auf Lio",
+    )
+
+    fun lioProgressButton(l: G2CLocale): String = pick(
+        l, en = "Progress", zh = "查看进度", ja = "進捗を確認", ko = "진행 확인",
+        fr = "Progression", es = "Progreso", ru = "Прогресс", de = "Fortschritt",
+    )
+
+    fun lioGiveFeedback(l: G2CLocale): String = pick(
+        l, en = "Give feedback on this reply", zh = "反馈这条回答", ja = "この回答にフィードバック", ko = "이 답변에 피드백 보내기",
+        fr = "Commenter cette réponse", es = "Enviar comentarios", ru = "Оставить отзыв", de = "Feedback zu dieser Antwort",
+    )
+
+    fun meMyCards(l: G2CLocale): String = pick(
+        l, en = "My Cards", zh = "我的卡片", ja = "マイカード", ko = "내 카드",
+        fr = "Mes cartes", es = "Mis tarjetas", ru = "Мои карточки", de = "Meine Karten",
+    )
+
+    fun meInvitation(l: G2CLocale): String = pick(
+        l, en = "Invitation", zh = "邀请", ja = "招待", ko = "초대",
+        fr = "Invitation", es = "Invitación", ru = "Приглашение", de = "Einladung",
+    )
+
+    fun mePrivacyMemory(l: G2CLocale): String = pick(
+        l, en = "Privacy & memory", zh = "隐私与记忆", ja = "プライバシーと記憶", ko = "개인정보 및 기억",
+        fr = "Confidentialité et mémoire", es = "Privacidad y memoria", ru = "Конфиденциальность и память", de = "Datenschutz & Erinnerung",
+    )
+
+    fun meFeedback(l: G2CLocale): String = pick(
+        l, en = "Feedback", zh = "反馈", ja = "フィードバック", ko = "피드백",
+        fr = "Commentaires", es = "Comentarios", ru = "Обратная связь", de = "Feedback",
+    )
+
+    fun meCheckUsage(l: G2CLocale): String = pick(
+        l, en = "Check usage", zh = "查询用量", ja = "利用状況を確認", ko = "사용량 확인",
+        fr = "Voir l'utilisation", es = "Ver uso", ru = "Проверить использование", de = "Nutzung prüfen",
+    )
+
+    fun meSignOut(l: G2CLocale): String = pick(
+        l, en = "Sign out on this device", zh = "退出本机登录", ja = "この端末からサインアウト", ko = "이 기기에서 로그아웃",
+        fr = "Se déconnecter sur cet appareil", es = "Cerrar sesión en este dispositivo", ru = "Выйти на этом устройстве", de = "Auf diesem Gerät abmelden",
+    )
+
+    fun meReadMore(l: G2CLocale): String = pick(
+        l, en = "Read more", zh = "阅读全文", ja = "もっと見る", ko = "더 보기",
+        fr = "Lire la suite", es = "Leer más", ru = "Подробнее", de = "Mehr lesen",
+    )
+
+    fun appLinkPlanPrompt(cityKey: String, l: G2CLocale): String {
+        val city = cityLabel(cityKey, l)
+        return when (l) {
+            G2CLocale.EN -> "Help me plan my trip to $city."
+            G2CLocale.ZH -> "帮我规划去${city}的旅行。"
+            G2CLocale.JA -> "${city}への旅行を計画するのを手伝ってください。"
+            G2CLocale.KO -> "${city} 여행 일정을 함께 계획해 주세요."
+            G2CLocale.FR -> "Aide-moi à planifier mon voyage à $city."
+            G2CLocale.ES -> "Ayúdame a planificar mi viaje a $city."
+            G2CLocale.RU -> "Помоги спланировать поездку в $city."
+            G2CLocale.DE -> "Hilf mir bei der Reiseplanung für $city."
+        }
+    }
+
+    fun sharedTripBanner(shareSlug: String, l: G2CLocale): String = when (l) {
+        G2CLocale.EN -> "Shared trip link opened ($shareSlug) · Read-only reference"
+        G2CLocale.ZH -> "已打开分享行程链接（$shareSlug）· 只读参考"
+        G2CLocale.JA -> "共有旅程リンクを開きました（$shareSlug）· 閲覧専用"
+        G2CLocale.KO -> "공유 일정 링크가 열렸습니다 ($shareSlug) · 읽기 전용"
+        G2CLocale.FR -> "Lien de voyage partagé ouvert ($shareSlug) · Lecture seule"
+        G2CLocale.ES -> "Enlace de viaje compartido abierto ($shareSlug) · Solo lectura"
+        G2CLocale.RU -> "Открыта ссылка на маршрут ($shareSlug) · Только чтение"
+        G2CLocale.DE -> "Geteilter Reise-Link geöffnet ($shareSlug) · Schreibgeschützt"
+    }
 }

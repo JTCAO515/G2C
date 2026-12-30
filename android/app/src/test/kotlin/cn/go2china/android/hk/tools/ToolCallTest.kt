@@ -157,7 +157,8 @@ class ToolCallTest {
     }
 
     @Test fun hotelHandoffIsExactAndNeverExecutedByClient() {
-        val url = "https://api-beta.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv"
+        val activeHost = cn.go2china.android.BuildConfig.G2C_API_HOST.ifBlank { "api-beta.go2china.space" }
+        val url = "https://$activeHost/v1/tools/hotel/out/abcdefghijklmnopqrstuv"
         val data = """{"version":"HOTEL.2","source":"Gaode","affiliate_links":false,"applied_filters":["near"],"unapplied_filters":["price","check_in","check_out","guests"],"items":[{$poi,"foreign_guests":"unknown","booking_url":"$url","price_cny":{"min":500,"max":500},"price_kind":"reference"}]}"""
         val report = run(form(Tool.Hotel, City to "北京"), "hotel/search", data, "HOTEL.2")
         assertEquals(url, report.cards.last().link!!.url)
@@ -167,6 +168,14 @@ class ToolCallTest {
             send = { reply(data.replace(url, bad)) }
             assertEquals("invalid_response", call(Tool.Hotel, City to "北京").execute().error)
         }
+        assertTrue(isValidHotelOutUrl("https://api.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "api.go2china.space"))
+        assertTrue(isValidHotelOutUrl("https://api-beta.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "api-beta.go2china.space"))
+        assertFalse(isValidHotelOutUrl("https://api-beta.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "api.go2china.space"))
+        assertFalse(isValidHotelOutUrl("https://api-beta.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", ""))
+        assertFalse(isValidHotelOutUrl("https://api-beta.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "   "))
+        assertFalse(isValidHotelOutUrl("https://-bad.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "-bad.go2china.space"))
+        assertFalse(isValidHotelOutUrl("https://bad-.go2china.space/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "bad-.go2china.space"))
+        assertFalse(isValidHotelOutUrl("https://evil.example.com/v1/tools/hotel/out/abcdefghijklmnopqrstuv", "evil.example.com"))
         assertThrows(IllegalArgumentException::class.java) { call(Tool.Hotel, City to "北京", Guests to "11") }
     }
 

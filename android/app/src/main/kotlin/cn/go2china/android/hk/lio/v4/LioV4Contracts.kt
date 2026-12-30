@@ -433,7 +433,7 @@ data class LioV4TurnSnapshot(
     val episodeId: String,
     val status: LioV4TurnStatus,
     val lastSeq: Int,
-    val minRetainedSeq: Int,
+    val minRetainedSeq: Int? = null,
     val memoryEpoch: Int?,
     val events: List<LioV4TurnWireEvent>,
 )
@@ -803,8 +803,8 @@ object LioV4TurnsWire {
         val lastSeq = obj.requireInt("last_seq")
         require(lastSeq >= 0) { "last_seq must be >= 0" }
         val minRetEl = obj.get("min_retained_seq")
-        val minRetainedSeq = if (minRetEl == null || minRetEl.isJsonNull) 1 else minRetEl.requireStrictInt("min_retained_seq")
-        require(minRetainedSeq >= 1) { "min_retained_seq must be >= 1" }
+        val minRetainedSeq = if (minRetEl == null || minRetEl.isJsonNull) null else minRetEl.requireStrictInt("min_retained_seq")
+        if (minRetainedSeq != null) require(minRetainedSeq >= 1) { "min_retained_seq must be >= 1" }
         val epochEl = obj.get("memory_epoch")
         val memoryEpoch = if (epochEl == null || epochEl.isJsonNull) null else epochEl.requireStrictInt("memory_epoch")
         if (memoryEpoch != null) require(memoryEpoch >= 0) { "memory_epoch must be >= 0" }
