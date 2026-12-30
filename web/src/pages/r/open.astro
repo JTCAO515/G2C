@@ -3,25 +3,21 @@ import { canonicalUrl } from '../../data/seo.ts';
 import {
   assertAppleIdsConfigured,
   buildSmartAppBannerContent,
+  mergeAasaEnv,
+  resolveAppStoreId,
   resolveAppStoreUrl,
 } from '../../lib/aasa.ts';
 import { OPEN_BRIDGE_COPY } from '../../lib/open-bridge.ts';
 import { encodeQrCodeIso18004 } from '../../../chat/qr-iso18004.js';
 
 const runtimeEnv = typeof process !== 'undefined' ? process.env : undefined;
-const aasaEnv = {
-  REQUIRE_APPLE_IDS: import.meta.env.REQUIRE_APPLE_IDS ?? runtimeEnv?.REQUIRE_APPLE_IDS,
-  APPLE_TEAM_ID: import.meta.env.APPLE_TEAM_ID ?? runtimeEnv?.APPLE_TEAM_ID,
-  PUBLIC_APPLE_TEAM_ID: import.meta.env.PUBLIC_APPLE_TEAM_ID ?? runtimeEnv?.PUBLIC_APPLE_TEAM_ID,
-  PUBLIC_APP_STORE_ID: import.meta.env.PUBLIC_APP_STORE_ID ?? runtimeEnv?.PUBLIC_APP_STORE_ID,
-  APPLE_APP_STORE_ID: import.meta.env.APPLE_APP_STORE_ID ?? runtimeEnv?.APPLE_APP_STORE_ID,
-};
+const aasaEnv = mergeAasaEnv(import.meta.env, runtimeEnv);
 assertAppleIdsConfigured(aasaEnv);
 
 const appStoreUrl = resolveAppStoreUrl(aasaEnv);
 const canonical = canonicalUrl('/r/open');
 const smartAppBanner = buildSmartAppBannerContent({
-  appStoreId: aasaEnv.PUBLIC_APP_STORE_ID ?? aasaEnv.APPLE_APP_STORE_ID,
+  appStoreId: resolveAppStoreId(aasaEnv),
   canonicalUrl: canonical,
 });
 

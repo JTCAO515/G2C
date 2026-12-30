@@ -48,6 +48,16 @@ export interface AasaEnvLike {
   REQUIRE_APPLE_IDS?: AasaEnvValue;
 }
 
+const AASA_ENV_KEYS = [
+  'REQUIRE_APPLE_IDS',
+  'APPLE_TEAM_ID',
+  'PUBLIC_APPLE_TEAM_ID',
+  'APPLE_BUNDLE_ID',
+  'PUBLIC_APPLE_BUNDLE_ID',
+  'PUBLIC_APP_STORE_ID',
+  'APPLE_APP_STORE_ID',
+] as const;
+
 function readEnvString(primary?: AasaEnvValue, fallback?: AasaEnvValue): string {
   for (const candidate of [primary, fallback]) {
     if (candidate === undefined || candidate === null) continue;
@@ -55,6 +65,25 @@ function readEnvString(primary?: AasaEnvValue, fallback?: AasaEnvValue): string 
     if (text.length > 0) return text;
   }
   return '';
+}
+
+/**
+ * Merges build-time env maps (e.g. `import.meta.env` + `process.env`), skipping undefined, null,
+ * empty, or whitespace-only values so an empty `PUBLIC_APP_STORE_ID=""` or `REQUIRE_APPLE_IDS=""`
+ * in one layer never shadows a valid value in the fallback layer.
+ */
+export function mergeAasaEnv(
+  primary?: AasaEnvLike | null,
+  fallback?: AasaEnvLike | null,
+): AasaEnvLike {
+  const merged: AasaEnvLike = {};
+  for (const key of AASA_ENV_KEYS) {
+    const value = readEnvString(primary?.[key], fallback?.[key]);
+    if (value.length > 0) {
+      merged[key] = value;
+    }
+  }
+  return merged;
 }
 
 export const AASA_UNIVERSAL_LINK_COMPONENTS: AasaComponentRule[] = [
@@ -119,6 +148,13 @@ export function assertAppleIdsConfigured(env: AasaEnvLike = {}): {
   if (!appStoreId) {
     issues.push(
       'PUBLIC_APP_STORE_ID (or APPLE_APP_STORE_ID) must be a valid 6-15 digit non-zero App Store numeric ID',
+    );
+  }
+
+  const rawBundle = readEnvString(env.APPLE_BUNDLE_ID, env.PUBLIC_APPLE_BUNDLE_ID);
+  if (rawBundle && !BUNDLE_ID_RE.test(rawBundle)) {
+    issues.push(
+      'APPLE_BUNDLE_ID (or PUBLIC_APPLE_BUNDLE_ID) must be a valid reverse-DNS bundle identifier when provided',
     );
   }
 

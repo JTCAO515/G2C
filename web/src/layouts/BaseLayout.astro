@@ -1,7 +1,12 @@
 ---
 import '../styles/v2.css';
 import { SITE_URL, PAGE_LOCALES, type PageLocaleCode } from '../data/seo';
-import { assertAppleIdsConfigured, buildSmartAppBannerContent } from '../lib/aasa';
+import {
+  assertAppleIdsConfigured,
+  buildSmartAppBannerContent,
+  mergeAasaEnv,
+  resolveAppStoreId,
+} from '../lib/aasa';
 
 interface Props {
   locale: PageLocaleCode;
@@ -43,17 +48,10 @@ const fontPreload = isRtl
     : '/assets/fonts/onest-latin-700-normal.woff2';
 
 const runtimeEnv = typeof process !== 'undefined' ? process.env : undefined;
-const aasaEnv = {
-  REQUIRE_APPLE_IDS: import.meta.env.REQUIRE_APPLE_IDS ?? runtimeEnv?.REQUIRE_APPLE_IDS,
-  APPLE_TEAM_ID: import.meta.env.APPLE_TEAM_ID ?? runtimeEnv?.APPLE_TEAM_ID,
-  PUBLIC_APPLE_TEAM_ID: import.meta.env.PUBLIC_APPLE_TEAM_ID ?? runtimeEnv?.PUBLIC_APPLE_TEAM_ID,
-  PUBLIC_APP_STORE_ID: import.meta.env.PUBLIC_APP_STORE_ID ?? runtimeEnv?.PUBLIC_APP_STORE_ID,
-  APPLE_APP_STORE_ID: import.meta.env.APPLE_APP_STORE_ID ?? runtimeEnv?.APPLE_APP_STORE_ID,
-};
+const aasaEnv = mergeAasaEnv(import.meta.env, runtimeEnv);
 assertAppleIdsConfigured(aasaEnv);
-const appStoreId = aasaEnv.PUBLIC_APP_STORE_ID ?? aasaEnv.APPLE_APP_STORE_ID;
 const smartAppBanner = buildSmartAppBannerContent({
-  appStoreId,
+  appStoreId: resolveAppStoreId(aasaEnv),
   canonicalUrl: canonical,
 });
 ---

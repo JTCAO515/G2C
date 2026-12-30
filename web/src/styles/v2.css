@@ -260,9 +260,13 @@ p, li {
 
 :lang(zh) .editorial-kicker,
 :lang(ja) .editorial-kicker,
-:lang(ko) .editorial-kicker,
-:lang(ar) .editorial-kicker {
+:lang(ko) .editorial-kicker {
   letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+:lang(ar) .editorial-kicker {
+  letter-spacing: 0;
   text-transform: none;
 }
 
@@ -4796,8 +4800,14 @@ fieldset.choice legend em {
 :lang(ar) h1,
 :lang(ar) h2,
 :lang(ar) h3,
+:lang(ar) h4,
 :lang(ar) .btn,
-:lang(ar) .eyebrow {
+:lang(ar) .eyebrow,
+:lang(ar) .editorial-kicker,
+:lang(ar) .foot-colophon,
+:lang(ar) .sim-stage-badge,
+:lang(ar) .sim-passport-brand,
+:lang(ar) .sim-seal-kicker {
   letter-spacing: 0 !important;
 }
 

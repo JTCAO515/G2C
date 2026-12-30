@@ -23,7 +23,10 @@ const {
   UNCONFIGURED_APPLE_TEAM_ID_PLACEHOLDER,
   assertAppleIdsConfigured,
   buildAasaDocument,
+  buildSmartAppBannerContent,
   isAppleIdsRequired,
+  mergeAasaEnv,
+  resolveAppStoreId,
 } = await import(pathToFileURL(path.join(WEB, 'src/lib/aasa.ts')).href);
 
 const {
@@ -49,7 +52,12 @@ const {
   isOfficialOnlyAttractionId,
   parseOpenBridgeParams,
   resolveReturnToolPath,
+  sanitizeCompanionHref,
 } = await import(pathToFileURL(path.join(WEB, 'src/lib/open-bridge.ts')).href);
+
+const { applyOpenBridgeToDocument } = await import(
+  pathToFileURL(path.join(WEB, 'src/scripts/open-bridge-client.ts')).href
+);
 
 const EXPECTED_NAMED_UAS = [
   'Googlebot',
@@ -168,6 +176,9 @@ test('2. AASA REQUIRE_APPLE_IDS=1 fail-closed gate, /datasets/* exclude, and Bas
     { REQUIRE_APPLE_IDS: '1', APPLE_TEAM_ID: 'BAD', PUBLIC_APP_STORE_ID: '6740123456' },
     { REQUIRE_APPLE_IDS: '1', APPLE_TEAM_ID: 'A1B2C3D4E5', PUBLIC_APP_STORE_ID: '0000000000' },
     { REQUIRE_APPLE_IDS: '1', APPLE_TEAM_ID: 'A1B2C3D4E5', PUBLIC_APP_STORE_ID: 'not-numeric' },
+    { REQUIRE_APPLE_IDS: '1', APPLE_TEAM_ID: 'A1B2C3D4E5', PUBLIC_APP_STORE_ID: '6740123456', APPLE_BUNDLE_ID: 'not_a_bundle' },
+    { REQUIRE_APPLE_IDS: '1', APPLE_TEAM_ID: 'A1B2C3D4E5', PUBLIC_APP_STORE_ID: '6740123456', APPLE_BUNDLE_ID: 'bad bundle!' },
+    { REQUIRE_APPLE_IDS: '1', APPLE_TEAM_ID: 'A1B2C3D4E5', PUBLIC_APP_STORE_ID: '6740123456', PUBLIC_APPLE_BUNDLE_ID: 'singlelabel' },
   ];
   for (const env of badProdEnvs) {
     assert.throws(
@@ -182,11 +193,12 @@ test('2. AASA REQUIRE_APPLE_IDS=1 fail-closed gate, /datasets/* exclude, and Bas
     );
   }
 
-  // Valid production env passes cleanly (including Vite-coerced numeric/boolean env values)
+  // Valid production env passes cleanly (including Vite-coerced numeric/boolean env values & explicit valid bundle ID)
   const validProdEnv = {
     REQUIRE_APPLE_IDS: '1',
     APPLE_TEAM_ID: 'a1b2c3d4e5',
     PUBLIC_APP_STORE_ID: '6740123456',
+    APPLE_BUNDLE_ID: 'space.go2china.app',
   };
   assert.deepEqual(assertAppleIdsConfigured(validProdEnv), {
     teamId: 'A1B2C3D4E5',
@@ -211,11 +223,41 @@ test('2. AASA REQUIRE_APPLE_IDS=1 fail-closed gate, /datasets/* exclude, and Bas
   const prodDoc = buildAasaDocument(validProdEnv);
   assert.equal(prodDoc.applinks.details[0].appIDs[0], 'A1B2C3D4E5.space.go2china.app');
 
-  // BaseLayout.astro and r/open.astro both invoke assertAppleIdsConfigured
+  // mergeAasaEnv skips empty/whitespace primary strings so fallback process.env is never shadowed
+  const mergedNoShadow = mergeAasaEnv(
+    { PUBLIC_APP_STORE_ID: '', REQUIRE_APPLE_IDS: '   ', APPLE_TEAM_ID: '' },
+    { PUBLIC_APP_STORE_ID: '6740123456', REQUIRE_APPLE_IDS: '1', APPLE_TEAM_ID: 'A1B2C3D4E5' },
+  );
+  assert.equal(mergedNoShadow.REQUIRE_APPLE_IDS, '1');
+  assert.equal(mergedNoShadow.APPLE_TEAM_ID, 'A1B2C3D4E5');
+  assert.equal(mergedNoShadow.PUBLIC_APP_STORE_ID, '6740123456');
+  assert.deepEqual(assertAppleIdsConfigured(mergedNoShadow), {
+    teamId: 'A1B2C3D4E5',
+    appStoreId: '6740123456',
+  });
+
+  const mergedFallbackStoreId = mergeAasaEnv(
+    { PUBLIC_APP_STORE_ID: '' },
+    { APPLE_APP_STORE_ID: '6740123456' },
+  );
+  assert.equal(resolveAppStoreId(mergedFallbackStoreId), '6740123456');
+  assert.equal(
+    buildSmartAppBannerContent({
+      appStoreId: resolveAppStoreId(mergedFallbackStoreId),
+      canonicalUrl: `${SITE_URL}/`,
+    }),
+    `app-id=6740123456, app-argument=${SITE_URL}/`,
+  );
+
+  // BaseLayout.astro and r/open.astro both use mergeAasaEnv, assertAppleIdsConfigured, and resolveAppStoreId
   const baseLayoutSrc = fs.readFileSync(path.join(WEB, 'src/layouts/BaseLayout.astro'), 'utf8');
+  assert.match(baseLayoutSrc, /mergeAasaEnv\s*\(/);
   assert.match(baseLayoutSrc, /assertAppleIdsConfigured\s*\(/);
+  assert.match(baseLayoutSrc, /resolveAppStoreId\s*\(\s*aasaEnv\s*\)/);
   const openPageSrc = fs.readFileSync(path.join(WEB, 'src/pages/r/open.astro'), 'utf8');
+  assert.match(openPageSrc, /mergeAasaEnv\s*\(/);
   assert.match(openPageSrc, /assertAppleIdsConfigured\s*\(/);
+  assert.match(openPageSrc, /resolveAppStoreId\s*\(\s*aasaEnv\s*\)/);
 });
 
 test('3. v2-interactive.ts and built v2 bundle fix German /de homepage route regex', () => {
@@ -423,15 +465,115 @@ test('5. Zero-PII /r/open bridge & <ToolConversionCta.astro>: strict whitelist, 
     assert.doesNotMatch(JSON.stringify(OPEN_BRIDGE_COPY[loc]), forbiddenComplianceRe);
   }
 
-  // 5d) <ToolConversionCta.astro> source audit: pure static, Apple 3.1.1 & ADR-0018 separation
+  // 5d) <ToolConversionCta.astro> source audit + Open Redirect defense (sanitizeCompanionHref)
+  for (const safe of ['/tools/visa-free-checker', '/layover', ' /sim ', '/de/tools/china-ticket-release-calculator?attraction=beijing.palace-museum']) {
+    assert.equal(sanitizeCompanionHref(safe), safe.trim(), `expected safe companion href: ${safe}`);
+  }
+  for (const unsafe of ['//evil.com', '//evil.com/phish', '/\\evil.com', '/\\\\evil.com', 'javascript:alert(1)', 'https://evil.com', '/tools/has space', '/tools/a\nb', '', '   ', null, undefined]) {
+    assert.equal(sanitizeCompanionHref(unsafe), null, `expected rejected companion href: ${String(unsafe)}`);
+  }
+
   const ctaSrc = fs.readFileSync(path.join(WEB, 'src/components/ToolConversionCta.astro'), 'utf8');
   assert.doesNotMatch(ctaSrc, /<script\b/i, 'ToolConversionCta.astro must remain pure static with zero scripts');
+  assert.ok(ctaSrc.includes('sanitizeCompanionHref('), 'ToolConversionCta.astro must use sanitizeCompanionHref');
+  assert.ok(!ctaSrc.includes(".startsWith('/')"), 'ToolConversionCta.astro must not use loose .startsWith("/")');
   assert.ok(ctaSrc.includes('data-cta-channel="app-universal-link"'));
   assert.ok(ctaSrc.includes('data-cta-channel="web-checkout"'));
   assert.ok(ctaSrc.includes('data-adr0018-official-only='));
   assert.ok(ctaSrc.includes('href="/start"'));
   assert.ok(ctaSrc.includes('href="/checkout?sku=starter_pack_3499"'));
   assert.ok(ctaSrc.includes('class="dir-arrow"'));
+
+  // 5d-2) Runtime DOM test of open-bridge-client.ts: ADR-0018 web-checkout hiding + RTL BiDi chip isolation
+  function createMockOpenBridgeDoc() {
+    function makeEl(tag = 'div') {
+      const attrs = new Map();
+      const children = [];
+      const classes = new Set();
+      return {
+        tagName: tag.toUpperCase(),
+        textContent: '',
+        hidden: false,
+        attrs,
+        children,
+        get className() { return [...classes].join(' '); },
+        set className(val) {
+          classes.clear();
+          for (const tok of String(val || '').split(/\s+/).filter(Boolean)) classes.add(tok);
+        },
+        classList: {
+          add(...tokens) { for (const t of tokens) classes.add(t); },
+          contains(token) { return classes.has(token); },
+        },
+        setAttribute(k, v) { attrs.set(k, String(v)); },
+        getAttribute(k) { return attrs.get(k) ?? null; },
+        get firstChild() { return children[0] ?? null; },
+        removeChild(node) {
+          const idx = children.indexOf(node);
+          if (idx >= 0) children.splice(idx, 1);
+          return node;
+        },
+        append(...nodes) { children.push(...nodes); },
+      };
+    }
+
+    const byId = new Map();
+    for (const id of [
+      'open-kicker', 'open-heading', 'open-lead', 'open-context-label', 'open-appstore-label',
+      'open-return-label', 'open-start-label', 'open-qr-heading', 'open-qr-caption',
+      'open-official-banner', 'open-privacy-note', 'open-return-tool-btn',
+      'open-bridge-context', 'open-context-chips', 'open-qr-mount',
+    ]) {
+      byId.set(id, makeEl());
+    }
+    const webCheckoutZone = makeEl('section');
+    const docEl = { lang: 'en', dir: 'ltr', dataset: { locale: 'en' } };
+    return {
+      documentElement: docEl,
+      byId,
+      webCheckoutZone,
+      getElementById(id) { return byId.get(id) ?? null; },
+      querySelector(sel) { return sel === '[data-bridge-zone="web-checkout"]' ? webCheckoutZone : null; },
+      createElement(tag) { return makeEl(tag); },
+      createElementNS(_ns, tag) { return makeEl(tag); },
+    };
+  }
+
+  // Official-only attraction (The Palace Museum) hides web-checkout zone and shows official banner
+  const officialDoc = createMockOpenBridgeDoc();
+  applyOpenBridgeToDocument(officialDoc, '?tool=tickets&att=beijing.palace-museum&lang=ar&hub=PVG&cc=US');
+  assert.equal(officialDoc.documentElement.lang, 'ar');
+  assert.equal(officialDoc.documentElement.dir, 'rtl');
+  assert.equal(officialDoc.byId.get('open-official-banner').hidden, false, 'official-only venue must show ADR-0018 banner');
+  assert.equal(officialDoc.webCheckoutZone.hidden, true, 'official-only venue must hide [data-bridge-zone="web-checkout"]');
+  assert.equal(
+    officialDoc.byId.get('open-return-tool-btn').getAttribute('href'),
+    '/ar/tools/china-ticket-release-calculator?attraction=beijing.palace-museum',
+  );
+  const officialChips = officialDoc.byId.get('open-context-chips').children;
+  assert.equal(officialChips.length, 4, 'expected tool, hub, cc, att chips');
+  for (const chipEl of officialChips) {
+    assert.equal(chipEl.getAttribute('dir'), 'ltr', `chip "${chipEl.textContent}" missing dir="ltr"`);
+    assert.equal(chipEl.classList.contains('bidi-ltr'), true, `chip "${chipEl.textContent}" missing bidi-ltr class`);
+  }
+
+  // Non-exclusive attraction keeps web-checkout zone visible and hides official banner
+  const partnerDoc = createMockOpenBridgeDoc();
+  applyOpenBridgeToDocument(partnerDoc, '?tool=tickets&att=beijing.mutianyu&lang=en');
+  assert.equal(partnerDoc.byId.get('open-official-banner').hidden, true);
+  assert.equal(partnerDoc.webCheckoutZone.hidden, false, 'non-exclusive attraction must keep web-checkout visible');
+
+  // Arabic RTL with ?lang=ar&tool=visa-240h and pair=shanghai-beijing sets dir="ltr" + bidi-ltr on ALL chips
+  const arVisaPairDoc = createMockOpenBridgeDoc();
+  applyOpenBridgeToDocument(arVisaPairDoc, '?lang=ar&tool=visa-240h&pair=shanghai-beijing');
+  assert.equal(arVisaPairDoc.documentElement.dir, 'rtl');
+  assert.equal(arVisaPairDoc.webCheckoutZone.hidden, false);
+  const arChips = arVisaPairDoc.byId.get('open-context-chips').children;
+  assert.equal(arChips.length, 2, 'expected tool and pair chips');
+  for (const chipEl of arChips) {
+    assert.equal(chipEl.getAttribute('dir'), 'ltr', `Arabic RTL chip "${chipEl.textContent}" must set dir="ltr"`);
+    assert.equal(chipEl.classList.contains('bidi-ltr'), true, `Arabic RTL chip "${chipEl.textContent}" must include bidi-ltr`);
+  }
 
   // 5e) Built web/r/open/index.html audit: noindex, fail-closed App Store button, QR SVG, zero third-party
   const builtOpenPath = path.join(WEB, 'r/open/index.html');
@@ -481,8 +623,28 @@ test('6. Arabic RTL BiDi CSS rules (v2.css) & Vercel headers (vercel.json) for /
   // RTL wide tables & heatmaps scroll container
   assert.match(css, /\[dir="rtl"\]\s+\.method-table-wrap,\s*\[dir="rtl"\]\s+\.heatmap-scroll-wrap\s*\{[^}]*direction:\s*rtl;[^}]*overflow-x:\s*auto;/);
 
-  // Arabic letter-spacing: 0 !important and line-height: 1.78
-  assert.match(css, /:lang\(ar\)\s+h1,\s*:lang\(ar\)\s+h2,\s*:lang\(ar\)\s+h3,\s*:lang\(ar\)\s+\.btn,\s*:lang\(ar\)\s+\.eyebrow\s*\{[^}]*letter-spacing:\s*0\s*!important;/);
+  // Arabic letter-spacing: 0 !important (including h4, editorial-kicker, foot-colophon, sim badges) and line-height: 1.78
+  assert.match(css, /:lang\(ar\)\s+\.editorial-kicker\s*\{[^}]*letter-spacing:\s*0;/);
+  assert.doesNotMatch(css, /:lang\(ar\)\s+\.editorial-kicker\s*\{[^}]*letter-spacing:\s*0\.02em/);
+  const arZeroSpacingMatch = css.match(
+    /(:lang\(ar\)[^{]+)\{[^}]*letter-spacing:\s*0\s*!important;/,
+  );
+  assert.ok(arZeroSpacingMatch, 'missing :lang(ar) letter-spacing: 0 !important block');
+  for (const sel of [
+    ':lang(ar) h1',
+    ':lang(ar) h2',
+    ':lang(ar) h3',
+    ':lang(ar) h4',
+    ':lang(ar) .btn',
+    ':lang(ar) .eyebrow',
+    ':lang(ar) .editorial-kicker',
+    ':lang(ar) .foot-colophon',
+    ':lang(ar) .sim-stage-badge',
+    ':lang(ar) .sim-passport-brand',
+    ':lang(ar) .sim-seal-kicker',
+  ]) {
+    assert.ok(arZeroSpacingMatch[1].includes(sel), `Arabic letter-spacing: 0 !important block missing ${sel}`);
+  }
   assert.match(css, /:lang\(ar\)\s+body\s*\{[^}]*line-height:\s*1\.78;/);
 
   // vercel.json headers

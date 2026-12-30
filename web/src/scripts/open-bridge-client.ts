@@ -10,57 +10,60 @@ import {
   isOfficialOnlyAttractionId,
   parseOpenBridgeParams,
   resolveReturnToolPath,
+  type ParsedOpenBridge,
 } from '../lib/open-bridge.ts';
 
-function setText(id: string, value: string): void {
-  const el = document.getElementById(id);
+function setText(doc: Document, id: string, value: string): void {
+  const el = doc.getElementById(id);
   if (el) el.textContent = value;
 }
 
-function initOpenBridge(): void {
-  const parsed = parseOpenBridgeParams(window.location.search);
+export function applyOpenBridgeToDocument(doc: Document, search: string): ParsedOpenBridge {
+  const parsed = parseOpenBridgeParams(search);
   const meta = PAGE_LOCALES[parsed.lang];
   const copy = OPEN_BRIDGE_COPY[parsed.lang];
 
-  document.documentElement.lang = meta.htmlLang;
-  document.documentElement.dir = meta.dir;
-  document.documentElement.dataset.locale = parsed.lang;
+  doc.documentElement.lang = meta.htmlLang;
+  doc.documentElement.dir = meta.dir;
+  doc.documentElement.dataset.locale = parsed.lang;
 
-  setText('open-kicker', copy.kicker);
-  setText('open-heading', copy.heading);
-  setText('open-lead', copy.lead);
-  setText('open-context-label', copy.contextLabel);
-  setText('open-appstore-label', copy.appStoreBtn);
-  setText('open-return-label', copy.returnToolBtn);
-  setText('open-start-label', copy.startBtn);
-  setText('open-qr-heading', copy.qrHeading);
-  setText('open-qr-caption', copy.qrCaption);
-  setText('open-official-banner', copy.officialOnlyBanner);
-  setText('open-privacy-note', copy.privacyNote);
+  setText(doc, 'open-kicker', copy.kicker);
+  setText(doc, 'open-heading', copy.heading);
+  setText(doc, 'open-lead', copy.lead);
+  setText(doc, 'open-context-label', copy.contextLabel);
+  setText(doc, 'open-appstore-label', copy.appStoreBtn);
+  setText(doc, 'open-return-label', copy.returnToolBtn);
+  setText(doc, 'open-start-label', copy.startBtn);
+  setText(doc, 'open-qr-heading', copy.qrHeading);
+  setText(doc, 'open-qr-caption', copy.qrCaption);
+  setText(doc, 'open-official-banner', copy.officialOnlyBanner);
+  setText(doc, 'open-privacy-note', copy.privacyNote);
 
-  const returnBtn = document.getElementById('open-return-tool-btn') as HTMLAnchorElement | null;
+  const returnBtn = doc.getElementById('open-return-tool-btn') as HTMLAnchorElement | null;
   if (returnBtn) {
     returnBtn.setAttribute('href', resolveReturnToolPath(parsed));
   }
 
-  const officialBanner = document.getElementById('open-official-banner');
+  const isOfficialOnly = isOfficialOnlyAttractionId(parsed.att);
+  const officialBanner = doc.getElementById('open-official-banner');
   if (officialBanner) {
-    officialBanner.hidden = !isOfficialOnlyAttractionId(parsed.att);
+    officialBanner.hidden = !isOfficialOnly;
+  }
+  const webCheckoutZone = doc.querySelector<HTMLElement>('[data-bridge-zone="web-checkout"]');
+  if (webCheckoutZone) {
+    webCheckoutZone.hidden = isOfficialOnly;
   }
 
   const chips = describeOpenBridgeContext(parsed);
-  const contextWrap = document.getElementById('open-bridge-context');
-  const chipList = document.getElementById('open-context-chips');
+  const contextWrap = doc.getElementById('open-bridge-context');
+  const chipList = doc.getElementById('open-context-chips');
   if (contextWrap && chipList) {
     while (chipList.firstChild) chipList.removeChild(chipList.firstChild);
     if (chips.length > 0) {
       for (const chip of chips) {
-        const span = document.createElement('span');
-        span.className = 'open-chip';
-        if (chip.key === 'hub' || chip.key === 'cc') {
-          span.setAttribute('dir', 'ltr');
-          span.classList.add('bidi-ltr');
-        }
+        const span = doc.createElement('span');
+        span.className = 'open-chip bidi-ltr';
+        span.setAttribute('dir', 'ltr');
         span.textContent = chip.value;
         chipList.append(span);
       }
@@ -70,16 +73,21 @@ function initOpenBridge(): void {
     }
   }
 
-  const qrMount = document.getElementById('open-qr-mount');
+  const qrMount = doc.getElementById('open-qr-mount');
   if (qrMount) {
     const safeCanonicalUrl = buildOpenBridgeUniversalUrl(parsed);
     while (qrMount.firstChild) qrMount.removeChild(qrMount.firstChild);
-    qrMount.append(renderQrCodeSvg(document, safeCanonicalUrl, { quietZone: 4 }));
+    qrMount.append(renderQrCodeSvg(doc, safeCanonicalUrl, { quietZone: 4 }));
   }
+
+  return parsed;
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initOpenBridge, { once: true });
-} else {
-  initOpenBridge();
+if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+  const run = () => applyOpenBridgeToDocument(document, window.location.search);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run, { once: true });
+  } else {
+    run();
+  }
 }

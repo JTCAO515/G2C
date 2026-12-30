@@ -496,6 +496,15 @@ export function isOfficialOnlyAttractionId(attId: string | null | undefined): bo
   return ATTRACTION_BY_KEY.get(attId.trim().toLowerCase())?.officialOnly === true;
 }
 
+/**
+ * Strictly allows single-slash same-origin relative paths only, rejecting protocol-relative
+ * (`//evil.com`), backslash (`/\evil.com`), scheme (`javascript:`), whitespace, and control chars.
+ */
+export function sanitizeCompanionHref(raw: unknown): string | null {
+  const trimmed = typeof raw === 'string' ? raw.trim() : '';
+  return /^\/(?![/\\])[^\s\u0000-\u001f]*$/.test(trimmed) ? trimmed : null;
+}
+
 export interface OpenBridgeContextChip {
   readonly key: 'tool' | 'hub' | 'cc' | 'att' | 'pair';
   readonly value: string;

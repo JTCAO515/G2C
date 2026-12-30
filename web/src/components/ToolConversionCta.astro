@@ -3,6 +3,7 @@ import {
   TOOL_CONVERSION_CTA_COPY,
   buildOpenBridgePath,
   isOfficialOnlyAttractionId,
+  sanitizeCompanionHref,
   type OpenBridgeSourceId,
   type OpenBridgeToolId,
 } from '../lib/open-bridge.ts';
@@ -63,10 +64,7 @@ const appOpenHref = buildOpenBridgePath({
   pair,
   src,
 });
-const safeCompanionHref =
-  typeof companionToolHref === 'string' && companionToolHref.startsWith('/')
-    ? companionToolHref
-    : null;
+const safeCompanionHref = sanitizeCompanionHref(companionToolHref);
 const showDirectCheckout = !isOfficialLocked && mode === 'esim_checkout';
 ---
 <aside

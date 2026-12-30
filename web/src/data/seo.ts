@@ -1,4 +1,4 @@
-import { resolveAppStoreUrl } from '../lib/aasa.ts';
+import { mergeAasaEnv, resolveAppStoreUrl } from '../lib/aasa.ts';
 
 export const SITE_URL = 'https://go2china.space';
 export const BRAND_NAME = 'Go2China';
@@ -205,12 +205,7 @@ export function buildHomeJsonLd(params: {
     typeof import.meta !== 'undefined'
       ? (import.meta as { env?: Record<string, string | undefined> }).env
       : undefined;
-  const appStoreUrl = resolveAppStoreUrl({
-    PUBLIC_APP_STORE_ID:
-      importMetaEnv?.PUBLIC_APP_STORE_ID || runtimeEnv?.PUBLIC_APP_STORE_ID,
-    APPLE_APP_STORE_ID:
-      importMetaEnv?.APPLE_APP_STORE_ID || runtimeEnv?.APPLE_APP_STORE_ID,
-  });
+  const appStoreUrl = resolveAppStoreUrl(mergeAasaEnv(importMetaEnv, runtimeEnv));
   return {
     '@context': 'https://schema.org',
     '@graph': [
