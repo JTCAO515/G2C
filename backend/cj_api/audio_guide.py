@@ -241,7 +241,7 @@ _SEPARATOR_FOLD_RE = re.compile(r'[\s\-_–—‑−/+.]+')
 _COMPACT_STRIP_RE = re.compile(r'[\s\-_–—‑−]+')
 _URL_DISALLOWED_CHARS_RE = re.compile(r'[\s\\]')
 _STOP_ID_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$')
-_AFFIRMATIVE_INCLUDES_TICKET_ZH_RE = re.compile(r'(?<![不无非未])含.{0,6}(?:门|联)票')
+_AFFIRMATIVE_INCLUDES_TICKET_ZH_RE = re.compile(r'(?<![不无非未])(?<![不无非未]包)含.{0,6}(?:门|联)票')
 
 _APOSTROPHE_FOLD_TABLE = str.maketrans({
     '\u2018': "'",
@@ -259,7 +259,7 @@ _TRAD_TO_SIMP_TABLE = str.maketrans({
     '長': '长', '開': '开', '關': '关', '體': '体', '實': '实', '鐵': '铁', '務': '务', '經': '经',
     '線': '线', '價': '价', '優': '优', '惠': '惠', '陝': '陕', '歷': '历', '歴': '历', '東': '东',
     '廣': '广', '広': '广', '國': '国', '華': '华', '萬': '万', '壽': '寿', '臺': '台', '藝': '艺',
-    '術': '术', '號': '号', '綁': '绑',
+    '術': '术', '號': '号',
 })
 
 _ALLOWED_OFFICIAL_URL_HOSTS: frozenset[str] = frozenset((
@@ -279,7 +279,10 @@ _ALLOWED_OFFICIAL_URL_HOSTS: frozenset[str] = frozenset((
 
 def _strip_cf_and_canonicalize(value: str) -> str:
     cleaned = ''.join(ch for ch in value if unicodedata.category(ch) != 'Cf')
-    return unicodedata.normalize('NFKC', cleaned).translate(_APOSTROPHE_FOLD_TABLE).translate(_TRAD_TO_SIMP_TABLE)
+    folded = unicodedata.normalize('NFKC', cleaned).translate(_APOSTROPHE_FOLD_TABLE).translate(_TRAD_TO_SIMP_TABLE)
+    decomposed = unicodedata.normalize('NFKD', folded)
+    without_mn = ''.join(ch for ch in decomposed if unicodedata.category(ch) != 'Mn')
+    return unicodedata.normalize('NFKC', without_mn)
 
 
 def _decode_to_fixed_point(value: str) -> str:

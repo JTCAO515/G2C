@@ -361,6 +361,7 @@ class TestB113EAudioGuide(unittest.TestCase):
                 '免蘋果稅',
                 '繞過蘋果',
                 '0%\u200bApple',
+                'búy òñ wéb',
                 deeply_encoded,  # excessive nested percent encoding fails closed
             ):
                 with self.assertRaises(
@@ -368,6 +369,18 @@ class TestB113EAudioGuide(unittest.TestCase):
                     msg=f'Surface {surface!r} failed to block {payload!r}',
                 ):
                     ag.assert_no_ios_audio_steering(surface, payload)
+
+        # Benign strings with literal '%' or negated '不包含门票' must never false-positive
+        ag.assert_no_ios_audio_steering('ios_native', '100% On-Device GPS · Zero Location Upload')
+        benign_negated = dict(ag.get_audio_guide_pack('beijing.palace-museum', locale='zh', is_unlocked=True))
+        benign_negated['extra_note'] = '本导览不包含门票，100% 离线文化讲解'
+        ag.assert_adr_0018_audio_guide_compliance(benign_negated)
+
+        # Affirmative '包含门票' and diacritic-obfuscated OTA host must still be caught
+        for extra_bypass in ({'extra_note': '本套包含门票'}, {'extra_note': 'klóok.com'}):
+            mutated_bypass = dict(benign_negated, **extra_bypass)
+            with self.assertRaises(ag.AudioGuideComplianceError):
+                ag.assert_adr_0018_audio_guide_compliance(mutated_bypass)
 
         # 2. ADR-0018 URL userinfo, custom port, invisible chars, backslash, excessive encoding
         base_pack = ag.get_audio_guide_pack('beijing.palace-museum', locale='en', is_unlocked=True)

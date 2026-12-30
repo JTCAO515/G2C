@@ -10,15 +10,13 @@ import SwiftUI
 /// - Prominent ADR-0018 official-only / zero-commission ticketing notice linking strictly to compliance-checked official portals.
 /// - Zero unconfigured fake StoreKit SKUs and zero Apple 3.1.1 Web steering.
 public struct LioAudioGuideView: View {
-    public let language: LioLanguage
-    private let explicitEngine: LioAudioGuideEngine?
-
-    @State private var internalEngine: LioAudioGuideEngine?
-    @State private var isScriptExpanded = true
-
-    private var engine: LioAudioGuideEngine {
-        explicitEngine ?? internalEngine!
+    private enum EngineSource {
+        case external(LioAudioGuideEngine)
+        case owned(any LioAudioGuideEntitlementProviding)
     }
+
+    public let language: LioLanguage
+    private let engineSource: EngineSource
 
     public init(
         language: LioLanguage,
@@ -26,11 +24,43 @@ public struct LioAudioGuideView: View {
         entitlement: any LioAudioGuideEntitlementProviding = LioAudioGuideEntitlementGate(isAudioGuideUnlocked: false)
     ) {
         self.language = language
-        self.explicitEngine = engine
-        _internalEngine = State(initialValue: engine == nil ? LioAudioGuideEngine(entitlement: entitlement) : nil)
+        if let engine {
+            self.engineSource = .external(engine)
+        } else {
+            self.engineSource = .owned(entitlement)
+        }
     }
 
     public var body: some View {
+        switch engineSource {
+        case .external(let engine):
+            LioAudioGuideContentView(language: language, engine: engine)
+        case .owned(let entitlement):
+            LioAudioGuideOwnedHost(language: language, entitlement: entitlement)
+        }
+    }
+}
+
+private struct LioAudioGuideOwnedHost: View {
+    let language: LioLanguage
+    @State private var ownedEngine: LioAudioGuideEngine
+
+    init(language: LioLanguage, entitlement: any LioAudioGuideEntitlementProviding) {
+        self.language = language
+        _ownedEngine = State(initialValue: LioAudioGuideEngine(entitlement: entitlement))
+    }
+
+    var body: some View {
+        LioAudioGuideContentView(language: language, engine: ownedEngine)
+    }
+}
+
+private struct LioAudioGuideContentView: View {
+    let language: LioLanguage
+    let engine: LioAudioGuideEngine
+    @State private var isScriptExpanded = true
+
+    var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 headerBanner

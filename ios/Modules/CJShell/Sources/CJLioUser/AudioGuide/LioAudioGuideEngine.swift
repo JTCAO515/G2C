@@ -276,6 +276,7 @@ private enum LioAudioGuideSessionHelper {
 @MainActor
 public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDriver, AVSpeechSynthesizerDelegate {
     private nonisolated(unsafe) let synthesizer = AVSpeechSynthesizer()
+    private nonisolated(unsafe) var ownsActiveAudioSession = false
     private var activeUtteranceID: ObjectIdentifier?
     private var playbackGeneration: UInt64 = 0
     #if os(iOS)
@@ -312,6 +313,24 @@ public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDri
         if let observer = interruptionObserver {
             NotificationCenter.default.removeObserver(observer)
         }
+        if ownsActiveAudioSession {
+            ownsActiveAudioSession = false
+            LioAudioGuideSessionHelper.deactivateSpokenAudio()
+        }
+        #endif
+    }
+
+    private func activateSessionIfNeeded() {
+        #if os(iOS)
+        LioAudioGuideSessionHelper.activateSpokenAudio()
+        ownsActiveAudioSession = true
+        #endif
+    }
+
+    private func deactivateSessionIfOwned() {
+        #if os(iOS)
+        guard ownsActiveAudioSession else { return }
+        ownsActiveAudioSession = false
         LioAudioGuideSessionHelper.deactivateSpokenAudio()
         #endif
     }
@@ -321,9 +340,7 @@ public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDri
         // Clear active utterance BEFORE stopping previous utterance so stale cancel/finish callbacks are ignored.
         activeUtteranceID = nil
         synthesizer.stopSpeaking(at: .immediate)
-        #if os(iOS)
-        LioAudioGuideSessionHelper.activateSpokenAudio()
-        #endif
+        activateSessionIfNeeded()
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AVSpeechSynthesisVoice(language: voiceIdentifier)
         utterance.rate = rate.utteranceRate(
@@ -342,6 +359,7 @@ public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDri
 
     public func resume() {
         guard synthesizer.isPaused else { return }
+        activateSessionIfNeeded()
         _ = synthesizer.continueSpeaking()
     }
 
@@ -349,9 +367,7 @@ public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDri
         playbackGeneration &+= 1
         activeUtteranceID = nil
         synthesizer.stopSpeaking(at: .immediate)
-        #if os(iOS)
-        LioAudioGuideSessionHelper.deactivateSpokenAudio()
-        #endif
+        deactivateSessionIfOwned()
     }
 
     #if os(iOS)
@@ -366,7 +382,7 @@ public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDri
         case .ended:
             let options = AVAudioSession.InterruptionOptions(rawValue: optionsRaw)
             if options.contains(.shouldResume), synthesizer.isPaused, activeUtteranceID != nil {
-                LioAudioGuideSessionHelper.activateSpokenAudio()
+                activateSessionIfNeeded()
                 if synthesizer.continueSpeaking() {
                     onDidResumeSpeaking?()
                 }
@@ -382,9 +398,7 @@ public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDri
         Task { @MainActor [weak self] in
             guard let self, self.activeUtteranceID == finishedID else { return }
             self.activeUtteranceID = nil
-            #if os(iOS)
-            LioAudioGuideSessionHelper.deactivateSpokenAudio()
-            #endif
+            self.deactivateSessionIfOwned()
             self.onDidFinishSpeaking?()
         }
     }
@@ -394,9 +408,7 @@ public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDri
         Task { @MainActor [weak self] in
             guard let self, self.activeUtteranceID == cancelledID else { return }
             self.activeUtteranceID = nil
-            #if os(iOS)
-            LioAudioGuideSessionHelper.deactivateSpokenAudio()
-            #endif
+            self.deactivateSessionIfOwned()
             self.onDidCancelSpeaking?()
         }
     }
@@ -418,18 +430,62 @@ public final class LioAVSpeechAudioGuideDriver: NSObject, LioAudioGuideSpeechDri
     }
 }
 
-/// Real `AVAudioPlayer`-backed local audio file driver with clean audio-session release and failure fallback.
+/// Real `AVAudioPlayer`-backed local audio file driver with interruption handling, owned audio-session release, and TTS fallback.
 @MainActor
 public final class LioAVAudioFileGuideDriver: NSObject, LioAudioGuideAudioFileDriver, AVAudioPlayerDelegate {
     private nonisolated(unsafe) var player: AVAudioPlayer?
+    private nonisolated(unsafe) var ownsActiveAudioSession = false
+    private var pausedByInterruption = false
+    #if os(iOS)
+    private nonisolated(unsafe) var interruptionObserver: NSObjectProtocol?
+    #endif
+
     public var onDidFinishPlaying: (@MainActor () -> Void)?
     public var onDidPausePlaying: (@MainActor () -> Void)?
     public var onDidResumePlaying: (@MainActor () -> Void)?
+
+    public override init() {
+        super.init()
+        #if os(iOS)
+        interruptionObserver = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.interruptionNotification,
+            object: AVAudioSession.sharedInstance(),
+            queue: .main
+        ) { [weak self] notification in
+            let typeRaw = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+            let optionsRaw = notification.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
+            Task { @MainActor [weak self] in
+                self?.handleAudioInterruption(typeRaw: typeRaw, optionsRaw: optionsRaw)
+            }
+        }
+        #endif
+    }
 
     deinit {
         player?.delegate = nil
         player?.stop()
         #if os(iOS)
+        if let observer = interruptionObserver {
+            NotificationCenter.default.removeObserver(observer)
+        }
+        if ownsActiveAudioSession {
+            ownsActiveAudioSession = false
+            LioAudioGuideSessionHelper.deactivateSpokenAudio()
+        }
+        #endif
+    }
+
+    private func activateSessionIfNeeded() {
+        #if os(iOS)
+        LioAudioGuideSessionHelper.activateSpokenAudio()
+        ownsActiveAudioSession = true
+        #endif
+    }
+
+    private func deactivateSessionIfOwned() {
+        #if os(iOS)
+        guard ownsActiveAudioSession else { return }
+        ownsActiveAudioSession = false
         LioAudioGuideSessionHelper.deactivateSpokenAudio()
         #endif
     }
@@ -439,19 +495,16 @@ public final class LioAVAudioFileGuideDriver: NSObject, LioAudioGuideAudioFileDr
         guard let nextPlayer = try? AVAudioPlayer(contentsOf: url) else {
             return false
         }
-        #if os(iOS)
-        LioAudioGuideSessionHelper.activateSpokenAudio()
-        #endif
+        activateSessionIfNeeded()
         nextPlayer.delegate = self
         nextPlayer.enableRate = true
         nextPlayer.rate = Float(rate.rawValue)
         guard nextPlayer.prepareToPlay(), nextPlayer.play() else {
             nextPlayer.delegate = nil
-            #if os(iOS)
-            LioAudioGuideSessionHelper.deactivateSpokenAudio()
-            #endif
+            deactivateSessionIfOwned()
             return false
         }
+        pausedByInterruption = false
         player = nextPlayer
         return true
     }
@@ -464,39 +517,65 @@ public final class LioAVAudioFileGuideDriver: NSObject, LioAudioGuideAudioFileDr
 
     public func pause() {
         guard let player, player.isPlaying else { return }
+        pausedByInterruption = false
         player.pause()
         onDidPausePlaying?()
     }
 
     public func resume() {
         guard let player, !player.isPlaying else { return }
-        #if os(iOS)
-        LioAudioGuideSessionHelper.activateSpokenAudio()
-        #endif
+        pausedByInterruption = false
+        activateSessionIfNeeded()
         if player.play() {
             onDidResumePlaying?()
         }
     }
 
     public func stop() {
-        guard let current = player else { return }
-        current.delegate = nil
-        current.stop()
-        player = nil
-        #if os(iOS)
-        LioAudioGuideSessionHelper.deactivateSpokenAudio()
-        #endif
+        pausedByInterruption = false
+        if let current = player {
+            current.delegate = nil
+            current.stop()
+            player = nil
+        }
+        deactivateSessionIfOwned()
     }
+
+    #if os(iOS)
+    private func handleAudioInterruption(typeRaw: UInt?, optionsRaw: UInt) {
+        guard let typeRaw, let type = AVAudioSession.InterruptionType(rawValue: typeRaw) else { return }
+        switch type {
+        case .began:
+            if let current = player, current.isPlaying {
+                pausedByInterruption = true
+                current.pause()
+                onDidPausePlaying?()
+            }
+        case .ended:
+            let options = AVAudioSession.InterruptionOptions(rawValue: optionsRaw)
+            if pausedByInterruption, options.contains(.shouldResume), let current = player, !current.isPlaying {
+                pausedByInterruption = false
+                activateSessionIfNeeded()
+                if current.play() {
+                    onDidResumePlaying?()
+                }
+            } else {
+                pausedByInterruption = false
+            }
+        @unknown default:
+            break
+        }
+    }
+    #endif
 
     public nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         let finishedID = ObjectIdentifier(player)
         Task { @MainActor [weak self] in
             guard let self, let current = self.player, ObjectIdentifier(current) == finishedID else { return }
+            self.pausedByInterruption = false
             current.delegate = nil
             self.player = nil
-            #if os(iOS)
-            LioAudioGuideSessionHelper.deactivateSpokenAudio()
-            #endif
+            self.deactivateSessionIfOwned()
             self.onDidFinishPlaying?()
         }
     }

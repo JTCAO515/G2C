@@ -428,7 +428,7 @@ public enum LioAudioGuideCompliance {
     private static let percentEscapeRegex = try! NSRegularExpression(pattern: #"%[0-9A-Fa-f]{2}"#)
     private static let separatorFoldRegex = try! NSRegularExpression(pattern: #"[\s\-_–—‑−/+.]+"#)
     private static let compactStripRegex = try! NSRegularExpression(pattern: #"[\s\-_–—‑−]+"#)
-    private static let affirmativeTicketZHRegex = try! NSRegularExpression(pattern: #"(?<![不无非未])含.{0,6}(?:门|联)票"#)
+    private static let affirmativeTicketZHRegex = try! NSRegularExpression(pattern: #"(?<![不无非未])(?<![不无非未]包)含.{0,6}(?:门|联)票"#)
 
     private static let tradToSimpMap: [Character: Character] = [
         "購": "购", "買": "买", "訂": "订", "搶": "抢", "門": "门", "綁": "绑", "網": "网", "頁": "页",
@@ -445,29 +445,60 @@ public enum LioAudioGuideCompliance {
     private static func stripCfAndCanonicalize(_ raw: String) -> String {
         let strippedScalars = raw.unicodeScalars.filter { $0.properties.generalCategory != .format }
         let nfkc = String(String.UnicodeScalarView(strippedScalars)).precomposedStringWithCompatibilityMapping
-        var out = String()
-        out.reserveCapacity(nfkc.count)
+        var mappedStr = String()
+        mappedStr.reserveCapacity(nfkc.count)
         for ch in nfkc {
             if let mapped = tradToSimpMap[ch] {
-                out.append(mapped)
+                mappedStr.append(mapped)
             } else if ch == "\u{2018}" || ch == "\u{2019}" || ch == "\u{02BC}" || ch == "\u{FF07}" || ch == "`" {
-                out.append("'")
+                mappedStr.append("'")
             } else {
-                out.append(ch)
+                mappedStr.append(ch)
             }
         }
-        return out
+        let decomposed = mappedStr.decomposedStringWithCompatibilityMapping
+        let withoutMn = decomposed.unicodeScalars.filter { $0.properties.generalCategory != .nonspacingMark }
+        return String(String.UnicodeScalarView(withoutMn)).precomposedStringWithCompatibilityMapping
+    }
+
+    private static func hexNibble(_ byte: UInt8) -> UInt8? {
+        switch byte {
+        case 0x30...0x39: byte - 0x30
+        case 0x41...0x46: byte - 0x41 + 10
+        case 0x61...0x66: byte - 0x61 + 10
+        default: nil
+        }
+    }
+
+    /// Byte-level `unquote_plus` matching Python semantics: decodes only valid `%XX` sequences and preserves literal `%` (e.g. `100%`).
+    private static func unquotePlusOnce(_ raw: String) -> String {
+        let bytes = Array(raw.utf8)
+        var out: [UInt8] = []
+        out.reserveCapacity(bytes.count)
+        var idx = 0
+        while idx < bytes.count {
+            let b = bytes[idx]
+            if b == 0x2B { // '+'
+                out.append(0x20)
+                idx += 1
+            } else if b == 0x25, idx + 2 < bytes.count,
+                      let hi = hexNibble(bytes[idx + 1]),
+                      let lo = hexNibble(bytes[idx + 2]) {
+                out.append((hi << 4) | lo)
+                idx += 3
+            } else {
+                out.append(b)
+                idx += 1
+            }
+        }
+        return String(decoding: out, as: UTF8.self)
     }
 
     private static func decodeToFixedPoint(_ raw: String) -> String? {
         var current = raw
         for _ in 0..<maxDecodeRounds {
-            let plusExpanded = current.replacingOccurrences(of: "+", with: " ")
-            guard let decoded = plusExpanded.removingPercentEncoding else {
-                return nil
-            }
-            if decoded == current || decoded == plusExpanded {
-                current = decoded
+            let decoded = unquotePlusOnce(current)
+            if decoded == current {
                 break
             }
             current = decoded

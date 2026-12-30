@@ -283,21 +283,29 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
             #expect(!src.contains("UserDefaults"), "Unexpected UserDefaults persistence in \(file.lastPathComponent)")
         }
 
-        // View structural checks (P0-1 URL gate, P1-5 language sync & lazy engine init, P2-2 .isSelected).
+        // View structural checks (P0-1 URL gate, P1-5/R2-P1-2 language sync & zero force-unwrap lazy host, P2-2 .isSelected).
         let viewSrc = try String(contentsOf: Self.audioGuideSourcesDir.appendingPathComponent("LioAudioGuideView.swift"), encoding: .utf8)
         #expect(viewSrc.contains(".onChange(of: language)"))
         #expect(viewSrc.contains("LioAudioGuideCompliance.isOfficialTicketURLCompliant"))
-        #expect(viewSrc.contains("engine == nil ? LioAudioGuideEngine"))
+        #expect(viewSrc.contains("LioAudioGuideOwnedHost"))
+        #expect(!viewSrc.contains("internalEngine!"))
         #expect(viewSrc.contains(".accessibilityAddTraits(isSelected ? .isSelected : [])"))
         #expect(viewSrc.contains(".accessibilityAddTraits(isCurrent ? .isSelected : [])"))
 
-        // P0-1 Adversarial steering bypasses: full-width, zero-width Cf, hyphens, Traditional Chinese, percent-encoding.
+        // Engine structural checks (R2-P1-3 owned audio session gating & file driver interruption observer).
+        let engineSrc = try String(contentsOf: Self.audioGuideSourcesDir.appendingPathComponent("LioAudioGuideEngine.swift"), encoding: .utf8)
+        #expect(engineSrc.contains("ownsActiveAudioSession"))
+        #expect(engineSrc.components(separatedBy: "AVAudioSession.interruptionNotification").count - 1 >= 2)
+
+        // P0-1 & R2-P1-1/R2-P2-1 Adversarial steering bypasses: full-width, zero-width Cf, hyphens, diacritics, Traditional Chinese, percent-encoding.
         var deeplyEncoded = "%61"
         for _ in 0..<10 { deeplyEncoded = deeplyEncoded.replacingOccurrences(of: "%", with: "%25") }
         for steeringSample in [
+            "0% apple",
             "ｂｕｙ　ｏｎ　ｗｅｂ",
             "buy\u{200B}on\u{200B}web",
             "buy-on-web",
+            "búy òñ wéb",
             "save_on_web",
             "web-discount",
             "external-payment",
@@ -312,12 +320,14 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
             #expect(LioAudioGuideCompliance.containsForbiddenSteering(steeringSample), "Missed steering: \(steeringSample)")
         }
 
-        // P0-1 Adversarial ADR-0018 ticket/OTA bypasses.
+        // P0-1 & R2-P2-1 Adversarial ADR-0018 ticket/OTA bypasses.
         for otaOrTicketSample in [
             "ｋｌｏｏｋ．ｃｏｍ",
+            "klóok.com",
             "代\u{200B}搶\u{200B}票",
             "含\u{200B}門\u{200B}票",
             "含故宫门票",
+            "包含门票",
             "含珍宝馆联票",
             "捆綁門票",
             "ticket-bundle",
@@ -328,8 +338,15 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
             #expect(LioAudioGuideCompliance.containsForbiddenTicketOrOTA(otaOrTicketSample), "Missed OTA/ticket: \(otaOrTicketSample)")
         }
 
-        // Legitimate negated disclaimer passes cleanly.
+        // R2-P1-1 & R2-P2-1: Literal '%' in real UI copy and negated '不包含门票' must produce ZERO false positives!
+        #expect(!LioAudioGuideCompliance.containsForbiddenSteering(LioAudioGuideData.privacyBadgeTitle.en))
+        #expect(!LioAudioGuideCompliance.containsForbiddenTicketOrOTA(LioAudioGuideData.privacyBadgeTitle.en))
+        #expect(!LioAudioGuideCompliance.containsForbiddenTicketOrOTA(LioAudioGuideData.independentNoticeTitle.ko))
+        #expect(!LioAudioGuideCompliance.containsForbiddenSteering(LioAudioGuideData.independentNoticeTitle.ko))
+        #expect(!LioAudioGuideCompliance.containsForbiddenSteering("100% offline cultural guide"))
+        #expect(!LioAudioGuideCompliance.containsForbiddenTicketOrOTA("100% offline cultural guide"))
         #expect(!LioAudioGuideCompliance.containsForbiddenTicketOrOTA("本语音导览不含入园门票"))
+        #expect(!LioAudioGuideCompliance.containsForbiddenTicketOrOTA("本导览不包含门票"))
         #expect(!LioAudioGuideCompliance.containsForbiddenSteering(LioAudioGuideData.previewGateNotice.text(.english)))
 
         // P0-1 URL userinfo / custom port / OTA param rejection.
