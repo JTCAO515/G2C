@@ -190,7 +190,10 @@
     { "setting": "G2C_COMMERCE_HOTEL_ENABLED", "plist": "G2CCommerceHotelEnabled" },
     { "setting": "G2C_LIVE_ACTIVITY_ENABLED", "plist": "G2CLiveActivityEnabled" },
     { "setting": "G2C_COMMERCE_PREVIEW_MODE_ENABLED", "plist": "G2CCommercePreviewModeEnabled" },
-    { "setting": "G2C_TRIP_PASS_STORE_ENABLED", "plist": "G2CTripPassStoreEnabled" }
+    { "setting": "G2C_TRIP_PASS_STORE_ENABLED", "plist": "G2CTripPassStoreEnabled" },
+    { "setting": "G2C_VOICE_LENS_2_ENABLED", "plist": "G2CVoiceLens2Enabled" },
+    { "setting": "G2C_VOICE_REALTIME_2_ENABLED", "plist": "G2CVoiceRealtime2Enabled" },
+    { "setting": "G2C_VISUAL_LIVE_LENS_ENABLED", "plist": "G2CVisualLiveLensEnabled" }
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",
