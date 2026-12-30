@@ -4531,9 +4531,9 @@
       "name_en": "Shanghai City Theatre",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "闵行区莘庄地铁站南广场都市路4889号",
-      "address_en": "4889 Dushi Road, South Square of Xinzhuang Station, Minhang District",
-      "address_source": "official",
+      "address_zh": "闵行区莘庄地铁站南广场都市路",
+      "address_en": "Dushi Road, South Square of Xinzhuang Station, Minhang District",
+      "address_source": null,
       "district_zh": "闵行区",
       "nearest_metro": null,
       "foreigner_signals": {

@@ -885,6 +885,44 @@ def test_batch5_codex_115_official_places_46_isolated_and_374_wikidata_cc0_wgs84
         with pytest.raises(placelib.Invalid):
             placelib.check_library_entry(library_entry(C1, location=bad_wgs84), 'beijing')
 
+    # P2-5: has_wgs84_reference_coords requires method=wikidata-cc0, valid QID, and absence of gcj02.
+    assert placelib.has_wgs84_reference_coords({'location': valid_wgs84}) is True
+    for bogus in (
+        {**valid_wgs84, 'method': 'manual'},
+        {**valid_wgs84, 'wikidata_qid': 'invalid'},
+        {**valid_wgs84, 'gcj02': {'lat': 39.88057, 'lng': 116.39164}},
+    ):
+        assert placelib.has_wgs84_reference_coords({'location': bogus}) is False
+
+    # P2-5: GCJ-02 manual branch blocks ODbL/OSM/Nominatim/Overpass provenance on new records (> 2026-12-28).
+    manual_base = {
+        'gcj02': {'lat': 39.916345, 'lng': 116.397155},
+        'amap_id': None,
+        'amap_name': None,
+        'method': 'manual',
+        'geocoded_on': '2026-12-30',
+        'verified_at': '2026-12-30',
+    }
+    for bad_src in ('osm:node/12345', 'odbl-import', 'openstreetmap-node', 'nominatim-geocode', 'overpass-query'):
+        with pytest.raises(placelib.Invalid):
+            placelib.check_library_entry(library_entry(C1, location={**manual_base, 'coord_source': bad_src}), 'beijing')
+
+    # P1-2, P1-3, P2-4, P2-7 regressions.
+    by_id = {p['id']: p for p in all_places}
+    assert all('ddtab=' not in u for u in by_id['pl_sy_sanya_htdf']['sources'])
+    assert '三亜' not in (by_id['pl_sy_sanya_htdf']['notes'] or '')
+    assert by_id['pl_sy_sanya_htdf']['district_zh'] == '吉阳区'
+    assert by_id['pl_sy_sanya_summer']['district_zh'] == '吉阳区'
+    assert by_id['pl_sh_shanghai_city_theatre']['address_source'] is None
+    assert by_id['pl_sh_shanghai_city_theatre']['address_zh'] == '闵行区莘庄地铁站南广场都市路'
+    assert '4889' not in (by_id['pl_sh_shanghai_city_theatre']['address_en'] or '')
+    assert by_id['pl_zjj_zhangjiajie_brocade']['district_zh'] == '武陵源区'
+    assert by_id['pl_zjj_zhangjiajie_meini']['district_zh'] == '武陵源区'
+    assert by_id['pl_zjj_zhangjiajie_royaldye']['district_zh'] == '武陵源区'
+    assert by_id['pl_zjj_zhangjiajie_lvdian']['district_zh'] == '永定区'
+    assert 'signage. Follow' not in by_id['pl_zjj_zhangjiajie_dyg']['intro_long_en']
+    assert '公告原文' in (by_id['pl_sy_sanya_guomian']['notes'] or '')
+
     # Synthetic APP_EXCLUDED_IDS entry syncs to server copy but stays out of LioPlaces.v1.json.
     lay = layout(tmp_path)
     excluded_shop = library_entry(

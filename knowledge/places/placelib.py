@@ -330,6 +330,9 @@ LOCATION_PROVENANCE_KEYS = ('coord_source', 'verified_at')
 LOCATION_WGS84_KEYS = ('wgs84', 'method', 'coord_source', 'license', 'wikidata_qid', 'geocoded_on', 'verified_at')
 CHINA_WGS84_BOX = (18.0, 54.0, 73.0, 135.5)  # south, north, west, east
 WIKIDATA_QID_RE = re.compile(r'Q[1-9][0-9]*')
+# ODbL / OSM provenance is strictly barred from new manual coordinates (legacy 2026-12-28 D02 entries are frozen).
+FORBIDDEN_MANUAL_ODBL_TOKENS = ('odbl', 'openstreetmap', 'nominatim', 'overpass')
+LEGACY_MANUAL_OSM_CUTOFF = '2026-12-28'
 
 
 def location(value, where, city):
@@ -393,24 +396,36 @@ def location(value, where, city):
         text(value['amap_name'], f'{where}.amap_name', nullable=True)
     day(value['geocoded_on'], f'{where}.geocoded_on')
     if has_provenance:
-        text(value['coord_source'], f'{where}.coord_source')
-        day(value['verified_at'], f'{where}.verified_at')
+        coord_src = text(value['coord_source'], f'{where}.coord_source')
+        verified = day(value['verified_at'], f'{where}.verified_at')
+        if value['method'] == 'manual':
+            low_src = coord_src.casefold()
+            for token in FORBIDDEN_MANUAL_ODBL_TOKENS:
+                _require(token not in low_src, f'{where}.coord_source: forbidden ODbL/OSM token {token!r}')
+            if verified > LEGACY_MANUAL_OSM_CUTOFF or value['geocoded_on'] > LEGACY_MANUAL_OSM_CUTOFF:
+                _require('osm' not in low_src, f'{where}.coord_source: OSM provenance is forbidden after {LEGACY_MANUAL_OSM_CUTOFF}')
 
 
 def has_wgs84_reference_coords(entry):
     """True iff the entry carries a finite CC0 Wikidata WGS-84 entity reference point."""
     loc = entry.get('location') if isinstance(entry, dict) else None
     point = loc.get('wgs84') if isinstance(loc, dict) else None
+    qid = loc.get('wikidata_qid') if isinstance(loc, dict) else None
     return (
-        isinstance(point, dict)
+        isinstance(loc, dict)
+        and 'gcj02' not in loc
+        and isinstance(point, dict)
         and type(point.get('lat')) in (int, float)
         and not isinstance(point.get('lat'), bool)
         and math.isfinite(point['lat'])
         and type(point.get('lng')) in (int, float)
         and not isinstance(point.get('lng'), bool)
         and math.isfinite(point['lng'])
+        and loc.get('method') == 'wikidata-cc0'
         and loc.get('coord_source') == 'wikidata_cc0'
         and loc.get('license') == 'CC0-1.0'
+        and type(qid) is str
+        and WIKIDATA_QID_RE.fullmatch(qid) is not None
     )
 
 

@@ -924,7 +924,7 @@
       "address_zh": "武陵源区军地坪街道吴家峪居委会白鹭路",
       "address_en": "Bailu Road, Wujiayu, Jundiping, Wulingyuan",
       "address_source": null,
-      "district_zh": null,
+      "district_zh": "武陵源区",
       "nearest_metro": null,
       "foreigner_signals": {
         "english_signage": null,
@@ -988,7 +988,7 @@
       "intro_short_zh": "可咨询外卡取现和移动支付使用，现场核对服务中心最新标识。",
       "intro_short_en": "Ask for help with international cards and mobile payments. Follow current airport signage.",
       "intro_long_zh": "可咨询外卡取现和移动支付使用，现场核对服务中心最新标识。请按机场现场标识及旅客可进入区域咨询，具体服务时段以现场为准，不承诺全天开放。",
-      "intro_long_en": "Ask for help with international cards and mobile payments. Follow current airport signage. Follow airport signage in accessible passenger areas and verify desk operating hours on arrival.",
+      "intro_long_en": "Ask for help with international cards and mobile payments. Follow current airport signage in accessible passenger areas and verify desk operating hours on arrival.",
       "services_zh": "可咨询外卡取现和移动支付使用，现场核对服务中心最新标识。",
       "needs_passport": null,
       "english_support": null,
@@ -1057,7 +1057,7 @@
       "address_zh": "永定区沙堤大道土家织锦文创园",
       "address_en": "Tujia Brocade Creative Park, Shadi Avenue, Yongding",
       "address_source": null,
-      "district_zh": null,
+      "district_zh": "永定区",
       "nearest_metro": null,
       "foreigner_signals": {
         "english_signage": null,
@@ -1100,7 +1100,7 @@
       "address_zh": "武陵源区天子街民族旅行商城",
       "address_en": "Minzu Travel Mall, Tianzi Street, Wulingyuan",
       "address_source": null,
-      "district_zh": null,
+      "district_zh": "武陵源区",
       "nearest_metro": null,
       "foreigner_signals": {
         "english_signage": null,
@@ -1143,7 +1143,7 @@
       "address_zh": "武陵源区索溪峪镇喻家嘴张清公路旁",
       "address_en": "By Zhangqing Road, Yujiazui, Suoxiyu, Wulingyuan",
       "address_source": null,
-      "district_zh": null,
+      "district_zh": "武陵源区",
       "nearest_metro": null,
       "foreigner_signals": {
         "english_signage": null,

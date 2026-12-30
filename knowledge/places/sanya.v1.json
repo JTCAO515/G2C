@@ -623,7 +623,7 @@
       ],
       "checked_on": "2026-12-29",
       "confidence": "medium",
-      "notes": "证据定位：国免三亚离岛免税店。英文名供检索或对照中文使用。",
+      "notes": "证据定位：国免三亚离岛免税店（地址「解放路一路16号」系三亚市商务局公告原文）。英文名供检索或对照中文使用。",
       "subcategory": "retail",
       "hours_zh": null,
       "hours_source": null,
@@ -652,7 +652,7 @@
       "address_zh": "吉阳区迎宾路303号",
       "address_en": "303 Yingbin Road, Jiyang",
       "address_source": "official",
-      "district_zh": null,
+      "district_zh": "吉阳区",
       "nearest_metro": null,
       "foreigner_signals": {
         "english_signage": null,
@@ -662,12 +662,12 @@
       },
       "official_url": null,
       "sources": [
-        "https://en.hainan.gov.cn/japanesesite/DutyFree/202511/bf912f0da22c409a9e3877a9b547e352.shtml?ddtab=true",
+        "https://en.hainan.gov.cn/japanesesite/DutyFree/202511/bf912f0da22c409a9e3877a9b547e352.shtml",
         "https://lwj.sanya.gov.cn/wljsite/gzdt/202612/0c88ed14dca44814a8ef632138206fe0.shtml"
       ],
       "checked_on": "2026-12-29",
       "confidence": "medium",
-      "notes": "证据定位：三亜海旅免税城。英文名供检索或对照中文使用。",
+      "notes": "证据定位：三亚海旅免税城。英文名供检索或对照中文使用。",
       "subcategory": "retail",
       "hours_zh": null,
       "hours_source": null,
@@ -813,7 +813,7 @@
       "address_zh": "吉阳区海韵路1号",
       "address_en": "1 Haiyun Road, Jiyang",
       "address_source": "official",
-      "district_zh": null,
+      "district_zh": "吉阳区",
       "nearest_metro": null,
       "foreigner_signals": {
         "english_signage": null,
