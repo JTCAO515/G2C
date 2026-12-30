@@ -124,9 +124,13 @@ private final class ShellTestVaultKeyStore: LioVaultKeyStore, @unchecked Sendabl
         #expect(host.state == .signedOut)
         #expect(keyStore.keyCount == 0)
         #expect(!FileManager.default.fileExists(atPath: await vault.ciphertextFileURL.path))
+        try LioOfflineVaultCleanup.requireAbsent(directory: dir)
 
         // Keychain failure must fail closed rather than silently reporting cleanup success.
         try await vault.save(LioOfflineCredentialMirror(offlineLanguagePackReady: true))
+        #expect(throws: LioOfflineVaultCleanup.Failure.stillPresent) {
+            try LioOfflineVaultCleanup.requireAbsent(directory: dir)
+        }
         keyStore.failRemoveAll = true
         #expect(throws: LioEncryptedVaultError.keychainStatus(-25308)) {
             try host.clearForAccountCleanup()

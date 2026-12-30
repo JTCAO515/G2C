@@ -1,7 +1,7 @@
 // App Store v1.0 public release configuration (overseas storefronts only; Mainland China excluded).
 // Strictly isolates public App Store builds from TestFlight Beta (G2CBeta):
 // - Version 1.0.0, DemoBeta disabled (G2CDemoBeta = false, G2CAppStoreRelease = true)
-// - Commerce preview mode, Anthropic chat-review consent, and empty-shell eSIM disabled
+// - Commerce preview mode, retired chat-review consent, unconnected hotel L2 checkout, empty-shell eSIM, and Trip Pass store disabled
 // - Never modifies TestFlight build numbers in app_flags.json release section
 // - Keeps every G2C_*_ENABLED build setting in lockstep with tooling/release/app_flags.json appstore
 
@@ -15,6 +15,7 @@ G2C_RD_LAUNCH_IMAGE = LaunchSeal
 G2C_COMMERCE_PREVIEW_MODE_ENABLED = NO
 G2C_CHAT_REVIEW_CONSENT_ENABLED = NO
 G2C_COMMERCE_ESIM_ENABLED = NO
+G2C_COMMERCE_HOTEL_ENABLED = NO
 G2C_TRIP_PASS_STORE_ENABLED = NO
 
 // Explicitly enabled v1.0.0 production feature flags (synced with app_flags.json appstore.on):
@@ -100,5 +101,4 @@ G2C_REMINDER_MUTED_HEADER_ENABLED = YES
 G2C_REMINDER_MODEL_TEXT_ENABLED = YES
 G2C_ME_LIO_VIEW_ENABLED = YES
 G2C_MY_CARDS_ENABLED = YES
-G2C_COMMERCE_HOTEL_ENABLED = YES
 G2C_LIVE_ACTIVITY_ENABLED = YES

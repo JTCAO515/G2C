@@ -529,12 +529,16 @@ def check_privacy_manifest_and_nutrition_alignment(root: Path) -> list[Violation
         violations.append(Violation('app_flags_sync', 'G2C_AI_DISCLOSURE_ENABLED must be enabled in app_flags.json'))
 
     if 'G2C_CHAT_REVIEW_CONSENT_ENABLED' in release_on:
-        signoff_section = _extract_markdown_section(pack_text, '### 6.2 ')
-        if 'G2C_CHAT_REVIEW_CONSENT_ENABLED' not in vendor_section or 'G2C_CHAT_REVIEW_CONSENT_ENABLED' not in signoff_section:
-            violations.append(Violation(
-                'app_flags_sync',
-                'G2C_CHAT_REVIEW_CONSENT_ENABLED is in app_flags.json release.on and must be disclosed in §1.4 and §6.2',
-            ))
+        violations.append(Violation(
+            'app_flags_sync',
+            'G2C_CHAT_REVIEW_CONSENT_ENABLED must be disabled in app_flags.json release.on (retired)',
+        ))
+    signoff_section = _extract_markdown_section(pack_text, '### 6.2 ')
+    if 'G2C_CHAT_REVIEW_CONSENT_ENABLED' not in vendor_section or 'G2C_CHAT_REVIEW_CONSENT_ENABLED' not in signoff_section:
+        violations.append(Violation(
+            'app_flags_sync',
+            'G2C_CHAT_REVIEW_CONSENT_ENABLED retirement status must be disclosed in §1.4 and §6.2',
+        ))
 
     # App Store v1.0 independent release section lockstep (overseas-only, zero beta/preview/chat-review flags).
     appstore = flags.get('appstore')
@@ -550,6 +554,8 @@ def check_privacy_manifest_and_nutrition_alignment(root: Path) -> list[Violation
             'G2C_COMMERCE_PREVIEW_MODE_ENABLED',
             'G2C_CHAT_REVIEW_CONSENT_ENABLED',
             'G2C_COMMERCE_ESIM_ENABLED',
+            'G2C_COMMERCE_HOTEL_ENABLED',
+            'G2C_TRIP_PASS_STORE_ENABLED',
         ):
             if forbidden_flag in appstore_on:
                 violations.append(Violation('app_flags_sync', f'appstore.on must not enable {forbidden_flag}'))
@@ -1130,6 +1136,8 @@ def check_symbols_links_and_review_notes(root: Path) -> list[Violation]:
         ),
         'ios/App/Info.plist': (
             '<key>NSPhotoLibraryAddUsageDescription</key>',
+            '<key>NSAlarmKitUsageDescription</key>',
+            '<key>UIBackgroundModes</key>',
             '<key>G2CAppStoreRelease</key>',
             '<key>G2CStorefrontPolicy</key>',
         ),
@@ -1370,12 +1378,76 @@ def check_no_secret_or_pii_leaks(root: Path) -> list[Violation]:
     return violations
 
 
+def check_ios_widget_manifest_and_client_hygiene(root: Path) -> list[Violation]:
+    """Verify App Group 1C8F.1 privacy reason, G2CWidgets PrivacyInfo.xcprivacy packaging, and zero iOS Anthropic residue."""
+    violations: list[Violation] = []
+
+    app_manifest_path = root / PRIVACY_MANIFEST_REL
+    if app_manifest_path.is_file():
+        app_manifest = plistlib.loads(app_manifest_path.read_bytes())
+        ud_reasons: set[str] = set()
+        for entry in app_manifest.get('NSPrivacyAccessedAPITypes', []):
+            if entry.get('NSPrivacyAccessedAPIType') == 'NSPrivacyAccessedAPICategoryUserDefaults':
+                ud_reasons.update(str(r) for r in entry.get('NSPrivacyAccessedAPITypeReasons', []))
+        for code in ('CA92.1', '1C8F.1'):
+            if code not in ud_reasons:
+                violations.append(Violation('privacy_manifest', f'{PRIVACY_MANIFEST_REL} missing UserDefaults reason {code}'))
+
+    widget_manifest_rel = 'ios/Widgets/PrivacyInfo.xcprivacy'
+    widget_manifest_path = root / widget_manifest_rel
+    if not widget_manifest_path.is_file():
+        violations.append(Violation('widget_privacy_manifest', f'missing {widget_manifest_rel}'))
+    else:
+        wm = plistlib.loads(widget_manifest_path.read_bytes())
+        if wm.get('NSPrivacyTracking') is not False:
+            violations.append(Violation('widget_privacy_manifest', f'{widget_manifest_rel} NSPrivacyTracking must be false'))
+        if wm.get('NSPrivacyTrackingDomains') != []:
+            violations.append(Violation('widget_privacy_manifest', f'{widget_manifest_rel} NSPrivacyTrackingDomains must be empty'))
+        if wm.get('NSPrivacyCollectedDataTypes') != []:
+            violations.append(Violation('widget_privacy_manifest', f'{widget_manifest_rel} NSPrivacyCollectedDataTypes must be empty'))
+        w_reasons: set[str] = set()
+        for entry in wm.get('NSPrivacyAccessedAPITypes', []):
+            if entry.get('NSPrivacyAccessedAPIType') == 'NSPrivacyAccessedAPICategoryUserDefaults':
+                w_reasons.update(str(r) for r in entry.get('NSPrivacyAccessedAPITypeReasons', []))
+        if '1C8F.1' not in w_reasons:
+            violations.append(Violation('widget_privacy_manifest', f'{widget_manifest_rel} missing UserDefaults reason 1C8F.1'))
+
+    pbx_path = root / 'ios/CJProbeApp.xcodeproj/project.pbxproj'
+    if pbx_path.is_file():
+        pbx = pbx_path.read_text(encoding='utf-8')
+        if 'path = Widgets/PrivacyInfo.xcprivacy;' not in pbx:
+            violations.append(Violation('widget_privacy_manifest', 'project.pbxproj missing Widgets/PrivacyInfo.xcprivacy file reference'))
+        res_match = re.search(r'000000000000000000000209\s*=\s*\{[^}]*files\s*=\s*\(([^)]*)\)', pbx)
+        if not res_match or not res_match.group(1).strip():
+            violations.append(Violation('widget_privacy_manifest', 'project.pbxproj G2CWidgets PBXResourcesBuildPhase must bundle Widgets/PrivacyInfo.xcprivacy'))
+
+    # Zero Anthropic/Claude strings in production iOS client Swift sources and AppStore.xcconfig.
+    forbidden_re = re.compile(r'anthropic|claude|privacy@anthropic\.com', re.IGNORECASE)
+    scan_paths: list[Path] = []
+    for sub in ('ios/App', 'ios/Widgets', 'ios/Modules/CJShell/Sources'):
+        base = root / sub
+        if base.is_dir():
+            scan_paths.extend(sorted(p for p in base.rglob('*.swift') if '/Tests/' not in p.as_posix() and '/Acceptance/' not in p.as_posix()))
+    xcconfig = root / 'ios/App/AppStore.xcconfig'
+    if xcconfig.is_file():
+        scan_paths.append(xcconfig)
+    for path in scan_paths:
+        text = path.read_text(encoding='utf-8')
+        hit = forbidden_re.search(text)
+        if hit:
+            rel = path.relative_to(root).as_posix()
+            violations.append(Violation('ios_anthropic_residue', f'forbidden Anthropic/Claude residue ({hit.group(0)!r}) in {rel}'))
+
+    return violations
+
+
 def run_all_checks(root: Path = ROOT) -> list[Violation]:
     violations: list[Violation] = []
     violations.extend(check_privacy_manifest_and_nutrition_alignment(root))
     violations.extend(check_storage_registry_and_cleanup_coverage(root))
     violations.extend(check_symbols_links_and_review_notes(root))
     violations.extend(check_no_secret_or_pii_leaks(root))
+    violations.extend(check_ios_widget_manifest_and_client_hygiene(root))
     return violations
 
 

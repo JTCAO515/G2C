@@ -61,8 +61,26 @@ struct LioMeView: View {
                     // The memory page owns its NavigationStack (it was a tab root), so it is presented on its
                     // own instead of being pushed into this stack: no stack inside a stack (#1458 review).
                     Button { showingMemory = true } label: {
-                        row(language.text("My memory", "我的记忆"), symbol: "bookmark.fill", prominent: true,
-                            detail: language.text("What Lio remembers about you", "Lio 记住的你的偏好"),
+                        row(language.pick(
+                            en: "My memory",
+                            zh: "我的记忆",
+                            fr: "Ma mémoire",
+                            ja: "マイメモリ",
+                            ru: "Моя память",
+                            es: "Mi memoria",
+                            ko: "내 메모리",
+                            de: "Mein Speicher"
+                        ), symbol: "bookmark.fill", prominent: true,
+                            detail: language.pick(
+                                en: "What Lio remembers about you",
+                                zh: "Lio 记住的你的偏好",
+                                fr: "Ce que Lio retient de vous",
+                                ja: "Lio が覚えているあなたの好み",
+                                ru: "Что Lio помнит о вас",
+                                es: "Lo que Lio recuerda sobre ti",
+                                ko: "Lio가 기억하는 내 선호",
+                                de: "Was Lio sich über dich merkt"
+                            ),
                             trailingChevron: true)
                     }
                     .buttonStyle(.plain)
@@ -74,8 +92,27 @@ struct LioMeView: View {
                             LioPrivacyView(language: language, consent: consent)
                         } label: {
                             row(LioConsentCopy.privacyTitle(language), symbol: "lock.shield",
-                                detail: consent.aiProcessing ? language.text("AI processing is on", "AI 处理已开启")
-                                                             : language.text("AI processing is off", "AI 处理已关闭"),
+                                detail: consent.aiProcessing
+                                    ? language.pick(
+                                        en: "AI processing is on",
+                                        zh: "AI 处理已开启",
+                                        fr: "Traitement IA activé",
+                                        ja: "AI 処理はオンです",
+                                        ru: "ИИ-обработка включена",
+                                        es: "Procesamiento IA activado",
+                                        ko: "AI 처리가 켜져 있습니다",
+                                        de: "KI-Verarbeitung ist aktiv"
+                                    )
+                                    : language.pick(
+                                        en: "AI processing is off",
+                                        zh: "AI 处理已关闭",
+                                        fr: "Traitement IA désactivé",
+                                        ja: "AI 処理はオフです",
+                                        ru: "ИИ-обработка выключена",
+                                        es: "Procesamiento IA desactivado",
+                                        ko: "AI 처리가 꺼져 있습니다",
+                                        de: "KI-Verarbeitung ist aus"
+                                    ),
                                 trailingChevron: true)
                         }
                         .buttonStyle(.plain)
@@ -100,10 +137,38 @@ struct LioMeView: View {
                         NavigationLink {
                             LioLocationSettingsView(language: language, consent: locationConsent)
                         } label: {
-                            row(language.text("Location", "位置"), symbol: "location",
-                                detail: locationConsent.withdrawalIssue != nil ? language.text("Review location settings", "请检查位置设置")
+                            row(language.pick(
+                                en: "Location",
+                                zh: "位置",
+                                fr: "Localisation",
+                                ja: "位置情報",
+                                ru: "Геолокация",
+                                es: "Ubicación",
+                                ko: "위치",
+                                de: "Standort"
+                            ), symbol: "location",
+                                detail: locationConsent.withdrawalIssue != nil
+                                    ? language.pick(
+                                        en: "Review location settings",
+                                        zh: "请检查位置设置",
+                                        fr: "Vérifier les réglages de localisation",
+                                        ja: "位置情報の設定を確認してください",
+                                        ru: "Проверьте настройки геолокации",
+                                        es: "Revisa los ajustes de ubicación",
+                                        ko: "위치 설정을 확인해 주세요",
+                                        de: "Standorteinstellungen prüfen"
+                                    )
                                     : locationConsent.allowed ? LioLocationConsentCopy.meRowOn(language)
-                                                                : language.text("Off", "已关闭"),
+                                                                : language.pick(
+                                                                    en: "Off",
+                                                                    zh: "已关闭",
+                                                                    fr: "Désactivé",
+                                                                    ja: "オフ",
+                                                                    ru: "Выкл.",
+                                                                    es: "Desactivado",
+                                                                    ko: "꺼짐",
+                                                                    de: "Aus"
+                                                                ),
                                 trailingChevron: true)
                         }
                         .buttonStyle(.plain)
@@ -114,16 +179,42 @@ struct LioMeView: View {
                     inviteSection
                 }
                 LioSettingsGroupCard {
-                    LioSectionHeader(language.text("Help and feedback", "帮助与反馈"))
+                    LioSectionHeader(language.pick(
+                        en: "Help and feedback",
+                        zh: "帮助与反馈",
+                        fr: "Aide et retours",
+                        ja: "ヘルプとフィードバック",
+                        ru: "Помощь и обратная связь",
+                        es: "Ayuda y comentarios",
+                        ko: "도움말 및 피드백",
+                        de: "Hilfe und Feedback"
+                    ))
                 } content: {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(language.text("Report a problem", "反馈问题"))
+                        Text(language.pick(
+                            en: "Report a problem",
+                            zh: "反馈问题",
+                            fr: "Signaler un problème",
+                            ja: "問題を報告",
+                            ru: "Сообщить о проблеме",
+                            es: "Informar de un problema",
+                            ko: "문제 신고",
+                            de: "Problem melden"
+                        ))
                             .font(.body)
                             .foregroundStyle(LioTheme.ink)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
-                        Text(language.text("Share a screenshot, the copied issue record and the time by email to admin@go2china.space.",
-                                           "请将截图、复制的问题记录和发生时间发送邮件至 admin@go2china.space。"))
+                        Text(language.pick(
+                            en: "Share a screenshot, the copied issue record and the time by email to admin@go2china.space.",
+                            zh: "请将截图、复制的问题记录和发生时间发送邮件至 admin@go2china.space。",
+                            fr: "Envoyez une capture d’écran, le journal copié et l’heure par e-mail à admin@go2china.space.",
+                            ja: "スクリーンショット、コピーした問題メモ、発生時刻を admin@go2china.space 宛にメールでお送りください。",
+                            ru: "Отправьте скриншот, скопированную запись о проблеме и время на admin@go2china.space.",
+                            es: "Envía una captura de pantalla, el registro copiado y la hora por correo a admin@go2china.space.",
+                            ko: "스크린샷, 복사한 문제 기록 및 발생 시각을 admin@go2china.space로 이메일 전송해 주세요.",
+                            de: "Sende einen Screenshot, das kopierte Problemprotokoll und die Uhrzeit per E-Mail an admin@go2china.space."
+                        ))
                             .font(.subheadline)
                             .foregroundStyle(LioTheme.inkSecondary)
                             .multilineTextAlignment(.leading)
@@ -138,8 +229,27 @@ struct LioMeView: View {
                                 }
                                 sealTrigger += 1
                             } label: {
-                                Text(copiedProblemNotes ? language.text("Copied", "已复制")
-                                                        : language.text("Copy issue record", "复制问题记录"))
+                                Text(copiedProblemNotes
+                                    ? language.pick(
+                                        en: "Copied",
+                                        zh: "已复制",
+                                        fr: "Copié",
+                                        ja: "コピー済み",
+                                        ru: "Скопировано",
+                                        es: "Copiado",
+                                        ko: "복사됨",
+                                        de: "Kopiert"
+                                    )
+                                    : language.pick(
+                                        en: "Copy issue record",
+                                        zh: "复制问题记录",
+                                        fr: "Copier le journal du problème",
+                                        ja: "問題メモをコピー",
+                                        ru: "Скопировать запись о проблеме",
+                                        es: "Copiar registro del problema",
+                                        ko: "문제 기록 복사",
+                                        de: "Problemprotokoll kopieren"
+                                    ))
                                     .foregroundStyle(LioTheme.ink)
                                     .multilineTextAlignment(.leading)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -160,13 +270,31 @@ struct LioMeView: View {
                     previews
                 }
             }
-            .navigationTitle(language.text("Me", "我的"))
+            .navigationTitle(language.pick(
+                en: "Me",
+                zh: "我的",
+                fr: "Moi",
+                ja: "マイページ",
+                ru: "Профиль",
+                es: "Yo",
+                ko: "나",
+                de: "Ich"
+            ))
             .lioNavigationBarBackground(alwaysVisible: false)
             .lioSealCelebration(
                 trigger: sealTrigger,
-                text: language.text("已定", "已定"),
+                text: "已定",
                 sub: "COPIED",
-                accessibilityLabel: language.text("Copied", "已复制")
+                accessibilityLabel: language.pick(
+                    en: "Copied",
+                    zh: "已复制",
+                    fr: "Copié",
+                    ja: "コピー済み",
+                    ru: "Скопировано",
+                    es: "Copiado",
+                    ko: "복사됨",
+                    de: "Kopiert"
+                )
             )
         }
         .tint(LioTheme.vermilion)
@@ -227,13 +355,40 @@ struct LioMeView: View {
 
     private var previews: some View {
         LioSettingsGroupCard {
-            LioSectionHeader(language.text("Previews", "功能预览"))
+            LioSectionHeader(language.pick(
+                en: "Previews",
+                zh: "功能预览",
+                fr: "Aperçus",
+                ja: "プレビュー",
+                ru: "Предпросмотр",
+                es: "Vistas previas",
+                ko: "미리보기",
+                de: "Vorschau"
+            ))
         } content: {
             NavigationLink {
                 LioProfilePreview(language: language)
             } label: {
-                row(language.text("Profile", "个人信息"), symbol: "person.text.rectangle",
-                    detail: language.text("Read-only preview", "仅供预览，暂不能编辑"),
+                row(language.pick(
+                    en: "Profile",
+                    zh: "个人信息",
+                    fr: "Profil",
+                    ja: "プロフィール",
+                    ru: "Профиль",
+                    es: "Perfil",
+                    ko: "프로필",
+                    de: "Profil"
+                ), symbol: "person.text.rectangle",
+                    detail: language.pick(
+                        en: "Read-only preview",
+                        zh: "仅供预览，暂不能编辑",
+                        fr: "Aperçu en lecture seule",
+                        ja: "閲覧専用プレビュー",
+                        ru: "Только просмотр",
+                        es: "Vista previa de solo lectura",
+                        ko: "읽기 전용 미리보기",
+                        de: "Schreibgeschützte Vorschau"
+                    ),
                     trailingChevron: true)
             }
             .buttonStyle(.plain)
@@ -259,12 +414,22 @@ struct LioMeView: View {
                 unavailable
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
+                            let doneTitle = language.pick(
+                                en: "Done",
+                                zh: "完成",
+                                fr: "Terminé",
+                                ja: "完了",
+                                ru: "Готово",
+                                es: "Listo",
+                                ko: "완료",
+                                de: "Fertig"
+                            )
                             Button { showingMemory = false } label: {
-                                RunReadableText(text: language.text("Done", "完成"), color: LioTheme.vermilion)
+                                RunReadableText(text: doneTitle, color: LioTheme.vermilion)
                                     .fixedSize()
                                     .frame(minHeight: 44)
                             }
-                            .accessibilityLabel(language.text("Done", "完成"))
+                            .accessibilityLabel(doneTitle)
                             .accessibilityIdentifier("lio.me.memory.done")
                         }
                     }
@@ -284,12 +449,30 @@ struct LioMeView: View {
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 4) {
-                Text(language.text("Traveller", "旅行者"))
+                Text(language.pick(
+                    en: "Traveller",
+                    zh: "旅行者",
+                    fr: "Voyageur",
+                    ja: "トラベラー",
+                    ru: "Путешественник",
+                    es: "Viajero",
+                    ko: "여행자",
+                    de: "Reisender"
+                ))
                     .font(LioTheme.display(.title2).weight(.semibold))
                     .foregroundStyle(LioTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 if LioAppStoreReleaseFeature.showsBetaChrome() {
-                    Text(language.text("Internal tester", "内部测试账号"))
+                    Text(language.pick(
+                        en: "Internal tester",
+                        zh: "内部测试账号",
+                        fr: "Testeur interne",
+                        ja: "社内テスター",
+                        ru: "Внутренний тестер",
+                        es: "Evaluador interno",
+                        ko: "내부 테스터",
+                        de: "Interner Tester"
+                    ))
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(LioTheme.jade)
                         .padding(.horizontal, 10).padding(.vertical, 4)
@@ -325,7 +508,16 @@ struct LioMeView: View {
     }
 
     private var unavailable: some View {
-        Text(language.text("Nothing saved yet.", "还没有记住的内容。"))
+        Text(language.pick(
+            en: "Nothing saved yet.",
+            zh: "还没有记住的内容。",
+            fr: "Rien n’est encore enregistré.",
+            ja: "まだ保存された内容はありません。",
+            ru: "Пока ничего не сохранено.",
+            es: "Aún no hay nada guardado.",
+            ko: "아직 저장된 내용이 없습니다.",
+            de: "Noch nichts gespeichert."
+        ))
             .foregroundStyle(LioTheme.inkSecondary)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .lioPageCanvas()
@@ -364,22 +556,103 @@ private struct LioProfilePreview: View {
     let language: LioLanguage
 
     var body: some View {
+        let notSet = language.pick(
+            en: "Not set",
+            zh: "未设置",
+            fr: "Non défini",
+            ja: "未設定",
+            ru: "Не указано",
+            es: "Sin definir",
+            ko: "미설정",
+            de: "Nicht festgelegt"
+        )
         List {
             Section {
-                field(language.text("What Lio calls you", "称呼"), language.text("Not set", "未设置"))
-                field(language.text("Home country", "常住国家"), language.text("Not set", "未设置"))
-                field(language.text("Languages", "语言"), language.text("English", "中文"))
-                field(language.text("Food and travel style", "饮食与出行偏好"),
-                      language.text("From your memory", "来自「我的记忆」"))
+                field(language.pick(
+                    en: "What Lio calls you",
+                    zh: "称呼",
+                    fr: "Nom utilisé par Lio",
+                    ja: "Lio からの呼び方",
+                    ru: "Как Lio к вам обращается",
+                    es: "Cómo te llama Lio",
+                    ko: "Lio가 부르는 이름",
+                    de: "Wie Lio dich nennt"
+                ), notSet)
+                field(language.pick(
+                    en: "Home country",
+                    zh: "常住国家",
+                    fr: "Pays de résidence",
+                    ja: "居住国",
+                    ru: "Страна проживания",
+                    es: "País de residencia",
+                    ko: "거주 국가",
+                    de: "Wohnsitzland"
+                ), notSet)
+                field(language.pick(
+                    en: "Languages",
+                    zh: "语言",
+                    fr: "Langues",
+                    ja: "言語",
+                    ru: "Языки",
+                    es: "Idiomas",
+                    ko: "언어",
+                    de: "Sprachen"
+                ), language.pick(
+                    en: "English",
+                    zh: "中文",
+                    fr: "Français",
+                    ja: "日本語",
+                    ru: "Русский",
+                    es: "Español",
+                    ko: "한국어",
+                    de: "Deutsch"
+                ))
+                field(language.pick(
+                    en: "Food and travel style",
+                    zh: "饮食与出行偏好",
+                    fr: "Cuisine et style de voyage",
+                    ja: "食事と旅のスタイル",
+                    ru: "Еда и стиль поездок",
+                    es: "Comida y estilo de viaje",
+                    ko: "음식 및 여행 스타일",
+                    de: "Essen und Reisestil"
+                ),
+                      language.pick(
+                          en: "From your memory",
+                          zh: "来自「我的记忆」",
+                          fr: "Depuis votre mémoire",
+                          ja: "マイメモリより",
+                          ru: "Из вашей памяти",
+                          es: "De tu memoria",
+                          ko: "내 메모리에서",
+                          de: "Aus deinem Speicher"
+                      ))
             } footer: {
-                Text(language.text("Lio fills these in from what you tell it. You can change or clear them any time.",
-                                   "Lio 会根据你说过的内容整理这些信息，你可以随时修改或清除。"))
+                Text(language.pick(
+                    en: "Lio fills these in from what you tell it. You can change or clear them any time.",
+                    zh: "Lio 会根据你说过的内容整理这些信息，你可以随时修改或清除。",
+                    fr: "Lio complète ces informations d’après ce que vous lui dites. Vous pouvez les modifier ou les effacer à tout moment.",
+                    ja: "Lio はあなたの会話内容からこれらを整理します。いつでも変更・消去できます。",
+                    ru: "Lio заполняет эти поля на основе ваших слов. Вы можете изменить или очистить их в любой момент.",
+                    es: "Lio completa estos datos con lo que le cuentas. Puedes cambiarlos o borrarlos cuando quieras.",
+                    ko: "Lio가 대화 내용을 바탕으로 정리해 두며, 언제든 수정하거나 지울 수 있습니다.",
+                    de: "Lio füllt dies anhand deiner Angaben aus. Du kannst es jederzeit ändern oder löschen."
+                ))
                     .foregroundStyle(LioTheme.ink)
             }
             .lioRow()
         }
         .lioPage()
-        .navigationTitle(language.text("Profile", "个人信息"))
+        .navigationTitle(language.pick(
+            en: "Profile",
+            zh: "个人信息",
+            fr: "Profil",
+            ja: "プロフィール",
+            ru: "Профиль",
+            es: "Perfil",
+            ko: "프로필",
+            de: "Profil"
+        ))
         .navigationBarTitleDisplayMode(.inline)
     }
 

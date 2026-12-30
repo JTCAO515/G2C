@@ -321,7 +321,16 @@ public final class LioPublicNoticeStore {
 
 public enum LioPublicNoticeCopy {
     public static func dismissLabel(_ language: ShellLanguage) -> String {
-        language.text("Dismiss notice", "关闭公告")
+        language.pick(
+            en: "Dismiss notice",
+            zh: "关闭公告",
+            fr: "Fermer l’avis",
+            ja: "お知らせを閉じる",
+            ru: "Закрыть объявление",
+            es: "Cerrar aviso",
+            ko: "공지 닫기",
+            de: "Hinweis schließen"
+        )
     }
 }
 

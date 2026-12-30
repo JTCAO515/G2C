@@ -57,4 +57,32 @@ struct LioPrivacyManifestTests {
         }
         #expect(declared == on.contains("G2C_ANSWER_FEEDBACK_ENABLED"))
     }
+
+    @Test func appAndWidgetPrivacyManifestsDeclareAppGroupUserDefaults1C8F1AndWidgetBundlePackaging() throws {
+        let appData = try Data(contentsOf: Self.root.appendingPathComponent("ios/App/PrivacyInfo.xcprivacy"))
+        let appManifest = try #require(try PropertyListSerialization.propertyList(from: appData, format: nil) as? [String: Any])
+        let appAccessed = try #require(appManifest["NSPrivacyAccessedAPITypes"] as? [[String: Any]])
+        let appUserDefaults = try #require(appAccessed.first {
+            $0["NSPrivacyAccessedAPIType"] as? String == "NSPrivacyAccessedAPICategoryUserDefaults"
+        })
+        let appReasons = Set(try #require(appUserDefaults["NSPrivacyAccessedAPITypeReasons"] as? [String]))
+        #expect(appReasons.contains("CA92.1"))
+        #expect(appReasons.contains("1C8F.1"))
+
+        let widgetData = try Data(contentsOf: Self.root.appendingPathComponent("ios/Widgets/PrivacyInfo.xcprivacy"))
+        let widgetManifest = try #require(try PropertyListSerialization.propertyList(from: widgetData, format: nil) as? [String: Any])
+        #expect(widgetManifest["NSPrivacyTracking"] as? Bool == false)
+        #expect((widgetManifest["NSPrivacyTrackingDomains"] as? [String])?.isEmpty == true)
+        #expect((widgetManifest["NSPrivacyCollectedDataTypes"] as? [[String: Any]])?.isEmpty == true)
+        let widgetAccessed = try #require(widgetManifest["NSPrivacyAccessedAPITypes"] as? [[String: Any]])
+        let widgetUserDefaults = try #require(widgetAccessed.first {
+            $0["NSPrivacyAccessedAPIType"] as? String == "NSPrivacyAccessedAPICategoryUserDefaults"
+        })
+        let widgetReasons = Set(try #require(widgetUserDefaults["NSPrivacyAccessedAPITypeReasons"] as? [String]))
+        #expect(widgetReasons == ["1C8F.1"])
+
+        let pbxproj = try String(contentsOf: Self.root.appendingPathComponent("ios/CJProbeApp.xcodeproj/project.pbxproj"), encoding: .utf8)
+        #expect(pbxproj.contains("path = Widgets/PrivacyInfo.xcprivacy;"))
+        #expect(pbxproj.contains("000000000000000000000209 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000020B);"))
+    }
 }

@@ -151,11 +151,13 @@
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
 <key>NSLocalNetworkUsageDescription</key><string>Connect to the development Mac for synthetic-data testing. / 连接开发机执行合成数据测试。</string>
 #endif
-<key>NSLocationWhenInUseUsageDescription</key><string>Go2China uses your location while the app is open to set your pickup point in Taxi, find Nearby places, show your current Chinese address in Where Am I?, and center your Trips map. When you use Taxi, Nearby, or Where Am I?, your location is sent to our service and to map and taxi providers (Amap, DiDi).</string>
+<key>UIBackgroundModes</key><array><string>audio</string></array>
+<key>NSLocationWhenInUseUsageDescription</key><string>Go2China uses your location while the app is open to set your pickup point in Taxi, find Nearby places, show your current Chinese address in Where Am I?, trigger GPS city audio guides near landmarks, and center your Trips map. When you use Taxi, Nearby, or Where Am I?, your location is sent to our service and to map and taxi providers (Amap, DiDi).</string>
 <key>NSMicrophoneUsageDescription</key><string>Go2China uses your microphone to record speech for voice translation and voice input when asking Lio.</string>
 <key>NSCameraUsageDescription</key><string>Go2China uses your camera to photograph signs, menus, and text you want to translate or explain.</string>
 <key>NSPhotoLibraryUsageDescription</key><string>Go2China accesses photos you choose so you can translate text, scan menus, or compare items from your photo library.</string>
 <key>NSPhotoLibraryAddUsageDescription</key><string>Go2China saves travel cards and trip postcards you choose to export to your Photos library.</string>
+<key>NSAlarmKitUsageDescription</key><string>Go2China uses AlarmKit to alert you on time for airport departures, train boarding, and layover turn-back deadlines.</string>
 #if G2C_OFFLINE_CLOCK || G2C_DEMO_BETA_PLIST || G2C_APP_STORE_PLIST
 <key>G2COfflineClockGroup</key><string>group.g2c.offline</string>
 #endif

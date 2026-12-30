@@ -65,8 +65,9 @@ class Check8LangParityTests(unittest.TestCase):
             with self.subTest(good=good):
                 self.assertIsNone(gate.ESIM_FORBIDDEN_RE.search(good))
 
-    def test_backend_and_web_checks_pass_on_repo(self):
+    def test_backend_ios_and_web_checks_pass_on_repo(self):
         self.assertEqual(gate.check_backend(gate.ROOT), [])
+        self.assertEqual(gate.check_ios(gate.ROOT), [])
         self.assertEqual(gate.check_web(gate.ROOT), [])
 
 
