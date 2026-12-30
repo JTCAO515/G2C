@@ -38,4 +38,21 @@
     <string name="account_delete_entry">계정 및 데이터 삭제</string>
     <string name="settings_language">언어</string>
     <string name="custom_tabs_partner_notice">검증된 파트너 페이지(%1$s)를 브라우저 탭에서 엽니다</string>
+    <string name="blocks1_trip_schedule_title">%1$d일 일정 초안</string>
+    <string name="blocks1_trip_diff_review">변경 사항 확인</string>
+    <string name="blocks1_official_zero_commission_note">공식 전용 예약 시설(ADR-0018): 수수료 없음, 대행 마진 없음. 공식 채널에서만 예약하세요.</string>
+    <string name="blocks1_official_open_channel">공식 예약 채널 열기</string>
+    <string name="brightface_show_fullscreen">중국어 전용 카드 전체 화면</string>
+    <string name="brightface_pure_chinese_hint">현지 직원·기사님용 간체 중국어 전용 화면입니다. 개인정보와 외국어는 표시되지 않습니다.</string>
+    <string name="emergency_120_label">120 · 응급 의료 구급</string>
+    <string name="emergency_12367_label">12367 · 국가이민관리국(NIA)</string>
+    <string name="emergency_12367_non_emergency_note">12367은 비자·입출국 문의 전용입니다. 응급 의료나 위급 상황에는 120 또는 110으로 전화하세요.</string>
+    <string name="allergy_cross_contamination_title">알레르기 및 교차 오염 주의</string>
+    <string name="allergy_cross_contamination_banner">메뉴에 표기되지 않은 재료나 소스·육수·공용 조리기구 및 기름을 통한 교차 접촉 가능성을 배제할 수 없습니다. 반드시 직원에게 직접 확인하세요.</string>
+    <string name="non_clinical_disclaimer_title">비의료 안내 및 면책 고지</string>
+    <string name="non_clinical_disclaimer_banner">여행 중 의사소통 및 참고용이며 의학적 진단이나 약물·민간 병원 추천이 아닙니다. 심한 알레르기나 응급 상황 시 즉시 120에 연락하세요.</string>
+    <string name="trip_pass_title">Trip Pass 및 멤버십 안내</string>
+    <string name="trip_pass_sync_only_badge">계정 혜택 동기화 · Android MVP 앱 내 디지털 결제 미제공</string>
+    <string name="trip_pass_policy_notice">무료 버전에는 긴급 카드(110/120/12367), 오프라인 로드북, 공식 무수수료 예약 안내가 영구 포함됩니다. Trip Pass 높은 한도(공정 이용) 혜택은 계정으로 동기화됩니다.</string>
+    <string name="esim_real_world_exemption_note">여행용 eSIM·물리 SIM은 실물 통신 서비스로 디지털 Trip Pass와 분리됩니다. 호환성 자가 점검과 공항 유심 안내는 무료 오프라인으로 제공됩니다.</string>
 </resources>

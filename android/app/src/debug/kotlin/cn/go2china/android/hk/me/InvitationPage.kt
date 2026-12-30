@@ -138,7 +138,8 @@ internal fun InvitationPage(api: MeApi,language: String,nickname: InvitationNick
                     if (!draft.canUse(original.key,api.current())) throw IOException()
                     val dir = File(context.cacheDir,"tf105-postcards")
                     if (!dir.exists() && !dir.mkdirs()) throw IOException()
-                    val target = File.createTempFile("invitation-",".png",dir)
+                    val ownerPrefix = OfflineArtifactCleaner.ownerDigest(api.client.scope)
+                    val target = File.createTempFile("invitation-$ownerPrefix-",".png",dir)
                     temp = target
                     target.writeBytes(png)
                     target

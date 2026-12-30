@@ -202,7 +202,7 @@ internal fun HkShell(
                     key(route, rootKey) {
                         when (route) {
                             AppDestination.Account -> account { if (client != null) back() }
-                            AppDestination.Help -> SupportScreen(zh, nav.isProbe)
+                            AppDestination.Help -> SupportScreen(zh, nav.isProbe, language = language)
                             AppDestination.Trips -> {
                                 HkTripsScreen(
                                     client = checkNotNull(journey),
@@ -253,14 +253,19 @@ internal fun HkShell(
 
 // Keep the interrupted screen mounted. SOS owns Back until its window closes.
 @Composable
-internal fun SupportOverlay(zh: Boolean, probeLabel: String?, dismiss: () -> Unit) {
+internal fun SupportOverlay(
+    zh: Boolean,
+    probeLabel: String?,
+    language: String = if (zh) "zh" else "en",
+    dismiss: () -> Unit,
+) {
     Dialog(onDismissRequest = dismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Surface(Modifier.fillMaxSize()) {
             TravelCanvas()
             Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
                 PageHeader(AppDestination.Help, zh, probeLabel, dismiss)
-                SupportScreen(zh, probe = probeLabel != null)
+                SupportScreen(zh, probe = probeLabel != null, language = language)
             }
         }
     }

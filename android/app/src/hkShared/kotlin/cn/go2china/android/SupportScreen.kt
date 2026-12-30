@@ -15,7 +15,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import cn.go2china.android.hk.lio.BrightFaceFullscreenDialog
+import cn.go2china.android.hk.lio.EmergencyHighContrastCard
+import cn.go2china.android.hk.trips.BrightFaceHelpKind
+import cn.go2china.android.hk.trips.BrightFaceShowCard
+import cn.go2china.android.i18n.G2CCopy
+import cn.go2china.android.i18n.G2CLocale
 import cn.go2china.android.journey.*
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -47,44 +52,45 @@ private fun offices(context: Context, embassy: Boolean): List<Office> {
 }
 
 @Composable
-internal fun SupportScreen(zh: Boolean, probe: Boolean) {
+internal fun SupportScreen(zh: Boolean, probe: Boolean, language: String = if (zh) "zh" else "en") {
     val context = LocalContext.current
+    val locale = G2CLocale.normalize(language)
+    val isZh = locale == G2CLocale.ZH
     var page by remember { mutableStateOf(SupportPage.Home) }
-    var card by remember { mutableStateOf<String?>(null) }
+    var card by remember { mutableStateOf<BrightFaceShowCard?>(null) }
     var phone by remember { mutableStateOf<Phone?>(null) }
     var unavailable by remember { mutableStateOf(false) }
     val home = page == SupportPage.Home
     BackHandler(!home) { page = SupportPage.Home }
-    val emergency = listOf(Phone(zh.copy("报警", "Police"), "110"), Phone(zh.copy("急救", "Ambulance"), "120"),
-        Phone(zh.copy("火警", "Fire"), "119"), Phone(zh.copy("交通事故", "Traffic accidents"), "122"))
     if (home) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(18.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            item { Text(zh.copy("紧急求助", "Emergency help"), style = MaterialTheme.typography.titleLarge) }
             item {
-                Group { emergency.forEach { line -> Option(line.label, line.number) { phone = line } } }
+                EmergencyHighContrastCard(
+                    language = language,
+                    onSelectNumber = { label, number -> phone = Phone(label, number) },
+                )
             }
             item {
                 Group {
-                    Option(zh.copy("给当地人看", "Show a Local")) { page = SupportPage.Cards }
-                    Option(zh.copy("驻华大使馆", "Embassies")) { page = SupportPage.Embassy }
-                    Option(zh.copy("总领馆", "Consulates General")) { page = SupportPage.Consulate }
+                    Option(G2CCopy.supportShowLocal(locale)) { page = SupportPage.Cards }
+                    Option(G2CCopy.supportEmbassies(locale)) { page = SupportPage.Embassy }
+                    Option(G2CCopy.supportConsulates(locale)) { page = SupportPage.Consulate }
                 }
             }
-            item { Text(zh.copy("求助热线", "Help lines"), style = MaterialTheme.typography.titleMedium) }
+            item { Text(G2CCopy.supportAdditionalLinesTitle(locale), style = MaterialTheme.typography.titleMedium) }
             item {
                 Group {
-                    for (line in listOf(Phone(zh.copy("政务服务 / 旅游投诉", "City services / Tourism complaints"), "12345"),
-                        Phone(zh.copy("国家移民管理局服务热线", "Immigration services"), "12367"),
-                        Phone(zh.copy("消费者投诉", "Consumer complaints"), "12315"))) {
+                    for (line in listOf(
+                        Phone(G2CCopy.supportCityServicesLine(locale), "12345"),
+                        Phone(G2CCopy.supportConsumerComplaintsLine(locale), "12315"),
+                    )) {
                         Option(line.label, line.number) { phone = line }
                     }
                 }
             }
             item {
-                Text(zh.copy("随包信息核对至 2026-11-23。电话服务和接听情况可能变化。",
-                    "Bundled information checked on 2026-11-23. Phone services and availability may change."),
-                    style = MaterialTheme.typography.bodySmall)
+                Text(G2CCopy.emergencyDisclaimer(locale), style = MaterialTheme.typography.bodySmall)
             }
         }
     } else key(page) {
@@ -102,34 +108,37 @@ internal fun SupportScreen(zh: Boolean, probe: Boolean) {
             }
         }
         Column(Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
-            TextButton(onClick = { page = SupportPage.Home }) { Text(zh.copy("← 全部求助方式", "← All support")) }
+            TextButton(onClick = { page = SupportPage.Home }) { Text(G2CCopy.supportBackAll(locale)) }
             if (!cards) OutlinedTextField(search, { search = it }, Modifier.fillMaxWidth(),
-                placeholder = { Text(zh.copy("按名称或城市查找", "Search by name or city")) }, singleLine = true)
+                placeholder = { Text(G2CCopy.supportSearchPlaceholder(locale)) }, singleLine = true)
             val matches = rows?.filter { it.name.contains(search, true) || it.translation.contains(search, true) ||
                 it.address?.contains(search, true) == true }
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 when {
                     cards -> items(listOf(
-                        "我需要帮助，可以帮我一下吗？" to "General help",
-                        "我不会说中文，可以帮我找一位会说英语的人吗？" to "Language help",
-                        "我需要看医生，可以告诉我该去哪里吗？" to "Medical help",
-                        "我需要帮助，可以帮我联系警方吗？" to "Police help",
-                    )) { (line, en) -> Group { Option(zh.copy(line, en)) { card = line } } }
-                    failed -> item { Text(zh.copy("无法读取随包目录。", "Couldn’t read the directory.")) }
+                        BrightFaceHelpKind.GENERAL to G2CCopy.pick(locale, "General help", "一般求助", "一般的な助け", "일반 도움", "Aide générale", "Ayuda general", "Общая помощь", "Allgemeine Hilfe"),
+                        BrightFaceHelpKind.LANGUAGE to G2CCopy.pick(locale, "Language help", "语言协助", "言葉のサポート", "언어 도움", "Aide linguistique", "Ayuda con el idioma", "Языковая помощь", "Sprachhilfe"),
+                        BrightFaceHelpKind.MEDICAL to G2CCopy.pick(locale, "Medical help", "就医求助", "医療の助け", "의료 도움", "Aide médicale", "Ayuda médica", "Медицинская помощь", "Medizinische Hilfe"),
+                        BrightFaceHelpKind.POLICE to G2CCopy.pick(locale, "Police help", "警方协助", "警察への相談", "경찰 도움", "Aide de la police", "Ayuda de la policía", "Помощь полиции", "Polizeihilfe"),
+                    )) { (helpKind, label) ->
+                        val brightFace = remember(helpKind) { BrightFaceShowCard.forHelp(helpKind) }
+                        Group { Option(label, brightFace.mainZh.take(18) + "…") { card = brightFace } }
+                    }
+                    failed -> item { Text(G2CCopy.supportDirectoryError(locale)) }
                     matches == null -> item { CircularProgressIndicator() }
-                    matches.isEmpty() -> item { Text(zh.copy("未找到结果", "No matches")) }
+                    matches.isEmpty() -> item { Text(G2CCopy.supportNoMatches(locale)) }
                     else -> items(matches) { office ->
                         Group {
                             SelectionContainer {
                                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Text(zh.copy(office.name, office.translation), fontWeight = FontWeight.SemiBold)
-                                    if (!zh) Text(office.name, style = MaterialTheme.typography.bodyMedium)
+                                    Text(if (isZh) office.name else office.translation, fontWeight = FontWeight.SemiBold)
+                                    if (!isZh) Text(office.name, style = MaterialTheme.typography.bodyMedium)
                                     office.address?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                                 }
                             }
                             office.phone?.let { number ->
-                                Option(number) { phone = Phone(zh.copy(office.name, office.translation), number) }
+                                Option(number) { phone = Phone(if (isZh) office.name else office.translation, number) }
                             }
                         }
                     }
@@ -137,10 +146,8 @@ internal fun SupportScreen(zh: Boolean, probe: Boolean) {
             }
         }
     }
-    card?.let { phrase ->
-        AlertDialog(onDismissRequest = { card = null },
-            text = { Text(phrase, fontWeight = FontWeight.Bold, fontSize = 30.sp, lineHeight = 43.sp) },
-            confirmButton = { TextButton(onClick = { card = null }) { Text(zh.copy("完成", "Done")) } })
+    card?.let { brightFace ->
+        BrightFaceFullscreenDialog(card = brightFace, language = language) { card = null }
     }
     phone?.let { line ->
         AlertDialog(onDismissRequest = { phone = null }, title = { Text(line.label) },
@@ -153,11 +160,11 @@ internal fun SupportScreen(zh: Boolean, probe: Boolean) {
                         unavailable = true
                     }
                     phone = null
-                }) { Text(zh.copy("打开拨号盘", "Open dialer")) }
+                }) { Text(G2CCopy.supportOpenDialer(locale)) }
             },
-            dismissButton = { TextButton(onClick = { phone = null }) { Text(zh.copy("关闭", "Close")) } })
+            dismissButton = { TextButton(onClick = { phone = null }) { Text(G2CCopy.closeButton(locale)) } })
     }
     if (unavailable) AlertDialog(onDismissRequest = { unavailable = false },
-        text = { Text(zh.copy("这台设备没有可用的拨号盘。", "No dialer is available on this device.")) },
-        confirmButton = { TextButton(onClick = { unavailable = false }) { Text(zh.copy("确定", "OK")) } })
+        text = { Text(G2CCopy.supportNoDialer(locale)) },
+        confirmButton = { TextButton(onClick = { unavailable = false }) { Text(G2CCopy.okButton(locale)) } })
 }

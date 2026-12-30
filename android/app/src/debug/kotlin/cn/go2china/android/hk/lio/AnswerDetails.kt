@@ -17,6 +17,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import cn.go2china.android.hk.commerce.CustomTabsL1Router
 import cn.go2china.android.hk.me.MeApi
 import cn.go2china.android.hk.me.WalletPage
 import cn.go2china.android.hk.me.WalletStore
@@ -29,6 +30,7 @@ import cn.go2china.android.hk.tools.ToolPage
 import cn.go2china.android.hk.tools.cityLabel
 import cn.go2china.android.hk.tools.cityNames
 import cn.go2china.android.hk.tools.picks.*
+import cn.go2china.android.hk.trips.BrightFaceShowCard
 import cn.go2china.android.hk.trips.DriverDialog
 import cn.go2china.android.hk.trips.DriverPlace
 import cn.go2china.android.hk.trips.GuideStop
@@ -148,6 +150,20 @@ internal fun AnswerDetails(
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(message.text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            message.blocks1?.let { blocksPayload ->
+                LioBlocks1BatchView(
+                    payload = blocksPayload,
+                    language = language,
+                    onAction = { uiAction ->
+                        if (uiAction is LioBlocks1UiAction.CallEmergencyNumber) {
+                            cardActions.onDial?.invoke(uiAction.number)
+                        }
+                    },
+                )
+            }
+            message.answerBlocksV2?.let { v2Batch ->
+                AnswerBlockV2BatchView(batch = v2Batch, language = language)
+            }
             Text(t("回答来源", "Sources"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             if (message.citations.isEmpty()) {
                 Text(t("这条回答没有附带公开来源。", "No public sources were attached to this reply."))
@@ -306,14 +322,19 @@ internal fun AnswerDetails(
     }
     driver?.let { DriverDialog(it, zh, language = language) { driver = null } }
     phrase?.let { line ->
-        AlertDialog(onDismissRequest = { phrase = null }, confirmButton = {
-            TextButton({ phrase = null }) { Text(t("完成", "Done")) }
-        }, text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                if (nav.isProbe) Text(t("离线演示", "Offline demo"), style = MaterialTheme.typography.labelMedium)
-                Text(line, style = MaterialTheme.typography.headlineMedium)
-            }
-        })
+        val brightFace = remember(line) { BrightFaceShowCard.forPhrase(line) }
+        if (brightFace != null) {
+            BrightFaceFullscreenDialog(card = brightFace, language = language) { phrase = null }
+        } else {
+            AlertDialog(onDismissRequest = { phrase = null }, confirmButton = {
+                TextButton({ phrase = null }) { Text(t("完成", "Done")) }
+            }, text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    if (nav.isProbe) Text(t("离线演示", "Offline demo"), style = MaterialTheme.typography.labelMedium)
+                    Text(line, style = MaterialTheme.typography.headlineMedium)
+                }
+            })
+        }
     }
 }
 
@@ -428,6 +449,17 @@ private fun CatalogCardItem(
                     Button({ onShowPhrase(card.zh) }, Modifier.heightIn(min = 48.dp)) { Text(t("出示中文", "Show in Chinese")) }
                 }
                 is AnswerCard.Source -> {
+                    val isOfficialExclusive = remember(card) {
+                        runCatching {
+                            CustomTabsL1Router.matchOfficialExclusive(
+                                venueName = card.source.title,
+                                destinationUrl = card.source.host?.let { "https://$it/" },
+                            )
+                        }.getOrNull() != null
+                    }
+                    if (isOfficialExclusive) {
+                        OfficialExclusiveZeroCommissionBadge(language = language)
+                    }
                     Citation(card.source, language, card.publisher, card.publishedOn)
                 }
                 is AnswerCard.Steps -> {
@@ -440,6 +472,8 @@ private fun CatalogCardItem(
                 is AnswerCard.Allergy -> {
                     Text(t("核对过敏原", "Review possible allergens"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     if (card.options.isNotEmpty()) Text(card.options.joinToString(" · ") { if (zh) it.zh else it.en })
+                    AllergyCrossContaminationBanner(language = language)
+                    NonClinicalDisclaimerBanner(language = language)
                     Text(t("这些只是待核对的选项。没有确认或保存任何过敏信息。", "These are suggestions only. No allergy has been confirmed or saved."),
                         style = MaterialTheme.typography.bodySmall)
                     Button(onOpenWallet, Modifier.heightIn(min = 48.dp)) { Text(t("到我的卡包自行核对", "Review in My cards")) }

@@ -331,7 +331,7 @@ private fun isVisibleScalar(cp: Int): Boolean {
     }
 }
 
-private fun String.catalogSingleLine(maxCodePoints: Int): String {
+internal fun String.catalogSingleLine(maxCodePoints: Int): String {
     require(isNotEmpty() && trim() == this)
     val count = codePointCount(0, length)
     require(count in 1..maxCodePoints)

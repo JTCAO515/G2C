@@ -38,4 +38,21 @@
     <string name="account_delete_entry">Supprimer le compte et les données</string>
     <string name="settings_language">Langue</string>
     <string name="custom_tabs_partner_notice">Ouverture de la page partenaire vérifiée (%1$s) dans l\'onglet navigateur</string>
+    <string name="blocks1_trip_schedule_title">Ébauche d\'itinéraire (%1$d jours)</string>
+    <string name="blocks1_trip_diff_review">Examiner les modifications</string>
+    <string name="blocks1_official_zero_commission_note">Site officiel exclusif (ADR-0018) : sans commission ni intermédiaire. Réservez uniquement via le canal officiel.</string>
+    <string name="blocks1_official_open_channel">Ouvrir le canal officiel</string>
+    <string name="brightface_show_fullscreen">Afficher la carte en chinois</string>
+    <string name="brightface_pure_chinese_hint">Écran clair en chinois simplifié uniquement — sans texte étranger ni données privées.</string>
+    <string name="emergency_120_label">120 · Urgence médicale</string>
+    <string name="emergency_12367_label">12367 · Ligne immigration NIA</string>
+    <string name="emergency_12367_non_emergency_note">Le 12367 traite uniquement les visas et l\'entrée — pour toute urgence médicale ou policière, composez le 120 ou le 110.</string>
+    <string name="allergy_cross_contamination_title">Alerte allergie et contamination croisée</string>
+    <string name="allergy_cross_contamination_banner">Les menus peuvent omettre des ingrédients. Une contamination croisée par sauces, bouillons, ustensiles ou huiles partagés reste possible. Vérifiez auprès du personnel.</string>
+    <string name="non_clinical_disclaimer_title">Avis non médical</string>
+    <string name="non_clinical_disclaimer_banner">Uniquement à titre d\'aide à la communication — ne constitue ni un diagnostic ni une recommandation de médicaments ou cliniques. En cas d\'urgence grave, appelez le 120.</string>
+    <string name="trip_pass_title">Trip Pass et avantages</string>
+    <string name="trip_pass_sync_only_badge">Synchronisation du compte · Aucun achat numérique intégré en MVP Android</string>
+    <string name="trip_pass_policy_notice">L\'accès gratuit inclut en permanence les cartes d\'urgence 110/120/12367, le carnet hors ligne et les règles officielles sans commission. Les droits Trip Pass (usage équitable) se synchronisent via votre compte.</string>
+    <string name="esim_real_world_exemption_note">La connectivité eSIM/SIM est un service télécom réel, distinct du Trip Pass numérique. Le contrôle de compatibilité et le guide SIM aéroport sont gratuits hors ligne.</string>
 </resources>

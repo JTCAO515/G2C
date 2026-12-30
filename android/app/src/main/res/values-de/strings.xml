@@ -38,4 +38,21 @@
     <string name="account_delete_entry">Konto &amp; Daten löschen</string>
     <string name="settings_language">Sprache</string>
     <string name="custom_tabs_partner_notice">Verifizierte Partnerseite (%1$s) wird im Browser-Tab geöffnet</string>
+    <string name="blocks1_trip_schedule_title">Reiseplan-Entwurf (%1$d Tage)</string>
+    <string name="blocks1_trip_diff_review">Änderungen prüfen</string>
+    <string name="blocks1_official_zero_commission_note">Offizieller Exklusiv-Standort (ADR-0018): provisionsfrei, ohne Vermittleraufschlag. Nur über den offiziellen Kanal buchen.</string>
+    <string name="blocks1_official_open_channel">Offiziellen Kanal öffnen</string>
+    <string name="brightface_show_fullscreen">Reine Chinesisch-Karte zeigen</string>
+    <string name="brightface_pure_chinese_hint">Reine Anzeige auf vereinfachtem Chinesisch — ohne Fremdtext und ohne persönliche Daten.</string>
+    <string name="emergency_120_label">120 · Notarzt &amp; Rettungsdienst</string>
+    <string name="emergency_12367_label">12367 · NIA-Einreisehotline</string>
+    <string name="emergency_12367_non_emergency_note">12367 gilt nur für Visa- und Einreisefragen — bei medizinischen Notfällen oder Gefahr 120 oder 110 wählen.</string>
+    <string name="allergy_cross_contamination_title">Allergie- &amp; Kreuzkontaminationshinweis</string>
+    <string name="allergy_cross_contamination_banner">Speisekarten können Zutaten auslassen. Kreuzkontamination über Soßen, Brühen, geteilte Pfannen oder Öle ist nicht ausgeschlossen. Bitte direkt beim Personal nachfragen.</string>
+    <string name="non_clinical_disclaimer_title">Kein medizinischer Rat</string>
+    <string name="non_clinical_disclaimer_banner">Nur als Kommunikationshilfe auf Reisen — keine medizinische Diagnose und keine Empfehlung von Medikamenten oder Kliniken. Bei akuten Notfällen sofort 120 rufen.</string>
+    <string name="trip_pass_title">Trip Pass &amp; Mitgliedschaft</string>
+    <string name="trip_pass_sync_only_badge">Konto-Synchronisierung · Kein In-App-Digitalkauf im Android-MVP</string>
+    <string name="trip_pass_policy_notice">Die kostenlose Version enthält dauerhaft Notfallkarten (110/120/12367), Offline-Roadbooks und offizielle provisionsfreie Regeln. Trip-Pass-Rechte (Fair Use) werden über Ihr Konto synchronisiert.</string>
+    <string name="esim_real_world_exemption_note">Reise-eSIM/SIM ist ein realer Mobilfunkdienst, getrennt vom digitalen Trip Pass. Kompatibilitätsprüfung und Flughafen-SIM-Leitfaden sind kostenlos offline verfügbar.</string>
 </resources>

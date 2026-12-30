@@ -38,4 +38,21 @@
     <string name="account_delete_entry">Eliminar cuenta y datos</string>
     <string name="settings_language">Idioma</string>
     <string name="custom_tabs_partner_notice">Abriendo página de socio verificada (%1$s) en pestaña del navegador</string>
+    <string name="blocks1_trip_schedule_title">Borrador de itinerario (%1$d días)</string>
+    <string name="blocks1_trip_diff_review">Revisar cambios</string>
+    <string name="blocks1_official_zero_commission_note">Recinto oficial exclusivo (ADR-0018): sin comisión ni recargo de intermediarios. Reserva solo en el canal oficial.</string>
+    <string name="blocks1_official_open_channel">Abrir canal oficial</string>
+    <string name="brightface_show_fullscreen">Mostrar tarjeta en chino</string>
+    <string name="brightface_pure_chinese_hint">Pantalla clara solo en chino simplificado — sin texto extranjero ni datos personales.</string>
+    <string name="emergency_120_label">120 · Ambulancia y emergencia médica</string>
+    <string name="emergency_12367_label">12367 · Línea NIA de inmigración</string>
+    <string name="emergency_12367_non_emergency_note">El 12367 solo atiende consultas de visado y entrada; para emergencias médicas o policiales llama al 120 o 110.</string>
+    <string name="allergy_cross_contamination_title">Aviso de alergia y contaminación cruzada</string>
+    <string name="allergy_cross_contamination_banner">Los menús pueden omitir ingredientes. No se descarta contaminación cruzada por salsas, caldos, sartenes o aceite compartido. Confirma directamente con el personal.</string>
+    <string name="non_clinical_disclaimer_title">Aviso no clínico</string>
+    <string name="non_clinical_disclaimer_banner">Solo para comunicación y referencia de viaje; no constituye diagnóstico médico ni recomienda fármacos o clínicas. Ante una emergencia grave, llama al 120.</string>
+    <string name="trip_pass_title">Trip Pass y membresía</string>
+    <string name="trip_pass_sync_only_badge">Sincronización de cuenta · Sin compra digital en la app en MVP Android</string>
+    <string name="trip_pass_policy_notice">El acceso gratuito incluye siempre tarjetas de emergencia 110/120/12367, guía sin conexión y reglas oficiales sin comisión. Los derechos Trip Pass (uso razonable) se sincronizan con tu cuenta.</string>
+    <string name="esim_real_world_exemption_note">La conectividad eSIM/SIM es un servicio real de telecomunicaciones, separado del Trip Pass digital. La verificación de compatibilidad y la guía de SIM en aeropuerto son gratuitas sin conexión.</string>
 </resources>

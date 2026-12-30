@@ -38,4 +38,21 @@
     <string name="account_delete_entry">Delete account &amp; data</string>
     <string name="settings_language">Language</string>
     <string name="custom_tabs_partner_notice">Opening verified partner page (%1$s) in browser tab</string>
+    <string name="blocks1_trip_schedule_title">%1$d-day itinerary draft</string>
+    <string name="blocks1_trip_diff_review">Review changes</string>
+    <string name="blocks1_official_zero_commission_note">Official-only venue (ADR-0018): zero commission, no reseller markup. Book exclusively through the official channel.</string>
+    <string name="blocks1_official_open_channel">Open official channel</string>
+    <string name="brightface_show_fullscreen">Show pure Chinese card</string>
+    <string name="brightface_pure_chinese_hint">Pure Simplified Chinese bright face for local staff — single polite closing, zero personal info.</string>
+    <string name="emergency_120_label">120 · Ambulance &amp; Medical Emergency</string>
+    <string name="emergency_12367_label">12367 · NIA Immigration Hotline</string>
+    <string name="emergency_12367_non_emergency_note">12367 handles visa &amp; entry inquiries only — for medical or safety emergencies dial 120 or 110.</string>
+    <string name="allergy_cross_contamination_title">Allergy &amp; cross-contact warning</string>
+    <string name="allergy_cross_contamination_banner">Menus may omit ingredients. Cross-contact via sauces, seasonings, stock, shared woks, or shared oil cannot be ruled out. Confirm directly with kitchen staff.</string>
+    <string name="non_clinical_disclaimer_title">Non-clinical information notice</string>
+    <string name="non_clinical_disclaimer_banner">For travel communication and reference only — not medical advice or diagnosis, and does not recommend drugs or commercial clinics. For severe reactions, call 120 immediately.</string>
+    <string name="trip_pass_title">Trip Pass &amp; Membership</string>
+    <string name="trip_pass_sync_only_badge">Cross-device sync · No in-app digital checkout in Android MVP</string>
+    <string name="trip_pass_policy_notice">Free access permanently includes 110/120/12367 emergency cards, offline roadbooks, and official zero-commission booking rules. High-limit (fair use) Trip Pass entitlements sync via your account.</string>
+    <string name="esim_real_world_exemption_note">Travel SIM/eSIM connectivity is a real-world telecom service, separate from digital Trip Pass membership. Compatibility checks and airport SIM guides are free offline.</string>
 </resources>
