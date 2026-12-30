@@ -171,6 +171,10 @@ REDLINE_TEXT_PATTERNS: dict[str, re.Pattern[str]] = {
 
 SCRIPT_MARKDOWN_RE = re.compile(r"(\*\*|__|##|```|\[[^\]]+\]\(http)")
 AFFIRMATIVE_TICKET_ZH_RE = re.compile(r"(?<![不无非未])(?<![不无非未]包)含.{0,6}(?:门|联)票")
+INTERNAL_CODE_TRAVELER_RE = re.compile(r"(?:ADR-\d+|B113(?:-E)?|KB\d+|合规红线|\(G2C\))", re.IGNORECASE)
+
+# Machine-only header keys exempt from traveler-facing internal-code checks.
+MACHINE_HEADER_KEYS = frozenset(("pack_id", "target_engine", "schema_version", "version", "domain"))
 
 
 def load_json_no_duplicates(path: Path) -> dict:
@@ -232,7 +236,7 @@ def check_https_url(url: object, ctx: str, errors: list[str]) -> None:
             errors.append(f"{ctx}: forbidden/non-official URL host or pattern ({bad}): {url}")
 
 
-def scan_redlines_recursive(obj: object, ctx: str, errors: list[str]) -> None:
+def scan_redlines_recursive(obj: object, ctx: str, errors: list[str], *, check_internal_codes: bool = False) -> None:
     if isinstance(obj, str):
         for label, pat in REDLINE_TEXT_PATTERNS.items():
             m = pat.search(obj)
@@ -240,14 +244,19 @@ def scan_redlines_recursive(obj: object, ctx: str, errors: list[str]) -> None:
                 errors.append(f"{ctx}: redline violation ({label}: {m.group(0)!r})")
         if AFFIRMATIVE_TICKET_ZH_RE.search(obj):
             errors.append(f"{ctx}: redline violation (affirmative Chinese ticket-inclusion wording)")
+        if check_internal_codes:
+            im = INTERNAL_CODE_TRAVELER_RE.search(obj)
+            if im:
+                errors.append(f"{ctx}: traveler-facing text leaks internal engineering code ({im.group(0)!r})")
     elif isinstance(obj, dict):
         for k, v in obj.items():
             if k in ("ticket_included", "partner_links"):
                 continue
-            scan_redlines_recursive(v, f"{ctx}.{k}", errors)
+            child_check = check_internal_codes and (k not in MACHINE_HEADER_KEYS)
+            scan_redlines_recursive(v, f"{ctx}.{k}", errors, check_internal_codes=child_check)
     elif isinstance(obj, list):
         for idx, item in enumerate(obj):
-            scan_redlines_recursive(item, f"{ctx}[{idx}]", errors)
+            scan_redlines_recursive(item, f"{ctx}[{idx}]", errors, check_internal_codes=check_internal_codes)
 
 
 def validate_pack(
@@ -264,7 +273,7 @@ def validate_pack(
         errors.append(f"{path.name}: JSON parse error: {exc}")
         return {"file": path.name, "tours": 0, "waypoints": 0}
 
-    scan_redlines_recursive(doc, path.name, errors)
+    scan_redlines_recursive(doc, path.name, errors, check_internal_codes=True)
 
     city = doc.get("city")
     if city not in CITY_MINIMUMS:

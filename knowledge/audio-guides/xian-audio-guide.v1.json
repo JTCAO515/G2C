@@ -30,8 +30,8 @@
     "ticket_included": false,
     "medical_claims": false,
     "coordinate_policy": "CC0-1.0 WGS-84 coordinates sourced exclusively from verified Wikidata QIDs; sub-waypoints without a distinct verified QID are explicitly null (zero Amap/Baidu coordinates or fabricated points).",
-    "commercial_disclosure_en": "Independent Go2China (G2C) educational audio guide. Admission tickets, bicycle rentals, and transit fares are NOT included; zero third-party commission links or third-party ticket resellers. Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Warriors) is an ADR-0018 official-only timed booking venue via bmy.com.cn with zero authorized third-party resellers.",
-    "commercial_disclosure_zh": "本音频为 Go2China (G2C) 独立原创深度城市语音导览，不包含任何景区门票、自行车租赁费、地铁车费或商业返佣链接。秦始皇帝陵博物院（兵马俑）属 ADR-0018 官方独家实名分时预约场馆，须经官网 bmy.com.cn 及官方渠道直接购票，无任何授权第三方售票平台。"
+    "commercial_disclosure_en": "Independent Go2China educational audio guide. Admission tickets, bicycle rentals, and transit fares are NOT included; zero third-party commission links or third-party ticket resellers. Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Warriors) is an official-only timed booking venue via bmy.com.cn with zero authorized third-party resellers.",
+    "commercial_disclosure_zh": "本音频为 Go2China 独立原创深度城市语音导览，不包含任何景区门票、自行车租赁费、地铁车费或商业返佣链接。秦始皇帝陵博物院（兵马俑）属官方独家实名分时预约场馆，须经官网 bmy.com.cn 及官方渠道直接购票，无任何授权第三方售票平台。"
   },
   "tours": [
     {
@@ -45,8 +45,8 @@
       "official_only_venue": true,
       "partner_links": false,
       "ticket_included": false,
-      "ticket_notice_zh": "本导览不含门票。秦始皇帝陵博物院属 ADR-0018 官方独家实名分时预约场馆，须经官网 bmy.com.cn 或官方微信公众号直接购票（成人票120元含前往丽山园免费园间摆渡车），无任何授权第三方售票平台。",
-      "ticket_notice_en": "Admission ticket is NOT included. Emperor Qinshihuang's Mausoleum Site Museum is an ADR-0018 official-only timed booking venue via bmy.com.cn or official WeChat channels (120 CNY official ticket includes the free inter-park shuttle to Lishan Garden), with zero authorized third-party ticket resellers.",
+      "ticket_notice_zh": "本导览不含门票。秦始皇帝陵博物院属官方独家实名分时预约场馆，须经官网 bmy.com.cn 或官方微信公众号直接购票（成人票120元含前往丽山园免费园间摆渡车），无任何授权第三方售票平台。",
+      "ticket_notice_en": "Admission ticket is NOT included. Emperor Qinshihuang's Mausoleum Site Museum is an official-only timed booking venue via bmy.com.cn or official WeChat channels (120 CNY official ticket includes the free inter-park shuttle to Lishan Garden), with zero authorized third-party ticket resellers.",
       "recommended_duration_min": 240,
       "walking_distance_km": 3.5,
       "mobility_mode": "walking",
@@ -171,7 +171,7 @@
         ],
         "limitations": [
           "Admission ticket is NOT included in Go2China audio guide",
-          "Official-only venue (ADR-0018): zero authorized third-party ticket resellers"
+          "Official-only venue: zero authorized third-party ticket resellers"
         ]
       },
       "official_sources": [

@@ -608,10 +608,17 @@ class TestB113EAudioGuide(unittest.TestCase):
         self.assertFalse(de_tour_locked['waypoints'][0]['locked'])
         self.assertIsInstance(de_tour_locked['waypoints'][0]['script'], str)
         self.assertEqual(set(de_tour_locked['waypoints'][0]['bilingual_scripts'].keys()), {'en', 'zh'})
+        self.assertIsInstance(de_tour_locked['waypoints'][0]['insider_fact_or_story_en'], str)
+        self.assertIsInstance(de_tour_locked['waypoints'][0]['family_kid_hook_en'], str)
+        self.assertIsInstance(de_tour_locked['waypoints'][0]['photo_spot_tip_en'], str)
         self.assertFalse(de_tour_locked['waypoints'][1]['is_preview'])
         self.assertTrue(de_tour_locked['waypoints'][1]['locked'])
         self.assertIsNone(de_tour_locked['waypoints'][1]['script'])
         self.assertIsNone(de_tour_locked['waypoints'][1]['bilingual_scripts'])
+        # P1-2: Paid curatorial extras are strictly gated on locked waypoints
+        self.assertIsNone(de_tour_locked['waypoints'][1]['insider_fact_or_story_en'])
+        self.assertIsNone(de_tour_locked['waypoints'][1]['family_kid_hook_en'])
+        self.assertIsNone(de_tour_locked['waypoints'][1]['photo_spot_tip_en'])
 
         zh_tour_unlocked = ag.get_kb33_audio_tour('tour_xa_terracotta_warriors', locale='zh-Hans', is_unlocked=True)
         self.assertEqual(zh_tour_unlocked['ui_locale'], 'zh')
@@ -623,17 +630,44 @@ class TestB113EAudioGuide(unittest.TestCase):
         for wp in zh_tour_unlocked['waypoints']:
             self.assertFalse(wp['locked'])
             self.assertEqual(wp['script'], wp['bilingual_scripts']['zh'])
+            self.assertIsInstance(wp['insider_fact_or_story_en'], str)
+            self.assertIsInstance(wp['family_kid_hook_en'], str)
+            self.assertIsInstance(wp['photo_spot_tip_en'], str)
             self.assertTrue(wp['official_only'])
             self.assertFalse(wp['partner_links'])
             self.assertFalse(wp['ticket_included'])
 
-        # Unknown tour / bad city / non-bool flags fail closed
+        # P0-1: Zero internal engineering codes in traveler-facing copy across all 11 tours & 90 waypoints
+        import re
+        internal_code_re = re.compile(r'(?:ADR-\d+|B113(?:-E)?|KB\d+|合规红线|\(G2C\))', re.IGNORECASE)
+        for tour in ag.list_kb33_audio_tours(locale='en', is_unlocked=True, include_waypoints=True):
+            for fld in ('title_en', 'title_zh', 'subtitle_en', 'subtitle_zh', 'ticket_notice_en', 'ticket_notice_zh', 'commercial_disclosure'):
+                self.assertIsNone(internal_code_re.search(tour[fld]), f'Internal code leaked in {tour["tour_id"]}.{fld}')
+            for wp in tour['waypoints']:
+                for fld in ('title_en', 'title_zh', 'summary_en', 'summary_zh', 'walking_cue_en', 'walking_cue_zh', 'insider_fact_or_story_en', 'family_kid_hook_en', 'photo_spot_tip_en'):
+                    self.assertIsNone(internal_code_re.search(wp[fld]), f'Internal code leaked in {wp["waypoint_id"]}.{fld}')
+
+        # P1-3: Unknown tour / bad city / non-string params / city+tour conflict fail closed with AudioGuideError
         with self.assertRaises(ag.AudioGuideError):
             ag.get_kb33_audio_tour('tour_bj_nonexistent')
         with self.assertRaises(ag.AudioGuideError):
             ag.list_kb33_audio_tours(city='narnia')
         with self.assertRaises(ag.AudioGuideError):
             ag.list_kb33_audio_tours(include_waypoints='yes')  # type: ignore[arg-type]
+        for bad_param in (123, ['beijing'], True, '', '   '):
+            with self.assertRaises(ag.AudioGuideError):
+                ag.list_kb33_audio_tours(city=bad_param)  # type: ignore[arg-type]
+            with self.assertRaises(ag.AudioGuideError):
+                ag.get_kb33_audio_tour(bad_param)  # type: ignore[arg-type]
+            with self.assertRaises(ag.AudioGuideError):
+                ag.get_kb33_geofence_stops(city=bad_param)  # type: ignore[arg-type]
+            with self.assertRaises(ag.AudioGuideError):
+                ag.get_kb33_geofence_stops(tour_id=bad_param)  # type: ignore[arg-type]
+            with self.assertRaises(ag.AudioGuideError):
+                ag.build_audio_guide_offline_pack(bad_param)  # type: ignore[arg-type]
+        with self.assertRaises(ag.AudioGuideError):
+            ag.get_kb33_geofence_stops(city='shanghai', tour_id='tour_bj_forbidden_city')
+        self.assertEqual(len(ag.get_kb33_geofence_stops(city='beijing', tour_id='tour_bj_forbidden_city')), 9)
 
     def test_kb33_geofence_projection_and_offline_pack_builder(self):
         # Verify WGS-84 CC0 coordinates project accurately to GCJ-02 and trigger evaluate_geofence_trigger
@@ -740,6 +774,45 @@ class TestB113EAudioGuide(unittest.TestCase):
             with self.assertRaises(ag.AudioGuideError):
                 ag.load_kb33_audio_guide_corpus(root=c1)
 
+            # 1b. P0-2: Missing index.v1.json fails closed by default (require_index=True)
+            c_missing_idx = _fresh_copy()
+            (c_missing_idx / 'index.v1.json').unlink()
+            with self.assertRaises(ag.AudioGuideError):
+                ag.load_kb33_audio_guide_corpus(root=c_missing_idx)
+
+            # 1c. P0-2: Symlinked root, symlinked index.v1.json, and symlinked city pack ALL rejected!
+            c_sym_base = _fresh_copy()
+            sym_root = tmp_root / 'symlink_root'
+            sym_root.symlink_to(c_sym_base)
+            with self.assertRaises(ag.AudioGuideError):
+                ag.load_kb33_audio_guide_corpus(root=sym_root)
+
+            c_sym_file = _fresh_copy()
+            outside_bj = tmp_root / 'outside_beijing.json'
+            shutil.copy2(c_sym_file / 'beijing-audio-guide.v1.json', outside_bj)
+            (c_sym_file / 'beijing-audio-guide.v1.json').unlink()
+            (c_sym_file / 'beijing-audio-guide.v1.json').symlink_to(outside_bj)
+            with self.assertRaises(ag.AudioGuideError):
+                ag.load_kb33_audio_guide_corpus(root=c_sym_file)
+
+            c_sym_idx = _fresh_copy()
+            outside_idx = tmp_root / 'outside_index.json'
+            shutil.copy2(c_sym_idx / 'index.v1.json', outside_idx)
+            (c_sym_idx / 'index.v1.json').unlink()
+            (c_sym_idx / 'index.v1.json').symlink_to(outside_idx)
+            with self.assertRaises(ag.AudioGuideError):
+                ag.load_kb33_audio_guide_corpus(root=c_sym_idx)
+
+            # 1d. P0-2: Custom root loads bypass default global LRU cache (zero cache poisoning/eviction)
+            default_corpus = ag.load_kb33_audio_guide_corpus()
+            before_info = ag._load_default_kb33_corpus_cached.cache_info()
+            c_custom = _fresh_copy()
+            custom_corpus = ag.load_kb33_audio_guide_corpus(root=c_custom)
+            after_info = ag._load_default_kb33_corpus_cached.cache_info()
+            self.assertEqual(custom_corpus.corpus_sha256, default_corpus.corpus_sha256)
+            self.assertEqual(before_info, after_info)
+            self.assertLessEqual(after_info.currsize, 1)
+
             # 2. Tampered partner_links=True or official_only_venue=False on Forbidden City fails closed
             c2 = _fresh_copy()
             (c2 / 'index.v1.json').unlink()
@@ -748,7 +821,7 @@ class TestB113EAudioGuide(unittest.TestCase):
             bj['tours'][0]['official_only_venue'] = False
             bj_path.write_text(json.dumps(bj, ensure_ascii=False), encoding='utf-8')
             with self.assertRaises(ag.AudioGuideComplianceError):
-                ag.load_kb33_audio_guide_corpus(root=c2)
+                ag.load_kb33_audio_guide_corpus(root=c2, require_index=False)
 
             # 3. Unverified OTA / ODbL coordinate license fails closed
             c3 = _fresh_copy()
@@ -759,7 +832,7 @@ class TestB113EAudioGuide(unittest.TestCase):
             sh['entries'][0]['coordinates']['source'] = 'osm:node/12345'
             sh_path.write_text(json.dumps(sh, ensure_ascii=False), encoding='utf-8')
             with self.assertRaises(ag.AudioGuideComplianceError):
-                ag.load_kb33_audio_guide_corpus(root=c3)
+                ag.load_kb33_audio_guide_corpus(root=c3, require_index=False)
 
             # 4. Injected Apple 3.1.1 steering copy fails closed
             c4 = _fresh_copy()
@@ -769,7 +842,7 @@ class TestB113EAudioGuide(unittest.TestCase):
             xa['entries'][0]['walking_cue_en'] = 'Buy on web at go2china.space/checkout for 0% Apple fee!'
             xa_path.write_text(json.dumps(xa, ensure_ascii=False), encoding='utf-8')
             with self.assertRaises(ag.AudioGuideComplianceError):
-                ag.load_kb33_audio_guide_corpus(root=c4)
+                ag.load_kb33_audio_guide_corpus(root=c4, require_index=False)
 
             # 5. Unverified http:// or OTA official_sources URL fails closed
             c5 = _fresh_copy()
@@ -779,7 +852,7 @@ class TestB113EAudioGuide(unittest.TestCase):
             bj5['entries'][0]['official_sources'].append('https://www.klook.com/activity/palace-museum')
             bj5_path.write_text(json.dumps(bj5, ensure_ascii=False), encoding='utf-8')
             with self.assertRaises(ag.AudioGuideComplianceError):
-                ag.load_kb33_audio_guide_corpus(root=c5)
+                ag.load_kb33_audio_guide_corpus(root=c5, require_index=False)
 
             # 6. Duplicate JSON key fails closed
             c6 = _fresh_copy()
@@ -787,7 +860,7 @@ class TestB113EAudioGuide(unittest.TestCase):
             dup_path = c6 / 'beijing-audio-guide.v1.json'
             dup_path.write_text('{"version": 1, "version": 1}', encoding='utf-8')
             with self.assertRaises(ag.AudioGuideError):
-                ag.load_kb33_audio_guide_corpus(root=c6)
+                ag.load_kb33_audio_guide_corpus(root=c6, require_index=False)
 
             # 7. Per-city sha256 tampering inside index.v1.json fails closed even if corpus_sha256 left intact
             c7 = _fresh_copy()
@@ -797,6 +870,22 @@ class TestB113EAudioGuide(unittest.TestCase):
             idx7_path.write_text(json.dumps(idx7), encoding='utf-8')
             with self.assertRaises(ag.AudioGuideError):
                 ag.load_kb33_audio_guide_corpus(root=c7)
+
+            # 8. P0-1 validator blocks internal engineering codes (ADR-0018 / B113 / KB33 / 合规红线) in traveler text
+            import importlib.util
+            spec = importlib.util.spec_from_file_location('validate_audio_guides', src_root / 'validate_audio_guides.py')
+            assert spec is not None and spec.loader is not None
+            val_mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(val_mod)
+            val_errors: list[str] = []
+            val_mod.scan_redlines_recursive(
+                {'ticket_notice_en': 'ADR-0018 official-only B113-E venue', 'pack_id': 'kb33-audio-guide-beijing'},
+                'test.json',
+                val_errors,
+                check_internal_codes=True,
+            )
+            self.assertEqual(len(val_errors), 1)
+            self.assertIn('internal engineering code', val_errors[0])
 
 
 if __name__ == '__main__':

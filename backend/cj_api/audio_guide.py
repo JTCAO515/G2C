@@ -33,6 +33,7 @@ import math
 import os
 from pathlib import Path
 import re
+import stat
 from types import MappingProxyType
 from typing import Any, Iterable, Literal, Mapping
 import unicodedata
@@ -2646,25 +2647,67 @@ class KB33AudioGuideCorpus:
     geofence_stops: tuple[AudioGuideStop, ...]
 
 
-def _load_json_no_duplicates(path: Path) -> dict[str, Any]:
+def _load_json_no_duplicates_bytes(raw_bytes: bytes, source_name: str) -> dict[str, Any]:
     def _pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
         out: dict[str, Any] = {}
         for k, v in pairs:
             if k in out:
-                raise AudioGuideError(f'duplicate_json_key: {k!r} in {path.name}')
+                raise AudioGuideError(f'duplicate_json_key: {k!r} in {source_name}')
             out[k] = v
         return out
 
     try:
-        raw = path.read_text(encoding='utf-8')
-        doc = json.loads(raw, object_pairs_hook=_pairs)
+        raw_text = raw_bytes.decode('utf-8')
+        doc = json.loads(raw_text, object_pairs_hook=_pairs)
     except AudioGuideError:
         raise
     except Exception as exc:
-        raise AudioGuideError(f'kb33_json_load_failed: {path.name}: {exc}') from exc
+        raise AudioGuideError(f'kb33_json_load_failed: {source_name}: {exc}') from exc
     if not isinstance(doc, dict):
-        raise AudioGuideError(f'kb33_json_root_must_be_object: {path.name}')
+        raise AudioGuideError(f'kb33_json_root_must_be_object: {source_name}')
     return doc
+
+
+def _read_regular_kb33_file_bytes(root: Path, resolved_root: Path, filename: str) -> bytes:
+    """Read a regular file strictly inside `root` in a single atomic pass, rejecting symlinks & escapes."""
+    if '/' in filename or '\\' in filename or '..' in filename:
+        raise AudioGuideError(f'kb33_invalid_filename: {filename!r}')
+    candidate = root / filename
+    if candidate.is_symlink():
+        raise AudioGuideError(f'kb33_symlink_not_allowed: {filename}')
+    resolved = candidate.resolve()
+    if not resolved.is_relative_to(resolved_root):
+        raise AudioGuideError(f'kb33_path_traversal_blocked: {filename}')
+    if not candidate.exists():
+        raise AudioGuideError(f'kb33_missing_file: {filename}')
+    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0)
+    try:
+        fd = os.open(candidate, flags)
+    except OSError as exc:
+        raise AudioGuideError(f'kb33_file_open_rejected: {filename}: {exc}') from exc
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode):
+            raise AudioGuideError(f'kb33_non_regular_file_rejected: {filename}')
+        with os.fdopen(fd, 'rb', closefd=False) as fh:
+            return fh.read()
+    finally:
+        os.close(fd)
+
+
+def _validate_city_param(city: Any) -> AudioGuideCity:
+    if not isinstance(city, str) or not city.strip():
+        raise AudioGuideError(f'unsupported_audio_guide_city: {city!r}')
+    norm_city = city.strip().lower()
+    if norm_city not in AUDIO_GUIDE_CITY_ADCODES:
+        raise AudioGuideError(f'unsupported_audio_guide_city: {city!r}')
+    return norm_city  # type: ignore[return-value]
+
+
+def _validate_tour_id_param(tour_id: Any) -> str:
+    if not isinstance(tour_id, str) or not tour_id.strip():
+        raise AudioGuideError(f'unknown_kb33_audio_tour: {tour_id!r}')
+    return tour_id.strip()
 
 
 def _freeze_kb33_value(value: Any) -> Any:
@@ -2691,15 +2734,14 @@ def _validate_kb33_text_compliance(obj: Any) -> None:
         assert_no_ios_audio_steering('ios_native', blob)
 
 
-def _parse_kb33_city_pack(path: Path, expected_city: AudioGuideCity) -> KB33CityPack:
-    raw_bytes = path.read_bytes()
+def _parse_kb33_city_pack(raw_bytes: bytes, source_name: str, expected_city: AudioGuideCity) -> KB33CityPack:
     sha256 = hashlib.sha256(raw_bytes).hexdigest()
-    doc = _load_json_no_duplicates(path)
+    doc = _load_json_no_duplicates_bytes(raw_bytes, source_name)
 
     if doc.get('version') != 1 or doc.get('schema_version') != KB33_AUDIO_GUIDE_SCHEMA_VERSION or doc.get('domain') != 'audio_guides':
-        raise AudioGuideError(f'kb33_invalid_pack_header: {path.name}')
+        raise AudioGuideError(f'kb33_invalid_pack_header: {source_name}')
     if doc.get('city') != expected_city:
-        raise AudioGuideError(f'kb33_city_mismatch: {path.name}')
+        raise AudioGuideError(f'kb33_city_mismatch: {source_name}')
 
     comp = doc.get('compliance')
     if (
@@ -2709,14 +2751,14 @@ def _parse_kb33_city_pack(path: Path, expected_city: AudioGuideCity) -> KB33City
         or comp.get('ticket_included') is not False
         or comp.get('medical_claims') is not False
     ):
-        raise AudioGuideComplianceError(f'kb33_compliance_block_violation: {path.name}')
+        raise AudioGuideComplianceError(f'kb33_compliance_block_violation: {source_name}')
 
     _validate_kb33_text_compliance(doc)
 
     raw_tours = doc.get('tours')
     raw_entries = doc.get('entries')
     if not isinstance(raw_tours, list) or not raw_tours or not isinstance(raw_entries, list) or not raw_entries:
-        raise AudioGuideError(f'kb33_missing_tours_or_entries: {path.name}')
+        raise AudioGuideError(f'kb33_missing_tours_or_entries: {source_name}')
 
     waypoints_by_tour: dict[str, list[KB33Waypoint]] = {}
     seen_wp_ids: set[str] = set()
@@ -2724,7 +2766,7 @@ def _parse_kb33_city_pack(path: Path, expected_city: AudioGuideCity) -> KB33City
 
     for entry in raw_entries:
         if not isinstance(entry, Mapping):
-            raise AudioGuideError(f'kb33_invalid_waypoint_object: {path.name}')
+            raise AudioGuideError(f'kb33_invalid_waypoint_object: {source_name}')
         wp_id = entry.get('waypoint_id')
         tour_id = entry.get('tour_id')
         if not isinstance(wp_id, str) or not _KB33_WAYPOINT_ID_RE.fullmatch(wp_id) or wp_id in seen_wp_ids:
@@ -2839,7 +2881,7 @@ def _parse_kb33_city_pack(path: Path, expected_city: AudioGuideCity) -> KB33City
     seen_tour_ids: set[str] = set()
     for t in raw_tours:
         if not isinstance(t, Mapping):
-            raise AudioGuideError(f'kb33_invalid_tour_object: {path.name}')
+            raise AudioGuideError(f'kb33_invalid_tour_object: {source_name}')
         tid = t.get('tour_id')
         if not isinstance(tid, str) or not _KB33_TOUR_ID_RE.fullmatch(tid) or tid in seen_tour_ids:
             raise AudioGuideError(f'kb33_invalid_or_duplicate_tour_id: {tid!r}')
@@ -2924,7 +2966,7 @@ def _parse_kb33_city_pack(path: Path, expected_city: AudioGuideCity) -> KB33City
         ))
 
     if set(waypoints_by_tour.keys()) != seen_tour_ids:
-        raise AudioGuideError(f'kb33_orphan_waypoints_in_pack: {path.name}')
+        raise AudioGuideError(f'kb33_orphan_waypoints_in_pack: {source_name}')
 
     return KB33CityPack(
         pack_id=str(doc.get('pack_id', '')),
@@ -2941,10 +2983,11 @@ def _parse_kb33_city_pack(path: Path, expected_city: AudioGuideCity) -> KB33City
     )
 
 
-@lru_cache(maxsize=8)
-def _load_kb33_corpus_cached(resolved_root_str: str) -> KB33AudioGuideCorpus:
-    root = Path(resolved_root_str)
-    if not root.is_dir():
+def _load_kb33_corpus_uncached(root: Path, *, require_index: bool = True) -> KB33AudioGuideCorpus:
+    if root.is_symlink():
+        raise AudioGuideError(f'kb33_symlink_not_allowed: {root}')
+    resolved_root = root.resolve()
+    if not resolved_root.is_dir():
         raise AudioGuideError(f'kb33_audio_guides_root_not_found: {root}')
 
     city_packs: dict[str, KB33CityPack] = {}
@@ -2954,10 +2997,9 @@ def _load_kb33_corpus_cached(resolved_root_str: str) -> KB33AudioGuideCorpus:
     geofence_stops: list[AudioGuideStop] = []
 
     for city in AUDIO_GUIDE_CITIES:
-        pack_path = root / f'{city}-audio-guide.v1.json'
-        if not pack_path.is_file():
-            raise AudioGuideError(f'kb33_missing_city_pack: {pack_path.name}')
-        pack = _parse_kb33_city_pack(pack_path, city)
+        filename = f'{city}-audio-guide.v1.json'
+        raw_bytes = _read_regular_kb33_file_bytes(root, resolved_root, filename)
+        pack = _parse_kb33_city_pack(raw_bytes, filename, city)
         city_packs[city] = pack
         for tour in pack.tours:
             if tour.tour_id in tours_by_id:
@@ -2979,10 +3021,13 @@ def _load_kb33_corpus_cached(resolved_root_str: str) -> KB33AudioGuideCorpus:
         ).encode('utf-8')
     ).hexdigest()
 
-    # Fail-closed integrity check against index.v1.json when present.
-    index_path = root / 'index.v1.json'
-    if index_path.is_file():
-        idx_doc = _load_json_no_duplicates(index_path)
+    # Fail-closed integrity check against index.v1.json (mandatory by default; always validated if present).
+    index_candidate = root / 'index.v1.json'
+    if index_candidate.is_symlink():
+        raise AudioGuideError('kb33_symlink_not_allowed: index.v1.json')
+    if index_candidate.exists():
+        idx_bytes = _read_regular_kb33_file_bytes(root, resolved_root, 'index.v1.json')
+        idx_doc = _load_json_no_duplicates_bytes(idx_bytes, 'index.v1.json')
         if idx_doc.get('corpus_sha256') != corpus_sha256:
             raise AudioGuideError('kb33_index_corpus_sha256_mismatch')
         if idx_doc.get('total_tours') != len(all_tours) or idx_doc.get('total_waypoints') != len(waypoints_by_id):
@@ -3000,9 +3045,11 @@ def _load_kb33_corpus_cached(resolved_root_str: str) -> KB33AudioGuideCorpus:
                 or rec.get('waypoints') != len(city_packs[city].waypoints)
             ):
                 raise AudioGuideError(f'kb33_index_city_entry_mismatch: {city}')
+    elif require_index:
+        raise AudioGuideError('kb33_missing_index_manifest')
 
     return KB33AudioGuideCorpus(
-        root=root,
+        root=resolved_root,
         corpus_sha256=corpus_sha256,
         checked_on=city_packs['beijing'].checked_on,
         expires_on=city_packs['beijing'].expires_on,
@@ -3014,10 +3061,31 @@ def _load_kb33_corpus_cached(resolved_root_str: str) -> KB33AudioGuideCorpus:
     )
 
 
-def load_kb33_audio_guide_corpus(*, root: Path | None = None) -> KB33AudioGuideCorpus:
-    """Load and verify the frozen `#KB33` Beijing/Shanghai/Xi'an audio guide corpus (zero network, fail-closed)."""
-    target = (DEFAULT_KB33_AUDIO_GUIDES_ROOT if root is None else Path(root)).resolve()
-    return _load_kb33_corpus_cached(str(target))
+@lru_cache(maxsize=1)
+def _load_default_kb33_corpus_cached() -> KB33AudioGuideCorpus:
+    """Process-level cache strictly scoped to the trusted default production corpus root."""
+    return _load_kb33_corpus_uncached(DEFAULT_KB33_AUDIO_GUIDES_ROOT, require_index=True)
+
+
+def load_kb33_audio_guide_corpus(
+    *,
+    root: Path | None = None,
+    require_index: bool = True,
+) -> KB33AudioGuideCorpus:
+    """Load and verify the frozen `#KB33` Beijing/Shanghai/Xi'an audio guide corpus (zero network, fail-closed).
+
+    Only the default trusted production root uses the process-level cache; any custom `root` bypasses
+    the global cache to prevent cache poisoning or eviction.
+    """
+    req_idx = _validate_bool_flag(require_index, 'require_index')
+    if root is None and req_idx:
+        return _load_default_kb33_corpus_cached()
+    target = DEFAULT_KB33_AUDIO_GUIDES_ROOT if root is None else Path(root)
+    if target.is_symlink():
+        raise AudioGuideError(f'kb33_symlink_not_allowed: {target}')
+    if req_idx and target.resolve() == DEFAULT_KB33_AUDIO_GUIDES_ROOT.resolve():
+        return _load_default_kb33_corpus_cached()
+    return _load_kb33_corpus_uncached(target, require_index=req_idx)
 
 
 def _resolve_kb33_script_locale(ui_locale: str) -> tuple[Literal['en', 'zh'], bool]:
@@ -3082,9 +3150,9 @@ def _serialize_kb33_waypoint(
         'walking_cue_zh': wp.walking_cue_zh,
         'script': (wp.script_zh if is_zh else wp.script_en) if accessible else None,
         'bilingual_scripts': {'en': wp.script_en, 'zh': wp.script_zh} if accessible else None,
-        'insider_fact_or_story_en': wp.insider_fact_or_story_en,
-        'family_kid_hook_en': wp.family_kid_hook_en,
-        'photo_spot_tip_en': wp.photo_spot_tip_en,
+        'insider_fact_or_story_en': wp.insider_fact_or_story_en if accessible else None,
+        'family_kid_hook_en': wp.family_kid_hook_en if accessible else None,
+        'photo_spot_tip_en': wp.photo_spot_tip_en if accessible else None,
         'applicability': _thaw_kb33_value(wp.applicability),
         'official_sources': list(wp.official_sources),
         'sources': [
@@ -3203,9 +3271,7 @@ def list_kb33_audio_tours(
     ui_loc = normalize_audio_guide_locale(locale)
 
     if city is not None:
-        norm_city = city.strip().lower()
-        if norm_city not in AUDIO_GUIDE_CITY_ADCODES:
-            raise AudioGuideError(f'unsupported_audio_guide_city: {city!r}')
+        norm_city = _validate_city_param(city)
         selected = corpus.city_packs[norm_city].tours
     else:
         selected = corpus.tours
@@ -3235,8 +3301,9 @@ def get_kb33_audio_tour(
     unlocked = _validate_bool_flag(is_unlocked, 'is_unlocked')
     if enforce_switch:
         require_audio_guide_enabled(env)
+    norm_tour_id = _validate_tour_id_param(tour_id)
     corpus = load_kb33_audio_guide_corpus(root=root)
-    tour = corpus.tours_by_id.get((tour_id or '').strip())
+    tour = corpus.tours_by_id.get(norm_tour_id)
     if tour is None:
         raise AudioGuideError(f'unknown_kb33_audio_tour: {tour_id!r}')
     ui_loc = normalize_audio_guide_locale(locale)
@@ -3256,16 +3323,17 @@ def get_kb33_geofence_stops(
     root: Path | None = None,
 ) -> tuple[AudioGuideStop, ...]:
     """Return immutable tuple of geofence-enabled `#KB33` waypoints projected to GCJ-02 (41 across BJ/SH/XA)."""
+    norm_city = _validate_city_param(city) if city is not None else None
+    norm_tour_id = _validate_tour_id_param(tour_id) if tour_id is not None else None
     corpus = load_kb33_audio_guide_corpus(root=root)
-    if tour_id is not None:
-        tour = corpus.tours_by_id.get((tour_id or '').strip())
+    if norm_tour_id is not None:
+        tour = corpus.tours_by_id.get(norm_tour_id)
         if tour is None:
             raise AudioGuideError(f'unknown_kb33_audio_tour: {tour_id!r}')
+        if norm_city is not None and tour.city != norm_city:
+            raise AudioGuideError(f'kb33_city_tour_conflict: city={norm_city!r} tour_id={tour.tour_id!r}')
         return tuple(stop for wp in tour.waypoints if (stop := wp.to_geofence_stop()) is not None)
-    if city is not None:
-        norm_city = city.strip().lower()
-        if norm_city not in AUDIO_GUIDE_CITY_ADCODES:
-            raise AudioGuideError(f'unsupported_audio_guide_city: {city!r}')
+    if norm_city is not None:
         return tuple(
             stop
             for wp in corpus.city_packs[norm_city].waypoints
@@ -3289,11 +3357,7 @@ def build_audio_guide_offline_pack(
     with_flagship = _validate_bool_flag(include_flagship_packs, 'include_flagship_packs')
     if enforce_switch:
         require_audio_guide_enabled(env)
-    if not isinstance(city, str) or not city.strip():
-        raise AudioGuideError(f'unsupported_audio_guide_city: {city!r}')
-    norm_city = city.strip().lower()
-    if norm_city not in AUDIO_GUIDE_CITY_ADCODES:
-        raise AudioGuideError(f'unsupported_audio_guide_city: {city!r}')
+    norm_city = _validate_city_param(city)
 
     ui_loc = normalize_audio_guide_locale(locale)
     script_loc, is_script_fallback = _resolve_kb33_script_locale(ui_loc)

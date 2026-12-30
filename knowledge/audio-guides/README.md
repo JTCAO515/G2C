@@ -9,7 +9,7 @@ Verified, ADR-0018 compliant museum-grade bilingual (`en` + `zh`) GPS audio guid
 | `beijing-audio-guide.v1.json` | 5 | 40 | 76.4 min (4,586s) | 18 / 40 | 2 (Forbidden City, National Museum) |
 | `shanghai-audio-guide.v1.json` | 3 | 25 | 45.6 min (2,738s) | 13 / 25 | 0 |
 | `xian-audio-guide.v1.json` | 3 | 25 | 45.0 min (2,700s) | 10 / 25 | 1 (Terracotta Warriors & Lishan Garden) |
-| **Total** | **11** | **90** | **167.0 min (10,024s)** | **41 / 90** | **3** |
+| **Total** | **11** | **90** | **167.1 min (10,024s)** | **41 / 90** | **3** |
 
 ## Compliance & Provenance Guarantees
 

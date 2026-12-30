@@ -30,8 +30,8 @@
     "ticket_included": false,
     "medical_claims": false,
     "coordinate_policy": "WGS-84 coordinates are sourced exclusively from verified Wikidata CC0-1.0 records; sub-waypoints without a distinct verified Wikidata QID are explicitly set to null (zero proprietary Amap or Baidu coordinates).",
-    "commercial_disclosure_en": "Strict ADR-0018 commercial neutrality: zero third-party partner or commission links, and admission tickets are NOT included in this audio guide. Official-only venues (The Palace Museum and National Museum of China) require direct official real-name booking with zero third-party agency markup.",
-    "commercial_disclosure_zh": "严格遵守 ADR-0018 商业中立原则：无任何第三方合作或分销链接，本语音导览亦不包含任何景点门票。故宫博物院与中国国家博物馆实行官方独家实名预约制，严禁任何第三方加价代约。"
+    "commercial_disclosure_en": "Strict commercial neutrality: zero third-party partner or commission links, and admission tickets are NOT included in this audio guide. Official-only venues (The Palace Museum and National Museum of China) require direct official real-name booking with zero third-party agency markup.",
+    "commercial_disclosure_zh": "严格遵守商业中立原则：无任何第三方合作或分销链接，本语音导览亦不包含任何景点门票。故宫博物院与中国国家博物馆实行官方独家实名预约制，严禁任何第三方加价代约。"
   },
   "tours": [
     {

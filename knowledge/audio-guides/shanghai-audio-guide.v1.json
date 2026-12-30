@@ -30,8 +30,8 @@
     "ticket_included": false,
     "medical_claims": false,
     "coordinate_policy": "WGS-84 coordinates sourced exclusively from verified Wikidata CC0-1.0 entities (wikidata:Q<id>); sub-waypoints without a distinct verified QID are explicitly null with zero Amap/Baidu coordinate scraping.",
-    "commercial_disclosure_en": "Independent self-guided GPS audio guide authored for Go2China (B113-E). No venue admission tickets are included, and zero third-party partner or commission links appear anywhere in this pack (ADR-0018 compliant). Ticketed attractions such as Yu Garden and City God Temple require separate purchase via official venue channels.",
-    "commercial_disclosure_zh": "本内容为 Go2China（B113-E）独立制作的 GPS 深度城市语音导览，不含任何景点门票，且严格遵守 ADR-0018 合规红线，零合作返佣链接与代理购票外链。豫园、上海城隍庙等收费场馆门票须经由官方渠道另行购买。"
+    "commercial_disclosure_en": "Independent self-guided GPS audio guide authored for Go2China. No venue admission tickets are included, and zero third-party partner or commission links appear anywhere in this pack. Ticketed attractions such as Yu Garden and City God Temple require separate purchase via official venue channels.",
+    "commercial_disclosure_zh": "本内容为 Go2China 独立制作的 GPS 深度城市语音导览，不含任何景点门票，零合作返佣链接与代理购票外链。豫园、上海城隍庙等收费场馆门票须经由官方渠道另行购买。"
   },
   "tours": [
     {

@@ -861,6 +861,95 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
         let wikiURL = try #require(URL(string: "https://en.wikipedia.org/wiki/Forbidden_City"))
         #expect(!LioAudioGuideCompliance.isOfficialSourceURLCompliant(wikiURL))
 
+        // P2: Cross-catalog selectStop and play(stop:in:language:) sync catalogMode automatically.
+        engine.selectCatalogMode(.flagship)
+        #expect(engine.catalogMode == .flagship)
+        engine.selectStop("wp_bj_fc_01")
+        #expect(engine.catalogMode == .deepTours)
+        #expect(engine.activePack.id == "tour_bj_forbidden_city")
+
+        let flagshipGugong = try #require(LioAudioGuideData.pack(id: "beijing.palace-museum"))
+        #expect(engine.play(stop: flagshipGugong.stops[0], in: flagshipGugong, language: .english))
+        #expect(engine.catalogMode == .flagship)
+        #expect(engine.activePack.id == "beijing.palace-museum")
+
         engine.tearDownLiveResources()
+    }
+
+    @MainActor
+    @Test func kb33R1DeferredAsyncHydrationAndZeroInternalCodesInTravelerCopyHold() async throws {
+        // P0-1: Zero internal engineering codes in traveler-facing copy of bundled #KB33 tours.
+        let internalCodeRegex = try NSRegularExpression(
+            pattern: #"(?:ADR-\d+|B113(?:-E)?|KB\d+|合规红线|\(G2C\))"#,
+            options: [.caseInsensitive]
+        )
+        for tour in LioAudioGuideData.deepTours {
+            for field in [
+                tour.titleEN, tour.titleZH, tour.subtitleEN, tour.subtitleZH,
+                tour.ticketNoticeEN, tour.ticketNoticeZH,
+                tour.startPointEN, tour.startPointZH, tour.endPointEN, tour.endPointZH,
+            ] {
+                #expect(
+                    internalCodeRegex.firstMatch(in: field, range: NSRange(field.startIndex..., in: field)) == nil,
+                    "Internal code leaked in \(tour.id): \(field)"
+                )
+            }
+            for wp in tour.waypoints {
+                for field in [
+                    wp.titleEN, wp.titleZH, wp.summaryEN, wp.summaryZH,
+                    wp.walkingCueEN, wp.walkingCueZH, wp.scriptEN, wp.scriptZH,
+                    wp.insiderFactOrStoryEN, wp.familyKidHookEN, wp.photoSpotTipEN,
+                ] {
+                    #expect(
+                        internalCodeRegex.firstMatch(in: field, range: NSRange(field.startIndex..., in: field)) == nil,
+                        "Internal code leaked in \(wp.id): \(field)"
+                    )
+                }
+            }
+        }
+
+        // P1-1: Deferred engine initializes on @MainActor without synchronously decoding 503 KB JSON, then hydrates off-main.
+        let deferredEngine = LioAudioGuideEngine(
+            loadDeepToursSynchronously: false,
+            speechDriver: MockAudioGuideSpeechDriver()
+        )
+        #expect(deferredEngine.packs.count == 6)
+        #expect(deferredEngine.deepTourPacks.isEmpty)
+        await deferredEngine.loadBundledDeepToursIfNeeded()
+        #expect(deferredEngine.deepTourPacks.count == 11)
+
+        // Calling hydrate a second time is an idempotent no-op.
+        await deferredEngine.loadBundledDeepToursIfNeeded()
+        #expect(deferredEngine.deepTourPacks.count == 11)
+
+        // Structural check: LioAudioGuideView uses deferred init + .task background hydration.
+        let viewSrc = try String(contentsOf: Self.audioGuideSourcesDir.appendingPathComponent("LioAudioGuideView.swift"), encoding: .utf8)
+        #expect(viewSrc.contains("loadDeepToursSynchronously: false"))
+        #expect(viewSrc.contains("await engine.loadBundledDeepToursIfNeeded()"))
+
+        // Injected tainted deepTourPacks are still rejected fail-closed!
+        let base = try #require(LioAudioGuideData.deepTourPacks.first)
+        let taintedDeep = LioAudioGuidePack(
+            id: "tainted.deep",
+            bookingRuleID: base.bookingRuleID,
+            placeID: base.placeID,
+            city: base.city,
+            title: LioAudioGuideCopy.bilingualMaster(en: "Buy on web at go2china.space/checkout", zh: "官网直充免苹果税"),
+            subtitle: base.subtitle,
+            venueName: base.venueName,
+            officialOnly: true,
+            partnerLinks: false,
+            includesTicket: false,
+            officialTicketURL: base.officialTicketURL,
+            officialChannelName: base.officialChannelName,
+            officialBookingNote: base.officialBookingNote,
+            stops: base.stops,
+            kind: .deepTour
+        )
+        let filteredEngine = LioAudioGuideEngine(
+            deepTourPacks: [taintedDeep],
+            speechDriver: MockAudioGuideSpeechDriver()
+        )
+        #expect(filteredEngine.deepTourPacks.isEmpty)
     }
 }

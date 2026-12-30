@@ -282,7 +282,7 @@
         "summary_zh": { "type": "string", "minLength": 15 },
         "summary_en": { "type": "string", "minLength": 30 },
         "coordinates": { "$ref": "#/$defs/coordinates" },
-        "trigger_radius_m": { "type": "integer", "minimum": 15, "maximum": 120 },
+        "trigger_radius_m": { "type": "integer", "minimum": 20, "maximum": 120 },
         "estimated_listen_sec": { "type": "integer", "minimum": 90, "maximum": 180 },
         "walking_cue_zh": { "type": "string", "minLength": 15 },
         "walking_cue_en": { "type": "string", "minLength": 35 },

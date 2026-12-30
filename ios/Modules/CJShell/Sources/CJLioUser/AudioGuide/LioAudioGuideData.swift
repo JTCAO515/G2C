@@ -1426,6 +1426,9 @@ public enum LioAudioGuideData {
         return nil
     }
 
+    /// Built-in 6 flagship packs verified once per process (eliminates repeated engine-init full-text scans).
+    public static let verifiedFlagshipPacks: [LioAudioGuidePack] = packs.filter(LioAudioGuideCompliance.isPackCompliant)
+
     public static var allGeofencedStops: [LioAudioGuideStop] {
         packs.flatMap(\.geofencedStops)
     }
@@ -1453,10 +1456,12 @@ public enum LioAudioGuideData {
         cachedBundledTourCatalog?.corpusSHA256
     }
 
-    /// Compliance-filtered `#KB33` deep tours loaded once from `LioAudioGuideTours.v1.json` (fail-closed).
-    public static let deepTours: [LioAudioGuideTourPack] = {
-        guard let catalog = cachedBundledTourCatalog else { return [] }
-        return catalog.cities.flatMap { bundle -> [LioAudioGuideTourPack] in
+    /// Single-pass compliance validation & bridging for bundled `#KB33` tours (zero duplicate full-corpus scans).
+    private static let cachedValidatedDeepTourBundle: (tours: [LioAudioGuideTourPack], packs: [LioAudioGuidePack]) = {
+        guard let catalog = cachedBundledTourCatalog else { return ([], []) }
+        var validatedTours: [LioAudioGuideTourPack] = []
+        var bridgedPacks: [LioAudioGuidePack] = []
+        for bundle in catalog.cities {
             guard bundle.compliance.adr0018Compliant,
                   !bundle.compliance.partnerLinks,
                   !bundle.compliance.ticketIncluded,
@@ -1465,20 +1470,38 @@ public enum LioAudioGuideData {
                   !LioAudioGuideCompliance.containsForbiddenTicketOrOTA(bundle.compliance.commercialDisclosureZH),
                   !LioAudioGuideCompliance.containsForbiddenSteering(bundle.compliance.commercialDisclosureEN),
                   !LioAudioGuideCompliance.containsForbiddenSteering(bundle.compliance.commercialDisclosureZH) else {
-                return []
+                continue
             }
-            return bundle.tours.filter(LioAudioGuideCompliance.isTourPackCompliant)
+            for tour in bundle.tours where LioAudioGuideCompliance.isTourPackCompliant(tour) {
+                if let bridged = tour.toAudioGuidePack() {
+                    validatedTours.append(tour)
+                    bridgedPacks.append(bridged)
+                }
+            }
         }
+        return (validatedTours, bridgedPacks)
     }()
+
+    /// Compliance-filtered `#KB33` deep tours loaded once from `LioAudioGuideTours.v1.json` (fail-closed).
+    public static var deepTours: [LioAudioGuideTourPack] {
+        cachedValidatedDeepTourBundle.tours
+    }
 
     public static func deepTours(for city: LioAudioGuideCity) -> [LioAudioGuideTourPack] {
         deepTours.filter { $0.city == city }
     }
 
-    /// Curated `#KB33` deep tours bridged into `LioAudioGuidePack` instances for unified playback & geofencing.
-    public static let deepTourPacks: [LioAudioGuidePack] = deepTours
-        .compactMap { $0.toAudioGuidePack() }
-        .filter(LioAudioGuideCompliance.isPackCompliant)
+    /// Curated `#KB33` deep tours bridged into `LioAudioGuidePack` instances (validated once in `cachedValidatedDeepTourBundle`).
+    public static var deepTourPacks: [LioAudioGuidePack] {
+        cachedValidatedDeepTourBundle.packs
+    }
+
+    /// Background off-main-thread loader for `LioAudioGuideTours.v1.json` so `@MainActor` UI stays responsive.
+    public static func loadBundledDeepTourPacksAsync() async -> [LioAudioGuidePack] {
+        await Task.detached(priority: .utility) {
+            Self.deepTourPacks
+        }.value
+    }
 
     public static func deepTourPacks(for city: LioAudioGuideCity) -> [LioAudioGuidePack] {
         deepTourPacks.filter { $0.city == city }

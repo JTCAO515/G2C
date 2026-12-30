@@ -615,11 +615,59 @@ public enum LioAudioGuideCompliance {
         "號": "号",
     ]
 
+    private static func asciiNormalizedForms(_ raw: String) -> (base: String, folded: String, compact: String) {
+        let bytes = Array(raw.utf8)
+        var baseBytes: [UInt8] = []
+        var foldedBytes: [UInt8] = []
+        var compactBytes: [UInt8] = []
+        baseBytes.reserveCapacity(bytes.count)
+        foldedBytes.reserveCapacity(bytes.count)
+        compactBytes.reserveCapacity(bytes.count)
+        var lastWasFoldSep = true
+
+        for rawByte in bytes {
+            var b = rawByte
+            if b >= 0x41 && b <= 0x5A { // 'A'...'Z' -> lowercase
+                b += 32
+            } else if b == 0x60 { // '`' -> '\''
+                b = 0x27
+            }
+            baseBytes.append(b)
+
+            let isCompactStrip = (b == 0x20 || b == 0x09 || b == 0x0A || b == 0x0D || b == 0x0B || b == 0x0C || b == 0x2D || b == 0x5F)
+            let isFoldSep = isCompactStrip || b == 0x2F || b == 0x2B || b == 0x2E // '/', '+', '.'
+            if isFoldSep {
+                if !lastWasFoldSep {
+                    foldedBytes.append(0x20)
+                    lastWasFoldSep = true
+                }
+            } else {
+                foldedBytes.append(b)
+                lastWasFoldSep = false
+            }
+            if !isCompactStrip {
+                compactBytes.append(b)
+            }
+        }
+        while foldedBytes.last == 0x20 {
+            foldedBytes.removeLast()
+        }
+        return (
+            String(decoding: baseBytes, as: UTF8.self),
+            String(decoding: foldedBytes, as: UTF8.self),
+            String(decoding: compactBytes, as: UTF8.self)
+        )
+    }
+
     private static func stripCfAndCanonicalize(_ raw: String) -> String {
-        let strippedScalars = raw.unicodeScalars.filter { $0.properties.generalCategory != .format }
-        let nfkc = String(String.UnicodeScalarView(strippedScalars)).precomposedStringWithCompatibilityMapping
+        let hasFormat = raw.unicodeScalars.contains { $0.properties.generalCategory == .format }
+        let baseStr = hasFormat
+            ? String(String.UnicodeScalarView(raw.unicodeScalars.filter { $0.properties.generalCategory != .format }))
+            : raw
+        let nfkc = baseStr.precomposedStringWithCompatibilityMapping
         var mappedStr = String()
         mappedStr.reserveCapacity(nfkc.count)
+        var needsDiacriticStrip = false
         for ch in nfkc {
             if let mapped = tradToSimpMap[ch] {
                 mappedStr.append(mapped)
@@ -627,8 +675,17 @@ public enum LioAudioGuideCompliance {
                 mappedStr.append("'")
             } else {
                 mappedStr.append(ch)
+                if !needsDiacriticStrip {
+                    for s in ch.unicodeScalars {
+                        if (s.value >= 0x00C0 && s.value < 0x2E80) || s.properties.generalCategory == .nonspacingMark {
+                            needsDiacriticStrip = true
+                            break
+                        }
+                    }
+                }
             }
         }
+        guard needsDiacriticStrip else { return mappedStr }
         let decomposed = mappedStr.decomposedStringWithCompatibilityMapping
         let withoutMn = decomposed.unicodeScalars.filter { $0.properties.generalCategory != .nonspacingMark }
         return String(String.UnicodeScalarView(withoutMn)).precomposedStringWithCompatibilityMapping
@@ -684,9 +741,26 @@ public enum LioAudioGuideCompliance {
     }
 
     private static func normalizedForms(_ raw: String) -> (base: String, folded: String, compact: String)? {
+        // Fast path for pure ASCII strings (covers English prose & URLs with zero CFString NFKC/NFKD overhead).
+        if raw.utf8.allSatisfy({ $0 < 0x80 }) {
+            guard let decoded = decodeToFixedPoint(raw) else { return nil }
+            if decoded.utf8.allSatisfy({ $0 < 0x80 }) {
+                return asciiNormalizedForms(decoded)
+            }
+            let canonical = stripCfAndCanonicalize(decoded)
+            let base = canonical.lowercased()
+            let fullRange = NSRange(base.startIndex..., in: base)
+            let folded = separatorFoldRegex.stringByReplacingMatches(in: base, range: fullRange, withTemplate: " ")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let compact = compactStripRegex.stringByReplacingMatches(in: base, range: fullRange, withTemplate: "")
+            return (base, folded, compact)
+        }
         let firstPass = stripCfAndCanonicalize(raw)
         guard let decoded = decodeToFixedPoint(firstPass) else { return nil }
         let canonical = (decoded == firstPass) ? firstPass : stripCfAndCanonicalize(decoded)
+        if canonical.utf8.allSatisfy({ $0 < 0x80 }) {
+            return asciiNormalizedForms(canonical)
+        }
         let base = canonical.lowercased()
         let fullRange = NSRange(base.startIndex..., in: base)
         let folded = separatorFoldRegex.stringByReplacingMatches(in: base, range: fullRange, withTemplate: " ")
@@ -712,13 +786,15 @@ public enum LioAudioGuideCompliance {
                 return true
             }
         }
-        let baseRange = NSRange(forms.base.startIndex..., in: forms.base)
-        if affirmativeTicketZHRegex.firstMatch(in: forms.base, range: baseRange) != nil {
-            return true
-        }
-        let compactRange = NSRange(forms.compact.startIndex..., in: forms.compact)
-        if affirmativeTicketZHRegex.firstMatch(in: forms.compact, range: compactRange) != nil {
-            return true
+        if forms.base.contains("票") {
+            let baseRange = NSRange(forms.base.startIndex..., in: forms.base)
+            if affirmativeTicketZHRegex.firstMatch(in: forms.base, range: baseRange) != nil {
+                return true
+            }
+            let compactRange = NSRange(forms.compact.startIndex..., in: forms.compact)
+            if affirmativeTicketZHRegex.firstMatch(in: forms.compact, range: compactRange) != nil {
+                return true
+            }
         }
         return false
     }
@@ -744,13 +820,7 @@ public enum LioAudioGuideCompliance {
         guard let forms = normalizedForms(text) else {
             return true // fail-closed on malformed or excessively nested percent encoding
         }
-        for pattern in normalizedSteeringPatterns {
-            if (!pattern.folded.isEmpty && forms.folded.contains(pattern.folded))
-                || (!pattern.compact.isEmpty && forms.compact.contains(pattern.compact)) {
-                return true
-            }
-        }
-        return false
+        return matchesSteering(in: forms)
     }
 
     public static func containsForbiddenTicketOrOTA(_ text: String) -> Bool {
@@ -758,21 +828,7 @@ public enum LioAudioGuideCompliance {
         guard let forms = normalizedForms(text) else {
             return true // fail-closed on malformed or excessively nested percent encoding
         }
-        for pattern in normalizedTicketOTAPatterns {
-            if (!pattern.folded.isEmpty && forms.folded.contains(pattern.folded))
-                || (!pattern.compact.isEmpty && forms.compact.contains(pattern.compact)) {
-                return true
-            }
-        }
-        let baseRange = NSRange(forms.base.startIndex..., in: forms.base)
-        if affirmativeTicketZHRegex.firstMatch(in: forms.base, range: baseRange) != nil {
-            return true
-        }
-        let compactRange = NSRange(forms.compact.startIndex..., in: forms.compact)
-        if affirmativeTicketZHRegex.firstMatch(in: forms.compact, range: compactRange) != nil {
-            return true
-        }
-        return false
+        return matchesTicketOrOTA(in: forms)
     }
 
     public static func isOfficialTicketURLCompliant(_ url: URL) -> Bool {

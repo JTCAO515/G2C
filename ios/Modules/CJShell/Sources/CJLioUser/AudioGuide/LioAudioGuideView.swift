@@ -47,7 +47,7 @@ private struct LioAudioGuideOwnedHost: View {
 
     init(language: LioLanguage, entitlement: any LioAudioGuideEntitlementProviding) {
         self.language = language
-        _ownedEngine = State(initialValue: LioAudioGuideEngine(entitlement: entitlement))
+        _ownedEngine = State(initialValue: LioAudioGuideEngine(entitlement: entitlement, loadDeepToursSynchronously: false))
     }
 
     var body: some View {
@@ -83,6 +83,9 @@ private struct LioAudioGuideContentView: View {
         .lioHidesTabBar()
         .onAppear {
             engine.updateLanguage(language)
+        }
+        .task {
+            await engine.loadBundledDeepToursIfNeeded()
         }
         .onChange(of: language) { _, next in
             engine.updateLanguage(next)

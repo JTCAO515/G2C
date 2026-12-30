@@ -10,7 +10,7 @@
   "total_audio_sec": 10024,
   "total_audio_min": 167.1,
   "total_wikidata_cc0_coords": 41,
-  "corpus_sha256": "59ac7a60d3229791227025448fa94b3fee34122071146cb92b476a490b842b66",
+  "corpus_sha256": "33d0c691dbd9dd3bcc949b5f00709496076072c1d778472a210fdd86ed548797",
   "compliance": {
     "adr_0018_compliant": true,
     "partner_links": false,
@@ -26,7 +26,7 @@
       "city_zh": "北京",
       "pack_id": "kb33-audio-guide-beijing",
       "file": "beijing-audio-guide.v1.json",
-      "sha256": "be582ce54e1cf31e8c89a6ab433443585c2028f683d7e0376fcc4a245f8b39f5",
+      "sha256": "2a8a462878694b4546b975c9ed17fdba7058b80784c069dfd7f5181481c7145e",
       "tours": 5,
       "waypoints": 40,
       "official_only_tours": [
@@ -44,7 +44,7 @@
       "city_zh": "上海",
       "pack_id": "kb33-audio-guide-shanghai",
       "file": "shanghai-audio-guide.v1.json",
-      "sha256": "411e2fe19a7f1213706a27531c073b22e983ac9ead98b6dde7566a32714d8b5b",
+      "sha256": "77924bbb64e199b6fcf9927f04f2ce07ec56e267038df7fef7fd48b43b91e490",
       "tours": 3,
       "waypoints": 25,
       "official_only_tours": [],
@@ -59,7 +59,7 @@
       "city_zh": "西安",
       "pack_id": "kb33-audio-guide-xian",
       "file": "xian-audio-guide.v1.json",
-      "sha256": "3fdeee5ead671164eee49a9cd35492ed6f758bcbc5c5a436df8df99d66faa802",
+      "sha256": "5ecf00c2877657a1bcf2f76a0f5aec2e0983bf99ef72512440207a2d26045d81",
       "tours": 3,
       "waypoints": 25,
       "official_only_tours": [
