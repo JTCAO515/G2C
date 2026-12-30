@@ -35,6 +35,8 @@ import cn.go2china.android.hk.trips.ReminderRouteQueue
 import cn.go2china.android.hk.trips.ReminderTargetType
 import cn.go2china.android.hk.trips.TripFailure
 import cn.go2china.android.hk.trips.TripTimeline
+import cn.go2china.android.i18n.G2CCopy
+import cn.go2china.android.i18n.G2CLocale
 import cn.go2china.android.shell.*
 import com.google.gson.JsonObject
 
@@ -80,12 +82,19 @@ class HongKongActivity : ComponentActivity() {
                 }
                 TravelCanvas()
                 Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
+                    var showLanguagePicker by remember { mutableStateOf(false) }
                     CompositionLocalProvider(
                         LocalReminderRouteSignal provides reminderRouteSignal,
                         LocalAppLinkDestination provides pendingAppLink,
                         LocalConsumeAppLink provides { pendingAppLink = null },
                     ) {
-                        SessionHost(preferences.language, preferences::toggleLanguage)
+                        SessionHost(preferences.language) { showLanguagePicker = true }
+                    }
+                    if (showLanguagePicker) {
+                        LanguagePickerDialog(
+                            prefs = preferences,
+                            locale = G2CLocale.normalize(preferences.language),
+                        ) { showLanguagePicker = false }
                     }
                 }
             }
@@ -155,14 +164,43 @@ internal fun HkShell(
             if (client == null || !client.isCurrent() || appLink == null) return@LaunchedEffect
             consumeAppLink()
             focus.clearFocus()
-            path = when (appLink) {
-                is AppLinkDestination.SharedTrip -> listOf(AppDestination.Trips)
-                is AppLinkDestination.PlanHandoff -> listOf(AppDestination.Lio)
-                is AppLinkDestination.WalletHandoff -> listOf(AppDestination.Me)
-                AppLinkDestination.ChinaReadyStart,
-                is AppLinkDestination.OfficialTicketGuide,
-                is AppLinkDestination.ToolHandoff,
-                -> listOf(AppDestination.Toolkit)
+            val locale = G2CLocale.normalize(language)
+            when (appLink) {
+                is AppLinkDestination.SharedTrip -> {
+                    path = listOf(AppDestination.Trips)
+                    nav.openSharedTrip(appLink.shareSlug)
+                }
+                is AppLinkDestination.PlanHandoff -> {
+                    path = listOf(AppDestination.Lio)
+                    appLink.cityKey?.let { cityKey ->
+                        nav.ask(G2CCopy.appLinkPlanPrompt(cityKey, locale))
+                    }
+                }
+                is AppLinkDestination.WalletHandoff -> {
+                    if (appLink.section == "esim") {
+                        path = listOf(AppDestination.Toolkit)
+                        nav.openToolSlug("esim")
+                    } else {
+                        path = listOf(AppDestination.Me)
+                        nav.openWalletSection(appLink.section)
+                    }
+                }
+                AppLinkDestination.ChinaReadyStart -> {
+                    path = listOf(AppDestination.Toolkit)
+                    nav.openToolSlug("payment")
+                }
+                AppLinkDestination.ChinaSim -> {
+                    path = listOf(AppDestination.Toolkit)
+                    nav.openToolSlug("sim")
+                }
+                is AppLinkDestination.OfficialTicketGuide -> {
+                    path = listOf(AppDestination.Toolkit)
+                    nav.openVenueGuide(appLink.venueSlug)
+                }
+                is AppLinkDestination.ToolHandoff -> {
+                    path = listOf(AppDestination.Toolkit)
+                    nav.openToolSlug(appLink.toolSlug)
+                }
             }
         }
         LaunchedEffect(client, routeSignal) {
@@ -192,8 +230,8 @@ internal fun HkShell(
                 if (!keyboard && !fullScreen) {
                     when {
                         route == AppDestination.Lio || client == null && route == AppDestination.Account ->
-                            HomeHeader(zh, probeLabel, client != null, changeLanguage)
-                        !isTab -> PageHeader(route, zh, probeLabel, ::back)
+                            HomeHeader(zh, probeLabel, client != null, changeLanguage, languageCode = language)
+                        !isTab -> PageHeader(route, zh, probeLabel, ::back, languageCode = language)
                         probeLabel != null -> DemoLabel(probeLabel, Modifier.align(Alignment.CenterHorizontally))
                     }
                 }
@@ -245,7 +283,7 @@ internal fun HkShell(
                         }
                     }
                 }
-                if (isTab && !keyboard && !fullScreen) FloatingTabs(route, zh, ::tab)
+                if (isTab && !keyboard && !fullScreen) FloatingTabs(route, zh, ::tab, languageCode = language)
             }
         }
     }
@@ -264,7 +302,7 @@ internal fun SupportOverlay(
         Surface(Modifier.fillMaxSize()) {
             TravelCanvas()
             Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
-                PageHeader(AppDestination.Help, zh, probeLabel, dismiss)
+                PageHeader(AppDestination.Help, zh, probeLabel, dismiss, languageCode = language)
                 SupportScreen(zh, probe = probeLabel != null, language = language)
             }
         }

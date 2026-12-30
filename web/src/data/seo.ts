@@ -1,4 +1,4 @@
-import { resolveAppStoreUrl } from '../lib/aasa';
+import { mergeAasaEnv, resolveAppStoreUrl } from '../lib/aasa.ts';
 
 export const SITE_URL = 'https://go2china.space';
 export const BRAND_NAME = 'Go2China';
@@ -205,12 +205,7 @@ export function buildHomeJsonLd(params: {
     typeof import.meta !== 'undefined'
       ? (import.meta as { env?: Record<string, string | undefined> }).env
       : undefined;
-  const appStoreUrl = resolveAppStoreUrl({
-    PUBLIC_APP_STORE_ID:
-      importMetaEnv?.PUBLIC_APP_STORE_ID || runtimeEnv?.PUBLIC_APP_STORE_ID,
-    APPLE_APP_STORE_ID:
-      importMetaEnv?.APPLE_APP_STORE_ID || runtimeEnv?.APPLE_APP_STORE_ID,
-  });
+  const appStoreUrl = resolveAppStoreUrl(mergeAasaEnv(importMetaEnv, runtimeEnv));
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -607,42 +602,180 @@ export function buildGuideIndexJsonLd(params: {
   };
 }
 
-export function buildToolJsonLd(params: {
-  locale: ToolLocaleCode;
+export const DEFAULT_DATASET_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
+
+export interface ToolDatasetRef {
   slug: string;
+  name: string;
+  description: string;
+  dateModified: string;
+  officialSources: string[];
+  license?: string;
+  inLanguage?: string[];
+  jsonPath?: string;
+  markdownPath?: string;
+}
+
+export interface DatasetJsonLdParams {
+  slug: string;
+  name: string;
+  description: string;
+  datePublished?: string;
+  dateModified: string;
+  officialSources: string[];
+  license?: string;
+  inLanguage?: string[];
+  keywords?: string[];
+  variableMeasured?: string[];
+  spatialCoverage?: string;
+  temporalCoverage?: string;
+  jsonPath?: string;
+  markdownPath?: string;
+  catalogLabel?: string;
+  faqs?: Array<{ q: string; a: string }>;
+}
+
+export interface DataCatalogItemRef {
+  slug: string;
+  name: string;
+  description: string;
+  dateModified: string;
+  officialSources?: string[];
+  license?: string;
+  inLanguage?: string[];
+  jsonPath?: string;
+  markdownPath?: string;
+}
+
+export interface DataCatalogJsonLdParams {
   title: string;
   description: string;
   dateModified: string;
+  license?: string;
+  catalogLabel?: string;
+  datasets: DataCatalogItemRef[];
+}
+
+function buildDatasetNode(ref: {
+  slug: string;
+  name: string;
+  description: string;
+  datePublished?: string;
+  dateModified: string;
+  officialSources?: string[];
+  license?: string;
+  inLanguage?: string[];
+  keywords?: string[];
+  variableMeasured?: string[];
+  spatialCoverage?: string;
+  temporalCoverage?: string;
+  jsonPath?: string;
+  markdownPath?: string;
+  includeCatalogRef?: boolean;
+}) {
+  const datasetPageUrl = canonicalUrl(`/datasets/${ref.slug}`);
+  const datasetJsonUrl = canonicalUrl(ref.jsonPath || `/datasets/${ref.slug}.json`);
+  const datasetMdUrl = canonicalUrl(ref.markdownPath || `/datasets/${ref.slug}.md`);
+  const catalogUrl = canonicalUrl('/datasets');
+
+  return {
+    '@type': 'Dataset',
+    '@id': `${datasetPageUrl}#dataset`,
+    url: datasetPageUrl,
+    name: ref.name,
+    description: ref.description,
+    license: ref.license || DEFAULT_DATASET_LICENSE,
+    isAccessibleForFree: true,
+    ...(ref.datePublished ? { datePublished: ref.datePublished } : {}),
+    dateModified: ref.dateModified,
+    inLanguage: ref.inLanguage || ['en', 'zh-CN'],
+    creator: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    ...(ref.includeCatalogRef
+      ? { includedInDataCatalog: { '@id': `${catalogUrl}#datacatalog` } }
+      : {}),
+    ...(ref.spatialCoverage
+      ? { spatialCoverage: { '@type': 'Place', name: ref.spatialCoverage } }
+      : {}),
+    ...(ref.temporalCoverage ? { temporalCoverage: ref.temporalCoverage } : {}),
+    ...(ref.keywords && ref.keywords.length > 0 ? { keywords: ref.keywords } : {}),
+    ...(ref.variableMeasured && ref.variableMeasured.length > 0
+      ? { variableMeasured: ref.variableMeasured }
+      : {}),
+    ...(ref.officialSources && ref.officialSources.length > 0
+      ? { citation: ref.officialSources }
+      : {}),
+    distribution: [
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: datasetJsonUrl,
+      },
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'text/markdown',
+        contentUrl: datasetMdUrl,
+      },
+    ],
+  };
+}
+
+export function buildToolJsonLd(params: {
+  locale: ToolLocaleCode;
+  slug?: string;
+  routePath?: string;
+  title: string;
+  description: string;
+  datePublished?: string;
+  dateModified: string;
   toolsLabel: string;
+  featureList?: string[];
+  dataset?: ToolDatasetRef;
   faqs: Array<{ q: string; a: string }>;
 }) {
   const meta = PAGE_LOCALES[params.locale];
   const homeUrl = canonicalUrl(meta.path);
   const indexUrl = canonicalUrl(localizedSubpath(params.locale, '/tools'));
-  const pageUrl = canonicalUrl(localizedSubpath(params.locale, `/tools/${params.slug}`));
+  const resolvedRoutePath = params.routePath
+    ? params.routePath
+    : params.slug
+      ? `/tools/${params.slug}`
+      : '/tools';
+  const pageUrl = canonicalUrl(localizedSubpath(params.locale, resolvedRoutePath));
+  const datasetNode = params.dataset ? buildDatasetNode(params.dataset) : null;
+
+  const webAppNode: Record<string, unknown> = {
+    '@type': 'WebApplication',
+    '@id': `${pageUrl}#webapp`,
+    url: pageUrl,
+    name: params.title,
+    description: params.description,
+    applicationCategory: 'TravelApplication',
+    operatingSystem: 'All',
+    browserRequirements:
+      'Works client-side with zero trackers; verified summary tables render in static HTML.',
+    inLanguage: meta.htmlLang,
+    ...(params.datePublished ? { datePublished: params.datePublished } : {}),
+    dateModified: params.dateModified,
+    ...(params.featureList && params.featureList.length > 0
+      ? { featureList: params.featureList }
+      : {}),
+    ...(datasetNode ? { isBasedOn: { '@id': datasetNode['@id'] } } : {}),
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+  };
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
       ...sharedGraphNodes(),
-      {
-        '@type': 'WebApplication',
-        '@id': `${pageUrl}#webapp`,
-        url: pageUrl,
-        name: params.title,
-        description: params.description,
-        applicationCategory: 'TravelApplication',
-        operatingSystem: 'All',
-        browserRequirements: 'Requires JavaScript for interactive calculation; summary table available in static HTML.',
-        inLanguage: meta.htmlLang,
-        dateModified: params.dateModified,
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-        publisher: { '@id': `${SITE_URL}/#organization` },
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'USD',
-        },
-      },
+      webAppNode,
+      ...(datasetNode ? [datasetNode] : []),
       {
         '@type': 'BreadcrumbList',
         '@id': `${pageUrl}#breadcrumb`,
@@ -665,6 +798,99 @@ export function buildToolJsonLd(params: {
             text: item.a,
           },
         })),
+      },
+    ],
+  };
+}
+
+export function buildDatasetJsonLd(params: DatasetJsonLdParams) {
+  const catalogUrl = canonicalUrl('/datasets');
+  const pageUrl = canonicalUrl(`/datasets/${params.slug}`);
+  const catalogLabel = params.catalogLabel || 'Open Datasets';
+  const datasetNode = buildDatasetNode({
+    ...params,
+    spatialCoverage: params.spatialCoverage || 'China',
+    includeCatalogRef: true,
+  });
+
+  const graph: Array<Record<string, unknown>> = [
+    ...sharedGraphNodes(),
+    datasetNode,
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: params.name,
+      description: params.description,
+      inLanguage: 'en',
+      dateModified: params.dateModified,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      mainEntity: { '@id': `${pageUrl}#dataset` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Go2China', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: catalogLabel, item: catalogUrl },
+        { '@type': 'ListItem', position: 3, name: params.name, item: pageUrl },
+      ],
+    },
+  ];
+
+  if (params.faqs && params.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${pageUrl}#webpage` },
+      mainEntity: params.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+}
+
+export function buildDataCatalogJsonLd(params: DataCatalogJsonLdParams) {
+  const catalogUrl = canonicalUrl('/datasets');
+  const catalogLabel = params.catalogLabel || 'Open Datasets';
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...sharedGraphNodes(),
+      {
+        '@type': 'DataCatalog',
+        '@id': `${catalogUrl}#datacatalog`,
+        url: catalogUrl,
+        name: params.title,
+        description: params.description,
+        license: params.license || DEFAULT_DATASET_LICENSE,
+        isAccessibleForFree: true,
+        inLanguage: ['en', 'zh-CN'],
+        dateModified: params.dateModified,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        dataset: params.datasets.map((item) => buildDatasetNode(item)),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${catalogUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Go2China', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: catalogLabel, item: catalogUrl },
+        ],
       },
     ],
   };

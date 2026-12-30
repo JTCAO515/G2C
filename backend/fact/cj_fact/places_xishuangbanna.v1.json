@@ -198,7 +198,18 @@
       "intro_long_en": "Set along the Mekong (Lancang) River 27 km southeast of Jinghong, the park encompasses five inhabited traditional Dai villages—featuring stilted wooden homes, the 1,400-year-old Manchunman Buddhist Temple, traditional pottery crafts, and exuberant daily Water-Splashing Festival sessions in the central plaza. Bring a change of clothes if joining in.",
       "visit_minutes": 180,
       "best_time_zh": "上午漫步曼春满古佛寺与静谧傣寨，下午参加泼水广场互动场次",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.851944,
+          "lng": 100.933056
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q137838972",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -692,7 +703,18 @@
         "Carry your printed paper international rail ticket (exchanged at station windows) plus confirmed Laos eVisa/visa or China 240h TWOV onward tickets.",
         "Bring a black pen for Laos paper arrival cards and pre-fill digital China immigration cards (12367 mini-app) to speed border clearance."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.185583,
+          "lng": 101.682472
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q48780811",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

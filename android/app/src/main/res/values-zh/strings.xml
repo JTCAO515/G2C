@@ -55,4 +55,19 @@
     <string name="trip_pass_sync_only_badge">跨端权益同步 · Android MVP 暂不提供站内数字付费</string>
     <string name="trip_pass_policy_notice">免费版永久包含 110/120/12367 急救卡、离线路书与 10 大官方零返佣预约规则；已购 Trip Pass 的高额度（合理使用）权益随账号跨端同步。</string>
     <string name="esim_real_world_exemption_note">旅行 eSIM / 实体卡属于现实世界通信服务，与数字 Trip Pass 权益严格隔离；兼容自检与机场实体卡指引永久免费离线可用。</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_appearance">外观</string>
+    <string name="settings_privacy_permissions">隐私与授权</string>
+    <string name="settings_ai_processing">AI 处理</string>
+    <string name="settings_select_language">选择语言（8 语）</string>
+    <string name="account_delete_web_cta">打开官方账号注销页</string>
+    <string name="account_delete_summary">可在「我的」撤回授权，或通过 go2china.space/account-deletion 发起永久账号与数据清除（CLEANUP-API@1）。</string>
+    <string name="lio_ask_placeholder">问 Lio…</string>
+    <string name="lio_send_button">发送</string>
+    <string name="lio_offline_notice">当前离线或暂时无法读取，请稍后核对；离线紧急求助卡与离线路书仍可正常使用。</string>
+    <string name="lio_answer_cards">回答卡片</string>
+    <string name="lio_reply_status">回答状态</string>
+    <string name="nav_back">返回</string>
+    <string name="nav_local_support">本地协助</string>
+    <string name="action_skip">跳过</string>
 </resources>

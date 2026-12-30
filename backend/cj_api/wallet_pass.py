@@ -36,6 +36,7 @@ import binascii
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
+import hmac
 import io
 import json
 import os
@@ -49,8 +50,9 @@ import zipfile
 import zlib
 
 from cryptography import x509
+from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import ec, rsa
+from cryptography.hazmat.primitives.asymmetric import ec, padding, rsa
 from cryptography.hazmat.primitives.serialization import pkcs7
 
 from .commerce.orders.pii_guard import (
@@ -1601,8 +1603,19 @@ class Pkcs7CertificatePassSigner:
                     wwdr = x509.load_pem_x509_certificate(wwdr_bytes)
             except Exception as exc:  # noqa: BLE001
                 raise WalletPassError('invalid WWDR intermediate certificate PEM') from exc
-            if wwdr is not None and (check_time < wwdr.not_valid_before_utc or check_time > wwdr.not_valid_after_utc):
-                raise WalletPassError('WWDR intermediate certificate expired or not yet valid')
+            if wwdr is not None:
+                if check_time < wwdr.not_valid_before_utc or check_time > wwdr.not_valid_after_utc:
+                    raise WalletPassError('WWDR intermediate certificate expired or not yet valid')
+                if not _is_ca_certificate(wwdr):
+                    raise WalletPassError('WWDR intermediate certificate is not a CA (BasicConstraints.ca != True)')
+                if cert.fingerprint(hashes.SHA256()) == wwdr.fingerprint(hashes.SHA256()):
+                    raise WalletPassError('signing certificate must be issued by WWDR CA, not the CA itself')
+                if cert.issuer != wwdr.subject:
+                    raise WalletPassError('signing certificate issuer does not match WWDR intermediate certificate')
+                try:
+                    cert.verify_directly_issued_by(wwdr)
+                except Exception as exc:  # noqa: BLE001
+                    raise WalletPassError('signing certificate failed WWDR issuer signature verification') from exc
 
         self._cert = cert
         self._key = key
@@ -1659,32 +1672,545 @@ def build_pkpass_manifest(files: Mapping[str, bytes]) -> dict[str, str]:
     return manifest
 
 
+_MAX_DER_SIGNATURE_BYTES = 1024 * 1024  # 1 MiB ceiling against ASN.1 memory DoS
+_MAX_DER_DEPTH = 16
+
+_OID_PKCS7_DATA = '1.2.840.113549.1.7.1'
+_OID_PKCS7_SIGNED_DATA = '1.2.840.113549.1.7.2'
+_OID_ATTR_CONTENT_TYPE = '1.2.840.113549.1.9.3'
+_OID_ATTR_MESSAGE_DIGEST = '1.2.840.113549.1.9.4'
+
+_DIGEST_OID_TO_HASH: Mapping[str, tuple[type[hashes.HashAlgorithm], str]] = MappingProxyType({
+    '2.16.840.1.101.3.4.2.1': (hashes.SHA256, 'sha256'),
+    '2.16.840.1.101.3.4.2.2': (hashes.SHA384, 'sha384'),
+    '2.16.840.1.101.3.4.2.3': (hashes.SHA512, 'sha512'),
+})
+
+_RSA_SIG_OID_TO_HASH: Mapping[str, str | None] = MappingProxyType({
+    '1.2.840.113549.1.1.1': None,       # rsaEncryption (uses SignerInfo.digestAlgorithm)
+    '1.2.840.113549.1.1.11': 'sha256',  # sha256WithRSAEncryption
+    '1.2.840.113549.1.1.12': 'sha384',  # sha384WithRSAEncryption
+    '1.2.840.113549.1.1.13': 'sha512',  # sha512WithRSAEncryption
+})
+
+_ECDSA_SIG_OID_TO_HASH: Mapping[str, str | None] = MappingProxyType({
+    '1.2.840.10045.2.1': None,          # ecPublicKey (uses SignerInfo.digestAlgorithm)
+    '1.2.840.10045.4.3.2': 'sha256',    # ecdsa-with-SHA256
+    '1.2.840.10045.4.3.3': 'sha384',    # ecdsa-with-SHA384
+    '1.2.840.10045.4.3.4': 'sha512',    # ecdsa-with-SHA512
+})
+
+
+@dataclass(frozen=True)
+class _DerElement:
+    tag: int
+    raw: bytes
+    value: bytes
+    end: int
+
+
+def _read_der_tlv(data: bytes, offset: int, end: int) -> _DerElement:
+    if offset >= end:
+        raise WalletPassError('truncated DER element in PKCS#7 signature')
+    tag = data[offset]
+    if (tag & 0x1F) == 0x1F:
+        raise WalletPassError('unsupported multi-byte DER tag in PKCS#7 signature')
+    pos = offset + 1
+    if pos >= end:
+        raise WalletPassError('truncated DER length in PKCS#7 signature')
+    first_len = data[pos]
+    pos += 1
+    if first_len == 0x80:
+        raise WalletPassError('indefinite-length BER encoding forbidden in DER PKCS#7 signature')
+    if first_len < 0x80:
+        length = first_len
+    else:
+        num_octets = first_len & 0x7F
+        if num_octets == 0 or num_octets > 4 or pos + num_octets > end:
+            raise WalletPassError('invalid DER length encoding in PKCS#7 signature')
+        if data[pos] == 0x00:
+            raise WalletPassError('non-canonical DER length (leading zero) in PKCS#7 signature')
+        length = int.from_bytes(data[pos : pos + num_octets], 'big')
+        if length < 0x80:
+            raise WalletPassError('non-canonical DER length (overlong) in PKCS#7 signature')
+        pos += num_octets
+    val_end = pos + length
+    if val_end > end:
+        raise WalletPassError('DER element extends past container boundary in PKCS#7 signature')
+    return _DerElement(tag=tag, raw=data[offset:val_end], value=data[pos:val_end], end=val_end)
+
+
+def _read_der_children(value: bytes, *, depth: int = 0) -> list[_DerElement]:
+    if depth > _MAX_DER_DEPTH:
+        raise WalletPassError('DER nesting depth exceeded in PKCS#7 signature')
+    items: list[_DerElement] = []
+    pos = 0
+    end = len(value)
+    while pos < end:
+        el = _read_der_tlv(value, pos, end)
+        items.append(el)
+        pos = el.end
+    return items
+
+
+def _decode_der_oid(value: bytes) -> str:
+    """Decode DER OBJECT IDENTIFIER per ITU-T X.690 §8.19 (VLQ for all subidentifiers including first)."""
+    if not value:
+        raise WalletPassError('empty DER OID in PKCS#7 signature')
+    subids: list[int] = []
+    i = 0
+    n = len(value)
+    while i < n:
+        if value[i] == 0x80:
+            raise WalletPassError('non-canonical DER OID subidentifier in PKCS#7 signature')
+        sub = 0
+        while True:
+            if i >= n:
+                raise WalletPassError('truncated DER OID subidentifier in PKCS#7 signature')
+            b = value[i]
+            i += 1
+            sub = (sub << 7) | (b & 0x7F)
+            if not (b & 0x80):
+                break
+        subids.append(sub)
+    first_sub = subids[0]
+    if first_sub < 40:
+        first_arc, second_arc = 0, first_sub
+    elif first_sub < 80:
+        first_arc, second_arc = 1, first_sub - 40
+    else:
+        first_arc, second_arc = 2, first_sub - 80
+    arcs = [str(first_arc), str(second_arc), *(str(s) for s in subids[1:])]
+    return '.'.join(arcs)
+
+
+def _decode_der_integer(value: bytes) -> int:
+    if not value:
+        raise WalletPassError('empty DER integer in PKCS#7 signature')
+    if len(value) > 1:
+        if value[0] == 0x00 and (value[1] & 0x80) == 0:
+            raise WalletPassError('non-canonical DER integer in PKCS#7 signature')
+        if value[0] == 0xFF and (value[1] & 0x80) != 0:
+            raise WalletPassError('non-canonical DER integer in PKCS#7 signature')
+    return int.from_bytes(value, 'big', signed=True)
+
+
+def _parse_algorithm_oid(el: _DerElement, *, depth: int) -> str:
+    if el.tag != 0x30:
+        raise WalletPassError('AlgorithmIdentifier must be DER SEQUENCE')
+    parts = _read_der_children(el.value, depth=depth + 1)
+    if not parts or parts[0].tag != 0x06 or len(parts) > 2:
+        raise WalletPassError('malformed AlgorithmIdentifier in PKCS#7 signature')
+    return _decode_der_oid(parts[0].value)
+
+
+def _get_ca_constraints(cert: x509.Certificate) -> tuple[bool, int | None]:
+    try:
+        bc = cert.extensions.get_extension_for_class(x509.BasicConstraints).value
+        return bool(bc.ca), bc.path_length
+    except x509.ExtensionNotFound:
+        return False, None
+
+
+def _is_ca_certificate(cert: x509.Certificate) -> bool:
+    is_ca, _ = _get_ca_constraints(cert)
+    return is_ca
+
+
+def _verify_cert_time_window(cert: x509.Certificate, check_time: datetime, label: str) -> None:
+    if check_time < cert.not_valid_before_utc or check_time > cert.not_valid_after_utc:
+        raise WalletPassError(f'{label} expired or not yet valid')
+
+
+def _verify_signer_issuer_chain(
+    signer_cert: x509.Certificate,
+    embedded_certs: Sequence[x509.Certificate],
+    *,
+    trust_anchor: x509.Certificate | None,
+    check_time: datetime,
+) -> None:
+    """Cryptographically verify signer certificate chain + BasicConstraints (ca + path_length)."""
+    if trust_anchor is not None:
+        _verify_cert_time_window(trust_anchor, check_time, 'trusted WWDR CA certificate')
+        anchor_is_ca, anchor_path_len = _get_ca_constraints(trust_anchor)
+        if not anchor_is_ca:
+            raise WalletPassError('trusted WWDR anchor certificate is not a CA (BasicConstraints.ca != True)')
+        if signer_cert.fingerprint(hashes.SHA256()) == trust_anchor.fingerprint(hashes.SHA256()):
+            raise WalletPassError('PKCS#7 signer certificate must be issued by WWDR CA, not the CA itself')
+        current = signer_cert
+        visited_fps: set[bytes] = {current.fingerprint(hashes.SHA256())}
+        intermediates_below = 0
+        for _ in range(4):
+            if current.issuer == trust_anchor.subject:
+                if anchor_path_len is not None and intermediates_below > anchor_path_len:
+                    raise WalletPassError(
+                        f'PKCS#7 certificate chain violates WWDR CA path_length constraint '
+                        f'({intermediates_below} > {anchor_path_len})'
+                    )
+                try:
+                    current.verify_directly_issued_by(trust_anchor)
+                except Exception as exc:  # noqa: BLE001
+                    raise WalletPassError('PKCS#7 signer certificate chain failed WWDR CA signature verification') from exc
+                return
+            next_issuer: x509.Certificate | None = None
+            for cand in embedded_certs:
+                fp = cand.fingerprint(hashes.SHA256())
+                if fp in visited_fps:
+                    continue
+                if cand.subject != current.issuer:
+                    continue
+                cand_is_ca, cand_path_len = _get_ca_constraints(cand)
+                if not cand_is_ca:
+                    continue
+                if cand_path_len is not None and intermediates_below > cand_path_len:
+                    raise WalletPassError(
+                        f'PKCS#7 intermediate CA violates path_length constraint '
+                        f'({intermediates_below} > {cand_path_len})'
+                    )
+                _verify_cert_time_window(cand, check_time, 'PKCS#7 intermediate CA certificate')
+                try:
+                    current.verify_directly_issued_by(cand)
+                except Exception:  # noqa: BLE001
+                    continue
+                next_issuer = cand
+                visited_fps.add(fp)
+                intermediates_below += 1
+                break
+            if next_issuer is None:
+                break
+            current = next_issuer
+        raise WalletPassError('PKCS#7 signer certificate does not chain to trusted WWDR CA')
+
+    # Without an explicit WWDR anchor, if the signer is non-self-signed and its issuer is embedded,
+    # enforce BasicConstraints.ca == True + validity window + direct issuer signature verification.
+    if signer_cert.issuer != signer_cert.subject:
+        signer_fp = signer_cert.fingerprint(hashes.SHA256())
+        matching_issuers = [
+            c for c in embedded_certs
+            if c.subject == signer_cert.issuer and c.fingerprint(hashes.SHA256()) != signer_fp
+        ]
+        if matching_issuers:
+            for issuer_cand in matching_issuers:
+                if not _is_ca_certificate(issuer_cand):
+                    continue
+                try:
+                    _verify_cert_time_window(issuer_cand, check_time, 'PKCS#7 embedded issuer certificate')
+                    signer_cert.verify_directly_issued_by(issuer_cand)
+                    return
+                except Exception:  # noqa: BLE001
+                    continue
+            raise WalletPassError('PKCS#7 embedded issuer certificate failed CA constraint or signature verification')
+
+
+def _match_signer_certificate(
+    version: int,
+    sid_el: _DerElement,
+    certs: Sequence[x509.Certificate],
+) -> x509.Certificate:
+    matched: list[x509.Certificate] = []
+    if version == 1:
+        if sid_el.tag != 0x30:
+            raise WalletPassError('PKCS#7 SignerInfo v1 sid must be IssuerAndSerialNumber SEQUENCE')
+        sid_parts = _read_der_children(sid_el.value, depth=4)
+        if len(sid_parts) != 2 or sid_parts[0].tag != 0x30 or sid_parts[1].tag != 0x02:
+            raise WalletPassError('malformed PKCS#7 IssuerAndSerialNumber')
+        issuer_der = sid_parts[0].raw
+        serial_number = _decode_der_integer(sid_parts[1].value)
+        for cert in certs:
+            if (
+                cert.serial_number == serial_number
+                and cert.issuer.public_bytes(serialization.Encoding.DER) == issuer_der
+            ):
+                matched.append(cert)
+    elif version == 3:
+        if sid_el.tag != 0x80 or not sid_el.value:
+            raise WalletPassError('PKCS#7 SignerInfo v3 sid must be SubjectKeyIdentifier [0] OCTET STRING')
+        target_ski = sid_el.value
+        for cert in certs:
+            try:
+                cert_ski = cert.extensions.get_extension_for_class(x509.SubjectKeyIdentifier).value.digest
+            except x509.ExtensionNotFound:
+                continue
+            if hmac.compare_digest(cert_ski, target_ski):
+                matched.append(cert)
+    else:
+        raise WalletPassError(f'unsupported PKCS#7 SignerInfo version: {version}')
+
+    if not matched:
+        raise WalletPassError('PKCS#7 SignerInfo references a certificate not embedded in SignedData')
+    if len(matched) > 1:
+        unique_fps = {c.fingerprint(hashes.SHA256()) for c in matched}
+        if len(unique_fps) > 1:
+            raise WalletPassError('ambiguous PKCS#7 SignerIdentifier matches multiple distinct certificates')
+    return matched[0]
+
+
+def _verify_public_key_signature(
+    signer_cert: x509.Certificate,
+    *,
+    sig_alg_oid: str,
+    digest_alg_cls: type[hashes.HashAlgorithm],
+    digest_name: str,
+    data_to_verify: bytes,
+    signature_bytes: bytes,
+) -> None:
+    if not signature_bytes:
+        raise WalletPassError('empty cryptographic signature in PKCS#7 SignerInfo')
+    pub_key = signer_cert.public_key()
+    try:
+        if isinstance(pub_key, rsa.RSAPublicKey):
+            if sig_alg_oid not in _RSA_SIG_OID_TO_HASH:
+                raise WalletPassError(f'unsupported RSA signature algorithm OID in PKCS#7: {sig_alg_oid}')
+            required_hash = _RSA_SIG_OID_TO_HASH[sig_alg_oid]
+            if required_hash is not None and required_hash != digest_name:
+                raise WalletPassError('PKCS#7 RSA signature algorithm hash does not match digestAlgorithm')
+            pub_key.verify(signature_bytes, data_to_verify, padding.PKCS1v15(), digest_alg_cls())
+        elif isinstance(pub_key, ec.EllipticCurvePublicKey):
+            if sig_alg_oid not in _ECDSA_SIG_OID_TO_HASH:
+                raise WalletPassError(f'unsupported ECDSA signature algorithm OID in PKCS#7: {sig_alg_oid}')
+            required_hash = _ECDSA_SIG_OID_TO_HASH[sig_alg_oid]
+            if required_hash is not None and required_hash != digest_name:
+                raise WalletPassError('PKCS#7 ECDSA signature algorithm hash does not match digestAlgorithm')
+            pub_key.verify(signature_bytes, data_to_verify, ec.ECDSA(digest_alg_cls()))
+        else:
+            raise WalletPassError('unsupported signer public key type in PKCS#7 certificate')
+    except WalletPassError:
+        raise
+    except InvalidSignature as exc:
+        raise WalletPassError('PKCS#7 cryptographic signature verification failed') from exc
+    except Exception as exc:  # noqa: BLE001
+        raise WalletPassError('PKCS#7 cryptographic signature verification error') from exc
+
+
 def _validate_der_pkcs7_signature(
     sig_bytes: bytes,
     *,
+    manifest_bytes: bytes,
     trusted_cert_pem: bytes | str | None = None,
+    trusted_wwdr_pem: bytes | str | None = None,
+    now: datetime | None = None,
 ) -> list[x509.Certificate]:
-    """Verify detached DER PKCS#7 SignedData structure and embedded X.509 signer certificate(s)."""
-    if not sig_bytes or len(sig_bytes) < 32:
-        raise WalletPassError('invalid PKCS#7 DER signature (too short)')
-    # DER SEQUENCE tag (0x30) + PKCS#7 signedData OID must be present.
+    """Perform real cryptographic detached CMS/PKCS#7 verification over exact `manifest.json` bytes.
+
+    Verifies RFC 5652 / RFC 2315 SignedData structure, detached EncapsulatedContentInfo, embedded X.509
+    certificates, SignerInfo `signedAttrs` (`contentType` + constant-time `messageDigest == hash(manifest_bytes)`),
+    RSA/ECDSA cryptographic signature over DER-retagged `signedAttrs` (or raw `manifest_bytes`), signer
+    certificate validity window, verified-signer match against `trusted_cert_pem` (blocking cert-bag stuffing),
+    and cryptographic issuer chain verification against `trusted_wwdr_pem` (or embedded issuer).
+    """
+    if not isinstance(manifest_bytes, (bytes, bytearray)) or not manifest_bytes:
+        raise WalletPassError('manifest_bytes must be non-empty bytes for PKCS#7 verification')
+    manifest_raw = bytes(manifest_bytes)
+
+    if not sig_bytes or len(sig_bytes) < 32 or len(sig_bytes) > _MAX_DER_SIGNATURE_BYTES:
+        raise WalletPassError('invalid PKCS#7 DER signature length')
     if sig_bytes[0] != 0x30 or _PKCS7_SIGNED_DATA_OID_DER not in sig_bytes[:64]:
         raise WalletPassError('invalid PKCS#7 DER SignedData structure')
-    try:
-        certs = pkcs7.load_der_pkcs7_certificates(sig_bytes)
-    except Exception as exc:  # noqa: BLE001
-        raise WalletPassError('corrupt or non-PKCS#7 signature bytes') from exc
+
+    # Strict DER ContentInfo -> SignedData parsing (zero trailing garbage, zero BER fallback).
+    outer = _read_der_tlv(sig_bytes, 0, len(sig_bytes))
+    if outer.tag != 0x30 or outer.end != len(sig_bytes):
+        raise WalletPassError('invalid PKCS#7 outer ContentInfo or trailing bytes')
+    ci_children = _read_der_children(outer.value, depth=1)
+    if len(ci_children) != 2 or ci_children[0].tag != 0x06 or ci_children[1].tag != 0xA0:
+        raise WalletPassError('malformed PKCS#7 ContentInfo')
+    if _decode_der_oid(ci_children[0].value) != _OID_PKCS7_SIGNED_DATA:
+        raise WalletPassError('PKCS#7 ContentInfo contentType is not signedData')
+
+    sd_wrapper = _read_der_children(ci_children[1].value, depth=2)
+    if len(sd_wrapper) != 1 or sd_wrapper[0].tag != 0x30:
+        raise WalletPassError('malformed PKCS#7 SignedData wrapper')
+    sd_fields = _read_der_children(sd_wrapper[0].value, depth=3)
+    if len(sd_fields) < 4:
+        raise WalletPassError('incomplete PKCS#7 SignedData structure')
+
+    idx = 0
+    if sd_fields[idx].tag != 0x02:
+        raise WalletPassError('PKCS#7 SignedData missing version INTEGER')
+    sd_version = _decode_der_integer(sd_fields[idx].value)
+    if sd_version not in (1, 3, 4, 5):
+        raise WalletPassError(f'unsupported PKCS#7 SignedData version: {sd_version}')
+    idx += 1
+
+    # digestAlgorithms SET OF AlgorithmIdentifier
+    if sd_fields[idx].tag != 0x31:
+        raise WalletPassError('PKCS#7 SignedData missing digestAlgorithms SET')
+    declared_digest_oids = {
+        _parse_algorithm_oid(alg_el, depth=4)
+        for alg_el in _read_der_children(sd_fields[idx].value, depth=4)
+    }
+    idx += 1
+
+    # encapContentInfo SEQUENCE { eContentType OID, eContent [0] OPTIONAL }
+    if sd_fields[idx].tag != 0x30:
+        raise WalletPassError('PKCS#7 SignedData missing encapContentInfo SEQUENCE')
+    eci_parts = _read_der_children(sd_fields[idx].value, depth=4)
+    if not eci_parts or eci_parts[0].tag != 0x06:
+        raise WalletPassError('malformed PKCS#7 encapContentInfo')
+    econtent_type = _decode_der_oid(eci_parts[0].value)
+    if econtent_type != _OID_PKCS7_DATA:
+        raise WalletPassError(f'unsupported PKCS#7 eContentType: {econtent_type}')
+    if len(eci_parts) > 1:
+        # Apple PassKit signatures MUST be detached; embedded eContent is rejected fail-closed.
+        raise WalletPassError('attached eContent forbidden in detached PKCS#7 signature')
+    idx += 1
+
+    # Extract embedded X.509 certificates directly from DER `certificates [0] IMPLICIT CertificateSet`
+    # (supports both CMS v1 IssuerAndSerialNumber and OpenSSL CMS v3 `-keyid` SKI without cryptography BER warnings).
+    certs: list[x509.Certificate] = []
+    if idx < len(sd_fields) and sd_fields[idx].tag == 0xA0:
+        for cert_el in _read_der_children(sd_fields[idx].value, depth=4):
+            if cert_el.tag != 0x30:
+                raise WalletPassError('unsupported non-X.509 entry in PKCS#7 certificates set')
+            try:
+                certs.append(x509.load_der_x509_certificate(cert_el.raw))
+            except Exception as exc:  # noqa: BLE001
+                raise WalletPassError('corrupt X.509 certificate in PKCS#7 SignedData') from exc
+        idx += 1
     if not certs:
         raise WalletPassError('PKCS#7 signature contains zero X.509 signer certificates')
+
+    # Optional crls [1] IMPLICIT
+    if idx < len(sd_fields) and sd_fields[idx].tag == 0xA1:
+        idx += 1
+
+    # signerInfos SET OF SignerInfo (Apple PassKit requires exactly 1 SignerInfo; blocks multi-signer piggybacking).
+    if idx != len(sd_fields) - 1 or sd_fields[idx].tag != 0x31:
+        raise WalletPassError('PKCS#7 SignedData missing valid signerInfos SET')
+    signer_info_els = _read_der_children(sd_fields[idx].value, depth=4)
+    if len(signer_info_els) != 1:
+        raise WalletPassError(
+            f'PKCS#7 SignedData for Apple PassKit must contain exactly one SignerInfo (found {len(signer_info_els)})'
+        )
+
+    expected_cert: x509.Certificate | None = None
     if trusted_cert_pem is not None:
         try:
             raw_trusted = trusted_cert_pem.encode('utf-8') if isinstance(trusted_cert_pem, str) else bytes(trusted_cert_pem)
             expected_cert = x509.load_pem_x509_certificate(raw_trusted)
         except Exception as exc:  # noqa: BLE001
             raise WalletPassError('invalid trusted_cert_pem') from exc
+
+    wwdr_anchor: x509.Certificate | None = None
+    if trusted_wwdr_pem is not None:
+        try:
+            raw_wwdr = trusted_wwdr_pem.encode('utf-8') if isinstance(trusted_wwdr_pem, str) else bytes(trusted_wwdr_pem)
+            wwdr_anchor = x509.load_pem_x509_certificate(raw_wwdr)
+        except Exception as exc:  # noqa: BLE001
+            raise WalletPassError('invalid trusted_wwdr_pem') from exc
+
+    check_time = datetime.now(timezone.utc) if now is None else now.astimezone(timezone.utc)
+    verified_signers: list[x509.Certificate] = []
+
+    for si_el in signer_info_els:
+        if si_el.tag != 0x30:
+            raise WalletPassError('PKCS#7 SignerInfo must be DER SEQUENCE')
+        si_parts = _read_der_children(si_el.value, depth=5)
+        if len(si_parts) < 5:
+            raise WalletPassError('incomplete PKCS#7 SignerInfo')
+
+        pos = 0
+        if si_parts[pos].tag != 0x02:
+            raise WalletPassError('PKCS#7 SignerInfo missing version INTEGER')
+        si_version = _decode_der_integer(si_parts[pos].value)
+        pos += 1
+
+        sid_el = si_parts[pos]
+        pos += 1
+        signer_cert = _match_signer_certificate(si_version, sid_el, certs)
+        _verify_cert_time_window(signer_cert, check_time, 'PKCS#7 signer certificate')
+
+        digest_alg_oid = _parse_algorithm_oid(si_parts[pos], depth=5)
+        pos += 1
+        if digest_alg_oid not in _DIGEST_OID_TO_HASH:
+            raise WalletPassError(f'unsupported or weak PKCS#7 digest algorithm OID: {digest_alg_oid}')
+        if digest_alg_oid not in declared_digest_oids:
+            raise WalletPassError('PKCS#7 SignerInfo digestAlgorithm absent from SignedData.digestAlgorithms')
+        digest_alg_cls, digest_name = _DIGEST_OID_TO_HASH[digest_alg_oid]
+        actual_manifest_digest = hashlib.new(digest_name, manifest_raw).digest()
+
+        # Optional signedAttrs [0] IMPLICIT
+        signed_attrs_el: _DerElement | None = None
+        if pos < len(si_parts) and si_parts[pos].tag == 0xA0:
+            signed_attrs_el = si_parts[pos]
+            pos += 1
+
+        if pos + 2 > len(si_parts):
+            raise WalletPassError('PKCS#7 SignerInfo missing signatureAlgorithm or signature')
+        sig_alg_oid = _parse_algorithm_oid(si_parts[pos], depth=5)
+        pos += 1
+        sig_val_el = si_parts[pos]
+        pos += 1
+        if sig_val_el.tag != 0x04:
+            raise WalletPassError('PKCS#7 SignerInfo signature must be OCTET STRING')
+
+        # Optional unsignedAttrs [1] IMPLICIT (no extra trailing elements allowed)
+        if pos < len(si_parts):
+            if pos != len(si_parts) - 1 or si_parts[pos].tag != 0xA1:
+                raise WalletPassError('unexpected trailing fields in PKCS#7 SignerInfo')
+
+        if signed_attrs_el is not None:
+            attr_els = _read_der_children(signed_attrs_el.value, depth=6)
+            if not attr_els:
+                raise WalletPassError('PKCS#7 signedAttrs must not be empty')
+            seen_attr_oids: set[str] = set()
+            content_type_attr: str | None = None
+            message_digest_attr: bytes | None = None
+            for attr_el in attr_els:
+                if attr_el.tag != 0x30:
+                    raise WalletPassError('PKCS#7 Attribute must be DER SEQUENCE')
+                attr_parts = _read_der_children(attr_el.value, depth=7)
+                if len(attr_parts) != 2 or attr_parts[0].tag != 0x06 or attr_parts[1].tag != 0x31:
+                    raise WalletPassError('malformed PKCS#7 Attribute')
+                attr_oid = _decode_der_oid(attr_parts[0].value)
+                if attr_oid in seen_attr_oids:
+                    raise WalletPassError(f'duplicate attribute OID in PKCS#7 signedAttrs: {attr_oid}')
+                seen_attr_oids.add(attr_oid)
+                attr_vals = _read_der_children(attr_parts[1].value, depth=8)
+                if not attr_vals:
+                    raise WalletPassError('empty attribute values SET in PKCS#7 signedAttrs')
+                if attr_oid == _OID_ATTR_CONTENT_TYPE:
+                    if len(attr_vals) != 1 or attr_vals[0].tag != 0x06:
+                        raise WalletPassError('invalid contentType attribute in PKCS#7 signedAttrs')
+                    content_type_attr = _decode_der_oid(attr_vals[0].value)
+                elif attr_oid == _OID_ATTR_MESSAGE_DIGEST:
+                    if len(attr_vals) != 1 or attr_vals[0].tag != 0x04:
+                        raise WalletPassError('invalid messageDigest attribute in PKCS#7 signedAttrs')
+                    message_digest_attr = attr_vals[0].value
+
+            if content_type_attr != econtent_type:
+                raise WalletPassError('PKCS#7 signedAttrs contentType missing or mismatched')
+            if message_digest_attr is None:
+                raise WalletPassError('PKCS#7 signedAttrs missing required messageDigest attribute')
+            if not hmac.compare_digest(message_digest_attr, actual_manifest_digest):
+                raise WalletPassError('PKCS#7 messageDigest does not match manifest.json bytes (tampered archive)')
+
+            # RFC 5652 §5.4: replace IMPLICIT [0] (0xA0) with EXPLICIT SET OF (0x31) for verification.
+            data_to_verify = b'\x31' + signed_attrs_el.raw[1:]
+        else:
+            data_to_verify = manifest_raw
+
+        _verify_public_key_signature(
+            signer_cert,
+            sig_alg_oid=sig_alg_oid,
+            digest_alg_cls=digest_alg_cls,
+            digest_name=digest_name,
+            data_to_verify=data_to_verify,
+            signature_bytes=sig_val_el.value,
+        )
+        _verify_signer_issuer_chain(
+            signer_cert,
+            certs,
+            trust_anchor=wwdr_anchor,
+            check_time=check_time,
+        )
+        verified_signers.append(signer_cert)
+
+    if expected_cert is not None:
         expected_fp = expected_cert.fingerprint(hashes.SHA256())
-        if not any(c.fingerprint(hashes.SHA256()) == expected_fp for c in certs):
-            raise WalletPassError('PKCS#7 signature certificate does not match trusted certificate')
+        if not any(s.fingerprint(hashes.SHA256()) == expected_fp for s in verified_signers):
+            raise WalletPassError('PKCS#7 verified signer certificate does not match trusted certificate')
+
     return certs
 
 
@@ -1771,7 +2297,7 @@ def package_pkpass_bundle(
         signature_bytes = signer.sign_manifest(manifest_bytes)
         if not isinstance(signature_bytes, (bytes, bytearray)) or not signature_bytes:
             raise WalletPassError('signer returned empty signature')
-        _validate_der_pkcs7_signature(bytes(signature_bytes))
+        _validate_der_pkcs7_signature(bytes(signature_bytes), manifest_bytes=manifest_bytes)
         has_wwdr = bool(getattr(signer, 'has_wwdr_chain', False))
     elif not allow_unsigned_preview:
         raise WalletPassSigningNotConfiguredError('wallet_pass_signing_cert_not_configured')
@@ -1811,8 +2337,10 @@ def verify_pkpass_archive(
     *,
     require_signature: bool = False,
     trusted_cert_pem: bytes | str | None = None,
+    trusted_wwdr_pem: bytes | str | None = None,
+    now: datetime | None = None,
 ) -> dict[str, Any]:
-    """Verify ZIP safety (anti-traversal/symlink/Janus/bomb/smuggling), SHA-1 manifest, PKCS#7 & zero-PII."""
+    """Verify ZIP safety (anti-traversal/symlink/Janus/bomb/smuggling), SHA-1 manifest, real CMS/PKCS#7 & zero-PII."""
     if not isinstance(archive_bytes, (bytes, bytearray)) or not archive_bytes:
         raise WalletPassError('archive_bytes must be non-empty bytes')
 
@@ -1883,7 +2411,13 @@ def verify_pkpass_archive(
     has_sig = 'signature' in entries
     cert_count = 0
     if has_sig:
-        certs = _validate_der_pkcs7_signature(entries['signature'], trusted_cert_pem=trusted_cert_pem)
+        certs = _validate_der_pkcs7_signature(
+            entries['signature'],
+            manifest_bytes=entries['manifest.json'],
+            trusted_cert_pem=trusted_cert_pem,
+            trusted_wwdr_pem=trusted_wwdr_pem,
+            now=now,
+        )
         cert_count = len(certs)
     elif require_signature:
         raise WalletPassError('archive missing required PKCS#7 signature')
@@ -1904,6 +2438,8 @@ def verify_pkpass_archive(
     return {
         'card_kind': card_kind,
         'signed': has_sig,
+        'signature_verified': has_sig,
+        'wwdr_chain_verified': bool(has_sig and trusted_wwdr_pem is not None),
         'certificate_count': cert_count,
         'manifest_count': len(manifest),
         'pass_json': pass_json,

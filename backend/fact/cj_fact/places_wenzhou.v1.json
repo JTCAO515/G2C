@@ -579,7 +579,18 @@
       "intro_long_en": "Located in Yueqing under Wenzhou, Yandangshan joined the UNESCO Global Geoparks network in 2005 for its dramatic Cretaceous caldera and towering rhyolite pillars. Its signature Three Wonders—Lingfeng Peak (day and moonlight silhouettes), Lingyan Cliff, and the 190m Dalongqiu Waterfall—are easily reached via high-speed rail to Yandangshan Station and local shuttle buses.",
       "visit_minutes": 480,
       "best_time_zh": "春秋季（4-6月、9-11月）气候凉爽且水量适中；建议安排1-2天并留宿观赏灵峰夜景。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.37,
+          "lng": 121.06
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q21283576",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

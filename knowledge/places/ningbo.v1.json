@@ -131,7 +131,18 @@
       "intro_long_en": "Tucked into forested Lingshan north of downtown, Baoguo Temple is a pilgrimage site for architecture lovers rather than an active monastery. Its Main Hall—rebuilt in 1013 CE during the Northern Song dynasty, nearly a century before the famed Yingzao Fashi building manual—is the oldest intact wooden structure south of the Yangtze, showcasing ingenious interlocking brackets, segmented melon-ribbed pillars, and three carved caisson ceilings.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周日上午09:00-11:30前往，光线通透便于细看宋代斗拱与藻井细节",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.982659,
+          "lng": 121.516056
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q252819",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -198,7 +209,18 @@
       "intro_long_en": "A National Tourist Resort spanning roughly three to four times the size of Hangzhou's West Lake, Dongqian Lake is Ningbo's scenic lakeside escape—reachable directly by Metro Line 4. Cycle the free waterfront greenway and stroll Hanling Old Street, a revitalized thousand-year-old canalside village paired with Kengo Kuma's contemporary Hanling Art Museum, plus paid sub-sites like Southern Song Stone Carvings Park.",
       "visit_minutes": 240,
       "best_time_zh": "春秋晴日10:00-17:30环湖骑行+漫步韩岭老街，赏东钱湖日落",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.7667,
+          "lng": 121.667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5296005",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -333,7 +355,18 @@
       "intro_long_en": "Bordering Tianyi Pavilion as part of Ningbo's 5A scenic area, Moon Lake is a serene, free urban park dotted with historic scholar halls, stone bridges, and shaded lakeside paths. Minutes east stands the Drum Tower (Haishu Tower), originally built in 821 CE as the south gate of Tang-era Mingzhou and topped with a Republican-era clock turret—opening directly onto lively pedestrian lanes packed with local snacks and crafts.",
       "visit_minutes": 120,
       "best_time_zh": "参观完天一阁后顺步绕行月湖至鼓楼沿用午餐与下午茶，全程零交通折腾",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.876306,
+          "lng": 121.542361
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10946037",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -499,6 +532,383 @@
       }
     },
     {
+      "id": "pl_nb_ningbo_airport_tax_refund",
+      "city": "ningbo",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "宁波栎社国际机场离境退税服务点",
+      "name_en": "Ningbo Lishe Airport Departure Tax Refund Service",
+      "aliases_zh": [
+        "栎社机场海关退税验核点",
+        "栎社机场通商银行退税窗口"
+      ],
+      "aliases_en": [
+        "NGB Departure Tax Refund Counter"
+      ],
+      "address_zh": "浙江省宁波市海曙区宁波栎社国际机场T2航站楼出发层27号门内（海关验核点）及国际出发控制区内（退税窗口）",
+      "address_en": "T2 Departure Hall Gate 27 (Customs) & Int'l Airside (Refund), Ningbo Lishe Airport",
+      "address_source": null,
+      "district_zh": "海曙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://epaper.cnnb.com.cn/nbwb/pc/content/202610/12/content_303844.html"
+        ]
+      },
+      "official_url": "https://www.ncbank.cn/ncbank/2023-08/31/article_2023083115550928377.shtml",
+      "sources": [
+        "https://www.ncbank.cn/ncbank/2023-08/31/article_2023083115550928377.shtml",
+        "https://www.nbsinglewindow.cn/news/news!detail.do?id=IF90616a10121840dfa7aee1eed276ed4d",
+        "https://epaper.cnnb.com.cn/nbwb/pc/content/202610/12/content_303844.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与机场交通枢纽条目区分，聚焦离境退税口岸实操；具体受理时段随国际航班时刻安排。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "栎社机场T2离境退税海关验核与通商银行窗口",
+      "intro_short_en": "Customs tax-refund verification and Bank of Ningbo Commerce payout counter at NGB T2.",
+      "intro_long_zh": "宁波栎社国际机场T2航站楼设有完整的离境退税服务链条：海关验核点位于出发层27号门内货币兑换柜台东侧，须在值机安检前持护照、发票、退税单与未拆封商品申报验核（符合新规条件可享免拆箱验核）；过检后在国际出发控制区内的宁波通商银行专用退税窗口领取现金或银行卡退税。",
+      "intro_long_en": "Ningbo Lishe Airport Terminal 2 operates a full departure tax-refund flow: present your passport, invoice, refund form, and unused goods at the Customs verification desk inside Departure Gate 27 (east of currency exchange) before check-in and security, then collect cash or bank-card refunds at the exclusive Bank of Ningbo Commerce counter inside international departures.",
+      "services_zh": "T2出发层27号门内海关离境退税验核、国际出发控制区宁波通商银行退税款审核发放",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_ningbo_airport_tax_refund); 宁波通商银行官网、宁波国际贸易单一窗口（宁波海关）与宁波晚报交叉核实T2航站楼27号门及控制区点位"
+      }
+    },
+    {
+      "id": "pl_nb_ningbo_cultural_plaza_theatre",
+      "city": "ningbo",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "宁波文化广场大剧院",
+      "name_en": "Ningbo Cultural Plaza Grand Theatre",
+      "aliases_zh": [
+        "宁波文化广场保利大剧院"
+      ],
+      "aliases_en": [
+        "Ningbo Cultural Plaza Poly Grand Theatre"
+      ],
+      "address_zh": "浙江省宁波市鄞州区东部新城宁波文化广场内",
+      "address_en": "Ningbo Cultural Plaza, Eastern New Town, Yinzhou District, Ningbo, Zhejiang",
+      "address_source": null,
+      "district_zh": "鄞州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.polytheatre.com/",
+      "sources": [
+        "https://news.cnnb.com.cn/system/2013/08/05/007804970.shtml",
+        "https://zjnews.zjol.com.cn/zjnews/202507/t20250730_31143149.shtml",
+        "https://zjnews.zjol.com.cn/zjnews/nbnews/202110/t20211002_23175953.shtml",
+        "https://www.polytheatre.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "所引官方报道未载明精确街道门牌号，票价及检票时间按演出场次而定。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东部新城保利院线大剧院，年演逾百场精品剧目",
+      "intro_short_en": "Poly-managed 1,500-seat Eastern New Town theatre staging 100+ annual shows.",
+      "intro_long_zh": "宁波文化广场大剧院位于东部新城，由市政府委托北京保利剧院管理有限公司经营管理，建筑面积约2.3万平方米，拥有1531座观众厅与“品字型”镜框式舞台。剧院每年上演逾百场舞剧、歌剧、话剧、音乐会及戏曲精品，是东部新城核心夜间演艺地标。",
+      "intro_long_en": "Managed by Beijing Poly Theatre Management in Ningbo's Eastern New Town, this 23,000-square-meter venue features a 1,531-seat auditorium and proscenium stage. Staging over 100 performances annually across dance, opera, drama, concerts, and traditional theatre, it anchors Ningbo's modern performing arts scene.",
+      "booking": "recommended",
+      "booking_channel_zh": "保利票务官方渠道及剧院官方公众号按场次选座购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_ningbo_cultural_plaza_theatre); 中国宁波网、浙江在线与保利剧院官网核实东部新城位置、1531座规模与保利院线运营信息"
+      }
+    },
+    {
+      "id": "pl_nb_ningbo_fantawild",
+      "city": "ningbo",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "宁波方特东方神画",
+      "name_en": "Ningbo Fantawild Oriental Heritage",
+      "aliases_zh": [
+        "方特东方神画",
+        "宁波方特"
+      ],
+      "aliases_en": [
+        "Fantawild Oriental Heritage Ningbo"
+      ],
+      "address_zh": "浙江省宁波市前湾新区（原杭州湾新区）跨海大桥南岸",
+      "address_en": "South Bank of Hangzhou Bay Bridge, Qianwan New Area, Ningbo, Zhejiang",
+      "address_source": null,
+      "district_zh": "前湾新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.fangte.com/active/introduction/oriental/",
+      "sources": [
+        "https://www.fangte.com/active/introduction/oriental/",
+        "https://zjnews.zjol.com.cn/202308/t20230829_26151230.shtml",
+        "https://zjnews.zjol.com.cn/zjnews/nbnews/201812/t20181212_8967091_ext.shtml",
+        "https://zjnews.zjol.com.cn/zjnews/202511/t20251128_31370153.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "园区在冬季曾设年度设施检修闭园期，出行前请通过方特官方渠道或热线400-166-0006核实开园时段与票价。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家4A级国风高科技主题乐园，主打非遗VR演艺",
+      "intro_short_en": "4A high-tech theme park bringing Chinese folklore and heritage to life via VR.",
+      "intro_long_zh": "宁波方特东方神画为华强方特打造的国家4A级旅游景区，入选文旅部首批全国智慧旅游沉浸式体验新空间培育试点。园区涵盖民间传说、戏曲、节庆等八大分区与20余个大型主题项目（如《女娲补天》《决战金山寺》等），兼具科技游乐与国风舞台演艺。",
+      "intro_long_en": "A national 4A scenic attraction selected for the Ministry of Culture and Tourism's smart immersive tourism pilot, Ningbo Fantawild Oriental Heritage combines Chinese folklore and intangible heritage with VR rides, dome cinemas, and stage shows across eight themed zones and over 20 headline attractions.",
+      "booking": "recommended",
+      "booking_channel_zh": "华强方特官方旅游平台/微信小程序提前购票，客服热线400-166-0006",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_ningbo_fantawild); 方特官网与浙江在线核实国家4A级资质、沉浸式试点及跨海大桥南岸区位；季节性闭园风险已注明"
+      }
+    },
+    {
+      "id": "pl_nb_ningbo_first_hospital",
+      "city": "ningbo",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "宁波大学附属第一医院（月湖院区）",
+      "name_en": "First Affiliated Hospital of Ningbo University (Yuehu Campus)",
+      "aliases_zh": [
+        "原宁波市第一医院",
+        "宁大一院月湖院区"
+      ],
+      "aliases_en": [
+        "Ningbo First Hospital"
+      ],
+      "address_zh": "浙江省宁波市海曙区柳汀街59号",
+      "address_en": "59 Liuting Street, Haishu District, Ningbo, Zhejiang",
+      "address_source": "official",
+      "district_zh": "海曙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=02435",
+        "https://zjnews.zjol.com.cn/zjnews/202510/t20251021_31295897.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供地址导航、官方挂号渠道与急救电话120提示，严格不涉及任何临床诊疗或药品推荐；医院另设外滩院区与方桥院区，前往前请核对目标院区。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "宁波主城区公立三级甲等综合医院就诊导航",
+      "intro_short_en": "Navigation reference for a Grade-3A public general hospital in central Ningbo.",
+      "intro_long_zh": "宁波大学附属第一医院（原宁波市第一医院）为公立三级甲等综合医院，月湖院区位于海曙区柳汀街59号，地处宁波中心城区，便于旅客就医导航。可携带有效护照前往门诊一站式服务中心咨询建档挂号，联系电话0574-87291583；紧急医疗救援请拨打120。",
+      "intro_long_en": "The First Affiliated Hospital of Ningbo University (formerly Ningbo First Hospital) is a public Grade-3A general hospital whose Yuehu Campus is centrally located at 59 Liuting Street in Haishu District. Visitors should carry their passport for registration assistance, call +86-574-87291583 for general inquiries, or dial 120 for medical emergencies.",
+      "services_zh": "公立三级甲等综合医院地址导航、实名预约挂号指引、公开电话0574-87291583与120急救提示",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_ningbo_first_hospital); 国家卫健委脑防委大数据平台(ncmi.cn)核实三级甲等、柳汀街59号与公开电话；严格遵循非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_nb_ningbo_grand_theatre",
+      "city": "ningbo",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "宁波大剧院",
+      "name_en": "Ningbo Grand Theatre",
+      "aliases_zh": [
+        "宁波市大剧院"
+      ],
+      "aliases_en": [
+        "Ningbo Grand Theater"
+      ],
+      "address_zh": "浙江省宁波市江北区姚江畔（邻大闸南路与通途路）",
+      "address_en": "Yaojiang Riverfront near Dazha South Rd & Tongtu Rd, Jiangbei District, Ningbo",
+      "address_source": null,
+      "district_zh": "江北区",
+      "nearest_metro": {
+        "station_zh": "大剧院站",
+        "station_en": "Grand Theatre Station",
+        "line": "Line 6 / Line 7",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zjnews.zjol.com.cn/zjnews/202507/t20250730_31143149.shtml",
+        "https://zjnews.zjol.com.cn/202203/t20220323_23979680.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体门牌、检票及演出排期请以剧院当期公告为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "姚江畔大型专业剧院，承接话剧戏曲与交响乐",
+      "intro_short_en": "Riverside landmark theatre staging drama, symphony, dance, and regional opera.",
+      "intro_long_zh": "宁波大剧院坐落于江北区姚江畔，是宁波现代化专业演艺主会场之一，常年承办浙江省戏剧大赛等省级重要展演及越剧、甬剧、话剧、音乐剧与舞剧等高水准演出。邻近宁波轨道交通6号线与7号线换乘的大剧院站，交通衔接便利。",
+      "intro_long_en": "Set along the Yaojiang River in Jiangbei District, Ningbo Grand Theatre is one of the city's premier performing arts venues, hosting provincial drama festivals alongside Yue opera, Yong opera, plays, musicals, and dance productions. It sits next to Grand Theatre Metro Station serving Lines 6 and 7.",
+      "booking": "recommended",
+      "booking_channel_zh": "剧院官方购票渠道及正规票务平台按场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_ningbo_grand_theatre); 浙江在线核实省级戏剧大赛主会场定位及轨交6/7号线大剧院站换乘位置；未核门牌与票价留空"
+      }
+    },
+    {
+      "id": "pl_nb_ningbo_hankyu",
+      "city": "ningbo",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "宁波阪急百货",
+      "name_en": "Ningbo Hankyu Department Store",
+      "aliases_zh": [
+        "宁波阪急",
+        "阪急百货宁波店"
+      ],
+      "aliases_en": [
+        "Ningbo Hankyu"
+      ],
+      "address_zh": "浙江省宁波市鄞州区东部新城宁波阪急百货",
+      "address_en": "Ningbo Hankyu, Eastern New Town, Yinzhou District, Ningbo, Zhejiang",
+      "address_source": null,
+      "district_zh": "鄞州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://epaper.cnnb.com.cn/nbwb/pc/content/202505/22/content_215222.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://epaper.cnnb.com.cn/nbwb/pc/content/202505/22/content_215222.html",
+        "https://news.cnnb.com.cn/system/2023/09/15/030524187.shtml",
+        "https://qf.ningbo.gov.cn/qfpt/fwbk/swfw/kfxw/dwmy/art/2026/art_580584b5a22f4a6b875a4911c91643c5.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "所引官方来源未载明精确门牌号与营业时间，营业时间以现场公告为准；“即买即退”须办理信用卡预授权并保留未拆封退税物品供离境海关验核。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "宁波首批离境退税“即买即退”高端百货",
+      "intro_short_en": "Flagship upscale department store offering Ningbo's in-store instant tax refund.",
+      "intro_long_zh": "宁波阪急百货（宁波阪急商业有限公司）入选浙江省首批首店集聚区，同时是宁波首批境外旅客购物离境退税及“即买即退”试点商场。馆内汇聚国际名品、美妆、数码与精品国货，境外旅客购物后可在负一层服务台办理“即买即退”预付金手续。",
+      "intro_long_en": "Recognized as a Zhejiang flagship first-store hub, Ningbo Hankyu is among Ningbo's first departure tax-refund and instant refund-upon-purchase malls. Spanning international fashion, cosmetics, electronics, and domestic brands, eligible overseas visitors can process instant tax-refund pre-authorization at the B1 service desk before final customs verification at departure.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_ningbo_hankyu); 宁波市政府企服平台及中国宁波网/宁波晚报交叉核实首店集聚区及离境退税即买即退资质；未核门牌与营业时间留空"
+      }
+    },
+    {
+      "id": "pl_nb_ningbo_mixc",
+      "city": "ningbo",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "宁波万象城",
+      "name_en": "The MixC Ningbo",
+      "aliases_zh": [
+        "江北万象城",
+        "宁波华润万象城"
+      ],
+      "aliases_en": [
+        "Ningbo MixC"
+      ],
+      "address_zh": "浙江省宁波市江北区宁波万象城",
+      "address_en": "The MixC Ningbo, Jiangbei District, Ningbo, Zhejiang",
+      "address_source": null,
+      "district_zh": "江北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://qf.ningbo.gov.cn/qfpt/fwbk/swfw/kfxw/dwmy/art/2026/art_580584b5a22f4a6b875a4911c91643c5.html",
+        "https://www.crmixclifestyle.com.hk/gsxw/2021-06-01/1974372.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "所引官方页面未以静态文本载明精确门牌与营业时间，出行前请核对实时营业信息。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "入选浙江首批首店集聚区的江北综合购物中心",
+      "intro_short_en": "Major Jiangbei shopping mall recognized as a Zhejiang first-store retail cluster.",
+      "intro_long_zh": "宁波万象城由华润万象生活运营，入选浙江省首批首店集聚区名单，是宁波江北片区代表性的大型商业综合体，涵盖潮流零售、首店品牌与多元餐饮体验，适合作为天一广场与和义大道之外的现代商圈购物选择。",
+      "intro_long_en": "Operated by China Resources MixC Lifestyle and selected into Zhejiang's inaugural first-store commercial clusters, The MixC Ningbo is a flagship modern shopping complex in Jiangbei District offering contemporary retail, dining, and lifestyle venues complementing the Tianyi Square and Heyi Avenue core.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_ningbo_mixc); 宁波市政府企服平台及华润万象生活官网核实项目与首店集聚区定位；未核门牌与营业时间留空"
+      }
+    },
+    {
       "id": "pl_nb_ningbo_museum",
       "city": "ningbo",
       "category": "attraction",
@@ -576,6 +986,56 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_ningbo_shanjing_outlets",
+      "city": "ningbo",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "宁波杉井奥特莱斯广场",
+      "name_en": "Ningbo Shanjing Outlets Plaza",
+      "aliases_zh": [
+        "杉井奥特莱斯",
+        "宁波杉井奥莱"
+      ],
+      "aliases_en": [
+        "Shanjing Outlets Ningbo"
+      ],
+      "address_zh": "浙江省宁波市海曙区秋实路555号",
+      "address_en": "555 Qiushi Road, Haishu District, Ningbo, Zhejiang",
+      "address_source": "official",
+      "district_zh": "海曙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mitsuifudosan.co.jp/corporate/news/2015/1222_01/",
+        "https://zjnews.zjol.com.cn/zjnews/202309/t20230901_26164758.shtml",
+        "https://news.cnnb.com.cn/system/2023/09/15/030524187.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "三井不动产2015年官方新闻稿载明门牌为秋实路555号（2016年宁波行政区划调整后原鄞州西片集士港一带划入海曙区）；营业时间以商场最新公示为准。",
+      "subcategory": "outlet",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中日合资大型名品奥莱，列入宁波退税商店",
+      "intro_short_en": "Large joint-venture outlet mall listed among Ningbo's departure tax-refund stores.",
+      "intro_long_zh": "由杉井商业管理（宁波）有限公司运营的大型奥特莱斯广场，为三井不动产与杉杉集团等共同投资项目，聚集逾190家国际与国内品牌门店。该商场已列入宁波市境外旅客购物离境退税商店名单，消费达标可开具退税申请单于口岸验核退税。",
+      "intro_long_en": "Operated by Shanjing Commercial Management (Ningbo), a joint venture including Mitsui Fudosan and Shanshan Group, this large outlet center hosts over 190 international and domestic brand stores. It is officially listed as a Ningbo departure tax-refund merchant where eligible overseas shoppers can obtain tax-refund application forms for airport customs verification.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_ningbo_shanjing_outlets); 三井不动产官方发布确认秋实路555号，浙江在线与中国宁波网确认列入宁波离境退税商店名单"
       }
     },
     {
@@ -663,6 +1123,56 @@
       }
     },
     {
+      "id": "pl_nb_ningbo_tourist_hub",
+      "city": "ningbo",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "宁波市旅游集散服务中心",
+      "name_en": "Ningbo Tourist Distribution Service Center",
+      "aliases_zh": [
+        "宁波旅游集散中心"
+      ],
+      "aliases_en": [
+        "Ningbo Tourism Hub"
+      ],
+      "address_zh": "浙江省宁波市鄞州区宁穿路707号",
+      "address_en": "707 Ningchuan Road, Yinzhou District, Ningbo, Zhejiang",
+      "address_source": "official",
+      "district_zh": "鄞州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.nbgy.com/cn/lyfw/1866.html",
+      "sources": [
+        "https://www.nbgy.com/cn/lyfw/1866.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "宁波公运集团官网原注江东区宁穿路707号，2016年宁波行政区划调整后江东区并入鄞州区；具体营业时间与发车点请致电核实。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "宁波公运集团运营的官方散客旅游集散与直通车中心",
+      "intro_short_en": "Public-transport tourist center offering regional sightseeing shuttles and advice.",
+      "intro_long_zh": "宁波市旅游集散服务中心由宁波公运集团为主投资组建，是面向中外散客的综合旅游服务平台。中心提供宁波本地及周边城市惠民旅游直通车、“车票+景区门票”组合、票务预订及旅游咨询服务，咨询电话0574-87112111。",
+      "intro_long_en": "Established under Ningbo Public Transport Group as a municipal public service hub for independent domestic and overseas travelers, Ningbo Tourist Distribution Service Center provides sightseeing shuttle buses to Ningbo and neighboring attractions, combined transport-and-ticket options, and travel inquiries at +86-574-87112111.",
+      "services_zh": "宁波及周边景区旅游直通车、客票与景区联票办理、散客旅游咨询（0574-87112111）",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_ningbo_tourist_hub); 宁波公运集团官网核实机构定位、宁穿路707号地址与0574-87112111咨询电话"
+      }
+    },
+    {
       "id": "pl_nb_old_bund",
       "city": "ningbo",
       "category": "attraction",
@@ -718,7 +1228,18 @@
       "intro_long_en": "Opened as a treaty port in 1844—twenty years before Shanghai's Bund—Ningbo's Old Bund anchors the Sanjiangkou river confluence with restored 19th-century European warehouses, consulate facades, and the Gothic Jiangbei Catholic Church. Free to roam 24/7 right off Metro Line 2's Waitan Bridge Station, it comes alive after dusk with waterfront bistros, craft-beer patios, and easy access to Sanjiangkou Night Cruise piers.",
       "visit_minutes": 120,
       "best_time_zh": "傍晚17:30-22:00赏江畔蓝调时刻、用晚餐并无缝衔接三江夜游游船",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.87906,
+          "lng": 121.55721
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11133702",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1046,7 +1567,18 @@
       "intro_short_en": "Downtown Ningbo's premier shopping hub linking open-air Tianyi Square & upscale Heyi Ave.",
       "intro_long_zh": "位于古谚“走遍天下，不如宁波江厦”的东门口核心地段，以开阔露天音乐喷泉广场为核心汇聚大型百货、数码旗舰店、缸鸭狗等本地餐饮名店及国际快时尚；向北跨中山东路即接沿姚江展开的高端奢品滨江长廊“和义大道”，紧邻宁波万豪酒店并隔江遥望老外滩，是购物补给、夜间散步与就餐的最便利据点。",
       "intro_long_en": "Anchoring central Haishu right at Metro Line 1's Dongmenkou Station, open-air Tianyi Square pairs musical fountains, department stores, and local eateries like Gangyagou with upscale riverside boutiques just north along Heyi Avenue facing the Old Bund. An effortless one-stop hub for shopping, coffee, dining, and evening strolls.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.872,
+          "lng": 121.55
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q6112710",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

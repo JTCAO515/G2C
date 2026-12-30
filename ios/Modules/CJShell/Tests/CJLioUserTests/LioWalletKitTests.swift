@@ -188,11 +188,17 @@ struct LioWalletKitTests {
         #expect(timeline.totalFrames == 450)
         #expect(timeline.watermark == "go2china.space")
 
-        // All 8 languages have non-empty copy including export failure & share labels.
+        // All 8 languages have non-empty copy including export failure, share, and localized Zero-PII badges.
+        let enBadge = LioRouteReelCopy.zeroPIIBadge(.english)
         for language in LioLanguage.allCases {
             #expect(!LioRouteReelCopy.exportFailedLabel(language).isEmpty)
             #expect(!LioRouteReelCopy.shareVideoButton(language).isEmpty)
             #expect(!LioRouteReelCopy.stopBadge(day: 1, index: 1, total: 2, language: language).isEmpty)
+            let badge = LioRouteReelCopy.zeroPIIBadge(language)
+            #expect(!badge.isEmpty)
+            if language != .english {
+                #expect(badge != enBadge, "Expected localized Zero-PII badge for \(language)")
+            }
         }
 
         // CoreGraphics CTFramesetter wrapped frame renders cleanly for odd requested size.

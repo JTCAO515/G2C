@@ -67,6 +67,167 @@
       }
     },
     {
+      "id": "pl_hak_haikou_bay_performing_arts",
+      "city": "haikou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "海口湾演艺中心（含二期海口演艺新空间）",
+      "name_en": "Haikou Bay Performing Arts Center",
+      "aliases_zh": [
+        "保利海口湾演艺中心",
+        "海口演艺新空间"
+      ],
+      "aliases_en": [
+        "Poly Haikou Bay Performing Arts Center"
+      ],
+      "address_zh": "海南省海口市龙华区滨海大道万绿园旁",
+      "address_en": "Binhai Avenue (beside Wanlv Park), Longhua District, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "龙华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.polytheatre.com/",
+      "sources": [
+        "https://hain.chinadaily.com.cn/a/202312/18/WS657f9d82a310c2083e413461.html",
+        "https://www.polytheatre.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体剧目排期与票价随演出季变化，外籍旅客购票前请核实实名检票证件支持方式。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海口湾万绿园旁核心演艺地标，汇聚大剧场与海口演艺新空间。",
+      "intro_short_en": "Haikou's premier waterfront performing arts hub beside Wanlv Park.",
+      "intro_long_zh": "坐落于龙华区滨海大道万绿园旁的海口湾演艺中心是海口重要的公共文化演艺地标，由专业大剧场与二期“海口演艺新空间”组成海南首个演艺聚集群落。场馆由保利剧院体系运营，常年引进交响乐、芭蕾舞剧、音乐剧及先锋戏剧演出，适合夜间文化休闲。",
+      "intro_long_en": "Set along Binhai Avenue next to Wanlv Park, Haikou Bay Performing Arts Center—together with its Phase 2 New Performing Arts Space—forms Hainan's flagship theatre cluster. Managed under the Poly Theatre network, it hosts symphonies, ballet, musicals, and contemporary drama year-round.",
+      "booking": "required",
+      "booking_channel_zh": "海口湾演艺中心官方微信公众号或保利票务官方渠道按场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_bay_performing_arts); 中国日报海南S2与保利剧院官网S1核实海口湾演艺中心及二期新空间位于滨海大道万绿园旁"
+      }
+    },
+    {
+      "id": "pl_hak_haikou_cdf_meilan_airport",
+      "city": "haikou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "cdf 海口美兰机场免税店",
+      "name_en": "cdf Haikou Meilan Airport Duty-Free Shop",
+      "aliases_zh": [
+        "海口美兰机场免税店",
+        "美兰国际机场离岛免税店"
+      ],
+      "aliases_en": [
+        "Meilan Airport Duty Free",
+        "CDF Haikou Airport"
+      ],
+      "address_zh": "海南省海口市美兰区海口美兰国际机场T1及T2航站楼隔离区内",
+      "address_en": "Airside Restricted Areas, Terminals 1 & 2, Haikou Meilan International Airport, Meilan District, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "美兰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.mlairport.com/mljc/wap/ldms/"
+        ]
+      },
+      "official_url": "https://www.cdfg.com.cn/4347/4347.html",
+      "sources": [
+        "https://www.cdfg.com.cn/4347/4347.html",
+        "https://www.mlairport.com/mljc/wap/ldms/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与市郊新海港cdf海口国际免税城分处不同位置；安检后购液态香水/酒水请留意航空公司随身行李件数及转机安检限制。",
+      "subcategory": "duty_free",
+      "hours_zh": "06:00-23:00（具体随航站楼航班时段调整，以现场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "中国首家机场离岛免税店，覆盖T1/T2隔离区支持登机前即买即提。",
+      "intro_short_en": "China's first airport offshore duty-free mall airside in T1/T2 with instant pickup.",
+      "intro_long_zh": "位于美兰国际机场T1与T2航站楼安检后隔离区内的海口美兰机场免税店于2011年投运，是中国首家机场离岛免税店。店内汇聚47类免税商品及众多国际香化、腕表、箱包、酒水与精品品牌，乘机离岛旅客凭有效身份证件/护照与登机牌可享登机前“即买即提”一站式购物（客服0898-96656）。",
+      "intro_long_en": "Operating airside across Terminals 1 and 2 of Haikou Meilan International Airport since 2011, China's first airport offshore duty-free store spans 47 duty-free product categories from international luxury, beauty, watch, and spirits houses. Departing flight passengers can shop right before boarding with immediate carry-on pickup (helpline: 0898-96656).",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_cdf_meilan_airport); 中免集团官网S1与美兰机场官网S1双重核实隔离区位置、06:00-23:00营业时间、47类商品及0898-96656热线"
+      }
+    },
+    {
+      "id": "pl_hak_haikou_dongzhaigang_mangrove",
+      "city": "haikou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "海口东寨港红树林旅游区（红树林游船与海上栈道）",
+      "name_en": "Haikou Dongzhaigang Mangrove Tourism Area (Boat Tour & Boardwalk)",
+      "aliases_zh": [
+        "东寨港红树林",
+        "演丰红树林湿地"
+      ],
+      "aliases_en": [
+        "Dongzhaigang Mangrove Nature Reserve",
+        "Dongzhaigang Mangrove Cruise"
+      ],
+      "address_zh": "海南省海口市美兰区演丰镇东寨港红树林旅游区",
+      "address_en": "Yanfeng Town, Meilan District, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "美兰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hi.chinanews.com.cn/hnnew/2025-04-01/720317.html",
+        "https://jtj.haikou.gov.cn/hksjtj/gsgg/202612/38154459524e4b6884590740f43e468a/files/%E9%99%84%E4%BB%B6%EF%BC%9A%E6%B5%B7%E5%8F%A3%E5%B8%82%E6%B8%B8%E8%88%B9%E5%81%9C%E9%9D%A0%E7%AB%99%E7%82%B9%E4%BF%A1%E6%81%AF%EF%BC%882026%E5%B9%B412%E6%9C%88%E6%9B%B4%E6%96%B0%EF%BC%89.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "游船票与观光栈道费用以景区当季现场公示为准；建议行前查询潮汐时段并做好防晒防蚊。",
+      "subcategory": "boat_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家4A级海上森林湿地，乘环保游船穿行万亩红树林并登月之塔。",
+      "intro_short_en": "4A coastal mangrove reserve offering eco-boat cruises and a 1,700m boardwalk.",
+      "intro_long_zh": "位于美兰区演丰镇的海口东寨港红树林旅游区获评国家4A级景区，坐拥26000多亩连片红树林湿地。游客可乘电动环保游船近览涨潮“海上森林”或退潮滩涂蟹群，并漫步约1700米“人”字形海上科普栈道、登临33.5米高的月之塔远眺湿地全景，距美兰机场车程较近。",
+      "intro_long_en": "Rated 4A in Yanfeng Town east of Meilan Airport, Dongzhaigang protects China's largest contiguous mangrove wetland. Visitors can glide through tidal waterways on electric eco-boats, walk the 1,700-meter ocean boardwalk spotting fiddler crabs and mudskippers, and climb the 33.5-meter Moon Tower for sweeping canopy views.",
+      "booking": "recommended",
+      "booking_channel_zh": "景区售票窗口或官方小程序购买门票及环保游船船票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_dongzhaigang_mangrove); 中新网海南2025-04与海口市交通局2026-12 S1/S2核实4A级评级、1700米栈道、月之塔与合规游船运营"
+      }
+    },
+    {
       "id": "pl_hak_haikou_east_station",
       "city": "haikou",
       "category": "hub",
@@ -138,6 +299,165 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_haikou_gdf_plaza",
+      "city": "haikou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "海控全球精品免税城（GDF免税城·日月广场）",
+      "name_en": "GDF Plaza Duty-Free (Hainan Holdings, Riyue Plaza)",
+      "aliases_zh": [
+        "海控免税城",
+        "GDF免税城",
+        "日月广场海控免税"
+      ],
+      "aliases_en": [
+        "Global Premium Duty Free Plaza Haikou",
+        "GDF Haikou"
+      ],
+      "address_zh": "海南省海口市琼山区国兴大道日月广场东区（水瓶座与摩羯座）",
+      "address_en": "East Zone (Aquarius & Capricorn Towers), Riyue Plaza, Guoxing Avenue, Qiongshan District, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "琼山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://hain.chinadaily.com.cn/a/202612/19/WS6b267131e4b0e14252fd26ba.html",
+        "https://www.hi.chinanews.com.cn/hnnew/2026-12-12/750358.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "同处日月广场的亦有cdf海口日月广场免税店（客服0898-96656，常规10:00-22:00），两家分属不同运营商可同程逛购；具体提货截单时限请结账前确认。",
+      "subcategory": "duty_free",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "海口市中心日月广场大型市内离岛免税城，兼具国际香化与数码科技。",
+      "intro_short_en": "Downtown Haikou offshore duty-free mall at Riyue Plaza with beauty and tech stores.",
+      "intro_long_zh": "坐落于国兴大道日月广场东区水瓶座与摩羯座的海控全球精品免税城由海南控股运营，紧邻海口市中心商圈与海南省博物馆，汇聚国际香化、腕表、名酒及海口首家市内免税华为授权体验店等消费场景。乘机、火车或轮渡离岛的国内外旅客可凭护照与离岛票据选购离岛免税商品。",
+      "intro_long_en": "Operated by Hainan Holdings inside Riyue Plaza on Guoxing Avenue (near Hainan Provincial Museum), GDF Plaza is a central downtown alternative to Xinhai Port's mega-mall, offering luxury cosmetics, watches, spirits, and Haikou's first downtown duty-free Huawei flagship store for departing travelers.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_gdf_plaza); 中国日报海南与中新网海南S2官媒核实海控全球精品免税城位于日月广场水瓶座/东区及2026年运营动态；未核官方门牌与营业时间故留null"
+      }
+    },
+    {
+      "id": "pl_hak_haikou_hainan_general_hospital",
+      "city": "haikou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "海南省人民医院（三甲公立医院急诊与就医导航）",
+      "name_en": "Hainan General Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "海南医科大学附属海南医院",
+        "海南省急救中心"
+      ],
+      "aliases_en": [
+        "Hainan Provincial People's Hospital"
+      ],
+      "address_zh": "海南省海口市秀英区秀华路19号",
+      "address_en": "19 Xiuhua Road, Xiuying District, Haikou, Hainan",
+      "address_source": "official",
+      "district_zh": "秀英区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.phhp.com.cn/",
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00285",
+        "https://www.phhp.com.cn/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "严守非诊疗红线：仅提供公立三甲医院公开地址、官网与120急救指引，严禁任何疾病诊断、药品、非处方药或临床建议。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "秀英区秀华路三级甲等综合公立医院与海南省急救中心导航。",
+      "intro_short_en": "Grade-3A flagship public hospital on Xiuhua Road for emergency navigation (dial 120).",
+      "intro_long_zh": "海南省人民医院（海南医科大学附属海南医院）总院位于秀英区秀华路19号，经核实为海南省首家三级甲等综合性公立医院并设有海南省急救中心，公开联系电话0898-68642548。本条目仅提供公开地址、官网入口及120急救电话，外籍旅客请携带护照原件至院方官方渠道或窗口挂号。",
+      "intro_long_en": "Located at 19 Xiuhua Road in Xiuying District, Hainan General Hospital is Hainan's flagship Grade-3A tertiary public hospital and houses the Hainan Provincial Emergency Center (public phone: 0898-68642548). Navigation, official website, and China's 120 emergency number only; bring your original passport for hospital registration.",
+      "services_zh": "海南省三级甲等综合公立医院急诊与门急诊就医地址及120急救导航（不含诊疗用药建议）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_hainan_general_hospital); NCMI S1与海南省人民医院官网S1双重核实三级甲等资质、秀华路19号门牌、省急救中心与0898-68642548电话"
+      }
+    },
+    {
+      "id": "pl_hak_haikou_meilan_airport_dutyfree_luggage",
+      "city": "haikou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "海口美兰国际机场离岛免税提货点与值机旅客服务",
+      "name_en": "Haikou Meilan Airport Duty-Free Pickup & Check-In Services",
+      "aliases_zh": [
+        "美兰机场免税提货点",
+        "美兰机场值机服务"
+      ],
+      "aliases_en": [
+        "HAK Airport Duty-Free Pickup",
+        "Meilan Airport Check-In Services"
+      ],
+      "address_zh": "海南省海口市美兰区海口美兰国际机场T1及T2航站楼（提货点在安检隔离区内：T1 14-15号登机区、T2 60号登机口及32号登机门附近）",
+      "address_en": "Terminals 1 & 2, Haikou Meilan International Airport (Airside Duty-Free Pickup: T1 Gates 14–15; T2 near Gates 60 & 32)",
+      "address_source": null,
+      "district_zh": "美兰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.mlairport.com/mljc/wap/ldms/",
+          "https://www.mlairport.com/mljc/wap/zjfw/"
+        ]
+      },
+      "official_url": "https://www.mlairport.com/mljc/wap/zjfw/",
+      "sources": [
+        "https://www.mlairport.com/mljc/wap/zjfw/",
+        "https://www.mlairport.com/mljc/wap/ldms/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "建议离岛免税提货旅客在值机安检外额外预留30-60分钟隔离区排队提货时间，并核对航班所在航站楼（T1或T2）。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "美兰机场T1/T2隔离区离岛免税提货点与值机截载旅客服务指引。",
+      "intro_short_en": "Airside Hainan duty-free pickup points and check-in guidance at Meilan Airport.",
+      "intro_long_zh": "海口美兰国际机场在T1国内出发厅14—15号登机区及T2安检隔离区内60号登机口（海航方向）、32号登机门（南航方向）附近设有离岛免税提货点，提货须出示本人有效证件与行程凭证（切勿将提货单夹入托运行李）。国内航班起飞前35分钟截载，T2国际及港澳台航班起飞前45分钟截载，24小时服务热线0898-966114。",
+      "intro_long_en": "At Haikou Meilan International Airport, airside offshore duty-free pickup points operate at T1 Domestic Departures Gates 14–15 and in T2 near Gate 60 (Hainan Airlines side) and Gate 32 (China Southern side)—keep pickup slips out of checked luggage and present your valid passport/ID. Check-in closes 35 min before domestic flights and 45 min before T2 international flights (24h hotline: 0898-966114).",
+      "services_zh": "T1/T2隔离区离岛免税提货指引（T1 14-15登机区、T2 60/32登机口）、值机截载与24小时热线0898-966114",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_meilan_airport_dutyfree_luggage); 美兰机场官网S1（zjfw/ldms）直接核实T1 14-15号登机区及T2 60/32号登机口隔离区免税提货点、国内35分钟/T2国际45分钟值机截载及0898-966114热线，已移除原航空攻略副链及无源旧行李寄存表述"
       }
     },
     {
@@ -214,6 +534,159 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_haikou_times_df_mission_hills",
+      "city": "haikou",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "深免海口观澜湖免税城",
+      "name_en": "Times DF Haikou Mission Hills Duty-Free City",
+      "aliases_zh": [
+        "深圳免税海口观澜湖免税城",
+        "观澜湖免税城"
+      ],
+      "aliases_en": [
+        "Shenzhen Duty Free Mission Hills Haikou"
+      ],
+      "address_zh": "海南省海口市龙华区羊山大道观澜湖新城内",
+      "address_en": "Inside Mission Hills Centreville, Yangshan Avenue, Longhua District, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "龙华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://mhcentreville.com/haikou/zh-cn/shop2",
+      "sources": [
+        "https://mhcentreville.com/haikou/zh-cn/shop2"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "购后离岛提货需预留配送至美兰机场/港口截单时间，请结账时与店员确认。",
+      "subcategory": "duty_free",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "深圳免税集团观澜湖新城免税城，主打独栋“名酒世界”与美妆馆。",
+      "intro_short_en": "Shenzhen Duty Free complex in Mission Hills featuring a 3,000-sqm Spirits World.",
+      "intro_long_zh": "由深圳免税集团全资设立的深免海口观澜湖免税城坐落于龙华区观澜湖新城内，一期营业面积2万平方米、入驻近500个国际品牌。场内打造了近3000平方米独栋“名酒世界”并提供多家酒水旗舰店免费试饮品鉴，毗邻电影公社与观澜湖度假酒店群，便于度假与离岛免税采购结合安排。",
+      "intro_long_en": "Wholly operated by Shenzhen Duty Free Group inside Mission Hills Centreville, this resort-area duty-free hub houses nearly 500 international brands across its 20,000-sqm Phase 1, highlighted by a 3,000-sqm standalone Spirits World with complimentary tastings. Ideal to pair with Movie Town or Mission Hills stays.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_times_df_mission_hills); 观澜湖新城官网S1页面核实深圳免税集团运营、一期2万平米规模及3000平米名酒世界特色；官网未写门牌与营业时间故留null"
+      }
+    },
+    {
+      "id": "pl_hak_haikou_tropical_wildlife_park",
+      "city": "haikou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "海南热带野生动植物园",
+      "name_en": "Hainan Tropical Wildlife Park and Botanical Garden",
+      "aliases_zh": [
+        "海口野生动物园",
+        "海野"
+      ],
+      "aliases_en": [
+        "Haikou Tropical Wildlife Park"
+      ],
+      "address_zh": "海南省海口市秀英区东山镇琼东路688号",
+      "address_en": "688 Qiongdong Road, Dongshan Town, Xiuying District, Haikou, Hainan",
+      "address_source": "official",
+      "district_zh": "秀英区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hi.chinanews.com.cn/hnnew/2026-11-16/749002.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "热带户外蚊虫较多且午后多阵雨，建议携带驱蚊液与雨具。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "热带雨林型野生动植物乐园，车行猛兽区与步行科普区结合。",
+      "intro_short_en": "4A tropical rainforest safari park combining drive-through and walking zones.",
+      "intro_long_zh": "位于秀英区东山镇琼东路688号的海南热带野生动植物园是国家4A级景区，依托茂密岛屿型热带雨林环境打造车行猛兽游览区与步行珍稀动物区，可近距离观赏热带植物及多种珍稀野生动物。园区地处海口南郊，出行前可致电0898-68529999确认当日入园与车行班次。",
+      "intro_long_en": "Located at 688 Qiongdong Road in Dongshan Town, this 4A rainforest safari park pairs a drive-through wildlife zone with shaded walking trails showcasing rare animals and lush tropical flora. Situated south of downtown Haikou; call 0898-68529999 to confirm daily safari hours before setting out.",
+      "booking": "recommended",
+      "booking_channel_zh": "景区售票窗口或官方微信公众号购票（咨询电话0898-68529999）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_tropical_wildlife_park); 中新网海南2026-11 S2官媒核实琼东路688号门牌地址及0898-68529999咨询电话；未在HTTPS官方页核实营业时段与固定票价故留null; 官网 hntwzoo.com 暂不支持 HTTPS 故 official_url 留空"
+      }
+    },
+    {
+      "id": "pl_hak_haikou_xinhai_port_passenger_center",
+      "city": "haikou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "海口新海港综合交通枢纽站",
+      "name_en": "Haikou Xinhai Port Integrated Passenger Transport Hub",
+      "aliases_zh": [
+        "新海港客运综合枢纽",
+        "新海港GTC换乘中心"
+      ],
+      "aliases_en": [
+        "Xinhai Port Ferry Hub",
+        "Xinhai Port GTC"
+      ],
+      "address_zh": "海南省海口市秀英区新海港区（海口新海港综合交通枢纽站）",
+      "address_en": "Xinhai Port Area (Haikou Xinhai Port Integrated Transport Hub), Xiuying District, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "秀英区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.hi.chinanews.com.cn/hnnew/2023-09-14/689419.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "遇大雾、台风或春运高峰可能启动应急疏运或临时停航，出发前务必核实港口官方实时通航与预约公告。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "琼州海峡现代化客滚轮渡综合枢纽，实现人车分流、廊桥登船与GTC换乘。",
+      "intro_short_en": "Modern Qiongzhou Strait ferry hub with passenger boarding bridges and GTC transit.",
+      "intro_long_zh": "海口新海港综合交通枢纽站是连接海南岛与北岸徐闻港的琼州海峡现代化客滚综合门户，覆盖12个轮船泊位，集港口候船、人车分流、安检与廊桥登离船、口岸查验及一站式换乘于一体；进岛散客经廊桥下船后沿三楼通道直达GTC综合交通枢纽，可换乘公交、出租车等交通工具。",
+      "intro_long_en": "Connecting Hainan Island across the Qiongzhou Strait to Xuwen Port, Haikou Xinhai Port Integrated Transport Hub serves 12 ferry berths with airport-style vehicle-passenger separation, security screening, boarding bridges, and port inspection. Arriving foot passengers walk along the 3F corridor directly to the Ground Transportation Center (GTC) for buses and taxis.",
+      "services_zh": "琼州海峡客滚轮渡候船与廊桥登离船、口岸查验及三楼GTC公交/出租车换乘",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_haikou_xinhai_port_passenger_center); 中新网海南S2官媒核实新海港综合交通枢纽站车客分流、12泊位廊桥登船及三楼GTC公交出租车换乘，已移除移动端带参副链及正文未载的2小时进港与行李寄存表述"
       }
     },
     {
@@ -628,7 +1101,18 @@
       "intro_long_en": "Spanning Zhongshan, Bo'ai, Deshengsha, and Shuixiangkou streets, Haikou's Qilou Old Street preserves century-old arcades built by Hainanese returning from Southeast Asia. Restored whitewashed facades now house heritage halls, local snack shops, tea houses, and indie cafes.",
       "visit_minutes": 150,
       "best_time_zh": "傍晚16:30后至20:30，避开正午暴晒且可赏灯光骑楼并顺游水巷口小吃",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 20.044337,
+          "lng": 110.339264
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q12053207",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

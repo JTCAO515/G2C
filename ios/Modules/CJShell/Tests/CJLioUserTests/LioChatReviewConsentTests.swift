@@ -77,6 +77,12 @@ struct LioChatReviewConsentTests {
             root.appendingPathComponent("tooling/release/app_flags.json"))) as? [String: Any])
         let flags = try #require(manifest["flags"] as? [[String: String]])
         #expect(flags.contains(["setting": "G2C_CHAT_REVIEW_CONSENT_ENABLED", "plist": "G2CChatReviewConsentEnabled"]))
+        let release = try #require(manifest["release"] as? [String: Any])
+        let releaseOn = try #require(release["on"] as? [String])
+        #expect(!releaseOn.contains("G2C_CHAT_REVIEW_CONSENT_ENABLED"))
+        let appstore = try #require(manifest["appstore"] as? [String: Any])
+        let appstoreOn = try #require(appstore["on"] as? [String])
+        #expect(!appstoreOn.contains("G2C_CHAT_REVIEW_CONSENT_ENABLED"))
     }
 
     // MARK: asking once
@@ -233,14 +239,33 @@ struct LioChatReviewConsentTests {
     /// The wording and its version move together: once a text has shipped, any change to what the notice says must
     /// come with a new `textVersion` (contract LIO-CHAT-REVIEW-CONSENT-V1.md), and then this pin is updated with both.
     /// Before the first release (now: chat-review-2026-12 awaits JT) the draft may change under the same version.
-    @Test func theWordingIsPinnedToItsVersion() {
+    @Test func theWordingIsPinnedToItsVersionAndContainsZeroAnthropicResidue() throws {
         let shown = [LioLanguage.english, .chinese].flatMap { l in
             [LioChatReviewConsentCopy.title(l)] + LioChatReviewConsentCopy.lines(l)
                 + [LioChatReviewConsentCopy.agree(l), LioChatReviewConsentCopy.decline(l)]
         }.joined(separator: "\n")
         let digest = SHA256.hash(data: Data(shown.utf8)).map { String(format: "%02x", $0) }.joined()
-        #expect(LioChatReviewConsentCopy.textVersion == "chat-review-2026-12")
-        #expect(digest == "c00f67bbf87326fc855096207814c7533903afa8a0c154eb1896d7f8dc828758", "the consent text changed: give it a new textVersion and update this pin")
+        #expect(LioChatReviewConsentCopy.textVersion == "chat-review-2026-12-v2")
+        #expect(digest == "76d6cab293fe8986f6f59ee46a53d937c312a2496048d49a9350724e2f9e42e7", "the consent text changed: give it a new textVersion and update this pin")
+
+        let allCopy = ([shown] + LioLanguage.allCases.flatMap { l in
+            [
+                LioChatReviewConsentCopy.settingTitle(l),
+                LioChatReviewConsentCopy.settingOnDetail(l),
+                LioChatReviewConsentCopy.settingOffDetail(l),
+                LioChatReviewConsentCopy.settingWithdrawnDetail(l),
+            ]
+        }).joined(separator: "\n").lowercased()
+        #expect(!allCopy.contains("anthropic"))
+        #expect(!allCopy.contains("claude"))
+        #expect(!allCopy.contains("privacy@anthropic.com"))
+
+        let sourceURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser/LioChatReviewConsent.swift")
+        let source = try String(contentsOf: sourceURL, encoding: .utf8).lowercased()
+        #expect(!source.contains("anthropic"))
+        #expect(!source.contains("claude"))
     }
 
     /// Me → Privacy tells "never agreed" from "withdrew" (policy 1.3 section 8: reading stops from the next sample).

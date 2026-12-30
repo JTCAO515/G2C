@@ -116,7 +116,18 @@
       "intro_long_en": "Part of the UNESCO Old Town of Lijiang listing and ancestral seat of the Naxi Mu clan, Baisha retains a laid-back village feel far calmer than central Dayan. Overseas travelers love its artisan workshops and rooftop cafés framing Jade Dragon Snow Mountain; the historic Baisha Murals require a separate daytime ticket (no photography inside).",
       "visit_minutes": 180,
       "best_time_zh": "晴朗上午09:00-11:30雪山云少最清晰，适合在二楼露台喝云南咖啡",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.95682,
+          "lng": 100.21579
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q137573026",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -690,7 +701,18 @@
       "intro_long_en": "Lijiang's iconic glacier massif lifts visitors from Ganhaizi (3,356 m) via Glacier Cableway to 4,506 m, with boardwalks to 4,680 m. Park entry (100 CNY) and Glacier Cableway + eco-bus (140 CNY) are booked separately on official WeChat mini-programs; Glacier tickets drop 7 days ahead at 20:00 CST and sell out fast. Passport orders must be placed separately from Chinese IDs with selfie binding; carry your passport.",
       "visit_minutes": 360,
       "best_time_zh": "冬春（11-4月）雪量最足且晴天率高；务必提前在丽江市区购好便携氧气与防风羽绒层",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.098333,
+          "lng": 100.175
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1465660",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

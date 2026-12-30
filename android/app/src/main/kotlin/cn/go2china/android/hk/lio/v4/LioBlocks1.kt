@@ -330,7 +330,7 @@ sealed interface LioBlocks1Block {
         override val typeName: String = "media_pick_card"
         override val isPrimaryVisual: Boolean = true
 
-        /** ADR-0018 R11: Identifies whether this pick matches one of the 10 official-exclusive attractions. */
+        /** ADR-0018 R11: Identifies whether this pick matches one of the 30 official-exclusive attractions. */
         val isOfficialExclusiveVenue: Boolean
             get() = primaryId in AnswerBlockV2Identity.OFFICIAL_EXCLUSIVE_PLACE_IDS ||
                 CustomTabsL1Router.matchOfficialExclusive(

@@ -55,7 +55,18 @@
       "intro_long_en": "One of China's largest urban lakes, East Lake's 100+ km car-free greenway links Tingtao, Moshan, and Luoyan zones for free. Rent a shared bike to cruise lakeside cedar paths right after visiting adjacent Hubei Provincial Museum; note that cherry blossom gardens, Ferris wheel, boats, and sightseeing carts carry separate fees.",
       "visit_minutes": 180,
       "best_time_zh": "3月中下旬赏东湖樱花，10-11月水杉泛红；午后15:00-18:00从梨园广场骑往磨山最惬意",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.566667,
+          "lng": 114.383333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q845631",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -613,7 +624,18 @@
       "intro_long_en": "Dubbed an open-air street museum, 604-meter Lihuangpi Road preserves early-20th-century former foreign concession mansions, indie cafés, and boutiques, culminating at the iconic triangular red-brick Bagong House (86 Poyang St, exterior free; interior exhibition spaces open daytime). An effortless heritage walk linking directly to Hankou Riverfront Park.",
       "visit_minutes": 120,
       "best_time_zh": "晴朗午后14:00-17:30斜阳洒在红砖老建筑上最出片，傍晚步行衔接汉口江滩",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.588944,
+          "lng": 114.294778
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15914381",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -746,7 +768,18 @@
           "https://www.marriott.com/en-us/hotels/wuhws-sheraton-grand-wuhan-hankou-hotel/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.604718,
+          "lng": 114.249825
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111650487",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -850,6 +883,282 @@
       }
     },
     {
+      "id": "pl_wh_wuhan_happy_valley",
+      "city": "wuhan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "武汉欢乐谷",
+      "name_en": "Wuhan Happy Valley",
+      "aliases_zh": [
+        "华侨城武汉欢乐谷"
+      ],
+      "aliases_en": [
+        "Happy Valley Wuhan",
+        "OCT Wuhan Happy Valley"
+      ],
+      "address_zh": "湖北省武汉市洪山区东湖生态旅游风景区欢乐大道片区",
+      "address_en": "Happy Avenue Area, East Lake Scenic Zone, Hongshan District, Wuhan, Hubei",
+      "address_source": null,
+      "district_zh": "洪山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wuhan.gov.cn/ztzl/24zt/csrl/202503/t20250316_2552608.shtml",
+        "https://wlt.hubei.gov.cn/hbsfwzwhycw/mtgz/xwdt/202502/t20250205_5529491.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东湖畔大型主题游乐园，四季推出国潮演艺与非遗灯会",
+      "intro_short_en": "Large OCT theme park by East Lake hosting seasonal cultural shows and night fairs.",
+      "intro_long_zh": "位于武汉东湖片区的大型综合主题乐园，集过山车等大型游乐设施与节庆演艺于一体，常年举办国潮文化节、非遗火龙秀与夜场灯光季活动，适合年轻客群与亲子家庭安排半日至全日游玩。",
+      "intro_long_en": "Situated in Wuhan's East Lake area, Wuhan Happy Valley pairs thrill rides with large-scale seasonal festivals—including spring Guochao culture showcases and lantern-night performances—making it a flagship half-to-full-day amusement stop.",
+      "booking": "recommended",
+      "booking_channel_zh": "武汉欢乐谷官方微信公众号/华侨城官方售票渠道实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_happy_valley); 武汉市人民政府门户网站与湖北省非物质文化遗产网 S1 报道核实；未核门牌与票价留 null; 与 Codex continuation-07 剧院条目错位；未在引证 S1 页核实精确门牌号故按片区表述"
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_heartland_66",
+      "city": "wuhan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "武汉恒隆广场（离境退税即买即退集中退付点）",
+      "name_en": "Heartland 66 Wuhan (Departure Tax Refund Hub)",
+      "aliases_zh": [
+        "恒隆广场武汉",
+        "武汉恒隆"
+      ],
+      "aliases_en": [
+        "Heartland 66",
+        "Hang Lung Plaza Wuhan"
+      ],
+      "address_zh": "湖北省武汉市硚口区京汉大道668号",
+      "address_en": "No. 668 Jinghan Avenue, Qiaokou District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "硚口区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://sw.wuhan.gov.cn/xwdt/gzdt/202507/t20250722_2623131.shtml",
+          "https://swt.hubei.gov.cn/stdt/szsw/202511/t20251119_5816309.shtml"
+        ]
+      },
+      "official_url": "https://www.hanglung.com/zh-cn/properties/mainland-properties/wuhan/heartland-66",
+      "sources": [
+        "https://www.hanglung.com/zh-cn/properties/mainland-properties/wuhan/heartland-66",
+        "https://swt.hubei.gov.cn/stdt/szsw/202511/t20251119_5816309.shtml",
+        "https://sw.wuhan.gov.cn/xwdt/tzgg/202609/t20260907_2843983.shtml",
+        "https://sw.wuhan.gov.cn/xwdt/gzdt/202507/t20250722_2623131.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "官方客服热线027-59868388，地址与营业时间直接核自恒隆官网；离境退税试点资质核自湖北省商务厅与武汉市商务局。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": "10:00-22:00（周一至周日，以商场当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "武汉国际名品商场与“即买即退”集中退付试点",
+      "intro_short_en": "Luxury mall & Wuhan centralized instant tax-refund hub with sealed-bag pilot.",
+      "intro_long_zh": "恒隆地产在华中打造的首个大型高端商业综合体，汇聚爱马仕、LV、迪奥、卡地亚等50余家国际名品。商场已设立武汉离境退税“即买即退”集中退付点，并支持“一单一包一码”快速海关核验。",
+      "intro_long_en": "Hang Lung's flagship Central China luxury mall hosts over 50 international fashion brands including Hermès, Louis Vuitton, Dior, and Cartier. It operates a Wuhan centralized refund-upon-purchase desk and the one-form, one-bag, one-code customs pilot.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_heartland_66); 恒隆地产官网核实京汉大道668号地址与10:00-22:00营业时间，湖北商务厅及武汉商务局核实集中退付点与一单一包一码试点"
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_liangjiang_night_cruise",
+      "city": "wuhan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "武汉两江游览夜游船（粤汉码头/红巷码头）",
+      "name_en": "Wuhan Two-River Night Cruise (Yuehan & Hongxiang Piers)",
+      "aliases_zh": [
+        "两江游览",
+        "武汉夜游长江"
+      ],
+      "aliases_en": [
+        "Wuhan Yangtze & Han River Night Cruise",
+        "Liangjiang Night Cruise"
+      ],
+      "address_zh": "湖北省武汉市江岸区汉口江滩粤汉码头 / 武昌区武昌江滩红巷码头（以票面登船码头为准）",
+      "address_en": "Yuehan Pier (Hankou Riverfront) or Hongxiang Pier (Wuchang Riverfront), Wuhan, Hubei",
+      "address_source": null,
+      "district_zh": "江岸区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wuhan.gov.cn/zjwh/whly/202509/t20250924_2651934.shtml",
+        "https://www.wuhan.gov.cn/zjwh/whly/202504/t20250406_2562770.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "属观光夜游船项目，区别于日常过江轮渡与《知音号》剧场；遇大风暴雨或航道管制可能调整班次。",
+      "subcategory": "boat_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "乘观光游船纵览长江灯光秀与两江四岸璀璨夜景",
+      "intro_short_en": "Evening sightseeing cruise viewing Wuhan's Yangtze River light show skyline.",
+      "intro_long_zh": "武汉文旅集团两江游览公司旗下11艘观光游船从汉口粤汉码头或武昌红巷码头启航，穿行长江与汉江核心水域，可全景欣赏长江灯光秀、长江大桥与两岸地标天际线，部分航班融合音乐演艺与餐饮体验。",
+      "intro_long_en": "Operated by Wuhan Tourism Group with 11 sightseeing vessels departing from Yuehan Pier (Hankou) or Hongxiang Pier (Wuchang), this evening cruise showcases Wuhan's Yangtze light show, bridges, and skyline—distinct from the commuter ferry and Zhiyin Hao.",
+      "booking": "recommended",
+      "booking_channel_zh": "武汉文旅集团两江游览官方购票渠道预约",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_liangjiang_night_cruise); 武汉市人民政府官网2025年两篇文旅报道核实运营方与11艘夜游船规模；未核固定票价与门牌号留空; 与过江轮渡（pl_wh_yangtze_ferry）及《知音号》（pl_wh_zhiyinhao_show）区分"
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_metro_hub_luggage",
+      "city": "wuhan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "武汉地铁交通枢纽自助行李寄存服务（20站79台）",
+      "name_en": "Wuhan Metro Hub Self-Service Luggage Lockers (20 Stations)",
+      "aliases_zh": [
+        "武汉地铁自助寄存柜",
+        "武昌站黄鹤楼地铁行李寄存"
+      ],
+      "aliases_en": [
+        "Wuhan Metro Smart Luggage Lockers"
+      ],
+      "address_zh": "湖北省武汉市地铁1/2/3/4/5/7/8/11/19号线20座车站付费区（含武昌火车站、司门口黄鹤楼站、天河机场站等）",
+      "address_en": "Paid concourses at 20 Wuhan Metro stations (incl. Wuchang Railway Station, Simenkou Yellow Crane Tower & Tianhe Airport)",
+      "address_source": null,
+      "district_zh": "武昌区",
+      "nearest_metro": {
+        "station_zh": "武昌火车站",
+        "station_en": "Wuchang Railway Station",
+        "line": "Line 7",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.wuhan.gov.cn/sy/whyw/202502/t20250211_2531113.shtml",
+        "https://www.wuhan.gov.cn/sy/whyw/202501/t20250123_2524258.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "官方公布参考收费：小柜2元/小时（20元/天封顶）、中柜3元/小时（30元/天封顶）、大柜4元/小时（40元/天封顶），以柜屏实时计费为准；需填取件手机号。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "武汉地铁20座枢纽与景区站付费区智能行李寄存柜",
+      "intro_short_en": "79 smart luggage lockers across 20 Wuhan Metro hub and sightseeing stations.",
+      "intro_long_zh": "武汉地铁在9条线路20座枢纽及景区车站付费区投放79台自助行李寄存柜（含7号线武昌火车站11台、5号线司门口黄鹤楼站10台、2号线天河机场站8台等），分小/中/大三种规格，支持微信或支付宝扫码存取。",
+      "intro_long_en": "Wuhan Metro operates 79 smart self-service luggage lockers inside paid concourses at 20 stations across 9 lines—including Wuchang Railway Station (11 units), Simenkou Yellow Crane Tower (10 units), and Tianhe Airport (8 units)—fitting up to 32-inch bags via WeChat/Alipay.",
+      "services_zh": "地铁付费区小/中/大三规格自助行李寄存（最大可存32寸箱），微信/支付宝扫码",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_metro_hub_luggage); 武汉市人民政府官网2025年1-2月两篇官方通报核实20站79台部署、三规格尺寸及参考费率"
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_polar_ocean_park",
+      "city": "wuhan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "武汉极地海洋公园（海合安武汉极地海洋度假区）",
+      "name_en": "Wuhan Polar Ocean Park (Haihean Polar Ocean Resort)",
+      "aliases_zh": [
+        "武汉海昌极地海洋公园",
+        "海合安武汉极地海洋度假区"
+      ],
+      "aliases_en": [
+        "Wuhan Haichang Polar Ocean Park",
+        "Wuhan Polar Ocean World"
+      ],
+      "address_zh": "湖北省武汉市东西湖区金银潭大道96号",
+      "address_en": "No. 96 Jinyintan Avenue, Dongxihu District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "东西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.haiheangroup.com/",
+      "sources": [
+        "https://www.dxh.gov.cn/YXLKG_16692/lyjd/jdjs/202005/t20200517_1322124.shtml",
+        "https://www.haiheangroup.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东西湖区大型室内外极地海洋主题公园与海洋剧场",
+      "intro_short_en": "Major indoor-outdoor polar and marine theme park with ocean shows in Wuhan.",
+      "intro_long_zh": "位于东西湖区金银潭大道96号的多层多馆组合式极地海洋主题公园，涵盖企鹅、北极熊等极地动物展馆、海底隧道、海洋剧场与欢乐秀场，全室内场馆体验不受酷暑或降雨影响。",
+      "intro_long_en": "Located at 96 Jinyintan Avenue in Dongxihu District, this multi-hall polar and marine park features penguin and polar bear exhibits, an underwater tunnel, and ocean theatre shows—an all-weather family attraction in Wuhan.",
+      "booking": "recommended",
+      "booking_channel_zh": "武汉极地海洋公园官方小程序/海合安文旅官方渠道预约购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_polar_ocean_park); 东西湖区政府官网及海合安文旅官网交叉核实；未核实时票价与营业时段留 null; 与 Codex continuation-07 剧院条目错位；东西湖区政府文旅局页面直接核实金银潭大道96号门牌地址"
+      }
+    },
+    {
       "id": "pl_wh_wuhan_railway",
       "city": "wuhan",
       "category": "hub",
@@ -929,6 +1238,236 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_tianhe_t3_tax_luggage",
+      "city": "wuhan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "武汉天河国际机场T3离境退税与行李寄存服务",
+      "name_en": "Wuhan Tianhe Airport T3 Tax Refund & Luggage Storage",
+      "aliases_zh": [
+        "天河机场离境退税口岸",
+        "天河机场T3行李寄存处"
+      ],
+      "aliases_en": [
+        "WUH Terminal 3 Departure Tax Refund & Luggage Desk"
+      ],
+      "address_zh": "湖北省武汉市黄陂区武汉天河国际机场T3航站楼国际出发离境退税区及地铁2号线天河机场站自助寄存区",
+      "address_en": "Terminal 3 Int'l Departures Tax Refund Zone & Metro Line 2 Tianhe Airport Station Locker Area, Huangpi District, Wuhan",
+      "address_source": null,
+      "district_zh": "黄陂区",
+      "nearest_metro": {
+        "station_zh": "天河机场站",
+        "station_en": "Tianhe International Airport",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://sw.wuhan.gov.cn/xwdt/gzdt/202507/t20250722_2623131.shtml",
+          "https://sw.wuhan.gov.cn/xwdt/tzgg/202609/t20260907_2843983.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://sw.wuhan.gov.cn/xwdt/gzdt/202507/t20250722_2623131.shtml",
+        "https://sw.wuhan.gov.cn/xwdt/tzgg/202609/t20260907_2843983.shtml",
+        "https://swt.hubei.gov.cn/stdt/szsw/202511/t20251119_5816309.shtml",
+        "https://www.wuhan.gov.cn/sy/whyw/202501/t20250123_2524258.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "航站楼内人工寄存与中转权益请以现场问询台公告为准。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "天河机场T3离境退税海关核验与机场地铁行李寄存",
+      "intro_short_en": "WUH T3 departure tax-refund verification and airport Metro luggage lockers.",
+      "intro_long_zh": "武汉天河国际机场T3航站楼为湖北核心离境退税口岸，支持常规离境退税、“即买即退”离境核验及“一单一包一码”标准密封袋海关快速验放；衔接航站楼的地铁2号线天河机场站付费区两侧另设8台智能自助行李寄存柜。",
+      "intro_long_en": "Wuhan Tianhe Airport T3 is Hubei's core departure tax-refund port supporting standard refunds, refund-upon-purchase verification, and sealed-bag QR fast customs clearance, while the adjacent Metro Line 2 Tianhe Airport Station offers 8 smart luggage lockers.",
+      "services_zh": "境外旅客离境退税海关核验与代理退付、“一单一包一码”快检、地铁天河机场站8台寄存柜",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_tianhe_t3_tax_luggage); 武汉市商务局双语退税指南、一单一包一码公告、湖北省商务厅及武汉市政府地铁寄存公告核实T3退税与天河机场站8台寄存柜; 与机场枢纽条目 pl_wh_tianhe_airport 区分"
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_union_hospital_intl",
+      "city": "wuhan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "华中科技大学同济医学院附属协和医院国际门诊部",
+      "name_en": "Wuhan Union Hospital International Outpatient Dept",
+      "aliases_zh": [
+        "武汉协和医院国际门诊部",
+        "协和医院国际门诊"
+      ],
+      "aliases_en": [
+        "Union Hospital Wuhan International Clinic"
+      ],
+      "address_zh": "湖北省武汉市江汉区解放大道武汉协和医院新门诊大楼9楼（近地铁2号线中山公园站C出口）",
+      "address_en": "9F New Outpatient Building, Wuhan Union Hospital, Jiefang Ave (near Metro Line 2 Zhongshan Park Exit C), Jianghan District, Wuhan",
+      "address_source": null,
+      "district_zh": "江汉区",
+      "nearest_metro": {
+        "station_zh": "中山公园站",
+        "station_en": "Zhongshan Park",
+        "line": "Line 2",
+        "exit": "C"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.whuh.com/jyzn/gjmzb.htm"
+        ]
+      },
+      "official_url": "https://www.whuh.com/jyzn/gjmzb.htm",
+      "sources": [
+        "https://www.whuh.com/jyzn/gjmzb.htm",
+        "https://www.whuh.com/info/1054/9185.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；官网公示国际门诊24小时急诊联络手机18302702030，危重症急救仍请优先拨打120。",
+      "subcategory": "visitor_center",
+      "hours_zh": "周一至周五 08:00-12:00，14:30-17:30（实行预约制，请至少提前24小时预约）",
+      "hours_source": null,
+      "intro_short_zh": "国家三甲公立医院涉外英语国际门诊导航（急救120）",
+      "intro_short_en": "Grade-3A public hospital English-speaking international clinic; dial 120 in crisis.",
+      "intro_long_zh": "华中科技大学同济医学院附属协和医院为国家首批三级甲等公立医院，国际门诊部设于新门诊大楼9楼（地铁2号线中山公园站C口），医护及导诊可熟练使用英语，须提前24小时预约（027-85726646）；紧急情况直拨120。",
+      "intro_long_en": "Located on 9F of Wuhan Union Hospital's New Outpatient Building (Metro Line 2 Zhongshan Park Exit C), this Grade-3A public hospital's International Outpatient Department offers English-speaking staff by appointment (book >=24h ahead via 027-85726646). Dial 120 for emergencies.",
+      "services_zh": "国家三甲医院英语国际门诊导览与预约指引（027-85726646）；急救请直拨120",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_union_hospital_intl); 武汉协和医院官网国际门诊部专页直接核实三甲资质、9楼位置、地铁2号线中山公园站C口、营业时间与英语服务；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_wushang_dream_plaza",
+      "city": "wuhan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "武商梦时代（离境退税即买即退集中退付点）",
+      "name_en": "Wushang Dream Plaza (WS Dreamland & Tax Refund Hub)",
+      "aliases_zh": [
+        "梦时代广场",
+        "WS梦乐园"
+      ],
+      "aliases_en": [
+        "WS Dream Plaza Wuhan"
+      ],
+      "address_zh": "湖北省武汉市武昌区江南核心商圈（武商梦时代）",
+      "address_en": "Jiangnan Core Commercial Area, Wuchang District, Wuhan, Hubei",
+      "address_source": null,
+      "district_zh": "武昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://swt.hubei.gov.cn/stdt/szsw/202511/t20251119_5816309.shtml",
+          "https://sw.wuhan.gov.cn/xwdt/gzdt/202507/t20250722_2623131.shtml"
+        ]
+      },
+      "official_url": "https://www.wushang.com.cn/view/4080.html",
+      "sources": [
+        "https://www.wushang.com.cn/view/4080.html",
+        "https://swt.hubei.gov.cn/stdt/szsw/202511/t20251119_5816309.shtml",
+        "https://sw.wuhan.gov.cn/xwdt/tzgg/202609/t20260907_2843983.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体营业时间与室内乐园/滑雪票务以武商集团官方发布为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "80万方巨型商文旅综合体与即买即退集中退付点",
+      "intro_short_en": "800,000-sqm mega-mall with indoor ski, theme park, and instant tax refunds.",
+      "intro_long_zh": "武商梦时代总面积达80万平方米，融合国际零售、WS梦乐园空中动力乐园、WS热雪奇迹室内滑雪场及“楚风汉味”室内美食街区。一楼A区服务台设有武汉离境退税“即买即退”集中退付点，可一次处理全市退税单据。",
+      "intro_long_en": "Spanning 800,000 sqm in Wuchang, Wushang Dream Plaza integrates shopping with WS Dreamland indoor theme park, WS Bonski indoor ski resort, and a Chu-Han food street. Its 1F Zone A desk hosts a centralized refund-upon-purchase counter for citywide tax-free receipts.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_wushang_dream_plaza); 武商集团官网与湖北省商务厅、武汉市商务局公告核实业态及1楼A区集中退付点；未核唯一门牌号不硬写"
+      }
+    },
+    {
+      "id": "pl_wh_wuhan_wushang_mall",
+      "city": "wuhan",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "武商MALL（离境退税集中退付点与市内免税店）",
+      "name_en": "Wushang Mall (Tax Refund Hub & Downtown Duty-Free)",
+      "aliases_zh": [
+        "武汉国际广场",
+        "武商广场",
+        "武汉市内免税店"
+      ],
+      "aliases_en": [
+        "Wuhan International Plaza",
+        "Wuhan Downtown Duty-Free Shop"
+      ],
+      "address_zh": "湖北省武汉市江汉区解放大道690号",
+      "address_en": "No. 690 Jiefang Avenue, Jianghan District, Wuhan, Hubei",
+      "address_source": "official",
+      "district_zh": "江汉区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://swt.hubei.gov.cn/stdt/szsw/202511/t20251119_5816309.shtml",
+          "https://sw.wuhan.gov.cn/xwdt/gzdt/202507/t20250722_2623131.shtml"
+        ]
+      },
+      "official_url": "https://www.wushang.com.cn/view/12.html",
+      "sources": [
+        "https://www.wushang.com.cn/view/12.html",
+        "https://swt.hubei.gov.cn/stdt/szsw/202511/t20251119_5816309.shtml",
+        "https://sw.wuhan.gov.cn/xwdt/tzgg/202609/t20260907_2843983.shtml",
+        "https://sw.wuhan.gov.cn/xwdt/gzdt/202507/t20250722_2623131.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "营业时间以商场官方公告为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "武汉首家市内免税店与离境退税即买即退旗舰商场",
+      "intro_short_en": "Flagship Wuhan luxury mall housing the city's first downtown duty-free & tax hub.",
+      "intro_long_zh": "武商MALL由原武汉国际广场与武商广场整合升级而成，总面积超40万平方米，汇集千余家国内外一线品牌。2025年5月武汉首家市内免税店在此开业，并同步提供“即买即退”集中退付与“一单一包一码”通关便利。",
+      "intro_long_en": "Spanning over 400,000 sqm along Jiefang Avenue, Wushang Mall unites more than 1,000 luxury and lifestyle brands. It hosts Wuhan's first downtown duty-free store (opened May 2025), a centralized instant tax-refund desk, and the sealed-bag customs pilot.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuhan_wushang_mall); 武商集团官网核实解放大道690号地址，湖北省商务厅与武汉市商务局核实市内免税店、集中退付点及一单一包一码试点; 与江汉路步行街（pl_wh_jianghan_road）属不同商圈"
       }
     },
     {
@@ -1044,7 +1583,18 @@
       "intro_long_en": "Crowning Snake Hill above Wuchang, Yellow Crane Tower is Wuhan's signature emblem. Manage expectations: the current concrete-and-tile pagoda was rebuilt in 1985 (complete with an interior elevator), yet its 5th-floor panoramic views over the Yangtze River Bridge and Wuhan's three historic towns are unforgettable. Walk-in tickets are available (bring passport); note that the nighttime light show requires a separate ticket.",
       "visit_minutes": 120,
       "best_time_zh": "晴朗上午08:30-10:30避开旅行团，或下午15:30登楼看长江落日再衔接长江大桥步行",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.546944,
+          "lng": 114.296944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q462372",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

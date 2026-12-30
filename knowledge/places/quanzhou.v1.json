@@ -403,7 +403,18 @@
       "intro_long_en": "Founded in 686 CE and anchored at the heart of UNESCO World Heritage site #1561, Fujian's largest Buddhist temple is crowned by China's tallest pair of surviving Song-dynasty stone pagodas (Zhenguo East & Renshou West). Marvel at 24 winged celestial musicians in the 100-pillar Main Hall, a 1,300-year-old mulberry tree, and the Song Shipwreck Pavilion inside the grounds (free entry).",
       "visit_minutes": 120,
       "best_time_zh": "清晨07:00-09:00人少清幽、红墙光影绝佳，午后移步西街周边天台远眺东西双塔日落",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.91717,
+          "lng": 118.581
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1721819",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -466,7 +477,18 @@
       "intro_long_en": "Built 1053–1059 CE by famed Northern Song governor and calligrapher Cai Xiang, this 731-meter UNESCO #1561 marvel is China's earliest surviving sea-crossing stone beam bridge. Its 44 boat-shaped piers pioneered raft foundations and biological engineering—cultivating oysters to cement the underwater masonry. Free 24/7; check tides to spot mudflats and mangroves.",
       "visit_minutes": 90,
       "best_time_zh": "晴日傍晚16:30-18:30漫步古石桥赏洛阳江红树林落日与晚霞，顺访桥南古街",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.953236,
+          "lng": 118.675243
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1877576",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -673,7 +695,18 @@
       "intro_long_en": "Rising directly north of downtown, 5A Qingyuan Mountain guards one of UNESCO #1561's finest treasures: the Song-dynasty Statue of Lao Tze—a serene 5.63m-tall figure carved from a single natural granite boulder just minutes inside the main gate (70 CNY main ticket; 80 CNY 3-site combo). Continue up granite trails past Buddhist-Taoist-Confucian shrines and open-air tea pavilions overlooking Quanzhou.",
       "visit_minutes": 180,
       "best_time_zh": "上午避开正午酷热或傍晚16:00上山看老君岩，再去南台岩茶座赏泉州城日落与华灯",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.947778,
+          "lng": 118.593333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15904563",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -973,7 +1006,18 @@
       "intro_long_en": "Quanzhou's oldest historic thoroughfare stretches west from the landmark 1934 white Bell Tower past Kaiyuan Temple, red-brick Minnan courtyards, and Republican-era shophouses. While the main strip buzzes with street snacks and evening lanterns, slip into quiet side alleys like Xiangfeng Lane or climb a rooftop terrace café at dusk for unforgettable eye-level views of the Twin Pagodas.",
       "visit_minutes": 150,
       "best_time_zh": "傍晚17:00登上西街天台拍东西塔落日，入夜漫步花灯下的西街并拐入中山路骑楼",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.912319,
+          "lng": 118.591011
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q142228315",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

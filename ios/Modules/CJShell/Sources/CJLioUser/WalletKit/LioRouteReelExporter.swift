@@ -272,6 +272,19 @@ public enum LioRouteReelCopy {
         )
     }
 
+    public static func zeroPIIBadge(_ language: LioLanguage) -> String {
+        language.pick(
+            en: "No personal info",
+            zh: "无个人隐私",
+            fr: "Sans données personnelles",
+            ja: "個人情報なし",
+            ru: "Без личных данных",
+            es: "Sin datos personales",
+            ko: "개인정보 없음",
+            de: "Keine persönlichen Daten"
+        )
+    }
+
     public static func sceneLabel(_ scene: LioRouteReelScene, language: LioLanguage) -> String {
         switch scene.kind {
         case .intro:
@@ -1099,9 +1112,12 @@ public struct LioRouteReelPreviewView: View {
                     .font(.footnote.weight(.bold))
                     .foregroundStyle(LioTheme.ink)
                 Spacer()
-                Text(verbatim: "Zero PII")
+                Text(LioRouteReelCopy.zeroPIIBadge(timeline.language))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(LioTheme.jade)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .allowsTightening(true)
             }
         }
         .padding(LioTheme.Spacing.lg)

@@ -429,7 +429,18 @@
       "intro_long_en": "Constructed between 1703 and 1792, this UNESCO-listed imperial summer retreat of Qing emperors blends palace courtyards, Jiangnan-style lakes, northern plains, and forested mountains. Admission includes the Palace Museum inside (130 CNY peak Apr–Oct; 90 CNY off-season Nov–Mar; shuttle buses and boats extra). Note that the mountain zone closes Nov 1–May 31 for forest fire prevention.",
       "visit_minutes": 300,
       "best_time_zh": "6-9月避暑赏荷（且山区开放）或10月赏秋；早08:00前由丽正门先游宫殿区避开团客",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 40.9875,
+          "lng": 117.9375
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1046818",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -551,7 +562,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.121942,
+          "lng": 118.072488
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1708305",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -822,7 +844,18 @@
       "intro_long_en": "In northern Weichang County bordering Inner Mongolia, Saihanba was part of the Qing dynasty's Mulan hunting grounds before decades of reforestation created the world's largest planted forest. Expect birch and larch woods, plateau wetlands, and grassland vistas—best visited in cool July–August summers or golden late-September autumn. Joint tickets run ~130–150 CNY; verify winter/spring fire-prevention closures before traveling.",
       "visit_minutes": 480,
       "best_time_zh": "7-8月清凉避暑与9月20日-10月10日白桦落叶松秋色巅峰期最佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.917,
+          "lng": 117.742
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11141299",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -886,7 +919,18 @@
       "intro_long_en": "Erected in 1780 for the Sixth Panchen Lama's visit to celebrate Emperor Qianlong's 70th birthday, Xumi Fushou Temple mirrors Shigatse's Tashilhunpo Monastery. Highlights include the Miaogao Zhuangyan Hall—crowned with gilded copper tiles and eight sculpted dragons along its roof ridges—and the Glazed Longevity Pagoda. Included on the joint Potala Palace Scenic Area ticket with adjacent Putuo Zongcheng Temple.",
       "visit_minutes": 75,
       "best_time_zh": "与相邻的普陀宗乘之庙同半日联游，晴日阳光下屋顶鎏金铜龙反光极佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 41.008889,
+          "lng": 117.935556
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1785601",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

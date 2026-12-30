@@ -735,7 +735,18 @@
           "https://www.ihg.com/intercontinental/hotels/de/de/suzhou/suzha/hoteldetail/hotel-reviews"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.321326,
+          "lng": 120.705876
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111406121",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1913,7 +1924,18 @@
       "intro_short_en": "Major lakeside shopping and dining hub beside the Gate of the Orient",
       "intro_long_zh": "由凯德与苏州恒泰联合开发，直连地铁1/3号线东方之门站，汇聚国际时尚品牌、中餐与国际餐饮及观湖露台，适合雨天室内逛街或金鸡湖夜游前用餐。",
       "intro_long_en": "Directly connected to Oriental Gate Metro (Lines 1 & 3) on Jinji Lake's western shore, offering broad international retail, dining, and skyline views.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.316647,
+          "lng": 120.677494
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q48926504",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2591,7 +2613,18 @@
           "https://www.marriott.com/en-us/hotels/szvwh-w-suzhou/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.31576,
+          "lng": 120.675179
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111406089",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -532,12 +532,22 @@ class StructuralSaveGuard3415(unittest.TestCase):
         for name, build, small_k, large_k, expected in scaling_cases:
             with self.subTest(payload=name):
                 small_text, large_text = build(small_k), build(large_k)
-                t0 = time.perf_counter()
+                # Warm up allocator/regex caches and take best of 3 runs so a single cyclic-GC
+                # pause on shared CI runners does not falsely inflate a linear (~3.9x) ratio
+                # above 8.0x; genuine quadratic regressions remain ~16x across every sample.
                 self.assertEqual(publication_held(small_text), expected)
-                small_ms = (time.perf_counter() - t0) * 1000
-                t1 = time.perf_counter()
                 self.assertEqual(publication_held(large_text), expected)
-                large_ms = (time.perf_counter() - t1) * 1000
+                small_samples = []
+                large_samples = []
+                for _ in range(3):
+                    t0 = time.perf_counter()
+                    self.assertEqual(publication_held(small_text), expected)
+                    small_samples.append((time.perf_counter() - t0) * 1000)
+                    t1 = time.perf_counter()
+                    self.assertEqual(publication_held(large_text), expected)
+                    large_samples.append((time.perf_counter() - t1) * 1000)
+                small_ms = min(small_samples)
+                large_ms = min(large_samples)
                 ratio = large_ms / max(small_ms, 1.0)
                 self.assertLess(ratio, 8.0, f'{name} 4x scaling ratio {ratio:.2f}x ({small_ms:.2f} ms -> {large_ms:.2f} ms)')
 

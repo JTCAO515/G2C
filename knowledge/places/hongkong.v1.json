@@ -54,7 +54,18 @@
       "duration_minutes": 240,
       "language_support": true,
       "price_cny": 0,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.235714,
+          "lng": 114.243703
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3244601",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -120,7 +131,18 @@
           "https://www.eatonworkshop.com/en-us/hong-kong/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.3081,
+          "lng": 114.172
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5331359",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -908,7 +930,18 @@
       "services_zh": "24小时运作跨境陆路口岸，穿梭巴士（金巴）全天往返澳门口岸及珠海口岸；港珠澳大桥珠海口岸已列入中国240小时过境免签适用口岸。",
       "needs_passport": null,
       "english_support": true,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.318083,
+          "lng": 113.951111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q57599408",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -963,7 +996,18 @@
       "intro_short_en": "Museum-retail design landmark at Victoria Dockside right beside the Avenue of Stars.",
       "intro_long_zh": "坐落尖沙咀维港文化汇（梳士巴利道18号），紧邻星光大道与香港艺术馆，由全球百余名设计师共同打造。馆内标志性的金色球形中庭 Opera Theatre、国际设计师旗舰店、高空观景露台与精品餐饮相融，非常适合串联尖沙咀海滨散步与雨天室内行程。",
       "intro_long_en": "Anchoring Victoria Dockside at 18 Salisbury Road right beside the Avenue of Stars, K11 MUSEA blends museum-grade architecture and contemporary art installations with international fashion, specialty coffee, and harbour-view dining. Directly linked to East Tsim Sha Tsui MTR Exit J.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.294465,
+          "lng": 114.174743
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q55615502",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1333,7 +1377,18 @@
       "intro_long_en": "Revitalized from the 19th-century Central Police Station, Central Magistracy, and Victoria Prison—and complemented by contemporary Herzog & de Meuron galleries—Tai Kwun is Hong Kong's flagship heritage and arts hub. Easily reached off the Central–Mid-Levels Escalator at 10 Hollywood Road, general entry is free daily.",
       "visit_minutes": 120,
       "best_time_zh": "下午15:00后参观古迹与当代艺展，顺待至傍晚亮灯体验庭院餐饮",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.281262,
+          "lng": 114.154045
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10871919",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1403,7 +1458,18 @@
       "intro_long_en": "Ride the 25-minute Ngong Ping 360 cable car (standard or glass-bottom Crystal cabin) from Tung Chung MTR across Lantau's bays and mountains to Ngong Ping Village, the 268-step Tian Tan Big Buddha, and Po Lin Monastery. Close to HKG Airport—ideal for arrival/departure half-days; check np360.com.hk for scheduled maintenance days.",
       "visit_minutes": 240,
       "best_time_zh": "上午10:00开闸首批乘缆车可避开东涌站大排长龙，晴天能见度高",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.254106,
+          "lng": 113.905144
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q528079",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1471,7 +1537,18 @@
       "intro_long_en": "Stretching along the Tsim Sha Tsui waterfront, the Avenue of Stars celebrates Hong Kong cinema with statues of Bruce Lee and Anita Mui plus celebrity handprints along its railings. Open free 24/7, it offers the quintessential front-row panorama of Hong Kong Island's illuminated skyline across Victoria Harbour.",
       "visit_minutes": 90,
       "best_time_zh": "日落前30分钟抵达看蓝调时刻与20:00灯光秀，平日夜间体验更从容",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.2931,
+          "lng": 114.175
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q782876",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1541,7 +1618,18 @@
       "intro_long_en": "Hong Kong's quintessential vantage point since 1888. The Peak Tram climbs steeply from 33 Garden Road to The Peak Tower (daily 07:30–23:00; Sky Terrace 428 open 08:30–22:00; adult return HK$116, return + Sky Terrace HK$182). For a free skyline view without deck crowds, stroll Lugard Road—and consider Bus 15 downhill if evening tram queues peak.",
       "visit_minutes": 180,
       "best_time_zh": "16:30前上山兼看日景、日落与维港华灯，晴朗通透天气前往最佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.2715,
+          "lng": 114.15
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q842535",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1620,7 +1708,18 @@
         "Arrive at least 45–60 min before departure (60–90 min on weekends/holidays) because you clear both HK exit and Mainland entry immigration inside the station before boarding.",
         "Confirm current NIA 240-hour visa-free transit eligibility and carry printed onward tickets to a third country/region if entering Mainland China without a visa."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.3036,
+          "lng": 114.165
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2130136",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1681,7 +1780,18 @@
       "halal": false,
       "vegetarian_friendly": false,
       "reservation_needed": true,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.281467,
+          "lng": 114.15559
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q258667",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -55,7 +55,18 @@
       "intro_long_en": "Built during the Southern Song dynasty where three narrow canals intersect, Bazi Bridge links multiple alleys and waterways via angled ramps and dual spans, earning renown as China's earliest surviving urban overpass. Part of the UNESCO-listed Eastern Zhejiang section of the Grand Canal, the surrounding lanes remain deeply residential.",
       "visit_minutes": 60,
       "best_time_zh": "清晨07:00-09:00可看水乡晨景与居民市井日常，几乎无团客。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.002247,
+          "lng": 120.587772
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10892089",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -335,7 +346,18 @@
       "intro_long_en": "Located at the southern foot of Fushan Hill near Cangqiao Straight Street, Shaoxing Museum introduces the ancient Kingdom of Yue, early Yue-kiln celadon ceramics, and the scholarly heritage that shaped Shaoxing across 2,500 years.",
       "visit_minutes": 100,
       "best_time_zh": "建议安排在老城步行游首站，与府山公园、仓桥直街顺路串联。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.0006,
+          "lng": 120.56809
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15919888",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -392,7 +414,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.102222,
+          "lng": 120.534444
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7489190",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

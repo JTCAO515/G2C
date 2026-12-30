@@ -817,7 +817,18 @@
       "intro_long_en": "Set at the confluence of the Tongyang and Gangzha canals, Tangzha is hailed by Chinese architectural historians as the 'First Town of Modern Chinese Industrial Heritage.' Here in 1895, Zhang Jian built the Dasheng Cotton Mill alongside flour mills, docks, and planned worker quarters—creating an extraordinarily intact industrial ecosystem.",
       "visit_minutes": 120,
       "best_time_zh": "午后14:00-17:00漫步运河畔红砖厂区与老街巷，夕阳斜照钟楼与老厂房极具历史质感",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.06528,
+          "lng": 120.80569
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q133261731",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

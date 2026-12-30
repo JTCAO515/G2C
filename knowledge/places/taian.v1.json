@@ -190,7 +190,18 @@
       "intro_long_en": "Inscribed by UNESCO in 1987 as a Mixed Cultural and Natural site, Mount Taishan has inspired pilgrimage and imperial state sacrifices for over two millennia. Reaching South Heaven Gate unlocks Tianjie (Heaven Street), Bixia Temple, countless historic cliff carvings, and panoramic sunrises from Sun-Watching Peak and 1,545-meter Jade Emperor Peak.",
       "visit_minutes": 420,
       "best_time_zh": "春末与秋季气候晴朗少雾；若看日出可夜爬红门或于山顶提前订房，注意山顶温差极大需备防风羽绒服",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.266667,
+          "lng": 117.1
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q216059",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

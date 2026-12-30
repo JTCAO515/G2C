@@ -95,8 +95,8 @@ class CustomTabsFcmAndAppLinksTest {
         )
         assertTrue(CustomTabsL1Router.resolve("klook", "https://www.klook.com:443/activity/123") is L1LinkResolution.OpenCustomTab)
 
-        // All 10 official-exclusive attractions MUST return officialOnly=true, affiliateActive=false via venueId OR placeRef!
-        assertEquals(10, CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES.size)
+        // All 30 official-exclusive attractions MUST return officialOnly=true, affiliateActive=false via venueId OR placeRef!
+        assertEquals(30, CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES.size)
         for (rule in CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES) {
             val resById = CustomTabsL1Router.resolve(
                 partnerId = "klook",
@@ -119,7 +119,7 @@ class CustomTabsFcmAndAppLinksTest {
             assertEquals(rule.officialUrl, resByPlaceRef.url)
         }
 
-        // R11 URL-inspection parity: destinationUrl containing official host, double-encoded aliases, or curly quotes MUST redirect to official channel!
+        // R11 URL-inspection & 8-language alias parity across all 30 venues (including diacritics, encoded aliases & curly quotes)!
         val urlBypassAttempts = listOf(
             "https://www.klook.com/activity/palace_museum-tickets/" to "https://ticket.dpm.org.cn/",
             "https://www.klook.com/activity/forbiddencity-tour/" to "https://ticket.dpm.org.cn/",
@@ -129,6 +129,11 @@ class CustomTabsFcmAndAppLinksTest {
             "https://www.klook.com/activity/tian%E2%80%99anmen-rostrum/" to "https://www.tiananmenchenglou.com/",
             "https://www.klook.com/activity/chairman-mao-mausoleum/" to "https://cpc.people.com.cn/GB/143527/143528/index.html",
             "https://www.klook.com/activity/%E7%A2%91%E6%9E%97/" to "https://www.beilin-museum.com/",
+            "https://www.klook.com/activity/sanxingdui-museum-tickets/" to "https://www.sxd.cn/SocialEducation?type=203",
+            "https://www.klook.com/activity/mogao-caves-dunhuang/" to "https://www.mgk.org.cn/",
+            "https://www.klook.com/activity/potala-palace-lhasa/" to "https://www.xizang.gov.cn/zwgk/xxfb/gsgg_428/201902/t20190223_61151.html",
+            "https://www.klook.com/activity/gulangyu-ferry-ticket/" to "https://www.xmferry.com/wybm/wshlk/wlgpp/index.htm",
+            "https://www.klook.com/activity/three-gorges-museum/" to "https://www.3gmuseum.cn/",
         )
         for ((attemptUrl, expectedOfficialUrl) in urlBypassAttempts) {
             val res = CustomTabsL1Router.resolve(
@@ -139,6 +144,131 @@ class CustomTabsFcmAndAppLinksTest {
             assertTrue("Expected officialOnly=true for URL bypass $attemptUrl", res.officialOnly)
             assertFalse("Expected affiliateActive=false for URL bypass $attemptUrl", res.affiliateActive)
             assertEquals("Expected official URL for $attemptUrl", expectedOfficialUrl, res.url)
+        }
+
+        // 8-language diacritic / non-Latin alias & zero-width format-char bypass checks across official-exclusive venues.
+        for ((alias, expectedVenueId) in listOf(
+            "Cité Interdite" to "beijing.palace-museum",
+            "Verbotene Stadt" to "beijing.palace-museum",
+            "Запретный город" to "beijing.palace-museum",
+            "자금성" to "beijing.palace-museum",
+            "故\u200B宫" to "beijing.palace-museum",
+            "Palace\u200BMuseum" to "beijing.palace-museum",
+            "Palace\u00ADMuseum" to "beijing.palace-museum",
+            "三\uFEFF星堆" to "deyang.sanxingdui-museum",
+            "Musée de Sanxingdui" to "deyang.sanxingdui-museum",
+            "삼성퇴박물관" to "deyang.sanxingdui-museum",
+            "Grottes de Mogao" to "dunhuang.mogao-caves",
+            "ポタラ宮" to "lhasa.potala-palace",
+            "Drei-Schluchten-Museum" to "chongqing.three-gorges-museum",
+            "Lamatempel" to "beijing.lama-temple",
+            "XMU" to "xiamen.xiamen-university",
+            "X\u200BMU" to "xiamen.xiamen-university",
+            "厦大" to "xiamen.xiamen-university",
+            "南博" to "nanjing.nanjing-museum",
+            "湖南博物院" to "changsha.hunan-museum",
+            "河南博物院" to "zhengzhou.henan-museum",
+            "湘博" to "changsha.hunan-museum",
+            "豫博" to "zhengzhou.henan-museum",
+            "鄂博" to "wuhan.hubei-provincial-museum",
+            "粤博" to "guangzhou.guangdong-museum",
+            "国博" to "beijing.national-museum",
+            "成博" to "chengdu.museum",
+            "雍和宫" to "beijing.lama-temple",
+        )) {
+            val matched = CustomTabsL1Router.matchOfficialExclusive(venueName = alias)
+            assertEquals("Expected exact venueId match for '$alias'", expectedVenueId, matched?.venueId)
+        }
+
+        // Exact-keyword URL segment/query matching catches short-word URLs without false-positiving on distinct venues!
+        assertEquals(
+            "xiamen.xiamen-university",
+            CustomTabsL1Router.matchOfficialExclusive(destinationUrl = "https://www.klook.com/search?q=XMU")?.venueId,
+        )
+        assertEquals(
+            "suzhou.suzhou-museum-main",
+            CustomTabsL1Router.matchOfficialExclusive(destinationUrl = "https://www.klook.com/activity/suzhou-museum/")?.venueId,
+        )
+        assertNull(
+            CustomTabsL1Router.matchOfficialExclusive(destinationUrl = "https://www.klook.com/activity/suzhou-museum-west/"),
+        )
+        assertNull(
+            CustomTabsL1Router.matchOfficialExclusive(destinationUrl = "https://www.klook.com/activity/nanjing-museum-of-paleontology/"),
+        )
+
+        // Partner-eligible & distinct non-official venues MUST NEVER falsely trigger officialOnly!
+        for (nonOfficialVenue in listOf(
+            "Shanghai Museum (People's Square)",
+            "Terracotta Warriors",
+            "Summer Palace",
+            "Mutianyu Great Wall",
+            "Chengdu Panda Base",
+            "Suzhou Museum, West Branch",
+            "Nanjing Museum of Paleontology",
+            "Guangdong Museum of Art",
+            "Guangdong Museum of Art (Bai'etan)",
+            "良渚博物院",
+            "京兆尹（雍和宫店）",
+        )) {
+            assertNull(
+                "Non-official venue '$nonOfficialVenue' must not falsely trigger officialOnly",
+                CustomTabsL1Router.matchOfficialExclusive(venueName = nonOfficialVenue),
+            )
+        }
+
+        // SSOT parity check against knowledge/attractions/booking-rules.v1.json and 335-place LioPlaces.v1.json.
+        val appDir = listOf(java.io.File("."), java.io.File("app"), java.io.File("android/app"))
+            .firstOrNull { java.io.File(it, "build.gradle.kts").isFile }
+        if (appDir != null) {
+            val ssotFile = java.io.File(appDir, "../../knowledge/attractions/booking-rules.v1.json")
+            if (ssotFile.isFile) {
+                val rulesArr = JsonParser.parseString(ssotFile.readText(Charsets.UTF_8)).asJsonObject.getAsJsonArray("rules")
+                var officialCount = 0
+                for (el in rulesArr) {
+                    val obj = el.asJsonObject
+                    val vid = obj.get("id").asString
+                    val nameObj = obj.getAsJsonObject("name")
+                    val zh = nameObj.get("zh").asString
+                    val en = nameObj.get("en").asString
+                    val aliases = obj.getAsJsonArray("aliases")?.map { it.asString }.orEmpty()
+                    val isOfficial = obj.get("official_only")?.asBoolean == true || obj.get("partner_links")?.asBoolean == false
+                    if (isOfficial) {
+                        officialCount++
+                        assertEquals("SSOT zh mismatch for $vid", vid, CustomTabsL1Router.matchOfficialExclusive(venueName = zh)?.venueId)
+                        assertEquals("SSOT en mismatch for $vid", vid, CustomTabsL1Router.matchOfficialExclusive(venueName = en)?.venueId)
+                        for (alias in aliases) {
+                            assertEquals("SSOT alias '$alias' mismatch for $vid", vid, CustomTabsL1Router.matchOfficialExclusive(venueName = alias)?.venueId)
+                        }
+                        val officialUrl = obj.getAsJsonObject("official_channel")?.get("url")?.asString
+                        if (!officialUrl.isNullOrBlank()) {
+                            assertEquals("SSOT official_channel.url mismatch for $vid", vid, CustomTabsL1Router.matchOfficialExclusive(destinationUrl = officialUrl)?.venueId)
+                        }
+                    } else {
+                        assertNull("Partner venue $vid zh falsely matched", CustomTabsL1Router.matchOfficialExclusive(venueName = zh))
+                        assertNull("Partner venue $vid en falsely matched", CustomTabsL1Router.matchOfficialExclusive(venueName = en))
+                        for (alias in aliases) {
+                            assertNull("Partner venue $vid alias '$alias' falsely matched", CustomTabsL1Router.matchOfficialExclusive(venueName = alias))
+                        }
+                    }
+                }
+                assertEquals(30, officialCount)
+            }
+
+            val placesFile = java.io.File(appDir, "src/main/assets/tf105h/LioPlaces.v1.json")
+            if (placesFile.isFile) {
+                val officialPlaceIds = CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES.map { it.placeId }.toSet()
+                val placesEl = JsonParser.parseString(placesFile.readText(Charsets.UTF_8))
+                val placesArr = if (placesEl.isJsonObject) placesEl.asJsonObject.getAsJsonArray("places") else placesEl.asJsonArray
+                for (el in placesArr) {
+                    val p = el.asJsonObject
+                    val pid = p.get("id").asString
+                    if (pid in officialPlaceIds) continue
+                    val pzh = p.get("name_zh")?.takeIf { it.isJsonPrimitive }?.asString.orEmpty()
+                    val pen = p.get("name_en")?.takeIf { it.isJsonPrimitive }?.asString.orEmpty()
+                    assertNull("Non-official place $pid ($pzh) falsely matched", CustomTabsL1Router.matchOfficialExclusive(venueName = pzh))
+                    assertNull("Non-official place $pid ($pen) falsely matched", CustomTabsL1Router.matchOfficialExclusive(venueName = pen))
+                }
+            }
         }
     }
 
@@ -323,14 +453,33 @@ class CustomTabsFcmAndAppLinksTest {
             AppLinkDestination.ChinaReadyStart,
             AppLinkRouter.parse("https://go2china.space:443/start"),
         )
+        assertEquals(
+            AppLinkDestination.ChinaSim,
+            AppLinkRouter.parse("https://go2china.space/sim"),
+        )
 
-        // P1-3 hardening: non-443 port, unallowlisted query params, and URL-encoded PII rejected!
-        assertNull(AppLinkRouter.parse("https://go2china.space:8443/start"))
-        assertNull(AppLinkRouter.parse("https://go2china.space/t/beijing-5d?foo=bar"))
-        assertNull(AppLinkRouter.parse("https://go2china.space/plan?city=CN_110000&utm_source=evil"))
-        assertNull(AppLinkRouter.parse("https://go2china.space/plan?city=EA1234567"))
-        assertNull(AppLinkRouter.parse("https://go2china.space/t/Room%201208"))
-        assertNull(AppLinkRouter.parse("https://go2china.space/t/13800138000"))
-        assertNull(AppLinkRouter.parse("https://go2china.space/start?%65mail=alice%40example.com"))
+        // P1-3 & Phase 2 hardening: dangerous schemes, non-443 ports, fragments, non-ASCII/BiDi, unallowlisted queries & PII rejected!
+        for (dangerous in listOf(
+            "javascript:alert(1)",
+            "intent://go2china.space/start#Intent;scheme=https;end",
+            "file:///etc/passwd",
+            "content://space.go2china.app.share/secret",
+            "data:text/html,<script>alert(1)</script>",
+            "tel:110",
+            "mailto:alice@example.com",
+            "https://go2china.space/start#passport=EA1234567",
+            "https://go2china.space/sim#section",
+            "https://go2china.space/start\u202E",
+            "https://go2china.space/t/beijing\u0000",
+            "https://go2china.space:8443/start",
+            "https://go2china.space/t/beijing-5d?foo=bar",
+            "https://go2china.space/plan?city=CN_110000&utm_source=evil",
+            "https://go2china.space/plan?city=EA1234567",
+            "https://go2china.space/t/Room%201208",
+            "https://go2china.space/t/13800138000",
+            "https://go2china.space/start?%65mail=alice%40example.com",
+        )) {
+            assertNull("Expected strict AppLink rejection for: $dangerous", AppLinkRouter.parse(dangerous))
+        }
     }
 }

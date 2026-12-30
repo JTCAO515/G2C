@@ -363,7 +363,18 @@
       "intro_long_en": "Built in 1372 during the early Ming Dynasty, Jiayuguan Fort guarded the narrow Hexi Corridor throat along the Silk Road. Its layered defense system features an inner fortress, outer wall, barbicans, and moats, with views toward the snow-capped Qilian Mountains and the Gobi Desert.",
       "visit_minutes": 150,
       "best_time_zh": "5-10月气候最佳；上午或傍晚光线斜射夯土城墙与祁连雪山层次感最强，戈壁风沙紫外线强需做好防晒防风。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.80146,
+          "lng": 98.21618
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1193122",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

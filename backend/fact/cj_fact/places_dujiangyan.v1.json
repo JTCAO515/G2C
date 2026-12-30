@@ -249,7 +249,18 @@
           "https://www.hilton.com/en/hotels/ctudghx-hampton-chengdu-dujiangyan/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.992759,
+          "lng": 103.654521
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405792",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -443,7 +454,18 @@
       "intro_long_en": "Jointly UNESCO-listed with Dujiangyan, Front Mountain is revered as a cradle of Taoism, celebrated for mist-wrapped forests and historic temples including Jianfu Palace, Tianshi Cave, Shangqing Palace, and Laojun Pavilion. Moon Lake ferry and cable car are extra.",
       "visit_minutes": 240,
       "best_time_zh": "春秋或夏日清晨入山，细雨薄雾中「青城天下幽」意境最浓",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.002,
+          "lng": 103.605
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q905536",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -627,7 +649,18 @@
           "https://www.sixsenses.com/zh/hotels-resorts/asia-the-pacific/china/qing-cheng-mountain/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.896447,
+          "lng": 103.589635
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405796",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

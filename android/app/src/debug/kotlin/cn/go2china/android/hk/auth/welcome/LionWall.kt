@@ -1,6 +1,7 @@
 package cn.go2china.android.hk.auth
 
 import android.animation.ValueAnimator
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.*
@@ -27,49 +29,60 @@ internal fun LionWall(dense: Boolean) {
     val resources = LocalContext.current.resources
     val images by produceState<List<ImageBitmap>>(emptyList(), resources) {
         value = withContext(Dispatchers.IO) {
-            photos.map { BitmapFactory.decodeResource(resources, it).asImageBitmap() }
+            // Downsample 42 login wall JPEGs with inSampleSize=4 + RGB_565 to keep heap < 15 MB (prevents OOM).
+            val opts = BitmapFactory.Options().apply {
+                inSampleSize = 4
+                inPreferredConfig = Bitmap.Config.RGB_565
+            }
+            photos.mapNotNull { resId -> BitmapFactory.decodeResource(resources, resId, opts)?.asImageBitmap() }
         }
     }
     val drift = if (ValueAnimator.areAnimatorsEnabled()) {
         rememberInfiniteTransition(label = "Travel photos").animateFloat(
             0f, 1f, infiniteRepeatable(tween(82667, easing = LinearEasing)), label = "Photo position")
     } else null
-    Canvas(Modifier.fillMaxSize().clipToBounds().background(Color(0xff141414))) {
-        val step = 124.dp.toPx()
-        val loop = 6 * step
-        val width = 112.dp.toPx()
-        val height = 134.dp.toPx()
-        val radius = CornerRadius(14.dp.toPx())
-        val cycle = drift?.value ?: 0f
-        val tiles = images
-        if (tiles.isNotEmpty()) rotate(-10f) {
-            val columns = (size.width / step).toInt() + 5
+    Box(
+        Modifier.fillMaxSize().clipToBounds().background(Color(0xff141414)).drawWithCache {
+            val step = 124.dp.toPx()
+            val loop = 6 * step
+            val width = 112.dp.toPx()
+            val height = 134.dp.toPx()
+            val radius = CornerRadius(14.dp.toPx())
             val tile = Path().apply { addRoundRect(RoundRect(Rect(Offset.Zero, Size(width, height)), radius)) }
-            val extent = (size.height / 146.dp.toPx() / 2).toInt() + 2
-            for (line in -extent..extent) {
-                val row = Math.floorMod(3 + line, 7)
-                val phase = (cycle + row / 7f) % 1f
-                val left = center.x - 380.dp.toPx() - loop * (if (row % 2 == 0) phase else 1 - phase)
-                val top = center.y - height / 2 + line * 146.dp.toPx()
-                val first = ((-size.height * .1f - left) / step).toInt() - 1
-                for (col in first..first + columns) {
-                    val image = tiles[row + 7 * Math.floorMod(col, 6)]
-                    translate(left + col * step, top) {
-                        clipPath(tile) {
-                            drawImage(image, dstSize = IntSize(width.roundToInt(), height.roundToInt()))
+            val dstSize = IntSize(width.roundToInt(), height.roundToInt())
+            val dark = Color(0xff0c080e)
+            val mask = if (dense) Brush.verticalGradient(
+                0f to dark.copy(.45f), .18f to dark.copy(.55f), .4f to dark.copy(.8f), 1f to dark.copy(.92f)
+            ) else Brush.verticalGradient(
+                0f to Color.Black.copy(.15f), .22f to Color.Transparent, .52f to dark.copy(.72f), 1f to dark.copy(.9f)
+            )
+            onDrawBehind {
+                val cycle = drift?.value ?: 0f
+                val tiles = images
+                if (tiles.isNotEmpty()) rotate(-10f) {
+                    val columns = (size.width / step).toInt() + 5
+                    val extent = (size.height / 146.dp.toPx() / 2).toInt() + 2
+                    for (line in -extent..extent) {
+                        val row = Math.floorMod(3 + line, 7)
+                        val phase = (cycle + row / 7f) % 1f
+                        val left = center.x - 380.dp.toPx() - loop * (if (row % 2 == 0) phase else 1 - phase)
+                        val top = center.y - height / 2 + line * 146.dp.toPx()
+                        val first = ((-size.height * .1f - left) / step).toInt() - 1
+                        for (col in first..first + columns) {
+                            val idx = (row + 7 * Math.floorMod(col, 6)) % tiles.size
+                            val image = tiles[idx]
+                            translate(left + col * step, top) {
+                                clipPath(tile) {
+                                    drawImage(image, dstSize = dstSize)
+                                }
+                            }
                         }
                     }
                 }
+                drawRect(mask)
             }
-        }
-        val dark = Color(0xff0c080e)
-        val mask = if (dense) Brush.verticalGradient(
-            0f to dark.copy(.45f), .18f to dark.copy(.55f), .4f to dark.copy(.8f), 1f to dark.copy(.92f)
-        ) else Brush.verticalGradient(
-            0f to Color.Black.copy(.15f), .22f to Color.Transparent, .52f to dark.copy(.72f), 1f to dark.copy(.9f)
-        )
-        drawRect(mask)
-    }
+        },
+    )
 }
 
 // Geometry follows LioSignInAEyelids on the 2048-point original, scaled to the shared head.

@@ -178,11 +178,11 @@ class LioV4FocusProtocolTest {
         assertTrue(payload.get("display_redacted").asBoolean)
         assertEquals("[redacted by privacy fence]", payload.get("display_summary").asString)
 
-        // P1-4: decodeSnapshot handles JsonNull min_retained_seq & rejects out-of-bounds/non-object events.
+        // P1-4: decodeSnapshot preserves JsonNull min_retained_seq as null & rejects out-of-bounds/non-object events.
         val nullMinRetSnap = LioV4TurnsWire.decodeSnapshot(
             snapJson.decodeToString().replace(""""min_retained_seq":2""", """"min_retained_seq":null""").toByteArray(),
         )
-        assertEquals(1, nullMinRetSnap.minRetainedSeq)
+        assertNull(nullMinRetSnap.minRetainedSeq)
         assertThrows(IllegalArgumentException::class.java) {
             LioV4TurnsWire.decodeSnapshot(snapJson.decodeToString().replace(""""min_retained_seq":2""", """"min_retained_seq":0""").toByteArray())
         }

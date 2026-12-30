@@ -2050,7 +2050,18 @@
           "https://www.hilton.com.cn/zh-cn/hotel/shenzhen/hilton-shenzhen-shekou-SZXSSHI/index.html"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.48148,
+          "lng": 113.91075
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q109412600",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

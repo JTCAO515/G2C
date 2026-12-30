@@ -54,7 +54,18 @@
       "intro_long_en": "Reached from Yanji West via ~1.7-hour high-speed rail to Changbaishan Station (Erdaobaihe), the North Slope offers the easiest access to volcanic Heaven Lake (Tianchi), Changbai Waterfall, steaming Julong hot springs, and Lvyuantan Pool. Mandatory entry + eco-bus is CNY 190 (summit shuttle CNY 80 extra); book 7 days ahead at 18:00.",
       "visit_minutes": 420,
       "best_time_zh": "7-9月高山绿意与晴空天池概率较高，冬季可赏雪景粉雪但天池常因狂风关闭且极寒",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 42.006,
+          "lng": 128.057
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q714023",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -384,7 +395,18 @@
         "Trilingual Chinese–Korean–English signage makes navigating YNJ straightforward.",
         "Winter snowstorms occasionally delay flights; leave buffer time when connecting to Changbaishan."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 42.882778,
+          "lng": 129.451111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1192253",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
