@@ -94,14 +94,29 @@ object TripPassComplianceGate {
     ): L1LinkResolution = when (channel) {
         CommerceFulfillmentChannel.ACCOUNT_ENTITLEMENT_SYNC_ONLY ->
             L1LinkResolution.Blocked("google_play_digital_goods_policy")
-        CommerceFulfillmentChannel.OFFICIAL_ZERO_COMMISSION_ONLY ->
-            CustomTabsL1Router.resolve(
-                partnerId = partnerId ?: "klook",
-                destinationUrl = destinationUrl,
-                venueId = venueId,
-                venueName = venueName,
+        CommerceFulfillmentChannel.OFFICIAL_ZERO_COMMISSION_ONLY -> {
+            val official = runCatching {
+                CustomTabsL1Router.matchOfficialExclusive(
+                    venueId = venueId,
+                    venueName = venueName,
+                    destinationUrl = destinationUrl,
+                )
+            }.getOrElse {
+                return L1LinkResolution.Blocked("unsafe_destination_url")
+            } ?: return L1LinkResolution.Blocked("official_exclusive_venue_required")
+            val resolved = CustomTabsL1Router.resolve(
+                partnerId = "",
+                destinationUrl = null,
+                venueId = official.venueId,
+                venueName = official.nameEn,
                 config = L1AttributionConfig.FAIL_CLOSED_DEFAULT,
             )
+            if (resolved is L1LinkResolution.OpenCustomTab && resolved.officialOnly && !resolved.affiliateActive) {
+                resolved
+            } else {
+                L1LinkResolution.Blocked("official_exclusive_venue_required")
+            }
+        }
         CommerceFulfillmentChannel.REAL_WORLD_SERVICE_EXEMPTION -> {
             if (partnerId.isNullOrBlank()) {
                 L1LinkResolution.Blocked("missing_partner_id")

@@ -2,6 +2,8 @@ package cn.go2china.android.hk.lio
 
 import cn.go2china.android.hk.core.HkRequest
 import cn.go2china.android.hk.core.HkClient
+import cn.go2china.android.hk.lio.v4.AnswerBlockV2Batch
+import cn.go2china.android.hk.lio.v4.LioBlocks1Payload
 import cn.go2china.android.journey.*
 import com.google.gson.JsonObject
 import java.net.URLEncoder
@@ -110,6 +112,8 @@ internal class LioMessage(
     val sections: List<ReplySection> = emptyList(),
     val activity: String? = null, val itinerary: ChatItinerary? = null,
     val citations: List<AnswerSource> = emptyList(),
+    val blocks1: LioBlocks1Payload? = null,
+    val answerBlocksV2: AnswerBlockV2Batch? = null,
 ) {
     val pending get() = status == "sending" || status == "answering"
 }

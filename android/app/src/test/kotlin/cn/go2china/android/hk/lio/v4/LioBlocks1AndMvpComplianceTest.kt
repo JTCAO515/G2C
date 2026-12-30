@@ -8,7 +8,10 @@ import cn.go2china.android.hk.commerce.TripPassComplianceGate
 import cn.go2china.android.hk.commerce.TripPassTier
 import cn.go2china.android.hk.me.OfflineArtifactCleaner
 import cn.go2china.android.hk.trips.BrightFaceHelpKind
+import cn.go2china.android.hk.trips.BrightFaceRejectReason
+import cn.go2china.android.hk.trips.BrightFaceResult
 import cn.go2china.android.hk.trips.BrightFaceShowCard
+import cn.go2china.android.hk.trips.PublicShowCardSanitizer
 import cn.go2china.android.i18n.G2CCopy
 import cn.go2china.android.i18n.G2CLocale
 import com.google.gson.JsonParser
@@ -16,6 +19,7 @@ import org.junit.Assert.*
 import org.junit.Test
 import java.io.File
 import java.nio.file.Files
+import java.security.MessageDigest
 
 class LioBlocks1AndMvpComplianceTest {
     private fun appDir(): File {
@@ -23,6 +27,10 @@ class LioBlocks1AndMvpComplianceTest {
         return candidates.firstOrNull { File(it, "build.gradle.kts").isFile }
             ?: error("Could not locate android/app directory from ${File(".").absolutePath}")
     }
+
+    private fun sha256(text: String): String = MessageDigest.getInstance("SHA-256")
+        .digest(text.toByteArray(Charsets.UTF_8))
+        .joinToString("") { "%02x".format(it) }
 
     @Test
     fun blocks1DecodesAllEightTypesAndEnforcesPrimaryCardCapAndUnknownSkipping() {
@@ -80,24 +88,20 @@ class LioBlocks1AndMvpComplianceTest {
 
         val payload = requireNotNull(LioBlocks1Parser.parsePayload(json))
         assertEquals("blocks.1", payload.version)
-        // Unknown block skipped, second primary visual card (driver_action_card) dropped, trip_diff_card coexists cleanly.
         assertEquals(
             listOf("text", "trip_diff_card", "inline_tool_action", "memory_toast", "legacy_card"),
             payload.blocks.map { it.typeName },
         )
 
-        // Unknown protocol version returns empty blocks without throwing.
         val future = requireNotNull(LioBlocks1Parser.parsePayload("""{"version":"blocks.99","blocks":[{"type":"text","body":"hi"}]}"""))
         assertTrue(future.blocks.isEmpty())
 
-        // lio_blocks: effect prefix parsing & 8192-byte budget.
         assertNull(LioBlocks1Parser.fromEffect("lio_show:{}"))
         val effect = LioBlocks1Parser.fromEffect("""lio_blocks:{"version":"blocks.1","blocks":[{"type":"text","body":"Hello"}]}""")
         assertEquals(1, effect?.blocks?.size)
         val oversized = "lio_blocks:" + " ".repeat(9000)
         assertNull(LioBlocks1Parser.fromEffect(oversized))
 
-        // Driver, media_pick_card, and shop_card validate independently.
         val driver = LioBlocks1Parser.parseBlock(
             JsonParser.parseString(
                 """{"type":"driver_action_card","destination_zh":"豫园","address_zh":"福佑路168号","primary_action":"show_fullscreen","secondary_actions":["play_audio","get_a_ride"]}""",
@@ -119,7 +123,7 @@ class LioBlocks1AndMvpComplianceTest {
     }
 
     @Test
-    fun blocks1RejectsInventedActionsUrlsMediaTraversalForbiddenShopClaimsAndInvalidEnums() {
+    fun blocks1RejectsInventedActionsUrlsMediaTraversalForbiddenShopClaimsZeroWidthAndStrictJsonAttacks() {
         val rejectedBlocks = listOf(
             """{"type":"inline_tool_action","action":"open_arbitrary_url"}""",
             """{"type":"inline_tool_action","action":"scan_tag","url":"https://evil.example"}""",
@@ -136,10 +140,91 @@ class LioBlocks1AndMvpComplianceTest {
             """{"type":"trip_diff_card","summary":"Add Yu Garden","changes":[{"op":"add","label":"Yu Garden"}],"status":null}""",
             """{"type":"memory_toast","toast_id":"t1","summary":"Companion note","scope":"long_term","subject":"companion"}""",
             """{"type":"text","body":"Yu Garden","entity_refs":[{"start":0,"end":10,"place_id":"pl_sh_yu_garden"}]}""",
+            // P0-2: zero-width, soft-hyphen, BOM, C1 control, NBSP, Hangul filler bypasses in shop_card & text
+            "{\"type\":\"shop_card\",\"mode\":\"price_compare\",\"item_label\":\"假\u200B货\",\"price_verdict_scope\":\"local_only\",\"spec_checks\":[\"brand:unknown\"]}",
+            "{\"type\":\"shop_card\",\"mode\":\"price_compare\",\"item_label\":\"f\u00ADake tea\",\"price_verdict_scope\":\"local_only\",\"spec_checks\":[\"brand:unknown\"]}",
+            "{\"type\":\"shop_card\",\"mode\":\"price_compare\",\"item_label\":\"假\uFEFF货\",\"price_verdict_scope\":\"local_only\",\"spec_checks\":[\"brand:unknown\"]}",
+            "{\"type\":\"shop_card\",\"mode\":\"price_compare\",\"item_label\":\"假\u3164货\",\"price_verdict_scope\":\"local_only\",\"spec_checks\":[\"brand:unknown\"]}",
+            "{\"type\":\"shop_card\",\"mode\":\"price_compare\",\"item_label\":\"Tea\u00A0Set\",\"price_verdict_scope\":\"local_only\",\"spec_checks\":[\"brand:unknown\"]}",
+            "{\"type\":\"shop_card\",\"mode\":\"price_compare\",\"item_label\":\"Tea\u0085Set\",\"price_verdict_scope\":\"local_only\",\"spec_checks\":[\"brand:unknown\"]}",
+            "{\"type\":\"text\",\"body\":\"Hello\u200Bworld\"}",
+            "{\"type\":\"text\",\"body\":\"Hello\u0085world\"}",
+            "{\"type\":\"text\",\"body\":\"Hello\u3164world\"}",
+            // P0-1: excessively percent-encoded URL in source card rejected fail-closed at parse time
+            """{"type":"legacy_card","card":{"kind":"source","title":"Ticket Page","url":"https://example.org/%2525252525252525252561","observed_at":"2026-12-28","publisher":"Example","published_on":"2026-01-01"}}""",
         )
         for raw in rejectedBlocks {
             val parsed = LioBlocks1Parser.parseBlock(JsonParser.parseString(raw).asJsonObject)
             assertNull("Expected blocks.1 rejection for: $raw", parsed)
+        }
+
+        // P0-1: Direct access to Blocks1LegacyCard.Source.isOfficialExclusive must NEVER throw.
+        val craftedUnsafe = Blocks1LegacyCard.Source(
+            title = "Crafted",
+            url = "https://example.org/%2525252525252525252561",
+            host = "example.org",
+            observedAt = "2026-12-28",
+            publisher = "Test",
+            publishedOn = "2026-01-01",
+        )
+        assertFalse(craftedUnsafe.isOfficialExclusive)
+
+        // P2-4: Strict JSON parsing rejects duplicate keys, deep nesting, trailing tokens, and oversized payloads.
+        assertNull(LioBlocks1Parser.parsePayload("""{"version":"blocks.1","version":"blocks.1","blocks":[]}"""))
+        assertNull(LioBlocks1Parser.parsePayload("""{"version":"blocks.1","blocks":[]} trailing"""))
+        val tooDeep = """{"version":"blocks.1","blocks":[{"type":"text","body":"ok","x":""" + "[".repeat(20) + "]".repeat(20) + "}]}"
+        assertNull(LioBlocks1Parser.parsePayload(tooDeep))
+        val oversizedPayload = """{"version":"blocks.1","blocks":[{"type":"text","body":"${"a".repeat(70_000)}"}]}"""
+        assertNull(LioBlocks1Parser.parsePayload(oversizedPayload))
+    }
+
+    @Test
+    fun blocks1LegacyCardsAlignWithBackendCardsPyBoundsAndContentGuards() {
+        // P1-3: local_help channels up to 420 chars (421 rejected), numbers up to 16 chars (17 rejected).
+        val validHelp = """{"type":"legacy_card","card":{"kind":"local_help","channels":["${"a".repeat(420)}"],"numbers":["${"1".repeat(16)}"]}}"""
+        assertNotNull(LioBlocks1Parser.parseBlock(JsonParser.parseString(validHelp).asJsonObject))
+        val longChannel = """{"type":"legacy_card","card":{"kind":"local_help","channels":["${"a".repeat(421)}"],"numbers":["120"]}}"""
+        assertNull(LioBlocks1Parser.parseBlock(JsonParser.parseString(longChannel).asJsonObject))
+        val longNumber = """{"type":"legacy_card","card":{"kind":"local_help","channels":["Emergency line"],"numbers":["${"1".repeat(17)}"]}}"""
+        assertNull(LioBlocks1Parser.parseBlock(JsonParser.parseString(longNumber).asJsonObject))
+
+        // P1-3: steps destination_zh max 40 chars (41 rejected) + coordinate/URL/fare/internal-ID rejection (`三元桥` allowed!).
+        val validSteps = """{"type":"legacy_card","card":{"kind":"steps","destination_zh":"三元桥地铁站","steps":["在国贸乘10号线到三元桥下车","从C2口出站前往三元桥地铁站"]}}"""
+        assertNotNull(LioBlocks1Parser.parseBlock(JsonParser.parseString(validSteps).asJsonObject))
+        val longDest = """{"type":"legacy_card","card":{"kind":"steps","destination_zh":"${"北".repeat(41)}","steps":["步骤一","步骤二"]}}"""
+        assertNull(LioBlocks1Parser.parseBlock(JsonParser.parseString(longDest).asJsonObject))
+
+        val forbiddenSteps = listOf(
+            """{"type":"legacy_card","card":{"kind":"steps","steps":["Go to 39.9180,116.3970","Arrive at gate"]}}""",
+            """{"type":"legacy_card","card":{"kind":"steps","steps":["Open https://example.org/route","Walk north"]}}""",
+            """{"type":"legacy_card","card":{"kind":"steps","steps":["Take metro (15元)","Walk 200m"]}}""",
+            """{"type":"legacy_card","card":{"kind":"steps","steps":["Taxi fare about RMB 35","Drop at south gate"]}}""",
+            """{"type":"legacy_card","card":{"kind":"steps","steps":["Route to pl_bj_gugong","Exit north"]}}""",
+            """{"type":"legacy_card","card":{"kind":"steps","steps":["Supplier B000A83M61","Walk 5 min"]}}""",
+            """{"type":"legacy_card","card":{"kind":"steps","steps":["Ref op-abcdef","Walk 5 min"]}}""",
+            """{"type":"legacy_card","card":{"kind":"steps","destination_zh":"故宫 ¥60","steps":["步骤一","步骤二"]}}""",
+        )
+        for raw in forbiddenSteps {
+            assertNull("Expected steps rejection for: $raw", LioBlocks1Parser.parseBlock(JsonParser.parseString(raw).asJsonObject))
+        }
+
+        // P1-3: ask.original allows multi-line >320 chars when already masked, rejects unmasked PII/numbers/emails.
+        val longMaskedOriginal = ("Where is the nearest metro exit?\n" + "Please help me find Line 10. ".repeat(15)).trim()
+        assertTrue(longMaskedOriginal.length > 320)
+        val validAsk = """{"type":"legacy_card","card":{"kind":"ask","zh":"请问地铁站在哪里？","gloss":"Ask for the metro","original":${com.google.gson.Gson().toJson(longMaskedOriginal)}}}"""
+        val parsedAsk = LioBlocks1Parser.parseBlock(JsonParser.parseString(validAsk).asJsonObject) as LioBlocks1Block.LegacyCard
+        assertEquals(longMaskedOriginal, (parsedAsk.card as Blocks1LegacyCard.Ask).original)
+
+        val unmaskedAsks = listOf(
+            "My email is traveler@example.com please help",
+            "My passport EA1234567 is missing",
+            "Call me at 138 0013 8000",
+            "Phone: 一三八零零一三八零零零",
+            "电话：138·0013·8000",
+        )
+        for rawOrig in unmaskedAsks {
+            val rawCard = """{"type":"legacy_card","card":{"kind":"ask","zh":"请问地铁站在哪里？","gloss":"Ask","original":${com.google.gson.Gson().toJson(rawOrig)}}}"""
+            assertNull("Expected unmasked ask.original rejection for: $rawOrig", LioBlocks1Parser.parseBlock(JsonParser.parseString(rawCard).asJsonObject))
         }
     }
 
@@ -180,15 +265,17 @@ class LioBlocks1AndMvpComplianceTest {
     }
 
     @Test
-    fun brightFaceCardsEnforcePureSimplifiedChineseSingleThanksAndZeroPii() {
+    fun brightFaceCardsEnforcePureSimplifiedChineseSingleThanksZeroPiiAndAllBundledPlaces() {
         fun verifyBrightFace(card: BrightFaceShowCard, label: String) {
             assertEquals("$label must have strictly single thanks == 1: ${card.renderedText}", 1, card.thanksCount)
             assertTrue("$label must have greetingCount <= 1: ${card.renderedText}", card.greetingCount <= 1)
-            assertFalse("$label leaked foreign script: ${card.renderedText}", BrightFaceShowCard.containsForeignScript(card.renderedText))
+            assertFalse(
+                "$label leaked foreign script: ${card.renderedText}",
+                BrightFaceShowCard.containsForeignScript(card.renderedText, allowChineseLandmarkCodes = card.allowsChineseLandmarkCodes),
+            )
             assertFalse("$label leaked control/BiDi chars", BrightFaceShowCard.containsControlOrBidi(card.renderedText))
         }
 
-        // Driver & hotel cards.
         val driver = requireNotNull(BrightFaceShowCard.forDriver("故宫博物院", "北京市东城区景山前街4号", "午门", "请停在入口处"))
         verifyBrightFace(driver, "driver")
         assertEquals("故宫博物院", driver.mainZh)
@@ -196,22 +283,43 @@ class LioBlocks1AndMvpComplianceTest {
         val hotel = requireNotNull(BrightFaceShowCard.forHotel("北京王府半岛酒店", "北京市东城区王府井金鱼胡同8号"))
         verifyBrightFace(hotel, "hotel")
 
-        // All 4 help cards.
+        // P0-4: Every bundled place in LioPlaces.v1.json (335 places including M50/Moxy/Patina/Ensue/TIVANO) passes!
+        val placesFile = File(appDir(), "src/main/assets/tf105h/LioPlaces.v1.json")
+        val placesRoot = JsonParser.parseString(placesFile.readText()).asJsonObject
+        val placesArr = placesRoot.getAsJsonArray("places")
+        assertTrue("Expected >= 300 bundled places", placesArr.size() >= 300)
+        for (el in placesArr) {
+            val nameZh = el.asJsonObject.get("name_zh").asString
+            val card = BrightFaceShowCard.forDriver(nameZh)
+            assertNotNull("Bundled place '$nameZh' must not be false-rejected by BrightFace", card)
+            verifyBrightFace(card!!, "place:$nameZh")
+        }
+
+        // P0-4: Real mainland China terminal/mall/subway exit codes pass cleanly.
+        for (landmark in listOf("北京首都国际机场T3航站楼", "成都国贸IFS", "上海K11购物艺术中心", "北京SKP", "望京SOHO", "北京国贸CBD", "王府井站A口", "国贸站B出口")) {
+            val card = BrightFaceShowCard.forDriver(landmark)
+            assertNotNull("Real Chinese landmark '$landmark' must pass BrightFace", card)
+            verifyBrightFace(card!!, "landmark:$landmark")
+        }
+
         for (helpKind in BrightFaceHelpKind.entries) {
             verifyBrightFace(BrightFaceShowCard.forHelp(helpKind), "help.$helpKind")
         }
 
-        // Phrase deduplication: 0 thanks, 1 thanks, 2 thanks, greeting under greeting.
-        val phraseZero = requireNotNull(BrightFaceShowCard.forPhrase("请问地铁站在哪里？"))
-        verifyBrightFace(phraseZero, "phraseZero")
-        val phraseOne = requireNotNull(BrightFaceShowCard.forPhrase("您好，请问地铁站在哪里，谢谢。"))
-        verifyBrightFace(phraseOne, "phraseOne")
-        val phraseDouble = requireNotNull(BrightFaceShowCard.forPhrase("非常感谢，请问可以开发票吗？谢谢！"))
-        verifyBrightFace(phraseDouble, "phraseDouble")
-        val phraseThanksOnly = requireNotNull(BrightFaceShowCard.forPhrase("谢谢，谢谢！"))
-        verifyBrightFace(phraseThanksOnly, "phraseThanksOnly")
+        // P0-4: Zero double greeting for both "您好" and "你好" including "师傅您好，..."
+        for (phrase in listOf(
+            "请问地铁站在哪里？",
+            "您好，请问地铁站在哪里，谢谢。",
+            "师傅您好，请问故宫怎么走？",
+            "你好，请问洗手间在哪里？",
+            "非常感谢，请问可以开发票吗？谢谢！",
+            "谢谢，谢谢！",
+        )) {
+            val card = requireNotNull(BrightFaceShowCard.forPhrase(phrase))
+            verifyBrightFace(card, "phrase:$phrase")
+        }
 
-        // Confirmed allergy BrightFace: pure Chinese, single thanks == 1, allows confirmed allergens, blocks identity PII.
+        // Confirmed allergy & menu order BrightFace cards.
         val allergy = requireNotNull(
             BrightFaceShowCard.forAllergy(
                 allergenNamesZh = listOf("花生", "虾蟹贝类"),
@@ -220,29 +328,73 @@ class LioBlocks1AndMvpComplianceTest {
         )
         verifyBrightFace(allergy, "allergy")
         assertTrue(allergy.renderedText.contains("花生"))
-        assertNull(BrightFaceShowCard.forAllergy(listOf("护照号EA1234567")))
-        assertNull(BrightFaceShowCard.forAllergy(listOf("房号802")))
-        assertNull(BrightFaceShowCard.forAllergy(listOf("手机13800138000")))
-        assertNull(BrightFaceShowCard.forAllergy(listOf("Peanut allergy")))
 
-        // Bracketed room number scrubbed while retaining pure Chinese destination; pure PII or foreign script fails closed!
+        val menuCard = requireNotNull(
+            BrightFaceShowCard.forMenuOrder(
+                dishesZh = "宫保鸡丁 ×1\n麻婆豆腐 ×1",
+                allergenNamesZh = listOf("花生"),
+                dietRequestsZh = listOf("请不要放辣椒。"),
+            ),
+        )
+        verifyBrightFace(menuCard, "menuOrder")
+        assertTrue(menuCard.renderedText.contains("宫保鸡丁"))
+
+        // P0-4: Hardened PII blocks on allergy & driver/sanitizer (NA phone, colonless order, 备注, 802号房, 8楼 802, WeChat, zero-width).
+        val piiSamples = listOf(
+            "护照号EA1234567",
+            "护\u200B照号EA1234567",
+            "房号802",
+            "802号房",
+            "8楼 802",
+            "手机13800138000",
+            "(415) 555-1234",
+            "订单12345678",
+            "备注：私人密码",
+            "微信号: g2c_traveler",
+            "WeChat ID: travel_99",
+        )
+        for (pii in piiSamples) {
+            assertTrue("PublicShowCardSanitizer must block PII: $pii", PublicShowCardSanitizer.containsPrivateLeak(pii))
+            assertTrue("BrightFace must block identity/contact PII: $pii", BrightFaceShowCard.containsIdentityOrContactPii(pii))
+            assertNull("Allergy BrightFace must reject PII: $pii", BrightFaceShowCard.forAllergy(listOf(pii)))
+        }
+
         val scrubbed = requireNotNull(BrightFaceShowCard.forDriver("故宫博物院 (Room 1208)", "北京市东城区景山前街4号"))
         verifyBrightFace(scrubbed, "scrubbedDriver")
         assertEquals("故宫博物院", scrubbed.mainZh)
         assertFalse(scrubbed.renderedText.contains("1208"))
 
-        assertNull(BrightFaceShowCard.forDriver("The Palace Museum"))
-        assertNull(BrightFaceShowCard.forDriver("故宫博物院 Palace Museum"))
-        assertNull(BrightFaceShowCard.forDriver("Passport EA1234567"))
-        assertNull(BrightFaceShowCard.forDriver("北京酒店 13800138000"))
-        assertNull(BrightFaceShowCard.forDriver("北京酒店 房号802"))
-        assertNull(BrightFaceShowCard.forDriver("故宮・東京ホテル"))
-        assertNull(BrightFaceShowCard.forDriver("베이징 호텔"))
-        assertNull(BrightFaceShowCard.forDriver("Пекин отель"))
+        // P0-4: Distinguish PII_DETECTED vs NON_CHINESE_UNSUPPORTED in buildDriverResult.
+        val piiRes = BrightFaceShowCard.buildDriverResult("北京酒店 13800138000") as BrightFaceResult.Rejected
+        assertEquals(BrightFaceRejectReason.PII_DETECTED, piiRes.reason)
+        val nonZhRes = BrightFaceShowCard.buildDriverResult("The Palace Museum") as BrightFaceResult.Rejected
+        assertEquals(BrightFaceRejectReason.NON_CHINESE_UNSUPPORTED, nonZhRes.reason)
+
+        // P0-4: Reject foreign scripts including math Latin, circled Latin, enclosed Latin, Greek, Arabic, Thai, Kana, Hangul, Cyrillic.
+        val foreignRejected = listOf(
+            "The Palace Museum",
+            "故宫博物院 Palace Museum",
+            "故宫 \uD835\uDC0F\uD835\uDC1A\uD835\uDC25\uD835\uDC1A\uD835\uDC1C\uD835\uDC1E",
+            "北京 \uD835\uDC133",
+            "故宫 Ⓐ",
+            "故宫 \uD83C\uDD70",
+            "故宫 α",
+            "故宫 مرحبا",
+            "故宫 สวัสดี",
+            "故宮・東京ホテル",
+            "베이징 호텔",
+            "Пекин отель",
+            "T3",
+            "IFS",
+        )
+        for (bad in foreignRejected) {
+            assertNull("BrightFace driver must reject foreign/non-Chinese input: $bad", BrightFaceShowCard.forDriver(bad))
+        }
     }
 
     @Test
-    fun emergency120And12367AllergyAndNonClinicalBannersCoverAll8Locales() {
+    fun emergency120And12367AllergyNonClinicalAndLocalizedWireLabelsCoverAll8Locales() {
+        val forbidden = TripPassComplianceGate.FORBIDDEN_MEMBERSHIP_COPY_TERMS + G2CCopy.FORBIDDEN_COMPLIANCE_TERMS
         for (locale in G2CLocale.entries) {
             val numbers = G2CCopy.emergencyNumbers(locale)
             val n120 = numbers.single { it.number == "120" }
@@ -261,23 +413,65 @@ class LioBlocks1AndMvpComplianceTest {
                 assertNotEquals(G2CCopy.allergyCrossContaminationTitle(G2CLocale.EN), G2CCopy.allergyCrossContaminationTitle(locale))
                 assertNotEquals(G2CCopy.nonClinicalDisclaimerTitle(G2CLocale.EN), G2CCopy.nonClinicalDisclaimerTitle(locale))
             }
+
+            // P2-1 & P2-3: Verify all newly localized labels are non-blank and free of raw "MoR:" / forbidden terms.
+            val morCaption = G2CCopy.merchantOfRecordCaption("Trip.com", "verified", locale)
+            assertFalse("Raw 'MoR:' must not appear in UI caption", morCaption.startsWith("MoR:"))
+            val sampleStrings = buildList {
+                add(G2CCopy.okButton(locale))
+                add(G2CCopy.closeButton(locale))
+                add(G2CCopy.brightFaceNonChineseNotice(locale))
+                add(morCaption)
+                add(G2CCopy.supportShowLocal(locale))
+                add(G2CCopy.supportEmbassies(locale))
+                add(G2CCopy.supportConsulates(locale))
+                add(G2CCopy.supportOpenDialer(locale))
+                LioV4FocusMode.entries.forEach { add(G2CCopy.focusModeLabel(it.wire, locale)) }
+                LioV4PreferenceCategory.entries.forEach { add(G2CCopy.preferenceCategoryLabel(it.wire, locale)) }
+                AnswerBlockV2CommerceCategory.entries.forEach { add(G2CCopy.commerceCategoryLabel(it.wire, locale)) }
+                AnswerBlockV2Tool.entries.forEach { add(G2CCopy.toolLabel(it.wire, locale)) }
+                Blocks1MediaPickAction.entries.forEach { add(G2CCopy.blocks1ActionLabel(it.wire, locale)) }
+                Blocks1SpecCheckKey.entries.forEach { add(G2CCopy.specCheckKeyLabel(it.wire, locale)) }
+                Blocks1SpecCheckStatus.entries.forEach { add(G2CCopy.specCheckStatusLabel(it.wire, locale)) }
+                Blocks1TripDiffOp.entries.forEach { add(G2CCopy.tripDiffOpLabel(it.wire, locale)) }
+            }
+            for (s in sampleStrings) {
+                assertTrue("Localized string must not be blank for ${locale.code}", s.isNotBlank())
+                val low = s.lowercase()
+                for (term in forbidden) {
+                    assertFalse("Forbidden term '$term' in ${locale.code}: $s", term in low)
+                }
+            }
         }
     }
 
     @Test
-    fun tripPassPolicyEnforcesGooglePlayBillingAndAdr0006Boundaries() {
+    fun tripPassPolicyEnforcesGooglePlayBillingAndAdr0006FailClosedBoundaries() {
         assertFalse(TripPassComplianceGate.IN_APP_PLAY_BILLING_ENABLED)
         assertTrue(TripPassComplianceGate.ACTIVE_ANDROID_SKUS.isEmpty())
         assertFalse(TripPassComplianceGate.canShowExternalWebCheckoutForDigitalPass())
 
-        // Digital Trip Pass external web checkout is strictly blocked.
         val blockedWebCheckout = TripPassComplianceGate.validateOutboundUrl(
             channel = CommerceFulfillmentChannel.ACCOUNT_ENTITLEMENT_SYNC_ONLY,
             destinationUrl = "https://go2china.space/checkout/pass",
         )
         assertEquals(L1LinkResolution.Blocked("google_play_digital_goods_policy"), blockedWebCheckout)
 
-        // Official-exclusive venue still routes zero-commission official channel only.
+        // P0-3: OFFICIAL_ZERO_COMMISSION_ONLY MUST fail-closed on non-official venues (NEVER fallback to Klook!).
+        val blockedNonOfficial = TripPassComplianceGate.validateOutboundUrl(
+            channel = CommerceFulfillmentChannel.OFFICIAL_ZERO_COMMISSION_ONLY,
+            venueId = null,
+            venueName = "Mutianyu Great Wall",
+            destinationUrl = "https://www.klook.com/activity/999/",
+        )
+        assertEquals(L1LinkResolution.Blocked("official_exclusive_venue_required"), blockedNonOfficial)
+
+        val blockedOverEncoded = TripPassComplianceGate.validateOutboundUrl(
+            channel = CommerceFulfillmentChannel.OFFICIAL_ZERO_COMMISSION_ONLY,
+            destinationUrl = "https://www.klook.com/%2525252525252525252561",
+        )
+        assertEquals(L1LinkResolution.Blocked("unsafe_destination_url"), blockedOverEncoded)
+
         val official = TripPassComplianceGate.validateOutboundUrl(
             channel = CommerceFulfillmentChannel.OFFICIAL_ZERO_COMMISSION_ONLY,
             venueId = "beijing.palace-museum",
@@ -287,12 +481,10 @@ class LioBlocks1AndMvpComplianceTest {
         assertFalse(official.affiliateActive)
         assertEquals("https://ticket.dpm.org.cn/", official.url)
 
-        // P0 emergency & L0 rules are permanently free in every tier.
         for (tier in TripPassTier.entries) {
             assertTrue(TripPassComplianceGate.isEmergencyAndOfficialRulesAlwaysFree(tier))
         }
 
-        // Zero forbidden membership/connectivity wording across all 8 locales.
         val forbidden = TripPassComplianceGate.FORBIDDEN_MEMBERSHIP_COPY_TERMS + G2CCopy.FORBIDDEN_COMPLIANCE_TERMS
         for (line in TripPassComplianceGate.complianceAuditStrings()) {
             val lowered = line.lowercase()
@@ -303,7 +495,7 @@ class LioBlocks1AndMvpComplianceTest {
     }
 
     @Test
-    fun offlineArtifactCleanerEnforcesAccountIsolationAndRejectsSymlinks() {
+    fun offlineArtifactCleanerEnforcesAccountIsolationTraversalGuardsPrefsAndSymlinks() {
         val root = Files.createTempDirectory("g2c-offline-clean").toFile()
         try {
             val noBackup = File(root, "no_backup").apply { mkdirs() }
@@ -315,37 +507,63 @@ class LioBlocks1AndMvpComplianceTest {
             val scopeB = "acct-beta-scope"
             val digA = OfflineArtifactCleaner.ownerDigest(scopeA)
             val digB = OfflineArtifactCleaner.ownerDigest(scopeB)
+            val legacyCid = "lio-dialogue-" + "a".repeat(32)
+            val legacyMid = "msg-legacy-1"
+
+            // Path-traversal / multi-segment filenames rejected fail-closed.
+            assertFalse(OfflineArtifactCleaner.isAccountOwnedRootFile("../cards-$digA", scopeA))
+            assertFalse(OfflineArtifactCleaner.isAccountOwnedRootFile("sub/cards-$digA", scopeA))
+            assertFalse(OfflineArtifactCleaner.isAccountOwnedTravelBookFile("..", scopeA))
+            assertFalse(OfflineArtifactCleaner.isAccountOwnedPostcardFile("../invitation-$digA-1.png", scopeA))
 
             val filesA = listOf(
                 File(noBackup, "cards-$digA"),
                 File(noBackup, "ai-consent-v1-$digA"),
+                File(noBackup, "ai-consent-v1-$digA.bak"),
+                File(noBackup, "ai-consent-v1-$digA.new"),
                 File(noBackup, "lio-$digA"),
                 File(noBackup, "lio-draft-v1-$digA"),
+                File(noBackup, "lio-draft-v2-$digA-${sha256(legacyCid)}"),
+                File(noBackup, "lio-draft-v2-${sha256("$scopeA\u0000$legacyCid")}"),
+                File(noBackup, "lio-stop-$digA-${sha256(legacyMid)}"),
+                File(noBackup, "lio-stop-${sha256("$scopeA\u0000$legacyMid")}"),
                 File(noBackup, "picks-wishes-v1-$digA-standalone"),
                 File(travelBooks, "book-$digA"),
                 File(travelBooks, "hotel-$digA-abc"),
                 File(travelBooks, "reminders-$digA"),
                 File(travelBooks, "print-$digA-beijing"),
-                File(postcards, "share-1.png"),
+                File(postcards, "invitation-$digA-12345.png"),
             )
             val filesB = listOf(
                 File(noBackup, "cards-$digB"),
+                File(noBackup, "ai-consent-v1-$digB.bak"),
                 File(noBackup, "lio-draft-v1-$digB"),
+                File(noBackup, "lio-draft-v2-$digB-${sha256(legacyCid)}"),
                 File(travelBooks, "book-$digB"),
                 File(travelBooks, "hotel-$digB-xyz"),
+                File(postcards, "invitation-$digB-99999.png"),
             )
             (filesA + filesB).forEach { it.writeText("secret-ciphertext-payload") }
 
-            // Symlink escape test inside travel-books for Account A -> skipped fail-closed, target untouched.
             val outsideTarget = File(root, "outside-sensitive.txt").apply { writeText("keep-me") }
             val symlinkCreated = runCatching {
                 Files.createSymbolicLink(File(travelBooks, "arrivals-$digA-link").toPath(), outsideTarget.toPath())
                 true
             }.getOrDefault(false)
 
-            val report = OfflineArtifactCleaner.purgeAccountArtifacts(noBackup, cacheDir, scopeA)
+            val deletedPrefs = mutableListOf<String>()
+            val report = OfflineArtifactCleaner.purgeAccountArtifacts(
+                noBackupDir = noBackup,
+                cacheDir = cacheDir,
+                accountScope = scopeA,
+                legacyConversationIds = listOf(legacyCid),
+                legacyMessageIds = listOf(legacyMid),
+                deleteSharedPreferences = { name -> deletedPrefs.add(name); true },
+            )
             assertEquals(filesA.size, report.removedFiles)
             assertEquals(0, report.failedFiles)
+            assertEquals(2, report.removedPrefs)
+            assertEquals(OfflineArtifactCleaner.accountArrivalPrefsNames(scopeA), deletedPrefs.toSet())
             filesA.forEach { assertFalse("Expected removed: ${it.name}", it.exists()) }
             filesB.forEach { assertTrue("Account B file must remain intact: ${it.name}", it.exists()) }
             if (symlinkCreated) {
@@ -380,12 +598,25 @@ class LioBlocks1AndMvpComplianceTest {
         assertTrue(gradle.contains("\"api.go2china.space\""))
         assertTrue(gradle.contains("releaseApiHost == \"api-beta.go2china.space\""))
 
-        assertTrue(proguard.contains("com.google.gson.reflect.TypeToken"))
-        assertTrue(proguard.contains("cn.go2china.android.hk.lio.v4.AnswerBlockV2*"))
-        assertTrue(proguard.contains("cn.go2china.android.hk.lio.v4.LioBlocks1*"))
-        assertTrue(proguard.contains("cn.go2china.android.hk.trips.BrightFaceShowCard"))
-        assertTrue(proguard.contains("cn.go2china.android.hk.commerce.TripPassEntitlementSummary"))
-        assertTrue(proguard.contains("androidx.core.content.FileProvider"))
-        assertTrue(proguard.contains("android.util.Log"))
+        val requiredKeepRules = listOf(
+            "-keep class com.google.gson.reflect.TypeToken",
+            "-keep class cn.go2china.android.hk.lio.v4.AnswerBlockV2*",
+            "-keep class cn.go2china.android.hk.lio.v4.NeutralPlaceCandidate",
+            "-keep class cn.go2china.android.hk.lio.v4.LioBlocks1*",
+            "-keep class cn.go2china.android.hk.trips.BrightFaceShowCard",
+            "-keep class cn.go2china.android.hk.trips.ScheduledReminder",
+            "-keep class cn.go2china.android.hk.commerce.EsimFeatureConfig",
+            "-keep class cn.go2china.android.hk.commerce.EsimPreflightChecklist",
+            "-keep class cn.go2china.android.hk.commerce.EsimLpaParser\$LpaPayload",
+            "-keep class cn.go2china.android.hk.commerce.L1PartnerSpec",
+            "-keep class cn.go2china.android.hk.commerce.OfficialVenueUrlRule",
+            "-keep class cn.go2china.android.hk.commerce.TripPassEntitlementSummary",
+            "-keep class cn.go2china.android.hk.me.OfflineCleanupReport",
+            "-keep class androidx.core.content.FileProvider",
+            "android.util.Log",
+        )
+        for (rule in requiredKeepRules) {
+            assertTrue("Missing R8 Full Mode keep rule: $rule", proguard.contains(rule))
+        }
     }
 }

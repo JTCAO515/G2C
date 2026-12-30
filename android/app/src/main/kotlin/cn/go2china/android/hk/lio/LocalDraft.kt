@@ -43,7 +43,7 @@ internal class LocalDraft private constructor(
     private val name = if (conversationId == null) {
         "lio-draft-v1-" + digest(client.scope.toByteArray())
     } else {
-        "lio-draft-v2-" + digest((client.scope + "\u0000" + cid(conversationId)).toByteArray())
+        "lio-draft-v2-" + digest(client.scope.toByteArray()) + "-" + digest(cid(conversationId).toByteArray())
     }
     private val record = File(directory, name)
     private var pending: String? = null

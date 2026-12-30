@@ -290,13 +290,14 @@ object PublicShowCardSanitizer {
         Regex("(?i)(?<![A-Za-z])(?:pnr|conf(?:irmation)?|booking|reservation|ref(?:erence)?|order|voucher|pin|password)\\s+(?=[A-Za-z0-9-]*\\d)[A-Za-z0-9-]{4,}"),
         Regex("(?i)(?<![A-Za-z])(?:pin|password)\\s*[:#：]\\s*\\S{3,}"),
         Regex("(?:预订号|预定号|预约码|确认码|确认号|订单编号|订单号|订单|取票码|验证码|密码)\\s*[:#：]?\\s*(?=[A-Za-z0-9-]*\\d)[A-Za-z0-9-]{3,}|(?:预订号|预定号|预约码|确认码|确认号|订单编号|订单号|取票码|验证码|密码)\\s*[:#：]\\s*[A-Za-z0-9-]{3,}"),
-        // Room / suite numbers (including alpha-prefixed Room A1208 / 房号A802 and hyphenated Room 12-08)
+        // Room / suite numbers (including alpha-prefixed Room A1208 / 房号A802, 802号房, 8楼 802, and hyphenated Room 12-08)
         Regex("(?i)(?<![A-Za-z])(?:room|rm|suite)\\.?\\s*(?:no\\.?|#)?\\s*[:#：]?\\s*(?:[A-Za-z]{1,2}[-\\s]?\\d{2,5}[A-Za-z]?|\\d{1,3}-\\d{2,4}[A-Za-z]?|\\d{2,5}[A-Za-z]?)(?![A-Za-z0-9])"),
-        Regex("(?:房间号?|房号)\\s*[:#：]?\\s*(?:[A-Za-z]{1,2}[-\\s]?\\d{2,5}[A-Za-z]?|\\d{1,3}-\\d{2,4}[A-Za-z]?|\\d{2,5}[A-Za-z]?)|(?<![A-Za-z0-9])(?:[A-Za-z]?\\d{2,5}|\\d{1,3}-\\d{2,4})[A-Za-z]?\\s*[室房]|(?<!\\d)\\d{1,2}楼\\d{3,4}(?!\\d)"),
-        // Legal names, emails, personal/private notes
+        Regex("(?:房间号?|房号)\\s*[:#：]?\\s*(?:[A-Za-z]{1,2}[-\\s]?\\d{2,5}[A-Za-z]?|\\d{1,3}-\\d{2,4}[A-Za-z]?|\\d{2,5}[A-Za-z]?)|(?<![A-Za-z0-9])(?:[A-Za-z]?\\d{2,5}|\\d{1,3}-\\d{2,4})[A-Za-z]?\\s*(?:号房|[室房])|(?<!\\d)\\d{1,2}楼[\\s\\-]*\\d{3,4}(?!\\d)"),
+        // Legal names, emails, WeChat IDs, personal/private notes
         Regex("(?i)(?<![A-Za-z])(?:(?:guest|passenger|full|legal)\\s+name|guest|passenger|legal\\s*name|full\\s*name|name)\\s*[:：]"),
         Regex("(?i)(?<![A-Za-z])(?:(?:personal|private)\\s+notes?|notes?|secret|remarks?)\\s*[:：]"),
         Regex("(?:旅客姓名|真实姓名|姓名|住客|预订人|入住人|私密备注|私人备注|备注)\\s*[:：]|私密备注"),
+        Regex("微信(?:号)?\\s*[:#：]?\\s*[A-Za-z0-9_-]{4,}|(?i)(?<![A-Za-z])wx\\s*[:#：]\\s*[A-Za-z0-9_-]{4,}|(?i)(?<![A-Za-z])wechat\\s*(?:id|no\\.?|number|#)?\\s*[:#：]?\\s*[A-Za-z0-9_-]{4,}"),
         Regex("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"),
         // Medical & allergy raw personal prose
         Regex("(?i)(?<![A-Za-z])(?:allerg(?:y|ic|ies)|anaphylaxis|peanut|penicillin|insulin|diabet(?:es|ic)|asthma|blood\\s*type|epipen|medication|prescription|medical)(?![A-Za-z])"),

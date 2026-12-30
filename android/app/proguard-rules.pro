@@ -26,48 +26,81 @@
     public static ** valueOf(java.lang.String);
 }
 
-# Preserve protocol DTO structures & field names for v4 AnswerBlock.v2, blocks.1, ShowCard, Commerce, Push, and Reminders.
--keepclassmembers class cn.go2china.android.hk.lio.v4.AnswerBlockV2* {
+# Preserve protocol DTO classes, fields & constructors under R8 Full Mode for v4 AnswerBlock.v2,
+# blocks.1, ShowCard, Commerce, eSIM, Push, Offline Cleanup, and Reminders.
+-keep class cn.go2china.android.hk.lio.v4.AnswerBlockV2* {
     <fields>;
     <init>(...);
 }
--keepclassmembers class cn.go2china.android.hk.lio.v4.LioV4* {
+-keep class cn.go2china.android.hk.lio.v4.NeutralPlaceCandidate {
     <fields>;
     <init>(...);
 }
--keepclassmembers class cn.go2china.android.hk.lio.v4.LioBlocks1* {
+-keep class cn.go2china.android.hk.lio.v4.LioV4* {
     <fields>;
     <init>(...);
 }
--keepclassmembers class cn.go2china.android.hk.lio.v4.Blocks1* {
+-keep class cn.go2china.android.hk.lio.v4.LioBlocks1* {
     <fields>;
     <init>(...);
 }
--keepclassmembers class cn.go2china.android.hk.trips.PublicShowCard {
+-keep class cn.go2china.android.hk.lio.v4.Blocks1* {
     <fields>;
     <init>(...);
 }
--keepclassmembers class cn.go2china.android.hk.trips.BrightFaceShowCard {
+-keep class cn.go2china.android.hk.trips.PublicShowCard {
     <fields>;
     <init>(...);
 }
--keepclassmembers class cn.go2china.android.hk.trips.ReminderDeepLink {
+-keep class cn.go2china.android.hk.trips.BrightFaceShowCard {
     <fields>;
     <init>(...);
 }
--keepclassmembers class cn.go2china.android.hk.commerce.EsimPlanQuote {
+-keep class cn.go2china.android.hk.trips.ReminderDeepLink {
     <fields>;
     <init>(...);
 }
--keepclassmembers class cn.go2china.android.hk.commerce.L1AttributionConfig {
+-keep class cn.go2china.android.hk.trips.ScheduledReminder {
     <fields>;
     <init>(...);
 }
--keepclassmembers class cn.go2china.android.hk.commerce.TripPassEntitlementSummary {
+-keep class cn.go2china.android.hk.commerce.EsimPlanQuote {
     <fields>;
     <init>(...);
 }
--keepclassmembers class cn.go2china.android.hk.push.PushNotificationMessage {
+-keep class cn.go2china.android.hk.commerce.EsimFeatureConfig {
+    <fields>;
+    <init>(...);
+}
+-keep class cn.go2china.android.hk.commerce.EsimPreflightChecklist {
+    <fields>;
+    <init>(...);
+}
+-keep class cn.go2china.android.hk.commerce.EsimLpaParser$LpaPayload {
+    <fields>;
+    <init>(...);
+}
+-keep class cn.go2china.android.hk.commerce.L1AttributionConfig {
+    <fields>;
+    <init>(...);
+}
+-keep class cn.go2china.android.hk.commerce.L1PartnerSpec {
+    <fields>;
+    <init>(...);
+}
+-keep class cn.go2china.android.hk.commerce.OfficialVenueUrlRule {
+    <fields>;
+    <init>(...);
+}
+-keep class cn.go2china.android.hk.commerce.TripPassEntitlementSummary {
+    <fields>;
+    <init>(...);
+}
+-keep class cn.go2china.android.hk.me.OfflineCleanupReport {
+    <fields>;
+    <init>(...);
+}
+-keep class cn.go2china.android.hk.push.PushNotificationMessage {
     <fields>;
     <init>(...);
 }

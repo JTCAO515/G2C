@@ -9,7 +9,7 @@ internal class LioRun(
     private val client: HkClient, private val run: OriginalRun, initial: String, dir: File, mid: String,
 ) {
     // A lost cancellation survives leaving the screen. Reopen through a fresh verified v6 display.
-    private val marker = File(dir, "lio-stop-" + digest((client.scope + "\u0000" + mid).toByteArray()))
+    private val marker = File(dir, "lio-stop-" + digest(client.scope.toByteArray()) + "-" + digest(mid.toByteArray()))
     var status = initial
         private set
     val active get() = status == "queued" || status == "running"

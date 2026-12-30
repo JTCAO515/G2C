@@ -803,4 +803,275 @@ object G2CCopy {
         ru = "eSIM и физические SIM — это реальные телеком-услуги, отделённые от цифрового Trip Pass. Проверка совместимости и гид по SIM в аэропортах доступны бесплатно офлайн.",
         de = "Reise-eSIM/SIM ist ein realer Mobilfunkdienst, getrennt vom digitalen Trip Pass. Kompatibilitätsprüfung und Flughafen-SIM-Leitfaden sind kostenlos offline verfügbar.",
     )
+
+    fun okButton(l: G2CLocale): String = pick(
+        l, en = "OK", zh = "确定", ja = "OK", ko = "확인",
+        fr = "OK", es = "Aceptar", ru = "ОК", de = "OK",
+    )
+
+    fun closeButton(l: G2CLocale): String = pick(
+        l, en = "Close", zh = "关闭", ja = "閉じる", ko = "닫기",
+        fr = "Fermer", es = "Cerrar", ru = "Закрыть", de = "Schließen",
+    )
+
+    fun brightFaceNonChineseNotice(l: G2CLocale): String = pick(
+        l,
+        en = "Pure Simplified Chinese destination text is required for the full-screen BrightFace card.",
+        zh = "全屏纯中文出示卡仅支持纯简体中文地名与地址，请先确认中文名称后再出示。",
+        ja = "全画面中国語カードには簡体字中国語の目的地名が必要です。",
+        ko = "전체 화면 중국어 카드는 간체 중국어 목적지명만 지원합니다.",
+        fr = "La carte plein écran nécessite un nom de lieu en chinois simplifié uniquement.",
+        es = "La tarjeta a pantalla completa requiere un nombre de destino solo en chino simplificado.",
+        ru = "Для полноэкранной карточки требуется название места только на упрощённом китайском.",
+        de = "Für die Vollbild-Zeigekarte ist ein Zielname ausschließlich auf vereinfachtem Chinesisch erforderlich.",
+    )
+
+    fun focusModeLabel(modeWire: String, l: G2CLocale): String = when (modeWire) {
+        "preview" -> pick(l, "Preview", "预览", "プレビュー", "미리보기", "Aperçu", "Vista previa", "Предпросмотр", "Vorschau")
+        "append" -> pick(l, "Add to trip", "追加行程", "旅程に追加", "일정에 추가", "Ajouter au voyage", "Añadir al viaje", "Добавить в поездку", "Zur Reise hinzufügen")
+        "replace" -> pick(l, "Replace plan", "替换行程", "旅程を置換", "일정 교체", "Remplacer le plan", "Reemplazar plan", "Заменить план", "Plan ersetzen")
+        "inspect" -> pick(l, "Inspect place", "查看地点", "場所を確認", "장소 살펴보기", "Examiner le lieu", "Revisar lugar", "Обзор места", "Ort prüfen")
+        "compare" -> pick(l, "Compare", "对比方案", "比較", "비교", "Comparer", "Comparar", "Сравнение", "Vergleichen")
+        "edit" -> pick(l, "Edit trip", "修改行程", "旅程を編集", "일정 편집", "Modifier le voyage", "Editar viaje", "Изменить поездку", "Reise bearbeiten")
+        "clarify" -> pick(l, "Clarify", "进一步确认", "確認", "확인", "Préciser", "Aclarar", "Уточнение", "Klären")
+        "help" -> pick(l, "Local help", "当地求助", "現地サポート", "현지 도움", "Aide locale", "Ayuda local", "Местная помощь", "Hilfe vor Ort")
+        else -> focusNeutral(l)
+    }
+
+    fun preferenceCategoryLabel(catWire: String, l: G2CLocale): String = when (catWire) {
+        "pace" -> pick(l, "Travel pace", "旅行节奏", "旅のペース", "여행 속도", "Rythme de voyage", "Ritmo de viaje", "Темп поездки", "Reisetempo")
+        "diningStyle" -> pick(l, "Dining style", "餐饮偏好", "食事スタイル", "식사 스타일", "Style culinaire", "Estilo gastronómico", "Предпочтения в еде", "Essgewohnheiten")
+        "mobilitySupport" -> pick(l, "Mobility comfort", "无障碍出行", "移動サポート", "이동 편의", "Accessibilité", "Accesibilidad", "Доступность", "Barrierefreiheit")
+        "allergenCheckNeeded" -> pick(l, "Allergen check", "过敏原核对", "アレルゲン確認", "알레르겐 확인", "Contrôle allergènes", "Control de alérgenos", "Проверка аллергенов", "Allergenprüfung")
+        "familyFriendly" -> pick(l, "Family-friendly", "亲子友好", "家族向け", "가족 친화", "Adapté aux familles", "Para familias", "Для всей семьи", "Familienfreundlich")
+        "budgetTier" -> pick(l, "Budget level", "预算档位", "予算帯", "예산 수준", "Niveau de budget", "Nivel de presupuesto", "Уровень бюджета", "Budgetstufe")
+        else -> pick(l, "Saved preference", "已存偏好", "保存済み設定", "저장된 선호", "Préférence enregistrée", "Preferencia guardada", "Сохранённое предпочтение", "Gespeicherte Präferenz")
+    }
+
+    fun commerceCategoryLabel(catWire: String, l: G2CLocale): String = when (catWire) {
+        "hotel" -> pick(l, "Hotel", "酒店住宿", "ホテル", "호텔", "Hôtel", "Hotel", "Отель", "Hotel")
+        "flight" -> pick(l, "Flight", "机票航班", "航空券", "항공편", "Vol", "Vuelo", "Авиабилет", "Flug")
+        "pickup" -> pick(l, "Airport transfer", "接送机", "空港送迎", "공항 픽업", "Transfert aéroport", "Traslado al aeropuerto", "Трансфер", "Flughafentransfer")
+        "connectivity" -> pick(l, "Connectivity", "上网通信", "通信・SIM", "통신·eSIM", "Connexion", "Conectividad", "Связь", "Mobilfunk")
+        "local_service" -> pick(l, "Local service", "当地服务", "現地サービス", "현지 서비스", "Service local", "Servicio local", "Местный сервис", "Service vor Ort")
+        else -> partnerDisclosureBadge(l)
+    }
+
+    fun merchantOfRecordCaption(mor: String, suitabilityWire: String, l: G2CLocale): String {
+        val status = when (suitabilityWire) {
+            "verified" -> pick(l, "Verified", "已核对", "確認済み", "검증됨", "Vérifié", "Verificado", "Проверено", "Geprüft")
+            else -> pick(l, "Unverified", "待核实", "未確認", "미확인", "À vérifier", "Sin verificar", "Не проверено", "Ungeprüft")
+        }
+        val providerLabel = pick(
+            l,
+            en = "Merchant",
+            zh = "收款与履约方",
+            ja = "販売・決済事業者",
+            ko = "결제·제공사",
+            fr = "Marchand",
+            es = "Comercio responsable",
+            ru = "Поставщик расчётов",
+            de = "Vertragspartner",
+        )
+        return "$providerLabel: $mor · $status"
+    }
+
+    fun toolLabel(toolWire: String, l: G2CLocale): String = when (toolWire) {
+        "show-cards" -> pick(l, "Show cards", "出示卡", "提示カード", "제시 카드", "Cartes à montrer", "Tarjetas para mostrar", "Карточки показа", "Zeigekarten")
+        "translation" -> pick(l, "Translation", "翻译", "翻訳", "번역", "Traduction", "Traducción", "Перевод", "Übersetzung")
+        "face-to-face" -> pick(l, "Face-to-face", "面对面沟通", "対面会話", "대면 소통", "Face à face", "Cara a cara", "Лицом к лицу", "Direktgespräch")
+        "taxi" -> pick(l, "Taxi", "打车", "タクシー", "택시", "Taxi", "Taxi", "Такси", "Taxi")
+        "metro-guide" -> pick(l, "Metro guide", "地铁指南", "地下鉄ガイド", "지하철 안내", "Guide du métro", "Guía de metro", "Схема метро", "U-Bahn-Guide")
+        "transport" -> pick(l, "Trains & flights", "火车与航班", "鉄道・航空", "기차·항공", "Trains et vols", "Trenes y vuelos", "Поезда и рейсы", "Züge & Flüge")
+        "hotels" -> pick(l, "Hotels", "酒店", "ホテル", "호텔", "Hôtels", "Hoteles", "Отели", "Hotels")
+        "eat-play" -> pick(l, "Eat & explore", "吃喝玩乐", "グルメ・観光", "맛집·명소", "Sorties et repas", "Comer y explorar", "Еда и досуг", "Essen & Entdecken")
+        "convenience" -> pick(l, "Essentials", "便民设施", "周辺施設", "편의시설", "Services pratiques", "Servicios útiles", "Удобства рядом", "Alltagshelfer")
+        "money" -> pick(l, "Money", "支付与现金", "決済・お金", "결제·환전", "Paiement", "Dinero y pagos", "Оплата", "Bezahlen")
+        "nearby" -> pick(l, "Nearby", "附近", "周辺", "주변", "À proximité", "Cerca", "Рядом", "In der Nähe")
+        "attraction-booking" -> pick(l, "Official tickets", "官方预约", "公式予約", "공식 예약", "Billets officiels", "Entradas oficiales", "Официальные билеты", "Offizielle Tickets")
+        "menu-order" -> pick(l, "Menu helper", "点菜助手", "メニュー補助", "메뉴 도우미", "Aide au menu", "Ayuda de menú", "Помощь с меню", "Speisekarten-Hilfe")
+        "payment-guide" -> pick(l, "Payment guide", "支付指南", "決済ガイド", "결제 가이드", "Guide paiement", "Guía de pago", "Гид по оплате", "Zahlungs-Guide")
+        "currency" -> pick(l, "Currency", "汇率换算", "為替換算", "환율 계산", "Devises", "Divisas", "Валюта", "Währung")
+        "return-hotel" -> pick(l, "Return to hotel", "返回酒店", "ホテルへ戻る", "호텔로 돌아가기", "Retour à l'hôtel", "Volver al hotel", "Вернуться в отель", "Zurück zum Hotel")
+        "arrival" -> pick(l, "Arrival checklist", "抵达清单", "到着チェック", "도착 체크리스트", "Liste d'arrivée", "Lista de llegada", "Чек-лист прибытия", "Ankunfts-Checkliste")
+        "reminders" -> pick(l, "Reminders", "行程提醒", "リマインダー", "알림", "Rappels", "Recordatorios", "Напоминания", "Erinnerungen")
+        "roadbook" -> pick(l, "Roadbook", "离线路书", "旅のしおり", "로드북", "Carnet de route", "Guía de viaje", "Путеводитель", "Roadbook")
+        "local-support" -> pick(l, "Local help", "当地求助", "現地サポート", "현지 지원", "Aide locale", "Ayuda local", "Помощь на месте", "Hilfe vor Ort")
+        "scan" -> pick(l, "Scan", "扫一扫", "スキャン", "스캔", "Scanner", "Escanear", "Сканер", "Scannen")
+        "picks" -> pick(l, "Picks", "精选地点", "おすすめ", "추천 장소", "Sélection", "Recomendados", "Подборка", "Empfehlungen")
+        else -> tabToolkit(l)
+    }
+
+    fun blocks1ActionLabel(actionWire: String, l: G2CLocale): String = when (actionWire) {
+        "preview_itinerary" -> pick(l, "Preview itinerary", "预览行程", "旅程をプレビュー", "일정 미리보기", "Aperçu de l'itinéraire", "Ver itinerario", "Обзор маршрута", "Reiseplan ansehen")
+        "compare_alternative" -> pick(l, "Compare alternative", "对比备选", "代替案を比較", "대안 비교", "Comparer l'alternative", "Comparar alternativa", "Сравнить вариант", "Alternative vergleichen")
+        "save_to_cards" -> pick(l, "Save to My Cards", "保存到我的卡包", "マイカードに保存", "내 카드에 저장", "Enregistrer dans Mes cartes", "Guardar en Mis tarjetas", "Сохранить в карточки", "In Meine Karten speichern")
+        "open_place" -> pick(l, "View place", "查看地点", "場所を見る", "장소 보기", "Voir le lieu", "Ver lugar", "Открыть место", "Ort ansehen")
+        "get_a_ride" -> pick(l, "Get a ride", "去打车", "配車・タクシー", "택시 부르기", "Prendre un taxi", "Pedir un taxi", "Вызвать такси", "Fahrt planen")
+        "face_to_face" -> pick(l, "Face-to-face", "面对面沟通", "対面会話", "대면 소통", "Face à face", "Cara a cara", "Лицом к лицу", "Direktgespräch")
+        "play_audio" -> pick(l, "Play Chinese audio", "朗读中文", "中国語を再生", "중국어 음성 재생", "Lire l'audio chinois", "Reproducir audio", "Озвучить по-китайски", "Chinesisch vorlesen")
+        "compare_prices" -> pick(l, "Compare prices", "核对参考价", "価格を比較", "가격 비교", "Comparer les prix", "Comparar precios", "Сравнить цены", "Preise vergleichen")
+        "ask_seller" -> pick(l, "Ask seller", "向店员询问", "店員に尋ねる", "직원에게 묻기", "Demander au vendeur", "Preguntar al vendedor", "Спросить продавца", "Verkäufer fragen")
+        "see_similar" -> pick(l, "See similar", "看同类参考", "類似品を見る", "유사 항목 보기", "Voir similaires", "Ver similares", "Похожие варианты", "Ähnliche ansehen")
+        "copy_chinese_name" -> pick(l, "Copy Chinese name", "复制中文名", "中国語名をコピー", "중국어 이름 복사", "Copier le nom chinois", "Copiar nombre en chino", "Копировать название", "Chinesischen Namen kopieren")
+        "scan_tag" -> pick(l, "Scan label", "扫商品标签", "タグをスキャン", "라벨 스캔", "Scanner l'étiquette", "Escanear etiqueta", "Сканировать этикетку", "Etikett scannen")
+        "confirm_change" -> pick(l, "Confirm change", "确认修改", "変更を確定", "변경 확정", "Confirmer", "Confirmar cambio", "Подтвердить", "Änderung bestätigen")
+        "discard_change" -> pick(l, "Discard", "放弃改动", "破棄", "취소", "Ignorer", "Descartar", "Отменить", "Verwerfen")
+        "undo" -> pick(l, "Undo", "撤销", "元に戻す", "실행 취소", "Annuler", "Deshacer", "Отменить", "Rückgängig")
+        "dismiss" -> pick(l, "Dismiss", "知道了", "閉じる", "닫기", "Fermer", "Cerrar", "Скрыть", "Schließen")
+        else -> okButton(l)
+    }
+
+    fun specCheckKeyLabel(keyWire: String, l: G2CLocale): String = when (keyWire) {
+        "brand" -> pick(l, "Brand", "品牌", "ブランド", "브랜드", "Marque", "Marca", "Бренд", "Marke")
+        "model" -> pick(l, "Model", "型号", "型番", "모델", "Modèle", "Modelo", "Модель", "Modell")
+        "variant" -> pick(l, "Variant", "规格", "仕様", "옵션", "Variante", "Variante", "Вариант", "Variante")
+        "qty" -> pick(l, "Quantity", "数量", "数量", "수량", "Quantité", "Cantidad", "Количество", "Menge")
+        "warranty" -> pick(l, "Warranty", "保修", "保証", "보증", "Garantie", "Garantía", "Гарантия", "Garantie")
+        else -> keyWire
+    }
+
+    fun specCheckStatusLabel(statusWire: String, l: G2CLocale): String = when (statusWire) {
+        "match" -> pick(l, "Match", "一致", "一致", "일치", "Conforme", "Coincide", "Совпадает", "Übereinstimmend")
+        "mismatch" -> pick(l, "Mismatch", "有差异", "相違あり", "불일치", "Différent", "No coincide", "Отличается", "Abweichend")
+        else -> pick(l, "Unknown", "待确认", "未確認", "미확인", "À vérifier", "Sin confirmar", "Неизвестно", "Unbekannt")
+    }
+
+    fun tripDiffOpLabel(opWire: String, l: G2CLocale): String = when (opWire) {
+        "add" -> pick(l, "Add", "新增", "追加", "추가", "Ajouter", "Añadir", "Добавить", "Hinzufügen")
+        "remove" -> pick(l, "Remove", "移除", "削除", "제거", "Retirer", "Eliminar", "Удалить", "Entfernen")
+        "move" -> pick(l, "Move", "调整顺序", "移動", "이동", "Déplacer", "Mover", "Перенести", "Verschieben")
+        "replace" -> pick(l, "Replace", "替换", "置換", "교체", "Remplacer", "Reemplazar", "Заменить", "Ersetzen")
+        else -> opWire
+    }
+
+    fun supportShowLocal(l: G2CLocale): String = pick(
+        l,
+        en = "Show a local (Pure Chinese card)",
+        zh = "给当地人看（纯中文全屏卡）",
+        ja = "現地の方に見せる（中国語専用カード）",
+        ko = "현지인에게 보여주기 (중국어 전용 카드)",
+        fr = "Montrer à un habitant (Carte en chinois)",
+        es = "Mostrar a un local (Tarjeta en chino)",
+        ru = "Показать местным (Карточка на китайском)",
+        de = "Einheimischen zeigen (Reine Chinesisch-Karte)",
+    )
+
+    fun supportEmbassies(l: G2CLocale): String = pick(
+        l, en = "Embassies", zh = "驻华大使馆", ja = "駐中国大使館", ko = "주중 대사관",
+        fr = "Ambassades", es = "Embajadas", ru = "Посольства", de = "Botschaften",
+    )
+
+    fun supportConsulates(l: G2CLocale): String = pick(
+        l, en = "Consulates General", zh = "总领馆", ja = "総領事館", ko = "총영사관",
+        fr = "Consulats généraux", es = "Consulados generales", ru = "Генеральные консульства", de = "Generalkonsulate",
+    )
+
+    fun supportAdditionalLinesTitle(l: G2CLocale): String = pick(
+        l,
+        en = "Additional public lines",
+        zh = "其他公共服务热线",
+        ja = "その他の公共相談窓口",
+        ko = "기타 공공 상담 번호",
+        fr = "Autres lignes publiques",
+        es = "Otras líneas públicas",
+        ru = "Другие общественные линии",
+        de = "Weitere öffentliche Hotlines",
+    )
+
+    fun supportCityServicesLine(l: G2CLocale): String = pick(
+        l,
+        en = "City services / Tourism complaints",
+        zh = "政务服务 / 旅游投诉",
+        ja = "市政窓口・観光相談",
+        ko = "시정 서비스 · 관광 민원",
+        fr = "Services municipaux / Tourisme",
+        es = "Servicios locales / Quejas turísticas",
+        ru = "Городские службы / Жалобы туристов",
+        de = "Bürgerservice / Tourismusbeschwerden",
+    )
+
+    fun supportConsumerComplaintsLine(l: G2CLocale): String = pick(
+        l,
+        en = "Consumer complaints",
+        zh = "消费者投诉",
+        ja = "消費者相談",
+        ko = "소비자 민원",
+        fr = "Plaintes consommateurs",
+        es = "Quejas de consumidores",
+        ru = "Защита прав потребителей",
+        de = "Verbraucherbeschwerden",
+    )
+
+    fun supportBackAll(l: G2CLocale): String = pick(
+        l,
+        en = "← All support",
+        zh = "← 全部求助方式",
+        ja = "← サポート一覧へ",
+        ko = "← 전체 지원 보기",
+        fr = "← Toute l'aide",
+        es = "← Toda la ayuda",
+        ru = "← Вся помощь",
+        de = "← Alle Hilfen",
+    )
+
+    fun supportSearchPlaceholder(l: G2CLocale): String = pick(
+        l,
+        en = "Search by name or city",
+        zh = "按名称或城市查找",
+        ja = "名称または都市名で検索",
+        ko = "이름 또는 도시로 검색",
+        fr = "Rechercher par nom ou ville",
+        es = "Buscar por nombre o ciudad",
+        ru = "Поиск по названию или городу",
+        de = "Nach Name oder Stadt suchen",
+    )
+
+    fun supportDirectoryError(l: G2CLocale): String = pick(
+        l,
+        en = "Couldn’t read the bundled directory.",
+        zh = "无法读取随包目录。",
+        ja = "収録ディレクトリを読み込めませんでした。",
+        ko = "내장 디렉터리를 읽을 수 없습니다.",
+        fr = "Impossible de lire l'annuaire intégré.",
+        es = "No se pudo leer el directorio integrado.",
+        ru = "Не удалось прочитать встроенный справочник.",
+        de = "Integriertes Verzeichnis konnte nicht gelesen werden.",
+    )
+
+    fun supportNoMatches(l: G2CLocale): String = pick(
+        l,
+        en = "No matches",
+        zh = "未找到结果",
+        ja = "該当なし",
+        ko = "일치하는 결과 없음",
+        fr = "Aucun résultat",
+        es = "Sin coincidencias",
+        ru = "Ничего не найдено",
+        de = "Keine Treffer",
+    )
+
+    fun supportOpenDialer(l: G2CLocale): String = pick(
+        l,
+        en = "Open dialer",
+        zh = "打开拨号盘",
+        ja = "電話アプリを開く",
+        ko = "전화 앱 열기",
+        fr = "Ouvrir le téléphone",
+        es = "Abrir marcador",
+        ru = "Открыть набор номера",
+        de = "Telefon öffnen",
+    )
+
+    fun supportNoDialer(l: G2CLocale): String = pick(
+        l,
+        en = "No dialer is available on this device.",
+        zh = "这台设备没有可用的拨号盘。",
+        ja = "この端末では通話アプリを利用できません。",
+        ko = "이 기기에서는 전화 앱을 사용할 수 없습니다.",
+        fr = "Aucun composeur téléphonique n'est disponible sur cet appareil.",
+        es = "No hay marcador telefónico disponible en este dispositivo.",
+        ru = "На этом устройстве недоступно приложение для звонков.",
+        de = "Auf diesem Gerät ist keine Telefon-App verfügbar.",
+    )
 }

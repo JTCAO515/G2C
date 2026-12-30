@@ -31,6 +31,18 @@ import androidx.compose.ui.unit.dp
 import cn.go2china.android.hk.core.HkClient
 import cn.go2china.android.hk.core.HkSessionLost
 import cn.go2china.android.hk.lio.LioChat.Notice
+import cn.go2china.android.hk.lio.v4.AnswerBlockV2Tool
+import cn.go2china.android.hk.lio.v4.Blocks1DriverSecondaryAction
+import cn.go2china.android.hk.lio.v4.Blocks1InlineToolActionKind
+import cn.go2china.android.hk.lio.v4.Blocks1MediaPickAction
+import cn.go2china.android.hk.lio.v4.Blocks1ShopAction
+import cn.go2china.android.hk.lio.v4.Blocks1TripDiffAction
+import cn.go2china.android.hk.lio.v4.LioV4FocusFrame
+import cn.go2china.android.hk.lio.v4.LioV4FocusMode
+import cn.go2china.android.hk.lio.v4.LioV4FocusRefs
+import cn.go2china.android.hk.lio.v4.LioV4ViewGeneration
+import cn.go2china.android.shell.AppDestination
+import cn.go2china.android.shell.TodayTool
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import java.io.IOException
@@ -92,6 +104,8 @@ private fun LioConversation(
     var watching by remember { mutableStateOf<String?>(null) }
     var followId by remember { mutableStateOf<String?>(null) }
     var readingHistory by remember { mutableStateOf(false) }
+    var focusFrame by remember(client) { mutableStateOf<LioV4FocusFrame?>(null) }
+    var focusRevision by remember(client) { mutableIntStateOf(1) }
     val userScroll = remember {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
@@ -413,6 +427,16 @@ private fun LioConversation(
                 history = { if (page?.messages.isNullOrEmpty()) showArchive = true else history = true },
                 refresh = { fetch() })
         }
+        if (!keyboardVisible && !inArchivedChat && page != null) {
+            V4FocusBar(
+                frame = focusFrame,
+                language = language,
+                onStripFocus = {
+                    val rev = ++focusRevision
+                    focusFrame = focusFrame?.stripToNeutralPreview("ep-$rev")
+                },
+            )
+        }
         if (inArchivedChat && !keyboardVisible) {
             Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = RoundedCornerShape(12.dp)) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
@@ -497,6 +521,88 @@ private fun LioConversation(
                     if (message.status != "failed" && message.answer.isNotEmpty()) {
                         ReplyBody(message, language, message === page?.messages?.lastOrNull() &&
                             message.status == "completed" && !pending && !busy && !inArchivedChat, ::put)
+                    }
+                    message.blocks1?.let { blocksPayload ->
+                        LioBlocks1BatchView(
+                            payload = blocksPayload,
+                            language = language,
+                            onAction = { uiAction ->
+                                when (uiAction) {
+                                    is LioBlocks1UiAction.MediaPickAction -> when (uiAction.action) {
+                                        Blocks1MediaPickAction.PREVIEW_ITINERARY -> nav.open(AppDestination.Trips)
+                                        Blocks1MediaPickAction.GET_A_RIDE -> nav.open(AppDestination.Ride)
+                                        Blocks1MediaPickAction.FACE_TO_FACE -> nav.open(AppDestination.Translate)
+                                        Blocks1MediaPickAction.SAVE_TO_CARDS -> nav.open(AppDestination.Me)
+                                        Blocks1MediaPickAction.OPEN_PLACE -> nav.open(AppDestination.Toolkit)
+                                        Blocks1MediaPickAction.COMPARE_ALTERNATIVE -> uiAction.card.title?.let(::put)
+                                    }
+                                    is LioBlocks1UiAction.DriverSecondary -> when (uiAction.action) {
+                                        Blocks1DriverSecondaryAction.GET_A_RIDE -> nav.open(AppDestination.Ride)
+                                        Blocks1DriverSecondaryAction.PLAY_AUDIO -> Unit
+                                    }
+                                    is LioBlocks1UiAction.ShopAction -> when (uiAction.action) {
+                                        Blocks1ShopAction.SCAN_TAG -> nav.open(AppDestination.Scan)
+                                        Blocks1ShopAction.ASK_SELLER -> uiAction.card.inquiryZh?.let(::put)
+                                        else -> Unit
+                                    }
+                                    is LioBlocks1UiAction.TripDiffAction -> when (uiAction.action) {
+                                        Blocks1TripDiffAction.PREVIEW_ITINERARY -> nav.open(AppDestination.Trips)
+                                        else -> Unit
+                                    }
+                                    is LioBlocks1UiAction.InlineTool -> when (uiAction.action.action) {
+                                        Blocks1InlineToolActionKind.SCAN_TAG -> nav.open(AppDestination.Scan)
+                                        Blocks1InlineToolActionKind.SAVE_TO_CARDS -> nav.open(AppDestination.Me)
+                                        Blocks1InlineToolActionKind.FACE_TO_FACE -> nav.open(AppDestination.Translate)
+                                        Blocks1InlineToolActionKind.PREVIEW_ITINERARY -> nav.open(AppDestination.Trips)
+                                        Blocks1InlineToolActionKind.GET_A_RIDE -> nav.open(AppDestination.Ride)
+                                        Blocks1InlineToolActionKind.COMPARE_PRICES -> nav.open(AppDestination.Toolkit)
+                                    }
+                                    is LioBlocks1UiAction.CallEmergencyNumber -> cardActions.onDial?.invoke(uiAction.number)
+                                    is LioBlocks1UiAction.MemoryToastAction -> nav.privacy()
+                                    is LioBlocks1UiAction.OpenSource -> Unit
+                                }
+                            },
+                        )
+                    }
+                    message.answerBlocksV2?.let { v2Batch ->
+                        AnswerBlockV2BatchView(
+                            batch = v2Batch,
+                            language = language,
+                            onAction = { uiAction ->
+                                when (uiAction) {
+                                    is AnswerBlockV2UiAction.FocusPlace -> {
+                                        val rev = ++focusRevision
+                                        focusFrame = LioV4FocusFrame(
+                                            view = LioV4ViewGeneration("android-lio", "v-lio", rev),
+                                            episodeId = "ep-$rev",
+                                            mode = LioV4FocusMode.INSPECT,
+                                            focusRefs = LioV4FocusRefs(subject = uiAction.place.placeRef),
+                                        )
+                                    }
+                                    is AnswerBlockV2UiAction.PlaceAction -> {
+                                        put(uiAction.place.name)
+                                    }
+                                    is AnswerBlockV2UiAction.ReviewTripDraft,
+                                    is AnswerBlockV2UiAction.ReviewTripDiff,
+                                    -> nav.open(AppDestination.Trips)
+                                    is AnswerBlockV2UiAction.LaunchTool -> when (uiAction.entry.tool) {
+                                        AnswerBlockV2Tool.TAXI, AnswerBlockV2Tool.RETURN_HOTEL -> nav.open(AppDestination.Ride)
+                                        AnswerBlockV2Tool.TRANSPORT -> nav.open(AppDestination.Transport)
+                                        AnswerBlockV2Tool.TRANSLATION, AnswerBlockV2Tool.FACE_TO_FACE -> nav.open(AppDestination.Translate)
+                                        AnswerBlockV2Tool.SCAN, AnswerBlockV2Tool.MENU_ORDER -> nav.open(AppDestination.Scan)
+                                        AnswerBlockV2Tool.NEARBY -> nav.open(AppDestination.Nearby)
+                                        AnswerBlockV2Tool.ROADBOOK -> nav.open(AppDestination.Roadbook)
+                                        AnswerBlockV2Tool.LOCAL_SUPPORT -> nav.open(AppDestination.Help)
+                                        AnswerBlockV2Tool.METRO_GUIDE -> nav.openToday(TodayTool.Metro)
+                                        AnswerBlockV2Tool.REMINDERS -> nav.reminders()
+                                        else -> nav.open(AppDestination.Toolkit)
+                                    }
+                                    is AnswerBlockV2UiAction.OpenOfficialOrSourceLink,
+                                    is AnswerBlockV2UiAction.ReviewPartnerOffer,
+                                    -> Unit
+                                }
+                            },
+                        )
                     }
                     message.itinerary?.let { ChatPlan(it, language, ::put) }
                     if (message.pending) Text(when {

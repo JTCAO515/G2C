@@ -21,6 +21,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import cn.go2china.android.hk.lio.v4.*
+import cn.go2china.android.hk.trips.BrightFaceRejectReason
+import cn.go2china.android.hk.trips.BrightFaceResult
 import cn.go2china.android.hk.trips.BrightFaceShowCard
 import cn.go2china.android.i18n.G2CCopy
 import cn.go2china.android.i18n.G2CLocale
@@ -377,10 +379,11 @@ internal fun V4FocusBar(
                 val summary = if (frame == null || (frame.mode == LioV4FocusMode.PREVIEW && frame.legs.isEmpty())) {
                     G2CCopy.focusNeutral(locale)
                 } else {
+                    val modeLabel = G2CCopy.focusModeLabel(frame.mode.wire, locale)
                     val cities = frame.legs.joinToString(" → ") { leg ->
                         leg.displayName ?: G2CCopy.cityLabel(leg.cityKey, locale)
                     }
-                    if (cities.isNotEmpty()) "${frame.mode.wire} · $cities" else frame.mode.wire
+                    if (cities.isNotEmpty()) "$modeLabel · $cities" else modeLabel
                 }
                 Text(
                     text = summary,
@@ -411,7 +414,9 @@ internal fun V4FocusBar(
                     frame.basis.sanitizedTripDateLabel?.let { Text(it, fontWeight = FontWeight.SemiBold) }
                     frame.basis.sanitizedObjectLabel?.let { Text(it) }
                     if (frame.basis.preferenceCategories.isNotEmpty()) {
-                        Text(frame.basis.preferenceCategories.joinToString(" · ") { it.wire })
+                        Text(frame.basis.preferenceCategories.joinToString(" · ") {
+                            G2CCopy.preferenceCategoryLabel(it.wire, locale)
+                        })
                     }
                     if (LioV4PreferenceCategory.ALLERGEN_CHECK_NEEDED in frame.basis.preferenceCategories) {
                         AllergyCrossContaminationBanner(language = language)
@@ -434,7 +439,7 @@ internal fun V4FocusBar(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showBasis = false }) { Text("OK") }
+                TextButton(onClick = { showBasis = false }) { Text(G2CCopy.okButton(locale)) }
             },
         )
     }
@@ -457,7 +462,7 @@ internal fun AnswerBlockV2BatchView(
                 is AnswerBlockV2Block.PlaceCarousel -> PlaceCarouselCard(block.places, locale, onAction)
                 is AnswerBlockV2Block.TripDraftCard -> TripDraftBlockCard(block, locale, onAction)
                 is AnswerBlockV2Block.TripDiffCard -> TripDiffBlockCard(block, locale, now, onAction)
-                is AnswerBlockV2Block.ToolActionStrip -> ToolStripBlockCard(block, onAction)
+                is AnswerBlockV2Block.ToolActionStrip -> ToolStripBlockCard(block, locale, onAction)
                 is AnswerBlockV2Block.InlineWidget -> InlineWidgetBlockCard(block, locale)
                 is AnswerBlockV2Block.VerifiedLinkCard -> VerifiedLinkBlockCard(block, language, locale, now, onAction)
                 is AnswerBlockV2Block.CommerceActionCard -> CommerceActionBlockCard(block, locale, onAction)
@@ -520,7 +525,7 @@ internal fun LioBlocks1BatchView(
                                             onClick = { onAction(LioBlocks1UiAction.MediaPickAction(block, action)) },
                                             modifier = Modifier.heightIn(min = 48.dp),
                                         ) {
-                                            Text(action.wire.replace('_', ' '))
+                                            Text(G2CCopy.blocks1ActionLabel(action.wire, locale))
                                         }
                                     }
                                 }
@@ -529,7 +534,7 @@ internal fun LioBlocks1BatchView(
                     }
                 }
                 is LioBlocks1Block.DriverActionCard -> {
-                    val brightFace = remember(block) { block.toBrightFace() }
+                    val brightFaceResult = remember(block) { block.toBrightFaceResult() }
                     Surface(
                         shape = RoundedCornerShape(18.dp),
                         color = colors.surfaceContainerLow,
@@ -540,24 +545,32 @@ internal fun LioBlocks1BatchView(
                             Text(block.destinationZh, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                             block.addressZh?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                             block.gloss?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant) }
-                            if (brightFace != null) {
-                                Button(
-                                    onClick = { activeBrightFace = brightFace },
-                                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                                ) {
-                                    Text(G2CCopy.brightFaceFullscreenButton(locale))
+                            when (brightFaceResult) {
+                                is BrightFaceResult.Ready -> {
+                                    Button(
+                                        onClick = { activeBrightFace = brightFaceResult.card },
+                                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                    ) {
+                                        Text(G2CCopy.brightFaceFullscreenButton(locale))
+                                    }
+                                    Text(
+                                        text = G2CCopy.brightFacePureChineseHint(locale),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.onSurfaceVariant,
+                                    )
                                 }
-                                Text(
-                                    text = G2CCopy.brightFacePureChineseHint(locale),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = colors.onSurfaceVariant,
-                                )
-                            } else {
-                                Text(
-                                    text = G2CCopy.showCardUnavailable(locale),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = colors.error,
-                                )
+                                is BrightFaceResult.Rejected -> {
+                                    val errorText = if (brightFaceResult.reason == BrightFaceRejectReason.PII_DETECTED) {
+                                        G2CCopy.showCardUnavailable(locale)
+                                    } else {
+                                        G2CCopy.brightFaceNonChineseNotice(locale)
+                                    }
+                                    Text(
+                                        text = errorText,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.error,
+                                    )
+                                }
                             }
                             if (block.secondaryActions.isNotEmpty()) {
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -566,7 +579,7 @@ internal fun LioBlocks1BatchView(
                                             onClick = { onAction(LioBlocks1UiAction.DriverSecondary(block, sec)) },
                                             modifier = Modifier.heightIn(min = 48.dp),
                                         ) {
-                                            Text(sec.wire.replace('_', ' '))
+                                            Text(G2CCopy.blocks1ActionLabel(sec.wire, locale))
                                         }
                                     }
                                 }
@@ -587,7 +600,9 @@ internal fun LioBlocks1BatchView(
                                 Text("¥${block.sampleMinCny} – ¥${block.sampleMaxCny}", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                             }
                             block.specChecks.forEach { check ->
-                                Text("${check.key.wire}: ${check.status.wire}", style = MaterialTheme.typography.bodySmall)
+                                val keyText = G2CCopy.specCheckKeyLabel(check.key.wire, locale)
+                                val statusText = G2CCopy.specCheckStatusLabel(check.status.wire, locale)
+                                Text("$keyText: $statusText", style = MaterialTheme.typography.bodySmall)
                             }
                             if (block.actions.isNotEmpty()) {
                                 Row(
@@ -599,7 +614,7 @@ internal fun LioBlocks1BatchView(
                                             onClick = { onAction(LioBlocks1UiAction.ShopAction(block, action)) },
                                             modifier = Modifier.heightIn(min = 48.dp),
                                         ) {
-                                            Text(action.wire.replace('_', ' '))
+                                            Text(G2CCopy.blocks1ActionLabel(action.wire, locale))
                                         }
                                     }
                                 }
@@ -616,7 +631,8 @@ internal fun LioBlocks1BatchView(
                         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(block.summary, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                             for (change in block.changes) {
-                                val prefix = listOfNotNull(change.dayLabel, change.op.wire.uppercase()).joinToString(" · ")
+                                val opLabel = G2CCopy.tripDiffOpLabel(change.op.wire, locale)
+                                val prefix = listOfNotNull(change.dayLabel, opLabel).joinToString(" · ")
                                 Text("$prefix: ${change.label}", style = MaterialTheme.typography.bodyMedium)
                                 change.detail?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant) }
                             }
@@ -630,7 +646,7 @@ internal fun LioBlocks1BatchView(
                                             onClick = { onAction(LioBlocks1UiAction.TripDiffAction(block, action)) },
                                             modifier = Modifier.heightIn(min = 48.dp),
                                         ) {
-                                            Text(action.wire.replace('_', ' '))
+                                            Text(G2CCopy.blocks1ActionLabel(action.wire, locale))
                                         }
                                     }
                                 }
@@ -641,7 +657,7 @@ internal fun LioBlocks1BatchView(
                 is LioBlocks1Block.InlineToolAction -> {
                     AssistChip(
                         onClick = { onAction(LioBlocks1UiAction.InlineTool(block)) },
-                        label = { Text(block.label ?: block.action.wire.replace('_', ' ')) },
+                        label = { Text(block.label ?: G2CCopy.blocks1ActionLabel(block.action.wire, locale)) },
                     )
                 }
                 is LioBlocks1Block.MemoryToast -> {
@@ -658,7 +674,7 @@ internal fun LioBlocks1BatchView(
                             Text(block.summary, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
                             for (action in block.actions) {
                                 TextButton(onClick = { onAction(LioBlocks1UiAction.MemoryToastAction(block, action)) }) {
-                                    Text(action.wire)
+                                    Text(G2CCopy.blocks1ActionLabel(action.wire, locale))
                                 }
                             }
                         }
@@ -940,6 +956,7 @@ private fun TripDiffBlockCard(
 @Composable
 private fun ToolStripBlockCard(
     block: AnswerBlockV2Block.ToolActionStrip,
+    locale: G2CLocale,
     onAction: (AnswerBlockV2UiAction) -> Unit,
 ) {
     Row(
@@ -949,7 +966,7 @@ private fun ToolStripBlockCard(
         for (entry in block.entries) {
             AssistChip(
                 onClick = { onAction(AnswerBlockV2UiAction.LaunchTool(entry)) },
-                label = { Text(entry.tool.wire) },
+                label = { Text(G2CCopy.toolLabel(entry.tool.wire, locale)) },
             )
         }
     }
@@ -1042,13 +1059,17 @@ private fun CommerceActionBlockCard(
     ) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                text = "${G2CCopy.partnerDisclosureBadge(locale)} · ${block.category.wire}",
+                text = "${G2CCopy.partnerDisclosureBadge(locale)} · ${G2CCopy.commerceCategoryLabel(block.category.wire, locale)}",
                 style = MaterialTheme.typography.labelMedium,
                 color = colors.primary,
                 fontWeight = FontWeight.SemiBold,
             )
             Text(block.seller, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text("MoR: ${block.mor} · ${block.suitability.wire}", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            Text(
+                text = G2CCopy.merchantOfRecordCaption(block.mor, block.suitability.wire, locale),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+            )
             OutlinedButton(
                 onClick = { onAction(AnswerBlockV2UiAction.ReviewPartnerOffer(block)) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),

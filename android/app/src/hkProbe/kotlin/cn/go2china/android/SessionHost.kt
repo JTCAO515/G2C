@@ -213,7 +213,7 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                 accountHelp = if (client?.practice != null) ({ help = true }) else null,
                 account = accountContent)
         }
-        if (help) SupportOverlay(zh, label) { help = false }
+        if (help) SupportOverlay(zh, label, language = language) { help = false }
     }
 }
 

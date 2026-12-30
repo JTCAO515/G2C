@@ -27,6 +27,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.atomic.AtomicBoolean
 import cn.go2china.android.hk.auth.*
+import cn.go2china.android.hk.me.OfflineArtifactCleaner
 import cn.go2china.android.hk.trips.ReminderRouteQueue
 import cn.go2china.android.hk.trips.ReminderSchedulerHost
 import cn.go2china.android.shell.AppDestination
@@ -262,7 +263,17 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
         if (ticket != null || oldScope != null) {
             holder.scheduleIo {
                 if (ticket != null) session.clearPersistedForTicket(ticket, oldScope)
-                if (oldScope != null) hkReminderScheduler(appContext).cancelAllForAccount(oldScope)
+                if (oldScope != null) {
+                    hkReminderScheduler(appContext).cancelAllForAccount(oldScope)
+                    if (session.client?.scope != oldScope) {
+                        OfflineArtifactCleaner.purgeAccountArtifacts(
+                            noBackupDir = appContext.noBackupFilesDir,
+                            cacheDir = appContext.cacheDir,
+                            accountScope = oldScope,
+                            deleteSharedPreferences = { name -> appContext.deleteSharedPreferences(name) },
+                        )
+                    }
+                }
             }
         }
     }

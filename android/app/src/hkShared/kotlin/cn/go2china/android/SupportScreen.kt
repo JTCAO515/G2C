@@ -55,6 +55,7 @@ private fun offices(context: Context, embassy: Boolean): List<Office> {
 internal fun SupportScreen(zh: Boolean, probe: Boolean, language: String = if (zh) "zh" else "en") {
     val context = LocalContext.current
     val locale = G2CLocale.normalize(language)
+    val isZh = locale == G2CLocale.ZH
     var page by remember { mutableStateOf(SupportPage.Home) }
     var card by remember { mutableStateOf<BrightFaceShowCard?>(null) }
     var phone by remember { mutableStateOf<Phone?>(null) }
@@ -72,17 +73,17 @@ internal fun SupportScreen(zh: Boolean, probe: Boolean, language: String = if (z
             }
             item {
                 Group {
-                    Option(zh.copy("给当地人看（纯中文全屏卡）", "Show a Local (Pure Chinese Card)")) { page = SupportPage.Cards }
-                    Option(zh.copy("驻华大使馆", "Embassies")) { page = SupportPage.Embassy }
-                    Option(zh.copy("总领馆", "Consulates General")) { page = SupportPage.Consulate }
+                    Option(G2CCopy.supportShowLocal(locale)) { page = SupportPage.Cards }
+                    Option(G2CCopy.supportEmbassies(locale)) { page = SupportPage.Embassy }
+                    Option(G2CCopy.supportConsulates(locale)) { page = SupportPage.Consulate }
                 }
             }
-            item { Text(zh.copy("其他公共服务热线", "Additional public lines"), style = MaterialTheme.typography.titleMedium) }
+            item { Text(G2CCopy.supportAdditionalLinesTitle(locale), style = MaterialTheme.typography.titleMedium) }
             item {
                 Group {
                     for (line in listOf(
-                        Phone(zh.copy("政务服务 / 旅游投诉", "City services / Tourism complaints"), "12345"),
-                        Phone(zh.copy("消费者投诉", "Consumer complaints"), "12315"),
+                        Phone(G2CCopy.supportCityServicesLine(locale), "12345"),
+                        Phone(G2CCopy.supportConsumerComplaintsLine(locale), "12315"),
                     )) {
                         Option(line.label, line.number) { phone = line }
                     }
@@ -107,9 +108,9 @@ internal fun SupportScreen(zh: Boolean, probe: Boolean, language: String = if (z
             }
         }
         Column(Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
-            TextButton(onClick = { page = SupportPage.Home }) { Text(zh.copy("← 全部求助方式", "← All support")) }
+            TextButton(onClick = { page = SupportPage.Home }) { Text(G2CCopy.supportBackAll(locale)) }
             if (!cards) OutlinedTextField(search, { search = it }, Modifier.fillMaxWidth(),
-                placeholder = { Text(zh.copy("按名称或城市查找", "Search by name or city")) }, singleLine = true)
+                placeholder = { Text(G2CCopy.supportSearchPlaceholder(locale)) }, singleLine = true)
             val matches = rows?.filter { it.name.contains(search, true) || it.translation.contains(search, true) ||
                 it.address?.contains(search, true) == true }
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 12.dp),
@@ -124,20 +125,20 @@ internal fun SupportScreen(zh: Boolean, probe: Boolean, language: String = if (z
                         val brightFace = remember(helpKind) { BrightFaceShowCard.forHelp(helpKind) }
                         Group { Option(label, brightFace.mainZh.take(18) + "…") { card = brightFace } }
                     }
-                    failed -> item { Text(zh.copy("无法读取随包目录。", "Couldn’t read the directory.")) }
+                    failed -> item { Text(G2CCopy.supportDirectoryError(locale)) }
                     matches == null -> item { CircularProgressIndicator() }
-                    matches.isEmpty() -> item { Text(zh.copy("未找到结果", "No matches")) }
+                    matches.isEmpty() -> item { Text(G2CCopy.supportNoMatches(locale)) }
                     else -> items(matches) { office ->
                         Group {
                             SelectionContainer {
                                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Text(zh.copy(office.name, office.translation), fontWeight = FontWeight.SemiBold)
-                                    if (!zh) Text(office.name, style = MaterialTheme.typography.bodyMedium)
+                                    Text(if (isZh) office.name else office.translation, fontWeight = FontWeight.SemiBold)
+                                    if (!isZh) Text(office.name, style = MaterialTheme.typography.bodyMedium)
                                     office.address?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                                 }
                             }
                             office.phone?.let { number ->
-                                Option(number) { phone = Phone(zh.copy(office.name, office.translation), number) }
+                                Option(number) { phone = Phone(if (isZh) office.name else office.translation, number) }
                             }
                         }
                     }
@@ -159,11 +160,11 @@ internal fun SupportScreen(zh: Boolean, probe: Boolean, language: String = if (z
                         unavailable = true
                     }
                     phone = null
-                }) { Text(zh.copy("打开拨号盘", "Open dialer")) }
+                }) { Text(G2CCopy.supportOpenDialer(locale)) }
             },
-            dismissButton = { TextButton(onClick = { phone = null }) { Text(zh.copy("关闭", "Close")) } })
+            dismissButton = { TextButton(onClick = { phone = null }) { Text(G2CCopy.closeButton(locale)) } })
     }
     if (unavailable) AlertDialog(onDismissRequest = { unavailable = false },
-        text = { Text(zh.copy("这台设备没有可用的拨号盘。", "No dialer is available on this device.")) },
-        confirmButton = { TextButton(onClick = { unavailable = false }) { Text(zh.copy("确定", "OK")) } })
+        text = { Text(G2CCopy.supportNoDialer(locale)) },
+        confirmButton = { TextButton(onClick = { unavailable = false }) { Text(G2CCopy.okButton(locale)) } })
 }

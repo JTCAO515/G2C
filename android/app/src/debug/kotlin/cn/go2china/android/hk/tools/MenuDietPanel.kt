@@ -1,6 +1,5 @@
 package cn.go2china.android.hk.tools
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -9,22 +8,19 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import cn.go2china.android.hk.lio.AllergyCrossContaminationBanner
+import cn.go2china.android.hk.lio.BrightFaceFullscreenDialog
 import cn.go2china.android.hk.lio.NonClinicalDisclaimerBanner
 import cn.go2china.android.hk.me.Food
 import cn.go2china.android.hk.me.MenuDietCards
-import cn.go2china.android.hk.me.WARNING_ZH
+import cn.go2china.android.hk.trips.BrightFaceShowCard
 
 private fun Food.label(zh: Boolean): String {
     val text = if (zh) this.zh else en
@@ -211,16 +207,29 @@ internal fun Toolkit.MenuDietStaff(diet: MenuDiet,order: MenuOrder) {
             }) { Text(t("确认并出示","Confirm & show")) } })
     }
     face?.let { shown ->
-        Dialog(onDismissRequest = ::cancel,properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            Column(Modifier.fillMaxSize().background(Color.White).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                TextButton(::cancel) { Text(t("完成","Done"),color = Color.Black) }
-                if (nav.isProbe) Text("离线演示 · SAMPLE",color = Color(0xff922d32))
-                Text("请帮我确认这些菜和价格，谢谢。",fontSize = 20.sp,color = Color.Black)
-                Text(shown.chinese,fontWeight = FontWeight.Bold,fontSize = 27.sp,lineHeight = 38.sp,color = Color.Black)
-                Text(WARNING_ZH,color = Color(0xff922d32),fontSize = 19.sp,lineHeight = 28.sp)
-                Text("请确认是否会交叉接触。尚未下单或付款。",color = Color.Black)
-            }
+        val allergenNames = remember(choices) { choices.foods.filter { it.request == null }.map { it.zh } }
+        val dietRequests = remember(choices) {
+            choices.foods.mapNotNull { it.request } +
+                MenuNote.entries.filter { it in choices.notes }.map { it.zh }
+        }
+        val brightFace = remember(shown, order, allergenNames, dietRequests) {
+            BrightFaceShowCard.forMenuOrder(
+                dishesZh = order.chinese,
+                allergenNamesZh = allergenNames,
+                dietRequestsZh = dietRequests,
+            ) ?: BrightFaceShowCard.forAllergy(
+                allergenNamesZh = allergenNames,
+                dietRequestsZh = dietRequests,
+            )
+        }
+        if (brightFace != null) {
+            BrightFaceFullscreenDialog(
+                card = brightFace,
+                language = language,
+                onDismiss = ::cancel,
+            )
+        } else {
+            cancel()
         }
     }
 }

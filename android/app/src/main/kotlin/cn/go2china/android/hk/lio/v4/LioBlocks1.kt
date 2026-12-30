@@ -3,17 +3,25 @@ package cn.go2china.android.hk.lio.v4
 import cn.go2china.android.hk.commerce.CustomTabsL1Router
 import cn.go2china.android.hk.commerce.L1AttributionConfig
 import cn.go2china.android.hk.commerce.L1LinkResolution
+import cn.go2china.android.hk.lio.catalogSingleLine
 import cn.go2china.android.hk.lio.hasForbiddenShopClaim
 import cn.go2china.android.hk.lio.isAsciiAlnum
 import cn.go2china.android.hk.lio.isCatalogPlaceId
 import cn.go2china.android.hk.lio.isQuotedPriceCny
 import cn.go2china.android.hk.lio.verifiedPublicHttpsHost
+import cn.go2china.android.hk.trips.BrightFaceResult
 import cn.go2china.android.hk.trips.BrightFaceShowCard
+import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParseException
 import com.google.gson.JsonParser
+import com.google.gson.Strictness
+import com.google.gson.stream.JsonReader
+import com.google.gson.stream.JsonToken
+import java.io.IOException
 import java.math.BigDecimal
+import java.text.Normalizer
 import java.time.LocalDate
 import java.time.format.DateTimeParseException
 
@@ -38,6 +46,8 @@ object LioBlocks1Constants {
     const val MAX_BLOCKS = 8
     const val MAX_PRIMARY_CARDS = 1
     const val MAX_EFFECT_BYTES = 8192
+    const val MAX_PAYLOAD_BYTES = 65_536
+    const val MAX_JSON_DEPTH = 16
 }
 
 enum class Blocks1SubjectKind(val wire: String) {
@@ -247,7 +257,9 @@ sealed interface Blocks1LegacyCard {
     ) : Blocks1LegacyCard {
         override val kindName: String = "source"
         val isOfficialExclusive: Boolean
-            get() = CustomTabsL1Router.matchOfficialExclusive(venueName = title, destinationUrl = url) != null
+            get() = runCatching {
+                CustomTabsL1Router.matchOfficialExclusive(venueName = title, destinationUrl = url)
+            }.getOrNull() != null
     }
 
     data class Steps(
@@ -344,6 +356,14 @@ sealed interface LioBlocks1Block {
 
         /** Converts into a strictly validated pure-Simplified-Chinese BrightFace card (zero PII, single thanks == 1). */
         fun toBrightFace(): BrightFaceShowCard? = BrightFaceShowCard.forDriver(
+            destinationZh = destinationZh,
+            addressZh = addressZh,
+            landmarkZh = landmark,
+            pickupNoteZh = pickupNote,
+        )
+
+        /** Diagnostic BrightFace builder distinguishing PII blocks from non-Chinese text rejections. */
+        fun toBrightFaceResult(): BrightFaceResult = BrightFaceShowCard.buildDriverResult(
             destinationZh = destinationZh,
             addressZh = addressZh,
             landmarkZh = landmark,
@@ -470,13 +490,8 @@ object LioBlocks1Parser {
     }
 
     fun parsePayload(rawJson: String): LioBlocks1Payload? {
-        val root = try {
-            val el = JsonParser.parseString(rawJson)
-            if (!el.isJsonObject) return null
-            el.asJsonObject
-        } catch (_: JsonParseException) {
-            return null
-        }
+        if (rawJson.toByteArray(Charsets.UTF_8).size > LioBlocks1Constants.MAX_PAYLOAD_BYTES) return null
+        val root = parseStrictJsonObject(rawJson) ?: return null
         val version = root.strictString("version") ?: return null
         if (version != LioBlocks1Constants.PROTOCOL_VERSION) {
             return LioBlocks1Payload(version = version, blocks = emptyList())
@@ -495,6 +510,55 @@ object LioBlocks1Parser {
             kept += parsed
         }
         return LioBlocks1Payload(version = version, blocks = kept)
+    }
+
+    private fun parseStrictJsonObject(rawJson: String): JsonObject? = try {
+        JsonReader(rawJson.reader()).use { reader ->
+            reader.strictness = Strictness.STRICT
+            val parsed = readStrictElement(reader, depth = 0) ?: return null
+            if (reader.peek() != JsonToken.END_DOCUMENT) return null
+            if (!parsed.isJsonObject) return null
+            parsed.asJsonObject
+        }
+    } catch (_: IOException) {
+        null
+    } catch (_: JsonParseException) {
+        null
+    } catch (_: IllegalStateException) {
+        null
+    } catch (_: NumberFormatException) {
+        null
+    }
+
+    private fun readStrictElement(reader: JsonReader, depth: Int): JsonElement? {
+        if (depth > LioBlocks1Constants.MAX_JSON_DEPTH) return null
+        return when (reader.peek()) {
+            JsonToken.BEGIN_OBJECT -> {
+                reader.beginObject()
+                val obj = JsonObject()
+                val seen = mutableSetOf<String>()
+                while (reader.hasNext()) {
+                    val key = reader.nextName()
+                    if (!seen.add(key)) return null
+                    val child = readStrictElement(reader, depth + 1) ?: return null
+                    obj.add(key, child)
+                }
+                reader.endObject()
+                obj
+            }
+            JsonToken.BEGIN_ARRAY -> {
+                reader.beginArray()
+                val arr = JsonArray()
+                while (reader.hasNext()) {
+                    val child = readStrictElement(reader, depth + 1) ?: return null
+                    arr.add(child)
+                }
+                reader.endArray()
+                arr
+            }
+            JsonToken.STRING, JsonToken.NUMBER, JsonToken.BOOLEAN, JsonToken.NULL -> JsonParser.parseReader(reader)
+            else -> null
+        }
     }
 
     fun parseBlock(obj: JsonObject): LioBlocks1Block? {
@@ -765,8 +829,15 @@ object LioBlocks1Parser {
             "source" -> {
                 if (card.keySet() != setOf("kind", "title", "url", "observed_at", "publisher", "published_on")) return null
                 val title = card.strictString("title")?.let { singleLineOrNull(it, 80) } ?: return null
-                val url = card.strictString("url") ?: return null
+                val url = card.strictString("url")?.let { singleLineOrNull(it, 500) } ?: return null
                 val host = verifiedPublicHttpsHost(url) ?: return null
+                // Fail-closed at parse time if URL encoding depth or URI syntax is unsafe for official routing.
+                if (runCatching {
+                        CustomTabsL1Router.matchOfficialExclusive(venueName = title, destinationUrl = url)
+                    }.isFailure
+                ) {
+                    return null
+                }
                 val observedAt = card.strictString("observed_at") ?: return null
                 if (!isValidIsoDay(observedAt)) return null
                 val publisher = card.strictString("publisher")?.let { singleLineOrNull(it, 60) } ?: return null
@@ -777,13 +848,15 @@ object LioBlocks1Parser {
             "steps" -> {
                 if (!card.hasOnlyKeys(setOf("kind", "steps", "destination_zh"))) return null
                 val lines = card.stringList("steps", 80, 2..6) ?: return null
-                val dest = card.optionalSingleLine("destination_zh", 60) ?: return null
+                val dest = card.optionalSingleLine("destination_zh", 40) ?: return null
+                if (lines.any(::hasForbiddenStepsContent)) return null
+                if (dest.value != null && hasForbiddenStepsContent(dest.value)) return null
                 Blocks1LegacyCard.Steps(lines, dest.value)
             }
             "local_help" -> {
                 if (card.keySet() != setOf("kind", "channels", "numbers")) return null
-                val channels = card.stringList("channels", 240, 1..9) ?: return null
-                val numbers = card.stringList("numbers", 40, 1..8) ?: return null
+                val channels = card.stringList("channels", 420, 1..9) ?: return null
+                val numbers = card.stringList("numbers", 16, 1..8) ?: return null
                 Blocks1LegacyCard.LocalHelp(channels, numbers)
             }
             "allergy_offer" -> {
@@ -797,8 +870,19 @@ object LioBlocks1Parser {
                 if (!card.hasOnlyKeys(setOf("kind", "zh", "gloss", "original"))) return null
                 val zh = card.strictString("zh")?.let { singleLineOrNull(it, 160) } ?: return null
                 val gloss = card.strictString("gloss")?.let { singleLineOrNull(it, 320) } ?: return null
-                val orig = card.optionalSingleLine("original", 320) ?: return null
-                Blocks1LegacyCard.Ask(zh, gloss, orig.value)
+                val origEl = card.get("original")
+                val orig = if (origEl == null || origEl.isJsonNull) {
+                    null
+                } else {
+                    val rawOrig = origEl.strictStringOrNull() ?: return null
+                    if (rawOrig.isEmpty()) {
+                        null
+                    } else {
+                        if (hasLoneSurrogate(rawOrig) || !isMaskedAskOriginal(rawOrig)) return null
+                        rawOrig
+                    }
+                }
+                Blocks1LegacyCard.Ask(zh, gloss, orig)
             }
             "save_phrase_hint" -> {
                 if (card.keySet() != setOf("kind", "zh", "gloss", "phrase_kind")) return null
@@ -899,15 +983,65 @@ object LioBlocks1Parser {
         }
     }
 
+    private val FORBIDDEN_STEPS_SUBSTRINGS = listOf(
+        "provider_id", "parent_id", "navigation_id", "binding_digest", "recording_ref",
+        "raw_response_sha256", "source_sha256", "http://", "https://",
+        "gcj-02", "gcj02", "wgs84", "wgs-84", "bd09", "bd-09",
+        "¥", "￥", "$", "€", "£", "₩", "₽",
+        "票价", "车费", "打车费", "起步价", "单价", "块钱", "人民币",
+    )
+
+    private val FORBIDDEN_STEPS_TOKENS = listOf(
+        "rmb", "cny", "usd", "eur", "fare", "fares", "ticket price",
+        "lat:", "lng:", "lon:", "latitude:", "longitude:",
+    )
+
+    private val PHONE_CUES_ZH = listOf("电话", "手机", "号码", "联系方式", "打给")
+    private val PHONE_CUES_EN = setOf("call", "phone", "telephone", "cellphone", "mobile", "tel", "number", "numbers")
+    private val HANZI_DIGITS = setOf('〇', '零', '一', '二', '三', '四', '五', '六', '七', '八', '九')
+    private val SPLIT_MARKS = setOf(',', '、', '·', '・')
+    private val CLAUSE_BREAKS = setOf('。', '！', '？', '!', '?', '；', ';', '\n', ',', '，')
+
+    private fun isInvisibleFiller(cp: Int): Boolean = when (cp) {
+        0x3164, 0x115F, 0x1160, 0xFFA0, 0x2800, 0x034F, 0x17B4, 0x17B5 -> true
+        else -> false
+    }
+
+    private fun hasLoneSurrogate(text: String): Boolean {
+        var i = 0
+        while (i < text.length) {
+            val ch = text[i]
+            if (Character.isHighSurrogate(ch)) {
+                if (i + 1 >= text.length || !Character.isLowSurrogate(text[i + 1])) return true
+                i += 2
+            } else if (Character.isLowSurrogate(ch)) {
+                return true
+            } else {
+                i++
+            }
+        }
+        return false
+    }
+
     private fun containsUnsafeChars(text: String, allowNewlines: Boolean): Boolean {
+        if (hasLoneSurrogate(text)) return true
         var i = 0
         while (i < text.length) {
             val cp = text.codePointAt(i)
             val isNl = allowNewlines && (cp == '\n'.code || cp == '\r'.code)
-            if (!isNl && (cp <= 0x1F || cp == 0x7F || cp == 0x2028 || cp == 0x2029 ||
-                    cp in 0x202A..0x202E || cp in 0x2066..0x2069)
-            ) {
-                return true
+            if (!isNl && cp != 0x20 && cp != 0x200D && cp != 0xFE0E && cp != 0xFE0F) {
+                val nonChar = cp in 0xFDD0..0xFDEF || (cp and 0xFFFE) == 0xFFFE
+                if (nonChar || isInvisibleFiller(cp)) return true
+                val type = Character.getType(cp).toByte()
+                if (type == Character.CONTROL ||
+                    type == Character.FORMAT ||
+                    type == Character.SURROGATE ||
+                    type == Character.PRIVATE_USE ||
+                    type == Character.LINE_SEPARATOR ||
+                    type == Character.PARAGRAPH_SEPARATOR
+                ) {
+                    return true
+                }
             }
             i += Character.charCount(cp)
         }
@@ -915,9 +1049,245 @@ object LioBlocks1Parser {
     }
 
     private fun singleLineOrNull(raw: String, maxCodePoints: Int): String? {
-        if (raw.isEmpty() || raw.trim() != raw) return null
-        if (raw.codePointCount(0, raw.length) !in 1..maxCodePoints) return null
-        if (containsUnsafeChars(raw, allowNewlines = false)) return null
-        return raw
+        val checked = runCatching { raw.catalogSingleLine(maxCodePoints) }.getOrNull() ?: return null
+        var i = 0
+        while (i < checked.length) {
+            val cp = checked.codePointAt(i)
+            if (isInvisibleFiller(cp)) return null
+            i += Character.charCount(cp)
+        }
+        return checked
+    }
+
+    private fun hasForbiddenStepsContent(text: String): Boolean {
+        val normalized = Normalizer.normalize(text, Normalizer.Form.NFKC)
+        val lowered = normalized.lowercase()
+        if (FORBIDDEN_STEPS_SUBSTRINGS.any { it in lowered }) return true
+        if (hasAsciiTokenPhrase(lowered, FORBIDDEN_STEPS_TOKENS)) return true
+        if (hasCoordinatePair(normalized) || hasInternalIdToken(normalized) || hasDigitYuan(normalized)) return true
+        return false
+    }
+
+    private fun hasAsciiTokenPhrase(lowered: String, phrases: List<String>): Boolean {
+        val endLimit = lowered.length
+        for (phrase in phrases) {
+            var start = 0
+            val pLen = phrase.length
+            val checkBefore = phrase.first() in 'a'..'z'
+            val checkAfter = phrase.last() in 'a'..'z'
+            while (true) {
+                val idx = lowered.indexOf(phrase, start)
+                if (idx == -1) break
+                val beforeOk = !checkBefore || idx == 0 || lowered[idx - 1] !in 'a'..'z'
+                val afterPos = idx + pLen
+                val afterOk = !checkAfter || afterPos >= endLimit || lowered[afterPos] !in 'a'..'z'
+                if (beforeOk && afterOk) return true
+                start = idx + 1
+            }
+        }
+        return false
+    }
+
+    private fun isCoordNumber(token: String): Boolean {
+        val body = if (token.startsWith('-')) token.substring(1) else token
+        val dot = body.indexOf('.')
+        if (dot <= 0 || dot >= body.length - 2) return false
+        val whole = body.substring(0, dot)
+        val frac = body.substring(dot + 1)
+        return frac.length >= 2 && whole.all { it in '0'..'9' } && frac.all { it in '0'..'9' }
+    }
+
+    private fun hasCoordinatePair(text: String): Boolean {
+        var start = 0
+        while (true) {
+            val comma = text.indexOf(',', start)
+            if (comma == -1) return false
+            var left = comma - 1
+            while (left >= 0 && text[left] == ' ') left--
+            val leftEnd = left + 1
+            while (left >= 0 && (text[left] in '0'..'9' || text[left] == '.' || text[left] == '-')) left--
+            val leftNum = text.substring(left + 1, leftEnd)
+            var right = comma + 1
+            while (right < text.length && text[right] == ' ') right++
+            val rightStart = right
+            while (right < text.length && (text[right] in '0'..'9' || text[right] == '.' || text[right] == '-')) right++
+            val rightNum = text.substring(rightStart, right)
+            if (isCoordNumber(leftNum) && isCoordNumber(rightNum)) return true
+            start = comma + 1
+        }
+    }
+
+    private fun hasInternalIdToken(text: String): Boolean {
+        var i = 0
+        val n = text.length
+        while (i < n) {
+            val ch = text[i]
+            if (ch in 'a'..'z' || ch in 'A'..'Z' || ch in '0'..'9' || ch == '_' || ch == '-') {
+                var j = i
+                while (j < n && (text[j] in 'a'..'z' || text[j] in 'A'..'Z' || text[j] in '0'..'9' || text[j] == '_' || text[j] == '-')) {
+                    j++
+                }
+                val token = text.substring(i, j)
+                val low = token.lowercase()
+                if (low.startsWith("op-") && low.length >= 6) return true
+                if (isCatalogPlaceId(low)) return true
+                for (part in token.replace('-', '_').split('_')) {
+                    if (part.length in 8..16 && part.lowercase().startsWith("b0") &&
+                        isAsciiAlnum(part) && part.any { it in '0'..'9' }
+                    ) {
+                        return true
+                    }
+                }
+                i = j
+            } else {
+                i++
+            }
+        }
+        return false
+    }
+
+    private fun hasDigitYuan(text: String): Boolean {
+        var start = 0
+        while (true) {
+            val idx = text.indexOf('元', start)
+            if (idx == -1) return false
+            var prev = idx - 1
+            while (prev >= 0 && text[prev] == ' ') prev--
+            if (prev >= 0 && text[prev] in '0'..'9') return true
+            start = idx + 1
+        }
+    }
+
+    private fun foldNumbersForMaskCheck(text: String): String {
+        val sb = StringBuilder(text.length)
+        var i = 0
+        while (i < text.length) {
+            val cp = text.codePointAt(i)
+            val chunk = String(Character.toChars(cp))
+            val nfkc = Normalizer.normalize(chunk, Normalizer.Form.NFKC)
+            var j = 0
+            while (j < nfkc.length) {
+                val partCp = nfkc.codePointAt(j)
+                val type = Character.getType(partCp).toByte()
+                if (type == Character.FORMAT ||
+                    type == Character.NON_SPACING_MARK ||
+                    type == Character.ENCLOSING_MARK ||
+                    partCp == 0x115F || partCp == 0x1160 || partCp == 0x3164 || partCp == 0xFFA0
+                ) {
+                    j += Character.charCount(partCp)
+                    continue
+                }
+                when {
+                    type == Character.SPACE_SEPARATOR ||
+                        type == Character.LINE_SEPARATOR ||
+                        type == Character.PARAGRAPH_SEPARATOR ||
+                        Character.isWhitespace(partCp) -> sb.append(' ')
+                    type == Character.DASH_PUNCTUATION ||
+                        partCp == 0x2212 || partCp == 0xFE63 || partCp == 0xFF0D -> sb.append('-')
+                    Character.isDigit(partCp) -> {
+                        val digit = Character.getNumericValue(partCp)
+                        if (digit in 0..9) sb.append(('0'.code + digit).toChar())
+                        else sb.append(Character.toChars(partCp))
+                    }
+                    partCp in 0x24EA..0x24EA -> sb.append('0')
+                    partCp in 0x2460..0x2468 -> sb.append(('1'.code + (partCp - 0x2460)).toChar())
+                    partCp in 0x2776..0x277E -> sb.append(('1'.code + (partCp - 0x2776)).toChar())
+                    partCp in 0x2780..0x2788 -> sb.append(('1'.code + (partCp - 0x2780)).toChar())
+                    partCp in 0x278A..0x2792 -> sb.append(('1'.code + (partCp - 0x278A)).toChar())
+                    else -> sb.append(Character.toChars(partCp))
+                }
+                j += Character.charCount(partCp)
+            }
+            i += Character.charCount(cp)
+        }
+        return sb.toString()
+    }
+
+    private fun isMaskedAskOriginal(text: String): Boolean {
+        val norm = foldNumbersForMaskCheck(text)
+
+        fun collectSpans(source: String, member: (Char) -> Boolean, hide: (String) -> Boolean): List<IntRange> {
+            val out = mutableListOf<IntRange>()
+            var start = -1
+            for (idx in 0..source.length) {
+                val match = idx < source.length && member(source[idx])
+                if (match) {
+                    if (start < 0) start = idx
+                } else if (start >= 0) {
+                    if (hide(source.substring(start, idx))) out += start until idx
+                    start = -1
+                }
+            }
+            return out
+        }
+
+        // 1. Word tokens containing >= 5 digits or an email address must already be masked.
+        val tokenSpans = collectSpans(
+            source = norm,
+            member = { ch -> ch in 'a'..'z' || ch in 'A'..'Z' || ch in '0'..'9' || ch in "@._-" },
+            hide = { run ->
+                val core = run.trimEnd('.', '-', '_')
+                core.count { it in '0'..'9' } >= 5 || ('@' in core && '.' in core)
+            },
+        )
+        if (tokenSpans.isNotEmpty()) return false
+
+        // 2. Phone-like runs containing >= 7 digits must already be masked.
+        val phoneSpans = collectSpans(
+            source = norm,
+            member = { ch -> ch in '0'..'9' || ch in " -+()/" },
+            hide = { run -> run.count { it in '0'..'9' } >= 7 },
+        )
+        if (phoneSpans.isNotEmpty()) return false
+
+        // 3. Mainland mobile numbers in Chinese numerals or split by commas/middle dots near phone cue words.
+        val lowerNorm = norm.lowercase()
+        val enCueWords = collectSpans(
+            source = lowerNorm,
+            member = { ch -> ch in 'a'..'z' },
+            hide = { run -> run in PHONE_CUES_EN },
+        )
+        fun isCued(a: Int, b: Int): Boolean {
+            var left = a
+            while (left > 0 && norm[left - 1] !in CLAUSE_BREAKS) left--
+            var right = b
+            while (right < norm.length && norm[right] !in CLAUSE_BREAKS) right++
+            val windows = listOf(minOf(left, maxOf(a - 12, 0)) to a, b to maxOf(right, b + 12))
+            return windows.any { (start, end) ->
+                val slice = norm.substring(start, end)
+                PHONE_CUES_ZH.any { it in slice } || enCueWords.any { w -> w.first >= start && (w.last + 1) <= end }
+            }
+        }
+        val hanziPhones = collectSpans(
+            source = norm,
+            member = { ch -> ch in HANZI_DIGITS },
+            hide = { run -> run.length == 11 && run[0] == '一' && run[1] in "三四五六七八九" },
+        )
+        if (hanziPhones.any { isCued(it.first, it.last + 1) }) return false
+
+        val splitRuns = collectSpans(
+            source = norm,
+            member = { ch -> ch in '0'..'9' || ch in " -+" || ch in SPLIT_MARKS },
+            hide = { run -> run.any { it in SPLIT_MARKS } },
+        )
+        for (span in splitRuns) {
+            val run = norm.substring(span.first, span.last + 1)
+            val digitIndices = run.indices.filter { run[it] in '0'..'9' }
+            if (digitIndices.isEmpty()) continue
+            val firstDigit = digitIndices.first()
+            val relStart = if (firstDigit > 0 && run[firstDigit - 1] == '+') firstDigit - 1 else firstDigit
+            val a = span.first + relStart
+            val b = span.first + digitIndices.last() + 1
+            val sub = norm.substring(a, b)
+            var number = sub.filter { it in '0'..'9' }
+            if (sub.startsWith('+') && number.startsWith("86")) number = number.substring(2)
+            else if (number.startsWith("0086")) number = number.substring(4)
+            if (number.length == 11 && number[0] == '1' && number[1] in "3456789" &&
+                sub.any { it in SPLIT_MARKS } && isCued(a, b)
+            ) {
+                return false
+            }
+        }
+        return true
     }
 }
