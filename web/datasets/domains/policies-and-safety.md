@@ -8,7 +8,7 @@
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `50e13f9c33302528137ef967604e15a4452511e942be9ebeb1d79891dfc936a5`
+- **Domain SHA-256**: `c16f8e9b685d86ff5775b1c280abccf45bd682880072270faf77ff31254455c4`
 - **Entries**: 104 (6 packs · 95 official_fact · 9 community_experience · S1=95, S2=0, S3=9)
 - **Latest checked**: 2026-12-30
 
@@ -1434,7 +1434,7 @@
 - **Summary (EN)**: China's National Immigration Administration grants 240-hour (10-day) visa-free transit to citizens of 57 countries (including the US, Canada, UK, most European states, Australia, New Zealand, Japan, South Korea, Singapore, Indonesia, Kyrgyzstan, and Vietnam). Eligible travelers must hold a valid passport and a confirmed onward ticket (date and seat/itinerary fixed) to a third country or region departing within 240 hours, entering through any of 65 open ports in 24 provinces and traveling across permitted areas. The 240-hour clock begins at 00:00 on the day following entry.
 - **Summary (ZH)**: 国家移民管理局现对包括美国、加拿大、英国、欧盟多国、俄罗斯、澳大利亚、新西兰、日韩、新加坡、印度尼西亚、吉尔吉斯斯坦、越南等在内的 57 国持有效国际旅行证件人员实施 240 小时（10 天）过境免签。旅客须持 240 小时内已确定日期及行程的前往第三国（地区）的联程客票，从 24 省 65 个开放口岸任一口岸免签入境，在规定允许停留区域内跨省停留活动，停留时间自入境次日零时起算。
 - **Actionable steps**:
-  - Confirm your nationality is on the latest NIA 57-country list and your route satisfies Origin Country/Region != Next Destination Country/Region.
+  - Confirm your nationality is on the latest NIA 57-country list and your route satisfies Origin Country/Region!= Next Destination Country/Region.
   - Book a confirmed onward ticket departing within 240 hours (counted from 00:00 the day after arrival) and print an English itinerary showing ticket number, dates, and airport/port codes.
   - Inform the airline check-in agent you are using China's 240-hour TWOV policy; on arrival, proceed to the port's Temporary Entry Permit counter before regular immigration.
 - **Pitfalls / warnings**:
@@ -1468,7 +1468,7 @@
 - **Summary (EN)**: The core legal requirement of China's 240-hour visa-free transit is transiting mainland China to a third country or region—meaning the country/region immediately before entering mainland China (A) must differ from the country/region immediately after leaving mainland China (B) (A->CN->B). Any A->CN->A round-trip (such as US->Beijing->US, HKG->Shanghai->HKG, or Tokyo->Beijing->Tokyo) is invalid and causes immediate airline check-in denial of boarding. Hong Kong, Macao, and Taiwan each count as separate regions from mainland China and from each other, so US->Beijing->HKG or HKG->Mainland->Macao satisfies the third-region test.
 - **Summary (ZH)**: 240 小时过境免签的法定前提是“经中国内地过境前往第三国或地区”，即紧邻入境中国内地前的始发国/地区（A）与紧邻离开中国内地后的下一目的地国/地区（B）必须不同（A->CN->B）。任何 `A->CN->A` 往返行程（例如 US->Beijing->US，或 HKG->Shanghai->HKG，或 Tokyo->Beijing->Tokyo）均不符合过境免签条件，始发地航司值机柜台将直接拒载。中国香港、中国澳门、中国台湾在过境免签规则中均独立视为不同“地区”，因此 `US->Beijing->HKG` 或 `HKG->Mainland->Macao` 满足第三地区要求。
 - **Actionable steps**:
-  - Before paying for flights, write down the immediate cross-border triad: Immediate Prior Country/Region (A) -> Mainland China (CN) -> Immediate Next Country/Region (B), and confirm A != B.
+  - Before paying for flights, write down the immediate cross-border triad: Immediate Prior Country/Region (A) -> Mainland China (CN) -> Immediate Next Country/Region (B), and confirm A!= B.
   - Audit itineraries involving Hong Kong or Macao carefully: avoid HKG -> Mainland -> HKG; instead structure as US -> Mainland -> HKG -> US or HKG -> Mainland -> Macao -> HKG.
   - Hold a fully ticketed, date-and-seat-confirmed onward ticket out of mainland China before arriving at your departure check-in counter.
 - **Pitfalls / warnings**:

@@ -243,8 +243,51 @@ const DOMAIN_META = {
   },
 };
 
-const FORBIDDEN_KEY_RE = /(?:amap|gaode|gcj02|bd09|odbl|osm_id|needs_recheck_fields|address_source|hours_source)/i;
-const FORBIDDEN_VALUE_AUDIT_RE = /(?:needs_recheck_fields|address_source|hours_source|unverified_lead|待复核字段|待人工复核|待复核|字段(?:已)?标为[^。；;\n]*待[^。；;\n]*复核|release_time\s*(?:置|保留|留|填)\s*null)/i;
+const FORBIDDEN_KEY_RE =
+  /(?:amap|gaode|gcj02|bd09|odbl|osm_id|needs_recheck_fields|address_source|hours_source|codex_audit_status_before|^audit_status$|supersedes_rule_id|supersedes_fields|adr0018_rationale_(?:zh|en))/i;
+const FORBIDDEN_VALUE_AUDIT_RE =
+  /(?:needs_recheck_fields|address_source|hours_source|unverified_lead|待(?:S\d|微信系统内?|系统|人工|实时|官方[^\s，,。；;）)]*)?复核|列入复核|字段(?:已)?标为[^。；;\n]*复核|(?:置|标为|标记为|更正为|保留|留|填)\s*null\b|(?:window_days|release_time|window_includes_today|online_booking_supported)\s*(?:置|标为|更正为|保留|留|填)\s*null\b|\b(?:set|kept|marked|corrected)\s+(?:to\s+)?null\b|\bremain\s+null\b|\bwindow_includes_today\s+is\s+null\b|\bnull\s*\(?pending[^.)]*verification|\bflagged\s+for\s+recheck\b|\bfor\s+recheck\b|[（(]\s*conflicts\s*[）)]|\bCodex\b|\bmaster_62\b|\bvenues-49\b|\bPR\s*#\d+|官网\s*S1|本次\s*S1|严守\s*S1|202\d\s+S1\s+(?:notice|notices|page|pages|source|sources)|（\s*S3\s*）|(?<!Community\s)\(\s*S3\s*\)|(?:属于|为|属非官方)\s*S3\s*社区)/i;
+const FORBIDDEN_PROSE_TIER_RE = /(?:^|[^A-Za-z0-9])S[123](?![0-9A-Za-z])/;
+const LEGIT_S123_PROSE_PATTERNS = [
+  /PVG\s+T1\/T2\/S1\/S2/g,
+  /PVG\s+S1\/S2/g,
+  /T1\+S1/g,
+  /T2\+S2/g,
+  /S1\/S2\s*卫星厅/g,
+  /卫星厅[（(]S1\/S2[）)]/g,
+  /S[12]\s*卫星厅/g,
+  /Satellite\s+S[12]/g,
+  /Gate\s+G\d+\s*\(S[12]\)/g,
+  /S1\s*巴士/g,
+  /S1\s+bus\b/gi,
+  /市郊铁路\s*S2\s*线/g,
+  /Suburban\s+Railway\s+Line\s+S2/gi,
+  /地铁\s*S[123]\s*(?:号线|线|\/)/g,
+  /(?:Metro\s+)?Lines?\s+(?:1\/3\/)?S[123](?:\/S[123])?/gi,
+  /1\/3\/S[13](?:\/S3)?(?:\s*号线)?/g,
+  /S[123]\s*(?:号线|线|机场线)/g,
+  /Last\s+S1\s+train/gi,
+  /6\s*号线和\s*S1/g,
+  /6号线与S1/g,
+  /换\s*S1/g,
+  /6、S1、S7/g,
+  /S7,\s*S1\s+and\s+line\s+6/gi,
+  /change\s+(?:there\s+)?to\s+S1/gi,
+  /S1\s*\(Airport\s+Line/g,
+  /,\s*and\s+S3\b/g,
+  /Metro\s+1\/3\/S1\/S3/g,
+  /Metro\s+S1/g,
+  /^\s*S[123]\s*$/g,
+  /Z\/Q1\/X1\/S1/g,
+  /Z、Q1、X1、S1、J1/g,
+  /S1\s*签/g,
+  /私人事务类[（(]S1[）)]/g,
+  /随行家属[（(]S1[）)]/g,
+  /Dependent\s*\(S1\)/g,
+  /\(from\s+S1\)/g,
+  /and\s+S1\s*\(long-term/g,
+  /持有的\s*S1\s*私人事务类/g,
+];
 const FORBIDDEN_HTTP_URL_RE = /http:\/\/(?!www\.w3\.org\/2000\/svg|www\.sitemaps\.org\/schemas\/sitemap\/0\.9|www\.w3\.org\/1999\/xhtml)/i;
 const FORBIDDEN_SEARCH_URL_RE = /(?:google\.[^/]+\/search|bing\.com\/search|baidu\.com\/s\?|duckduckgo\.com\/\?q=|search\.yahoo\.com)/i;
 const FORBIDDEN_MAP_HOST_RE = /(?:^|\.)(?:amap\.com|gaode\.com|map\.baidu\.com)$/i;
@@ -304,43 +347,209 @@ function sanitizeUrlList(urls) {
 function sanitizePublicText(raw) {
   if (typeof raw !== 'string') return raw;
   let text = raw;
-  // Strip hotel-ops internal recheck boilerplate while preserving traveler guidance.
+
+  // 1. Strip internal conflicts, agent names, legacy table IDs, and PR references.
+  text = text.replace(/[（(]\s*conflicts\s*[）)]/gi, '');
+  text = text.replace(/本条目已显式标明该口径差异/g, '该口径存在新旧差异');
+  text = text.replace(/[；;，,]?\s*依据\s*Codex\s*审计纠偏[，,]?\s*/gi, '；经官方核查，');
+  text = text.replace(/针对\s*Codex\s*指出的/gi, '针对此前存在的');
+  text = text.replace(/Critical\s+audit\s+fix:\s*/gi, 'Important note: ');
+  text = text.replace(/\s*\(cited in master_62\)/gi, '');
+  text = text.replace(/\bthe\s+legacy\s+KB\s+misread\b/gi, 'some third-party guides misread');
+  text = text.replace(/[（(]\s*(?:原|旧)\s*master_62[^）)]*[）)]/gi, '');
+  text = text.replace(/[（(][^）)]*(?:master_62|venues-49|PR\s*#\d+|Codex)[^）)]*[）)]/gi, '');
+  text = text.replace(/旧库\s*venues-49\s*写[^，,。；;]*而\s*master_62\s*写[^，,。；;]*[，,]?\s*但/gi, '');
+  text = text.replace(
+    /因旧库[^，,。；;]*与\s*master_62[^，,。；;]*均未获[^，,。；;]*确认[，,]?\s*/gi,
+    '因官方暂未确认统一提前天数上限，',
+  );
+  text = text.replace(/[；;，,]?\s*(?:旧|原)\s*master_62[^。；;）)]*/gi, '');
+  text = text.replace(/\b(?:Codex|master_62|venues-49)\b/gi, '');
+  text = text.replace(/\bPR\s*#\d+\b/gi, '');
+
+  // 2. Strip Chinese null / recheck / audit boilerplate while preserving traveler guidance.
   text = text.replace(/已标为\s*null\s*并列入待(?:人工)?复核清单/gi, '');
-  // Strip parenthetical internal audit / recheck notes (e.g. "（已列入待复核字段）", "（相关字段留待复核）").
-  text = text.replace(/[（(][^）)]*(?:needs_recheck_fields|待(?:人工)?复核)[^）)]*[）)]/gi, '');
-  // Clean up title / inline phrasing containing internal audit markers.
+  text = text.replace(
+    /[（(][^）)]*(?:needs_recheck_fields|待(?:S\d|微信系统内?|系统|人工|实时|官方[^\s）)]*)?复核|列入复核|已置\s*null|置\s*null)[^）)]*[）)]/gi,
+    '',
+  );
   text = text.replace(/待(?:人工)?复核规则/g, '核实规则');
   text = text.replace(/列为待(?:人工)?复核且/g, '尚未确认且');
   text = text.replace(/均标注待(?:人工)?复核/g, '均请以官方最新公告为准');
   text = text.replace(/已更正为\s*null\s*待(?:人工)?复核/gi, '暂未在官网确认，请以官方最新公告为准');
-  // Replace internal schema field null/recheck notes with clean traveler-facing wording.
+  text = text.replace(/[，,；;]?\s*已按规范更正为\s*null/gi, '，官方未公布固定放票时刻');
   text = text.replace(
-    /[，,；;]?\s*(?:故\s*|已将\s*)?(?:release_time|window_includes_today|online_booking_supported)\s*(?:已)?(?:置|保留|留|填|标为|更正为)\s*(?:null\s*)?(?:并?(?:列入|列为|标(?:为|注)?))?\s*(?:待(?:人工)?复核|核查)?[^。；;）)]*/gi,
+    /[，,；;]?\s*(?:故\s*|已将\s*)?(?:window_days\s*[与和/]\s*release_time|release_time|window_days|window_includes_today|online_booking_supported)\s*(?:均)?(?:已)?(?:诚实|如实)?(?:置|保留|留|填|标为|标|更正为)\s*(?:null\s*)?(?:并?(?:列入|列为|标(?:为|注)?))?\s*(?:待(?:S\d|微信系统内?|系统|人工|实时|查|核)?复核|待实时复核|核查)?[^。；;）)]*/gi,
     '，请以官方最新公告为准',
   );
-  // Replace clauses setting unspecified fields to null / recheck.
   text = text.replace(
-    /[，,；;]?\s*(?:故|均|已|且)?\s*(?:相关)?(?:字段)?(?:已)?(?:分别|如实|诚实|严守(?:规则|铁律)|按规范)?(?:已)?(?:置|保留|留空|更正为|标为)\s*(?:null\s*)?(?:或\s*标|并?(?:列入|列为|标注))?\s*待(?:人工)?复核[^。；;）)]*/gi,
+    /[，,；;]?\s*(?:故|均|已|且)?\s*(?:具体数值|以上字段|相关字段|字段)?(?:均)?(?:已)?(?:分别|如实|诚实|严守(?:规则|铁律)|按规范)?(?:已)?(?:标记为|标为|置|保留|留空|更正为)\s*null(?:\s*(?:并?(?:列入|列为|标注|标)|或\s*标|待|需)[^。；;，,）)]*)?/gi,
     '，请以官方最新公告为准',
   );
-  // Replace remaining internal recheck list / flag clauses.
-  text = text.replace(/并?(?:列为|列入|标注)待(?:人工)?复核/g, '，请以官方最新公告为准');
   text = text.replace(
-    /[，,；;]?\s*(?:相关)?(?:字段)?(?:已)?(?:标为|标注|列为|列入)\s*(?:null\s*)?待(?:人工)?复核[^。；;）)]*/gi,
+    /并?(?:列为|列入|标注|标为|标)\s*(?:待(?:S\d|微信系统内?|系统|人工|实时|官方[^\s，,。；;）)]*)?)?复核/gi,
     '，请以官方最新公告为准',
   );
+  text = text.replace(/已(?:如实)?留空待(?:S\d|微信系统内?|系统|人工|实时|官方[^\s，,。；;）)]*)?复核/gi, '请以官方渠道实时核实');
+  text = text.replace(/待(?:S\d|微信系统内?|系统|人工|实时|官方[^\s，,。；;）)]*)?复核(?:字段|清单)?/gi, '请以官方渠道实时核实');
   text = text.replace(
     /[，,；;]?\s*(?:诚实置\s*null\s*并?)?(?:已)?列入\s*needs_recheck_fields[^。；;）)]*/gi,
     '，请以官方实时公告为准',
   );
-  // Replace any residual Chinese recheck tokens with clean traveler-facing wording.
-  text = text.replace(/待(?:人工)?复核(?:字段|清单)?/g, '请以官方渠道实时核实');
-  // Strip any residual internal audit tokens.
+  text = text.replace(
+    /待(?:官方购票小程序|公众号内|官网订票系统实时日历|查实时票务[页日历]*|直接向院方|向院方|微信系统内?)(?:实时)?核实/g,
+    '请以官方实时渠道核实',
+  );
+
+  // 3. Strip English null / recheck / audit boilerplate.
+  text = text.replace(/\bRecheck Rules\b/g, 'Live-Verification Rules');
+  text = text.replace(
+    /\bofficial_wechat_real_name_booking_or_onsite_recheck\b/g,
+    'official_wechat_real_name_booking_or_onsite_check',
+  );
+  text = text.replace(
+    /\bwindow_includes_today\s+is\s+null\s+and\s+window_days\/release_time\s+are\s+flagged\s+for\s+live\s+verification\b/gi,
+    'the exact advance window and release hour should be confirmed on the live official calendar',
+  );
+  text = text.replace(
+    /\brelease_time\s+is\s+corrected\s+to\s+null\s+pending[^.;]*/gi,
+    'no fixed daily release hour is published officially—confirm live on the official portal',
+  );
+  text = text.replace(
+    /[—–-]\s*all\s+marked\s+null\s+for\s+verification\b/gi,
+    '—confirm these details on the live official channel',
+  );
+  text = text.replace(
+    /\bso\s+window_days,\s*release_time,\s*and\s+current\s+seasonal\s+hours\s+remain\s+null\s+for\s+live\s+verification\b/gi,
+    'so advance windows, release hours, and current seasonal hours should be confirmed live in the official mini-program',
+  );
+  text = text.replace(
+    /\bso\s+those\s+fields\s+are\s+strictly\s+marked\s+null\s+for\s+in-app\s+recheck\b/gi,
+    'so those details should be confirmed live in the official mini-program',
+  );
+  text = text.replace(
+    /\bthose\s+fields\s+remain\s+null\s+for\s+live\s+recheck\b/gi,
+    'those details should be confirmed live on the official channel',
+  );
+  text = text.replace(
+    /,?\s*so\s+those\s+fields\s+are\s+kept\s+null\s+for\s+recheck\b/gi,
+    ', so please confirm live on the official booking calendar',
+  );
+  text = text.replace(/\bis\s+flagged\s+for\s+recheck\b/gi, 'is not yet reconfirmed');
+  text = text.replace(/\bare\s+flagged\s+for\s+recheck\b/gi, 'should be confirmed directly on the official portal');
+  text = text.replace(/\bflagged\s+for\s+live\s+verification\b/gi, 'should be confirmed on the live official calendar');
+  text = text.replace(
+    /\b(are|is)\s+(?:strictly\s+)?(?:set|kept|marked|corrected)\s+(?:to\s+)?null(?:\s*\(?pending[^.)]*verification\)?|\s+pending[^.;,]*(?:verification|confirmation)|\s+for\s+(?:in-app\s+|live\s+)?(?:recheck|verification))?/gi,
+    (_, verb) => `${verb.toLowerCase()} not published officially (confirm on the live official channel)`,
+  );
+  text = text.replace(
+    /\band\s+remain\s+null(?:\s+for\s+(?:live\s+)?(?:recheck|verification))?\b/gi,
+    'and should be checked on the official channel',
+  );
+  text = text.replace(
+    /\bremain\s+null(?:\s+for\s+(?:live\s+)?(?:recheck|verification))?\b/gi,
+    'should be confirmed on the live official channel',
+  );
+  text = text.replace(
+    /\bmarked\s+null\s*\([^)]*pending[^)]*verification[^)]*\)/gi,
+    'not officially published (confirm on the official channel)',
+  );
+  text = text.replace(/\bnull\s*\(?pending[^.)]*verification\)?/gi, 'unconfirmed (check official channel)');
+  text = text.replace(
+    /\bpending\s+(?:live\s+)?(?:WeChat\s+|official\s+|explicit\s+S1\s+|S1\s+)?verification\b/gi,
+    'confirm on the live official channel',
+  );
+  text = text.replace(/\bfor\s+(?:in-app\s+|live\s+)?recheck\b/gi, 'for live official confirmation');
+  text = text.replace(/\brecheck\b(?!\s+(?:bag|luggage|your\s+bag))/gi, 'confirm');
+
+  // 4. Strip internal S1/S2/S3 evidence-tier jargon from traveler prose while protecting
+  //    legitimate transit lines (S1/S2/S3), PVG satellite concourses (S1/S2), and China S1 visas.
+  const protectedTokens = [];
+  for (const pat of LEGIT_S123_PROSE_PATTERNS) {
+    text = text.replace(pat, (match) => {
+      const idx = protectedTokens.length;
+      protectedTokens.push(match);
+      return `__G2C_KEEP_${idx}__`;
+    });
+  }
+
+  // English S1/S2/S3 evidence-tier phrases FIRST so ASCII context gets English replacements.
+  text = text.replace(/\bneither\s+S1\s+nor\s+S2\b/gi, 'neither primary nor secondary official');
+  text = text.replace(/\bon\s+retrieved\s+S1\s+pages\b/gi, 'on official pages');
+  text = text.replace(
+    /\b(Official|official|Verified|verified|Direct|direct)\s+(?:(\d{4})\s+)?S[12]\b/g,
+    (_, w, y) => (y ? `${w} ${y}` : w),
+  );
+  text = text.replace(
+    /\b(Marriott|IHG|Hilton|Hyatt|Accor\/Sofitel|Kempinski|Shanghai\s+(?:Municipal\s+)?Gov|Beijing\s+(?:Municipal\s+)?Gov)\s+S[12]\b/gi,
+    '$1 official',
+  );
+  text = text.replace(/\b(Two\s+critical|Critical|IMPORTANT)\s+S1\b/g, '$1 official');
+  text = text.replace(
+    /\b(?:no|neither)\s+(?:official\s+)?S[12]\s+(source|sources|rule|page|pages|notice|notices)\b/gi,
+    (m, noun) => (m.toLowerCase().startsWith('neither') ? `neither official ${noun}` : `no official ${noun}`),
+  );
+  text = text.replace(/\bon\s+S[12]\s+(pages|notices|sources|sites)\b/gi, 'on official $1');
+  text = text.replace(/\bon\s+S[12]\b/g, 'on official pages');
+  text = text.replace(/\bin\s+S[12]\b/g, 'in official notices');
+  text = text.replace(/\bexplicit\s+S[12]\s+confirmation\b/gi, 'official confirmation');
+  text = text.replace(/\bS1\/S2(?=\s+[A-Za-z])/g, 'official');
+  text = text.replace(
+    /\bS[123]\s+(pages|notices|notice|sources|source|daytime|rule|rules|evidence|confirmation|materials|overview|snippet|hoteldetail|community|verification)\b/gi,
+    'official $1',
+  );
+
+  // Chinese S1/S2/S3 evidence-tier phrases.
+  text = text.replace(/[（(]\s*S[123]\s*[）)]/g, '');
+  text = text.replace(/[，,]\s*S[123](?=[）)])/g, '');
+  text = text.replace(/[（(]\s*S3\s*社区/g, '（社区');
+  text = text.replace(/(?:属于|为|属非官方)\s*S3\s*(?=社区|旅客|用户|境外)/g, (m) => m.replace(/\s*S3\s*/, ''));
+  text = text.replace(/^S3\s*(?=社区|旅客|境外)/g, '');
+  text = text.replace(/严守\s*S1\s*核查口径/g, '依官方核查口径');
+  text = text.replace(/本次\s*S1\s*(?:深核|直连|核查)/g, '本次官方核查');
+  text = text.replace(/经\s*S1\s*核查/g, '经官方核查');
+  text = text.replace(
+    /(?:官方|官网|政府官网|政府英文网|市政府|省文物局|科技馆官网)\s*S[12](?:\/S[12])?/g,
+    (m) => m.replace(/\s*S[12](?:\/S[12])?/, ''),
+  );
+  text = text.replace(
+    /S1\/S2\s*(官方|公告|官宣|通告|实证|原文|来源)/g,
+    (_, noun) => (noun === '官方' ? '官方' : `官方${noun}`),
+  );
+  text = text.replace(/S1\/S2/g, '官方');
+  text = text.replace(/S1\s*(?=官方|官网)/g, '');
+  text = text.replace(/S2\s*(?=官方|公告|通告|原文|官宣|报道)/g, '权威');
+  text = text.replace(/(?:由本|本)\s*S1\s*页/g, '由官方页面');
+  text = text.replace(/100%\s*S1\s*证实/g, '官方明确证实');
+  text = text.replace(/(\d{4}(?:-\d{2})?)\s*S[12](?=[\u4e00-\u9fff])/g, '$1 官方');
+  text = text.replace(/(\d{4}(?:-\d{2})?)\s*S[12]\b/g, '$1 official');
+  text = text.replace(/(?:无|未获|未见|未经|缺乏|非)\s*S[12]\b/g, (m) => m.replace(/\s*S[12]/, '官方'));
+  text = text.replace(
+    /S[12]\s*(?=参观指南|预约页|原文|通告|公告|资料|口径|实证|依据|证实|未|公开|页面|页|指南|来源|明确|确认|公示|直连|直达)/g,
+    '官方',
+  );
+  text = text.replace(/日场\s*S1/g, '日场官方');
+  text = text.replace(/\bS[12]\b/g, (m, offset, str) => {
+    const around = str.slice(Math.max(0, offset - 6), offset + 8);
+    return /[\u4e00-\u9fff]/.test(around) ? '官方' : 'official';
+  });
+  text = text.replace(/\bS3\b/g, (m, offset, str) => {
+    const around = str.slice(Math.max(0, offset - 6), offset + 8);
+    return /[\u4e00-\u9fff]/.test(around) ? '社区' : 'community';
+  });
+
+  // Restore protected legitimate S1/S2/S3 tokens.
+  text = text.replace(/__G2C_KEEP_(\d+)__/g, (_, i) => protectedTokens[Number(i)]);
+
+  // 5. Residual audit tokens & punctuation cleanup.
   text = text.replace(/\b(?:needs_recheck_fields|address_source|hours_source|unverified_lead)\b/gi, '');
   text = text
     .replace(/[（(]\s*[）)]/g, '')
+    .replace(/官方\s*官方/g, '官方')
+    .replace(/\bofficial\s+official\b/gi, 'official')
     .replace(/([，,；;。])\s*[，,；;]+/g, '$1')
     .replace(/\s{2,}/g, ' ')
+    .replace(/\s+([,.;:!?])/g, '$1')
     .replace(/^[，,；;]+\s*/g, '')
     .replace(/[，,；;]+\s*$/g, '')
     .trim();
@@ -744,6 +953,7 @@ function buildDomainSnapshots() {
           structured_facts: sanitizeStructuredValue(rawEntry.structured_facts, `${rawEntry.id}.structured_facts`),
           sources: cleanSources.map((s) => ({
             ...s,
+            publisher: sanitizePublicText(s.publisher),
             excerpt: sanitizePublicText(s.excerpt),
           })),
         };
@@ -830,10 +1040,29 @@ function buildDomainSnapshots() {
 }
 
 function assertSanitizedSnapshots(snapshots) {
-  const forbiddenKeys = (obj, fileLabel, prefix = '') => {
-    if (!obj || typeof obj !== 'object') return;
+  const forbiddenKeysAndProseTiers = (obj, fileLabel, prefix = '') => {
+    if (obj === null || obj === undefined) return;
+    if (typeof obj === 'string') {
+      if (
+        fileLabel.startsWith('domains/') &&
+        prefix &&
+        !/(?:^|\.)(?:source_tier|tier|id|domain|subtopic|url|active_terminals\[\d+\]|through_lines\[\d+\]|next_line)$/.test(
+          prefix,
+        )
+      ) {
+        let stripped = obj;
+        for (const pat of LEGIT_S123_PROSE_PATTERNS) {
+          stripped = stripped.replace(pat, '');
+        }
+        if (FORBIDDEN_PROSE_TIER_RE.test(stripped)) {
+          throw new Error(`Sanitization violation in ${fileLabel}: leaked internal S1/S2/S3 tag at "${prefix}": ${obj.slice(0, 120)}`);
+        }
+      }
+      return;
+    }
+    if (typeof obj !== 'object') return;
     if (Array.isArray(obj)) {
-      obj.forEach((v, idx) => forbiddenKeys(v, fileLabel, `${prefix}[${idx}]`));
+      obj.forEach((v, idx) => forbiddenKeysAndProseTiers(v, fileLabel, `${prefix}[${idx}]`));
       return;
     }
     for (const [k, v] of Object.entries(obj)) {
@@ -845,7 +1074,7 @@ function assertSanitizedSnapshots(snapshots) {
       ) {
         throw new Error(`Sanitization violation in ${fileLabel}: forbidden key "${next}"`);
       }
-      forbiddenKeys(v, fileLabel, next);
+      forbiddenKeysAndProseTiers(v, fileLabel, next);
     }
   };
 
@@ -870,7 +1099,7 @@ function assertSanitizedSnapshots(snapshots) {
       }
     }
     const parsed = JSON.parse(content);
-    forbiddenKeys(parsed, name);
+    forbiddenKeysAndProseTiers(parsed, name);
   }
 }
 

@@ -8,7 +8,7 @@
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `9d84607ec01d430e8fb6570e4b1afe1ba432741846b66b93a2398ec6d5b5a7c1`
+- **Domain SHA-256**: `b5a2b243adbc2d776325545216498c1dacb279f40ea53e2adebf4e9960aa425c`
 - **Entries**: 73 (6 packs · 69 official_fact · 4 community_experience · S1=69, S2=0, S3=4)
 - **Latest checked**: 2026-12-30
 

@@ -8,7 +8,7 @@
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `11616e20d7b60dce60a0591e625c5456e1b868548c5af9859f23909a0dc8b01e`
+- **Domain SHA-256**: `99901709a2b25261f39f00bee636f3d6682346482f22a74cc4e3d35d9e90b5b5`
 - **Entries**: 139 (9 packs · 131 official_fact · 8 community_experience · S1=121, S2=10, S3=8)
 - **Latest checked**: 2026-12-30
 
@@ -192,7 +192,7 @@
 - **Summary (ZH)**: 双流机场列天府机场公交专线夜间 5 号线经环球中心，双流往天府时段 00:00–05:00，约一小时一班。T1 到达层 6 号出口外南侧、T2 到达层 15 号出口外找站牌。
 - **Actionable steps**:
   - Check signs for night bus 5 and ask when the next bus leaves.
-  - Include waiting, road travel and bag recheck. If time is tight, check a direct ride or contact your airline.
+  - Include waiting, road travel and bag confirm. If time is tight, check a direct ride or contact your airline.
 - **Pitfalls / warnings**:
   - 不能用发车间隔估计车程，下一班不一定赶得上值机。
 - **Sources**:
@@ -809,7 +809,7 @@
 - **Summary (ZH)**: 2026 年 12 月 1 日至 2027 年 1 月 6 日，南门和宝杨两端高速船最后两班都列 15:30 和 16:15。冬季基础表中的 16:00 和 16:30 在这段时间不适用。
 - **Actionable steps**:
   - Check the actual sailing date against the temporary window.
-  - From 7 January recheck the winter schedule and later notices. Confirm the day’s operations before leaving for the pier.
+  - From 7 January confirm the winter schedule and later notices. Confirm the day’s operations before leaving for the pier.
 - **Pitfalls / warnings**:
   - 不是堡镇线或车客渡班表。冬至方案不能用于其他年份，也不证明当天开航。
 - **Sources**:
@@ -1017,7 +1017,7 @@
 - **Summary (ZH)**: 烟台港客运公司提示，芝罘区有烟台港客运站、同三客运站和烟台港客运北站三个出发点。大连侧要看具体航次显示的大连港或大连湾。蓬莱港往旅顺是另一条航线。
 - **Actionable steps**:
   - Check both terminal names on the sailing and save them in Chinese.
-  - Send the exact arrival port to your pickup and recheck both ends after a change. For Lüshun also check Penglai departures.
+  - Send the exact arrival port to your pickup and confirm both ends after a change. For Lüshun also check Penglai departures.
 - **Pitfalls / warnings**:
   - 不能从城市名推算到达港，也不能套到中铁轮渡。是否开行以所选日期实际售票为准。
 - **Sources**:

@@ -9,7 +9,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
   "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
-  "domain_sha256": "9d84607ec01d430e8fb6570e4b1afe1ba432741846b66b93a2398ec6d5b5a7c1",
+  "domain_sha256": "b5a2b243adbc2d776325545216498c1dacb279f40ea53e2adebf4e9960aa425c",
   "pack_count": 6,
   "entry_count": 73,
   "latest_checked_on": "2026-12-30",
@@ -52,7 +52,7 @@
           "社区个案受具体城市、医院及就诊时段影响较大，不同医院普通部与国际部的实际排队时长差异明显"
         ],
         "limitations": [
-          "本条目属于 S3 社区体验归纳，不可替代目标医院官方发布的服务条款、收费标准与排班信息"
+          "本条目属于社区体验归纳，不可替代目标医院官方发布的服务条款、收费标准与排班信息"
         ]
       },
       "actionable_steps_zh": [
@@ -70,7 +70,7 @@
         "此条目仅讨论就医行政动线与语言体验，不对任何医院的临床水平或诊疗方案作比较评价。"
       ],
       "structured_facts": {
-        "evidence_limitation": "S3 境外旅客公开社区分享，仅反映一般性行政与语言体验，非医院官方承诺",
+        "evidence_limitation": "境外旅客公开社区分享，仅反映一般性行政与语言体验，非医院官方承诺",
         "standard_public_opd_traits_reported": [
           "费用相对低、检验检查流转快",
           "院内人流密集、问诊节奏快、中文界面为主"
@@ -586,7 +586,7 @@
           "外籍人员就诊须持有效护照原件实名建卡"
         ],
         "limitations": [
-          "特约门诊的英文接待时段、具体挂号费及商保直付支持情况未在公开科室简介中列明，标记为 null，需预约前致电核实"
+          "特约门诊的英文接待时段、具体挂号费及商保直付支持情况未在公开科室简介中列明，请以官方最新公告为准，需预约前致电核实"
         ]
       },
       "actionable_steps_zh": [
@@ -660,7 +660,7 @@
           "华西医院另有温江分院、天府院区等分支，预约后务必核对就诊院区"
         ],
         "limitations": [
-          "官方公开咨询页未统一列出独立英文直拨分机、最新外币直付商保名单及各级别诊查费，标记为 null 需致电核实"
+          "官方公开咨询页未统一列出独立英文直拨分机、最新外币直付商保名单及各级别诊查费，请以官方最新公告为准"
         ]
       },
       "actionable_steps_zh": [
@@ -835,7 +835,7 @@
         ],
         "limitations": [
           "医院有大德路总院、二沙岛、大学城、芳村等多个院区，香港长者医疗券试点及主要特需服务须先核实所在院区",
-          "未核实独立纯英文专线号码及商业保险直付名录，标记为 null"
+          "未核实独立纯英文专线号码及商业保险直付名录，请以官方最新公告为准"
         ]
       },
       "actionable_steps_zh": [
@@ -915,7 +915,7 @@
           "持外国人永久居留身份证可通过“广州健康通”线上实名绑定；持普通护照首次就诊建议携带护照原件至人工窗口建档或通过医院官方微信核实"
         ],
         "limitations": [
-          "公开官方页面未明确列出独立国际医疗部英文直拨电话、特需挂号费及商保直付合作名录，以上字段标记为 null 待直接向院方核实"
+          "公开官方页面未明确列出独立国际医疗部英文直拨电话、特需挂号费及商保直付合作名录，请以官方最新公告为准"
         ]
       },
       "actionable_steps_zh": [
@@ -1508,7 +1508,7 @@
           "医院普通部病历默认中文，不可现场临时要求普通门诊医师手写完整英文翻译件"
         ],
         "limitations": [
-          "各医院英文报告出具工作日（通常数天至两周不等）、邮寄方式及加急费用标准不统一，具体数值标记为 null，须直接向目标院方核实"
+          "各医院英文报告出具工作日（通常数天至两周不等）、邮寄方式及加急费用标准不统一，请以官方最新公告为准，须直接向目标院方核实"
         ]
       },
       "actionable_steps_zh": [
@@ -2314,7 +2314,7 @@
       "summary_en": "Synthesizing practical advice from foreign-traveler communities (Reddit r/chinatravelhelp, Wikivoyage), preparing a simple pre-visit kit—original passport, dual payment backups, a bilingual administrative note card, and an installed translation app—greatly reduces friction at registration, triage, and cashier windows. Written notes are strictly for clear factual communication and do not substitute for professional clinical assessment.",
       "applicability": {
         "who": "中文能力有限、计划自行前往中国公立医院挂号或体检的外籍访客",
-        "when": "出发前往医院前 30 分钟打包检查（S3 社区实践经验）",
+        "when": "出发前往医院前 30 分钟打包检查（社区实践经验）",
         "conditions": [
           "确保手机具备中国境内可用的移动数据流量或医院 Wi-Fi 接入能力，以运行翻译软件、医院微信小程序与扫码支付"
         ],
@@ -2339,7 +2339,7 @@
         "本准备清单仅为行政与语言便利化社区经验，不构成任何临床医疗指导。"
       ],
       "structured_facts": {
-        "evidence_limitation": "S3 境外旅客社区实操经验归纳，非医院官方强制要求",
+        "evidence_limitation": "境外旅客社区实操经验归纳，非医院官方强制要求",
         "essential_admin_pack": [
           "有效护照原件",
           "商业/旅行保险卡与24小时救援电话",
@@ -2523,7 +2523,7 @@
           "化验/影像结果出具后，通常需要在原科室分诊台重新“二次报到（复诊扫码）”才能再次进入叫号队列"
         ],
         "limitations": [
-          "本条目为 S3 社区实操经验归纳；各院国际医疗部常由护士一站式代办部分环节，动线较普通门诊简化"
+          "本条目为社区实操经验归纳；各院国际医疗部常由护士一站式代办部分环节，动线较普通门诊简化"
         ]
       },
       "actionable_steps_zh": [
@@ -2543,7 +2543,7 @@
         "部分检验项目需等待数小时甚至次日出结果，如果当天无法回诊，务必问清分诊台关于“次日或三日内持报告免费/优惠复诊报到（回诊号）”的院内行政规则。"
       ],
       "structured_facts": {
-        "evidence_limitation": "S3 旅客社区通用动线总结，具体各院自助报到与复诊规则以院内公示为准",
+        "evidence_limitation": "旅客社区通用动线总结，具体各院自助报到与复诊规则以院内公示为准",
         "standard_outpatient_stages": [
           "建档与挂号（Registration）",
           "楼层分诊台报到（Triage Check-in）",
@@ -3364,13 +3364,13 @@
       "summary_en": "According to foreign-traveler community reports (Reddit r/travelchina, r/chinatravel), legitimate wellness leisure venues across major Chinese cities fall into four common formats: foot massage lounges (zuliao), dry clothed Tuina parlors, private-room oil spas, and sprawling 24-hour bath centers (xiyu) featuring pools, saunas, lounges, and buffets. Reputable venues operate openly in malls or bright main-street storefronts with public Dianping reviews and transparent vouchers. Note that staying overnight at a 24-hour bathhouse typically requires presenting your original passport for standard lodging-style registration.",
       "applicability": {
         "who": "希望安全、透明体验中国现代商业足浴、推拿及24小时综合洗浴文化的外籍自助旅客",
-        "when": "日间休闲或晚间在正规商业洗浴中心过夜/休息（S3 社区经验，非官方政策）",
+        "when": "日间休闲或晚间在正规商业洗浴中心过夜/休息（社区经验，非官方政策）",
         "conditions": [
           "前往24小时大型洗浴中心过夜（或部分午夜后入场时段）务必随身携带有效护照原件，以便前台办理公安联网实名登记",
           "通过大众点评等本地生活平台查看真实评价与明码团购价通常比到店直接看纸质门市价更透明且划算"
         ],
         "limitations": [
-          "本条目为 S3 社区实操经验归纳；部分中小型洗浴中心前台可能不熟悉外籍护照过夜录入系统，建议夜间过夜前提前电话或通过酒店礼宾确认接待能力"
+          "本条目为社区实操经验归纳；部分中小型洗浴中心前台可能不熟悉外籍护照过夜录入系统，建议夜间过夜前提前电话或通过酒店礼宾确认接待能力"
         ]
       },
       "actionable_steps_zh": [
@@ -3390,7 +3390,7 @@
         "部分综合洗浴中心内的搓澡、高端按摩或特色饮品按项目单独计入电子手牌消费，离场统一结账，消费前务必看清每个附加项目的单独标价。"
       ],
       "structured_facts": {
-        "evidence_limitation": "S3 旅客公开社区经验总结，具体门店规则及过夜登记要求以各场所现场规定为准",
+        "evidence_limitation": "旅客公开社区经验总结，具体门店规则及过夜登记要求以各场所现场规定为准",
         "common_legitimate_venue_types": [
           "足疗休闲店（Zuliao / Foot Spa）",
           "中式推拿保健馆（Tuina / Dry Clothed Massage）",

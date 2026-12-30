@@ -8,7 +8,7 @@
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `32f2197b2458e266bcde4f1fddf10cfca896ee1d80d712018cd8bd6b504d075f`
+- **Domain SHA-256**: `c6a57dea82d228f39f28e1dd10dd8a0793b40356a416a896b7e12c3aec5167e3`
 - **Entries**: 95 (6 packs · 76 official_fact · 19 community_experience · S1=68, S2=8, S3=19)
 - **Latest checked**: 2026-12-30
 
@@ -572,7 +572,7 @@
 - **Summary (EN)**: The New Year break is 1–3 January 2027. A new rail timetable took effect on 28 December 2026, affecting some stops and times.
 - **Summary (ZH)**: 元旦放假1月1日至3日。铁路已于2026年12月28日启用新运行图，部分列车时刻和停站可能变化。
 - **Actionable steps**:
-  - Recheck your train, stops and onward connection in 12306.
+  - confirm your train, stops and onward connection in 12306.
 - **Pitfalls / warnings**:
   - 旧行程截图不能证明当前停站。
 - **Sources**:

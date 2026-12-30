@@ -8,7 +8,7 @@
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `07629ca494abb5618e9b4fbf5d0de4077523785300874317b2515425046dac01`
+- **Domain SHA-256**: `08c508f22f88539a19e4c23567c059a01f3a2f3be89a1845387b70f80d332b62`
 - **Entries**: 93 (7 packs · 77 official_fact · 16 community_experience · S1=71, S2=6, S3=16)
 - **Latest checked**: 2026-12-30
 
@@ -840,7 +840,7 @@
 - **Summary (ZH)**: 外籍家长带娃游中国最容易踩坑的是“身高制”与“年龄制”并存的票务差异：高铁 12306、上海迪士尼和北京环球影城已全面实行**纯年龄制**（看护照出生日期，不论孩子多高）；而公立博物馆、熊猫基地与部分传统景区多实行**年龄与身高双轨就宽原则**（如 6岁以下或 1.3m 以下免票，中国科技馆宽至 8岁或 1.3m 以下）。此外，几乎所有实名制场馆即使对幼童免票，也要求**提前预约 0 元票并随身携带孩子本人的实体护照原件**。
 - **Actionable steps**:
   - Reference key official tiers: China Railway 12306 (<6 free lap-child must be declared, 6–13 discount, 14+ adult); Shanghai Disney & Universal Beijing (<3 free, 3–11 child ticket); Chengdu Panda Base/Valley & Shanghai Natural History/Astronomy (<=6 yrs or <=1.3m free); Beijing CSTM Main Hall (<=8 yrs or <=1.3m free); Chimelong (<1.0m or <3 free, 1.0–1.5m or 3–11 child, transitioning to age verification from Jan 4, 2027).
-  - Remember 'Free != No Reservation': Shanghai Natural History Museum, Shanghai Astronomy Museum, Beijing CSTM, and Shanghai Disney still require advance 0-RMB passport registration for free toddlers.
+  - Remember 'Free!= No Reservation': Shanghai Natural History Museum, Shanghai Astronomy Museum, Beijing CSTM, and Shanghai Disney still require advance 0-RMB passport registration for free toddlers.
   - Benefit for tall young kids: at age-based or 'age OR height' venues, showing your child's passport birthdate guarantees the age-eligible tier even if they exceed the Chinese height bar.
   - Keep every family member's physical passport in your daypack every day—never leave kids' passports in the hotel safe.
 - **Pitfalls / warnings**:

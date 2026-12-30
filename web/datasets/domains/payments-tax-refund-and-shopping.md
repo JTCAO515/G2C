@@ -8,7 +8,7 @@
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `f8e581c234e90fe7f4bef560dde4d544116fcb09e4c6279bee40ed8cf14721bc`
+- **Domain SHA-256**: `80504f478750f7491a79550af510d8c318c97436e844a334e1fedb78a0309a23`
 - **Entries**: 134 (9 packs · 130 official_fact · 4 community_experience · S1=129, S2=1, S3=4)
 - **Latest checked**: 2026-12-30
 
@@ -830,7 +830,7 @@
 - **Summary (ZH)**: 一笔 Completed、另一笔 Pending，只有前者已到商家。若两笔都已完成，先请商家退多收的那笔。Wise 不能受理仍在等待处理的交易争议。
 - **Actionable steps**:
   - Open each entry in Home. With one completed and others still pending after seven days, ask the shop to cancel the extra authorizations.
-  - If multiple entries completed and the shop has not resolved it, keep the receipt and correspondence. In Activity open the extra completed payment and choose ? → I want a refund → Report this transaction.
+  - If multiple entries completed and the shop has not resolved it, keep the receipt and correspondence. In Activity open the extra completed payment and choose? → I want a refund → Report this transaction.
 - **Pitfalls / warnings**:
   - 不适用本人完全不认识的交易。申请争议不保证退款，不能把待处理金额当作已重复入账。
 - **Sources**:

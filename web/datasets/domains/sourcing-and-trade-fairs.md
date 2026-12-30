@@ -8,7 +8,7 @@
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `c0dbc85e1867627c9b553f22cf60dd29ba40d95a22da0027827e862191a6703b`
+- **Domain SHA-256**: `4f79f3e42d9053221e851d063e52454178ff210dc1b00bac71cdd9f6e0954ac0`
 - **Entries**: 71 (6 packs · 64 official_fact · 7 community_experience · S1=61, S2=3, S3=7)
 - **Latest checked**: 2026-12-30
 
@@ -381,7 +381,7 @@
   - Prepare for 20,000–25,000 steps per day: wear broken-in sneakers, carry a small rolling cabin case for physical samples, and photograph booth numbers next to business cards/QR codes instead of collecting kilos of paper catalogs.
 - **Pitfalls / warnings**:
   - 社区实测提醒：非官方实测反馈，晚间17:00–19:00展馆周边叫车排队常超40–60分钟，可先乘地铁8号线坐出2–3站到客村/磨碟沙外围再打车或就餐。
-  - 本条为海外社区经验（S3），酒店价格波动幅度与具体班车政策不具官方保证。
+  - 本条为海外社区经验，酒店价格波动幅度与具体班车政策不具官方保证。
 - **Sources**:
   - [S3] Reddit r/GuangzhouGuide（社区实战经验）: https://www.reddit.com/r/GuangzhouGuide/comments/1tafofi/canton_fair_firsttime_visitor_guide_where_to_stay/
   - [S3] Reddit r/chinatravel（社区实战经验）: https://www.reddit.com/r/chinatravel/comments/1xbkhxe/china_tips_for_a_very_lastminute_canton_fair_visit/
@@ -867,7 +867,7 @@
   - Record exact booth numbers, Chinese legal company names, material/component specs, packaging counts, and delivery dates on formal receipts and recap them in writing via WeChat rather than relying on verbal assurances.
 - **Pitfalls / warnings**:
   - 切勿一味压榨超出合理成本底线的极端低价——社区普遍反馈，当买家强行把单价压到低于材料成本时，部分不良商家往往通过偷偷减料、降克重或换次级电芯来保利润。
-  - 本条目为社区经验总结（S3），遇涉嫌消费欺诈或违法违规行为应及时保留收据与付款凭证并向市场管理方或12315举报。
+  - 本条目为社区经验总结，遇涉嫌消费欺诈或违法违规行为应及时保留收据与付款凭证并向市场管理方或12315举报。
 - **Sources**:
   - [S3] Reddit r/shenzhen（社区真实经历）: https://www.reddit.com/r/shenzhen/comments/1w0l1cq/is_this_normal_in_huaqiangbei_or_was_it_a_scam/
   - [S3] Reddit r/dropship（社区采购经验）: https://www.reddit.com/r/dropship/comments/1mulcw2/heres_how_i_verify_if_a_supplier_from_china_is/
@@ -964,7 +964,7 @@
   - Prohibit unauthorized subcontracting in writing and continue periodic PSI checks on repeat orders—quality fade commonly strikes on the 2nd or 3rd production run.
 - **Pitfalls / warnings**:
   - 切勿接受工厂以“我们帮你补贴一半模具费”为诱饵放弃模具独家所有权——这类“共享补贴模具”事后几乎必然被工厂用于向你的竞争对手低价供货。
-  - 本条目为社区实操经验总结（S3），关键模具与核心知识产权合同建议由专业中国涉外律师审校。
+  - 本条目为社区实操经验总结，关键模具与核心知识产权合同建议由专业中国涉外律师审校。
 - **Sources**:
   - [S3] Reddit r/guangzhou（社区采购实战讨论）: https://www.reddit.com/r/guangzhou/comments/1vmktgq/first_time_at_canton_fair_phase_1_oct_1518/
   - [S3] Reddit r/FulfillmentByAmazon（社区制造防坑经验）: https://www.reddit.com/r/FulfillmentByAmazon/comments/1qxwcj6/sourcing_in_china_honest_advice_and_local/
@@ -980,7 +980,7 @@
   - Have suppliers write core unit prices, MOQs, lead times, and specs directly onto quotation sheets, calculators, or shared WeChat threads so critical numbers are never filtered solely through verbal translation.
 - **Pitfalls / warnings**:
   - 如果发现你的翻译或带路司机在进厂前频频单独给某家工厂打电话、急于否定你自己提前预约好的工厂并极力推荐“自己熟人开的更好工厂”，属于高度疑似吃回扣信号，务必保持警惕并坚持按原计划独立比价。
-  - 本条目为海外社区经验（S3），涉及任何商业代理佣金安排均应以书面合同明示并如实入账，严守中外反商业贿赂法律。
+  - 本条目为海外社区经验，涉及任何商业代理佣金安排均应以书面合同明示并如实入账，严守中外反商业贿赂法律。
 - **Sources**:
   - [S3] Reddit r/FulfillmentByAmazon（社区翻译防坑经验）: https://www.reddit.com/r/FulfillmentByAmazon/comments/1tjtnt6/where_to_find_a_chinese_negotiatortranslator_to/
   - [S3] Reddit r/Business_China（社区采购模式探讨）: https://www.reddit.com/r/Business_China/comments/1uilmxx/sourcing_from_china_as_a_small_business_is_a_35/

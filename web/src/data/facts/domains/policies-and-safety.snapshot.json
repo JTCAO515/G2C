@@ -9,7 +9,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
   "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
-  "domain_sha256": "50e13f9c33302528137ef967604e15a4452511e942be9ebeb1d79891dfc936a5",
+  "domain_sha256": "c16f8e9b685d86ff5775b1c280abccf45bd682880072270faf77ff31254455c4",
   "pack_count": 6,
   "entry_count": 104,
   "latest_checked_on": "2026-12-30",
@@ -2998,7 +2998,7 @@
           "仅作行前装备决策参考，所有中国境内航班安检均应按强制 3C 标准准备"
         ],
         "limitations": [
-          "S3 社区经验；机场和火车站现场安检口政策可能随时收紧，切勿拿昂贵海外充电宝去赌国内机场安检放行"
+          "社区经验；机场和火车站现场安检口政策可能随时收紧，切勿拿昂贵海外充电宝去赌国内机场安检放行"
         ]
       },
       "actionable_steps_zh": [
@@ -3128,7 +3128,7 @@
           "仅反映用户实操困难与避坑建议，具体法定要求以《无人驾驶航空器飞行管理暂行条例》及 UOM 官网为准"
         ],
         "limitations": [
-          "S3 社区经验，UOM 平台对境外手机号或英文界面的支持情况可能随版本更新改变，行前请以官网实测为准"
+          "社区经验，UOM 平台对境外手机号或英文界面的支持情况可能随版本更新改变，行前请以官网实测为准"
         ]
       },
       "actionable_steps_zh": [
@@ -3182,7 +3182,7 @@
           "仅反映旅客现场操作经验与排队规律，具体口岸柜台位置与开放时间以机场当日公告为准"
         ],
         "limitations": [
-          "S3 社区经验，不同机场航站楼（如 PVG T1 vs T2）的自助机普及度与退税转账选项差异明显，深夜红眼航班时段部分人工退税柜台可能排队慢或仅支持自助/转账"
+          "社区经验，不同机场航站楼（如 PVG T1 vs T2）的自助机普及度与退税转账选项差异明显，深夜红眼航班时段部分人工退税柜台可能排队慢或仅支持自助/转账"
         ]
       },
       "actionable_steps_zh": [
@@ -3739,7 +3739,7 @@
           "仅属社区个人应急防灾经验，具体报案与补证程序仍须严格遵守中国公安与驻华使领馆官方要求"
         ],
         "limitations": [
-          "S3 社区经验；如果手机设置了境外短信双重验证（2FA），丢手机后登录云端账号可能受阻，因此纸质备份卡尤为关键"
+          "社区经验；如果手机设置了境外短信双重验证（2FA），丢手机后登录云端账号可能受阻，因此纸质备份卡尤为关键"
         ]
       },
       "actionable_steps_zh": [
@@ -4524,7 +4524,7 @@
           "仅涉及就医行政、语言与保险单据经验，不构成任何临床或医疗建议"
         ],
         "limitations": [
-          "S3 社区经验；各海外保险公司对英文翻译公证、预先授权（pre-authorization）及住院报备的要求各异，就医前应先拨打保单上的 24 小时全球救援电话"
+          "社区经验；各海外保险公司对英文翻译公证、预先授权（pre-authorization）及住院报备的要求各异，就医前应先拨打保单上的 24 小时全球救援电话"
         ]
       },
       "actionable_steps_zh": [
@@ -5381,7 +5381,7 @@
           "仅作排障参考，最终姓名录入标准以 12306 系统实时校验提示及车站窗口为准"
         ],
         "limitations": [
-          "S3 社区经验；部分旅客反馈省略中间名也能过人工闸机，但为避免与航司/高安全核验冲突，仍建议尽量与护照 MRZ 保持一致"
+          "社区经验；部分旅客反馈省略中间名也能过人工闸机，但为避免与航司/高安全核验冲突，仍建议尽量与护照 MRZ 保持一致"
         ]
       },
       "actionable_steps_zh": [
@@ -5447,7 +5447,7 @@
           "仅反映旅客主观权衡经验；具体第三方服务费与退改附加政策以平台实时页面为准"
         ],
         "limitations": [
-          "S3 社区经验；高频多程旅客（如行程 6–10 段高铁）通过代理每票付服务费累计成本较高，且热门时段第三方“抢票预约”并非 100% 保证出票"
+          "社区经验；高频多程旅客（如行程 6–10 段高铁）通过代理每票付服务费累计成本较高，且热门时段第三方“抢票预约”并非 100% 保证出票"
         ]
       },
       "actionable_steps_zh": [
@@ -5513,7 +5513,7 @@
           "仅属旅客现场提效经验，服从现场车站工作人员引导与安全规范"
         ],
         "limitations": [
-          "S3 社区经验，不同车站闸机新旧型号与站台标线样式略有差异"
+          "社区经验，不同车站闸机新旧型号与站台标线样式略有差异"
         ]
       },
       "actionable_steps_zh": [
@@ -5919,7 +5919,7 @@
           "必须携带纸质打印版离境客票行程单与官方英文政策说明"
         ],
         "limitations": [
-          "属于 S3 社区用户实操经验，不同航司与不同机场地勤核验尺度差异大，不能保证 100% 免审通过",
+          "属于社区用户实操经验，不同航司与不同机场地勤核验尺度差异大，不能保证 100% 免审通过",
           "通过澳门或船运/铁路口岸离境时，务必事先核对具体口岸（如横琴、拱北、蛇口等）是否列入当前 65 口岸表，切勿盲目复制旧帖路线"
         ]
       },
@@ -6412,7 +6412,7 @@
         "起飞值机时明确告知航司地勤适用“China 240-hour Visa-Free Transit (TWOV)”，抵华后前往机场/口岸“24/240小时临时入境许可办理专区”提交申请。"
       ],
       "actionable_steps_en": [
-        "Confirm your nationality is on the latest NIA 57-country list and your route satisfies Origin Country/Region != Next Destination Country/Region.",
+        "Confirm your nationality is on the latest NIA 57-country list and your route satisfies Origin Country/Region!= Next Destination Country/Region.",
         "Book a confirmed onward ticket departing within 240 hours (counted from 00:00 the day after arrival) and print an English itinerary showing ticket number, dates, and airport/port codes.",
         "Inform the airline check-in agent you are using China's 240-hour TWOV policy; on arrival, proceed to the port's Temporary Entry Permit counter before regular immigration."
       ],
@@ -6572,12 +6572,12 @@
         ]
       },
       "actionable_steps_zh": [
-        "订票前先画出跨中国内地边境的紧邻三点链条：`境外上一段(A) -> 中国内地(CN) -> 境外下一段(B)`，严格确认 `A != B`。",
+        "订票前先画出跨中国内地边境的紧邻三点链条：`境外上一段(A) -> 中国内地(CN) -> 境外下一段(B)`，严格确认 `A!= B`。",
         "特别排查含港澳中转的复杂联程票：切忌出现 `HKG -> 内地 -> HKG`；若需经港澳回美/欧，可改为 `US -> 内地 -> HKG -> US` 或 `HKG -> 内地 -> 澳门 -> HKG`。",
         "确保离境段的客票为已出票且确定日期与座位的客票，不要依赖抵达后再买离境票。"
       ],
       "actionable_steps_en": [
-        "Before paying for flights, write down the immediate cross-border triad: Immediate Prior Country/Region (A) -> Mainland China (CN) -> Immediate Next Country/Region (B), and confirm A != B.",
+        "Before paying for flights, write down the immediate cross-border triad: Immediate Prior Country/Region (A) -> Mainland China (CN) -> Immediate Next Country/Region (B), and confirm A!= B.",
         "Audit itineraries involving Hong Kong or Macao carefully: avoid HKG -> Mainland -> HKG; instead structure as US -> Mainland -> HKG -> US or HKG -> Mainland -> Macao -> HKG.",
         "Hold a fully ticketed, date-and-seat-confirmed onward ticket out of mainland China before arriving at your departure check-in counter."
       ],
@@ -6586,7 +6586,7 @@
         "即便在同一城市转机，若去程与回程均为同一境外国家/地区（如首尔往返北京），无签证时绝对无法使用 240h 过境免签。"
       ],
       "structured_facts": {
-        "valid_pattern": "A -> Mainland China -> B (where A != B)",
+        "valid_pattern": "A -> Mainland China -> B (where A!= B)",
         "invalid_pattern": "A -> Mainland China -> A (strictly ineligible)",
         "hk_macao_taiwan_treated_as_separate_regions": true,
         "valid_examples": [

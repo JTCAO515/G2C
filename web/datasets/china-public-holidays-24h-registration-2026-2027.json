@@ -446,7 +446,7 @@
         "在12306重新核对车次、停站和接驳时间。"
       ],
       "actionable_steps_en": [
-        "Recheck your train, stops and onward connection in 12306."
+        "confirm your train, stops and onward connection in 12306."
       ],
       "pitfalls_or_warnings": [
         "旧行程截图不能证明当前停站。"

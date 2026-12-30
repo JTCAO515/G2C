@@ -9,7 +9,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
   "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
-  "domain_sha256": "32f2197b2458e266bcde4f1fddf10cfca896ee1d80d712018cd8bd6b504d075f",
+  "domain_sha256": "c6a57dea82d228f39f28e1dd10dd8a0793b40356a416a896b7e12c3aec5167e3",
   "pack_count": 6,
   "entry_count": 95,
   "latest_checked_on": "2026-12-30",
@@ -3024,7 +3024,7 @@
         "在12306重新核对车次、停站和接驳时间。"
       ],
       "actionable_steps_en": [
-        "Recheck your train, stops and onward connection in 12306."
+        "confirm your train, stops and onward connection in 12306."
       ],
       "pitfalls_or_warnings": [
         "旧行程截图不能证明当前停站。"

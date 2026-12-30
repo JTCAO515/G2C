@@ -8,7 +8,7 @@
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `87d00be9a6d6b6e4002f35bf7463441b0cf3c78aa69496b25b27fa7a7f943b42`
+- **Domain SHA-256**: `607c05c32c14f4a3042f4764f9bdc65133be6cf2fb66037da417e7ce86031f1c`
 - **Entries**: 60 (5 packs · 54 official_fact · 6 community_experience · S1=51, S2=3, S3=6)
 - **Latest checked**: 2026-12-29
 
@@ -204,8 +204,8 @@
   - [S1] 广州市人民政府官网: https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10801760.html
   - [S1] 广州市人民政府官网: https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10798042.html
   - [S1] 粤港澳大湾区门户网（广东省政府官方）: https://www.cnbayarea.org.cn/homepage/ttdt/content/post_1309068.html
-  - [S2] 南方网（广东省官媒，S2）: https://news.southcn.com/node_d584463ce4/8d8390b39b.shtml
-  - [S2] 中国东方航空官方公告（S2）: https://global.ceair.com/global/static/Announcement/AnnouncementMessage/chinaeasternnewstest/202511/t20251103_29188.html
+  - [S2] 南方网（广东省官媒）: https://news.southcn.com/node_d584463ce4/8d8390b39b.shtml
+  - [S2] 中国东方航空官方公告: https://global.ceair.com/global/static/Announcement/AnnouncementMessage/chinaeasternnewstest/202511/t20251103_29188.html
 
 ### Chongqing Jiangbei International Airport (CKG T3A/T3B): April 2025 T3B Satellite Opening, Nov 2025 24h Direct Transit, and Rail Line 10 (重庆江北国际机场（CKG T3A/T3B）：2025年4月T3B卫星厅投运、11月新增24h直接过境与10号线末班车)
 - **ID**: `transit240h.airport.ckg-jiangbei-t3a-t3b-and-24h-direct` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -220,9 +220,9 @@
   - 切勿在网约车App中误选“T3B航站楼”为出发落客点——T3B无值机与安检柜台，必须选择T3A出发层！
   - 2025年11月前的旧版攻略常称重庆不能走24小时免边检直转，该政策已于2025年11月5日正式落地。
 - **Sources**:
-  - [S2] 新京报（权威媒体，S2）: https://m.bjnews.com.cn/detail/1744273725129560.html
-  - [S2] 华龙网（重庆官方重点新闻网，S2）: https://www.cqnews.net/1/detail/1435686906140643328/web/content_1435686906140643328.html
-  - [S2] 华龙网（重庆官方重点新闻网，S2）: https://www.cqnews.net/1/detail/1332309289550053376/app/content_1332309289550053376.html
+  - [S2] 新京报（权威媒体）: https://m.bjnews.com.cn/detail/1744273725129560.html
+  - [S2] 华龙网（重庆官方重点新闻网）: https://www.cqnews.net/1/detail/1435686906140643328/web/content_1435686906140643328.html
+  - [S2] 华龙网（重庆官方重点新闻网）: https://www.cqnews.net/1/detail/1332309289550053376/app/content_1332309289550053376.html
   - [S1] Beijing Municipal Government Official Portal: https://english.beijing.gov.cn/latest/news/202511/t20251105_4259688.html
 
 ### [Community Experience] Real-World Timing Trade-offs for Beijing (PEK <-> PKX) and Shanghai (PVG <-> SHA) Dual-Airport & Overnight Layovers (【社区实操】北京（PEK<->PKX）与上海（PVG<->SHA）深夜跨场中转与短时进城真实耗时权衡)
@@ -235,7 +235,7 @@
   - [Community Tip] For a PVG layover dash into downtown Shanghai, aim for at least a 7–8 hour window during rail operating hours; after 21:30, resting airside or at an airport hotel is usually more reliable than rushing downtown.
   - [Community Tip] Decide before clearing transfer security whether you want to enter China — once inside certain airside departure concourses, reversing back out to immigration requires staff escort and causes delays.
 - **Pitfalls / warnings**:
-  - 本条目为社区实操经验（S3），非机场或边检官方承诺；最终是否签发临时入境许可由口岸边检机关现场裁量。
+  - 本条目为社区实操经验，非机场或边检官方承诺；最终是否签发临时入境许可由口岸边检机关现场裁量。
   - 短时转机（如4-5小时）强行申办出关进城，不仅可能因排队时间不足被边检婉拒，且极易因返程堵车错过下一程国际航班。
 - **Sources**:
   - [S3] Reddit r/chinatravel (Community Discussion): https://www.reddit.com/r/chinatravel/comments/1qn25df/late_night_transfer_between_pek_and_pkx/
@@ -311,7 +311,7 @@
 - **Sources**:
   - [S1] 上海市人民政府官网: https://www.shanghai.gov.cn/nw4411/20250630/335be4b7aa0949b1a3f3e6585c973648.html
   - [S1] 上海市浦东新区人民政府网: https://www.pudong.gov.cn/rmt_pdxw/20250701/809823.html
-  - [S2] 中国日报上海频道（S2）: https://sh.chinadaily.com.cn/a/201909/09/WS5d75f9bea31099ab995dece9.html
+  - [S2] 中国日报上海频道: https://sh.chinadaily.com.cn/a/201909/09/WS5d75f9bea31099ab995dece9.html
   - [S1] 国家移民管理局官网（NIA）: https://www.nia.gov.cn/n794014/n794021/c1624329/content.html
 
 ### Shanghai Hongqiao International Airport (SHA T1/T2) and the 40-Minute Shanghai Airport Link Line to Pudong (PVG) (上海虹桥国际机场（SHA T1/T2）与市域机场线（40分钟直达浦东PVG）转机实操)
@@ -328,7 +328,7 @@
   - 使用市域机场线衔接PVG<->SHA航班时，仍须叠加边检、取行李、T1<->T2接驳及值机截载时间，两场转机建议最少预留4.5-5小时。
 - **Sources**:
   - [S1] 上海虹桥国际中央商务区管委会官网: https://www.shhqcbd.gov.cn/ywdt/mtjj/627749048553541.html
-  - [S2] 解放日报·上观新闻（S2）: https://www.jfdaily.com/news/detail?id=836631
+  - [S2] 解放日报·上观新闻: https://www.jfdaily.com/news/detail?id=836631
   - [S1] 上海市虹口区人民政府网: https://www.shhk.gov.cn/xwzx/002008/002008040/20231016/725e358d-dda2-4d5b-ab3f-03d5469e4c84.html
   - [S1] 国家移民管理局官网（NIA）: https://www.nia.gov.cn/n741440/n741577/c1731205/content.html
 
@@ -366,8 +366,8 @@
 - **Sources**:
   - [S1] 国家移民管理局官网（NIA）: https://www.nia.gov.cn/n794014/n794021/c1624329/content.html
   - [S1] 国家移民管理局官网（NIA）: https://www.nia.gov.cn/n897453/c1688948/content.html
-  - [S2] 四川在线（省级官媒，S2）: https://sichuan.scol.com.cn/ggxw/202401/82445642.html
-  - [S2] 四川在线（省级官媒，S2）: https://sichuan.scol.com.cn/ggxw/202306/58923263.html
+  - [S2] 四川在线（省级官媒）: https://sichuan.scol.com.cn/ggxw/202401/82445642.html
+  - [S2] 四川在线（省级官媒）: https://sichuan.scol.com.cn/ggxw/202306/58923263.html
 
 ### Xi'an Xianyang International Airport (XIY T5) 2025–2026 Hub Guide: All International Flights in T5, One-Stop Inspection, and Direct GTC Metro (西安咸阳国际机场（XIY T5）2025-2026新格局：全部国际航班已迁入T5、一次过检与140米换地铁)
 - **ID**: `transit240h.airport.xiy-xianyang-t5-international-hub-2025` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -383,8 +383,8 @@
   - 过时地图与旧攻略仍标注“西安国际航班在T3”，自2025年2月20日起已全部迁入T5，走错航站楼将导致严重误机风险。
   - T5体量超过原T1+T2+T3之和，内部步行距离长，建议国际出发至少提前3小时抵达T5。
 - **Sources**:
-  - [S2] 中新网陕西（官方通讯社，S2）: https://www.shx.chinanews.com.cn/news/2025/0221/103950.html
-  - [S2] 中国南方航空官方专题（S2）: https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=xiytet
+  - [S2] 中新网陕西（官方通讯社）: https://www.shx.chinanews.com.cn/news/2025/0221/103950.html
+  - [S2] 中国南方航空官方专题: https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=xiytet
   - [S1] 国家移民管理局官网（NIA）: https://www.nia.gov.cn/n794014/n794021/c1624329/content.html
   - [S1] 国家移民管理局官网（NIA）: https://www.nia.gov.cn/n897453/c1688948/content.html
 
@@ -402,10 +402,10 @@
   - 极其紧急：2027年1月21日零时厦门高崎机场将永久停止民用运输！任何基于高崎岛内15分钟进城距离规划的2027年1月21日后转机行程都将严重偏误。
   - 昆明地铁6号线“机场前站”并非航站楼站，外籍旅客极易因英文名相似而提前一站下车延误值机。
 - **Sources**:
-  - [S2] 联合早报（引述厦门翔业集团公告，S2）: https://www.zaobao.com.sg/news/china/story20261212-10144145
-  - [S2] 中央社（引述厦门翔业集团公告，S2）: https://www.cna.com.tw/news/acn/202612120032.aspx
+  - [S2] 联合早报（引述厦门翔业集团公告）: https://www.zaobao.com.sg/news/china/story20261212-10144145
+  - [S2] 中央社（引述厦门翔业集团公告）: https://www.cna.com.tw/news/acn/202612120032.aspx
   - [S1] 福建省人民政府官网: https://fj.gov.cn/xwdt/mszx/202412/t20241218_6593320.htm
-  - [S1] 中国一带一路网（国家信息中心主办，S1）: https://www.yidaiyilu.gov.cn/p/0U87QH70.html
+  - [S1] 中国一带一路网（国家信息中心主办）: https://www.yidaiyilu.gov.cn/p/0U87QH70.html
   - [S1] Beijing Municipal Government Official Portal: https://english.beijing.gov.cn/latest/news/202511/t20251105_4259688.html
 
 ### China–Kazakhstan Borders (Horgos & Alashankou): 30-Day Mutual Visa-Free, Highway Schedule Rules, and No-240h Warning for Xinjiang (中哈陆路口岸（霍尔果斯、阿拉山口）：30天互免签证、公路周日闭关规律与新疆无240h提示)
@@ -455,8 +455,8 @@
   - 切勿按历史旧攻略寻找“北京直达莫斯科K3次”——2026年11月25日复开后车次已改为V3/4次且终点调整为贝加尔湖畔的伊尔库茨克！
   - 二连浩特不在240小时过境免签口岸清单内：持有美国护照等非中国30天免签护照的西伯利亚铁路玩家，不可指望在二连浩特办240h入华，必须提前办好中国签证。
 - **Sources**:
-  - [S2] 联合新闻网经济日报（引述中蒙俄铁路重启通报，S2）: https://money.udn.com/money/story/5603/9907099
-  - [S2] 新华丝路网（新华社主办，S2）: https://www.imsilkroad.com/news/p/519689.html
+  - [S2] 联合新闻网经济日报（引述中蒙俄铁路重启通报）: https://money.udn.com/money/story/5603/9907099
+  - [S2] 新华丝路网（新华社主办）: https://www.imsilkroad.com/news/p/519689.html
   - [S1] National Immigration Administration (English Portal): https://en.nia.gov.cn/n147418/n147463/c243290/content.html
 
 ### China–Vietnam International Passenger Train (Resumed May 25, 2025): Nanning–Hanoi T8701/MR2 & Dong Dang No-eVisa Warning (中越国际旅客列车（2025年5月25日恢复开行）：南宁—河内T8701/MR2时刻与同登站不办越南电子签预警)
@@ -472,8 +472,8 @@
   - 双重签证雷区：① 越南同登站不认越南e-visa；② 中国凭祥铁路口岸不支持240小时过境免签！任一侧准备失误都会在午夜边境被拒载或遣返。
   - 2025年5月前的旧网帖称中越火车仍停运，该线已于2025年5月25日全面复通。
 - **Sources**:
-  - [S2] 新华网（官方通讯社，S2）: https://www.news.cn/world/20250525/219b92f6ebe8481885a95fddacb77d04/c.html
-  - [S2] 京报网（北京日报客户端，引述铁路部门公告，S2）: https://xinwen.bjd.com.cn/content/s68307daee4b0ec1c3d977766.html
+  - [S2] 新华网（官方通讯社）: https://www.news.cn/world/20250525/219b92f6ebe8481885a95fddacb77d04/c.html
+  - [S2] 京报网（北京日报客户端，引述铁路部门公告）: https://xinwen.bjd.com.cn/content/s68307daee4b0ec1c3d977766.html
   - [S1] 国家移民管理局官网（NIA）: https://www.nia.gov.cn/n741440/n741577/c1731205/content.html
 
 ### China–Vietnam Land Borders (Hekou & Pingxiang Youyiguan): Operating Hours, Visa Rules, and Non-240h Boundary (中越陆路口岸（云南河口、广西凭祥友谊关）外籍旅客通关核实要点与非240h边界)
@@ -522,7 +522,7 @@
   - 勿将满洲里口岸与240小时过境免签挂钩——内蒙古全境不在240h适用范围内。
   - 满洲里冬季严寒可达零下30℃以下，公路跨境巴士如遇暴雪或排长队易大面积延误，务必预留充足中转余量。
 - **Sources**:
-  - [S2] 中国蓝新闻（浙江广电官方客户端，S2）: https://www.cztv.com/newsDetail/857675
+  - [S2] 中国蓝新闻（浙江广电官方客户端）: https://www.cztv.com/newsDetail/857675
   - [S1] National Immigration Administration (English Portal): https://en.nia.gov.cn/n147418/n147463/c243290/content.html
   - [S1] 国家移民管理局官网（NIA）: https://www.nia.gov.cn/n741440/n741577/c1731205/content.html
 
@@ -559,8 +559,8 @@
   - [S1] 香港国际机场官网（机管局）: https://www.hongkongairport.com/sc/transport/mainland-connection/ferry-transfer.page
   - [S1] 粤港澳大湾区门户网（广东省政府官方）: https://www.cnbayarea.org.cn/news/focus/content/post_1252597.html
   - [S1] National Immigration Administration (English Portal): https://en.nia.gov.cn/n147413/c187308/content.html
-  - [S2] 东莞市台湾同胞投资企业协会（引述虎门港澳客运码头官方指引，S2）: https://www.dgtba.org/list_20/1142.html
-  - [S2] 国泰航空官网（S2）: https://www.cathaypacific.com/cx/zh_TW/inspiration/travel/how-to-get-to-humen-ferry-terminal-from-hong-kong-airport.html
+  - [S2] 东莞市台湾同胞投资企业协会（引述虎门港澳客运码头官方指引）: https://www.dgtba.org/list_20/1142.html
+  - [S2] 国泰航空官网: https://www.cathaypacific.com/cx/zh_TW/inspiration/travel/how-to-get-to-humen-ferry-terminal-from-hong-kong-airport.html
 
 ### [Community Experience] Greater Bay Area Multi-Border 240h TWOV & SkyPier Routing Pitfalls (【社区实操】港澳+大湾区多口岸串联240h过境与海空联运高频翻车避坑清单)
 - **ID**: `transit240h.gba.hk-macau-transit-routing-pitfalls` · **Evidence**: `community_experience` (`S3`) · **Checked**: 2026-12-29 · **Expires**: 2027-04-28
@@ -572,7 +572,7 @@
   - [Community Tip] When entering via West Kowloon HSR on 240h TWOV with plans to exit into Macao, carry a pre-booked dated/seated onward ticket (such as a cross-border ferry/coach ticket or flight out of China) so Mainland immigration at B3 can verify confirmed onward travel.
   - [Community Tip] For HKIA SkyPier transfers, follow 'Transit / Ferries to Mainland (E2)' signs strictly and never enter the 'Hong Kong Arrivals' immigration hall.
 - **Pitfalls / warnings**:
-  - 本条目为社区实操经验总结（S3），非官方政策承诺；若对“陆路赴澳门口岸车票能否作为240h联程客票凭证”存疑，最零风险做法是提前致电NIA 12367热线或持有确定航班号/船班号的离境客票。
+  - 本条目为社区实操经验总结，非官方政策承诺；若对“陆路赴澳门口岸车票能否作为240h联程客票凭证”存疑，最零风险做法是提前致电NIA 12367热线或持有确定航班号/船班号的离境客票。
   - 切勿在西九龙、港珠澳大桥或横琴口岸临场才打开手机订离境票，边检现场信号与出票延迟极易导致误车或审查受阻。
 - **Sources**:
   - [S3] Reddit r/Chinavisa (Community Discussion): https://www.reddit.com/r/Chinavisa/comments/1mi0or4/can_i_use_chinas_240hour_visafree_transit_with/
@@ -638,7 +638,7 @@
 - **Summary (ZH)**: 港珠澳大桥穿梭巴士（金巴）24小时全天候开行“港珠线”与“港澳线”，日间（06:00-23:59）繁忙5分钟一班、非繁忙10-15分钟一班，夜间（00:00-05:59）15-30分钟一班。票价统一：港澳出发日间HK$/MOP 65、夜间70；珠海出发日间CNY 58、夜间63（珠海口岸支持Visa/Mastercard、银联、微信/支付宝及现金）。尤为关键的是，港珠澳大桥口岸已于2025年11月5日正式纳入240小时过境免签65个适用口岸！
 - **Actionable steps**:
   - Prepare accepted payment methods: HK Port takes Octopus, WeChat Pay, Alipay, UnionPay, POS cards, and HKD cash; Zhuhai Port accepts Visa/Mastercard, UnionPay, WeChat Pay, Alipay, and CNY cash.
-  - Leverage HZMB Port's 240h TWOV status (since Nov 5, 2025) for valid third-region loops: e.g., Hong Kong -> HZMB Golden Bus into Zhuhai/Mainland China -> exit to Macao via Hengqin/HZMB (or fly out to a third country), satisfying A (HK) != C (Macao/foreign country).
+  - Leverage HZMB Port's 240h TWOV status (since Nov 5, 2025) for valid third-region loops: e.g., Hong Kong -> HZMB Golden Bus into Zhuhai/Mainland China -> exit to Macao via Hengqin/HZMB (or fly out to a third country), satisfying A (HK)!= C (Macao/foreign country).
   - Budget HK$70 / CNY 63 for overnight departures (00:00–05:59) and allow 15–30 minutes between buses plus border clearance time.
 - **Pitfalls / warnings**:
   - 区分两个完全不同的动线：乘金巴走“港珠线”须先入境香港再去大桥香港口岸；若想从香港机场下机后“免入境香港直接乘车赴澳门”，须走机场禁区内“海天中转大楼澳门直驳巴士”，不可误出香港入境大厅！
@@ -663,7 +663,7 @@
 - **Sources**:
   - [S1] Hong Kong International Airport (Airport Authority HK): https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page
   - [S1] 深圳市人民政府口岸办公室: https://ka.sz.gov.cn/ztzl/yhyshjgzyd/zxzx/content/post_11285721.html
-  - [S2] 招商蛇口邮轮母港官方指引（S2）: https://h5.cmskchp.com/weixin/pager/5101
+  - [S2] 招商蛇口邮轮母港官方指引: https://h5.cmskchp.com/weixin/pager/5101
 
 ### Shenzhen Bay Port (Co-Location + Metro Line 13) and Liantang / Heung Yuen Wai Port: Hours and Transit Connections (深圳湾口岸（一地两检+地铁13号线全线开通）与莲塘/香园围口岸通关衔接指南)
 - **ID**: `transit240h.gba.sz-bay-colocation-metro13-and-liantang` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-29 · **Expires**: 2027-03-29
@@ -754,11 +754,11 @@
 - **Summary (EN)**: From frequent denied-boarding and border-refusal reports on r/Chinavisa and r/travelchina (non-official community experience): the #1 240h TWOV failure is booking an A -> China -> A round trip (e.g., US -> Shanghai -> US) or overlooking an immediate intermediate hub (e.g., London -> Tokyo -> Shanghai -> Tokyo counts as Japan -> China -> Japan!). Communities also strongly warn against 'throwaway' third-country tickets, as exit immigration audits actual departure destinations and penalizes violations.
 - **Summary (ZH)**: 基于海外旅行社区（r/Chinavisa、r/travelchina）高频被拒登机与边检劝返案例总结（非官方规则）：240小时过境免签头号翻车原因是误以为“只要停留不超过10天即可往返（如美国->上海->美国）”，或忽略了紧邻进出中国的境外经停点（如伦敦->东京->上海->东京被判为日本->中国->日本）。社区同时严正警示：企图用“买张飞香港假票/弃程票骗过入境后再改飞回原出发国”极易在出境边检核查完整航班轨迹时面临违法滞留追责。
 - **Actionable steps**:
-  - [Self-Check] List every flight leg and isolate ONLY the last non-mainland country/region directly before Mainland China (A) and the first non-mainland country/region directly after Mainland China (C); confirm A != C.
+  - [Self-Check] List every flight leg and isolate ONLY the last non-mainland country/region directly before Mainland China (A) and the first non-mainland country/region directly after Mainland China (C); confirm A!= C.
   - [Compliant Routing] To visit China for up to 10 days from the US without a visa, genuinely fly US -> Shanghai (240h TWOV) -> Hong Kong / Seoul / Tokyo / Taipei -> US rather than trying to loop US -> China -> US.
   - [Stopover Trap Check] When buying one-stop tickets, verify your inbound and outbound flights do NOT both connect through the exact same hub (e.g., both via Seoul ICN or HKG), which turns the China portion into ICN -> China -> ICN and invalidates TWOV.
 - **Pitfalls / warnings**:
-  - 本条目为社区实操经验（S3）；绝对禁止伪造或购买“弃程票”欺骗边检，真实出境航段与入境申报不符可能引发罚款、拘留或后续入境限制。
+  - 本条目为社区实操经验；绝对禁止伪造或购买“弃程票”欺骗边检，真实出境航段与入境申报不符可能引发罚款、拘留或后续入境限制。
   - 香港、澳门、台湾各算独立第三地区，但“香港进、香港出”仍属于A=C，严禁用于240h过境免签。
 - **Sources**:
   - [S3] Reddit r/Chinavisa (Community Discussion): https://www.reddit.com/r/Chinavisa/comments/1p8yjhe/does_twov_work_if_i_show_a_3rdcountry_ticket_but/
@@ -774,7 +774,7 @@
   - [Arrive Extra Early] Reach the overseas check-in desk 3–3.5 hours before departure so agents have time to consult a supervisor, call the airline's travel-document desk, or re-query Timatic.
   - [Calm Escalation] If an agent claims open-jaw cross-province routing or separate tickets are invalid, politely ask a supervisor to check live IATA Timatic rules for China's 240-hour TWOV alongside the printed NIA notice.
 - **Pitfalls / warnings**:
-  - 本条目为社区实操经验（S3），非航空公司承运保证；如在NIA刚公布新增国家/口岸后的最初1-2周内出发，建议提前致电承运航司确认其Timatic数据库已完成更新。
+  - 本条目为社区实操经验，非航空公司承运保证；如在NIA刚公布新增国家/口岸后的最初1-2周内出发，建议提前致电承运航司确认其Timatic数据库已完成更新。
   - 切勿在值机柜台仅靠手机离线截屏或零散邮件翻找离境票——清晰工整的纸质英文+中文行程单能极大降低地勤误判率。
 - **Sources**:
   - [S3] Reddit r/travelchina (Community Discussion): https://www.reddit.com/r/travelchina/comments/1ht7odu/240_twov_denial_from_airline/
@@ -791,7 +791,7 @@
   - [Check Terminal Numbers] Flag cross-terminal connections at PEK T2/T3, PVG T1/T2, CAN T2/T3 (25–40 min shuttle), or XIY T5/T3; budget at least 3.5–4.5 hours rather than assuming a 90-minute airside hop.
   - [Account for Satellites] Add 15–20 minutes after main-terminal security when boarding from PVG S1/S2, CKG T3B, or SZX Satellite Concourse via APM.
 - **Pitfalls / warnings**:
-  - 本条目为社区实操经验汇总（S3），非航司官方MCT承诺。
+  - 本条目为社区实操经验汇总，非航司官方MCT承诺。
   - 特别提醒国际转国内：即便同一航司且行李标称直挂，中国绝大多数机场国际转国内仍须在首站入境地办理入境边检，部分航线仍须提取行李过海关后再托运，请务必在始发值机台问清“是否需要在中转站取行李过海关”。
 - **Sources**:
   - [S3] Reddit r/chinatravel (Community Discussion): https://www.reddit.com/r/chinatravel/comments/1qn25df/late_night_transfer_between_pek_and_pkx/
@@ -807,7 +807,7 @@
   - [Priority 2] If checking luggage on separate tickets, plan as a full landside entry into China: verify 240h TWOV, 30-day visa-free, or 24h temporary entry eligibility and budget at least 3.5–4.5 hours inside the same terminal (remember the second carrier will not protect you if flight 1 is delayed).
   - [Origin Check-In Prep] Print full confirmation receipts (with ticket numbers and confirmed seats) for both separate bookings.
 - **Pitfalls / warnings**:
-  - 本条目为社区实操经验（S3）；非联程票前段延误导致错过后段时，后段航司通常按No-Show作废机票处理，无免费改签义务。
+  - 本条目为社区实操经验；非联程票前段延误导致错过后段时，后段航司通常按No-Show作废机票处理，无免费改签义务。
   - 部分非57国国籍旅客若试图用非联程票+托运行李走中国机场转机，可能因必须入境取行李而被始发地航司要求提前持有中国过境签证（G字签）。
 - **Sources**:
   - [S3] Reddit r/Chinavisa (Community Discussion): https://www.reddit.com/r/Chinavisa/comments/1iy344e/are_separate_tickets_allowed_for_chinas_240hour/
@@ -945,7 +945,7 @@
 - **Summary (ZH)**: 与中国建交国家的外国公民持普通护照先抵香港或澳门，经港澳合法注册旅行社组团（2人及以上）进入粤港澳大湾区内地9市（广、深、珠、佛、东、中、江、肇、惠）或汕头市，可享144小时（6天）免签“团进团出”。该政策不限57国名单且允许“香港进->广东->回香港”，但必须参团、不得自由行，与240小时个人过境免签定位完全不同。
 - **Actionable steps**:
   - If you lack 30-day visa-free eligibility and want an HK -> Shenzhen/Guangzhou -> HK round trip (ineligible for 240h TWOV), book a 2+ group itinerary through a legally registered Hong Kong or Macao travel agency under the Guangdong 144-hour group policy.
-  - If you are a citizen of one of the 57 TWOV countries traveling HK -> Guangdong -> Macao or a third country (A != C), use 240-hour solo TWOV via West Kowloon HSR, HZMB, Hengqin, Pazhou, CAN, or SZX for independent travel across 24 provinces.
+  - If you are a citizen of one of the 57 TWOV countries traveling HK -> Guangdong -> Macao or a third country (A!= C), use 240-hour solo TWOV via West Kowloon HSR, HZMB, Hengqin, Pazhou, CAN, or SZX for independent travel across 24 provinces.
   - Verify the HK/Macao agency's official license and confirm group roster filing cutoffs and synchronized entry/exit schedules before payment.
 - **Pitfalls / warnings**:
   - 切勿混淆“广东144小时港澳团签”（仍维持144小时、仅限参团、限大湾区9市或汕头）与已升级的“全国240小时个人过境免签”（240小时、自由行、可跨24省、需第三国/地区联程票）。

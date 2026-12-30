@@ -9,7 +9,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
   "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
-  "domain_sha256": "7e2f2a77608db0daf03f75c8d1cfcb00c38f4a5ef4f4e0b0f2d213770fac04ff",
+  "domain_sha256": "54dd82c71670d376d17d3a9d41a6434b83d67b10b0fb666f34a5ff823f1ec688",
   "pack_count": 10,
   "entry_count": 199,
   "latest_checked_on": "2026-12-30",
@@ -5980,7 +5980,6 @@
         "reconciles_ids": [
           "booking_rules.nature.huanglong-scenic-area"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "aba.huanglong-scenic-area",
         "name": {
           "zh": "黄龙国家级风景名胜区",
@@ -5992,10 +5991,10 @@
         },
         "requirement": "required",
         "window_days": 14,
-        "window_days_note_zh": "四川在线及成都商报转引黄龙管理局公告均明确通过「阿坝旅游网」最早可提前14天订票；但2026年是否允许当日订票及14天是否含当日未见S1明文，请以官方最新公告为准。",
+        "window_days_note_zh": "四川在线及成都商报转引黄龙管理局公告均明确通过「阿坝旅游网」最早可提前14天订票；但2026年是否允许当日订票及14天是否含当日未见官方明文，请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "官方及阿坝旅游网未公布每日固定放票钟点，已置 null 列入复核。",
+        "release_time_note_zh": "官方及阿坝旅游网未公布每日固定放票钟点，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "无固定周休，国家法定节假日照常开放（旺季假日曾提早1小时开园）；冬季索道例行年检或大雪期间可能临时停运索道与观光车。",
@@ -6006,11 +6005,10 @@
           "online_booking_supported": null,
           "entry_mode": "manual_window_exchange_or_manual_lane",
           "channel_zh": "外籍游客可通过「阿坝旅游网」预约并携护照原件至景区人工窗口核验换票或经人工通道入园。",
-          "channel_en": "Foreign travelers can use Abatour / official channels and present original passports at manual Visitor Center counters or lanes for entry (pandemic-era inbound restrictions are obsolete, though 2026 S1 notices do not detail online passport checkout UX)."
+          "channel_en": "Foreign travelers can use Abatour / official channels and present original passports at manual Visitor Center counters or lanes for entry (pandemic-era inbound restrictions are obsolete, though 2026 official notices do not detail online passport checkout UX)."
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "阿坝州国资委与文旅局联合推出官方统一票务门户「阿坝旅游网（abatour.com）」承担九寨沟、黄龙全网实名预约，遵循 ADR-0018 优先直导官方原价渠道、避免第三方溢价与假票风险。",
         "official_url_2026": "https://www.abatour.com/",
         "official_channel": {
           "name_zh": "阿坝旅游网（abatour.com）/ 微信·支付宝小程序「阿坝旅游」/ 黄龙官网（huanglong.com）",
@@ -6069,8 +6067,8 @@
       "update_cadence": "monthly",
       "title_zh": "新疆喀纳斯景区「原行网」实名预约限流、护照购票与2026电子边境管理区通行证/白哈巴涉外红线",
       "title_en": "Xinjiang Kanas Scenic Area 'Yuanxingwang' Real-Name Booking, Passport & 2026 Baihaba Border Permit Red Line",
-      "summary_zh": "阿勒泰地区文旅局2026年10月通告明确：喀纳斯景区实行承载量限流与全员线上实名预约，官方预约通道为「喀纳斯景区」及「原行网」微信公众号/小程序（达到最大承载量即预警暂停售票）；此前非官网来源流传的「固定提前7天」及门市票价未在当前可直达HTTPS的S1/S2官宣中获证，按铁律置null待在「原行网」实时核验。重大边境合规红线：喀纳斯主景区与禾木村无需边防证，但白哈巴村属边境管理区——据国家移民管理局2026年4月2日S1指南，自2026年4月15日起全国启用电子边境管理区通行证并停发纸质证，内地居民16岁+可经「移民局12367」网办，而外国人、港澳台居民及华侨必须前往县级以上公安机关出入境管理机构或指定派出所现场申请，且外国人前往未对外国人开放的边境管理区还须依法办理《中华人民共和国外国人旅行证》；外籍旅客切勿在未获当地公安出入境及边防核准前擅自规划白哈巴行程。",
-      "summary_en": "Per the Altay Prefecture Culture & Tourism Bureau's Oct 2026 notice, Kanas Scenic Area enforces strict daily capacity limits (halting sales when saturated) with mandatory official real-name booking via the '喀纳斯景区' and '原行网' WeChat accounts/mini-programs (prior unverified claims of a strict 7-day cap and specific RMB fares are marked null pending live verification in Yuanxingwang, as cnxjly.com returns 403 and xjyxw.com lacks valid HTTPS). Critical border-control red line: while Kanas core area and Hemu do not require a border permit, Baihaba Village lies inside a Border Management Area. Under the National Immigration Administration's official S1 guide effective April 15, 2026, electronic border permits replaced paper permits nationwide: Mainland residents (16+) apply online via '移民局12367', whereas foreign nationals, HK/Macao/Taiwan residents, and overseas Chinese MUST apply in person at county-level+ Public Security Exit-Entry bureaus or designated police stations—and foreign nationals entering closed border management zones additionally require an Aliens' Travel Permit (《中华人民共和国外国人旅行证》). Foreign visitors must never plan Baihaba without prior official local police/border confirmation.",
+      "summary_zh": "阿勒泰地区文旅局2026年10月通告明确：喀纳斯景区实行承载量限流与全员线上实名预约，官方预约通道为「喀纳斯景区」及「原行网」微信公众号/小程序（达到最大承载量即预警暂停售票）；此前非官网来源流传的「固定提前7天」及门市票价未在当前可直达HTTPS的官方官宣中获证，按铁律，请以官方最新公告为准。重大边境合规红线：喀纳斯主景区与禾木村无需边防证，但白哈巴村属边境管理区——据国家移民管理局2026年4月2日官方指南，自2026年4月15日起全国启用电子边境管理区通行证并停发纸质证，内地居民16岁+可经「移民局12367」网办，而外国人、港澳台居民及华侨必须前往县级以上公安机关出入境管理机构或指定派出所现场申请，且外国人前往未对外国人开放的边境管理区还须依法办理《中华人民共和国外国人旅行证》；外籍旅客切勿在未获当地公安出入境及边防核准前擅自规划白哈巴行程。",
+      "summary_en": "Per the Altay Prefecture Culture & Tourism Bureau's Oct 2026 notice, Kanas Scenic Area enforces strict daily capacity limits (halting sales when saturated) with mandatory official real-name booking via the '喀纳斯景区' and '原行网' WeChat accounts/mini-programs (prior unverified claims of a strict 7-day cap and specific RMB fares are not published officially (confirm on the live official channel) in Yuanxingwang, as cnxjly.com returns 403 and xjyxw.com lacks valid HTTPS). Critical border-control red line: while Kanas core area and Hemu do not require a border permit, Baihaba Village lies inside a Border Management Area. Under the National Immigration Administration's official guide effective April 15, 2026, electronic border permits replaced paper permits nationwide: Mainland residents (16+) apply online via '移民局12367', whereas foreign nationals, HK/Macao/Taiwan residents, and overseas Chinese MUST apply in person at county-level+ Public Security Exit-Entry bureaus or designated police stations—and foreign nationals entering closed border management zones additionally require an Aliens' Travel Permit (《中华人民共和国外国人旅行证》). Foreign visitors must never plan Baihaba without prior official local police/border confirmation.",
       "applicability": {
         "who": "所有散客及持外籍护照/港澳台证件的入境游客（尤其须严格区分喀纳斯主景区/禾木 vs 白哈巴边境管理区）",
         "when": "全年分夏秋旺季（区间车进山）与冬季淡季（冰雪运营）两套管理机制；国庆与金秋高峰极易达承载量上限停售",
@@ -6098,7 +6096,7 @@
         "Mainland Chinese visitors heading to Baihaba should apply online at least 3 business days ahead for the free Electronic Border Management Area Permit via the '移民局12367' App/Mini-Program (paper permits discontinued Apr 15, 2026)."
       ],
       "pitfalls_or_warnings": [
-        "白哈巴涉外红线警告：国家移民管理局2026年4月S1指南明确外国人无法经12367线上申办电子边防证，必须线下公安出入境机构申请且前往未对外国人开放的边境管理区另须《外国人旅行证》；实务中外籍游客前往白哈巴极易在检查站被劝返，切勿未经官方核准贸然安排。",
+        "白哈巴涉外红线警告：国家移民管理局2026年4月官方指南明确外国人无法经12367线上申办电子边防证，必须线下公安出入境机构申请且前往未对外国人开放的边境管理区另须《外国人旅行证》；实务中外籍游客前往白哈巴极易在检查站被劝返，切勿未经官方核准贸然安排。",
         "旺季达到最大承载量时喀纳斯会直接发布预警暂停售票（如2026年10月3日），切勿未预约直接驱车前往贾登峪赌现场余票。",
         "夏季旺季社会车辆一般禁止直入喀纳斯核心区，须在贾登峪换乘官方区间车；冬季自驾亦须在「原行网」核查当期冰雪管控与预约要求。"
       ],
@@ -6106,7 +6104,6 @@
         "reconciles_ids": [
           "booking_rules.nature.kanas-scenic-area"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "altay.kanas-scenic-area",
         "name": {
           "zh": "喀纳斯景区",
@@ -6118,10 +6115,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "阿勒泰文旅局2026年10月通告仅要求通过「喀纳斯景区」「原行网」提前预约且达承载量即停售，未在可直达HTTPS S1/S2公告中明确固定提前天数上限；旧master_62的7天缺乏可用S1/S2实证，请以官方最新公告为准。",
+        "window_days_note_zh": "阿勒泰文旅局2026年10月通告仅要求通过「喀纳斯景区」「原行网」提前预约且达承载量即停售，未在可直达HTTPS 官方公告中明确固定提前天数上限。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "未在S1/S2官方渠道查实每日固定放票时刻。",
+        "release_time_note_zh": "未在官方渠道查实每日固定放票时刻。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "无固定周休闭园日，法定节假日照常开放但实行严格最大承载量管控（饱和即停售，如2026年10月3日停售通告）；暴雪大雾等极端天气可能临时封路闭园。",
@@ -6132,11 +6129,10 @@
           "online_booking_supported": null,
           "entry_mode": "yuanxingwang_or_jiadengyu_manual_window_plus_strict_baihaba_border_redline",
           "channel_zh": "喀纳斯主景区与禾木支持外籍游客凭有效护照及签证入园（「原行网」小程序对纯外籍护照在线支付支持度待实测，受阻时致电400-111-0906并至贾登峪门票站人工窗口核验）；白哈巴属边境管理区，按国家移民管理局2026年4月新规外国人不可网办电子边防证，须线下公安出入境机构现场申请且未开放区须另办《外国人旅行证》，行前务必向阿勒泰当地公安出入境核实当期涉外准入红线。",
-          "channel_en": "Kanas core area and Hemu admit foreign passport holders with valid visas/entry records (test '原行网' online checkout early or call 400-111-0906 for Jiadengyu manual counter processing). Baihaba is a Border Management Area: per NIA's Apr 2026 S1 rules, foreign nationals cannot apply online for electronic border permits, must apply in person at county-level+ Exit-Entry bureaus, and require an Aliens' Travel Permit for closed border zones—always verify current local foreign-access restrictions before planning Baihaba."
+          "channel_en": "Kanas core area and Hemu admit foreign passport holders with valid visas/entry records (test '原行网' online checkout early or call 400-111-0906 for Jiadengyu manual counter processing). Baihaba is a Border Management Area: per NIA's Apr 2026 official rules, foreign nationals cannot apply online for electronic border permits, must apply in person at county-level+ Exit-Entry bureaus, and require an Aliens' Travel Permit for closed border zones—always verify current local foreign-access restrictions before planning Baihaba."
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "阿勒泰文旅局通告明确将纯国有控股平台「原行网」及「喀纳斯景区」官方微信号列为法定预约购票入口，且喀纳斯存在旺季承载量饱和停售与白哈巴涉外边防红线风险；按ADR-0018保持官方独家直导，严禁诱导第三方代抢或承诺白哈巴外籍包进。",
         "official_url_2026": null,
         "official_channel": {
           "name_zh": "微信公众号/小程序「原行网」 / 微信公众号「喀纳斯景区」",
@@ -6221,7 +6217,6 @@
         "reconciles_ids": [
           "booking_rules.nature.huangguoshu-waterfall"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "anshun.huangguoshu-waterfall",
         "name": {
           "zh": "黄果树瀑布风景区（含水帘洞）",
@@ -6247,11 +6242,10 @@
           "online_booking_supported": null,
           "entry_mode": "manual_ticket_center_window_activation",
           "channel_zh": "官方公告明确内地居民刷身份证+扫脸入园，特殊证件须携带原件到线下票务中心窗口核验激活；2026官方原文未细述外籍护照在「安旅通」全流程线上预约与水帘洞绑定操作，外籍游客建议携护照原件在票务中心人工窗口办理。",
-          "channel_en": "Official notices specify mainland ID + facial recognition for domestic visitors and manual counter activation for special IDs; since 2026 S1 notices do not detail full self-service passport checkout in '安旅通', foreign travelers should bring original passports to the Ticket Center manual windows."
+          "channel_en": "Official notices specify mainland ID + facial recognition for domestic visitors and manual counter activation for special IDs; since 2026 official notices do not detail full self-service passport checkout in '安旅通', foreign travelers should bring original passports to the Ticket Center manual windows."
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "官方2026公告明确承认游客可通过美团、携程等第三方平台购买大门票（partner_links=true），但同时严正声明「水帘洞免费预约唯一官方渠道为安旅通，未授权第三方有偿代约」，因此仅大门票可保留合规伙伴分销，水帘洞严格官方独家零佣金指引。",
         "official_url_2026": null,
         "official_channel": {
           "name_zh": "微信/支付宝小程序「安旅通」（安顺旅游集团官方平台）",
@@ -6343,7 +6337,6 @@
         "reconciles_ids": [
           "booking_rules.nature.changbai-mountain"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "baishan.changbai-mountain",
         "name": {
           "zh": "长白山景区（北/西/南坡）",
@@ -6373,7 +6366,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "长白山管委会及官方政务号明文指定「长白山」与「长白山一机游」小程序为官方购票平台并警示“不要轻信第三方关于保票、换票等行为”，严格列入 ADR-0018 official_only 白名单，禁止引导第三方代抢。",
         "official_url_2026": "https://www.cbmt.com.cn/news/jingdianjieshao",
         "official_channel": {
           "name_zh": "微信小程序「长白山」/「长白山一机游」/ 长白山管委会官网",
@@ -6420,11 +6412,11 @@
       "update_cadence": "seasonal",
       "title_zh": "八达岭长城实名预约、外籍护照/外卡购票与季节性夜长城分立规则",
       "title_en": "Badaling Great Wall Real-Name Booking, Foreign Passport/Card Counters & Seasonal Night Tour Separation",
-      "summary_zh": "八达岭长城实行每日总量控制（历史核定日最佳承载量6.5万人次）与实名制购票。2024年北京市外办确认景区支持外籍游客凭护照或外国人永居证通过微信「长城内外」（changchengnw）购票，且现场售票处及双语一站式服务窗口支持现金、移动支付及外卡POS购票/换票；2026年10月北京市政府提示旺季建议提前在官方渠道预约以免现场排队，但全年现场余票保障、现行提前天数上限（历史2019年为7天，未获2025-2026 S1确认）及固定放票时刻均未在S1证实。日游与季节性「八达岭夜长城」（2026年4月30日至10月6日开放，18:30-21:00检票）门票独立。",
-      "summary_en": "Badaling Great Wall enforces real-name ticketing and daily capacity controls (historically capped at 65,000/day). Beijing Foreign Affairs Office (2024) confirmed foreign visitors can book with passports/PR cards via WeChat 'Throughout the Great Wall' (ID: changchengnw) or use on-site bilingual ticket counters accepting cash, mobile pay, and foreign cards. Beijing Gov (2026-10) advises booking ahead during peak season; however, year-round walk-up inventory guarantees, the exact 2026 advance booking window, fixed daily release clock time, and current S1 daytime ticket prices/hours remain unverified. Daytime tickets are separate from the seasonal Night Great Wall (Apr 30–Oct 6, 2026; check-in 18:30–21:00).",
+      "summary_zh": "八达岭长城实行每日总量控制（历史核定日最佳承载量6.5万人次）与实名制购票。2024年北京市外办确认景区支持外籍游客凭护照或外国人永居证通过微信「长城内外」（changchengnw）购票，且现场售票处及双语一站式服务窗口支持现金、移动支付及外卡POS购票/换票；2026年10月北京市政府提示旺季建议提前在官方渠道预约以免现场排队，但全年现场余票保障、现行提前天数上限（历史2019年为7天，未获2025-2026 官方确认）及固定放票时刻均未在官方证实。日游与季节性「八达岭夜长城」（2026年4月30日至10月6日开放，18:30-21:00检票）门票独立。",
+      "summary_en": "Badaling Great Wall enforces real-name ticketing and daily capacity controls (historically capped at 65,000/day). Beijing Foreign Affairs Office (2024) confirmed foreign visitors can book with passports/PR cards via WeChat 'Throughout the Great Wall' (ID: changchengnw) or use on-site bilingual ticket counters accepting cash, mobile pay, and foreign cards. Beijing Gov (2026-10) advises booking ahead during peak season; however, year-round walk-up inventory guarantees, the exact 2026 advance booking window, fixed daily release clock time, and current official daytime ticket prices/hours remain unverified. Daytime tickets are separate from the seasonal Night Great Wall (Apr 30–Oct 6, 2026; check-in 18:30–21:00).",
       "applicability": {
         "who": "所有前往八达岭长城日游或季节性夜游的散客与外籍旅客",
-        "when": "日游全年开放（无固定周休日，具体淡旺季日场起止时刻待S1复核）；八达岭夜长城为季节性项目（2026年开放期为4月30日至10月6日，18:30-21:00检票、19:20-22:00亮灯）",
+        "when": "日游全年开放；八达岭夜长城为季节性项目（2026年开放期为4月30日至10月6日，18:30-21:00检票、19:20-22:00亮灯）",
         "conditions": [
           "实名制购票入园，外籍游客须使用有效护照或外国人永久居留身份证",
           "线上可通过微信「长城内外」（ID: changchengnw）或官方渠道提前购票；现场设有中英双语一站式窗口支持外卡POS、现金及移动支付",
@@ -6432,7 +6424,7 @@
         ],
         "limitations": [
           "旺季、周末及法定节假日存在达到日承载量上限风险，不可把现场购票视为全年保证库存",
-          "2026年现行提前预约天数上限、固定放票钟点及淡旺季日场精确票价/开放时刻未在本次S1原文终局证实，须下单前查看官方购票日历"
+          "2026年现行提前预约天数上限、固定放票钟点及淡旺季日场精确票价/开放时刻未在本次官方原文终局证实，须下单前查看官方购票日历"
         ]
       },
       "actionable_steps_zh": [
@@ -6456,7 +6448,6 @@
         "reconciles_ids": [
           "beijing.badaling"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "beijing.badaling",
         "name": {
           "zh": "八达岭长城",
@@ -6468,10 +6459,10 @@
         },
         "requirement": "booking_or_on_site",
         "window_days": null,
-        "window_days_note_zh": "2019年北京日报报道启动全网预约时曾为提前7天，但2025-2026年公开S1政府公告未重申现行统一提前天数（外部攻略混见7天与10天），故诚实置 null 待官方购票小程序核实。",
+        "window_days_note_zh": "2019年北京日报报道启动全网预约时曾为提前7天，但2025-2026年公开官方政府公告未重申现行统一提前天数（外部攻略混见7天与10天），请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "未在官方S1/S2公告查到每日固定放票钟点，切勿将开园时间误当放票时间。",
+        "release_time_note_zh": "未在官方公告查到每日固定放票钟点，切勿将开园时间误当放票时间。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "全年常规每日开放，法定节假日正常开放但极易触发流量预警（历史核定日最佳承载量6.5万人次），须提前线上预约。",
@@ -6486,7 +6477,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "八达岭长城为商业运营5A景区，未列入ADR-0018官方独家禁代售白名单，且存在正规签约旅行社与线上分销渠道；按中立铁律优先推荐官方「长城内外」渠道及无溢价现场外卡窗口，允许受控披露合规合作伙伴链接。",
         "official_url_2026": "https://www.badaling.cn/",
         "official_channel": {
           "name_zh": "八达岭长城官网（badaling.cn）/ 官方微信「长城内外」（changchengnw）",
@@ -6539,8 +6529,8 @@
       "update_cadence": "monthly",
       "title_zh": "北京雍和宫唯一官方微信购票、严禁第三方代售与历史10日预售窗口核实规则",
       "title_en": "Yonghe Temple (Lama Temple) Official-Only WeChat Ticketing & Unverified 2026 Advance Window / Release Time",
-      "summary_zh": "北京雍和宫实行全天限额、分上下午时段实名预约购票，唯一官方线上售票渠道为微信公众号「雍和宫游客信众服务」。2026年2月新京报转引雍和宫春节接待保障公告明确重申「雍和宫从未授权任何第三方平台和个人以任何形式销售、代售雍和宫门票」，春节期间日限4万人。常规门票25元（半价12元），常规开放时间夏秋季09:00-17:00（16:30止票）、冬春季09:00-16:30（16:00止票）。旧库标注的「提前10天、08:00放票」源自2022年春节通告，且08:00-18:00原为线上售票服务时间而非固定放票钟点，2026年现行常规提前天数与放票时刻均诚实置 null 待公众号内实时核实。",
-      "summary_en": "Yonghe Temple (Lama Temple) enforces daily capacity caps and morning/afternoon real-name online ticketing exclusively through its official WeChat account '雍和宫游客信众服务'. A Feb 2026 Beijing News report quoting the temple's Spring Festival notice reaffirmed that Yonghe Temple has NEVER authorized any third-party platform or individual to sell tickets (40,000/day holiday cap). Standard admission is CNY 25 (half CNY 12), with regular seasonal hours 09:00–17:00 (Apr–Oct, last entry 16:30) and 09:00–16:30 (Nov–Mar, last entry 16:00). The legacy '10 days ahead at 08:00' claim came from a 2022 holiday notice where 08:00–18:00 was online sales service hours rather than a confirmed quota drop time; both 2026 advance days and release time are set to null pending live WeChat verification.",
+      "summary_zh": "北京雍和宫实行全天限额、分上下午时段实名预约购票，唯一官方线上售票渠道为微信公众号「雍和宫游客信众服务」。2026年2月新京报转引雍和宫春节接待保障公告明确重申「雍和宫从未授权任何第三方平台和个人以任何形式销售、代售雍和宫门票」，春节期间日限4万人。常规门票25元（半价12元），常规开放时间夏秋季09:00-17:00（16:30止票）、冬春季09:00-16:30（16:00止票）。旧库标注的「提前10天、08:00放票」源自2022年春节通告，且08:00-18:00原为线上售票服务时间而非固定放票钟点，2026年现行常规提前天数与放票时刻，请以官方最新公告为准。",
+      "summary_en": "Yonghe Temple (Lama Temple) enforces daily capacity caps and morning/afternoon real-name online ticketing exclusively through its official WeChat account '雍和宫游客信众服务'. A Feb 2026 Beijing News report quoting the temple's Spring Festival notice reaffirmed that Yonghe Temple has NEVER authorized any third-party platform or individual to sell tickets (40,000/day holiday cap). Standard admission is CNY 25 (half CNY 12), with regular seasonal hours 09:00–17:00 (Apr–Oct, last entry 16:30) and 09:00–16:30 (Nov–Mar, last entry 16:00). The legacy '10 days ahead at 08:00' claim came from a 2022 holiday notice where 08:00–18:00 was online sales service hours rather than a confirmed quota drop time; both 2026 advance days and release time are not published officially (confirm on the live official channel).",
       "applicability": {
         "who": "所有前往雍和宫参观礼佛的境内外游客及信众",
         "when": "全年常规每日开放（无固定周休日）：夏秋季（4月1日-10月31日）09:00-17:00（16:30止票停入，17:00清场）；冬春季（11月1日-3月31日）09:00-16:30（16:00止票停入，16:30清场）；春节、初一十五及佛诞等宗教节庆按当期公告大幅调整",
@@ -6568,14 +6558,13 @@
       ],
       "pitfalls_or_warnings": [
         "雍和宫在2026年官方公告中严正声明从未授权任何第三方平台或个人代售门票及法物流通专营商品，切勿轻信外部加价代理。",
-        "旧库将2022年通告中「每日08:00-18:00开放线上购票」误作「08:00放票时刻」，已按规范更正为 null；目前无2026 S1公开网页证实固定放票钟点或现行提前天数。",
+        "旧库将2022年通告中「每日08:00-18:00开放线上购票」误作「08:00放票时刻」，官方未公布固定放票时刻；目前无2026 官方公开网页证实固定放票钟点或现行提前天数。",
         "园内无停车场且不提供行李寄存，切勿拖着行李箱直接前往；园内免费赠环保香，禁止自带香支。"
       ],
       "structured_facts": {
         "reconciles_ids": [
           "beijing.lama-temple"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "beijing.lama-temple",
         "name": {
           "zh": "北京雍和宫",
@@ -6587,10 +6576,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "2022年春节历史公告曾规定提前10天预售，但2026年官方公开网页（piao.yonghegong.cn）仅显示微信扫码入口，2026年春节公告亦未写明常规提前天数（指引查阅「雍和宫游客信众服务」），故诚实置 null 待公众号内核实。",
+        "window_days_note_zh": "2022年春节历史公告曾规定提前10天预售，但2026年官方公开网页（piao.yonghegong.cn）仅显示微信扫码入口，2026年春节公告亦未写明常规提前天数（指引查阅「雍和宫游客信众服务」），请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "2022年历史公告中的「每日08:00-18:00」系线上售票服务开放时段，并非官方声明的每日新名额释放钟点；2026年无S1公开网页写明固定放票时刻，已置 null。",
+        "release_time_note_zh": "2022年历史公告中的「每日08:00-18:00」系线上售票服务开放时段，并非官方声明的每日新名额释放钟点；2026年无官方公开网页写明固定放票时刻，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "无固定周休日，国家法定节假日及农历初一/十五常规开放，但除夕、大年初一至初七及正月十五等时段会大幅调整开门与止票清场时间（如2026年除夕08:30-12:00止票、初一07:00-17:00止票），并实施南向北单向通行。",
@@ -6599,13 +6588,12 @@
           "passport_accepted": true,
           "passport_required": true,
           "online_booking_supported": null,
-          "entry_mode": "official_wechat_real_name_booking_or_onsite_recheck",
-          "channel_zh": "实行有效身份证件实名购票，外籍游客须携带有效护照原件；现行微信公众号内护照直订流程及现场票务中心是否常年提供外籍协助购票未获2026 S1公开网页证实，须在「雍和宫游客信众服务」或拨打 010-84191906/84191907 核实。",
+          "entry_mode": "official_wechat_real_name_booking_or_onsite_check",
+          "channel_zh": "实行有效身份证件实名购票，外籍游客须携带有效护照原件；现行微信公众号内护照直订流程及现场票务中心是否常年提供外籍协助购票未获2026 官方公开网页证实，须在「雍和宫游客信众服务」或拨打 010-84191906/84191907 核实。",
           "channel_en": "Real-name ticketing applies with original valid ID (passport for foreign visitors). Exact 2026 WeChat passport checkout steps and year-round on-site foreign-passport assistance are not published on open web pages and should be confirmed inside WeChat '雍和宫游客信众服务' or via +86-10-84191906/84191907."
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "2026-02-06 官方春节保障公告明确声明「雍和宫从未授权任何第三方平台和个人以任何形式销售、代售雍和宫门票」，属严格禁止第三方代理的 official_only 场馆，partner_links 必须为 false。",
         "official_url_2026": "https://piao.yonghegong.cn/",
         "official_channel": {
           "name_zh": "官方微信公众号「雍和宫游客信众服务」 / 票务扫码入口 piao.yonghegong.cn",
@@ -6656,10 +6644,10 @@
       "checked_on": "2026-12-30",
       "expires_on": "2027-02-28",
       "update_cadence": "seasonal",
-      "title_zh": "北京颐和园官网与市公园管理中心S1核验：可现场/线上购票、园中园18:00闭馆纠偏与外籍窗口外卡购票规则",
+      "title_zh": "北京颐和园官网与市公园管理中心官方核验：可现场/线上购票、园中园18:00闭馆纠偏与外籍窗口外卡购票规则",
       "title_en": "Beijing Summer Palace Official Rules: Online (1–7 Days) or Gate Counter Purchase, 18:00 Inner-Courtyard Cutoff & Foreign Cards",
-      "summary_zh": "直连颐和园官网（summerpalace.net.cn）与北京市公园管理中心2025年7月22日北京12345官方答复，彻底解决三处冲突：一、旺季（4/1-10/31）佛香阁、德和园、颐和园博物馆、苏州街等园中园为 08:00-18:00（17:30停止进入），推翻旧库“18:30闭馆/18:00停入”误差；二、市公园管理中心明文确认市属公园不强制预约，既可提前1-7天经「畅游公园」或「颐和园」官方平台购电子票，也可携有效证件原件到门区综合服务窗口由工作人员代下现场票（支持现金、BEIJING PASS及Visa/MasterCard外卡！无中国大陆手机号的外籍游客优先走现场窗口）；三、官方未授权任何第三方平台（如Klook/Viator等）售票，且S1未证实「每日21:00放票」。",
-      "summary_en": "Direct verification against summerpalace.net.cn and the Beijing Municipal Administration Center of Parks' July 22, 2025 official 12345 reply resolves three conflicts: (1) Peak-season (Apr 1–Oct 31) inner paid courtyards (Tower of Buddhist Incense, Dehe Garden, Museum, Suzhou Street) operate 08:00–18:00 with last entry at 17:30—refuting the legacy 18:30/18:00 error; (2) No advance reservation is strictly required: visitors may buy e-tickets 1–7 days ahead via official channels OR purchase on-site with original ID at gate comprehensive service windows (accepting CNY cash, BEIJING PASS, and Visa/MasterCard; crucial for foreigners without a Chinese phone number); (3) No third-party platforms (Klook, Viator, etc.) are authorized, and no S1 source confirms a 21:00 daily drop.",
+      "summary_zh": "直连颐和园官网（summerpalace.net.cn）与北京市公园管理中心2025年7月22日北京12345官方答复，彻底解决三处冲突：一、旺季（4/1-10/31）佛香阁、德和园、颐和园博物馆、苏州街等园中园为 08:00-18:00（17:30停止进入），推翻旧库“18:30闭馆/18:00停入”误差；二、市公园管理中心明文确认市属公园不强制预约，既可提前1-7天经「畅游公园」或「颐和园」官方平台购电子票，也可携有效证件原件到门区综合服务窗口由工作人员代下现场票（支持现金、BEIJING PASS及Visa/MasterCard外卡！无中国大陆手机号的外籍游客优先走现场窗口）；三、官方未授权任何第三方平台（如Klook/Viator等）售票，且官方未证实「每日21:00放票」。",
+      "summary_en": "Direct verification against summerpalace.net.cn and the Beijing Municipal Administration Center of Parks' July 22, 2025 official 12345 reply resolves three conflicts: (1) Peak-season (Apr 1–Oct 31) inner paid courtyards (Tower of Buddhist Incense, Dehe Garden, Museum, Suzhou Street) operate 08:00–18:00 with last entry at 17:30—refuting the legacy 18:30/18:00 error; (2) No advance reservation is strictly required: visitors may buy e-tickets 1–7 days ahead via official channels OR purchase on-site with original ID at gate comprehensive service windows (accepting CNY cash, BEIJING PASS, and Visa/MasterCard; crucial for foreigners without a Chinese phone number); (3) No third-party platforms (Klook, Viator, etc.) are authorized, and no official source confirms a 21:00 daily drop.",
       "applicability": {
         "who": "所有国内外散客及外籍持护照/外国人永久居留身份证游客",
         "when": "公园大门全年每日开放：旺季（4/1-10/31）06:00-20:00（19:00停入），淡季（11/1-3/31）06:30-19:00（18:00停入）；佛香阁等园中园旺季08:00-18:00（17:30停入）、淡季08:30-17:00（16:30停入），逢周一闭馆（法定/重点节假日除外）",
@@ -6670,7 +6658,7 @@
         "limitations": [
           "北京市公园管理中心明文声明未授权任何第三方购票平台售票",
           "周一公园大门照常开放，但佛香阁、德和园、颐和园博物馆、苏州街及养云轩/霁清轩/益寿堂/耕织图水操学堂/南湖岛院落等园中园闭馆（法定节假日除外），周一切勿购买联票",
-          "S1未证实每日21:00放票及提前1-7天是否含当日；黄金周大客流时仍可能启动瞬时限流或暂缓入园"
+          "官方未证实每日21:00放票及提前1-7天是否含当日；黄金周大客流时仍可能启动瞬时限流或暂缓入园"
         ]
       },
       "actionable_steps_zh": [
@@ -6687,14 +6675,13 @@
       ],
       "pitfalls_or_warnings": [
         "【园中园闭馆时间纠偏】颐和园官网与北京市政府英文导览均确认旺季佛香阁等园中园17:30停入、18:00闭馆，切勿按旧库“18:00停入/18:30闭馆”压线赶场。",
-        "【勿信第三方代购与未证实21:00放票】市公园管理中心2025-07-22官方明文回复：未授权Klook、Viator、GetYourGuide等任何第三方平台售票；且S1从未证实每日21:00放票。",
+        "【勿信第三方代购与未证实21:00放票】市公园管理中心2025-07-22官方明文回复：未授权Klook、Viator、GetYourGuide等任何第三方平台售票；且官方从未证实每日21:00放票。",
         "首次在「畅游公园」线上购票需中国大陆手机号完成实名认证（海外手机号无法收验证码），无大陆号的外籍游客直接去门区综合服务窗口用外卡买票即可。"
       ],
       "structured_facts": {
         "reconciles_ids": [
           "beijing.summer-palace"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "beijing.summer-palace",
         "name": {
           "zh": "北京颐和园",
@@ -6709,7 +6696,7 @@
         "window_days_note_zh": "北京市公园管理中心2025-07-22官方回复及北京市政府通告均确认可提前1-7天线上购电子票，且无需强制预约亦可于门区综合服务窗口现场协助购票（高峰客流受瞬时承载量限制）。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "北京市公园管理中心及颐和园官网S1资料均未证实「每日21:00开启预售」，请以官方最新公告为准。",
+        "release_time_note_zh": "北京市公园管理中心及颐和园官网资料均未证实「每日21:00开启预售」，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "公园大门全年每日开放（含周一及法定节假日）；但佛香阁、德和园、颐和园博物馆、苏州街及养云轩、霁清轩、益寿堂、耕织图水操学堂、南湖岛内院落等园中园逢周一闭馆，法定/重点节假日除外（正常开放）。",
@@ -6724,7 +6711,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "北京市公园管理中心2025-07-22答复外籍游客及北京市政府官网均明文声明「We have not authorized any third-party ticket-purchasing platform to sell tickets（未授权任何个人或第三方平台代理售票）」；依ADR-0018严守officialOnly白名单。",
         "official_url_2026": "https://www.summerpalace.net.cn/visit.html",
         "official_channel": {
           "name_zh": "颐和园官网（summerpalace.net.cn）/ 北京市公园管理中心「畅游公园」（bjgyol.com.cn）/ 官方微信公众号「颐和园」",
@@ -6778,7 +6764,7 @@
       "title_zh": "北京天坛公园（含祈年殿联票）淡旺季票价时间、周一核心古建闭馆与严禁第三方代售规则",
       "title_en": "Temple of Heaven Peak/Off-Peak Hours & Combo Pricing, Monday Core-Hall Closure & Official-Only Policy",
       "summary_zh": "天坛公园大门票与核心景点联票（含祈年殿、回音壁、圜丘）均支持线上提前1-7天实名购买（微信「畅游公园」或「天坛官方服务平台」），亦支持现场各门区综合服务窗口凭有效证件购票（支持人民币现金、BEIJING PASS 及 Visa/MasterCard 外卡）。公园外围全年每日开放（旺季06:00-22:00、淡季06:30-22:00，21:00停入），但祈年殿、回音壁、圜丘等单独收费古建院落逢周一闭馆（法定节假日除外）。北京市公园管理中心2025-07-22通过12345明确声明从未授权 Klook/Viator/GetYourGuide 等任何第三方平台售票，且未证实20:00或21:00放票时刻。",
-      "summary_en": "Temple of Heaven park entry and combo tickets (covering Hall of Prayer for Good Harvests, Echo Wall, and Circular Mound Altar) can be bought online 1-7 days ahead via official WeChat accounts 'Changyou Gongyuan' (畅游公园) or 'Temple of Heaven Official Ticketing Platform', OR on-site at gate comprehensive service windows with original ID (accepting CNY cash, BEIJING PASS, and foreign Visa/MasterCard). Outer park grounds open daily (peak 06:00–22:00, off-peak 06:30–22:00, last entry 21:00), while paid inner heritage halls close on Mondays except statutory holidays. The Beijing Municipal Administration Center of Parks (2025-07-22) explicitly stated it has NOT authorized any third-party platforms (Klook/Viator/GetYourGuide), and no S1 source confirms a 20:00/21:00 release time.",
+      "summary_en": "Temple of Heaven park entry and combo tickets (covering Hall of Prayer for Good Harvests, Echo Wall, and Circular Mound Altar) can be bought online 1-7 days ahead via official WeChat accounts 'Changyou Gongyuan' (畅游公园) or 'Temple of Heaven Official Ticketing Platform', OR on-site at gate comprehensive service windows with original ID (accepting CNY cash, BEIJING PASS, and foreign Visa/MasterCard). Outer park grounds open daily (peak 06:00–22:00, off-peak 06:30–22:00, last entry 21:00), while paid inner heritage halls close on Mondays except statutory holidays. The Beijing Municipal Administration Center of Parks (2025-07-22) explicitly stated it has NOT authorized any third-party platforms (Klook/Viator/GetYourGuide), and no official source confirms a 20:00/21:00 release time.",
       "applicability": {
         "who": "所有参观天坛公园及祈年殿、回音壁、圜丘等核心古建的国内外游客",
         "when": "公园大门：旺季（4月1日-10月31日）06:00-22:00，淡季（11月1日-次年3月31日）06:30-22:00（均21:00停入）；核心收费古建：旺季08:00-18:00（17:30停入），淡季08:00-17:00（16:30停入），逢周一闭馆（法定节假日除外）",
@@ -6808,13 +6794,12 @@
       "pitfalls_or_warnings": [
         "北京市公园管理中心于2025-07-22通过北京12345英文平台公开声明：从未授权 Klook、Viator、GetYourGuide 等任何第三方平台销售天坛及市属公园门票。",
         "不要买错成「仅大门票」（旺季15元/淡季10元），否则无法进入祈年殿、回音壁和圜丘核心古建。",
-        "旧库曾提及「20:00/21:00放票」，本次S1深核未找到任何官方放票钟点依据，已清除该未核实时刻。"
+        "旧库曾提及「20:00/21:00放票」，本次官方核查未找到任何官方放票钟点依据，已清除该未核实时刻。"
       ],
       "structured_facts": {
         "reconciles_ids": [
           "beijing.temple-of-heaven"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "beijing.temple-of-heaven",
         "name": {
           "zh": "北京天坛公园（含祈年殿联票）",
@@ -6829,7 +6814,7 @@
         "window_days_note_zh": "北京市政府2026年英文公园指南明确支持线上提前1-7天实名预约，亦可携有效证件在门区综合服务窗口现场购票（市属公园大门票免预约）。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "北京市政府及公园管理中心2025-2026年S1指南均未载明固定每日放票钟点，已删除旧库中未经证实的20:00/21:00表述。",
+        "release_time_note_zh": "北京市政府及公园管理中心2025-2026年官方指南均未载明固定每日放票钟点，已删除旧库中未经证实的20:00/21:00表述。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "公园外围全年每日开放无周休；但祈年殿、回音壁、圜丘、斋宫、神乐署等单独收费古建景点逢每周一闭馆，遇国家法定节假日正常开放不闭馆。",
@@ -6844,7 +6829,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "北京市公园管理中心2025-07-22于12345英文官网答复中明确声明「We have not authorized any third-party ticket-purchasing platform to sell tickets」，明确排除Klook/Viator/GetYourGuide等第三方代理；依ADR-0018红线与中立铁律严格设定 official_only=true，仅引导官方微信及门区现场外卡窗口。",
         "official_url_2026": "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562532.html",
         "official_channel": {
           "name_zh": "北京市公园管理中心「畅游公园」/ 微信公众号「天坛官方服务平台」/ 门区综合服务窗口",
@@ -6860,7 +6844,7 @@
           "url": "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562532.html",
           "publisher": "北京市人民政府英文门户网站 (english.beijing.gov.cn)",
           "tier": "S1",
-          "excerpt": "2026-03-20天坛公园官方指南确认：可提前1-7天在官方微信实名预约或现场售票处购票；旺季联票34元、大门票15元；单独收费景点周二至周日08:00-18:00（17:30停入），周一闭馆（法定节假日除外）。（原天坛官网 https://www.tiantanpark.com/ 直连出现SSL EOF异常，故采用北京市政府S1直链）。"
+          "excerpt": "2026-03-20天坛公园官方指南确认：可提前1-7天在官方微信实名预约或现场售票处购票；旺季联票34元、大门票15元；单独收费景点周二至周日08:00-18:00（17:30停入），周一闭馆（法定节假日除外）。（原天坛官网 https://www.tiantanpark.com/ 直连出现SSL EOF异常，故采用北京市政府直链）。"
         },
         {
           "url": "https://english.beijing.gov.cn/specials/parktours/guidevisitors/templeofheaven/",
@@ -6898,7 +6882,7 @@
       "title_zh": "天安门广场提前1-7日免费实名预约、不含当日与广场/城楼分立规则",
       "title_en": "Tiananmen Square Free Real-Name Booking (1-7 Days Ahead, Excludes Same Day) & Rostrum Separation",
       "summary_zh": "天安门广场实行免费全员实名制预约，个人与旅游团均须提前1-7日（参观当日不可预约）通过官方平台预约升旗/上午/下午/降旗四个时段。北京市政府英文门户（2024-09）及新京报转引管委会消息（2025-09）载明每日中午12:00分批更新新日期名额，但2026-09-24管委会节前提示未重申12:00，故12:00需标注待核实且不可当作单次全量放票保证。天安门广场预约与天安门城楼、故宫、国博、毛主席纪念堂互相独立；持后几处当日有效预约记录可免再约广场，反之不可替代。",
-      "summary_en": "Tiananmen Square requires free real-name advance reservations 1-7 days ahead (same-day booking is not available) for four slots: Flag-Raising, Morning, Afternoon, and Flag-Lowering. Beijing Municipal Gov (2024-09) and Beijing News quoting the Management Committee (2025-09) state quotas refresh in batches daily at 12:00 noon, though the 2026-09-24 notice did not restate 12:00, so 12:00 is flagged for recheck and not guaranteed as a single drop. Square bookings are strictly separate from Tiananmen Rostrum, Palace Museum, National Museum, and Mao Mausoleum; valid same-day bookings for those adjacent venues allow Square entry, but not vice versa.",
+      "summary_en": "Tiananmen Square requires free real-name advance reservations 1-7 days ahead (same-day booking is not available) for four slots: Flag-Raising, Morning, Afternoon, and Flag-Lowering. Beijing Municipal Gov (2024-09) and Beijing News quoting the Management Committee (2025-09) state quotas refresh in batches daily at 12:00 noon, though the 2026-09-24 notice did not restate 12:00, so 12:00 is not yet reconfirmed and not guaranteed as a single drop. Square bookings are strictly separate from Tiananmen Rostrum, Palace Museum, National Museum, and Mao Mausoleum; valid same-day bookings for those adjacent venues allow Square entry, but not vice versa.",
       "applicability": {
         "who": "所有进入天安门广场参观游览的散客及旅游团（含持外籍护照与外国人永久居留证旅客）",
         "when": "全年常规开放，无固定周休日；每日按升旗、上午、下午、降旗四时段开放，国庆等重大节日升旗前开放时间会临时提前，遇重大国务/外事活动或极端天气会临时封闭",
@@ -6935,7 +6919,6 @@
         "reconciles_ids": [
           "beijing.tiananmen-square"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "beijing.tiananmen-square",
         "name": {
           "zh": "天安门广场",
@@ -6950,7 +6933,7 @@
         "window_days_note_zh": "2026年9月管委会提示明确个人和旅游团均须提前1-7日实名预约（早期2021年试行办法的10日窗口已被现行1-7日取代）。",
         "window_includes_today": false,
         "release_time": "12:00",
-        "release_time_note_zh": "2024年9月北京市政府英文网（S1）及2025年9月新京报转引管委会消息（S2）均载明每日中午12:00分批分时段更新可预约日期与票量；但2026年9月24日管委会节前提示未重申12:00，故12:00尚未确认且不可作为单次全量放票保证。",
+        "release_time_note_zh": "2024年9月北京市政府英文网及2025年9月新京报转引管委会消息均载明每日中午12:00分批分时段更新可预约日期与票量；但2026年9月24日管委会节前提示未重申12:00，故12:00尚未确认且不可作为单次全量放票保证。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "法定节假日（含国庆、五一等）通常正常开放且可能临时提前升旗入场时间，但如遇重大国务活动、外事活动或恶劣天气将临时封闭，以天安门地区管委会当日通告为准。",
@@ -6965,7 +6948,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "依据 ADR-0018 第2.5条及官方声明，天安门广场属免费公益核心政治地标，官方严正声明任何有偿预约均属不实信息，必须严格执行 official_only=true，禁止任何商业代理或付费代抢链接。",
         "official_url_2026": "https://tamgw.beijing.gov.cn/zhengwugongkai/tzgg/202609/t20260924_4880476.html",
         "official_channel": {
           "name_zh": "北京市人民政府天安门地区管理委员会 / 「天安门广场预约参观」小程序",
@@ -7055,7 +7037,6 @@
         "reconciles_ids": [
           "booking_rules.park_show.universal-beijing-resort"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "beijing.universal-beijing-resort",
         "name": {
           "zh": "北京环球度假区（北京环球影城）",
@@ -7085,7 +7066,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "北京环球度假区官网FAQ与北京日报官方发布均明确列明「官方App、小程序、飞猪旗舰店及旅游渠道官方授权合作伙伴」为合法购票渠道，符合ADR-0018允许合规合作分销条件。",
         "official_url_2026": "https://www.universalbeijingresort.com/zh_CN/ubrbasepage/ruyuanxuzhi",
         "official_channel": {
           "name_zh": "北京环球度假区官网（universalbeijingresort.com）/ 官方App及微信支付宝小程序「北京环球度假区」",
@@ -7174,7 +7154,6 @@
           "changsha.hunan-museum",
           "booking_rules.museum.hunan-museum"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "changsha.hunan-museum",
         "name": {
           "zh": "湖南博物院（湖南省博物馆）",
@@ -7189,7 +7168,7 @@
         "window_days_note_zh": "官网首页、参观页及2026-12-27元旦通告均明文确认个人散客可提前5天（不含当天）预约；旅行社团队最多提前7天。注意2026-04-29五一通告曾采用7天窗口，现行以2026年末官网5天为准。",
         "window_includes_today": false,
         "release_time": "20:00",
-        "release_time_note_zh": "官网首页（hnmuseum.com）S1明文确认：「最新一日门票的初始放票时间为每天20:00」，替代2023年8月旧通告中的19:00-22:00随机时段。",
+        "release_time_note_zh": "官网首页（hnmuseum.com）官方明文确认：「最新一日门票的初始放票时间为每天20:00」，替代2023年8月旧通告中的19:00-22:00随机时段。",
         "closed_weekdays": [
           "monday"
         ],
@@ -7206,7 +7185,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "湖南博物院为免费开放的国家一级公益博物馆，官方仅提供官网、官方微信服务号与官方支付宝小程序实名预约，并联合公安严厉打击黄牛与第三方代抢；依据ADR-0018严守officialOnly白名单，绝不接第三方分销或代抢链接。",
         "official_url_2026": "https://www.hnmuseum.com/",
         "official_channel": {
           "name_zh": "湖南博物院官网（hnmuseum.com / pcticket.hnmuseum.com）/ 官方微信服务号及支付宝小程序「湖南省博物馆」",
@@ -7298,7 +7276,6 @@
           "chengdu.dujiangyan-irrigation-system",
           "booking_rules.heritage.dujiangyan-irrigation-system"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "chengdu.dujiangyan-irrigation-system",
         "name": {
           "zh": "都江堰景区",
@@ -7328,7 +7305,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "都江堰旅游官方门户网门票页明文列出美团、携程等OTA平台，并在页面直接提供Trip.com英文订票链接，属典型开放分销景区，符合ADR-0018合作外链准入要求。",
         "official_url_2026": "https://www.djy517.com/online.html?channelCode=mpyd",
         "official_channel": {
           "name_zh": "都江堰旅游门户网（djy517.com）/ 微信公众号「青城山都江堰」「悦游都江堰」",
@@ -7368,9 +7344,9 @@
       "expires_on": "2027-01-29",
       "update_cadence": "monthly",
       "title_zh": "成都博物馆免费实名预约、外籍邮箱双语通道与14天/19:00放票待实时核验规则",
-      "title_en": "Chengdu Museum Free Real-Name Booking, Foreign Email Bilingual Portal & 14-Day/19:00 Recheck Rules",
-      "summary_zh": "成都博物馆常设展免费参观但实行实名制限流预约（每日限流2万人），周二至周四及周日09:00-17:00（16:30停入）、周五及周六延时至20:30（20:00停入），每周一闭馆（法定节假日除外）。2024年7月5日馆方官方通知明确将预约周期由5天延长至提前14天、每日19:00开放新一天门票，并专门推出支持中英文双语的「邮箱验证码预约」系统方便无微信/大陆手机号的境外观众，持护照观众凭原件到票务咨询窗口换票入馆（持外国人永居证可直接刷证）。因未在官网检索到2025-2026年重申公告且2024通知未写明14天是否含当日，window_days 与 release_time 均标待实时复核，window_includes_today 诚实置 null。",
-      "summary_en": "Chengdu Museum offers free permanent exhibitions with real-name reservations capped at 20,000/day. Regular hours are Tue–Thu & Sun 09:00–17:00 (last entry 16:30), Fri–Sat 09:00–20:30 (last entry 20:00), closed Mondays except public holidays. An official 2024-07-05 museum notice extended booking from 5 to 14 days in advance with new slots opening daily at 19:00, and launched a bilingual email-verification booking option for overseas visitors without WeChat or a Chinese phone number (passport holders exchange for a ticket at the ticket consultation counter; Foreign Permanent Resident ID holders swipe directly). Because no 2025–2026 notice reconfirmed 14 days/19:00 and the 2024 notice omitted whether today is included, window_includes_today is null and window_days/release_time are flagged for live verification.",
+      "title_en": "Chengdu Museum Free Real-Name Booking, Foreign Email Bilingual Portal & 14-Day/19:00 Live-Verification Rules",
+      "summary_zh": "成都博物馆常设展免费参观但实行实名制限流预约（每日限流2万人），周二至周四及周日09:00-17:00（16:30停入）、周五及周六延时至20:30（20:00停入），每周一闭馆（法定节假日除外）。2024年7月5日馆方官方通知明确将预约周期由5天延长至提前14天、每日19:00开放新一天门票，并专门推出支持中英文双语的「邮箱验证码预约」系统方便无微信/大陆手机号的境外观众，持护照观众凭原件到票务咨询窗口换票入馆（持外国人永居证可直接刷证）。因未在官网检索到2025-2026年重申公告且2024通知未写明14天是否含当日，请以官方最新公告为准。",
+      "summary_en": "Chengdu Museum offers free permanent exhibitions with real-name reservations capped at 20,000/day. Regular hours are Tue–Thu & Sun 09:00–17:00 (last entry 16:30), Fri–Sat 09:00–20:30 (last entry 20:00), closed Mondays except public holidays. An official 2024-07-05 museum notice extended booking from 5 to 14 days in advance with new slots opening daily at 19:00, and launched a bilingual email-verification booking option for overseas visitors without WeChat or a Chinese phone number (passport holders exchange for a ticket at the ticket consultation counter; Foreign Permanent Resident ID holders swipe directly). Because no 2025–2026 notice reconfirmed 14 days/19:00 and the 2024 notice omitted whether today is included, the exact advance window and release hour should be confirmed on the live official calendar.",
       "applicability": {
         "who": "所有参观成都博物馆常设展与特展的国内外散客及家庭观众",
         "when": "周二至周四、周日 09:00-17:00（16:30停止入馆）；周五、周六（周末儿童博物馆）09:00-20:30（20:00停止入馆）；每周一闭馆（法定节假日除外）",
@@ -7405,7 +7381,6 @@
         "reconciles_ids": [
           "chengdu.museum"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "chengdu.museum",
         "name": {
           "zh": "成都博物馆",
@@ -7437,7 +7412,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "成都博物馆为免费开放的国家一级公益博物馆，馆方设立严格反黄牛黑名单并明确打击违规占票，按 ADR-0018 严守 official_only=true，严禁第三方付费代约。",
         "official_url_2026": "https://www.cdmuseum.com/zhinan/",
         "official_channel": {
           "name_zh": "成都博物馆官网（cdmuseum.com）/ 官方微信公众号「成都博物馆」",
@@ -7516,7 +7490,6 @@
           "chongqing.dazu-rock-carvings",
           "booking_rules.heritage.dazu-rock-carvings"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "chongqing.dazu-rock-carvings",
         "name": {
           "zh": "大足石刻（宝顶山 / 北山等）",
@@ -7528,7 +7501,7 @@
         },
         "requirement": "booking_or_on_site",
         "window_days": null,
-        "window_days_note_zh": "大足石刻研究院官网《门票预约说明》未规定硬性提前预约天数上限，仅说明支持线上预订与游客中心现场购票；旧库「提前最多7天」缺乏S1依据，请以官方最新公告为准。",
+        "window_days_note_zh": "大足石刻研究院官网《门票预约说明》未规定硬性提前预约天数上限，仅说明支持线上预订与游客中心现场购票；旧库「提前最多7天」缺乏官方依据，请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
         "release_time_note_zh": "官网未公布每日固定放票时刻，支持按日开放期间线上或现场购票。",
@@ -7546,7 +7519,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "大足石刻研究院官网《门票预约说明》明确认可“大足石刻”官方微信及授权电商平台“土行孙旅游”等合作分销渠道，未将自身列入禁止第三方代理的官方独家名单，符合ADR-0018允许合规合作通道条件（同时优先提示护照游客走游客中心人工窗以免线上卡壳）。",
         "official_url_2026": "https://www.dzskyjy.cn/web/article/1412466592988614656/web/content_1412466592988614656.html",
         "official_channel": {
           "name_zh": "大足石刻研究院官网（dzskyjy.cn）/ 微信公众号「大足石刻」 / 游客中心人工售票处",
@@ -7591,9 +7563,9 @@
       "checked_on": "2026-12-30",
       "expires_on": "2027-02-28",
       "update_cadence": "quarterly",
-      "title_zh": "重庆中国三峡博物馆主馆免预约（2025-10-01起）、2026最新16:30停入S1裁决（vs 2018旧须知16:00）与下属分馆区分",
+      "title_zh": "重庆中国三峡博物馆主馆免预约（2025-10-01起）、2026最新16:30停入官方裁决（vs 2018旧须知16:00）与下属分馆区分",
       "title_en": "Chongqing China Three Gorges Museum: Walk-In Main Hall (Since Oct 2025), 2026 16:30 Last Entry & Branch Distinction",
-      "summary_zh": "重庆中国三峡博物馆官网2025年9月30日公告及重庆市文旅委2025年11月3日转发均确认：自2025年10月1日起，主馆基本陈列免费且全面取消预约，观众凭有效身份证件即可有序入馆（但下属宋庆龄纪念馆、白鹤梁水下博物馆及主馆收费临时特展须另行购票）。针对Codex指出的「16:00 vs 16:30停止入馆」冲突，本次直接查获馆方官网自身2026年10月12日最新公告与重庆市政府网2026年7月22日指南，两份2026 S1一致确认「周二至周日 09:00-17:00（16:30停止入馆），周一闭馆（法定节假日除外）」——16:00系官网2018年旧须知未更新之遗留文本，并非可任选区间（稳妥起见仍建议16:00前抵达）。",
+      "summary_zh": "重庆中国三峡博物馆官网2025年9月30日公告及重庆市文旅委2025年11月3日转发均确认：自2025年10月1日起，主馆基本陈列免费且全面取消预约，观众凭有效身份证件即可有序入馆（但下属宋庆龄纪念馆、白鹤梁水下博物馆及主馆收费临时特展须另行购票）。针对此前存在的「16:00 vs 16:30停止入馆」冲突，本次直接查获馆方官网自身2026年10月12日最新公告与重庆市政府网2026年7月22日指南，两份2026 官方一致确认「周二至周日 09:00-17:00（16:30停止入馆），周一闭馆（法定节假日除外）」——16:00系官网2018年旧须知未更新之遗留文本，并非可任选区间（稳妥起见仍建议16:00前抵达）。",
       "summary_en": "Both Chongqing China Three Gorges Museum's September 30, 2025 notice and Chongqing Culture & Tourism Commission's November 3, 2025 notice confirm that since October 1, 2025, the Main Hall's free permanent exhibitions require NO advance reservation—visitors enter directly with valid ID (affiliated Song Qingling Memorial Hall, Baiheliang Underwater Museum, and paid special exhibitions require separate tickets). Resolving the 16:00 vs 16:30 last-entry conflict: both Chongqing Municipal Government's July 22, 2026 guide and the museum's own October 12, 2026 announcement confirm Tue–Sun 09:00–17:00 with 16:30 last entry (closed Mondays except statutory holidays); the 16:00 figure comes from an un-updated 2018 visitor notice (arriving before 16:00 remains prudent).",
       "applicability": {
         "who": "所有散客及持有效身份证件（含外籍护照原件）观众",
@@ -7629,7 +7601,6 @@
         "reconciles_ids": [
           "chongqing.three-gorges-museum"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "chongqing.three-gorges-museum",
         "name": {
           "zh": "重庆中国三峡博物馆",
@@ -7661,7 +7632,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "重庆中国三峡博物馆主馆基本陈列为免费且免预约的国家一级博物馆，临时收费特展仅通过「重庆中国三峡博物馆」官方微信公众号售票；依ADR-0018严守officialOnly，不挂任何第三方购票或代约链。",
         "official_url_2026": "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
         "official_channel": {
           "name_zh": "重庆中国三峡博物馆官网（3gmuseum.cn）/ 官方微信公众号「重庆中国三峡博物馆」",
@@ -7733,7 +7703,7 @@
         "limitations": [
           "不支持说走就走的当日票，未提前至少1天预约抵达现场将无法购票入园",
           "一个自然月内预约未入园退票（爽约）连续2次（含）以上，次日起30日内禁约",
-          "独立官网 yungang.org HTTPS握手异常，且S2官方报道未细述外籍护照在小程序与闸机的实操流程及每日精确放票钟点"
+          "独立官网 yungang.org HTTPS握手异常，且权威官方报道未细述外籍护照在小程序与闸机的实操流程及每日精确放票钟点"
         ]
       },
       "actionable_steps_zh": [
@@ -7757,7 +7727,6 @@
         "reconciles_ids": [
           "booking_rules.heritage.yungang-grottoes"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "datong.yungang-grottoes",
         "name": {
           "zh": "云冈石窟",
@@ -7772,7 +7741,7 @@
         "window_days_note_zh": "经《山西日报》2026-04-28 援引云冈研究院证实：自2026年4月15日起，预约周期由原提前7日（不含当日）正式调整为提前15日（不含当日），且延续2025年3月15日起不预约当日门票规则。",
         "window_includes_today": false,
         "release_time": null,
-        "release_time_note_zh": "云冈研究院各期公告及官媒报道均未公布每日固定放票时刻，已置 null 列入复核。",
+        "release_time_note_zh": "云冈研究院各期公告及官媒报道均未公布每日固定放票时刻，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "无固定周休，国家法定节假日照常开放并严格按单日46,250人最大承载量（瞬时14,453人）限流。",
@@ -7787,7 +7756,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "新华社2025-02-17报道援引云冈研究院明确列出携程、美团、同程等正规第三方旅游平台为可用预约渠道，符合 ADR-0018 合规伙伴分销条件（partner_links=true），同时优先呈现无加价官方小程序。",
         "official_url_2026": null,
         "official_channel": {
           "name_zh": "微信小程序「云冈研究院」/「云冈石窟文旅」/ 微信公众号「云冈石窟」",
@@ -7885,7 +7853,6 @@
           "deyang.sanxingdui-museum",
           "booking_rules.museum.sanxingdui-museum"
         ],
-        "codex_audit_status_before": "SUPPORTED",
         "venue_slug": "deyang.sanxingdui-museum",
         "name": {
           "zh": "三星堆博物馆",
@@ -7915,7 +7882,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "三星堆博物馆多份官方公告严正声明「未委托、授权任何第三方机构或个人代理预约参观服务及销售门票、讲解票」，且四川省多部门开展专项整治；严格列入ADR-0018官方独家白名单。",
         "official_url_2026": "https://www.sxd.cn/Guide?classify=100&type=102",
         "official_channel": {
           "name_zh": "三星堆博物馆官网（sxd.cn）/ 微信公众号及小程序「三星堆博物馆」",
@@ -8004,7 +7970,7 @@
         "Special caves cannot be pre-booked online; apply in person with your valid ID at the cave-area special cave desk after completing your regular/emergency visit."
       ],
       "pitfalls_or_warnings": [
-        "切勿将官网公示的「开放预定时间 7:00-22:00」误读为每日07:00整准点放第30天新票；S1未明示具体放票分钟点，也未证实应急票“提前约7天”固定启动。",
+        "切勿将官网公示的「开放预定时间 7:00-22:00」误读为每日07:00整准点放第30天新票；官方未明示具体放票分钟点，也未证实应急票“提前约7天”固定启动。",
         "2026年官方公告明确 www.mgk.org.cn 面向经注册年审的旅行社用户，个人及外籍散客不要卡在网页端，应直接使用「莫高窟参观预约网」微信服务号中的 Ticket Booking。",
         "莫高窟窟区无售票处也无游客停车场，必须先去市区9公里外的数字展示中心换单乘车，且20寸及以上行李箱、无人机禁入窟区（数字中心可免费寄存大件行李）。"
       ],
@@ -8013,7 +7979,6 @@
           "dunhuang.mogao-caves",
           "booking_rules.nature.mogao-caves-tickets-abc"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "dunhuang.mogao-caves",
         "name": {
           "zh": "敦煌莫高窟",
@@ -8043,7 +8008,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "敦煌研究院2026年公告明文声明「未向任何第三方机构或个人授权代理门票业务，请勿通过第三方机构代购门票」；依ADR-0018严守officialOnly红线。",
         "official_url_2026": "https://www.dha.ac.cn/info/1020/7498.htm",
         "official_channel": {
           "name_zh": "官方微信服务号/小程序「莫高窟参观预约网」 / 敦煌研究院官网（dha.ac.cn）",
@@ -8128,7 +8092,6 @@
         "reconciles_ids": [
           "booking_rules.nature.daocheng-yading"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "ganzi.daocheng-yading",
         "name": {
           "zh": "稻城亚丁景区",
@@ -8140,7 +8103,7 @@
         },
         "requirement": "booking_or_on_site",
         "window_days": null,
-        "window_days_note_zh": "本次核查的甘孜州传媒中心2026-11-21公告及官网静态页均未载明固定线上提前天数上限（原 master_62 填7天缺乏S1实证，已置 null 列入复核）。",
+        "window_days_note_zh": "本次核查的甘孜州传媒中心2026-11-21公告及官网静态页均未载明固定线上提前天数上限。",
         "window_includes_today": null,
         "release_time": null,
         "release_time_note_zh": "官方未公布每日固定放票时刻，请勿将08:20售票时间误作放票时刻。",
@@ -8158,7 +8121,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "稻城亚丁官网直设官方分销系统（yadingtour.com 官方分销系统）且未禁止正规OTA销售，符合 ADR-0018 开放合作分销（partner_links=true），但须强提示2026-2027冬春长线封闭预警。",
         "official_url_2026": "https://www.yadingtour.com/",
         "official_channel": {
           "name_zh": "稻城亚丁官网（yadingtour.com）/ 公众号「稻城亚丁景区」",
@@ -8236,7 +8198,6 @@
         "reconciles_ids": [
           "booking_rules.park_show.guangzhou-chimelong"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "guangzhou.chimelong-resort",
         "name": {
           "zh": "广州长隆旅游度假区（野生动物世界 / 欢乐世界 / 国际大马戏等）",
@@ -8266,7 +8227,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "长隆官网FAQ明文列明除官网/App/官微直销外，亦支持「线上正规售票渠道或线下正规旅行社」预订（如官方旗舰店与授权OTA），符合ADR-0018合规合作外链准入规则。",
         "official_url_2026": "https://www.chimelong.com/gz/",
         "official_channel": {
           "name_zh": "广州长隆官网（chimelong.com/gz）/ 「长隆旅游」App及微信小程序",
@@ -8311,10 +8271,10 @@
       "checked_on": "2026-12-30",
       "expires_on": "2027-02-28",
       "update_cadence": "monthly",
-      "title_zh": "广东省博物馆官网S1确认每日22:00放票、唯一官方微信渠道、周一闭馆与待核实提前天数及护照细则",
+      "title_zh": "广东省博物馆官网确认每日22:00放票、唯一官方微信渠道、周一闭馆与待核实提前天数及护照细则",
       "title_en": "Guangdong Museum Official 22:00 Daily Release, Exclusive WeChat Channel & Monday Closure Rules",
       "summary_zh": "广东省博物馆实行免费全员（含儿童）分时段实名制预约。本次直接核查官网中英文门票预约页与参观须知页（gdmuseum.org.cn），100%确证「【放票时间】22:00 / Ticket Release Time: 22:00」且「广东省博物馆」微信公众号为本馆唯一官方预约渠道。正常开放时间为周二至周日 09:00-17:00（16:00停止入场），周一闭馆（法定节假日除外并顺延）。但官网静态页及广州市政府表均未明写「提前7天」及是否含当日，亦未明示外籍护照线上预约核验细则，请以官方最新公告为准。",
-      "summary_en": "Guangdong Museum offers free admission with mandatory real-name timed-entry booking for all visitors including children. Direct inspection of its official Chinese and English booking pages on gdmuseum.org.cn confirms the daily 'Ticket Release Time: 22:00' and states that the '广东省博物馆' WeChat official account is the museum's sole booking channel. Open Tue–Sun 09:00–17:00 (last entry 16:00); closed Mondays except statutory holidays (closure postponed after holidays). However, official static pages do not explicitly specify the advance window days (commonly cited as 7 days), whether today is included, or online foreign-passport booking workflows—all marked null for verification.",
+      "summary_en": "Guangdong Museum offers free admission with mandatory real-name timed-entry booking for all visitors including children. Direct inspection of its official Chinese and English booking pages on gdmuseum.org.cn confirms the daily 'Ticket Release Time: 22:00' and states that the '广东省博物馆' WeChat official account is the museum's sole booking channel. Open Tue–Sun 09:00–17:00 (last entry 16:00); closed Mondays except statutory holidays (closure postponed after holidays). However, official static pages do not explicitly specify the advance window days (commonly cited as 7 days), whether today is included, or online foreign-passport booking workflows—confirm these details on the live official channel.",
       "applicability": {
         "who": "所有个人散客（含儿童）及预约团队（65周岁及以上老人、残障人士、军人等优待人群凭原件可在团体票亭现场登记入馆）",
         "when": "周二至周日 09:00-17:00（16:00停止入场）；每周一闭馆（国家法定节假日除外，节假日延时及顺延闭馆以官网公告为准，如2026年国庆10/1-10/7延至21:00且周一闭馆顺延至10/8）",
@@ -8351,7 +8311,6 @@
           "guangzhou.guangdong-museum",
           "booking_rules.museum.guangdong-museum"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "guangzhou.guangdong-museum",
         "name": {
           "zh": "广东省博物馆",
@@ -8363,10 +8322,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "官网中英文预约页（gdmuseum.org.cn）及广州市文旅局/市政府表中均未明文写出提前天数（第三方资讯常见说法为7天，且旧库原文在“含当天7天”与“参观日前第7天”之间差1天自相矛盾），故window_days置null，以微信公众号实时日历为准。",
+        "window_days_note_zh": "官网中英文预约页（gdmuseum.org.cn）及广州市文旅局/市政府表中均未明文写出提前天数（第三方资讯常见说法为7天，且旧库原文在“含当天7天”与“参观日前第7天”之间差1天自相矛盾），请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": "22:00",
-        "release_time_note_zh": "广东省博物馆官网中文门票预约页（col843/list）、参观须知页（col666/list）及英文页（en/col933/list、en/col925/list）首行均S1明文确认：【放票时间】22:00 / Ticket Release Time: 22:00。",
+        "release_time_note_zh": "广东省博物馆官网中文门票预约页（col843/list）、参观须知页（col666/list）及英文页（en/col933/list、en/col925/list）首行均官方明文确认：【放票时间】22:00 / Ticket Release Time: 22:00。",
         "closed_weekdays": [
           "monday"
         ],
@@ -8383,7 +8342,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "广东省博物馆官网中英文预约页均S1明文声明「请微信搜索“广东省博物馆”公众号进行预约，这是我馆唯一的预约渠道」；且常设展免费，依ADR-0018严格执行officialOnly。",
         "official_url_2026": "https://www.gdmuseum.org.cn/cn/col843/list",
         "official_channel": {
           "name_zh": "微信公众号「广东省博物馆」 / 官网（gdmuseum.org.cn）",
@@ -8437,8 +8395,8 @@
       "update_cadence": "monthly",
       "title_zh": "桂林漓江精华游船（磨盘山/竹江至阳朔）动态预售期（2026春节20天/端午7天）、11:00与16:00更新及官方唯一渠道规则",
       "title_en": "Guilin Li River Cruise Official Rules: Dynamic Advance Windows (20d Spring Festival / 7d Dragon Boat), 11:00 & 16:00 Drops",
-      "summary_zh": "全面核查桂林漓江景区官网（liriver.com.cn）四份官方公告，彻底裁决预售期冲突：常规温馨提示仅要求「至少提前1天购票」，并未证实常规最大预售期恒为5天；且假期预售窗口高度动态——2025年端午节公告为提前7天、2026年春节专项公告扩展至提前20天（远超旧库“节假日7-15天”上限）！因此严守原则将window_days置null，不把春节20天外推为全年常态，也不硬写5天。三份2025-2026公告一致确认官方唯一微信服务号「漓江售票处」于每日11:00、16:00更新售票/余票，码头现场基本不售当日散客票。三星级游船官方公示215元（含54元门票+161元船票，中餐30元自选）。",
-      "summary_en": "Direct verification of four notices on Guilin Li River's official website (liriver.com.cn) resolves the booking-window conflict: the standard notice only requires buying 'at least 1 day in advance' (not confirming a fixed 5-day max), while holiday windows vary drastically—7 days for Dragon Boat 2025 and 20 days for Spring Festival 2026 (exceeding the legacy 7–15 day cap). Accordingly, window_days is set to null rather than hardcoding 5 or 20 days. Three 2025–2026 notices consistently confirm daily ticket/inventory updates at 11:00 and 16:00 CST on the sole official WeChat service account '漓江售票处', with virtually no same-day pier walk-up tickets. 3-star cruises are officially priced at CNY 215 (CNY 54 park fee + CNY 161 boat; optional CNY 30 lunch).",
+      "summary_zh": "全面核查桂林漓江景区官网（liriver.com.cn）四份官方公告，彻底裁决预售期冲突：常规温馨提示仅要求「至少提前1天购票」，并未证实常规最大预售期恒为5天；且假期预售窗口高度动态——2025年端午节公告为提前7天、2026年春节专项公告扩展至提前20天（远超旧库“节假日7-15天”上限）！因此严守原则将，请以官方最新公告为准。三份2025-2026公告一致确认官方唯一微信服务号「漓江售票处」于每日11:00、16:00更新售票/余票，码头现场基本不售当日散客票。三星级游船官方公示215元（含54元门票+161元船票，中餐30元自选）。",
+      "summary_en": "Direct verification of four notices on Guilin Li River's official website (liriver.com.cn) resolves the booking-window conflict: the standard notice only requires buying 'at least 1 day in advance' (not confirming a fixed 5-day max), while holiday windows vary drastically—7 days for Dragon Boat 2025 and 20 days for Spring Festival 2026 (exceeding the legacy 7–15 day cap). Accordingly, window_days is not published officially (confirm on the live official channel) rather than hardcoding 5 or 20 days. Three 2025–2026 notices consistently confirm daily ticket/inventory updates at 11:00 and 16:00 CST on the sole official WeChat service account '漓江售票处', with virtually no same-day pier walk-up tickets. 3-star cruises are officially priced at CNY 215 (CNY 54 park fee + CNY 161 boat; optional CNY 30 lunch).",
       "applicability": {
         "who": "所有散客及旅行社团队（每张有效证件每日限购1张，散客单笔限10张、团队单笔限32张）",
         "when": "全年按水位与气象调度每日上午集中发航（桂林磨盘山/竹江码头至阳朔码头单程约60公里、约4小时不返航）",
@@ -8475,7 +8433,6 @@
           "guilin.li-river-cruise",
           "booking_rules.nature.li-river-star-cruise"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "guilin.li-river-cruise",
         "name": {
           "zh": "桂林漓江精华游船（磨盘山/竹江至阳朔）",
@@ -8487,10 +8444,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "官网各公告预售天数随假期动态变化：2026年春节专项公告提前20天预售、2025年端午公告提前7天预售，而常规温馨提示仅要求至少提前1天购票，并无S1公告固化常规最大窗口为5天；故window_days置null，按乘船日查询官方当期批次。",
+        "window_days_note_zh": "官网各公告预售天数随假期动态变化：2026年春节专项公告提前20天预售、2025年端午公告提前7天预售，而常规温馨提示仅要求至少提前1天购票，并无官方公告固化常规最大窗口为5天，请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": "11:00",
-        "release_time_note_zh": "2025-05-23端午公告、2026-01-28春节公告及2026-10-01国庆预警三份S1官网通告均一致确认官方微信服务号「漓江售票处」于每日上午11:00、下午16:00更新售票及余票信息（淡季非节假日是否严格沿用双时点以服务号实时公告为准）。",
+        "release_time_note_zh": "2025-05-23端午公告、2026-01-28春节公告及2026-10-01国庆预警三份官网通告均一致确认官方微信服务号「漓江售票处」于每日上午11:00、下午16:00更新售票及余票信息（淡季非节假日是否严格沿用双时点以服务号实时公告为准）。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "全年运营无固定周休日，法定节假日正常发航并常提前发布专项预售批次；如遇暴雨洪水、枯水或大雾封航，按海事及景区调度临时停航或调整航段。",
@@ -8505,7 +8462,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "桂林漓江景区市场拓展处2026-10-01及2026-01-28两份官方通告均明确指定微信服务号「漓江售票处」为官方购票渠道，并严厉警示勿信非官方渠道所谓“内部票、加急票、黄牛票”；依ADR-0018实行officialOnly。",
         "official_url_2026": "https://www.liriver.com.cn/mobile/article/zxlj.tzgg/269",
         "official_channel": {
           "name_zh": "官方微信服务号「漓江售票处」 / 桂林漓江景区官网（liriver.com.cn）",
@@ -8595,7 +8551,6 @@
       ],
       "structured_facts": {
         "reconciles_ids": [],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "haixi.chaka-salt-lake",
         "name": {
           "zh": "青海茶卡盐湖景区（天空之镜）",
@@ -8625,7 +8580,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "茶卡盐湖为商业化运营的5A自然景区，官方未禁止合规OTA分销，可保留合作渠道（partner_links=true）；但在2026-11-01至2027-02-28免大门票期须按ADR-0018排序中立铁律优先推荐免费官方实名登记渠道，严禁以付费代约替代0元入园。",
         "official_url_2026": "https://www.chakasl.com/index.html",
         "official_channel": {
           "name_zh": "茶卡盐湖景区官网（chakasl.com）/ 官方微信公众号「茶卡盐湖景区」",
@@ -8634,7 +8588,7 @@
           "wechat_mini_program": null
         },
         "opening_hours_zh": "2026年12月官网实时公示：09:00开园、17:30停止检票（2026-10-30淡季公告原列08:15-17:30）；旺季运营时间按月由官网动态发布",
-        "ticket_price_cny": "2026-11-01至2027-02-28免首道大门票；观光小火车单程50元、电瓶车单程5元（2027年3月起常规淡旺季票价待官方公告复核）"
+        "ticket_price_cny": "2026-11-01至2027-02-28免首道大门票；观光小火车单程50元、电瓶车单程5元"
       },
       "sources": [
         {
@@ -8678,8 +8632,8 @@
       "update_cadence": "seasonal",
       "title_zh": "良渚古城遗址公园每日开放（无周一闭园）、60元实名预约与外籍护照人工窗口规则",
       "title_en": "Archaeological Ruins of Liangzhu City Park Daily Hours (Open Mondays), CNY 60 Real-Name Booking & Passport Window",
-      "summary_zh": "良渚古城遗址公园（世界文化遗产）通过良渚遗址官网（liangzhusite.com）S1参观指南证实：公园每日09:00-17:00开放（16:00停止入园），**无常规周一闭园**——这一点须与相邻且须单独免费预约的「良渚博物院」（逢周一闭馆、法定节假日除外）严格区分！全价票60元/人（半价30元），实行实名制预约参访，个人须提前1-7天通过微信/支付宝官方小程序等渠道预约，每张有效证件每日限约1次，连续3次退票或爽约将被限制预约90天。持护照等非身份证证件访客可在人工服务窗口在工作人员协助下取票核验入园。官网未列明固定每日放票钟点、7天是否含当日及现行2026限流数字（官网写1.1万人，旧库写1.5万人），请以官方最新公告为准。",
-      "summary_en": "Confirmed via the official Liangzhu Site Visit page (liangzhusite.com), the Archaeological Ruins of Liangzhu City Park opens DAILY 09:00–17:00 (last entry 16:00) with NO Monday closure—unlike the nearby Liangzhu Museum, which closes on Mondays (except public holidays) and requires a separate free booking. Park admission is CNY 60 (half CNY 30), with individual real-name online reservations 1–7 days in advance via WeChat/Alipay mini-programs or other channels (3 consecutive refunds or no-shows trigger a 90-day booking ban). Passport holders and non-Chinese-ID visitors obtain/verify tickets at the manual service window with staff assistance. Daily release clock time, whether 1–7 days includes today, sightseeing shuttle pricing, and current 2026 daily cap (official English page states 11,000 vs legacy KB's 15,000) are flagged for recheck.",
+      "summary_zh": "良渚古城遗址公园（世界文化遗产）通过良渚遗址官网（liangzhusite.com）官方参观指南证实：公园每日09:00-17:00开放（16:00停止入园），**无常规周一闭园**——这一点须与相邻且须单独免费预约的「良渚博物院」（逢周一闭馆、法定节假日除外）严格区分！全价票60元/人（半价30元），实行实名制预约参访，个人须提前1-7天通过微信/支付宝官方小程序等渠道预约，每张有效证件每日限约1次，连续3次退票或爽约将被限制预约90天。持护照等非身份证证件访客可在人工服务窗口在工作人员协助下取票核验入园。官网未列明固定每日放票钟点、7天是否含当日及现行2026限流数字（官网写1.1万人，旧库写1.5万人），请以官方最新公告为准。",
+      "summary_en": "Confirmed via the official Liangzhu Site Visit page (liangzhusite.com), the Archaeological Ruins of Liangzhu City Park opens DAILY 09:00–17:00 (last entry 16:00) with NO Monday closure—unlike the nearby Liangzhu Museum, which closes on Mondays (except public holidays) and requires a separate free booking. Park admission is CNY 60 (half CNY 30), with individual real-name online reservations 1–7 days in advance via WeChat/Alipay mini-programs or other channels (3 consecutive refunds or no-shows trigger a 90-day booking ban). Passport holders and non-Chinese-ID visitors obtain/verify tickets at the manual service window with staff assistance. Daily release clock time, whether 1–7 days includes today, sightseeing shuttle pricing, and current 2026 daily cap (official English page states 11,000 vs legacy KB's 15,000) should be confirmed directly on the official portal.",
       "applicability": {
         "who": "所有参访良渚古城遗址公园（城址区）的国内外访客",
         "when": "全年每日 09:00-17:00（16:00停止入园，无常规周一闭园）；极端天气（如台风/暴雨）临闭以官方公告为准",
@@ -8714,7 +8668,6 @@
         "reconciles_ids": [
           "hangzhou.liangzhu-archaeological-ruins"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "hangzhou.liangzhu-archaeological-ruins",
         "name": {
           "zh": "良渚古城遗址公园",
@@ -8726,10 +8679,10 @@
         },
         "requirement": "required",
         "window_days": 7,
-        "window_days_note_zh": "良渚遗址官网 Visit 页（S1）及浙江在线历史报道均载明个人须提前1-7天实名预约；因官网英文页更新时间戳不明（博物院段落仍保留旧防疫词句），2026年小程序现行窗口与日限额（官网1.1万 vs 旧库1.5万），请以官方最新公告为准。",
+        "window_days_note_zh": "良渚遗址官网 Visit 页及浙江在线历史报道均载明个人须提前1-7天实名预约；因官网英文页更新时间戳不明（博物院段落仍保留旧防疫词句），2026年小程序现行窗口与日限额（官网1.1万 vs 旧库1.5万），请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "官网 S1 未公布固定每日放票钟点，已诚实置 null。",
+        "release_time_note_zh": "官网 未公布固定每日放票钟点，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "遗址公园全年每日09:00-17:00开放，无常规周一闭园，法定节假日正常开放（恶劣天气临时闭园另行公告）；相邻的良渚博物院则逢周一闭馆、法定节假日除外。",
@@ -8744,7 +8697,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "严格遵循 ADR-0018 fail-closed 商业中立原则并与主干 knowledge/attractions/booking-rules.v1.json（PR #3751）保持跨库一致：良渚古城遗址公园（世界文化遗产）设为 official_only=true、partner_links=false，仅引导官方良渚遗址官网（liangzhusite.com）、微信/支付宝「良渚古城」小程序及访客中心人工窗口原价购票。",
         "official_url_2026": "https://www.liangzhusite.com/class/2/index.html",
         "official_channel": {
           "name_zh": "良渚遗址官网（liangzhusite.com）/ 微信与支付宝「良渚古城」小程序",
@@ -8822,7 +8774,6 @@
         "reconciles_ids": [
           "hangzhou.lingyin-feilaifeng"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "hangzhou.lingyin-feilaifeng",
         "name": {
           "zh": "杭州灵隐飞来峰景区（含灵隐寺）",
@@ -8852,7 +8803,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "景区与灵隐寺实行0元“双免”公益实名预约，官方唯一预约入口为微信/支付宝「杭州灵隐飞来峰」小程序，且联合公安开展「春雷行动」打击违规代约与倒票；依ADR-0018严格执行officialOnly。",
         "official_url_2026": "https://www.hzzx.gov.cn/cshz/content/2026-12/01/content_9378999.htm",
         "official_channel": {
           "name_zh": "微信/支付宝官方小程序「杭州灵隐飞来峰」（咨询电话 0571-87969691）",
@@ -8934,7 +8884,6 @@
       ],
       "structured_facts": {
         "reconciles_ids": [],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "hangzhou.west-lake-cruise",
         "name": {
           "zh": "杭州西湖游船（含三潭印月登岛）",
@@ -8964,7 +8913,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "西湖游船支持现场码头官方购票，同时广泛授权正规旅游平台销售登岛联票与夜游产品，未列入官方禁止代理白名单，符合ADR-0018合规合作外链准入规则（同时保持推荐现场55元普通船的中立性）。",
         "official_url_2026": null,
         "official_channel": {
           "name_zh": "杭州市西湖游船有限公司各官方码头售票窗口 / 官方微信渠道",
@@ -9003,10 +8951,10 @@
       "checked_on": "2026-12-30",
       "expires_on": "2027-02-28",
       "update_cadence": "monthly",
-      "title_zh": "浙江省博物馆之江馆区个人常设展取消常态化预约（S1/S2纠偏）、周一闭馆顺延与团队/特展另约规则",
+      "title_zh": "浙江省博物馆之江馆区个人常设展取消常态化预约（官方纠偏）、周一闭馆顺延与团队/特展另约规则",
       "title_en": "Zhejiang Provincial Museum (Zhijiang) Walk-In Permanent Galleries, Monday Closure Postponement & Group/Special Exhibition Rules",
       "summary_zh": "纠偏旧库「周末及法定节假日个人必须预约」的冲突表述：据浙江省文化广电和旅游厅2024年7月10日官方措施，浙江省博物馆等省属文博场馆已正式取消常态化预约准入制，非团队个人参观常设展原则上实行免预约入馆（浙博官网及预约系统亦按个人免约与团队须约区分；仅在法定节假日/大客流高峰采取流量提示、错峰分流，或对重磅收费/限流临展通过「云上浙博」小程序实行单独预约）。常规周一闭馆，法定节假日正常开放并顺延闭馆。因官网采用SPA动态加载导致静态抓取受限，具体2026开闭馆时段、高峰临时限流及外籍护照核验细节均请以官方最新公告为准。",
-      "summary_en": "Correcting the prior claim that individuals must always book on weekends and holidays: per Zhejiang Provincial Department of Culture, Radio, TV and Tourism's July 10, 2024 policy, provincial museums including Zhejiang Provincial Museum abolished routine reservation requirements for non-group visitors viewing permanent galleries (with dynamic crowd alerts/flow control during peak holidays, while tour groups and select blockbuster/paid temporary exhibitions still require booking via the official website or '云上浙博' mini-program). Closed Mondays, opening on public holidays with closure postponed afterward. Because zjmuseum.com.cn is a JS SPA limiting static verification, current seasonal hours, peak reservation triggers, and foreign passport lane details are flagged for recheck.",
+      "summary_en": "Correcting the prior claim that individuals must always book on weekends and holidays: per Zhejiang Provincial Department of Culture, Radio, TV and Tourism's July 10, 2024 policy, provincial museums including Zhejiang Provincial Museum abolished routine reservation requirements for non-group visitors viewing permanent galleries (with dynamic crowd alerts/flow control during peak holidays, while tour groups and select blockbuster/paid temporary exhibitions still require booking via the official website or '云上浙博' mini-program). Closed Mondays, opening on public holidays with closure postponed afterward. Because zjmuseum.com.cn is a JS SPA limiting static verification, current seasonal hours, peak reservation triggers, and foreign passport lane details should be confirmed directly on the official portal.",
       "applicability": {
         "who": "个人散客免预约参观免费常设展；旅行社/社会团队及热门付费/限流临展观众须按规则预约",
         "when": "常规周二至周日 09:00-17:00（16:30停止入场）；周一闭馆，遇法定节假日正常开放且闭馆顺延至节后第一天（以官网及「云上浙博」实时公告为准）",
@@ -9039,7 +8987,6 @@
           "hangzhou.zhejiang-provincial-museum",
           "booking_rules.museum.zhejiang-provincial-museum"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "hangzhou.zhejiang-provincial-museum",
         "name": {
           "zh": "浙江省博物馆之江馆区",
@@ -9071,7 +9018,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "浙江省博物馆为省级免费公益博物馆，个人常设展免预约，特展与团队仅通过官网及「云上浙博」官方小程序办理；依ADR-0018执行officialOnly，严禁商业代约链接。",
         "official_url_2026": "https://www.zjmuseum.com.cn/cn/",
         "official_channel": {
           "name_zh": "浙江省博物馆官网（zjmuseum.com.cn）/ 预约系统（zjpc.zjmuseum.com.cn）/ 微信支付宝小程序「云上浙博」",
@@ -9148,7 +9094,7 @@
       ],
       "pitfalls_or_warnings": [
         "【预售窗口冲突纠偏】入园门票绝非旧库所称的“提前3天”，第二十八届早在2026-12-06即预售12-24及以后日期，春节等高峰期建议尽早锁票。",
-        "【亮灯与停售纠偏】官方答疑明示亮灯时间随日落动态变化（非写死16:00），且21:30为停止入园时间（旧库“21:00停售”未获第二十八届S1证实）。",
+        "【亮灯与停售纠偏】官方答疑明示亮灯时间随日落动态变化（非写死16:00），且21:30为停止入园时间（旧库“21:00停售”未获第二十八届官方证实）。",
         "超级冰滑梯（全长521米）及雪花摩天轮等人气项目往往有独立的园内即时预约/限流机制，具体放号规则以第二十八届当期官微及现场公告为准。"
       ],
       "structured_facts": {
@@ -9156,7 +9102,6 @@
           "harbin.ice-and-snow-world",
           "booking_rules.park_show.harbin-ice-and-snow-world"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "harbin.ice-and-snow-world",
         "name": {
           "zh": "哈尔滨冰雪大世界",
@@ -9168,7 +9113,7 @@
         },
         "requirement": "booking_or_on_site",
         "window_days": null,
-        "window_days_note_zh": "第二十八届2026-12-06 09:00即预售12-24及以后指定日门票，按当届预售批次动态开放日历，绝非固定提前3天，故window_days置null并以官方及授权平台实时日历为准。",
+        "window_days_note_zh": "第二十八届2026-12-06 09:00即预售12-24及以后指定日门票，按当届预售批次动态开放日历，绝非固定提前3天，请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
         "release_time_note_zh": "2026-12-06 09:00仅为第二十八届首批预售启动时点，非日常每日固定放票时刻，请以官方最新公告为准。",
@@ -9186,7 +9131,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "黑龙江省文旅厅及园区2026-12-07与12-21两份官方公告均明确授权携程（含海外Trip）、美团、抖音、同程、大麦、猫眼作为合法售票平台，且海外外籍旅客用Trip App支付外卡更便捷；依ADR-0018可纳入合规合作分销渠道（同时保持中立展示官方渠道）。",
         "official_url_2026": "https://wlt.hlj.gov.cn/wlt/c114169/202612/c00_32006449.shtml",
         "official_channel": {
           "name_zh": "哈尔滨冰雪大世界官网（hrbicesnow.com）/ 微信公众号及微信支付宝官方商城小程序「哈尔滨冰雪大世界」",
@@ -9276,7 +9220,6 @@
         "reconciles_ids": [
           "booking_rules.park_show.hong-kong-disneyland"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "hongkong.disneyland",
         "name": {
           "zh": "香港迪士尼乐园度假区",
@@ -9306,7 +9249,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "香港迪士尼乐园广泛授权国际及本地OTA（如Klook、Trip.com等）合法分销，且官方提供独立的第三方门票关联入园预约通道，符合ADR-0018允许合规合作链接条件。",
         "official_url_2026": "https://www.hongkongdisneyland.com/zh-hk/faq/park/park-reservation/",
         "official_channel": {
           "name_zh": "香港迪士尼乐园官网（hongkongdisneyland.com）/ 官方App / 微信小程序「香港迪士尼乐园度假区」",
@@ -9390,7 +9332,6 @@
         "reconciles_ids": [
           "booking_rules.park_show.hong-kong-ocean-park"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "hongkong.ocean-park",
         "name": {
           "zh": "香港海洋公园（含水上乐园分票说明）",
@@ -9422,7 +9363,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "香港海洋公园官方与Klook、Trip.com、信用卡联名渠道等合作分销，官网亦公开提供各类合作折扣，符合ADR-0018合规合作外链准入规则。",
         "official_url_2026": "https://ticketing.oceanpark.com.hk/oceanpark_b2c/ticketselection.html",
         "official_channel": {
           "name_zh": "香港海洋公园官网（oceanpark.com.hk）及官方票务网（ticketing.oceanpark.com.hk）",
@@ -9475,8 +9415,8 @@
       "update_cadence": "seasonal",
       "title_zh": "黄山风景区2026票价与三日多次入园规则、分方向预约及待核实放票窗口/开放时间",
       "title_en": "Mount Huangshan 2026 Pricing, 3-Day Multi-Entry Rules & Directional Booking (Unverified Drop Time)",
-      "summary_zh": "黄山风景区实行实名分时分方向（南大门/北大门/西大门）线上预约，官方主渠道为「黄山旅游官方平台」微信/支付宝小程序。据黄山市人民政府发布的《2025年12月20日至31日及2026年度黄山景区门票、索道票价格政策》，平旺季（1/21-12/19）全票190元/半票95元，冬游期（12/20-次年1/20）全票150元/半票75元；首次预约并检票入园当天起连续3天（含首日）内可于小程序办理「多次进山门票」免费再次入园。针对旧库中「提前1-7天」「每日09:00放票」等说法，因2021年旧问答含防疫语境且未获2025-2026 S1证实，提前天数、放票时刻与当季开闭园时间均置null待查。",
-      "summary_en": "Mount Huangshan requires real-name timed booking by entry gate (South, North, or West Gate) via the official '黄山旅游官方平台' mini-program. Under Huangshan Municipal Government's 2026 pricing policy, peak/regular admission (Jan 21–Dec 19) is CNY 190 (half CNY 95) and winter season (Dec 20–Jan 20) is CNY 150 (half CNY 75); once checked in on Day 1, the ticket permits free re-entry within 3 consecutive days by booking a 'Multi-Entry Ticket' in the mini-program. Claims of a fixed 7-day window and 09:00 daily release lack 2025–2026 S1 verification (old 2021 Q&A referenced COVID rules), so window_days, release_time, and current seasonal hours remain null for live verification.",
+      "summary_zh": "黄山风景区实行实名分时分方向（南大门/北大门/西大门）线上预约，官方主渠道为「黄山旅游官方平台」微信/支付宝小程序。据黄山市人民政府发布的《2025年12月20日至31日及2026年度黄山景区门票、索道票价格政策》，平旺季（1/21-12/19）全票190元/半票95元，冬游期（12/20-次年1/20）全票150元/半票75元；首次预约并检票入园当天起连续3天（含首日）内可于小程序办理「多次进山门票」免费再次入园。针对旧库中「提前1-7天」「每日09:00放票」等说法，因2021年旧问答含防疫语境且未获2025-2026 官方证实，提前天数、放票时刻与当季开闭园时间，请以官方最新公告为准。",
+      "summary_en": "Mount Huangshan requires real-name timed booking by entry gate (South, North, or West Gate) via the official '黄山旅游官方平台' mini-program. Under Huangshan Municipal Government's 2026 pricing policy, peak/regular admission (Jan 21–Dec 19) is CNY 190 (half CNY 95) and winter season (Dec 20–Jan 20) is CNY 150 (half CNY 75); once checked in on Day 1, the ticket permits free re-entry within 3 consecutive days by booking a 'Multi-Entry Ticket' in the mini-program. Claims of a fixed 7-day window and 09:00 daily release lack 2025–2026 official verification (old 2021 Q&A referenced COVID rules), so advance windows, release hours, and current seasonal hours should be confirmed live in the official mini-program.",
       "applicability": {
         "who": "所有国内外散客及团队游客（含免票及优待人群，均须预约）",
         "when": "无固定每周闭园日，法定节假日正常开放；冬游与平旺季营业时间随季节与气象调整，且天都峰/莲花峰/西海大峡谷存在轮休或冬季结冰临时封闭",
@@ -9486,8 +9426,8 @@
           "私家车不得驶入核心景区，须于南大门汤口换乘中心或北大门二龙桥换乘景区大巴"
         ],
         "limitations": [
-          "无2025-2026 S1证据证实固定09:00放票或永久提前7天上限，须以官方小程序实时可约日历为准",
-          "无2025-2026 S1证据证实已取消全部人工窗口或外籍护照可全程自助刷闸机",
+          "无2025-2026 官方证据证实固定09:00放票或永久提前7天上限，须以官方小程序实时可约日历为准",
+          "无2025-2026 官方证据证实已取消全部人工窗口或外籍护照可全程自助刷闸机",
           "2026-2027跨年冬游具体起止日期及高山险段开放状态须出发前核查官方最新通告"
         ]
       },
@@ -9504,7 +9444,7 @@
         "Verify weather alerts and whether Tiandu Peak, Lianhua Peak, West Sea Grand Canyon, or cableways have seasonal rotation or icy-weather closures before departure."
       ],
       "pitfalls_or_warnings": [
-        "切勿依赖未获S1证实的「每日09:00放票」提醒，也不要盲目套用2021年清明/五一旧通告的开放时段。",
+        "切勿依赖未获官方证实的「每日09:00放票」提醒，也不要盲目套用2021年清明/五一旧通告的开放时段。",
         "南大门（汤口）与北大门（耿城二龙桥）相距甚远，导航目的地必须与预约门票所选进山方向完全一致。",
         "「三日畅游」若首日仅预约未现场检票，则3日多次入园权限无法激活；冬季（12月下旬至次年1月）部分高山游步道与索道会缩短运营或临时关闭。"
       ],
@@ -9513,7 +9453,6 @@
           "huangshan.scenic-area",
           "booking_rules.nature.huangshan-scenic-area"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "huangshan.scenic-area",
         "name": {
           "zh": "黄山风景区",
@@ -9525,10 +9464,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "2021年官方旧问答与宣城市政府转载通告曾提提前1-7天，但同文以常态化疫情防控为前提；2025-2026年未查到确认固定7天上限的S1文字通告，故window_days置null，以「黄山旅游官方平台」实时日历为准。",
+        "window_days_note_zh": "2021年官方旧问答与宣城市政府转载通告曾提提前1-7天，但同文以常态化疫情防控为前提；2025-2026年未查到确认固定7天上限的官方文字通告，请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "无任何S1官方来源证实每日09:00固定放票（09:00仅见于非官方攻略），请以官方最新公告为准。",
+        "release_time_note_zh": "无任何官方来源证实每日09:00固定放票（09:00仅见于非官方攻略），请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "无固定每周闭园日，法定节假日正常开放；但天都峰/莲花峰实施多年轮休，西海大峡谷及部分游步道遇冬季冰雪或极端天气会临时封闭，须查当期公告。",
@@ -9543,7 +9482,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "黄山市政府发布及景区通告指定「黄山旅游官方平台」微信/支付宝小程序为官方主预约平台，且分方向实名库存与三日多次入园激活须绑定官方平台；在未获明确第三方授权公告前，依ADR-0018保持officialOnly。",
         "official_url_2026": "https://www.thepaper.cn/newsDetail_forward_32212431",
         "official_channel": {
           "name_zh": "微信/支付宝小程序「黄山旅游官方平台」 / 官网 huangshan.com.cn（热线 0559-2590999）",
@@ -9629,7 +9567,6 @@
         "reconciles_ids": [
           "booking_rules.heritage.wuzhen-water-town"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "jiaxing.wuzhen-water-town",
         "name": {
           "zh": "乌镇景区（西栅 / 东栅）",
@@ -9644,7 +9581,7 @@
         "window_days_note_zh": "商业度假古镇景区，可提前线上预订或现场购票，官方未设固定单一提前放票天数限制，支持当日随订。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "无固定每日放票钟点，已置 null。",
+        "release_time_note_zh": "无固定每日放票钟点，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "全年常规无周休、法定节假日照常开放；但每年「世界互联网大会乌镇峰会」等重大活动期间会临时闭园管控，须以官方公告为准。",
@@ -9655,11 +9592,10 @@
           "online_booking_supported": null,
           "entry_mode": "manual_lane_or_hotel_front_desk_passport_check",
           "channel_zh": "外籍游客入园与入住西栅旗下酒店均严格实行一人一证原件核验，可携护照原件在景区游客中心人工窗口购/换票或经人工通道核验电子二维码；ewuzhen.com 电子票须知主述二代身份证与短信二维码，外籍护照在线直订体验请以官方渠道实时核实（亦可用授权OTA下单后携护照原件入园）。",
-          "channel_en": "Original passports are required for manual-lane entry verification and one-ID-per-guest hotel check-in. Because ewuzhen.com primarily references mainland ID/SMS QR codes, online foreign-passport checkout on ewuzhen.com needs recheck; foreign travelers may purchase on-site or via authorized OTAs and present original passports."
+          "channel_en": "Original passports are required for manual-lane entry verification and one-ID-per-guest hotel check-in. Because ewuzhen.com primarily references mainland ID/SMS QR codes, online foreign-passport checkout on ewuzhen.com needs confirm; foreign travelers may purchase on-site or via authorized OTAs and present original passports."
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "乌镇为商业度假古镇，官方授权携程、美团、Klook、Trip.com等OTA分销门票（partner_links=true），但入住西栅官方旗下酒店享受多次出入与住宿门票优惠须直链核对 ewuzhen.com 官方房源。",
         "official_url_2026": "https://www.ewuzhen.com/ticket/list",
         "official_channel": {
           "name_zh": "乌镇旅游官方预订网（ewuzhen.com）/ 小程序「乌镇旅游官方商城」",
@@ -9736,7 +9672,7 @@
         "Bring your original passport on the day of visit, check in at the online-booking ticket window if required for foreign passports, and enter strictly before the 14:00 last-entry cutoff."
       ],
       "pitfalls_or_warnings": [
-        "切勿把「08:00」当成每日放票时刻——S1官方各通告从未宣布每日08:00放第14天新票，08:00仅是旺季/秋季开园入园起始时间。",
+        "切勿把「08:00」当成每日放票时刻——官方各通告从未宣布每日08:00放第14天新票，08:00仅是旺季/秋季开园入园起始时间。",
         "切勿将淡季与旺季容量混用：旺季（4/1-11/15）日承载4.1万人，淡季（11/16-次年3/31）骤降至2.3万人且部分景点栈道轮休封闭，11月中旬淡季首周仍常连日售罄。",
         "免票儿童及老人亦须网上实名预约，现场无售票窗口且严禁未中签候补者在门口排队等待。"
       ],
@@ -9745,7 +9681,6 @@
           "jiuzhaigou.scenic-area",
           "booking_rules.nature.jiuzhaigou-scenic-area"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "jiuzhaigou.scenic-area",
         "name": {
           "zh": "九寨沟风景名胜区",
@@ -9760,7 +9695,7 @@
         "window_days_note_zh": "九寨沟管理局2026-11-19通告明文「可提前14天在微信小程序“九寨沟旅游官方平台”预约景区门票」；2026-12-30元旦提示建议提前7-14天预约，统一以14天为官方可约上限。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "S1官网2025-2026年全部通告及票务页均未明示每日08:00为放票时刻；08:00仅为旺季/秋季开园入园时间，请以官方最新公告为准。",
+        "release_time_note_zh": "官网2025-2026年全部通告及票务页均未明示每日08:00为放票时刻；08:00仅为旺季/秋季开园入园时间，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "无固定每周闭园日，法定节假日正常开放；但每年11月16日至次年3月31日淡季实施季节性轮休保育并关闭部分景点及栈道，极端天气或地质灾害时另发临时通告。",
@@ -9775,7 +9710,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "九寨沟管理局在官网票务页及2025-2026多份官方通告中均明确指定「九寨沟旅游官方平台」微信小程序、「九寨沟」公众号及「阿坝旅游网」为官方渠道，并警示勿信任何非官方低价票、代排或带票入园；依ADR-0018实行officialOnly。",
         "official_url_2026": "https://www.jiuzhai.com/intelligent-service/tickets",
         "official_channel": {
           "name_zh": "微信小程序「九寨沟旅游官方平台」 / 微信公众号「九寨沟」 / 阿坝旅游网（abatour.com）",
@@ -9852,7 +9786,7 @@
         ],
         "limitations": [
           "嘉州渡码头暂不设线下售票处，乘游船切勿未购票直奔该码头",
-          "官方S1页面未载明固定提前预约天数上限、每日放票钟点及冬令精确停检时刻，须以「大佛旅游」小程序实时日历为准",
+          "官方页面未载明固定提前预约天数上限、每日放票钟点及冬令精确停检时刻，须以「大佛旅游」小程序实时日历为准",
           "节假日游山九曲栈道下佛脚排队常达1-2小时以上，体力有限者宜优先选70元白天游江"
         ]
       },
@@ -9871,13 +9805,12 @@
       "pitfalls_or_warnings": [
         "游山票80元不含游江船票，游江船票70元亦不可登凌云山；两张票完全独立。",
         "嘉州渡码头现场不售船票，线下买船票须前往北游客中心、南游客中心或乌尤码头。",
-        "网传“提前14天”与“提前7天早7点放票”说法不一且均未见官方S1原文确认，出发前请以「大佛旅游」小程序实时放票日历为准。"
+        "网传“提前14天”与“提前7天早7点放票”说法不一且均未见官方原文确认，出发前请以「大佛旅游」小程序实时放票日历为准。"
       ],
       "structured_facts": {
         "reconciles_ids": [
           "booking_rules.heritage.leshan-giant-buddha"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "leshan.giant-buddha",
         "name": {
           "zh": "乐山大佛景区（游山 & 游江）",
@@ -9892,7 +9825,7 @@
         "window_days_note_zh": "官方英文文旅页 hi-leshan.com 未明示固定提前预约天数上限。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "官方S1未明文公布每日放票钟点（网传07:00未获官方原文确认），严禁猜测，已置null。",
+        "release_time_note_zh": "官方未明文公布每日放票钟点（网传07:00未获官方原文确认），严禁猜测，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "全年无固定周休，法定节假日照常开放；但汛期高水位或大雾天气可随时停航游江游船，极端客流可能临时管控九曲栈道。",
@@ -9902,12 +9835,11 @@
           "passport_required": true,
           "online_booking_supported": null,
           "entry_mode": "manual_visitor_center_window_exchange_or_purchase",
-          "channel_zh": "官方在北游客中心、南游客中心等处设线下窗口支持外籍旅客持护照原件核验换票或现场购票；外籍护照在「大佛旅游」小程序在线直约兼容性未获S1明确细则，亦可通过支持护照预订的授权OTA下单后携原件换票。",
-          "channel_en": "North and South Visitor Center ticket windows handle original-passport verification, ticket exchange, and on-site purchase; online passport checkout compatibility inside the '大佛旅游' mini-program lacks S1 detail, so travelers may also book via authorized OTAs and exchange with original passports."
+          "channel_zh": "官方在北游客中心、南游客中心等处设线下窗口支持外籍旅客持护照原件核验换票或现场购票；外籍护照在「大佛旅游」小程序在线直约兼容性未获官方明确细则，亦可通过支持护照预订的授权OTA下单后携原件换票。",
+          "channel_en": "North and South Visitor Center ticket windows handle original-passport verification, ticket exchange, and on-site purchase; online passport checkout compatibility inside the '大佛旅游' mini-program lacks official detail, so travelers may also book via authorized OTAs and exchange with original passports."
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "乐山大佛未禁止正规OTA分销，携程、Trip.com等授权渠道对外籍护照预订较友好，符合 ADR-0018 开放伙伴深链（partner_links=true），同时并列官方「大佛旅游」小程序原价指引。",
         "official_url_2026": "https://www.hi-leshan.com/index.php?m=home&c=View&a=index&aid=660",
         "official_channel": {
           "name_zh": "微信/支付宝小程序「大佛旅游」/ 乐山官方国际文旅网（hi-leshan.com）",
@@ -9961,7 +9893,7 @@
         "limitations": [
           "官方公告表述「可预约未来15日内车票」，未明文界定15日是否含当日，且未公布固定每日放票钟点",
           "门票不含观光车与金顶/万年索道费用，须分开购票或组合预订",
-          "官网 ems517.com 当前仅HTTP可访问（HTTPS握手异常），已改引乐山市政府S1官方HTTPS清单与公告"
+          "官网 ems517.com 当前仅HTTP可访问（HTTPS握手异常），已改引乐山市政府官方HTTPS清单与公告"
         ]
       },
       "actionable_steps_zh": [
@@ -9985,7 +9917,6 @@
         "reconciles_ids": [
           "booking_rules.nature.mount-emei"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "leshan.mount-emei",
         "name": {
           "zh": "峨眉山风景名胜区",
@@ -10015,7 +9946,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "2026年3月官方公告明确列明可通过官方公众号、小程序「或授权平台」实名预约购票，属官方认可合法授权OTA分销的景区，符合ADR-0018合作外链准入规则。",
         "official_url_2026": "https://www.leshan.gov.cn/lsswszf/gsgg/92337833/781992631300165.html",
         "official_channel": {
           "name_zh": "微信小程序「峨眉山旅游官方平台」 / 微信公众号「峨眉山景区」 / 乐山市政府公示页",
@@ -10100,7 +10030,6 @@
           "lhasa.potala-palace",
           "booking_rules.museum.potala-palace"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "lhasa.potala-palace",
         "name": {
           "zh": "拉萨布达拉宫",
@@ -10115,7 +10044,7 @@
         "window_days_note_zh": "2026-04-24旺季通告明文「请提前十天登录“布达拉宫票务预订系统”或“布达拉宫官方”微信公众号预订参观」，2026-12-11冬季答疑亦建议提前10天预约（推翻旧库无依据的15天）；属2026季节提示口径而非永久硬上限，以当期小程序日历为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "S1官方通告均未公布线上小程序每日固定放票时刻（2026-12-11答疑中提及的早09:00仅指60岁以上老人等特殊人群线下窗口办理次日名额时间，非线上放票时刻），请以官方最新公告为准。",
+        "release_time_note_zh": "官方通告均未公布线上小程序每日固定放票时刻（2026-12-11答疑中提及的早09:00仅指60岁以上老人等特殊人群线下窗口办理次日名额时间，非线上放票时刻），请以官方最新公告为准。",
         "closed_weekdays": [
           "monday"
         ],
@@ -10132,7 +10061,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "西藏自治区文旅厅及布达拉宫管理处明文警示切勿轻信任何第三方代抢与黄牛代办，门票预订仅走官方小程序「布达拉宫票务预订系统」；针对外籍旅客依法须经合规涉外旅行社办理《入藏函》及在藏接待，G2C仅提供合规指引与官方资质核验入口（jianguan.12301.cn），严守ADR-0018。",
         "official_url_2026": "https://wlt.xizang.gov.cn/xccx/lytg/202609/t20260907_557022.html",
         "official_channel": {
           "name_zh": "微信小程序「布达拉宫票务预订系统」 / 微信公众号「布达拉宫官方」 / 西藏文旅厅官网（wlt.xizang.gov.cn）",
@@ -10223,7 +10151,6 @@
           "lijiang.jade-dragon-snow-mountain-cableway",
           "booking_rules.nature.yulong-snow-mountain-glacier-cableway"
         ],
-        "codex_audit_status_before": "SUPPORTED",
         "venue_slug": "lijiang.jade-dragon-snow-mountain-cableway",
         "name": {
           "zh": "玉龙雪山冰川公园大索道",
@@ -10253,7 +10180,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "运营方丽江股份经2026年9月丽江网及2024年规则明确声明「仅通过唯一官方渠道『丽江旅游集团』微信小程序销售散客索道票，未授权任何第三方平台代抢代购」；严格执行ADR-0018官方独家白名单（合法旅行社参团线路除外，不单售索道票）。",
         "official_url_2026": null,
         "official_channel": {
           "name_zh": "微信小程序「丽江旅游集团」（索道票）+ 微信小程序「玉龙雪山服务」（进山门票）",
@@ -10300,8 +10226,8 @@
       "update_cadence": "seasonal",
       "title_zh": "洛阳龙门石窟实名购票、西北服务区外籍护照窗口、爽约30天限制与2026冬季暂停夜游规则",
       "title_en": "Longmen Grottoes Real-Name Ticketing, Foreign Passport Ticket Center Window, 30-Day No-Show Ban & Winter Night Tour Suspension",
-      "summary_zh": "洛阳龙门石窟自2025年4月1日起全面实行线上与线下实名购票，官方明文呼吁线上务必通过「龙门石窟」或「龙门石窟景区」官方微信公众号预约（official_only）。全价票90元/人（含西山石窟、东山石窟、香山寺、白园，单线四次检票）；2026年11月1日起因季节原因暂停「夜游龙门」（120元），执行冬令时08:00-17:00（16:30停售、17:00停检、18:00清场）。外籍持护照游客可携本人护照原件至西北服务区票务中心线下购买全价票并凭护照原件检票入园；一个自然月内连续爽约2次（含）以上将限制30日内购票。注：官网与省文物局S1原文未写明提前7天及00:10放票，请以官方最新公告为准。",
-      "summary_en": "Since Apr 1, 2025, Longmen Grottoes enforces real-name ticketing both online and offline, with official notices urging online buyers to use official WeChat channels ('龙门石窟' / '龙门石窟景区') exclusively. Full-price admission is 90 CNY (West Hill, East Hill, Xiangshan Temple, Baiyuan Garden; 4 single-route ticket checks). Effective Nov 1, 2026, the Night Tour (120 CNY) is seasonally suspended and winter hours apply: 08:00–17:00 (last ticket 16:30, last entry 17:00, clearance 18:00). Foreign passport holders can buy full-price tickets offline with original passports at the Northwest Service Area Ticket Center and enter with original passports. Two consecutive no-shows in a calendar month trigger a 30-day booking ban. Note: neither lmsk.cn nor Henan Cultural Heritage Bureau S1 notices confirm the commonly cited 7-day / 00:10 release rule, so those fields remain null for recheck.",
+      "summary_zh": "洛阳龙门石窟自2025年4月1日起全面实行线上与线下实名购票，官方明文呼吁线上务必通过「龙门石窟」或「龙门石窟景区」官方微信公众号预约（official_only）。全价票90元/人（含西山石窟、东山石窟、香山寺、白园，单线四次检票）；2026年11月1日起因季节原因暂停「夜游龙门」（120元），执行冬令时08:00-17:00（16:30停售、17:00停检、18:00清场）。外籍持护照游客可携本人护照原件至西北服务区票务中心线下购买全价票并凭护照原件检票入园；一个自然月内连续爽约2次（含）以上将限制30日内购票。注：官网与省文物局原文未写明提前7天及00:10放票，请以官方渠道实时核实。",
+      "summary_en": "Since Apr 1, 2025, Longmen Grottoes enforces real-name ticketing both online and offline, with official notices urging online buyers to use official WeChat channels ('龙门石窟' / '龙门石窟景区') exclusively. Full-price admission is 90 CNY (West Hill, East Hill, Xiangshan Temple, Baiyuan Garden; 4 single-route ticket checks). Effective Nov 1, 2026, the Night Tour (120 CNY) is seasonally suspended and winter hours apply: 08:00–17:00 (last ticket 16:30, last entry 17:00, clearance 18:00). Foreign passport holders can buy full-price tickets offline with original passports at the Northwest Service Area Ticket Center and enter with original passports. Two consecutive no-shows in a calendar month trigger a 30-day booking ban. Note: neither lmsk.cn nor Henan Cultural Heritage Bureau official notices confirm the commonly cited 7-day / 00:10 release rule, so those fields should be confirmed on the live official channel.",
       "applicability": {
         "who": "所有国内外散客及团队，含持外籍护照与外国人永久居留身份证游客",
         "when": "全年开放，分夏令（3/1-10/31）与冬令（11/1-次年2/28）；2026年11月1日起夜游龙门已暂停至次年另行通知",
@@ -10313,7 +10239,7 @@
         "limitations": [
           "一个自然月内购票或预约未入园发生退票（爽约）连续达2次（含）以上，自第二次爽约次日起30日内无法购票或预约",
           "实测 lmsk.cn 官网源码中「入境客人购票」网页链接目前处于注释未启用状态，外籍散客首选西北服务区票务中心窗口或核实微信官方通道",
-          "官网及省文物局S1公告均未明文列示提前预约天数（网传7天含当日）及放票钟点（网传00:10），须在官方微信系统内实时核验"
+          "官网及省文物局公告均未明文列示提前预约天数（网传7天含当日）及放票钟点（网传00:10），须在官方微信系统内实时核验"
         ]
       },
       "actionable_steps_zh": [
@@ -10330,14 +10256,13 @@
       ],
       "pitfalls_or_warnings": [
         "线下购票唯一窗口在「西北服务区票务中心」，东北服务区仅设停车场与换乘，切勿跑错服务区。",
-        "网传“取消一切现场窗口”不准确：2025年3月河南省文物局S1公告与lmsk.cn官网明确保留西北服务区线下实名购票窗口，外籍护照全价票可直接现场办理；但旺季单日上限6.89万人次，热门假日仍须提前锁定。",
+        "网传“取消一切现场窗口”不准确：2025年3月河南省文物局公告与lmsk.cn官网明确保留西北服务区线下实名购票窗口，外籍护照全价票可直接现场办理；但旺季单日上限6.89万人次，热门假日仍须提前锁定。",
         "「夜游龙门」仅开放西山石窟与香山寺且洛阳旅游年票夜间不可用，且自2026年11月1日起已季节性暂停。"
       ],
       "structured_facts": {
         "reconciles_ids": [
           "booking_rules.heritage.longmen-grottoes"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "luoyang.longmen-grottoes",
         "name": {
           "zh": "龙门石窟",
@@ -10349,10 +10274,10 @@
         },
         "requirement": "booking_or_on_site",
         "window_days": null,
-        "window_days_note_zh": "本次核查的官网 lmsk.cn 及河南省文物局 2025-03-20 S1 公告均未明文载明提前7天（网传7天含当日来自非S1自媒体，已置null待微信系统内复核）；团队明确须至少提前1天预约。",
+        "window_days_note_zh": "本次核查的官网 lmsk.cn 及河南省文物局 2025-03-20 官方公告均未明文载明提前7天；团队明确须至少提前1天预约。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "官网 lmsk.cn 及省文物局 S1 公告均未公布每日00:10放票时刻（原 master_62 所填 00:10 缺乏 S1 实证，已置 null 列入复核）。",
+        "release_time_note_zh": "官网 lmsk.cn 及省文物局 公告均未公布每日00:10放票时刻。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "无固定周休，法定节假日照常开放；清明、牡丹文化节周末、五一、国庆期间售停检与清场时间通常延长半小时。",
@@ -10362,12 +10287,11 @@
           "passport_required": true,
           "online_booking_supported": null,
           "entry_mode": "offline_ticket_center_passport_or_official_wechat",
-          "channel_zh": "省文物局 S1 公告明文规定：持有效护照及外国人永久居留身份证游客可至「西北服务区票务中心」窗口实名购买全价票并凭护照原件检票入园；官网「入境客人购票」网页通道目前处于源码注释未上线状态，线上护照直约功能待在官方微信核验。",
-          "channel_en": "Henan Cultural Heritage Bureau S1 notice confirms passport and Foreign PR ID holders can buy full-price tickets at the Northwest Service Area Ticket Center window and enter with original passports. The lmsk.cn web inbound booking block is currently commented out; online passport booking inside WeChat requires live check."
+          "channel_zh": "省文物局 公告明文规定：持有效护照及外国人永久居留身份证游客可至「西北服务区票务中心」窗口实名购买全价票并凭护照原件检票入园；官网「入境客人购票」网页通道目前处于源码注释未上线状态，线上护照直约功能待在官方微信核验。",
+          "channel_en": "Henan Cultural Heritage Bureau official notice confirms passport and Foreign PR ID holders can buy full-price tickets at the Northwest Service Area Ticket Center window and enter with original passports. The lmsk.cn web inbound booking block is currently commented out; online passport booking inside WeChat requires live check."
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "龙门石窟研究院2025-03-19 S1 公告明文警示“为确保顺利入园参观、避免经济损失，线上购票时请务必通过官方渠道预约门票”，严格按 ADR-0018 列入 official_only 白名单，不引导第三方分销。",
         "official_url_2026": "https://www.lmsk.cn/",
         "official_channel": {
           "name_zh": "龙门石窟官网（lmsk.cn / en.lmsk.cn）/ 微信公众号「龙门石窟」「龙门石窟景区」",
@@ -10418,8 +10342,8 @@
       "checked_on": "2026-12-30",
       "expires_on": "2027-01-29",
       "update_cadence": "monthly",
-      "title_zh": "洛阳博物馆 2026年10月19日起全域闭馆改造约一年 S1 停开公告、6大官方替代博物馆与恢复复核策略",
-      "title_en": "Luoyang Museum Full Closure for ~1-Year Renovation (From Oct 19, 2026), 6 Official Alternative Museums & Reopening Recheck Policy",
+      "title_zh": "洛阳博物馆 2026年10月19日起全域闭馆改造约一年 官方 停开公告、6大官方替代博物馆与恢复复核策略",
+      "title_en": "Luoyang Museum Full Closure for ~1-Year Renovation (From Oct 19, 2026), 6 Official Alternative Museums & Reopening confirm Policy",
       "summary_zh": "【当前闭馆停开警报】据河南省文化和旅游厅官网2026年10月13日刊发的《洛阳博物馆暂停对外开放的公告》：为更新基础设施与文物保护展示设备、优化展陈体系，自2026年10月19日起，洛阳博物馆所有区域暂停对外开放，预计闭馆改造周期一年左右（预计持续至2027年秋季前后，具体恢复时间及新预约规则由馆方官方平台另行公布）。闭馆期间切勿前往跑空，亦严防任何“洛博代约/付费入馆”骗局。河南省文旅厅官方同期推荐6家正常开放的洛阳顶级替代博物馆：二里头夏都遗址博物馆、汉魏洛阳故城遗址博物馆、洛阳古墓博物馆、隋唐大运河文化博物馆、周王城天子驾六博物馆、洛阳民俗博物馆。",
       "summary_en": "[CURRENTLY CLOSED FOR RENOVATION] Per the Henan Provincial Dept. of Culture & Tourism official notice (Oct 13, 2026), ALL areas of Luoyang Museum closed to the public on Oct 19, 2026 for a comprehensive infrastructure and exhibition upgrade lasting approximately one year (expected through ~autumn 2027; exact reopening date and new booking rules TBA via official channels). Do not travel to the museum during closure, and beware of scam paid ticket/tour offers. Officials recommend 6 open Luoyang alternatives: Erlitou Site Museum of the Xia Capital, Han-Wei Luoyang Ancient City Site Museum, Luoyang Ancient Art (Tombs) Museum, Sui & Tang Dynasties Grand Canal Culture Museum, Museum of Luoyang Eastern Zhou Royal Horse and Chariot Pits, and Luoyang Folk Museum.",
       "applicability": {
@@ -10445,10 +10369,10 @@
         "Do NOT include Luoyang Museum in itineraries until an official reopening notice is published, and ignore any third-party tours claiming guaranteed entry.",
         "Switch to the 6 official Luoyang alternatives: Erlitou Site Museum of the Xia Capital (early Bronze Age), Han-Wei Luoyang Ancient City Site Museum (1,300+ Han/Wei artifacts), Luoyang Ancient Art/Tombs Museum (subterranean tombs & murals), Sui & Tang Grand Canal Culture Museum, Royal Horse & Chariot Pits Museum, or Luoyang Folk Museum.",
         "Verify each alternative museum's own Monday-closure status, advance reservation requirements, and foreign passport entry process on its official WeChat channel before going.",
-        "For trips in late 2027 or later, recheck the official '洛阳博物馆' WeChat account and Henan Dept. of Culture & Tourism portal for the official reopening date and updated booking rules."
+        "For trips in late 2027 or later, confirm the official '洛阳博物馆' WeChat account and Henan Dept. of Culture & Tourism portal for the official reopening date and updated booking rules."
       ],
       "pitfalls_or_warnings": [
-        "切勿轻信任何非官方旅游团声称“有渠道进洛阳博物馆”或“局部开放”：S1官方公告明确「所有区域暂停对外开放，预计一年左右」。",
+        "切勿轻信任何非官方旅游团声称“有渠道进洛阳博物馆”或“局部开放”：官方公告明确「所有区域暂停对外开放，预计一年左右」。",
         "闭馆改造期间国家法定节假日亦不开放，切勿套用旧版“周一闭馆、节假日照常开放”常规规则。",
         "部分历史攻略仍显示闭馆前旧预约规则（提前3天07:00），在官方复开公告前已全部失效，不得沿用。"
       ],
@@ -10456,7 +10380,6 @@
         "reconciles_ids": [
           "booking_rules.museum.luoyang-museum"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "luoyang.museum",
         "name": {
           "zh": "洛阳博物馆",
@@ -10471,7 +10394,7 @@
         "window_days_note_zh": "2026年10月19日起全域闭馆改造约一年，当前无有效预约窗口（历史闭馆前曾为提前3天，恢复后新规则待官宣复核）。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "闭馆改造停开期间暂停放票（原闭馆前07:00规则已停用，恢复开放后须重新按S1公告核验）。",
+        "release_time_note_zh": "闭馆改造停开期间暂停放票（原闭馆前07:00规则已停用，恢复开放后须重新按官方公告核验）。",
         "closed_weekdays": [
           "monday"
         ],
@@ -10484,11 +10407,10 @@
           "online_booking_supported": null,
           "entry_mode": "closed_renovation_suspended",
           "channel_zh": "2026-10-19起全域闭馆改造约一年，暂停一切境内外观众接待；建议外籍游客持护照原件改访二里头夏都遗址博物馆、洛阳古墓博物馆等正常开放场馆，并待官方发布复开公告后再核验新护照通道。",
-          "channel_en": "All visitor reception is suspended during the ~1-year renovation starting Oct 19, 2026. Foreign travelers should visit open Luoyang alternatives (e.g., Erlitou Site Museum, Luoyang Ancient Tombs Museum) with original passports and recheck official channels upon reopening."
+          "channel_en": "All visitor reception is suspended during the ~1-year renovation starting Oct 19, 2026. Foreign travelers should visit open Luoyang alternatives (e.g., Erlitou Site Museum, Luoyang Ancient Tombs Museum) with original passports and confirm official channels upon reopening."
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "洛阳博物馆为公益免费国家一级博物馆且当前处于全域闭馆改造期，严守 ADR-0018 official_only 铁律，绝不提供任何第三方付费产品链接，防止闭馆期虚假门票/导览欺诈。",
         "official_url_2026": "https://hct.henan.gov.cn/2026/10-13/3436843.html",
         "official_channel": {
           "name_zh": "河南省文化和旅游厅官网（hct.henan.gov.cn）/ 微信公众号「洛阳博物馆」",
@@ -10524,7 +10446,7 @@
       "title_zh": "侵华日军南京大屠杀遇难同胞纪念馆提前1-7天（不含当日）08:00放票、三馆分约与史实展17:00试运行规则",
       "title_en": "Nanjing Massacre Memorial Hall 1-7 Days (Excl. Today) 08:00 Release, 3 Separate Venues & 17:00 Trial Scope",
       "summary_zh": "侵华日军南京大屠杀遇难同胞纪念馆实行免费全员实名分段预约，周二至周日08:30-17:30开放（16:30停止入馆；利济巷慰安所旧址陈列馆09:00开馆），每周一闭馆（法定节假日除外）。2025年官网参观指南及2025年预约系统升级公告双源实锤：所有展区均须提前1-7天预约，参观当日不放票（window_includes_today=false），全馆常规每日放票时间为08:00，且「南京大屠杀史实展」「三个必胜主题展」「利济巷分馆」三个展馆须分开预约。精准收窄旧库口径：2025年5月24日起新增的17:00第二场放票仅限「南京大屠杀史实展」试运行，不可外推至全部三个展馆。明确接受外籍护照与永居证，且每名观众每月仅可预约1次。",
-      "summary_en": "The Memorial Hall of the Victims in Nanjing Massacre by Japanese Invaders is free with mandatory real-name timed booking (Tue–Sun 08:30–17:30, last entry 16:30; Lijixiang Branch opens 09:00; closed Mondays except statutory holidays). Official 2025 S1 notices confirm all visitors must book 1–7 days in advance with NO same-day ticket release (window_includes_today=false), regular release daily at 08:00 CST, and its three exhibition venues ('History Exhibition', 'Three Victories Exhibition', and 'Lijixiang Comfort Station Site') must be booked separately. Correcting the legacy KB: the 17:00 second release launched May 24, 2025 is a trial scoped ONLY to the History Exhibition, not all three venues. Foreign passports and PR cards are explicitly accepted; each visitor is limited to 1 booking per month.",
+      "summary_en": "The Memorial Hall of the Victims in Nanjing Massacre by Japanese Invaders is free with mandatory real-name timed booking (Tue–Sun 08:30–17:30, last entry 16:30; Lijixiang Branch opens 09:00; closed Mondays except statutory holidays). Official 2025 notices confirm all visitors must book 1–7 days in advance with NO same-day ticket release (window_includes_today=false), regular release daily at 08:00 CST, and its three exhibition venues ('History Exhibition', 'Three Victories Exhibition', and 'Lijixiang Comfort Station Site') must be booked separately. Correcting the legacy KB: the 17:00 second release launched May 24, 2025 is a trial scoped ONLY to the History Exhibition, not all three venues. Foreign passports and PR cards are explicitly accepted; each visitor is limited to 1 booking per month.",
       "applicability": {
         "who": "所有参观侵华日军南京大屠杀遇难同胞纪念馆及利济巷分馆的国内外观众（含未成年人及优待人群）",
         "when": "周二至周日 08:30-17:30（16:30停止入馆；利济巷分馆09:00开馆）；每周一闭馆（法定节假日除外）；分上午（08:30-12:30，可延至13:00入馆）与下午（12:30-16:30，可提前至12:00入馆）两时段",
@@ -10561,7 +10483,6 @@
         "reconciles_ids": [
           "nanjing.nanjing-massacre-memorial"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "nanjing.nanjing-massacre-memorial",
         "name": {
           "zh": "侵华日军南京大屠杀遇难同胞纪念馆",
@@ -10593,7 +10514,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "官网参观指南第8条明确声明「纪念馆未授权任何第三方机构或个人代理预约服务」，且属免费公益国家公祭纪念场馆，依 ADR-0018 严格设定 official_only=true。",
         "official_url_2026": "https://www.19371213.com.cn/guide/how/",
         "official_channel": {
           "name_zh": "侵华日军南京大屠杀遇难同胞纪念馆官网 / 官方微信公众号",
@@ -10678,7 +10598,6 @@
           "nanjing.nanjing-museum",
           "booking_rules.museum.nanjing-museum"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "nanjing.nanjing-museum",
         "name": {
           "zh": "南京博物院",
@@ -10710,7 +10629,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "馆方官方攻略明确声明「南京博物院未授权任何第三方机构（平台）或个人代理门票业务」，属免费公益顶级博物馆，按 ADR-0018 严守 official_only=true。",
         "official_url_2026": "https://www.njmuseum.com/",
         "official_channel": {
           "name_zh": "微信小程序「南京博物院」/ 官网 njmuseum.com",
@@ -10761,10 +10679,10 @@
       "checked_on": "2026-12-30",
       "expires_on": "2027-02-28",
       "update_cadence": "quarterly",
-      "title_zh": "南京中山陵陵寝免费实名预约、墓室不对外开放（S1纠偏）与周一维护例外规则",
+      "title_zh": "南京中山陵陵寝免费实名预约、墓室不对外开放（官方纠偏）与周一维护例外规则",
       "title_en": "Nanjing Sun Yat-sen Mausoleum Free Real-Name Booking, Tomb Chamber Closure Correction & Monday Exceptions",
-      "summary_zh": "南京市中山陵园管理局2025年6月26日官方中英双语旅游指南及2026年4月1日官方假期指南均明确裁定：中山陵陵寝（「天下为公」陵门以上核心区域）免费开放但实行实名预约参观，开放时间为 08:30-17:00，每周一闭馆维护（国家法定节假日及孙中山先生诞辰、逝世纪念日除外），且「墓室不对外开放 / The tomb chamber is not open to the public」——彻底推翻旧库及第三方攻略中“周二至周五开放墓室”的错误引导！散客可通过「南京钟山风景区」微信公众号、「中山陵园票务中心」微信服务号、美团App或携身份证至现场自助一体机预约。因S1官方指南均未证实固定「提前7天」及「16:00放票」，请以官方最新公告为准。",
-      "summary_en": "Official bilingual (June 26, 2025) and Spring 2026 (April 1, 2026) guides from Nanjing Zhongshan Mountain National Park Administration definitively confirm that Dr. Sun Yat-sen's Mausoleum core area (above the 'Tian Xia Wei Gong' gate) offers free admission requiring real-name reservation, open 08:30–17:00, closed Mondays for maintenance (except national holidays and Dr. Sun Yat-sen's birth/death anniversaries), and explicitly state 'The tomb chamber is not open to the public'—refuting outdated third-party claims that the tomb opens Tue–Fri. Individuals book via official WeChat accounts ('南京钟山风景区', '中山陵园票务中心'), Meituan App, or on-site kiosks. Because official S1 notices do not confirm a 7-day window or 16:00 drop time, those fields are set to null for recheck.",
+      "summary_zh": "南京市中山陵园管理局2025年6月26日官方中英双语旅游指南及2026年4月1日官方假期指南均明确裁定：中山陵陵寝（「天下为公」陵门以上核心区域）免费开放但实行实名预约参观，开放时间为 08:30-17:00，每周一闭馆维护（国家法定节假日及孙中山先生诞辰、逝世纪念日除外），且「墓室不对外开放 / The tomb chamber is not open to the public」——彻底推翻旧库及第三方攻略中“周二至周五开放墓室”的错误引导！散客可通过「南京钟山风景区」微信公众号、「中山陵园票务中心」微信服务号、美团App或携身份证至现场自助一体机预约。因官方指南均未证实固定「提前7天」及「16:00放票」，请以官方最新公告为准。",
+      "summary_en": "Official bilingual (June 26, 2025) and Spring 2026 (April 1, 2026) guides from Nanjing Zhongshan Mountain National Park Administration definitively confirm that Dr. Sun Yat-sen's Mausoleum core area (above the 'Tian Xia Wei Gong' gate) offers free admission requiring real-name reservation, open 08:30–17:00, closed Mondays for maintenance (except national holidays and Dr. Sun Yat-sen's birth/death anniversaries), and explicitly state 'The tomb chamber is not open to the public'—refuting outdated third-party claims that the tomb opens Tue–Fri. Individuals book via official WeChat accounts ('南京钟山风景区', '中山陵园票务中心'), Meituan App, or on-site kiosks. Because official notices do not confirm a 7-day window or 16:00 drop time, those fields are not published officially (confirm on the live official channel).",
       "applicability": {
         "who": "所有散客及旅行社团队（团队通过久柏易游平台预约）",
         "when": "周二至周日 08:30-17:00；每周一闭馆维护（国家法定节假日及孙中山先生诞辰11月12日、逝世纪念日3月12日除外）；墓室不对外开放",
@@ -10774,7 +10692,7 @@
         ],
         "limitations": [
           "墓室不对外开放（切勿因旧攻略特意挑选周二至周五前往参观墓室）",
-          "S1官方页面未明示提前天数、是否含当日、每日16:00放票时刻、具体停检时刻及外籍护照线上/人工核验细则",
+          "官方页面未明示提前天数、是否含当日、每日16:00放票时刻、具体停检时刻及外籍护照线上/人工核验细则",
           "周末、节假日及寒暑假08:30-17:30对陵园路等景区道路实施机动车与出租车/网约车限行管控，建议地铁2号线至苜蓿园/下马坊/孝陵卫站换乘观光车"
         ]
       },
@@ -10792,14 +10710,13 @@
       ],
       "pitfalls_or_warnings": [
         "【核心纠偏】不要相信旧库或旅游博客“墓室周二至周五开放”的说法——南京市中山陵园管理局2025年官方双语指南与2026年春季指南均明确「墓室不对外开放 / 关闭不开放」。",
-        "S1官方指南并未证实「提前7天」或「每日16:00放票」，具体可约窗口与放号规则须以官方微信预约系统实时页面为准。",
+        "官方指南并未证实「提前7天」或「每日16:00放票」，具体可约窗口与放号规则须以官方微信预约系统实时页面为准。",
         "中山陵陵寝免费不等于整个钟山风景区免费，明孝陵、美龄宫、音乐台、灵谷景区均须单独购票。"
       ],
       "structured_facts": {
         "reconciles_ids": [
           "nanjing.sun-yat-sen-mausoleum"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "nanjing.sun-yat-sen-mausoleum",
         "name": {
           "zh": "南京中山陵",
@@ -10814,7 +10731,7 @@
         "window_days_note_zh": "中山陵园管理局2025-06-26双语指南及2026-04-01服务指南均未写明固定提前7天上限（7天仅见于第三方攻略），请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "S1官方指南未载明每日16:00定时放票（16:00仅见于本地宝等第三方站点），请以官方最新公告为准。",
+        "release_time_note_zh": "官方指南未载明每日16:00定时放票（16:00仅见于本地宝等第三方站点），请以官方最新公告为准。",
         "closed_weekdays": [
           "monday"
         ],
@@ -10826,12 +10743,11 @@
           "passport_required": true,
           "online_booking_supported": null,
           "entry_mode": "official_wechat_or_call_to_confirm_passport_flow",
-          "channel_zh": "2025-2026管理局S1指南仅明写散客经「南京钟山风景区」公众号、「中山陵园票务中心」服务号、美团App或携本人身份证在现场自助一体机预约，未单列外籍护照线上/人工核验细则，建议行前致电门票服务热线 025-84437786（08:30-17:30）确认。",
-          "channel_en": "2025–2026 S1 guides list official WeChat accounts, Meituan App, and on-site ID kiosks without specifying foreign passport booking/verification steps; foreign visitors should verify via the official WeChat mini-program or call ticketing services at 025-84437786 (08:30–17:30)."
+          "channel_zh": "2025-2026管理局官方指南仅明写散客经「南京钟山风景区」公众号、「中山陵园票务中心」服务号、美团App或携本人身份证在现场自助一体机预约，未单列外籍护照线上/人工核验细则，建议行前致电门票服务热线 025-84437786（08:30-17:30）确认。",
+          "channel_en": "2025–2026 official guides list official WeChat accounts, Meituan App, and on-site ID kiosks without specifying foreign passport booking/verification steps; foreign visitors should verify via the official WeChat mini-program or call ticketing services at 025-84437786 (08:30–17:30)."
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "中山陵陵寝为0元免费爱国主义教育与文化遗产核心区；尽管官方指南同时列出美团App作为免费预约渠道之一，但依ADR-0018中立铁律，对免费公共预约严禁引入分佣商业跳转或收费代约，只优先引导免费官方渠道。",
         "official_url_2026": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
         "official_channel": {
           "name_zh": "微信公众号「南京钟山风景区」 / 微信服务号「中山陵园票务中心」 / 官网 zschina.nanjing.gov.cn",
@@ -10878,9 +10794,9 @@
       "expires_on": "2027-01-29",
       "update_cadence": "seasonal",
       "title_zh": "武夷山主景区免大门票政策实名预约与九曲溪竹筏独立抢票规则",
-      "title_en": "Mount Wuyi Free Main Park Admission Real-Name Booking & Independent Jiuqu Stream Bamboo Raft Rules (2027 Renewal Recheck)",
-      "summary_zh": "武夷山主景区近年持续面向海内外游客实行免首道大门票优惠政策（东南网转福建发布2025-07-03官方通告证实2025全年免大门票，不含观光车与九曲溪竹筏；2026年末及2027年免票政策延续细则须以官方小程序最新公告为准）。免票不等于免预约，游客须提前通过微信小程序「中国武夷山」实名预约0元门票，并单独购买园内观光车及名额极紧俏的九曲溪竹筏漂流票。因S1/S2官方原文未固定竹筏每日放票时刻与提前天数，已如实留空待实时复核。",
-      "summary_en": "Mount Wuyi Scenic Area has offered free main-park admission to domestic and international visitors (confirmed through Dec 31, 2025 by Fujian Release via FJSEN; 2027 continuation requires live verification in the official mini-program). Free entry excludes mandatory sightseeing buses and Jiuqu Stream bamboo rafting, and still requires advance real-name booking via the '中国武夷山' WeChat mini-program. Because neither S1 nor S2 official notices confirm a single fixed daily release time or advance window for bamboo raft tickets, those fields remain null for live recheck.",
+      "title_en": "Mount Wuyi Free Main Park Admission Real-Name Booking & Independent Jiuqu Stream Bamboo Raft Rules (2027 Renewal confirm)",
+      "summary_zh": "武夷山主景区近年持续面向海内外游客实行免首道大门票优惠政策（东南网转福建发布2025-07-03官方通告证实2025全年免大门票，不含观光车与九曲溪竹筏；2026年末及2027年免票政策延续细则须以官方小程序最新公告为准）。免票不等于免预约，游客须提前通过微信小程序「中国武夷山」实名预约0元门票，并单独购买园内观光车及名额极紧俏的九曲溪竹筏漂流票。因官方原文未固定竹筏每日放票时刻与提前天数，请以官方渠道实时核实。",
+      "summary_en": "Mount Wuyi Scenic Area has offered free main-park admission to domestic and international visitors (confirmed through Dec 31, 2025 by Fujian Release via FJSEN; 2027 continuation requires live verification in the official mini-program). Free entry excludes mandatory sightseeing buses and Jiuqu Stream bamboo rafting, and still requires advance real-name booking via the '中国武夷山' WeChat mini-program. Because neither primary nor secondary official notices confirm a single fixed daily release time or advance window for bamboo raft tickets, those details should be confirmed live on the official channel.",
       "applicability": {
         "who": "所有海内外散客及入境持护照游客",
         "when": "全年常规开放；2026年12月31日后2027年免大门票政策是否续期须立即复核官方公告",
@@ -10890,8 +10806,8 @@
           "如遇暴雨洪水等恶劣天气导致竹筏停漂，官方支持改签或退票处理"
         ],
         "limitations": [
-          "2026-12-30核查时武夷山政府独立官网HTTPS握手不可达，且尚未取得2027年免门票官方S1延续通告",
-          "九曲溪竹筏提前天数、每日精确放票钟点（网传07:00与08:00不一）及是否含当日均未获S1原文证实",
+          "2026-12-30核查时武夷山政府独立官网HTTPS握手不可达，且尚未取得2027年免门票官方延续通告",
+          "九曲溪竹筏提前天数、每日精确放票钟点（网传07:00与08:00不一）及是否含当日均未获官方原文证实",
           "外籍护照在「中国武夷山」小程序的在线核验流程与观光车/竹筏2027挂牌价须实时复核"
         ]
       },
@@ -10916,7 +10832,6 @@
         "reconciles_ids": [
           "booking_rules.nature.mount-wuyi"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "nanping.mount-wuyi",
         "name": {
           "zh": "武夷山风景区（含九曲溪竹筏）",
@@ -10928,10 +10843,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "本次核查未在S1或权威S2原文中取得主景区与九曲溪竹筏固定提前预约天数的正式公文。",
+        "window_days_note_zh": "本次核查未在官方或权威权威原文中取得主景区与九曲溪竹筏固定提前预约天数的正式公文。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "第三方攻略对竹筏放票时刻存在07:00与08:00不同说法，官方S1/S2未公布固定放票钟点，严禁猜测，已置null。",
+        "release_time_note_zh": "第三方攻略对竹筏放票时刻存在07:00与08:00不同说法，官方未公布固定放票钟点，严禁猜测，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "无固定周休，国家法定节假日照常开放；但九曲溪竹筏遇暴雨涨水会随时停航。",
@@ -10941,12 +10856,11 @@
           "passport_required": true,
           "online_booking_supported": null,
           "entry_mode": "official_miniprogram_or_manual_visitor_center",
-          "channel_zh": "官方通告明确免门票政策面向海内外游客凭个人有效身份证件享受；但外籍护照在「中国武夷山」小程序的实名线上直约与刷闸细节未见S1明文，建议先测小程序并备护照原件至游客中心人工窗口核验。",
-          "channel_en": "Official notices confirm domestic and overseas visitors are eligible with valid ID; however, S1 documentation does not confirm full online passport checkout in the '中国武夷山' mini-program—carry original passports for manual Visitor Center verification if needed."
+          "channel_zh": "官方通告明确免门票政策面向海内外游客凭个人有效身份证件享受；但外籍护照在「中国武夷山」小程序的实名线上直约与刷闸细节未见官方明文，建议先测小程序并备护照原件至游客中心人工窗口核验。",
+          "channel_en": "Official notices confirm domestic and overseas visitors are eligible with valid ID; however, official documentation does not confirm full online passport checkout in the '中国武夷山' mini-program—carry original passports for manual Visitor Center verification if needed."
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "武夷山主景区0元大门票实名预约及高稀缺九曲溪竹筏为防黄牛重点管控资源，按ADR-0018严格引导至官方「中国武夷山」小程序，不提供第三方加价代抢链接。",
         "official_url_2026": null,
         "official_channel": {
           "name_zh": "微信小程序「中国武夷山」/ 微信公众号「武夷山旅游」",
@@ -11018,7 +10932,6 @@
         "reconciles_ids": [
           "qingdao.laoshan-scenic-area"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "qingdao.laoshan-scenic-area",
         "name": {
           "zh": "青岛崂山风景区",
@@ -11033,7 +10946,7 @@
         "window_days_note_zh": "2026-04-05景区《关于旺季旅游接待的通告》明确「实行实名制网上预约购票，预约通道提前7天开启，达到最高限量将无票可约」（淡季及临时现场补票情况须以当日公告及0532-96616为准；仰口-垭口自驾车辆预约另为至少提前3天）。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "景区2025-2026各S1通告均未公布每日固定放票钟点，请以官方最新公告为准。",
+        "release_time_note_zh": "景区2025-2026各官方通告均未公布每日固定放票钟点，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "无固定每周闭园日，法定节假日正常开放且五一、十一等假期动态调整开放时间；索道及部分步道遇安全整治或极端天气时临时封闭。",
@@ -11043,12 +10956,11 @@
           "passport_required": true,
           "online_booking_supported": null,
           "entry_mode": "official_wechat_or_authorized_ota_recheck_passport_flow",
-          "channel_zh": "2026年景区S1通告明确实行实名制网上预约购票（支持官微及携程/美团/抖音等授权OTA），但静态公告未单列外籍护照在线录入与检票核验细则，出行前请核实授权OTA护照通道或致电 0532-96616 确认。",
-          "channel_en": "2026 S1 notices mandate real-name online ticketing via official WeChat or authorized OTAs (Ctrip, Meituan, Douyin), but do not explicitly detail foreign passport verification workflows; confirm via authorized OTAs or hotline 0532-96616 before arrival."
+          "channel_zh": "2026年景区官方通告明确实行实名制网上预约购票（支持官微及携程/美团/抖音等授权OTA），但静态公告未单列外籍护照在线录入与检票核验细则，出行前请核实授权OTA护照通道或致电 0532-96616 确认。",
+          "channel_en": "2026 official notices mandate real-name online ticketing via official WeChat or authorized OTAs (Ctrip, Meituan, Douyin), but do not explicitly detail foreign passport verification workflows; confirm via authorized OTAs or hotline 0532-96616 before arrival."
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "崂山风景区2026-04-05及2026-03-27两份官网S1通告均直接明文授权「携程、美团、抖音等各大OTA平台」销售景区门票，符合ADR-0018合规合作分销条件（注意：仰口-垭口免费「车辆预约」严禁任何商业代约或收费，仅走官微免费渠道）。",
         "official_url_2026": "https://qdlaoshan.cn/News-info-nid-6295.html",
         "official_channel": {
           "name_zh": "微信公众号「崂山风景区」/「青岛崂山风景名胜区」 / 官网 qdlaoshan.cn（热线 0532-96616）",
@@ -11101,8 +11013,8 @@
       "update_cadence": "monthly",
       "title_zh": "上海天文馆 09:30 线上实名抢票、30元大门票、周一闭馆及预售天数演变核验规则",
       "title_en": "Shanghai Astronomy Museum 09:30 Online Real-Name Release, CNY 30 Admission & 7-Day vs 3-Day Window Verification",
-      "summary_zh": "上海天文馆（上海科技馆分馆，浦东临港大道380号）周二至周日09:30-17:00开放（16:00停止入馆），每周一闭馆（法定节假日除外），成人参观票30元（老人25元、学生15元；球幕影院另购票）。馆方实行全员线上实名制分时段购票，唯一官方渠道为微信小程序「上海科技馆自然博物馆天文馆门票」及「上海天文馆」官微/官网，外籍游客凭护照原件核验入馆。2025年9月上海市政府官网S1公示日场参观票已执行「提前7天（不含当日）上午9:30」开售；而2025年6月上海科技馆官网暑期周六夜场公告及2023年旧规曾采用「提前3天（含当日）上午9:30」，且2026年12月市政府指南未重申提前天数，故采用2025-09最新日场S1口径（7天不含当日、09:30）并将 window_days/window_includes_today 及球幕电影放票规则标注待小程序实时复核。",
-      "summary_en": "Shanghai Astronomy Museum (Lin-gang, Pudong) opens Tue–Sun 09:30–17:00 (last entry 16:00), closed Mondays except public holidays, with adult admission CNY 30 (seniors CNY 25, students CNY 15; IMAX Dome Theater ticket sold separately). Online real-name timed booking is mandatory exclusively via the official WeChat mini-program '上海科技馆自然博物馆天文馆门票' or official account; foreign visitors enter by verifying their original passport. A Sept 2025 Shanghai Municipal Gov S1 notice specifies daytime tickets open 7 days ahead (excluding visit day) at 09:30 CST, whereas a June 2025 SSTM summer Saturday evening notice and 2023 policy used 3 days (including day) at 09:30. We adopt the latest Sept 2025 S1 daytime rule (7 days excl. today, 09:30) while flagging advance days and dome-theater release rules for live mini-program recheck.",
+      "summary_zh": "上海天文馆（上海科技馆分馆，浦东临港大道380号）周二至周日09:30-17:00开放（16:00停止入馆），每周一闭馆（法定节假日除外），成人参观票30元（老人25元、学生15元；球幕影院另购票）。馆方实行全员线上实名制分时段购票，唯一官方渠道为微信小程序「上海科技馆自然博物馆天文馆门票」及「上海天文馆」官微/官网，外籍游客凭护照原件核验入馆。2025年9月上海市政府官网公示日场参观票已执行「提前7天（不含当日）上午9:30」开售；而2025年6月上海科技馆官网暑期周六夜场公告及2023年旧规曾采用「提前3天（含当日）上午9:30」，且2026年12月市政府指南未重申提前天数，故采用2025-09最新日场官方口径（7天不含当日、09:30）并将 window_days/window_includes_today 及球幕电影放票规则标注待小程序实时复核。",
+      "summary_en": "Shanghai Astronomy Museum (Lin-gang, Pudong) opens Tue–Sun 09:30–17:00 (last entry 16:00), closed Mondays except public holidays, with adult admission CNY 30 (seniors CNY 25, students CNY 15; IMAX Dome Theater ticket sold separately). Online real-name timed booking is mandatory exclusively via the official WeChat mini-program '上海科技馆自然博物馆天文馆门票' or official account; foreign visitors enter by verifying their original passport. A Sept 2025 Shanghai Municipal Gov official notice specifies daytime tickets open 7 days ahead (excluding visit day) at 09:30 CST, whereas a June 2025 SSTM summer Saturday evening notice and 2023 policy used 3 days (including day) at 09:30. We adopt the latest Sept 2025 official daytime rule (7 days excl. today, 09:30) while flagging advance days and dome-theater release rules for live mini-program confirm.",
       "applicability": {
         "who": "所有参观上海天文馆及馆内球幕影院的国内外观众（含免票儿童及外籍护照旅客）",
         "when": "周二至周日 09:30-17:00（16:00停止入馆）；每周一闭馆（法定节假日除外）；暑期周六可能开设17:00-20:00（19:00停入）延时夜场，以当年公告为准",
@@ -11118,13 +11030,13 @@
         ]
       },
       "actionable_steps_zh": [
-        "提前打开官方微信小程序「上海科技馆自然博物馆天文馆门票」或关注「上海天文馆」微信公众号，预先录好所有参观人的护照/证件信息并核实当日最新预售天数（2025-09日场S1为提前7天不含当日，暑期夜场等特场曾为3天含当日）。",
+        "提前打开官方微信小程序「上海科技馆自然博物馆天文馆门票」或关注「上海天文馆」微信公众号，预先录好所有参观人的护照/证件信息并核实当日最新预售天数（2025-09日场官方为提前7天不含当日，暑期夜场等特场曾为3天含当日）。",
         "于放票日上午 09:25 前进入购票界面，09:30 准点抢购上午场或下午场参观票（成人30元；留意小程序是否有类似早期09:35倒计时提交机制）。",
         "如需观看球幕影院，买妥大门票后按小程序公示时间单独抢购电影票（历史日场曾为10:00、暑期夜场曾为当日17:00，以实时页面为准）。",
         "参观当日乘地铁16号线至滴水湖站步行约10分钟，务必携带购票所用护照原件或永居证原件在入口核验入馆。"
       ],
       "actionable_steps_en": [
-        "Open the official WeChat mini-program '上海科技馆自然博物馆天文馆门票' or '上海天文馆' WeChat account in advance, pre-enter your passport details, and verify the live booking window (7 days excl. today per Sept 2025 Shanghai Gov S1; 3 days incl. today was used for 2025 summer evening sessions).",
+        "Open the official WeChat mini-program '上海科技馆自然博物馆天文馆门票' or '上海天文馆' WeChat account in advance, pre-enter your passport details, and verify the live booking window (7 days excl. today per Sept 2025 Shanghai Gov official; 3 days incl. today was used for 2025 summer evening sessions).",
         "Enter the ticket screen before 09:25 CST and book promptly at 09:30 CST (CNY 30 adult; check whether a countdown submit timer applies on the live screen).",
         "To watch an IMAX Dome Theater show, secure your general admission ticket first and purchase the separate movie ticket at its separate release time shown in the mini-program.",
         "Take Metro Line 16 to Dishui Lake Station (10-min walk) and bring your original physical passport or Foreign Permanent Resident ID for entry verification."
@@ -11138,7 +11050,6 @@
         "reconciles_ids": [
           "shanghai.astronomy-museum"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "shanghai.astronomy-museum",
         "name": {
           "zh": "上海天文馆",
@@ -11150,10 +11061,10 @@
         },
         "requirement": "required",
         "window_days": 7,
-        "window_days_note_zh": "2025-09-10上海市政府官网S1公示日场参观票为「提前7天（不含当日）上午9:30」；而2023年旧规及2025-06上海科技馆暑期周六夜场公告为「提前3天（含当日）上午9:30」。暂采2025-09最新日场S1口径，请以官方最新公告为准。",
+        "window_days_note_zh": "2025-09-10上海市政府官网公示日场参观票为「提前7天（不含当日）上午9:30」；而2023年旧规及2025-06上海科技馆暑期周六夜场公告为「提前3天（含当日）上午9:30」。暂采2025-09最新日场官方口径，请以官方最新公告为准。",
         "window_includes_today": false,
         "release_time": "09:30",
-        "release_time_note_zh": "2023-02、2025-06（上海科技馆官网S1）与2025-09（上海市政府官网S1）均确认参观票开售时刻为上午09:30；2023年曾采用09:30填单/09:35提交倒计时机制，球幕影院电影票另设独立开售时刻（历史日场10:00、2025暑期夜场当日17:00）。",
+        "release_time_note_zh": "2023-02、2025-06（上海科技馆官网）与2025-09（上海市政府官网）均确认参观票开售时刻为上午09:30；2023年曾采用09:30填单/09:35提交倒计时机制，球幕影院电影票另设独立开售时刻（历史日场10:00、2025暑期夜场当日17:00）。",
         "closed_weekdays": [
           "monday"
         ],
@@ -11170,7 +11081,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "上海天文馆系公益性国有科普场馆（上海科技馆分馆），官方S1明确全员须通过官方微信小程序或公众号实名购票，严禁第三方加价代抢，按 ADR-0018 设定 official_only=true。",
         "official_url_2026": "https://www.sstm-sam.org.cn/",
         "official_channel": {
           "name_zh": "微信小程序「上海科技馆自然博物馆天文馆门票」/ 微信公众号「上海天文馆」/ 官网 sstm-sam.org.cn",
@@ -11198,7 +11108,7 @@
           "url": "https://english.shanghai.gov.cn/en-ShanghaiMust-Experience/20261224/916d139b23244604858a5054a920916a.html",
           "publisher": "上海市人民政府英文门户网站 (english.shanghai.gov.cn)",
           "tier": "S1",
-          "excerpt": "2026-12-24最新指南确认：开放时间09:30-17:00（16:00停止入场），周一闭馆（法定节假日除外），成人门票30元，须携购票所用有效证件原件入馆。（注：官网 https://www.sstm-sam.org.cn/ 静态直连仅返回前端壳，故由本S1页及科技馆公告共同支撑）。"
+          "excerpt": "2026-12-24最新指南确认：开放时间09:30-17:00（16:00停止入场），周一闭馆（法定节假日除外），成人门票30元，须携购票所用有效证件原件入馆。（注：官网 https://www.sstm-sam.org.cn/ 静态直连仅返回前端壳，故由官方页面及科技馆公告共同支撑）。"
         },
         {
           "url": "https://sghexport.shobserver.com/html/baijiahao/2023/02/13/961182.html",
@@ -11223,8 +11133,8 @@
       "update_cadence": "quarterly",
       "title_zh": "上海迪士尼度假区全员实名制「一人一证一票」、闸机护照原件核验与动态日历售票规则",
       "title_en": "Shanghai Disney Resort Strict Real-Name Ticketing, Original Passport Turnstile Entry & Dynamic Ticket Calendar",
-      "summary_zh": "上海迪士尼乐园自2024年12月23日起全面施行「一人一证一票」实名制购票政策：每位游客（含儿童）购票须提供本人有效官方身份证件号码，同一有效证件在同一到访日仅限购1张票；外籍游客须使用本人有效外国护照或外国人永久居留身份证，入园当日必须携带购票所用证件原件在入口闸机出示核验（严禁复印件或电子截图）。儿童票完全按年龄认定（3-11周岁含），3周岁以下免票。已修正旧库两处偏差：并无固定「提前30天」统一预售上限（30天仅曾见于2022复园临时日历或特定早鸟活动），亦无S1规定所有外籍游客必须走专用人工通道。",
-      "summary_en": "Since December 23, 2024, Shanghai Disneyland enforces strict one-ID-one-ticket real-name ticketing: each guest (including children) must supply their own government ID number, capped at 1 ticket per ID per visit date. International guests must use a valid foreign passport or Foreign Permanent Resident ID Card and present the ORIGINAL physical document at the turnstiles (no copies or screenshots). Child tickets are strictly age-based (ages 3–11 inclusive; under 3 free). Two legacy KB errors are corrected: there is NO fixed 30-day advance booking cap for regular tickets (check the live official calendar), and no S1 rule forces all passport holders into a separate manual-only lane.",
+      "summary_zh": "上海迪士尼乐园自2024年12月23日起全面施行「一人一证一票」实名制购票政策：每位游客（含儿童）购票须提供本人有效官方身份证件号码，同一有效证件在同一到访日仅限购1张票；外籍游客须使用本人有效外国护照或外国人永久居留身份证，入园当日必须携带购票所用证件原件在入口闸机出示核验（严禁复印件或电子截图）。儿童票完全按年龄认定（3-11周岁含），3周岁以下免票。已修正旧库两处偏差：并无固定「提前30天」统一预售上限（30天仅曾见于2022复园临时日历或特定早鸟活动），亦无官方规定所有外籍游客必须走专用人工通道。",
+      "summary_en": "Since December 23, 2024, Shanghai Disneyland enforces strict one-ID-one-ticket real-name ticketing: each guest (including children) must supply their own government ID number, capped at 1 ticket per ID per visit date. International guests must use a valid foreign passport or Foreign Permanent Resident ID Card and present the ORIGINAL physical document at the turnstiles (no copies or screenshots). Child tickets are strictly age-based (ages 3–11 inclusive; under 3 free). Two legacy KB errors are corrected: there is NO fixed 30-day advance booking cap for regular tickets (check the live official calendar), and no official rule forces all passport holders into a separate manual-only lane.",
       "applicability": {
         "who": "所有前往上海迪士尼乐园游玩的境内外游客（含年卡持卡人与3周岁及以上儿童）",
         "when": "全年每日开放，无固定周休日；每日开闭园时间与烟花场次按官方App/官网日历动态公布",
@@ -11260,7 +11170,6 @@
           "shanghai.disney-resort",
           "booking_rules.park_show.shanghai-disney-resort"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "shanghai.disney-resort",
         "name": {
           "zh": "上海迪士尼度假区",
@@ -11272,10 +11181,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "经S1核查，常规指定日门票并无固定30天预售上限（30天仅见于2022复园临时日历、年卡预约滚动期或特定早鸟票门槛），可售天数随官方App/官网日历动态开放，故置 null。",
+        "window_days_note_zh": "经官方核查，常规指定日门票并无固定30天预售上限（30天仅见于2022复园临时日历、年卡预约滚动期或特定早鸟票门槛），可售天数随官方App/官网日历动态开放，请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "常规指定日门票无固定每日放票钟点（2022年复园临时年卡13:00日历刷新不代表常规日票规则），已置 null。",
+        "release_time_note_zh": "常规指定日门票无固定每日放票钟点（2022年复园临时年卡13:00日历刷新不代表常规日票规则），请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "全年每日开放，国家法定节假日照常开放并实行高档阶梯票价，开闭园及烟花时间以官方App当日公布为准。",
@@ -11290,7 +11199,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "上海市文旅局S1公告明确载明门票可通过官方渠道「及各官方旅游合作伙伴渠道进行购买」，属商业主题乐园合法授权分销场景，依 ADR-0018 可配置 partner_links=true（须显式披露合作伙伴并保持与官方App同权展示）。",
         "official_url_2026": "https://www.shanghaidisneyresort.com/en/",
         "official_channel": {
           "name_zh": "上海迪士尼度假区官网（shanghaidisneyresort.com）/ 官方App / 官方微信公众号",
@@ -11318,7 +11226,7 @@
           "url": "https://www.shanghai.gov.cn/nw17239/20250910/2818cba4b15c48b88bf0dd8fd86b6728.html",
           "publisher": "上海市人民政府门户网站",
           "tier": "S1",
-          "excerpt": "2025-09-10旅游节公示确认：上海迪士尼采用多档动态票价（如2025年9月原价含475/539/599元档）、标准票12-59周岁/儿童票3-11周岁/老人票60周岁及以上，及官网/App/官微/400-180-0000官方渠道。（注：shanghaidisneyresort.com 为前端动态SPA，故以市政府S1公告为正文佐证）。"
+          "excerpt": "2025-09-10旅游节公示确认：上海迪士尼采用多档动态票价（如2025年9月原价含475/539/599元档）、标准票12-59周岁/儿童票3-11周岁/老人票60周岁及以上，及官网/App/官微/400-180-0000官方渠道。（注：shanghaidisneyresort.com 为前端动态SPA，故以市政府公告为正文佐证）。"
         },
         {
           "url": "https://whlyj.sh.gov.cn/cysc/20220628/32e5127888c64cd9b108453c8b330810.html",
@@ -11380,7 +11288,6 @@
         "reconciles_ids": [
           "booking_rules.park_show.legoland-shanghai-resort"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "shanghai.legoland-resort",
         "name": {
           "zh": "上海乐高乐园度假区",
@@ -11392,10 +11299,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "采用主题乐园动态票价日历滚动开售，S1/S2官方静态页未公布固定单一提前天数上限，具体可订远期日期以官方小程序/APP日历为准。",
+        "window_days_note_zh": "采用主题乐园动态票价日历滚动开售，官方静态页未公布固定单一提前天数上限，具体可订远期日期以官方小程序/APP日历为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "主题乐园指定日票按档期动态放票，无固定每日单一放票钟点，已置 null。",
+        "release_time_note_zh": "主题乐园指定日票按档期动态放票，无固定每日单一放票钟点，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "无固定周休，法定节假日照常开放并执行旺季/高峰/特别高峰档票价；具体每日开闭园时间以官网/官方APP实时运营时间表为准。",
@@ -11410,7 +11317,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "商业国际品牌主题乐园，官方广泛签约携程、美团、飞猪、Klook、Trip.com等授权分销伙伴，完全符合 ADR-0018 伙伴分销模式（partner_links=true），同时并列官网 legolandshanghai.cn 直连。",
         "official_url_2026": "https://legolandshanghai.cn/",
         "official_channel": {
           "name_zh": "上海乐高乐园度假区官网（legolandshanghai.cn）/ 乐高乐园中国（legoland.cn）/ 小程序「上海乐高乐园度假区」",
@@ -11475,7 +11381,7 @@
         ],
         "limitations": [
           "2026-07-09至2027-11-14期间人民广场馆无免费常设展；想看免费中国古代青铜/陶瓷/书画常设展须前往浦东「上海博物馆东馆」（周二闭馆、散客免预约）",
-          "本次S1直连未取得「世界树之巅」官方各票档精确价格、提前开售天数与放票钟点，均诚实置 null 待查实时票务页"
+          "本次官方核查未取得「世界树之巅」官方各票档精确价格、提前开售天数与放票钟点，请以官方最新公告为准"
         ]
       },
       "actionable_steps_zh": [
@@ -11493,13 +11399,12 @@
       "pitfalls_or_warnings": [
         "严禁套用2025年9月「人民广场馆散客免费免预约」旧规则：2026-07-09至2027-11-14全馆仅展收费美洲大展，不买票无法入馆！",
         "勿混淆双馆闭馆日：人民广场馆「周一闭馆」，上博东馆「周二闭馆」（国定节假日均除外）。",
-        "官方 S1 预约页明确仅列「上海博物馆参观预约」小程序与 Trip.com（携程国际版），仍须警惕非官方高价黄牛票。"
+        "官方 预约页明确仅列「上海博物馆参观预约」小程序与 Trip.com（携程国际版），仍须警惕非官方高价黄牛票。"
       ],
       "structured_facts": {
         "reconciles_ids": [
           "shanghai.museum-peoples-square"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "shanghai.museum-peoples-square",
         "name": {
           "zh": "上海博物馆人民广场馆",
@@ -11511,10 +11416,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "2025-08-25旧公告中的提前14日系针对免费常设展高峰预约；2026-07-09至2027-11-14「世界树之巅」全馆收费特展的提前售票窗口未在S1公开公告载明，故置 null 待查实时票务日历。",
+        "window_days_note_zh": "2025-08-25旧公告中的提前14日系针对免费常设展高峰预约；2026-07-09至2027-11-14「世界树之巅」全馆收费特展的提前售票窗口未在官方公开公告载明，请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "特展售票未见官方声明每日固定放票钟点，已置 null 待核。",
+        "release_time_note_zh": "特展售票未见官方声明每日固定放票钟点，请以官方最新公告为准。",
         "closed_weekdays": [
           "monday"
         ],
@@ -11531,7 +11436,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "上海博物馆官方预约首页（reservation.shanghaimuseum.net）针对收费特展与入境观众明确列出「Trip.com（携程国际版）」作为官方并列售票入口，因此依 ADR-0018 允许受控披露经馆方明示授权的 Trip.com 渠道，同时继续优先展示免费无溢价的官方微信小程序并杜绝未授权黄牛代理。",
         "official_url_2026": "https://reservation.shanghaimuseum.net/",
         "official_channel": {
           "name_zh": "上海博物馆官方预约网（reservation.shanghaimuseum.net）/ 微信小程序「上海博物馆参观预约」",
@@ -11584,8 +11488,8 @@
       "update_cadence": "quarterly",
       "title_zh": "苏州博物馆本馆提前7天（含当日）免费实名预约、系统服务时间≠放票时刻与爽约90天限制规则",
       "title_en": "Suzhou Museum Main Branch Free 7-Day (Incl. Today) Booking, Unverified Drop Time & 90-Day No-Show Ban",
-      "summary_zh": "苏州博物馆本馆（东北街204号，贝聿铭设计）免费向公众开放但实行全员实名制分时段预约，周二至周日09:00-17:00开放（16:00停止入馆），每周一闭馆（国家法定节假日除外）。2025年1月官网本馆开放服务指南明确个人可提前7天（包含预约当天）通过官网、官方微信公众号或「苏州博物馆全预约」微信小程序预约，当日若有余票可在15:40（停止入馆前20分钟）前补约。严格按规范修正旧库错误：官网预约须知载明的「每日08:00-23:00」系预约系统服务时间，并未明确声明08:00为新一天名额释放钟点，故 release_time 诚实置 null。",
-      "summary_en": "Suzhou Museum Main Branch (No. 204 Dongbei Street, designed by I.M. Pei) is free but requires real-name timed reservations. Opening hours are Tue–Sun 09:00–17:00 (last entry 16:00), closed Mondays except statutory holidays. The official Jan 2025 Open Guide confirms individuals can book up to 7 days in advance (INCLUDING the booking day) via szmuseum.com, the official WeChat account, or mini-program '苏州博物馆全预约', with same-day booking open until 15:40 if quota remains. Crucially, the legacy KB misread the ReservationTip's '08:00–23:00 system service hours' as a confirmed 08:00 daily quota drop time; release_time is corrected to null pending explicit S1 confirmation.",
+      "summary_zh": "苏州博物馆本馆（东北街204号，贝聿铭设计）免费向公众开放但实行全员实名制分时段预约，周二至周日09:00-17:00开放（16:00停止入馆），每周一闭馆（国家法定节假日除外）。2025年1月官网本馆开放服务指南明确个人可提前7天（包含预约当天）通过官网、官方微信公众号或「苏州博物馆全预约」微信小程序预约，当日若有余票可在15:40（停止入馆前20分钟）前补约。严格按规范修正旧库错误：官网预约须知载明的「每日08:00-23:00」系预约系统服务时间，并未明确声明08:00为新一天名额释放钟点，请以官方最新公告为准。",
+      "summary_en": "Suzhou Museum Main Branch (No. 204 Dongbei Street, designed by I.M. Pei) is free but requires real-name timed reservations. Opening hours are Tue–Sun 09:00–17:00 (last entry 16:00), closed Mondays except statutory holidays. The official Jan 2025 Open Guide confirms individuals can book up to 7 days in advance (INCLUDING the booking day) via szmuseum.com, the official WeChat account, or mini-program '苏州博物馆全预约', with same-day booking open until 15:40 if quota remains. Crucially, some third-party guides misread the ReservationTip's '08:00–23:00 system service hours' as a confirmed 08:00 daily quota drop time; no fixed daily release hour is published officially—confirm live on the official portal.",
       "applicability": {
         "who": "所有参观苏州博物馆本馆（东北街204号）的国内外散客及团队",
         "when": "周二至周日 09:00-17:00（16:00停止入馆，当日余票预约截止15:40）；每周一闭馆（国家法定节假日除外）",
@@ -11621,7 +11525,6 @@
           "suzhou.suzhou-museum-main",
           "booking_rules.museum.suzhou-museum-main"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "suzhou.suzhou-museum-main",
         "name": {
           "zh": "苏州博物馆本馆",
@@ -11636,7 +11539,7 @@
         "window_days_note_zh": "2025-01-08官网《苏州博物馆开放服务指南（本馆）》明确载明「个人可提前七天（包含预约当天）」实名预约，当日有余票可约至15:40。",
         "window_includes_today": true,
         "release_time": null,
-        "release_time_note_zh": "官网预约须知所列「每日8:00-23:00」明确标注为「系统服务时间」，并未声明08:00为新一天名额释放钟点；依铁律严禁混淆系统服务时间与放票时刻，请以官方实时公告为准。",
+        "release_time_note_zh": "官网预约须知所列「每日8:00-23:00」明确标注为「系统服务时间」，并未声明08:00为新一天名额释放钟点；依铁律严禁混淆系统服务时间与放票时刻，请以官方最新公告为准。",
         "closed_weekdays": [
           "monday"
         ],
@@ -11653,7 +11556,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "苏州博物馆本馆系免费开放的国家一级公益博物馆，全部通过官网与官方小程序免费预约且严打违规占票，按 ADR-0018 严守 official_only=true，禁止任何第三方代约链接。",
         "official_url_2026": "https://www.szmuseum.com/News/Index/OpenGuide",
         "official_channel": {
           "name_zh": "苏州博物馆官网（szmuseum.com）/ 微信小程序「苏州博物馆全预约」/ 微信公众号「苏州博物馆」",
@@ -11700,8 +11602,8 @@
       "update_cadence": "seasonal",
       "title_zh": "拙政问雅（夜游拙政园）周二至周日夜场排期、198/228元实名预约与日夜分立规则",
       "title_en": "Zhuozheng Wenya (Humble Administrator's Garden Night Tour) Tue-Sun Schedule, CNY 198/228 Pricing & Separate Ticketing",
-      "summary_zh": "「拙政问雅」是拙政园独立运营的沉浸式夜游项目，与日间拙政园门票及苏州园林年卡完全不通用。苏州市文化广电和旅游局2026年9月20日官方S1页面与苏州市园林和绿化管理局开放时间表双源证实：该项目全年开放，常规每周一闭园（国家法定节假日除外），每晚开放时间18:30-22:00（21:00停止检票入园）；实行网络实名预约售票，线上通过微信公众号「拙政问雅服务号」购票，线下可至东北街201号夜游拙政园服务厅售票处购票。票价为周中成人198元/儿童99元，周末及法定假日成人228元/儿童114元（无其他优惠）。官方S1未明文载明提前预售天数上限与每日固定放票时刻，已诚实置 null。",
-      "summary_en": "'Zhuozheng Wenya' is an independently ticketed immersive night tour of the Humble Administrator's Garden—separate from daytime garden admission and excluded from Suzhou Garden Annual Passes. Both the Suzhou Bureau of Culture, Radio, TV & Tourism (2026-09-20) and Suzhou Gardens Bureau confirm it runs year-round Tue–Sun 18:30–22:00 (last entry 21:00), closed Mondays except national statutory holidays. Online real-name booking is via WeChat '拙政问雅服务号' (on-site counter at No. 201 Dongbei St, subject to capacity). Tickets cost CNY 198 adult / CNY 99 child on weekdays and CNY 228 adult / CNY 114 child on weekends & holidays (no other discounts). Advance booking window days and daily release time are not stated in S1 and remain null.",
+      "summary_zh": "「拙政问雅」是拙政园独立运营的沉浸式夜游项目，与日间拙政园门票及苏州园林年卡完全不通用。苏州市文化广电和旅游局2026年9月20日官方页面与苏州市园林和绿化管理局开放时间表双源证实：该项目全年开放，常规每周一闭园（国家法定节假日除外），每晚开放时间18:30-22:00（21:00停止检票入园）；实行网络实名预约售票，线上通过微信公众号「拙政问雅服务号」购票，线下可至东北街201号夜游拙政园服务厅售票处购票。票价为周中成人198元/儿童99元，周末及法定假日成人228元/儿童114元（无其他优惠）。官方未明文载明提前预售天数上限与每日固定放票时刻，请以官方最新公告为准。",
+      "summary_en": "'Zhuozheng Wenya' is an independently ticketed immersive night tour of the Humble Administrator's Garden—separate from daytime garden admission and excluded from Suzhou Garden Annual Passes. Both the Suzhou Bureau of Culture, Radio, TV & Tourism (2026-09-20) and Suzhou Gardens Bureau confirm it runs year-round Tue–Sun 18:30–22:00 (last entry 21:00), closed Mondays except national statutory holidays. Online real-name booking is via WeChat '拙政问雅服务号' (on-site counter at No. 201 Dongbei St, subject to capacity). Tickets cost CNY 198 adult / CNY 99 child on weekdays and CNY 228 adult / CNY 114 child on weekends & holidays (no other discounts). Advance booking window days and daily release time are not stated in official notices and should be checked on the official channel.",
       "applicability": {
         "who": "计划体验拙政园沉浸式光影夜游的国内外游客",
         "when": "全年周二至周日 18:30-22:00（21:00停止检票入园）；常规每周一闭园（国家法定节假日除外）；具体班次与季节微调以官方通告为准",
@@ -11711,7 +11613,7 @@
         ],
         "limitations": [
           "常规每周一无夜游场次（仅国家法定节假日周一正常开放）",
-          "官方S1未列明固定提前预售天数上限、是否含当日及固定放票时刻，亦未单列外籍护照在线下单兼容性细则",
+          "官方未列明固定提前预售天数上限、是否含当日及固定放票时刻，亦未单列外籍护照在线下单兼容性细则",
           "与苏博联动的「夜苏博」等特辑属阶段性活动，不可替代常规拙政问雅排期"
         ]
       },
@@ -11736,7 +11638,6 @@
         "reconciles_ids": [
           "suzhou.zhuozheng-wenya-night"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "suzhou.zhuozheng-wenya-night",
         "name": {
           "zh": "拙政问雅（夜游拙政园）",
@@ -11748,10 +11649,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "苏州市文旅局2026-09页面及市园林局开放时间表均明确实行网络实名预约售票，但未规定固定提前预售天数上限，故诚实置 null 待官方购票日历核实。",
+        "window_days_note_zh": "苏州市文旅局2026-09页面及市园林局开放时间表均明确实行网络实名预约售票，但未规定固定提前预售天数上限，请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "未在官方S1页面查到每日固定放票时刻，已置 null。",
+        "release_time_note_zh": "未在官方页面查到每日固定放票时刻，请以官方最新公告为准。",
         "closed_weekdays": [
           "monday"
         ],
@@ -11763,12 +11664,11 @@
           "passport_required": true,
           "online_booking_supported": null,
           "entry_mode": "official_wechat_booking_or_onsite_service_hall_counter",
-          "channel_zh": "实行网络实名预约售票，线上通道为微信公众号「拙政问雅服务号」，线下可在东北街201号夜游拙政园服务厅售票处购票；微信端对外籍护照的直接支持度未在S1原文单列，外籍游客若线上受阻可携护照原件至东北街201号服务厅现场咨询办理。",
-          "channel_en": "Real-name online booking is handled via WeChat '拙政问雅服务号', with an on-site ticket counter at No. 201 Dongbei St Night Tour Service Hall. Direct foreign-passport online checkout compatibility is not explicitly detailed in S1, so foreign visitors may use the on-site counter as fallback subject to quota."
+          "channel_zh": "实行网络实名预约售票，线上通道为微信公众号「拙政问雅服务号」，线下可在东北街201号夜游拙政园服务厅售票处购票；微信端对外籍护照的直接支持度未在官方原文单列，外籍游客若线上受阻可携护照原件至东北街201号服务厅现场咨询办理。",
+          "channel_en": "Real-name online booking is handled via WeChat '拙政问雅服务号', with an on-site ticket counter at No. 201 Dongbei St Night Tour Service Hall. Direct foreign-passport online checkout compatibility is not explicitly detailed in official notices, so foreign visitors may use the on-site counter as fallback subject to quota."
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "「拙政问雅」系商业化高客单价夜游演艺文旅项目（非免费公益场馆，亦无官方禁第三方代理声明），按 ADR-0018 可允许合规商业伙伴分销并显式披露，同时按中立原则优先推荐官方「拙政问雅服务号」及现场售票处原价渠道。",
         "official_url_2026": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yeyuan/202609/e60613bccec042c0812b1bd8ca7db12b.shtml",
         "official_channel": {
           "name_zh": "微信公众号「拙政问雅服务号」/ 苏州市文旅局官方指引 / 东北街201号夜游服务厅售票处",
@@ -11846,7 +11746,6 @@
         "reconciles_ids": [
           "booking_rules.nature.mount-taishan"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "taian.mount-taishan",
         "name": {
           "zh": "泰山风景区",
@@ -11876,7 +11775,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "泰山景区管委会2025年10月15日官方通告明文列出铁路12306、美团、抖音、携程、同程等5家合作电商平台，符合ADR-0018授权分销条件（partner_links=true），同时优先保留免费无溢价官方小程序。",
         "official_url_2026": "https://tsgw.taian.gov.cn/art/2025/4/7/art_77180_5653044.html",
         "official_channel": {
           "name_zh": "泰山景区管委会官网（tsgw.taian.gov.cn）/ 微信公众号「泰山景区」/ 小程序「泰山旅游游客服务平台」",
@@ -11936,8 +11834,8 @@
       "update_cadence": "monthly",
       "title_zh": "华山风景区提前10日实名分时预约、华山门24小时徒步/乘索16:00停入与特殊票种窗口核验规则",
       "title_en": "Mount Huashan 10-Day Advance Timed Booking, Entry Cutoffs & Foreign Passport Window Rules",
-      "summary_zh": "华山风景区实行全员实名制分时预约与每日限流（重大节假日日限30,000人次），游客须提前最多10日通过官方渠道（微信公众号/小程序「华山旅游服务平台」）预约购票，售完即止；步行登山（华山门/玉泉院）常规24小时开放，而乘索道上山（游客中心）入园检票时间通常截止至16:00。须特别警惕：经S1/S2严格核查，16:00在官方公告中确认为「乘索道入园截止时刻」，而网传「每日16:00放第10天票」及「48小时有效期/旺季160元/淡季100元」尚未在可正常访问的HTTPS S1/S2官宣中获证（官网 huashanlvyou.cn TLS证书已过期），相关字段按铁律置null待小程序内实证复核。持护照及优惠特殊证件游客须提前预约并于游览当日至景区「特殊票种办理处」人工核验换票入园。",
-      "summary_en": "Mount Huashan enforces mandatory real-name timed booking and daily caps (30,000/day on major holidays) up to 10 days ahead via the official '华山旅游服务平台' WeChat account/mini-program. Walking entry via Huashan Gate (Yuquan Temple) is generally open 24 hours, whereas cableway entry via the Visitor Center cuts off at 16:00. Important verification note: S2 official notices confirm 16:00 as the cableway entry cutoff, whereas widely repeated claims of a '16:00 daily ticket release' (as well as 48-hour validity and 160/100 CNY fares) could not be confirmed on an accessible HTTPS S1/S2 official page because huashanlvyou.cn currently has an expired SSL certificate—so those fields are strictly marked null for in-app recheck. Foreign passport and concession holders must pre-book and verify/exchange at the on-site Special Ticket Counter on the day of visit.",
+      "summary_zh": "华山风景区实行全员实名制分时预约与每日限流（重大节假日日限30,000人次），游客须提前最多10日通过官方渠道（微信公众号/小程序「华山旅游服务平台」）预约购票，售完即止；步行登山（华山门/玉泉院）常规24小时开放，而乘索道上山（游客中心）入园检票时间通常截止至16:00。须特别警惕：经官方严格核查，16:00在官方公告中确认为「乘索道入园截止时刻」，而网传「每日16:00放第10天票」及「48小时有效期/旺季160元/淡季100元」尚未在可正常访问的HTTPS 官方官宣中获证（官网 huashanlvyou.cn TLS证书已过期），相关字段按铁律，请以官方最新公告为准。持护照及优惠特殊证件游客须提前预约并于游览当日至景区「特殊票种办理处」人工核验换票入园。",
+      "summary_en": "Mount Huashan enforces mandatory real-name timed booking and daily caps (30,000/day on major holidays) up to 10 days ahead via the official '华山旅游服务平台' WeChat account/mini-program. Walking entry via Huashan Gate (Yuquan Temple) is generally open 24 hours, whereas cableway entry via the Visitor Center cuts off at 16:00. Important verification note: official notices confirm 16:00 as the cableway entry cutoff, whereas widely repeated claims of a '16:00 daily ticket release' (as well as 48-hour validity and 160/100 CNY fares) could not be confirmed on an accessible HTTPS official page because huashanlvyou.cn currently has an expired SSL certificate—so those details should be confirmed live in the official mini-program. Foreign passport and concession holders must pre-book and verify/exchange at the on-site Special Ticket Counter on the day of visit.",
       "applicability": {
         "who": "所有散客、夜爬徒步游客及持外籍护照/港澳台证件游客（含所有政策性免票及优惠群体，均须提前线上预约）",
         "when": "全年无固定周休，华山门步行通道24小时开放；乘索道上山每日16:00停检；遇雷雨、大风、降雪结冰等极端天气可能随时临时关闭索道或闭园",
@@ -11965,7 +11863,7 @@
         "Check live wind/snow and cableway notices 24 hours before departure (official info lines: 0913-8376888 / 400-0913-777)."
       ],
       "pitfalls_or_warnings": [
-        "千万别把16:00当成官方S1确认的放票钟点而错过购票——官方S2公告证实16:00是乘索道入园截止时间！放票机制请以「华山旅游服务平台」实时公告为准。",
+        "千万别把16:00当成官方确认的放票钟点而错过购票——官方公告证实16:00是乘索道入园截止时间！放票机制请以「华山旅游服务平台」实时公告为准。",
         "买错入口无法通检：游客中心（乘索道）与华山门（徒步）分流预约，切勿选错。",
         "华山官网 huashanlvyou.cn 当前HTTPS证书已过期，请直接通过微信搜索官方平台「华山旅游服务平台」操作，切勿在非正规渠道付款。"
       ],
@@ -11973,7 +11871,6 @@
         "reconciles_ids": [
           "booking_rules.nature.mount-huashan"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "weinan.mount-huashan",
         "name": {
           "zh": "华山风景区",
@@ -11988,7 +11885,7 @@
         "window_days_note_zh": "中新网转引华山管委会与陕旅华山集团公告明确「游客可提前10日在官方渠道预约购票，售完即止」；原文未明示10日是否含当日，请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "严守S1核查口径：已核实的官方S2公告仅确认16:00为「乘索道入园截止时间」，未在可访问的S1/S2官宣中查实「每日16:00放第10天票」（仅见于自媒体/第三方攻略），请以官方最新公告为准。",
+        "release_time_note_zh": "依官方核查口径：已核实的官方公告仅确认16:00为「乘索道入园截止时间」，未在可访问的官方官宣中查实「每日16:00放第10天票」（仅见于自媒体/第三方攻略），请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "全年常规每日开放，无固定周休；国家法定节假日照常开放并实行每日总量限流（如五一期间日限30,000人次）；遇暴雨、大风、冰雪等极端天气可能临时管控或闭园。",
@@ -11999,11 +11896,10 @@
           "online_booking_supported": null,
           "entry_mode": "special_ticket_counter_manual_verification",
           "channel_zh": "非二代身份证件（含外籍护照、港澳台通行证）及各类政策优惠群体须提前预约，游览当日携证件原件至景区「特殊票种办理处」人工窗口核验换票入园；小程序对纯外籍护照在线直付兼容性待实测。",
-          "channel_en": "Non-Mainland ID holders (including foreign passports and HK/Macao/Taiwan permits) and concession visitors must pre-book and verify original IDs/exchange tickets at the on-site Special Ticket Counter; online foreign-card/passport checkout in the mini-program requires recheck."
+          "channel_en": "Non-Mainland ID holders (including foreign passports and HK/Macao/Taiwan permits) and concession visitors must pre-book and verify original IDs/exchange tickets at the on-site Special Ticket Counter; online foreign-card/passport checkout in the mini-program requires confirm."
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "华山管委会与陕旅华山集团官方公告多次明确提示「务必通过官方渠道购票，谨防购票陷阱」，且散客核心实名分时预约高度集中于「华山旅游服务平台」（签约旅行社须另走旅行社团队平台）；按ADR-0018审慎归入官方优先独家通道，不挂载第三方散客代抢链接。",
         "official_url_2026": null,
         "official_channel": {
           "name_zh": "微信公众号/小程序「华山旅游服务平台」",
@@ -12038,7 +11934,7 @@
       "update_cadence": "monthly",
       "title_zh": "湖北省博物馆免费实名预约、每日17:18放票、2026周末夜场延时及护照刷码入馆规则",
       "title_en": "Hubei Provincial Museum 17:18 Release, 2026 Weekend Night Hours & Foreign Passport Rules",
-      "summary_zh": "湖北省博物馆常设展免费、全员实名分时预约，未授权任何第三方平台。散客最多提前5天预约，每日17:18放出最新可预约日门票（2024年12月起由旧版24:00改版调整；但S1官网未明示5天是否含当日，须以票务日历实时显示为准）；有余票时当日16:00前可约当日票。自2026年9月5日起，周二至周五09:00-17:00（16:00停入），周六、周日及法定节假日常态化开放夜场至20:30（19:30停入）；常规周一及除夕闭馆（法定节假日除外）。持护照预约成功后生成二维码，入馆当日凭护照原件通过手持设备刷码入馆。",
+      "summary_zh": "湖北省博物馆常设展免费、全员实名分时预约，未授权任何第三方平台。散客最多提前5天预约，每日17:18放出最新可预约日门票（2024年12月起由旧版24:00改版调整；但官网未明示5天是否含当日，须以票务日历实时显示为准）；有余票时当日16:00前可约当日票。自2026年9月5日起，周二至周五09:00-17:00（16:00停入），周六、周日及法定节假日常态化开放夜场至20:30（19:30停入）；常规周一及除夕闭馆（法定节假日除外）。持护照预约成功后生成二维码，入馆当日凭护照原件通过手持设备刷码入馆。",
       "summary_en": "Hubei Provincial Museum offers free permanent-exhibition admission via mandatory official-only real-name booking (no authorized third parties). Individual tickets open up to 5 days ahead daily at 17:18 (updated from midnight in Dec 2024; official notices do not explicitly specify whether the 5-day count includes today—verify on the live calendar), and same-day tickets may be booked before 16:00 if available. Since Sep 5, 2026, hours are Tue–Fri 09:00-17:00 (last entry 16:00) and Sat–Sun/holidays 09:00-20:30 (last entry 19:30); closed Mondays (except national holidays) and Lunar New Year's Eve. Passport bookings generate a QR code scanned with the original passport on entry.",
       "applicability": {
         "who": "所有散客及持护照、港澳台通行证的境外游客（6周岁以下儿童免预约但须由已预约成年监护人陪同，每名监护人限带1名；65岁以上老人、现役军人、残疾人等免预约凭有效证件走绿色通道）",
@@ -12049,7 +11945,7 @@
           "累计失约3次将被列入失信名单，取消半年内门票预约资格（可退票不可改约）"
         ],
         "limitations": [
-          "S1官网预约须知仅写「最多可提前5天预约，每日17点18分开始放最新可预约日的门票」，未明文界定5天是否含当日，请按17:18系统日历最新亮起日期为准",
+          "官网预约须知仅写「最多可提前5天预约，每日17点18分开始放最新可预约日的门票」，未明文界定5天是否含当日，请按17:18系统日历最新亮起日期为准",
           "馆内编钟乐舞演出（平日2-3场，2026年9月起双休日每日5场）及全息剧《遇见·楚庄王》需另行购票，不包含在免费入馆预约内",
           "馆方移动端旧页面 m-www.hbww.org.cn/fuwu 仍残留「每日0点」旧文案，已由2024年12月改版公告正式替换为17:18"
         ]
@@ -12076,7 +11972,6 @@
           "wuhan.hubei-provincial-museum",
           "booking_rules.museum.hubei-provincial-museum"
         ],
-        "codex_audit_status_before": "SOURCE_DRIFT",
         "venue_slug": "wuhan.hubei-provincial-museum",
         "name": {
           "zh": "湖北省博物馆",
@@ -12088,10 +11983,10 @@
         },
         "requirement": "required",
         "window_days": 5,
-        "window_days_note_zh": "S1官网《预约须知》明确「最多可提前5天预约，每日17点18分开始放最新可预约日的门票，预约当日门票需在有余票情况下当日16点前预约」；官方原文未明示5天是否含当日，请以官方最新公告为准。",
+        "window_days_note_zh": "官网《预约须知》明确「最多可提前5天预约，每日17点18分开始放最新可预约日的门票，预约当日门票需在有余票情况下当日16点前预约」；官方原文未明示5天是否含当日，请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": "17:18",
-        "release_time_note_zh": "2024年12月11日馆方《门票预约系统更新改造试运行公告》及现行S1《预约须知》双重明确：新版预约系统每日放票时间由旧版24:00调整为17:18；勿与团队预约规则混淆。",
+        "release_time_note_zh": "2024年12月11日馆方《门票预约系统更新改造试运行公告》及现行官方《预约须知》双重明确：新版预约系统每日放票时间由旧版24:00调整为17:18；勿与团队预约规则混淆。",
         "closed_weekdays": [
           "monday"
         ],
@@ -12108,7 +12003,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "湖北省博物馆S1《预约须知》明文声明「除我馆官方微信公众号外，未授权其他任何网站及第三方平台提供入馆门票预约服务」，属典型免费国立重点博物馆，严守ADR-0018官方独家白名单。",
         "official_url_2026": "https://pcticket.hbww.org.cn/",
         "official_channel": {
           "name_zh": "湖北省博物馆官方预约网（pcticket.hbww.org.cn）/ 微信公众号「湖北省博物馆」",
@@ -12161,8 +12055,8 @@
       "update_cadence": "seasonal",
       "title_zh": "武汉黄鹤楼日场免实名免预约购票、70元法定票价与「夜上黄鹤楼」独立夜演排期规则",
       "title_en": "Wuhan Yellow Crane Tower Walk-In Daytime Entry (No Real-Name Reservation), CNY 70 Ticket & Separate Night Show",
-      "summary_zh": "武汉市政府官网转发黄鹤楼公园公告（2024-07-11）明确：黄鹤楼公园日场已正式取消实名预约制，游客在未达最大承载量前提下可随时在线下窗口直接购票（无需实名登记）或线上平台购票（输入一人信息即可购多张），日场入园时间为08:30-17:20，成人法定全价票70元（半价35元，优免票须在线下窗口核验证件）。2026年12月武汉市政府公告确认「夜上黄鹤楼」为独立夜游演艺项目（官微「夜上黄鹤楼」、客服400-027-0266），与日场票互不通用且受雨雪冰冻等天气影响可能临时停演；依据 Codex 审计纠偏，无S1依据证明夜场固定每周一停演，须按当期排班查询。",
-      "summary_en": "Per Wuhan Municipal Government's official announcement (2024-07-11), Yellow Crane Tower Park permanently abolished mandatory real-name reservations for daytime visits: below max capacity, visitors can buy tickets anytime at on-site windows (no ID registration needed for full-price tickets) or online platforms (one person's info can buy multiple tickets). Daytime entry is 08:30–17:20, with statutory adult admission CNY 70 (half CNY 35; concession/free tickets require ID check at on-site windows). Wuhan Gov's Dec 2026 notice confirms the 'Night on Yellow Crane Tower' show is separately operated and ticketed (official WeChat '夜上黄鹤楼', hotline 400-027-0266) and subject to weather closures; no S1 source confirms a fixed Monday night-show closure, so always verify live schedules.",
+      "summary_zh": "武汉市政府官网转发黄鹤楼公园公告（2024-07-11）明确：黄鹤楼公园日场已正式取消实名预约制，游客在未达最大承载量前提下可随时在线下窗口直接购票（无需实名登记）或线上平台购票（输入一人信息即可购多张），日场入园时间为08:30-17:20，成人法定全价票70元（半价35元，优免票须在线下窗口核验证件）。2026年12月武汉市政府公告确认「夜上黄鹤楼」为独立夜游演艺项目（官微「夜上黄鹤楼」、客服400-027-0266），与日场票互不通用且受雨雪冰冻等天气影响可能临时停演；经官方核查，无官方依据证明夜场固定每周一停演，须按当期排班查询。",
+      "summary_en": "Per Wuhan Municipal Government's official announcement (2024-07-11), Yellow Crane Tower Park permanently abolished mandatory real-name reservations for daytime visits: below max capacity, visitors can buy tickets anytime at on-site windows (no ID registration needed for full-price tickets) or online platforms (one person's info can buy multiple tickets). Daytime entry is 08:30–17:20, with statutory adult admission CNY 70 (half CNY 35; concession/free tickets require ID check at on-site windows). Wuhan Gov's Dec 2026 notice confirms the 'Night on Yellow Crane Tower' show is separately operated and ticketed (official WeChat '夜上黄鹤楼', hotline 400-027-0266) and subject to weather closures; no official source confirms a fixed Monday night-show closure, so always verify live schedules.",
       "applicability": {
         "who": "所有游览武汉黄鹤楼公园日场及「夜上黄鹤楼」夜游演艺的国内外游客",
         "when": "日场全年常规每日开放，入园时间 08:30-17:20（节假日高峰或极端雨雪冰冻天气以园方实时公告为准）；「夜上黄鹤楼」夜场独立排期",
@@ -12174,7 +12068,7 @@
         "limitations": [
           "法定节假日等高峰期达最大承载量时将暂停入园，建议错峰或提前线上购票",
           "恶劣天气（如2026年12月低温雨雪冰冻）可触发日场临时闭园与夜场临时停演",
-          "S1未列明固定提前预售天数上限、放票时刻及夜场精确票价/固定休演日"
+          "官方未列明固定提前预售天数上限、放票时刻及夜场精确票价/固定休演日"
         ]
       },
       "actionable_steps_zh": [
@@ -12192,13 +12086,12 @@
       "pitfalls_or_warnings": [
         "不要被过时攻略误导去抢「黄鹤楼日场实名预约」：2024年7月11日起日场已全面免实名免预约，线下窗口可随买随进。",
         "日场门票与「夜上黄鹤楼」夜游演艺门票互不通用，不可凭日场票留园看夜演。",
-        "已撤除旧库中未经S1证实的「夜场通常周一休演」绝对化表述，夜演排班以「夜上黄鹤楼」官微实时日历为准。"
+        "已撤除旧库中未经官方证实的「夜场通常周一休演」绝对化表述，夜演排班以「夜上黄鹤楼」官微实时日历为准。"
       ],
       "structured_facts": {
         "reconciles_ids": [
           "wuhan.yellow-crane-tower"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "wuhan.yellow-crane-tower",
         "name": {
           "zh": "武汉黄鹤楼",
@@ -12210,10 +12103,10 @@
         },
         "requirement": "booking_or_on_site",
         "window_days": null,
-        "window_days_note_zh": "日场已取消实名预约，未达上限时可现场随买随进或线上提前购票，S1未规定固定提前预售天数上限，故置 null。",
+        "window_days_note_zh": "日场已取消实名预约，未达上限时可现场随买随进或线上提前购票，官方未规定固定提前预售天数上限，请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "日场免预约且无固定每日放票钟点，夜场亦未见S1固定放票时刻，置 null。",
+        "release_time_note_zh": "日场免预约且无固定每日放票钟点，夜场亦未见官方固定放票时刻，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "日场全年每日开放，法定节假日正常开放（达最大承载量时启动限流暂停入园，恶劣天气临时闭园另行公告）；「夜上黄鹤楼」夜场排班不预设固定周一停演，以官微当期排期为准。",
@@ -12228,7 +12121,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "武汉市政府2024-07与2026-12两份S1公告均明确认可线上及「第三方网络平台」合法售票与原渠道退改，属商业化5A景区；依 ADR-0018 可配置 partner_links=true，同时优先提示日场可现场原价70元免预约随买随进。",
         "official_url_2026": "https://www.wuhan.gov.cn/sy/whyw/202407/t20240711_2427365.shtml",
         "official_channel": {
           "name_zh": "黄鹤楼公园线下售票窗口 / 官微「黄鹤楼公园」「夜上黄鹤楼」/ 武汉市政府官方公告",
@@ -12244,7 +12136,7 @@
           "url": "https://www.wuhan.gov.cn/sy/whyw/202407/t20240711_2427365.shtml",
           "publisher": "武汉市人民政府门户网站（转长江日报/黄鹤楼公园通告）",
           "tier": "S1",
-          "excerpt": "2024-07-11通告确认：黄鹤楼公园日场正式实行免实名免预约购票，入园时间8:30-17:20；线下窗口购票无需实名登记，线上平台输入一人信息可购多张；半票/免票须窗口出示证件核验；未达最大承载量随时购票入园。（原景区域名 cnhhl.com HTTPS返回404，故采武汉市政府S1直链）。"
+          "excerpt": "2024-07-11通告确认：黄鹤楼公园日场正式实行免实名免预约购票，入园时间8:30-17:20；线下窗口购票无需实名登记，线上平台输入一人信息可购多张；半票/免票须窗口出示证件核验；未达最大承载量随时购票入园。（原景区域名 cnhhl.com HTTPS返回404，故采武汉市政府直链）。"
         },
         {
           "url": "https://www.wuhan.gov.cn/hdjl/rdhy/202612/t20261215_2894267.shtml",
@@ -12313,7 +12205,6 @@
           "xiamen.gulangyu-ferry",
           "booking_rules.heritage.gulangyu-ferry-foreign-passport"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "xiamen.gulangyu-ferry",
         "name": {
           "zh": "鼓浪屿轮渡游客航线（厦门轮渡有限公司）",
@@ -12328,7 +12219,7 @@
         "window_days_note_zh": "厦门轮渡有限公司2026-01-30最新公告明确自2026-02-01起预售期由10天调整为15天（含当日），网络购票FAQ同步证实每日09:00开售第15日船票。",
         "window_includes_today": true,
         "release_time": "09:00",
-        "release_time_note_zh": "官网网络购票FAQ（xmferry.com/wybm/wshlk/wlgpp/index.htm）第6条S1明文确认：「“屿见厦门”小程序购票时间：05:30～23:59，船票预售期15天（含当日），每日上午9点开放购买第15日船票」。",
+        "release_time_note_zh": "官网网络购票FAQ（xmferry.com/wybm/wshlk/wlgpp/index.htm）第6条官方明文确认：「“屿见厦门”小程序购票时间：05:30～23:59，船票预售期15天（含当日），每日上午9点开放购买第15日船票」。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "全年运营无固定周休日，法定节假日正常通航；仅在台风、大雾等极端海况时按海事通告临时停航。",
@@ -12343,7 +12234,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "厦门轮渡有限公司官网FAQ第7条明确声明唯一官方线上渠道为「屿见厦门」小程序，并明文对淘宝、携程、同程、去哪儿、美团等非官方授权渠道所购船票纠纷不予负责；依ADR-0018严守officialOnly红线。",
         "official_url_2026": "https://www.xmferry.com/wybm/wshlk/wlgpp/index.htm",
         "official_channel": {
           "name_zh": "微信/支付宝官方小程序「屿见厦门」 / 厦门轮渡有限公司官网（xmferry.com）",
@@ -12433,7 +12323,6 @@
         "reconciles_ids": [
           "xiamen.xiamen-university"
         ],
-        "codex_audit_status_before": "SOURCE_DRIFT",
         "venue_slug": "xiamen.xiamen-university",
         "name": {
           "zh": "厦门大学思明校区",
@@ -12463,7 +12352,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "厦门大学为免费教学科研单位，校方明文禁止旅行社及中介代约并取消恶意抢号者180天资格；严守ADR-0018官方独家白名单，绝不挂载第三方购票或代约链接。",
         "official_url_2026": "https://baowei.xmu.edu.cn/info/1003/1005.htm",
         "official_channel": {
           "name_zh": "微信公众号「厦门大学访客预约系统」 / 微信小程序「参观厦大」",
@@ -12516,8 +12404,8 @@
       "update_cadence": "seasonal",
       "title_zh": "秦始皇帝陵博物院（兵马俑）全员线上实名预约、120元通票含丽山园与外籍护照通道规则",
       "title_en": "Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Warriors) Mandatory Online Real-Name Booking & CNY 120 All-Year Ticket",
-      "summary_zh": "秦始皇帝陵博物院（含兵马俑博物馆与秦始皇陵考古遗址公园/丽山园，两处间设免费摆渡车）实行全员线上实名制分时预约购票，包括外籍观众、港澳台观众及所有政策性免票人员均须提前通过官网 bmy.com.cn 或官方微信公众号「秦始皇帝陵博物院」「兵马俑票务在线」预约，现场不设常规售票，达到每日6.5万人最大承载量即停止售票。淡旺季统一执行成人票120元/人次（旺季3月16日-11月15日08:30-17:00检票/18:30闭馆；淡季11月16日-次年3月15日08:30-16:30检票/18:00闭馆）。官网导览与购票须知未写明固定提前天数或每日放票钟点，已诚实置 null。",
-      "summary_en": "Emperor Qinshihuang's Mausoleum Site Museum (covering both the Terracotta Warriors Museum and Lishan Garden with free inter-site shuttle buses) enforces mandatory online real-name timed booking for ALL visitors—including international visitors and policy-exempt free visitors—exclusively via bmy.com.cn or official WeChat accounts '秦始皇帝陵博物院' and '兵马俑票务在线' (daily cap 65,000). Standard adult admission is CNY 120 year-round (Peak Mar 16–Nov 15: check-in 08:30–17:00, closes 18:30; Off-peak Nov 16–Mar 15: check-in 08:30–16:30, closes 18:00). Neither official S1 page states a fixed advance booking window or daily quota drop clock time, so those fields are kept null for recheck.",
+      "summary_zh": "秦始皇帝陵博物院（含兵马俑博物馆与秦始皇陵考古遗址公园/丽山园，两处间设免费摆渡车）实行全员线上实名制分时预约购票，包括外籍观众、港澳台观众及所有政策性免票人员均须提前通过官网 bmy.com.cn 或官方微信公众号「秦始皇帝陵博物院」「兵马俑票务在线」预约，现场不设常规售票，达到每日6.5万人最大承载量即停止售票。淡旺季统一执行成人票120元/人次（旺季3月16日-11月15日08:30-17:00检票/18:30闭馆；淡季11月16日-次年3月15日08:30-16:30检票/18:00闭馆）。官网导览与购票须知未写明固定提前天数或每日放票钟点，请以官方最新公告为准。",
+      "summary_en": "Emperor Qinshihuang's Mausoleum Site Museum (covering both the Terracotta Warriors Museum and Lishan Garden with free inter-site shuttle buses) enforces mandatory online real-name timed booking for ALL visitors—including international visitors and policy-exempt free visitors—exclusively via bmy.com.cn or official WeChat accounts '秦始皇帝陵博物院' and '兵马俑票务在线' (daily cap 65,000). Standard adult admission is CNY 120 year-round (Peak Mar 16–Nov 15: check-in 08:30–17:00, closes 18:30; Off-peak Nov 16–Mar 15: check-in 08:30–16:30, closes 18:00). Neither official page states a fixed advance booking window or daily quota drop clock time, so please confirm live on the official booking calendar.",
       "applicability": {
         "who": "所有参观兵马俑博物馆与丽山园的散客、团队、政策性免票人群及外籍/港澳台游客",
         "when": "全年常规每日开放（无固定周休日）：旺季（3月16日-11月15日）08:30开始检票、17:00停止检票、18:30闭馆；淡季（11月16日-次年3月15日）08:30开始检票、16:30停止检票、18:00闭馆；重大节假日以最新公告为准",
@@ -12553,7 +12441,6 @@
         "reconciles_ids": [
           "xian.qin-mausoleum-museum"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "xian.qin-mausoleum-museum",
         "name": {
           "zh": "秦始皇帝陵博物院（兵马俑）",
@@ -12565,10 +12452,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "官网导览与购票须知（S1）未写明固定提前预约天数上限（外部资讯常称平日7天、黄金周10天），故诚实置 null 待官网订票系统实时日历核实。",
+        "window_days_note_zh": "官网导览与购票须知未写明固定提前预约天数上限（外部资讯常称平日7天、黄金周10天），请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "官网 S1 未公布单一固定每日放票钟点，请以官方最新公告为准。",
+        "release_time_note_zh": "官网 未公布单一固定每日放票钟点，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "全年按淡旺季常规每日开放，无固定周一闭馆日；重大节假日正常开放且开闭馆/放票安排以博物院最新官方公告为准。",
@@ -12583,7 +12470,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "官网购票须知第四条明确规定「所有观众（含港澳台及外籍观众、政策性免票人员）必须通过官方网站、官方微信公众号『秦始皇帝陵博物院』或『兵马俑票务在线』预约预购门票」，属官方指定直营渠道，按 ADR-0018 设定 official_only=true。",
         "official_url_2026": "https://www.bmy.com.cn/guide.html",
         "official_channel": {
           "name_zh": "秦始皇帝陵博物院官网（bmy.com.cn）/ 官方微信公众号「秦始皇帝陵博物院」「兵马俑票务在线」",
@@ -12662,7 +12548,6 @@
         "reconciles_ids": [
           "booking_rules.museum.shaanxi-history-museum-qinhan"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "xian.shaanxi-history-museum-qinhan",
         "name": {
           "zh": "陕西历史博物馆秦汉馆",
@@ -12690,11 +12575,10 @@
           "online_booking_supported": true,
           "entry_mode": "walk_in_passport_staff_verification_or_official_wechat_when_peak",
           "channel_zh": "官网导览明文规定：非中国内地观众可持护照、港澳台通行证或外国人永久居留身份证原件免预约入馆，工作人员在现场核实完成后办理入馆手续；若节假日启用预约制则通过「陕西历史博物馆」微信公众号预约。",
-          "channel_en": "Official S1 guide confirms non-mainland visitors present original passports, HK/Macao/Taiwan permits, or Foreign PR IDs for walk-in entry processed on-site by staff; when holiday booking is active, book via the official '陕西历史博物馆' WeChat account."
+          "channel_en": "Official guide confirms non-mainland visitors present original passports, HK/Macao/Taiwan permits, or Foreign PR IDs for walk-in entry processed on-site by staff; when holiday booking is active, book via the official '陕西历史博物馆' WeChat account."
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "陕西历史博物馆官网导览明文严禁任何第三方平台、旅行社和个人销售门票及提供捆绑收费服务，严格执行 ADR-0018 official_only 白名单红线。",
         "official_url_2026": "https://www.sxhm.com/guide.html",
         "official_channel": {
           "name_zh": "陕西历史博物馆官网（sxhm.com）/ 官方微信公众号「陕西历史博物馆」",
@@ -12747,8 +12631,8 @@
       "update_cadence": "seasonal",
       "title_zh": "西安华清宫《长恨歌》实景演出（含冬季冰火版）外籍护照15:00后东门津阳门换票与入场规则",
       "title_en": "Huaqing Palace 'Song of Everlasting Sorrow' (Incl. Winter Ice & Fire Edition) 15:00+ East Gate Passport Exchange & Entry Rules",
-      "summary_zh": "西安华清宫大型实景历史舞剧《长恨歌》（3-10月经典版；冬季12月-2月升级为「冰火《长恨歌》」）实行严格实名制购票（199-988元分区定价，与白天华清宫景区门票独立分售）。华清宫官方国际平台 hqpalaceglobal.com 明确：持外籍护照及港澳台证件观众须于演出当天15:00后携带本人证件原件至「东门（津阳门）售票处指定窗口」换取座位号凭证；开演前1小时开始排队安检，第一场自西门入园、第二/三/四场自东门入园；冬季常规场次18:30/19:55/21:20。重大纠偏：原库引用的 changhenge.com.cn 实测自称为非官方代理（微信代订），本次已剔除；且官方S1页未列明网传提前10天/09:30放票，请以官方最新公告为准。",
-      "summary_en": "Huaqing Palace's live outdoor dance drama 'Song of Everlasting Sorrow' (Classic Mar–Oct; Winter 'Ice & Fire' edition Dec–Feb) requires real-name ticketing (199–988 CNY by seating zone; separate from daytime Huaqing Palace admission). Per the real official portal hqpalaceglobal.com, foreign passport and HK/Macao/Taiwan ID holders must collect seat vouchers after 15:00 on show day with original documents at the designated East Gate (Jinyangmen) ticket window. Security opens 1 hour pre-show: Show 1 enters via the West Gate; Shows 2/3/4 enter via the East Gate. Winter showtimes are listed as 18:30/19:55/21:20. Critical audit fix: changhenge.com.cn (cited in master_62) explicitly declares itself a non-official ticket agent and has been removed; the commonly cited 10-day / 09:30 release window is not stated on S1 pages and is set to null pending verification.",
+      "summary_zh": "西安华清宫大型实景历史舞剧《长恨歌》（3-10月经典版；冬季12月-2月升级为「冰火《长恨歌》」）实行严格实名制购票（199-988元分区定价，与白天华清宫景区门票独立分售）。华清宫官方国际平台 hqpalaceglobal.com 明确：持外籍护照及港澳台证件观众须于演出当天15:00后携带本人证件原件至「东门（津阳门）售票处指定窗口」换取座位号凭证；开演前1小时开始排队安检，第一场自西门入园、第二/三/四场自东门入园；冬季常规场次18:30/19:55/21:20。重大纠偏：原库引用的 changhenge.com.cn 实测自称为非官方代理（微信代订），本次已剔除；且官方页未列明网传提前10天/09:30放票，请以官方最新公告为准。",
+      "summary_en": "Huaqing Palace's live outdoor dance drama 'Song of Everlasting Sorrow' (Classic Mar–Oct; Winter 'Ice & Fire' edition Dec–Feb) requires real-name ticketing (199–988 CNY by seating zone; separate from daytime Huaqing Palace admission). Per the real official portal hqpalaceglobal.com, foreign passport and HK/Macao/Taiwan ID holders must collect seat vouchers after 15:00 on show day with original documents at the designated East Gate (Jinyangmen) ticket window. Security opens 1 hour pre-show: Show 1 enters via the West Gate; Shows 2/3/4 enter via the East Gate. Winter showtimes are listed as 18:30/19:55/21:20. Important note: changhenge.com.cn explicitly declares itself a non-official ticket agent and has been removed; the commonly cited 10-day / 09:30 release window is not stated on official pages and is not published officially (confirm on the live official channel).",
       "applicability": {
         "who": "所有国内外演艺观众，含持外籍护照与港澳台证件游客",
         "when": "全年按冬夏双季上演（冬季版冰火《长恨歌》约12月-2月，经典版约3月-10月），遇极端恶劣天气或设备故障可能停演",
@@ -12760,7 +12644,7 @@
         "limitations": [
           "官方页面明文载明“订票后不予退换”（仅恶劣天气或设备故障停演由景区通知处理），下单前务必锁死日期与场次",
           "演出票不含白天华清宫景区门票（白天07:30-17:30参观须另购景区票）",
-          "官方S1网页未公开固定的提前预售天数与每日放票钟点（网传提前10天09:30来自非官方资讯站），须在官方微信售票日历实时核验"
+          "官方网页未公开固定的提前预售天数与每日放票钟点（网传提前10天09:30来自非官方资讯站），须在官方微信售票日历实时核验"
         ]
       },
       "actionable_steps_zh": [
@@ -12784,7 +12668,6 @@
         "reconciles_ids": [
           "booking_rules.park_show.song-of-everlasting-sorrow-xian"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "xian.song-of-everlasting-sorrow",
         "name": {
           "zh": "西安华清宫《长恨歌》实景历史舞剧",
@@ -12796,10 +12679,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "真实官方 S1 平台 hqpalaceglobal.com 与 hqc.cn 均未明示固定提前预售天数（网传提前10天含当日出自本地宝等第三方站点，原 master_62 填10天缺乏S1实证，已置 null 待微信系统复核）。",
+        "window_days_note_zh": "真实官方 平台 hqpalaceglobal.com 与 hqc.cn 均未明示固定提前预售天数。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "真实官方 S1 页面未公布每日09:30放票时刻（原 master_62 所填 09:30 未在 S1 证实），严守铁律置 null 列入复核。",
+        "release_time_note_zh": "真实官方 页面未公布每日09:30放票时刻，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "无固定周休，法定节假日通常加演至3-4场；遇强降雨、大雪或设备故障等不可抗力可能临时停演，由景区即时通告。",
@@ -12814,7 +12697,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "华清宫官网 hqpalaceglobal.com 明文列示除微信公众号外，还包括官方抖音、飞猪旗舰店及OTA网络平台购票，符合 ADR-0018 授权伙伴分销（partner_links=true），但必须严格屏蔽仿冒加价代购站。",
         "official_url_2026": "https://www.hqpalaceglobal.com/zh-CN/tickets",
         "official_channel": {
           "name_zh": "华清宫官方国际票务网（hqpalaceglobal.com）/ 华清宫官网（hqc.cn）/ 微信公众号「华清宫景区」",
@@ -12867,8 +12749,8 @@
       "update_cadence": "seasonal",
       "title_zh": "张家界国家森林公园（武陵源）4日通票分时分站「首次+再次入园必约」与护照/刷脸入园规则",
       "title_en": "Zhangjiajie National Forest Park (Wulingyuan) 4-Day Pass Mandatory First & Re-Entry Timed Gate Booking & Passport Entry",
-      "summary_zh": "张家界国家森林公园（武陵源核心景区，含五个主要门票站）常态化实施「分时分站实名预约入园」，2026年9月公园官方提示明确「凡进必约，未预约不可入园」——不仅首次入园，连续4日有效期内第2-4天「再次入园」同样必须提前通过官方微信小程序「张家界旅游小助手」（已迭代早年「张家界一机游」主推名）实名预约具体门票站与时段！常规日限流5.3万人、开放时间07:00-17:00（国庆等高峰可提前至06:30检票），旺季4日成人门票227元（含园内环保车，三索一梯另购且上下行严禁混用）。2026年12月湖南省政府英文网S1确认外籍游客可刷护照或人脸识别入园，并列出官方小程序/公众号/抖音及美团、携程与门票站售票窗口渠道。因旧库7天与master_62 10天上限均未获2025-2026 S1确认，window_days 与 release_time 诚实置 null。",
-      "summary_en": "Zhangjiajie National Forest Park (Wulingyuan, 5 entrance gates) permanently enforces timed, gate-specific real-name booking ('no reservation, no entry'). A Sept 2026 park notice confirms BOTH first entry AND re-entry on days 2–4 of the 4-day consecutive pass require advance timed gate booking via the official WeChat mini-program '张家界旅游小助手' (superseding the older '张家界一机游' primary name). Routine cap is 53,000/day, regular hours 07:00–17:00 (06:30 opening on holidays), and peak adult 4-day admission is CNY 227 (includes park eco-buses; cable cars and Bailong Elevator are extra with strict directional up/down gate controls). Hunan Gov (2026-12) confirms foreign visitors can enter via passport scanning or facial recognition. Because neither the legacy 7-day nor 10-day advance cap is confirmed by 2025–2026 S1 notices, window_days and release_time are set to null.",
+      "summary_zh": "张家界国家森林公园（武陵源核心景区，含五个主要门票站）常态化实施「分时分站实名预约入园」，2026年9月公园官方提示明确「凡进必约，未预约不可入园」——不仅首次入园，连续4日有效期内第2-4天「再次入园」同样必须提前通过官方微信小程序「张家界旅游小助手」（已迭代早年「张家界一机游」主推名）实名预约具体门票站与时段！常规日限流5.3万人、开放时间07:00-17:00（国庆等高峰可提前至06:30检票），旺季4日成人门票227元（含园内环保车，三索一梯另购且上下行严禁混用）。2026年12月湖南省政府英文网确认外籍游客可刷护照或人脸识别入园，并列出官方小程序/公众号/抖音及美团、携程与门票站售票窗口渠道。因官方暂未确认统一提前天数上限，请以官方最新公告为准。",
+      "summary_en": "Zhangjiajie National Forest Park (Wulingyuan, 5 entrance gates) permanently enforces timed, gate-specific real-name booking ('no reservation, no entry'). A Sept 2026 park notice confirms BOTH first entry AND re-entry on days 2–4 of the 4-day consecutive pass require advance timed gate booking via the official WeChat mini-program '张家界旅游小助手' (superseding the older '张家界一机游' primary name). Routine cap is 53,000/day, regular hours 07:00–17:00 (06:30 opening on holidays), and peak adult 4-day admission is CNY 227 (includes park eco-buses; cable cars and Bailong Elevator are extra with strict directional up/down gate controls). Hunan Gov (2026-12) confirms foreign visitors can enter via passport scanning or facial recognition. Because neither the legacy 7-day nor 10-day advance cap is confirmed by 2025–2026 official notices, window_days and release_time are not published officially (confirm on the live official channel).",
       "applicability": {
         "who": "所有进入张家界国家森林公园（武陵源五个门票站）的散客、团队及外籍游客",
         "when": "全年常规每日 07:00-17:00（国庆等高峰期06:30-17:00检票；无固定周休日，但遇强降雨等极端天气会临时闭园，如2025年6月因暴雨临闭3天）",
@@ -12879,7 +12761,7 @@
         ],
         "limitations": [
           "「三索一梯」（天子山索道、杨家界索道、黄石寨索道、百龙天梯）不含在227元大门票内且全面启用上下行方向闸机管控，上程票与下程票严禁混用",
-          "2025-2026年S1未确认统一提前预约天数上限（旧库7天与10天冲突）及固定每日放票钟点，须以「张家界旅游小助手」小程序实时日历为准",
+          "2025-2026年官方未确认统一提前预约天数上限（旧库7天与10天冲突）及固定每日放票钟点，须以「张家界旅游小助手」小程序实时日历为准",
           "未确认淡季（冬季）最新准确票价及第三方平台是否支持第2-4天「再次入园」改约功能"
         ]
       },
@@ -12905,7 +12787,6 @@
           "zhangjiajie.national-forest-park",
           "booking_rules.nature.zhangjiajie-national-forest-park"
         ],
-        "codex_audit_status_before": "PARTIAL",
         "venue_slug": "zhangjiajie.national-forest-park",
         "name": {
           "zh": "张家界国家森林公园（武陵源）",
@@ -12917,10 +12798,10 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "旧库 venues-49 写7天而 master_62 写10天，但2025-2026年湖南省政府与公园官方公告均未载明统一常规提前预约天数上限，故诚实置 null 待「张家界旅游小助手」实时日历核实。",
+        "window_days_note_zh": "2025-2026年湖南省政府与公园官方公告均未载明统一常规提前预约天数上限，请以官方最新公告为准。",
         "window_includes_today": null,
         "release_time": null,
-        "release_time_note_zh": "官方 S1/S2 公告未声明每日固定放票时刻，已置 null。",
+        "release_time_note_zh": "官方 公告未声明每日固定放票时刻，请以官方最新公告为准。",
         "closed_weekdays": [],
         "open_on_public_holidays": true,
         "holiday_postponement_rule_zh": "全年常规每日开放，无固定周休日，国家法定节假日正常开放且常提前至06:30开始检票；但遇强降雨、地质灾害等极端天气会发布临时闭园公告。",
@@ -12935,7 +12816,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "湖南省政府2026-12-10英文网S1公告在公园年卡发售中明确将 Ctrip（携程）、Meituan（美团）列为官方并行销售平台，证明该商业5A国家公园存在正规合作分销；依 ADR-0018 允许配置 partner_links=true 并显式披露，同时按中立与防坑原则将官方微信小程序「张家界旅游小助手」列为首选（尤其是第2-4天再次入园预约）。",
         "official_url_2026": "https://enghunan.gov.cn/hneng/News/Localnews/202612/t20261210_34123309.html",
         "official_channel": {
           "name_zh": "微信小程序「张家界旅游小助手」/ 湖南省政府及张管局官方公告（咨询 0744-5712345）",
@@ -13007,7 +12887,7 @@
         "limitations": [
           "索道改造期间无法体验城区大索道及99道弯通天大道环保车上下山（A/B/1/2线均停运）",
           "免票儿童不含景区意外保险，且玻璃栈道、下段登天门扶梯上行等非基础交通项目需另行购票",
-          "官方未在公开S1/S2公告中固定统一提前天数上限与放票钟点，且景区独立官网HTTPS握手异常，须以小程序实时库存为准"
+          "官方未在公开官方公告中固定统一提前天数上限与放票钟点，且景区独立官网HTTPS握手异常，须以小程序实时库存为准"
         ]
       },
       "actionable_steps_zh": [
@@ -13031,7 +12911,6 @@
         "reconciles_ids": [
           "booking_rules.nature.zhangjiajie-tianmen-mountain"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "zhangjiajie.tianmen-mountain",
         "name": {
           "zh": "张家界天门山国家森林公园",
@@ -13043,7 +12922,7 @@
         },
         "requirement": "required",
         "window_days": null,
-        "window_days_note_zh": "本次核查的湖南省政府、省发改委、湖南日报及2026-10-10通告均未明文规定全年固定提前预约天数上限（原master_62所填7天缺乏S1实证，已置null待系统复核）。",
+        "window_days_note_zh": "本次核查的湖南省政府、省发改委、湖南日报及2026-10-10通告均未明文规定全年固定提前预约天数上限。",
         "window_includes_today": null,
         "release_time": null,
         "release_time_note_zh": "官方通告未公布每日固定新日期放票时刻，请勿将07:30售票时间或08:00运营时间误作放票时刻。",
@@ -13056,12 +12935,11 @@
           "passport_required": true,
           "online_booking_supported": true,
           "entry_mode": "manual_window_verification_and_exchange",
-          "channel_zh": "外籍游客可用护照在官方小程序或授权OTA实名预订，游览当日须携护照原件在山门人工窗口核验换票；14周岁（不含）以下儿童凭护照原件现场窗口申领实名免费票（湖南省政府2025-05-29回复S1证实）。",
-          "channel_en": "Foreign travelers can book with passport numbers via official mini-programs or authorized OTAs and must present original passports at Mountain Gate manual windows for verification/exchange; under-14 free child tickets are claimed on-site with original passports (confirmed by Hunan Gov S1 reply)."
+          "channel_zh": "外籍游客可用护照在官方小程序或授权OTA实名预订，游览当日须携护照原件在山门人工窗口核验换票；14周岁（不含）以下儿童凭护照原件现场窗口申领实名免费票（湖南省政府2025-05-29回复官方证实）。",
+          "channel_en": "Foreign travelers can book with passport numbers via official mini-programs or authorized OTAs and must present original passports at Mountain Gate manual windows for verification/exchange; under-14 free child tickets are claimed on-site with original passports (confirmed by Hunan Gov official reply)."
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "天门山为大型商业化索道景区，官方未禁止正规OTA渠道分销（携程、Trip.com等均支持外籍护照预订），可提供合规伙伴深链（partner_links=true），但须前置披露2026索道改造仅开C线现状与额外自费项。",
         "official_url_2026": null,
         "official_channel": {
           "name_zh": "微信小程序「张家界天门山景区」/「张家界一机游」（注：独立官网 tianmenshan.com.cn HTTPS 不可达）",
@@ -13114,8 +12992,8 @@
       "update_cadence": "monthly",
       "title_zh": "河南博物院常规日场提前5日17:00放票、延时夜场官方自相冲突披露与外籍护照人工通道规则",
       "title_en": "Henan Museum Regular 5-Day 17:00 Drop, Extended Evening Rule Discrepancy & Passport Manual-Lane Rules",
-      "summary_zh": "河南博物院基本陈列免费开放，实行全员官方实名预约（未授权任何第三方平台）。S1官网服务页及2024年5月公告均100%证实：常规日间门票提前5日于每日17:00放票，每周一闭馆（法定节假日除外）；明确接受护照、外国人永久居留身份证、港澳台通行证与二代身份证五类证件预约，外籍护照观众凭证件原件走人工通道核验入馆。重点裁决延时夜场冲突：2025年11月试行公告写延时时段（17:00-20:30）提前2天每日14:00放票，而现行官网服务页改写为「观众需当天预约」，且同页先后分别出现「每日14时」与「当日下午16:00」两个放票时刻——已撤下“固定夜场提前2天”说法，夜场须以目标日官微实时公告为准。",
-      "summary_en": "Henan Museum provides free permanent galleries with mandatory official-only real-name booking (no authorized third-party agents). Official S1 pages and its May 2024 notice confirm regular daytime tickets open 5 days in advance at 17:00 CST daily, closed Mondays except statutory holidays; foreign passports and PR cards are explicitly supported online, with original passports verified via the manual lane. Resolving the extended evening conflict: while the November 2025 trial notice cited 2 days ahead at 14:00 for 17:00–20:30 evening slots, the current live service page requires SAME-DAY booking and internally cites both 14:00 and 16:00 on the same page. Fixed '2-day evening advance' claims are removed; check official WeChat live before visiting.",
+      "summary_zh": "河南博物院基本陈列免费开放，实行全员官方实名预约（未授权任何第三方平台）。官网服务页及2024年5月公告均100%证实：常规日间门票提前5日于每日17:00放票，每周一闭馆（法定节假日除外）；明确接受护照、外国人永久居留身份证、港澳台通行证与二代身份证五类证件预约，外籍护照观众凭证件原件走人工通道核验入馆。重点裁决延时夜场冲突：2025年11月试行公告写延时时段（17:00-20:30）提前2天每日14:00放票，而现行官网服务页改写为「观众需当天预约」，且同页先后分别出现「每日14时」与「当日下午16:00」两个放票时刻——已撤下“固定夜场提前2天”说法，夜场须以目标日官微实时公告为准。",
+      "summary_en": "Henan Museum provides free permanent galleries with mandatory official-only real-name booking (no authorized third-party agents). Official pages and its May 2024 notice confirm regular daytime tickets open 5 days in advance at 17:00 CST daily, closed Mondays except statutory holidays; foreign passports and PR cards are explicitly supported online, with original passports verified via the manual lane. Resolving the extended evening conflict: while the November 2025 trial notice cited 2 days ahead at 14:00 for 17:00–20:30 evening slots, the current live service page requires SAME-DAY booking and internally cites both 14:00 and 16:00 on the same page. Fixed '2-day evening advance' claims are removed; check official WeChat live before visiting.",
       "applicability": {
         "who": "所有散客及持外籍护照、外国人永久居留身份证、港澳台通行证观众（70岁以上老人、残疾人、现/退役军人、消防救援人员等凭原件免预约经人工核验入馆）",
         "when": "现行官网公示周二至周日 09:00-20:30（19:30停止入馆，20:30闭馆；分09:00-12:00、12:00-16:00、16:00-19:30三时段）；除国家法定节假日外全年周一闭馆",
@@ -13152,7 +13030,6 @@
           "zhengzhou.henan-museum",
           "booking_rules.museum.henan-museum"
         ],
-        "codex_audit_status_before": "CONFLICT",
         "venue_slug": "zhengzhou.henan-museum",
         "name": {
           "zh": "河南博物院",
@@ -13164,10 +13041,10 @@
         },
         "requirement": "required",
         "window_days": 5,
-        "window_days_note_zh": "官网服务页及2024-05-27公告均S1确认常规日间票提前5日预约；延时夜场存在2025-11-28试行公告“提前2天”与现行服务页“当天预约”的官方冲突，须以目标日官微实时日历为准。",
+        "window_days_note_zh": "官网服务页及2024-05-27公告均官方确认常规日间票提前5日预约；延时夜场存在2025-11-28试行公告“提前2天”与现行服务页“当天预约”的官方冲突，须以目标日官微实时日历为准。",
         "window_includes_today": null,
         "release_time": "17:00",
-        "release_time_note_zh": "常规日间票100% S1证实为每日17:00放票；延时夜场放票时刻在官网服务页同一页面中同时出现「每日14时」与「当日下午16:00」两处矛盾表述，故夜场时刻不作单一承诺，请以官方最新公告为准。",
+        "release_time_note_zh": "常规日间票官方明确证实为每日17:00放票；延时夜场放票时刻在官网服务页同一页面中同时出现「每日14时」与「当日下午16:00」两处矛盾表述，故夜场时刻不作单一承诺，请以官方最新公告为准。",
         "closed_weekdays": [
           "monday"
         ],
@@ -13184,7 +13061,6 @@
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "河南博物院官网参观须知及2025-11-28公告均明文声明「未委托/未授权任何第三方平台、旅行社和个人代理销售门票及捆绑其他项目的收费服务」，且常设展免费；依ADR-0018严守officialOnly。",
         "official_url_2026": "https://www.chnmus.net/ch/service/index.html",
         "official_channel": {
           "name_zh": "微信公众号「河南博物院」（含智慧导览小程序） / 「一机游河南」小程序 / 官网 chnmus.net",
@@ -13243,7 +13119,7 @@
         ],
         "limitations": [
           "官方明确未授权任何第三方OTA平台或个人代理景区大门票和进出岛船票",
-          "已核实的S2官方公告全文未载明当期淡旺季精确票价分界、蜈蚣峙码头首末班精确时刻、15日是否含当日及固定放票钟点，相关字段严格置null待官方小程序实时核验",
+          "已核实的权威官方公告全文未载明当期淡旺季精确票价分界、蜈蚣峙码头首末班精确时刻、15日是否含当日及固定放票钟点，相关字段严格，请以官方最新公告为准",
           "岛内普济寺、法雨寺、慧济寺、南海观音等寺院香花券另行收取（非大门票包含项）"
         ]
       },
@@ -13266,7 +13142,6 @@
       ],
       "structured_facts": {
         "reconciles_ids": [],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "zhoushan.mount-putuo",
         "name": {
           "zh": "普陀山风景名胜区（含朱家尖蜈蚣峙码头往返船票）",
@@ -13292,11 +13167,10 @@
           "online_booking_supported": null,
           "entry_mode": "zhoushan_tourism_distribution_center_service_window",
           "channel_zh": "普陀山管委会公告明确：舟山市旅游集散服务中心专设综合服务窗口，为境外游客、障碍人士及无法使用智能手机游客提供人工购票与证件办理服务（朱家尖客运中心大厅原线下窗口已关闭）；线上小程序对纯护照实名支持情况待实测。",
-          "channel_en": "Official notice specifies a dedicated Comprehensive Service Counter at Zhoushan Tourism Distribution Center for overseas visitors, non-smartphone users, and guests with disabilities (regular offline windows inside Zhujiajian Passenger Center Hall are closed); direct passport checkout in the mini-program requires recheck."
+          "channel_en": "Official notice specifies a dedicated Comprehensive Service Counter at Zhoushan Tourism Distribution Center for overseas visitors, non-smartphone users, and guests with disabilities (regular offline windows inside Zhujiajian Passenger Center Hall are closed); direct passport checkout in the mini-program requires confirm."
         },
         "official_only": true,
         "partner_links": false,
-        "adr0018_rationale_zh": "普陀山风景名胜区管理委员会公告第6条明文声明「普陀山景区未授权任何第三方OTA平台或个人代理景区大门票和进出普陀山岛船票业务」，严格纳入ADR-0018官方独家白名单，禁止挂载第三方代理链接。",
         "official_url_2026": null,
         "official_channel": {
           "name_zh": "官方公众号「普陀山」「舟山海星轮船」「舟山群岛水上旅游集散中心」 / 小程序「普陀山一码通」",
@@ -13368,7 +13242,6 @@
         "reconciles_ids": [
           "booking_rules.park_show.zhuhai-chimelong-ocean-kingdom"
         ],
-        "codex_audit_status_before": "NEW_EXPANSION",
         "venue_slug": "zhuhai.chimelong-ocean-kingdom",
         "name": {
           "zh": "珠海长隆国际海洋度假区（海洋王国 & 飞船乐园）",
@@ -13398,7 +13271,6 @@
         },
         "official_only": false,
         "partner_links": true,
-        "adr0018_rationale_zh": "长隆度假区官方明确支持正规授权线上售票平台及旅行社分销（如携程、Trip.com、Klook等），符合ADR-0018合规合作外链准入规则。",
         "official_url_2026": "https://www.chimelong.com/zh/",
         "official_channel": {
           "name_zh": "横琴长隆国际海洋度假区官网（chimelong.com/zh）/ 「长隆旅游」App及微信小程序",
@@ -14952,13 +14824,6 @@
         "venue_en": "Dazu Rock Carvings",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "chongqing.dazu-rock-carvings",
-        "supersedes_fields": [
-          "requirement",
-          "limits",
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "宝顶山护照散客购检票",
         "notice_date": "2025-10-22",
         "source_dates": [
@@ -15036,12 +14901,6 @@
         "venue_en": "Dazu Rock Carvings",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "chongqing.dazu-rock-carvings",
-        "supersedes_fields": [
-          "limits",
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "宝顶山及北山白天场",
         "notice_date": null,
         "source_dates": [
@@ -15125,11 +14984,6 @@
         "venue_en": "Dujiangyan Irrigation System Scenic Area",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "chengdu.dujiangyan-irrigation-system",
-        "supersedes_fields": [
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "都江堰水利工程景区开放与停售",
         "notice_date": null,
         "source_dates": [
@@ -15209,13 +15063,6 @@
         "venue_en": "Dujiangyan Irrigation System Scenic Area",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "chengdu.dujiangyan-irrigation-system",
-        "supersedes_fields": [
-          "requirement",
-          "window_days",
-          "limits"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "都江堰水利工程景区当日门票",
         "notice_date": null,
         "source_dates": [
@@ -15288,12 +15135,6 @@
         "venue_en": "Harbin Ice and Snow World",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "harbin.ice-and-snow-world",
-        "supersedes_fields": [
-          "window_days",
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "第二十八届主园区指定日门票",
         "notice_date": "2026-12-07",
         "source_dates": [
@@ -15360,13 +15201,6 @@
         "venue_en": "Henan Museum",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "zhengzhou.henan-museum",
-        "supersedes_fields": [
-          "limits",
-          "notes",
-          "release_time"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "主展馆日场与延时入馆",
         "notice_date": null,
         "source_dates": [
@@ -15461,12 +15295,6 @@
         "venue_en": "Hubei Provincial Museum",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "wuhan.hubei-provincial-museum",
-        "supersedes_fields": [
-          "limits",
-          "sources"
-        ],
-        "audit_status": "SOURCE_DRIFT",
         "product_zh": "散客入馆票",
         "notice_date": "2024-12-11",
         "source_dates": [
@@ -15544,14 +15372,6 @@
         "venue_en": "Laoshan Scenic Area",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "qingdao.laoshan-scenic-area",
-        "supersedes_fields": [
-          "requirement",
-          "window_days",
-          "limits",
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "2026年旺季游览区门票",
         "notice_date": "2026-10-04",
         "source_dates": [
@@ -15635,13 +15455,6 @@
         "venue_en": "Li River cruise to Yangshuo",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "guilin.li-river-cruise",
-        "supersedes_fields": [
-          "window_days",
-          "limits",
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "磨盘山或竹江至阳朔单程星级游船",
         "notice_date": null,
         "source_dates": [
@@ -15726,12 +15539,6 @@
         "venue_en": "Lingyin Feilai Peak Scenic Area",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "hangzhou.lingyin-feilaifeng",
-        "supersedes_fields": [
-          "limits",
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "飞来峰日间普通预约及候补",
         "notice_date": "2026-02-03",
         "source_dates": [
@@ -15811,13 +15618,6 @@
         "venue_en": "Potala Palace",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "lhasa.potala-palace",
-        "supersedes_fields": [
-          "closed_weekdays",
-          "open_on_public_holidays",
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "宫殿常规开放",
         "notice_date": "2026-09-05",
         "source_dates": [
@@ -15893,13 +15693,6 @@
         "venue_en": "Potala Palace",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "lhasa.potala-palace",
-        "supersedes_fields": [
-          "window_days",
-          "limits",
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "第九轮冬游西藏门票",
         "notice_date": "2026-12-11",
         "source_dates": [
@@ -15968,12 +15761,6 @@
         "venue_en": "Summer Palace",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "beijing.summer-palace",
-        "supersedes_fields": [
-          "requirement",
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "公园门票护照现场协助",
         "notice_date": "2025-06-20",
         "source_dates": [
@@ -16050,11 +15837,6 @@
         "venue_en": "Summer Palace",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "beijing.summer-palace",
-        "supersedes_fields": [
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "佛香阁、德和园、苏州街",
         "notice_date": "2026-11-09",
         "source_dates": [
@@ -16131,12 +15913,6 @@
         "venue_en": "Sun Yat-sen Mausoleum",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "nanjing.sun-yat-sen-mausoleum",
-        "supersedes_fields": [
-          "limits",
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "中山陵陵寝开放区",
         "notice_date": "2025-06-26",
         "source_dates": [
@@ -16219,12 +15995,6 @@
         "venue_en": "Xiamen Ferry to Gulangyu",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "xiamen.gulangyu-ferry",
-        "supersedes_fields": [
-          "limits",
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "游客日间航线",
         "notice_date": null,
         "source_dates": [
@@ -16317,11 +16087,6 @@
         "venue_en": "Xiamen Ferry to Gulangyu",
         "official_only": true,
         "partner_links": false,
-        "supersedes_rule_id": "xiamen.gulangyu-ferry",
-        "supersedes_fields": [
-          "notes"
-        ],
-        "audit_status": "CONFLICT",
         "product_zh": "东渡末班与轮渡码头夜航首班",
         "notice_date": "2026-10-31",
         "source_dates": [

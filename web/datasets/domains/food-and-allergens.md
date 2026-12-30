@@ -8,7 +8,7 @@
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `31a3c6f5c8e581f46cc31a7e4547fd218a2e4dab65ff4cf96e56c2ef0732119c`
+- **Domain SHA-256**: `936f8e8e5e38338f1aa20d9aea227a17339fdc908830bbdea84ad8cabf6ead03`
 - **Entries**: 139 (9 packs · 101 official_fact · 38 community_experience · S1=101, S2=0, S3=38)
 - **Latest checked**: 2026-12-30
 
@@ -1064,8 +1064,8 @@
   - 未核实眼前批次的交叉接触情况。涉及过敏，先查原包装及生产提示，无法核清就先不吃。
   - Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain.
 - **Sources**:
-  - [S1] THE 24 . ST 餅禮專門店: https://www.24st.com.hk/products/%E7%B6%93%E5%85%B8%E7%B3%96%E4%B8%8D%E7%94%A9%E8%9D%B4%E8%9D%B6%E9%85%A5%E7%A6%AE%E7%9B%9210%E4%BB%B6%E8%A3%9DGlutinousRiceBallswithPeanutsPalmiersGiftBox10pcs-691bf1a06800f5da.html
-  - [S1] THE 24 . ST 餅禮專門店: https://www.24st.com.hk/pages/faq
+  - [S1] THE 24. ST 餅禮專門店: https://www.24st.com.hk/products/%E7%B6%93%E5%85%B8%E7%B3%96%E4%B8%8D%E7%94%A9%E8%9D%B4%E8%9D%B6%E9%85%A5%E7%A6%AE%E7%9B%9210%E4%BB%B6%E8%A3%9DGlutinousRiceBallswithPeanutsPalmiersGiftBox10pcs-691bf1a06800f5da.html
+  - [S1] THE 24. ST 餅禮專門店: https://www.24st.com.hk/pages/faq
 
 ### Does switching from Kinder Bueno to Tronky avoid hazelnuts or soy? (健达缤纷乐换成轻脆怡，能避开榛子或大豆吗？)
 - **ID**: `cdx_f5.food_and_allergens.kinder-wafer-swap` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-01-30
@@ -1148,7 +1148,7 @@
 - **Sources**:
   - [S1] 伊利: https://www.yili.com/en/product/1833
 
-### Taigu cakes · Why recheck honey and egg when switching brands? (同叫太谷饼，为何换个牌子又要问蜂蜜和鸡蛋？)
+### Taigu cakes · Why confirm honey and egg when switching brands? (同叫太谷饼，为何换个牌子又要问蜂蜜和鸡蛋？)
 - **ID**: `cdx_f5.food_and_allergens.taigu-cake-brand-recipes` · **Evidence**: `official_fact` (`S1`) · **Checked**: 2026-12-30 · **Expires**: 2027-03-30
 - **Cities**: jinzhong
 - **Summary (EN)**: Xinbingji’s traditional ingredients include honey. Rongxintang’s account describes a past maker using oil and egg white in the dough. Both archives mention sesame and wheat. Check each recipe independently.

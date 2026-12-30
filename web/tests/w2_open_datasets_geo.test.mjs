@@ -47,8 +47,51 @@ const EXPECTED_16_DOMAINS = [
   'winter-ski-and-outdoor',
 ];
 
-const FORBIDDEN_KEY_RE = /(?:amap|gaode|gcj02|bd09|odbl|osm_id|needs_recheck_fields|address_source|hours_source)/i;
-const FORBIDDEN_VALUE_AUDIT_RE = /(?:needs_recheck_fields|address_source|hours_source|unverified_lead|待复核字段|待人工复核|待复核|字段(?:已)?标为[^。；;\n]*待[^。；;\n]*复核|release_time\s*(?:置|保留|留|填)\s*null)/i;
+const FORBIDDEN_KEY_RE =
+  /(?:amap|gaode|gcj02|bd09|odbl|osm_id|needs_recheck_fields|address_source|hours_source|codex_audit_status_before|^audit_status$|supersedes_rule_id|supersedes_fields|adr0018_rationale_(?:zh|en))/i;
+const FORBIDDEN_VALUE_AUDIT_RE =
+  /(?:needs_recheck_fields|address_source|hours_source|unverified_lead|待(?:S\d|微信系统内?|系统|人工|实时|官方[^\s，,。；;）)]*)?复核|列入复核|字段(?:已)?标为[^。；;\n]*复核|(?:置|标为|标记为|更正为|保留|留|填)\s*null\b|(?:window_days|release_time|window_includes_today|online_booking_supported)\s*(?:置|标为|更正为|保留|留|填)\s*null\b|\b(?:set|kept|marked|corrected)\s+(?:to\s+)?null\b|\bremain\s+null\b|\bwindow_includes_today\s+is\s+null\b|\bnull\s*\(?pending[^.)]*verification|\bflagged\s+for\s+recheck\b|\bfor\s+recheck\b|[（(]\s*conflicts\s*[）)]|\bCodex\b|\bmaster_62\b|\bvenues-49\b|\bPR\s*#\d+|官网\s*S1|本次\s*S1|严守\s*S1|202\d\s+S1\s+(?:notice|notices|page|pages|source|sources)|（\s*S3\s*）|(?<!Community\s)\(\s*S3\s*\)|(?:属于|为|属非官方)\s*S3\s*社区)/i;
+const FORBIDDEN_PROSE_TIER_RE = /(?:^|[^A-Za-z0-9])S[123](?![0-9A-Za-z])/;
+const LEGIT_S123_PROSE_PATTERNS = [
+  /PVG\s+T1\/T2\/S1\/S2/g,
+  /PVG\s+S1\/S2/g,
+  /T1\+S1/g,
+  /T2\+S2/g,
+  /S1\/S2\s*卫星厅/g,
+  /卫星厅[（(]S1\/S2[）)]/g,
+  /S[12]\s*卫星厅/g,
+  /Satellite\s+S[12]/g,
+  /Gate\s+G\d+\s*\(S[12]\)/g,
+  /S1\s*巴士/g,
+  /S1\s+bus\b/gi,
+  /市郊铁路\s*S2\s*线/g,
+  /Suburban\s+Railway\s+Line\s+S2/gi,
+  /地铁\s*S[123]\s*(?:号线|线|\/)/g,
+  /(?:Metro\s+)?Lines?\s+(?:1\/3\/)?S[123](?:\/S[123])?/gi,
+  /1\/3\/S[13](?:\/S3)?(?:\s*号线)?/g,
+  /S[123]\s*(?:号线|线|机场线)/g,
+  /Last\s+S1\s+train/gi,
+  /6\s*号线和\s*S1/g,
+  /6号线与S1/g,
+  /换\s*S1/g,
+  /6、S1、S7/g,
+  /S7,\s*S1\s+and\s+line\s+6/gi,
+  /change\s+(?:there\s+)?to\s+S1/gi,
+  /S1\s*\(Airport\s+Line/g,
+  /,\s*and\s+S3\b/g,
+  /Metro\s+1\/3\/S1\/S3/g,
+  /Metro\s+S1/g,
+  /^\s*S[123]\s*$/g,
+  /Z\/Q1\/X1\/S1/g,
+  /Z、Q1、X1、S1、J1/g,
+  /S1\s*签/g,
+  /私人事务类[（(]S1[）)]/g,
+  /随行家属[（(]S1[）)]/g,
+  /Dependent\s*\(S1\)/g,
+  /\(from\s+S1\)/g,
+  /and\s+S1\s*\(long-term/g,
+  /持有的\s*S1\s*私人事务类/g,
+];
 const FORBIDDEN_HTTP_URL_RE = /http:\/\/(?!www\.w3\.org\/2000\/svg|www\.sitemaps\.org\/schemas\/sitemap\/0\.9|www\.w3\.org\/1999\/xhtml)/i;
 const FORBIDDEN_SEARCH_URL_RE = /(?:google\.[^/]+\/search|bing\.com\/search|baidu\.com\/s\?|duckduckgo\.com\/\?q=|search\.yahoo\.com)/i;
 const AFFILIATE_OTA_HOST_RE = /(?:^|\.)(?:trip\.com|ctrip\.com|klook\.com|getyourguide\.com|viator\.com|booking\.com|expedia\.com|agoda\.com|fliggy\.com|qunar\.com|tuniu\.com|ly\.com)$/i;
@@ -109,7 +152,27 @@ function assertCleanStaticHtml(html, rel, expectedCanonical, titles, descs) {
 }
 
 function auditJsonTree(node, fileLabel, prefix = '') {
-  if (node === null || node === undefined || typeof node !== 'object') return;
+  if (node === null || node === undefined) return;
+  if (typeof node === 'string') {
+    if (
+      (fileLabel.startsWith('domains/') || fileLabel.startsWith('datasets/domains/')) &&
+      prefix &&
+      !/(?:^|\.)(?:source_tier|tier|id|domain|subtopic|url|active_terminals\[\d+\]|through_lines\[\d+\]|next_line)$/.test(
+        prefix,
+      )
+    ) {
+      let stripped = node;
+      for (const pat of LEGIT_S123_PROSE_PATTERNS) {
+        stripped = stripped.replace(pat, '');
+      }
+      assert.ok(
+        !FORBIDDEN_PROSE_TIER_RE.test(stripped),
+        `${fileLabel}:${prefix} leaked internal S1/S2/S3 tag in prose: ${node.slice(0, 120)}`,
+      );
+    }
+    return;
+  }
+  if (typeof node !== 'object') return;
   if (Array.isArray(node)) {
     node.forEach((item, idx) => auditJsonTree(item, fileLabel, `${prefix}[${idx}]`));
     return;
@@ -414,6 +477,17 @@ test('/datasets catalog, 6 flagship HTML/JSON/MD datasets and 16 vertical domain
     assert.doesNotMatch(md, /<script|\/Users\/|file:\/\/\/|(?:^|[\s"'(=])\/home\/[a-z0-9._-]+\/|CJ Agent/i);
   }
   assert.equal(domainEntriesTotal, 1918, 'all 16 domain streams must sum to 1,918 bilingual entries');
+
+  // Verify legitimate transit/airport/visa S1/S2/S3 tokens survived prose tier sanitization intact.
+  const transportJson = fs.readFileSync(path.join(WEB, 'datasets/domains/transport.json'), 'utf8');
+  assert.ok(transportJson.includes('Metro Line S1'), 'transport.json must preserve Metro Line S1');
+  assert.ok(transportJson.includes('S3 号线'), 'transport.json must preserve Nanjing S3 号线');
+  const transit240hJson = fs.readFileSync(path.join(WEB, 'datasets/domains/transit-hubs-and-ports-240h.json'), 'utf8');
+  assert.ok(transit240hJson.includes('PVG T1/T2/S1/S2'), 'transit-hubs-and-ports-240h.json must preserve PVG T1/T2/S1/S2');
+  const paymentsJson = fs.readFileSync(path.join(WEB, 'datasets/domains/payments-tax-refund-and-shopping.json'), 'utf8');
+  assert.ok(paymentsJson.includes('市郊铁路S2线'), 'payments dataset must preserve Beijing 市郊铁路S2线');
+  const livingJson = fs.readFileSync(path.join(WEB, 'datasets/domains/living-and-expat-ops.json'), 'utf8');
+  assert.ok(livingJson.includes('Z/Q1/X1/S1'), 'living dataset must preserve China S1 visa code');
 
   // 4) Value-level sanitization & zero-http audit across ALL 23 synced snapshots
   const allSnapshotFiles = [

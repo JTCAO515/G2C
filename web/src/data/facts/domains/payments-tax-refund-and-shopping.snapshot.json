@@ -9,7 +9,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
   "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
-  "domain_sha256": "f8e581c234e90fe7f4bef560dde4d544116fcb09e4c6279bee40ed8cf14721bc",
+  "domain_sha256": "80504f478750f7491a79550af510d8c318c97436e844a334e1fedb78a0309a23",
   "pack_count": 9,
   "entry_count": 134,
   "latest_checked_on": "2026-12-30",
@@ -3622,11 +3622,11 @@
       },
       "actionable_steps_zh": [
         "在 Home 逐笔点开。若一笔完成、其余待处理超过 7 天，联系商家取消多余授权。",
-        "多笔已完成且商家未解决时，保留小票和沟通记录。在 Activity 选多收的已完成交易，点右上角 ? → I want a refund → Report this transaction。"
+        "多笔已完成且商家未解决时，保留小票和沟通记录。在 Activity 选多收的已完成交易，点右上角? → I want a refund → Report this transaction。"
       ],
       "actionable_steps_en": [
         "Open each entry in Home. With one completed and others still pending after seven days, ask the shop to cancel the extra authorizations.",
-        "If multiple entries completed and the shop has not resolved it, keep the receipt and correspondence. In Activity open the extra completed payment and choose ? → I want a refund → Report this transaction."
+        "If multiple entries completed and the shop has not resolved it, keep the receipt and correspondence. In Activity open the extra completed payment and choose? → I want a refund → Report this transaction."
       ],
       "pitfalls_or_warnings": [
         "不适用本人完全不认识的交易。申请争议不保证退款，不能把待处理金额当作已重复入账。"
@@ -3636,7 +3636,7 @@
         "mixed_status_contact_after_days": 7,
         "completed_duplicate_first_contact": "原商户",
         "pending_disputable": false,
-        "dispute_path": "Activity → Completed transaction → ? → I want a refund → Report this transaction"
+        "dispute_path": "Activity → Completed transaction →? → I want a refund → Report this transaction"
       },
       "sources": [
         {
@@ -5419,7 +5419,7 @@
           "高税率进口奢侈品或欧美日韩大牌美妆在免税店的价格优势通常显著大于普通有税商场退9%税，但在国内购买前仍应与旅客母国/中转机场免税价横向比价"
         ],
         "limitations": [
-          "属于S3社区综合经验与消费选型参考，单品实际标价、门店促销活动及汇率波动均会导致最终价差变化"
+          "属于社区综合经验与消费选型参考，单品实际标价、门店促销活动及汇率波动均会导致最终价差变化"
         ]
       },
       "actionable_steps_zh": [
@@ -5476,7 +5476,7 @@
           "旅客随身带入的免税烟酒总价值同时计入个人整体免税限额"
         ],
         "limitations": [
-          "上海英文旧版指南（2023年12月）仍写雪茄100支，而2024年底《进境物品关税、增值税、消费税征收办法》配套规定将雪茄免税额调整为20支（港澳10支）并对电子烟设专项限量——本条目已显式标明该口径差异（conflicts），携带雪茄或电子烟前务必按最新公告执行"
+          "上海英文旧版指南（2023年12月）仍写雪茄100支，而2024年底《进境物品关税、增值税、消费税征收办法》配套规定将雪茄免税额调整为20支（港澳10支）并对电子烟设专项限量——该口径存在新旧差异，携带雪茄或电子烟前务必按最新公告执行"
         ]
       },
       "actionable_steps_zh": [
@@ -6359,7 +6359,7 @@
           "社区经验因发卡行（如Chase、Revolut、Wise、Amex等）及所属国监管差异存在明显个体差别，不能替代平台最新官方条款"
         ],
         "limitations": [
-          "属于S3用户社区经验汇总；部分用户提到的“请求商家拆单至200元以下免3%手续费”在实务中需完全尊重商户意愿，不可强求且部分连锁收银系统不支持拆单"
+          "属于用户社区经验汇总；部分用户提到的“请求商家拆单至200元以下免3%手续费”在实务中需完全尊重商户意愿，不可强求且部分连锁收银系统不支持拆单"
         ]
       },
       "actionable_steps_zh": [
@@ -6961,7 +6961,7 @@
         ],
         "limitations": [
           "城际铁路、有轨电车或跨市接驳线路的卡组织支持范围可能与市内地铁主网略有差异，以现场闸机标识为准",
-          "成都地铁是否后续新增JCB卡支持尚未在本次公开信源中确认，请以官方最新公告为准"
+          "成都地铁是否后续新增JCB卡支持尚未在本次公开信源中确认，相关字段，请以官方最新公告为准"
         ]
       },
       "actionable_steps_zh": [
@@ -7414,7 +7414,7 @@
           "使用手机计算器直接向摊主输入心理价位数字，是跨越语言障碍礼貌议价的最清晰方式"
         ],
         "limitations": [
-          "属于S3社区文化经验指引，不同城市集市摊主的报价水分与议价空间差异较大，切勿生搬硬套单一砍价比例"
+          "属于社区文化经验指引，不同城市集市摊主的报价水分与议价空间差异较大，切勿生搬硬套单一砍价比例"
         ]
       },
       "actionable_steps_zh": [
@@ -8040,7 +8040,7 @@
           "社区分享基于特定航班与航站楼个案，2026年7月全面实施1万元以下小额抽检后排队时长已有显著改善，但大额商品与高峰时段仍须留足余量"
         ],
         "limitations": [
-          "属于S3旅客社区实战经验，各机场现场柜台排班与投递箱规则以离境当日口岸官方公告为准"
+          "属于旅客社区实战经验，各机场现场柜台排班与投递箱规则以离境当日口岸官方公告为准"
         ]
       },
       "actionable_steps_zh": [

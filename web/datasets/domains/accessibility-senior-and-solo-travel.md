@@ -8,7 +8,7 @@
 - **Catalog**: https://go2china.space/datasets
 - **License**: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Corpus SHA-256**: `cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529`
-- **Domain SHA-256**: `a558b7a8a9b1f0200f7e5d544303eec175a81ef5745705b3c095084fc72e5235`
+- **Domain SHA-256**: `f07f22f4c6a90c0aedc718b8b1de7306d72d0eb3b0d76a902feb388c7c74e1e9`
 - **Entries**: 98 (7 packs · 89 official_fact · 9 community_experience · S1=87, S2=2, S3=9)
 - **Latest checked**: 2026-12-30
 
@@ -64,7 +64,7 @@
   - Keep key Chinese phrases saved on your phone ('Where is the accessible elevator?' / 'Could you help stow this wheelchair?'), as staff and bystanders are generally eager to assist.
 - **Pitfalls / warnings**:
   - 社区实测提醒：老城区人行道边缘偶有共享单车占道或防电动车护栏立柱过窄，推行轮椅时需预留绕行时间并注意路面砖块缝隙。
-  - 本条目为外籍旅客社区经验汇总（S3），具体场馆无障碍硬件与服务以场馆官方当日现场安排为准。
+  - 本条目为外籍旅客社区经验汇总，具体场馆无障碍硬件与服务以场馆官方当日现场安排为准。
 - **Sources**:
   - [S3] WheelchairTravel.org（无障碍旅行实测社区）: https://wheelchairtravel.org/exploring-beijings-forbidden-city-in-a-wheelchair/
   - [S3] WheelchairTravel.org（无障碍旅行实测社区）: https://wheelchairtravel.org/shanghai-airport/
@@ -1138,7 +1138,7 @@
   - Carry a large-print card showing the hotel's Chinese name, address, and phone number in case companions are briefly separated.
 - **Pitfalls / warnings**:
   - 切勿在景区门口临时雇佣非正规拉客人员包车或带路，不仅节奏不可控，更易陷入高价玉石/茶叶购物陷阱。
-  - 本条目为外籍旅客社区经验汇总（S3），涉及任何个人身体状况或慢病出行适配须在出发前遵从本国执业医师建议。
+  - 本条目为外籍旅客社区经验汇总，涉及任何个人身体状况或慢病出行适配须在出发前遵从本国执业医师建议。
 - **Sources**:
   - [S3] Reddit r/chinalife: https://www.reddit.com/r/chinalife/comments/1f001ef/travelling_with_elderly/
   - [S3] Reddit r/chinatravel: https://www.reddit.com/r/chinatravel/comments/1mmqujn/travel_to_china_with_seniors_best_itinerary/
@@ -1572,7 +1572,7 @@
   - Before departing home, add an authenticator app (TOTP) backup for your home bank and email accounts so you are never solely dependent on international SMS delivery.
 - **Pitfalls / warnings**:
   - 切勿在门店随意连接无任何标识的同名钓鱼开放热点（如“Free_Starbucks_5G”类伪造热点），连接前务必向店员核对真实 SSID 名称。
-  - 本条目为外籍旅客社区实测经验总结（S3），不同酒店集团无线认证网关策略存在差异。
+  - 本条目为外籍旅客社区实测经验总结，不同酒店集团无线认证网关策略存在差异。
 - **Sources**:
   - [S3] Reddit r/travelchina: https://www.reddit.com/r/travelchina/comments/1kjdngn/issues_with_wifi_connection/
   - [S3] Reddit r/China: https://www.reddit.com/r/China/comments/858xaf/has_anyone_connected_to_public_wifi_where_they/

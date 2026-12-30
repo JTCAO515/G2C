@@ -35,7 +35,7 @@
         "S2": 2,
         "S3": 9
       },
-      "domain_sha256": "a558b7a8a9b1f0200f7e5d544303eec175a81ef5745705b3c095084fc72e5235"
+      "domain_sha256": "f07f22f4c6a90c0aedc718b8b1de7306d72d0eb3b0d76a902feb388c7c74e1e9"
     },
     {
       "domain_dir": "attractions-booking-master",
@@ -55,7 +55,7 @@
         "S2": 27,
         "S3": 0
       },
-      "domain_sha256": "7e2f2a77608db0daf03f75c8d1cfcb00c38f4a5ef4f4e0b0f2d213770fac04ff"
+      "domain_sha256": "54dd82c71670d376d17d3a9d41a6434b83d67b10b0fb666f34a5ff823f1ec688"
     },
     {
       "domain_dir": "care-and-wellness",
@@ -75,7 +75,7 @@
         "S2": 0,
         "S3": 4
       },
-      "domain_sha256": "9d84607ec01d430e8fb6570e4b1afe1ba432741846b66b93a2398ec6d5b5a7c1",
+      "domain_sha256": "b5a2b243adbc2d776325545216498c1dacb279f40ea53e2adebf4e9960aa425c",
       "scope_notice": "Non-clinical administrative information only — not medical advice, diagnosis, or treatment guidance. For medical emergencies in mainland China, call 120."
     },
     {
@@ -116,7 +116,7 @@
         "S2": 8,
         "S3": 19
       },
-      "domain_sha256": "32f2197b2458e266bcde4f1fddf10cfca896ee1d80d712018cd8bd6b504d075f"
+      "domain_sha256": "c6a57dea82d228f39f28e1dd10dd8a0793b40356a416a896b7e12c3aec5167e3"
     },
     {
       "domain_dir": "events-cruise-gba",
@@ -156,7 +156,7 @@
         "S2": 6,
         "S3": 16
       },
-      "domain_sha256": "07629ca494abb5618e9b4fbf5d0de4077523785300874317b2515425046dac01"
+      "domain_sha256": "08c508f22f88539a19e4c23567c059a01f3a2f3be89a1845387b70f80d332b62"
     },
     {
       "domain_dir": "food-and-allergens",
@@ -176,7 +176,7 @@
         "S2": 0,
         "S3": 38
       },
-      "domain_sha256": "31a3c6f5c8e581f46cc31a7e4547fd218a2e4dab65ff4cf96e56c2ef0732119c",
+      "domain_sha256": "936f8e8e5e38338f1aa20d9aea227a17339fdc908830bbdea84ad8cabf6ead03",
       "scope_notice": "Communication and culinary reference only — never a medical guarantee or guarantee of zero cross-contamination. Emergency ambulance in mainland China: 120."
     },
     {
@@ -197,7 +197,7 @@
         "S2": 0,
         "S3": 8
       },
-      "domain_sha256": "8517057a035cb2a583eb42c00e0138f43e6c5f983a650dcba305e02469e7ba74",
+      "domain_sha256": "fe75c931ea3135f9bafee4c054b92d4d74bdbbf2bbfe1afc463f2ce03f53957c",
       "scope_notice": "Informational reference compiled from official Chinese government notices — not formal legal or tax advice. Confirm binding requirements with NIA (12367) or local authorities."
     },
     {
@@ -218,7 +218,7 @@
         "S2": 1,
         "S3": 4
       },
-      "domain_sha256": "f8e581c234e90fe7f4bef560dde4d544116fcb09e4c6279bee40ed8cf14721bc"
+      "domain_sha256": "80504f478750f7491a79550af510d8c318c97436e844a334e1fedb78a0309a23"
     },
     {
       "domain_dir": "policies-and-safety",
@@ -238,7 +238,7 @@
         "S2": 0,
         "S3": 9
       },
-      "domain_sha256": "50e13f9c33302528137ef967604e15a4452511e942be9ebeb1d79891dfc936a5",
+      "domain_sha256": "c16f8e9b685d86ff5775b1c280abccf45bd682880072270faf77ff31254455c4",
       "scope_notice": "Informational reference compiled from official notices — not formal legal or medical advice. Border admission is always at the discretion of immigration officers; emergencies: 110/120/119/12367."
     },
     {
@@ -279,7 +279,7 @@
         "S2": 3,
         "S3": 7
       },
-      "domain_sha256": "c0dbc85e1867627c9b553f22cf60dd29ba40d95a22da0027827e862191a6703b"
+      "domain_sha256": "4f79f3e42d9053221e851d063e52454178ff210dc1b00bac71cdd9f6e0954ac0"
     },
     {
       "domain_dir": "transit-hubs-and-ports-240h",
@@ -299,7 +299,7 @@
         "S2": 3,
         "S3": 6
       },
-      "domain_sha256": "87d00be9a6d6b6e4002f35bf7463441b0cf3c78aa69496b25b27fa7a7f943b42"
+      "domain_sha256": "607c05c32c14f4a3042f4764f9bdc65133be6cf2fb66037da417e7ce86031f1c"
     },
     {
       "domain_dir": "transport",
@@ -319,7 +319,7 @@
         "S2": 10,
         "S3": 8
       },
-      "domain_sha256": "11616e20d7b60dce60a0591e625c5456e1b868548c5af9859f23909a0dc8b01e"
+      "domain_sha256": "99901709a2b25261f39f00bee636f3d6682346482f22a74cc4e3d35d9e90b5b5"
     },
     {
       "domain_dir": "winter-ski-and-outdoor",
@@ -339,7 +339,7 @@
         "S2": 10,
         "S3": 3
       },
-      "domain_sha256": "063d99e91b189280a0642b9c41ede52398172ebbb71ee0780df3cfe8f07d0603"
+      "domain_sha256": "4f11e19b948a63465f44ae9e140193e962d3b0a6457db964b2c8f5946c83b1fe"
     }
   ]
 }

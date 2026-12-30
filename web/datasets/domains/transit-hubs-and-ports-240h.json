@@ -9,7 +9,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
   "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
-  "domain_sha256": "87d00be9a6d6b6e4002f35bf7463441b0cf3c78aa69496b25b27fa7a7f943b42",
+  "domain_sha256": "607c05c32c14f4a3042f4764f9bdc65133be6cf2fb66037da417e7ce86031f1c",
   "pack_count": 5,
   "entry_count": 60,
   "latest_checked_on": "2026-12-29",
@@ -950,13 +950,13 @@
         },
         {
           "url": "https://news.southcn.com/node_d584463ce4/8d8390b39b.shtml",
-          "publisher": "南方网（广东省官媒，S2）",
+          "publisher": "南方网（广东省官媒）",
           "tier": "S2",
           "excerpt": "报道白云机场T1航站楼自2026年5月7日凌晨2时起关闭改造，原T1航司全部清空转场至T2/T3。"
         },
         {
           "url": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/chinaeasternnewstest/202511/t20251103_29188.html",
-          "publisher": "中国东方航空官方公告（S2）",
+          "publisher": "中国东方航空官方公告",
           "tier": "S2",
           "excerpt": "东航等首批航司转场至广州白云机场T3航站楼运行的正式乘机提示。"
         }
@@ -1027,19 +1027,19 @@
       "sources": [
         {
           "url": "https://m.bjnews.com.cn/detail/1744273725129560.html",
-          "publisher": "新京报（权威媒体，S2）",
+          "publisher": "新京报（权威媒体）",
           "tier": "S2",
           "excerpt": "报道重庆江北机场T3B卫星厅2025年4月9日投运，T3A集中办理值机安检行李，J/K/L/M登机口乘约3分钟单轨捷运至T3B。"
         },
         {
           "url": "https://www.cqnews.net/1/detail/1435686906140643328/web/content_1435686906140643328.html",
-          "publisher": "华龙网（重庆官方重点新闻网，S2）",
+          "publisher": "华龙网（重庆官方重点新闻网）",
           "tier": "S2",
           "excerpt": "确认自2025年11月5日起重庆江北国际机场正式实施24小时直接过境免办边检手续。"
         },
         {
           "url": "https://www.cqnews.net/1/detail/1332309289550053376/app/content_1332309289550053376.html",
-          "publisher": "华龙网（重庆官方重点新闻网，S2）",
+          "publisher": "华龙网（重庆官方重点新闻网）",
           "tier": "S2",
           "excerpt": "介绍江北机场T3航站楼轨道站便民寄存柜与快递一站式服务。"
         },
@@ -1091,7 +1091,7 @@
         "[Community Tip] Decide before clearing transfer security whether you want to enter China — once inside certain airside departure concourses, reversing back out to immigration requires staff escort and causes delays."
       ],
       "pitfalls_or_warnings": [
-        "本条目为社区实操经验（S3），非机场或边检官方承诺；最终是否签发临时入境许可由口岸边检机关现场裁量。",
+        "本条目为社区实操经验，非机场或边检官方承诺；最终是否签发临时入境许可由口岸边检机关现场裁量。",
         "短时转机（如4-5小时）强行申办出关进城，不仅可能因排队时间不足被边检婉拒，且极易因返程堵车错过下一程国际航班。"
       ],
       "structured_facts": {
@@ -1494,7 +1494,7 @@
         },
         {
           "url": "https://sh.chinadaily.com.cn/a/201909/09/WS5d75f9bea31099ab995dece9.html",
-          "publisher": "中国日报上海频道（S2）",
+          "publisher": "中国日报上海频道",
           "tier": "S2",
           "excerpt": "说明T1+S1与T2+S2卫星厅航司分工与捷运衔接格局。"
         },
@@ -1582,7 +1582,7 @@
         },
         {
           "url": "https://www.jfdaily.com/news/detail?id=836631",
-          "publisher": "解放日报·上观新闻（S2）",
+          "publisher": "解放日报·上观新闻",
           "tier": "S2",
           "excerpt": "列明上海虹桥机场T1出发大厅5号门对面行李寄存点（07:00-20:30，电话021-22344553）与护照登记安检要求。"
         },
@@ -1772,13 +1772,13 @@
         },
         {
           "url": "https://sichuan.scol.com.cn/ggxw/202401/82445642.html",
-          "publisher": "四川在线（省级官媒，S2）",
+          "publisher": "四川在线（省级官媒）",
           "tier": "S2",
           "excerpt": "报道成都天府国际机场24小时直接过境免办边检手续与中转流程。"
         },
         {
           "url": "https://sichuan.scol.com.cn/ggxw/202306/58923263.html",
-          "publisher": "四川在线（省级官媒，S2）",
+          "publisher": "四川在线（省级官媒）",
           "tier": "S2",
           "excerpt": "详述天府机场过夜旅客提前候机值机时段、免费休息区与行李寄存保障。"
         }
@@ -1848,13 +1848,13 @@
       "sources": [
         {
           "url": "https://www.shx.chinanews.com.cn/news/2025/0221/103950.html",
-          "publisher": "中新网陕西（官方通讯社，S2）",
+          "publisher": "中新网陕西（官方通讯社）",
           "tier": "S2",
           "excerpt": "报道西安咸阳国际机场T5航站楼于2025年2月20日正式投运，全部国际及港澳台航班同步转场至T5。"
         },
         {
           "url": "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=xiytet",
-          "publisher": "中国南方航空官方专题（S2）",
+          "publisher": "中国南方航空官方专题",
           "tier": "S2",
           "excerpt": "确认2025年底南航国内航班陆续整体转场入驻西安咸阳机场T5航站楼运行。"
         },
@@ -1944,13 +1944,13 @@
       "sources": [
         {
           "url": "https://www.zaobao.com.sg/news/china/story20261212-10144145",
-          "publisher": "联合早报（引述厦门翔业集团公告，S2）",
+          "publisher": "联合早报（引述厦门翔业集团公告）",
           "tier": "S2",
           "excerpt": "确认厦门翔安国际机场定于2027年1月21日零时起正式投运，厦门高崎国际机场同步关闭。"
         },
         {
           "url": "https://www.cna.com.tw/news/acn/202612120032.aspx",
-          "publisher": "中央社（引述厦门翔业集团公告，S2）",
+          "publisher": "中央社（引述厦门翔业集团公告）",
           "tier": "S2",
           "excerpt": "确认厦门机场2027年1月21日零时实施整体转场、关闭运营43年的高崎机场。"
         },
@@ -1962,7 +1962,7 @@
         },
         {
           "url": "https://www.yidaiyilu.gov.cn/p/0U87QH70.html",
-          "publisher": "中国一带一路网（国家信息中心主办，S1）",
+          "publisher": "中国一带一路网（国家信息中心主办）",
           "tier": "S1",
           "excerpt": "确认昆明长水国际机场实施24小时直接过境旅客免办边检手续便利措施。"
         },
@@ -2206,13 +2206,13 @@
       "sources": [
         {
           "url": "https://money.udn.com/money/story/5603/9907099",
-          "publisher": "联合新闻网经济日报（引述中蒙俄铁路重启通报，S2）",
+          "publisher": "联合新闻网经济日报（引述中蒙俄铁路重启通报）",
           "tier": "S2",
           "excerpt": "详述2026年11月25日中蒙俄国际列车以V3/4次复开，周三07:27北京开、周五14:55抵伊尔库茨克，经二连浩特/扎门乌德/纳乌什基口岸。"
         },
         {
           "url": "https://www.imsilkroad.com/news/p/519689.html",
-          "publisher": "新华丝路网（新华社主办，S2）",
+          "publisher": "新华丝路网（新华社主办）",
           "tier": "S2",
           "excerpt": "说明二连浩特国际换轮库1435mm标准轨与1520mm宽轨换轮作业流程。"
         },
@@ -2289,13 +2289,13 @@
       "sources": [
         {
           "url": "https://www.news.cn/world/20250525/219b92f6ebe8481885a95fddacb77d04/c.html",
-          "publisher": "新华网（官方通讯社，S2）",
+          "publisher": "新华网（官方通讯社）",
           "tier": "S2",
           "excerpt": "报道停运5年的中越国际联运旅客列车于2025年5月25日起正式恢复开行。"
         },
         {
           "url": "https://xinwen.bjd.com.cn/content/s68307daee4b0ec1c3d977766.html",
-          "publisher": "京报网（北京日报客户端，引述铁路部门公告，S2）",
+          "publisher": "京报网（北京日报客户端，引述铁路部门公告）",
           "tier": "S2",
           "excerpt": "详列T8701/MR2与北京西Z5/Z6接续时刻，并特别提醒越南同登站不受理电子签证，须提前办妥纸质签证。"
         },
@@ -2551,7 +2551,7 @@
       "sources": [
         {
           "url": "https://www.cztv.com/newsDetail/857675",
-          "publisher": "中国蓝新闻（浙江广电官方客户端，S2）",
+          "publisher": "中国蓝新闻（浙江广电官方客户端）",
           "tier": "S2",
           "excerpt": "报道满洲里—后贝加尔斯克353/354次国际旅客列车于2026年3月8日恢复开行，每周往返两次、单程约25分钟。"
         },
@@ -2735,13 +2735,13 @@
         },
         {
           "url": "https://www.dgtba.org/list_20/1142.html",
-          "publisher": "东莞市台湾同胞投资企业协会（引述虎门港澳客运码头官方指引，S2）",
+          "publisher": "东莞市台湾同胞投资企业协会（引述虎门港澳客运码头官方指引）",
           "tier": "S2",
           "excerpt": "列明东莞虎门至香港机场快船单程约90分钟、上游值机与行李直挂规则。"
         },
         {
           "url": "https://www.cathaypacific.com/cx/zh_TW/inspiration/travel/how-to-get-to-humen-ferry-terminal-from-hong-kong-airport.html",
-          "publisher": "国泰航空官网（S2）",
+          "publisher": "国泰航空官网",
           "tier": "S2",
           "excerpt": "说明经虎门码头海空联运往返香港机场免香港出入境手续直入禁区流程。"
         }
@@ -2789,7 +2789,7 @@
         "[Community Tip] For HKIA SkyPier transfers, follow 'Transit / Ferries to Mainland (E2)' signs strictly and never enter the 'Hong Kong Arrivals' immigration hall."
       ],
       "pitfalls_or_warnings": [
-        "本条目为社区实操经验总结（S3），非官方政策承诺；若对“陆路赴澳门口岸车票能否作为240h联程客票凭证”存疑，最零风险做法是提前致电NIA 12367热线或持有确定航班号/船班号的离境客票。",
+        "本条目为社区实操经验总结，非官方政策承诺；若对“陆路赴澳门口岸车票能否作为240h联程客票凭证”存疑，最零风险做法是提前致电NIA 12367热线或持有确定航班号/船班号的离境客票。",
         "切勿在西九龙、港珠澳大桥或横琴口岸临场才打开手机订离境票，边检现场信号与出票延迟极易导致误车或审查受阻。"
       ],
       "structured_facts": {
@@ -3097,7 +3097,7 @@
       ],
       "actionable_steps_en": [
         "Prepare accepted payment methods: HK Port takes Octopus, WeChat Pay, Alipay, UnionPay, POS cards, and HKD cash; Zhuhai Port accepts Visa/Mastercard, UnionPay, WeChat Pay, Alipay, and CNY cash.",
-        "Leverage HZMB Port's 240h TWOV status (since Nov 5, 2025) for valid third-region loops: e.g., Hong Kong -> HZMB Golden Bus into Zhuhai/Mainland China -> exit to Macao via Hengqin/HZMB (or fly out to a third country), satisfying A (HK) != C (Macao/foreign country).",
+        "Leverage HZMB Port's 240h TWOV status (since Nov 5, 2025) for valid third-region loops: e.g., Hong Kong -> HZMB Golden Bus into Zhuhai/Mainland China -> exit to Macao via Hengqin/HZMB (or fly out to a third country), satisfying A (HK)!= C (Macao/foreign country).",
         "Budget HK$70 / CNY 63 for overnight departures (00:00–05:59) and allow 15–30 minutes between buses plus border clearance time."
       ],
       "pitfalls_or_warnings": [
@@ -3217,7 +3217,7 @@
         },
         {
           "url": "https://h5.cmskchp.com/weixin/pager/5101",
-          "publisher": "招商蛇口邮轮母港官方指引（S2）",
+          "publisher": "招商蛇口邮轮母港官方指引",
           "tier": "S2",
           "excerpt": "蛇口邮轮母港海空联运托运行李直挂与开航前值机截止官方提示。"
         }
@@ -3663,21 +3663,21 @@
           "判定A与C看的是直飞抵达中国内地的上一个境外国家/地区，以及离开中国内地后飞往的下一个境外国家/地区"
         ],
         "limitations": [
-          "本条目系海外社区实测教训归纳（S3），法定认定标准以NIA条款及始发航司Timatic核验为准"
+          "本条目系海外社区实测教训归纳，法定认定标准以NIA条款及始发航司Timatic核验为准"
         ]
       },
       "actionable_steps_zh": [
-        "【避坑自查】把整趟机票按航段拆成链条，只圈出“进入中国内地前的最后一个境外机场所在国/地区（A）”与“离开中国内地后的第一个境外机场所在国/地区（C）”，严格验证 A != C。",
+        "【避坑自查】把整趟机票按航段拆成链条，只圈出“进入中国内地前的最后一个境外机场所在国/地区（A）”与“离开中国内地后的第一个境外机场所在国/地区（C）”，严格验证 A!= C。",
         "【合法构造方案】计划从美国往返中国玩10天且无签证时，真实搭乘“美国 -> 上海（240h入境）-> 香港/首尔/东京/台北（停留或转机）-> 美国”，确保每一段真实乘坐而非弃程。",
         "【严防联程经停陷阱】购买非直飞联程票时，务必检查去程和回程是否碰巧在同一个第三方枢纽（如都在首尔ICN或香港HKG转机），若是则构成ICN->中国->ICN或HKG->中国->HKG而直接失效！"
       ],
       "actionable_steps_en": [
-        "[Self-Check] List every flight leg and isolate ONLY the last non-mainland country/region directly before Mainland China (A) and the first non-mainland country/region directly after Mainland China (C); confirm A != C.",
+        "[Self-Check] List every flight leg and isolate ONLY the last non-mainland country/region directly before Mainland China (A) and the first non-mainland country/region directly after Mainland China (C); confirm A!= C.",
         "[Compliant Routing] To visit China for up to 10 days from the US without a visa, genuinely fly US -> Shanghai (240h TWOV) -> Hong Kong / Seoul / Tokyo / Taipei -> US rather than trying to loop US -> China -> US.",
         "[Stopover Trap Check] When buying one-stop tickets, verify your inbound and outbound flights do NOT both connect through the exact same hub (e.g., both via Seoul ICN or HKG), which turns the China portion into ICN -> China -> ICN and invalidates TWOV."
       ],
       "pitfalls_or_warnings": [
-        "本条目为社区实操经验（S3）；绝对禁止伪造或购买“弃程票”欺骗边检，真实出境航段与入境申报不符可能引发罚款、拘留或后续入境限制。",
+        "本条目为社区实操经验；绝对禁止伪造或购买“弃程票”欺骗边检，真实出境航段与入境申报不符可能引发罚款、拘留或后续入境限制。",
         "香港、澳门、台湾各算独立第三地区，但“香港进、香港出”仍属于A=C，严禁用于240h过境免签。"
       ],
       "structured_facts": {
@@ -3736,7 +3736,7 @@
           "行程本身必须100%符合NIA现行57国、65口岸、24省限区及A->中国->C法定要求"
         ],
         "limitations": [
-          "本条目为海外旅客社区实操经验汇总（S3）；航空承运人拥有最终登机文件核验权，政策与Timatic同步偶尔存在短期滞后"
+          "本条目为海外旅客社区实操经验汇总；航空承运人拥有最终登机文件核验权，政策与Timatic同步偶尔存在短期滞后"
         ]
       },
       "actionable_steps_zh": [
@@ -3750,7 +3750,7 @@
         "[Calm Escalation] If an agent claims open-jaw cross-province routing or separate tickets are invalid, politely ask a supervisor to check live IATA Timatic rules for China's 240-hour TWOV alongside the printed NIA notice."
       ],
       "pitfalls_or_warnings": [
-        "本条目为社区实操经验（S3），非航空公司承运保证；如在NIA刚公布新增国家/口岸后的最初1-2周内出发，建议提前致电承运航司确认其Timatic数据库已完成更新。",
+        "本条目为社区实操经验，非航空公司承运保证；如在NIA刚公布新增国家/口岸后的最初1-2周内出发，建议提前致电承运航司确认其Timatic数据库已完成更新。",
         "切勿在值机柜台仅靠手机离线截屏或零散邮件翻找离境票——清晰工整的纸质英文+中文行程单能极大降低地勤误判率。"
       ],
       "structured_facts": {
@@ -3817,7 +3817,7 @@
           "出票后第一时间逐段核对IATA机场代码及航站楼编号，不凭航司名称做“必然同楼”假设"
         ],
         "limitations": [
-          "本条目为社区实操避坑归纳（S3），具体联程航班是否由航司提供行李直挂或专车摆渡须以航司官方确认单为准"
+          "本条目为社区实操避坑归纳，具体联程航班是否由航司提供行李直挂或专车摆渡须以航司官方确认单为准"
         ]
       },
       "actionable_steps_zh": [
@@ -3831,7 +3831,7 @@
         "[Account for Satellites] Add 15–20 minutes after main-terminal security when boarding from PVG S1/S2, CKG T3B, or SZX Satellite Concourse via APM."
       ],
       "pitfalls_or_warnings": [
-        "本条目为社区实操经验汇总（S3），非航司官方MCT承诺。",
+        "本条目为社区实操经验汇总，非航司官方MCT承诺。",
         "特别提醒国际转国内：即便同一航司且行李标称直挂，中国绝大多数机场国际转国内仍须在首站入境地办理入境边检，部分航线仍须提取行李过海关后再托运，请务必在始发值机台问清“是否需要在中转站取行李过海关”。"
       ],
       "structured_facts": {
@@ -3892,7 +3892,7 @@
           "仅靠手提行李（Carry-on only）且次程支持线上值机/空侧中转柜台打登机牌时，摩擦显著降低"
         ],
         "limitations": [
-          "本条目为社区实操经验总结（S3）；不同航司在具体枢纽是否提供跨票行李直挂或空侧中转捞行李服务差异极大，须以承运航司官方回复为准"
+          "本条目为社区实操经验总结；不同航司在具体枢纽是否提供跨票行李直挂或空侧中转捞行李服务差异极大，须以承运航司官方回复为准"
         ]
       },
       "actionable_steps_zh": [
@@ -3906,7 +3906,7 @@
         "[Origin Check-In Prep] Print full confirmation receipts (with ticket numbers and confirmed seats) for both separate bookings."
       ],
       "pitfalls_or_warnings": [
-        "本条目为社区实操经验（S3）；非联程票前段延误导致错过后段时，后段航司通常按No-Show作废机票处理，无免费改签义务。",
+        "本条目为社区实操经验；非联程票前段延误导致错过后段时，后段航司通常按No-Show作废机票处理，无免费改签义务。",
         "部分非57国国籍旅客若试图用非联程票+托运行李走中国机场转机，可能因必须入境取行李而被始发地航司要求提前持有中国过境签证（G字签）。"
       ],
       "structured_facts": {
@@ -4156,7 +4156,7 @@
         "从香港西九龙站乘高铁入境内地使用240h过境免签时，离境目的地C不能是香港，必须前往澳门、台湾或其他外国（如飞往东京/首尔/新加坡或经横琴/港珠澳大桥出境赴澳门）。"
       ],
       "structured_facts": {
-        "routing_formula": "A -> Mainland China -> C (A != C)",
+        "routing_formula": "A -> Mainland China -> C (A!= C)",
         "hk_macau_taiwan_qualify_as_third_region": true,
         "round_trip_allowed": false,
         "standby_or_open_date_ticket_allowed": false,
@@ -4815,7 +4815,7 @@
       ],
       "actionable_steps_en": [
         "If you lack 30-day visa-free eligibility and want an HK -> Shenzhen/Guangzhou -> HK round trip (ineligible for 240h TWOV), book a 2+ group itinerary through a legally registered Hong Kong or Macao travel agency under the Guangdong 144-hour group policy.",
-        "If you are a citizen of one of the 57 TWOV countries traveling HK -> Guangdong -> Macao or a third country (A != C), use 240-hour solo TWOV via West Kowloon HSR, HZMB, Hengqin, Pazhou, CAN, or SZX for independent travel across 24 provinces.",
+        "If you are a citizen of one of the 57 TWOV countries traveling HK -> Guangdong -> Macao or a third country (A!= C), use 240-hour solo TWOV via West Kowloon HSR, HZMB, Hengqin, Pazhou, CAN, or SZX for independent travel across 24 provinces.",
         "Verify the HK/Macao agency's official license and confirm group roster filing cutoffs and synchronized entry/exit schedules before payment."
       ],
       "pitfalls_or_warnings": [

@@ -9,7 +9,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
   "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
-  "domain_sha256": "31a3c6f5c8e581f46cc31a7e4547fd218a2e4dab65ff4cf96e56c2ef0732119c",
+  "domain_sha256": "936f8e8e5e38338f1aa20d9aea227a17339fdc908830bbdea84ad8cabf6ead03",
   "pack_count": 9,
   "entry_count": 139,
   "latest_checked_on": "2026-12-30",
@@ -4649,7 +4649,7 @@
         "who": "买香港独立包装蝴蝶酥礼盒的旅客",
         "when": "选购、试吃或拆包分享前",
         "conditions": [
-          "香港 THE 24 . ST 餅禮專門店 · 經典糖不甩蝴蝶酥禮盒（10件裝）",
+          "香港 THE 24. ST 餅禮專門店 · 經典糖不甩蝴蝶酥禮盒（10件裝）",
           "仅限香港市场所述版本"
         ],
         "limitations": [
@@ -4672,8 +4672,8 @@
         "Cross-contact has not been verified for this batch. For allergies, check the original label and production warnings. Skip the item if uncertain."
       ],
       "structured_facts": {
-        "venue_or_area_zh": "香港 THE 24 . ST 餅禮專門店",
-        "venue_or_area_en": "THE 24 . ST, Hong Kong",
+        "venue_or_area_zh": "香港 THE 24. ST 餅禮專門店",
+        "venue_or_area_en": "THE 24. ST, Hong Kong",
         "source_scope": "manufacturer_ingredients",
         "item_zh": "經典糖不甩蝴蝶酥禮盒（10件裝）",
         "item_en": "Glutinous Rice Balls with Peanuts Palmiers, 10-piece box",
@@ -4697,13 +4697,13 @@
       "sources": [
         {
           "url": "https://www.24st.com.hk/products/%E7%B6%93%E5%85%B8%E7%B3%96%E4%B8%8D%E7%94%A9%E8%9D%B4%E8%9D%B6%E9%85%A5%E7%A6%AE%E7%9B%9210%E4%BB%B6%E8%A3%9DGlutinousRiceBallswithPeanutsPalmiersGiftBox10pcs-691bf1a06800f5da.html",
-          "publisher": "THE 24 . ST 餅禮專門店",
+          "publisher": "THE 24. ST 餅禮專門店",
           "tier": "S1",
           "excerpt": "经典糖不甩10件装介绍花生粒、椰丝、白芝麻与黄糖粉，单件独立包装。"
         },
         {
           "url": "https://www.24st.com.hk/pages/faq",
-          "publisher": "THE 24 . ST 餅禮專門店",
+          "publisher": "THE 24. ST 餅禮專門店",
           "tier": "S1",
           "excerpt": "品牌问答提示产品可能含甲壳类、鱼类等致敏原，并说明厂房也处理相关食品，未明确共线。"
         }
@@ -5108,7 +5108,7 @@
       "expires_on": "2027-03-30",
       "update_cadence": "quarterly",
       "title_zh": "同叫太谷饼，为何换个牌子又要问蜂蜜和鸡蛋？",
-      "title_en": "Taigu cakes · Why recheck honey and egg when switching brands?",
+      "title_en": "Taigu cakes · Why confirm honey and egg when switching brands?",
       "summary_zh": "鑫炳记传统配料列蜂蜜。荣欣堂传承资料提到一位传承人以食油、鸡蛋蛋清和面。两个档案都写了芝麻和小麦，不能把一家的描述当作另一家的配方。",
       "summary_en": "Xinbingji’s traditional ingredients include honey. Rongxintang’s account describes a past maker using oil and egg white in the dough. Both archives mention sesame and wheat. Check each recipe independently.",
       "applicability": {

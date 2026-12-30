@@ -605,8 +605,38 @@ test("all Astro HTML pages (guides, 9-lang x 8 tools, cities, tickets, compare) 
           assert.ok(md.includes("> Note:"), `${mdRel}: missing non-EN review note banner`);
         }
         assert.doesNotMatch(md, /<div|<script|CJ Agent|\/Users\//i);
+        // Verify German guide route is included in data-lang-routes
+        const lrM = html.match(/data-lang-routes="([^"]+)"/);
+        assert.ok(lrM, `${rel}: missing data-lang-routes`);
+        const lr = JSON.parse(lrM[1].replace(/&#34;|&quot;/g, '"'));
+        assert.equal(lr.de, `/de/guides/${slug}`, `${rel}: missing de in data-lang-routes`);
       } else {
         assert.ok(types.has("CollectionPage"));
+        const lrM = html.match(/data-lang-routes="([^"]+)"/);
+        assert.ok(lrM, `${rel}: missing data-lang-routes`);
+        const lr = JSON.parse(lrM[1].replace(/&#34;|&quot;/g, '"'));
+        assert.equal(lr.de, "/de/guides", `${rel}: missing de in data-lang-routes`);
+        for (const stale of ["14 China City Guides", "15 Attraction Ticket Rules", "14 City Guides", "15 Ticket Rules"]) {
+          assert.ok(!html.includes(stale), `${rel}: leaked legacy count "${stale}"`);
+        }
+        if (loc.code === "en") {
+          assert.ok(html.includes("100 City Guides"), `${rel}: missing dynamic 100 City Guides CTA`);
+          assert.ok(html.includes("49 Ticket Rules"), `${rel}: missing dynamic 49 Ticket Rules CTA`);
+        } else {
+          for (const eng of [
+            "100 City Guides",
+            "49 Ticket Rules",
+            "City Comparisons",
+            "City Decision Comparisons",
+            "Practical China trip checkers",
+          ]) {
+            assert.ok(!html.includes(eng), `${rel}: leaked hardcoded English "${eng}"`);
+          }
+          assert.ok(
+            html.includes(`href="/${loc.code}/tools/visa-free-checker"`),
+            `${rel}: tool strip should link to localized /${loc.code}/tools/visa-free-checker`,
+          );
+        }
       }
       if (loc.code !== "en") {
         assert.ok(html.includes('class="legal-review-note"'), `${rel}: missing review note`);

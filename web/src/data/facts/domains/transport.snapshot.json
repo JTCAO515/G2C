@@ -9,7 +9,7 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "canonical_attribution": "https://go2china.space/datasets",
   "corpus_sha256": "cf9d428d693b0d06afd47fc27728da5a161e2d21532319261bf5c45221676529",
-  "domain_sha256": "11616e20d7b60dce60a0591e625c5456e1b868548c5af9859f23909a0dc8b01e",
+  "domain_sha256": "99901709a2b25261f39f00bee636f3d6682346482f22a74cc4e3d35d9e90b5b5",
   "pack_count": 9,
   "entry_count": 139,
   "latest_checked_on": "2026-12-30",
@@ -803,7 +803,7 @@
       ],
       "actionable_steps_en": [
         "Check signs for night bus 5 and ask when the next bus leaves.",
-        "Include waiting, road travel and bag recheck. If time is tight, check a direct ride or contact your airline."
+        "Include waiting, road travel and bag confirm. If time is tight, check a direct ride or contact your airline."
       ],
       "pitfalls_or_warnings": [
         "不能用发车间隔估计车程，下一班不一定赶得上值机。"
@@ -3624,7 +3624,7 @@
       ],
       "actionable_steps_en": [
         "Check the actual sailing date against the temporary window.",
-        "From 7 January recheck the winter schedule and later notices. Confirm the day’s operations before leaving for the pier."
+        "From 7 January confirm the winter schedule and later notices. Confirm the day’s operations before leaving for the pier."
       ],
       "pitfalls_or_warnings": [
         "不是堡镇线或车客渡班表。冬至方案不能用于其他年份，也不证明当天开航。"
@@ -4622,7 +4622,7 @@
       ],
       "actionable_steps_en": [
         "Check both terminal names on the sailing and save them in Chinese.",
-        "Send the exact arrival port to your pickup and recheck both ends after a change. For Lüshun also check Penglai departures."
+        "Send the exact arrival port to your pickup and confirm both ends after a change. For Lüshun also check Penglai departures."
       ],
       "pitfalls_or_warnings": [
         "不能从城市名推算到达港，也不能套到中铁轮渡。是否开行以所选日期实际售票为准。"
