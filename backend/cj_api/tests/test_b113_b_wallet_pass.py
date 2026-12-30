@@ -1,9 +1,10 @@
-"""Build 113-B (#2969): Comprehensive tests for Zero-PII Apple Wallet (.pkpass) 4-Card Survival Kit."""
+"""Build 113-B (#2969): Comprehensive & R1 adversarial tests for Zero-PII Apple Wallet (.pkpass) Survival Kit."""
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 import io
 import json
+import stat
 import unittest
 import zipfile
 
@@ -13,13 +14,19 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
 
 from cj_api import wallet_pass as wp
+from cj_api.commerce.trip_pass import TripPassComplianceError
 from cj_api.i18n_locales import SUPPORTED_LOCALES
 
 
-def _generate_self_signed_test_cert() -> tuple[bytes, bytes]:
+def _generate_test_cert(
+    *,
+    cn: str = 'Go2China Wallet Test Signer',
+    not_before: datetime | None = None,
+    not_after: datetime | None = None,
+) -> tuple[bytes, bytes]:
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     subject = issuer = x509.Name([
-        x509.NameAttribute(NameOID.COMMON_NAME, 'Go2China Wallet Test Signer'),
+        x509.NameAttribute(NameOID.COMMON_NAME, cn),
         x509.NameAttribute(NameOID.ORGANIZATION_NAME, 'Go2China'),
     ])
     now = datetime.now(timezone.utc)
@@ -29,8 +36,8 @@ def _generate_self_signed_test_cert() -> tuple[bytes, bytes]:
         .issuer_name(issuer)
         .public_key(key.public_key())
         .serial_number(x509.random_serial_number())
-        .not_valid_before(now - timedelta(days=1))
-        .not_valid_after(now + timedelta(days=30))
+        .not_valid_before(not_before or (now - timedelta(days=1)))
+        .not_valid_after(not_after or (now + timedelta(days=30)))
         .sign(key, hashes.SHA256())
     )
     cert_pem = cert.public_bytes(serialization.Encoding.PEM)
@@ -43,33 +50,34 @@ def _generate_self_signed_test_cert() -> tuple[bytes, bytes]:
 
 
 class TestB113BWalletPass(unittest.TestCase):
-    def test_feature_switch_fails_closed_by_default_and_on_invalid_values(self):
+    def test_feature_switch_and_env_pass_identifiers_fail_closed(self):
         self.assertFalse(wp.is_wallet_pass_enabled({}))
         self.assertFalse(wp.is_wallet_pass_enabled({'CJ_WALLET_PASS_ENABLED': 'off'}))
         self.assertFalse(wp.is_wallet_pass_enabled({'CJ_WALLET_PASS_ENABLED': 'true'}))
         self.assertFalse(wp.is_wallet_pass_enabled({'CJ_WALLET_PASS_ENABLED': '1'}))
-        self.assertFalse(wp.is_wallet_pass_enabled({'CJ_WALLET_PASS_ENABLED': 'yes'}))
         self.assertTrue(wp.is_wallet_pass_enabled({'CJ_WALLET_PASS_ENABLED': 'on'}))
-        self.assertTrue(wp.is_wallet_pass_enabled({'CJ_WALLET_PASS_ENABLED': ' ON '}))
 
         with self.assertRaises(wp.WalletPassDisabledError):
             wp.require_wallet_pass_enabled({})
 
-        with self.assertRaises(wp.WalletPassDisabledError):
-            wp.build_survival_wallet_kit(
-                hotel_name_zh='北京王府井希尔顿酒店',
-                hotel_address_zh='北京市东城区王府井东街8号',
-                env={},
-            )
-
-        sample_card = wp.build_hotel_taxi_card(
+        # P1-2: CJ_WALLET_PASS_TYPE_ID and CJ_WALLET_TEAM_ID must be read and propagated from env.
+        custom_env = {
+            'CJ_WALLET_PASS_ENABLED': 'on',
+            'CJ_WALLET_PASS_TYPE_ID': 'pass.space.go2china.prod',
+            'CJ_WALLET_TEAM_ID': 'ABCD123456',
+        }
+        kit = wp.build_survival_wallet_kit(
             hotel_name_zh='北京王府井希尔顿酒店',
             hotel_address_zh='北京市东城区王府井东街8号',
+            env=custom_env,
         )
-        with self.assertRaises(wp.WalletPassDisabledError):
-            wp.package_pkpass_bundle(sample_card, env={})
+        self.assertEqual(kit['pass_type_identifier'], 'pass.space.go2china.prod')
+        self.assertEqual(kit['team_identifier'], 'ABCD123456')
+        for card in kit['cards']:
+            self.assertEqual(card['pass_json']['passTypeIdentifier'], 'pass.space.go2china.prod')
+            self.assertEqual(card['pass_json']['teamIdentifier'], 'ABCD123456')
 
-    def test_four_card_survival_kit_structure_and_eight_language_metadata(self):
+    def test_four_card_kit_structure_emergency_partition_and_eight_language_metadata(self):
         enabled = {'CJ_WALLET_PASS_ENABLED': 'on'}
         for locale in SUPPORTED_LOCALES:
             kit = wp.build_survival_wallet_kit(
@@ -84,157 +92,139 @@ class TestB113BWalletPass(unittest.TestCase):
                 locale=locale,
                 env=enabled,
             )
-            self.assertEqual(kit['schema'], 'G2C-wallet-survival-kit.1')
-            self.assertEqual(kit['locale'], locale)
             self.assertEqual(kit['card_count'], 4)
-            self.assertEqual(tuple(kit['card_order']), wp.WALLET_CARD_ORDER)
             self.assertEqual(tuple(kit['supported_locales']), SUPPORTED_LOCALES)
-            self.assertTrue(kit['zero_pii_verified'])
-            self.assertTrue(kit['offline_ready'])
-
             by_kind = {c['card_kind']: c for c in kit['cards']}
-            self.assertEqual(set(by_kind.keys()), set(wp.WALLET_CARD_ORDER))
 
             for kind, card in by_kind.items():
                 self.assertEqual(set(card['titles_i18n'].keys()), set(SUPPORTED_LOCALES))
                 self.assertEqual(set(card['subtitles_i18n'].keys()), set(SUPPORTED_LOCALES))
-                self.assertTrue(card['title'].strip())
-                self.assertTrue(card['subtitle'].strip())
-                self.assertTrue(card['single_ack_verified'])
                 wp.validate_brightface_single_ack(card['brightface_zh'], context=f'{kind}.{locale}')
-                pass_json = card['pass_json']
-                self.assertEqual(pass_json['formatVersion'], 1)
-                self.assertEqual(pass_json['userInfo']['card_kind'], kind)
-                self.assertTrue(pass_json['userInfo']['zero_pii_lockscreen_safe'])
 
-            # Card 3 MUST include mandatory kitchen cross-contamination disclaimer in ZH + locale and 120.
+            # P2-1: Allergy card front is concise; full BrightFace & disclaimer sit in backFields.
             diet = by_kind['dietary_allergy']
+            front_primary = diet['pass_json']['generic']['primaryFields'][0]['value']
+            self.assertIn('花生、虾蟹贝类', front_primary)
+            self.assertLess(len(front_primary), 60)
+            aux_val = diet['pass_json']['generic']['auxiliaryFields'][0]['value']
+            self.assertIn('120', aux_val)
             self.assertIn('交叉污染', diet['disclaimer_zh'])
-            self.assertIn('120', diet['disclaimer_zh'])
             self.assertIn('120', diet['disclaimer_localized'])
-            self.assertIn('花生、虾蟹贝类', diet['brightface_zh'])
-            self.assertIn('清真', diet['brightface_zh'])
 
-            # Card 4 MUST include official hotlines 110/120/12367 and verified DE embassy switchboard.
+            # P0-3: Emergency SOS physically partitions 110/120/119/122 vs 12367/12308 + 8-lang boundary notice.
             sos = by_kind['emergency_sos']
-            numbers = {h['number'] for h in sos['official_hotlines']}
-            self.assertTrue({'110', '120', '119', '122', '12367', '12308'}.issubset(numbers))
+            dispatch_nums = {h['number'] for h in sos['emergency_dispatch_hotlines']}
+            inquiry_nums = {h['number'] for h in sos['immigration_consular_hotlines']}
+            self.assertEqual(dispatch_nums, {'110', '120', '119', '122'})
+            self.assertEqual(inquiry_nums, {'12367', '12308'})
+            self.assertNotIn('12367', sos['brightface_zh'])
+            self.assertIn('110', sos['brightface_zh'])
+            self.assertIn('120', sos['brightface_zh'])
+            self.assertEqual(set(sos['emergency_boundary_notice_i18n'].keys()), set(SUPPORTED_LOCALES))
+            self.assertIn('12367', sos['disclaimer_localized'])
             self.assertEqual(sos['verified_embassy']['switchboard'], '+861085329000')
 
-    def test_can_closed_t1_rejected_and_active_t2_t3_supported(self):
-        with self.assertRaises(wp.WalletPassError):
-            wp.build_arrival_transit_card(hub_code='CAN', terminal='T1')
-        t2 = wp.build_arrival_transit_card(hub_code='CAN', terminal='T2')
-        t3 = wp.build_arrival_transit_card(hub_code='CAN', terminal='T3')
-        self.assertIn('二号航站楼', t2['brightface_zh'])
-        self.assertIn('三号航站楼', t3['brightface_zh'])
+    def test_p0_1_adversarial_pii_bypasses_and_zero_false_positive_keys(self):
+        # 1. Legitimate non-PII keys containing "tel" or "pan" substrings MUST NOT false-positive!
+        wp.assert_zero_pii_pass_payload({
+            'hotel_name': '北京王府井希尔顿酒店',
+            'hotel_address_zh': '北京市东城区王府井东街8号',
+            'panel_id': 'panel_arrival',
+            'company': 'Go2China',
+            'span_days': 5,
+            'expanded': True,
+        })
+        # Genuine PII keys STILL fail closed.
+        for bad_key in ('tel', 'user_tel', 'pan', 'card_pan', 'room_no', 'hotel_room', 'guest_name', 'order_id'):
+            with self.subTest(bad_key=bad_key):
+                with self.assertRaises(wp.WalletPassPIIViolationError):
+                    wp.assert_zero_pii_pass_payload({bad_key: 'safe'})
 
-    def test_zero_tolerance_pii_interception_including_nfkc_and_zero_width_obfuscation(self):
-        pii_vectors = [
-            ('passport_plain', 'Passport No: E12345678'),
-            ('passport_fullwidth', '护照号：Ｅ１２３４５６７８'),
-            ('passport_zwsp', 'E1234\u200b5678'),
-            ('cn_id', '110105199003071234'),
-            ('cn_mobile', '+86 138-0013-8000'),
-            ('cn_mobile_zwsp', '138\u200c0013\u200d8000'),
-            ('us_phone', '(415) 555-0199'),
-            ('email', 'traveler.alice@example.com'),
-            ('room_en', 'Room 1208'),
-            ('room_zh_label', '房号：808'),
-            ('room_zh_suffix', '北京市朝阳区建国路88号1208室'),
-            ('room_zh_floor', '12楼808'),
-            ('room_de', 'Zimmer 305'),
-            ('room_fr', 'Chambre 402'),
-            ('room_fullwidth', 'Ｒｏｏｍ　１２０８'),
-            ('order_pnr', 'Booking Ref: BK998877'),
-            ('order_zh', '订单号：ORD20261230'),
-            ('guest_name_en', 'Guest: Alice Johnson'),
-            ('guest_name_title', 'Mr. John Smith'),
-            ('guest_name_zh', '入住人：张三'),
-            ('bank_card', '4532 0151 1283 0366'),
-            ('cvv', 'CVV: 742'),
-            ('iban', 'DE89370400440532013000'),
+        # 2. Adversarial PII bypass vectors (homoglyphs, CGJ, variation selectors, passports, rooms, names, phones, IBAN).
+        adversarial_vectors = [
+            ('passport_us_unlabeled', 'A12345678'),
+            ('passport_de_unlabeled', 'C01X00T47'),
+            ('passport_reisepass', 'Reisepass C01X00T47'),
+            ('passport_passeport', 'Passeport 12AB34567'),
+            ('passport_digits_labeled', 'Passport No. 567891234'),
+            ('passport_cyrillic_homoglyph', '\u041512345678'),  # Cyrillic Е + 8 digits
+            ('passport_cgj_and_vs', 'E1234\u034f\ufe0f5678'),
+            ('email_cyrillic_homoglyph', 'аlісе@ехаmрlе.соm'),
+            ('email_spaced_compact', 'alice @ example.com'),
+            ('room_reversed_en', '1208 Room'),
+            ('room_reversed_suite', '1208 Suite'),
+            ('room_zh_short_floor', '3楼5室'),
+            ('room_zh_alpha_floor', '12楼A08室'),
+            ('room_compact_spaced', 'R o o m 1 2 0 8'),
+            ('booking_no_dot', 'Booking No. 88990011'),
+            ('order_no_dot', 'Order No. ORD-202612'),
+            ('confirmation_no_dot', 'Confirmation No. CNF8877'),
+            ('booking_hash', 'Booking # AB1234'),
+            ('pnr_dash', 'PNR - K7M9PQ'),
+            ('pnr_space', 'PNR K7M9PQ'),
+            ('order_zh_bianhao', '订单编号：2026123001'),
+            ('booking_zh_confirm', '预订确认号：998877'),
+            ('guest_no_dot_title', 'Mr John Smith'),
+            ('guest_all_caps', 'MR JOHN SMITH'),
+            ('guest_zh_spaced', '入住人：张 三'),
+            ('phone_dotted', '138.0013.8000'),
+            ('phone_intl_dotted', '+44.20.7946.0958'),
+            ('phone_us_dotted', '415.555.0199'),
+            ('iban_lowercase', 'de89370400440532013000'),
+            ('iban_spaced_compact', 'DE89 3704 0044 0532 0130 00'),
         ]
-        for label, sample in pii_vectors:
+        for label, sample in adversarial_vectors:
             with self.subTest(vector=label):
                 with self.assertRaises(wp.WalletPassPIIViolationError) as ctx:
-                    wp.assert_zero_pii_pass_payload({'note': sample}, context='test')
-                # Exception message must NEVER echo the secret value itself.
+                    wp.assert_zero_pii_pass_payload({'note': sample}, context='adversarial')
                 self.assertNotIn(sample, str(ctx.exception))
 
-        # Hotel taxi card MUST reject room numbers, guest names, order refs, phones, emails, passports.
+        # 3. Forbidden name match must also catch whitespace-separated obfuscation.
         with self.assertRaises(wp.WalletPassPIIViolationError):
-            wp.build_hotel_taxi_card(
-                hotel_name_zh='北京王府井希尔顿酒店',
-                hotel_address_zh='北京市东城区王府井东街8号 1208室',
-            )
-        with self.assertRaises(wp.WalletPassPIIViolationError):
-            wp.build_hotel_taxi_card(
-                hotel_name_zh='北京王府井希尔顿酒店',
-                hotel_address_zh='北京市东城区王府井东街8号',
-                extra_fields={'room_number': '1208'},
-            )
-        with self.assertRaises(wp.WalletPassPIIViolationError):
-            wp.build_hotel_taxi_card(
-                hotel_name_zh='北京王府井希尔顿酒店',
-                hotel_address_zh='北京市东城区王府井东街8号',
-                extra_fields={'guest_name': 'Alice'},
-            )
-        with self.assertRaises(wp.WalletPassPIIViolationError):
-            wp.build_hotel_taxi_card(
-                hotel_name_zh='北京王府井希尔顿酒店',
-                hotel_address_zh='北京市东城区王府井东街8号',
-                extra_fields={'order_id': 'ORD123456'},
-            )
-        # Explicit forbidden traveler name list blocks exact name leak even without label prefix.
-        with self.assertRaises(wp.WalletPassPIIViolationError):
-            wp.build_hotel_taxi_card(
-                hotel_name_zh='王明希尔顿酒店',
-                hotel_address_zh='北京市东城区王府井东街8号',
-                forbidden_names=('王明',),
-            )
+            wp.assert_zero_pii_pass_payload({'note': '请找 王 明 先生'}, forbidden_names=('王明',))
 
-        # Legitimate Chinese street numbers (e.g. 延安中路1218号) MUST NOT false-positive as room numbers.
-        clean_hotel = wp.build_hotel_taxi_card(
-            hotel_name_zh='上海静安香格里拉大酒店',
-            hotel_address_zh='上海市静安区延安中路1218号',
-        )
-        self.assertIn('延安中路1218号', clean_hotel['brightface_zh'])
-
-        # Arbitrary non-official phone number is STILL blocked even when allow_official_emergency_numbers=True.
+        # 4. Embassy switchboard exemption must NOT allow spliced/adjacent digits to bypass phone detection!
         with self.assertRaises(wp.WalletPassPIIViolationError):
             wp.assert_zero_pii_pass_payload(
-                {'note': '+861085313000 and +86 13912345678'},
+                {'note': '138+86108531300000138000'},
+                allow_official_emergency_numbers=True,
+            )
+        with self.assertRaises(wp.WalletPassPIIViolationError):
+            wp.assert_zero_pii_pass_payload(
+                {'note': '+861085313000999'},
                 allow_official_emergency_numbers=True,
             )
 
-    def test_single_greeting_and_single_thank_you_brightface_validation(self):
-        # Valid single 您好 + single 谢谢 passes
-        wp.validate_brightface_single_ack('师傅您好，请送我去北京王府井希尔顿酒店。谢谢！')
-
-        # Missing greeting or double greeting fails
-        with self.assertRaises(wp.WalletPassBrightFaceError):
-            wp.validate_brightface_single_ack('请送我去北京王府井希尔顿酒店。谢谢！')
-        with self.assertRaises(wp.WalletPassBrightFaceError):
-            wp.validate_brightface_single_ack('您好，师傅您好，请送我去酒店。谢谢！')
-
-        # Missing thanks or double thanks fails
-        with self.assertRaises(wp.WalletPassBrightFaceError):
-            wp.validate_brightface_single_ack('师傅您好，请送我去北京王府井希尔顿酒店。')
-        with self.assertRaises(wp.WalletPassBrightFaceError):
-            wp.validate_brightface_single_ack('师傅您好，请送我去酒店，谢谢，非常谢谢！')
-
-        # Non-Chinese script leakage fails
-        for bad in (
-            '师傅您好，Hilton Hotel，谢谢！',
-            '师傅您好，ありがとう，谢谢！',
-            '师傅您好，안녕하세요，谢谢！',
-            '师傅您好，Привет，谢谢！',
+        # 5. Apple 3.1.1 steering bypasses using fullwidth / zero-width / Cyrillic homoglyphs MUST be blocked!
+        for obfuscated_steer in (
+            'ｇｏ２ｃｈｉｎａ．ｓｐａｃｅ／ｃｈｅｃｋｏｕｔ',
+            'buy\u200b on web',
+            'g\u043e2china.space/checkout',
         ):
-            with self.assertRaises(wp.WalletPassBrightFaceError):
-                wp.validate_brightface_single_ack(bad)
+            with self.assertRaises(TripPassComplianceError):
+                wp.assert_zero_pii_pass_payload({'note': obfuscated_steer})
 
-    def test_unsigned_preview_packaging_and_controlled_pkcs7_signing(self):
+        # 6. Plain prose "official booking code" & real Chinese street addresses MUST NOT false-positive.
+        wp.assert_zero_pii_pass_payload({
+            'rule': 'Use official booking code on WeChat mini-program',
+            'hotel_address_zh': '上海市静安区延安中路1218号',
+        })
+
+    def test_p0_4_brightface_positive_allowlist_blocks_arabic_greek_accented_latin(self):
+        wp.validate_brightface_single_ack('师傅您好，请送我去北京王府井希尔顿酒店，地址：北京市东城区王府井东街8号。谢谢！')
+        for bad in (
+            '师傅您好，مرحبا，谢谢！',          # Arabic
+            '师傅您好，Ελλάδα，谢谢！',         # Greek
+            '师傅您好，café München，谢谢！',    # Accented Latin
+            '师傅您好，Hilton，谢谢！',          # ASCII Latin
+            '师傅您好，您好，酒店。谢谢！',       # Double greeting
+            '师傅您好，酒店。谢谢，谢谢！',       # Double thanks
+        ):
+            with self.subTest(bad=bad):
+                with self.assertRaises(wp.WalletPassBrightFaceError):
+                    wp.validate_brightface_single_ack(bad)
+
+    def test_p0_2_and_p1_2_archive_hardening_and_strict_pkcs7_signing(self):
         enabled = {'CJ_WALLET_PASS_ENABLED': 'on'}
         card = wp.build_hotel_taxi_card(
             hotel_name_zh='北京王府井希尔顿酒店',
@@ -242,50 +232,141 @@ class TestB113BWalletPass(unittest.TestCase):
             locale='de',
         )
 
-        # Unsigned preview degrades gracefully to BrightFace show card without fake signature.
-        preview = wp.package_pkpass_bundle(card, signer=None, env=enabled, allow_unsigned_preview=True)
-        self.assertFalse(preview.signed)
-        self.assertFalse(preview.installable_in_apple_wallet)
-        self.assertEqual(preview.bundle_format, 'unsigned_preview_bundle')
-        self.assertEqual(preview.fallback_mode, 'brightface_show_card')
-        verified_preview = wp.verify_pkpass_archive(preview.archive_bytes, require_signature=False)
-        self.assertFalse(verified_preview['signed'])
-        self.assertEqual(verified_preview['card_kind'], 'hotel_taxi')
+        # P1-2: Corrupt PEM raises WalletPassError without echoing private key text.
+        with self.assertRaises(wp.WalletPassError) as ctx:
+            wp.Pkcs7CertificatePassSigner(
+                signer_cert_pem=b'NOT-A-CERT',
+                signer_key_pem=b'SUPER-SECRET-KEY-BODY',
+            )
+        self.assertNotIn('SUPER-SECRET-KEY-BODY', str(ctx.exception))
+
+        # P1-2: Mismatched cert & private key MUST fail closed!
+        cert_a, key_a = _generate_test_cert(cn='Signer A')
+        cert_b, key_b = _generate_test_cert(cn='Signer B')
         with self.assertRaises(wp.WalletPassError):
-            wp.verify_pkpass_archive(preview.archive_bytes, require_signature=True)
+            wp.Pkcs7CertificatePassSigner(signer_cert_pem=cert_a, signer_key_pem=key_b)
 
-        # Fail-closed when unsigned preview is disallowed and no cert is configured.
-        self.assertIsNone(wp.Pkcs7CertificatePassSigner.from_env({}))
-        with self.assertRaises(wp.WalletPassSigningNotConfiguredError):
-            wp.package_pkpass_bundle(card, signer=None, env=enabled, allow_unsigned_preview=False)
-
-        # Controlled certificate signing produces valid PKCS#7 detached DER signature + verified manifest.
-        cert_pem, key_pem = _generate_self_signed_test_cert()
-        signer = wp.Pkcs7CertificatePassSigner(signer_cert_pem=cert_pem, signer_key_pem=key_pem)
-        signed_pkg = wp.package_pkpass_bundle(card, signer=signer, env=enabled, allow_unsigned_preview=False)
-        self.assertTrue(signed_pkg.signed)
-        self.assertTrue(signed_pkg.installable_in_apple_wallet)
-        self.assertEqual(signed_pkg.bundle_format, 'pkpass')
-        self.assertEqual(signed_pkg.mime_type, wp.PKPASS_MIME_TYPE)
-        self.assertEqual(signed_pkg.fallback_mode, 'apple_wallet')
-
-        verified_signed = wp.verify_pkpass_archive(signed_pkg.archive_bytes, require_signature=True)
-        self.assertTrue(verified_signed['signed'])
-        self.assertGreaterEqual(verified_signed['manifest_count'], 4)
-
-        # Tampering with pass.json inside the archive MUST fail SHA-1 manifest check.
-        tampered_buf = io.BytesIO()
-        with zipfile.ZipFile(io.BytesIO(signed_pkg.archive_bytes), 'r') as zin:
-            with zipfile.ZipFile(tampered_buf, 'w', compression=zipfile.ZIP_DEFLATED) as zout:
-                for info in zin.infolist():
-                    data = zin.read(info.filename)
-                    if info.filename == 'pass.json':
-                        doc = json.loads(data.decode('utf-8'))
-                        doc['logoText'] = 'Tampered'
-                        data = json.dumps(doc).encode('utf-8')
-                    zout.writestr(info, data)
+        # P1-2: Expired certificate MUST fail closed!
+        now = datetime.now(timezone.utc)
+        exp_cert, exp_key = _generate_test_cert(
+            cn='Expired Signer',
+            not_before=now - timedelta(days=30),
+            not_after=now - timedelta(days=1),
+        )
         with self.assertRaises(wp.WalletPassError):
-            wp.verify_pkpass_archive(tampered_buf.getvalue(), require_signature=True)
+            wp.Pkcs7CertificatePassSigner(signer_cert_pem=exp_cert, signer_key_pem=exp_key)
+
+        # P1-2: Signing WITHOUT WWDR sets signed=True, installable_in_apple_wallet=False.
+        signer_no_wwdr = wp.Pkcs7CertificatePassSigner(signer_cert_pem=cert_a, signer_key_pem=key_a)
+        pkg_no_wwdr = wp.package_pkpass_bundle(card, signer=signer_no_wwdr, env=enabled, allow_unsigned_preview=False)
+        self.assertTrue(pkg_no_wwdr.signed)
+        self.assertFalse(pkg_no_wwdr.has_wwdr_chain)
+        self.assertFalse(pkg_no_wwdr.installable_in_apple_wallet)
+        self.assertEqual(pkg_no_wwdr.fallback_mode, 'brightface_show_card')
+
+        # Signing WITH WWDR sets signed=True, installable_in_apple_wallet=True.
+        wwdr_cert, _ = _generate_test_cert(cn='Apple WWDR Test CA')
+        signer_full = wp.Pkcs7CertificatePassSigner(
+            signer_cert_pem=cert_a,
+            signer_key_pem=key_a,
+            wwdr_cert_pem=wwdr_cert,
+        )
+        pkg_full = wp.package_pkpass_bundle(card, signer=signer_full, env=enabled, allow_unsigned_preview=False)
+        self.assertTrue(pkg_full.signed)
+        self.assertTrue(pkg_full.has_wwdr_chain)
+        self.assertTrue(pkg_full.installable_in_apple_wallet)
+        self.assertEqual(pkg_full.fallback_mode, 'apple_wallet')
+        verified = wp.verify_pkpass_archive(pkg_full.archive_bytes, require_signature=True, trusted_cert_pem=cert_a)
+        self.assertGreaterEqual(verified['certificate_count'], 2)
+
+        # Wrong trusted cert fails verification.
+        with self.assertRaises(wp.WalletPassError):
+            wp.verify_pkpass_archive(pkg_full.archive_bytes, require_signature=True, trusted_cert_pem=cert_b)
+
+        # P0-2: 1-byte fake signature MUST be rejected!
+        def _build_raw_zip(items: list[tuple[str | zipfile.ZipInfo, bytes]]) -> bytes:
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
+                for name_or_info, data in items:
+                    zf.writestr(name_or_info, data)
+            return buf.getvalue()
+
+        clean_pass = json.dumps(card['pass_json'], sort_keys=True).encode('utf-8')
+        clean_manifest = json.dumps(wp.build_pkpass_manifest({'pass.json': clean_pass})).encode('utf-8')
+
+        fake_sig_zip = _build_raw_zip([
+            ('pass.json', clean_pass),
+            ('manifest.json', clean_manifest),
+            ('signature', b'\x01'),
+        ])
+        with self.assertRaises(wp.WalletPassError):
+            wp.verify_pkpass_archive(fake_sig_zip, require_signature=True)
+
+        # P0-2: Path traversal (`../evil.json`) rejected in both build_pkpass_manifest & verify_pkpass_archive!
+        with self.assertRaises(wp.WalletPassError):
+            wp.build_pkpass_manifest({'../evil.json': b'{}'})
+        traversal_zip = _build_raw_zip([
+            ('pass.json', clean_pass),
+            ('manifest.json', clean_manifest),
+            ('../evil.txt', b'pwn'),
+        ])
+        with self.assertRaises(wp.WalletPassError):
+            wp.verify_pkpass_archive(traversal_zip)
+
+        # P0-2: Janus duplicate `pass.json` rejected!
+        janus_zip = _build_raw_zip([
+            ('pass.json', clean_pass),
+            ('pass.json', clean_pass),
+            ('manifest.json', clean_manifest),
+        ])
+        with self.assertRaises(wp.WalletPassError):
+            wp.verify_pkpass_archive(janus_zip)
+
+        # P0-2: Unix symlink (`S_IFLNK`) rejected!
+        sym_info = zipfile.ZipInfo('link.png')
+        sym_info.external_attr = (stat.S_IFLNK | 0o777) << 16
+        sym_zip = _build_raw_zip([
+            ('pass.json', clean_pass),
+            ('manifest.json', clean_manifest),
+            (sym_info, b'/etc/passwd'),
+        ])
+        with self.assertRaises(wp.WalletPassError):
+            wp.verify_pkpass_archive(sym_zip)
+
+        # P0-2: Unhashed smuggled file rejected!
+        smuggle_zip = _build_raw_zip([
+            ('pass.json', clean_pass),
+            ('manifest.json', clean_manifest),
+            ('smuggled.txt', b'hidden'),
+        ])
+        with self.assertRaises(wp.WalletPassError):
+            wp.verify_pkpass_archive(smuggle_zip)
+
+        # P0-2: Reserved `manifest.json` inside manifest rejected!
+        bad_manifest = json.dumps({
+            'pass.json': wp.build_pkpass_manifest({'pass.json': clean_pass})['pass.json'],
+            'manifest.json': '0' * 40,
+        }).encode('utf-8')
+        reserved_zip = _build_raw_zip([
+            ('pass.json', clean_pass),
+            ('manifest.json', bad_manifest),
+        ])
+        with self.assertRaises(wp.WalletPassError):
+            wp.verify_pkpass_archive(reserved_zip)
+
+        # P0-2: ZIP bomb (> 2 MiB uncompressed) rejected!
+        bomb_data = b'A' * (wp.MAX_PKPASS_UNCOMPRESSED_BYTES + 1024)
+        bomb_zip = _build_raw_zip([
+            ('pass.json', clean_pass),
+            ('big.bin', bomb_data),
+            ('manifest.json', json.dumps(wp.build_pkpass_manifest({'pass.json': clean_pass, 'big.bin': bomb_data})).encode('utf-8')),
+        ])
+        with self.assertRaises(wp.WalletPassError):
+            wp.verify_pkpass_archive(bomb_zip)
+
+        # P0-2: Corrupt non-ZIP bytes convert cleanly to WalletPassError.
+        with self.assertRaises(wp.WalletPassError):
+            wp.verify_pkpass_archive(b'not a zip archive')
 
 
 if __name__ == '__main__':

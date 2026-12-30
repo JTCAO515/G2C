@@ -3,7 +3,7 @@ import Foundation
 import PassKit
 #endif
 
-// MARK: - Card Kinds & Violations
+// MARK: - Card Kinds, Hotline Categories & Violations
 
 public enum LioWalletSurvivalCardKind: String, CaseIterable, Codable, Hashable, Identifiable, Sendable {
     case arrivalTransit = "arrival_transit"
@@ -12,6 +12,13 @@ public enum LioWalletSurvivalCardKind: String, CaseIterable, Codable, Hashable, 
     case emergencySOS = "emergency_sos"
 
     public var id: String { rawValue }
+}
+
+public enum LioWalletHotlineCategory: String, CaseIterable, Codable, Hashable, Sendable {
+    /// Immediate life / personal safety dispatch ONLY (110 / 120 / 119 / 122).
+    case emergencyDispatch = "emergency_dispatch"
+    /// Non-emergency immigration policy inquiry (12367), consular protection (12308), and embassy switchboard.
+    case immigrationAndConsular = "immigration_and_consular"
 }
 
 public enum LioWalletSurvivalPIIViolation: Error, Equatable, Hashable, Sendable {
@@ -262,7 +269,9 @@ public struct LioWalletVerifiedEmbassy: Equatable, Hashable, Sendable {
     public let addressZH: String
     public let switchboard: String
 
-    /// Verified entries mirrored from `LocalSupportDirectory.v1.json`.
+    /// Embassy names, switchboards, and core street addresses are sourced from `LocalSupportDirectory.v1.json`,
+    /// with standardized Beijing municipality/district prefixes (`北京市朝阳区` / `北京市东城区`) prepended for
+    /// unambiguous offline taxi and bystander presentation.
     public static let verifiedCatalog: [String: LioWalletVerifiedEmbassy] = [
         "US": .init(countryCode: "US", nameZH: "美利坚合众国驻华大使馆", nameEN: "Embassy of the United States of America", addressZH: "北京市朝阳区安家楼路55号", switchboard: "+861085313000"),
         "GB": .init(countryCode: "GB", nameZH: "大不列颠及北爱尔兰联合王国驻华大使馆", nameEN: "Embassy of the United Kingdom", addressZH: "北京市朝阳区光华路11号", switchboard: "+861051924000"),
@@ -279,36 +288,74 @@ public struct LioWalletVerifiedEmbassy: Equatable, Hashable, Sendable {
     public static let verifiedSwitchboards: Set<String> = Set(verifiedCatalog.values.map(\.switchboard))
 }
 
-// MARK: - Strict Local Zero-PII Guard
+// MARK: - Unified Strict Local Zero-PII & Positive BrightFace Guard
 
 public enum LioWalletSurvivalPIIGuard {
+    private static let homoglyphMap: [UInt32: UnicodeScalar] = [
+        // Cyrillic -> Latin
+        0x0410: "A", 0x0412: "B", 0x0421: "C", 0x0415: "E", 0x041D: "H",
+        0x0406: "I", 0x0408: "J", 0x041A: "K", 0x041C: "M", 0x041E: "O",
+        0x0420: "P", 0x0405: "S", 0x0422: "T", 0x0425: "X", 0x0423: "Y",
+        0x0430: "a", 0x0441: "c", 0x0435: "e", 0x0456: "i", 0x0458: "j",
+        0x043A: "k", 0x043C: "m", 0x043E: "o", 0x0440: "p", 0x0455: "s",
+        0x0442: "t", 0x0445: "x", 0x0443: "y",
+        // Greek -> Latin
+        0x0391: "A", 0x0392: "B", 0x0395: "E", 0x0396: "Z", 0x0397: "H",
+        0x0399: "I", 0x039A: "K", 0x039C: "M", 0x039D: "N", 0x039F: "O",
+        0x03A1: "P", 0x03A4: "T", 0x03A5: "Y", 0x03A7: "X",
+        0x03B1: "a", 0x03B5: "e", 0x03B9: "i", 0x03BA: "k", 0x03BD: "v",
+        0x03BF: "o", 0x03C1: "p", 0x03C4: "t", 0x03C5: "u", 0x03C7: "x",
+    ]
+
     private static let emailRegex = try! NSRegularExpression(
-        pattern: #"[^\s@<>\"'(),;:]+@[^\s@<>\"'(),;:]+\.[A-Za-z]{2,}"#
+        pattern: #"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}"#
     )
     private static let cnIDRegex = try! NSRegularExpression(
         pattern: #"(?<![0-9])[1-8][0-9]{5}(?:19|20)[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[0-9]{3}[0-9Xx](?![0-9A-Za-z])"#
     )
     private static let cnMobileRegex = try! NSRegularExpression(
-        pattern: #"(?<!\d)(?:\+?86[\s-]?)?1[3-9]\d(?:[\s-]?\d{4}){2}(?!\d)"#
+        pattern: #"(?<!\d)(?:\+?86[\s.-]?)?1[3-9]\d(?:[\s.-]?\d{4}){2}(?!\d)"#
     )
     private static let intlPhoneRegex = try! NSRegularExpression(
-        pattern: #"(?:(?<!\w)\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){1,4}(?!\w)|(?<!\w)(?:\+|00)\d{7,15}(?!\d))"#
+        pattern: #"(?:(?<!\+)\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){1,4}(?!\w)|(?<!\+)\+[1-9]\d{6,}|(?<!\w)00\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){1,4}(?!\w)|(?<!\w)00[1-9]\d{6,14}(?!\d))"#
     )
     private static let usPhoneRegex = try! NSRegularExpression(
-        pattern: #"(?<!\d)(?:\(\d{3}\)|\d{3})[\s.-]\d{3}[\s.-]\d{4}(?!\d)"#
+        pattern: #"(?<!\d)(?:\(\d{3}\)\s*|\d{3}[\s.-])\d{3}[\s.-]\d{4}(?!\d)"#
     )
     private static let bookingRefRegex = try! NSRegularExpression(
-        pattern: #"(?:(?i:\b(?:pnr|record\s*locator|booking\s*(?:ref|code|no|number|#)|confirmation\s*(?:code|no|number|#)|reservation\s*(?:code|no|number|#)|order\s*(?:id|no|number|#)|e-?ticket)\b|订单号|预订号|确认码|预定号))\s*(?:[:=#：]\s*[A-Za-z0-9-]{4,24}|(?:\s+)(?:(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,24}|[A-Z]{6}\b))"#
+        pattern: #"(?:(?i:\b(?:pnr\b|record\s*locator\b|e-?ticket\b|(?:booking|confirmation|reservation|order)\b(?:\s*(?:ref\b|code\b|no\b\.?|nr\b\.?|number\b|id\b|#))?)|预订确认号|订单编号|订单号|预订编号|预订号|预定号|确认号|确认码))\s*(?:(?:[:=#：]|(?:\s*-\s+)|(?:\s+#\s*))\s*(?:(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,24}|[A-Z]{5,10}\b)|(?:\s+)(?:(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,24}|[A-Z]{6}\b))"#
     )
     private static let roomRegex = try! NSRegularExpression(
-        pattern: #"(?i)(?:(?<![A-Za-z0-9])(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto|zimmer|wohnung)\b\.?\s*(?:no\.?|nr\.?|num(?:ber)?|#)?\s*[:=#：\-]?\s*[A-Z]?-?\d{1,5}(?:-\d{1,4})?[A-Z]?(?![A-Za-z0-9])|(?:房号|房间号|客房号|套房号|房间|客房|客室番号?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*(?:为|是|no\.?|nr\.?|#|号(?:码)?|番号|번호)?\s*[:=#：\-]?\s*[A-Z]?-?\d{1,5}[A-Z]?|(?<![0-9A-Za-z])(?:[A-Z]?\d{1,3})\s*(?:(?:楼|层)\s*[-#]?\s*\d{2,5}|F(?:\s+|[-#])\d{2,5})[A-Z]?(?:\s*(?:室|房|号房|号室))?(?![0-9A-Za-z])|(?<![0-9A-Za-z])\d{2,5}[A-Z]?\s*(?:号房|房|室|号室|호실?)(?![0-9A-Za-z])|(?<![A-Za-z0-9])#\s*\d{3,5}[A-Za-z]?(?![A-Za-z0-9]))"#
+        pattern: #"(?i)(?:(?<![A-Za-z0-9])(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto|zimmer|wohnung)(?:\b\.?\s*(?:no\b\.?|nr\b\.?|num(?:ber)?\b|#)?\s*[:=#：\-]?\s*[A-Z]?-?\d{1,5}(?:-\d{1,4})?[A-Z]?|\d{1,5}(?:-\d{1,4})?[A-Z]?)(?![A-Za-z0-9])|(?<![0-9A-Za-z])\d{1,5}[A-Z]?\s*(?:room|rm|suite|ste|zimmer|chambre)\b|(?:房号|房间号|客房号|套房号|房间|客房|客室番号?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*(?:为|是|no\b\.?|nr\b\.?|#|号(?:码)?|番号|번호)?\s*[:=#：\-]?\s*[A-Z]?-?\d{1,5}[A-Z]?|(?<![0-9A-Za-z])(?:[A-Z]?\d{1,3})\s*(?:(?:楼|层)\s*[-#]?\s*(?:[A-Z]?\d{1,5}[A-Z]?\s*(?:室|房|号房|号室)|\d{2,5}[A-Z]?)|F(?:\s+|[-#])[A-Z]?\d{1,5}[A-Z]?(?:\s*(?:室|房|号房|号室))?)(?![0-9A-Za-z])|(?<![0-9A-Za-z])\d{2,5}[A-Z]?\s*(?:号房|房|室|号室|호실?)(?![0-9A-Za-z])|(?<![A-Za-z0-9])#\s*\d{3,5}[A-Za-z]?(?![A-Za-z0-9]))"#
     )
     private static let guestNameRegex = try! NSRegularExpression(
-        pattern: #"(?:(?i:\b(?:guest|passenger|traveler|traveller|holder|booked\s+by|name)\s*[:：=]\s*[A-Za-z\u4e00-\u9fff]{2,32}(?:\s+[A-Za-z]{2,32})?)|(?:入住人|旅客姓名|乘客姓名|客人姓名|姓名)\s*[:：=]\s*[\u4e00-\u9fffA-Za-z\s]{2,24}|\b(?:Mr|Mrs|Ms|Miss|Dr)\.\s+[A-Z][a-z]{1,24}\s+[A-Z][a-z]{1,24}\b)"#
+        pattern: #"(?:(?i:\b(?:guest|passenger|traveler|traveller|holder|booked\s+by|name)\s*[:：=]\s*[A-Za-z\u4e00-\u9fff]{2,32}(?:\s+[A-Za-z\u4e00-\u9fff]{1,32})?)|(?:入住人|旅客姓名|乘客姓名|客人姓名|姓名)\s*[:：=]\s*[\u4e00-\u9fffA-Za-z\s]{2,24}|\b(?:Mr|Mrs|Ms|Miss|Dr|MR|MRS|MS|MISS|DR)\.?\s+(?:[A-Z][a-z]{1,24}|[A-Z]{2,24})\s+(?:[A-Z][a-z]{1,24}|[A-Z]{2,24})\b)"#
+    )
+    private static let passportRegex = try! NSRegularExpression(
+        pattern: #"(?:(?i:(?:\b(?:passport|passeport|reisepass|passnummer|pasaporte)\b|护照(?:号|号码)?|パスポート|여권|паспорт)\s*(?:no\.?|nr\.?|number|#)?\s*[:=#：\-]?\s*(?=[A-Za-z0-9]*\d)[A-Za-z0-9]{6,12})|(?<![A-Za-z0-9])[A-Z][0-9]{8}(?![A-Za-z0-9])|(?<![A-Za-z0-9])[A-Z]{2}[0-9]{7}(?![A-Za-z0-9])|(?<![A-Za-z0-9])(?=[A-Z0-9]*[G-Z])(?=(?:[A-Z0-9]*\d){4})[A-Z][A-Z0-9]{7,8}(?![A-Za-z0-9]))"#
     )
     private static let ibanRegex = try! NSRegularExpression(
-        pattern: #"(?i)(?<![A-Za-z0-9])[A-Z]{2}\d{2}[A-Z0-9]{11,30}(?![A-Za-z0-9])"#
+        pattern: #"(?i)(?<![A-Za-z0-9])[A-Z]{2}\d{2}(?=(?:[A-Z0-9]*\d){4})[A-Z0-9]{11,30}(?![A-Za-z0-9])"#
     )
+    private static let cvvRegex = try! NSRegularExpression(
+        pattern: #"(?i)(?:\b(?:cvv2?|cvc2?|security\s*code)|安全码)\s*[:=#：\-]?\s*\d{3,4}\b"#
+    )
+    private static let cardCandidateRegex = try! NSRegularExpression(
+        pattern: #"(?<!\d)(\d(?:[ -]?\d){12,18})(?!\d)"#
+    )
+    private static let verifiedEmbassyRegex: NSRegularExpression = {
+        let alts = LioWalletVerifiedEmbassy.verifiedSwitchboards
+            .sorted { $0.count > $1.count }
+            .map { #"(?<![0-9+])"# + NSRegularExpression.escapedPattern(for: $0) + #"(?!\d)"# }
+            .joined(separator: "|")
+        return try! NSRegularExpression(pattern: alts)
+    }()
+
+    // P0-4: Strict Positive Character Allowlist for Pure Simplified Chinese BrightFace.
+    private static let brightFaceAllowedPunctuation: Set<UInt32> = Set(
+        "，。、：；！？（）《》「」『』【】“”‘’—…·～ \n\u{3000}".unicodeScalars.map(\.value)
+    )
+
     private static let steeringTerms: [String] = [
         "go2china.space/checkout",
         "go2china.space/start",
@@ -320,57 +367,126 @@ public enum LioWalletSurvivalPIIGuard {
         "去官网买会员",
     ]
 
-    public static func firstViolation(
-        in raw: String,
-        allowOfficialEmergencyNumbers: Bool = false,
-        forbiddenNames: [String] = []
-    ) -> LioWalletSurvivalPIIViolation? {
-        let variants = LioStrictPIIScanner.normalizedVariants(for: raw)
-        guard !variants.isEmpty else { return nil }
+    private static func isIgnorableScalar(_ scalar: UnicodeScalar) -> Bool {
+        let v = scalar.value
+        if scalar.properties.generalCategory == .format { return true }
+        if v == 0x00AD || v == 0x034F || v == 0x061C || v == 0x115F || v == 0x1160
+            || v == 0x17B4 || v == 0x17B5 || v == 0x3164 || v == 0xFEFF || v == 0xFFA0 {
+            return true
+        }
+        if (0x180B...0x180F).contains(v) || (0x200B...0x200F).contains(v) || (0x202A...0x202E).contains(v) {
+            return true
+        }
+        if (0x2060...0x206F).contains(v) || (0xFE00...0xFE0F).contains(v) || (0xFFF0...0xFFF8).contains(v) {
+            return true
+        }
+        if (0xE0000...0xE0FFF).contains(v) { return true }
+        return false
+    }
 
-        for variant in variants {
-            let lower = variant.lowercased()
-            if steeringTerms.contains(where: { lower.contains($0) }) {
-                return .externalSteeringCopy
+    public static func normalizeForScan(_ raw: String) -> String {
+        let nfkc = raw.precomposedStringWithCompatibilityMapping
+        var scalars = String.UnicodeScalarView()
+        scalars.reserveCapacity(nfkc.unicodeScalars.count)
+        for s in nfkc.unicodeScalars {
+            if isIgnorableScalar(s) { continue }
+            switch s.value {
+            case 0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2015, 0x2212, 0xFE58, 0xFE63, 0xFF0D:
+                scalars.append("-")
+            default:
+                scalars.append(s)
             }
-            let range = NSRange(variant.startIndex..<variant.endIndex, in: variant)
-            if emailRegex.firstMatch(in: variant, range: range) != nil {
-                return .emailAddress
+        }
+        return String(scalars)
+    }
+
+    private static func foldHomoglyphs(_ norm: String) -> String {
+        var scalars = String.UnicodeScalarView()
+        scalars.reserveCapacity(norm.unicodeScalars.count)
+        for s in norm.unicodeScalars {
+            if let mapped = homoglyphMap[s.value] {
+                scalars.append(mapped)
+            } else {
+                scalars.append(s)
             }
-            if cnIDRegex.firstMatch(in: variant, range: range) != nil {
-                return .nationalID
+        }
+        return String(scalars)
+    }
+
+    private static func stripVerifiedEmbassyNumbers(_ text: String) -> String {
+        let range = NSRange(text.startIndex..<text.endIndex, in: text)
+        return verifiedEmbassyRegex.stringByReplacingMatches(in: text, range: range, withTemplate: " ")
+    }
+
+    private static func containsLuhnCard(in text: String) -> Bool {
+        let range = NSRange(text.startIndex..<text.endIndex, in: text)
+        for match in cardCandidateRegex.matches(in: text, range: range) {
+            guard let swiftRange = Range(match.range(at: 1), in: text) else { continue }
+            if LioWalletPIIGuard.isValidLuhnPAN(String(text[swiftRange])) {
+                return true
             }
-            var phoneProbe = variant
-            if allowOfficialEmergencyNumbers {
-                for sw in LioWalletVerifiedEmbassy.verifiedSwitchboards {
-                    phoneProbe = phoneProbe.replacingOccurrences(of: sw, with: "")
-                }
-            }
-            let phoneRange = NSRange(phoneProbe.startIndex..<phoneProbe.endIndex, in: phoneProbe)
-            if cnMobileRegex.firstMatch(in: phoneProbe, range: phoneRange) != nil
-                || intlPhoneRegex.firstMatch(in: phoneProbe, range: phoneRange) != nil
-                || usPhoneRegex.firstMatch(in: phoneProbe, range: phoneRange) != nil {
-                return .phoneNumber
-            }
-            if bookingRefRegex.firstMatch(in: variant, range: range) != nil {
-                return .bookingReference
-            }
-            if guestNameRegex.firstMatch(in: variant, range: range) != nil {
-                return .guestFullName
-            }
-            if ibanRegex.firstMatch(in: variant, range: range) != nil {
-                return .iban
-            }
-            if LioWalletPIIGuard.containsForbiddenPII(in: variant, forbidRoomNumber: false) {
-                return .passport
-            }
-            if LioWalletPIIGuard.containsForbiddenPII(in: variant, forbidRoomNumber: true)
-                || roomRegex.firstMatch(in: variant, range: range) != nil {
-                return .roomNumber
-            }
+        }
+        return false
+    }
+
+    private static func scanSingleProbe(
+        _ probe: String,
+        allowOfficialEmergencyNumbers: Bool,
+        forbiddenNames: [String]
+    ) -> LioWalletSurvivalPIIViolation? {
+        guard !probe.isEmpty else { return nil }
+        let lower = probe.lowercased()
+        let collapsedSpace = lower.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+        if steeringTerms.contains(where: { lower.contains($0) || collapsedSpace.contains($0) }) {
+            return .externalSteeringCopy
+        }
+        let range = NSRange(probe.startIndex..<probe.endIndex, in: probe)
+        if emailRegex.firstMatch(in: probe, range: range) != nil {
+            return .emailAddress
+        }
+        if cnIDRegex.firstMatch(in: probe, range: range) != nil {
+            return .nationalID
+        }
+        let phoneProbe = allowOfficialEmergencyNumbers ? stripVerifiedEmbassyNumbers(probe) : probe
+        let phoneRange = NSRange(phoneProbe.startIndex..<phoneProbe.endIndex, in: phoneProbe)
+        if cnMobileRegex.firstMatch(in: phoneProbe, range: phoneRange) != nil
+            || intlPhoneRegex.firstMatch(in: phoneProbe, range: phoneRange) != nil
+            || usPhoneRegex.firstMatch(in: phoneProbe, range: phoneRange) != nil {
+            return .phoneNumber
+        }
+        if bookingRefRegex.firstMatch(in: probe, range: range) != nil {
+            return .bookingReference
+        }
+        if guestNameRegex.firstMatch(in: probe, range: range) != nil {
+            return .guestFullName
+        }
+        if ibanRegex.firstMatch(in: probe, range: range) != nil {
+            return .iban
+        }
+        if cvvRegex.firstMatch(in: probe, range: range) != nil {
+            return .cvv
+        }
+        if containsLuhnCard(in: probe) {
+            return .bankCard
+        }
+        if passportRegex.firstMatch(in: probe, range: range) != nil {
+            return .passport
+        }
+        if roomRegex.firstMatch(in: probe, range: range) != nil
+            || LioWalletPIIGuard.containsForbiddenPII(in: probe, forbidRoomNumber: true) {
+            return .roomNumber
+        }
+        if !forbiddenNames.isEmpty {
+            let compactLower = lower.replacingOccurrences(of: #"\s+"#, with: "", options: .regularExpression)
             for forbiddenName in forbiddenNames {
-                let normName = LioStrictPIIScanner.normalizedVariants(for: forbiddenName).last?.lowercased() ?? ""
+                let normName = foldHomoglyphs(normalizeForScan(forbiddenName))
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                    .lowercased()
+                let compactName = normName.replacingOccurrences(of: #"\s+"#, with: "", options: .regularExpression)
                 if normName.count >= 2 && lower.contains(normName) {
+                    return .guestFullName
+                }
+                if compactName.count >= 2 && compactLower.contains(compactName) {
                     return .guestFullName
                 }
             }
@@ -378,27 +494,55 @@ public enum LioWalletSurvivalPIIGuard {
         return nil
     }
 
+    public static func firstViolation(
+        in raw: String,
+        allowOfficialEmergencyNumbers: Bool = false,
+        forbiddenNames: [String] = []
+    ) -> LioWalletSurvivalPIIViolation? {
+        let norm = normalizeForScan(raw)
+        guard !norm.isEmpty else { return nil }
+        let folded = foldHomoglyphs(norm)
+        let compactNorm = norm.replacingOccurrences(of: #"\s+"#, with: "", options: .regularExpression)
+        let compactFolded = folded.replacingOccurrences(of: #"\s+"#, with: "", options: .regularExpression)
+
+        var seen = Set<String>()
+        for probe in [norm, folded, compactNorm, compactFolded] {
+            guard seen.insert(probe).inserted else { continue }
+            if let v = scanSingleProbe(
+                probe,
+                allowOfficialEmergencyNumbers: allowOfficialEmergencyNumbers,
+                forbiddenNames: forbiddenNames
+            ) {
+                return v
+            }
+        }
+        return nil
+    }
+
+    /// P0-4: Strict Positive Character Allowlist for Pure Simplified Chinese BrightFace + exact single 您好 / single 谢谢.
     public static func validateBrightFaceChinese(_ text: String) throws {
-        guard let norm = LioStrictPIIScanner.normalizedVariants(for: text).first, !norm.isEmpty else {
+        // Use canonical NFC (NOT NFKC) so genuine fullwidth Chinese punctuation (，：！) stays intact
+        // while zero-width chars, Cf, fullwidth Latin, Arabic, Greek, Cyrillic, and accented Latin are rejected.
+        let nfc = text.precomposedStringWithCanonicalMapping
+        guard !nfc.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw LioWalletSurvivalPIIViolation.nonChineseBrightFace
         }
-        let hasHan = norm.unicodeScalars.contains { (0x4E00...0x9FFF).contains($0.value) }
+        var hasHan = false
+        for scalar in nfc.unicodeScalars {
+            let v = scalar.value
+            if (0x4E00...0x9FFF).contains(v) {
+                hasHan = true
+            } else if (0x30...0x39).contains(v) || brightFaceAllowedPunctuation.contains(v) {
+                continue
+            } else {
+                throw LioWalletSurvivalPIIViolation.nonChineseBrightFace
+            }
+        }
         guard hasHan else {
             throw LioWalletSurvivalPIIViolation.nonChineseBrightFace
         }
-        let hasDisallowedScript = norm.unicodeScalars.contains { scalar in
-            let v = scalar.value
-            return (0x41...0x5A).contains(v)
-                || (0x61...0x7A).contains(v)
-                || (0x3040...0x30FF).contains(v)
-                || (0xAC00...0xD7AF).contains(v)
-                || (0x0400...0x052F).contains(v)
-        }
-        guard !hasDisallowedScript else {
-            throw LioWalletSurvivalPIIViolation.nonChineseBrightFace
-        }
-        let greetingCount = norm.components(separatedBy: "您好").count - 1
-        let thanksCount = norm.components(separatedBy: "谢谢").count - 1
+        let greetingCount = nfc.components(separatedBy: "您好").count - 1
+        let thanksCount = nfc.components(separatedBy: "谢谢").count - 1
         guard greetingCount == 1 && thanksCount == 1 else {
             throw LioWalletSurvivalPIIViolation.invalidBrightFaceAck
         }
@@ -449,11 +593,18 @@ public struct LioWalletCardField: Equatable, Hashable, Identifiable, Sendable {
 
 public struct LioWalletHotline: Equatable, Hashable, Identifiable, Sendable {
     public let id: String
+    public let category: LioWalletHotlineCategory
     public let number: String
     public let label: String
 
-    public init(id: String, number: String, label: String) {
+    public init(
+        id: String,
+        category: LioWalletHotlineCategory = .emergencyDispatch,
+        number: String,
+        label: String
+    ) {
         self.id = id
+        self.category = category
         self.number = number
         self.label = label
     }
@@ -503,6 +654,14 @@ public struct LioWalletSurvivalCard: Identifiable, Equatable, Hashable, Sendable
 
     public var isUnsignedOfflineFallback: Bool {
         signedPKPassData?.isEmpty != false
+    }
+
+    public var emergencyDispatchHotlines: [LioWalletHotline] {
+        officialHotlines.filter { $0.category == .emergencyDispatch }
+    }
+
+    public var immigrationAndConsularHotlines: [LioWalletHotline] {
+        officialHotlines.filter { $0.category == .immigrationAndConsular }
     }
 }
 
@@ -584,99 +743,66 @@ public enum LioWalletSurvivalCopy {
     public static func cardTitle(_ kind: LioWalletSurvivalCardKind, _ language: LioLanguage) -> String {
         switch kind {
         case .arrivalTransit:
-            language.pick(
-                en: "Arrival & 240h Transit",
-                zh: "抵华口岸与 240 小时过境",
-                fr: "Arrivée & Transit 240 h",
-                ja: "入国・240時間トランジット",
-                ru: "Прилёт и транзит 240 ч",
-                es: "Llegada y tránsito 240 h",
-                ko: "입국 및 240시간 환승",
-                de: "Ankunft & 240-Std.-Transit"
-            )
+            language.pick(en: "Arrival & 240h Transit", zh: "抵华口岸与 240 小时过境", fr: "Arrivée & Transit 240 h", ja: "入国・240時間トランジット", ru: "Прилёт и транзит 240 ч", es: "Llegada y tránsito 240 h", ko: "입국 및 240시간 환승", de: "Ankunft & 240-Std.-Transit")
         case .hotelTaxi:
-            language.pick(
-                en: "Hotel Taxi Address",
-                zh: "酒店纯中文出租车地址卡",
-                fr: "Adresse hôtel taxi",
-                ja: "ホテル中国語タクシーカード",
-                ru: "Адрес отеля для такси",
-                es: "Dirección de hotel para taxi",
-                ko: "호텔 중국어 택시 주소",
-                de: "Hotel-Taxi-Adresse"
-            )
+            language.pick(en: "Hotel Taxi Address", zh: "酒店纯中文出租车地址卡", fr: "Adresse hôtel taxi", ja: "ホテル中国語タクシーカード", ru: "Адрес отеля для такси", es: "Dirección de hotel para taxi", ko: "호텔 중국어 택시 주소", de: "Hotel-Taxi-Adresse")
         case .dietaryAllergy:
-            language.pick(
-                en: "Allergy & Dietary Alert",
-                zh: "饮食过敏与忌口警戒卡",
-                fr: "Alerte allergie & régime",
-                ja: "アレルギー・食事制限カード",
-                ru: "Аллергии и питание",
-                es: "Alerta de alergias y dieta",
-                ko: "알레르기·식단 주의 카드",
-                de: "Allergie- & Ernährungskarte"
-            )
+            language.pick(en: "Allergy & Dietary Alert", zh: "饮食过敏与忌口警戒卡", fr: "Alerte allergie & régime", ja: "アレルギー・食事制限カード", ru: "Аллергии и питание", es: "Alerta de alergias y dieta", ko: "알레르기·식단 주의 카드", de: "Allergie- & Ernährungskarte")
         case .emergencySOS:
-            language.pick(
-                en: "Emergency & Consulate",
-                zh: "紧急电话与使领馆联络",
-                fr: "Urgences & Consulat",
-                ja: "緊急連絡・大使館",
-                ru: "Экстренные службы и посольство",
-                es: "Emergencias y consulado",
-                ko: "긴급전화 및 대사관",
-                de: "Notruf & Konsulat"
-            )
+            language.pick(en: "Emergency & Consulate", zh: "紧急救助与出入境联络", fr: "Urgences & Consulat", ja: "緊急通報・領事連絡", ru: "Экстренные службы и посольство", es: "Emergencias y consulado", ko: "긴급신고 및 출입국·대사관", de: "Notruf & Konsulat")
         }
     }
 
     public static func cardSubtitle(_ kind: LioWalletSurvivalCardKind, _ language: LioLanguage) -> String {
         switch kind {
         case .arrivalTransit:
-            language.pick(
-                en: "Airport express rail & 240h transit guidance",
-                zh: "机场快轨接驳与 240 小时过境要点",
-                fr: "Express aéroport et repères transit 240 h",
-                ja: "空港アクセスと240時間乗継ガイド",
-                ru: "Аэроэкспресс и памятка транзита 240 ч",
-                es: "Tren aeropuerto y guía de tránsito 240 h",
-                ko: "공항철도 안내 및 240시간 환승 가이드",
-                de: "Flughafenexpress & 240-Std.-Transithinweise"
-            )
+            language.pick(en: "Airport express rail & 240h transit guidance", zh: "机场快轨接驳与 240 小时过境要点", fr: "Express aéroport et repères transit 240 h", ja: "空港アクセスと240時間乗継ガイド", ru: "Аэроэкспресс и памятка транзита 240 ч", es: "Tren aeropuerto y guía de tránsito 240 h", ko: "공항철도 안내 및 240시간 환승 가이드", de: "Flughafenexpress & 240-Std.-Transithinweise")
         case .hotelTaxi:
-            language.pick(
-                en: "Pure Chinese driver card — public address only",
-                zh: "纯简体中文给司机看，仅含公开地址",
-                fr: "Carte chauffeur en chinois — adresse publique seule",
-                ja: "運転手向け純中国語カード・公開住所のみ",
-                ru: "Карточка для водителя — только открытый адрес",
-                es: "Tarjeta para taxista — solo dirección pública",
-                ko: "기사님 제시용 순수 중국어 카드 · 공개 주소만",
-                de: "Chinesische Fahrerkarte — nur öffentliche Adresse"
-            )
+            language.pick(en: "Pure Chinese driver card — public address only", zh: "纯简体中文给司机看，仅含公开地址", fr: "Carte chauffeur en chinois — adresse publique seule", ja: "運転手向け純中国語カード・公開住所のみ", ru: "Карточка для водителя — только открытый адрес", es: "Tarjeta para taxista — solo dirección pública", ko: "기사님 제시용 순수 중국어 카드 · 공개 주소만", de: "Chinesische Fahrerkarte — nur öffentliche Adresse")
         case .dietaryAllergy:
-            language.pick(
-                en: "Show restaurant staff — includes cross-contamination notice",
-                zh: "餐厅点餐纯中文出示，含后厨交叉污染免责提示",
-                fr: "À montrer au serveur — avis contamination croisée inclus",
-                ja: "店員提示用・厨房内交差汚染の免責案内付き",
-                ru: "Покажите персоналу — есть предупреждение о перекрёстном контакте",
-                es: "Muestra al personal — incluye aviso de contaminación cruzada",
-                ko: "식당 직원 제시용 · 주방 교차오염 면책 안내 포함",
-                de: "Dem Personal zeigen — inkl. Kreuzkontaminationshinweis"
-            )
+            language.pick(en: "Show restaurant staff — includes cross-contamination notice", zh: "餐厅点餐纯中文出示，含后厨交叉污染免责提示", fr: "À montrer au serveur — avis contamination croisée inclus", ja: "店員提示用・厨房内交差汚染の免責案内付き", ru: "Покажите персоналу — есть предупреждение о перекрёстном контакте", es: "Muestra al personal — incluye aviso de contaminación cruzada", ko: "식당 직원 제시용 · 주방 교차오염 면책 안내 포함", de: "Dem Personal zeigen — inkl. Kreuzkontaminationshinweis")
         case .emergencySOS:
-            language.pick(
-                en: "110 Police · 120 Ambulance · 12367 NIA · Embassy",
-                zh: "110 报警 · 120 急救 · 12367 移民局 · 使领馆",
-                fr: "110 Police · 120 Secours · 12367 NIA · Ambassade",
-                ja: "110 警察 · 120 救急 · 12367 移民局 · 大使館",
-                ru: "110 Полиция · 120 Скорая · 12367 NIA · Посольство",
-                es: "110 Policía · 120 Ambulancia · 12367 NIA · Embajada",
-                ko: "110 경찰 · 120 구급 · 12367 이민국 · 대사관",
-                de: "110 Polizei · 120 Notarzt · 12367 NIA · Botschaft"
-            )
+            language.pick(en: "Life emergencies (110/120/119/122) separated from 12367 & Embassy", zh: "紧急救助（110/120/119/122）与出入境咨询（12367/使馆）分区展示", fr: "Urgences vitales (110/120/119/122) séparées du 12367 et de l'ambassade", ja: "緊急通報（110/120/119/122）と出入国相談（12367・大使館）を分離表示", ru: "Экстренные службы (110/120/119/122) отдельно от 12367 и посольства", es: "Emergencias (110/120/119/122) separadas de 12367 y embajada", ko: "긴급신고(110/120/119/122)와 출입국 상담(12367·대사관) 분리 표시", de: "Notrufe (110/120/119/122) getrennt von 12367 & Botschaft")
         }
+    }
+
+    public static func emergencyDispatchSectionTitle(_ language: LioLanguage) -> String {
+        language.pick(
+            en: "Immediate Life & Safety Dispatch",
+            zh: "生命与人身安全紧急调度（立刻拨打）",
+            fr: "Urgences vitales et sécurité",
+            ja: "緊急出動（生命・安全）",
+            ru: "Экстренный вызов служб",
+            es: "Emergencias inmediatas",
+            ko: "긴급 출동 신고 (생명·안전)",
+            de: "Akute Notrufe (Sofort-Einsatz)"
+        )
+    }
+
+    public static func immigrationSectionTitle(_ language: LioLanguage) -> String {
+        language.pick(
+            en: "Immigration Policy & Consular Support (Non-SOS)",
+            zh: "出入境政策咨询与使领馆（非急救调度）",
+            fr: "Information immigration & consulat (hors urgence)",
+            ja: "出入国相談・領事窓口（非緊急）",
+            ru: "Миграционная справка и посольство (не SOS)",
+            es: "Consultas de inmigración y consulado (no SOS)",
+            ko: "출입국 정책 상담 및 대사관 (비긴급)",
+            de: "Einreiseberatung & Konsulat (kein Notruf)"
+        )
+    }
+
+    public static func emergencyBoundaryDisclaimer(_ language: LioLanguage) -> String {
+        language.pick(
+            en: "Boundary notice: Call 110 (Police), 120 (Ambulance), 119 (Fire), or 122 (Traffic) for immediate emergencies. 12367 is ONLY the NIA immigration policy hotline and does NOT dispatch police or ambulances.",
+            zh: "急救边界提示：110（报警）、120（急救）、119（火警）、122（交通事故）用于紧急调度；12367 仅为国家移民管理局出入境政策咨询热线，不调度警车或救护车。",
+            fr: "Avertissement : appelez le 110, 120, 119 ou 122 pour les urgences vitales. Le 12367 est uniquement la ligne d'information immigration NIA et ne déclenche ni police ni ambulance.",
+            ja: "区分案内：生命・安全の緊急時は110・120・119・122へ通報してください。12367は国家移民管理局の出入国相談窓口であり、警察や救急車の手配は行いません。",
+            ru: "Разграничение: при угрозе жизни звоните 110, 120, 119 или 122. 12367 — только справочная линия миграционной службы NIA, не вызов полиции или скорой.",
+            es: "Aviso: llama al 110, 120, 119 o 122 ante emergencias inmediatas. El 12367 es solo consulta de inmigración NIA y no despacha policía ni ambulancias.",
+            ko: "구분 안내: 긴급 출동은 110·120·119·122로 신고하세요. 12367은 국가이민관리국 출입국 상담 번호이며 경찰이나 구급차를 출동시키지 않습니다.",
+            de: "Notruf-Hinweis: Wähle 110, 120, 119 oder 122 für akute Notfälle. 12367 ist nur die NIA-Einreiseberatung und entsendet weder Polizei noch Rettung."
+        )
     }
 
     public static func kitchenCrossContaminationDisclaimer(_ language: LioLanguage) -> String {
@@ -705,69 +831,56 @@ public enum LioWalletSurvivalCopy {
         )
     }
 
+    public static func fieldLabelPort(_ language: LioLanguage) -> String {
+        language.pick(en: "Arrival Port", zh: "入境口岸", fr: "Port d'arrivée", ja: "到着空港", ru: "Аэропорт прилёта", es: "Puerto de llegada", ko: "도착 공항", de: "Ankunftsflughafen")
+    }
+
+    public static func fieldLabelExpress(_ language: LioLanguage) -> String {
+        language.pick(en: "City Express", zh: "进城快轨", fr: "Train express", ja: "市内アクセス", ru: "Аэроэкспресс", es: "Tren al centro", ko: "공항철도", de: "Flughafenexpress")
+    }
+
+    public static func fieldLabelTransitPolicy(_ language: LioLanguage) -> String {
+        language.pick(en: "Transit Policy", zh: "过境政策", fr: "Politique de transit", ja: "トランジット規定", ru: "Правила транзита", es: "Política de tránsito", ko: "환승 정책", de: "Transitregelung")
+    }
+
+    public static func fieldLabelOfficialPortal(_ language: LioLanguage) -> String {
+        language.pick(en: "Official Portal", zh: "官方入口", fr: "Portail officiel", ja: "公式サイト", ru: "Официальный портал", es: "Portal oficial", ko: "공식 포털", de: "Offizielles Portal")
+    }
+
+    public static func fieldLabelDietaryAlert(_ language: LioLanguage) -> String {
+        language.pick(en: "Dietary Restrictions", zh: "饮食禁忌", fr: "Restrictions alimentaires", ja: "食事制限", ru: "Ограничения в питании", es: "Restricciones dietéticas", ko: "식단 제한", de: "Ernährungshinweise")
+    }
+
+    public static func fieldLabelSafetyNotice(_ language: LioLanguage) -> String {
+        language.pick(en: "Safety Notice", zh: "安全提示", fr: "Avis de sécurité", ja: "安全上の注意", ru: "Предупреждение", es: "Aviso de seguridad", ko: "안전 안내", de: "Sicherheitshinweis")
+    }
+
+    public static func fieldLabelEmergencyDispatch(_ language: LioLanguage) -> String {
+        language.pick(en: "Emergency Dispatch", zh: "紧急救援调度", fr: "Numéros d'urgence", ja: "緊急通報", ru: "Экстренные номера", es: "Emergencias", ko: "긴급 신고", de: "Notrufnummern")
+    }
+
+    public static func fieldLabelEmbassyAddress(_ language: LioLanguage) -> String {
+        language.pick(en: "Embassy Address (ZH)", zh: "使馆中文地址", fr: "Adresse ambassade (ZH)", ja: "大使館住所（中国語）", ru: "Адрес посольства (кит.)", es: "Dirección embajada (ZH)", ko: "대사관 주소 (중국어)", de: "Botschaftsadresse (ZH)")
+    }
+
     public static func showBrightFaceButton(_ language: LioLanguage) -> String {
-        language.pick(
-            en: "Show BrightFace (Offline)",
-            zh: "亮屏出示中文卡（断网可用）",
-            fr: "Afficher carte chinois (hors ligne)",
-            ja: "中国語カードを全画面表示",
-            ru: "Показать карточку (офлайн)",
-            es: "Mostrar tarjeta en chino",
-            ko: "중국어 카드 크게 보기",
-            de: "Chinesische Karte zeigen (offline)"
-        )
+        language.pick(en: "Show BrightFace (Offline)", zh: "亮屏出示中文卡（断网可用）", fr: "Afficher carte chinois (hors ligne)", ja: "中国語カードを全画面表示", ru: "Показать карточку (офлайн)", es: "Mostrar tarjeta en chino", ko: "중국어 카드 크게 보기", de: "Chinesische Karte zeigen (offline)")
     }
 
     public static func addToWalletButton(_ language: LioLanguage) -> String {
-        language.pick(
-            en: "Add to Apple Wallet",
-            zh: "添加到 Apple 钱包",
-            fr: "Ajouter à Apple Cartes",
-            ja: "Apple ウォレットに追加",
-            ru: "Добавить в Apple Wallet",
-            es: "Añadir a Apple Wallet",
-            ko: "Apple 지갑에 추가",
-            de: "Zu Apple Wallet hinzufügen"
-        )
+        language.pick(en: "Add to Apple Wallet", zh: "添加到 Apple 钱包", fr: "Ajouter à Apple Cartes", ja: "Apple ウォレットに追加", ru: "Добавить в Apple Wallet", es: "Añadir a Apple Wallet", ko: "Apple 지갑에 추가", de: "Zu Apple Wallet hinzufügen")
     }
 
     public static func offlineFallbackNotice(_ language: LioLanguage) -> String {
-        language.pick(
-            en: "Offline preview mode: opened BrightFace show card directly (no network required).",
-            zh: "当前为离线预览模式：已直接打开纯中文亮屏出示卡（无需联网）。",
-            fr: "Mode aperçu hors ligne : carte chinois ouverte directement sans réseau.",
-            ja: "オフラインプレビュー：ネットワーク不要の中国語カードを直接開きました。",
-            ru: "Офлайн-предпросмотр: открыта карточка на китайском без подключения к сети.",
-            es: "Modo sin conexión: se abrió la tarjeta en chino directamente sin red.",
-            ko: "오프라인 미리보기: 인터넷 없이 중국어 제시 카드를 바로 열었습니다.",
-            de: "Offline-Vorschau: Chinesische Karte direkt ohne Internet geöffnet."
-        )
+        language.pick(en: "Offline preview mode: opened BrightFace show card directly (no network required).", zh: "当前为离线预览模式：已直接打开纯中文亮屏出示卡（无需联网）。", fr: "Mode aperçu hors ligne : carte chinois ouverte directement sans réseau.", ja: "オフラインプレビュー：ネットワーク不要の中国語カードを直接開きました。", ru: "Офлайн-предпросмотр: открыта карточка на китайском без подключения к сети.", es: "Modo sin conexión: se abrió la tarjeta en chino directamente sin red.", ko: "오프라인 미리보기: 인터넷 없이 중국어 제시 카드를 바로 열었습니다.", de: "Offline-Vorschau: Chinesische Karte direkt ohne Internet geöffnet.")
     }
 
     public static func closeButton(_ language: LioLanguage) -> String {
-        language.pick(
-            en: "Close",
-            zh: "关闭",
-            fr: "Fermer",
-            ja: "閉じる",
-            ru: "Закрыть",
-            es: "Cerrar",
-            ko: "닫기",
-            de: "Schließen"
-        )
+        language.pick(en: "Close", zh: "关闭", fr: "Fermer", ja: "閉じる", ru: "Закрыть", es: "Cerrar", ko: "닫기", de: "Schließen")
     }
 
     public static func showToLocalLabel(_ language: LioLanguage) -> String {
-        language.pick(
-            en: "Show this screen to local staff or driver",
-            zh: "请直接向司机或工作人员出示此屏幕",
-            fr: "Montrez cet écran au chauffeur ou au personnel",
-            ja: "運転手またはスタッフにこの画面を見せてください",
-            ru: "Покажите этот экран водителю или персоналу",
-            es: "Muestra esta pantalla al conductor o personal",
-            ko: "기사님 또는 직원에게 이 화면을 보여주세요",
-            de: "Zeige diesen Bildschirm dem Fahrer oder Personal"
-        )
+        language.pick(en: "Show this screen to local staff or driver", zh: "请直接向司机或工作人员出示此屏幕", fr: "Montrez cet écran au chauffeur ou au personnel", ja: "運転手またはスタッフにこの画面を見せてください", ru: "Покажите этот экран водителю или персоналу", es: "Muestra esta pantalla al conductor o personal", ko: "기사님 또는 직원에게 이 화면을 보여주세요", de: "Zeige diesen Bildschirm dem Fahrer oder Personal")
     }
 }
 
@@ -800,6 +913,11 @@ public enum LioWalletSurvivalKitBuilder {
         return kit
     }
 
+    private static func orderedUnique<T: Hashable>(_ items: [T]) -> [T] {
+        var seen = Set<T>()
+        return items.filter { seen.insert($0).inserted }
+    }
+
     private static func buildArrivalCard(
         input: LioWalletSurvivalKitInput,
         language: LioLanguage
@@ -816,9 +934,23 @@ public enum LioWalletSurvivalKitBuilder {
         }
         let brightFace = "师傅您好，请送我到\(termZH)，地址：\(addrZH)。谢谢！"
         let express = language == .chinese ? hub.expressZH : hub.expressEN
-        let policy = hub.isMainlandCN && input.transit240hEligible
-            ? "240h · 65 ports / 24 provinces"
-            : (hub.isMainlandCN ? "Standard port entry" : "HK SAR entry rules")
+        let policy: String
+        if hub.isMainlandCN && input.transit240hEligible {
+            policy = language.pick(
+                en: "240h transit · 65 ports / 24 provinces",
+                zh: "240 小时过境免签 · 24 省 65 口岸",
+                fr: "Transit 240 h · 65 ports / 24 provinces",
+                ja: "240時間乗継免除・24省65口岸",
+                ru: "Транзит 240 ч · 65 портов / 24 провинции",
+                es: "Tránsito 240 h · 65 puertos / 24 provincias",
+                ko: "240시간 환승 · 24성 65개 출입국항",
+                de: "240-Std.-Transit · 65 Häfen / 24 Provinzen"
+            )
+        } else if hub.isMainlandCN {
+            policy = language.pick(en: "Standard port entry", zh: "常规口岸入境", fr: "Entrée standard", ja: "通常入国", ru: "Стандартный въезд", es: "Entrada estándar", ko: "일반 입국", de: "Reguläre Einreise")
+        } else {
+            policy = language.pick(en: "Hong Kong SAR entry rules", zh: "香港特别行政区独立入境政策", fr: "Règles d'entrée RASHK", ja: "香港特別行政区の入国規定", ru: "Правила въезда САР Гонконг", es: "Normas de entrada RAE Hong Kong", ko: "홍콩 특별행정구 입국 규정", de: "Einreiseregeln SVR Hongkong")
+        }
 
         return LioWalletSurvivalCard(
             id: "g2c-wallet-arrival-\(code.lowercased())-\(terminal.lowercased())",
@@ -828,14 +960,14 @@ public enum LioWalletSurvivalKitBuilder {
             badge: "\(code) · \(terminal)",
             brightFaceZH: brightFace,
             primaryFields: [
-                .init(id: "hub", label: "PORT", value: "\(hub.nameZH) (\(code) \(terminal))"),
+                .init(id: "hub", label: LioWalletSurvivalCopy.fieldLabelPort(language), value: "\(hub.nameZH) (\(code) \(terminal))"),
             ],
             secondaryFields: [
-                .init(id: "express", label: "EXPRESS", value: express),
-                .init(id: "policy", label: "TRANSIT", value: policy),
+                .init(id: "express", label: LioWalletSurvivalCopy.fieldLabelExpress(language), value: express),
+                .init(id: "policy", label: LioWalletSurvivalCopy.fieldLabelTransitPolicy(language), value: policy),
             ],
             backFields: [
-                .init(id: "nia", label: "OFFICIAL", value: hub.officialURL),
+                .init(id: "nia", label: LioWalletSurvivalCopy.fieldLabelOfficialPortal(language), value: hub.officialURL),
             ],
             disclaimerText: LioWalletSurvivalCopy.borderAuthorityDisclaimer(language),
             signedPKPassData: input.signedPassDataByKind[.arrivalTransit]
@@ -877,7 +1009,7 @@ public enum LioWalletSurvivalKitBuilder {
                 .init(id: "address", label: "酒店地址（不含房号）", value: address),
             ],
             backFields: [
-                .init(id: "privacy", label: "ZERO-PII", value: LioWalletSurvivalCopy.lockScreenBanner(language)),
+                .init(id: "privacy", label: LioWalletSurvivalCopy.fieldLabelSafetyNotice(language), value: LioWalletSurvivalCopy.lockScreenBanner(language)),
             ],
             disclaimerText: nil,
             signedPKPassData: input.signedPassDataByKind[.hotelTaxi]
@@ -888,18 +1020,20 @@ public enum LioWalletSurvivalKitBuilder {
         input: LioWalletSurvivalKitInput,
         language: LioLanguage
     ) throws -> LioWalletSurvivalCard {
-        guard !input.allergens.isEmpty || !input.dietaryRules.isEmpty else {
+        let uniqueAllergens = orderedUnique(input.allergens)
+        let uniqueRules = orderedUnique(input.dietaryRules)
+        guard !uniqueAllergens.isEmpty || !uniqueRules.isEmpty else {
             throw LioWalletSurvivalPIIViolation.emptyRequiredField
         }
         var zhParts: [String] = ["您好，点餐前请帮我们确认饮食要求："]
         var localizedTags: [String] = []
 
-        if !input.allergens.isEmpty {
-            let zhList = input.allergens.map(\.chineseLabel).joined(separator: "、")
+        if !uniqueAllergens.isEmpty {
+            let zhList = uniqueAllergens.map(\.chineseLabel).joined(separator: "、")
             zhParts.append(immutableAllergyPrefix + zhList + immutableAllergySuffix)
-            localizedTags.append(contentsOf: input.allergens.map { $0.localizedLabel(language) })
+            localizedTags.append(contentsOf: uniqueAllergens.map { $0.localizedLabel(language) })
         }
-        for rule in input.dietaryRules {
+        for rule in uniqueRules {
             zhParts.append(rule.staffSentenceZH)
             localizedTags.append(rule.localizedLabel(language))
         }
@@ -917,13 +1051,13 @@ public enum LioWalletSurvivalKitBuilder {
             badge: "120 SOS",
             brightFaceZH: brightFace,
             primaryFields: [
-                .init(id: "summary", label: "ALERT", value: localizedTags.joined(separator: " · ")),
+                .init(id: "summary", label: LioWalletSurvivalCopy.fieldLabelDietaryAlert(language), value: localizedTags.joined(separator: " · ")),
             ],
             secondaryFields: [
                 .init(id: "zh", label: "请给工作人员看", value: brightFace),
             ],
             backFields: [
-                .init(id: "disclaimer", label: "DISCLAIMER", value: LioWalletSurvivalCopy.kitchenCrossContaminationDisclaimer(language)),
+                .init(id: "disclaimer", label: LioWalletSurvivalCopy.fieldLabelSafetyNotice(language), value: LioWalletSurvivalCopy.kitchenCrossContaminationDisclaimer(language)),
             ],
             disclaimerText: LioWalletSurvivalCopy.kitchenCrossContaminationDisclaimer(language),
             signedPKPassData: input.signedPassDataByKind[.dietaryAllergy]
@@ -938,14 +1072,20 @@ public enum LioWalletSurvivalKitBuilder {
         guard let embassy = LioWalletVerifiedEmbassy.verifiedCatalog[code] else {
             throw LioWalletSurvivalPIIViolation.invalidConfiguration
         }
-        let brightFace = "您好，我需要紧急协助。请帮我拨打报警电话110、医疗急救120或国家移民局热线12367，并联系\(embassy.nameZH)（地址：\(embassy.addressZH)）。谢谢！"
+        // P0-3: Life-emergency BrightFace script ONLY uses 110 / 120 + Embassy (NEVER mixes 12367!).
+        let brightFace = "您好，我遇到紧急情况，需要立即救助。请帮我拨打报警电话110或医疗急救120，并协助联系\(embassy.nameZH)（地址：\(embassy.addressZH)）。谢谢！"
+        let embassyDisplay = language == .chinese ? embassy.nameZH : embassy.nameEN
+
         let hotlines: [LioWalletHotline] = [
-            .init(id: "police", number: "110", label: language.pick(en: "Police", zh: "报警", fr: "Police", ja: "警察", ru: "Полиция", es: "Policía", ko: "경찰", de: "Polizei")),
-            .init(id: "ambulance", number: "120", label: language.pick(en: "Ambulance", zh: "医疗急救", fr: "Ambulance", ja: "救急", ru: "Скорая", es: "Ambulancia", ko: "구급", de: "Notarzt")),
-            .init(id: "fire", number: "119", label: language.pick(en: "Fire", zh: "火警", fr: "Pompiers", ja: "消防", ru: "Пожарная", es: "Bomberos", ko: "소방", de: "Feuerwehr")),
-            .init(id: "nia", number: "12367", label: language.pick(en: "Immigration (NIA 24/7)", zh: "移民局热线", fr: "Immigration NIA", ja: "移民局ホットライン", ru: "Миграционная служба", es: "Inmigración NIA", ko: "이민국 핫라인", de: "Einwanderungsbehörde")),
-            .init(id: "consular", number: "12308", label: language.pick(en: "Consular Protection", zh: "领事保护", fr: "Protection consulaire", ja: "領事保護", ru: "Консульская помощь", es: "Protección consular", ko: "영사 보호", de: "Konsularschutz")),
-            .init(id: "embassy", number: embassy.switchboard, label: "\(embassy.nameEN) (\(embassy.countryCode))"),
+            // Partition A: Life & safety emergency dispatch ONLY
+            .init(id: "police", category: .emergencyDispatch, number: "110", label: language.pick(en: "Police Emergency", zh: "报警（公安）", fr: "Police", ja: "警察", ru: "Полиция", es: "Policía", ko: "경찰", de: "Polizei")),
+            .init(id: "ambulance", category: .emergencyDispatch, number: "120", label: language.pick(en: "Ambulance / Medical", zh: "医疗急救（救护车）", fr: "Ambulance", ja: "救急", ru: "Скорая помощь", es: "Ambulancia", ko: "구급차", de: "Notarzt / Rettung")),
+            .init(id: "fire", category: .emergencyDispatch, number: "119", label: language.pick(en: "Fire Rescue", zh: "火警（消防）", fr: "Pompiers", ja: "消防", ru: "Пожарная", es: "Bomberos", ko: "소방", de: "Feuerwehr")),
+            .init(id: "traffic", category: .emergencyDispatch, number: "122", label: language.pick(en: "Traffic Accident", zh: "道路交通事故报警", fr: "Accident de la route", ja: "交通事故", ru: "ДТП", es: "Accidente de tráfico", ko: "교통사고", de: "Verkehrsunfall")),
+            // Partition B: Non-emergency immigration policy & consular support ONLY
+            .init(id: "nia", category: .immigrationAndConsular, number: "12367", label: language.pick(en: "NIA Immigration Policy (Non-SOS)", zh: "国家移民局政策咨询（非急救）", fr: "Immigration NIA (hors urgence)", ja: "移民局相談窓口（非緊急）", ru: "Миграционная служба NIA (не SOS)", es: "Inmigración NIA (no SOS)", ko: "이민국 정책 상담 (비긴급)", de: "NIA-Einreiseberatung (kein Notruf)")),
+            .init(id: "consular", category: .immigrationAndConsular, number: "12308", label: language.pick(en: "MFA Consular Protection", zh: "外交部领事保护热线", fr: "Protection consulaire MFA", ja: "領事保護ホットライン", ru: "Консульская помощь МИД", es: "Protección consular MFA", ko: "외교부 영사 보호", de: "Konsularschutz MFA")),
+            .init(id: "embassy", category: .immigrationAndConsular, number: embassy.switchboard, label: "\(embassyDisplay) (\(embassy.countryCode))"),
         ]
 
         return LioWalletSurvivalCard(
@@ -953,18 +1093,18 @@ public enum LioWalletSurvivalKitBuilder {
             kind: .emergencySOS,
             title: LioWalletSurvivalCopy.cardTitle(.emergencySOS, language),
             subtitle: LioWalletSurvivalCopy.cardSubtitle(.emergencySOS, language),
-            badge: "110 · 120 · 12367",
+            badge: "110 · 120 · 119 · 122",
             brightFaceZH: brightFace,
             primaryFields: [
-                .init(id: "hotlines", label: "CHINA SOS", value: "110 · 120 · 119 · 12367 · 12308"),
+                .init(id: "hotlines", label: LioWalletSurvivalCopy.fieldLabelEmergencyDispatch(language), value: "110 · 120 · 119 · 122"),
             ],
             secondaryFields: [
-                .init(id: "embassy", label: embassy.countryCode, value: "\(embassy.nameEN) · \(embassy.switchboard)"),
+                .init(id: "embassy", label: embassy.countryCode, value: "\(embassyDisplay) · \(embassy.switchboard)"),
             ],
             backFields: [
-                .init(id: "embassy_addr", label: "ADDRESS (ZH)", value: embassy.addressZH),
+                .init(id: "embassy_addr", label: LioWalletSurvivalCopy.fieldLabelEmbassyAddress(language), value: embassy.addressZH),
             ],
-            disclaimerText: nil,
+            disclaimerText: LioWalletSurvivalCopy.emergencyBoundaryDisclaimer(language),
             officialHotlines: hotlines,
             signedPKPassData: input.signedPassDataByKind[.emergencySOS]
         )

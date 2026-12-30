@@ -1,12 +1,13 @@
 // Build 113-B (#2969): Login-free interactive trip share H5 engine (`go2china.space/t/{short_id}`).
 // Pure zero-dependency TypeScript (compatible with Node native type-stripping and Astro SSR).
 // Features:
-//   1. Strict positive-allowlist + NFKC/zero-width zero-PII firewall (mirrors backend/cj_api/trip_share.py).
-//   2. Login-free interactive calendar view (UTC ISO date arithmetic + day/period grouping).
+//   1. Unified NFKC + Default_Ignorable/CGJ/VS strip + Cyrillic/Greek homoglyph fold + compact zero-PII firewall
+//      with strict snake_case key-boundary matching (zero false positives on hotel_name/panel_id/company/span_days).
+//   2. Login-free interactive calendar view (UTC ISO date arithmetic, unique day_index check & sanitized votes).
 //   3. Offline schematic / aspect-projected interactive SVG map timeline (ZERO paid map APIs, ZERO fabricated GPS).
-//   4. One-click app clone deep link (`go2china://trip/clone?...`) + Universal Link fallback.
-//   5. Pure Simplified Chinese BrightFace stop driver card (single greeting + single thank-you verified).
-//   6. Full 8-language (+ Arabic web) UI copy with zero unsafe DOM sinks.
+//   4. One-click app clone deep link (`go2china://trip/clone?...`) + Universal Link fallback with `lang`/`day` parity.
+//   5. Positive-allowlist Pure Simplified Chinese BrightFace stop driver card (single greeting + single thank-you).
+//   6. Full 8-language (+ Arabic RTL web) UI copy with zero unsafe DOM sinks.
 
 export const H5_SHORT_ID_RE = /^[a-z0-9]{10,16}$/;
 export const H5_REF_TOKEN_RE = /^[a-f0-9]{8,32}$/;
@@ -25,41 +26,59 @@ export const SUPPORTED_WEB_LOCALES: readonly TripShareWebLocale[] = [
   'en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de', 'ar',
 ];
 
-const FORBIDDEN_H5_KEY_TOKENS: readonly string[] = [
-  'room', 'suite', 'floor_room', '房号', '房间号', '客房号', '套房号',
-  'pnr', 'booking_ref', 'booking_code', 'booking_no', 'booking_number',
-  'confirmation_code', 'confirmation_no', 'reservation_no', 'record_locator',
-  'eticket', 'ticket_no', 'flight_booking', 'order_id', 'order_no', '订单号', '预订号', '确认码',
-  'passport', 'id_card', 'national_id', 'resident_id', 'ssn', 'iban', '护照', '身份证',
-  'phone', 'mobile', 'tel', 'whatsapp', 'wechat', 'wxid', '手机', '电话', '微信',
-  'email', 'mail', '邮箱',
-  'allerg', 'dietary', 'halal', 'kosher', 'vegan', 'vegetarian', 'gluten', 'celiac', 'lactose',
-  'medical', 'medication', 'medicine', 'health', 'diagnosis', 'insulin', 'pregnant', 'asthma', 'diabetes',
+// P0-1: Strict token-boundary ASCII forbidden key regex (aligned with backend pii_guard.py).
+// Never false-positives on `hotel_name`, `hotel_address_zh`, `panel_id`, `company`, `span_days`.
+const FORBIDDEN_H5_ASCII_KEY_RE = /(?:^|[_. \t-])(?:passport(?:_(?:no|number|id))?|travel_document_no|id_card|id_number|national_id|resident_id|ssn|iban|phone(?:_number)?|mobile(?:_number)?|tel(?:ephone)?|whatsapp|wechat|wxid|email(?:_address)?|mail|room(?:_(?:no|number))?|rm|suite|floor_room|guest_name|traveler_name|traveller_name|passenger_name|companion_name|holder_name|full_name|first_name|last_name|surname|given_name|pnr|booking_(?:ref|code|no|number)|confirmation_(?:code|no|number)|reservation_(?:code|no|number)|record_locator|eticket|ticket_no|flight_booking|order_(?:id|no|number)|allerg(?:y|ic|ies|en)|dietary|halal|kosher|vegan|vegetarian|gluten|celiac|lactose|medical|medication|medicine|health|diagnosis|insulin|pregnant|asthma|diabetes|memory|memories|private_note|personal_note|dob|date_of_birth|birth_(?:date|day|year|month)|birthday|card_number|primary_account_number|credit_card|debit_card|pan|cvv2?|cvc2?|security_code|bank_account|amount_paid|price_paid)(?:$|[_. \t-])/i;
+
+const FORBIDDEN_H5_CJK_KEY_TOKENS: readonly string[] = [
+  '房号', '房间号', '客房号', '套房号',
+  '订单号', '订单编号', '预订号', '预订确认号', '确认码',
+  '护照', '身份证', '手机', '电话', '微信', '邮箱',
   '过敏', '病史', '用药', '忌口', '清真', '乳糖', '哮喘', '糖尿病', '麸质',
-  'memory', 'memories', 'private_note', 'personal_note', 'guest_name', 'traveler_name', 'traveller_name',
-  'passenger_name', 'companion_name', 'full_name', 'first_name', 'last_name', 'surname', 'given_name',
-  '入住人', '姓名', 'dob', 'birth',
-  'card_number', 'pan', 'cvv', 'cvc', 'bank_account', 'amount_paid', 'price_paid',
+  '入住人', '姓名',
 ];
 
-const EMAIL_RE = /[^\s@<>"'(),;:]+@[^\s@<>"'(),;:]+\.[A-Za-z]{2,}/;
+const HOMOGLYPH_MAP: Readonly<Record<string, string>> = {
+  // Cyrillic -> Latin
+  '\u0410': 'A', '\u0412': 'B', '\u0421': 'C', '\u0415': 'E', '\u041D': 'H',
+  '\u0406': 'I', '\u0408': 'J', '\u041A': 'K', '\u041C': 'M', '\u041E': 'O',
+  '\u0420': 'P', '\u0405': 'S', '\u0422': 'T', '\u0425': 'X', '\u0423': 'Y',
+  '\u0430': 'a', '\u0441': 'c', '\u0435': 'e', '\u0456': 'i', '\u0458': 'j',
+  '\u043A': 'k', '\u043C': 'm', '\u043E': 'o', '\u0440': 'p', '\u0455': 's',
+  '\u0442': 't', '\u0445': 'x', '\u0443': 'y',
+  // Greek -> Latin
+  '\u0391': 'A', '\u0392': 'B', '\u0395': 'E', '\u0396': 'Z', '\u0397': 'H',
+  '\u0399': 'I', '\u039A': 'K', '\u039C': 'M', '\u039D': 'N', '\u039F': 'O',
+  '\u03A1': 'P', '\u03A4': 'T', '\u03A5': 'Y', '\u03A7': 'X',
+  '\u03B1': 'a', '\u03B5': 'e', '\u03B9': 'i', '\u03BA': 'k', '\u03BD': 'v',
+  '\u03BF': 'o', '\u03C1': 'p', '\u03C4': 't', '\u03C5': 'u', '\u03C7': 'x',
+};
+
+const IGNORABLE_STRIP_RE = /[\p{Cf}\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180F\u200B-\u200F\u202A-\u202E\u2060-\u206F\u3164\uFE00-\uFE0F\uFEFF\uFFA0\uFFF0-\uFFF8\u{E0000}-\u{E0FFF}]/gu;
+
+const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const CN_ID_RE = /(?<![0-9])[1-8][0-9]{5}(?:19|20)[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[0-9]{3}[0-9Xx](?![0-9A-Za-z])/;
-const CN_MOBILE_RE = /(?<!\d)(?:\+?86[\s-]?)?1[3-9]\d(?:[\s-]?\d{4}){2}(?!\d)/;
-const INTL_PHONE_RE = /(?<!\w)(?:\+|00)\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){1,4}(?!\w)/;
-const INTL_COMPACT_PHONE_RE = /(?<!\w)(?:\+|00)[1-9]\d{7,14}(?!\w)/;
-const US_PHONE_RE = /(?<!\d)(?:\(\d{3}\)|\d{3})[\s.-]\d{3}[\s.-]\d{4}(?!\d)/;
-const ROOM_RE = /(?:(?<![A-Za-z0-9])(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto|zimmer|wohnung)\b\.?\s*(?:no\.?|nr\.?|num(?:ber)?|#)?\s*[:=#：-]?\s*[A-Z]?-?\d{1,5}(?:-\d{1,4})?[A-Z]?(?![A-Za-z0-9])|(?:房号|房间号|客房号|套房号|房间|客房|客室番号?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*(?:为|是|no\.?|nr\.?|#|号(?:码)?|番号|번호)?\s*[:=#：-]?\s*[A-Z]?-?\d{1,5}[A-Z]?|(?<![0-9A-Za-z])(?:[A-Z]?\d{1,3})\s*(?:(?:楼|层)\s*[-#]?\s*\d{2,5}|F(?:\s+|[-#])\d{2,5})[A-Z]?(?:\s*(?:室|房|号房|号室))?(?![0-9A-Za-z])|(?<![0-9A-Za-z])\d{2,5}[A-Z]?\s*(?:号房|房|室|号室|호실?)(?![0-9A-Za-z])|(?<![A-Za-z0-9])#\s*\d{3,5}[A-Za-z]?(?![A-Za-z0-9]))/i;
-const PNR_RE = /(?:\b(?:pnr|record\s*locator|booking\s*(?:ref|code|no|number|#)|confirmation\s*(?:code|no|number|#)|reservation\s*(?:code|no|number|#)|order\s*(?:id|no|number|#)|e-?ticket)\b|订单号|预订号|确认码|预定号)\s*[:=#：-]?\s*[A-Za-z0-9-]{4,24}/i;
-const PASSPORT_RE = /(?<![A-Za-z0-9])(?:[EGDPKSW][0-9]{8}|[A-Za-z]{2}[0-9]{7}|(?:passport|护照(?:号|号码)?)\s*(?:no\.?|number|#)?\s*[:=#：-]?\s*[A-Za-z0-9]{6,12})(?![A-Za-z0-9])/i;
-const IBAN_RE = /\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b/;
+const CN_MOBILE_RE = /(?<!\d)(?:\+?86[\s.-]?)?1[3-9]\d(?:[\s.-]?\d{4}){2}(?!\d)/;
+const INTL_PHONE_RE = /(?:(?<!\+)\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){1,4}(?!\w)|(?<!\w)00\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){1,4}(?!\w))/;
+const INTL_COMPACT_PHONE_RE = /(?:(?<!\+)\+[1-9]\d{6,}|(?<!\w)00[1-9]\d{6,14}(?!\d))/;
+const US_PHONE_RE = /(?<!\d)(?:\(\d{3}\)\s*|\d{3}[\s.-])\d{3}[\s.-]\d{4}(?!\d)/;
+const ROOM_RE = /(?:(?<![A-Za-z0-9])(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto|zimmer|wohnung)(?:\b\.?\s*(?:no\b\.?|nr\b\.?|num(?:ber)?\b|#)?\s*[:=#：-]?\s*[A-Z]?-?\d{1,5}(?:-\d{1,4})?[A-Z]?|\d{1,5}(?:-\d{1,4})?[A-Z]?)(?![A-Za-z0-9])|(?<![0-9A-Za-z])\d{1,5}[A-Z]?\s*(?:room|rm|suite|ste|zimmer|chambre)\b|(?:房号|房间号|客房号|套房号|房间|客房|客室番号?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*(?:为|是|no\b\.?|nr\b\.?|#|号(?:码)?|番号|번호)?\s*[:=#：-]?\s*[A-Z]?-?\d{1,5}[A-Z]?|(?<![0-9A-Za-z])(?:[A-Z]?\d{1,3})\s*(?:(?:楼|层)\s*[-#]?\s*(?:[A-Z]?\d{1,5}[A-Z]?\s*(?:室|房|号房|号室)|\d{2,5}[A-Z]?)|F(?:\s+|[-#])[A-Z]?\d{1,5}[A-Z]?(?:\s*(?:室|房|号房|号室))?)(?![0-9A-Za-z])|(?<![0-9A-Za-z])\d{2,5}[A-Z]?\s*(?:号房|房|室|号室|호실?)(?![0-9A-Za-z])|(?<![A-Za-z0-9])#\s*\d{3,5}[A-Za-z]?(?![A-Za-z0-9]))/i;
+// Tightened PNR/Booking/Order regex: catches Booking/Order/Confirmation No., Booking #, PNR -, 订单编号, 预订确认号
+// without false-positiving on plain prose like "official booking code".
+const PNR_DIGIT_OR_SEP_RE = /(?:\b(?:pnr\b|record\s*locator\b|e-?ticket\b|(?:booking|confirmation|reservation|order)\b(?:\s*(?:ref\b|code\b|no\b\.?|nr\b\.?|number\b|id\b|#))?)|预订确认号|订单编号|订单号|预订编号|预订号|预定号|确认号|确认码)\s*(?:(?:[:=#：]|(?:\s*-\s+)|(?:\s+#\s*))\s*(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,24}|(?:\s+)(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,24})/i;
+const PNR_ALPHA_CODE_RE = /(?:\b(?:PNR\b|pnr\b|Pnr\b|(?:Booking|booking|Confirmation|confirmation|Reservation|reservation|Order|order)\b(?:\s*(?:Ref\b|ref\b|Code\b|code\b|No\b\.?|no\b\.?|#))?)|预订确认号|订单编号|订单号|确认码)\s*(?:(?:[:=#：]|(?:\s*-\s+)|(?:\s+#\s*))\s*[A-Z]{5,10}\b|(?:\s+)[A-Z]{6}\b)/;
+const PASSPORT_LABELED_RE = /(?:\b(?:passport|passeport|reisepass|passnummer|pasaporte)\b|护照(?:号|号码)?|パスポート|여권|паспорт)\s*(?:no\.?|nr\.?|number|#)?\s*[:=#：-]?\s*(?=[A-Za-z0-9]*\d)[A-Za-z0-9]{6,12}/i;
+const PASSPORT_UNLABELED_RE = /(?<![A-Za-z0-9])(?:[A-Z][0-9]{8}|[A-Z]{2}[0-9]{7}|(?=[A-Z0-9]*[G-Z])(?=(?:[A-Z0-9]*\d){4})[A-Z][A-Z0-9]{7,8})(?![A-Za-z0-9])/;
+const IBAN_RE = /(?<![A-Za-z0-9])[A-Z]{2}\d{2}(?=(?:[A-Z0-9]*\d){4})[A-Z0-9]{11,30}(?![A-Za-z0-9])/i;
 const CVV_RE = /(?:\b(?:cvv2?|cvc2?|security\s*code)|安全码)\s*[:=#：-]?\s*\d{3,4}\b/i;
-const GUEST_LABEL_RE = /\b(?:guest|passenger|traveler|traveller|holder|booked\s+by)\s*[:：=]\s*[A-Za-z\u4e00-\u9fff]{2,32}(?:\s+[A-Za-z]{2,32})?/i;
-const GUEST_ZH_OR_HONORIFIC_RE = /(?:(?:入住人|旅客姓名|乘客姓名|客人姓名|姓名)\s*[:：=]\s*[\u4e00-\u9fffA-Za-z\s]{2,24}|\b(?:Mr|Mrs|Ms|Miss|Dr)\.\s+[A-Z][a-z]{1,24}\s+[A-Z][a-z]{1,24}\b)/;
+const GUEST_LABEL_RE = /\b(?:guest|passenger|traveler|traveller|holder|booked\s+by|name)\s*[:：=]\s*[A-Za-z\u4e00-\u9fff]{2,32}(?:\s+[A-Za-z\u4e00-\u9fff]{1,32})?/i;
+const GUEST_ZH_OR_HONORIFIC_RE = /(?:(?:入住人|旅客姓名|乘客姓名|客人姓名|姓名)\s*[:：=]\s*[\u4e00-\u9fffA-Za-z\s]{2,24}|\b(?:Mr|Mrs|Ms|Miss|Dr|MR|MRS|MS|MISS|DR)\.?\s+(?:[A-Z][a-z]{1,24}|[A-Z]{2,24})\s+(?:[A-Z][a-z]{1,24}|[A-Z]{2,24})\b)/;
 const ALLERGY_MED_RE = /(?:\b(?:allerg(?:y|ic|ies|en)|anaphyla\w*|epipen|peanut\s*allerg\w*|shellfish\s*allerg\w*|nut[- ]?free|gluten[- ]?free|celiac|coeliac|lactose\s*intoleran\w*|halal|kosher|penicillin|insulin|diabetes|diabetic|asthma|prescription|pregnant)\b|过敏|花生过敏|海鲜过敏|清真|乳糖不耐受|哮喘|糖尿病|麸质|青霉素|胰岛素|处方药|病史|孕妇|忌口)/i;
 const CARD_CANDIDATE_RE = /(?<!\d)(?:\d[\s-]?){13,19}(?!\d)/g;
 
-const NON_CHINESE_SCRIPT_RE = /[A-Za-z\u3040-\u30FF\uAC00-\uD7AF\u0400-\u052F]/;
+// P0-4: Strict Positive Character Allowlist for Pure Simplified Chinese BrightFace.
 const HAN_RE = /[\u4E00-\u9FFF]/;
+const BRIGHTFACE_POSITIVE_ALLOWLIST_RE = /^[\u4E00-\u9FFF0-9，。、：；！？（）《》「」『』【】“”‘’—…·～ \n\u3000]+$/;
 
 export interface TripShareH5Stop {
   stop_index: number;
@@ -138,7 +157,6 @@ export interface MapTimelineNode {
   timeSlot: string | null;
   period: TimePeriodBucket;
   officialOnly: boolean;
-  /** Normalized SVG viewport coordinates in [10..90]. */
   x: number;
   y: number;
   coordinateSource: 'public_poi_projected' | 'schematic_order';
@@ -376,7 +394,7 @@ export const TRIP_SHARE_H5_COPY: Readonly<Record<TripShareWebLocale, TripShareH5
 };
 
 // ---------------------------------------------------------------------------
-// 1. Pure Frontend Zero-PII Validation (NFKC + Zero-Width Stripping)
+// 1. Unified Pure Frontend Zero-PII Validation (NFKC + Ignorables + Homoglyphs)
 // ---------------------------------------------------------------------------
 
 function luhnValid(digits: string): boolean {
@@ -399,44 +417,85 @@ function luhnValid(digits: string): boolean {
 export function normalizeForH5PiiScan(text: string): string {
   return text
     .normalize('NFKC')
-    .replace(/\p{Cf}/gu, '')
+    .replace(IGNORABLE_STRIP_RE, '')
     .replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g, '-');
 }
 
+function foldHomoglyphsForH5Scan(norm: string): string {
+  let out = '';
+  for (const ch of norm) {
+    out += HOMOGLYPH_MAP[ch] ?? ch;
+  }
+  return out;
+}
+
+function toSnakeCase(raw: string): string {
+  return raw
+    .trim()
+    .replace(/-/g, '_')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .toLowerCase();
+}
+
 export function isForbiddenH5ShareKey(key: string): boolean {
-  const norm = normalizeForH5PiiScan(String(key || '')).trim().toLowerCase();
-  return FORBIDDEN_H5_KEY_TOKENS.some((tok) => norm.includes(tok));
+  const norm = foldHomoglyphsForH5Scan(normalizeForH5PiiScan(String(key || ''))).trim();
+  const lower = norm.toLowerCase();
+  const snake = toSnakeCase(norm);
+  if (FORBIDDEN_H5_ASCII_KEY_RE.test(lower) || FORBIDDEN_H5_ASCII_KEY_RE.test(snake)) {
+    return true;
+  }
+  return FORBIDDEN_H5_CJK_KEY_TOKENS.some((tok) => norm.includes(tok));
+}
+
+function scanSingleH5Probe(probe: string): string | null {
+  if (!probe) return null;
+  if (EMAIL_RE.test(probe)) return 'email_detected';
+  if (CN_ID_RE.test(probe)) return 'cn_id_detected';
+  if (
+    CN_MOBILE_RE.test(probe) ||
+    INTL_PHONE_RE.test(probe) ||
+    INTL_COMPACT_PHONE_RE.test(probe) ||
+    US_PHONE_RE.test(probe)
+  ) {
+    return 'phone_detected';
+  }
+  if (ROOM_RE.test(probe)) return 'room_number_detected';
+  if (PNR_DIGIT_OR_SEP_RE.test(probe) || PNR_ALPHA_CODE_RE.test(probe)) {
+    return 'pnr_or_booking_ref_detected';
+  }
+  if (CVV_RE.test(probe)) return 'cvv_detected';
+  if (GUEST_LABEL_RE.test(probe) || GUEST_ZH_OR_HONORIFIC_RE.test(probe)) {
+    return 'guest_name_detected';
+  }
+  if (PASSPORT_LABELED_RE.test(probe) || PASSPORT_UNLABELED_RE.test(probe)) {
+    return 'passport_detected';
+  }
+  if (IBAN_RE.test(probe)) return 'iban_detected';
+  if (ALLERGY_MED_RE.test(probe)) return 'allergy_or_medical_detected';
+  CARD_CANDIDATE_RE.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  while ((match = CARD_CANDIDATE_RE.exec(probe)) !== null) {
+    const digits = match[0].replace(/\D/g, '');
+    if (luhnValid(digits)) return 'card_number_detected';
+  }
+  return null;
 }
 
 export function detectTripShareH5Pii(text: string): string | null {
   if (typeof text !== 'string' || !text) return null;
   const norm = normalizeForH5PiiScan(text);
-  const candidates = [norm, norm.replace(/\s+/g, '')];
-  for (const probe of candidates) {
-    if (!probe) continue;
-    if (EMAIL_RE.test(probe)) return 'email_detected';
-    if (CN_ID_RE.test(probe)) return 'cn_id_detected';
-    if (
-      CN_MOBILE_RE.test(probe) ||
-      INTL_PHONE_RE.test(probe) ||
-      INTL_COMPACT_PHONE_RE.test(probe) ||
-      US_PHONE_RE.test(probe)
-    ) {
-      return 'phone_detected';
-    }
-    if (ROOM_RE.test(probe)) return 'room_number_detected';
-    if (PNR_RE.test(probe)) return 'pnr_or_booking_ref_detected';
-    if (CVV_RE.test(probe)) return 'cvv_detected';
-    if (GUEST_LABEL_RE.test(probe) || GUEST_ZH_OR_HONORIFIC_RE.test(probe)) return 'guest_name_detected';
-    if (PASSPORT_RE.test(probe)) return 'passport_detected';
-    if (IBAN_RE.test(probe)) return 'iban_detected';
-    if (ALLERGY_MED_RE.test(probe)) return 'allergy_or_medical_detected';
-    CARD_CANDIDATE_RE.lastIndex = 0;
-    let match: RegExpExecArray | null;
-    while ((match = CARD_CANDIDATE_RE.exec(probe)) !== null) {
-      const digits = match[0].replace(/\D/g, '');
-      if (luhnValid(digits)) return 'card_number_detected';
-    }
+  if (!norm) return null;
+  const folded = foldHomoglyphsForH5Scan(norm);
+  const compactNorm = norm.replace(/\s+/g, '');
+  const compactFolded = folded.replace(/\s+/g, '');
+
+  const seen = new Set<string>();
+  for (const probe of [norm, folded, compactNorm, compactFolded]) {
+    if (seen.has(probe)) continue;
+    seen.add(probe);
+    const reason = scanSingleH5Probe(probe);
+    if (reason) return reason;
   }
   return null;
 }
@@ -465,6 +524,33 @@ export function assertTripShareH5ZeroPii(value: unknown, path = '$'): void {
   }
 }
 
+export function sanitizeVoteCount(raw: unknown): number {
+  if (typeof raw !== 'number' || !Number.isFinite(raw) || raw < 0) {
+    return 0;
+  }
+  const floored = Math.floor(raw);
+  return Number.isSafeInteger(floored) ? Math.min(floored, 999_999) : 0;
+}
+
+export function sanitizeVotesMap(
+  rawVotes: unknown,
+): Record<string, { upvote: number; swap: number }> {
+  const out: Record<string, { upvote: number; swap: number }> = {};
+  if (!rawVotes || typeof rawVotes !== 'object' || Array.isArray(rawVotes)) {
+    return out;
+  }
+  for (const [slotKey, bucket] of Object.entries(rawVotes as Record<string, unknown>)) {
+    if (!/^d\d{1,2}_s\d{1,2}$/.test(slotKey)) continue;
+    if (!bucket || typeof bucket !== 'object' || Array.isArray(bucket)) continue;
+    const b = bucket as Record<string, unknown>;
+    out[slotKey] = {
+      upvote: sanitizeVoteCount(b.upvote),
+      swap: sanitizeVoteCount(b.swap),
+    };
+  }
+  return out;
+}
+
 export function normalizeAppLocale(raw: string | null | undefined): TripShareAppLocale {
   const clean = String(raw || 'en').trim().toLowerCase().replace(/_/g, '-');
   if (clean === 'zh' || clean === 'zh-hans' || clean === 'zh-cn' || clean === 'zh-sg') return 'zh';
@@ -486,13 +572,12 @@ function cleanPublicField(raw: unknown, field: string, maxLen: number, required 
   if (typeof raw !== 'string') {
     throw new Error(`trip_share_h5_invalid_type:${field}`);
   }
-  // Scan full unclipped value BEFORE truncation so trailing PII can never slip through.
-  const fullNorm = normalizeForH5PiiScan(raw.replace(/\u0000/g, ''));
-  const pii = detectTripShareH5Pii(fullNorm);
+  const cleaned = raw.replace(/\u0000/g, '').normalize('NFC');
+  const pii = detectTripShareH5Pii(cleaned);
   if (pii) {
     throw new Error(`trip_share_h5_pii_blocked:${field}:${pii}`);
   }
-  const compact = fullNorm.replace(/\s+/g, ' ').trim();
+  const compact = cleaned.replace(IGNORABLE_STRIP_RE, '').replace(/\s+/g, ' ').trim();
   if (!compact) {
     if (required) throw new Error(`trip_share_h5_blank:${field}`);
     return null;
@@ -507,7 +592,6 @@ function sanitizeOptionalCoord(rawLat: unknown, rawLng: unknown): { lat: number 
   if (!Number.isFinite(rawLat) || !Number.isFinite(rawLng)) {
     return { lat: null, lng: null };
   }
-  // Mainland China / HK / MO public geographic bounding box.
   if (rawLat < 18 || rawLat > 54 || rawLng < 73 || rawLng > 136) {
     return { lat: null, lng: null };
   }
@@ -554,6 +638,7 @@ export function sanitizeTripShareH5Trip(
     throw new Error('trip_share_h5_invalid_days');
   }
 
+  const seenDayIndices = new Set<number>();
   const days: TripShareH5Day[] = obj.days.map((rawDay, idx) => {
     if (!rawDay || typeof rawDay !== 'object' || Array.isArray(rawDay)) {
       throw new Error(`trip_share_h5_invalid_day:${idx + 1}`);
@@ -563,6 +648,11 @@ export function sanitizeTripShareH5Trip(
     if (dayIndex < 1 || dayIndex > 30) {
       throw new Error(`trip_share_h5_invalid_day_index:${dayIndex}`);
     }
+    if (seenDayIndices.has(dayIndex)) {
+      throw new Error(`trip_share_h5_duplicate_day_index:${dayIndex}`);
+    }
+    seenDayIndices.add(dayIndex);
+
     const cityLabel = cleanPublicField(d.city_label, `days[${dayIndex}].city_label`, 64);
     const theme = cleanPublicField(d.theme, `days[${dayIndex}].theme`, 120);
     const rawStops = Array.isArray(d.stops) ? d.stops : [];
@@ -621,13 +711,12 @@ export function sanitizeTripShareH5Trip(
     days,
     privacy_policy: 'strict_allowlist_zero_pii',
   };
-  // Defense-in-depth second pass over the final allowlisted object.
   assertTripShareH5ZeroPii(cleanTrip, 'trip');
   return cleanTrip;
 }
 
 // ---------------------------------------------------------------------------
-// 2. Pure-Chinese BrightFace Stop Driver Card (Single Greeting + Single Thanks)
+// 2. Positive-Allowlist Pure-Chinese BrightFace Stop Driver Card (Single Ack)
 // ---------------------------------------------------------------------------
 
 export function buildStopBrightFaceDriverCard(
@@ -637,11 +726,11 @@ export function buildStopBrightFaceDriverCard(
   const addrRaw = (stop.public_address_zh || '').trim();
   if (!mainRaw && !addrRaw) return null;
 
-  const mainZh = normalizeForH5PiiScan(mainRaw).replace(/您好|谢谢/g, '').trim();
-  const addressZh = normalizeForH5PiiScan(addrRaw).replace(/您好|谢谢/g, '').trim();
+  const mainZh = mainRaw.normalize('NFC').replace(/您好|谢谢/g, '').trim();
+  const addressZh = addrRaw.normalize('NFC').replace(/您好|谢谢/g, '').trim();
   const target = mainZh || addressZh;
-  if (!HAN_RE.test(target) || NON_CHINESE_SCRIPT_RE.test(target)) return null;
-  if (addressZh && NON_CHINESE_SCRIPT_RE.test(addressZh)) return null;
+  if (!target || !HAN_RE.test(target) || !BRIGHTFACE_POSITIVE_ALLOWLIST_RE.test(target)) return null;
+  if (addressZh && !BRIGHTFACE_POSITIVE_ALLOWLIST_RE.test(addressZh)) return null;
 
   const greetingZh = '师傅您好，请送我到：';
   const closingZh = '谢谢！';
@@ -650,6 +739,7 @@ export function buildStopBrightFaceDriverCard(
   parts.push(closingZh);
   const fullTextZh = parts.join('\n');
 
+  if (!BRIGHTFACE_POSITIVE_ALLOWLIST_RE.test(fullTextZh)) return null;
   if (detectTripShareH5Pii(fullTextZh) !== null) return null;
   if ((fullTextZh.match(/您好/g) || []).length !== 1) return null;
   if ((fullTextZh.match(/谢谢/g) || []).length !== 1) return null;
@@ -696,7 +786,6 @@ export function addDaysToIsoDate(isoDate: string | null | undefined, offsetDays:
   const month = Number(mStr);
   const day = Number(dStr);
   const base = new Date(Date.UTC(year, month - 1, day));
-  // Strict calendar validation (rejects 2026-02-30, 2026-13-01, etc.).
   if (
     base.getUTCFullYear() !== year ||
     base.getUTCMonth() !== month - 1 ||
@@ -823,7 +912,6 @@ export function buildMapTimeline(
       x = Number((12 + normX * 76).toFixed(2));
       y = Number((14 + normY * 72).toFixed(2));
     } else {
-      // Deterministic serpentine schematic layout across [14..86] x [16..84] (zero fabricated GPS).
       const cols = Math.min(4, Math.max(1, flatStops.length));
       const row = Math.floor(idx / cols);
       const colInRow = idx % cols;
@@ -883,7 +971,7 @@ export function buildMapTimeline(
 }
 
 // ---------------------------------------------------------------------------
-// 5. One-Click Clone Deep Link Builder (`go2china://trip/clone?...`)
+// 5. One-Click Clone Deep Link Builder (`go2china://trip/clone?...`) + Universal Link Parity
 // ---------------------------------------------------------------------------
 
 export function buildTripCloneDeepLink(input: {
@@ -896,34 +984,37 @@ export function buildTripCloneDeepLink(input: {
   if (!H5_SHORT_ID_RE.test(shortId)) {
     throw new Error('trip_share_h5_invalid_short_id');
   }
-  const params = new URLSearchParams();
-  params.set('id', shortId);
+  const appParams = new URLSearchParams();
+  appParams.set('id', shortId);
 
-  let validRef: string | null = null;
+  const universalParams = new URLSearchParams();
+  universalParams.set('action', 'clone');
+
   if (input.refToken !== undefined && input.refToken !== null && String(input.refToken).trim() !== '') {
     const candidateRef = String(input.refToken).trim().toLowerCase();
     if (!H5_REF_TOKEN_RE.test(candidateRef)) {
       throw new Error('trip_share_h5_invalid_ref_token');
     }
-    validRef = candidateRef;
-    params.set('ref', candidateRef);
+    appParams.set('ref', candidateRef);
+    universalParams.set('ref', candidateRef);
   }
 
   if (input.locale) {
-    params.set('lang', normalizeAppLocale(input.locale));
+    const normalizedLang = normalizeAppLocale(input.locale);
+    appParams.set('lang', normalizedLang);
+    universalParams.set('lang', normalizedLang);
   }
 
   if (input.dayIndex !== undefined && input.dayIndex !== null) {
     if (!Number.isInteger(input.dayIndex) || input.dayIndex < 1 || input.dayIndex > 30) {
       throw new Error('trip_share_h5_invalid_day_index');
     }
-    params.set('day', String(input.dayIndex));
+    appParams.set('day', String(input.dayIndex));
+    universalParams.set('day', String(input.dayIndex));
   }
 
-  const appSchemeUrl = `go2china://trip/clone?${params.toString()}`;
-  const universalLinkUrl = validRef
-    ? `https://go2china.space/t/${shortId}?action=clone&ref=${validRef}`
-    : `https://go2china.space/t/${shortId}?action=clone`;
+  const appSchemeUrl = `go2china://trip/clone?${appParams.toString()}`;
+  const universalLinkUrl = `https://go2china.space/t/${shortId}?${universalParams.toString()}`;
 
   assertTripShareH5ZeroPii(appSchemeUrl, 'clone.app_scheme_url');
   assertTripShareH5ZeroPii(universalLinkUrl, 'clone.universal_link_url');

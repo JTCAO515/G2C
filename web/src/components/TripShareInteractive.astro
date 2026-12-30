@@ -1,7 +1,8 @@
 ---
 // Build 113-B (#2969): Reusable Login-Free Interactive Trip Share H5 Component.
-// Renders interactive day calendar tabs, SVG map timeline, Pure-Chinese BrightFace driver modal,
-// and one-click `go2china://trip/clone?...` deep link with Universal Link fallback.
+// Renders interactive day calendar tabs, SVG map timeline with pin-to-card linking,
+// RTL-isolated dates/times/Chinese labels, sanitized companion votes, Pure-Chinese BrightFace
+// driver modal, and one-click `go2china://trip/clone?...` deep link with Universal Link fallback.
 // Zero login required, strict zero-PII fail-closed validation, zero unsafe DOM sinks.
 import {
   TRIP_SHARE_H5_COPY,
@@ -11,6 +12,7 @@ import {
   buildTripCloneDeepLink,
   normalizeWebLocale,
   sanitizeTripShareH5Trip,
+  sanitizeVotesMap,
   type TripShareH5Snapshot,
   type TripShareWebLocale,
 } from '../lib/trip-share-h5';
@@ -32,7 +34,7 @@ const cloneLinks = buildTripCloneDeepLink({
   refToken: snapshot.sharer_ref_token ?? null,
   locale: safeTrip.locale,
 });
-const votes = snapshot.votes ?? {};
+const safeVotes = sanitizeVotesMap(snapshot.votes);
 ---
 
 <section
@@ -84,7 +86,12 @@ const votes = snapshot.votes ?? {};
         >
           <span>
             {activeLocale === 'zh' ? `${ui.dayPrefix}${day.dayIndex}天` : `${ui.dayPrefix} ${day.dayIndex}`}
-            {day.isoDate ? ` · ${day.isoDate}` : ''}
+            {day.isoDate && (
+              <>
+                {' · '}
+                <span class="ts-h5-ltr" dir="ltr">{day.isoDate}</span>
+              </>
+            )}
           </span>
           <span class="ts-h5-count">
             {[day.cityLabel, `${day.stopCount} ${ui.stopsSuffix}`].filter(Boolean).join(' · ')}
@@ -118,6 +125,9 @@ const votes = snapshot.votes ?? {};
         {mapTimeline.nodes.map((node) => (
           <g
             class="ts-h5-pin"
+            role="button"
+            tabindex="0"
+            aria-label={`${node.sequence}. ${node.nameEn}`}
             data-tsh5-pin-day={String(node.dayIndex)}
             data-tsh5-pin-slot={node.slotKey}
           >
@@ -147,22 +157,30 @@ const votes = snapshot.votes ?? {};
             {day.cityLabel ? ` · ${day.cityLabel}` : ''}
             {day.theme ? ` · ${day.theme}` : ''}
           </h3>
-          {day.isoDate && <span class="ts-h5-date-chip">{day.isoDate}</span>}
+          {day.isoDate && (
+            <span class="ts-h5-date-chip ts-h5-ltr" dir="ltr">{day.isoDate}</span>
+          )}
         </div>
         <ol class="ts-h5-stop-list">
           {day.stops.map((stop) => {
-            const counts = votes[stop.slotKey] ?? { upvote: 0, swap: 0 };
+            const counts = safeVotes[stop.slotKey] ?? { upvote: 0, swap: 0 };
             const driverCard = buildStopBrightFaceDriverCard(stop);
             return (
               <li class="ts-h5-stop" data-tsh5-stop-slot={stop.slotKey}>
                 <div class="ts-h5-stop-top">
                   <div>
                     <h4 class="ts-h5-stop-title">{stop.name_en}</h4>
-                    {stop.name_zh && <p class="ts-h5-stop-zh" lang="zh-CN">{stop.name_zh}</p>}
+                    {stop.name_zh && (
+                      <p class="ts-h5-stop-zh ts-h5-ltr" lang="zh-CN" dir="ltr">{stop.name_zh}</p>
+                    )}
                   </div>
                   <div class="ts-h5-chips">
-                    {stop.time_slot && <span class="ts-h5-chip">{stop.time_slot}</span>}
-                    {stop.official_only && <span class="ts-h5-chip ts-h5-chip--jade">{ui.officialOnlyLabel}</span>}
+                    {stop.time_slot && (
+                      <span class="ts-h5-chip ts-h5-ltr" dir="ltr">{stop.time_slot}</span>
+                    )}
+                    {stop.official_only && (
+                      <span class="ts-h5-chip ts-h5-chip--jade">{ui.officialOnlyLabel}</span>
+                    )}
                   </div>
                 </div>
                 {stop.area_label && <p class="ts-h5-stop-meta">{stop.area_label}</p>}
@@ -177,7 +195,7 @@ const votes = snapshot.votes ?? {};
                     data-stop={String(stop.stop_index)}
                     data-reaction="upvote"
                   >
-                    {ui.voteKeepLabel} (<span data-vote-count={`${stop.slotKey}:upvote`}>{counts.upvote || 0}</span>)
+                    {ui.voteKeepLabel} (<span data-vote-count={`${stop.slotKey}:upvote`}>{counts.upvote}</span>)
                   </button>
                   <button
                     type="button"
@@ -187,7 +205,7 @@ const votes = snapshot.votes ?? {};
                     data-stop={String(stop.stop_index)}
                     data-reaction="swap"
                   >
-                    {ui.voteSwapLabel} (<span data-vote-count={`${stop.slotKey}:swap`}>{counts.swap || 0}</span>)
+                    {ui.voteSwapLabel} (<span data-vote-count={`${stop.slotKey}:swap`}>{counts.swap}</span>)
                   </button>
                   {driverCard && (
                     <button
@@ -218,7 +236,7 @@ const votes = snapshot.votes ?? {};
   >
     <div class="ts-h5-modal-card">
       <p id="tsh5-driver-prompt" class="ts-h5-meta">{ui.driverModalPrompt}</p>
-      <pre class="ts-h5-driver-zh" lang="zh-CN" data-tsh5-driver-text></pre>
+      <pre class="ts-h5-driver-zh" lang="zh-CN" dir="ltr" data-tsh5-driver-text></pre>
       <button type="button" class="ts-h5-btn ts-h5-btn--primary" data-tsh5-driver-close>
         {ui.closeLabel}
       </button>
@@ -233,6 +251,10 @@ const votes = snapshot.votes ?? {};
     padding: 16px;
     color: #1f1a15;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+  .ts-h5-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
   }
   .ts-h5-hero,
   .ts-h5-panel,
@@ -333,6 +355,9 @@ const votes = snapshot.votes ?? {};
     width: 100%;
     max-height: 240px;
   }
+  .ts-h5-pin {
+    cursor: pointer;
+  }
   .ts-h5-stop-list {
     list-style: none;
     margin: 12px 0 0;
@@ -345,6 +370,10 @@ const votes = snapshot.votes ?? {};
     border-radius: 14px;
     padding: 14px;
     background: #faf6ef;
+  }
+  .ts-h5-stop--highlighted {
+    border-color: #c0352b;
+    box-shadow: 0 0 0 2px rgba(192, 53, 43, 0.22);
   }
   .ts-h5-stop-title {
     margin: 0;
@@ -386,10 +415,13 @@ const votes = snapshot.votes ?? {};
     background: #ffffff;
     border-radius: 20px;
     padding: 24px;
-    text-align: left;
+    text-align: start;
   }
   .ts-h5-driver-zh {
     white-space: pre-wrap;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
     font-family: inherit;
     font-size: 26px;
     font-weight: 700;
@@ -401,12 +433,15 @@ const votes = snapshot.votes ?? {};
 
 <script>
   for (const root of document.querySelectorAll('[data-tsh5-root]')) {
+    const shareId = root.getAttribute('data-share-id') || '';
     const tabs = Array.from(root.querySelectorAll('[data-tsh5-day-tab]'));
     const sections = Array.from(root.querySelectorAll('[data-tsh5-day-section]'));
-    const pins = Array.from(root.querySelectorAll('[data-tsh5-pin-day]'));
+    const pins = Array.from(root.querySelectorAll('[data-tsh5-pin-slot]'));
+    const stops = Array.from(root.querySelectorAll('[data-tsh5-stop-slot]'));
     const modal = root.querySelector('[data-tsh5-driver-modal]');
     const modalText = root.querySelector('[data-tsh5-driver-text]');
     const modalClose = root.querySelector('[data-tsh5-driver-close]');
+    const deepLink = root.querySelector('[data-tsh5-clone-deep-link]');
 
     const applyDayFilter = (dayValue) => {
       for (const tab of tabs) {
@@ -430,12 +465,103 @@ const votes = snapshot.votes ?? {};
       });
     }
 
+    // Map Pin -> Day Switch + Stop Card Highlight & Scroll
+    const focusPinStop = (pin) => {
+      const pinDay = pin.getAttribute('data-tsh5-pin-day');
+      const slotKey = pin.getAttribute('data-tsh5-pin-slot');
+      if (!slotKey) return;
+      const targetSec = pinDay ? root.querySelector(`[data-tsh5-day-section="${pinDay}"]`) : null;
+      if (targetSec && targetSec.hidden && pinDay) {
+        applyDayFilter(pinDay);
+      }
+      for (const stopEl of stops) {
+        stopEl.classList.toggle(
+          'ts-h5-stop--highlighted',
+          stopEl.getAttribute('data-tsh5-stop-slot') === slotKey,
+        );
+      }
+      const targetStop = root.querySelector(`[data-tsh5-stop-slot="${slotKey}"]`);
+      if (targetStop && typeof targetStop.scrollIntoView === 'function') {
+        targetStop.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    };
+
+    for (const pin of pins) {
+      pin.addEventListener('click', () => focusPinStop(pin));
+      pin.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          focusPinStop(pin);
+        }
+      });
+    }
+
+    // Deep Link with Safe Universal Link Fallback Timeout
+    deepLink?.addEventListener('click', (event) => {
+      const schemeHref = deepLink.getAttribute('href') || '';
+      const fallbackHref = deepLink.getAttribute('data-universal-fallback') || '';
+      if (!schemeHref.startsWith('go2china://trip/clone?') || !fallbackHref.startsWith('https://go2china.space/t/')) {
+        return;
+      }
+      event.preventDefault();
+      let leftPage = false;
+      const onVis = () => {
+        if (document.hidden) leftPage = true;
+      };
+      document.addEventListener('visibilitychange', onVis, { once: true });
+      window.location.href = schemeHref;
+      window.setTimeout(() => {
+        document.removeEventListener('visibilitychange', onVis);
+        if (!leftPage && !document.hidden) {
+          window.location.href = fallbackHref;
+        }
+      }, 1200);
+    });
+
+    // Login-Free Companion Voting (textContent only — zero innerHTML)
+    for (const btn of root.querySelectorAll('[data-vote-btn]')) {
+      btn.addEventListener('click', async () => {
+        if (!shareId) return;
+        const dayIndex = Number(btn.getAttribute('data-day'));
+        const stopIndex = Number(btn.getAttribute('data-stop'));
+        const reaction = btn.getAttribute('data-reaction');
+        if (!Number.isSafeInteger(dayIndex) || !Number.isSafeInteger(stopIndex)) return;
+        if (reaction !== 'upvote' && reaction !== 'swap') return;
+        btn.disabled = true;
+        try {
+          const resp = await fetch(`/api/trip-share?id=${encodeURIComponent(shareId)}&op=vote`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ day_index: dayIndex, stop_index: stopIndex, reaction }),
+          });
+          if (!resp.ok) return;
+          const data = await resp.json();
+          const slotKey = `d${dayIndex}_s${stopIndex}`;
+          const bucket = data?.votes?.[slotKey];
+          if (!bucket) return;
+          for (const key of ['upvote', 'swap']) {
+            const counter = root.querySelector(`[data-vote-count="${slotKey}:${key}"]`);
+            const val = Number(bucket[key]);
+            if (counter && Number.isSafeInteger(val) && val >= 0) {
+              counter.textContent = String(val);
+            }
+          }
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    // BrightFace Driver Card Modal + Escape Key Support
     const closeModal = () => {
       if (modal) modal.hidden = true;
     };
     modalClose?.addEventListener('click', closeModal);
     modal?.addEventListener('click', (event) => {
       if (event.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal && !modal.hidden) closeModal();
     });
     for (const btn of root.querySelectorAll('[data-tsh5-driver-btn]')) {
       btn.addEventListener('click', () => {

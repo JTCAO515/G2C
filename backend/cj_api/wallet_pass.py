@@ -3,40 +3,44 @@
 Hard privacy, safety & compliance invariants (fail-closed):
   1. Feature Switch (Fail-Closed):
      - `CJ_WALLET_PASS_ENABLED` defaults strictly to `'off'`. Any value other than `'on'` fails closed.
+     - Reads `CJ_WALLET_PASS_TYPE_ID` / `CJ_WALLET_TEAM_ID` from env when provided.
   2. Lock-Screen Zero-PII Redline (`assert_zero_pii_pass_payload`):
      - Apple Wallet passes can be viewed on the iOS Lock Screen WITHOUT unlocking the device.
-     - After NFKC normalization + stripping ALL Unicode Cf zero-width/format characters + dash
-       unification, strictly blocks passport numbers, PRC 18-digit IDs, personal phone numbers,
-       emails, hotel room numbers (8 languages + Chinese floor/room), guest full names, booking/
-       order/PNR codes, bank card PANs (Luhn), CVV/CVC, IBANs, and DOB keys.
+     - Unified normalization: NFKC + strip ALL Unicode `Cf` / CGJ (`U+034F`) / variation selectors
+       (`U+FE00..U+FE0F`, `U+E0100..U+E01EF`) / Default_Ignorable code points + dash unification +
+       Cyrillic/Greek homoglyph folding + whitespace-collapsed secondary scan.
+     - Strictly blocks passports (unlabeled `[A-Z][0-9]{8}` / `[A-Z]{2}[0-9]{7}` / German alphanumeric,
+       plus 8-lang labeled `Passport/Passeport/Reisepass/护照`), 18-digit PRC IDs, personal phones,
+       emails, hotel room numbers (8 langs + reversed `"1208 Room"` + `"3楼5室"` / `"12楼A08室"`),
+       guest full names, booking/order/PNR codes, bank card PANs (Luhn), CVV/CVC, IBANs, and DOB keys.
+     - Key scanning uses strict snake_case token boundaries (never false-positives on `hotel_name`,
+       `hotel_address_zh`, `panel_id`, `company`, `span_days`).
+     - Apple 3.1.1 external commerce steering guard runs on normalized + homoglyph-folded text.
      - Exception messages NEVER echo detected raw PII.
-  3. 4 Offline Survival Cards (Pure-Chinese BrightFace + Single-Greeting / Single-Thank-You Check):
+  3. 4 Offline Survival Cards (Positive-Allowlist Pure Simplified Chinese BrightFace + Single Ack):
      - `arrival_transit`: Arrival port/airport express transfer & 240h transit visa-free guide.
-     - `hotel_taxi`: Pure Simplified Chinese BrightFace taxi address card (STRICTLY NO room number,
-       guest name, or booking/order number).
-     - `dietary_allergy`: Pure Simplified Chinese allergy / Halal / vegetarian ordering alert card
-       with MANDATORY kitchen cross-contamination & non-medical disclaimer + 120 ambulance hotline.
-     - `emergency_sos`: Official Mainland China emergency hotlines (110/120/119/122/12367/12308)
-       and repo-verified embassy switchboards.
-  4. Controlled Signing & Offline Preview Degradation:
-     - Generates canonical Apple Wallet `pass.json`, deterministic minimal PNG icon assets, and
-       SHA-1 `manifest.json` packaged into a zip bundle.
-     - Supports a controlled `PassManifestSigner` / `Pkcs7CertificatePassSigner` interface for
-       detached DER PKCS#7 signing; when no signing certificate is configured, produces an explicit
-       unsigned preview bundle (`signed=False`, `installable_in_apple_wallet=False`,
-       `fallback_mode='brightface_show_card'`) or fails closed when `allow_unsigned_preview=False`.
-  5. Full 8-Language Metadata (`zh/en/fr/ja/ru/es/ko/de`) & Apple 3.1.1 Compliance:
-     - Zero web-checkout steering wording in any iOS/Wallet payload.
+     - `hotel_taxi`: Pure Simplified Chinese BrightFace taxi address card (ZERO room/guest/order PII).
+     - `dietary_allergy`: Concise front allergen summary + 8-lang `120` warning + full back disclaimer.
+     - `emergency_sos`: Physically partitioned Life/Safety Dispatch (`110/120/119/122`) vs Immigration/
+       Consular Inquiry (`12367/12308` + Embassy switchboard) with non-dismissible 8-lang boundary notice;
+       BrightFace life-emergency script never mixes `12367`.
+  4. Hardened `.pkpass` Archive & Controlled PKCS#7 Signing:
+     - Safe relative filename allowlist, zero duplicates (anti-Janus), zero directories/symlinks,
+       2 MiB uncompressed ceiling (anti-ZIP-bomb), exact SHA-1 manifest parity (anti-smuggling).
+     - `Pkcs7CertificatePassSigner` validates PEM integrity (zero key echo), cert/key public-key match,
+       and cert validity window; `installable_in_apple_wallet=True` requires a valid WWDR chain.
 """
 from __future__ import annotations
 
 import binascii
 from dataclasses import dataclass
+from datetime import datetime, timezone
 import hashlib
 import io
 import json
 import os
 import re
+import stat
 import struct
 from types import MappingProxyType
 from typing import Any, Literal, Mapping, Protocol, Sequence
@@ -69,6 +73,9 @@ DEFAULT_PASS_TYPE_ID = 'pass.space.go2china.survival'
 DEFAULT_TEAM_ID = 'GO2CHINA00'
 DEFAULT_ORG_NAME = 'Go2China'
 
+MAX_PKPASS_UNCOMPRESSED_BYTES = 2 * 1024 * 1024  # 2 MiB ZIP-bomb ceiling
+MAX_PKPASS_ENTRIES = 64
+
 _MODES_OFF_ON = frozenset(('off', 'on'))
 SUPPORTED_WALLET_LOCALES: tuple[str, ...] = SUPPORTED_LOCALES
 
@@ -83,9 +90,12 @@ WALLET_CARD_ORDER: tuple[WalletCardKind, ...] = (
 PKPASS_MIME_TYPE = 'application/vnd.apple.pkpass'
 UNSIGNED_PREVIEW_MIME_TYPE = 'application/vnd.go2china.wallet-preview+zip'
 
+# DER OID 1.2.840.113549.1.7.2 (PKCS#7 signedData)
+_PKCS7_SIGNED_DATA_OID_DER = b'\x06\x09\x2a\x86\x48\x86\xf7\x0d\x01\x07\x02'
+
 
 class WalletPassError(ValueError):
-    """Base validation error for Apple Wallet survival pass generation."""
+    """Base validation error for Apple Wallet survival pass generation and archive verification."""
 
 
 class WalletPassDisabledError(RuntimeError):
@@ -97,7 +107,7 @@ class WalletPassPIIViolationError(WalletPassError):
 
 
 class WalletPassBrightFaceError(WalletPassError):
-    """Raised fail-closed when a Pure-Chinese BrightFace show card leaks non-Chinese or duplicate acks."""
+    """Raised fail-closed when a Pure-Chinese BrightFace show card fails positive allowlist or single-ack checks."""
 
 
 class WalletPassSigningNotConfiguredError(RuntimeError):
@@ -129,23 +139,72 @@ def require_wallet_pass_enabled(env: Mapping[str, str] | None = None) -> None:
         raise WalletPassDisabledError('wallet_pass_disabled_fail_closed')
 
 
+def resolve_pass_identifiers(
+    env: Mapping[str, str] | None = None,
+    *,
+    pass_type_identifier: str | None = None,
+    team_identifier: str | None = None,
+) -> tuple[str, str]:
+    """Resolve Apple Pass Type ID and Team ID from explicit arguments or environment variables."""
+    source = os.environ if env is None else env
+    raw_type = (
+        pass_type_identifier
+        if pass_type_identifier is not None
+        else (source.get(ENV_WALLET_PASS_TYPE_ID) or DEFAULT_PASS_TYPE_ID)
+    )
+    raw_team = (
+        team_identifier
+        if team_identifier is not None
+        else (source.get(ENV_WALLET_TEAM_ID) or DEFAULT_TEAM_ID)
+    )
+    clean_type = str(raw_type).strip() or DEFAULT_PASS_TYPE_ID
+    clean_team = str(raw_team).strip() or DEFAULT_TEAM_ID
+    if not re.fullmatch(r'pass\.[A-Za-z0-9.-]{3,96}', clean_type):
+        raise WalletPassError('invalid pass_type_identifier format')
+    if not re.fullmatch(r'[A-Z0-9]{8,16}', clean_team):
+        raise WalletPassError('invalid team_identifier format')
+    return clean_type, clean_team
+
+
 # ---------------------------------------------------------------------------
 # 1. Verified Reference Catalogs (Zero Fabricated URLs, Phones, or Hubs)
 # ---------------------------------------------------------------------------
 
-# Verified official China public emergency / service hotlines.
+# Physically partitioned Mainland China hotlines:
+# Group A: Immediate Life / Safety Emergency Dispatch ONLY (110 / 120 / 119 / 122).
+EMERGENCY_DISPATCH_HOTLINES: tuple[Mapping[str, str], ...] = (
+    MappingProxyType({'number': '110', 'category': 'emergency_dispatch', 'zh': '报警（公安急救调度）', 'en': 'Police Emergency'}),
+    MappingProxyType({'number': '120', 'category': 'emergency_dispatch', 'zh': '医疗急救（救护车）', 'en': 'Ambulance / Medical Emergency'}),
+    MappingProxyType({'number': '119', 'category': 'emergency_dispatch', 'zh': '火警（消防救援）', 'en': 'Fire Rescue'}),
+    MappingProxyType({'number': '122', 'category': 'emergency_dispatch', 'zh': '道路交通事故报警', 'en': 'Traffic Accident Police'}),
+)
+
+# Group B: Non-Emergency Immigration & Consular Inquiry ONLY (12367 / 12308) — NOT emergency dispatch.
+IMMIGRATION_CONSULAR_HOTLINES: tuple[Mapping[str, str], ...] = (
+    MappingProxyType({
+        'number': '12367',
+        'category': 'immigration_consular_inquiry',
+        'zh': '国家移民管理局出入境政策与口岸咨询热线（非报警/急救）',
+        'en': 'NIA Immigration & Port Policy Inquiry (NOT Police/Medical Dispatch)',
+    }),
+    MappingProxyType({
+        'number': '12308',
+        'category': 'immigration_consular_inquiry',
+        'zh': '外交部全球领事保护与服务应急热线',
+        'en': 'MFA Global Consular Protection Hotline',
+    }),
+)
+
 PUBLIC_EMERGENCY_HOTLINES: tuple[Mapping[str, str], ...] = (
-    MappingProxyType({'number': '110', 'zh': '报警（公安）', 'en': 'Police'}),
-    MappingProxyType({'number': '120', 'zh': '医疗急救（救护车）', 'en': 'Ambulance / Medical'}),
-    MappingProxyType({'number': '119', 'zh': '火警（消防）', 'en': 'Fire'}),
-    MappingProxyType({'number': '122', 'zh': '交通事故报警', 'en': 'Traffic Accident'}),
-    MappingProxyType({'number': '12367', 'zh': '国家移民管理局 24 小时服务热线', 'en': 'NIA Immigration Hotline (24/7)'}),
-    MappingProxyType({'number': '12308', 'zh': '外交部全球领事保护热线', 'en': 'MFA Global Consular Protection'}),
+    *EMERGENCY_DISPATCH_HOTLINES,
+    *IMMIGRATION_CONSULAR_HOTLINES,
 )
 PUBLIC_HOTLINE_NUMBERS: frozenset[str] = frozenset(item['number'] for item in PUBLIC_EMERGENCY_HOTLINES)
 
-# Verified Beijing embassy switchboards sourced verbatim from
-# `ios/Modules/CJShell/Sources/CJLioUser/Resources/LocalSupportDirectory.v1.json`.
+# Beijing embassy names, switchboards, and core street addresses are sourced from
+# `ios/Modules/CJShell/Sources/CJLioUser/Resources/LocalSupportDirectory.v1.json`, with
+# standardized Beijing municipality/district prefixes (`北京市朝阳区` / `北京市东城区`)
+# prepended for unambiguous offline taxi/bystander display.
 VERIFIED_EMBASSY_DIRECTORY: Mapping[str, Mapping[str, str]] = MappingProxyType({
     'US': MappingProxyType({
         'country_code': 'US',
@@ -221,9 +280,12 @@ VERIFIED_EMBASSY_DIRECTORY: Mapping[str, Mapping[str, str]] = MappingProxyType({
 VERIFIED_EMBASSY_SWITCHBOARDS: frozenset[str] = frozenset(
     entry['switchboard'] for entry in VERIFIED_EMBASSY_DIRECTORY.values()
 )
+_VERIFIED_EMBASSY_RE = re.compile(
+    '|'.join(rf'(?<![0-9+]){re.escape(num)}(?!\d)' for num in sorted(VERIFIED_EMBASSY_SWITCHBOARDS, key=len, reverse=True))
+)
 
 # Verified arrival airport hubs aligned 1:1 with `web/src/lib/layover-flash.ts` and `LioTransportHubs.v1.json`.
-# Note: Guangzhou Baiyun (CAN) active terminals are T2 and T3 only (old T1 closed).
+# Guangzhou Baiyun (CAN) active terminals are T2 and T3 only (old T1 closed).
 VERIFIED_ARRIVAL_HUBS: Mapping[str, Mapping[str, Any]] = MappingProxyType({
     'PVG': MappingProxyType({
         'code': 'PVG',
@@ -343,7 +405,6 @@ VERIFIED_ARRIVAL_HUBS: Mapping[str, Mapping[str, Any]] = MappingProxyType({
     }),
 })
 
-# Closed 9 major allergens aligned with `backend/cj_api/lio_allergy_card.py` & `LioDietaryNeed.swift`.
 CLOSED_ALLERGENS: Mapping[str, tuple[str, str]] = MappingProxyType({
     'peanut': ('花生', 'peanuts'),
     'tree_nut': ('坚果', 'tree nuts'),
@@ -356,17 +417,16 @@ CLOSED_ALLERGENS: Mapping[str, tuple[str, str]] = MappingProxyType({
     'sesame': ('芝麻', 'sesame'),
 })
 
-CLOSED_DIETARY_RULES: Mapping[str, tuple[str, str]] = MappingProxyType({
-    'halal': ('我只吃清真食品，请不要放猪肉和酒，也请不要用猪油。', 'Halal only (no pork, lard, or alcohol)'),
-    'no_pork': ('我不吃猪肉，也请不要用猪油。', 'No pork or lard'),
-    'vegetarian': ('我吃素，请不要放肉、鱼和海鲜，也不要用肉汤和猪油。', 'Vegetarian (no meat, fish, seafood, meat broth, or lard)'),
-    'vegan': ('我吃纯素，请不要放肉、海鲜、蛋、奶、蜂蜜和动物油。', 'Vegan (no animal products)'),
-    'no_alcohol': ('请不要放料酒或酒精。', 'No alcohol / cooking wine'),
-    'no_spicy': ('请不要放辣椒。', 'No spicy / chili'),
-    'no_coriander': ('请不要放香菜。', 'No coriander / cilantro'),
+CLOSED_DIETARY_RULES: Mapping[str, tuple[str, str, str]] = MappingProxyType({
+    'halal': ('我只吃清真食品，请不要放猪肉和酒，也请不要用猪油。', '清真', 'Halal only (no pork, lard, or alcohol)'),
+    'no_pork': ('我不吃猪肉，也请不要用猪油。', '不吃猪肉', 'No pork or lard'),
+    'vegetarian': ('我吃素，请不要放肉、鱼和海鲜，也不要用肉汤和猪油。', '素食', 'Vegetarian (no meat, fish, seafood, broth, or lard)'),
+    'vegan': ('我吃纯素，请不要放肉、海鲜、蛋、奶、蜂蜜和动物油。', '纯素', 'Vegan (no animal products)'),
+    'no_alcohol': ('请不要放料酒或酒精。', '不含酒', 'No alcohol / cooking wine'),
+    'no_spicy': ('请不要放辣椒。', '不吃辣', 'No spicy / chili'),
+    'no_coriander': ('请不要放香菜。', '不吃香菜', 'No coriander / cilantro'),
 })
 
-# Immutable approved Simplified Chinese allergy sentence (`lio_allergy_card.py`).
 IMMUTABLE_ALLERGY_SENTENCE_ZH = (
     '我们这桌有人对{}过敏。请不要放，包括调料、酱汁和高汤，也请不要共用锅和油。不确定请告诉我们。'
 )
@@ -408,13 +468,13 @@ CARD_TITLES_I18N: Mapping[WalletCardKind, Mapping[str, str]] = MappingProxyType(
         'de': 'Allergie-, Halal- & Ernährungskarte',
     }),
     'emergency_sos': MappingProxyType({
-        'zh': '中国紧急电话与使领馆联络卡',
-        'en': 'China Emergency & Consulate Card',
+        'zh': '中国紧急救助与出入境联络卡',
+        'en': 'China Emergency & Consular Card',
         'fr': 'Carte urgences et consulat en Chine',
-        'ja': '中国緊急連絡・大使館カード',
-        'ru': 'Экстренные номера и посольство в Китае',
+        'ja': '中国緊急通報・領事連絡カード',
+        'ru': 'Экстренные службы и консульство в Китае',
         'es': 'Tarjeta de emergencias y consulado',
-        'ko': '중국 긴급전화 및 대사관 연락 카드',
+        'ko': '중국 긴급신고 및 출입국·대사관 카드',
         'de': 'China-Notruf- & Konsulatskarte',
     }),
 })
@@ -451,20 +511,31 @@ CARD_SUBTITLES_I18N: Mapping[WalletCardKind, Mapping[str, str]] = MappingProxyTy
         'de': 'Offline nutzbar · Restaurantkarte mit Kreuzkontaminationshinweis',
     }),
     'emergency_sos': MappingProxyType({
-        'zh': '断网可用 · 110 / 120 / 12367 / 官方使领馆总机',
-        'en': 'Offline ready · 110 / 120 / 12367 / Verified Embassy Switchboard',
-        'fr': 'Hors ligne · 110 / 120 / 12367 / Standard officiel d’ambassade',
-        'ja': 'オフライン対応・110 / 120 / 12367 / 公式大使館代表番号',
-        'ru': 'Офлайн · 110 / 120 / 12367 / Официальный номер посольства',
-        'es': 'Sin conexión · 110 / 120 / 12367 / Teléfono oficial de embajada',
-        'ko': '오프라인 지원 · 110 / 120 / 12367 / 공식 대사관 대표번호',
-        'de': 'Offline nutzbar · 110 / 120 / 12367 / Offizielle Botschaftsnummer',
+        'zh': '断网可用 · 紧急救助（110/120/119/122）与出入境咨询（12367/使馆）分区展示',
+        'en': 'Offline ready · Life emergencies (110/120/119/122) separated from 12367 & Embassy',
+        'fr': 'Hors ligne · Urgences vitales (110/120/119/122) séparées du 12367 et de l’ambassade',
+        'ja': 'オフライン対応・緊急通報（110/120/119/122）と出入国相談（12367・大使館）を分離表示',
+        'ru': 'Офлайн · Экстренные службы (110/120/119/122) отдельно от 12367 и посольства',
+        'es': 'Sin conexión · Emergencias (110/120/119/122) separadas de 12367 y embajada',
+        'ko': '오프라인 지원 · 긴급신고(110/120/119/122)와 출입국 상담(12367·대사관) 분리 표시',
+        'de': 'Offline nutzbar · Notrufe (110/120/119/122) getrennt von 12367 & Botschaft',
     }),
+})
+
+KITCHEN_SHORT_WARNING_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': '仅沟通辅助，不保证无交叉污染；急症请拨 120',
+    'en': 'Communication aid only · Not allergen-free guaranteed · Call 120',
+    'fr': 'Aide uniquement · Contamination croisée possible · Urgence 120',
+    'ja': '補助表示のみ・交差汚染ゼロ非保証・緊急時は120',
+    'ru': 'Только помощь · Возможен перекрёстный контакт · Скорая 120',
+    'es': 'Solo apoyo · Sin garantía ante contaminación cruzada · Llama 120',
+    'ko': '의사소통 보조용 · 교차오염 비보증 · 응급 120',
+    'de': 'Nur Hilfe · Keine Allergenfrei-Garantie · Notruf 120',
 })
 
 KITCHEN_CROSS_CONTAMINATION_DISCLAIMER_I18N: Mapping[str, str] = MappingProxyType({
     'zh': (
-        '重要安全提示：本卡仅为沟通辅助工具，不构成医疗诊断，也不保证餐食绝对无过敏原或无后厨交叉污染。'
+        '重要安全提示：本卡仅为沟通辅助工具，不构成医疗诊断，也不保证餐食绝对无致敏成分或无后厨交叉污染。'
         '中国餐厅后厨可能共用炒锅、食用油、案板与高汤；如无法确认配料请勿食用，发生严重过敏反应请立即拨打中国急救电话 120。'
     ),
     'en': (
@@ -502,6 +573,44 @@ KITCHEN_CROSS_CONTAMINATION_DISCLAIMER_I18N: Mapping[str, str] = MappingProxyTyp
     ),
 })
 
+# P0-3: Non-dismissible 8-language boundary notice separating 110/120/119/122 from 12367/12308.
+EMERGENCY_BOUNDARY_DISCLAIMER_I18N: Mapping[str, str] = MappingProxyType({
+    'zh': (
+        '急救边界提示：110（报警）、120（医疗急救）、119（火警）、122（交通事故）用于生命与人身安全紧急调度。'
+        '12367 仅为国家移民管理局出入境政策与口岸咨询热线，不提供报警或救护车调度。'
+    ),
+    'en': (
+        'Emergency boundary notice: Call 110 (Police), 120 (Ambulance), 119 (Fire), or 122 (Traffic) '
+        'for immediate life or safety dispatch. 12367 is ONLY the NIA immigration/entry-exit service '
+        'inquiry line and does NOT dispatch police or ambulances.'
+    ),
+    'fr': (
+        'Avertissement urgence : appelez le 110 (Police), 120 (Ambulance), 119 (Pompiers) ou 122 (Route) '
+        'pour toute urgence vitale. Le 12367 est uniquement la ligne d’information immigration NIA et ne '
+        'déclenche ni police ni secours médicaux.'
+    ),
+    'ja': (
+        '緊急通報の区分：生命・安全の緊急時は 110（警察）・120（救急）・119（消防）・122（交通事故）へ通報してください。'
+        '12367 は国家移民管理局の出入国相談専用窓口であり、警察・救急車の出動手配は行いません。'
+    ),
+    'ru': (
+        'Разграничение служб: для экстренного вызова звоните 110 (полиция), 120 (скорая), 119 (пожарные) '
+        'или 122 (ДТП). 12367 — справочная линия миграционной службы NIA; она НЕ вызывает полицию или скорую.'
+    ),
+    'es': (
+        'Aviso de emergencias: llama al 110 (Policía), 120 (Ambulancia), 119 (Bomberos) o 122 (Tráfico) '
+        'para despacho urgente. El 12367 es solo consulta de inmigración NIA y NO despacha policía ni ambulancias.'
+    ),
+    'ko': (
+        '긴급신고 구분 안내: 생명·안전 긴급 출동은 110(경찰)·120(구급)·119(소방)·122(교통사고)로 신고하세요. '
+        '12367은 국가이민관리국 출입국 정책 상담 번호이며 경찰이나 구급차를 출동시키지 않습니다.'
+    ),
+    'de': (
+        'Notruf-Hinweis: Wähle 110 (Polizei), 120 (Notarzt), 119 (Feuerwehr) oder 122 (Verkehrsunfall) '
+        'für akute Notfälle. 12367 ist ausschließlich die NIA-Einreiseberatung und entsendet weder Polizei noch Rettung.'
+    ),
+})
+
 BORDER_AUTHORITY_DISCLAIMER_I18N: Mapping[str, str] = MappingProxyType({
     'zh': '入境及 240 小时过境免签资格最终以中国边检现场核验为准，A→中国→A 往返不适用过境免签。',
     'en': 'Final 240h transit / entry eligibility is determined by border officers on arrival; A->China->A roundtrips do not qualify for transit visa-free.',
@@ -526,20 +635,28 @@ LOCKSCREEN_PRIVACY_NOTE_I18N: Mapping[str, str] = MappingProxyType({
 
 
 # ---------------------------------------------------------------------------
-# 3. Strong Zero-PII Guard (`assert_zero_pii_pass_payload`, NFKC + Cf Strip)
+# 3. Unified Zero-PII Guard (`assert_zero_pii_pass_payload`) & BrightFace Allowlist
 # ---------------------------------------------------------------------------
 
-FORBIDDEN_PASS_KEY_TOKENS: tuple[str, ...] = (
-    'passport', 'id_card', 'national_id', 'resident_id', 'ssn', 'iban', '护照', '身份证',
-    'phone', 'mobile', 'tel', 'whatsapp', 'wechat', 'wxid', '手机', '电话', '微信',
-    'email', 'mail', '邮箱',
-    'room', 'suite', 'floor_room', '房号', '房间号', '客房号', '套房号',
-    'guest_name', 'traveler_name', 'traveller_name', 'passenger_name', 'holder_name',
-    'full_name', 'first_name', 'last_name', 'surname', 'given_name', '入住人', '姓名',
-    'pnr', 'booking_ref', 'booking_code', 'booking_no', 'booking_number',
-    'confirmation_code', 'confirmation_no', 'reservation_no', 'record_locator',
-    'eticket', 'ticket_no', 'order_id', 'order_no', 'order_number', '订单号', '预订号', '确认码',
-    'card_number', 'pan', 'cvv', 'cvc', 'bank_account', 'dob', 'birth',
+_FORBIDDEN_ASCII_KEY_RE = re.compile(
+    r'(?i)(?:^|[_.\s-])(?:'
+    r'passport(?:_(?:no|number|id))?|travel_document_no|id_card|id_number|national_id|resident_id|ssn|iban|'
+    r'phone(?:_number)?|mobile(?:_number)?|tel(?:ephone)?|whatsapp|wechat|wxid|'
+    r'email(?:_address)?|mail|'
+    r'room(?:_(?:no|number))?|rm|suite|floor_room|'
+    r'guest_name|traveler_name|traveller_name|passenger_name|holder_name|'
+    r'full_name|first_name|last_name|surname|given_name|'
+    r'pnr|booking_(?:ref|code|no|number)|confirmation_(?:code|no|number)|'
+    r'reservation_(?:code|no|number)|record_locator|eticket|ticket_no|'
+    r'order_(?:id|no|number)|'
+    r'card_number|primary_account_number|credit_card|debit_card|pan|cvv2?|cvc2?|security_code|bank_account'
+    r')(?:$|[_.\s-])'
+)
+
+_FORBIDDEN_CJK_KEY_TOKENS: tuple[str, ...] = (
+    '护照', '身份证', '手机', '电话', '微信', '邮箱',
+    '房号', '房间号', '客房号', '套房号', '入住人', '姓名',
+    '订单号', '订单编号', '预订号', '预订确认号', '确认码',
 )
 
 _DASH_TRANSLATION = str.maketrans({
@@ -547,70 +664,158 @@ _DASH_TRANSLATION = str.maketrans({
     '\u2015': '-', '\u2212': '-', '\ufe58': '-', '\ufe63': '-', '\uff0d': '-',
 })
 
-_EMAIL_RE = re.compile(r'[^\s@<>\"\'(),;:]+@[^\s@<>\"\'(),;:]+\.[A-Za-z]{2,}')
+# Cyrillic & Greek confusable homoglyphs folded to ASCII Latin for PII/steering detection ONLY.
+_HOMOGLYPH_TRANSLATION = str.maketrans({
+    # Cyrillic
+    '\u0410': 'A', '\u0412': 'B', '\u0421': 'C', '\u0415': 'E', '\u041d': 'H',
+    '\u0406': 'I', '\u0408': 'J', '\u041a': 'K', '\u041c': 'M', '\u041e': 'O',
+    '\u0420': 'P', '\u0405': 'S', '\u0422': 'T', '\u0425': 'X', '\u0423': 'Y',
+    '\u0430': 'a', '\u0441': 'c', '\u0435': 'e', '\u0456': 'i', '\u0458': 'j',
+    '\u043a': 'k', '\u043c': 'm', '\u043e': 'o', '\u0440': 'p', '\u0455': 's',
+    '\u0442': 't', '\u0445': 'x', '\u0443': 'y',
+    # Greek
+    '\u0391': 'A', '\u0392': 'B', '\u0395': 'E', '\u0396': 'Z', '\u0397': 'H',
+    '\u0399': 'I', '\u039a': 'K', '\u039c': 'M', '\u039d': 'N', '\u039f': 'O',
+    '\u03a1': 'P', '\u03a4': 'T', '\u03a5': 'Y', '\u03a7': 'X',
+    '\u03b1': 'a', '\u03b5': 'e', '\u03b9': 'i', '\u03ba': 'k', '\u03bd': 'v',
+    '\u03bf': 'o', '\u03c1': 'p', '\u03c4': 't', '\u03c5': 'u', '\u03c7': 'x',
+})
+
+
+def _is_default_ignorable(ch: str) -> bool:
+    cp = ord(ch)
+    if unicodedata.category(ch) == 'Cf':
+        return True
+    if cp in (0x00AD, 0x034F, 0x061C, 0x115F, 0x1160, 0x17B4, 0x17B5, 0x3164, 0xFEFF, 0xFFA0):
+        return True
+    if (0x180B <= cp <= 0x180F) or (0x200B <= cp <= 0x200F) or (0x202A <= cp <= 0x202E):
+        return True
+    if (0x2060 <= cp <= 0x206F) or (0xFE00 <= cp <= 0xFE0F) or (0xFFF0 <= cp <= 0xFFF8):
+        return True
+    if 0xE0000 <= cp <= 0xE0FFF:
+        return True
+    return False
+
+
+def normalize_pii_scan_text(text: str) -> str:
+    """Apply NFKC folding, strip ALL Unicode Cf / CGJ / variation selectors / Default_Ignorable, unify dashes."""
+    nfkc = unicodedata.normalize('NFKC', text)
+    cleaned = ''.join(ch for ch in nfkc if not _is_default_ignorable(ch))
+    return cleaned.translate(_DASH_TRANSLATION)
+
+
+def fold_homoglyphs_for_scan(norm_text: str) -> str:
+    """Fold Cyrillic & Greek homoglyphs to ASCII Latin for adversarial PII/steering scanning."""
+    return norm_text.translate(_HOMOGLYPH_TRANSLATION)
+
+
+_EMAIL_RE = re.compile(r'[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}')
 _CN_ID_RE = re.compile(
     r'(?<![0-9])[1-8][0-9]{5}(?:19|20)[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[0-9]{3}[0-9Xx](?![0-9A-Za-z])'
 )
-_CN_MOBILE_RE = re.compile(r'(?<!\d)(?:\+?86[\s-]?)?1[3-9]\d(?:[\s-]?\d{4}){2}(?!\d)')
+_CN_MOBILE_RE = re.compile(r'(?<!\d)(?:\+?86[\s.-]?)?1[3-9]\d(?:[\s.-]?\d{4}){2}(?!\d)')
 _INTL_PHONE_RE = re.compile(
-    r'(?:(?<!\w)\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){1,4}(?!\w)|'
-    r'(?<!\w)(?:\+|00)\d{7,15}(?!\d))'
+    r'(?:(?<!\+)\+\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){1,4}(?!\w)|'
+    r'(?<!\+)\+[1-9]\d{6,}|'
+    r'(?<!\w)00\d{1,3}[\s.-]?\(?\d{1,4}\)?(?:[\s.-]?\d{2,4}){1,4}(?!\w)|'
+    r'(?<!\w)00[1-9]\d{6,14}(?!\d))'
 )
-_US_PHONE_RE = re.compile(r'(?<!\d)(?:\(\d{3}\)|\d{3})[\s.-]\d{3}[\s.-]\d{4}(?!\d)')
+_US_PHONE_RE = re.compile(r'(?<!\d)(?:\(\d{3}\)\s*|\d{3}[\s.-])\d{3}[\s.-]\d{4}(?!\d)')
 _ROOM_RE = re.compile(
-    r'(?i)(?:(?<![A-Za-z0-9])(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto|zimmer|wohnung)\b\.?'
-    r'\s*(?:no\.?|nr\.?|num(?:ber)?|#)?\s*[:=#：\-]?\s*[A-Z]?-?\d{1,5}(?:-\d{1,4})?[A-Z]?(?![A-Za-z0-9])|'
+    r'(?i)(?:(?<![A-Za-z0-9])(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto|zimmer|wohnung)'
+    r'(?:\b\.?\s*(?:no\b\.?|nr\b\.?|num(?:ber)?\b|#)?\s*[:=#：\-]?\s*[A-Z]?-?\d{1,5}(?:-\d{1,4})?[A-Z]?|'
+    r'\d{1,5}(?:-\d{1,4})?[A-Z]?)(?![A-Za-z0-9])|'
+    r'(?<![0-9A-Za-z])\d{1,5}[A-Z]?\s*(?:room|rm|suite|ste|zimmer|chambre)\b|'
     r'(?:房号|房间号|客房号|套房号|房间|客房|客室番号?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*'
-    r'(?:为|是|no\.?|nr\.?|#|号(?:码)?|番号|번호)?\s*[:=#：\-]?\s*[A-Z]?-?\d{1,5}[A-Z]?|'
-    r'(?<![0-9A-Za-z])(?:[A-Z]?\d{1,3})\s*(?:(?:楼|层)\s*[-#]?\s*\d{2,5}|F(?:\s+|[-#])\d{2,5})[A-Z]?(?:\s*(?:室|房|号房|号室))?(?![0-9A-Za-z])|'
+    r'(?:为|是|no\b\.?|nr\b\.?|#|号(?:码)?|番号|번호)?\s*[:=#：\-]?\s*[A-Z]?-?\d{1,5}[A-Z]?|'
+    r'(?<![0-9A-Za-z])(?:[A-Z]?\d{1,3})\s*(?:(?:楼|层)\s*[-#]?\s*(?:[A-Z]?\d{1,5}[A-Z]?\s*(?:室|房|号房|号室)|\d{2,5}[A-Z]?)|F(?:\s+|[-#])[A-Z]?\d{1,5}[A-Z]?(?:\s*(?:室|房|号房|号室))?)(?![0-9A-Za-z])|'
     r'(?<![0-9A-Za-z])\d{2,5}[A-Z]?\s*(?:号房|房|室|号室|호실?)(?![0-9A-Za-z])|'
     r'(?<![A-Za-z0-9])#\s*\d{3,5}[A-Za-z]?(?![A-Za-z0-9]))'
 )
 _PNR_ORDER_RE = re.compile(
-    r'(?:(?i:\b(?:pnr|record\s*locator|booking\s*(?:ref|code|no|number|#)|confirmation\s*(?:code|no|number|#)|'
-    r'reservation\s*(?:code|no|number|#)|order\s*(?:id|no|number|#)|e-?ticket)\b|'
-    r'订单号|预订号|确认码|预定号))\s*(?:[:=#：]\s*[A-Za-z0-9-]{4,24}|(?:\s+)(?:(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,24}|[A-Z]{6}\b))'
+    r'(?:(?i:\b(?:pnr\b|record\s*locator\b|e-?ticket\b|'
+    r'(?:booking|confirmation|reservation|order)\b(?:\s*(?:ref\b|code\b|no\b\.?|nr\b\.?|number\b|id\b|#))?)|'
+    r'预订确认号|订单编号|订单号|预订编号|预订号|预定号|确认号|确认码))\s*'
+    r'(?:(?:[:=#：]|(?:\s*-\s+)|(?:\s+#\s*))\s*(?:(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,24}|[A-Z]{5,10}\b)|'
+    r'(?:\s+)(?:(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,24}|[A-Z]{6}\b))'
 )
 _PASSPORT_RE = re.compile(
-    r'(?i)(?:(?:\bpassport\b|护照(?:号|号码)?)\s*(?:no\.?|number|#)?\s*[:=#：\-]?\s*[A-Z0-9]{6,12}|'
-    r'(?<![A-Za-z0-9])[EGDPKSW][0-9]{8}(?![A-Za-z0-9])|'
-    r'(?<![A-Za-z0-9])[A-Z]{2}[0-9]{7}(?![A-Za-z0-9]))'
+    r'(?:(?i:(?:\b(?:passport|passeport|reisepass|passnummer|pasaporte)\b|护照(?:号|号码)?|パスポート|여권|паспорт)'
+    r'\s*(?:no\.?|nr\.?|number|#)?\s*[:=#：\-]?\s*(?=[A-Za-z0-9]*\d)[A-Za-z0-9]{6,12})|'
+    r'(?<![A-Za-z0-9])[A-Z][0-9]{8}(?![A-Za-z0-9])|'
+    r'(?<![A-Za-z0-9])[A-Z]{2}[0-9]{7}(?![A-Za-z0-9])|'
+    r'(?<![A-Za-z0-9])(?=[A-Z0-9]*[G-Z])(?=(?:[A-Z0-9]*\d){4})[A-Z][A-Z0-9]{7,8}(?![A-Za-z0-9]))'
 )
-_IBAN_RE = re.compile(r'(?i)(?<![A-Za-z0-9])[A-Z]{2}\d{2}[A-Z0-9]{11,30}(?![A-Za-z0-9])')
+_IBAN_RE = re.compile(
+    r'(?i)(?<![A-Za-z0-9])[A-Z]{2}\d{2}(?=(?:[A-Z0-9]*\d){4})[A-Z0-9]{11,30}(?![A-Za-z0-9])'
+)
 _GUEST_NAME_RE = re.compile(
-    r'(?:(?i:\b(?:guest|passenger|traveler|traveller|holder|booked\s+by|name)\s*[:：=]\s*[A-Za-z\u4e00-\u9fff]{2,32}(?:\s+[A-Za-z]{2,32})?)|'
+    r'(?:(?i:\b(?:guest|passenger|traveler|traveller|holder|booked\s+by|name)\s*[:：=]\s*[A-Za-z\u4e00-\u9fff]{2,32}(?:\s+[A-Za-z\u4e00-\u9fff]{1,32})?)|'
     r'(?:入住人|旅客姓名|乘客姓名|客人姓名|姓名)\s*[:：=]\s*[\u4e00-\u9fffA-Za-z\s]{2,24}|'
-    r'\b(?:Mr|Mrs|Ms|Miss|Dr)\.\s+[A-Z][a-z]{1,24}\s+[A-Z][a-z]{1,24}\b)'
+    r'\b(?:Mr|Mrs|Ms|Miss|Dr|MR|MRS|MS|MISS|DR)\.?\s+(?:[A-Z][a-z]{1,24}|[A-Z]{2,24})\s+(?:[A-Z][a-z]{1,24}|[A-Z]{2,24})\b)'
 )
 
+# P0-4: Strict Positive Character Allowlist for Pure Simplified Chinese BrightFace.
 _HAN_RE = re.compile(r'[\u4e00-\u9fff]')
-_NON_CHINESE_SCRIPT_RE = re.compile(r'[A-Za-z\u3040-\u30ff\uac00-\ud7af\u0400-\u052f]')
+_BRIGHTFACE_ALLOWED_RE = re.compile(
+    r'^[\u4e00-\u9fff0-9，。、：；！？（）《》「」『』【】“”‘’—…·～ \n\u3000]+$'
+)
 
 
-def normalize_pii_scan_text(text: str) -> str:
-    """Apply NFKC compatibility folding, strip ALL Unicode Cf zero-width/format chars, unify dashes."""
-    nfkc = unicodedata.normalize('NFKC', text)
-    no_cf = ''.join(ch for ch in nfkc if unicodedata.category(ch) != 'Cf')
-    return no_cf.translate(_DASH_TRANSLATION)
-
-
-def _strip_verified_embassy_switchboards(norm_text: str) -> str:
-    out = norm_text
-    for number in VERIFIED_EMBASSY_SWITCHBOARDS:
-        out = out.replace(number, '')
-    return out
+def _strip_verified_embassy_switchboards(text: str) -> str:
+    """Replace ONLY digit-bounded verified embassy switchboards with a single space (never empty string)."""
+    return _VERIFIED_EMBASSY_RE.sub(' ', text)
 
 
 def _is_forbidden_pass_key(key: str) -> bool:
-    norm = normalize_pii_scan_text(str(key)).strip()
+    norm = fold_homoglyphs_for_scan(normalize_pii_scan_text(str(key))).strip()
     lower = norm.lower()
     snake = normalize_key_snake(norm)
     if is_dob_key(lower) or is_dob_key(snake):
         return True
-    for tok in FORBIDDEN_PASS_KEY_TOKENS:
-        if tok in lower or tok in snake:
-            return True
-    return False
+    if _FORBIDDEN_ASCII_KEY_RE.search(lower) or _FORBIDDEN_ASCII_KEY_RE.search(snake):
+        return True
+    return any(tok in norm for tok in _FORBIDDEN_CJK_KEY_TOKENS)
+
+
+def _scan_single_variant(
+    probe: str,
+    *,
+    allow_official_emergency_numbers: bool,
+    forbidden_names: Sequence[str],
+) -> str | None:
+    if not probe:
+        return None
+    if _EMAIL_RE.search(probe):
+        return 'email_detected'
+    if _CN_ID_RE.search(probe):
+        return 'cn_id_detected'
+    phone_probe = _strip_verified_embassy_switchboards(probe) if allow_official_emergency_numbers else probe
+    if _CN_MOBILE_RE.search(phone_probe) or _INTL_PHONE_RE.search(phone_probe) or _US_PHONE_RE.search(phone_probe):
+        return 'phone_detected'
+    if _ROOM_RE.search(probe):
+        return 'room_number_detected'
+    if _PNR_ORDER_RE.search(probe):
+        return 'booking_or_order_ref_detected'
+    if _GUEST_NAME_RE.search(probe):
+        return 'guest_full_name_detected'
+    if _IBAN_RE.search(probe):
+        return 'iban_detected'
+    if _PASSPORT_RE.search(probe):
+        return 'passport_detected'
+    base_reason = find_sensitive_reason(probe)
+    if base_reason is not None:
+        return base_reason
+    if forbidden_names:
+        lower_probe = probe.lower()
+        for raw_name in forbidden_names:
+            cleaned = fold_homoglyphs_for_scan(normalize_pii_scan_text(str(raw_name))).strip().lower()
+            compact_name = re.sub(r'\s+', '', cleaned)
+            if len(cleaned) >= 2 and cleaned in lower_probe:
+                return 'guest_full_name_detected'
+            if len(compact_name) >= 2 and compact_name in re.sub(r'\s+', '', lower_probe):
+                return 'guest_full_name_detected'
+    return None
 
 
 def detect_wallet_pass_pii(
@@ -619,51 +824,28 @@ def detect_wallet_pass_pii(
     allow_official_emergency_numbers: bool = False,
     forbidden_names: Sequence[str] = (),
 ) -> str | None:
-    """Return a non-secret PII violation code if any forbidden PII exists after NFKC + Cf strip."""
+    """Return a non-secret PII violation code across NFKC + ignorable-stripped + homoglyph + compact probes."""
     if not isinstance(text, str) or not text:
         return None
     norm = normalize_pii_scan_text(text)
     if not norm:
         return None
-    if _EMAIL_RE.search(norm):
-        return 'email_detected'
-    if _CN_ID_RE.search(norm):
-        return 'cn_id_detected'
-    phone_probe = _strip_verified_embassy_switchboards(norm) if allow_official_emergency_numbers else norm
-    if _CN_MOBILE_RE.search(phone_probe) or _INTL_PHONE_RE.search(phone_probe) or _US_PHONE_RE.search(phone_probe):
-        return 'phone_detected'
-    if _ROOM_RE.search(norm):
-        return 'room_number_detected'
-    if _PNR_ORDER_RE.search(norm):
-        return 'booking_or_order_ref_detected'
-    if _GUEST_NAME_RE.search(norm):
-        return 'guest_full_name_detected'
-    if _IBAN_RE.search(norm):
-        return 'iban_detected'
-    if _PASSPORT_RE.search(norm):
-        return 'passport_detected'
-    base_reason = find_sensitive_reason(norm)
-    if base_reason is not None:
-        return base_reason
-    # Also scan whitespace-collapsed variant to defeat spaced-out obfuscations like "E 1234 5678".
-    compact = re.sub(r'\s+', '', norm)
-    if compact != norm:
-        if _CN_ID_RE.search(compact):
-            return 'cn_id_detected'
-        compact_phone = _strip_verified_embassy_switchboards(compact) if allow_official_emergency_numbers else compact
-        if _CN_MOBILE_RE.search(compact_phone) or _INTL_PHONE_RE.search(compact_phone):
-            return 'phone_detected'
-        if _PASSPORT_RE.search(compact):
-            return 'passport_detected'
-        compact_base = find_sensitive_reason(compact)
-        if compact_base is not None:
-            return compact_base
-    if forbidden_names:
-        lower_norm = norm.lower()
-        for raw_name in forbidden_names:
-            cleaned = normalize_pii_scan_text(str(raw_name)).strip().lower()
-            if len(cleaned) >= 2 and cleaned in lower_norm:
-                return 'guest_full_name_detected'
+    folded = fold_homoglyphs_for_scan(norm)
+    compact_norm = re.sub(r'\s+', '', norm)
+    compact_folded = re.sub(r'\s+', '', folded)
+
+    seen: set[str] = set()
+    for probe in (norm, folded, compact_norm, compact_folded):
+        if probe in seen:
+            continue
+        seen.add(probe)
+        reason = _scan_single_variant(
+            probe,
+            allow_official_emergency_numbers=allow_official_emergency_numbers,
+            forbidden_names=forbidden_names,
+        )
+        if reason is not None:
+            return reason
     return None
 
 
@@ -674,7 +856,7 @@ def assert_zero_pii_pass_payload(
     allow_official_emergency_numbers: bool = False,
     forbidden_names: Sequence[str] = (),
 ) -> None:
-    """Recursively enforce zero-PII lock-screen safety over any Wallet pass payload (fail-closed)."""
+    """Recursively enforce zero-PII lock-screen safety and Apple 3.1.1 non-steering over a pass payload."""
     if isinstance(payload, str):
         reason = detect_wallet_pass_pii(
             payload,
@@ -683,7 +865,12 @@ def assert_zero_pii_pass_payload(
         )
         if reason is not None:
             raise WalletPassPIIViolationError(f'PII forbidden in {context}: {reason}')
-        assert_no_ios_iap_steering('ios_native', payload)
+        # Enforce Apple 3.1.1 steering check on normalized + homoglyph-folded + compact text.
+        norm = normalize_pii_scan_text(payload)
+        folded = fold_homoglyphs_for_scan(norm)
+        assert_no_ios_iap_steering('ios_native', norm)
+        assert_no_ios_iap_steering('ios_native', folded)
+        assert_no_ios_iap_steering('ios_native', re.sub(r'\s+', ' ', folded))
         return
     if isinstance(payload, (bytes, bytearray, memoryview)):
         decoded = bytes(payload).decode('utf-8', errors='replace')
@@ -723,16 +910,20 @@ def assert_zero_pii_pass_payload(
 
 
 def validate_brightface_single_ack(text: str, *, context: str = 'brightface') -> None:
-    """Validate Pure Simplified Chinese BrightFace copy: Han-only scripts + single greeting + single thanks."""
+    """Validate Pure Simplified Chinese BrightFace via positive allowlist + exact single 您好 & single 谢谢."""
     if not isinstance(text, str) or not text.strip():
         raise WalletPassBrightFaceError(f'{context}: brightface text must be non-empty')
-    norm = normalize_pii_scan_text(text)
-    if not _HAN_RE.search(norm):
+    # Use NFC (NOT NFKC) so genuine fullwidth Chinese punctuation (，：！) stays intact
+    # while zero-width chars, Cf, fullwidth Latin, Arabic, Greek, Cyrillic, and accented Latin are rejected.
+    nfc = unicodedata.normalize('NFC', text)
+    if not _HAN_RE.search(nfc):
         raise WalletPassBrightFaceError(f'{context}: brightface text must contain Simplified Chinese')
-    if _NON_CHINESE_SCRIPT_RE.search(norm):
-        raise WalletPassBrightFaceError(f'{context}: non-Chinese script leaked onto BrightFace')
-    greeting_count = len(re.findall(r'您好', norm))
-    thanks_count = len(re.findall(r'谢谢', norm))
+    if not _BRIGHTFACE_ALLOWED_RE.fullmatch(nfc):
+        raise WalletPassBrightFaceError(
+            f'{context}: disallowed character outside Simplified Chinese BrightFace allowlist'
+        )
+    greeting_count = len(re.findall(r'您好', nfc))
+    thanks_count = len(re.findall(r'谢谢', nfc))
     if greeting_count != 1:
         raise WalletPassBrightFaceError(
             f'{context}: BrightFace must contain exactly 1 greeting (您好), found {greeting_count}'
@@ -758,7 +949,6 @@ def _clean_required_text(
     if not isinstance(raw, str):
         raise WalletPassError(f'{field_name} must be a string')
     full_norm = normalize_pii_scan_text(raw.replace('\x00', ''))
-    # Scan FULL string before truncation so trailing PII can never hide past max_len.
     pii = detect_wallet_pass_pii(
         full_norm,
         allow_official_emergency_numbers=allow_official_emergency_numbers,
@@ -785,7 +975,7 @@ def _generate_safe_pass_serial() -> str:
         candidate = generate_safe_opaque_id('wp', 12)
         if detect_wallet_pass_pii(candidate) is None:
             return candidate
-    return 'wp_' + 'a1b2c3d4e5a6b7c8d9e0a1b2'
+    return 'wp_a1b2c3d4e5a6b7c8d9e0a1b2'
 
 
 def _base_pkpass_skeleton(
@@ -868,14 +1058,20 @@ def build_arrival_transit_card(
     terminal: str | None = None,
     transit_240h_mode: bool = True,
     locale: str = 'en',
-    pass_type_identifier: str = DEFAULT_PASS_TYPE_ID,
-    team_identifier: str = DEFAULT_TEAM_ID,
+    pass_type_identifier: str | None = None,
+    team_identifier: str | None = None,
+    env: Mapping[str, str] | None = None,
     extra_fields: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Card 1: Arrival port / airport express transfer & 240h transit visa-free survival card."""
     if extra_fields is not None:
         _reject_extra_forbidden_keys(extra_fields, context='arrival_transit.extra_fields')
     loc = _normalize_locale(locale)
+    pass_type_id, team_id = resolve_pass_identifiers(
+        env,
+        pass_type_identifier=pass_type_identifier,
+        team_identifier=team_identifier,
+    )
     code = (hub_code or 'PVG').strip().upper()
     hub = VERIFIED_ARRIVAL_HUBS.get(code)
     if hub is None:
@@ -904,8 +1100,8 @@ def build_arrival_transit_card(
     pass_json = _base_pkpass_skeleton(
         card_kind='arrival_transit',
         locale=loc,
-        pass_type_identifier=pass_type_identifier,
-        team_identifier=team_identifier,
+        pass_type_identifier=pass_type_id,
+        team_identifier=team_id,
         serial_number=serial,
         background_rgb='rgb(31, 58, 104)',
         foreground_rgb='rgb(255, 255, 255)',
@@ -948,8 +1144,9 @@ def build_hotel_taxi_card(
     hotel_address_zh: str,
     city_label: str | None = None,
     locale: str = 'en',
-    pass_type_identifier: str = DEFAULT_PASS_TYPE_ID,
-    team_identifier: str = DEFAULT_TEAM_ID,
+    pass_type_identifier: str | None = None,
+    team_identifier: str | None = None,
+    env: Mapping[str, str] | None = None,
     forbidden_names: Sequence[str] = (),
     extra_fields: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -957,6 +1154,11 @@ def build_hotel_taxi_card(
     if extra_fields is not None:
         _reject_extra_forbidden_keys(extra_fields, context='hotel_taxi.extra_fields')
     loc = _normalize_locale(locale)
+    pass_type_id, team_id = resolve_pass_identifiers(
+        env,
+        pass_type_identifier=pass_type_identifier,
+        team_identifier=team_identifier,
+    )
     clean_name = _clean_required_text(
         hotel_name_zh,
         field_name='hotel_name_zh',
@@ -975,7 +1177,6 @@ def build_hotel_taxi_card(
         else '中国'
     )
 
-    # Strip trailing polite duplicates if caller accidentally appended them, then verify strict pure Chinese.
     brightface_zh = f'师傅您好，请送我去这家酒店：{clean_name}，地址：{clean_addr}。谢谢！'
     validate_brightface_single_ack(brightface_zh, context='hotel_taxi.brightface_zh')
 
@@ -983,8 +1184,8 @@ def build_hotel_taxi_card(
     pass_json = _base_pkpass_skeleton(
         card_kind='hotel_taxi',
         locale=loc,
-        pass_type_identifier=pass_type_identifier,
-        team_identifier=team_identifier,
+        pass_type_identifier=pass_type_id,
+        team_identifier=team_id,
         serial_number=serial,
         background_rgb='rgb(250, 246, 239)',
         foreground_rgb='rgb(31, 26, 21)',
@@ -1022,14 +1223,20 @@ def build_dietary_allergy_card(
     dietary_rules: Sequence[str] = (),
     severe_mode: bool = False,
     locale: str = 'en',
-    pass_type_identifier: str = DEFAULT_PASS_TYPE_ID,
-    team_identifier: str = DEFAULT_TEAM_ID,
+    pass_type_identifier: str | None = None,
+    team_identifier: str | None = None,
+    env: Mapping[str, str] | None = None,
     extra_fields: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Card 3: Pure Simplified Chinese allergy / Halal / vegetarian alert card with mandatory disclaimer."""
     if extra_fields is not None:
         _reject_extra_forbidden_keys(extra_fields, context='dietary_allergy.extra_fields')
     loc = _normalize_locale(locale)
+    pass_type_id, team_id = resolve_pass_identifiers(
+        env,
+        pass_type_identifier=pass_type_identifier,
+        team_identifier=team_identifier,
+    )
 
     norm_allergens: list[str] = []
     for item in allergens:
@@ -1051,15 +1258,18 @@ def build_dietary_allergy_card(
         raise WalletPassError('at least one allergen or dietary rule is required')
 
     zh_parts: list[str] = ['您好，点餐前请帮我们确认饮食要求：']
+    concise_zh_tags: list[str] = []
     summary_en_parts: list[str] = []
     if norm_allergens:
         zh_names = '、'.join(CLOSED_ALLERGENS[k][0] for k in norm_allergens)
         en_names = ', '.join(CLOSED_ALLERGENS[k][1] for k in norm_allergens)
         zh_parts.append(IMMUTABLE_ALLERGY_SENTENCE_ZH.format(zh_names))
+        concise_zh_tags.append(f'过敏：{zh_names}')
         summary_en_parts.append(f'Allergies: {en_names}')
     if norm_rules:
         zh_parts.extend(CLOSED_DIETARY_RULES[k][0] for k in norm_rules)
-        summary_en_parts.append('Dietary: ' + '; '.join(CLOSED_DIETARY_RULES[k][1] for k in norm_rules))
+        concise_zh_tags.append('·'.join(CLOSED_DIETARY_RULES[k][1] for k in norm_rules))
+        summary_en_parts.append('Dietary: ' + '; '.join(CLOSED_DIETARY_RULES[k][2] for k in norm_rules))
     if severe_mode:
         zh_parts.append('重要提醒：误食可能引起严重反应，如无法确认配料请勿上菜，紧急情况请拨打120。')
     zh_parts.append('谢谢！')
@@ -1067,15 +1277,18 @@ def build_dietary_allergy_card(
     brightface_zh = ''.join(zh_parts)
     validate_brightface_single_ack(brightface_zh, context='dietary_allergy.brightface_zh')
 
+    # P2-1: Concise front field on Apple Wallet face; full BrightFace & full disclaimer live in backFields.
+    concise_front_zh = ' · '.join(concise_zh_tags)
     disclaimer_zh = KITCHEN_CROSS_CONTAMINATION_DISCLAIMER_I18N['zh']
     disclaimer_loc = KITCHEN_CROSS_CONTAMINATION_DISCLAIMER_I18N[loc]
+    short_warn_loc = KITCHEN_SHORT_WARNING_I18N[loc]
 
     serial = _generate_safe_pass_serial()
     pass_json = _base_pkpass_skeleton(
         card_kind='dietary_allergy',
         locale=loc,
-        pass_type_identifier=pass_type_identifier,
-        team_identifier=team_identifier,
+        pass_type_identifier=pass_type_id,
+        team_identifier=team_id,
         serial_number=serial,
         background_rgb='rgb(192, 53, 43)',
         foreground_rgb='rgb(255, 255, 255)',
@@ -1084,15 +1297,16 @@ def build_dietary_allergy_card(
             {'key': 'alert', 'label': 'DINING ALERT', 'value': '120 EMERGENCY'},
         ],
         primary_fields=[
-            {'key': 'diet_zh', 'label': '请给餐厅工作人员看', 'value': brightface_zh},
+            {'key': 'diet_zh_summary', 'label': '请给餐厅工作人员看', 'value': concise_front_zh},
         ],
         secondary_fields=[
             {'key': 'summary', 'label': 'ITEMS', 'value': ' · '.join(summary_en_parts)},
         ],
         auxiliary_fields=[
-            {'key': 'cross_contam_short', 'label': 'CROSS-CONTAMINATION', 'value': 'Communication aid only · Not guaranteed allergen-free'},
+            {'key': 'cross_contam_short', 'label': 'CROSS-CONTAMINATION', 'value': short_warn_loc},
         ],
         back_fields=[
+            {'key': 'brightface_zh', 'label': '纯中文完整出示文案', 'value': brightface_zh},
             {'key': 'disclaimer_zh', 'label': '后厨交叉污染免责声明', 'value': disclaimer_zh},
             {'key': 'disclaimer_loc', 'label': 'SAFETY DISCLAIMER', 'value': disclaimer_loc},
             {'key': 'privacy', 'label': 'LOCKSCREEN PRIVACY', 'value': LOCKSCREEN_PRIVACY_NOTE_I18N[loc]},
@@ -1114,14 +1328,20 @@ def build_emergency_sos_card(
     *,
     embassy_country_code: str = 'US',
     locale: str = 'en',
-    pass_type_identifier: str = DEFAULT_PASS_TYPE_ID,
-    team_identifier: str = DEFAULT_TEAM_ID,
+    pass_type_identifier: str | None = None,
+    team_identifier: str | None = None,
+    env: Mapping[str, str] | None = None,
     extra_fields: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Card 4: China emergency hotlines (110/120/119/122/12367/12308) + verified embassy switchboard."""
+    """Card 4: Physically partitioned Emergency Dispatch (110/120/119/122) vs Immigration/Consular (12367/12308/Embassy)."""
     if extra_fields is not None:
         _reject_extra_forbidden_keys(extra_fields, context='emergency_sos.extra_fields')
     loc = _normalize_locale(locale)
+    pass_type_id, team_id = resolve_pass_identifiers(
+        env,
+        pass_type_identifier=pass_type_identifier,
+        team_identifier=team_identifier,
+    )
     cc = (embassy_country_code or 'US').strip().upper()
     embassy = VERIFIED_EMBASSY_DIRECTORY.get(cc)
     if embassy is None:
@@ -1130,37 +1350,44 @@ def build_emergency_sos_card(
             f'supported: {sorted(VERIFIED_EMBASSY_DIRECTORY)}'
         )
 
+    # P0-3: BrightFace life-emergency script ONLY calls 110/120/119/122 + Embassy — NEVER mixes 12367!
     brightface_zh = (
-        f'您好，我需要紧急协助。请帮我拨打报警电话110、医疗急救120或国家移民局热线12367，'
-        f'并联系{embassy["name_zh"]}（地址：{embassy["address_zh"]}）。谢谢！'
+        f'您好，我遇到紧急情况，需要立即救助。请帮我拨打报警电话110或医疗急救120，'
+        f'并协助联系{embassy["name_zh"]}（地址：{embassy["address_zh"]}）。谢谢！'
     )
     validate_brightface_single_ack(brightface_zh, context='emergency_sos.brightface_zh')
 
-    hotlines_line = '110 Police · 120 Ambulance · 119 Fire · 12367 Immigration'
+    boundary_zh = EMERGENCY_BOUNDARY_DISCLAIMER_I18N['zh']
+    boundary_loc = EMERGENCY_BOUNDARY_DISCLAIMER_I18N[loc]
+    embassy_display = embassy['name_zh'] if loc == 'zh' else embassy['name_en']
+    dispatch_line = '110 Police · 120 Ambulance · 119 Fire · 122 Traffic'
+
     serial = _generate_safe_pass_serial()
     pass_json = _base_pkpass_skeleton(
         card_kind='emergency_sos',
         locale=loc,
-        pass_type_identifier=pass_type_identifier,
-        team_identifier=team_identifier,
+        pass_type_identifier=pass_type_id,
+        team_identifier=team_id,
         serial_number=serial,
         background_rgb='rgb(20, 92, 66)',
         foreground_rgb='rgb(255, 255, 255)',
         label_rgb='rgb(205, 240, 226)',
         header_fields=[
-            {'key': 'sos', 'label': 'CHINA SOS', 'value': '110 · 120 · 12367'},
+            {'key': 'sos', 'label': 'EMERGENCY DISPATCH', 'value': '110 · 120 · 119 · 122'},
         ],
         primary_fields=[
-            {'key': 'hotlines', 'label': 'OFFICIAL EMERGENCY HOTLINES', 'value': hotlines_line},
+            {'key': 'emergency_dispatch', 'label': 'LIFE & SAFETY EMERGENCY', 'value': dispatch_line},
         ],
         secondary_fields=[
-            {'key': 'embassy', 'label': 'EMBASSY (BEIJING)', 'value': f'{embassy["name_en"]} ({cc})'},
-            {'key': 'consulate_switchboard', 'label': 'OFFICIAL SWITCHBOARD', 'value': embassy['switchboard']},
+            {'key': 'immigration_inquiry', 'label': 'IMMIGRATION POLICY (NON-SOS)', 'value': '12367 NIA · 12308 MFA'},
+            {'key': 'embassy', 'label': f'EMBASSY ({cc})', 'value': embassy_display},
         ],
         auxiliary_fields=[
-            {'key': 'mfa', 'label': 'CONSULAR PROTECTION', 'value': '12308 · 122 Traffic'},
+            {'key': 'consulate_switchboard', 'label': 'EMBASSY SWITCHBOARD', 'value': embassy['switchboard']},
         ],
         back_fields=[
+            {'key': 'emergency_boundary_zh', 'label': '急救边界声明', 'value': boundary_zh},
+            {'key': 'emergency_boundary_loc', 'label': 'EMERGENCY BOUNDARY NOTICE', 'value': boundary_loc},
             {'key': 'brightface_zh', 'label': 'SHOW BYSTANDER (ZH)', 'value': brightface_zh},
             {'key': 'embassy_addr_zh', 'label': 'EMBASSY ADDRESS (ZH)', 'value': embassy['address_zh']},
             {'key': 'privacy', 'label': 'LOCKSCREEN PRIVACY', 'value': LOCKSCREEN_PRIVACY_NOTE_I18N[loc]},
@@ -1171,8 +1398,13 @@ def build_emergency_sos_card(
         locale=loc,
         brightface_zh=brightface_zh,
         pass_json=pass_json,
+        disclaimer_zh=boundary_zh,
+        disclaimer_localized=boundary_loc,
     )
+    result['emergency_dispatch_hotlines'] = [dict(h) for h in EMERGENCY_DISPATCH_HOTLINES]
+    result['immigration_consular_hotlines'] = [dict(h) for h in IMMIGRATION_CONSULAR_HOTLINES]
     result['official_hotlines'] = [dict(h) for h in PUBLIC_EMERGENCY_HOTLINES]
+    result['emergency_boundary_notice_i18n'] = dict(EMERGENCY_BOUNDARY_DISCLAIMER_I18N)
     result['verified_embassy'] = dict(embassy)
     assert_zero_pii_pass_payload(
         result,
@@ -1196,6 +1428,8 @@ def build_survival_wallet_kit(
     embassy_country_code: str = 'US',
     locale: str = 'en',
     forbidden_names: Sequence[str] = (),
+    pass_type_identifier: str | None = None,
+    team_identifier: str | None = None,
     env: Mapping[str, str] | None = None,
     enforce_switch: bool = True,
 ) -> dict[str, Any]:
@@ -1203,18 +1437,29 @@ def build_survival_wallet_kit(
     if enforce_switch:
         require_wallet_pass_enabled(env)
     loc = _normalize_locale(locale)
+    pass_type_id, team_id = resolve_pass_identifiers(
+        env,
+        pass_type_identifier=pass_type_identifier,
+        team_identifier=team_identifier,
+    )
     cards = [
         build_arrival_transit_card(
             hub_code=hub_code,
             terminal=terminal,
             transit_240h_mode=transit_240h_mode,
             locale=loc,
+            pass_type_identifier=pass_type_id,
+            team_identifier=team_id,
+            env=env,
         ),
         build_hotel_taxi_card(
             hotel_name_zh=hotel_name_zh,
             hotel_address_zh=hotel_address_zh,
             city_label=city_label,
             locale=loc,
+            pass_type_identifier=pass_type_id,
+            team_identifier=team_id,
+            env=env,
             forbidden_names=forbidden_names,
         ),
         build_dietary_allergy_card(
@@ -1222,16 +1467,24 @@ def build_survival_wallet_kit(
             dietary_rules=dietary_rules,
             severe_mode=severe_allergy_mode,
             locale=loc,
+            pass_type_identifier=pass_type_id,
+            team_identifier=team_id,
+            env=env,
         ),
         build_emergency_sos_card(
             embassy_country_code=embassy_country_code,
             locale=loc,
+            pass_type_identifier=pass_type_id,
+            team_identifier=team_id,
+            env=env,
         ),
     ]
     kit = {
         'schema': 'G2C-wallet-survival-kit.1',
         'locale': loc,
         'supported_locales': list(SUPPORTED_WALLET_LOCALES),
+        'pass_type_identifier': pass_type_id,
+        'team_identifier': team_id,
         'card_count': len(cards),
         'card_order': list(WALLET_CARD_ORDER),
         'zero_pii_verified': True,
@@ -1249,8 +1502,24 @@ def build_survival_wallet_kit(
 
 
 # ---------------------------------------------------------------------------
-# 5. Deterministic PNG Icon Assets, SHA-1 Manifest & Controlled PKCS#7 Signing
+# 5. Hardened Archive Validation, Deterministic PNG Assets & PKCS#7 Signing
 # ---------------------------------------------------------------------------
+
+_SAFE_ARCHIVE_FILENAME_RE = re.compile(r'^[A-Za-z0-9._@-]+(?:/[A-Za-z0-9._@-]+){0,2}$')
+_SHA1_HEX_RE = re.compile(r'^[0-9a-f]{40}$')
+
+
+def _validate_archive_filename(filename: str) -> None:
+    """Enforce strict safe relative filename allowlist (no traversal, leading slash, backslash, or controls)."""
+    if not isinstance(filename, str) or not filename or len(filename) > 128:
+        raise WalletPassError('invalid archive filename')
+    if filename.startswith('/') or '\\' in filename or '..' in filename.split('/'):
+        raise WalletPassError('unsafe path traversal in archive filename')
+    if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in filename):
+        raise WalletPassError('control character in archive filename')
+    if not _SAFE_ARCHIVE_FILENAME_RE.fullmatch(filename):
+        raise WalletPassError('disallowed characters in archive filename')
+
 
 def _make_solid_png(width: int, height: int, rgb: tuple[int, int, int]) -> bytes:
     """Create a valid minimal RGB PNG without external image dependencies."""
@@ -1278,11 +1547,14 @@ _CARD_ICON_RGB: Mapping[WalletCardKind, tuple[int, int, int]] = MappingProxyType
 class PassManifestSigner(Protocol):
     """Controlled signing boundary for Apple PassKit `manifest.json` detached PKCS#7 signatures."""
 
+    @property
+    def has_wwdr_chain(self) -> bool: ...
+
     def sign_manifest(self, manifest_bytes: bytes) -> bytes: ...
 
 
 class Pkcs7CertificatePassSigner:
-    """Detached DER PKCS#7 signer using Apple Pass Type ID certificate, private key & WWDR CA chain."""
+    """Detached DER PKCS#7 signer validating PEM integrity, cert/key match, and validity window."""
 
     def __init__(
         self,
@@ -1291,22 +1563,62 @@ class Pkcs7CertificatePassSigner:
         signer_key_pem: bytes | str,
         wwdr_cert_pem: bytes | str | None = None,
         key_password: bytes | None = None,
+        now: datetime | None = None,
     ) -> None:
-        cert_bytes = signer_cert_pem.encode('utf-8') if isinstance(signer_cert_pem, str) else signer_cert_pem
-        key_bytes = signer_key_pem.encode('utf-8') if isinstance(signer_key_pem, str) else signer_key_pem
-        self._cert = x509.load_pem_x509_certificate(cert_bytes)
-        key = serialization.load_pem_private_key(key_bytes, password=key_password)
+        try:
+            cert_bytes = signer_cert_pem.encode('utf-8') if isinstance(signer_cert_pem, str) else bytes(signer_cert_pem)
+            key_bytes = signer_key_pem.encode('utf-8') if isinstance(signer_key_pem, str) else bytes(signer_key_pem)
+            cert = x509.load_pem_x509_certificate(cert_bytes)
+            key = serialization.load_pem_private_key(key_bytes, password=key_password)
+        except Exception as exc:  # noqa: BLE001 - never echo raw key material
+            raise WalletPassError('invalid signing certificate or private key PEM') from exc
+
         if not isinstance(key, (rsa.RSAPrivateKey, ec.EllipticCurvePrivateKey)):
             raise WalletPassError('signing key must be RSA or EC private key')
-        self._key = key
-        self._wwdr: x509.Certificate | None = None
+
+        # P1-2: Verify private key matches certificate public key.
+        cert_pub_der = cert.public_key().public_bytes(
+            serialization.Encoding.DER,
+            serialization.PublicFormat.SubjectPublicKeyInfo,
+        )
+        key_pub_der = key.public_key().public_bytes(
+            serialization.Encoding.DER,
+            serialization.PublicFormat.SubjectPublicKeyInfo,
+        )
+        if cert_pub_der != key_pub_der:
+            raise WalletPassError('signing private key does not match certificate public key')
+
+        # P1-2: Verify certificate validity window.
+        check_time = datetime.now(timezone.utc) if now is None else now.astimezone(timezone.utc)
+        if check_time < cert.not_valid_before_utc or check_time > cert.not_valid_after_utc:
+            raise WalletPassError('signing certificate expired or not yet valid')
+
+        wwdr: x509.Certificate | None = None
         if wwdr_cert_pem is not None:
-            wwdr_bytes = wwdr_cert_pem.encode('utf-8') if isinstance(wwdr_cert_pem, str) else wwdr_cert_pem
-            if wwdr_bytes.strip():
-                self._wwdr = x509.load_pem_x509_certificate(wwdr_bytes)
+            try:
+                wwdr_bytes = wwdr_cert_pem.encode('utf-8') if isinstance(wwdr_cert_pem, str) else bytes(wwdr_cert_pem)
+                if wwdr_bytes.strip():
+                    wwdr = x509.load_pem_x509_certificate(wwdr_bytes)
+            except Exception as exc:  # noqa: BLE001
+                raise WalletPassError('invalid WWDR intermediate certificate PEM') from exc
+            if wwdr is not None and (check_time < wwdr.not_valid_before_utc or check_time > wwdr.not_valid_after_utc):
+                raise WalletPassError('WWDR intermediate certificate expired or not yet valid')
+
+        self._cert = cert
+        self._key = key
+        self._wwdr = wwdr
+
+    @property
+    def has_wwdr_chain(self) -> bool:
+        return self._wwdr is not None
 
     @classmethod
-    def from_env(cls, env: Mapping[str, str] | None = None) -> 'Pkcs7CertificatePassSigner | None':
+    def from_env(
+        cls,
+        env: Mapping[str, str] | None = None,
+        *,
+        now: datetime | None = None,
+    ) -> 'Pkcs7CertificatePassSigner | None':
         source = os.environ if env is None else env
         cert_raw = (source.get(ENV_WALLET_PASS_CERT_PEM) or '').strip()
         key_raw = (source.get(ENV_WALLET_PASS_KEY_PEM) or '').strip()
@@ -1317,6 +1629,7 @@ class Pkcs7CertificatePassSigner:
             signer_cert_pem=cert_raw.replace('\\n', '\n'),
             signer_key_pem=key_raw.replace('\\n', '\n'),
             wwdr_cert_pem=wwdr_raw.replace('\\n', '\n') if wwdr_raw else None,
+            now=now,
         )
 
     def sign_manifest(self, manifest_bytes: bytes) -> bytes:
@@ -1334,11 +1647,45 @@ class Pkcs7CertificatePassSigner:
 
 
 def build_pkpass_manifest(files: Mapping[str, bytes]) -> dict[str, str]:
-    """Compute Apple PassKit SHA-1 hex manifest mapping for every archive entry."""
-    return {
-        filename: hashlib.sha1(content).hexdigest()  # noqa: S324 - Apple PassKit spec requires SHA-1 manifest
-        for filename, content in sorted(files.items())
-    }
+    """Compute Apple PassKit SHA-1 hex manifest after validating every filename against safe relative allowlist."""
+    manifest: dict[str, str] = {}
+    for filename, content in sorted(files.items()):
+        _validate_archive_filename(filename)
+        if filename in ('manifest.json', 'signature'):
+            raise WalletPassError(f'reserved file must not be listed in manifest: {filename}')
+        if not isinstance(content, (bytes, bytearray)):
+            raise WalletPassError(f'archive entry content must be bytes: {filename}')
+        manifest[filename] = hashlib.sha1(content).hexdigest()  # noqa: S324 - Apple PassKit spec requires SHA-1
+    return manifest
+
+
+def _validate_der_pkcs7_signature(
+    sig_bytes: bytes,
+    *,
+    trusted_cert_pem: bytes | str | None = None,
+) -> list[x509.Certificate]:
+    """Verify detached DER PKCS#7 SignedData structure and embedded X.509 signer certificate(s)."""
+    if not sig_bytes or len(sig_bytes) < 32:
+        raise WalletPassError('invalid PKCS#7 DER signature (too short)')
+    # DER SEQUENCE tag (0x30) + PKCS#7 signedData OID must be present.
+    if sig_bytes[0] != 0x30 or _PKCS7_SIGNED_DATA_OID_DER not in sig_bytes[:64]:
+        raise WalletPassError('invalid PKCS#7 DER SignedData structure')
+    try:
+        certs = pkcs7.load_der_pkcs7_certificates(sig_bytes)
+    except Exception as exc:  # noqa: BLE001
+        raise WalletPassError('corrupt or non-PKCS#7 signature bytes') from exc
+    if not certs:
+        raise WalletPassError('PKCS#7 signature contains zero X.509 signer certificates')
+    if trusted_cert_pem is not None:
+        try:
+            raw_trusted = trusted_cert_pem.encode('utf-8') if isinstance(trusted_cert_pem, str) else bytes(trusted_cert_pem)
+            expected_cert = x509.load_pem_x509_certificate(raw_trusted)
+        except Exception as exc:  # noqa: BLE001
+            raise WalletPassError('invalid trusted_cert_pem') from exc
+        expected_fp = expected_cert.fingerprint(hashes.SHA256())
+        if not any(c.fingerprint(hashes.SHA256()) == expected_fp for c in certs):
+            raise WalletPassError('PKCS#7 signature certificate does not match trusted certificate')
+    return certs
 
 
 @dataclass(frozen=True)
@@ -1346,6 +1693,7 @@ class PackagedWalletPass:
     card_kind: WalletCardKind
     serial_number: str
     signed: bool
+    has_wwdr_chain: bool
     installable_in_apple_wallet: bool
     bundle_format: Literal['pkpass', 'unsigned_preview_bundle']
     mime_type: str
@@ -1358,6 +1706,7 @@ class PackagedWalletPass:
             'card_kind': self.card_kind,
             'serial_number': self.serial_number,
             'signed': self.signed,
+            'has_wwdr_chain': self.has_wwdr_chain,
             'installable_in_apple_wallet': self.installable_in_apple_wallet,
             'bundle_format': self.bundle_format,
             'mime_type': self.mime_type,
@@ -1389,7 +1738,6 @@ def package_pkpass_bundle(
     card_kind: WalletCardKind = card_kind_raw
 
     allow_emergency = card_kind == 'emergency_sos'
-    # Second-pass defense-in-depth zero-PII audit right before archive packaging.
     assert_zero_pii_pass_payload(
         pass_json,
         context=f'wallet_pass.package.{card_kind}',
@@ -1418,10 +1766,13 @@ def package_pkpass_bundle(
     manifest_bytes = json.dumps(manifest, sort_keys=True, separators=(',', ':')).encode('utf-8')
 
     signature_bytes: bytes | None = None
+    has_wwdr = False
     if signer is not None:
         signature_bytes = signer.sign_manifest(manifest_bytes)
         if not isinstance(signature_bytes, (bytes, bytearray)) or not signature_bytes:
             raise WalletPassError('signer returned empty signature')
+        _validate_der_pkcs7_signature(bytes(signature_bytes))
+        has_wwdr = bool(getattr(signer, 'has_wwdr_chain', False))
     elif not allow_unsigned_preview:
         raise WalletPassSigningNotConfiguredError('wallet_pass_signing_cert_not_configured')
 
@@ -1440,14 +1791,16 @@ def package_pkpass_bundle(
             zf.writestr(s_info, bytes(signature_bytes))
 
     signed = signature_bytes is not None
+    installable = signed and has_wwdr
     return PackagedWalletPass(
         card_kind=card_kind,
         serial_number=str(pass_json.get('serialNumber') or ''),
         signed=signed,
-        installable_in_apple_wallet=signed,
+        has_wwdr_chain=has_wwdr,
+        installable_in_apple_wallet=installable,
         bundle_format='pkpass' if signed else 'unsigned_preview_bundle',
         mime_type=PKPASS_MIME_TYPE if signed else UNSIGNED_PREVIEW_MIME_TYPE,
-        fallback_mode='apple_wallet' if signed else 'brightface_show_card',
+        fallback_mode='apple_wallet' if installable else 'brightface_show_card',
         manifest=MappingProxyType(manifest),
         archive_bytes=buf.getvalue(),
     )
@@ -1457,34 +1810,101 @@ def verify_pkpass_archive(
     archive_bytes: bytes,
     *,
     require_signature: bool = False,
+    trusted_cert_pem: bytes | str | None = None,
 ) -> dict[str, Any]:
-    """Verify zip integrity, SHA-1 manifest digests, and zero-PII compliance of a packaged bundle."""
-    with zipfile.ZipFile(io.BytesIO(archive_bytes), mode='r') as zf:
-        names = set(zf.namelist())
-        if 'pass.json' not in names or 'manifest.json' not in names:
-            raise WalletPassError('archive missing pass.json or manifest.json')
-        manifest = json.loads(zf.read('manifest.json').decode('utf-8'))
-        if not isinstance(manifest, dict) or 'pass.json' not in manifest:
-            raise WalletPassError('invalid manifest.json')
-        for fname, expected_sha1 in manifest.items():
-            if fname not in names:
-                raise WalletPassError(f'manifest references missing file: {fname}')
-            actual = hashlib.sha1(zf.read(fname)).hexdigest()  # noqa: S324
-            if actual != expected_sha1:
-                raise WalletPassError(f'SHA-1 manifest mismatch for {fname}')
-        has_sig = 'signature' in names and len(zf.read('signature')) > 0
-        if require_signature and not has_sig:
-            raise WalletPassError('archive missing required PKCS#7 signature')
-        pass_json = json.loads(zf.read('pass.json').decode('utf-8'))
-        card_kind = pass_json.get('userInfo', {}).get('card_kind')
-        assert_zero_pii_pass_payload(
-            pass_json,
-            context='wallet_pass.verify',
-            allow_official_emergency_numbers=(card_kind == 'emergency_sos'),
-        )
-        return {
-            'card_kind': card_kind,
-            'signed': has_sig,
-            'manifest_count': len(manifest),
-            'pass_json': pass_json,
-        }
+    """Verify ZIP safety (anti-traversal/symlink/Janus/bomb/smuggling), SHA-1 manifest, PKCS#7 & zero-PII."""
+    if not isinstance(archive_bytes, (bytes, bytearray)) or not archive_bytes:
+        raise WalletPassError('archive_bytes must be non-empty bytes')
+
+    try:
+        zf = zipfile.ZipFile(io.BytesIO(archive_bytes), mode='r')
+    except Exception as exc:  # noqa: BLE001
+        raise WalletPassError('malformed or unreadable ZIP archive') from exc
+
+    entries: dict[str, bytes] = {}
+    with zf:
+        infos = zf.infolist()
+        if not infos or len(infos) > MAX_PKPASS_ENTRIES:
+            raise WalletPassError('archive entry count out of allowed bounds')
+
+        total_declared = 0
+        total_read = 0
+        for info in infos:
+            fname = info.filename
+            if info.is_dir() or fname.endswith('/'):
+                raise WalletPassError('directory entries forbidden in pkpass archive')
+            unix_mode = info.external_attr >> 16
+            if stat.S_ISLNK(unix_mode):
+                raise WalletPassError('symbolic links forbidden in pkpass archive')
+            _validate_archive_filename(fname)
+            if fname in entries:
+                raise WalletPassError(f'duplicate entry forbidden in pkpass archive: {fname}')
+            total_declared += max(0, info.file_size)
+            if total_declared > MAX_PKPASS_UNCOMPRESSED_BYTES:
+                raise WalletPassError('archive exceeds maximum uncompressed size limit')
+            try:
+                with zf.open(info, 'r') as fp:
+                    chunk = fp.read(MAX_PKPASS_UNCOMPRESSED_BYTES - total_read + 1)
+            except Exception as exc:  # noqa: BLE001
+                raise WalletPassError(f'failed reading archive entry: {fname}') from exc
+            total_read += len(chunk)
+            if total_read > MAX_PKPASS_UNCOMPRESSED_BYTES:
+                raise WalletPassError('archive exceeds maximum uncompressed size limit')
+            entries[fname] = chunk
+
+    if 'pass.json' not in entries or 'manifest.json' not in entries:
+        raise WalletPassError('archive missing pass.json or manifest.json')
+
+    try:
+        manifest = json.loads(entries['manifest.json'].decode('utf-8'))
+    except Exception as exc:  # noqa: BLE001
+        raise WalletPassError('manifest.json is not valid UTF-8 JSON') from exc
+
+    if not isinstance(manifest, dict) or 'pass.json' not in manifest:
+        raise WalletPassError('invalid manifest.json structure')
+
+    for fname, expected_sha1 in manifest.items():
+        _validate_archive_filename(fname)
+        if fname in ('manifest.json', 'signature'):
+            raise WalletPassError(f'reserved file forbidden inside manifest.json: {fname}')
+        if not isinstance(expected_sha1, str) or not _SHA1_HEX_RE.fullmatch(expected_sha1):
+            raise WalletPassError(f'invalid SHA-1 hex digest in manifest for {fname}')
+
+    # Exact set equality blocks unhashed file smuggling.
+    expected_entry_files = set(entries.keys()) - {'manifest.json', 'signature'}
+    if expected_entry_files != set(manifest.keys()):
+        raise WalletPassError('archive file set does not match manifest.json (smuggled or missing entries)')
+
+    for fname, expected_sha1 in manifest.items():
+        actual = hashlib.sha1(entries[fname]).hexdigest()  # noqa: S324
+        if actual != expected_sha1:
+            raise WalletPassError(f'SHA-1 manifest mismatch for {fname}')
+
+    has_sig = 'signature' in entries
+    cert_count = 0
+    if has_sig:
+        certs = _validate_der_pkcs7_signature(entries['signature'], trusted_cert_pem=trusted_cert_pem)
+        cert_count = len(certs)
+    elif require_signature:
+        raise WalletPassError('archive missing required PKCS#7 signature')
+
+    try:
+        pass_json = json.loads(entries['pass.json'].decode('utf-8'))
+    except Exception as exc:  # noqa: BLE001
+        raise WalletPassError('pass.json is not valid UTF-8 JSON') from exc
+    if not isinstance(pass_json, dict):
+        raise WalletPassError('pass.json must be a JSON object')
+
+    card_kind = pass_json.get('userInfo', {}).get('card_kind') if isinstance(pass_json.get('userInfo'), dict) else None
+    assert_zero_pii_pass_payload(
+        pass_json,
+        context='wallet_pass.verify',
+        allow_official_emergency_numbers=(card_kind == 'emergency_sos'),
+    )
+    return {
+        'card_kind': card_kind,
+        'signed': has_sig,
+        'certificate_count': cert_count,
+        'manifest_count': len(manifest),
+        'pass_json': pass_json,
+    }

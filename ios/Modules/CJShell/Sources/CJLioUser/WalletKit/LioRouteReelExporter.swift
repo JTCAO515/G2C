@@ -2,6 +2,7 @@
 import CoreGraphics
 import CoreText
 import Foundation
+import os
 import SwiftUI
 
 // MARK: - On-Device 15s 9:16 Route Reel Models & Errors
@@ -9,11 +10,13 @@ import SwiftUI
 public enum LioRouteReelError: Error, Equatable, Sendable {
     case emptyTitle
     case emptyStops
+    case emptyStopName
     case tooManyStops
     case piiBlocked(LioWalletSurvivalPIIViolation)
     case writerSetupFailed
     case frameRenderFailed
     case exportFailed
+    case cancelled
 }
 
 public struct LioRouteReelStop: Identifiable, Equatable, Hashable, Sendable {
@@ -110,8 +113,13 @@ public struct LioRouteReelTimeline: Equatable, Sendable {
 
     public func scene(at timeSeconds: Double) -> LioRouteReelScene {
         let clamped = max(0, min(totalDurationSeconds - 0.0001, timeSeconds))
-        return scenes.first(where: { clamped >= $0.startSeconds && clamped < $0.endSeconds })
-            ?? scenes.last!
+        if let matched = scenes.first(where: { clamped >= $0.startSeconds && clamped < $0.endSeconds }) {
+            return matched
+        }
+        if let fallback = scenes.last {
+            return fallback
+        }
+        return LioRouteReelScene(id: "outro", kind: .outro, startSeconds: 0, durationSeconds: totalDurationSeconds)
     }
 }
 
@@ -183,6 +191,32 @@ public enum LioRouteReelCopy {
         )
     }
 
+    public static func exportFailedLabel(_ language: LioLanguage) -> String {
+        language.pick(
+            en: "Could not render the 15s video on device. Please try again.",
+            zh: "本机视频合成未能完成，请重试。",
+            fr: "Impossible de créer la vidéo 15 s sur l'appareil. Réessayez.",
+            ja: "端末での15秒動画の作成に失敗しました。もう一度お試しください。",
+            ru: "Не удалось собрать ролик на устройстве. Попробуйте ещё раз.",
+            es: "No se pudo generar el vídeo de 15 s en el dispositivo. Inténtalo de nuevo.",
+            ko: "기기에서 15초 영상을 생성하지 못했습니다. 다시 시도해 주세요.",
+            de: "Das 15-Sek.-Video konnte nicht auf dem Gerät erstellt werden. Bitte erneut versuchen."
+        )
+    }
+
+    public static func shareVideoButton(_ language: LioLanguage) -> String {
+        language.pick(
+            en: "Share 15s Video",
+            zh: "分享 15 秒短片",
+            fr: "Partager la vidéo 15 s",
+            ja: "15秒動画を共有",
+            ru: "Поделиться роликом 15 с",
+            es: "Compartir vídeo 15 s",
+            ko: "15초 영상 공유",
+            de: "15-Sek.-Video teilen"
+        )
+    }
+
     public static func outroTagline(_ language: LioLanguage) -> String {
         language.pick(
             en: "Plan & explore China offline with Go2China",
@@ -225,21 +259,25 @@ public enum LioRouteReelCopy {
         }
     }
 
+    public static func stopBadge(day: Int, index: Int, total: Int, language: LioLanguage) -> String {
+        language.pick(
+            en: "DAY \(day) · STOP \(index)/\(total)",
+            zh: "第 \(day) 天 · 第 \(index)/\(total) 站",
+            fr: "JOUR \(day) · ÉTAPE \(index)/\(total)",
+            ja: "DAY \(day) · スポット \(index)/\(total)",
+            ru: "ДЕНЬ \(day) · ТОЧКА \(index)/\(total)",
+            es: "DÍA \(day) · PARADA \(index)/\(total)",
+            ko: "DAY \(day) · 스톱 \(index)/\(total)",
+            de: "TAG \(day) · STOPP \(index)/\(total)"
+        )
+    }
+
     public static func sceneLabel(_ scene: LioRouteReelScene, language: LioLanguage) -> String {
         switch scene.kind {
         case .intro:
             return language.pick(en: "Cover", zh: "片头", fr: "Intro", ja: "表紙", ru: "Обложка", es: "Portada", ko: "인트로", de: "Titel")
         case .stop(let index, _, _):
-            return language.pick(
-                en: "Stop \(index)",
-                zh: "第 \(index) 站",
-                fr: "Étape \(index)",
-                ja: "スポット \(index)",
-                ru: "Точка \(index)",
-                es: "Parada \(index)",
-                ko: "스톱 \(index)",
-                de: "Stopp \(index)"
-            )
+            return language.pick(en: "Stop \(index)", zh: "第 \(index) 站", fr: "Étape \(index)", ja: "スポット \(index)", ru: "Точка \(index)", es: "Parada \(index)", ko: "스톱 \(index)", de: "Stopp \(index)")
         case .outro:
             return language.pick(en: "Outro", zh: "片尾", fr: "Fin", ja: "締めの画面", ru: "Финал", es: "Cierre", ko: "아웃트로", de: "Abspann")
         }
@@ -266,7 +304,6 @@ public enum LioRouteReelCopy {
 
 public enum LioRouteReelBuilder {
     private static let introDuration: Double = 2.5
-    private static let outroDuration: Double = 2.5
     private static let stopsBudgetDuration: Double = 10.0
 
     public static func buildTimeline(from spec: LioRouteReelSpec) throws -> LioRouteReelTimeline {
@@ -284,7 +321,12 @@ public enum LioRouteReelBuilder {
 
         var cleanStops: [LioRouteReelStop] = []
         for stop in spec.stops {
-            let fields = [stop.cityLabel, stop.nameLocalized, stop.nameZH ?? "", stop.timeLabel ?? ""]
+            let trimmedName = stop.nameLocalized.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmedName.isEmpty else { throw LioRouteReelError.emptyStopName }
+            let trimmedCity = stop.cityLabel.trimmingCharacters(in: .whitespacesAndNewlines)
+            let trimmedZH = stop.nameZH?.trimmingCharacters(in: .whitespacesAndNewlines)
+            let trimmedTime = stop.timeLabel?.trimmingCharacters(in: .whitespacesAndNewlines)
+            let fields = [trimmedCity, trimmedName, trimmedZH ?? "", trimmedTime ?? ""]
             for field in fields where !field.isEmpty {
                 if let v = LioWalletSurvivalPIIGuard.firstViolation(
                     in: field,
@@ -293,10 +335,17 @@ public enum LioRouteReelBuilder {
                     throw LioRouteReelError.piiBlocked(v)
                 }
             }
-            cleanStops.append(stop)
+            cleanStops.append(LioRouteReelStop(
+                id: stop.id,
+                dayNumber: stop.dayNumber,
+                cityLabel: trimmedCity,
+                nameLocalized: trimmedName,
+                nameZH: trimmedZH?.isEmpty == true ? nil : trimmedZH,
+                timeLabel: trimmedTime?.isEmpty == true ? nil : trimmedTime
+            ))
         }
 
-        let citySet = Set(cleanStops.map { $0.cityLabel.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }.filter { !$0.isEmpty })
+        let citySet = Set(cleanStops.map { $0.cityLabel.lowercased() }.filter { !$0.isEmpty })
         let perStop = stopsBudgetDuration / Double(cleanStops.count)
 
         var scenes: [LioRouteReelScene] = []
@@ -338,17 +387,76 @@ public enum LioRouteReelBuilder {
     }
 }
 
-// MARK: - Pure CoreGraphics + CoreText On-Device Frame Renderer (iOS & macOS)
+// MARK: - Cached CoreText Typography & Palette (Zero Per-Frame Font Churn)
+
+final class LioRouteReelRenderCache {
+    let scale: CGFloat
+    let colorSpace: CGColorSpace
+    let paperColor: CGColor
+    let surfaceColor: CGColor
+    let inkColor: CGColor
+    let inkSecondaryColor: CGColor
+    let vermilionColor: CGColor
+    let jadeColor: CGColor
+    let hairlineColor: CGColor
+
+    let eyebrowFont: CTFont
+    let titleFont: CTFont
+    let stopTitleFont: CTFont
+    let subtitleFont: CTFont
+    let bodyFont: CTFont
+    let badgeFont: CTFont
+    let footerFont: CTFont
+    let wrapStyle: CTParagraphStyle
+
+    init(scale: CGFloat) {
+        self.scale = scale
+        self.colorSpace = CGColorSpaceCreateDeviceRGB()
+        func rgb(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat) -> CGColor {
+            CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(), components: [r, g, b, 1.0])!
+        }
+        self.paperColor = rgb(0xFA / 255.0, 0xF6 / 255.0, 0xEF / 255.0)
+        self.surfaceColor = rgb(1.0, 1.0, 1.0)
+        self.inkColor = rgb(0x1F / 255.0, 0x1A / 255.0, 0x15 / 255.0)
+        self.inkSecondaryColor = rgb(0x56 / 255.0, 0x4E / 255.0, 0x47 / 255.0)
+        self.vermilionColor = rgb(0xC0 / 255.0, 0x35 / 255.0, 0x2B / 255.0)
+        self.jadeColor = rgb(0x14 / 255.0, 0x5C / 255.0, 0x42 / 255.0)
+        self.hairlineColor = rgb(0xE4 / 255.0, 0xDA / 255.0, 0xCB / 255.0)
+
+        func makeCJKFont(bold: Bool, size: CGFloat) -> CTFont {
+            let clamped = max(8.0, size)
+            // PingFangSC renders Latin + CJK cleanly on both iOS and macOS with automatic CoreText cascade fallback.
+            let name: CFString = (bold ? "PingFangSC-Semibold" : "PingFangSC-Regular") as CFString
+            return CTFontCreateWithName(name, clamped, nil)
+        }
+
+        self.eyebrowFont = makeCJKFont(bold: true, size: 30.0 * scale)
+        self.titleFont = makeCJKFont(bold: true, size: 58.0 * scale)
+        self.stopTitleFont = makeCJKFont(bold: true, size: 52.0 * scale)
+        self.subtitleFont = makeCJKFont(bold: false, size: 40.0 * scale)
+        self.bodyFont = makeCJKFont(bold: false, size: 34.0 * scale)
+        self.badgeFont = makeCJKFont(bold: true, size: 32.0 * scale)
+        self.footerFont = makeCJKFont(bold: true, size: 28.0 * scale)
+
+        var lineBreak = CTLineBreakMode.byWordWrapping
+        self.wrapStyle = withUnsafeBytes(of: &lineBreak) { rawBuf in
+            var setting = CTParagraphStyleSetting(
+                spec: .lineBreakMode,
+                valueSize: MemoryLayout<CTLineBreakMode>.size,
+                value: rawBuf.baseAddress!
+            )
+            return CTParagraphStyleCreate(&setting, 1)
+        }
+    }
+}
+
+// MARK: - Pure CoreGraphics + CTFramesetter On-Device Frame Renderer (iOS & macOS)
 
 public enum LioRouteReelFrameRenderer {
-    // Palette anchored to `LioTheme.swatches` light warm-paper / ink / vermilion / jade / hairline values.
-    private static let paperRGB: (CGFloat, CGFloat, CGFloat) = (0xFA / 255.0, 0xF6 / 255.0, 0xEF / 255.0)
-    private static let surfaceRGB: (CGFloat, CGFloat, CGFloat) = (1.0, 1.0, 1.0)
-    private static let inkRGB: (CGFloat, CGFloat, CGFloat) = (0x1F / 255.0, 0x1A / 255.0, 0x15 / 255.0)
-    private static let inkSecondaryRGB: (CGFloat, CGFloat, CGFloat) = (0x56 / 255.0, 0x4E / 255.0, 0x47 / 255.0)
-    private static let vermilionRGB: (CGFloat, CGFloat, CGFloat) = (0xC0 / 255.0, 0x35 / 255.0, 0x2B / 255.0)
-    private static let jadeRGB: (CGFloat, CGFloat, CGFloat) = (0x14 / 255.0, 0x5C / 255.0, 0x42 / 255.0)
-    private static let hairlineRGB: (CGFloat, CGFloat, CGFloat) = (0xE4 / 255.0, 0xDA / 255.0, 0xCB / 255.0)
+    public static func alignedEvenDimension(_ raw: Int, minimum: Int) -> Int {
+        let clamped = max(minimum, raw)
+        return clamped.isMultiple(of: 2) ? clamped : clamped + 1
+    }
 
     public static func renderFrame(
         timeline: LioRouteReelTimeline,
@@ -356,75 +464,75 @@ public enum LioRouteReelFrameRenderer {
         width: Int? = nil,
         height: Int? = nil
     ) -> CGImage? {
-        let w = max(90, width ?? timeline.canvasWidth)
-        let h = max(160, height ?? timeline.canvasHeight)
-        let colorSpace = CGColorSpaceCreateDeviceRGB()
+        let w = alignedEvenDimension(width ?? timeline.canvasWidth, minimum: 90)
+        let h = alignedEvenDimension(height ?? timeline.canvasHeight, minimum: 160)
+        let cache = LioRouteReelRenderCache(scale: CGFloat(w) / 1080.0)
         guard let ctx = CGContext(
             data: nil,
             width: w,
             height: h,
             bitsPerComponent: 8,
             bytesPerRow: w * 4,
-            space: colorSpace,
+            space: cache.colorSpace,
             bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
         ) else {
             return nil
         }
-        drawFrame(in: ctx, size: CGSize(width: w, height: h), timeline: timeline, at: timeSeconds)
+        drawFrame(in: ctx, size: CGSize(width: w, height: h), timeline: timeline, at: timeSeconds, cache: cache)
         return ctx.makeImage()
     }
 
-    public static func drawFrame(
+    static func drawFrame(
         in ctx: CGContext,
         size: CGSize,
         timeline: LioRouteReelTimeline,
-        at timeSeconds: Double
+        at timeSeconds: Double,
+        cache: LioRouteReelRenderCache
     ) {
         let w = size.width
         let h = size.height
-        let scale = w / 1080.0
+        let scale = cache.scale
         let scene = timeline.scene(at: timeSeconds)
         let globalProgress = max(0, min(1, timeSeconds / max(0.01, timeline.totalDurationSeconds)))
 
         // 1. Warm paper background
-        ctx.setFillColor(red: paperRGB.0, green: paperRGB.1, blue: paperRGB.2, alpha: 1.0)
+        ctx.setFillColor(cache.paperColor)
         ctx.fill(CGRect(origin: .zero, size: size))
 
-        // 2. Framed editorial card surface
+        // 2. Editorial card surface
         let margin = 48.0 * scale
         let cardRect = CGRect(x: margin, y: margin, width: w - margin * 2, height: h - margin * 2)
         let corner = LioTheme.Radius.hero * scale
         let cardPath = CGPath(roundedRect: cardRect, cornerWidth: corner, cornerHeight: corner, transform: nil)
-        ctx.setFillColor(red: surfaceRGB.0, green: surfaceRGB.1, blue: surfaceRGB.2, alpha: 1.0)
+        ctx.setFillColor(cache.surfaceColor)
         ctx.addPath(cardPath)
         ctx.fillPath()
-        ctx.setStrokeColor(red: hairlineRGB.0, green: hairlineRGB.1, blue: hairlineRGB.2, alpha: 1.0)
+        ctx.setStrokeColor(cache.hairlineColor)
         ctx.setLineWidth(max(1, 3.0 * scale))
         ctx.addPath(cardPath)
         ctx.strokePath()
 
-        // 3. Top progress bar (vermilion fill)
+        // 3. Top progress bar
         let barMargin = 88.0 * scale
+        let textWidth = max(40.0, w - barMargin * 2)
         let barY = h - 118.0 * scale
-        let barW = w - barMargin * 2
         let barH = max(4, 10.0 * scale)
-        ctx.setFillColor(red: hairlineRGB.0, green: hairlineRGB.1, blue: hairlineRGB.2, alpha: 1.0)
-        ctx.fill(CGRect(x: barMargin, y: barY, width: barW, height: barH))
-        ctx.setFillColor(red: vermilionRGB.0, green: vermilionRGB.1, blue: vermilionRGB.2, alpha: 1.0)
-        ctx.fill(CGRect(x: barMargin, y: barY, width: barW * CGFloat(globalProgress), height: barH))
+        ctx.setFillColor(cache.hairlineColor)
+        ctx.fill(CGRect(x: barMargin, y: barY, width: textWidth, height: barH))
+        ctx.setFillColor(cache.vermilionColor)
+        ctx.fill(CGRect(x: barMargin, y: barY, width: textWidth * CGFloat(globalProgress), height: barH))
 
-        // 4. Top eyebrow brand
-        drawLine(
+        // 4. Eyebrow brand
+        drawWrappedBox(
             in: ctx,
             text: "GO2CHINA · ROUTE REEL",
-            x: barMargin,
-            y: h - 196.0 * scale,
-            fontSize: 30.0 * scale,
-            bold: true,
-            rgb: vermilionRGB
+            rect: CGRect(x: barMargin, y: h - 240.0 * scale, width: textWidth, height: 80.0 * scale),
+            font: cache.eyebrowFont,
+            color: cache.vermilionColor,
+            wrapStyle: cache.wrapStyle
         )
 
-        // 5. Scene-specific editorial body + schematic route progress dots
+        // 5. Scene editorial content (strictly bounded CTFramesetter boxes — zero horizontal overflow!)
         let stopScenes = timeline.scenes.compactMap { s -> LioRouteReelStop? in
             if case .stop(_, _, let stop) = s.kind { return stop }
             return nil
@@ -432,47 +540,118 @@ public enum LioRouteReelFrameRenderer {
 
         switch scene.kind {
         case .intro:
-            drawLine(in: ctx, text: timeline.title, x: barMargin, y: h * 0.62, fontSize: 64.0 * scale, bold: true, rgb: inkRGB)
+            drawWrappedBox(
+                in: ctx,
+                text: timeline.title,
+                rect: CGRect(x: barMargin, y: h * 0.56, width: textWidth, height: h * 0.22),
+                font: cache.titleFont,
+                color: cache.inkColor,
+                wrapStyle: cache.wrapStyle
+            )
             let subtitle = LioRouteReelCopy.dayStopsCaption(days: timeline.daysCount, stops: stopScenes.count, language: timeline.language)
-            drawLine(in: ctx, text: subtitle, x: barMargin, y: h * 0.54, fontSize: 38.0 * scale, bold: false, rgb: jadeRGB)
-            drawRouteNodes(in: ctx, count: stopScenes.count, activeIndex: 0, width: w, y: h * 0.36, scale: scale)
+            drawWrappedBox(
+                in: ctx,
+                text: subtitle,
+                rect: CGRect(x: barMargin, y: h * 0.44, width: textWidth, height: h * 0.10),
+                font: cache.subtitleFont,
+                color: cache.jadeColor,
+                wrapStyle: cache.wrapStyle
+            )
+            drawRouteNodes(in: ctx, count: stopScenes.count, activeIndex: 0, width: w, y: h * 0.34, cache: cache)
 
         case .stop(let index, let total, let stop):
-            let badgeText = "DAY \(stop.dayNumber) · STOP \(index)/\(total)"
-            drawLine(in: ctx, text: badgeText, x: barMargin, y: h * 0.72, fontSize: 34.0 * scale, bold: true, rgb: jadeRGB)
-            drawLine(in: ctx, text: stop.cityLabel, x: barMargin, y: h * 0.66, fontSize: 36.0 * scale, bold: false, rgb: inkSecondaryRGB)
-            drawLine(in: ctx, text: stop.nameLocalized, x: barMargin, y: h * 0.56, fontSize: 56.0 * scale, bold: true, rgb: inkRGB)
+            let badgeText = LioRouteReelCopy.stopBadge(day: stop.dayNumber, index: index, total: total, language: timeline.language)
+            drawWrappedBox(
+                in: ctx,
+                text: badgeText,
+                rect: CGRect(x: barMargin, y: h * 0.72, width: textWidth, height: h * 0.06),
+                font: cache.badgeFont,
+                color: cache.jadeColor,
+                wrapStyle: cache.wrapStyle
+            )
+            if !stop.cityLabel.isEmpty {
+                drawWrappedBox(
+                    in: ctx,
+                    text: stop.cityLabel,
+                    rect: CGRect(x: barMargin, y: h * 0.65, width: textWidth, height: h * 0.06),
+                    font: cache.bodyFont,
+                    color: cache.inkSecondaryColor,
+                    wrapStyle: cache.wrapStyle
+                )
+            }
+            drawWrappedBox(
+                in: ctx,
+                text: stop.nameLocalized,
+                rect: CGRect(x: barMargin, y: h * 0.49, width: textWidth, height: h * 0.15),
+                font: cache.stopTitleFont,
+                color: cache.inkColor,
+                wrapStyle: cache.wrapStyle
+            )
             if let zh = stop.nameZH, !zh.isEmpty {
-                drawLine(in: ctx, text: zh, x: barMargin, y: h * 0.49, fontSize: 44.0 * scale, bold: false, rgb: inkSecondaryRGB)
+                drawWrappedBox(
+                    in: ctx,
+                    text: zh,
+                    rect: CGRect(x: barMargin, y: h * 0.41, width: textWidth, height: h * 0.08),
+                    font: cache.subtitleFont,
+                    color: cache.inkSecondaryColor,
+                    wrapStyle: cache.wrapStyle
+                )
             }
             if let time = stop.timeLabel, !time.isEmpty {
-                drawLine(in: ctx, text: time, x: barMargin, y: h * 0.42, fontSize: 32.0 * scale, bold: true, rgb: vermilionRGB)
+                drawWrappedBox(
+                    in: ctx,
+                    text: time,
+                    rect: CGRect(x: barMargin, y: h * 0.35, width: textWidth, height: h * 0.05),
+                    font: cache.badgeFont,
+                    color: cache.vermilionColor,
+                    wrapStyle: cache.wrapStyle
+                )
             }
-            drawRouteNodes(in: ctx, count: total, activeIndex: index, width: w, y: h * 0.30, scale: scale)
+            drawRouteNodes(in: ctx, count: total, activeIndex: index, width: w, y: h * 0.28, cache: cache)
 
         case .outro:
-            drawLine(in: ctx, text: timeline.watermark.uppercased(), x: barMargin, y: h * 0.62, fontSize: 64.0 * scale, bold: true, rgb: vermilionRGB)
-            drawLine(in: ctx, text: LioRouteReelCopy.outroTagline(timeline.language), x: barMargin, y: h * 0.53, fontSize: 36.0 * scale, bold: true, rgb: inkRGB)
-            drawLine(in: ctx, text: LioRouteReelCopy.onDeviceBadge(timeline.language), x: barMargin, y: h * 0.45, fontSize: 28.0 * scale, bold: false, rgb: jadeRGB)
-            drawRouteNodes(in: ctx, count: stopScenes.count, activeIndex: stopScenes.count, width: w, y: h * 0.32, scale: scale)
+            drawWrappedBox(
+                in: ctx,
+                text: timeline.watermark.uppercased(),
+                rect: CGRect(x: barMargin, y: h * 0.60, width: textWidth, height: h * 0.12),
+                font: cache.titleFont,
+                color: cache.vermilionColor,
+                wrapStyle: cache.wrapStyle
+            )
+            drawWrappedBox(
+                in: ctx,
+                text: LioRouteReelCopy.outroTagline(timeline.language),
+                rect: CGRect(x: barMargin, y: h * 0.47, width: textWidth, height: h * 0.12),
+                font: cache.subtitleFont,
+                color: cache.inkColor,
+                wrapStyle: cache.wrapStyle
+            )
+            drawWrappedBox(
+                in: ctx,
+                text: LioRouteReelCopy.onDeviceBadge(timeline.language),
+                rect: CGRect(x: barMargin, y: h * 0.37, width: textWidth, height: h * 0.09),
+                font: cache.footerFont,
+                color: cache.jadeColor,
+                wrapStyle: cache.wrapStyle
+            )
+            drawRouteNodes(in: ctx, count: stopScenes.count, activeIndex: stopScenes.count, width: w, y: h * 0.29, cache: cache)
         }
 
-        // 6. Mandatory persistent `go2china.space` watermark & zero-PII footer
-        let footerY = 128.0 * scale
-        ctx.setStrokeColor(red: hairlineRGB.0, green: hairlineRGB.1, blue: hairlineRGB.2, alpha: 1.0)
+        // 6. Persistent `go2china.space` watermark & zero-PII footer
+        let footerY = 96.0 * scale
+        ctx.setStrokeColor(cache.hairlineColor)
         ctx.setLineWidth(max(1, 2.0 * scale))
-        ctx.move(to: CGPoint(x: barMargin, y: footerY + 56.0 * scale))
-        ctx.addLine(to: CGPoint(x: w - barMargin, y: footerY + 56.0 * scale))
+        ctx.move(to: CGPoint(x: barMargin, y: footerY + 86.0 * scale))
+        ctx.addLine(to: CGPoint(x: w - barMargin, y: footerY + 86.0 * scale))
         ctx.strokePath()
 
-        drawLine(
+        drawWrappedBox(
             in: ctx,
             text: "\(timeline.watermark) · 15s · Zero PII",
-            x: barMargin,
-            y: footerY,
-            fontSize: 30.0 * scale,
-            bold: true,
-            rgb: inkRGB
+            rect: CGRect(x: barMargin, y: footerY, width: textWidth, height: 72.0 * scale),
+            font: cache.footerFont,
+            color: cache.inkColor,
+            wrapStyle: cache.wrapStyle
         )
     }
 
@@ -482,9 +661,10 @@ public enum LioRouteReelFrameRenderer {
         activeIndex: Int,
         width: CGFloat,
         y: CGFloat,
-        scale: CGFloat
+        cache: LioRouteReelRenderCache
     ) {
         guard count > 0 else { return }
+        let scale = cache.scale
         let startX = 120.0 * scale
         let endX = width - 120.0 * scale
         let span = max(1.0, endX - startX)
@@ -492,7 +672,7 @@ public enum LioRouteReelFrameRenderer {
         let dotDiameter = max(8.0, 28.0 * scale)
 
         if count > 1 {
-            ctx.setStrokeColor(red: hairlineRGB.0, green: hairlineRGB.1, blue: hairlineRGB.2, alpha: 1.0)
+            ctx.setStrokeColor(cache.hairlineColor)
             ctx.setLineWidth(max(2, 6.0 * scale))
             ctx.move(to: CGPoint(x: startX, y: y))
             ctx.addLine(to: CGPoint(x: endX, y: y))
@@ -500,7 +680,7 @@ public enum LioRouteReelFrameRenderer {
 
             if activeIndex > 1 {
                 let reachedX = startX + step * CGFloat(min(activeIndex - 1, count - 1))
-                ctx.setStrokeColor(red: vermilionRGB.0, green: vermilionRGB.1, blue: vermilionRGB.2, alpha: 1.0)
+                ctx.setStrokeColor(cache.vermilionColor)
                 ctx.move(to: CGPoint(x: startX, y: y))
                 ctx.addLine(to: CGPoint(x: reachedX, y: y))
                 ctx.strokePath()
@@ -511,41 +691,54 @@ public enum LioRouteReelFrameRenderer {
             let cx = count > 1 ? startX + step * CGFloat(idx) : width * 0.5
             let isReached = (idx + 1) <= activeIndex
             let rect = CGRect(x: cx - dotDiameter * 0.5, y: y - dotDiameter * 0.5, width: dotDiameter, height: dotDiameter)
-            let rgb = isReached ? vermilionRGB : hairlineRGB
-            ctx.setFillColor(red: rgb.0, green: rgb.1, blue: rgb.2, alpha: 1.0)
+            ctx.setFillColor(isReached ? cache.vermilionColor : cache.hairlineColor)
             ctx.fillEllipse(in: rect)
         }
     }
 
-    private static func drawLine(
+    private static func drawWrappedBox(
         in ctx: CGContext,
         text: String,
-        x: CGFloat,
-        y: CGFloat,
-        fontSize: CGFloat,
-        bold: Bool,
-        rgb: (CGFloat, CGFloat, CGFloat)
+        rect: CGRect,
+        font: CTFont,
+        color: CGColor,
+        wrapStyle: CTParagraphStyle
     ) {
-        let fontName: CFString = (bold ? "HelveticaNeue-Bold" : "HelveticaNeue") as CFString
-        let font = CTFontCreateWithName(fontName, max(8.0, fontSize), nil)
-        let color = CGColor(red: rgb.0, green: rgb.1, blue: rgb.2, alpha: 1.0)
         let attrs: [CFString: Any] = [
             kCTFontAttributeName: font,
             kCTForegroundColorAttributeName: color,
+            kCTParagraphStyleAttributeName: wrapStyle,
         ]
         let attrStr = CFAttributedStringCreate(nil, text as CFString, attrs as CFDictionary)!
-        let line = CTLineCreateWithAttributedString(attrStr)
+        let framesetter = CTFramesetterCreateWithAttributedString(attrStr)
+        let path = CGPath(rect: rect, transform: nil)
+        let frame = CTFramesetterCreateFrame(framesetter, CFRangeMake(0, 0), path, nil)
         ctx.saveGState()
         ctx.textMatrix = .identity
-        ctx.textPosition = CGPoint(x: x, y: y)
-        CTLineDraw(line, ctx)
+        CTFrameDraw(frame, ctx)
         ctx.restoreGState()
     }
 }
 
-// MARK: - On-Device AVFoundation MP4 Exporter (Zero Cloud Upload)
+// MARK: - Non-Blocking, Cancellation-Safe On-Device AVFoundation MP4 Exporter
 
 public enum LioRouteReelExporter {
+    private final class ExportCancellationState: @unchecked Sendable {
+        private let lock = OSAllocatedUnfairLock()
+        private var cancelled = false
+
+        func markCancelled() {
+            lock.withLock { cancelled = true }
+        }
+
+        var isCancelled: Bool {
+            lock.withLock { cancelled }
+        }
+    }
+
+    /// Exports a 15s 9:16 H.264 MP4 100% on-device using `requestMediaDataWhenReady(on:)`,
+    /// per-frame `autoreleasepool`, `withTaskCancellationHandler`, and `await writer.finishWriting()`.
+    /// Zero `Thread.sleep`, zero `DispatchSemaphore.wait()`, cleans up partial files on error/cancel.
     public static func exportMP4(
         timeline: LioRouteReelTimeline,
         to outputURL: URL,
@@ -553,32 +746,12 @@ public enum LioRouteReelExporter {
         outputHeight: Int? = nil,
         framesPerSecond: Int? = nil
     ) async throws -> URL {
-        let w = max(90, outputWidth ?? timeline.canvasWidth)
-        let h = max(160, outputHeight ?? timeline.canvasHeight)
+        let width = LioRouteReelFrameRenderer.alignedEvenDimension(outputWidth ?? timeline.canvasWidth, minimum: 90)
+        let height = LioRouteReelFrameRenderer.alignedEvenDimension(outputHeight ?? timeline.canvasHeight, minimum: 160)
         let fps = max(1, framesPerSecond ?? timeline.framesPerSecond)
         let totalFrames = max(1, Int((timeline.totalDurationSeconds * Double(fps)).rounded()))
 
-        return try await Task.detached(priority: .userInitiated) {
-            try writeMP4Synchronously(
-                timeline: timeline,
-                to: outputURL,
-                width: w,
-                height: h,
-                fps: fps,
-                totalFrames: totalFrames
-            )
-            return outputURL
-        }.value
-    }
-
-    private static func writeMP4Synchronously(
-        timeline: LioRouteReelTimeline,
-        to outputURL: URL,
-        width: Int,
-        height: Int,
-        fps: Int,
-        totalFrames: Int
-    ) throws {
+        try Task.checkCancellation()
         if FileManager.default.fileExists(atPath: outputURL.path) {
             try FileManager.default.removeItem(at: outputURL)
         }
@@ -613,58 +786,216 @@ public enum LioRouteReelExporter {
         guard writer.startWriting() else { throw LioRouteReelError.writerSetupFailed }
         writer.startSession(atSourceTime: .zero)
 
-        let colorSpace = CGColorSpaceCreateDeviceRGB()
-        let bitmapInfo = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
+        let session = ExportSession(
+            writer: writer,
+            input: input,
+            adaptor: adaptor,
+            timeline: timeline,
+            width: width,
+            height: height,
+            fps: fps,
+            totalFrames: totalFrames,
+            queue: DispatchQueue(label: "space.go2china.walletkit.routereel.export", qos: .userInitiated)
+        )
 
-        for frameIdx in 0..<totalFrames {
-            while !input.isReadyForMoreMediaData {
-                Thread.sleep(forTimeInterval: 0.002)
-            }
-            guard let pool = adaptor.pixelBufferPool else { throw LioRouteReelError.exportFailed }
-            var pixelBufferOut: CVPixelBuffer?
-            let status = CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pixelBufferOut)
-            guard status == kCVReturnSuccess, let pixelBuffer = pixelBufferOut else {
-                throw LioRouteReelError.frameRenderFailed
-            }
-
-            CVPixelBufferLockBaseAddress(pixelBuffer, [])
-            defer { CVPixelBufferUnlockBaseAddress(pixelBuffer, []) }
-            guard let base = CVPixelBufferGetBaseAddress(pixelBuffer),
-                  let ctx = CGContext(
-                    data: base,
-                    width: width,
-                    height: height,
-                    bitsPerComponent: 8,
-                    bytesPerRow: CVPixelBufferGetBytesPerRow(pixelBuffer),
-                    space: colorSpace,
-                    bitmapInfo: bitmapInfo
-                  ) else {
-                throw LioRouteReelError.frameRenderFailed
+        do {
+            try await withTaskCancellationHandler {
+                try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                    session.start(continuation: continuation)
+                }
+            } onCancel: {
+                session.cancelFromTask()
             }
 
-            let timeSeconds = Double(frameIdx) / Double(fps)
-            LioRouteReelFrameRenderer.drawFrame(
-                in: ctx,
-                size: CGSize(width: width, height: height),
-                timeline: timeline,
-                at: timeSeconds
-            )
+            if session.isCancelled || Task.isCancelled {
+                await session.cancelWritingOnQueue()
+                try? FileManager.default.removeItem(at: outputURL)
+                throw LioRouteReelError.cancelled
+            }
 
-            let pts = CMTime(value: CMTimeValue(frameIdx), timescale: CMTimeScale(fps))
-            guard adaptor.append(pixelBuffer, withPresentationTime: pts) else {
+            let finalStatus = await session.finishWriting()
+            guard finalStatus == .completed else {
+                try? FileManager.default.removeItem(at: outputURL)
                 throw LioRouteReelError.exportFailed
             }
+            return outputURL
+        } catch {
+            await session.cancelWritingOnQueue()
+            try? FileManager.default.removeItem(at: outputURL)
+            throw error
+        }
+    }
+
+    /// Serial-queue-confined AVAssetWriter session (Swift 6 strict-concurrency safe, zero Sendable warnings).
+    private final class ExportSession: @unchecked Sendable {
+        private let writer: AVAssetWriter
+        private let input: AVAssetWriterInput
+        private let adaptor: AVAssetWriterInputPixelBufferAdaptor
+        private let timeline: LioRouteReelTimeline
+        private let width: Int
+        private let height: Int
+        private let fps: Int
+        private let totalFrames: Int
+        private let queue: DispatchQueue
+        private let cancelState = ExportCancellationState()
+        private let cache: LioRouteReelRenderCache
+        private let bitmapInfo: UInt32 = CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
+
+        // Mutable state accessed EXCLUSIVELY on `queue`.
+        private var frameIdx: Int = 0
+        private var settled: Bool = false
+        private var continuation: CheckedContinuation<Void, Error>?
+
+        init(
+            writer: AVAssetWriter,
+            input: AVAssetWriterInput,
+            adaptor: AVAssetWriterInputPixelBufferAdaptor,
+            timeline: LioRouteReelTimeline,
+            width: Int,
+            height: Int,
+            fps: Int,
+            totalFrames: Int,
+            queue: DispatchQueue
+        ) {
+            self.writer = writer
+            self.input = input
+            self.adaptor = adaptor
+            self.timeline = timeline
+            self.width = width
+            self.height = height
+            self.fps = fps
+            self.totalFrames = totalFrames
+            self.queue = queue
+            self.cache = LioRouteReelRenderCache(scale: CGFloat(width) / 1080.0)
         }
 
-        input.markAsFinished()
-        let semaphore = DispatchSemaphore(value: 0)
-        writer.finishWriting {
-            semaphore.signal()
+        var isCancelled: Bool {
+            cancelState.isCancelled
         }
-        semaphore.wait()
 
-        guard writer.status == .completed else {
-            throw LioRouteReelError.exportFailed
+        func start(continuation: CheckedContinuation<Void, Error>) {
+            queue.async { [self] in
+                if self.settled {
+                    continuation.resume(throwing: LioRouteReelError.cancelled)
+                    return
+                }
+                self.continuation = continuation
+                if self.cancelState.isCancelled {
+                    self.writer.cancelWriting()
+                    self.settleOnQueue(.failure(LioRouteReelError.cancelled))
+                    return
+                }
+                self.input.requestMediaDataWhenReady(on: self.queue) { [self] in
+                    self.drainReadyFramesOnQueue()
+                }
+            }
+        }
+
+        func cancelFromTask() {
+            cancelState.markCancelled()
+            queue.async { [self] in
+                if self.writer.status == .writing {
+                    self.writer.cancelWriting()
+                }
+                self.settleOnQueue(.failure(LioRouteReelError.cancelled))
+            }
+        }
+
+        func cancelWritingOnQueue() async {
+            await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+                queue.async { [self] in
+                    if self.writer.status == .writing {
+                        self.writer.cancelWriting()
+                    }
+                    done.resume()
+                }
+            }
+        }
+
+        func finishWriting() async -> AVAssetWriter.Status {
+            await writer.finishWriting()
+            return writer.status
+        }
+
+        private func settleOnQueue(_ result: Result<Void, Error>) {
+            guard !settled else { return }
+            settled = true
+            if case .success = result, writer.status == .writing {
+                input.markAsFinished()
+            }
+            let cont = continuation
+            continuation = nil
+            cont?.resume(with: result)
+        }
+
+        private func drainReadyFramesOnQueue() {
+            while !settled && input.isReadyForMoreMediaData {
+                if cancelState.isCancelled {
+                    if writer.status == .writing {
+                        writer.cancelWriting()
+                    }
+                    settleOnQueue(.failure(LioRouteReelError.cancelled))
+                    return
+                }
+                if writer.status != .writing {
+                    settleOnQueue(.failure(LioRouteReelError.exportFailed))
+                    return
+                }
+                if frameIdx >= totalFrames {
+                    settleOnQueue(.success(()))
+                    return
+                }
+
+                let currentIdx = frameIdx
+                var stepError: LioRouteReelError?
+                autoreleasepool {
+                    guard let pool = adaptor.pixelBufferPool else {
+                        stepError = .exportFailed
+                        return
+                    }
+                    var pixelBufferOut: CVPixelBuffer?
+                    let status = CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pixelBufferOut)
+                    guard status == kCVReturnSuccess, let pixelBuffer = pixelBufferOut else {
+                        stepError = .frameRenderFailed
+                        return
+                    }
+                    CVPixelBufferLockBaseAddress(pixelBuffer, [])
+                    defer { CVPixelBufferUnlockBaseAddress(pixelBuffer, []) }
+                    guard let base = CVPixelBufferGetBaseAddress(pixelBuffer),
+                          let ctx = CGContext(
+                            data: base,
+                            width: width,
+                            height: height,
+                            bitsPerComponent: 8,
+                            bytesPerRow: CVPixelBufferGetBytesPerRow(pixelBuffer),
+                            space: cache.colorSpace,
+                            bitmapInfo: bitmapInfo
+                          ) else {
+                        stepError = .frameRenderFailed
+                        return
+                    }
+
+                    let timeSeconds = Double(currentIdx) / Double(fps)
+                    LioRouteReelFrameRenderer.drawFrame(
+                        in: ctx,
+                        size: CGSize(width: width, height: height),
+                        timeline: timeline,
+                        at: timeSeconds,
+                        cache: cache
+                    )
+
+                    let pts = CMTime(value: CMTimeValue(currentIdx), timescale: CMTimeScale(fps))
+                    if !adaptor.append(pixelBuffer, withPresentationTime: pts) {
+                        stepError = .exportFailed
+                    }
+                }
+
+                if let stepError {
+                    settleOnQueue(.failure(stepError))
+                    return
+                }
+                frameIdx += 1
+            }
         }
     }
 }
@@ -679,6 +1010,7 @@ public struct LioRouteReelPreviewView: View {
     @State private var isExporting = false
     @State private var exportedURL: URL?
     @State private var exportFailed = false
+    @State private var exportTask: Task<Void, Never>?
 
     public init(timeline: LioRouteReelTimeline) {
         self.timeline = timeline
@@ -702,6 +1034,11 @@ public struct LioRouteReelPreviewView: View {
             .padding(.vertical, LioTheme.Spacing.md)
         }
         .lioPage()
+        .onDisappear {
+            exportTask?.cancel()
+            exportTask = nil
+            cleanupExportedTempFile()
+        }
     }
 
     private var headerSection: some View {
@@ -789,15 +1126,20 @@ public struct LioRouteReelPreviewView: View {
                 Text(LioRouteReelCopy.dayStopsCaption(days: timeline.daysCount, stops: stopCount, language: timeline.language))
                     .font(.headline)
                     .foregroundStyle(LioTheme.jade)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         case .stop(let index, let total, let stop):
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                Text("DAY \(stop.dayNumber) · \(index)/\(total)")
+                Text(LioRouteReelCopy.stopBadge(day: stop.dayNumber, index: index, total: total, language: timeline.language))
                     .font(.caption.weight(.bold))
                     .foregroundStyle(LioTheme.jade)
-                Text(stop.cityLabel)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if !stop.cityLabel.isEmpty {
+                    Text(stop.cityLabel)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Text(stop.nameLocalized)
                     .font(LioTheme.display(.title2).bold())
                     .foregroundStyle(LioTheme.ink)
@@ -844,10 +1186,11 @@ public struct LioRouteReelPreviewView: View {
                     } label: {
                         Text(LioRouteReelCopy.sceneLabel(scene, language: timeline.language))
                             .font(.caption.weight(.semibold))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.75)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
                             .foregroundStyle(isSelected ? LioTheme.onVermilion : LioTheme.ink)
                             .padding(.horizontal, LioTheme.Spacing.sm)
+                            .padding(.vertical, LioTheme.Spacing.xs)
                             .frame(minWidth: 44, minHeight: 44)
                             .background(isSelected ? LioTheme.vermilion : LioTheme.surface, in: Capsule())
                             .overlay {
@@ -863,53 +1206,91 @@ public struct LioRouteReelPreviewView: View {
     }
 
     private var exportActionButton: some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             Button {
                 startOnDeviceExport()
             } label: {
                 Text(isExporting ? LioRouteReelCopy.exportingLabel(timeline.language) : LioRouteReelCopy.exportButton(timeline.language))
                     .font(.headline)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .foregroundStyle(LioTheme.onVermilion)
                     .padding(.horizontal, LioTheme.Spacing.md)
+                    .padding(.vertical, LioTheme.Spacing.sm)
                     .frame(maxWidth: .infinity, minHeight: 48)
                     .background(LioTheme.vermilion, in: Capsule())
             }
             .disabled(isExporting)
             .accessibilityIdentifier("lio.routereel.export.button")
 
-            if exportedURL != nil {
+            if let exportedURL {
                 Text(LioRouteReelCopy.exportReadyLabel(timeline.language))
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(LioTheme.jade)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("lio.routereel.export.ready")
+
+                ShareLink(item: exportedURL) {
+                    Text(LioRouteReelCopy.shareVideoButton(timeline.language))
+                        .font(.subheadline.weight(.semibold))
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .foregroundStyle(LioTheme.porcelain)
+                        .padding(.horizontal, LioTheme.Spacing.md)
+                        .padding(.vertical, LioTheme.Spacing.xs)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(LioTheme.surface, in: Capsule())
+                        .overlay {
+                            Capsule().stroke(LioTheme.porcelain, lineWidth: LioTheme.outlineWidth)
+                        }
+                }
+                .accessibilityIdentifier("lio.routereel.share.button")
             }
+
             if exportFailed {
-                Text(LioRouteReelCopy.onDeviceBadge(timeline.language))
-                    .font(.footnote)
+                Text(LioRouteReelCopy.exportFailedLabel(timeline.language))
+                    .font(.footnote.weight(.medium))
                     .foregroundStyle(LioTheme.vermilion)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.routereel.export.failed")
             }
+        }
+    }
+
+    private func cleanupExportedTempFile() {
+        if let old = exportedURL {
+            try? FileManager.default.removeItem(at: old)
+            exportedURL = nil
         }
     }
 
     private func startOnDeviceExport() {
         guard !isExporting else { return }
+        exportTask?.cancel()
+        cleanupExportedTempFile()
         isExporting = true
         exportFailed = false
+
         let destination = FileManager.default.temporaryDirectory
             .appendingPathComponent("go2china-route-reel-\(UUID().uuidString.lowercased()).mp4")
         let snap = timeline
-        Task {
+
+        exportTask = Task {
             do {
                 let url = try await LioRouteReelExporter.exportMP4(timeline: snap, to: destination)
                 await MainActor.run {
+                    guard !Task.isCancelled else {
+                        try? FileManager.default.removeItem(at: url)
+                        isExporting = false
+                        return
+                    }
                     exportedURL = url
                     isExporting = false
                 }
             } catch {
                 await MainActor.run {
-                    exportFailed = true
+                    try? FileManager.default.removeItem(at: destination)
+                    exportFailed = !(error is CancellationError || (error as? LioRouteReelError) == .cancelled)
                     isExporting = false
                 }
             }
