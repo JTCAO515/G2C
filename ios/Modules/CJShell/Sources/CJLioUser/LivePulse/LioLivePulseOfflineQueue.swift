@@ -138,6 +138,8 @@ public actor LioLivePulseOfflineQueue {
 
     private let storage: LioLivePulseQueueStorage
     private var items: [LioLivePulseQueuedItem]
+    private var isFlushing: Bool = false
+    private var generation: UInt64 = 0
 
     public init(storage: LioLivePulseQueueStorage = LioLivePulseInMemoryQueueStorage()) {
         self.storage = storage
@@ -178,38 +180,65 @@ public actor LioLivePulseOfflineQueue {
     }
 
     /// Purge expired items (`queue_band > 20m`, structural `> 24h`) and attempt to send remaining items.
+    /// Guarded against actor re-entrancy (`isFlushing`) and concurrent `clearAll()` (`generation`),
+    /// preserving any new items enqueued while suspended at `await sender(...)`.
     /// Returns `(flushedCount, droppedExpiredCount, remainingCount)`.
     public func flush(
         at now: Date = Date(),
         sender: @Sendable (LioLivePulseSubmission) async -> Bool
     ) async -> (flushed: Int, droppedExpired: Int, remaining: Int) {
+        guard !isFlushing else {
+            return (0, 0, items.count)
+        }
+        isFlushing = true
+        defer { isFlushing = false }
+
+        let startGeneration = generation
+        let snapshot = items
         var flushed = 0
         var droppedExpired = 0
-        var kept: [LioLivePulseQueuedItem] = []
+        var removed: [LioLivePulseQueuedItem] = []
 
-        for item in items {
+        for item in snapshot {
+            if generation != startGeneration {
+                return (flushed, droppedExpired, items.count)
+            }
             if item.isExpired(at: now) {
                 droppedExpired += 1
+                removed.append(item)
                 continue
             }
             guard let submission = try? item.toFlushSubmission(at: now) else {
                 droppedExpired += 1
+                removed.append(item)
                 continue
             }
             let succeeded = await sender(submission)
+            if generation != startGeneration {
+                // clearAll() ran while suspended; never resurrect cleared items or overwrite disk.
+                return (flushed, droppedExpired, items.count)
+            }
             if succeeded {
                 flushed += 1
-            } else {
-                kept.append(item)
+                removed.append(item)
             }
         }
 
-        items = kept
-        try? storage.saveItems(items)
+        if generation != startGeneration {
+            return (flushed, droppedExpired, items.count)
+        }
+
+        if !removed.isEmpty {
+            items.removeAll { candidate in
+                removed.contains { $0 == candidate }
+            }
+            try? storage.saveItems(items)
+        }
         return (flushed, droppedExpired, items.count)
     }
 
     public func clearAll() {
+        generation &+= 1
         items = []
         try? storage.clearItems()
     }

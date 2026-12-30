@@ -687,7 +687,7 @@
       "version": 86,
       "name": "live_pulse",
       "file": "backend/migrations/0086_live_pulse.sql",
-      "sha256": "dba2f21fa7bcf7ef50aa546ede5335327cfb54bc5900a3fdbd92b81355538fcb",
+      "sha256": "6a41b7ef254121530619d70a344cb5135da588826c11c63f773a53e1f0d66dff",
       "down": "backend/migrations/down/0086_live_pulse.down.sql",
       "down_sha256": "0027711736885de1391137e2a4c14d830ded47a7b7b5e642597b35e9f8b38e11"
     }

@@ -23,11 +23,13 @@ from starlette.concurrency import run_in_threadpool
 
 from cj_strict_json import reject_duplicates
 
+from ..public_launch_runtime import extract_client_ip
 from . import (
     live_pulse_enabled,
     live_pulse_public_export_enabled,
 )
 from .aggregator import SummarySnapshot
+from .crypto import SHANGHAI_TZ
 from .repository import (
     LivePulseError,
     LivePulseRateLimiter,
@@ -37,12 +39,15 @@ from .taxonomy import (
     EVENT_ID_RE,
     PUBLIC_SNAPSHOT_VERSION,
     SCHEMA_VERSION,
+    SIGNAL_ALLOWED_CATEGORIES,
+    SIGNAL_SPECS,
     SUMMARY_VERSION,
     ProximityHint,
     SignalType,
     SignalValue,
     TriggerSurface,
     place_ref_for,
+    validate_signal_pair,
 )
 
 MAX_VOTE_BODY_BYTES = 2048
@@ -79,15 +84,11 @@ def _bearer_token(request: Request) -> str | None:
     return token if token else None
 
 
-def _client_ip(request: Request) -> str | None:
-    forwarded = request.headers.get('x-forwarded-for')
-    if forwarded:
-        first = forwarded.split(',', 1)[0].strip()
-        if first:
-            return first
-    if request.client and request.client.host:
-        return request.client.host
-    return None
+def _client_ip(request: Request) -> str:
+    return extract_client_ip(
+        request.headers,
+        request.client.host if request.client else None,
+    )
 
 
 def _error_response(status_code: int, code: str, *, retry_after: int | None = None) -> JSONResponse:
@@ -211,22 +212,30 @@ def register_live_pulse_routes(
         except ValidationError:
             return _error_response(400, 'invalid_payload')
 
-        # Validate closed enums (returning 422 on unknown value / 400 on malformed trigger/proximity)
+        # Validate closed enums & all 422 domain constraints BEFORE touching rate-limit quotas.
         try:
             st = SignalType(body.signal_type)
             sv = SignalValue(body.signal_value)
         except ValueError:
             return _error_response(422, 'invalid_signal_enum')
         try:
+            validate_signal_pair(st, sv)
+        except ValueError as exc:
+            return _error_response(422, str(exc))
+        try:
             surface = TriggerSurface(body.trigger_surface)
             ProximityHint(body.proximity_hint)
         except ValueError:
             return _error_response(400, 'invalid_trigger_or_proximity')
 
-        # Check canonical place before rate limiting impossible velocity so city_slug is authoritative.
         meta = repository.place_index.get(body.place_id)
         if meta is None:
             return _error_response(422, 'unknown_place_id')
+        if meta.category not in SIGNAL_ALLOWED_CATEGORIES[st]:
+            return _error_response(422, 'signal_category_mismatch')
+        spec = SIGNAL_SPECS[st]
+        if body.client_queued_age_seconds < 0 or body.client_queued_age_seconds > spec.max_offline_age_seconds:
+            return _error_response(422, 'offline_event_too_stale')
 
         now = now_fn().astimezone(timezone.utc)
         ip_addr = _client_ip(request)
@@ -466,8 +475,8 @@ def register_live_pulse_routes(
             if snap.verified_this_week:
                 entry['verified_this_week'] = True
             obs_day = (
-                snap.last_bucket_utc.astimezone(timezone.utc).strftime('%Y-%m-%d')
-                if snap.last_bucket_utc else now.strftime('%Y-%m-%d')
+                snap.last_bucket_utc.astimezone(SHANGHAI_TZ).strftime('%Y-%m-%d')
+                if snap.last_bucket_utc else now.astimezone(SHANGHAI_TZ).strftime('%Y-%m-%d')
             )
             entry['signals'].append({
                 'signal_type': snap.signal_type.value,

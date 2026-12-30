@@ -344,12 +344,24 @@ class CanonicalPlaceIndex:
                     continue
                 if FORBIDDEN_MAP_SOURCE_RE.search(pid) or PLACE_ID_RE.fullmatch(pid) is None:
                     continue
-                # Check official-only status without ever retaining `location` or `amap_id`.
-                official = match_official_only(
-                    venue_id=pid,
-                    venue_name=raw_place.get('name_en') or raw_place.get('name_zh') or '',
-                    destination_url='',
-                ) is not None
+                # Check official-only status strictly for attraction venues against BOTH name_zh
+                # and name_en without ever retaining `location` or `amap_id`.
+                official = False
+                if cat == 'attraction':
+                    name_zh = raw_place.get('name_zh') or ''
+                    name_en = raw_place.get('name_en') or ''
+                    official = (
+                        (bool(name_zh) and match_official_only(
+                            venue_id=pid,
+                            venue_name=name_zh,
+                            destination_url='',
+                        ) is not None)
+                        or (bool(name_en) and match_official_only(
+                            venue_id=pid,
+                            venue_name=name_en,
+                            destination_url='',
+                        ) is not None)
+                    )
                 entries[pid] = CanonicalPlaceMeta(
                     place_id=pid,
                     city_slug=city_slug,

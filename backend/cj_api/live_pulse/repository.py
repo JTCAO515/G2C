@@ -11,9 +11,11 @@ from __future__ import annotations
 
 from collections import deque
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import hmac
+import json
+import os
 import secrets
 import threading
 from typing import Any, Protocol
@@ -24,8 +26,9 @@ from .aggregator import (
     SummarySnapshot,
     aggregate_events,
 )
-from .anomaly import AnomalyCandidate, detect_anomalies
+from .anomaly import AnomalyCandidate, LivePulseAnomalyWindowTracker, detect_anomalies
 from .crypto import (
+    SHANGHAI_TZ,
     UNDO_TTL_SECONDS,
     compute_dedupe_hmac,
     compute_device_fp_hmac,
@@ -36,6 +39,7 @@ from .crypto import (
     hash_ip_subnet,
     hash_undo_token,
     quantize_bucket,
+    quarantine_bucket_cutoff,
 )
 from .taxonomy import (
     SIGNAL_ALLOWED_CATEGORIES,
@@ -59,6 +63,44 @@ from .taxonomy import (
 # ---------------------------------------------------------------------------
 # Errors
 # ---------------------------------------------------------------------------
+
+
+MIN_PEPPER_BYTES = 32
+ENV_LIVE_PULSE_DEDUPE_PEPPER = 'CJ_LIVE_PULSE_DEDUPE_PEPPER'
+ENV_LIVE_PULSE_DEVICE_PEPPER = 'CJ_LIVE_PULSE_DEVICE_PEPPER'
+
+
+def _require_pepper(value: object, name: str) -> bytes:
+    """Fail-closed validation requiring an explicitly provisioned >=32-byte secret pepper."""
+    if not isinstance(value, (bytes, bytearray)) or len(value) < MIN_PEPPER_BYTES:
+        raise ValueError(f'{name} must be explicitly configured bytes with length >= {MIN_PEPPER_BYTES}')
+    return bytes(value)
+
+
+def _decode_env_pepper(raw: str | None, name: str) -> bytes:
+    if not isinstance(raw, str) or not raw.strip():
+        raise ValueError(f'{name} must be explicitly set (minimum {MIN_PEPPER_BYTES} bytes)')
+    text = raw.strip()
+    if len(text) >= MIN_PEPPER_BYTES * 2 and len(text) % 2 == 0:
+        try:
+            decoded = bytes.fromhex(text)
+            if len(decoded) >= MIN_PEPPER_BYTES:
+                return decoded
+        except ValueError:
+            pass
+    encoded = text.encode('utf-8')
+    if len(encoded) < MIN_PEPPER_BYTES:
+        raise ValueError(f'{name} must decode to at least {MIN_PEPPER_BYTES} bytes')
+    return encoded
+
+
+def load_peppers_from_env(environ: Mapping[str, str] | None = None) -> tuple[bytes, bytes]:
+    """Fail-closed loader for `(dedupe_pepper, device_pepper)` from process environment."""
+    source = os.environ if environ is None else environ
+    return (
+        _decode_env_pepper(source.get(ENV_LIVE_PULSE_DEDUPE_PEPPER), ENV_LIVE_PULSE_DEDUPE_PEPPER),
+        _decode_env_pepper(source.get(ENV_LIVE_PULSE_DEVICE_PEPPER), ENV_LIVE_PULSE_DEVICE_PEPPER),
+    )
 
 
 class LivePulseError(Exception):
@@ -390,16 +432,17 @@ class InMemoryLivePulseRepository:
     def __init__(
         self,
         *,
+        dedupe_pepper: bytes,
+        device_pepper: bytes,
         place_index: CanonicalPlaceIndex | None = None,
-        dedupe_pepper: bytes | None = None,
-        device_pepper: bytes | None = None,
         clock: Callable[[], datetime] | None = None,
     ) -> None:
         self.place_index = place_index if place_index is not None else default_place_index()
-        self._dedupe_pepper = dedupe_pepper or secrets.token_bytes(32)
-        self._device_pepper = device_pepper or secrets.token_bytes(32)
+        self._dedupe_pepper = _require_pepper(dedupe_pepper, 'dedupe_pepper')
+        self._device_pepper = _require_pepper(device_pepper, 'device_pepper')
         self._clock = clock or (lambda: datetime.now(timezone.utc))
         self._lock = threading.RLock()
+        self._anomaly_tracker = LivePulseAnomalyWindowTracker()
         self._salts: dict[str, tuple[bytes, datetime]] = {}
         self._events: dict[str, _StoredEvent] = {}
         self._summaries: dict[tuple[str, SignalType], SummarySnapshot] = {}
@@ -460,6 +503,7 @@ class InMemoryLivePulseRepository:
             if e.place_id == meta.place_id and e.signal_type is signal_type
         ]
         freeze_prior = False
+        freeze_mode = 'hold_prior'
 
         if run_anomaly_probe:
             all_place_1h = [
@@ -475,18 +519,20 @@ class InMemoryLivePulseRepository:
                 prior_summary=prior,
                 now_utc=now,
                 is_critical_venue=meta.official_only,
+                recent_observations=self._anomaly_tracker.recent_for_place(meta.place_id, now),
             )
             for cand in detected:
                 if cand.freeze_prior_badge:
                     freeze_prior = True
+                    if cand.freeze_mode == 'caution_mixed':
+                        freeze_mode = 'caution_mixed'
                 if cand.auto_quarantine_tier1:
-                    cutoff_1h = now - timedelta(hours=1)
                     for stored in self._events.values():
                         if (
                             stored.place_id == meta.place_id
                             and stored.status is EventStatus.ACTIVE
                             and stored.trust_tier == 1
-                            and stored.time_bucket_utc >= cutoff_1h
+                            and stored.time_bucket_utc >= quarantine_bucket_cutoff(stored.signal_type, now, 1)
                         ):
                             stored.status = EventStatus.QUARANTINED
                     sig_events = [
@@ -505,6 +551,7 @@ class InMemoryLivePulseRepository:
             admin_override_expires_at=ov.override_expires_at,
             admin_shield_until=ov.shield_until,
             freeze_prior_summary=prior if freeze_prior else None,
+            freeze_mode=freeze_mode,
         )
         self._summaries[key] = summary
         return summary
@@ -614,6 +661,13 @@ class InMemoryLivePulseRepository:
                 undo_token_hash=undo_hash,
                 undo_expires_at=quant.undo_expires_at,
                 status=EventStatus.ACTIVE,
+            )
+            self._anomaly_tracker.record(
+                now_utc=now,
+                place_id=meta.place_id,
+                signal_type=signal_type,
+                signal_value=signal_value,
+                trust_tier=trust_tier,
             )
             summary = self._recompute_summary(meta, signal_type, now, run_anomaly_probe=True)
             return VoteResult(
@@ -799,7 +853,7 @@ class InMemoryLivePulseRepository:
                 new_status = 'confirmed_alert'
             elif action is OpsAction.DISMISS_AND_QUARANTINE:
                 q_hours = quarantine_window_hours if quarantine_window_hours is not None else 2
-                cutoff = now - timedelta(hours=max(1, min(q_hours, 72)))
+                cutoff = quarantine_bucket_cutoff(rec.signal_type, now, q_hours)
                 for ev in self._events.values():
                     if (
                         ev.place_id == rec.place_id
@@ -877,16 +931,19 @@ class PgLivePulseRepository:
         self,
         *,
         connect_runtime: Callable[[str], Any],
+        dedupe_pepper: bytes,
+        device_pepper: bytes,
         connect_public_export: Callable[[], Any] | None = None,
+        connect_ops: Callable[[], Any] | None = None,
         place_index: CanonicalPlaceIndex | None = None,
-        dedupe_pepper: bytes | None = None,
-        device_pepper: bytes | None = None,
     ) -> None:
         self._connect_runtime = connect_runtime
         self._connect_public_export = connect_public_export
+        self._connect_ops = connect_ops
         self.place_index = place_index if place_index is not None else default_place_index()
-        self._dedupe_pepper = dedupe_pepper or secrets.token_bytes(32)
-        self._device_pepper = device_pepper or secrets.token_bytes(32)
+        self._dedupe_pepper = _require_pepper(dedupe_pepper, 'dedupe_pepper')
+        self._device_pepper = _require_pepper(device_pepper, 'device_pepper')
+        self._anomaly_tracker = LivePulseAnomalyWindowTracker()
 
     def _validate_place_and_signal(
         self,
@@ -932,15 +989,107 @@ class PgLivePulseRepository:
         ).fetchone()
         return bytes(row[0])
 
+    @staticmethod
+    def _build_prior_summary(
+        meta: CanonicalPlaceMeta,
+        signal_type: SignalType,
+        row: tuple[Any, ...] | None,
+    ) -> SummarySnapshot | None:
+        if row is None:
+            return None
+        return SummarySnapshot(
+            place_id=meta.place_id,
+            place_ref=meta.place_ref,
+            city_slug=meta.city_slug,
+            signal_type=signal_type,
+            badge_state=BadgeState(row[0]),
+            dominant_value=SignalValue(row[1]) if row[1] else None,
+            value_weights={},
+            weighted_total=0.0,
+            consensus_ratio_bps=0,
+            wilson_lower_bps=0,
+            independent_n=int(row[2]),
+            independent_n_7d=0,
+            independent_n_90d=0,
+            last_bucket_utc=None,
+            summary_expires_at=None,
+            admin_override_value=SignalValue(row[3]) if row[3] else None,
+            admin_override_expires_at=row[4],
+            admin_shield_until=row[5],
+        )
+
+    @staticmethod
+    def _write_pg_summary(cur: Any, summary: SummarySnapshot, *, existing_row: bool) -> bool:
+        weights_json = json.dumps(summary.value_weights, separators=(',', ':'))
+        dom_val = summary.dominant_value.value if summary.dominant_value else None
+        if existing_row:
+            cur.execute(
+                'UPDATE public.cj_live_pulse_summary SET '
+                'badge_state = %s, '
+                'dominant_value = %s, '
+                'value_weights_json = %s::jsonb, '
+                'weighted_total = %s, '
+                'consensus_ratio_bps = %s, '
+                'wilson_lower_bps = %s, '
+                'independent_n = %s, '
+                'independent_n_7d = %s, '
+                'independent_n_90d = %s, '
+                'last_bucket_utc = %s, '
+                'summary_expires_at = %s '
+                'WHERE place_id = %s AND signal_type = %s',
+                (
+                    summary.badge_state.value,
+                    dom_val,
+                    weights_json,
+                    summary.weighted_total,
+                    summary.consensus_ratio_bps,
+                    summary.wilson_lower_bps,
+                    summary.independent_n,
+                    summary.independent_n_7d,
+                    summary.independent_n_90d,
+                    summary.last_bucket_utc,
+                    summary.summary_expires_at,
+                    summary.place_id,
+                    summary.signal_type.value,
+                ),
+            )
+            return True
+        cur.execute(
+            'INSERT INTO public.cj_live_pulse_summary ('
+            'place_id, signal_type, place_ref, city_slug, badge_state, dominant_value, '
+            'value_weights_json, weighted_total, consensus_ratio_bps, wilson_lower_bps, '
+            'independent_n, independent_n_7d, independent_n_90d, last_bucket_utc, summary_expires_at'
+            ') VALUES (%s, %s, %s, %s, %s, %s, %s::jsonb, %s, %s, %s, %s, %s, %s, %s, %s) '
+            'ON CONFLICT (place_id, signal_type) DO NOTHING',
+            (
+                summary.place_id,
+                summary.signal_type.value,
+                str(summary.place_ref),
+                summary.city_slug,
+                summary.badge_state.value,
+                dom_val,
+                weights_json,
+                summary.weighted_total,
+                summary.consensus_ratio_bps,
+                summary.wilson_lower_bps,
+                summary.independent_n,
+                summary.independent_n_7d,
+                summary.independent_n_90d,
+                summary.last_bucket_utc,
+                summary.summary_expires_at,
+            ),
+        )
+        return cur.rowcount > 0
+
     def _recompute_pg_summary(
         self,
         cur: Any,
         meta: CanonicalPlaceMeta,
         signal_type: SignalType,
         now: datetime,
+        *,
+        run_anomaly_probe: bool = True,
     ) -> SummarySnapshot:
-        import json as _json
-
         rows = cur.execute(
             'SELECT event_id, signal_value, trust_tier, time_bucket_utc, expires_at, dedupe_hmac, device_fp_hmac '
             "FROM public.cj_live_pulse_events WHERE place_id = %s AND signal_type = %s AND status = 'active'",
@@ -962,14 +1111,51 @@ class PgLivePulseRepository:
             )
             for r in rows
         ]
-        ov_row = cur.execute(
-            'SELECT admin_override_value, admin_override_expires_at, admin_shield_until '
-            'FROM public.cj_live_pulse_summary WHERE place_id = %s AND signal_type = %s',
+        existing_row = cur.execute(
+            'SELECT badge_state, dominant_value, independent_n, '
+            'admin_override_value, admin_override_expires_at, admin_shield_until '
+            'FROM public.cj_live_pulse_summary WHERE place_id = %s AND signal_type = %s FOR UPDATE',
             (meta.place_id, signal_type.value),
         ).fetchone()
-        ov_val = SignalValue(ov_row[0]) if ov_row and ov_row[0] else None
-        ov_exp = ov_row[1] if ov_row else None
-        shield = ov_row[2] if ov_row else None
+        prior = self._build_prior_summary(meta, signal_type, existing_row)
+        ov_val = SignalValue(existing_row[3]) if existing_row and existing_row[3] else None
+        ov_exp = existing_row[4] if existing_row else None
+        shield = existing_row[5] if existing_row else None
+
+        freeze_prior = False
+        freeze_mode = 'hold_prior'
+        if run_anomaly_probe:
+            detected = detect_anomalies(
+                place_id=meta.place_id,
+                city_slug=meta.city_slug,
+                signal_type=signal_type,
+                events_for_signal=samples,
+                all_place_events_1h=samples,
+                prior_summary=prior,
+                now_utc=now,
+                is_critical_venue=meta.official_only,
+                recent_observations=self._anomaly_tracker.recent_for_place(meta.place_id, now),
+            )
+            for cand in detected:
+                if cand.freeze_prior_badge:
+                    freeze_prior = True
+                    if cand.freeze_mode == 'caution_mixed':
+                        freeze_mode = 'caution_mixed'
+                cur.execute(
+                    'INSERT INTO public.cj_live_pulse_anomalies ('
+                    'anomaly_id, place_id, city_slug, signal_type, rule_code, severity, status, metrics_json'
+                    ") VALUES (%s, %s, %s, %s, %s, %s, 'open', %s::jsonb) "
+                    "ON CONFLICT (place_id, signal_type, rule_code) WHERE status = 'open' DO NOTHING",
+                    (
+                        generate_anomaly_id(),
+                        cand.place_id,
+                        cand.city_slug,
+                        cand.signal_type.value,
+                        cand.rule_code.value,
+                        cand.severity.value,
+                        json.dumps(cand.metrics, separators=(',', ':')),
+                    ),
+                )
 
         summary = aggregate_events(
             place_id=meta.place_id,
@@ -980,43 +1166,37 @@ class PgLivePulseRepository:
             admin_override_value=ov_val,
             admin_override_expires_at=ov_exp,
             admin_shield_until=shield,
+            freeze_prior_summary=prior if freeze_prior else None,
+            freeze_mode=freeze_mode,
         )
-        cur.execute(
-            'INSERT INTO public.cj_live_pulse_summary ('
-            'place_id, signal_type, place_ref, city_slug, badge_state, dominant_value, '
-            'value_weights_json, weighted_total, consensus_ratio_bps, wilson_lower_bps, '
-            'independent_n, independent_n_7d, independent_n_90d, last_bucket_utc, summary_expires_at'
-            ') VALUES (%s, %s, %s, %s, %s, %s, %s::jsonb, %s, %s, %s, %s, %s, %s, %s, %s) '
-            'ON CONFLICT (place_id, signal_type) DO UPDATE SET '
-            'badge_state = EXCLUDED.badge_state, '
-            'dominant_value = EXCLUDED.dominant_value, '
-            'value_weights_json = EXCLUDED.value_weights_json, '
-            'weighted_total = EXCLUDED.weighted_total, '
-            'consensus_ratio_bps = EXCLUDED.consensus_ratio_bps, '
-            'wilson_lower_bps = EXCLUDED.wilson_lower_bps, '
-            'independent_n = EXCLUDED.independent_n, '
-            'independent_n_7d = EXCLUDED.independent_n_7d, '
-            'independent_n_90d = EXCLUDED.independent_n_90d, '
-            'last_bucket_utc = EXCLUDED.last_bucket_utc, '
-            'summary_expires_at = EXCLUDED.summary_expires_at',
-            (
-                summary.place_id,
-                summary.signal_type.value,
-                str(summary.place_ref),
-                summary.city_slug,
-                summary.badge_state.value,
-                summary.dominant_value.value if summary.dominant_value else None,
-                _json.dumps(summary.value_weights, separators=(',', ':')),
-                summary.weighted_total,
-                summary.consensus_ratio_bps,
-                summary.wilson_lower_bps,
-                summary.independent_n,
-                summary.independent_n_7d,
-                summary.independent_n_90d,
-                summary.last_bucket_utc,
-                summary.summary_expires_at,
-            ),
+        if existing_row is not None:
+            self._write_pg_summary(cur, summary, existing_row=True)
+            return summary
+
+        if self._write_pg_summary(cur, summary, existing_row=False):
+            return summary
+
+        # Concurrent insert won the race: re-lock row to honor any operator override/shield and UPDATE.
+        locked = cur.execute(
+            'SELECT badge_state, dominant_value, independent_n, '
+            'admin_override_value, admin_override_expires_at, admin_shield_until '
+            'FROM public.cj_live_pulse_summary WHERE place_id = %s AND signal_type = %s FOR UPDATE',
+            (meta.place_id, signal_type.value),
+        ).fetchone()
+        locked_prior = self._build_prior_summary(meta, signal_type, locked)
+        summary = aggregate_events(
+            place_id=meta.place_id,
+            city_slug=meta.city_slug,
+            signal_type=signal_type,
+            events=samples,
+            now_utc=now,
+            admin_override_value=SignalValue(locked[3]) if locked and locked[3] else None,
+            admin_override_expires_at=locked[4] if locked else None,
+            admin_shield_until=locked[5] if locked else None,
+            freeze_prior_summary=locked_prior if freeze_prior else None,
+            freeze_mode=freeze_mode,
         )
+        self._write_pg_summary(cur, summary, existing_row=True)
         return summary
 
     def submit_vote(
@@ -1054,40 +1234,78 @@ class PgLivePulseRepository:
                     )
                 event_id = generate_event_id()
                 undo_token, undo_hash = generate_undo_token()
+                duplicate_dedupe = False
+                row = None
                 try:
-                    row = cur.execute(
-                        'INSERT INTO public.cj_live_pulse_events ('
-                        'event_id, place_id, city_slug, signal_type, signal_value, trust_tier, '
-                        'trigger_surface, bucket_granularity, time_bucket_utc, expires_at, cooldown_epoch, '
-                        'dedupe_hmac, device_fp_hmac, device_day_bucket, undo_token_hash, undo_expires_at, status'
-                        ") VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,'active') "
-                        'RETURNING time_bucket_utc, expires_at',
-                        (
-                            event_id,
-                            meta.place_id,
-                            meta.city_slug,
-                            signal_type.value,
-                            signal_value.value,
-                            trust_tier,
-                            trigger_surface.value,
-                            quant.bucket_granularity,
-                            quant.time_bucket_utc,
-                            quant.expires_at,
-                            quant.cooldown_epoch,
-                            dedupe,
-                            dev_fp,
-                            quant.device_day_bucket,
-                            undo_hash,
-                            quant.undo_expires_at,
-                        ),
-                    ).fetchone()
+                    # Savepoint preserves outer transaction & transaction-local `cj.message_scope` GUC.
+                    with conn.transaction():
+                        row = cur.execute(
+                            'INSERT INTO public.cj_live_pulse_events ('
+                            'event_id, place_id, city_slug, signal_type, signal_value, trust_tier, '
+                            'trigger_surface, bucket_granularity, time_bucket_utc, expires_at, cooldown_epoch, '
+                            'dedupe_hmac, device_fp_hmac, device_day_bucket, undo_token_hash, undo_expires_at, status'
+                            ") VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,'active') "
+                            'RETURNING time_bucket_utc, expires_at',
+                            (
+                                event_id,
+                                meta.place_id,
+                                meta.city_slug,
+                                signal_type.value,
+                                signal_value.value,
+                                trust_tier,
+                                trigger_surface.value,
+                                quant.bucket_granularity,
+                                quant.time_bucket_utc,
+                                quant.expires_at,
+                                quant.cooldown_epoch,
+                                dedupe,
+                                dev_fp,
+                                quant.device_day_bucket,
+                                undo_hash,
+                                quant.undo_expires_at,
+                            ),
+                        ).fetchone()
                 except psycopg.errors.UniqueViolation as exc:
-                    conn.rollback()
                     cname = getattr(getattr(exc, 'diag', None), 'constraint_name', '') or ''
                     if 'device_day' in cname:
                         raise LivePulseError('device_daily_limit_reached', 409) from exc
-                    raise LivePulseError('cooldown_active', 409) from exc
-                summary = self._recompute_pg_summary(cur, meta, signal_type, db_now)
+                    duplicate_dedupe = True
+
+                if duplicate_dedupe:
+                    existing = cur.execute(
+                        'SELECT event_id, signal_value, time_bucket_utc, expires_at '
+                        'FROM public.cj_live_pulse_events '
+                        "WHERE place_id = %s AND signal_type = %s AND cooldown_epoch = %s "
+                        "AND dedupe_hmac = %s AND status = 'active' LIMIT 1",
+                        (meta.place_id, signal_type.value, quant.cooldown_epoch, dedupe),
+                    ).fetchone()
+                    if existing is not None and existing[1] == signal_value.value:
+                        summary = self._recompute_pg_summary(
+                            cur, meta, signal_type, db_now, run_anomaly_probe=False
+                        )
+                        return VoteResult(
+                            outcome='idempotent_noop',
+                            event_id=existing[0],
+                            place_id=meta.place_id,
+                            signal_type=signal_type,
+                            signal_value=signal_value,
+                            time_bucket_utc=existing[2],
+                            expires_at=existing[3],
+                            undo_token=None,
+                            undo_expires_in_seconds=0,
+                            summary=summary,
+                        )
+                    raise LivePulseError('cooldown_active', 409)
+
+                self._anomaly_tracker.record(
+                    now_utc=db_now,
+                    place_id=meta.place_id,
+                    signal_type=signal_type,
+                    signal_value=signal_value,
+                    trust_tier=trust_tier,
+                )
+                summary = self._recompute_pg_summary(cur, meta, signal_type, db_now, run_anomaly_probe=True)
+                assert row is not None
                 return VoteResult(
                     outcome='recorded',
                     event_id=event_id,
@@ -1135,7 +1353,7 @@ class PgLivePulseRepository:
                 )
                 meta = self.place_index.get(row[0])
                 assert meta is not None
-                return self._recompute_pg_summary(cur, meta, SignalType(row[1]), db_now)
+                return self._recompute_pg_summary(cur, meta, SignalType(row[1]), db_now, run_anomaly_probe=False)
 
     def rotate_identity_salt(self, *, scope: str, now_utc: datetime | None = None) -> datetime:
         salt = generate_account_salt()
@@ -1176,13 +1394,16 @@ class PgLivePulseRepository:
                     (ids,),
                 ).fetchall()
                 for r in rows:
+                    bs = BadgeState(r[4])
+                    dom = SignalValue(r[5]) if r[5] else None
+                    is_locked = bs is BadgeState.ADMIN_OVERRIDE_LOCKED
                     snap = SummarySnapshot(
                         place_id=r[0],
                         place_ref=r[1] if isinstance(r[1], UUID) else UUID(str(r[1])),
                         city_slug=r[2],
                         signal_type=SignalType(r[3]),
-                        badge_state=BadgeState(r[4]),
-                        dominant_value=SignalValue(r[5]) if r[5] else None,
+                        badge_state=bs,
+                        dominant_value=dom,
                         value_weights={},
                         weighted_total=0.0,
                         consensus_ratio_bps=int(r[6]),
@@ -1192,6 +1413,8 @@ class PgLivePulseRepository:
                         independent_n_90d=int(r[10]),
                         last_bucket_utc=r[11],
                         summary_expires_at=r[12],
+                        admin_override_value=dom if is_locked else None,
+                        admin_override_expires_at=r[12] if is_locked else None,
                     )
                     out.setdefault(snap.place_id, []).append(snap)
         return out
@@ -1213,16 +1436,18 @@ class PgLivePulseRepository:
                 for r in rows:
                     obs_day = r[8]
                     bucket_dt = (
-                        datetime(obs_day.year, obs_day.month, obs_day.day, tzinfo=timezone.utc)
+                        datetime(obs_day.year, obs_day.month, obs_day.day, tzinfo=SHANGHAI_TZ).astimezone(timezone.utc)
                         if obs_day is not None else None
                     )
+                    bs = BadgeState(r[3])
+                    dom = SignalValue(r[4]) if r[4] else None
                     out.append(SummarySnapshot(
                         place_id=r[0],
                         place_ref=place_ref_for(r[0]),
                         city_slug=r[1],
                         signal_type=SignalType(r[2]),
-                        badge_state=BadgeState(r[3]),
-                        dominant_value=SignalValue(r[4]) if r[4] else None,
+                        badge_state=bs,
+                        dominant_value=dom,
                         value_weights={},
                         weighted_total=0.0,
                         consensus_ratio_bps=int(r[5]),
@@ -1232,5 +1457,301 @@ class PgLivePulseRepository:
                         independent_n_90d=int(r[6]),
                         last_bucket_utc=bucket_dt,
                         summary_expires_at=None,
+                        admin_override_value=dom if bs is BadgeState.ADMIN_OVERRIDE_LOCKED else None,
                     ))
         return out
+
+    def _require_ops_conn(self) -> Any:
+        if self._connect_ops is None:
+            raise LivePulseError('ops_connection_unconfigured', 503)
+        return self._connect_ops()
+
+    def list_open_anomalies(self, *, limit: int = 50) -> list[AnomalyRecord]:
+        cap = max(1, min(int(limit), 200))
+        with self._require_ops_conn() as conn:
+            with conn.cursor() as cur:
+                rows = cur.execute(
+                    'SELECT anomaly_id, place_id, city_slug, signal_type, rule_code, severity, '
+                    'status, metrics_json, detected_at, resolved_at, resolved_by_staff, resolution_note '
+                    "FROM public.cj_live_pulse_anomalies WHERE status = 'open' "
+                    "ORDER BY CASE severity WHEN 'P0' THEN 0 WHEN 'P1' THEN 1 ELSE 2 END, detected_at DESC "
+                    'LIMIT %s',
+                    (cap,),
+                ).fetchall()
+                return [
+                    AnomalyRecord(
+                        anomaly_id=r[0],
+                        place_id=r[1],
+                        city_slug=r[2],
+                        signal_type=SignalType(r[3]),
+                        rule_code=AnomalyRuleCode(r[4]),
+                        severity=AnomalySeverity(r[5]),
+                        status=r[6],
+                        metrics=dict(r[7]) if isinstance(r[7], Mapping) else {},
+                        detected_at=r[8],
+                        resolved_at=r[9],
+                        resolved_by_staff=r[10],
+                        resolution_note=r[11],
+                    )
+                    for r in rows
+                ]
+
+    def place_detail(self, *, place_id: str, now_utc: datetime | None = None) -> dict[str, Any]:
+        validate_place_id(place_id)
+        with self._require_ops_conn() as conn:
+            with conn.cursor() as cur:
+                tier_rows = cur.execute(
+                    'SELECT status, trust_tier, count(*) '
+                    'FROM public.cj_live_pulse_events '
+                    'WHERE place_id = %s AND (status = %s OR (status = %s AND expires_at > pg_catalog.clock_timestamp())) '
+                    'GROUP BY status, trust_tier',
+                    (place_id, EventStatus.QUARANTINED.value, EventStatus.ACTIVE.value),
+                ).fetchall()
+                tier_counts = {1: 0, 2: 0, 3: 0}
+                active_events = 0
+                quarantined_events = 0
+                for status_val, tier_val, cnt in tier_rows:
+                    c = int(cnt)
+                    if status_val == EventStatus.ACTIVE.value:
+                        active_events += c
+                        tier_counts[int(tier_val)] = tier_counts.get(int(tier_val), 0) + c
+                    elif status_val == EventStatus.QUARANTINED.value:
+                        quarantined_events += c
+
+                sum_rows = cur.execute(
+                    'SELECT signal_type, badge_state, dominant_value, independent_n, '
+                    'consensus_ratio_bps, wilson_lower_bps '
+                    'FROM public.cj_live_pulse_summary WHERE place_id = %s ORDER BY signal_type',
+                    (place_id,),
+                ).fetchall()
+                anom_rows = cur.execute(
+                    "SELECT anomaly_id FROM public.cj_live_pulse_anomalies WHERE place_id = %s AND status = 'open'",
+                    (place_id,),
+                ).fetchall()
+                return {
+                    'place_id': place_id,
+                    'place_ref': str(place_ref_for(place_id)),
+                    'active_event_count': active_events,
+                    'quarantined_event_count': quarantined_events,
+                    'tier_distribution': {
+                        'tier_1': tier_counts[1],
+                        'tier_2': tier_counts[2],
+                        'tier_3': tier_counts[3],
+                    },
+                    'summaries': [
+                        {
+                            'signal_type': r[0],
+                            'badge_state': r[1],
+                            'dominant_value': r[2],
+                            'independent_n': int(r[3]),
+                            'consensus_ratio_bps': int(r[4]),
+                            'wilson_lower_bps': int(r[5]),
+                        }
+                        for r in sum_rows
+                    ],
+                    'open_anomaly_ids': [r[0] for r in anom_rows],
+                }
+
+    def resolve_anomaly(
+        self,
+        *,
+        staff: str,
+        anomaly_id: str,
+        action: OpsAction,
+        reason: str,
+        quarantine_window_hours: int | None = None,
+        shield_hours: int | None = None,
+        override_value: SignalValue | None = None,
+        override_hours: int | None = None,
+        official_notice_url: str | None = None,
+        now_utc: datetime | None = None,
+    ) -> dict[str, Any]:
+        with self._require_ops_conn() as conn:
+            with conn.cursor() as cur:
+                db_now = cur.execute('SELECT pg_catalog.clock_timestamp()').fetchone()[0]
+                rec = cur.execute(
+                    'SELECT place_id, city_slug, signal_type, status '
+                    'FROM public.cj_live_pulse_anomalies WHERE anomaly_id = %s FOR UPDATE',
+                    (anomaly_id,),
+                ).fetchone()
+                if rec is None:
+                    raise LivePulseError('anomaly_not_found', 404)
+                if rec[3] != 'open':
+                    raise LivePulseError('anomaly_already_resolved', 409)
+
+                place_id = rec[0]
+                signal_type = SignalType(rec[2])
+                meta = self.place_index.get(place_id)
+                if meta is None:
+                    raise LivePulseError('unknown_place_id', 422)
+
+                existing_sum = cur.execute(
+                    'SELECT admin_override_value, admin_override_expires_at, admin_shield_until '
+                    'FROM public.cj_live_pulse_summary WHERE place_id = %s AND signal_type = %s FOR UPDATE',
+                    (place_id, signal_type.value),
+                ).fetchone()
+                ov_val = SignalValue(existing_sum[0]) if existing_sum and existing_sum[0] else None
+                ov_exp = existing_sum[1] if existing_sum else None
+                shield = existing_sum[2] if existing_sum else None
+                quarantined_count = 0
+
+                if action is OpsAction.CONFIRM_ALERT:
+                    if override_value is not None:
+                        validate_signal_pair(signal_type, override_value)
+                        hours = override_hours if override_hours is not None else 24
+                        ov_val = override_value
+                        ov_exp = db_now + timedelta(hours=max(1, min(hours, 168)))
+                    new_status = 'confirmed_alert'
+                elif action is OpsAction.DISMISS_AND_QUARANTINE:
+                    q_hours = quarantine_window_hours if quarantine_window_hours is not None else 2
+                    cutoff = quarantine_bucket_cutoff(signal_type, db_now, q_hours)
+                    cur.execute(
+                        "UPDATE public.cj_live_pulse_events SET status = 'quarantined' "
+                        "WHERE place_id = %s AND signal_type = %s AND status = 'active' AND time_bucket_utc >= %s",
+                        (place_id, signal_type.value, cutoff),
+                    )
+                    quarantined_count = max(0, cur.rowcount)
+                    if shield_hours:
+                        shield = db_now + timedelta(hours=max(1, min(shield_hours, 168)))
+                    new_status = 'dismissed_quarantined'
+                elif action is OpsAction.CLEAR_OVERRIDE:
+                    ov_val = None
+                    ov_exp = None
+                    new_status = 'resolved_expired'
+                elif action is OpsAction.LOCK_PLACE_COOLDOWN:
+                    hours = shield_hours if shield_hours is not None else 24
+                    shield = db_now + timedelta(hours=max(1, min(hours, 168)))
+                    new_status = 'confirmed_alert'
+                else:
+                    raise LivePulseError('invalid_action', 400)
+
+                cur.execute(
+                    'UPDATE public.cj_live_pulse_anomalies '
+                    'SET status = %s, resolved_at = %s, resolved_by_staff = %s, resolution_note = %s '
+                    'WHERE anomaly_id = %s',
+                    (new_status, db_now, staff, reason, anomaly_id),
+                )
+                audit_id = cur.execute(
+                    'INSERT INTO public.cj_live_pulse_admin_audit ('
+                    'staff_username, action, place_id, signal_type, anomaly_id, reason, official_notice_url'
+                    ') VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING audit_id',
+                    (
+                        staff,
+                        action.value,
+                        place_id,
+                        signal_type.value,
+                        anomaly_id,
+                        reason,
+                        official_notice_url,
+                    ),
+                ).fetchone()[0]
+
+                rows = cur.execute(
+                    'SELECT event_id, signal_value, trust_tier, time_bucket_utc, expires_at, dedupe_hmac, device_fp_hmac '
+                    "FROM public.cj_live_pulse_events WHERE place_id = %s AND signal_type = %s AND status = 'active'",
+                    (place_id, signal_type.value),
+                ).fetchall()
+                samples = [
+                    EventSample(
+                        event_id=r[0],
+                        place_id=place_id,
+                        city_slug=meta.city_slug,
+                        signal_type=signal_type,
+                        signal_value=SignalValue(r[1]),
+                        trust_tier=int(r[2]),
+                        time_bucket_utc=r[3],
+                        expires_at=r[4],
+                        dedupe_hmac=bytes(r[5]),
+                        device_fp_hmac=bytes(r[6]),
+                        status=EventStatus.ACTIVE,
+                    )
+                    for r in rows
+                ]
+                summary = aggregate_events(
+                    place_id=place_id,
+                    city_slug=meta.city_slug,
+                    signal_type=signal_type,
+                    events=samples,
+                    now_utc=db_now,
+                    admin_override_value=ov_val,
+                    admin_override_expires_at=ov_exp,
+                    admin_shield_until=shield,
+                )
+                weights_json = json.dumps(summary.value_weights, separators=(',', ':'))
+                dom_val = summary.dominant_value.value if summary.dominant_value else None
+                cur.execute(
+                    'INSERT INTO public.cj_live_pulse_summary ('
+                    'place_id, signal_type, place_ref, city_slug, badge_state, dominant_value, '
+                    'value_weights_json, weighted_total, consensus_ratio_bps, wilson_lower_bps, '
+                    'independent_n, independent_n_7d, independent_n_90d, last_bucket_utc, summary_expires_at, '
+                    'admin_override_value, admin_override_expires_at, admin_shield_until'
+                    ') VALUES (%s,%s,%s,%s,%s,%s,%s::jsonb,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) '
+                    'ON CONFLICT (place_id, signal_type) DO UPDATE SET '
+                    'badge_state = EXCLUDED.badge_state, '
+                    'dominant_value = EXCLUDED.dominant_value, '
+                    'value_weights_json = EXCLUDED.value_weights_json, '
+                    'weighted_total = EXCLUDED.weighted_total, '
+                    'consensus_ratio_bps = EXCLUDED.consensus_ratio_bps, '
+                    'wilson_lower_bps = EXCLUDED.wilson_lower_bps, '
+                    'independent_n = EXCLUDED.independent_n, '
+                    'independent_n_7d = EXCLUDED.independent_n_7d, '
+                    'independent_n_90d = EXCLUDED.independent_n_90d, '
+                    'last_bucket_utc = EXCLUDED.last_bucket_utc, '
+                    'summary_expires_at = EXCLUDED.summary_expires_at, '
+                    'admin_override_value = EXCLUDED.admin_override_value, '
+                    'admin_override_expires_at = EXCLUDED.admin_override_expires_at, '
+                    'admin_shield_until = EXCLUDED.admin_shield_until',
+                    (
+                        summary.place_id,
+                        summary.signal_type.value,
+                        str(summary.place_ref),
+                        summary.city_slug,
+                        summary.badge_state.value,
+                        dom_val,
+                        weights_json,
+                        summary.weighted_total,
+                        summary.consensus_ratio_bps,
+                        summary.wilson_lower_bps,
+                        summary.independent_n,
+                        summary.independent_n_7d,
+                        summary.independent_n_90d,
+                        summary.last_bucket_utc,
+                        summary.summary_expires_at,
+                        ov_val.value if ov_val else None,
+                        ov_exp,
+                        shield,
+                    ),
+                )
+                return {
+                    'anomaly_id': anomaly_id,
+                    'status': new_status,
+                    'audit_id': int(audit_id),
+                    'quarantined_events': quarantined_count,
+                    'badge_state': summary.badge_state.value,
+                    'dominant_value': dom_val,
+                }
+
+    def audit_tail(self, *, limit: int = 50) -> list[AuditRecord]:
+        cap = max(1, min(int(limit), 200))
+        with self._require_ops_conn() as conn:
+            with conn.cursor() as cur:
+                rows = cur.execute(
+                    'SELECT audit_id, staff_username, action, place_id, signal_type, '
+                    'anomaly_id, reason, official_notice_url, created_at '
+                    'FROM public.cj_live_pulse_admin_audit ORDER BY audit_id DESC LIMIT %s',
+                    (cap,),
+                ).fetchall()
+                return [
+                    AuditRecord(
+                        audit_id=int(r[0]),
+                        staff_username=r[1],
+                        action=OpsAction(r[2]),
+                        place_id=r[3],
+                        signal_type=SignalType(r[4]),
+                        anomaly_id=r[5],
+                        reason=r[6],
+                        official_notice_url=r[7],
+                        created_at=r[8],
+                    )
+                    for r in rows
+                ]

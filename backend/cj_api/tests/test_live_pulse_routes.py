@@ -27,6 +27,8 @@ from cj_api.live_pulse import (
 from cj_api.live_pulse.repository import LivePulseError
 
 BASE_TIME = datetime(2026, 12, 30, 4, 20, 0, tzinfo=timezone.utc)
+TEST_DEDUPE_PEPPER = b'k' * 32
+TEST_DEVICE_PEPPER = b'd' * 32
 
 
 class _ManualClock:
@@ -49,7 +51,11 @@ class TestLivePulseRoutes(unittest.TestCase):
         limiter: LivePulseRateLimiter | None = None,
     ) -> tuple[TestClient, InMemoryLivePulseRepository, _ManualClock]:
         clk = clock or _ManualClock()
-        repo = InMemoryLivePulseRepository(clock=clk)
+        repo = InMemoryLivePulseRepository(
+            dedupe_pepper=TEST_DEDUPE_PEPPER,
+            device_pepper=TEST_DEVICE_PEPPER,
+            clock=clk,
+        )
         app = FastAPI()
 
         def resolve_token(token: str) -> tuple[str, int]:
@@ -155,6 +161,101 @@ class TestLivePulseRoutes(unittest.TestCase):
             'trigger_surface': 'place_page_strip',
         })
         self.assertEqual(resp.status_code, 422)
+
+    def test_422_validation_does_not_consume_rate_limit_and_xff_spoof_collapses_and_shanghai_export_day(self) -> None:
+        # P2-15b: Invalid 422 votes must NOT burn hourly rate-limit quota
+        client, _, _ = self._build_client(
+            env={'CJ_LIVE_PULSE_ENABLED': '1', 'CJ_LIVE_PULSE_PUBLIC_EXPORT_ENABLED': '1'},
+            clock=_ManualClock(datetime(2026, 12, 30, 17, 0, 0, tzinfo=timezone.utc)),  # 2026-12-31 01:00 CST
+            limiter=LivePulseRateLimiter(account_hourly_limit=2, ip_hourly_limit=3),
+        )
+        hdrs = {'Authorization': 'Bearer t2:quota-user', 'X-G2C-Device-Token': 'qdev-1'}
+        for bad_body in (
+            # signal_value_mismatch
+            {'schema_version': 'live-pulse.1', 'place_id': 'pl_bj_gugong',
+             'signal_type': 'queue_band', 'signal_value': 'card_ok', 'trigger_surface': 'place_page_strip'},
+            # signal_category_mismatch
+            {'schema_version': 'live-pulse.1', 'place_id': 'pl_bj_gugong',
+             'signal_type': 'english_menu_available', 'signal_value': 'available', 'trigger_surface': 'place_page_strip'},
+            # offline_event_too_stale
+            {'schema_version': 'live-pulse.1', 'place_id': 'pl_bj_gugong',
+             'signal_type': 'queue_band', 'signal_value': 'lt_15m', 'trigger_surface': 'offline_outbox_flush',
+             'client_queued_age_seconds': 1500},
+        ):
+            r = client.post('/v1/live-pulse/votes', headers=hdrs, json=bad_body)
+            self.assertEqual(r.status_code, 422)
+        # Valid vote still succeeds despite 3 prior 422s with account_hourly_limit=2!
+        ok_resp = client.post('/v1/live-pulse/votes', headers=hdrs, json={
+            'schema_version': 'live-pulse.1',
+            'place_id': 'pl_bj_gugong',
+            'signal_type': 'queue_band',
+            'signal_value': 'lt_15m',
+            'trigger_surface': 'place_page_strip',
+        })
+        self.assertEqual(ok_resp.status_code, 201)
+
+        # P1-4: Multi-hop spoofed X-Forwarded-For collapses via extract_client_ip -> 429 ip_rate_limited
+        client_xff, _, _ = self._build_client(
+            env={'CJ_LIVE_PULSE_ENABLED': '1'},
+            limiter=LivePulseRateLimiter(account_hourly_limit=10, ip_hourly_limit=3),
+        )
+        for i in range(3):
+            r = client_xff.post(
+                '/v1/live-pulse/votes',
+                headers={
+                    'Authorization': f'Bearer t2:spoof-{i}',
+                    'X-G2C-Device-Token': f'sdev-{i}',
+                    'X-Forwarded-For': f'203.0.113.{10 + i}, 10.0.0.1',
+                },
+                json={
+                    'schema_version': 'live-pulse.1',
+                    'place_id': 'pl_bj_gugong',
+                    'signal_type': 'passport_gate_smooth',
+                    'signal_value': 'direct_scan_ok',
+                    'trigger_surface': 'place_page_strip',
+                },
+            )
+            self.assertEqual(r.status_code, 201)
+        r_blocked = client_xff.post(
+            '/v1/live-pulse/votes',
+            headers={
+                'Authorization': 'Bearer t2:spoof-99',
+                'X-G2C-Device-Token': 'sdev-99',
+                'X-Forwarded-For': '198.51.100.77, 10.0.0.2',
+            },
+            json={
+                'schema_version': 'live-pulse.1',
+                'place_id': 'pl_bj_gugong',
+                'signal_type': 'passport_gate_smooth',
+                'signal_value': 'direct_scan_ok',
+                'trigger_surface': 'place_page_strip',
+            },
+        )
+        self.assertEqual(r_blocked.status_code, 429)
+        self.assertEqual(r_blocked.json()['error'], 'ip_rate_limited')
+
+        # P2-12: Public export formats last_observed_day in Asia/Shanghai (17:00 UTC == next day CST)
+        client_sh, _, _ = self._build_client(
+            env={'CJ_LIVE_PULSE_ENABLED': '1', 'CJ_LIVE_PULSE_PUBLIC_EXPORT_ENABLED': '1'},
+            clock=_ManualClock(datetime(2026, 12, 30, 17, 0, 0, tzinfo=timezone.utc)),
+        )
+        for i in range(5):
+            self.assertEqual(
+                client_sh.post(
+                    '/v1/live-pulse/votes',
+                    headers={'Authorization': f'Bearer t2:sh-{i}', 'X-G2C-Device-Token': f'shdev-{i}'},
+                    json={
+                        'schema_version': 'live-pulse.1',
+                        'place_id': 'pl_bj_gugong',
+                        'signal_type': 'passport_gate_smooth',
+                        'signal_value': 'direct_scan_ok',
+                        'trigger_surface': 'place_page_strip',
+                    },
+                ).status_code,
+                201,
+            )
+        exp = client_sh.get('/v1/public/live-pulse/export').json()
+        self.assertEqual(exp['places'][0]['signals'][0]['last_observed_day'], '2026-12-31')
 
     def test_vote_lifecycle_idempotency_device_lock_undo_salt_and_summaries_etag(self) -> None:
         client, _, clock = self._build_client(env={'CJ_LIVE_PULSE_ENABLED': 'on'})
@@ -347,7 +448,11 @@ class TestLivePulseRoutes(unittest.TestCase):
 
     def test_ops_live_pulse_1_socket_protocol(self) -> None:
         clk = _ManualClock()
-        repo = InMemoryLivePulseRepository(clock=clk)
+        repo = InMemoryLivePulseRepository(
+            dedupe_pepper=TEST_DEDUPE_PEPPER,
+            device_pepper=TEST_DEVICE_PEPPER,
+            clock=clk,
+        )
         # Trigger P0 CRITICAL_CLOSURE_ALERT on official-only pl_bj_gugong
         for idx in (1, 2):
             repo.submit_vote(

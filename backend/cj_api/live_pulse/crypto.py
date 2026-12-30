@@ -142,6 +142,35 @@ class BucketQuantization:
     undo_expires_at: datetime
 
 
+def bucket_floor_utc(signal_type: SignalType | str, ts_utc: datetime) -> datetime:
+    """Floor a UTC timestamp to the coarse bucket boundary of `signal_type` (`15m` / `1h` / `1d Asia/Shanghai`)."""
+    if ts_utc.tzinfo is None:
+        raise ValueError('timezone-aware UTC datetime required')
+    ts = ts_utc.astimezone(timezone.utc)
+    st = signal_type if isinstance(signal_type, SignalType) else SignalType(signal_type)
+    gran = SIGNAL_SPECS[st].bucket_granularity
+    if gran == '15m':
+        minute_floor = (ts.minute // 15) * 15
+        return ts.replace(minute=minute_floor, second=0, microsecond=0)
+    if gran == '1h':
+        return ts.replace(minute=0, second=0, microsecond=0)
+    local_dt = ts.astimezone(SHANGHAI_TZ)
+    return local_dt.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+
+
+def quarantine_bucket_cutoff(
+    signal_type: SignalType | str,
+    now_utc: datetime,
+    window_hours: int,
+) -> datetime:
+    """Return granularity-aware bucket cutoff so coarse `1d`/`1h` buckets overlapping the window match."""
+    if now_utc.tzinfo is None:
+        raise ValueError('timezone-aware UTC datetime required')
+    clamped_hours = max(1, min(int(window_hours), 72))
+    raw_cutoff = now_utc.astimezone(timezone.utc) - timedelta(hours=clamped_hours)
+    return bucket_floor_utc(signal_type, raw_cutoff)
+
+
 def quantize_bucket(
     signal_type: SignalType | str,
     now_utc: datetime,
@@ -157,18 +186,8 @@ def quantize_bucket(
     effective = now - timedelta(seconds=clamped_backdate)
     epoch = int(effective.timestamp())
 
-    if st in (SignalType.QUEUE_BAND, SignalType.VENUE_UNEXPECTEDLY_CLOSED):
-        minute_floor = (effective.minute // 15) * 15
-        bucket = effective.replace(minute=minute_floor, second=0, microsecond=0)
-        granularity = '15m'
-    elif st is SignalType.PASSPORT_GATE_SMOOTH:
-        bucket = effective.replace(minute=0, second=0, microsecond=0)
-        granularity = '1h'
-    else:
-        local_dt = effective.astimezone(SHANGHAI_TZ)
-        local_midnight = local_dt.replace(hour=0, minute=0, second=0, microsecond=0)
-        bucket = local_midnight.astimezone(timezone.utc)
-        granularity = '1d'
+    bucket = bucket_floor_utc(st, effective)
+    granularity = spec.bucket_granularity
 
     expires_at = bucket + timedelta(seconds=spec.hard_ttl_seconds)
     cooldown_epoch = max(1, epoch // spec.cooldown_seconds)

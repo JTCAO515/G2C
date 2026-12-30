@@ -107,7 +107,13 @@ from .aggregator import (  # noqa: E402
 )
 from .anomaly import (  # noqa: E402
     AnomalyCandidate,
+    LivePulseAnomalyWindowTracker,
+    RecentObservation,
     detect_anomalies,
+)
+from .crypto import (  # noqa: E402
+    bucket_floor_utc,
+    quarantine_bucket_cutoff,
 )
 from .grounding import (  # noqa: E402
     MAX_GROUNDING_CHARS,
@@ -121,6 +127,7 @@ from .repository import (  # noqa: E402
     InMemoryLivePulseRepository,
     LivePulseRateLimiter,
     PgLivePulseRepository,
+    load_peppers_from_env,
 )
 from .ops_socket import (  # noqa: E402
     LivePulseOpsService,
@@ -182,7 +189,11 @@ __all__ = (
     'compute_live_usability_adjustment',
     'rank_places_with_live_pulse',
     'AnomalyCandidate',
+    'RecentObservation',
+    'LivePulseAnomalyWindowTracker',
     'detect_anomalies',
+    'bucket_floor_utc',
+    'quarantine_bucket_cutoff',
     'MAX_GROUNDING_CHARS',
     'MAX_OVERLAY_BYTES',
     'MAX_OVERLAY_PLACES',
@@ -192,6 +203,7 @@ __all__ = (
     'LivePulseRateLimiter',
     'InMemoryLivePulseRepository',
     'PgLivePulseRepository',
+    'load_peppers_from_env',
     'LivePulseOpsService',
     'ops_socket_answer',
     'register_live_pulse_routes',

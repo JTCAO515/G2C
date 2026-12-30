@@ -96,10 +96,10 @@ public struct LioLivePulsePromptPolicy: Sendable {
         guard state.promptsEnabled else {
             return .suppress(.userOptedOut)
         }
-        if surface == .showCardDismiss,
-           let dwell = showCardDwellSeconds,
-           dwell < Self.minShowCardDwellSeconds {
-            return .suppress(.showCardDwellTooShort)
+        if surface == .showCardDismiss {
+            guard let dwell = showCardDwellSeconds, dwell >= Self.minShowCardDwellSeconds else {
+                return .suppress(.showCardDwellTooShort)
+            }
         }
         if let quietUntil = state.quietUntilEpoch, quietUntil > nowEpoch {
             return .suppress(.quietPeriodActive)

@@ -140,7 +140,17 @@ struct LioLivePulseTests {
             ) == .suppress(.featureDisabled)
         )
 
-        // ShowCard dwell < 5s suppressed; >= 5s allowed
+        // ShowCard dwell nil or < 5s suppressed (fail-closed, P1-7); >= 5s allowed
+        #expect(
+            policy.evaluate(
+                placeID: "pl_bj_gugong",
+                signalType: .queueBand,
+                surface: .showCardDismiss,
+                featureEnabled: true,
+                showCardDwellSeconds: nil,
+                now: baseNow
+            ) == .suppress(.showCardDwellTooShort)
+        )
         #expect(
             policy.evaluate(
                 placeID: "pl_bj_gugong",
@@ -328,6 +338,116 @@ struct LioLivePulseTests {
         #expect(sent[0].signalType == .wifiOrSignalDeadZone)
         #expect(sent[0].triggerSurface == .offlineOutboxFlush)
         #expect(sent[0].clientQueuedAgeSeconds == 1500)
+    }
+
+    @Test func offlineQueueFlushGuardsReentrancyClearAllAndConcurrentEnqueue() async throws {
+        // P1-6: (a) Concurrent flush() does not double-send; (b) clearAll() during await never resurrects
+        // cleared items to disk; (c) enqueue() during await is preserved after flush() finishes.
+        let storage = LioLivePulseInMemoryQueueStorage()
+        let queue = LioLivePulseOfflineQueue(storage: storage)
+        try await queue.enqueue(
+            placeID: "pl_bj_gugong",
+            signalType: .foreignCardOK,
+            signalValue: .cardOK,
+            triggerSurface: .placePageStrip,
+            at: baseNow
+        )
+
+        actor Gate {
+            var sendCount: Int = 0
+            private var startedContinuation: CheckedContinuation<Void, Never>?
+            private var releaseContinuation: CheckedContinuation<Void, Never>?
+            private var hasStarted = false
+            private var isReleased = false
+
+            func markStartedAndWait() async {
+                sendCount += 1
+                hasStarted = true
+                startedContinuation?.resume()
+                startedContinuation = nil
+                if !isReleased {
+                    await withCheckedContinuation { cont in
+                        releaseContinuation = cont
+                    }
+                }
+            }
+
+            func waitUntilStarted() async {
+                if hasStarted { return }
+                await withCheckedContinuation { cont in
+                    startedContinuation = cont
+                }
+            }
+
+            func release() {
+                isReleased = true
+                releaseContinuation?.resume()
+                releaseContinuation = nil
+            }
+        }
+
+        // Case 1: Re-entrant flush() + concurrent enqueue() during suspended sender
+        let gate1 = Gate()
+        let firstFlush = Task {
+            await queue.flush(at: baseNow.addingTimeInterval(30)) { _ in
+                await gate1.markStartedAndWait()
+                return true
+            }
+        }
+        await gate1.waitUntilStarted()
+
+        // Re-entrant flush returns immediately without invoking sender a second time
+        let reentrantResult = await queue.flush(at: baseNow.addingTimeInterval(30)) { _ in
+            await gate1.markStartedAndWait()
+            return true
+        }
+        #expect(reentrantResult.flushed == 0)
+        #expect(await gate1.sendCount == 1)
+
+        // New item enqueued concurrently while flush is suspended MUST survive flush completion
+        try await queue.enqueue(
+            placeID: "pl_bj_tiantan",
+            signalType: .wifiOrSignalDeadZone,
+            signalValue: .weakOrDeadZone,
+            triggerSurface: .placePageStrip,
+            at: baseNow.addingTimeInterval(40)
+        )
+        await gate1.release()
+        let r1 = await firstFlush.value
+        #expect(r1.flushed == 1)
+        #expect(r1.remaining == 1)
+        let persistedAfterConcurrentEnqueue = try storage.loadItems()
+        #expect(persistedAfterConcurrentEnqueue.count == 1)
+        #expect(persistedAfterConcurrentEnqueue[0].placeID == "pl_bj_tiantan")
+
+        // Case 2: clearAll() during suspended sender must NOT resurrect cleared item on resume
+        let gate2 = Gate()
+        let secondFlush = Task {
+            await queue.flush(at: baseNow.addingTimeInterval(60)) { _ in
+                await gate2.markStartedAndWait()
+                return false
+            }
+        }
+        await gate2.waitUntilStarted()
+        await queue.clearAll()
+        await gate2.release()
+        _ = await secondFlush.value
+        #expect(await queue.count() == 0)
+        #expect((try storage.loadItems()).isEmpty)
+    }
+
+    @Test func promptBarConfirmationMessageSupportsOfflineNoticeAcrossEightLanguages() {
+        // P2-15a: Prompt bar confirmation text switches cleanly when `isSavedOffline: true`
+        for lang in LioLanguage.allCases {
+            #expect(
+                LioLivePulsePromptBar.confirmationMessage(savedOffline: true, language: lang)
+                    == LioLivePulseCopy.queuedOfflineNotice(lang)
+            )
+            #expect(
+                LioLivePulsePromptBar.confirmationMessage(savedOffline: false, language: lang)
+                    == LioLivePulseCopy.thanksConfirmation(lang)
+            )
+        }
     }
 
     @Test func clientFailClosedAndOfflineFlushAndSaltReset() async throws {

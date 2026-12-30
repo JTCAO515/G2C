@@ -90,12 +90,12 @@ class SummarySnapshot:
         now = now_utc.astimezone(timezone.utc)
         if self.badge_state is BadgeState.INSUFFICIENT_DATA:
             return False
-        if (
-            self.badge_state is BadgeState.ADMIN_OVERRIDE_LOCKED
-            and self.admin_override_expires_at is not None
-            and self.admin_override_expires_at > now
-        ):
-            return True
+        if self.badge_state is BadgeState.ADMIN_OVERRIDE_LOCKED:
+            return (
+                self.admin_override_value is not None
+                and self.admin_override_expires_at is not None
+                and self.admin_override_expires_at > now
+            )
         return self.summary_expires_at is not None and self.summary_expires_at > now
 
 
@@ -154,6 +154,7 @@ def aggregate_events(
     admin_override_expires_at: datetime | None = None,
     admin_shield_until: datetime | None = None,
     freeze_prior_summary: SummarySnapshot | None = None,
+    freeze_mode: str = 'caution_mixed',
 ) -> SummarySnapshot:
     """Deterministically aggregate active unexpired events into a Fail-Closed `SummarySnapshot`."""
     if now_utc.tzinfo is None:
@@ -171,8 +172,10 @@ def aggregate_events(
         and e.expires_at > now
     ]
 
-    # Compute decayed weights per closed signal value.
+    # Compute decayed weights per closed signal value and keep ONLY non-decayed live events
+    # (so e.g. 72h-expired `gate_friction` never pollutes 45d `passport_gate_smooth` N_ind / Wilson).
     value_weights: dict[SignalValue, float] = {}
+    live_events: list[EventSample] = []
     last_bucket: datetime | None = None
     max_expires: datetime | None = None
 
@@ -188,7 +191,8 @@ def aggregate_events(
             if (is_alert_val and spec.alert_ttl_seconds is not None)
             else spec.hard_ttl_seconds
         )
-        midpoint = _bucket_midpoint(spec.bucket_granularity, ev.time_bucket_utc.astimezone(timezone.utc))
+        tb = ev.time_bucket_utc.astimezone(timezone.utc)
+        midpoint = _bucket_midpoint(spec.bucket_granularity, tb)
         age = max(0.0, (now - midpoint).total_seconds())
         w_time = time_decay_weight(age, half_life, hard_ttl)
         if w_time <= 0.0:
@@ -197,19 +201,19 @@ def aggregate_events(
         weight = w_trust * w_time
         if weight <= 0.0:
             continue
+        live_events.append(ev)
         value_weights[ev.signal_value] = value_weights.get(ev.signal_value, 0.0) + weight
-        tb = ev.time_bucket_utc.astimezone(timezone.utc)
         if last_bucket is None or tb > last_bucket:
             last_bucket = tb
-        exp = ev.expires_at.astimezone(timezone.utc)
-        if max_expires is None or exp > max_expires:
-            max_expires = exp
+        effective_exp = min(ev.expires_at.astimezone(timezone.utc), tb + timedelta(seconds=hard_ttl))
+        if max_expires is None or effective_exp > max_expires:
+            max_expires = effective_exp
 
-    # Independent traveler counts (strictly trust_tier >= 2; tier=1 NEVER affects N_ind).
+    # Independent traveler counts (strictly non-decayed events with trust_tier >= 2; tier=1 NEVER affects N_ind).
     shield_active = admin_shield_until is not None and admin_shield_until > now
     min_tier_for_consensus = 3 if shield_active else 2
-    trusted_all = [e for e in valid if e.trust_tier >= min_tier_for_consensus]
-    trusted_std = [e for e in valid if e.trust_tier >= 2]
+    trusted_all = [e for e in live_events if e.trust_tier >= min_tier_for_consensus]
+    trusted_std = [e for e in live_events if e.trust_tier >= 2]
     ind_n = _independent_count(trusted_all)
     ind_n_7d = _independent_count([e for e in trusted_std if (now - e.time_bucket_utc.astimezone(timezone.utc)) <= timedelta(days=7)])
     ind_n_90d = _independent_count([e for e in trusted_std if (now - e.time_bucket_utc.astimezone(timezone.utc)) <= timedelta(days=90)])
@@ -278,12 +282,12 @@ def aggregate_events(
         alert_weight = sum(value_weights.get(av, 0.0) for av in spec.alert_values)
         alert_share = alert_weight / total_weight
         recent_6h_t3_alert = [
-            e for e in valid
+            e for e in live_events
             if e.signal_value in spec.alert_values
             and e.trust_tier == 3
             and (now - e.time_bucket_utc.astimezone(timezone.utc)) <= timedelta(hours=6)
         ]
-        all_t2_alert = [e for e in valid if e.signal_value in spec.alert_values and e.trust_tier >= 2]
+        all_t2_alert = [e for e in live_events if e.signal_value in spec.alert_values and e.trust_tier >= 2]
         if (
             (_independent_count(recent_6h_t3_alert) >= 2 or _independent_count(all_t2_alert) >= 3)
             and alert_share >= 0.50
@@ -309,29 +313,104 @@ def aggregate_events(
                 admin_shield_until=admin_shield_until,
             )
 
-    # Polarity-flip freeze guard: if a previously verified consensus suffers a sudden opposing burst,
-    # freeze rather than flipping negative immediately while ops reviews the anomaly ticket.
-    if freeze_prior_summary is not None and freeze_prior_summary.badge_state is BadgeState.VERIFIED_CONSENSUS:
-        return SummarySnapshot(
-            place_id=place_id,
-            place_ref=place_ref,
-            city_slug=city_slug,
-            signal_type=signal_type,
-            badge_state=BadgeState.MIXED_SIGNAL,
-            dominant_value=freeze_prior_summary.dominant_value,
-            value_weights=rounded_weights,
-            weighted_total=weighted_total,
-            consensus_ratio_bps=consensus_ratio_bps,
-            wilson_lower_bps=wilson_lower_bps,
-            independent_n=ind_n,
-            independent_n_7d=ind_n_7d,
-            independent_n_90d=ind_n_90d,
-            last_bucket_utc=last_bucket,
-            summary_expires_at=max_expires,
-            admin_shield_until=admin_shield_until,
-        )
-
     min_n = SHIELD_MIN_INDEPENDENT_N if shield_active else CONSENSUS_MIN_INDEPENDENT_N
+
+    # Anomaly freeze guard (Spec §4.5):
+    # - `caution_mixed` (POLARITY_FLIP_SHOCK): freeze previously verified positive badge at MIXED_SIGNAL
+    #   holding the prior dominant value so opposing bursts cannot flip a venue negative before ops review.
+    # - `hold_prior` (BURST_VOLUME_SPIKE): freeze state transitions (hold prior VERIFIED_CONSENSUS when
+    #   still above DB consensus floor, else hold at MIXED_SIGNAL with prior value; block promotions from
+    #   INSUFFICIENT_DATA while ops reviews the burst).
+    if freeze_prior_summary is not None:
+        if (
+            freeze_mode == 'caution_mixed'
+            and freeze_prior_summary.badge_state in (BadgeState.VERIFIED_CONSENSUS, BadgeState.MIXED_SIGNAL)
+            and freeze_prior_summary.dominant_value is not None
+        ):
+            return SummarySnapshot(
+                place_id=place_id,
+                place_ref=place_ref,
+                city_slug=city_slug,
+                signal_type=signal_type,
+                badge_state=BadgeState.MIXED_SIGNAL,
+                dominant_value=freeze_prior_summary.dominant_value,
+                value_weights=rounded_weights,
+                weighted_total=weighted_total,
+                consensus_ratio_bps=consensus_ratio_bps,
+                wilson_lower_bps=wilson_lower_bps,
+                independent_n=ind_n,
+                independent_n_7d=ind_n_7d,
+                independent_n_90d=ind_n_90d,
+                last_bucket_utc=last_bucket,
+                summary_expires_at=max_expires,
+                admin_shield_until=admin_shield_until,
+            )
+        if freeze_mode == 'hold_prior':
+            if freeze_prior_summary.badge_state is BadgeState.VERIFIED_CONSENSUS:
+                still_verified = (
+                    dominant_value is freeze_prior_summary.dominant_value
+                    and ind_n >= min_n
+                    and weighted_total >= CONSENSUS_MIN_WEIGHTED_TOTAL
+                    and consensus_ratio_bps >= CONSENSUS_MIN_RATIO_BPS
+                    and wilson_lower_bps >= CONSENSUS_MIN_WILSON_BPS
+                )
+                held_state = BadgeState.VERIFIED_CONSENSUS if still_verified else BadgeState.MIXED_SIGNAL
+                return SummarySnapshot(
+                    place_id=place_id,
+                    place_ref=place_ref,
+                    city_slug=city_slug,
+                    signal_type=signal_type,
+                    badge_state=held_state,
+                    dominant_value=freeze_prior_summary.dominant_value,
+                    value_weights=rounded_weights,
+                    weighted_total=weighted_total,
+                    consensus_ratio_bps=consensus_ratio_bps,
+                    wilson_lower_bps=wilson_lower_bps,
+                    independent_n=ind_n,
+                    independent_n_7d=ind_n_7d,
+                    independent_n_90d=ind_n_90d,
+                    last_bucket_utc=last_bucket,
+                    summary_expires_at=max_expires,
+                    admin_shield_until=admin_shield_until,
+                )
+            if freeze_prior_summary.badge_state is BadgeState.INSUFFICIENT_DATA:
+                return SummarySnapshot(
+                    place_id=place_id,
+                    place_ref=place_ref,
+                    city_slug=city_slug,
+                    signal_type=signal_type,
+                    badge_state=BadgeState.INSUFFICIENT_DATA,
+                    dominant_value=None,
+                    value_weights=rounded_weights,
+                    weighted_total=weighted_total,
+                    consensus_ratio_bps=consensus_ratio_bps,
+                    wilson_lower_bps=wilson_lower_bps,
+                    independent_n=ind_n,
+                    independent_n_7d=ind_n_7d,
+                    independent_n_90d=ind_n_90d,
+                    last_bucket_utc=last_bucket,
+                    summary_expires_at=max_expires,
+                    admin_shield_until=admin_shield_until,
+                )
+            if freeze_prior_summary.badge_state is BadgeState.MIXED_SIGNAL:
+                return SummarySnapshot(
+                    place_id=place_id,
+                    place_ref=place_ref,
+                    city_slug=city_slug,
+                    signal_type=signal_type,
+                    badge_state=BadgeState.MIXED_SIGNAL,
+                    dominant_value=freeze_prior_summary.dominant_value,
+                    value_weights=rounded_weights,
+                    weighted_total=weighted_total,
+                    consensus_ratio_bps=consensus_ratio_bps,
+                    wilson_lower_bps=wilson_lower_bps,
+                    independent_n=ind_n,
+                    independent_n_7d=ind_n_7d,
+                    independent_n_90d=ind_n_90d,
+                    last_bucket_utc=last_bucket,
+                    summary_expires_at=max_expires,
+                    admin_shield_until=admin_shield_until,
+                )
 
     # State 3: Verified consensus (strict fail-closed gate: N>=3 [or 6 under shield], W>=2.5, R>=75%, Wilson>=42%).
     if (

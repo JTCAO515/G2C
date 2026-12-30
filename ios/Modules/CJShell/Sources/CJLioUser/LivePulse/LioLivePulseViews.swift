@@ -9,12 +9,12 @@ public struct LioLivePulsePromptBar: View {
     public let signalType: LioLivePulseSignalType
     public let language: LioLanguage
     public let isMedicalEntity: Bool
+    public let isSavedOffline: Bool
     public let onSelect: (LioLivePulseSignalValue) -> Void
     public let onUndo: (() -> Void)?
     public let onDismiss: () -> Void
 
     @State private var selectedValue: LioLivePulseSignalValue?
-    @State private var savedOffline = false
 
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
@@ -24,6 +24,7 @@ public struct LioLivePulsePromptBar: View {
         signalType: LioLivePulseSignalType,
         language: LioLanguage,
         isMedicalEntity: Bool = false,
+        isSavedOffline: Bool = false,
         onSelect: @escaping (LioLivePulseSignalValue) -> Void,
         onUndo: (() -> Void)? = nil,
         onDismiss: @escaping () -> Void
@@ -32,9 +33,16 @@ public struct LioLivePulsePromptBar: View {
         self.signalType = signalType
         self.language = language
         self.isMedicalEntity = isMedicalEntity
+        self.isSavedOffline = isSavedOffline
         self.onSelect = onSelect
         self.onUndo = onUndo
         self.onDismiss = onDismiss
+    }
+
+    public static func confirmationMessage(savedOffline: Bool, language: LioLanguage) -> String {
+        savedOffline
+            ? LioLivePulseCopy.queuedOfflineNotice(language)
+            : LioLivePulseCopy.thanksConfirmation(language)
     }
 
     public var body: some View {
@@ -126,9 +134,7 @@ public struct LioLivePulsePromptBar: View {
         HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
             Image(systemName: "checkmark.circle.fill")
                 .foregroundStyle(LioTheme.jade)
-            Text(savedOffline
-                 ? LioLivePulseCopy.queuedOfflineNotice(language)
-                 : LioLivePulseCopy.thanksConfirmation(language))
+            Text(Self.confirmationMessage(savedOffline: isSavedOffline, language: language))
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)

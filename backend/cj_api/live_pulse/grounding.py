@@ -22,6 +22,7 @@ from .taxonomy import (
     BadgeState,
     SignalType,
     SignalValue,
+    validate_place_id,
 )
 
 MAX_OVERLAY_PLACES = 6
@@ -32,6 +33,14 @@ MAX_GROUNDING_CHARS = 320
 _PRIORITY_RANK: dict[SignalType, int] = {
     st: idx for idx, st in enumerate(SIGNAL_DISPLAY_PRIORITY)
 }
+
+
+def _has_valid_place_id(place_id: str) -> bool:
+    try:
+        validate_place_id(place_id)
+        return True
+    except ValueError:
+        return False
 
 
 def _iso_utc(dt: datetime) -> str:
@@ -78,9 +87,11 @@ def build_live_pulse_overlay(
     for place_id in sorted(summaries_by_place):
         if len(by_place_ref) >= cap_places:
             break
+        if not _has_valid_place_id(place_id):
+            continue
         active = [
             s for s in summaries_by_place[place_id]
-            if s.is_active_at(now) and s.dominant_value is not None
+            if s.is_active_at(now) and s.dominant_value is not None and _has_valid_place_id(s.place_id)
         ]
         if not active:
             continue
@@ -139,7 +150,7 @@ def build_live_pulse_grounding_block(
     now = now_utc.astimezone(timezone.utc) if now_utc is not None else datetime.now(timezone.utc)
     active = [
         s for s in summaries
-        if s.is_active_at(now) and s.dominant_value is not None
+        if s.is_active_at(now) and s.dominant_value is not None and _has_valid_place_id(s.place_id)
     ]
     if not active:
         return ''

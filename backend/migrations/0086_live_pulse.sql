@@ -260,7 +260,7 @@ BEGIN
 
     IF NEW.signal_type IN ('queue_band', 'venue_unexpectedly_closed') THEN
         NEW.bucket_granularity := '15m';
-        v_min := (pg_catalog.floor(pg_catalog.date_part('minute', v_effective)::numeric / 15)::integer) * 15;
+        v_min := (pg_catalog.floor(pg_catalog.date_part('minute', v_effective AT TIME ZONE 'UTC')::numeric / 15)::integer) * 15;
         NEW.time_bucket_utc := pg_catalog.date_trunc('hour', v_effective AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'
             + pg_catalog.make_interval(mins => v_min);
         IF NEW.signal_type = 'queue_band' THEN
@@ -435,6 +435,14 @@ CREATE TABLE public.cj_live_pulse_summary (
     CONSTRAINT cj_lp_summary_override_pair CHECK (
         (admin_override_value IS NULL AND admin_override_expires_at IS NULL)
         OR (admin_override_value IS NOT NULL AND admin_override_expires_at IS NOT NULL)
+    ),
+    -- Fail-Closed invariant: admin_override_locked MUST carry both override value and expiry timestamp.
+    CONSTRAINT cj_lp_summary_override_locked_requires_fields CHECK (
+        badge_state <> 'admin_override_locked'
+        OR (
+            admin_override_value IS NOT NULL
+            AND admin_override_expires_at IS NOT NULL
+        )
     )
 );
 
@@ -449,9 +457,12 @@ CREATE INDEX idx_cj_lp_summary_public_k5
 
 CREATE FUNCTION public.cj_lp_summary_stamp() RETURNS trigger
  LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path = '' AS $$
+DECLARE
+    v_now timestamptz := pg_catalog.clock_timestamp();
+    v_old_override_active boolean;
 BEGIN
-    NEW.updated_at := pg_catalog.clock_timestamp();
-    -- Prevent runtime from modifying admin override/shield columns.
+    NEW.updated_at := v_now;
+    -- Prevent runtime from forging, modifying, or overwriting active admin override/shield state.
     IF current_user = 'cj_m1_runtime' THEN
         IF TG_OP = 'INSERT' AND (
             NEW.admin_override_value IS NOT NULL
@@ -461,12 +472,26 @@ BEGIN
         ) THEN
             RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'runtime cannot insert admin override state';
         END IF;
-        IF TG_OP = 'UPDATE' AND (
-            NEW.admin_override_value IS DISTINCT FROM OLD.admin_override_value
-            OR NEW.admin_override_expires_at IS DISTINCT FROM OLD.admin_override_expires_at
-            OR NEW.admin_shield_until IS DISTINCT FROM OLD.admin_shield_until
-        ) THEN
-            RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'runtime cannot modify admin override columns';
+        IF TG_OP = 'UPDATE' THEN
+            IF NEW.admin_override_value IS DISTINCT FROM OLD.admin_override_value
+               OR NEW.admin_override_expires_at IS DISTINCT FROM OLD.admin_override_expires_at
+               OR NEW.admin_shield_until IS DISTINCT FROM OLD.admin_shield_until THEN
+                RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'runtime cannot modify admin override columns';
+            END IF;
+            v_old_override_active := (
+                OLD.badge_state = 'admin_override_locked'
+                AND OLD.admin_override_value IS NOT NULL
+                AND OLD.admin_override_expires_at IS NOT NULL
+                AND OLD.admin_override_expires_at > v_now
+            );
+            IF v_old_override_active THEN
+                IF NEW.badge_state IS DISTINCT FROM 'admin_override_locked'
+                   OR NEW.dominant_value IS DISTINCT FROM OLD.admin_override_value THEN
+                    RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'runtime cannot overwrite active admin override';
+                END IF;
+            ELSIF NEW.badge_state = 'admin_override_locked' THEN
+                RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'runtime cannot forge admin_override_locked state';
+            END IF;
         END IF;
     END IF;
     RETURN NEW;
@@ -593,10 +618,18 @@ CREATE TABLE public.cj_live_pulse_admin_audit (
             'venue_unexpectedly_closed',
             'wifi_or_signal_dead_zone'
         )),
-    anomaly_id text REFERENCES public.cj_live_pulse_anomalies(anomaly_id) ON DELETE RESTRICT,
+    -- Opaque anomaly reference without ON DELETE RESTRICT so 180d anomaly retention cleanup
+    -- can purge resolved tickets without conflicting with the 12-month immutable audit ledger.
+    anomaly_id text CHECK (anomaly_id IS NULL OR anomaly_id ~ '^lpa_[0-9a-f]{32}$'),
     reason text NOT NULL CHECK (pg_catalog.char_length(reason) BETWEEN 1 AND 200),
     official_notice_url text
-        CHECK (official_notice_url IS NULL OR official_notice_url ~ '^https://[^\s]{4,500}$'),
+        CHECK (
+            official_notice_url IS NULL
+            OR (
+                pg_catalog.char_length(official_notice_url) BETWEEN 12 AND 508
+                AND official_notice_url ~ '^https://[^[:space:]]+$'
+            )
+        ),
     created_at timestamptz NOT NULL DEFAULT pg_catalog.clock_timestamp()
         CHECK (pg_catalog.isfinite(created_at))
 );
@@ -636,20 +669,31 @@ SELECT
     city_slug,
     signal_type,
     badge_state,
-    dominant_value,
+    CASE
+        WHEN badge_state = 'admin_override_locked' THEN COALESCE(admin_override_value, dominant_value)
+        ELSE dominant_value
+    END AS dominant_value,
     consensus_ratio_bps,
     wilson_lower_bps,
     independent_n,
     independent_n_7d,
     independent_n_90d,
     last_bucket_utc,
-    summary_expires_at,
+    CASE
+        WHEN badge_state = 'admin_override_locked' THEN admin_override_expires_at
+        ELSE summary_expires_at
+    END AS summary_expires_at,
     (badge_state = 'verified_consensus' AND independent_n_7d >= 3) AS verified_this_week
 FROM public.cj_live_pulse_summary
 WHERE badge_state IN ('verified_consensus', 'mixed_signal', 'alert_caution', 'admin_override_locked')
   AND (
-      (badge_state = 'admin_override_locked' AND admin_override_expires_at > pg_catalog.clock_timestamp())
-      OR (summary_expires_at IS NOT NULL AND summary_expires_at > pg_catalog.clock_timestamp())
+      (badge_state = 'admin_override_locked'
+       AND admin_override_value IS NOT NULL
+       AND admin_override_expires_at IS NOT NULL
+       AND admin_override_expires_at > pg_catalog.clock_timestamp())
+      OR (badge_state <> 'admin_override_locked'
+          AND summary_expires_at IS NOT NULL
+          AND summary_expires_at > pg_catalog.clock_timestamp())
   );
 
 CREATE VIEW public.cj_live_pulse_public_k5_view
@@ -659,7 +703,10 @@ SELECT
     city_slug,
     signal_type,
     badge_state,
-    dominant_value,
+    CASE
+        WHEN badge_state = 'admin_override_locked' THEN COALESCE(admin_override_value, dominant_value)
+        ELSE dominant_value
+    END AS dominant_value,
     consensus_ratio_bps,
     independent_n_90d,
     (badge_state = 'verified_consensus' AND independent_n_7d >= 3) AS verified_this_week,
@@ -668,8 +715,13 @@ FROM public.cj_live_pulse_summary
 WHERE independent_n_90d >= 5
   AND badge_state IN ('verified_consensus', 'mixed_signal', 'alert_caution', 'admin_override_locked')
   AND (
-      (badge_state = 'admin_override_locked' AND admin_override_expires_at > pg_catalog.clock_timestamp())
-      OR (summary_expires_at IS NOT NULL AND summary_expires_at > pg_catalog.clock_timestamp())
+      (badge_state = 'admin_override_locked'
+       AND admin_override_value IS NOT NULL
+       AND admin_override_expires_at IS NOT NULL
+       AND admin_override_expires_at > pg_catalog.clock_timestamp())
+      OR (badge_state <> 'admin_override_locked'
+          AND summary_expires_at IS NOT NULL
+          AND summary_expires_at > pg_catalog.clock_timestamp())
   );
 
 -- ---------------------------------------------------------------------------
@@ -795,6 +847,8 @@ CREATE POLICY lp_anomalies_runtime_insert ON public.cj_live_pulse_anomalies FOR 
     );
 GRANT SELECT, INSERT ON public.cj_live_pulse_anomalies TO cj_m1_runtime;
 
+CREATE POLICY lp_anomalies_cleanup_read ON public.cj_live_pulse_anomalies FOR SELECT TO cj_local_cleanup
+    USING ((SELECT pg_catalog.current_setting('cj.cleanup_purpose', true)) IN ('live_pulse_retention', 'live_pulse_clear'));
 CREATE POLICY lp_anomalies_cleanup_delete ON public.cj_live_pulse_anomalies FOR DELETE TO cj_local_cleanup
     USING (
         ((SELECT pg_catalog.current_setting('cj.cleanup_purpose', true)) = 'live_pulse_retention'
