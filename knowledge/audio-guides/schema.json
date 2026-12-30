@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://go2china.space/schemas/audio-guide.v1.schema.json",
+  "title": "Go2China (G2C) B113-E GPS Deep City Audio Guide Pack Schema v1",
+  "description": "Structured JSON Schema for Go2China 8-language GPS-triggered city audio guides (Schema B compatible with validate_kb_factory.py). Strictly enforces ADR-0018 compliance (partner_links=false, ticket_included=false), S1 official provenance, zero fabrication, and CC0-only WGS-84 coordinates (or null).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "schema_version",
+    "domain",
+    "pack_id",
+    "city",
+    "city_zh",
+    "city_en",
+    "generated_on",
+    "checked_on",
+    "expires_on",
+    "target_engine",
+    "supported_languages_target",
+    "master_script_languages",
+    "compliance",
+    "tours",
+    "entries"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "audio-guide.v1"
+    },
+    "domain": {
+      "type": "string",
+      "const": "audio_guides"
+    },
+    "pack_id": {
+      "type": "string",
+      "pattern": "^kb33-audio-guide-[a-z0-9-]+$"
+    },
+    "city": {
+      "type": "string",
+      "enum": ["beijing", "shanghai", "xian"]
+    },
+    "city_zh": {
+      "type": "string",
+      "minLength": 1
+    },
+    "city_en": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_on": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "checked_on": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "expires_on": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "target_engine": {
+      "type": "string",
+      "const": "B113-E"
+    },
+    "supported_languages_target": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "string"
+      }
+    },
+    "master_script_languages": {
+      "type": "array",
+      "const": ["en", "zh"]
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adr_0018_compliant",
+        "partner_links",
+        "ticket_included",
+        "medical_claims",
+        "coordinate_policy",
+        "commercial_disclosure_en",
+        "commercial_disclosure_zh"
+      ],
+      "properties": {
+        "adr_0018_compliant": { "type": "boolean", "const": true },
+        "partner_links": { "type": "boolean", "const": false },
+        "ticket_included": { "type": "boolean", "const": false },
+        "medical_claims": { "type": "boolean", "const": false },
+        "coordinate_policy": { "type": "string", "minLength": 10 },
+        "commercial_disclosure_en": { "type": "string", "minLength": 20 },
+        "commercial_disclosure_zh": { "type": "string", "minLength": 15 }
+      }
+    },
+    "tours": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "#/$defs/tour" }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 24,
+      "items": { "$ref": "#/$defs/waypointEntry" }
+    }
+  },
+  "$defs": {
+    "coordinates": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lat", "lng", "crs", "license", "source"],
+          "properties": {
+            "lat": { "type": "number", "minimum": 18.0, "maximum": 54.0 },
+            "lng": { "type": "number", "minimum": 73.0, "maximum": 136.0 },
+            "crs": { "type": "string", "const": "WGS-84" },
+            "license": { "type": "string", "const": "CC0-1.0" },
+            "source": { "type": "string", "pattern": "^wikidata:Q\\d+$" }
+          }
+        }
+      ]
+    },
+    "sourceRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "publisher", "tier", "excerpt"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s/$.?#][^\\s]*$"
+        },
+        "publisher": { "type": "string", "minLength": 2 },
+        "tier": { "type": "string", "enum": ["S1", "S2"] },
+        "excerpt": { "type": "string", "minLength": 10 }
+      }
+    },
+    "tour": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tour_id",
+        "city",
+        "title_zh",
+        "title_en",
+        "subtitle_zh",
+        "subtitle_en",
+        "primary_place_id",
+        "official_only_venue",
+        "partner_links",
+        "ticket_included",
+        "ticket_notice_zh",
+        "ticket_notice_en",
+        "recommended_duration_min",
+        "walking_distance_km",
+        "mobility_mode",
+        "difficulty",
+        "waypoint_count",
+        "total_audio_sec",
+        "start_point_zh",
+        "start_point_en",
+        "end_point_zh",
+        "end_point_en",
+        "official_sources"
+      ],
+      "properties": {
+        "tour_id": { "type": "string", "pattern": "^tour_(bj|sh|xa)_[a-z0-9_]+$" },
+        "city": { "type": "string", "enum": ["beijing", "shanghai", "xian"] },
+        "title_zh": { "type": "string", "minLength": 4 },
+        "title_en": { "type": "string", "minLength": 8 },
+        "subtitle_zh": { "type": "string", "minLength": 8 },
+        "subtitle_en": { "type": "string", "minLength": 15 },
+        "primary_place_id": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^pl_(bj|sh|xa)_[a-z0-9_]+$" }
+          ]
+        },
+        "official_only_venue": { "type": "boolean" },
+        "partner_links": { "type": "boolean", "const": false },
+        "ticket_included": { "type": "boolean", "const": false },
+        "ticket_notice_zh": { "type": "string", "minLength": 10 },
+        "ticket_notice_en": { "type": "string", "minLength": 20 },
+        "recommended_duration_min": { "type": "integer", "minimum": 45, "maximum": 360 },
+        "walking_distance_km": { "type": "number", "minimum": 0.5, "maximum": 15.0 },
+        "mobility_mode": { "type": "string", "enum": ["walking", "cycling", "walking_plus_metro"] },
+        "difficulty": { "type": "string", "enum": ["easy", "moderate", "challenging"] },
+        "waypoint_count": { "type": "integer", "minimum": 6, "maximum": 20 },
+        "total_audio_sec": { "type": "integer", "minimum": 540, "maximum": 3600 },
+        "start_point_zh": { "type": "string", "minLength": 2 },
+        "start_point_en": { "type": "string", "minLength": 4 },
+        "end_point_zh": { "type": "string", "minLength": 2 },
+        "end_point_en": { "type": "string", "minLength": 4 },
+        "official_sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^https://[^\\s/$.?#][^\\s]*$" }
+        }
+      }
+    },
+    "waypointEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "waypoint_id",
+        "tour_id",
+        "domain",
+        "subtopic",
+        "city",
+        "cities",
+        "order",
+        "place_id",
+        "candidate_place_id",
+        "title_zh",
+        "title_en",
+        "summary_zh",
+        "summary_en",
+        "coordinates",
+        "trigger_radius_m",
+        "estimated_listen_sec",
+        "walking_cue_zh",
+        "walking_cue_en",
+        "script_en",
+        "script_zh",
+        "insider_fact_or_story_en",
+        "family_kid_hook_en",
+        "photo_spot_tip_en",
+        "applicability",
+        "official_sources",
+        "sources",
+        "evidence_type",
+        "source_tier",
+        "confidence",
+        "update_cadence",
+        "partner_links",
+        "official_only",
+        "ticket_included",
+        "checked_on",
+        "expires_on"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^audio_guides\\.(beijing|shanghai|xian)\\.[a-z0-9_]+\\.[0-9]{2}_[a-z0-9_]+$" },
+        "waypoint_id": { "type": "string", "pattern": "^wp_(bj|sh|xa)_[a-z0-9]+_[0-9]{2}$" },
+        "tour_id": { "type": "string", "pattern": "^tour_(bj|sh|xa)_[a-z0-9_]+$" },
+        "domain": { "type": "string", "const": "audio_guides" },
+        "subtopic": { "type": "string", "minLength": 2 },
+        "city": { "type": "string", "enum": ["beijing", "shanghai", "xian"] },
+        "cities": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": { "type": "string", "enum": ["beijing", "shanghai", "xian"] }
+        },
+        "order": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "place_id": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^pl_(bj|sh|xa)_[a-z0-9_]+$" }
+          ]
+        },
+        "candidate_place_id": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^pl_(bj|sh|xa)_[a-z0-9_]+$" }
+          ]
+        },
+        "title_zh": { "type": "string", "minLength": 2 },
+        "title_en": { "type": "string", "minLength": 4 },
+        "summary_zh": { "type": "string", "minLength": 15 },
+        "summary_en": { "type": "string", "minLength": 30 },
+        "coordinates": { "$ref": "#/$defs/coordinates" },
+        "trigger_radius_m": { "type": "integer", "minimum": 15, "maximum": 120 },
+        "estimated_listen_sec": { "type": "integer", "minimum": 90, "maximum": 180 },
+        "walking_cue_zh": { "type": "string", "minLength": 15 },
+        "walking_cue_en": { "type": "string", "minLength": 35 },
+        "script_en": { "type": "string", "minLength": 900 },
+        "script_zh": { "type": "string", "minLength": 260 },
+        "insider_fact_or_story_en": { "type": "string", "minLength": 60 },
+        "family_kid_hook_en": { "type": "string", "minLength": 40 },
+        "photo_spot_tip_en": { "type": "string", "minLength": 40 },
+        "applicability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["who", "when", "conditions", "limitations"],
+          "properties": {
+            "who": { "type": "string", "minLength": 5 },
+            "when": { "type": "string", "minLength": 5 },
+            "conditions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "limitations": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          }
+        },
+        "official_sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^https://[^\\s/$.?#][^\\s]*$" }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sourceRecord" }
+        },
+        "evidence_type": { "type": "string", "const": "official_fact" },
+        "source_tier": { "type": "string", "enum": ["S1", "S2"] },
+        "confidence": { "type": "string", "enum": ["high", "medium"] },
+        "update_cadence": { "type": "string", "const": "semiannual" },
+        "partner_links": { "type": "boolean", "const": false },
+        "official_only": { "type": "boolean" },
+        "ticket_included": { "type": "boolean", "const": false },
+        "checked_on": { "type": "string", "const": "2026-12-30" },
+        "expires_on": { "type": "string", "const": "2027-06-30" }
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "schema.audio_guides.v1.governance",
+      "description": "JSON Schema Draft 2020-12 governance rule for Go2China B113-E GPS audio guides: enforces ADR-0018 partner_links=false, ticket_included=false, S1 official_fact sourcing, 90-180s listen pacing, and CC0-only Wikidata WGS-84 coordinates or null.",
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30",
+      "sources": [
+        "https://json-schema.org/draft/2020-12/schema",
+        "https://whc.unesco.org/en/list/439/",
+        "https://intl.dpm.org.cn/visit"
+      ]
+    }
+  ]
+}

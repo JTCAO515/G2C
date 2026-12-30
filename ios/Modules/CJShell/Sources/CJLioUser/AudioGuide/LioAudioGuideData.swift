@@ -250,6 +250,105 @@ public enum LioAudioGuideData {
         de: "Offline-Stimme bereit"
     )
 
+    public static let flagshipSectionLabel = LioAudioGuideCopy(
+        en: "8-Lang Highlights",
+        zh: "8 语精选地标",
+        fr: "Incontournables 8 langues",
+        ja: "8言語ハイライト",
+        ru: "Главное · 8 языков",
+        es: "Destacados 8 idiomas",
+        ko: "8개 언어 핵심 명소",
+        de: "8-Sprachen-Highlights"
+    )
+
+    public static let deepToursSectionLabel = LioAudioGuideCopy(
+        en: "Deep City Routes",
+        zh: "城市深度路线",
+        fr: "Parcours approfondis",
+        ja: "深掘り周遊ルート",
+        ru: "Глубокие маршруты",
+        es: "Rutas en profundidad",
+        ko: "심화 도보·자전거 코스",
+        de: "Tiefe Stadtrundgänge"
+    )
+
+    public static let bilingualScriptFallbackNotice = LioAudioGuideCopy(
+        en: "Museum-grade bilingual narration (English & Chinese editions).",
+        zh: "博物馆级中英双语深度讲解母稿，当前播报中文版。",
+        fr: "Interface en français · Narration muséale approfondie lue en anglais.",
+        ja: "日本語UI対応・博物館級の深掘り音声は英語で再生されます。",
+        ru: "Интерфейс на русском · Подробный музейный аудиогид звучит на английском.",
+        es: "Interfaz en español · La narración curatorial de museo se reproduce en inglés.",
+        ko: "한국어 UI 지원 · 박물관급 심화 음성 해설은 영어로 재생됩니다.",
+        de: "Oberfläche auf Deutsch · Der kuratierte Museums-Audiotext wird auf Englisch gesprochen."
+    )
+
+    public static let officialOnlyVenueBadge = LioAudioGuideCopy(
+        en: "Official-Only · 0% Commission",
+        zh: "官方独家预约 · 零返佣",
+        fr: "Officiel uniquement · 0 % commission",
+        ja: "公式窓口限定・手数料0%",
+        ru: "Только официально · 0% комиссии",
+        es: "Solo oficial · 0 % comisión",
+        ko: "공식 채널 단독 · 수수료 0%",
+        de: "Nur offiziell · 0 % Provision"
+    )
+
+    public static let manualTapToPlayLabel = LioAudioGuideCopy(
+        en: "Indoor · Tap to play",
+        zh: "室内展厅 · 点按收听",
+        fr: "Intérieur · Toucher pour écouter",
+        ja: "屋内展示・タップ再生",
+        ru: "Внутри · Нажмите для старта",
+        es: "Interior · Toca para escuchar",
+        ko: "실내 전시 · 탭하여 재생",
+        de: "Innenbereich · Zum Hören tippen"
+    )
+
+    public static let walkingCueHeading = LioAudioGuideCopy(
+        en: "Walking Cue",
+        zh: "步行指引",
+        fr: "Repère de marche",
+        ja: "歩き方メモ",
+        ru: "Ориентир на маршруте",
+        es: "Indicación de ruta",
+        ko: "이동 안내",
+        de: "Weghinweis"
+    )
+
+    public static let insiderStoryHeading = LioAudioGuideCopy(
+        en: "Curator's Note",
+        zh: "讲解彩蛋",
+        fr: "Note du conservateur",
+        ja: "学芸員メモ",
+        ru: "Заметка куратора",
+        es: "Nota del curador",
+        ko: "큐레이터 노트",
+        de: "Hinweis der Kuratoren"
+    )
+
+    public static let familyHookHeading = LioAudioGuideCopy(
+        en: "Family & Kids",
+        zh: "亲子互动",
+        fr: "En famille",
+        ja: "ファミリー向け",
+        ru: "Для семьи и детей",
+        es: "En familia",
+        ko: "가족·어린이 포인트",
+        de: "Für Familien"
+    )
+
+    public static let photoTipHeading = LioAudioGuideCopy(
+        en: "Photo Spot",
+        zh: "推荐机位",
+        fr: "Angle photo",
+        ja: "撮影スポット",
+        ru: "Точка для фото",
+        es: "Punto fotográfico",
+        ko: "촬영 포인트",
+        de: "Fotopunkt"
+    )
+
     public static func geofenceStatusLabel(_ status: LioAudioGuideTriggerStatus) -> LioAudioGuideCopy {
         switch status {
         case .triggered:
@@ -1329,5 +1428,73 @@ public enum LioAudioGuideData {
 
     public static var allGeofencedStops: [LioAudioGuideStop] {
         packs.flatMap(\.geofencedStops)
+    }
+
+    // MARK: - #KB33 Bundled Curated Museum-Grade Tours (11 Routes · 90 Waypoints)
+
+    public static var bundledToursURL: URL? {
+        Bundle.module.url(forResource: "LioAudioGuideTours.v1", withExtension: "json")
+    }
+
+    public static func decodeTourCatalog(from data: Data) throws -> LioAudioGuideTourCatalog {
+        try JSONDecoder().decode(LioAudioGuideTourCatalog.self, from: data)
+    }
+
+    private static let cachedBundledTourCatalog: LioAudioGuideTourCatalog? = {
+        guard let url = bundledToursURL,
+              let data = try? Data(contentsOf: url),
+              let catalog = try? decodeTourCatalog(from: data) else {
+            return nil
+        }
+        return catalog
+    }()
+
+    public static var deepTourCorpusSHA256: String? {
+        cachedBundledTourCatalog?.corpusSHA256
+    }
+
+    /// Compliance-filtered `#KB33` deep tours loaded once from `LioAudioGuideTours.v1.json` (fail-closed).
+    public static let deepTours: [LioAudioGuideTourPack] = {
+        guard let catalog = cachedBundledTourCatalog else { return [] }
+        return catalog.cities.flatMap { bundle -> [LioAudioGuideTourPack] in
+            guard bundle.compliance.adr0018Compliant,
+                  !bundle.compliance.partnerLinks,
+                  !bundle.compliance.ticketIncluded,
+                  !bundle.compliance.medicalClaims,
+                  !LioAudioGuideCompliance.containsForbiddenTicketOrOTA(bundle.compliance.commercialDisclosureEN),
+                  !LioAudioGuideCompliance.containsForbiddenTicketOrOTA(bundle.compliance.commercialDisclosureZH),
+                  !LioAudioGuideCompliance.containsForbiddenSteering(bundle.compliance.commercialDisclosureEN),
+                  !LioAudioGuideCompliance.containsForbiddenSteering(bundle.compliance.commercialDisclosureZH) else {
+                return []
+            }
+            return bundle.tours.filter(LioAudioGuideCompliance.isTourPackCompliant)
+        }
+    }()
+
+    public static func deepTours(for city: LioAudioGuideCity) -> [LioAudioGuideTourPack] {
+        deepTours.filter { $0.city == city }
+    }
+
+    /// Curated `#KB33` deep tours bridged into `LioAudioGuidePack` instances for unified playback & geofencing.
+    public static let deepTourPacks: [LioAudioGuidePack] = deepTours
+        .compactMap { $0.toAudioGuidePack() }
+        .filter(LioAudioGuideCompliance.isPackCompliant)
+
+    public static func deepTourPacks(for city: LioAudioGuideCity) -> [LioAudioGuidePack] {
+        deepTourPacks.filter { $0.city == city }
+    }
+
+    public static func deepTourPack(id: String) -> LioAudioGuidePack? {
+        deepTourPacks.first { $0.id == id }
+    }
+
+    /// All 41 verified CC0-1.0 Wikidata WGS-84 waypoints projected locally to GCJ-02 for on-device geofencing.
+    public static var allDeepTourGeofencedStops: [LioAudioGuideStop] {
+        deepTourPacks.flatMap(\.geofencedStops)
+    }
+
+    /// Combined catalog (6 flagship 8-language landmark packs + 11 `#KB33` curated deep city routes).
+    public static var allPacks: [LioAudioGuidePack] {
+        packs + deepTourPacks
     }
 }

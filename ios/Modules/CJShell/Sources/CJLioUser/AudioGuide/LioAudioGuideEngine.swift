@@ -679,6 +679,11 @@ private final class LioAudioGuideLocationBridge: NSObject, CLLocationManagerDele
 @MainActor
 @Observable
 public final class LioAudioGuideEngine {
+    public enum CatalogMode: String, CaseIterable, Equatable, Sendable {
+        case flagship
+        case deepTours
+    }
+
     public enum PlaybackState: String, Equatable, Sendable {
         case idle
         case playing
@@ -693,6 +698,7 @@ public final class LioAudioGuideEngine {
     }
 
     public let packs: [LioAudioGuidePack]
+    public let deepTourPacks: [LioAudioGuidePack]
     public let cache: any LioAudioGuideCacheProtocol
     private let speechDriver: any LioAudioGuideSpeechDriver
     private let audioFileDriver: any LioAudioGuideAudioFileDriver
@@ -704,6 +710,7 @@ public final class LioAudioGuideEngine {
     /// Optional pre-authorization / consent gate invoked before arming live GPS geofencing.
     public var onBeforeRequestLocationPermission: (@MainActor () -> Bool)?
 
+    public var catalogMode: CatalogMode = .flagship
     public var selectedCity: LioAudioGuideCity
     public var activePackID: String
     public var activeStopID: String
@@ -717,6 +724,7 @@ public final class LioAudioGuideEngine {
 
     public init(
         packs: [LioAudioGuidePack] = LioAudioGuideData.packs,
+        deepTourPacks: [LioAudioGuidePack] = LioAudioGuideData.deepTourPacks,
         entitlement: any LioAudioGuideEntitlementProviding = LioAudioGuideEntitlementGate(isAudioGuideUnlocked: false),
         cache: any LioAudioGuideCacheProtocol = LioAudioGuideLocalCache(directoryURL: LioAudioGuideLocalCache.defaultDirectoryURL()),
         speechDriver: (any LioAudioGuideSpeechDriver)? = nil,
@@ -730,6 +738,7 @@ public final class LioAudioGuideEngine {
             ? LioAudioGuideData.packs.filter(LioAudioGuideCompliance.isPackCompliant)
             : compliantInput
         self.packs = resolvedPacks
+        self.deepTourPacks = deepTourPacks.filter(LioAudioGuideCompliance.isPackCompliant)
         self.cache = cache
         self.isAudioGuideUnlocked = entitlement.isAudioGuideUnlocked
         let sDriver = speechDriver ?? LioAVSpeechAudioGuideDriver()
@@ -784,6 +793,19 @@ public final class LioAudioGuideEngine {
         }
     }
 
+    /// Selects the natural TTS voice matching a stop's narration script policy (`zh-CN` / `en-US` for bilingual masters).
+    public static func speechVoiceIdentifier(
+        for language: LioLanguage,
+        policy: LioAudioGuideNarrationLanguagePolicy
+    ) -> String {
+        switch policy {
+        case .allEightLanguages:
+            speechVoiceIdentifier(for: language)
+        case .bilingualMasterEnZh:
+            language == .chinese ? "zh-CN" : "en-US"
+        }
+    }
+
     /// Pure integer duration formatting (`M:SS`), avoiding inline formatter allocations.
     public static func formatDuration(_ seconds: Int) -> String {
         let clamped = max(0, seconds)
@@ -792,12 +814,24 @@ public final class LioAudioGuideEngine {
         return secs < 10 ? "\(mins):0\(secs)" : "\(mins):\(secs)"
     }
 
+    public var activeCatalogPacks: [LioAudioGuidePack] {
+        switch catalogMode {
+        case .flagship:
+            packs
+        case .deepTours:
+            deepTourPacks.isEmpty ? packs : deepTourPacks
+        }
+    }
+
     public var cityPacks: [LioAudioGuidePack] {
-        packs.filter { $0.city == selectedCity }
+        activeCatalogPacks.filter { $0.city == selectedCity }
     }
 
     public var activePack: LioAudioGuidePack {
-        packs.first { $0.id == activePackID } ?? packs[0]
+        activeCatalogPacks.first { $0.id == activePackID }
+            ?? packs.first { $0.id == activePackID }
+            ?? deepTourPacks.first { $0.id == activePackID }
+            ?? activeCatalogPacks[0]
     }
 
     public var activeStop: LioAudioGuideStop {
@@ -839,10 +873,25 @@ public final class LioAudioGuideEngine {
         }
     }
 
+    public func selectCatalogMode(_ mode: CatalogMode) {
+        let resolvedMode: CatalogMode = (mode == .deepTours && deepTourPacks.isEmpty) ? .flagship : mode
+        guard catalogMode != resolvedMode else { return }
+        stop()
+        catalogMode = resolvedMode
+        lastGeofenceEvaluation = nil
+        noticeCopy = nil
+        let targetPacks = activeCatalogPacks
+        if let cityMatch = targetPacks.first(where: { $0.city == selectedCity }) ?? targetPacks.first {
+            selectedCity = cityMatch.city
+            activePackID = cityMatch.id
+            activeStopID = cityMatch.stops[0].id
+        }
+    }
+
     public func selectCity(_ city: LioAudioGuideCity) {
         selectedCity = city
         lastGeofenceEvaluation = nil
-        if activePack.city != city, let first = packs.first(where: { $0.city == city }) {
+        if activePack.city != city, let first = activeCatalogPacks.first(where: { $0.city == city }) {
             stop()
             activePackID = first.id
             activeStopID = first.stops[0].id
@@ -851,13 +900,34 @@ public final class LioAudioGuideEngine {
     }
 
     public func selectPack(_ packID: String) {
-        guard let pack = packs.first(where: { $0.id == packID }) else { return }
-        stop()
-        selectedCity = pack.city
-        activePackID = pack.id
-        activeStopID = pack.stops[0].id
-        lastGeofenceEvaluation = nil
-        noticeCopy = nil
+        if let pack = activeCatalogPacks.first(where: { $0.id == packID }) {
+            stop()
+            selectedCity = pack.city
+            activePackID = pack.id
+            activeStopID = pack.stops[0].id
+            lastGeofenceEvaluation = nil
+            noticeCopy = nil
+            return
+        }
+        if let deepPack = deepTourPacks.first(where: { $0.id == packID }) {
+            stop()
+            catalogMode = .deepTours
+            selectedCity = deepPack.city
+            activePackID = deepPack.id
+            activeStopID = deepPack.stops[0].id
+            lastGeofenceEvaluation = nil
+            noticeCopy = nil
+            return
+        }
+        if let flagshipPack = packs.first(where: { $0.id == packID }) {
+            stop()
+            catalogMode = .flagship
+            selectedCity = flagshipPack.city
+            activePackID = flagshipPack.id
+            activeStopID = flagshipPack.stops[0].id
+            lastGeofenceEvaluation = nil
+            noticeCopy = nil
+        }
     }
 
     public func selectStop(_ stopID: String) {
@@ -906,7 +976,7 @@ public final class LioAudioGuideEngine {
 
         lastPlaybackSourceWasCachedFile = false
         let narrationText = stop.script.text(language)
-        let voiceID = Self.speechVoiceIdentifier(for: language)
+        let voiceID = Self.speechVoiceIdentifier(for: language, policy: stop.narrationLanguagePolicy)
         activeDriverMode = .speech
         speechDriver.speak(text: narrationText, voiceIdentifier: voiceID, rate: playbackRate)
         playbackState = .playing
@@ -1014,7 +1084,7 @@ public final class LioAudioGuideEngine {
         now: Double = ProcessInfo.processInfo.systemUptime
     ) -> LioAudioGuideGeofenceEvaluation {
         activeLanguage = language
-        let allStops = packs.flatMap(\.geofencedStops)
+        let allStops = activeCatalogPacks.flatMap(\.geofencedStops)
         let evaluation = geofenceEvaluator.evaluate(
             latitude: latitude,
             longitude: longitude,
@@ -1121,7 +1191,12 @@ public final class LioAudioGuideEngine {
     }
 
     private func findStop(id: String) -> (pack: LioAudioGuidePack, stop: LioAudioGuideStop)? {
-        for pack in packs {
+        for pack in activeCatalogPacks {
+            if let stop = pack.stops.first(where: { $0.id == id }) {
+                return (pack, stop)
+            }
+        }
+        for pack in packs + deepTourPacks {
             if let stop = pack.stops.first(where: { $0.id == id }) {
                 return (pack, stop)
             }

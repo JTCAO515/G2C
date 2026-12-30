@@ -1,0 +1,74 @@
+{
+  "version": "g2c-audio-guide-index.1",
+  "schema": "schema.json",
+  "target_engine": "B113-E",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "total_cities": 3,
+  "total_tours": 11,
+  "total_waypoints": 90,
+  "total_audio_sec": 10024,
+  "total_audio_min": 167.1,
+  "total_wikidata_cc0_coords": 41,
+  "corpus_sha256": "59ac7a60d3229791227025448fa94b3fee34122071146cb92b476a490b842b66",
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_crs": "WGS-84",
+    "coordinate_license": "CC0-1.0"
+  },
+  "cities": [
+    {
+      "city": "beijing",
+      "city_en": "Beijing",
+      "city_zh": "北京",
+      "pack_id": "kb33-audio-guide-beijing",
+      "file": "beijing-audio-guide.v1.json",
+      "sha256": "be582ce54e1cf31e8c89a6ab433443585c2028f683d7e0376fcc4a245f8b39f5",
+      "tours": 5,
+      "waypoints": 40,
+      "official_only_tours": [
+        "tour_bj_forbidden_city",
+        "tour_bj_national_museum"
+      ],
+      "total_audio_sec": 4586,
+      "wikidata_cc0_coords": 18,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "shanghai",
+      "city_en": "Shanghai",
+      "city_zh": "上海",
+      "pack_id": "kb33-audio-guide-shanghai",
+      "file": "shanghai-audio-guide.v1.json",
+      "sha256": "411e2fe19a7f1213706a27531c073b22e983ac9ead98b6dde7566a32714d8b5b",
+      "tours": 3,
+      "waypoints": 25,
+      "official_only_tours": [],
+      "total_audio_sec": 2738,
+      "wikidata_cc0_coords": 13,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "city": "xian",
+      "city_en": "Xi'an",
+      "city_zh": "西安",
+      "pack_id": "kb33-audio-guide-xian",
+      "file": "xian-audio-guide.v1.json",
+      "sha256": "3fdeee5ead671164eee49a9cd35492ed6f758bcbc5c5a436df8df99d66faa802",
+      "tours": 3,
+      "waypoints": 25,
+      "official_only_tours": [
+        "tour_xa_terracotta_warriors"
+      ],
+      "total_audio_sec": 2700,
+      "wikidata_cc0_coords": 10,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

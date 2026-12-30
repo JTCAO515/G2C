@@ -1,0 +1,2044 @@
+{
+  "version": 1,
+  "schema_version": "audio-guide.v1",
+  "domain": "audio_guides",
+  "pack_id": "kb33-audio-guide-xian",
+  "city": "xian",
+  "city_zh": "西安",
+  "city_en": "Xi'an",
+  "generated_on": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "expires_on": "2027-06-30",
+  "target_engine": "B113-E",
+  "supported_languages_target": [
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "ru"
+  ],
+  "master_script_languages": [
+    "en",
+    "zh"
+  ],
+  "compliance": {
+    "adr_0018_compliant": true,
+    "partner_links": false,
+    "ticket_included": false,
+    "medical_claims": false,
+    "coordinate_policy": "CC0-1.0 WGS-84 coordinates sourced exclusively from verified Wikidata QIDs; sub-waypoints without a distinct verified QID are explicitly null (zero Amap/Baidu coordinates or fabricated points).",
+    "commercial_disclosure_en": "Independent Go2China (G2C) educational audio guide. Admission tickets, bicycle rentals, and transit fares are NOT included; zero third-party commission links or third-party ticket resellers. Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Warriors) is an ADR-0018 official-only timed booking venue via bmy.com.cn with zero authorized third-party resellers.",
+    "commercial_disclosure_zh": "本音频为 Go2China (G2C) 独立原创深度城市语音导览，不包含任何景区门票、自行车租赁费、地铁车费或商业返佣链接。秦始皇帝陵博物院（兵马俑）属 ADR-0018 官方独家实名分时预约场馆，须经官网 bmy.com.cn 及官方渠道直接购票，无任何授权第三方售票平台。"
+  },
+  "tours": [
+    {
+      "tour_id": "tour_xa_terracotta_warriors",
+      "city": "xian",
+      "title_zh": "秦始皇帝陵博物院·兵马俑与丽山园铜车马深度导览",
+      "title_en": "Terracotta Warriors & Lishan Garden — Underground Empire Deep Dive",
+      "subtitle_zh": "遵循官方“一号坑→三号坑→二号坑→丽山园”动线，读懂秦军兵法、千人千面、失落彩绘、2019漆层辟谣与青铜之冠",
+      "subtitle_en": "Follow the official Pit 1 -> Pit 3 -> Pit 2 -> Lishan Garden loop to decode Qin battlefield doctrine, individualized clay craftsmanship, lost polychromy, the 2019 lacquer science breakthrough, and the Bronze Chariots.",
+      "primary_place_id": "pl_xa_qinshihuang_diling",
+      "official_only_venue": true,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本导览不含门票。秦始皇帝陵博物院属 ADR-0018 官方独家实名分时预约场馆，须经官网 bmy.com.cn 或官方微信公众号直接购票（成人票120元含前往丽山园免费园间摆渡车），无任何授权第三方售票平台。",
+      "ticket_notice_en": "Admission ticket is NOT included. Emperor Qinshihuang's Mausoleum Site Museum is an ADR-0018 official-only timed booking venue via bmy.com.cn or official WeChat channels (120 CNY official ticket includes the free inter-park shuttle to Lishan Garden), with zero authorized third-party ticket resellers.",
+      "recommended_duration_min": 240,
+      "walking_distance_km": 3.5,
+      "mobility_mode": "walking",
+      "difficulty": "moderate",
+      "waypoint_count": 9,
+      "total_audio_sec": 979,
+      "start_point_zh": "秦始皇帝陵博物院入口广场",
+      "start_point_en": "Emperor Qinshihuang's Mausoleum Site Museum Entrance Plaza",
+      "end_point_zh": "丽山园·秦陵铜车马博物馆与始皇陵封土",
+      "end_point_en": "Lishan Garden — Bronze Chariots Museum & Unopened Tumulus",
+      "official_sources": [
+        "https://www.bmy.com.cn/index.html",
+        "https://www.bmy.com.cn/about.html",
+        "https://www.bmy.com.cn/guide.html",
+        "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html",
+        "https://whc.unesco.org/en/list/441/",
+        "https://www.nature.com/articles/s41598-019-40613-7"
+      ]
+    },
+    {
+      "tour_id": "tour_xa_city_wall_cycling",
+      "city": "xian",
+      "title_zh": "西安明城墙精华骑行·永宁门至安定门丝路西行线",
+      "title_en": "Xi'an Ming City Wall Cycling — Yongning Gate to Anding Gate",
+      "subtitle_zh": "沿13.74公里古都城防精华南西段骑行约3公里，串起瓮城机关、马面交叉火力、含光门隋唐剖面、唯一西南圆角与古人排水智慧",
+      "subtitle_en": "Pedal roughly 3 km along the scenic south-west ramparts of Xi'an's 13.74-km Ming fortress—from Yongning Gate's barbican trap and mamian bastions over Sui-Tang Hanguang Gate and the lone rounded corner to Silk Road West Gate.",
+      "primary_place_id": "pl_xa_xian_city_wall",
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本导览不含西安城墙门票及城上自行车租赁费，请于景区官方窗口或官方小程序实名购票，并在永宁门城上租车点核对西门还车截止时间。",
+      "ticket_notice_en": "Xi'an City Wall admission and on-wall bicycle rentals are NOT included; purchase tickets through official scenic-area channels and verify West Gate bike-return closing times at pickup.",
+      "recommended_duration_min": 90,
+      "walking_distance_km": 3.0,
+      "mobility_mode": "cycling",
+      "difficulty": "easy",
+      "waypoint_count": 8,
+      "total_audio_sec": 840,
+      "start_point_zh": "西安城墙永宁门（南门）城上骑行起点",
+      "start_point_en": "Yongning Gate (South Gate) Rampart Cycling Deck",
+      "end_point_zh": "西安城墙安定门（西门）还车点",
+      "end_point_en": "Anding Gate (West Gate) Bike-Return Deck",
+      "official_sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html"
+      ]
+    },
+    {
+      "tour_id": "tour_xa_muslim_quarter_dayanta",
+      "city": "xian",
+      "title_zh": "丝路长安双城记·回坊清真大寺与大雁塔盛唐夜色",
+      "title_en": "Silk Road Chang'an — Muslim Quarter, Great Mosque & Giant Wild Goose Pagoda",
+      "subtitle_zh": "从明代鼓楼穿行化觉巷、千年清真大寺与西羊市丝路美食，再乘地铁南下大慈恩寺、世界遗产大雁塔与大唐不夜城",
+      "subtitle_en": "Journey from Ming Drum Tower through Huajuexiang, the 742 CE Great Mosque, and Halal foodways, then ride the metro south to Tang Dynasty Da Ci'en Temple, UNESCO Giant Wild Goose Pagoda, and Grand Tang All Day Mall.",
+      "primary_place_id": null,
+      "official_only_venue": false,
+      "partner_links": false,
+      "ticket_included": false,
+      "ticket_notice_zh": "本导览不含化觉巷清真大寺、大慈恩寺及登大雁塔门票，亦不含地铁车费；沿途各场馆门票请于现场或官方渠道按需另行购买。",
+      "ticket_notice_en": "Admission tickets for the Great Mosque, Da Ci'en Temple, optional pagoda climb, and Xi'an Metro fares are NOT included; purchase directly at official entrances as needed.",
+      "recommended_duration_min": 210,
+      "walking_distance_km": 3.5,
+      "mobility_mode": "walking_plus_metro",
+      "difficulty": "easy",
+      "waypoint_count": 8,
+      "total_audio_sec": 881,
+      "start_point_zh": "西安鼓楼广场",
+      "start_point_en": "Xi'an Drum Tower Plaza",
+      "end_point_zh": "大雁塔南广场与大唐不夜城",
+      "end_point_en": "Dayanta South Plaza & Grand Tang All Day Mall",
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1442/",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2090369656621707266.html"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "audio_guides.xian.terracotta_warriors.01_museum_approach_1974_discovery",
+      "waypoint_id": "wp_xa_tw_01",
+      "tour_id": "tour_xa_terracotta_warriors",
+      "domain": "audio_guides",
+      "subtopic": "terracotta_warriors",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 1,
+      "place_id": "pl_xa_qinshihuang_diling",
+      "candidate_place_id": null,
+      "title_zh": "秦始皇帝陵博物院入口与1974年打井奇迹",
+      "title_en": "Museum Approach & The 1974 Well-Digging Discovery",
+      "summary_zh": "从博物院入口走近一号坑，回顾1974年临潼西杨村村民打井发现兵马俑的经过，理解公元前221年秦始皇统一中国与地下军阵面朝东方的历史深意。",
+      "summary_en": "Walk toward Pit 1 as we recount how Xiyang Village farmers struck clay warriors while digging an irrigation well in March 1974, why Qin Shi Huang built an eastward-facing subterranean army after unifying China in 221 BCE, and its 1987 UNESCO inscription.",
+      "coordinates": {
+        "lat": 34.385,
+        "lng": 109.273056,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q47672"
+      },
+      "trigger_radius_m": 65,
+      "estimated_listen_sec": 124,
+      "walking_cue_zh": "通过实名检票口后沿林荫主道向一号坑展厅方向慢行，在广场宽阔处稍作停留，避开入口检票人流再开启收听。",
+      "walking_cue_en": "After clearing passport ticket inspection, stroll along the tree-lined promenade toward the Pit 1 pavilion and pause near the open plaza clear of the entrance stream.",
+      "script_en": "Take a slow breath and look toward the sweeping roof ahead of you. Beneath that modern hangar lies one of the greatest accidental discoveries in archaeological history, and it started with dry dirt and thirsty crops. Back in March 1974, farmers from nearby Xiyang Village were swinging pickaxes through hard Lintong earth, desperate to dig an irrigation well during a spring drought. A few meters down, their shovels clanged against something unmistakably fired in a kiln. First came a clay torso, then a life-sized terracotta head staring up from the soil, then bronze arrowheads scattered like metallic seeds. They had stumbled directly into the outer flank of an underground empire built for Qin Shi Huang, the formidable ruler who ended centuries of bloodshed and unified China for the first time in 221 BCE. Before he even claimed the imperial title, he had already begun engineering a vast mortuary complex around Mount Li. Notice which way you are walking as you approach the pits: you stand east of his actual burial mound, and every single warrior waiting inside faces east. That compass choice was deeply intentional. The six rival Warring States Qin conquered lay to the east, so even in eternity, the First Emperor stationed an immortal vanguard between his resting place and his former enemies. Inscribed on the UNESCO World Heritage List in 1987, this complex is far larger than one hall. Before we step inside, one quick traveler note: admission is never included in this audio guide, and this museum uses strict official-only timed booking via bmy.com.cn with zero authorized third-party ticket resellers. Keep your passport handy, follow the official Pit 1, Pit 3, Pit 2 loop, and save energy for the free shuttle to Lishan Garden at the end.",
+      "script_zh": "先深吸一口气，抬头看看前方那座气势恢宏的现代大跨度展厅。就在那片屋顶之下，沉睡着世界考古史上最震撼的偶然发现，而故事的起点，其实只是一场春旱和几把铁锹。一九七四年三月，附近临潼西杨村的几位村民为了抗旱浇地，在柿林边挥镐打井。挖到几米深时，铁锹忽然碰上了坚硬的红土层，紧接着，残缺的陶制躯干、真人大小的陶俑头像，还有散落如草籽般的青铜箭镞接连露了出来。他们谁也没想到，自己一锹凿开的，竟是两千多年前中国第一位皇帝——秦始皇的地下军阵。公元前二二一年，嬴政扫平六国、结束战国乱世，建立起中国历史上第一个大一统中央集权王朝，而早在统一之前，他就在骊山脚下着手营建庞大的陵园。你现在站的位置，就在始皇陵封土东侧；等会儿走进坑内，你会发现所有兵马俑几乎清一色面朝东方。这不是巧合，而是精心设计的战略布局：当年被秦国灭掉的东方六国全在东面，即便步入永恒，始皇帝仍要派一支不灭的地下铁军，面向旧敌替他镇守东方。一九八七年，秦始皇陵及兵马俑坑被列入联合国教科文组织世界遗产名录。进馆前顺便提醒一句：本导览不含门票，博物院实行严格官方独家实名分时预约，仅通过官网及官方渠道购票，无任何授权第三方平台。请随身带好证件，我们按官方推荐的一号坑、三号坑、二号坑顺序出发，末尾别忘了还有免费的丽山园摆渡车。",
+      "insider_fact_or_story_en": "The 1974 well-digging site sits right at the southeastern corner of Pit 1 — when you walk around the southern gallery inside Pit 1, look for the small marked circular depression preserving the exact spot where Xiyang Village farmers broke into history.",
+      "family_kid_hook_en": "Imagine digging a hole in your backyard to look for water and bumping nose-to-nose with a 2,200-year-old clay soldier staring right back at you! Check which direction your compass points as we enter — can you spot why the whole army faces east?",
+      "photo_spot_tip_en": "Snap an establishing wide shot of the Pit 1 facade with the Lintong hills behind you before heading indoors; once inside the pits, switch off your camera flash to help protect fragile ancient surfaces.",
+      "applicability": {
+        "who": "All independent travelers beginning the Terracotta Warriors visit",
+        "when": "Year-round during official museum entry hours (arrive early to beat mid-morning tour groups)",
+        "conditions": [
+          "Valid real-name official admission ticket booked via bmy.com.cn or official WeChat channels",
+          "Physical passport required for foreign visitors at ticket checkpoints"
+        ],
+        "limitations": [
+          "Admission ticket is NOT included in Go2China audio guide",
+          "Official-only venue (ADR-0018): zero authorized third-party ticket resellers"
+        ]
+      },
+      "official_sources": [
+        "https://www.bmy.com.cn/about.html",
+        "https://www.bmy.com.cn/about_qin.html",
+        "https://whc.unesco.org/en/list/441/",
+        "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bmy.com.cn/about.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official museum overview detailing the 1974 discovery, pit dimensions, and excavation history."
+        },
+        {
+          "url": "https://www.bmy.com.cn/about_qin.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official Qin Dynasty historical overview covering the 221 BCE unification and Qin state governance."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/441/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage inscription (1987) for the Mausoleum of the First Qin Emperor."
+        },
+        {
+          "url": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official real-name timed ticketing policy: 120 CNY ticket via official channels only, including Lishan Garden shuttle."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.terracotta_warriors.02_pit1_panorama_vanguard",
+      "waypoint_id": "wp_xa_tw_02",
+      "tour_id": "tour_xa_terracotta_warriors",
+      "domain": "audio_guides",
+      "subtopic": "terracotta_warriors",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 2,
+      "place_id": "pl_xa_qinshihuang_diling",
+      "candidate_place_id": null,
+      "title_zh": "一号坑正面全景·秦军前锋方阵",
+      "title_en": "Pit 1 Panorama — Vanguard & Main Battle Formation",
+      "summary_zh": "站在面积14,260平方米的一号坑正面俯瞰约6,000尊陶俑陶马，读懂前排三列轻装弩兵与后方重装步兵、战车协同作战的真实秦军兵法。",
+      "summary_en": "Stand at the front balcony of the 14,260-square-meter Pit 1 excavation hall, holding an estimated 6,000 figures and horses, and read authentic Qin battlefield doctrine from the three unarmored vanguard rows back through armored infantry and war chariots.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "步入一号坑大门后登上正面观景平台，找到靠近护栏的稳妥位置，将视线从最前排三列俑阵一路向后方深处延伸。",
+      "walking_cue_en": "Step inside Pit 1 onto the front viewing terrace, claim a calm spot near the front rail, and sweep your eyes from the first three rows straight back into the vaulted hall.",
+      "script_en": "Lean gently over the front rail right here and let the sheer scale sink in before you even raise your camera. This single excavation hall covers 14,260 square meters, roughly two full-sized soccer pitches end to end, and archaeologists estimate it holds around 6,000 life-sized terracotta warriors and horses. Yet this is not a decorative honor guard lined up for a parade. You are looking straight down at a living textbook of Qin military doctrine frozen in fired clay. Zero in on the very first three horizontal rows closest to us. Notice something surprising? Almost none of these front soldiers wear armor plates. They wear belted tunics, shin wraps, and hair tied back cleanly. Why send unarmored troops first? Because they are the rapid-reaction vanguard — crossbowmen and archers trained to sprint into position, fire synchronized volleys that break an enemy charge, and reload fast without heavy plates slowing their arms. Now let your eyes glide behind that light screen into the long earthen corridors separated by rammed-earth partition walls. Here comes the heavy hammer: dense columns of armored infantry wearing layered square plates across their chests and shoulders, advancing shoulder-to-shoulder alongside spaces where four-horse wooden war chariots once rolled. Look at the outer edges on your far left and far right, too. Those flank guards turn outward, facing north and south, while rear guards face west, protecting every blind side of the rectangle. Nothing here is accidental. Every corridor, weapon grip, and stance mirrors the exact battle array that conquered a continent.",
+      "script_zh": "轻轻扶住面前的护栏，先别急着举起手机，让眼前这片宏阔的地下军阵完整撞进你的视野。你脚下这座一号坑面积高达一万四千二百六十平方米，差不多相当于两个标准足球场首尾相连，考古学者估算这里共埋藏着约六千尊真人大小的陶俑与陶马。不过请仔细看，这可不是仪仗队走过场的排排站，而是一部凝固在陶土里的真实秦代野战兵法。先把目光锁定在离我们最近的最前排三列横队。有没有发现一个反直觉的细节？这三排打头阵的士兵几乎都不穿铠甲，只身着紧身战袍、打着绑腿、束着发髻。为什么最靠前反而最轻装？因为他们是秦军的先锋弩兵与轻步兵，讲究极速机动与交替齐射——省去沉重甲片，才能在敌阵扑来前迅速拉弩放箭、打乱对方冲锋节奏。接着把视线越过这三排先锋，向后方一道道夯土隔墙之间的长廊深处推去。那里才是真正碾压战场的重装主力：身披层层甲片的长矛与戈戟步兵方阵，穿插着原本架设四马木质战车的宽阔通道。再顺着左右两侧边缘看，南北两翼的边防俑全部面向外侧警戒，后尾还有面朝西方的后卫部队，四面毫无死角。你眼前的每一个站位，都是两千多年前横扫六国的真实战场阵型。",
+      "insider_fact_or_story_en": "Those thick earthen ridges dividing the army into neat lanes originally held massive timber pillars and roof beams covered with reed mats and clay — when the wooden ceiling eventually collapsed and burned, the earth walls stayed behind like natural bookshelves preserving the formation.",
+      "family_kid_hook_en": "Spot the battle trick: count the first three front rows wearing zero armor, then look right behind them to find the heavy armor plates — can you spot the wide lanes where wooden chariots pulled by four clay horses used to stand?",
+      "photo_spot_tip_en": "Wait 30 seconds for the crowd right at the center rail to shift, then step two meters left or right of center for a dramatic diagonal perspective down the receding warrior corridors.",
+      "applicability": {
+        "who": "All visitors inside Pit 1",
+        "when": "Immediately upon entering Pit 1 front viewing gallery",
+        "conditions": [
+          "Stay behind safety railings; flash photography and tripods may be restricted during peak crowds"
+        ],
+        "limitations": [
+          "Sub-waypoint inside Pit 1 hall; indoor GPS precision varies, trigger manually if needed"
+        ]
+      },
+      "official_sources": [
+        "https://www.bmy.com.cn/about.html",
+        "https://www.bmy.com.cn/guide.html",
+        "https://whc.unesco.org/en/list/441/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bmy.com.cn/about.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official museum overview detailing the 1974 discovery, pit dimensions, and excavation history."
+        },
+        {
+          "url": "https://www.bmy.com.cn/guide.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official visitor route guide detailing Pit 1, Pit 3, Pit 2 sequencing and the free shuttle to Lishan Garden."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/441/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage inscription (1987) for the Mausoleum of the First Qin Emperor."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.terracotta_warriors.03_pit1_mid_faces_craftsmanship",
+      "waypoint_id": "wp_xa_tw_03",
+      "tour_id": "tour_xa_terracotta_warriors",
+      "domain": "audio_guides",
+      "subtopic": "terracotta_warriors",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 3,
+      "place_id": "pl_xa_qinshihuang_diling",
+      "candidate_place_id": null,
+      "title_zh": "一号坑中段·千人千面与“物勒工名”",
+      "title_en": "Pit 1 Mid-Gallery — Individualized Faces & Qin Quality Control",
+      "summary_zh": "沿一号坑侧廊近距离观察陶俑的眉眼、胡须、发髻与甲衣等级，揭秘秦代工坊如何用模制与手塑结合实现“千人千面”，并用“物勒工名”追究工匠责任。",
+      "summary_en": "Walk along Pit 1's side gallery to examine distinct ears, mustaches, topknots, and armor ranks up close, discovering how Qin workshops fused modular production with hand-carved individuality and stamped artisan signatures (wule gongming) for strict quality control.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 114,
+      "walking_cue_zh": "顺着人流向一号坑北侧（右手边）长廊中段缓步移动，贴近护栏仔细端详前两列与侧翼陶俑的脸部神情与发式细节。",
+      "walking_cue_en": "Follow the clockwise walkway along Pit 1's north side gallery to the midpoint, where the closest warriors stand just meters away for inspecting faces and hair.",
+      "script_en": "Slow your steps right here along the side rail and pick three warriors standing side by side. Look closely at their faces — not as a crowd, but as three separate human beings. One has high cheekbones and a wispy goatee; his neighbor carries a fuller jaw, broad nose, and quiet, heavy-lidded gaze; the third tilts his chin slightly, with a neatly twisted topknot tucked to the right of his crown. People call this phenomenon qianren qianmian — a thousand warriors, a thousand faces. How on earth did an ancient empire sculpt thousands of life-sized clay men on a tight imperial deadline without producing robotic clones? The secret was a brilliant marriage of modular assembly-line efficiency and master hand-finishing. Imperial and regional workshops used standard clay molds to form basic hollow torsos, solid sturdy legs, separate arms, and foundational head shapes so kiln firing would not crack them. Then, while the clay was still leather-soft, sculptors stepped in by hand, applying fresh clay strips to build individualized noses, eyelids, mustaches, ear lobes, and expressions. Even their hairstyles and armor collars encode military rank and regional customs. Now here is my favorite human fingerprint hidden where you cannot see it from the rail: stamped or carved beneath armor flaps or hidden hems are actual workshop seals and craftsman names — a Qin legal rule called wule gongming, literally 'carve the maker's name onto the work.' If a figure cracked in the kiln or failed imperial inspection, overseers knew immediately which master potter answered for it. Today those tiny signatures feel less like bureaucracy and more like ordinary artists signing their masterpiece across twenty-two centuries.",
+      "script_zh": "走到侧廊中段时，不妨放慢脚步，随手挑出并肩站立的三尊陶俑，别把他们当成一片方阵，试着把他们当成三个活生生的人去细看。左边那位颧骨微高、留着利落的小胡子；身旁那位脸庞圆润、眉眼沉静；再往右看，又是一张棱角分明、发髻偏向右侧的年轻面孔。人们常说兵马俑“千人千面”，可在赶工期、讲效率的秦代，工匠怎么能在烧造数千尊真人大小陶俑的同时，避免做出千篇一律的复制品？秘密就在于模块化分工与手工精修的绝妙结合。官营与地方作坊先用陶模分段制出中空躯干、厚实双腿、双臂和基本头型，确保入窑焙烧不易炸裂变形；紧接着，在陶坯尚软时，艺人们再逐一手工贴塑五官、刻画胡须、调整眉眼与发辫细节，甚至连铠甲甲片和头冠样式都严格对应不同军衔。更动人的是藏在陶俑衣摆内侧或甲片隐蔽处的细节：考古人员在许多陶俑身上发现了戳印或刻划的工匠名与作坊名，这就是秦代著名的“物勒工名”质检制度——作品上必须署明制作者姓名，谁烧裂了、谁偷工减料，官府立刻追责到底。两千多年过去，冷峻的秦法竟意外替这些无名大师留下了永恒的签名。",
+      "insider_fact_or_story_en": "Researchers have documented dozens of distinct individual potter names stamped onto Pit 1 warriors — prefixed either with 'Gong' (imperial palace workshops) or local counties such as Xianyang and Lintong, proving both court artisans and conscripted regional craftsmen built the army together.",
+      "family_kid_hook_en": "Play a 30-second face-matching challenge: look at five warriors in front of you and see if ANY two share the exact same mustache, nose shape, and hair bun!",
+      "photo_spot_tip_en": "Use a 2x or 3x telephoto zoom from the side rail rather than wide-angle mode to isolate three expressive warrior profiles in a single clean frame.",
+      "applicability": {
+        "who": "Visitors walking the Pit 1 side galleries interested in art history and Qin craftsmanship",
+        "when": "Midway through Pit 1 walk",
+        "conditions": [
+          "Keep moving smoothly if tour groups pause behind you; small gaps open quickly every minute"
+        ],
+        "limitations": [
+          "Artisan name stamps (wule gongming) are generally hidden on lower garments or backs and cannot be seen directly from the raised walkway"
+        ]
+      },
+      "official_sources": [
+        "https://www.bmy.com.cn/collection.html",
+        "https://www.bmy.com.cn/about.html",
+        "https://www.bmy.com.cn/about_qin.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bmy.com.cn/collection.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official collections archive covering terracotta figure craftsmanship, ranks, polychromy, and artifacts."
+        },
+        {
+          "url": "https://www.bmy.com.cn/about.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official museum overview detailing the 1974 discovery, pit dimensions, and excavation history."
+        },
+        {
+          "url": "https://www.bmy.com.cn/about_qin.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official Qin Dynasty historical overview covering the 221 BCE unification and Qin state governance."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.terracotta_warriors.04_pit1_rear_restoration_polychromy",
+      "waypoint_id": "wp_xa_tw_04",
+      "tour_id": "tour_xa_terracotta_warriors",
+      "domain": "audio_guides",
+      "subtopic": "terracotta_warriors",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 4,
+      "place_id": "pl_xa_qinshihuang_diling",
+      "candidate_place_id": null,
+      "title_zh": "一号坑后部·考古修复医院与失落的色彩",
+      "title_en": "Pit 1 Rear — Active Conservation Floor & Lost Polychromy",
+      "summary_zh": "驻足一号坑后方开放式修复区，直击考古人员拼合残片的工作现场，并了解兵马俑原本涂覆生漆与鲜艳矿物彩绘却在出土后迅速卷曲脱落的科学真相。",
+      "summary_en": "Watch archaeologists reassemble fractured clay puzzles on Pit 1's active restoration floor and learn why these grey warriors were originally brilliantly painted over Chinese lacquer that curled and flaked within minutes of hitting dry air.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "继续走到一号坑最西端的后部观景台，俯瞰那片宛如“文物修复医院”的工作区，留意裹着保护膜等待拼对的残片。",
+      "walking_cue_en": "Continue to the far rear (west end) balcony of Pit 1 overlooking the open restoration floor lined with numbered clay fragments and upright figures in recovery.",
+      "script_en": "Look down over the back railing right now — you are peering straight into one of the most painstaking jigsaw-puzzle hospitals on Earth. When Pit 1's ancient wooden ceiling eventually collapsed under tons of damp earth, nearly every standing warrior shattered into dozens or even hundreds of curved clay shards. Down there on the floor, conservators number fragments, test-fit broken shoulders and knees, bond them with reversible conservation adhesives, and stand a soldier upright again after two millennia underground. Yet the most heartbreaking twist in the Terracotta Warriors story is not that they broke — it is what vanished the moment they met the sunlight. Look closely at their sober grey terracotta skin today, and then close your eyes for one second and repaint the entire hall in technicolor. Qin Shi Huang's army was never meant to look grey. Originally, every soldier blazed with vivid vermilion tunics, malachite-green armor laces, sky-blue trims, rosy lifelike faces, and rare synthetic Chinese Purple sleeves. How did all that color disappear? Beneath the mineral pigments, Qin craftsmen first coated each fired clay body with a glossy primer of raw Chinese tree lacquer. Buried for 2,200 years in damp soil, that lacquer stayed saturated. The instant excavation exposed a warrior to dry air, the moisture evaporated from the lacquer in mere minutes — causing it to curl up like dried autumn leaves and peel right off, carrying the paint with it. That single heartbreak reshaped modern archaeology here: today, digging moves slowly on purpose, only as fast as conservation chemistry can keep those ancient colors alive.",
+      "script_zh": "往一号坑后方护栏下看，你正俯瞰着世界上最考验耐心的“考古修复医院”。两千多年前，坑顶巨大的木质梁柱腐朽塌陷，厚重封土瞬间倾泻而下，把绝大多数昂首站立的兵马俑砸成了几十甚至上百块残片。就在下方那片修复区里，文物保护人员像拼凑没有图纸的立体拼图一样，逐片编号、比对断茬、加固粘接，让一尊尊沉睡千年的武士重新站起来。不过，兵马俑最令人心碎的秘密，其实不是碎裂，而是失落的色彩。今天我们看到的是一片沉稳肃穆的青灰陶色，但在秦朝，整座军阵原本是绚丽夺目的彩色大军：朱砂红的战袍、孔雀石绿的甲带、粉嫩逼真的肤色，甚至还有极为珍罕的人工合成“中国紫”。那满堂色彩去了哪儿？秘密藏在彩绘下面那层用来打底的中国生漆。陶俑在潮湿地下埋藏了两千两百年，生漆层始终含水饱满；可一旦破土暴露在干燥空气中，短短几分钟内水分急速蒸发，生漆便像晒干的树叶一样迅速卷曲起翘，连同上面的矿物彩绘一并剥落。正因为这段痛心的教训，如今这里的发掘节奏刻意放慢——先守住色彩，再唤醒历史。",
+      "insider_fact_or_story_en": "Among the lost pigments analyzed on Qin warriors is 'Chinese Purple' (barium copper silicate), one of the earliest human-made synthetic pigments in antiquity — a dazzling violet hue chemists had to synthesize deliberately in high-temperature furnaces.",
+      "family_kid_hook_en": "Look down at the restoration floor like a detective: can you spot headless clay legs waiting patiently for their matching upper bodies, and imagine painting the whole room bright red, green, and purple?",
+      "photo_spot_tip_en": "From the rear walkway, frame the restoration tables in the foreground with the vast regiment of already-repaired warriors stretching into the distance to show archaeology in action.",
+      "applicability": {
+        "who": "All visitors completing the Pit 1 circuit",
+        "when": "At the rear (west) gallery of Pit 1 before exiting toward Pit 3",
+        "conditions": [
+          "Restoration work schedules vary by day; wrapped fragments and active work zones are visible year-round"
+        ],
+        "limitations": [
+          "Original bright polychromy is barely visible from the Pit 1 balcony; closer surviving pigment traces await in Pit 3 and Pit 2 display cases"
+        ]
+      },
+      "official_sources": [
+        "https://www.bmy.com.cn/about.html",
+        "https://www.bmy.com.cn/collection.html",
+        "https://www.bmy.com.cn/guide.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bmy.com.cn/about.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official museum overview detailing the 1974 discovery, pit dimensions, and excavation history."
+        },
+        {
+          "url": "https://www.bmy.com.cn/collection.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official collections archive covering terracotta figure craftsmanship, ranks, polychromy, and artifacts."
+        },
+        {
+          "url": "https://www.bmy.com.cn/guide.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official visitor route guide detailing Pit 1, Pit 3, Pit 2 sequencing and the free shuttle to Lishan Garden."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.terracotta_warriors.05_pit3_command_headquarters",
+      "waypoint_id": "wp_xa_tw_05",
+      "tour_id": "tour_xa_terracotta_warriors",
+      "domain": "audio_guides",
+      "subtopic": "terracotta_warriors",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 5,
+      "place_id": "pl_xa_qinshihuang_diling",
+      "candidate_place_id": null,
+      "title_zh": "三号坑·地下军阵指挥部",
+      "title_en": "Pit 3 — The Underground Command Headquarters",
+      "summary_zh": "遵循博物院官方“一、三、二”路线走进面积约520平方米的“凹”字形三号坑，探访被解读为地下统帅指挥部（军幕）的空间布局与幸免大火的彩绘遗存。",
+      "summary_en": "Follow the museum's official Pit 1 -> Pit 3 -> Pit 2 route into the concave, 520-square-meter Pit 3—interpreted as the supreme underground command headquarters—and discover why escaping major ancient fire preserved richer pigment traces here.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "离开一号坑后按馆内官方指示牌向右前方步行，直接进入相对安静的三号坑展厅（按“一号坑→三号坑→二号坑”官方顺序参观）。",
+      "walking_cue_en": "Exit Pit 1 and follow the official museum arrows straight to the quieter Pit 3 pavilion — following the recommended Pit 1 -> Pit 3 -> Pit 2 sequence.",
+      "script_en": "Notice how instantly the mood changes as you step inside Pit 3. After the stadium roar of Pit 1, this hall feels hushed, intimate, and deliberately secluded — and that matches its military job to perfection. We are following the museum's official visitor route, moving from Pit 1 to Pit 3 before Pit 2, because Pit 3 is the brain directing the entire underground army. Look down at the pit's unusual concave footprint, shaped like the Chinese character ao or a broad U, covering roughly 520 square meters — by far the smallest of the three main pits. Inside, archaeologists found not massive charging ranks of infantry, but a ceremonial four-horse war chariot parked in the central courtyard, flanked by northern and southern side chambers lined with standing honor guards facing one another down the corridors. Notice the weapons they once held: instead of standard long-range crossbows or battlefield spears, excavations uncovered bronze shu — blunted ceremonial polearms carried by elite headquarters guards. Alongside traces of animal bones thought to belong to pre-battle divination and sacrifice rituals, every clue points to one conclusion: this was the junmu, the supreme command post of Qin's subterranean forces. There is another quiet miracle down here. Unlike Pits 1 and 2, which suffered devastating ancient fires that scorched clay and timber alike, Pit 3 somehow escaped major burning. Because the fire spared it, more delicate traces of original paint survived on its guards' armor and robes, giving conservators precious clues to the real colors of the First Emperor's court.",
+      "script_zh": "一踏进三号坑，是不是立刻觉得周遭安静了许多？刚从一号坑排山倒海的宏大阵势里走出来，这里显得克制、幽深而肃穆——而这恰恰契合它在地下军阵里的特殊身份。我们特意按照博物院官方推荐的“一号坑、三号坑、二号坑”顺序参观，因为三号坑正是整支地下军团的“最高指挥部”。低头看看这座坑奇特的平面轮廓：它呈一个规整的“凹”字形，面积大约只有五百二十平方米，是三个主坑中最小的一座。这里没有冲锋陷阵的密集步兵方阵，正中央停放着一辆规格极高的四马指挥战车，南北两间厢房里，成排披甲卫士面对面分列夹道，庄严护卫。更有意思的是他们当年手持的兵器——考古出土的并非大规模杀伤的长矛劲弩，而是没有锋刃的青铜“殳”，那是古代专供统帅仪仗与司令部警卫使用的礼仪仪卫兵器；加上北厢房发现的鹿角与兽骨遗迹，学者们判断，这里正是古籍中统帅运筹帷幄、战前占卜祭祀的“军幕”。三号坑还有一个幸运的奇迹：一号坑和二号坑都在古代遭遇过惨烈大火，木构坍塌焦黑，而三号坑却奇迹般躲过了大火劫难，因此坑内卫士身上保留下了相对更丰富的原始彩绘痕迹，让今天的人们得以窥见大秦军容的真实色彩。",
+      "insider_fact_or_story_en": "Even though Pit 3 is clearly the military command post, archaeologists never found a single supreme 'commander-in-chief' statue inside — because in Qin ideology, only the First Emperor himself held ultimate command, and no clay figure could usurp his rank.",
+      "family_kid_hook_en": "Look closely at the warriors lining the side halls — instead of all facing forward to march like Pit 1, they stand facing EACH OTHER like royal bodyguards making an aisle for a secret war meeting!",
+      "photo_spot_tip_en": "Stand along the elevated corner walkway to capture the full U-shaped geometry of the command post and the central chariot pit in one symmetrical shot.",
+      "applicability": {
+        "who": "All visitors following the official Pit 1 -> Pit 3 -> Pit 2 route",
+        "when": "Second indoor stop after Pit 1",
+        "conditions": [
+          "Compact viewing perimeter; takes about 10-15 minutes to loop slowly"
+        ],
+        "limitations": [
+          "Dimmer lighting is used intentionally inside Pit 3 to protect surviving paint traces"
+        ]
+      },
+      "official_sources": [
+        "https://www.bmy.com.cn/about.html",
+        "https://www.bmy.com.cn/guide.html",
+        "https://www.bmy.com.cn/collection.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bmy.com.cn/about.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official museum overview detailing the 1974 discovery, pit dimensions, and excavation history."
+        },
+        {
+          "url": "https://www.bmy.com.cn/guide.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official visitor route guide detailing Pit 1, Pit 3, Pit 2 sequencing and the free shuttle to Lishan Garden."
+        },
+        {
+          "url": "https://www.bmy.com.cn/collection.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official collections archive covering terracotta figure craftsmanship, ranks, polychromy, and artifacts."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.terracotta_warriors.06_pit2_overview_combined_arms",
+      "waypoint_id": "wp_xa_tw_06",
+      "tour_id": "tour_xa_terracotta_warriors",
+      "domain": "audio_guides",
+      "subtopic": "terracotta_warriors",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 6,
+      "place_id": "pl_xa_qinshihuang_diling",
+      "candidate_place_id": null,
+      "title_zh": "二号坑全景·多兵种混合战术方阵",
+      "title_en": "Pit 2 Overview — Combined-Arms Tactical Masterpiece",
+      "summary_zh": "俯瞰呈曲尺形（124米×98米、约6,000平方米）的二号坑，解析弩兵、骑兵、车步混合与战车四大兵种协同方阵，以及考古界刻意“不急于全挖”的科学远见。",
+      "summary_en": "Survey L-shaped Pit 2 (124 m × 98 m, ~6,000 sq m) with its 11 ramps and four interlocking combined-arms units—totaling 939 soldiers, 472 horses, and 89 chariots—and learn why much of it stays intentionally unexcavated.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 99,
+      "walking_cue_zh": "步入二号坑展厅后先别急着冲向玻璃展柜，先停在坑体边缘的俯瞰步道上，对照地形轮廓辨认四大兵种的分布区。",
+      "walking_cue_en": "Upon entering Pit 2, pause along the main rim walkway overlooking the excavated earth trenches before heading over to the illuminated glass display cases.",
+      "script_en": "At first glance, Pit 2 can surprise visitors expecting another wall-to-wall sea of standing soldiers like Pit 1. Instead, you see dramatic trenches, charred timber impressions, and vast stretches of untouched protective soil. Trust me: what you are looking at is actually the tactical crown jewel of the entire mausoleum — and a triumph of modern scientific restraint. Shaped like a giant carpenter's L-square, Pit 2 measures 124 meters east to west and 98 meters north to south, covering roughly 6,000 square meters and accessed by 11 sloping earthen ramps. Archaeological test excavations revealed an astonishing combined-arms battle group organized into four interlocking units: over 300 kneeling and standing crossbowmen positioned at the sharp northeast corner, a square regiment of war chariots, a mixed corps of infantry, chariots, and horsemen, and a sleek cavalry wing where riders stand ready beside saddled steeds. Altogether, Pit 2 holds an estimated 939 archers, charioteers, and foot soldiers, 472 war and chariot horses, and 89 wooden chariots — capable of pivoting independently or striking together as one mobile fist. So why leave so much of it buried under dirt right before our eyes? Remember the curling lacquer lesson from Pit 1. Archaeologists here made a courageous choice: keep the majority of Pit 2 sealed in its original microclimate until conservation science advances even further, preserving these buried masterpieces for future generations instead of rushing to dig them all up today.",
+      "script_zh": "刚走进二号坑，不少游客都会微微一愣：怎么不像一号坑那样站满密密麻麻的陶俑，反而露出大片起伏的黄土、炭化的棚木痕迹和尚未揭开的探方？别急，你眼前这座坑，恰恰是整个秦兵马俑军阵里的战术精华，更体现了当代考古学最可贵的克制。二号坑平面呈一把巨大的曲尺形，东西长一百二十四米、南北宽九十八米，面积约六千平方米，四周修有十一条供人马进出的斜坡门道。根据精准勘探与局部发掘，这里埋藏着一支极具现代感的多兵种联合作战部队，由四个既可独立作战又能彼此呼应的方阵组成：东北突出部是三百多名立射与跪射弩兵方阵，其旁依次排布着四马战车方阵、车步骑混合方阵，以及牵着鞍马随时待命的骑兵方阵。统计显示，二号坑共配置了九百三十九名弓弩手、车士与步骑兵、四百七十二匹陶马与八十九辆战车，堪称两千多年前的装甲与快速反应部队。至于为什么大片土层至今仍按兵不动？还记得一号坑里遇空气就卷曲剥落的生漆彩绘吗？考古团队宁可留白，也要等待更成熟的现场固色技术，把尚未惊动的珍宝完好留给未来。",
+      "insider_fact_or_story_en": "Pit 2's cavalry figures are among the earliest large-scale depictions of organized Chinese horse cavalry — notice their short riding coats, tight trousers, and detailed leather saddles (built centuries before metal stirrups entered China).",
+      "family_kid_hook_en": "Think of Pit 2 as a giant buried treasure chest that archaeologists purposefully chose NOT to open all the way yet — look down at the striped dark lines in the dirt, which are the real 2,200-year-old wooden roof beams!",
+      "photo_spot_tip_en": "Look closely at the exposed excavation trenches where dark timber roof impressions run parallel across the floor — a downward-angled shot captures the archaeology far better than trying to shoot the dim ceiling.",
+      "applicability": {
+        "who": "All visitors entering Pit 2",
+        "when": "Third main hall on the official museum loop",
+        "conditions": [
+          "Combine this pit overview with the next waypoint at the Pit 2 glass display cases"
+        ],
+        "limitations": [
+          "Most figures in Pit 2 remain unexcavated below ground for preservation; excavated star pieces are shown right beside the pit in climate-controlled cases"
+        ]
+      },
+      "official_sources": [
+        "https://www.bmy.com.cn/about.html",
+        "https://www.bmy.com.cn/guide.html",
+        "https://www.bmy.com.cn/collection.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bmy.com.cn/about.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official museum overview detailing the 1974 discovery, pit dimensions, and excavation history."
+        },
+        {
+          "url": "https://www.bmy.com.cn/guide.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official visitor route guide detailing Pit 1, Pit 3, Pit 2 sequencing and the free shuttle to Lishan Garden."
+        },
+        {
+          "url": "https://www.bmy.com.cn/collection.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official collections archive covering terracotta figure craftsmanship, ranks, polychromy, and artifacts."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.terracotta_warriors.07_pit2_showcase_kneeling_archer_general",
+      "waypoint_id": "wp_xa_tw_07",
+      "tour_id": "tour_xa_terracotta_warriors",
+      "domain": "audio_guides",
+      "subtopic": "terracotta_warriors",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 7,
+      "place_id": "pl_xa_qinshihuang_diling",
+      "candidate_place_id": null,
+      "title_zh": "二号坑精品展柜·跪射俑与将军俑",
+      "title_en": "Pit 2 Showcase — The Intact Kneeling Archer & Senior Officer",
+      "summary_zh": "近距离围观二号坑恒温玻璃展柜里的镇馆明星：全身唯一未曾断裂的跪射俑（细看防滑针脚鞋底与残存彩绘），以及头戴鹖冠、身披细密鱼鳞甲的将军俑。",
+      "summary_en": "Step up to Pit 2's glass display cases to inspect the museum's iconic unbroken Kneeling Archer—still showing faint pigment traces and stitched non-slip tread on his shoe sole—alongside the towering pheasant-capped Senior Officer in fish-scale armor.",
+      "coordinates": null,
+      "trigger_radius_m": 20,
+      "estimated_listen_sec": 105,
+      "walking_cue_zh": "沿二号坑内侧通道走向恒温玻璃展柜区，先绕到跪射俑展柜后方看鞋底细节，再移步旁边的将军俑展柜仰视其头冠与甲衣。",
+      "walking_cue_en": "Move from the Pit 2 rim over to the illuminated glass showcase gallery; be sure to walk all the way around the back of the Kneeling Archer case, then step over to the tall General figure nearby.",
+      "script_en": "Now comes the closest eye-to-eye encounter you will have with the First Emperor's army anywhere in the museum. Step slowly around the glass case of the Kneeling Archer — because this single soldier is an archaeological miracle. Out of thousands of warriors unearthed across the pits, he is the celebrated figure discovered completely intact, unbroken from his topknot down to his toes. Why did he survive when taller soldiers snapped? Look at his posture: right knee planted firmly on the ground, left knee raised into a rock-solid triangle with a low center of gravity, arms poised to brace a heavy crossbow. Even collapsing timber beams could not topple that geometry. Now walk behind his glass case and look straight at the upturned sole of his right shoe. Can you see the tiny carved dots? Those represent hemp-thread stitching! Look closer still: the stitches are packed densely at the toe and the heel, where a marching soldier's weight wears soles down fastest, and spaced wider across the arch. Spot the faint blushes of green and pink surviving on his collar and armor ties — real whispers of his original painted uniform. Then step beside the towering Senior Officer, popularly called the General. Notice his distinctive double-tailed pheasant-feather cap, called a heguan — a badge of fearless valor, because pheasants fight to the death — paired with decorative ribbon knots and exquisitely small fish-scale armor plates draped over a long official robe. Standing nose to glass with these two men, twenty-two centuries simply evaporate.",
+      "script_zh": "现在，你迎来了整座博物院里与秦俑距离最近、细节最惊人的一次“面对面”。请绕着眼前这尊跪射俑的玻璃展柜缓缓走上一圈——他可是名副其实的考古奇迹。在数千尊出土的兵马俑里，他是极少数出土时通体完好、未曾断裂破碎的珍贵孤例。为什么高大的立姿武士纷纷倒塌断裂，唯独他安然无恙？看他的姿势就懂了：右膝稳稳跪地，左腿屈膝支撑，重心极低，身体自然构成一个牢不可破的三角力学结构，连塌落的棚木都没能压垮他。千万别只看正面，一定要走到展柜正后方，盯紧他翘起来的右脚鞋底！看到那些密密麻麻的小圆点了吗？那是秦代工匠一针一线刻出来的麻线纳底防滑纹，而且前脚掌和后脚跟磨得最狠的地方针脚格外细密，足弓处则相对稀疏——两千年前的工匠，竟连一只鞋底的受力细节都毫不敷衍！再仔细看他的领口和甲带，依然能辨认出淡淡的绿、粉彩绘残留。接着移步旁边的将军俑展柜：他身材格外魁梧，头戴象征勇猛无畏的双尾鹖冠，前胸与双肩缀着优雅彩结，身上细密的彩色鱼鳞甲护住修长战袍，只需静静站着，统帅威仪已扑面而来。",
+      "insider_fact_or_story_en": "Why does the Kneeling Archer's right shoe sole have tighter stitching at the heel and ball of the foot? It mirrors genuine handmade Qin hemp-soled footwear engineered for long forced marches over muddy plains and rocky mountain passes.",
+      "family_kid_hook_en": "Walk right behind the Kneeling Archer and inspect the bottom of his raised right shoe — can you count the neat rows of stitched dots and spot why the front and back have way more stitches than the middle?",
+      "photo_spot_tip_en": "Press your phone lens gently near (never touching) the glass at a slight angle to kill overhead glare, and take two shots: one front three-quarter portrait of the Kneeling Archer, and one close-up of his stitched shoe sole from behind.",
+      "applicability": {
+        "who": "All visitors inside Pit 2 showcase gallery",
+        "when": "Immediately after the Pit 2 tactical overview",
+        "conditions": [
+          "Glass display cases are climate-controlled and often busy; spend two patient minutes to circle the back of the Kneeling Archer case"
+        ],
+        "limitations": [
+          "Individual showcased figures may occasionally rotate for conservation or international loans; signage identifies each figure on display"
+        ]
+      },
+      "official_sources": [
+        "https://www.bmy.com.cn/impor_collections.html",
+        "https://www.bmy.com.cn/collection.html",
+        "https://www.bmy.com.cn/guide.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bmy.com.cn/impor_collections.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official highlight catalog featuring the intact Kneeling Archer, General figure, and Qin bronze weaponry."
+        },
+        {
+          "url": "https://www.bmy.com.cn/collection.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official collections archive covering terracotta figure craftsmanship, ranks, polychromy, and artifacts."
+        },
+        {
+          "url": "https://www.bmy.com.cn/guide.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official visitor route guide detailing Pit 1, Pit 3, Pit 2 sequencing and the free shuttle to Lishan Garden."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.terracotta_warriors.08_qin_weapons_2019_lacquer_science",
+      "waypoint_id": "wp_xa_tw_08",
+      "tour_id": "tour_xa_terracotta_warriors",
+      "domain": "audio_guides",
+      "subtopic": "terracotta_warriors",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 8,
+      "place_id": "pl_xa_qinshihuang_diling",
+      "candidate_place_id": null,
+      "title_zh": "秦陵兵器与标准化工坊（兼破“铬盐防锈”迷思）",
+      "title_en": "Qin Bronze Weapons & The 2019 Lacquer Science Breakthrough",
+      "summary_zh": "透过秦军青铜弩机与剑镞的标准化互换零件，解读大秦军工体系，并依据2019年《科学报告》联合研究权威辟谣流传数十年的“古代铬盐氧化防锈”迷思。",
+      "summary_en": "Examine Qin's standardized, interchangeable bronze crossbow trigger assemblies and bust the famous 'ancient chrome-plating' myth using the April 2019 Nature Scientific Reports breakthrough by the museum, UCL, and Cambridge.",
+      "coordinates": null,
+      "trigger_radius_m": 25,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "在二号坑及遗址陈列厅的青铜兵器展柜前驻足，仔细观察青铜剑的棱面、三棱箭镞以及精密咬合的弩机部件。",
+      "walking_cue_en": "Pause before the bronze weaponry display cases showcasing Qin swords, three-edged arrowheads, and intricate bronze crossbow triggers before exiting the pit complex.",
+      "script_en": "Step up to the gleaming bronze weapons in these cases — swords, spearheads, barbed arrowheads, and clever mechanical crossbow triggers — because they hide both genuine Qin engineering brilliance and one of the coolest science myth-busters in modern archaeology. First, admire the real genius: standardization. Look at those miniature bronze crossbow trigger assemblies. Across tens of thousands of weapons, Qin armories cast separate bronze pins, catches, and levers to such tight tolerances that parts from one damaged crossbow could be swapped seamlessly into another right on the battlefield. That modular precision was centuries ahead of its time. Now let us bust a legend you have probably heard from guidebooks or documentaries: the claim that gleaming Qin swords survived 2,200 years rust-free because Qin chemists invented an anti-corrosion 'chromium-plating' bath. Sounds thrilling, right? Except science finally solved the real mystery. In April 2019, a landmark joint team from this very museum, University College London, and the University of Cambridge published a comprehensive study in Nature Scientific Reports analyzing hundreds of Qin bronze weapons. Their discovery turned the old myth upside down: trace chromium showed up on fewer than ten percent of tested weapons, and almost exclusively right where bronze fittings met lacquered wooden shafts, grips, and scabbards! The chromium did not come from secret anti-rust plating — it leaked accidentally from the tree lacquer used to waterproof wooden handles. What actually kept these blades razor-sharp? Brilliant high-tin bronze alloy metallurgy combined with Lintong's moderately alkaline, low-organic-matter soil. Real science turns out to be even smarter than myth.",
+      "script_zh": "走近眼前这些泛着幽光的青铜兵器——长剑、戈矛、三棱箭镞，还有结构精巧的青铜弩机。它们身上既凝结着令人叹服的大秦军工智慧，也藏着一个被前沿科学彻底反转的著名谜案。先看真正货真价实的奇迹：标准化制造。仔细看那一套套由悬刀、望山、钩心、栓塞咬合而成的青铜弩机，秦代兵工厂对不同批次铸件的尺寸公差控制得极为严苛，战场上哪怕一把强弩损坏，士兵都能直接拆下完好零件互换装配，领先时代数百年。接下来，我们一起破除一个流传了几十年的“科普传说”：你可能听过不少讲解说，秦剑埋在地下两千多年依旧寒光闪闪，是因为秦人掌握了超越现代的“铬盐氧化防锈镀层”黑科技。听起来很传奇对吧？但二〇一九年四月，秦始皇帝陵博物院与英国伦敦大学学院、剑桥大学联合团队在《自然》旗下《科学报告》发表的重磅论文，彻底还原了真相。研究团队系统检测了数百件秦陵青铜兵器，发现仅有不到百分之十的兵器表面存在微量铬元素，而且高度集中在与涂漆木柄、剑鞘接触的部位——铬其实是当年涂刷在木柄上的生漆意外残留，并非刻意镀上去的防锈层！真正让秦剑历经千年不朽的，是秦人高超的高锡青铜配比工艺，加上临潼当地偏碱性、透气性低的特殊土壤环境。真相，往往比传说更迷人。",
+      "insider_fact_or_story_en": "The 2019 museum-UCL-Cambridge study in Scientific Reports even replicated Lintong soil burial experiments and confirmed that high-tin bronze blades stayed shiny in Lintong soil while corroding rapidly in acidic British soil — proving geology and metallurgy worked hand in hand.",
+      "family_kid_hook_en": "Look at the little bronze crossbow triggers like ancient LEGO Technic gears — every tiny hook and pin was engineered to snap together identically, and scientists proved the famous 'secret chrome armor' was actually just tree-sap varnish from the wooden handles!",
+      "photo_spot_tip_en": "Shoot the bronze crossbow trigger assembly closely from a slight top-down angle so the interlocking hooks, sighting pin, and precision-cast bronze surfaces catch the showcase spotlight cleanly.",
+      "applicability": {
+        "who": "History, engineering, and science-minded visitors exploring the weapon displays",
+        "when": "Before exiting the Pit 1-3-2 archaeological zone toward the inter-park shuttle",
+        "conditions": [
+          "Weapon showcases may be viewed inside Pit 2 side cases or the adjacent exhibition hall depending on current museum curation"
+        ],
+        "limitations": [
+          "Do not rely on outdated third-party brochures still repeating the debunked 1970s chrome-plating hypothesis"
+        ]
+      },
+      "official_sources": [
+        "https://www.nature.com/articles/s41598-019-40613-7",
+        "https://www.bmy.com.cn/impor_collections.html",
+        "https://www.bmy.com.cn/collection.html"
+      ],
+      "sources": [
+        {
+          "url": "https://www.nature.com/articles/s41598-019-40613-7",
+          "publisher": "Nature Scientific Reports (Emperor Qinshihuang's Mausoleum Site Museum, UCL & University of Cambridge)",
+          "tier": "S1",
+          "excerpt": "April 2019 peer-reviewed study showing trace chromium on fewer than 10% of Qin weapons came from lacquer on wooden shafts rather than deliberate chrome plating, while high-tin bronze and alkaline Lintong soil preserved the blades."
+        },
+        {
+          "url": "https://www.bmy.com.cn/impor_collections.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official highlight catalog featuring the intact Kneeling Archer, General figure, and Qin bronze weaponry."
+        },
+        {
+          "url": "https://www.bmy.com.cn/collection.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official collections archive covering terracotta figure craftsmanship, ranks, polychromy, and artifacts."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.terracotta_warriors.09_lishan_garden_bronze_chariots_tumulus",
+      "waypoint_id": "wp_xa_tw_09",
+      "tour_id": "tour_xa_terracotta_warriors",
+      "domain": "audio_guides",
+      "subtopic": "terracotta_warriors",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 9,
+      "place_id": "pl_xa_qinshihuang_diling",
+      "candidate_place_id": null,
+      "title_zh": "丽山园·秦陵铜车马博物馆与始皇陵封土",
+      "title_en": "Lishan Garden — Bronze Chariots Museum & The Unopened Tumulus",
+      "summary_zh": "善用120元官方门票包含的免费园间摆渡车前往丽山园，在铜车马博物馆惊叹半实大彩绘铜车马铸造巅峰，并远眺尚未发掘的秦始皇陵巨大封土堆。",
+      "summary_en": "Use the free inter-park shuttle included in your 120 CNY official ticket to reach Lishan Garden, marvel at the half-life-size Bronze Chariots with gold-and-silver inlay and working hinges, and gaze upon Qin Shi Huang's still-unopened earthen tomb mound.",
+      "coordinates": {
+        "lat": 34.381667,
+        "lng": 109.253889,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q910180"
+      },
+      "trigger_radius_m": 80,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "从兵马俑坑区出站后切勿直接离开！顺着官方指示搭乘免费园间摆渡车前往丽山园，依次参观秦陵铜车马博物馆并沿林荫步道眺望秦始皇陵封土。",
+      "walking_cue_en": "Do NOT leave after Pit 2! Follow official museum signs to board the free inter-park shuttle to Lishan Garden, visit the Bronze Chariots Museum, and walk out to view the emperor's forested earthen mound.",
+      "script_en": "Congratulations — you just avoided the single biggest mistake first-time visitors make at the Terracotta Warriors! Roughly half of rushed travelers exit after Pit 2 without realizing that their official 120 CNY ticket already includes the free inter-park shuttle right here to Lishan Garden — the actual heart of Qin Shi Huang's mausoleum. First, step inside the Qin Mausoleum Bronze Chariots Museum to witness what metallurgists reverently call the 'Crown of Bronze.' Unearthed right beside the western side of the emperor's burial mound, these two painted bronze chariots — each pulled by four spirited bronze horses and scaled to half life size — represent the absolute zenith of ancient bronze casting. Lean close to the enclosed imperial carriage, Chariot Number Two. Artisans joined thousands of cast bronze, gold, and silver fittings with working miniature hinges, sliding louvered windows so the emperor's spirit could catch a breeze without being seen, and a graceful arched canopy cast shockingly thin without modern machinery. Now step back outside into the quiet park air and look up at that serene, tree-covered stepped pyramid rising before you against Mount Li. That earthen mound is the burial tumulus of China's First Emperor — and it has never been opened. Guided by ancient chronicles describing subterranean palaces and backed by modern geophysical surveys, Chinese heritage authorities keep the tomb sealed until future technology can protect every silk scroll, lacquer beam, and painted wall inside. Standing here in stillness, far from the crowds of Pit 1, let the mystery remain unbroken — some empires deserve to keep their final secrets.",
+      "script_zh": "先恭喜你，你刚刚避开了初次打卡兵马俑最容易犯的大遗憾！很多匆忙的游客看完二号坑就直接打道回府，完全忘了手中那张一百二十元的官方门票里，早已包含了前往丽山园的免费摆渡车——而这里，才是秦始皇帝陵真正的中心所在。先走进全新落成的秦陵铜车马博物馆，去见识被青铜史学界尊为“青铜之冠”的巅峰杰作。出土于陵墓封土西侧的这两乘彩绘铜车马，按真人真马二分之一比例精铸而成，各由四匹神采奕奕的铜马牵引。凑近仔细端详二号安车：工匠将数以千计的青铜、金银构件通过焊接、铆接与活页精巧相连，车厢两侧竟然装有可以自由推拉通风的镂空铜窗，头顶弧形车盖薄如蛋壳却浑然一体，把大秦帝国的宫廷奢华与精密机械凝练到了极致。走出展馆，呼吸一口丽山园清冽的林间空气，抬头望向背倚骊山、林木葱郁的覆斗形高大土山——那就是中国第一位皇帝的陵墓封土，至今从未开启。面对史书描绘的地下宫殿与现代物探印证的宏阔地宫，中国文保界选择了最深沉的守护：在足以完好保存地宫内所有丝帛、漆木与彩绘的技术成熟之前，绝不轻启封印。远离一号坑的人潮，站在这座安静的封土前，把最后的传奇留给时间吧。",
+      "insider_fact_or_story_en": "Chariot No. 1 (the open standing high chariot) served as the imperial escort clearing the spirit road ahead, while Chariot No. 2 (the enclosed carriage) was the emperor's personal traveling chamber — complete with miniature bronze hinges that still show ancient sliding engineering.",
+      "family_kid_hook_en": "Look closely at the tiny bronze carriage windows and horse reins made of linked gold and silver rings — then look outside at the giant green hill and imagine an untouched underground palace still sleeping right underneath the trees!",
+      "photo_spot_tip_en": "Inside the Bronze Chariots Museum, shoot from a gentle diagonal to capture all four horses plus the delicate canopy silhouette without glare; outside, frame the stepped earthen mound framed by cypress trees with Mount Li rising behind.",
+      "applicability": {
+        "who": "All Terracotta Warriors ticket holders (especially independent travelers with an extra 60-90 minutes)",
+        "when": "Final stage of the museum visit; verify last shuttle departure time on-site",
+        "conditions": [
+          "Inter-park shuttle between the Pit 1-3-2 zone and Lishan Garden is included free with the official 120 CNY ticket",
+          "Optional open-air electric carts inside Lishan Garden carry a separate small fee if you prefer not to walk"
+        ],
+        "limitations": [
+          "The inner burial mound of Qin Shi Huang is closed to excavation and cannot be entered; visitors view the exterior tumulus and surrounding exhibition halls"
+        ]
+      },
+      "official_sources": [
+        "https://www.bmy.com.cn/pithorse.html",
+        "https://www.bmy.com.cn/guide.html",
+        "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html",
+        "https://whc.unesco.org/en/list/441/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bmy.com.cn/pithorse.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official Bronze Chariots Pit record documenting the half-life-size painted bronze chariots in Lishan Garden."
+        },
+        {
+          "url": "https://www.bmy.com.cn/guide.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official visitor route guide detailing Pit 1, Pit 3, Pit 2 sequencing and the free shuttle to Lishan Garden."
+        },
+        {
+          "url": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html",
+          "publisher": "Emperor Qinshihuang's Mausoleum Site Museum",
+          "tier": "S1",
+          "excerpt": "Official real-name timed ticketing policy: 120 CNY ticket via official channels only, including Lishan Garden shuttle."
+        },
+        {
+          "url": "https://whc.unesco.org/en/list/441/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage inscription (1987) for the Mausoleum of the First Qin Emperor."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": true,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.city_wall_cycling.01_yongning_gate_boarding",
+      "waypoint_id": "wp_xa_cw_01",
+      "tour_id": "tour_xa_city_wall_cycling",
+      "domain": "audio_guides",
+      "subtopic": "city_wall_cycling",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 1,
+      "place_id": "pl_xa_exp_xian_city_wall_cycling",
+      "candidate_place_id": null,
+      "title_zh": "永宁门（南门）登城与骑行出发",
+      "title_en": "Yongning Gate (South Gate) — Boarding the Ming Rampart",
+      "summary_zh": "从西安现存最古老的永宁门（南门）登上明城墙，认识建于隋唐安上门基址之上、全长13.74公里的宏大城防体系，掌握租车与青砖路面骑行节奏。",
+      "summary_en": "Mount the Ming rampart at Yongning Gate (South Gate)—Xi'an's oldest surviving gate built atop Sui-Tang Anshangmen foundations within today's 13.74-km rectangular fortress circuit—and settle into a relaxed cobblestone-brick cycling rhythm.",
+      "coordinates": {
+        "lat": 34.25314,
+        "lng": 108.94235,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q11131546"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 108,
+      "walking_cue_zh": "从永宁门（南门）登城并办理自行车租赁后，先在南门城楼西侧宽阔平台上调好车座与刹车，面向正西方准备出发。",
+      "walking_cue_en": "Climb onto the rampart at Yongning Gate (South Gate), pick up your bicycle from the official rental desk atop the wall, test your brakes and seat height on the wide deck west of the tower, and point your handlebars due west.",
+      "script_en": "Welcome skyward onto one of the world's most extraordinary cycling tracks — a broad elevated highway of grey Ming bricks floating high above modern Xi'an! You are starting at Yongning Gate, the South Gate, whose name means 'Eternal Peace.' It is the oldest surviving city gate in Xi'an, first opened as Anshangmen during the Sui and Tang dynasties more than 1,400 years ago, and then expanded and fortified in the early Ming Dynasty into the mighty 13.74-kilometer rectangular fortress encircling the old city today. Before we push off westward toward Anding Gate — our roughly three-kilometer scenic quarter-circuit ending at the West Gate — let us dial in your ride so it feels effortless. First, a quick transparency note: city wall admission and bicycle rentals are separate fees paid at official wall desks and are not included in this audio guide. Before you roll away, verify the official West Gate bike-return closing time posted right at the rental counter. Second, get ready for the signature Xi'an Wall soundtrack: that gentle, rhythmic thrum beneath your tires as you roll across thick historical paving bricks. Keep your elbows softly bent so your wrists absorb the vibration, stay to the right of the wide rampart roadway, ring your bell kindly when passing strollers, and never try to ride while staring at your screen — pause at each bastion or tower whenever you want a closer look. Ready? Shift into an easy gear, roll twenty paces toward the barbican overlook, and let us decode a medieval trap right beneath your pedals.",
+      "script_zh": "欢迎来到世界上最酷的空中单车道之一——脚下是凌空高出地面十余米的厚重明代青砖马道，两侧铺展开一整座活着的古都画卷！我们出发的永宁门，也就是老西安人口中的南门，寓意“永保和平安宁”。它是西安现存历史最悠久的一座城门，最早可以追溯到一千四百多年前隋唐长安皇城的安上门，明代初年又在唐皇城基址上向外扩建包砖，最终筑成了今天周长十三点七四公里、规整宏伟的矩形城防体系。今天我们将沿着南墙向西转北，来一趟轻松惬意、约三公里的精华段骑行，一路骑到西门安定门收官。出发前有两件贴心小事提醒你：第一，本导览不含城墙门票及自行车租赁费用，均需在景区官方窗口办理；取车时请顺手核对好西门还车点当天的截止时间。第二，马上你就会爱上西安城墙独有的节奏——车轮压过一块块古朴青砖时传来的轻微“哒哒”震动。骑行时手肘微微放松吸震，靠右侧缓行，超车前轻按车铃，想细看古建或拍照时务必靠边停稳。准备好了吗？轻踩踏板向城楼旁的瓮城边缘滑行几步，我们先低头看一眼古人布下的绝妙机关。",
+      "insider_fact_or_story_en": "Unlike European castle walls with narrow battlements, Xi'an's Ming rampart roadway is remarkably broad on top — intentionally engineered so imperial cavalry, war chariots, and supply wagons could race side-by-side straight to any besieged gate.",
+      "family_kid_hook_en": "Feel your handlebars buzzing gently over the giant grey bricks? Imagine riding a wooden chariot up here six hundred years ago — how many bikes could ride side-by-side across this huge stone highway?",
+      "photo_spot_tip_en": "Before mounting your bike, step slightly west of the South Gate tower to frame its sweeping red-and-green eaves, bright lanterns, and the long vanishing line of the brick rampart.",
+      "applicability": {
+        "who": "Leisure cyclists and walkers boarding at Yongning Gate (South Gate)",
+        "when": "Morning (cool, light crowds) or late afternoon golden hour before sunset lighting",
+        "conditions": [
+          "Separate official Xi'an City Wall entry ticket and official bike rental deposit/fee required",
+          "Check posted bike-return hours at Yongning Gate before riding one-way to Anding Gate"
+        ],
+        "limitations": [
+          "Admission ticket and bicycle rental are NOT included in Go2China audio guide",
+          "Always stop completely off the main riding lane before taking photos or adjusting audio"
+        ]
+      },
+      "official_sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+          "publisher": "Xi'an Qujiang New District Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official overview of Xi'an City Wall rampart heritage, cycling experience, and Yongning Gate access."
+        },
+        {
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+          "publisher": "Xi'an Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Xi'an scenic spots directory listing Xi'an City Wall and historic landmark sites."
+        },
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide introducing Xi'an's Ming City Wall, gates, and urban heritage."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an tracing Sui-Tang Chang'an Imperial City foundations through Ming dynasty fortifications and Silk Road links."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.city_wall_cycling.02_yongning_barbican_wengcheng",
+      "waypoint_id": "wp_xa_cw_02",
+      "tour_id": "tour_xa_city_wall_cycling",
+      "domain": "audio_guides",
+      "subtopic": "city_wall_cycling",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 2,
+      "place_id": "pl_xa_xian_city_wall",
+      "candidate_place_id": null,
+      "title_zh": "永宁门瓮城、箭楼与护城河吊桥",
+      "title_en": "Yongning Gate Barbican (Wengcheng), Arrow Tower & Drawbridge",
+      "summary_zh": "俯瞰永宁门外由吊桥、箭楼与主城楼围合而成的封闭式瓮城，读懂“瓮中捉鳖”成语背后的明代立体纵深城防智慧。",
+      "summary_en": "Peer down into Yongning Gate's walled courtyard trap—the wengcheng ('jar city') linking the moat drawbridge, outer Arrow Tower, and main Gate Tower—and discover the real military origin of the Chinese idiom 'catching a turtle in a jar.'",
+      "coordinates": {
+        "lat": 34.253339,
+        "lng": 108.942226,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1334336"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 100,
+      "walking_cue_zh": "在永宁门瓮城转角护栏旁靠边停车，先向城外远望护城河吊桥与高耸的箭楼，再低头俯视脚下四周合围的方形庭院。",
+      "walking_cue_en": "Pull over beside the parapet overlooking Yongning Gate's enclosed lower courtyard; look outward toward the moat drawbridge and tall Arrow Tower, then straight down into the walled square below.",
+      "script_en": "Pull your bike neatly to the parapet right here and look straight down into that dramatic brick-walled courtyard trapped between two towering gates. You are peering into a wengcheng — literally a 'jar city,' or military barbican — and it is the exact architectural origin of one of China's favorite idioms: wengzhong zhuobie, 'catching a turtle in a jar.' Trace the brutal obstacle course an attacking army once had to survive just to knock on Xi'an's front door. First came the wide water-filled moat outside, spanned only by a heavy timber drawbridge that defenders could haul upright at the first flash of dust on the horizon. Next rose the formidable outer Gatehouse and that tall, window-studded Arrow Tower standing directly opposite us. Notice its rows of small square embrasures — dozens of archers could unleash overlapping volleys from stacked timber floors completely shielded from enemy fire. Suppose attackers somehow battered straight through that outer gate and cheered as they rushed inside. Surprise! They had not broken into Xi'an at all. They had run straight into this sealed brick box right below our sneakers. Defenders would slam the heavy portcullis shut behind them, locking the gate ahead, and rain arrows, boiling oil, and boulders down from all four high parapets at once — zero cover, zero escape. Today, that once-terrifying kill-zone hosts music concerts, lantern festivals, and joyful visitors snapping wedding photos. Not a bad career pivot for a medieval jar.",
+      "script_zh": "先靠边稳稳停下车，探身往护栏下方那座被高墙四面合围的方形院落里瞧一瞧。你脚下这座封闭院子，就是中国古代城防史上最令攻城者胆寒的设计——瓮城，也是成语“瓮中捉鳖”活生生的建筑原型。试着把自己代入六百年前一名攻城士兵的视角，看看想敲开西安南门到底要闯过几道鬼门关。第一关是城外宽阔深邃的护城河，唯一通向城门的木质吊桥一遇警报就会轰然拉起，切断来路；第二关便是正对面那座布满一排排方形箭窗的高耸箭楼，战时多层木楼内藏着成群弓弩手，居高临下倾泻密集箭雨。退一万步说，哪怕敌军拼死撞开了外城门，欢呼着涌进门洞，抬头一看瞬间就傻了眼——他们压根没进西安城，反而一头扎进了脚下这个四面绝壁的巨型砖“瓮”里！守军立刻放下外侧千斤闸堵死退路，同时从四面高墙居高临下齐射滚木礌石，来者插翅难飞，真成了瓮中之鳖。如今硝烟散尽，这座曾令千军万马望而却步的军事陷阱，成了举行仿唐迎宾礼、灯会与音乐会的浪漫广场。站在这里往下看，战争的凌厉与和平的烟火，竟只隔着几百年光阴。",
+      "insider_fact_or_story_en": "Notice how the inner main gate and outer barbican openings in many Ming defenses were designed with layered portcullises and timber-and-iron doors — even if a battering ram shattered one entrance, the cramped jar courtyard prevented siege engines from building momentum against the inner gate.",
+      "family_kid_hook_en": "Look down into the big square brick box below you like a castle designer: imagine enemy soldiers running inside thinking they won, then realizing there is a SECOND locked giant gate in front of them and guards watching from all four rooftops!",
+      "photo_spot_tip_en": "Stand at the corner of the barbican wall to shoot straight across the enclosed courtyard toward the multi-tiered Arrow Tower, capturing the full depth of the triple-layered gate defense.",
+      "applicability": {
+        "who": "Cyclists and walkers pausing at the Yongning Gate barbican overlook",
+        "when": "Minutes after starting from Yongning Gate",
+        "conditions": [
+          "Park bicycles completely clear of the main riding lanes before approaching the parapet"
+        ],
+        "limitations": [
+          "Evening welcome performances inside the barbican courtyard run on seasonal schedules and may require separate admission"
+        ]
+      },
+      "official_sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+          "publisher": "Xi'an Qujiang New District Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official overview of Xi'an City Wall rampart heritage, cycling experience, and Yongning Gate access."
+        },
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide introducing Xi'an's Ming City Wall, gates, and urban heritage."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an tracing Sui-Tang Chang'an Imperial City foundations through Ming dynasty fortifications and Silk Road links."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.city_wall_cycling.03_south_wall_mamian_crenellations",
+      "waypoint_id": "wp_xa_cw_03",
+      "tour_id": "tour_xa_city_wall_cycling",
+      "domain": "audio_guides",
+      "subtopic": "city_wall_cycling",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 3,
+      "place_id": "pl_xa_xian_city_wall",
+      "candidate_place_id": null,
+      "title_zh": "南城墙马面与垛口射击视野",
+      "title_en": "South Wall Bastions (Mamian) & Crenellations",
+      "summary_zh": "沿南城墙向西骑行，观察每隔约120米向外凸出的“马面”墩台如何构成无死角交叉火力网，并辨认外侧带射孔的垛口与内侧防坠落的女墙。",
+      "summary_en": "Pedal west along the broad South Wall promenade and notice the rectangular mamian ('horse-face') bastions jutting outward every ~120 meters within bowshot for crossfire, paired with crenelated outer parapets and smooth inner safety walls.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "离开瓮城沿南城墙主道平稳向西骑行，留意左手边（城外方向）有节奏向外伸出的矩形墩台，在其中一处宽阔墩台旁稍停听讲。",
+      "walking_cue_en": "Pedal smoothly west along the South Wall roadway and notice the rhythmic rectangular stone-and-brick platforms jutting outward on your left (outer side); coast into one of the wide platforms to look back along the wall face.",
+      "script_en": "As you glide westward along the broad brick highway, look to your left — the outer face of the wall — and notice the unmistakable architectural heartbeat repeating over and over. Every 120 meters or so, the rampart bulges outward into a spacious rectangular platform sticking out beyond the main curtain wall. Chinese military engineers called these projecting bastions mamian — literally 'horse faces,' because from outside they resemble the long, sturdy bridge of a horse's nose. Why space them roughly 120 meters apart, not 300 and not 50? Pure ballistics! In Ming Dynasty archery, bowshot from each projecting platform reached halfway across the gap to the next bastion. Space two horse-face platforms roughly 120 meters apart, and archers on neighboring platforms could fire sideways across the vertical brick face right in front of each other, overlapping their ranges completely. If an enemy ladder crew crept right up against the base of the wall, defenders on the straight wall directly above them had an awkward blind spot — unless they leaned dangerously far out. From these projecting mamian bastions, however, garrison archers picked off climbers from both flanks in deadly crossfire. While you catch your breath here, compare the two low walls bordering our bike path. On your left, facing outside, the outer wall breaks into notched teeth called duokou — crenellations pierced with peepholes for watching and shooting while staying shielded. On your right, facing inside the city, runs a smooth, continuous waist-high wall called the nüqiang, built simply so patrolling soldiers and galloping horses would not tumble into downtown Xi'an in the dark!",
+      "script_zh": "顺着宽阔的南城墙马道向西轻轻蹬车，留意你左手边朝向城外一侧的墙体轮廓，很快你会发现一种极具韵律感的几何节奏：每隔大约一百二十米，城墙就会向外稳稳凸出一座宽敞的矩形平台。古代军事工程师给它起了一个特别形象的名字，叫“马面”——从城外仰望，它就像一匹昂首骏马修长挺拔的鼻梁。那为什么两座马面之间的距离偏偏卡在大约一百二十米左右呢？答案藏在冷兵器时代的弓箭射程里。明代守城弓箭的精准有效射程，恰好能覆盖相邻两座墩台之间一半的距离。把马面间隔控制在大约一百二十米左右，就能让两侧弓箭手的侧射火力在墙根中点完美交汇。试想，一旦敌军扛着云梯贴到城墙脚下，正上方守军往下射击存在致命视野死角；而站在凸出的马面上，守军可以从左右两翼交叉侧击，把贴墙攀爬的敌人一网打尽。趁停歇这会儿，再对比一下夹在骑行道两侧的矮墙：左手朝外那一侧呈锯齿状起伏，叫做“垛口”，既能隐蔽身体又留出观察与射击的豁口；右手朝向城内那一侧则平滑连贯，叫做“女墙”，不防敌人，只为防止黑夜里巡逻的士兵和奔驰的战马一脚踩空摔进城里！",
+      "insider_fact_or_story_en": "Xi'an's entire 13.74-kilometer Ming fortress circuit is studded with scores of projecting mamian bastions spaced within overlapping bowshot — each originally paired with sentry shelters to create an airtight ring of crossfire.",
+      "family_kid_hook_en": "Compare the two low walls on either side of your bike: left side looks like giant castle shark-teeth (for peeking and firing arrows outside), while the right side is smooth and flat like a balcony fence so horses wouldn't trip!",
+      "photo_spot_tip_en": "Stand near the outer corner of a mamian bastion and point your lens straight east back toward Yongning Gate to capture the sawtooth rhythm of projecting towers and crenellations fading into the horizon.",
+      "applicability": {
+        "who": "Cyclists and pedestrians traveling westward along the South Wall",
+        "when": "Between Yongning Gate and Hanguang Gate",
+        "conditions": [
+          "Exposed open-air rampart; bring sun protection in summer and a windbreaker in cool seasons"
+        ],
+        "limitations": [
+          "Do not climb onto crenellations or lean bicycles against fragile historic brickwork"
+        ]
+      },
+      "official_sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+          "publisher": "Xi'an Qujiang New District Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official overview of Xi'an City Wall rampart heritage, cycling experience, and Yongning Gate access."
+        },
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide introducing Xi'an's Ming City Wall, gates, and urban heritage."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an tracing Sui-Tang Chang'an Imperial City foundations through Ming dynasty fortifications and Silk Road links."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.city_wall_cycling.04_hanguang_gate_sui_tang_cross_section",
+      "waypoint_id": "wp_xa_cw_04",
+      "tour_id": "tour_xa_city_wall_cycling",
+      "domain": "audio_guides",
+      "subtopic": "city_wall_cycling",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 4,
+      "place_id": "pl_xa_xian_city_wall",
+      "candidate_place_id": null,
+      "title_zh": "含光门遗址·穿城墙看见隋唐长安",
+      "title_en": "Hanguang Gate Site — Seeing Sui-Tang Chang'an Inside the Ming Wall",
+      "summary_zh": "行至含光门遗址上方，透过被明城墙完整包裹其中的隋唐皇城三门道基址与砖砌排水涵洞，亲眼见证两座朝代在一条墙体内叠压共存的城市考古奇观。",
+      "summary_en": "Pause directly above Hanguang Gate—one of Xi'an's most extraordinary archaeological cross-sections—where preserved Sui-Tang dynasty triple-passage gate foundations and medieval brick drainage culverts sit literally encapsulated inside the Ming rampart.",
+      "coordinates": {
+        "lat": 34.25339,
+        "lng": 108.92768,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10918514"
+      },
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 103,
+      "walking_cue_zh": "沿南墙继续向西骑行约1.4公里，看到下方城门通道与含光门遗址博物馆建筑轮廓时靠边停稳，感受脚下叠压千年的皇城中轴。",
+      "walking_cue_en": "Continue riding roughly 1.4 km west along the South Wall until you spot the archways and modern museum pavilion of Hanguang Gate tucked right beside the rampart; pull over calmly above the gate.",
+      "script_en": "Touch your brakes gently right here — because your tires are currently rolling directly on top of a 1,400-year-old time capsule hidden inside the Ming wall! Beneath our feet lies Hanguang Gate, the 'Gate of Containing Radiance,' once the western gate along the southern face of Sui and Tang Dynasty Chang'an's Imperial City. Here is what makes Xi'an's urban archaeology so thrilling: when Ming Dynasty builders erected the great grey-brick wall we are riding on in the late fourteenth century, they did not bulldoze the older Tang city foundations away. They built straight over and around them, literally wrapping ancient Tang Chang'an inside a protective Ming shell! When modern archaeologists excavated right beneath this stretch, they uncovered a breathtaking cross-section: the original Sui-Tang triple-passage gateway foundations, worn stone threshold tracks, and remarkably sophisticated medieval brick drainage culverts still intact inside the Ming rampart's earthen core. Think about who walked through those three arched lanes directly below your pedals during the golden age of the Tang Dynasty. Because Hanguang Gate opened straight onto the bustling West Market — the cosmopolitan international bazaar of Chang'an — Sogdian caravan masters from Samarkand, Persian silversmiths, Buddhist pilgrims, and imperial tax convoys all streamed right underneath this exact spot. If you ever have an extra hour after returning your bike, the Hanguang Gate Ruins Museum tucked right into the base of the wall lets you walk inside that raw earthen cross-section and touch the layers of two dynasties side by side.",
+      "script_zh": "在这里轻轻捏一下刹车——因为你的车轮此刻正稳稳停在一枚深藏在明城墙腹中、距今一千四百多年的时间胶囊正上方！我们脚下就是大名鼎鼎的含光门遗址，它曾是隋唐长安皇城南墙偏西的一座重要城门。西安城市考古最令人拍案叫绝的浪漫，在这里体现得淋漓尽致：六百多年前明代工匠修筑我们脚下这座青砖城墙时，并没有把残存的隋唐夯土城基夷为平地，而是直接沿着旧基址向外包砌加高，像琥珀包裹珍宝一样，把一座盛唐城门原封不动封存在了明代城墙的身体里！现代考古发掘时，专家切开墙体断面，竟惊喜地露出了保存极为完好的隋唐一门三道门址基石、坚实的墩台夯土层，还有设计精巧的唐代砖砌过水涵洞。闭眼想象一下盛唐时节脚下这三个门洞的热闹景象吧：出了含光门往西不远，就是当时世界贸易的心脏——长安西市。来自撒马尔罕的粟特商队、波斯银匠、西域胡姬和满载丝绸香料的驼铃车马，天天就从你脚底这座门洞鱼贯而入。若下城后时间宽裕，墙体下方的含光门遗址博物馆非常值得一看，能亲眼走进剖面，同时触摸唐与明两个朝代的体温。",
+      "insider_fact_or_story_en": "Why did Sui-Tang Hanguang Gate have three parallel arched passages? Tang traffic law enforced ceremonial and practical lane discipline — keeping inward traffic, outward traffic, and priority imperial couriers moving smoothly toward the West Market.",
+      "family_kid_hook_en": "Imagine slicing into a giant birthday cake and finding an even older cake baked right inside the middle — that is what sits directly underneath your bicycle wheels right now: a Tang Dynasty gate wrapped inside a Ming Dynasty wall!",
+      "photo_spot_tip_en": "Look over the inner (north) side of the wall to spot the glass-and-brick silhouette of the Hanguang Gate Ruins Museum nestled seamlessly against the ancient rammed-earth masonry.",
+      "applicability": {
+        "who": "Cyclists and history enthusiasts riding along the western half of the South Wall",
+        "when": "Roughly halfway through the South Wall straightaway",
+        "conditions": [
+          "Audio cue plays atop the rampart directly above the site; entering the interior Hanguang Gate Ruins Museum requires exiting the wall separately"
+        ],
+        "limitations": [
+          "Interior ruins museum admission and hours are separate from this audio guide and may vary by season"
+        ]
+      },
+      "official_sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+          "publisher": "Xi'an Qujiang New District Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official overview of Xi'an City Wall rampart heritage, cycling experience, and Yongning Gate access."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an tracing Sui-Tang Chang'an Imperial City foundations through Ming dynasty fortifications and Silk Road links."
+        },
+        {
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+          "publisher": "Xi'an Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Xi'an scenic spots directory listing Xi'an City Wall and historic landmark sites."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.city_wall_cycling.05_southwest_rounded_corner",
+      "waypoint_id": "wp_xa_cw_05",
+      "tour_id": "tour_xa_city_wall_cycling",
+      "domain": "audio_guides",
+      "subtopic": "city_wall_cycling",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 5,
+      "place_id": "pl_xa_xian_city_wall",
+      "candidate_place_id": null,
+      "title_zh": "西南城角·唯一的圆形角楼",
+      "title_en": "Southwest Corner — The Lone Rounded Corner Watchtower",
+      "summary_zh": "骑抵南墙与西墙交汇的西南城角，解开西安城墙四座城角中唯独此处呈柔和圆弧形（其余三处均为90度直角）的历史地基与护城河水力学之谜。",
+      "summary_en": "Ease into the sweeping right turn north at the Southwest Corner and discover why Xi'an's other three city-wall corners form sharp 90-degree military squares while this corner alone curves smoothly in a circle.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 105,
+      "walking_cue_zh": "沿南墙一路骑到尽头，随着宽阔青砖路面柔和地向右（北方）划出一道圆弧转弯时减速靠边，站定观察这座与众不同的圆形城角。",
+      "walking_cue_en": "Follow the South Wall all the way to its western end, slow down gently as the brick rampart sweeps smoothly right (north) in a broad curve, and pull aside on the rounded corner platform.",
+      "script_en": "Squeeze your brakes gently as the grey brick rampart sweeps gracefully to your right — because you just rode straight into one of Xi'an's favorite architectural riddles. Look down at the outer curve beneath your handlebars. Instead of meeting at a sharp military ninety-degree point, this southwest corner arcs around in a smooth, sweeping circle! Here is the twist: if you rode all 13.74 kilometers around the entire Ming City Wall, you would discover that the southeast, northeast, and northwest corners are all crisp right-angled squares. Only this one — the southwest corner — is round. Why break the textbook symmetry of an imperial fortress right here? Two smart reasons, one deeply historical and one brilliantly practical. First, remember how Ming engineers built upon the earlier Tang Dynasty Imperial City? This very corner sits right over the original southwest corner of Tang Chang'an's imperial enclosure, which already used a rounded earthen bastion — so Ming builders honored and wrapped the solid thousand-year-old foundations rather than fighting them. Second, glance down toward the moat curving below us. Flowing water smashing head-on into a sharp ninety-degree masonry corner creates violent eddies that undercut brick foundations over centuries. A rounded corner lets moat currents glide smoothly around the bend, reducing hydraulic scour while also giving corner watchtower guards a seamless, sweeping panoramic field of vision toward the open plains south and west. Whenever locals joke that Xi'an's city wall has 'three square corners and one gentle heart,' this is the curve they are talking about.",
+      "script_zh": "顺着宽阔的青砖路轻轻捏闸，跟着城墙优雅地向右转过一道圆润弧线——恭喜你，你刚刚骑进了西安城墙最耐人寻味的一道建筑谜题里。低头看看外侧墙体的弧度：它并不是棱角分明的九十度直角，而是一道舒展流畅的圆弧。奇妙之处在于，如果你骑完十三点七四公里整圈城墙就会发现，东南、东北、西北其余三座城角清一色是硬朗的方形直角，全城唯独西南角是圆的！讲究方正对称的明代帝王城防，为什么偏偏在这里破了例？背后藏着历史传承与水利工程的双重智慧。一来，明初扩建城墙时，西南角正好叠压在当年唐代长安皇城的原西南城角之上，唐代旧基原本便是圆弧墩台，明代工匠顺势包砖承袭，既省工稳固，又留住了盛唐的古老轮廓；二来，低头看看城外环绕的护城河水流——急流如果正面冲刷锋利的直角墙根，容易形成旋涡掏空地基，而一道柔缓的圆弧则能顺水导流、大幅减轻冲刷，同时让高耸的角楼守军拥有毫无遮挡的广角视野。老西安人常说城墙“三方一圆”，拐过这道温柔的弧线，我们就正式转向正北，驶入西城墙的风景里啦。",
+      "insider_fact_or_story_en": "The rounded Southwest Corner watchtower holds a unique curved footprint unmatched by any of the other three Ming corner towers — making it a living geographical anchor showing exactly where Tang Chang'an's Imperial City ended on the southwest.",
+      "family_kid_hook_en": "Look at the rounded curve of the wall under your feet: three corners of this giant rectangle are pointy squares like a Lego brick, and ONLY this corner is smooth like a racetrack turn — can you feel how smoothly your bike glides around it?",
+      "photo_spot_tip_en": "Stand just before the bend and shoot wide toward the curved parapet and corner watchtower to showcase the unmistakable circular arc framing Xi'an's skyline.",
+      "applicability": {
+        "who": "Cyclists and walkers rounding from South Wall onto West Wall",
+        "when": "Midpoint turning landmark of the Yongning-to-Anding route",
+        "conditions": [
+          "Slow down around the wide corner bend and watch for oncoming cyclists riding clockwise"
+        ],
+        "limitations": [
+          "Watchtower interior is generally closed to casual entry; enjoy the exterior architecture and panoramic views from the deck"
+        ]
+      },
+      "official_sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+          "publisher": "Xi'an Qujiang New District Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official overview of Xi'an City Wall rampart heritage, cycling experience, and Yongning Gate access."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an tracing Sui-Tang Chang'an Imperial City foundations through Ming dynasty fortifications and Silk Road links."
+        },
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide introducing Xi'an's Ming City Wall, gates, and urban heritage."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.city_wall_cycling.06_west_wall_two_worlds_skyline",
+      "waypoint_id": "wp_xa_cw_06",
+      "tour_id": "tour_xa_city_wall_cycling",
+      "domain": "audio_guides",
+      "subtopic": "city_wall_cycling",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 6,
+      "place_id": "pl_xa_xian_city_wall",
+      "candidate_place_id": null,
+      "title_zh": "西城墙南段·城内老巷与城外护城河双面天际线",
+      "title_en": "West Wall South Stretch — Two Worlds on Either Handlebar",
+      "summary_zh": "沿西城墙向北徐行，左手俯瞰环城绿带、护城河与现代大道，右手凝望城内低矮屋檐与老城街巷，体会六百年明城墙至今如何框定西安的日常呼吸。",
+      "summary_en": "Cruise north along the West Wall with historic low-rise tiled roofs and old neighborhood lanes to your right and the leafy Ring Park, moat, and modern avenues to your left—feeling how the Ming wall still frames Xi'an's daily rhythm.",
+      "coordinates": null,
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 101,
+      "walking_cue_zh": "转过西南城角向正北平稳骑行，放慢踏频，分别向左右两侧张望城内外的建筑尺度与生活气息，选一处安静路段靠边小憩。",
+      "walking_cue_en": "Roll smoothly north after the Southwest Corner at an unhurried cruise; glance first over your right handlebar into the old walled town and then over your left across the moat and green parkway.",
+      "script_en": "Drop your shoulders, ease off the pedals, and enjoy my favorite stretch of the entire wall — because right now your bicycle is straddling two different centuries at the exact same moment. Glance over your right handlebar, inside the fortress ring. Because urban preservation rules strictly cap building heights inside the historic core, the city opens below you at an intimate, human scale: grey tiled rooflines, hidden courtyard trees, narrow brick alleys, and residents strolling out for morning noodles or evening chess. Now shift your gaze over your left handlebar, outside the battlements. Directly below runs the lush green ribbon of Huancheng Park — the Ring Park — hugging the restored stone-lined moat where locals practice tai chi, fly kites, sing Shaanxi Qinqiang opera beneath willow trees, and jog beside shimmering water. Just beyond that emerald buffer rises twenty-first-century Xi'an: glass towers, humming ring boulevards, and sleek metro lines speeding millions of commuters past a fortress built before Columbus ever set sail. That contrast is the heartbeat of Xi'an. Most historic capitals tore down their medieval walls to make room for traffic; Xi'an kept its ring intact and turned it into the city's living spine. Listen closely for a second over the gentle breeze — snippets of opera strings drifting up from the moat park on your left, bicycle bells and laughter floating up from old lanes on your right. Up here, history is not locked behind museum glass; it breathes right beside you.",
+      "script_zh": "放松双肩、放慢脚下踏频，好好享受整趟骑行里我最偏爱的一段吧——因为此刻你的车把两边，正同时摊开着相隔数百年的两重世界。先往右手边城墙以内望去：受益于严格的历史城区限高保护，城内依旧保留着亲切宜人的低矮尺度——灰瓦错落的屋脊、探出院墙的老槐树、曲折幽深的巷陌，还有端着早茶、晃着扇子慢悠悠穿街过巷的西安日常。再把目光转到左手边城墙以外：脚下紧贴着城根舒展开一条翠绿的环城公园长廊，波光粼粼的护城河岸边，总能遇见晨练打太极的老人、放风筝的孩童，以及在柳荫下吼上几嗓子秦腔的票友；再往外推，才是车水马龙的环城大道、玻璃幕墙高楼与川流不息的现代都市天际线。正是这份鲜明的对照，构成了西安最迷人的城市呼吸。许多世界古都在现代化浪潮中拆掉了古城墙，而西安选择把这座六百岁的巨环完整留了下来，让它成为城市跳动的中轴画框。侧耳听一听微风里送来的声音吧——左边是护城河畔飘上来的秦腔板胡，右边是老巷深处的市井烟火，在这里，历史从来不是玻璃柜里的标本。",
+      "insider_fact_or_story_en": "Strict height-control ordinances inside Xi'an's walled core ensure the Bell Tower, Drum Tower, and City Wall remain the visual anchors of downtown — preserving the rare two-tier skyline you see comparing left and right from your handlebars.",
+      "family_kid_hook_en": "Try the 'Time-Travel Split Screen': look right for low rooftops, hidden courtyards, and narrow lanes from old Xi'an, then look left for the green moat park and towering skyscrapers — see if you can hear musicians practicing down by the river!",
+      "photo_spot_tip_en": "Stop near a watchtower break and frame a leading-line shot straight down the center of the brick rampart so the green moat park fills the left half of your photo and historic tiled rooftops fill the right.",
+      "applicability": {
+        "who": "Cyclists and sunset walkers along the West Wall",
+        "when": "Midway between the Southwest Corner and Anding Gate (especially magical in late afternoon light)",
+        "conditions": [
+          "Broad, flat rampart stretch with gentle breezes; stay right while gazing at the skyline"
+        ],
+        "limitations": [
+          "Never shoot video or photos while pedaling; dismount cleanly before leaning near the parapet"
+        ]
+      },
+      "official_sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+          "publisher": "Xi'an Qujiang New District Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official overview of Xi'an City Wall rampart heritage, cycling experience, and Yongning Gate access."
+        },
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide introducing Xi'an's Ming City Wall, gates, and urban heritage."
+        },
+        {
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+          "publisher": "Xi'an Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Xi'an scenic spots directory listing Xi'an City Wall and historic landmark sites."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.city_wall_cycling.07_west_wall_watchtowers_drainage",
+      "waypoint_id": "wp_xa_cw_07",
+      "tour_id": "tour_xa_city_wall_cycling",
+      "domain": "audio_guides",
+      "subtopic": "city_wall_cycling",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 7,
+      "place_id": "pl_xa_xian_city_wall",
+      "candidate_place_id": null,
+      "title_zh": "西城墙敌楼与古人排水工程",
+      "title_en": "West Wall Watchtowers & Rainwater Engineering",
+      "summary_zh": "驻足西城墙敌楼附近，观察这座以夯土为芯、青砖包砌的六百年城墙如何借微倾坡度、暗槽与石质吐水口巧妙排涝，确保内部土芯历经风雨依然坚固如初。",
+      "summary_en": "Stop beside a West Wall watchtower to uncover the unsung engineering that kept a rammed-earth fortress dry through six centuries of Shaanxi rains: subtle inward roadway grading, concealed water channels, and projecting stone drainage spouts.",
+      "coordinates": null,
+      "trigger_radius_m": 45,
+      "estimated_listen_sec": 106,
+      "walking_cue_zh": "沿西城墙继续向北骑行，经过一座木构歇山顶敌楼时靠边停车，先看地面青砖细微的倾斜方向，再探头寻找内侧墙缘下方的排水水槽与石吐水口。",
+      "walking_cue_en": "Continue north along the West Wall and pause beside one of the timber-roofed watchtowers (dilou); look right down at the subtle slope of the brick roadway and spot the stone drainage channels along the inner curb.",
+      "script_en": "Pause beside this timber-roofed watchtower — known as a dilou — and look down not at the horizon, but straight at the paving bricks under your shoes. You are about to appreciate the most underrated engineering miracle on Xi'an's City Wall: plumbing! Most visitors assume this massive fortress is solid brick or stone from top to bottom. In reality, its colossal heart is compacted rammed earth — layer upon layer of Shaanxi yellow loess pounded rock-hard, blended with lime and clay, and then sealed inside a tough jacket of kiln-fired grey bricks bonded with lime-based mortar. Now think like a Ming structural engineer: rammed earth is astonishingly strong in compression and survives earthquakes beautifully, yet it has one mortal enemy — trapped rainwater. If summer downpours seeped down through brick seams into that compacted clay core, the wet earth would swell like a sponge, pushing the outer brick skin outward until whole wall sections collapsed. Look closely at the roadway beneath your bike tires. Can you sense how it is not perfectly level? Ming builders graded the entire top deck slightly inward toward the city, guiding rainwater into neat recessed gutters running along the base of the inner wall. From those channels, stone drainage spouts — called tushui, literally 'water-spitters' — carry runoff cleanly out past the wall face so water drops away from the foundations instead of soaking down the brick. Whenever a heavy Shaanxi storm rolls across Xi'an, this quiet six-hundred-year-old drainage network wakes right back up, protecting the dry earth core underneath our wheels.",
+      "script_zh": "在这座飞檐翘角的西城墙敌楼旁停一停，这次先别急着看远景，请把视线低下来，仔细瞧瞧你鞋尖底下这块看似平平无奇的青砖路面——因为里面藏着西安城墙最容易被忽略的硬核黑科技：排水工程！很多人以为整座城墙从里到外全是实心砖石垒起来的，其实不然。它的内核是层层夯实、坚硬如石的关中黄土“夯土芯”，外面才包砌着厚实的烧制青砖与石灰砂浆保护壳。换位思考一下，如果你是六百年前的总工程师，你会最怕什么？不是敌军撞门，而是雨水！夯土承重极强、抗震出色，却有一个致命软肋：一旦暴雨顺着砖缝渗进土芯，黄土吸水膨胀，很快就会把外墙砖顶鼓、撑裂甚至引发坍塌。现在再仔细看看脚下的马道，其实它并不是绝对水平的，而是被明代工匠精巧地设计出了微微向城内倾斜的排水坡度。雨水落下后会迅速汇入内侧女墙根部的暗槽与排水口，再通过凸出墙体的石质“吐水”槽远远抛射出去，既不冲刷墙面，也不浸泡墙基。每逢关中暴雨倾盆，这套沉睡六百年的古人排水系统便会默契苏醒，默默守卫着我们车轮下那颗干燥而坚固的夯土之心。",
+      "insider_fact_or_story_en": "Ming rampart construction compacted rammed earth mixed with quicklime and local yellow soil — and some historic Chinese fortification mortars even incorporated organic binders such as sticky rice soup with slaked lime to create exceptionally water-resistant brick seams.",
+      "family_kid_hook_en": "Drop a pretend raindrop right onto the middle of the brick road in your imagination — look closely at which way the road tilts and spot the neat little stone gutters that keep the giant mud-cake inside the wall totally dry!",
+      "photo_spot_tip_en": "Stand low near the inner curb to frame both the rhythmic rainwater stone channels in the foreground and the timber-framed watchtower eaves silhouetted against the sky.",
+      "applicability": {
+        "who": "Cyclists and architecture buffs riding along the West Wall",
+        "when": "Approaching the final half-kilometer before Anding Gate",
+        "conditions": [
+          "Stone drainage features are visible along the inner edge of the brick promenade year-round"
+        ],
+        "limitations": [
+          "Brick paving can become slick after rain — brake gently and avoid sudden turns on wet masonry"
+        ]
+      },
+      "official_sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+          "publisher": "Xi'an Qujiang New District Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official overview of Xi'an City Wall rampart heritage, cycling experience, and Yongning Gate access."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an tracing Sui-Tang Chang'an Imperial City foundations through Ming dynasty fortifications and Silk Road links."
+        },
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide introducing Xi'an's Ming City Wall, gates, and urban heritage."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.city_wall_cycling.08_anding_gate_silk_road_finale",
+      "waypoint_id": "wp_xa_cw_08",
+      "tour_id": "tour_xa_city_wall_cycling",
+      "domain": "audio_guides",
+      "subtopic": "city_wall_cycling",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 8,
+      "place_id": "pl_xa_xian_city_wall",
+      "candidate_place_id": null,
+      "title_zh": "安定门（西门）·丝绸之路古出发点收官",
+      "title_en": "Anding Gate (West Gate) — Gateway Toward the Silk Road",
+      "summary_zh": "骑抵寓意“和谐安宁”的西门安定门，极目西望曾通向河西走廊与中亚的丝绸之路古道起点，并顺利在西门还车点结束这段难忘的明城墙骑行之旅。",
+      "summary_en": "Roll up to Anding Gate (West Gate, 'Harmony and Stability'), gaze out along the historic western threshold toward the Hexi Corridor and Central Asia along the Silk Road, and return your rental bicycle cleanly at the West Gate desk.",
+      "coordinates": {
+        "lat": 34.26097,
+        "lng": 108.92041,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q10946594"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "前方高大雄伟的城楼正是西门安定门！请先按现场标识前往西门城上官方还车点归还自行车，随后站在城楼西侧极目远眺，圆满结束本次骑行导览。",
+      "walking_cue_en": "The grand multi-tiered gatehouse rising straight ahead is Anding Gate (West Gate)! Roll calmly to the official West Gate bike-return desk atop the wall to return your bike first, then pause on foot overlooking the western avenue.",
+      "script_en": "There she stands straight ahead — the majestic timber eaves of Anding Gate, Xi'an's West Gate, whose name wishes 'Harmony and Stability' upon the western frontier. Go ahead and roll smoothly into the West Gate bicycle return station right atop the rampart, hand back your trusty steed, shake out your wrists, and step back to the outer railing facing due west. Take a deep breath and look straight down that broad western avenue arrowing toward the horizon. For more than a thousand years, this western threshold of Chang'an was the symbolic doorway to the Silk Road. Whenever emperors dispatched diplomats like Zhang Qian, or caravans of Bactrian camels loaded with bolts of shimmering Shaanxi silk, tea, and lacquerware set out for the Hexi Corridor, Dunhuang, Samarkand, and distant Rome, their epic overland journeys pushed straight out into the golden dust in that exact direction. And travelling the opposite way through Xi'an's western approach came pomegranates, walnuts, alfalfa, lutes, cobalt glass, and world religions that forever transformed Chinese culture. You have just pedaled roughly three kilometers across six centuries of Ming military craft and fourteen centuries of Sui-Tang foundations — from Yongning's 'Eternal Peace' around the lone rounded corner to Anding's 'Western Stability.' Before you climb down the stone stairs into street life, here is your perfect next move: head straight east down West Avenue toward the Drum Tower and Muslim Quarter, where our third Xi'an audio tour picks up the living Silk Road story through spice alleys, a thousand-year-old mosque, and the Giant Wild Goose Pagoda!",
+      "script_zh": "抬头看，前方那座飞檐斗拱、气象万千的宏伟城楼，就是西安西门——安定门，寓意西方边疆“和平安定”。请先顺着指示牌把陪伴一路的自行车稳妥归还到城上的西门官方还车点，舒展一下手腕，再步行到外侧城垛边，面向正西方深深望上一眼。顺着脚下笔直延伸向地平线的西关正街望去，一千多年前，正是从长安城的西方门户出发，丝绸之路的壮阔史诗缓缓启程。从张骞持节出使西域的驼队，到满载关中锦绣丝绸、茶叶与漆器的商旅，沿着这条西行古道奔赴河西走廊、敦煌、撒马尔罕乃至地中海沿岸；而逆风东来、经由西门进入长安的，则是石榴、核桃、琵琶、琉璃与多元文明的璀璨交汇。恭喜你！从南门永宁门出发，跨过瓮城、数过马面、越过含光门下的盛唐剖面，拐过全城唯一的西南圆角，稳稳骑完这约三公里的明城墙精华段，你的车轮刚刚丈量过跨越唐明两代的城市记忆。归还单车走下城墙后，不妨顺着西大街一路向东步行或搭车前往鼓楼与回民街——我们的第三条西安深度导览，正准备带你走进那片延续千年的丝路烟火与大雁塔下的盛唐星空！",
+      "insider_fact_or_story_en": "West of Anding Gate along the historic Silk Road axis stands the monumental modern Silk Road Departure sculpture group at Kaiyuan Gate roundabout — echoing Chang'an's ancient role as the eastern terminus of Eurasia's overland trade network.",
+      "family_kid_hook_en": "High-five for finishing your castle-top bike ride! Point due west from Anding Gate — if you kept riding straight in that direction across deserts and mountains, you would follow the ancient camel caravans all the way along the Silk Road!",
+      "photo_spot_tip_en": "After returning your bike, step onto the wide platform beside Anding Gate tower at late afternoon for warm golden sunlight illuminating the carved red pillars and western boulevard below.",
+      "applicability": {
+        "who": "Cyclists completing the Yongning-to-Anding West Wall route",
+        "when": "End of Tour 2 (confirm bike-return station hours at pickup)",
+        "conditions": [
+          "Return rental bicycle at the official West Gate deck station before descending the rampart stairs",
+          "West Gate exits conveniently toward downtown Xi'an and the Drum Tower / Muslim Quarter to the east"
+        ],
+        "limitations": [
+          "Bike return desk hours can change seasonally; always check posted return cutoffs when renting at Yongning Gate"
+        ]
+      },
+      "official_sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+          "publisher": "Xi'an Qujiang New District Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official overview of Xi'an City Wall rampart heritage, cycling experience, and Yongning Gate access."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an tracing Sui-Tang Chang'an Imperial City foundations through Ming dynasty fortifications and Silk Road links."
+        },
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide introducing Xi'an's Ming City Wall, gates, and urban heritage."
+        },
+        {
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+          "publisher": "Xi'an Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Xi'an scenic spots directory listing Xi'an City Wall and historic landmark sites."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.muslim_quarter_dayanta.01_drum_tower_plaza_hui_origins",
+      "waypoint_id": "wp_xa_ms_01",
+      "tour_id": "tour_xa_muslim_quarter_dayanta",
+      "domain": "audio_guides",
+      "subtopic": "muslim_quarter_dayanta",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 1,
+      "place_id": null,
+      "candidate_place_id": "pl_xa_gulou",
+      "title_zh": "鼓楼广场与回坊千年源流",
+      "title_en": "Drum Tower Plaza & Origins of Xi'an's Muslim Quarter",
+      "summary_zh": "立于明代鼓楼之下、遥望相伴的钟楼，追溯唐代长安丝绸之路阿拉伯与波斯商旅、使节定居演变出今日西安回坊千年社区的历史源流。",
+      "summary_en": "Stand beneath Xi'an's Ming Drum Tower paired with the nearby Bell Tower and trace how Arab and Persian Silk Road merchants and envoys settled in Tang Chang'an over a millennium ago, shaping Xi'an's living Hui community.",
+      "coordinates": {
+        "lat": 34.261794,
+        "lng": 108.938931,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q2742315"
+      },
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "站在鼓楼南侧宽阔的钟鼓楼广场上，面向飞檐巍峨的鼓楼，身后遥望不远处的钟楼，开启这条跨越丝路信仰与盛唐气韵的城市漫步。",
+      "walking_cue_en": "Stand on the wide pedestrian plaza right in front of the Ming Drum Tower, glancing briefly east toward the sister Bell Tower before turning north toward the archway into the Muslim Quarter.",
+      "script_en": "Tilt your head back and gaze up at those sweeping dark-tiled eaves crowned with carved brackets right above us. You are standing beneath Xi'an's Ming Dynasty Drum Tower — half of the iconic civic clock that governed the city's pulse for six centuries. Just a short stroll east across the plaza stands its twin, the Bell Tower. Together they embodied an old Chinese urban rhythm: chenzhong mugu — 'morning bell, evening drum.' At dawn, the booming bronze bell announced the opening of the city gates; at dusk, massive leather drums thundered across the tiled roofs from up here, signaling merchants to close their shutters and gates to lock tight for the night. Now look right past the Drum Tower's stone archway toward the bustling alleys opening north of us. You are standing on the doorstep of Huifang — Xi'an's famous Muslim Quarter — and its story reaches back far older than this Ming tower. More than a thousand years ago, when Tang Dynasty Chang'an was the richest cosmopolitan metropolis on Earth, Arab and Persian diplomats, astronomers, and Silk Road merchants arrived by caravan and sea. Many settled right here near the heart of the capital, married local families, blended Islamic faith with Shaanxi neighborhood warmth, and gave rise to Xi'an's enduring Hui Muslim community. On this walk-and-metro journey, we will follow that Silk Road thread twice over: first through tranquil mosque courtyards and fragrant halal kitchens right here in Huifang, and then south by metro to Tang Dynasty Qujiang, where Monk Xuanzang raised the Giant Wild Goose Pagoda to hold treasures brought overland from India. Let us step under the archway!",
+      "script_zh": "仰起头，望一望头顶这座重檐三滴水、气势庄严的明代鼓楼吧。你正站在老西安跳动了六百年的“城市时钟”正下方。往广场东侧遥望不远处，便是与它遥相呼应的姊妹建筑——钟楼。古时长安与西安讲究“晨钟暮鼓”：清晨钟楼雄浑的钟声唤醒全城、开启四方城门；傍晚则是鼓楼上牛皮大鼓雷鸣般响起，提醒全城商铺收摊、城门落锁。现在把目光穿过鼓楼券洞，投向北侧那片热闹非凡的老街巷——那里就是闻名中外的西安“回坊”，也就是大家熟知的回民街区。别以为它的历史只从明朝算起，这片街区的血脉，其实深扎在一千多年前的盛唐长安。当年作为丝绸之路东方起点的长安汇聚万国衣冠，大批来自阿拉伯与波斯等地的使节、学者与商旅沿着驼铃古道而来，在这片城心坊市定居繁衍、与当地文化交融，逐渐形成了延续千年至今的西安回族社区。今天这条“步行加地铁”的丝路文明之旅，将带我们走过两重传奇：上半程深入回坊老巷、拜访中式庭院里的清真大寺并品味地道清真烟火；下半程乘地铁南下曲江，去仰望玄奘大师译经护经的大雁塔，最后在大唐不夜城的灯火中收官。走，穿过门洞出发！",
+      "insider_fact_or_story_en": "Notice the huge horizontal plaque hanging high on the Drum Tower's southern facade reading 'Wenwu Shengdi' ('Sacred Land of Letters and Arms') — a proud nod to Xi'an's heritage as both an imperial scholarly capital and a frontier garrison.",
+      "family_kid_hook_en": "Before wristwatches or smartphones existed, how did a whole million-person city know when to wake up and go to bed? A giant morning bell rang over to your right, and thunderous evening drums boomed right from this rooftop!",
+      "photo_spot_tip_en": "Stand midway across the open pedestrian square between the Bell and Drum Towers for a crisp unobstructed shot of the Drum Tower's triple eaves framed by its wide stone archway.",
+      "applicability": {
+        "who": "All independent travelers starting the Muslim Quarter + Giant Wild Goose Pagoda route",
+        "when": "Late morning through evening (starting mid-afternoon lets you reach Grand Tang All Day Mall right as the lanterns glow at dusk)",
+        "conditions": [
+          "Free public plaza; separate tickets apply only if climbing inside the Drum Tower or entering Great Mosque and Da Ci'en Temple later on this route"
+        ],
+        "limitations": [
+          "Admission tickets for optional interior monuments along this route are NOT included in this audio guide"
+        ]
+      },
+      "official_sources": [
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide covering Drum Tower, Great Mosque of Xi'an, Giant Wild Goose Pagoda, and cultural landmarks."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an documenting Tang Dynasty Chang'an cosmopolitan Silk Road communities, Buddhist scholarship, and Ming landmarks."
+        },
+        {
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+          "publisher": "Xi'an Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Xi'an scenic spots directory listing historic districts, Da Ci'en Temple / Giant Wild Goose Pagoda, and municipal sites."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.muslim_quarter_dayanta.02_beiyuanmen_huajuexiang_lane",
+      "waypoint_id": "wp_xa_ms_02",
+      "tour_id": "tour_xa_muslim_quarter_dayanta",
+      "domain": "audio_guides",
+      "subtopic": "muslim_quarter_dayanta",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 2,
+      "place_id": null,
+      "candidate_place_id": "pl_xa_gulou",
+      "title_zh": "北院门与化觉巷·从热闹主街走入老巷",
+      "title_en": "Beiyuanmen & Huajuexiang Lane — Stepping Beyond the Main Strip",
+      "summary_zh": "穿行于热闹非凡的北院门青石主街后拐入幽深古朴的化觉巷，在老宅木门、手工艺铺与香料气息中告别喧嚣，步入更具生活厚度的老回坊街巷。",
+      "summary_en": "Walk through lively stone-paved Beiyuanmen archway and duck into narrow, evocative Huajuexiang Lane—trading main-strip bustle for traditional courtyard doors, craft stalls, and fragrant spice shops.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "穿过鼓楼北侧进入北院门主街步行约两三百米，留意左手边（西侧）标有“化觉巷”的牌坊与巷口，左转步入这条更显古朴幽静的老巷。",
+      "walking_cue_en": "Stroll roughly 250 meters north up bustling stone-paved Beiyuanmen, then look left (west) for the archway and street signs marking Huajuexiang Lane and turn quietly into the narrower side alley.",
+      "script_en": "The instant you pass beneath the Drum Tower onto Beiyuanmen, all five senses wake up at once! Smoke curls off sizzling lamb grills, mallets thump rhythmically onto sticky walnut-and-jujube cakes, bright calligraphy banners sway overhead, and crowds shoulder past rows of snack stalls along the dark grey flagstones. Most day-trippers walk straight up and down this one famous avenue and assume they have seen the whole Muslim Quarter. We know better — and here is our first local secret turn. Spot the quieter lane peeling off to your left: Huajuexiang. Step beneath its traditional archway and feel the city's volume dial drop almost immediately. Notice how the street narrows to an intimate, human width shaped centuries before automobiles ever rolled through Xi'an. Look past the colorful craft stalls at the living architecture framing the lane: weathered grey-brick courtyard facades, dark wooden lintels carved with auspicious scrolling vines, blue-and-white neighborhood doorplates, and shaded passageways leading quietly into multi-generational Hui family homes. Breathe in that shifting perfume — crushed star anise, toasted sesame oil, dried Shaanxi red dates, freshly steamed spiced buns, and faint whiffs of sandalwood and hand-cut shadow puppets displayed along the wooden doorways. Locals still shop, chat, and carry groceries right past these ancient lintels every single morning, turning a historic corridor into a real neighborhood rather than a staged theme park. Take your time browsing if a craft catches your eye, keep your smile easy and friendly, and follow the subtle bend of Huajuexiang deeper inward — because just a couple of minutes ahead waits one of the most astonishing architectural hybrids in all of China.",
+      "script_zh": "一脚跨进鼓楼北侧的北院门主街，你的五感瞬间就被彻底点亮了：炭火烤羊肉的焦香迎面扑来，手工核桃枣糕的木槌声咚咚作响，头顶旌旗招展，脚下是磨得发亮的青石板路，熙攘人潮推着你向前流动。许多匆匆打卡的游客沿着这条主街来回走上一趟，就以为看完了整个回民街。但真正的老城味道，藏在左手边拐进去的幽深支巷里。认准西侧标着“化觉巷”的巷口，轻轻左转进来吧——有没有觉得喧闹的音量仿佛一下子调低了半格？街道瞬间收窄到汽车尚未诞生的古老尺度，路边不再只有快节奏的小吃摊，而是浮现出青砖灰瓦的老院门楼、雕花木檐、悬挂着皮影与手工艺品的小铺，以及通往世代回民人家的深幽门洞。空气里的味道也变得更有层次：炒熟的白芝麻、八角孜然、晒干的陕北红枣、刚出笼的蒸糕甜香，偶尔还混着一缕淡淡的木雕与皮影工艺品气息。每天清晨，老街坊依旧提着菜篮在这些老门楼下寒暄穿行，让这里始终保持着真实鲜活的社区温度，而非冰冷的观光布景。不妨不紧不慢地边走边看，顺着化觉巷略带弯曲的青石路再往深处走上几分钟，一座令世界建筑史都惊叹不已的千年奇迹，正安静藏在灰墙之后。",
+      "insider_fact_or_story_en": "Beiyuanmen literally means 'North Courtyard Gate,' referencing the Ming and Qing government offices (including the Shaanxi Governor's yamen) that once stood immediately south of this lane — explaining why high-ranking officials and wealthy Hui merchant mansions clustered right around here.",
+      "family_kid_hook_en": "Turn off the loud main street into narrow Huajuexiang and listen closely: how fast did the noisy crowd fade? Count how many different spices, wooden carvings, and colorful paper-cut puppets you spot before reaching the next big wooden gate!",
+      "photo_spot_tip_en": "Look up as you enter Huajuexiang — framing the narrow lane with traditional grey tiled eaves, hanging lanterns, and pedestrians walking away creates timeless old-Xi'an depth.",
+      "applicability": {
+        "who": "Walkers exploring the Muslim Quarter toward the Great Mosque",
+        "when": "Anytime during daylight hours (craft stalls typically open mid-morning through early evening)",
+        "conditions": [
+          "Narrow pedestrian alley; watch your belongings lightly in busy pockets around the Beiyuanmen turnoff"
+        ],
+        "limitations": [
+          "Main Beiyuanmen strip gets very crowded on weekends and holidays; side alleys like Huajuexiang offer far calmer walking"
+        ]
+      },
+      "official_sources": [
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide covering Drum Tower, Great Mosque of Xi'an, Giant Wild Goose Pagoda, and cultural landmarks."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an documenting Tang Dynasty Chang'an cosmopolitan Silk Road communities, Buddhist scholarship, and Ming landmarks."
+        },
+        {
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+          "publisher": "Xi'an Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Xi'an scenic spots directory listing historic districts, Da Ci'en Temple / Giant Wild Goose Pagoda, and municipal sites."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.muslim_quarter_dayanta.03_great_mosque_huajuexiang",
+      "waypoint_id": "wp_xa_ms_03",
+      "tour_id": "tour_xa_muslim_quarter_dayanta",
+      "domain": "audio_guides",
+      "subtopic": "muslim_quarter_dayanta",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 3,
+      "place_id": null,
+      "candidate_place_id": "pl_xa_qingzhen_dasi",
+      "title_zh": "化觉巷清真大寺",
+      "title_en": "Great Mosque of Xi'an — Chinese Timber Architecture Meets Mecca",
+      "summary_zh": "步入始建于公元742年盛唐（现存主体多为明清格局）的化觉巷清真大寺，在四进中式园林庭院、牌坊、凤凰亭与阿拉伯文汉式石碑间，见证东西文明罕见的建筑交融。",
+      "summary_en": "Enter the Great Mosque of Xi'an—originally founded in 742 CE during the Tang Dynasty with surviving Ming-Qing courtyards—where four serene Chinese timber garden courtyards, a hexagonal Phoenix Pavilion, and Arabic-inscribed Chinese steles align westward toward Mecca.",
+      "coordinates": {
+        "lat": 34.263386,
+        "lng": 108.936656,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q820842"
+      },
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 112,
+      "walking_cue_zh": "抵达化觉巷清真大寺正门，注意衣着端庄（遮盖肩膝）并在院内放轻脚步、保持安静；进入后沿着由东向西的四进中式庭院缓步漫游。",
+      "walking_cue_en": "Arrive at the entrance of the Great Mosque on Huajuexiang; ensure modest attire (shoulders and knees covered), lower your voice inside this active place of worship, and stroll slowly westward through its four serene garden courtyards.",
+      "script_en": "Step across the threshold from bustling Huajuexiang and feel the clamor of downtown Xi'an vanish behind these brick walls as if someone closed a heavy velvet curtain. Welcome to the Great Mosque of Xi'an, one of the oldest and largest active mosques in all of China — traditionally founded in 742 CE during the golden Tang Dynasty, with the graceful courtyards surrounding us today largely shaped in the Ming and Qing periods. Now pause and look around with fresh eyes. Wait a second — where are the onion domes? Where are the soaring stone minarets you expect in Istanbul or Cairo? There are none! Instead, you are walking through four tranquil, cypress-shaded Chinese classical garden courtyards linked by carved wooden paifang archways, upturned tiled roofs, spirit screens, and even a delicate hexagonal pavilion called the Phoenix Pavilion rising gracefully in the third courtyard. Yet look closer at the details, and Islamic devotion shines from every beam. Unlike traditional Chinese temples laid out strictly north to south, this entire complex runs straight east to west, guiding every worshiper's gaze directly westward toward Mecca. Pause beside the ancient stone steles resting on carved stone bases: instead of standard Buddhist or Confucian verses, graceful Arabic calligraphy spirals beside classical Chinese inscriptions. Even the tall octagonal pagoda-like tower in the courtyard serves as the Shengxinlou — the 'Tower for Examining the Heart,' historically used to call the faithful to prayer. Because this remains a deeply cherished living house of worship, remember that non-Muslim visitors admire the grand western Prayer Hall respectfully from outside its open front porch without stepping inside during prayers.",
+      "script_zh": "刚从熙攘的化觉巷跨过门槛，外头的喧嚣仿佛瞬间被一道无形的幕布轻轻隔绝。欢迎来到中国历史最悠久、保存最完整的清真古寺之一——西安化觉巷清真大寺。据寺内碑刻记载，它始建于公元七四二年盛唐天宝年间，我们眼前这座古木参天、幽静雅致的宏大建筑群，则主要由明清两代重修扩建定型。站在庭院里环顾四周，你是不是会忍不住发出一声惊叹：预想中的白色穹顶呢？高耸入云的阿拉伯宣礼塔呢？全都不见踪影！取而代之的，是四进层层递进、苍柏掩映的中国传统木构园林庭院——精雕细琢的木牌楼、飞檐翘角的一真亭、宛如展翅凤凰的六角凤凰亭，简直像一座典雅的明清古园。可只要再细看两处细节，伊斯兰信仰的虔诚便跃然眼前：第一，中国传统寺庙多坐北朝南，而这里整条建筑中轴严格坐东朝西，确保礼拜大殿精准面朝圣城麦加；第二，凑近那些端坐在传统石座上的古碑，上面竟并行镌刻着飘逸的阿拉伯文书法与隽秀的汉字碑文，连院中那座八角重檐楼阁“省心楼”，都曾扮演着宣礼唤拜的角色。请始终记着，这里至今是当地回族穆斯林日常礼拜的活态圣地：参观时请穿着端庄、轻声慢步，礼拜大殿内部仅限穆斯林信众进入，普通游客可在廊外怀着敬意静静瞻仰。",
+      "insider_fact_or_story_en": "Inside the Prayer Hall's sanctuary, artisans carved the entire Quran in wood panels in Ming-Qing traditional joinery — a breathtaking fusion where classical Chinese carpentry and Islamic sacred calligraphy became literally inseparable.",
+      "family_kid_hook_en": "Play architectural 'spot the blend': find a classic Chinese curved-roof pavilion, a carved stone dragon-free flower archway, and a stone tablet written in swirling Arabic calligraphy right beside Chinese characters!",
+      "photo_spot_tip_en": "Stand centered in the third courtyard to frame the hexagonal Phoenix Pavilion framed through the carved wooden archway ahead — and never photograph worshipers praying without clear permission.",
+      "applicability": {
+        "who": "All culturally curious visitors to Xi'an's Muslim Quarter",
+        "when": "Daylight opening hours (non-prayer hours are calmest for courtyard strolling)",
+        "conditions": [
+          "Active mosque: dress modestly (no bare shoulders or short shorts), keep voices quiet, and respect restricted Prayer Hall boundaries for non-Muslim visitors",
+          "Small separate entrance ticket applies at the mosque gate (NOT included in this audio guide)"
+        ],
+        "limitations": [
+          "Interior of the main Prayer Hall is reserved exclusively for Muslim worshipers"
+        ]
+      },
+      "official_sources": [
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide covering Drum Tower, Great Mosque of Xi'an, Giant Wild Goose Pagoda, and cultural landmarks."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an documenting Tang Dynasty Chang'an cosmopolitan Silk Road communities, Buddhist scholarship, and Ming landmarks."
+        },
+        {
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+          "publisher": "Xi'an Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Xi'an scenic spots directory listing historic districts, Da Ci'en Temple / Giant Wild Goose Pagoda, and municipal sites."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.muslim_quarter_dayanta.04_xiyangshi_sajinqiao_halal_foodways",
+      "waypoint_id": "wp_xa_ms_04",
+      "tour_id": "tour_xa_muslim_quarter_dayanta",
+      "domain": "audio_guides",
+      "subtopic": "muslim_quarter_dayanta",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 4,
+      "place_id": null,
+      "candidate_place_id": "pl_xa_gulou",
+      "title_zh": "西羊市与洒金桥·丝路味觉与清真礼仪",
+      "title_en": "Xiyangshi & Sajinqiao — Silk Road Foodways & Halal Craft",
+      "summary_zh": "穿出古寺探访西羊市与洒金桥周边地道食巷，读懂羊肉泡馍手掰馍粒、清真牛肉夹馍、孜然烤肉与金黄柿子饼里的丝路味觉，并牢记尊重清真餐饮的礼仪红线。",
+      "summary_en": "Step onto Xiyangshi and nearby Sajinqiao to taste living Silk Road foodways—hand-torn yangrou paomo mutton stew, halal beef roujiamo, cumin-spiced lamb, and golden persimmon cakes—alongside essential Qingzhen (Halal) dining etiquette.",
+      "coordinates": null,
+      "trigger_radius_m": 35,
+      "estimated_listen_sec": 113,
+      "walking_cue_zh": "走出清真大寺后向北转入香气四溢的西羊市（若时间充裕还可向西延伸至老饕偏爱的洒金桥），边寻觅心仪小吃边收听丝路美食与清真礼仪指南。",
+      "walking_cue_en": "Exit the Great Mosque back onto Huajuexiang, wander north into fragrant Xiyangshi Street—or extend westward to local-favorite Sajinqiao—and listen as you pick your favorite Silk Road bite.",
+      "script_en": "Your stomach has probably been dropping loud hints since the Drum Tower — so let us step out into Xiyangshi, literally 'West Sheep Market,' and its neighboring culinary enclave stretching toward Sajinqiao, where Xi'an locals themselves come hungry! Every puff of charcoal smoke swirling past your nose tells a thousand-year Silk Road culinary story. Wheat flatbread techniques and cumin arrived overland from Central and West Asia, met Shaanxi's love of slow-simmered broths and fiery chili oil, and created dishes you cannot taste quite like this anywhere else on Earth. If you sit down for the iconic bowl of yangrou paomo — stewed mutton soup with flatbread — do NOT look confused when the server hands you a dry, dense wheat bun and an empty bowl first! Breaking that bread yourself with clean fingers into tiny, uniform pea-sized crumbs is half the ritual. Locals joke you can tell an expert by how small they tear their mo, because tiny pieces soak up the fragrant lamb broth like flavor sponges once the kitchen simmers it with glass noodles and tender meat. Prefer eating on the move? Try a crispy halal cured-beef roujiamo stuffed with spice-braised beef, skewers of cumin-dusted lamb grilled over glowing coals, or a warm, molten-centered golden persimmon cake made from sweet Lintong persimmons. Before you pull up a stool, remember one vital golden rule of Qingzhen — Chinese Halal — etiquette: every Muslim-owned shop here strictly honors Halal standards. Never carry outside non-halal food, pork products, or alcohol into any restaurant or alley eatery in the Muslim Quarter. Show that simple respect, and you will be welcomed like an old friend.",
+      "script_zh": "从鼓楼一路走到现在，你的肚子多半早就开始抗议啦！走出清真大寺，顺路拐进热气腾腾的西羊市——要是脚力充沛，还可以再往西多走几步，逛到老西安本地饕客最爱的洒金桥一带，用舌尖继续读懂丝绸之路。鼻尖萦绕的每一缕焦香，其实都是东西方物产在长安交融千年的见证：来自中亚与西亚的小麦面食技艺与孜然香料，遇上关中人最擅长的老汤慢炖与泼辣浓香，才催生出独一无二的西安清真风味。要是进店点上一碗镇坊名吃羊肉泡馍，服务员先递来一只空碗和两块硬邦邦的死面托托馍时，千万别一头雾水！自己净手把馍一点点掰成黄豆般大小均匀的碎粒，才是地道仪式感的一半——掰得越细碎，后厨回锅旺火一煮，汤汁就越能透进每一颗馍粒里，配上一小碟糖蒜和油泼辣子，香得直击灵魂。想边走边吃，不妨试试外酥里嫩的清真腊牛肉夹馍、炭火滋滋作响的孜然烤羊肉串，或是临潼火晶柿子揉面煎出的金黄柿子饼。坐下开动前，请一定牢记一条最核心的清真礼仪：回坊内的清真餐馆严禁外带非清真食品（尤其是猪肉制品）以及任何酒类入内。守住这份尊重，收获的一定是掌柜最热忱的笑脸。",
+      "insider_fact_or_story_en": "Notice how Xi'an actually boasts TWO beloved styles of roujiamo: outside the Muslim Quarter you'll find classic Shaanxi braised pork in crispy baijimo flatbread, while inside Huifang Muslim chefs craft rich spiced cured-beef (la niurou) tucked inside layered flaky buns — always look for the green-and-white Qingzhen sign!",
+      "family_kid_hook_en": "Try the 'World's Tiniest Bread Crumble' challenge if you order yangrou paomo: wash your hands and see who at the table can tear their flatbread into the neatest pea-sized pieces before the chef cooks your soup!",
+      "photo_spot_tip_en": "Capture steaming ladles of broth or golden persimmon cakes sizzling on round griddles from a respectful step back — a quick smile and nod to the chef before taking close-up food photos goes a long way.",
+      "applicability": {
+        "who": "Food-loving travelers walking through Xiyangshi and Sajinqiao",
+        "when": "Lunch, afternoon snack break, or early dinner before taking the metro south to Giant Wild Goose Pagoda",
+        "conditions": [
+          "Strict Qingzhen (Halal) dining etiquette: never bring outside pork/non-halal items or alcohol into Muslim Quarter eateries",
+          "Most street stalls and eateries accept Alipay/WeChat Pay and cash"
+        ],
+        "limitations": [
+          "Specific shop hours and menus vary; Go2China does not endorse paid vendor tie-ins (partner_links: false)"
+        ]
+      },
+      "official_sources": [
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide covering Drum Tower, Great Mosque of Xi'an, Giant Wild Goose Pagoda, and cultural landmarks."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an documenting Tang Dynasty Chang'an cosmopolitan Silk Road communities, Buddhist scholarship, and Ming landmarks."
+        },
+        {
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+          "publisher": "Xi'an Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Xi'an scenic spots directory listing historic districts, Da Ci'en Temple / Giant Wild Goose Pagoda, and municipal sites."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.muslim_quarter_dayanta.05_dacien_temple_gate_metro_link",
+      "waypoint_id": "wp_xa_ms_05",
+      "tour_id": "tour_xa_muslim_quarter_dayanta",
+      "domain": "audio_guides",
+      "subtopic": "muslim_quarter_dayanta",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 5,
+      "place_id": null,
+      "candidate_place_id": "pl_xa_dayanta",
+      "title_zh": "大慈恩寺山门（地铁衔接盛唐曲江）",
+      "title_en": "Da Ci'en Temple Gate — Entering Tang Dynasty Qujiang",
+      "summary_zh": "完成从老城钟鼓楼乘地铁南下大雁塔站的丝滑衔接，立于大慈恩寺朱红山门前，聆听公元648年太子李治为追念亡母文德皇后兴建大慈恩寺的盛唐温情。",
+      "summary_en": "Complete your smooth Xi'an Metro link south from the Bell/Drum Tower core to Dayanta Station and step before Da Ci'en Temple ('Temple of Great Maternal Grace'), founded in 648 CE by Crown Prince Li Zhi in tender memory of his mother, Empress Wende.",
+      "coordinates": {
+        "lat": 34.21912,
+        "lng": 108.95946,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q5370929"
+      },
+      "trigger_radius_m": 50,
+      "estimated_listen_sec": 109,
+      "walking_cue_zh": "从钟鼓楼片区乘西安地铁南下至大雁塔站（按站内实时换乘指引轻松抵达），出站步行至大慈恩寺红墙山门前的广场处停步开启本段。",
+      "walking_cue_en": "Ride the Xi'an Metro south from the Bell/Drum Tower core to Dayanta Station (follow clear bilingual station transfer signs), exit toward the pagoda complex, and pause right outside the crimson gate of Da Ci'en Temple.",
+      "script_en": "Welcome to Qujiang — the serene southern pleasure-garden district of Tang Dynasty Chang'an! That quick, effortless metro ride from the Ming Drum Tower just vaulted you straight out of medieval walled Xi'an and landed you right inside the cultural heart of the seventh-century Tang Empire. Pause outside these dignified crimson walls and notice the temple's deeply moving name: Da Ci'en Si — literally the 'Temple of Great Maternal Grace.' Behind those towering wooden doors lies a surprisingly tender royal family story. In 648 CE, young Crown Prince Li Zhi — who would soon ascend the Dragon Throne as Emperor Gaozong — built this grand imperial monastery to honor the memory of his late mother, the beloved Empress Wende. At the height of the Tang Dynasty, Da Ci'en Temple was not merely a quiet courtyard sanctuary; it was an empire-scale monastic campus sprawling across dozens of courtyards, shaded by peonies, apricot groves, and shimmering canals fed from Qujiang Pool. And just as the paint dried on its newly raised halls, the Tang court invited the most celebrated traveler in Asian history to serve as its chief abbot: the monk Xuanzang, freshly returned from his epic overland pilgrimage to India. Quick practical note before you step through the gate: separate temple admission applies at the official entrance (never included in this audio guide), and climbing inside the pagoda itself carries an additional on-site ticket if you feel energetic. Pass peacefully beneath the gate, breathe in the faint curl of temple incense, and look straight ahead — because Xuanzang's brick beacon is about to fill the sky.",
+      "script_zh": "欢迎来到盛唐长安最风雅的南郊胜地——曲江！刚刚从钟鼓楼片区搭乘西安地铁南下大雁塔站，短短一程地下穿梭，就把你从明代城墙内的老城烟火，直接送回了公元七世纪的大唐文脉中心。先在大慈恩寺端庄的朱红山门前停一停脚步，细细品味寺庙的名字：“大慈恩寺”，意思是歌颂如母爱般深沉厚重的恩泽。这座皇家名刹的诞生，其实源于一段格外柔软的宫廷亲情。公元六四八年，当时的唐朝皇太子李治——也就是后来的唐高宗——为了追念早逝的生母文德皇后，倾力兴建了这座宏伟的皇家寺院。盛唐全盛时期，大慈恩寺绝非如今所见的几进院落，而是殿宇连绵、规模宏大的盛唐皇家佛学重镇，毗邻曲江池畔，春日牡丹盛放，冠绝长安。寺院刚一落成，朝廷便礼请当时誉满天下的高僧玄奘法师出任首任上座，并在这里设立了规模空前的皇家译经场。进门前顺便提醒一句：本导览不含景区门票，进入大慈恩寺需在官方渠道购票，如需登塔还需在塔下另购登塔票。穿过山门，闻着袅袅檀香抬头向前望吧——玄奘大师亲手筑起的盛唐砖塔奇迹，正赫然屹立在蓝天之下。",
+      "insider_fact_or_story_en": "When Da Ci'en Temple opened in 648 CE, Emperor Taizong staged one of the grandest processions in Tang Chang'an history — escorting Buddhist scriptures, statues, and Monk Xuanzang down the imperial boulevards amid silk banners and court musicians.",
+      "family_kid_hook_en": "Look up at the temple's name — 'Great Maternal Grace' — built by a prince who missed his mom so much he made a whole peaceful palace garden in her honor! Spot the big ancient pagoda peeking right over the red temple roofs!",
+      "photo_spot_tip_en": "Stand slightly back from the crimson gate so the golden plaque of Da Ci'en Temple frames the lower third while the upper tiers of the Giant Wild Goose Pagoda rise majestically behind the roofline.",
+      "applicability": {
+        "who": "Travelers transferring by Xi'an Metro from the Muslim Quarter to the Giant Wild Goose Pagoda area",
+        "when": "Afternoon visit before dusk at Grand Tang All Day Mall",
+        "conditions": [
+          "Take Xi'an Metro from the Bell Tower / Drum Tower core south to Dayanta Station (大雁塔站, check live station signage for quickest transfer and exit)",
+          "Separate official admission applies to enter Da Ci'en Temple grounds (admission NOT included)"
+        ],
+        "limitations": [
+          "Optional interior pagoda climb involves narrow wooden stairs and may queue during peak afternoons"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1442/",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1442/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage inscription (2014) for Silk Roads: the Routes Network of Chang'an-Tianshan Corridor, including the Giant Wild Goose Pagoda in Xi'an."
+        },
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide covering Drum Tower, Great Mosque of Xi'an, Giant Wild Goose Pagoda, and cultural landmarks."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an documenting Tang Dynasty Chang'an cosmopolitan Silk Road communities, Buddhist scholarship, and Ming landmarks."
+        },
+        {
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+          "publisher": "Xi'an Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Xi'an scenic spots directory listing historic districts, Da Ci'en Temple / Giant Wild Goose Pagoda, and municipal sites."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.muslim_quarter_dayanta.06_giant_wild_goose_pagoda_xuanzang",
+      "waypoint_id": "wp_xa_ms_06",
+      "tour_id": "tour_xa_muslim_quarter_dayanta",
+      "domain": "audio_guides",
+      "subtopic": "muslim_quarter_dayanta",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 6,
+      "place_id": null,
+      "candidate_place_id": "pl_xa_dayanta",
+      "title_zh": "大雁塔·玄奘译经与盛唐砖塔奇迹",
+      "title_en": "Giant Wild Goose Pagoda — Xuanzang's UNESCO Silk Road Beacon",
+      "summary_zh": "仰望2014年列入《丝绸之路：长安—天山廊道的路网》世界遗产的大雁塔，了解公元652年玄奘法师请建藏经、约64.5米七层仿木楼阁式砖塔的营建与纠偏守护。",
+      "summary_en": "Stand beneath the 64.5-meter, seven-tiered Giant Wild Goose Pagoda—inscribed on UNESCO's Silk Roads World Heritage List in 2014—first built in 652 CE for Monk Xuanzang's Indian scriptures and carefully monitored today for its gentle historic tilt.",
+      "coordinates": {
+        "lat": 34.219769,
+        "lng": 108.959335,
+        "crs": "WGS-84",
+        "license": "CC0-1.0",
+        "source": "wikidata:Q1047061"
+      },
+      "trigger_radius_m": 40,
+      "estimated_listen_sec": 110,
+      "walking_cue_zh": "步入大慈恩寺中轴线核心庭院，站在大雁塔正南方的开阔青砖地坪上，由下至上逐层仰观七级塔身，再细看底层石门楣上的唐代线刻画。",
+      "walking_cue_en": "Walk down Da Ci'en Temple's central axis onto the broad stone terrace directly south of the Giant Wild Goose Pagoda, letting your eyes climb all seven tapering brick stories from base to spire.",
+      "script_en": "Stop right on the sunlit flagstones and let your gaze climb straight up all seven tapering brick stories of the Giant Wild Goose Pagoda. You are looking at an official UNESCO World Heritage monument inscribed in 2014 as part of the Silk Roads: the Routes Network of Chang'an-Tianshan Corridor — and arguably the single purest surviving architectural silhouette of Tang Dynasty Chang'an. The pagoda was first raised in 652 CE at the heartfelt request of Monk Xuanzang — the real-life scholar-adventurer whose epic overland trek west to India later inspired the beloved classic Journey to the West. After spending years studying Buddhist philosophy in India, Xuanzang returned to Chang'an laden with hundreds of fragile Sanskrit palm-leaf manuscripts, sacred relics, and gilt statues. Worried that fire or dampness could destroy those irreplaceable treasures in wooden temple halls, he petitioned Emperor Gaozong to erect a sturdy masonry tower to safeguard them. Rebuilt and refined during the Tang era into today's graceful seven-story square brick form rising roughly 64.5 meters tall, the pagoda looks breathtakingly austere yet mathematically poised. Notice how Tang masons sculpted subtle vertical pilasters and bracket ribs directly out of grey brick — echoing classic timber architecture with clean, disciplined brickwork rather than heavy surface ornament. And here is a neat modern engineering secret: look very closely from a slight distance, and you may sense a subtle whisper of a lean. Centuries of groundwater changes gently tilted the pagoda — just like Pisa's cousin! Today, laser sensors and groundwater recharge conservation keep this 1,370-year-old Silk Road beacon rock-steady for centuries to come.",
+      "script_zh": "在阳光洒满的青石地坪上停住脚步，让视线顺着眼前这座庄严挺拔的方形砖塔，一级一级直指苍穹。你仰望的正是二〇一四年作为《丝绸之路：长安—天山廊道的路网》核心遗产点列入联合国教科文组织世界遗产名录的大雁塔——它堪称盛唐长安留给今天最纯正的剪影。大雁塔始建于公元六五二年，起因正是玄奘法师那段后来化作《西游记》灵感的真实西行取经壮举。历尽千辛万苦从印度带回数百部梵文贝叶经、佛像与舍利后，玄奘深恐木结构殿堂不防火防潮，便上表唐高宗，请求仿照西域样式修建一座坚固的砖石高塔妥善珍藏经典。历经唐代多次重修定型后，如今我们看到的是一座高约六十四点五米、七层逐级收分的方形仿木楼阁式砖塔。仔细端详塔壁，没有繁复浮夸的堆砌装饰，工匠仅用青砖细腻砌出立柱、阑额与简洁出檐，端庄敦厚，满是“大唐气象”的自信从容。再分享一个有趣的现代文保小秘密：其实大雁塔也是中国的“东方比萨斜塔”，历史上因地下水开采等地质变化曾发生过肉眼微察的缓缓倾斜。好在当代文物保护与水利专家通过精密监测和科学回灌补水，已经牢牢稳住了这座一千三百七十多岁高龄的丝路灯塔。",
+      "insider_fact_or_story_en": "Pause by the pagoda's ground-floor arched stone doorways — their dark stone lintels preserve genuine Tang Dynasty line engravings depicting Buddha preaching beneath an authentic Tang timber temple hall, giving architectural historians one of our rarest visual blueprints of lost Tang palaces!",
+      "family_kid_hook_en": "Count the seven stacked brick levels from bottom to top — this giant tower is actually a 1,370-year-old fireproof backpack built by the real monk who inspired the Monkey King's 'Journey to the West' to keep his precious Indian books safe!",
+      "photo_spot_tip_en": "Step slightly off-center toward the corner of the courtyard and include dark pine branches in the upper corner to frame all seven warm brick stories against a blue or sunset sky.",
+      "applicability": {
+        "who": "All visitors inside Da Ci'en Temple grounds",
+        "when": "Centerpiece stop inside Da Ci'en Temple",
+        "conditions": [
+          "Ground-floor exterior stone lintels and courtyard views are included with Da Ci'en Temple admission; climbing inside requires a separate pagoda ticket"
+        ],
+        "limitations": [
+          "Do not touch the fragile Tang engraved stone lintels or inscribed steles around the base"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1442/",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1442/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage inscription (2014) for Silk Roads: the Routes Network of Chang'an-Tianshan Corridor, including the Giant Wild Goose Pagoda in Xi'an."
+        },
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide covering Drum Tower, Great Mosque of Xi'an, Giant Wild Goose Pagoda, and cultural landmarks."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an documenting Tang Dynasty Chang'an cosmopolitan Silk Road communities, Buddhist scholarship, and Ming landmarks."
+        },
+        {
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+          "publisher": "Xi'an Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Xi'an scenic spots directory listing historic districts, Da Ci'en Temple / Giant Wild Goose Pagoda, and municipal sites."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.muslim_quarter_dayanta.07_sanzang_courtyard_yanta_timing",
+      "waypoint_id": "wp_xa_ms_07",
+      "tour_id": "tour_xa_muslim_quarter_dayanta",
+      "domain": "audio_guides",
+      "subtopic": "muslim_quarter_dayanta",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 7,
+      "place_id": null,
+      "candidate_place_id": "pl_xa_dayanta",
+      "title_zh": "玄奘三藏院与“雁塔题名”盛唐科举记忆",
+      "title_en": "Xuanzang Sanzang Courtyard & Tang Imperial Exam Fame",
+      "summary_zh": "绕至塔后静谧的玄奘三藏院，缅怀译经宗师功绩并了解唐太宗亲撰《大唐三藏圣教序》碑刻，同时重温白居易等唐代新科进士登塔题字的“雁塔题名”风雅旧事。",
+      "summary_en": "Step behind the pagoda into the tranquil Xuanzang Sanzang Courtyard to appreciate Emperor Taizong's famed Shengjiaoxu preface and relive Yanta Timing—the Tang Dynasty tradition of newly minted imperial exam scholars carving their names on the pagoda walls.",
+      "coordinates": null,
+      "trigger_radius_m": 30,
+      "estimated_listen_sec": 105,
+      "walking_cue_zh": "绕过塔身向北走进幽静雅致的玄奘三藏院，同时留意大雁塔底层碑龛旁的《大唐三藏圣教序》刻石故事，静享喧闹之外的一隅书香。",
+      "walking_cue_en": "Circle around the north side of the pagoda into the quieter Xuanzang Sanzang Courtyard, soaking in the peaceful garden setting dedicated to Xuanzang's translation workshop and Tang literary glory.",
+      "script_en": "Walk past the bustle around the pagoda's front steps into the serene courtyard tucked directly behind it: the Xuanzang Sanzang Courtyard. Here, the pace softens into pure scholarly awe. Remember, bringing scriptures back from India was only half of Xuanzang's miracle. Inside Da Ci'en Temple's imperial translation academy, he led teams of brilliant linguists and monks for nearly two relentless decades, rendering vast Sanskrit philosophical treatises into crystal-clear classical Chinese that shaped Buddhism across China, Korea, Japan, and Vietnam. So deeply did Emperor Taizong admire Xuanzang's intellect that the emperor personally composed a glowing literary tribute — the Shengjiaoxu, or 'Preface to the Sacred Teachings' — which master calligrapher Chu Suiliang brushed onto stone steles enshrined right here at the pagoda's southern base. Calligraphy lovers still travel across the globe to study those crisp, dancing strokes! Now picture this courtyard erupting in joyful ink-stained celebration every spring during the Tang Dynasty. Whenever ambitious young scholars passed the notoriously brutal jinshi imperial civil-service exams in Chang'an, they threw banquets by Qujiang Pool and then raced right here to celebrate with a beloved ritual called Yanta Timing — literally 'Inscribing Names on the Wild Goose Pagoda.' Armed with brush and ink, fresh graduates signed their names proudly beneath the pagoda eaves — none more memorably than the young poet Bai Juyi, who beamed in a famous verse that beneath Ci'en Pagoda's inscribed names, he stood as the youngest among seventeen newly crowned scholars. Think of it as the original Tang Dynasty graduation wall of fame!",
+      "script_zh": "绕过塔前热闹的人群，向北走进塔后那片幽雅清静的院落——玄奘三藏院，空气里仿佛还飘荡着千年前的墨香。人们常把焦点放在西行路上的九九八十一难，其实把经卷背回长安，才只完成了一半奇迹。在此后近二十年里，玄奘就在大慈恩寺主持皇家译场，带领顶尖高僧与学者日夜伏案，将浩如烟海的梵文典籍译成精准典雅的汉语佛经，深远滋养了整个东亚文明。唐太宗对玄奘的学识敬佩至极，亲笔挥毫写下著名的《大唐三藏圣教序》，并由初唐书法大家褚遂良精工书丹刻碑，至今矗立在大雁塔南门两侧的碑龛之中，成了无数书法爱好者心心念念的楷书圣典。再把思绪拉回到盛唐某个春风得意的清晨吧！每当长安城放榜，熬过残酷科举、高中进士的寒门才俊们，总会先去曲江宴饮赋诗，随后兴冲冲赶到大慈恩寺，兴起一场风靡大唐的潮流仪式——“雁塔题名”：挥毫把自己的名字与同科进士郑重题写在塔壁之上。年轻的诗坛新星白居易金榜题名后，就曾满怀豪情写下千古名句：“慈恩塔下题名处，十七人中最少年！”站在今日安静的院落里，仿佛还能听见千年前少年意气风发的朗朗笑声。",
+      "insider_fact_or_story_en": "Two original early-Tang steles stand preserved inside sheltered niches at the pagoda's southern base: Emperor Taizong's 'Shengjiaoxu' preface on the east side and Crown Prince Li Zhi's companion postscript on the west — both penned by master calligrapher Chu Suiliang.",
+      "family_kid_hook_en": "Imagine acing the hardest test in the entire country and getting official permission to sign your name right onto a famous 1,300-year-old skyscraper — that's what Tang Dynasty graduates did right here at the Giant Wild Goose Pagoda!",
+      "photo_spot_tip_en": "From the tranquil northern courtyard looking south, frame the back silhouette of the Giant Wild Goose Pagoda rising over tiled temple eaves and flowering courtyard trees with far fewer crowds.",
+      "applicability": {
+        "who": "Culture, literature, and calligraphy enthusiasts touring Da Ci'en Temple",
+        "when": "Final inner stop inside Da Ci'en Temple before exiting to South Plaza",
+        "conditions": [
+          "Included inside Da Ci'en Temple grounds; quieter than the front pagoda plaza"
+        ],
+        "limitations": [
+          "Protected stone steles at the pagoda's southern niches are viewed through protective glass; photography may reflect glare"
+        ]
+      },
+      "official_sources": [
+        "https://whc.unesco.org/en/list/1442/",
+        "https://en.xa.gov.cn/ThisisXian/History/1.html",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://whc.unesco.org/en/list/1442/",
+          "publisher": "UNESCO World Heritage Centre",
+          "tier": "S1",
+          "excerpt": "UNESCO World Heritage inscription (2014) for Silk Roads: the Routes Network of Chang'an-Tianshan Corridor, including the Giant Wild Goose Pagoda in Xi'an."
+        },
+        {
+          "url": "https://en.xa.gov.cn/ThisisXian/History/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official history of Xi'an documenting Tang Dynasty Chang'an cosmopolitan Silk Road communities, Buddhist scholarship, and Ming landmarks."
+        },
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide covering Drum Tower, Great Mosque of Xi'an, Giant Wild Goose Pagoda, and cultural landmarks."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    },
+    {
+      "id": "audio_guides.xian.muslim_quarter_dayanta.08_south_plaza_grand_tang_mall",
+      "waypoint_id": "wp_xa_ms_08",
+      "tour_id": "tour_xa_muslim_quarter_dayanta",
+      "domain": "audio_guides",
+      "subtopic": "muslim_quarter_dayanta",
+      "city": "xian",
+      "cities": [
+        "xian"
+      ],
+      "order": 8,
+      "place_id": "pl_xa_datang_buyecheng",
+      "candidate_place_id": null,
+      "title_zh": "大雁塔南广场与大唐不夜城盛唐夜色",
+      "title_en": "South Plaza & Grand Tang All Day Mall — Chang'an Reimagined",
+      "summary_zh": "步出寺门驻足南广场玄奘铜像前，随后步入流光溢彩的大唐不夜城步行街，在宏大南北礼制中轴与诗词灯火中，感受现代西安对盛唐与丝路气度的深情致敬。",
+      "summary_en": "Exit Da Ci'en Temple to Monk Xuanzang's bronze statue on South Plaza and stroll down Grand Tang All Day Mall (Datang Buyecheng), experiencing how modern Xi'an celebrates Tang ceremonial symmetry, lantern-lit poetry avenues, and living Silk Road pride.",
+      "coordinates": null,
+      "trigger_radius_m": 55,
+      "estimated_listen_sec": 107,
+      "walking_cue_zh": "离开大慈恩寺山门步入开阔的大雁塔南广场，先向玄奘法师铜像致意，随后沿着宽阔笔直的步行大道向南漫步进入大唐不夜城，迎接华灯初上的盛唐夜色。",
+      "walking_cue_en": "Exit Da Ci'en Temple onto broad Dayanta South Plaza, pause before the towering bronze statue of Monk Xuanzang gazing southward, and stroll down the illuminated pedestrian boulevard of Grand Tang All Day Mall.",
+      "script_en": "Step back outside Da Ci'en Temple's crimson gates onto wide Dayanta South Plaza, and look up at that calm, resolute bronze figure welcoming you from his stone pedestal. That is Monk Xuanzang himself — travel staff in hand, prayer beads poised, robes sweeping gently as if stepping off the Silk Road dust straight into the evening breeze, gazing proudly down the grand boulevard ahead. Turn southward now and walk into Datang Buyecheng — the Grand Tang All Day Mall, literally 'the Tang City That Never Sleeps.' Especially as twilight deepens into cobalt blue and thousands of warm amber lanterns flicker to life, you can feel modern Xi'an dreaming aloud in full Tang Dynasty technicolor. Look past the lively street performers, travelers gliding by in flowing Tang-style hanfu silk robes, and glowing poetic verses hanging like constellations in the trees — notice the urban geometry underneath it all. This sweeping north-south ceremonial promenade consciously echoes the monumental axial grandeur of ancient Chang'an, China's greatest grid-planned Silk Road capital. Monumental sculptural groups along the spine celebrate Tang calligraphers, astronomers, poets like Li Bai and Du Fu, and cosmopolitan Silk Road envoys bringing distant nations together in song and commerce. What a journey you have walked today: from the Ming Drum Tower and thousand-year-old Hui spice alleys, through a Chinese-garden mosque oriented toward Mecca, beneath Xuanzang's UNESCO brick pagoda, all the way into tonight's radiant tribute to Chang'an. Slip your headphones away, grab a cup of warm tea or local snack, and enjoy your evening in the eternal capital!",
+      "script_zh": "走出大慈恩寺朱红山门，迎面便是开阔朗润的大雁塔南广场。抬头向石座上那尊沉静坚毅的铜像致个意吧——那就是手持锡杖、风尘仆仆却目光炯炯的玄奘法师，仿佛刚从万里丝路风沙中归来，正含笑守望眼前这条流光溢彩的盛世通途。顺着法师目光向南漫步，你就正式踏进了大名鼎鼎的“大唐不夜城”。尤其是暮色四合、华灯初上的那一刻，整条宽阔步行街瞬间被暖金色的飞檐灯海点亮，树梢垂满如星河般摇曳的唐诗灯牌，身着飘逸唐风汉服的游人擦肩而过，整座现代西安仿佛在一瞬间梦回长安。热闹之余，不妨留意脚下宏伟笔直的南北中轴线：它并非随意铺设的商业街，而是在空间格局上深情致敬了古代长安严整大气的礼制中轴。沿街一座座主题群雕，串联起李白、杜甫的诗酒风流、初唐书画的飞扬神采，以及丝绸之路上万邦来朝的开放气度。回望今天这一路吧：从明代鼓楼与千年回坊烟火出发，穿过坐东朝西的中式清真古寺，乘地铁南下仰望玄奘护经的大雁塔，最终汇入今夜不眠的盛唐光影。现在，可以摘下耳机，慢慢汇入眼前这片温柔的灯火人海，祝你在十三朝古都度过最难忘的夜晚！",
+      "insider_fact_or_story_en": "Grand Tang All Day Mall's monumental north-south axis deliberately frames the Giant Wild Goose Pagoda behind Xuanzang's statue — look back over your shoulder halfway down the boulevard for one of the most dramatic historic-meets-modern vistas in China.",
+      "family_kid_hook_en": "Walk underneath the glowing poetry trees at twilight and turn around halfway down the plaza — can you still see the illuminated Giant Wild Goose Pagoda watching over the bronze monk like a giant golden lantern?",
+      "photo_spot_tip_en": "Right at blue hour (20-30 minutes after sunset), stand slightly south of Xuanzang's bronze statue and look back north so the glowing statue silhouette lines up cleanly in front of the floodlit Giant Wild Goose Pagoda.",
+      "applicability": {
+        "who": "All visitors finishing the Muslim Quarter & Giant Wild Goose Pagoda tour",
+        "when": "Dusk through late evening (open-air pedestrian district; evening illuminations and free street vignettes are the highlight)",
+        "conditions": [
+          "Free open-air pedestrian boulevard; follow on-site crowd-flow guidance during busy evenings and holidays"
+        ],
+        "limitations": [
+          "Outdoor performance schedules and crowd-control lanes vary daily by season and weather; no paid show tickets are included"
+        ]
+      },
+      "official_sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2090369656621707266.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://en.xa.gov.cn/CultureTravel/Attractions/1.html"
+      ],
+      "sources": [
+        {
+          "url": "https://qjxq.xa.gov.cn/xwzx/xwdt/2090369656621707266.html",
+          "publisher": "Xi'an Qujiang New District Administrative Committee",
+          "tier": "S1",
+          "excerpt": "Official Qujiang district overview of Grand Tang All Day Mall (Datang Buyecheng) pedestrian cultural axis south of Giant Wild Goose Pagoda."
+        },
+        {
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+          "publisher": "Xi'an Municipal Bureau of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Official Xi'an scenic spots directory listing historic districts, Da Ci'en Temple / Giant Wild Goose Pagoda, and municipal sites."
+        },
+        {
+          "url": "https://en.xa.gov.cn/CultureTravel/Attractions/1.html",
+          "publisher": "Xi'an Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official English attractions guide covering Drum Tower, Great Mosque of Xi'an, Giant Wild Goose Pagoda, and cultural landmarks."
+        }
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "update_cadence": "semiannual",
+      "partner_links": false,
+      "official_only": false,
+      "ticket_included": false,
+      "checked_on": "2026-12-30",
+      "expires_on": "2027-06-30"
+    }
+  ]
+}

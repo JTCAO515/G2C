@@ -693,4 +693,174 @@ private final class MockAudioGuideLocationController: LioAudioGuideLocationContr
         #expect(engine.playbackState == .idle)
         #expect(!engine.isGeofenceArmed)
     }
+
+    // MARK: - 5. #KB33 Curated Museum-Grade Corpus (11 Routes · 90 Waypoints · 41 CC0 WGS-84 Anchors)
+
+    @Test func kb33DeepToursLoadAll11Routes90WaypointsAndMatchKnowledgeCorpusSHA256() throws {
+        let tours = LioAudioGuideData.deepTours
+        #expect(tours.count == 11)
+        #expect(LioAudioGuideData.deepTours(for: .beijing).count == 5)
+        #expect(LioAudioGuideData.deepTours(for: .shanghai).count == 3)
+        #expect(LioAudioGuideData.deepTours(for: .xian).count == 3)
+
+        let totalWaypoints = tours.reduce(0) { $0 + $1.waypoints.count }
+        #expect(totalWaypoints == 90)
+        #expect(LioAudioGuideData.deepTours(for: .beijing).reduce(0) { $0 + $1.waypoints.count } == 40)
+        #expect(LioAudioGuideData.deepTours(for: .shanghai).reduce(0) { $0 + $1.waypoints.count } == 25)
+        #expect(LioAudioGuideData.deepTours(for: .xian).reduce(0) { $0 + $1.waypoints.count } == 25)
+
+        let bridgedPacks = LioAudioGuideData.deepTourPacks
+        #expect(bridgedPacks.count == 11)
+        #expect(LioAudioGuideData.allPacks.count == 17)
+        #expect(LioAudioGuideData.allDeepTourGeofencedStops.count == 41)
+
+        // Exact corpus_sha256 parity with knowledge/audio-guides/index.v1.json.
+        let indexURL = Self.repoRoot.appendingPathComponent("knowledge/audio-guides/index.v1.json")
+        let indexDoc = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: indexURL)) as? [String: Any])
+        let expectedSHA = try #require(indexDoc["corpus_sha256"] as? String)
+        #expect(LioAudioGuideData.deepTourCorpusSHA256 == expectedSHA)
+
+        // All new 8-language UI copy bundles & enum labels have ZERO English fallback.
+        let nonEN: [LioLanguage] = [.chinese, .french, .japanese, .russian, .spanish, .korean, .german]
+        let kb33UIBundles: [(String, LioAudioGuideCopy)] = [
+            ("flagshipSectionLabel", LioAudioGuideData.flagshipSectionLabel),
+            ("deepToursSectionLabel", LioAudioGuideData.deepToursSectionLabel),
+            ("bilingualScriptFallbackNotice", LioAudioGuideData.bilingualScriptFallbackNotice),
+            ("officialOnlyVenueBadge", LioAudioGuideData.officialOnlyVenueBadge),
+            ("manualTapToPlayLabel", LioAudioGuideData.manualTapToPlayLabel),
+            ("walkingCueHeading", LioAudioGuideData.walkingCueHeading),
+            ("insiderStoryHeading", LioAudioGuideData.insiderStoryHeading),
+            ("familyHookHeading", LioAudioGuideData.familyHookHeading),
+            ("photoTipHeading", LioAudioGuideData.photoTipHeading),
+        ]
+        for (label, copy) in kb33UIBundles {
+            let en = copy.text(.english)
+            #expect(!en.isEmpty, "\(label) EN empty")
+            for lang in nonEN {
+                let localized = copy.text(lang)
+                #expect(!localized.isEmpty, "\(label) empty for \(lang.wireCode)")
+                #expect(localized != en, "\(label) fell back to EN for \(lang.wireCode)")
+            }
+        }
+        for mode in LioAudioGuideTourMobilityMode.allCases {
+            let en = mode.label(.english)
+            for lang in nonEN {
+                #expect(mode.label(lang) != en, "mobility \(mode) fell back to EN for \(lang.wireCode)")
+            }
+        }
+        for difficulty in LioAudioGuideTourDifficulty.allCases {
+            let en = difficulty.label(.english)
+            for lang in nonEN {
+                #expect(difficulty.label(lang) != en, "difficulty \(difficulty) fell back to EN for \(lang.wireCode)")
+            }
+        }
+
+        // Strict ADR-0018 & official-only enforcement across all 11 tours and 90 waypoints.
+        let officialOnlyTourIDs = Set(tours.filter(\.officialOnlyVenue).map(\.id))
+        #expect(officialOnlyTourIDs == [
+            "tour_bj_forbidden_city",
+            "tour_bj_national_museum",
+            "tour_xa_terracotta_warriors",
+        ])
+        for tour in tours {
+            #expect(LioAudioGuideCompliance.isTourPackCompliant(tour), "Tour failed ADR-0018: \(tour.id)")
+            #expect(!tour.partnerLinks)
+            #expect(!tour.ticketIncluded)
+            let bridged = try #require(LioAudioGuideData.deepTourPack(id: tour.id))
+            #expect(LioAudioGuideCompliance.isPackCompliant(bridged))
+            #expect(bridged.kind == .deepTour)
+            #expect(bridged.stops.first?.isPreview == true)
+        }
+    }
+
+    @MainActor
+    @Test func kb33DeepToursEngineVoiceSelectionGeofenceAndFailClosedComplianceWork() throws {
+        let speechDriver = MockAudioGuideSpeechDriver()
+        let engine = LioAudioGuideEngine(
+            entitlement: LioAudioGuideEntitlementGate(isAudioGuideUnlocked: false),
+            speechDriver: speechDriver,
+            cooldownSeconds: 180
+        )
+
+        #expect(engine.catalogMode == .flagship)
+        #expect(engine.deepTourPacks.count == 11)
+
+        // Switch to deepTours mode -> Beijing exposes 5 curated routes starting with Forbidden City (10 stops).
+        engine.selectCatalogMode(.deepTours)
+        #expect(engine.catalogMode == .deepTours)
+        #expect(engine.cityPacks.count == 5)
+        #expect(engine.activePack.id == "tour_bj_forbidden_city")
+        #expect(engine.activePack.stops.count == 10)
+        #expect(engine.activeStop.id == "wp_bj_fc_01")
+
+        // Bilingual voice selection: German UI speaks English master with en-US voice; Chinese UI speaks zh-CN voice.
+        #expect(engine.playCurrent(language: .german))
+        #expect(speechDriver.spokenCalls.last?.voiceIdentifier == "en-US")
+        engine.updateLanguage(.chinese)
+        #expect(speechDriver.spokenCalls.last?.voiceIdentifier == "zh-CN")
+        engine.stop()
+
+        // Indoor sub-hall waypoint wp_bj_fc_07 has nil coordinates -> geofenceEnabled == false.
+        let fcTour = try #require(LioAudioGuideData.deepTours.first { $0.id == "tour_bj_forbidden_city" })
+        let wp01 = try #require(fcTour.waypoints.first { $0.id == "wp_bj_fc_01" })
+        let wp02 = try #require(fcTour.waypoints.first { $0.id == "wp_bj_fc_02" })
+        let wp07 = try #require(fcTour.waypoints.first { $0.id == "wp_bj_fc_07" })
+        #expect(wp07.coordinates == nil)
+        #expect(!wp07.geofenceEnabled)
+        let coord01 = try #require(wp01.coordinates)
+        let coord02 = try #require(wp02.coordinates)
+
+        // WGS-84 Wikidata Q1140102 auto-triggers Meridian Gate preview stop in deepTours mode!
+        let trigger1 = engine.processLocationSample(
+            latitude: coord01.lat,
+            longitude: coord01.lng,
+            coordinateSystem: .wgs84,
+            horizontalAccuracyMeters: 8,
+            language: .french,
+            now: 500
+        )
+        #expect(trigger1.status == .triggered)
+        #expect(trigger1.stopID == "wp_bj_fc_01")
+        #expect(speechDriver.spokenCalls.last?.voiceIdentifier == "en-US")
+
+        // Chapter 2 (wp_bj_fc_02) is locked until entitlement is active, then triggers in place on unlock!
+        let locked2 = engine.processLocationSample(
+            latitude: coord02.lat,
+            longitude: coord02.lng,
+            coordinateSystem: .wgs84,
+            horizontalAccuracyMeters: 8,
+            language: .english,
+            now: 540
+        )
+        #expect(locked2.status == .lockedPreviewOnly)
+        #expect(locked2.stopID == "wp_bj_fc_02")
+
+        engine.setAudioGuideUnlocked(true)
+        let unlocked2 = engine.processLocationSample(
+            latitude: coord02.lat,
+            longitude: coord02.lng,
+            coordinateSystem: .wgs84,
+            horizontalAccuracyMeters: 8,
+            language: .english,
+            now: 545
+        )
+        #expect(unlocked2.status == .triggered)
+        #expect(unlocked2.stopID == "wp_bj_fc_02")
+
+        // Fail-closed compliance check rejects ODbL coordinate license & unverified OTA source host.
+        let badCoord = LioAudioGuideTourCoordinate(
+            lat: 39.9125,
+            lng: 116.391111,
+            crs: "WGS-84",
+            license: "ODbL-1.0",
+            source: "osm:node/12345"
+        )
+        #expect(!badCoord.isVerifiedCC0WGS84)
+        let otaURL = try #require(URL(string: "https://www.klook.com/activity/palace-museum"))
+        #expect(!LioAudioGuideCompliance.isOfficialSourceURLCompliant(otaURL))
+        let wikiURL = try #require(URL(string: "https://en.wikipedia.org/wiki/Forbidden_City"))
+        #expect(!LioAudioGuideCompliance.isOfficialSourceURLCompliant(wikiURL))
+
+        engine.tearDownLiveResources()
+    }
 }

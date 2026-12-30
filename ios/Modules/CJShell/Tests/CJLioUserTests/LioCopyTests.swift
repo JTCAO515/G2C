@@ -172,6 +172,12 @@ struct LioCopyTests {
             let text = try String(contentsOf: file, encoding: .utf8)
             if file.pathExtension == "json" {
                 let object = try JSONSerialization.jsonObject(with: Data(text.utf8))
+                if file.lastPathComponent == Self.audioGuideToursFile {
+                    let strictBackend = try NSRegularExpression(pattern: Self.audioGuideToursBanned, options: [.caseInsensitive])
+                    return resourceStrings(object).filter { value in
+                        strictBackend.firstMatch(in: value, range: NSRange(value.startIndex..., in: value)) != nil
+                    }.map { "\(file.lastPathComponent): \($0)" }
+                }
                 let strings = file.lastPathComponent.hasPrefix("LioMetroMap.") ? metroMapStrings(object) : resourceStrings(object)
                 return strings.filter { value in
                     let todoCleared = file.lastPathComponent == Self.todoContentFile ? withoutTodoContentPhrases(value) : value
@@ -245,5 +251,26 @@ struct LioCopyTests {
             #expect(flagged(phrase + "查询结果"), "\(phrase)")
         }
         #expect(strings.filter { flagged($0) }.isEmpty)
+    }
+
+    /// `#KB33` curated museum audio scripts (`LioAudioGuideTours.v1.json`) contain authentic historical prose
+    /// (e.g. `原汇丰银行大楼`, `原貌重建`, `原本`, `run straight`), so single-char `原`, `核实`, and the English
+    /// verb `run` are excluded ONLY for this museum corpus while every genuine backend/technical term remains banned.
+    private static let audioGuideToursFile = "LioAudioGuideTours.v1.json"
+    private static let audioGuideToursBanned = #"原操作|运行|投递|上下文|回执|候选|版本号|对账|读取|查询|确认结果|待\s*#\d+|(?<![A-Za-z])(?:needs|unknown|scope|receipt|delivery|context|candidate|query|reconcil(?:e|iation)|backend|payload|idempotenc(?:y|e)|(?:version|request)\s+(?:number|id)|original\s+(?:request|action|operation)|(?:check|read|verify)\s+(?:the\s+)?result|pending\s+#\d+)(?![A-Za-z])"#
+
+    @Test func audioGuideToursStillCatchesBackendTerms() throws {
+        let strictBackend = try NSRegularExpression(pattern: Self.audioGuideToursBanned, options: [.caseInsensitive])
+        func flagged(_ text: String) -> Bool {
+            strictBackend.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) != nil
+        }
+        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser/Resources/" + Self.audioGuideToursFile)
+        let strings = resourceStrings(try JSONSerialization.jsonObject(with: Data(contentsOf: file)))
+        #expect(!strings.isEmpty)
+        #expect(strings.filter(flagged).isEmpty)
+        for leak in ["查看原操作", "查询结果", "待 #225", "backend", "payload", "idempotency", "request id", "original action"] {
+            #expect(flagged(leak), "Expected strict audio guide regex to catch \(leak)")
+        }
     }
 }

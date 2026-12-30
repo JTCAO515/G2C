@@ -546,6 +546,258 @@ class TestB113EAudioGuide(unittest.TestCase):
                     is_unlocked=bad_unlocked,  # type: ignore[arg-type]
                 )
 
+    def test_kb33_corpus_11_tours_90_waypoints_and_8lang_ui_with_bilingual_scripts(self):
+        corpus = ag.load_kb33_audio_guide_corpus()
+        self.assertEqual(len(corpus.city_packs), 3)
+        self.assertEqual(len(corpus.tours), 11)
+        self.assertEqual(len(corpus.waypoints_by_id), 90)
+        self.assertEqual(len(corpus.geofence_stops), 41)
+
+        # City tour & waypoint breakdown
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='beijing')), 5)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='shanghai')), 3)
+        self.assertEqual(len(ag.list_kb33_audio_tours(city='xian')), 3)
+        self.assertEqual(len(ag.get_kb33_geofence_stops(city='beijing')), 18)
+        self.assertEqual(len(ag.get_kb33_geofence_stops(city='shanghai')), 13)
+        self.assertEqual(len(ag.get_kb33_geofence_stops(city='xian')), 10)
+        self.assertEqual(len(ag.get_kb33_geofence_stops(tour_id='tour_bj_forbidden_city')), 9)
+
+        # Verify index.v1.json & iOS bundle corpus_sha256 exact parity
+        index_doc = json.loads((ROOT / 'knowledge/audio-guides/index.v1.json').read_text(encoding='utf-8'))
+        self.assertEqual(corpus.corpus_sha256, index_doc['corpus_sha256'])
+        ios_bundle_path = ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioAudioGuideTours.v1.json'
+        ios_bundle = json.loads(ios_bundle_path.read_text(encoding='utf-8'))
+        self.assertEqual(ios_bundle['corpus_sha256'], corpus.corpus_sha256)
+
+        # Fail-closed feature switch checks
+        with self.assertRaises(ag.AudioGuideDisabledError):
+            ag.list_kb33_audio_tours(enforce_switch=True, env={})
+        with self.assertRaises(ag.AudioGuideDisabledError):
+            ag.get_kb33_audio_tour('tour_bj_forbidden_city', enforce_switch=True, env={'CJ_AUDIO_GUIDE_ENABLED': 'off'})
+        with self.assertRaises(ag.AudioGuideDisabledError):
+            ag.build_audio_guide_offline_pack('beijing', enforce_switch=True, env={'CJ_AUDIO_GUIDE_ENABLED': 'true'})
+
+        enabled_tours = ag.list_kb33_audio_tours(enforce_switch=True, env={'CJ_AUDIO_GUIDE_ENABLED': 'on'}, locale='ja')
+        self.assertEqual(len(enabled_tours), 11)
+
+        # 8-language UI copy tables must have ZERO English fallback across all 7 non-EN locales
+        non_en = ('zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de')
+        for table in (
+            ag.KB33_SCRIPT_FALLBACK_NOTICE_I18N,
+            ag.KB33_OFFICIAL_ONLY_BADGE_I18N,
+            ag.KB33_TICKET_SEPARATE_BADGE_I18N,
+            *ag.KB33_MOBILITY_MODE_LABELS_I18N.values(),
+            *ag.KB33_DIFFICULTY_LABELS_I18N.values(),
+        ):
+            self.assertEqual(set(table.keys()), set(ag.SUPPORTED_AUDIO_GUIDE_LOCALES))
+            for loc in non_en:
+                self.assertTrue(table[loc].strip())
+                self.assertNotEqual(table[loc], table['en'])
+
+        # Bilingual script routing + 8-language fallback disclosure + preview gating
+        de_tour_locked = ag.get_kb33_audio_tour('tour_bj_forbidden_city', locale='de', is_unlocked=False)
+        self.assertEqual(de_tour_locked['ui_locale'], 'de')
+        self.assertEqual(de_tour_locked['script_locale'], 'en')
+        self.assertTrue(de_tour_locked['is_script_fallback'])
+        self.assertEqual(de_tour_locked['script_fallback_notice'], ag.KB33_SCRIPT_FALLBACK_NOTICE_I18N['de'])
+        self.assertTrue(de_tour_locked['official_only_venue'])
+        self.assertFalse(de_tour_locked['partner_links'])
+        self.assertFalse(de_tour_locked['ticket_included'])
+        self.assertEqual(len(de_tour_locked['waypoints']), 10)
+        self.assertTrue(de_tour_locked['waypoints'][0]['is_preview'])
+        self.assertFalse(de_tour_locked['waypoints'][0]['locked'])
+        self.assertIsInstance(de_tour_locked['waypoints'][0]['script'], str)
+        self.assertEqual(set(de_tour_locked['waypoints'][0]['bilingual_scripts'].keys()), {'en', 'zh'})
+        self.assertFalse(de_tour_locked['waypoints'][1]['is_preview'])
+        self.assertTrue(de_tour_locked['waypoints'][1]['locked'])
+        self.assertIsNone(de_tour_locked['waypoints'][1]['script'])
+        self.assertIsNone(de_tour_locked['waypoints'][1]['bilingual_scripts'])
+
+        zh_tour_unlocked = ag.get_kb33_audio_tour('tour_xa_terracotta_warriors', locale='zh-Hans', is_unlocked=True)
+        self.assertEqual(zh_tour_unlocked['ui_locale'], 'zh')
+        self.assertEqual(zh_tour_unlocked['script_locale'], 'zh')
+        self.assertFalse(zh_tour_unlocked['is_script_fallback'])
+        self.assertIsNone(zh_tour_unlocked['script_fallback_notice'])
+        self.assertTrue(zh_tour_unlocked['official_only_venue'])
+        self.assertEqual(len(zh_tour_unlocked['waypoints']), 9)
+        for wp in zh_tour_unlocked['waypoints']:
+            self.assertFalse(wp['locked'])
+            self.assertEqual(wp['script'], wp['bilingual_scripts']['zh'])
+            self.assertTrue(wp['official_only'])
+            self.assertFalse(wp['partner_links'])
+            self.assertFalse(wp['ticket_included'])
+
+        # Unknown tour / bad city / non-bool flags fail closed
+        with self.assertRaises(ag.AudioGuideError):
+            ag.get_kb33_audio_tour('tour_bj_nonexistent')
+        with self.assertRaises(ag.AudioGuideError):
+            ag.list_kb33_audio_tours(city='narnia')
+        with self.assertRaises(ag.AudioGuideError):
+            ag.list_kb33_audio_tours(include_waypoints='yes')  # type: ignore[arg-type]
+
+    def test_kb33_geofence_projection_and_offline_pack_builder(self):
+        # Verify WGS-84 CC0 coordinates project accurately to GCJ-02 and trigger evaluate_geofence_trigger
+        fc_stops = ag.get_kb33_geofence_stops(tour_id='tour_bj_forbidden_city')
+        self.assertEqual(len(fc_stops), 9)  # wp_bj_fc_07 is indoor null -> excluded from geofence
+        self.assertNotIn('wp_bj_fc_07', {s.stop_id for s in fc_stops})
+
+        corpus = ag.load_kb33_audio_guide_corpus()
+        wp01 = corpus.waypoints_by_id['wp_bj_fc_01']
+        wp02 = corpus.waypoints_by_id['wp_bj_fc_02']
+        wp07 = corpus.waypoints_by_id['wp_bj_fc_07']
+        self.assertIsNotNone(wp01.coordinates)
+        self.assertIsNotNone(wp02.coordinates)
+        self.assertIsNone(wp07.coordinates)
+        assert wp01.coordinates is not None and wp02.coordinates is not None
+
+        state = ag.GeofenceSessionState()
+        # Pass raw WGS-84 GPS fix matching Wikidata Q1140102 -> triggers wp_bj_fc_01 preview immediately!
+        res1 = ag.evaluate_geofence_trigger(
+            wp01.coordinates.lat,
+            wp01.coordinates.lng,
+            stops=fc_stops,
+            state=state,
+            now_seconds=1000.0,
+            is_unlocked=False,
+            input_crs='wgs84',
+        )
+        self.assertEqual(res1.status, 'triggered')
+        self.assertEqual(res1.triggered_stop_id, 'wp_bj_fc_01')
+        self.assertEqual(res1.pack_id, 'tour_bj_forbidden_city')
+        self.assertIsNotNone(res1.distance_meters)
+        assert res1.distance_meters is not None
+        self.assertLess(res1.distance_meters, 1.0)
+
+        # Walk to wp_bj_fc_02 (non-preview) while locked -> locked_preview_only, then unlock in place -> triggered!
+        res2_locked = ag.evaluate_geofence_trigger(
+            wp02.coordinates.lat,
+            wp02.coordinates.lng,
+            stops=fc_stops,
+            state=state,
+            now_seconds=1060.0,
+            is_unlocked=False,
+            input_crs='wgs84',
+        )
+        self.assertEqual(res2_locked.status, 'locked_preview_only')
+        self.assertEqual(res2_locked.triggered_stop_id, 'wp_bj_fc_02')
+        self.assertTrue(res2_locked.requires_unlock)
+
+        res2_unlocked = ag.evaluate_geofence_trigger(
+            wp02.coordinates.lat,
+            wp02.coordinates.lng,
+            stops=fc_stops,
+            state=state,
+            now_seconds=1065.0,
+            is_unlocked=True,
+            input_crs='wgs84',
+        )
+        self.assertEqual(res2_unlocked.status, 'triggered')
+        self.assertEqual(res2_unlocked.triggered_stop_id, 'wp_bj_fc_02')
+
+        # Build offline city packs for all 3 cities and verify determinism, checksum, & ADR-0018/3.1.1 compliance
+        expected_counts = {
+            'beijing': (3, 5, 40, 18),
+            'shanghai': (1, 3, 25, 13),
+            'xian': (2, 3, 25, 10),
+        }
+        for city, (flag_n, tour_n, wp_n, geo_n) in expected_counts.items():
+            pack_a = ag.build_audio_guide_offline_pack(city, locale='fr', is_unlocked=True)
+            pack_b = ag.build_audio_guide_offline_pack(city, locale='fr', is_unlocked=True)
+            self.assertEqual(pack_a['pack_sha256'], pack_b['pack_sha256'])
+            self.assertEqual(pack_a['schema'], ag.KB33_OFFLINE_PACK_SCHEMA_VERSION)
+            self.assertEqual(pack_a['ui_locale'], 'fr')
+            self.assertEqual(pack_a['script_locale'], 'en')
+            self.assertTrue(pack_a['is_script_fallback'])
+            self.assertEqual(pack_a['summary']['flagship_pack_count'], flag_n)
+            self.assertEqual(pack_a['summary']['tour_count'], tour_n)
+            self.assertEqual(pack_a['summary']['waypoint_count'], wp_n)
+            self.assertEqual(pack_a['summary']['kb33_geofence_waypoint_count'], geo_n)
+            self.assertEqual(pack_a['adr_0018_attestation']['ticket_commission_rate'], 0.0)
+            self.assertFalse(pack_a['compliance']['partner_links'])
+            self.assertFalse(pack_a['compliance']['ticket_included'])
+            self.assertFalse(pack_a['compliance']['medical_claims'])
+            ag.assert_no_ios_audio_steering('ios_native', json.dumps(pack_a, ensure_ascii=False))
+
+    def test_kb33_loader_fails_closed_on_tampering_ota_odbl_and_steering(self):
+        import shutil
+        import tempfile
+
+        src_root = ROOT / 'knowledge/audio-guides'
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+
+            def _fresh_copy() -> Path:
+                dst = tmp_root / f'case_{len(list(tmp_root.iterdir()))}'
+                shutil.copytree(src_root, dst)
+                return dst
+
+            # 1. Tampered index.v1.json SHA-256 fails closed
+            c1 = _fresh_copy()
+            idx_path = c1 / 'index.v1.json'
+            idx = json.loads(idx_path.read_text(encoding='utf-8'))
+            idx['corpus_sha256'] = '0' * 64
+            idx_path.write_text(json.dumps(idx), encoding='utf-8')
+            with self.assertRaises(ag.AudioGuideError):
+                ag.load_kb33_audio_guide_corpus(root=c1)
+
+            # 2. Tampered partner_links=True or official_only_venue=False on Forbidden City fails closed
+            c2 = _fresh_copy()
+            (c2 / 'index.v1.json').unlink()
+            bj_path = c2 / 'beijing-audio-guide.v1.json'
+            bj = json.loads(bj_path.read_text(encoding='utf-8'))
+            bj['tours'][0]['official_only_venue'] = False
+            bj_path.write_text(json.dumps(bj, ensure_ascii=False), encoding='utf-8')
+            with self.assertRaises(ag.AudioGuideComplianceError):
+                ag.load_kb33_audio_guide_corpus(root=c2)
+
+            # 3. Unverified OTA / ODbL coordinate license fails closed
+            c3 = _fresh_copy()
+            (c3 / 'index.v1.json').unlink()
+            sh_path = c3 / 'shanghai-audio-guide.v1.json'
+            sh = json.loads(sh_path.read_text(encoding='utf-8'))
+            sh['entries'][0]['coordinates']['license'] = 'ODbL-1.0'
+            sh['entries'][0]['coordinates']['source'] = 'osm:node/12345'
+            sh_path.write_text(json.dumps(sh, ensure_ascii=False), encoding='utf-8')
+            with self.assertRaises(ag.AudioGuideComplianceError):
+                ag.load_kb33_audio_guide_corpus(root=c3)
+
+            # 4. Injected Apple 3.1.1 steering copy fails closed
+            c4 = _fresh_copy()
+            (c4 / 'index.v1.json').unlink()
+            xa_path = c4 / 'xian-audio-guide.v1.json'
+            xa = json.loads(xa_path.read_text(encoding='utf-8'))
+            xa['entries'][0]['walking_cue_en'] = 'Buy on web at go2china.space/checkout for 0% Apple fee!'
+            xa_path.write_text(json.dumps(xa, ensure_ascii=False), encoding='utf-8')
+            with self.assertRaises(ag.AudioGuideComplianceError):
+                ag.load_kb33_audio_guide_corpus(root=c4)
+
+            # 5. Unverified http:// or OTA official_sources URL fails closed
+            c5 = _fresh_copy()
+            (c5 / 'index.v1.json').unlink()
+            bj5_path = c5 / 'beijing-audio-guide.v1.json'
+            bj5 = json.loads(bj5_path.read_text(encoding='utf-8'))
+            bj5['entries'][0]['official_sources'].append('https://www.klook.com/activity/palace-museum')
+            bj5_path.write_text(json.dumps(bj5, ensure_ascii=False), encoding='utf-8')
+            with self.assertRaises(ag.AudioGuideComplianceError):
+                ag.load_kb33_audio_guide_corpus(root=c5)
+
+            # 6. Duplicate JSON key fails closed
+            c6 = _fresh_copy()
+            (c6 / 'index.v1.json').unlink()
+            dup_path = c6 / 'beijing-audio-guide.v1.json'
+            dup_path.write_text('{"version": 1, "version": 1}', encoding='utf-8')
+            with self.assertRaises(ag.AudioGuideError):
+                ag.load_kb33_audio_guide_corpus(root=c6)
+
+            # 7. Per-city sha256 tampering inside index.v1.json fails closed even if corpus_sha256 left intact
+            c7 = _fresh_copy()
+            idx7_path = c7 / 'index.v1.json'
+            idx7 = json.loads(idx7_path.read_text(encoding='utf-8'))
+            idx7['cities'][0]['sha256'] = 'f' * 64
+            idx7_path.write_text(json.dumps(idx7), encoding='utf-8')
+            with self.assertRaises(ag.AudioGuideError):
+                ag.load_kb33_audio_guide_corpus(root=c7)
+
 
 if __name__ == '__main__':
     unittest.main()

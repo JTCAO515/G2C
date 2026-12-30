@@ -140,6 +140,110 @@ public struct LioAudioGuideEntitlementGate: LioAudioGuideEntitlementProviding, E
     }
 }
 
+/// Narration script language strategy for on-device offline speech synthesis.
+public enum LioAudioGuideNarrationLanguagePolicy: String, Codable, Hashable, Sendable {
+    /// Native 8-language scripts (`en/zh/fr/ja/ru/es/ko/de`), matching the active UI voice tag.
+    case allEightLanguages
+    /// Museum-grade bilingual master scripts (`en` + `zh`) with full 8-language UI chrome (`zh` -> `zh-CN`, others -> `en-US`).
+    case bilingualMasterEnZh
+}
+
+/// Catalog tier distinguishing 8-language flagship landmark packs from curated `#KB33` deep city routes.
+public enum LioAudioGuidePackKind: String, Codable, Hashable, Sendable {
+    case flagshipLandmark
+    case deepTour
+}
+
+/// Mobility mode metadata for curated `#KB33` deep city routes.
+public enum LioAudioGuideTourMobilityMode: String, Codable, CaseIterable, Hashable, Sendable {
+    case walking
+    case cycling
+    case walkingPlusMetro = "walking_plus_metro"
+
+    public func label(_ language: LioLanguage) -> String {
+        switch self {
+        case .walking:
+            language.pick(
+                en: "Walking Tour",
+                zh: "步行深度游",
+                fr: "Parcours à pied",
+                ja: "徒歩ツアー",
+                ru: "Пеший маршрут",
+                es: "Recorrido a pie",
+                ko: "도보 투어",
+                de: "Rundgang zu Fuß"
+            )
+        case .cycling:
+            language.pick(
+                en: "Heritage Cycling",
+                zh: "古城骑行线",
+                fr: "Circuit à vélo",
+                ja: "サイクリングコース",
+                ru: "Веломаршрут",
+                es: "Ruta en bicicleta",
+                ko: "자전거 투어",
+                de: "Radtour"
+            )
+        case .walkingPlusMetro:
+            language.pick(
+                en: "Walking + Metro",
+                zh: "步行 + 地铁衔接",
+                fr: "Marche + métro",
+                ja: "徒歩＋地下鉄",
+                ru: "Пешком + метро",
+                es: "A pie + metro",
+                ko: "도보 + 지하철",
+                de: "Zu Fuß + U-Bahn"
+            )
+        }
+    }
+}
+
+/// Difficulty metadata for curated `#KB33` deep city routes.
+public enum LioAudioGuideTourDifficulty: String, Codable, CaseIterable, Hashable, Sendable {
+    case easy
+    case moderate
+    case challenging
+
+    public func label(_ language: LioLanguage) -> String {
+        switch self {
+        case .easy:
+            language.pick(
+                en: "Easy Pace",
+                zh: "轻松漫步",
+                fr: "Facile",
+                ja: "ゆったり",
+                ru: "Лёгкий темп",
+                es: "Suave",
+                ko: "여유 코스",
+                de: "Leicht"
+            )
+        case .moderate:
+            language.pick(
+                en: "Moderate Walk",
+                zh: "适中步行",
+                fr: "Modéré",
+                ja: "標準ペース",
+                ru: "Средний темп",
+                es: "Moderado",
+                ko: "보통 난이도",
+                de: "Mittel"
+            )
+        case .challenging:
+            language.pick(
+                en: "Active Climb",
+                zh: "登高进阶",
+                fr: "Soutenu",
+                ja: "健脚向け",
+                ru: "Активный маршрут",
+                es: "Exigente",
+                ko: "활동 코스",
+                de: "Anspruchsvoll"
+            )
+        }
+    }
+}
+
 /// Single narrated chapter inside a landmark audio guide pack.
 public struct LioAudioGuideStop: Identifiable, Equatable, Hashable, Sendable {
     public let id: String
@@ -155,6 +259,13 @@ public struct LioAudioGuideStop: Identifiable, Equatable, Hashable, Sendable {
     public let title: LioAudioGuideCopy
     public let summary: LioAudioGuideCopy
     public let script: LioAudioGuideCopy
+    public let narrationLanguagePolicy: LioAudioGuideNarrationLanguagePolicy
+    public let walkingCue: LioAudioGuideCopy?
+    public let insiderStoryEN: String?
+    public let familyKidHookEN: String?
+    public let photoSpotTipEN: String?
+    public let officialSources: [URL]
+    public let coordinateProvenance: String?
 
     public init(
         id: String,
@@ -169,7 +280,14 @@ public struct LioAudioGuideStop: Identifiable, Equatable, Hashable, Sendable {
         durationSeconds: Int,
         title: LioAudioGuideCopy,
         summary: LioAudioGuideCopy,
-        script: LioAudioGuideCopy
+        script: LioAudioGuideCopy,
+        narrationLanguagePolicy: LioAudioGuideNarrationLanguagePolicy = .allEightLanguages,
+        walkingCue: LioAudioGuideCopy? = nil,
+        insiderStoryEN: String? = nil,
+        familyKidHookEN: String? = nil,
+        photoSpotTipEN: String? = nil,
+        officialSources: [URL] = [],
+        coordinateProvenance: String? = nil
     ) {
         self.id = id
         self.packID = packID
@@ -184,6 +302,13 @@ public struct LioAudioGuideStop: Identifiable, Equatable, Hashable, Sendable {
         self.title = title
         self.summary = summary
         self.script = script
+        self.narrationLanguagePolicy = narrationLanguagePolicy
+        self.walkingCue = walkingCue
+        self.insiderStoryEN = insiderStoryEN
+        self.familyKidHookEN = familyKidHookEN
+        self.photoSpotTipEN = photoSpotTipEN
+        self.officialSources = officialSources
+        self.coordinateProvenance = coordinateProvenance
     }
 
     /// Clamped exit hysteresis boundary aligned 1:1 with `LioAudioGuideGeofenceEvaluator`.
@@ -216,6 +341,14 @@ public struct LioAudioGuidePack: Identifiable, Equatable, Hashable, Sendable {
     public let officialChannelName: LioAudioGuideCopy
     public let officialBookingNote: LioAudioGuideCopy
     public let stops: [LioAudioGuideStop]
+    public let kind: LioAudioGuidePackKind
+    public let isOfficialOnlyVenue: Bool
+    public let mobilityMode: LioAudioGuideTourMobilityMode?
+    public let difficulty: LioAudioGuideTourDifficulty?
+    public let recommendedDurationMinutes: Int?
+    public let walkingDistanceKm: Double?
+    public let verifiedCoordinateCount: Int?
+    public let officialSources: [URL]
 
     public init(
         id: String,
@@ -231,7 +364,15 @@ public struct LioAudioGuidePack: Identifiable, Equatable, Hashable, Sendable {
         officialTicketURL: URL,
         officialChannelName: LioAudioGuideCopy,
         officialBookingNote: LioAudioGuideCopy,
-        stops: [LioAudioGuideStop]
+        stops: [LioAudioGuideStop],
+        kind: LioAudioGuidePackKind = .flagshipLandmark,
+        isOfficialOnlyVenue: Bool = true,
+        mobilityMode: LioAudioGuideTourMobilityMode? = nil,
+        difficulty: LioAudioGuideTourDifficulty? = nil,
+        recommendedDurationMinutes: Int? = nil,
+        walkingDistanceKm: Double? = nil,
+        verifiedCoordinateCount: Int? = nil,
+        officialSources: [URL] = []
     ) {
         self.id = id
         self.bookingRuleID = bookingRuleID
@@ -247,6 +388,14 @@ public struct LioAudioGuidePack: Identifiable, Equatable, Hashable, Sendable {
         self.officialChannelName = officialChannelName
         self.officialBookingNote = officialBookingNote
         self.stops = stops
+        self.kind = kind
+        self.isOfficialOnlyVenue = isOfficialOnlyVenue
+        self.mobilityMode = mobilityMode
+        self.difficulty = difficulty
+        self.recommendedDurationMinutes = recommendedDurationMinutes
+        self.walkingDistanceKm = walkingDistanceKm
+        self.verifiedCoordinateCount = verifiedCoordinateCount
+        self.officialSources = officialSources
     }
 
     public var totalDurationSeconds: Int {
@@ -377,6 +526,30 @@ public enum LioAudioGuideCompliance {
         "www.shanghaimuseum.cn",
         "www.bmy.com.cn",
         "www.sxhm.com",
+        "english.beijing.gov.cn",
+        "www.mutianyugreatwall.com",
+        "english.shanghai.gov.cn",
+        "www.yugarden.com.cn",
+        "www.meet-in-shanghai.net",
+        "en.xa.gov.cn",
+    ]
+
+    public static let verifiedOfficialSourceHosts: Set<String> = verifiedOfficialHosts.union([
+        "whc.unesco.org",
+        "www.dpm.org.cn",
+        "en.chnmuseum.cn",
+        "www.beijing.gov.cn",
+        "whlyj.beijing.gov.cn",
+        "whlyj.sh.gov.cn",
+        "wlj.xa.gov.cn",
+        "qjxq.xa.gov.cn",
+        "www.nature.com",
+    ])
+
+    public static let mandatoryOfficialOnlyTourIDs: Set<String> = [
+        "tour_bj_forbidden_city",
+        "tour_bj_national_museum",
+        "tour_xa_terracotta_warriors",
     ]
 
     public static let forbiddenSteeringTerms: [String] = [
@@ -495,6 +668,7 @@ public enum LioAudioGuideCompliance {
     }
 
     private static func decodeToFixedPoint(_ raw: String) -> String? {
+        guard raw.contains("%") || raw.contains("+") else { return raw }
         var current = raw
         for _ in 0..<maxDecodeRounds {
             let decoded = unquotePlusOnce(current)
@@ -512,12 +686,47 @@ public enum LioAudioGuideCompliance {
     private static func normalizedForms(_ raw: String) -> (base: String, folded: String, compact: String)? {
         let firstPass = stripCfAndCanonicalize(raw)
         guard let decoded = decodeToFixedPoint(firstPass) else { return nil }
-        let base = stripCfAndCanonicalize(decoded).lowercased()
+        let canonical = (decoded == firstPass) ? firstPass : stripCfAndCanonicalize(decoded)
+        let base = canonical.lowercased()
         let fullRange = NSRange(base.startIndex..., in: base)
         let folded = separatorFoldRegex.stringByReplacingMatches(in: base, range: fullRange, withTemplate: " ")
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let compact = compactStripRegex.stringByReplacingMatches(in: base, range: fullRange, withTemplate: "")
         return (base, folded, compact)
+    }
+
+    private static func matchesSteering(in forms: (base: String, folded: String, compact: String)) -> Bool {
+        for pattern in normalizedSteeringPatterns {
+            if (!pattern.folded.isEmpty && forms.folded.contains(pattern.folded))
+                || (!pattern.compact.isEmpty && forms.compact.contains(pattern.compact)) {
+                return true
+            }
+        }
+        return false
+    }
+
+    private static func matchesTicketOrOTA(in forms: (base: String, folded: String, compact: String)) -> Bool {
+        for pattern in normalizedTicketOTAPatterns {
+            if (!pattern.folded.isEmpty && forms.folded.contains(pattern.folded))
+                || (!pattern.compact.isEmpty && forms.compact.contains(pattern.compact)) {
+                return true
+            }
+        }
+        let baseRange = NSRange(forms.base.startIndex..., in: forms.base)
+        if affirmativeTicketZHRegex.firstMatch(in: forms.base, range: baseRange) != nil {
+            return true
+        }
+        let compactRange = NSRange(forms.compact.startIndex..., in: forms.compact)
+        if affirmativeTicketZHRegex.firstMatch(in: forms.compact, range: compactRange) != nil {
+            return true
+        }
+        return false
+    }
+
+    private static func containsAnyForbiddenTerm(_ text: String) -> Bool {
+        guard !text.isEmpty else { return false }
+        guard let forms = normalizedForms(text) else { return true }
+        return matchesTicketOrOTA(in: forms) || matchesSteering(in: forms)
     }
 
     private static let normalizedSteeringPatterns: [(folded: String, compact: String)] = forbiddenSteeringTerms.compactMap { term in
@@ -612,8 +821,8 @@ public enum LioAudioGuideCompliance {
             pack.officialBookingNote,
         ]
         for bundle in packBundles {
-            for value in bundle.allValues {
-                if containsForbiddenTicketOrOTA(value) || containsForbiddenSteering(value) {
+            for value in Set(bundle.allValues) {
+                if containsAnyForbiddenTerm(value) {
                     return false
                 }
             }
@@ -623,13 +832,430 @@ public enum LioAudioGuideCompliance {
                 return false
             }
             for bundle in [stop.title, stop.summary, stop.script] {
-                for value in bundle.allValues {
-                    if containsForbiddenTicketOrOTA(value) || containsForbiddenSteering(value) {
+                for value in Set(bundle.allValues) {
+                    if containsAnyForbiddenTerm(value) {
                         return false
                     }
                 }
             }
+            if let cue = stop.walkingCue {
+                for value in Set(cue.allValues) {
+                    if containsAnyForbiddenTerm(value) {
+                        return false
+                    }
+                }
+            }
+            for optionalText in [stop.insiderStoryEN, stop.familyKidHookEN, stop.photoSpotTipEN].compactMap({ $0 }) {
+                if containsAnyForbiddenTerm(optionalText) {
+                    return false
+                }
+            }
+            for srcURL in stop.officialSources {
+                if !isOfficialSourceURLCompliant(srcURL) {
+                    return false
+                }
+            }
         }
         return true
+    }
+
+    public static func isOfficialSourceURLCompliant(_ url: URL) -> Bool {
+        let raw = url.absoluteString
+        guard !raw.isEmpty,
+              !raw.contains("\\"),
+              !raw.unicodeScalars.contains(where: { $0.properties.generalCategory == .format }),
+              let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              components.scheme?.lowercased() == "https",
+              components.user == nil,
+              components.password == nil,
+              components.port == nil,
+              let host = components.host?.lowercased(),
+              !host.isEmpty,
+              host.allSatisfy(\.isASCII),
+              verifiedOfficialSourceHosts.contains(host) else {
+            return false
+        }
+        if let afterScheme = raw.components(separatedBy: "://").dropFirst().first {
+            let authority = afterScheme.split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false).first ?? ""
+            if authority.contains("@") || authority.lowercased() != host {
+                return false
+            }
+        }
+        guard !containsForbiddenTicketOrOTA(raw), !containsForbiddenSteering(raw) else {
+            return false
+        }
+        return true
+    }
+
+    public static func isTourPackCompliant(_ tour: LioAudioGuideTourPack) -> Bool {
+        guard !tour.partnerLinks,
+              !tour.ticketIncluded,
+              !tour.waypoints.isEmpty,
+              tour.waypointCount == tour.waypoints.count,
+              let portalURL = URL(string: tour.officialPortalURL),
+              isOfficialTicketURLCompliant(portalURL),
+              !tour.officialSources.isEmpty else {
+            return false
+        }
+        if mandatoryOfficialOnlyTourIDs.contains(tour.id) && !tour.officialOnlyVenue {
+            return false
+        }
+        for rawSource in tour.officialSources {
+            guard let url = URL(string: rawSource), isOfficialSourceURLCompliant(url) else {
+                return false
+            }
+        }
+        let tourTexts = [
+            tour.titleEN,
+            tour.titleZH,
+            tour.subtitleEN,
+            tour.subtitleZH,
+            tour.ticketNoticeEN,
+            tour.ticketNoticeZH,
+            tour.startPointEN,
+            tour.startPointZH,
+            tour.endPointEN,
+            tour.endPointZH,
+        ]
+        for text in tourTexts {
+            guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  !containsAnyForbiddenTerm(text) else {
+                return false
+            }
+        }
+        let sortedOrders = tour.waypoints.map(\.order).sorted()
+        guard sortedOrders == Array(1...tour.waypoints.count) else {
+            return false
+        }
+        for wp in tour.waypoints {
+            guard !wp.partnerLinks,
+                  !wp.ticketIncluded,
+                  wp.officialOnly == tour.officialOnlyVenue,
+                  wp.evidenceType == "official_fact",
+                  wp.estimatedListenSeconds > 0,
+                  wp.triggerRadiusMeters >= 20,
+                  wp.triggerRadiusMeters <= 500,
+                  !wp.officialSources.isEmpty else {
+                return false
+            }
+            if let coord = wp.coordinates {
+                guard coord.isVerifiedCC0WGS84 else { return false }
+            }
+            for rawSource in wp.officialSources {
+                guard let url = URL(string: rawSource), isOfficialSourceURLCompliant(url) else {
+                    return false
+                }
+            }
+            let wpTexts = [
+                wp.titleEN, wp.titleZH, wp.summaryEN, wp.summaryZH,
+                wp.walkingCueEN, wp.walkingCueZH, wp.scriptEN, wp.scriptZH,
+                wp.insiderFactOrStoryEN, wp.familyKidHookEN, wp.photoSpotTipEN,
+            ]
+            for text in wpTexts {
+                guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                      !containsAnyForbiddenTerm(text) else {
+                    return false
+                }
+            }
+        }
+        return true
+    }
+}
+
+// MARK: - #KB33 Curated Museum-Grade Deep Tour Bundle Models (Loaded from JSON Resource)
+
+public struct LioAudioGuideTourCoordinate: Codable, Equatable, Hashable, Sendable {
+    private static let wikidataSourceRegex = try! NSRegularExpression(pattern: #"^wikidata:Q\d+$"#)
+
+    public let lat: Double
+    public let lng: Double
+    public let crs: String
+    public let license: String
+    public let source: String
+
+    public init(lat: Double, lng: Double, crs: String, license: String, source: String) {
+        self.lat = lat
+        self.lng = lng
+        self.crs = crs
+        self.license = license
+        self.source = source
+    }
+
+    public var isVerifiedCC0WGS84: Bool {
+        lat.isFinite
+            && lng.isFinite
+            && (18.0...54.0).contains(lat)
+            && (73.0...136.0).contains(lng)
+            && crs == "WGS-84"
+            && license == "CC0-1.0"
+            && Self.wikidataSourceRegex.firstMatch(in: source, range: NSRange(source.startIndex..., in: source)) != nil
+    }
+
+    /// Locally projected GCJ-02 anchor inside Mainland China for deterministic on-device geofencing.
+    public var gcj02Anchor: LioAudioGuideCoordinate {
+        let projected = LioMainlandCoordinates.wgs84ToGcj02(latitude: lat, longitude: lng)
+        return LioAudioGuideCoordinate(latitude: projected.latitude, longitude: projected.longitude, system: .gcj02)
+    }
+}
+
+public struct LioAudioGuideTourCompliance: Codable, Equatable, Hashable, Sendable {
+    public let adr0018Compliant: Bool
+    public let partnerLinks: Bool
+    public let ticketIncluded: Bool
+    public let medicalClaims: Bool
+    public let coordinatePolicy: String
+    public let commercialDisclosureEN: String
+    public let commercialDisclosureZH: String
+
+    enum CodingKeys: String, CodingKey {
+        case adr0018Compliant = "adr_0018_compliant"
+        case partnerLinks = "partner_links"
+        case ticketIncluded = "ticket_included"
+        case medicalClaims = "medical_claims"
+        case coordinatePolicy = "coordinate_policy"
+        case commercialDisclosureEN = "commercial_disclosure_en"
+        case commercialDisclosureZH = "commercial_disclosure_zh"
+    }
+}
+
+public struct LioAudioGuideTourWaypoint: Identifiable, Codable, Equatable, Hashable, Sendable {
+    public let id: String
+    public let entryID: String
+    public let order: Int
+    public let placeID: String?
+    public let fallbackPlaceID: String?
+    public let titleEN: String
+    public let titleZH: String
+    public let summaryEN: String
+    public let summaryZH: String
+    public let coordinates: LioAudioGuideTourCoordinate?
+    public let triggerRadiusMeters: Int
+    public let estimatedListenSeconds: Int
+    public let walkingCueEN: String
+    public let walkingCueZH: String
+    public let scriptEN: String
+    public let scriptZH: String
+    public let insiderFactOrStoryEN: String
+    public let familyKidHookEN: String
+    public let photoSpotTipEN: String
+    public let officialSources: [String]
+    public let evidenceType: String
+    public let sourceTier: String
+    public let officialOnly: Bool
+    public let partnerLinks: Bool
+    public let ticketIncluded: Bool
+
+    enum CodingKeys: String, CodingKey {
+        case id = "waypoint_id"
+        case entryID = "entry_id"
+        case order
+        case placeID = "place_id"
+        case fallbackPlaceID = "fallback_place_id"
+        case titleEN = "title_en"
+        case titleZH = "title_zh"
+        case summaryEN = "summary_en"
+        case summaryZH = "summary_zh"
+        case coordinates
+        case triggerRadiusMeters = "trigger_radius_m"
+        case estimatedListenSeconds = "estimated_listen_sec"
+        case walkingCueEN = "walking_cue_en"
+        case walkingCueZH = "walking_cue_zh"
+        case scriptEN = "script_en"
+        case scriptZH = "script_zh"
+        case insiderFactOrStoryEN = "insider_fact_or_story_en"
+        case familyKidHookEN = "family_kid_hook_en"
+        case photoSpotTipEN = "photo_spot_tip_en"
+        case officialSources = "official_sources"
+        case evidenceType = "evidence_type"
+        case sourceTier = "source_tier"
+        case officialOnly = "official_only"
+        case partnerLinks = "partner_links"
+        case ticketIncluded = "ticket_included"
+    }
+
+    public var isPreview: Bool { order == 1 }
+    public var geofenceEnabled: Bool { coordinates != nil }
+
+    public func toAudioGuideStop(tourID: String, fallbackAnchor: LioAudioGuideCoordinate) -> LioAudioGuideStop {
+        let resolvedAnchor = coordinates?.gcj02Anchor ?? fallbackAnchor
+        let provenance = coordinates.map { "\($0.crs) · \($0.license) · \($0.source)" }
+        return LioAudioGuideStop(
+            id: id,
+            packID: tourID,
+            placeID: placeID ?? fallbackPlaceID ?? id,
+            order: order,
+            isPreview: isPreview,
+            geofenceEnabled: geofenceEnabled,
+            anchor: resolvedAnchor,
+            triggerRadiusMeters: Double(triggerRadiusMeters),
+            exitHysteresisMeters: 35.0,
+            durationSeconds: estimatedListenSeconds,
+            title: LioAudioGuideCopy.bilingualMaster(en: titleEN, zh: titleZH),
+            summary: LioAudioGuideCopy.bilingualMaster(en: summaryEN, zh: summaryZH),
+            script: LioAudioGuideCopy.bilingualMaster(en: scriptEN, zh: scriptZH),
+            narrationLanguagePolicy: .bilingualMasterEnZh,
+            walkingCue: LioAudioGuideCopy.bilingualMaster(en: walkingCueEN, zh: walkingCueZH),
+            insiderStoryEN: insiderFactOrStoryEN,
+            familyKidHookEN: familyKidHookEN,
+            photoSpotTipEN: photoSpotTipEN,
+            officialSources: officialSources.compactMap(URL.init(string:)),
+            coordinateProvenance: provenance
+        )
+    }
+}
+
+public struct LioAudioGuideTourPack: Identifiable, Codable, Equatable, Hashable, Sendable {
+    public let id: String
+    public let city: LioAudioGuideCity
+    public let titleEN: String
+    public let titleZH: String
+    public let subtitleEN: String
+    public let subtitleZH: String
+    public let primaryPlaceID: String?
+    public let officialOnlyVenue: Bool
+    public let partnerLinks: Bool
+    public let ticketIncluded: Bool
+    public let ticketNoticeEN: String
+    public let ticketNoticeZH: String
+    public let recommendedDurationMinutes: Int
+    public let walkingDistanceKm: Double
+    public let mobilityMode: LioAudioGuideTourMobilityMode
+    public let difficulty: LioAudioGuideTourDifficulty
+    public let waypointCount: Int
+    public let totalAudioSeconds: Int
+    public let startPointEN: String
+    public let startPointZH: String
+    public let endPointEN: String
+    public let endPointZH: String
+    public let officialPortalURL: String
+    public let officialSources: [String]
+    public let waypoints: [LioAudioGuideTourWaypoint]
+
+    enum CodingKeys: String, CodingKey {
+        case id = "tour_id"
+        case city
+        case titleEN = "title_en"
+        case titleZH = "title_zh"
+        case subtitleEN = "subtitle_en"
+        case subtitleZH = "subtitle_zh"
+        case primaryPlaceID = "primary_place_id"
+        case officialOnlyVenue = "official_only_venue"
+        case partnerLinks = "partner_links"
+        case ticketIncluded = "ticket_included"
+        case ticketNoticeEN = "ticket_notice_en"
+        case ticketNoticeZH = "ticket_notice_zh"
+        case recommendedDurationMinutes = "recommended_duration_min"
+        case walkingDistanceKm = "walking_distance_km"
+        case mobilityMode = "mobility_mode"
+        case difficulty
+        case waypointCount = "waypoint_count"
+        case totalAudioSeconds = "total_audio_sec"
+        case startPointEN = "start_point_en"
+        case startPointZH = "start_point_zh"
+        case endPointEN = "end_point_en"
+        case endPointZH = "end_point_zh"
+        case officialPortalURL = "official_portal_url"
+        case officialSources = "official_sources"
+        case waypoints
+    }
+
+    public var verifiedCoordinateCount: Int {
+        waypoints.filter { $0.coordinates != nil }.count
+    }
+
+    /// Bridges this curated `#KB33` tour into a standard `LioAudioGuidePack` for the playback & geofence engine.
+    public func toAudioGuidePack() -> LioAudioGuidePack? {
+        guard let portalURL = URL(string: officialPortalURL) else { return nil }
+        let fallbackAnchor = waypoints.compactMap(\.coordinates).first?.gcj02Anchor
+            ?? LioAudioGuideCoordinate(latitude: 39.917839, longitude: 116.397027, system: .gcj02)
+        let bridgedStops = waypoints
+            .sorted { $0.order < $1.order }
+            .map { $0.toAudioGuideStop(tourID: id, fallbackAnchor: fallbackAnchor) }
+        guard !bridgedStops.isEmpty else { return nil }
+        let channelLabel = LioAudioGuideCopy(
+            en: "Official Venue & Municipal Guide",
+            zh: "官方场馆与文旅渠道",
+            fr: "Portail officiel du site",
+            ja: "公式施設・観光窓口",
+            ru: "Официальный портал объекта",
+            es: "Portal oficial del recinto",
+            ko: "공식 시설·관광 포털",
+            de: "Offizielles Besuchsportal"
+        )
+        return LioAudioGuidePack(
+            id: id,
+            bookingRuleID: id,
+            placeID: primaryPlaceID ?? id,
+            city: city,
+            title: LioAudioGuideCopy.bilingualMaster(en: titleEN, zh: titleZH),
+            subtitle: LioAudioGuideCopy.bilingualMaster(en: subtitleEN, zh: subtitleZH),
+            venueName: LioAudioGuideCopy.bilingualMaster(en: titleEN, zh: titleZH),
+            officialOnly: true,
+            partnerLinks: false,
+            includesTicket: false,
+            officialTicketURL: portalURL,
+            officialChannelName: channelLabel,
+            officialBookingNote: LioAudioGuideCopy.bilingualMaster(en: ticketNoticeEN, zh: ticketNoticeZH),
+            stops: bridgedStops,
+            kind: .deepTour,
+            isOfficialOnlyVenue: officialOnlyVenue,
+            mobilityMode: mobilityMode,
+            difficulty: difficulty,
+            recommendedDurationMinutes: recommendedDurationMinutes,
+            walkingDistanceKm: walkingDistanceKm,
+            verifiedCoordinateCount: verifiedCoordinateCount,
+            officialSources: officialSources.compactMap(URL.init(string:))
+        )
+    }
+}
+
+public struct LioAudioGuideTourCityBundle: Codable, Equatable, Hashable, Sendable {
+    public let city: LioAudioGuideCity
+    public let cityEN: String
+    public let cityZH: String
+    public let packID: String
+    public let checkedOn: String
+    public let expiresOn: String
+    public let compliance: LioAudioGuideTourCompliance
+    public let tours: [LioAudioGuideTourPack]
+
+    enum CodingKeys: String, CodingKey {
+        case city
+        case cityEN = "city_en"
+        case cityZH = "city_zh"
+        case packID = "pack_id"
+        case checkedOn = "checked_on"
+        case expiresOn = "expires_on"
+        case compliance
+        case tours
+    }
+}
+
+public struct LioAudioGuideTourCatalog: Codable, Equatable, Hashable, Sendable {
+    public let version: String
+    public let schemaVersion: String
+    public let corpusSHA256: String
+    public let checkedOn: String
+    public let expiresOn: String
+    public let cities: [LioAudioGuideTourCityBundle]
+
+    enum CodingKeys: String, CodingKey {
+        case version
+        case schemaVersion = "schema_version"
+        case corpusSHA256 = "corpus_sha256"
+        case checkedOn = "checked_on"
+        case expiresOn = "expires_on"
+        case cities
+    }
+
+    public var allTours: [LioAudioGuideTourPack] {
+        cities.flatMap(\.tours)
+    }
+}
+
+public extension LioAudioGuideCopy {
+    /// Builds an 8-language copy value backed by bilingual (`en` + `zh`) curated master content.
+    static func bilingualMaster(en: String, zh: String) -> LioAudioGuideCopy {
+        LioAudioGuideCopy(en: en, zh: zh, fr: en, ja: en, ru: en, es: en, ko: en, de: en)
     }
 }
