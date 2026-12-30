@@ -22,8 +22,9 @@ import {
   getAllAttractionRules,
   getAllCities,
 } from '../lib/city-data';
+import { getAllFlagshipDatasets } from '../lib/datasets';
 
-const LASTMOD = '2026-12-29';
+const LASTMOD = '2026-12-30';
 
 function renderLocalizedGroup(
   subpath: string,
@@ -107,6 +108,11 @@ ${homeAlternates.join('\n')}
     ...CITY_COMPARISONS.map((c) => singleUrl(`/compare/${c.slug}`, LASTMOD)),
   ];
 
+  const datasetUrls = [
+    singleUrl('/datasets', LASTMOD),
+    ...getAllFlagshipDatasets().map((d) => singleUrl(`/datasets/${d.slug}`, d.dateModified)),
+  ];
+
   const extraUrls = [
     singleUrl('/plan', LASTMOD),
     singleUrl('/start', LASTMOD),
@@ -139,6 +145,7 @@ ${allergyToolUrls.join('\n')}
 ${cityUrls.join('\n')}
 ${ticketUrls.join('\n')}
 ${compareUrls.join('\n')}
+${datasetUrls.join('\n')}
 ${extraUrls.join('\n')}
 </urlset>
 `;

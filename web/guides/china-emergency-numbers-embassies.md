@@ -3,7 +3,7 @@
 > Save the three emergency lines (110, 119, 120), keep NIA’s 24/7 immigration hotline (12367) separate from police/ambulance, and know what to do first if your passport goes missing.
 
 - Canonical HTML: https://go2china.space/guides/china-emergency-numbers-embassies
-- Last verified: 2026-12-23
+- Last verified: 2026-12-30
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

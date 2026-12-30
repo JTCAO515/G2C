@@ -5,6 +5,9 @@ import Footer from '../../components/Footer.astro';
 import { COPY } from '../../data/locales';
 import { buildCollectionJsonLd, canonicalUrl } from '../../data/seo';
 import {
+  ATTRACTIONS_TOTAL_RULES,
+  CITIES_CC0_COORDS_COUNT,
+  CITIES_COUNT,
   CITIES_DATA_VERSION,
   CITIES_TOTAL_PLACES,
   getAllCities,
@@ -14,9 +17,10 @@ import {
 
 const siteCopy = COPY.en;
 const cities = getAllCities();
-const title = '14 China City Guides (Curated Places & Transit Hubs) — Go2China';
+const featuredCities = cities.slice(0, 25);
+const title = `${CITIES_COUNT} China City Guides (${CITIES_TOTAL_PLACES} Bilingual Places & Transit Hubs) — Go2China`;
 const description =
-  'Browse Go2China’s 14 core China city guides built directly from our bilingual LioPlaces catalogue (474 curated entries): rail stations, airports, verified metro rules, attractions and ticket links.';
+  `Browse all ${CITIES_COUNT} Go2China city guides built from our sanitized bilingual places catalogue (${CITIES_TOTAL_PLACES} official places across 7 categories, ${CITIES_CC0_COORDS_COUNT} Wikidata CC0 reference coordinates, verified metro notices & ${ATTRACTIONS_TOTAL_RULES} attraction booking rules).`;
 const canonical = canonicalUrl('/cities');
 const jsonLd = buildCollectionJsonLd({
   path: '/cities',
@@ -39,37 +43,45 @@ const jsonLd = buildCollectionJsonLd({
     </nav>
 
     <section class="index-hero">
-      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>14 core destinations · {CITIES_TOTAL_PLACES} bilingual places</span>
-      <h1>China city guides for international visitors</h1>
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{CITIES_COUNT} destinations · {CITIES_TOTAL_PLACES} bilingual places · {CITIES_CC0_COORDS_COUNT} CC0 coords</span>
+      <h1>{CITIES_COUNT} China city guides for international visitors</h1>
       <p class="doc-lede">
-        Every city page is generated directly from Go2China’s curated bilingual catalogue (<code>{CITIES_DATA_VERSION}</code>), paired with official metro payment notices and verified passport booking rules where available — with zero fabricated ratings or ticket prices.
+        Every city page is generated directly from Go2China’s curated bilingual catalogue (<code>{CITIES_DATA_VERSION}</code>), paired with official metro payment notices and verified passport booking rules where available — with zero fabricated ratings, zero guessed ticket prices and zero third-party trackers.
       </p>
-    </section>
-
-    <section class="guide-grid" aria-label="City guides">
-      {cities.map((c) => {
-        const ticketCount = getAttractionsForCity(c.slug).length;
-        const hasMetro = getCityMetroNotes(c.slug).length > 0;
-        return (
-          <a class="guide-card" href={`/cities/${c.slug}`}>
-            <div class="guide-card-top">
-              <span class="guide-cat">{c.name_zh}</span>
-              <span class="guide-card-date">{c.counts.total} places</span>
-            </div>
-            <h2>{c.name_en}</h2>
-            <p>
-              {c.counts.attraction} attractions · {c.counts.food} food · {c.counts.hub} rail/air hubs
-              {ticketCount > 0 ? ` · ${ticketCount} verified ticket rules` : ''}
-              {hasMetro ? ' · verified metro rule' : ''}
-            </p>
-            <span class="guide-read">Open city guide →</span>
-          </a>
-        );
-      })}
+      <div class="guide-cta-actions" style="margin-top:14px;">
+        <a class="btn btn-primary btn-sm" href="/datasets/china-100-cities-bilingual-places-directory">Open 100-City Dataset (JSON/MD) →</a>
+        <a class="btn btn-glass btn-sm" href="/tickets">{ATTRACTIONS_TOTAL_RULES} Attraction Booking Cards →</a>
+        <a class="btn btn-glass btn-sm" href="/tools/chinese-taxi-address-card">Taxi Address Card Builder →</a>
+      </div>
     </section>
 
     <section class="doc-section">
-      <h2>14-city catalogue overview</h2>
+      <h2>Top 25 flagship destinations</h2>
+      <div class="guide-grid" aria-label="Flagship China city guides">
+        {featuredCities.map((c) => {
+          const ticketCount = getAttractionsForCity(c.slug).length;
+          const hasMetro = getCityMetroNotes(c.slug).length > 0;
+          return (
+            <a class="guide-card" href={`/cities/${c.slug}`}>
+              <div class="guide-card-top">
+                <span class="guide-cat">{c.name_zh}</span>
+                <span class="guide-card-date">{c.counts.total} places</span>
+              </div>
+              <h3>{c.name_en}</h3>
+              <p>
+                {c.counts.attraction} attractions · {c.counts.hub} hubs · {c.counts.food} food
+                {ticketCount > 0 ? ` · ${ticketCount} ticket rules` : ''}
+                {hasMetro ? ' · verified metro rule' : ''}
+              </p>
+              <span class="guide-read">Open city guide →</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>All {CITIES_COUNT} China cities directory ({CITIES_TOTAL_PLACES} places)</h2>
       <div class="method-table-wrap">
         <table class="method-table">
           <thead>
@@ -78,10 +90,11 @@ const jsonLd = buildCollectionJsonLd({
               <th>Chinese</th>
               <th>Total</th>
               <th>Attractions</th>
+              <th>Hubs</th>
               <th>Food</th>
               <th>Shopping</th>
               <th>Hotels</th>
-              <th>Hubs</th>
+              <th>Exp / Service</th>
               <th>Ticket rules</th>
             </tr>
           </thead>
@@ -92,10 +105,11 @@ const jsonLd = buildCollectionJsonLd({
                 <td lang="zh-CN">{c.name_zh}</td>
                 <td>{c.counts.total}</td>
                 <td>{c.counts.attraction}</td>
+                <td>{c.counts.hub}</td>
                 <td>{c.counts.food}</td>
                 <td>{c.counts.shopping}</td>
                 <td>{c.counts.hotel}</td>
-                <td>{c.counts.hub}</td>
+                <td>{c.counts.experience + c.counts.service}</td>
                 <td>{getAttractionsForCity(c.slug).length}</td>
               </tr>
             ))}
@@ -105,11 +119,12 @@ const jsonLd = buildCollectionJsonLd({
     </section>
 
     <aside class="tool-callout">
-      <h2>Plan across cities</h2>
-      <p>Compare classic pairings side by side, check passport ticket drops, or estimate door-to-door rail vs flight time.</p>
+      <h2>Plan across all {CITIES_COUNT} cities</h2>
+      <p>Compare classic pairings side by side, check passport ticket drops across {ATTRACTIONS_TOTAL_RULES} venues, download the CC-BY-4.0 dataset, or estimate door-to-door rail vs flight time.</p>
       <div class="guide-cta-actions">
         <a class="btn btn-primary btn-sm" href="/compare">City comparisons →</a>
-        <a class="btn btn-glass btn-sm" href="/tickets">15 attraction ticket rules →</a>
+        <a class="btn btn-glass btn-sm" href="/tickets">{ATTRACTIONS_TOTAL_RULES} attraction ticket rules →</a>
+        <a class="btn btn-glass btn-sm" href="/datasets">Open Datasets (CC-BY-4.0) →</a>
         <a class="btn btn-glass btn-sm" href="/tools/china-train-vs-flight">Train vs flight estimator →</a>
       </div>
     </aside>

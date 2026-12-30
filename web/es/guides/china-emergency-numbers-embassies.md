@@ -3,7 +3,7 @@
 > Guarda 110, 119 y 120, separa la línea migratoria 12367 y denuncia enseguida cualquier extravío de pasaporte.
 
 - Canonical HTML: https://go2china.space/es/guides/china-emergency-numbers-embassies
-- Última verificación: 2026-12-23
+- Última verificación: 2026-12-30
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

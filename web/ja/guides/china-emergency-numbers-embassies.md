@@ -3,7 +3,7 @@
 > 警察110・消防119・救急120と出入国相談12367を混同せずに保存し、パスポート紛失時の初動手順を押さえておきましょう。
 
 - Canonical HTML: https://go2china.space/ja/guides/china-emergency-numbers-embassies
-- 最終確認日: 2026-12-23
+- 最終確認日: 2026-12-30
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

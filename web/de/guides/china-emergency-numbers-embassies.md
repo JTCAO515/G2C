@@ -3,7 +3,7 @@
 > Speichere die drei Notrufe (110, 119, 120), halte die Einreisehotline 12367 getrennt davon und wisse, was bei einem verlorenen Reisepass zuerst zu tun ist.
 
 - Canonical HTML: https://go2china.space/de/guides/china-emergency-numbers-embassies
-- Zuletzt geprüft: 2026-12-23
+- Zuletzt geprüft: 2026-12-30
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

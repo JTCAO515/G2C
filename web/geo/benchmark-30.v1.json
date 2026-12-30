@@ -231,7 +231,7 @@
       "locale": "en",
       "query": "What are the main railway stations, airports and passport ticket rules in Beijing?",
       "targetUrl": "/cities/beijing",
-      "expectedEntities": ["Beijing", "78", "Beijing South Railway Station", "Capital International Airport"],
+      "expectedEntities": ["Beijing", "107", "Beijing South Railway Station", "Capital International Airport"],
       "factKeys": ["LioPlaces.beijing"]
     },
     {
@@ -240,7 +240,7 @@
       "locale": "en",
       "query": "Which rail stations and airports serve Shanghai for foreign travellers?",
       "targetUrl": "/cities/shanghai",
-      "expectedEntities": ["Shanghai", "65", "Shanghai Hongqiao Railway Station", "Shanghai Pudong International Airport"],
+      "expectedEntities": ["Shanghai", "102", "Shanghai Hongqiao Railway Station", "Shanghai Pudong International Airport"],
       "factKeys": ["LioPlaces.shanghai", "visitor.shanghai.metro-service-center"]
     },
     {
@@ -258,7 +258,7 @@
       "locale": "en",
       "query": "What curated places and hubs should I know before visiting Guilin and Yangshuo?",
       "targetUrl": "/cities/guilin",
-      "expectedEntities": ["Guilin", "12", "Yangshuo Railway Station"],
+      "expectedEntities": ["Guilin", "22", "Yangshuo Railway Station"],
       "factKeys": ["LioPlaces.guilin"]
     },
     {

@@ -3,7 +3,7 @@
 > Сохраните 110, 119 и 120, не путайте их с миграционной линией 12367 и знаете порядок действий при потере паспорта.
 
 - Canonical HTML: https://go2china.space/ru/guides/china-emergency-numbers-embassies
-- Дата проверки: 2026-12-23
+- Дата проверки: 2026-12-30
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

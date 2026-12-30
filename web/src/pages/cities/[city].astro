@@ -5,12 +5,15 @@ import Footer from '../../components/Footer.astro';
 import { COPY } from '../../data/locales';
 import { buildCityJsonLd, canonicalUrl } from '../../data/seo';
 import {
+  ATTRACTIONS_TOTAL_RULES,
+  CITIES_COUNT,
   CITIES_DATA_VERSION,
   attractionSlugOf,
   getAllCities,
   getAttractionsForCity,
   getCityMetroNotes,
   getComparisonsForCity,
+  isOfficialOnlyAttraction,
 } from '../../lib/city-data';
 import { INTERCITY_CORRIDORS, formatMinutesRange, estimateDoorToDoor } from '../../lib/train-vs-flight';
 
@@ -28,13 +31,15 @@ const attractions = city.places.filter((p) => p.category === 'attraction');
 const food = city.places.filter((p) => p.category === 'food');
 const shopping = city.places.filter((p) => p.category === 'shopping');
 const hotels = city.places.filter((p) => p.category === 'hotel');
+const experiences = city.places.filter((p) => p.category === 'experience');
+const services = city.places.filter((p) => p.category === 'service');
 const ticketRules = getAttractionsForCity(city.slug);
 const metroNotes = getCityMetroNotes(city.slug);
 const comparisons = getComparisonsForCity(city.slug);
 const corridors = INTERCITY_CORRIDORS.filter((c) => c.cityA === city.slug || c.cityB === city.slug);
 
 const title = `${city.name_en} (${city.name_zh}) Travel Guide: Hubs, Sights & Transit — Go2China`;
-const description = `Verified ${city.name_en} overview for international visitors: ${city.counts.total} curated bilingual places, ${city.counts.hub} rail/air hubs${ticketRules.length ? `, ${ticketRules.length} passport booking rule cards` : ''}, transit pointers and trip tools.`;
+const description = `Verified ${city.name_en} (${city.name_zh}) overview for international visitors: ${city.counts.total} curated bilingual places across 7 categories, ${city.counts.hub} rail/air hubs${ticketRules.length ? `, ${ticketRules.length} foreign-passport booking rule cards` : ''}, transit pointers and free tools.`;
 const canonical = canonicalUrl(`/cities/${city.slug}`);
 const jsonLd = buildCityJsonLd({
   slug: city.slug,
@@ -42,7 +47,7 @@ const jsonLd = buildCityJsonLd({
   cityZh: city.name_zh,
   title,
   description,
-  attractions: attractions.map((a) => a.name_en),
+  attractions: (attractions.length ? attractions : city.places).map((a) => a.name_en),
 });
 
 function closedText(closed: string[] | null): string {
@@ -70,24 +75,28 @@ function closedText(closed: string[] | null): string {
 
       <h1>{city.name_en} travel guide ({city.name_zh})</h1>
       <p class="doc-lede">
-        Plan {city.name_en} using Go2China’s curated bilingual catalogue of {city.counts.total} places, including {city.counts.hub} railway and airport hubs for taxi cards and 12306 rail booking.
+        Plan {city.name_en} using Go2China’s curated bilingual catalogue of {city.counts.total} official places
+        {city.counts.hub > 0
+          ? `, including ${city.counts.hub} railway and airport hubs for taxi cards and 12306 rail booking`
+          : ' with verified Chinese names and addresses for taxi cards and navigation'}.
       </p>
 
       <div class="stat-strip">
         <div class="stat-tile"><strong>{city.counts.total}</strong><span>Curated places</span></div>
         <div class="stat-tile"><strong>{city.counts.attraction}</strong><span>Attractions</span></div>
         <div class="stat-tile"><strong>{city.counts.hub}</strong><span>Rail / air hubs</span></div>
-        <div class="stat-tile"><strong>{city.counts.food}</strong><span>Food spots</span></div>
+        <div class="stat-tile"><strong>{city.counts.food + city.counts.hotel}</strong><span>Food &amp; hotels</span></div>
         <div class="stat-tile"><strong>{ticketRules.length}</strong><span>Ticket rules</span></div>
       </div>
 
       <aside class="verified-summary" aria-labelledby="city-verified-heading">
         <h2 id="city-verified-heading">Verified Summary</h2>
         <p>
-          Go2China’s {city.name_en} dataset tracks {city.counts.attraction} attractions, {city.counts.food} food spots, {city.counts.shopping} shopping areas, {city.counts.hotel} hotels and {city.counts.hub} transport hubs.
+          Go2China’s {city.name_en} dataset tracks {city.counts.total} bilingual places ({city.counts.attraction} attractions, {city.counts.hub} transport hubs, {city.counts.food} food spots, {city.counts.shopping} shopping areas, {city.counts.hotel} foreign-friendly hotels, {city.counts.experience} experiences and {city.counts.service} visitor services
+          {city.counts.cc0_coordinates > 0 ? `; ${city.counts.cc0_coordinates} with Wikidata CC0-1.0 reference coordinates` : ''}).
           {metroNotes.length > 0
             ? ` Official city metro note (${metroNotes[0].checked_on}): ${metroNotes[0].text_en}`
-            : ` No city-specific foreign-card gate-tap notice is verified here yet — buy single-journey metro tickets at station counters or machines and confirm payment logos on-site.`}
+            : ` No city-specific foreign-card gate-tap notice is verified here yet — buy single-journey metro or transit tickets at station counters or machines and confirm payment logos on-site.`}
         </p>
         {metroNotes.length > 0 && (
           <div class="vs-sources">
@@ -113,6 +122,7 @@ function closedText(closed: string[] | null): string {
                   <th>Release (Beijing)</th>
                   <th>Closed</th>
                   <th>Passport</th>
+                  <th>Policy</th>
                 </tr>
               </thead>
               <tbody>
@@ -123,6 +133,7 @@ function closedText(closed: string[] | null): string {
                     <td>{r.release_time || 'Not published'}</td>
                     <td>{closedText(r.closed_weekdays)}</td>
                     <td>{r.passport === 'accepted' ? 'Accepted' : 'Not stated'}</td>
+                    <td>{isOfficialOnlyAttraction(r) ? 'Official only (0% commission)' : 'Official primary'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -131,58 +142,74 @@ function closedText(closed: string[] | null): string {
         </section>
       )}
 
-      <section class="doc-section">
-        <h2>{city.name_en} rail stations &amp; airports (for 12306 &amp; driver cards)</h2>
-        <div class="method-table-wrap">
-          <table class="method-table">
-            <thead>
-              <tr>
-                <th>Hub (English)</th>
-                <th>Chinese (show driver)</th>
-                <th>Type</th>
-              </tr>
-            </thead>
-            <tbody>
-              {hubs.map((h) => (
-                <tr>
-                  <td><strong>{h.name_en}</strong></td>
-                  <td lang="zh-CN">{h.name_zh}</td>
-                  <td>{h.kind}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="doc-section">
-        <h2>Curated attractions in {city.name_en} ({attractions.length})</h2>
-        <div class="method-table-wrap">
-          <table class="method-table">
-            <thead>
-              <tr>
-                <th>Attraction</th>
-                <th>Chinese name</th>
-                <th>Short note</th>
-              </tr>
-            </thead>
-            <tbody>
-              {attractions.slice(0, 20).map((a) => (
-                <tr>
-                  <td><strong>{a.name_en}</strong></td>
-                  <td lang="zh-CN">{a.name_zh}</td>
-                  <td>{a.intro_short_en || 'Curated landmark'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {(food.length > 0 || shopping.length > 0 || hotels.length > 0) && (
+      {hubs.length > 0 && (
         <section class="doc-section">
-          <h2>Food, shopping &amp; stays in our {city.name_en} catalogue</h2>
+          <h2>{city.name_en} rail stations &amp; airports (for 12306 &amp; driver cards)</h2>
+          <div class="method-table-wrap">
+            <table class="method-table">
+              <thead>
+                <tr>
+                  <th>Hub (English)</th>
+                  <th>Chinese (show driver)</th>
+                  <th>Type</th>
+                  <th>Code</th>
+                </tr>
+              </thead>
+              <tbody>
+                {hubs.map((h) => (
+                  <tr>
+                    <td><strong>{h.name_en}</strong></td>
+                    <td lang="zh-CN">{h.name_zh}</td>
+                    <td>{h.hub_type || h.kind}</td>
+                    <td>{h.code || '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {attractions.length > 0 && (
+        <section class="doc-section">
+          <h2>Curated attractions in {city.name_en} ({attractions.length})</h2>
+          <div class="method-table-wrap">
+            <table class="method-table">
+              <thead>
+                <tr>
+                  <th>Attraction</th>
+                  <th>Chinese name</th>
+                  <th>Short note</th>
+                </tr>
+              </thead>
+              <tbody>
+                {attractions.map((a) => (
+                  <tr>
+                    <td><strong>{a.name_en}</strong></td>
+                    <td lang="zh-CN">{a.name_zh}</td>
+                    <td>{a.intro_short_en || 'Curated landmark'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {(food.length > 0 || shopping.length > 0 || hotels.length > 0 || experiences.length > 0 || services.length > 0) && (
+        <section class="doc-section">
+          <h2>Stays, food, shopping, experiences &amp; services in {city.name_en}</h2>
           <div class="ticket-lists">
+            {hotels.length > 0 && (
+              <div>
+                <h3>Foreign-friendly hotels ({hotels.length})</h3>
+                <ul>
+                  {hotels.map((item) => (
+                    <li><strong>{item.name_en}</strong> (<span lang="zh-CN">{item.name_zh}</span>)</li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {food.length > 0 && (
               <div>
                 <h3>Food ({food.length})</h3>
@@ -203,11 +230,21 @@ function closedText(closed: string[] | null): string {
                 </ul>
               </div>
             )}
-            {hotels.length > 0 && (
+            {experiences.length > 0 && (
               <div>
-                <h3>Hotels ({hotels.length})</h3>
+                <h3>Cultural experiences ({experiences.length})</h3>
                 <ul>
-                  {hotels.map((item) => (
+                  {experiences.map((item) => (
+                    <li><strong>{item.name_en}</strong> (<span lang="zh-CN">{item.name_zh}</span>)</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {services.length > 0 && (
+              <div>
+                <h3>Visitor services ({services.length})</h3>
+                <ul>
+                  {services.map((item) => (
                     <li><strong>{item.name_en}</strong> (<span lang="zh-CN">{item.name_zh}</span>)</li>
                   ))}
                 </ul>
@@ -252,15 +289,16 @@ function closedText(closed: string[] | null): string {
       )}
 
       <aside class="tool-callout">
-        <h2>Essential guides &amp; comparisons for {city.name_en}</h2>
+        <h2>Essential guides, datasets &amp; comparisons for {city.name_en}</h2>
         <div class="guide-cta-actions">
           {comparisons.map((cmp) => (
             <a class="btn btn-primary btn-sm" href={`/compare/${cmp.slug}`}>{cmp.title} →</a>
           ))}
+          <a class="btn btn-glass btn-sm" href="/datasets/china-100-cities-bilingual-places-directory">100-City Dataset (JSON/MD)</a>
           <a class="btn btn-glass btn-sm" href="/guides/alipay-wechat-pay-china">Alipay &amp; Weixin Pay</a>
-          <a class="btn btn-glass btn-sm" href="/guides/didi-taxi-metro-china">DiDi &amp; metro guide</a>
           <a class="btn btn-glass btn-sm" href="/guides/china-high-speed-train-12306">12306 rail guide</a>
-          <a class="btn btn-glass btn-sm" href="/cities">All 14 cities</a>
+          <a class="btn btn-glass btn-sm" href="/tickets">All {ATTRACTIONS_TOTAL_RULES} ticket rules</a>
+          <a class="btn btn-glass btn-sm" href="/cities">All {CITIES_COUNT} cities</a>
         </div>
       </aside>
     </article>

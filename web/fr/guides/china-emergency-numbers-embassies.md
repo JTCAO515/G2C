@@ -3,7 +3,7 @@
 > Mémorisez 110, 119 et 120, distinguez bien la ligne d’immigration 12367 et suivez les premières étapes si vous perdez votre passeport.
 
 - Canonical HTML: https://go2china.space/fr/guides/china-emergency-numbers-embassies
-- Dernière vérification: 2026-12-23
+- Dernière vérification: 2026-12-30
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

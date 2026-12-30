@@ -4,7 +4,13 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { COPY } from '../../data/locales';
 import { buildAttractionTicketJsonLd, canonicalUrl } from '../../data/seo';
-import { attractionSlugOf, citySlugOfName, getAllAttractionRules } from '../../lib/city-data';
+import {
+  ATTRACTIONS_TOTAL_RULES,
+  attractionSlugOf,
+  citySlugOfName,
+  getAllAttractionRules,
+  isOfficialOnlyAttraction,
+} from '../../lib/city-data';
 
 export function getStaticPaths() {
   return getAllAttractionRules().map((rule) => ({
@@ -16,6 +22,7 @@ export function getStaticPaths() {
 const { rule } = Astro.props;
 const slug = attractionSlugOf(rule.id);
 const citySlug = citySlugOfName(rule.city.en);
+const officialOnly = isOfficialOnlyAttraction(rule);
 const siteCopy = COPY.en;
 
 const requirementLabel =
@@ -41,6 +48,10 @@ const windowSummary =
     ? `${rule.window_days} days ahead${rule.release_time ? ` at ${rule.release_time} Beijing time (CST, UTC+8)` : ' (exact release hour not published officially)'}`
     : 'No fixed advance release window published in our verified rulebook';
 
+const commercialPolicySummary = officialOnly
+  ? 'Official only · Zero commission (ADR-0018). Go2China links exclusively to the official venue portal with zero affiliate links and zero third-party scalping or proxy booking.'
+  : 'Official venue channel prioritized. Live ticket prices are never guessed here — confirm current fees directly on the official portal.';
+
 const faqs = [
   {
     q: `When do tickets open for ${rule.name.en}?`,
@@ -57,7 +68,7 @@ const faqs = [
 ];
 
 const title = `${rule.name.en} (${rule.name.zh}) Foreign-Passport Ticket Rules — Go2China`;
-const description = `Verified ${rule.name.en} booking card for foreigners: ${requirementLabel}, ${windowSummary}. ${closedSummary}`;
+const description = `Verified ${rule.name.en} booking card for foreigners: ${requirementLabel}, ${windowSummary}. ${officialOnly ? 'Official-only portal (zero commission). ' : ''}${closedSummary}`;
 const canonical = canonicalUrl(`/tickets/${slug}`);
 const jsonLd = buildAttractionTicketJsonLd({
   slug,
@@ -87,15 +98,17 @@ const otherCityRules = getAllAttractionRules().filter(
       <span aria-current="page">{rule.name.en}</span>
     </nav>
 
-    <article class="doc-card">
+    <article class="doc-card" data-commercial-policy={rule.commercial_policy}>
       <div class="doc-meta-row">
         <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{rule.city.en} · {rule.name.zh}</span>
-        <span class="verified-chip">Last verified: <time datetime={rule.checked_on}>{rule.checked_on}</time></span>
+        <span class="verified-chip">
+          {officialOnly ? 'Official only · 0% commission · ' : ''}Last verified: <time datetime={rule.checked_on}>{rule.checked_on}</time>
+        </span>
       </div>
 
       <h1>{rule.name.en}: foreign-passport booking card</h1>
       <p class="doc-lede">
-        Official-source booking summary for {rule.name.en} ({rule.name.zh}) in {rule.city.en}. No ticket prices are guessed here — confirm live fees on the official venue channel.
+        Official-source booking summary for {rule.name.en} ({rule.name.zh}) in {rule.city.en}. No ticket prices are guessed here — confirm live fees directly on the official venue channel.
       </p>
 
       <aside class="verified-summary" aria-labelledby="ticket-vs-title">
@@ -103,6 +116,7 @@ const otherCityRules = getAllAttractionRules().filter(
         <p>
           <strong>{requirementLabel}.</strong> {windowSummary}. {passportSummary} {closedSummary}
         </p>
+        <p style="margin-top:8px;"><strong>Booking neutrality:</strong> {commercialPolicySummary}</p>
         <div class="vs-sources">
           <strong>Official channel &amp; sources:</strong>
           <ul>
@@ -140,6 +154,7 @@ const otherCityRules = getAllAttractionRules().filter(
               <tr><th>Foreign passport status</th><td>{rule.passport === 'accepted' ? 'Accepted' : 'Not stated in official wording'}</td></tr>
               <tr><th>Regular closure</th><td>{closedSummary}</td></tr>
               <tr><th>Open on public holidays?</th><td>{rule.open_on_public_holidays ? 'Yes (confirm holiday notice)' : 'Check official notice'}</td></tr>
+              <tr><th>Commercial policy</th><td>{officialOnly ? 'official_only_zero_commission (ADR-0018 — zero affiliate links)' : 'Official primary channel'}</td></tr>
               <tr><th>Date checked</th><td>{rule.checked_on}</td></tr>
             </tbody>
           </table>
@@ -180,8 +195,9 @@ const otherCityRules = getAllAttractionRules().filter(
         <h2>Related {rule.city.en} pages</h2>
         <div class="guide-cta-actions">
           <a class="btn btn-glass btn-sm" href={`/cities/${citySlug}`}>{rule.city.en} city guide →</a>
+          <a class="btn btn-glass btn-sm" href="/datasets/china-top-49-attractions-foreign-passport-booking">49-Attraction Dataset (JSON/MD) →</a>
           <a class="btn btn-glass btn-sm" href="/guides/book-china-attractions-foreign-passport">Full passport booking guide →</a>
-          <a class="btn btn-glass btn-sm" href="/tickets">All 15 ticket rules →</a>
+          <a class="btn btn-glass btn-sm" href="/tickets">All {ATTRACTIONS_TOTAL_RULES} ticket rules →</a>
         </div>
         {otherCityRules.length > 0 && (
           <ul class="doc-list" style="margin-top:8px;">

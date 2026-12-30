@@ -132,11 +132,12 @@ function assertPageBasics(html, rel, titles, descs, expectedCanonical) {
   assert.doesNotMatch(html, /CJ Agent|\/Users\/|\/home\/|file:\/\/\//i, `${rel}: leaked codename or local path`);
 }
 
-test("all 6 fact snapshots match canonical sources", () => {
+test("all synced fact snapshots match canonical sources", () => {
   const out = execFileSync(process.execPath, [path.join(WEB, "scripts/sync-facts.mjs"), "--check"], {
     encoding: "utf8",
   });
-  assert.match(out, /All 6 fact snapshots match canonical sources/);
+  const m = out.match(/All (\d+) fact snapshots match canonical sources/);
+  assert.ok(m && Number(m[1]) >= 6, `unexpected sync-facts output: ${out}`);
 });
 
 test("visa-checker pure logic respects check_official for all 14 bilateral transit-only countries", async () => {
@@ -263,14 +264,20 @@ test("ticket-calculator, ics, payment-fee and train-vs-flight pure logic", async
   assert.equal(calculatePaymentFees({ amountRmb: 0 }).valid, false);
 
   // train-vs-flight.ts covers all 14 core cities + HK West Kowloon
+  const CORE_14_CITIES = [
+    "beijing", "shanghai", "guangzhou", "shenzhen", "chengdu", "chongqing", "xian",
+    "hangzhou", "suzhou", "nanjing", "xiamen", "guilin", "kunming", "qingdao",
+  ];
   const cities = JSON.parse(fs.readFileSync(path.join(WEB, "src/data/facts/cities_places.snapshot.json"), "utf8")).cities;
+  const citySlugs = new Set(cities.map((c) => c.slug));
   const covered = new Set();
   for (const c of INTERCITY_CORRIDORS) {
     covered.add(c.cityA);
     covered.add(c.cityB);
   }
-  for (const city of cities) {
-    assert.ok(covered.has(city.slug), `train-vs-flight missing city ${city.slug}`);
+  for (const slug of CORE_14_CITIES) {
+    assert.ok(citySlugs.has(slug), `cities_places.snapshot.json missing core city ${slug}`);
+    assert.ok(covered.has(slug), `train-vs-flight missing core city ${slug}`);
   }
   assert.ok(covered.has("hong-kong"));
 

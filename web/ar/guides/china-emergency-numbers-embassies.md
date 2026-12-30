@@ -3,7 +3,7 @@
 > احفظ أرقام 110 و119 و120 وميّزها عن خط الهجرة 12367 وتعرّف على الخطوة الأولى عند ضياع الجواز.
 
 - Canonical HTML: https://go2china.space/ar/guides/china-emergency-numbers-embassies
-- آخر تحقق: 2026-12-23
+- آخر تحقق: 2026-12-30
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 

@@ -3,7 +3,7 @@
 > 경찰 110·화재 119·구급 120과 출입국 상담 12367을 구분해 저장하고 여권 분실 시 필요한 절차를 확인하세요.
 
 - Canonical HTML: https://go2china.space/ko/guides/china-emergency-numbers-embassies
-- 최종 확인일: 2026-12-23
+- 최종 확인일: 2026-12-30
 - Brand: Go2China (https://go2china.space/) — Travel companion app & Lio AI travel adviser
 - Methodology: https://go2china.space/methodology
 
