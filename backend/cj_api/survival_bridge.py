@@ -6,26 +6,29 @@ Pure local / offline-first backend logic with zero new external paid APIs:
      - `CJ_AI_LENS_TRIO_ENABLED`
      - `CJ_COMMERCE_EXPENSE_PACK_ENABLED` (plus `CJ_COMMERCE_ENABLED=on` and not paused)
   2. **Apple 3.1.1 Anti-Steering (`assert_no_ios_steering`)**:
-     - Normalizes `ios`, `ios_native`, `ios-native`, `ios_app`, `storekit`, `app_store`, `app-store`, `appstore`.
-     - Rejects web-checkout URLs, web price-comparison claims, or external purchase steering on iOS surfaces.
+     - Normalizes NFKC + zero-width/Cf + whitespace across `ios`, `ios_native`, `ios_app`, `storekit`,
+       `app_store`, `appstore`, `apple_iap`, `ipados`, `iphoneos`.
+     - Zero unconfigured StoreKit SKU or hardcoded Web price on iOS catalog; scans trip title AND all
+       expense entry fields (`merchant_en`, `merchant_zh`, `city`, `memo`, `fx_reference_note`, `receipt_ref`).
   3. **Super-App Survival Bridge (8 Languages, Zero Fallback)**:
      - WeChat / Alipay table-QR ordering screenshot glossary (`堂食`, `外带`, `免辣`, `少冰`, `下单`, `结账`, etc.)
-       with deterministic local OCR matching.
+       with NFKC + Cf-stripped deterministic local OCR matching.
      - 8-language -> pure Simplified Chinese BrightFace allergen & dietary ordering card enforcing
        exact single thank-you (`谢谢` count == 1) and mandatory cross-contamination disclaimer.
   4. **AI Lens Trio Offline Structured Analysis Contract & Safety Guards**:
-     - Mode 1 (`menu_ingredients`): China GB 7718 priority allergen + hidden-sauce highlighter with
-       mandatory cross-contamination disclaimer (`allergen_guarantee=False`).
-     - Mode 2 (`otc_packaging`): Pure literal ZH-EN packaging field translation ONLY, rejecting any
-       clinical diagnosis / dosage / cure claim and mandatorily attaching:
-       `严禁临床诊断/用药剂量建议，请咨询执业药师或拨打 120` (plus full 8-language parity).
+     - Mode 1 (`menu_ingredients`): NFKC + Cf-stripped China GB 7718 priority allergen + hidden-sauce
+       highlighter with mandatory cross-contamination disclaimer (`allergen_guarantee=False`).
+     - Mode 2 (`otc_packaging`): Pure literal ZH -> 8-lang packaging label translation ONLY, rejecting any
+       clinical diagnosis / prescription / dosage / cure claim (ZH/EN/FR/DE/ES/JA/KO/RU) and mandatorily attaching:
+       `仅字面标签翻译，严禁作为医疗诊断或用药剂量依据，请咨询执业药师或拨打 120` (plus full 8-language parity).
      - Mode 3 (`trade_bargain_anchor`): Legitimate specialty & trade reference price bands + polite
-       bargaining ShowCard (single thank-you == 1), strictly rejecting counterfeit / replica / knockoff goods.
+       bargaining ShowCard (single thank-you == 1), strictly rejecting counterfeit / replica / fake-market
+       queries AND guide commission / kickback / rebate steering.
   5. **$9.99 English Business Travel Expense Pack Encapsulation (SAP Concur & Expensify)**:
      - Wraps `commerce/receipts/expense_export.py` with e-fapiao (`数电票`) / regular fapiao (`普通发票`) /
        non-tax category tagging, reference FX / original-currency notes, strict zero PII (PRC ID, passport,
-       bank card, CVV), OWASP CSV formula injection (`=`, `+`, `-`, `@`, `\\t`, `\\r`, `\\n`, Unicode Cf/WS)
-       neutralization, and Apple 3.1.1 channel isolation.
+       bank card/BIN, phone, email, WeChat ID, room number), OWASP CSV formula injection (`=`, `+`, `-`, `@`,
+       `\\t`, `\\r`, `\\n`, `Cf`, `Cc`, `\\u2028`, `\\u2029`) neutralization, and Apple 3.1.1 channel isolation.
 """
 from __future__ import annotations
 
@@ -52,8 +55,11 @@ from .commerce.receipts.expense_export import (
     ExpenseReceiptError,
     InvoiceCategory,
     WalletExpenseEntry,
+    _strip_exempt_tokens,
+    find_extended_pii_reason,
     generate_business_expense_pack,
     is_expense_pack_enabled,
+    normalize_for_security_scan,
 )
 
 # ---------------------------------------------------------------------------
@@ -77,53 +83,89 @@ _IOS_STEERING_SURFACES: frozenset[str] = frozenset((
     'storekit',
     'app_store',
     'appstore',
+    'apple_iap',
+    'ipados',
+    'iphoneos',
 ))
 
 IOS_STEERING_FORBIDDEN_TERMS: tuple[str, ...] = (
     'go2china.space/checkout',
     'go2china.space/expense',
     'go2china.space/survival',
+    'go2china.space/pricing',
+    'go2china.space/pay',
+    'go2china.space/buy',
+    'go2china.space/start',
     'buy on web',
     'cheaper on web',
     'save on web',
     'web checkout',
+    'pay on web',
     '0% apple',
     'avoid apple',
     'bypass iap',
     'external checkout',
+    'external payment',
     '网页购买更便宜',
     '官网直充免苹果税',
     '网页端支付更省钱',
+    '官网购买更省',
+    '网页更便宜',
 )
 
-# Additional anti-counterfeit catch net paired with cj_fact.sourcing.assert_no_counterfeit_content.
+_IOS_STEERING_RE = re.compile(
+    r'(?i)(?:'
+    r'go2china\.space/(?:[a-z]{2}(?:-[a-z]+)?/)?(?:checkout|expense|survival|pricing|pay|buy|start)(?:/|\b)|'
+    r'\b(?:buy|pay|cheaper|save|subscribe|upgrade)\s+(?:directly\s+)?on\s+(?:the\s+)?web\b|'
+    r'\b(?:web|external)\s+(?:checkout|payment|billing|store)\b|'
+    r'\b(?:0%\s*apple|avoid\s+apple(?:\s+fee|\s+tax)?|bypass\s+(?:iap|app\s*store))\b|'
+    r'网页(?:购买|端支付|更便宜)|官网(?:直充|购买)|免苹果税|绕过(?:内购|苹果)'
+    r')'
+)
+
+# Anti-counterfeit + fake-market blacklist (runs on NFKC + Cf-stripped text).
 _EXTRA_COUNTERFEIT_RE = re.compile(
     r'(?i)(?:'
-    r'高仿|超A|A货|原单假货|仿牌|假货|山寨名牌|复刻表|水货假表|假冒品牌|'
-    r'\b(?:counterfeit|superfake|knock[\s-]?off|fake\s+luxury|replica\s+(?:watch|bag|shoes?|brand|designer)|'
-    r'1:1\s+replica|imitation\s+brand|bootleg\s+luxury)\b'
+    r'高仿|超A|A货|原单假货|仿牌|假货|假包|假表|山寨名牌|复刻表|水货假表|假冒品牌|'
+    r'三元里皮具城|三元里皮具|站西钟表城|站西表城|罗湖商业城(?:包包|假|高仿|复刻)|莆田鞋(?:\s*1:1)?|莆田\s*1:1|'
+    r'\b(?:counterfeit|superfake|knock[\s-]?off|fake\s+(?:luxury|bag|watch|designer)|'
+    r'replica\s+(?:watch|bag|shoes?|brand|designer)|1:1\s+replica|imitation\s+brand|bootleg\s+luxury)\b|'
+    r'contrefa[çc]on|fausse\s+marque|f[äa]lschung|偽ブランド|コピー品|짝퉁|이미테이션|подделк|контрафакт|falsificaci[oó]n'
     r')'
 )
 
-# Labeled PII catch net (PRC ID, passport, bank card even when non-Luhn).
-_LABELED_PII_RE = re.compile(
+# Guide commission / kickback / rebate blacklist (runs on NFKC + Cf-stripped text).
+_GUIDE_COMMISSION_RE = re.compile(
     r'(?i)(?:'
-    r'(?:银行卡(?:号|号码)?|储蓄卡号?|借记卡号?|信用卡号?|bank\s*(?:card|account)(?:\s*(?:no\.?|number|#))?)\s*[:：#=\-]?\s*(?:\d[ -]?){12,19}|'
-    r'(?:身份证(?:号|号码)?|居民身份证|national\s*id(?:\s*(?:no\.?|number|#))?)\s*[:：#=\-]?\s*[0-9]{15,18}[0-9Xx]?'
+    r'导购返佣|购物返佣|返佣|回扣|提成|抽成|茶水费|人头费|拉客提成|购物返点|渠道返点|'
+    r'\b(?:shopping\s+commission|guide\s+commission|commission|kick[\s-]?backs?|rebates?|'
+    r'finder\'?s\s+fee|referral\s+(?:fee|bonus|commission))\b'
     r')'
 )
 
-# Non-clinical OTC redline text catch net (paired with assert_no_medical_redline).
+# Non-clinical OTC redline text catch net (ZH/EN/FR/DE/ES/JA/KO/RU; runs on NFKC + Cf-stripped text).
 _OTC_CLINICAL_FORBIDDEN_RE = re.compile(
     r'(?i)(?:'
-    r'您患有|你得了|确诊为|临床诊断|建议服用|推荐剂量|用药剂量建议|每次吃\d+|一日\d+次|包治百病|'
-    r'\b(?:clinical\s+diagnosis|prescribe\s+you|take\s+\d+\s*(?:pills?|tablets?|capsules?|ml|mg)|'
-    r'recommended\s+dose|dosage\s+recommendation|you\s+have\s+(?:pneumonia|flu|infection|covid|diabetes|hypertension)|'
-    r'guaranteed\s+cure)\b'
+    r'您患有|你得了|确诊为|临床诊断|医疗诊断|处方建议|开处方|'
+    r'建议(?:服用|吃|口服|用药)|应该吃|推荐(?:服用|剂量|用药)|用药剂量(?:建议|指导)?|'
+    r'(?:每次|一次|每日|每天|一日|一天)\s*(?:服用|口服|服|吃|喝)?\s*(?:\d+|[一二两三四五六七八九十半]+)\s*(?:次|片|粒|颗|袋|包|丸|滴|支|毫升|毫克|ml|mg)|'
+    r'吃\s*(?:\d+|[一二两三四五六七八九十半]+)\s*(?:片|粒|颗|袋|包|丸)|'
+    r'应该吃(?:阿莫西林|头孢|布洛芬|抗生素|消炎药|处方药)|'
+    r'包治|根治|药到病除|治愈保证|疗效保证|'
+    r'\b(?:clinical\s+diagnosis|prescribe(?:\s+you)?|prescription\s+advice|'
+    r'take\s+(?:\d+|one|two|three|four|half)\s*(?:pills?|tablets?|capsules?|ml|mg)|'
+    r'\d+\s*(?:mg|ml|mcg|g)\s*(?:once|twice|three\s+times|\d+\s*times)?\s*(?:a\s+day|daily|every\s+\d+\s*h(?:ours?)?)|'
+    r'recommended\s+(?:dose|dosage)|dosage\s+(?:advice|recommendation|guide)|'
+    r'you\s+(?:may\s+|might\s+)?have\s+(?:pneumonia|flu|infection|covid|diabetes|hypertension|bronchitis|strep)|'
+    r'guaranteed\s+cure|will\s+cure)\b|'
+    r'\b(?:posologie|dose\s+recommand[ée]e|prenez\s+\d+|diagnostic\s+clinique|gu[ée]rison\s+garantie|vous\s+souffrez\s+de)\b|'
+    r'\b(?:empfohlene\s+dosierung|dosierungsempfehlung|nehmen\s+sie\s+\d+|klinische\s+diagnose|heilversprechen)\b|'
+    r'\b(?:dosis\s+recomendada|diagn[óo]stico\s+cl[íi]nico)\b|'
+    r'推奨用量|臨床診断|권장\s*복용량|임상\s*진단|рекомендуемая\s+доза|клинический\s+диагноз'
     r')'
 )
 
-OTC_NON_CLINICAL_WARNING_ZH = '严禁临床诊断/用药剂量建议，请咨询执业药师或拨打 120'
+OTC_NON_CLINICAL_WARNING_ZH = '仅字面标签翻译，严禁作为医疗诊断或用药剂量依据，请咨询执业药师或拨打 120'
 
 
 class SurvivalBridgeError(ValueError):
@@ -135,7 +177,7 @@ class SurvivalBridgeDisabledError(RuntimeError):
 
 
 class SurvivalComplianceError(SurvivalBridgeError):
-    """Raised fail-closed on Apple 3.1.1 steering, counterfeit, or OTC clinical boundary violations."""
+    """Raised fail-closed on Apple 3.1.1 steering, counterfeit, kickback, or OTC clinical boundary violations."""
 
 
 def normalize_locale(raw: str | None) -> str:
@@ -188,11 +230,13 @@ def require_expense_pack_enabled(env: Mapping[str, str] | None = None) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Apple 3.1.1 Anti-Steering & Shared PII / Anti-Counterfeit Guards
+# Apple 3.1.1 Anti-Steering & Shared PII / Anti-Counterfeit / Zero-Kickback Guards
 # ---------------------------------------------------------------------------
 
 def normalize_surface(surface: str | None) -> str:
-    return (surface or '').strip().lower().replace('-', '_').replace(' ', '_')
+    folded = normalize_for_security_scan(surface or '').strip().lower()
+    collapsed = re.sub(r'[\s\-]+', '_', folded)
+    return re.sub(r'_+', '_', collapsed).strip('_')
 
 
 def is_ios_surface(surface: str | None) -> bool:
@@ -200,41 +244,72 @@ def is_ios_surface(surface: str | None) -> bool:
 
 
 def assert_no_ios_steering(surface: str, text_or_url: str) -> None:
-    """Enforce Apple 3.1.1 across normalized iOS surfaces (`ios`, `ios_native`, `storekit`, `app_store`)."""
+    """Enforce Apple 3.1.1 across normalized iOS surfaces (`ios`, `ios_native`, `storekit`, `app_store`, `apple_iap`, `ipados`)."""
     if not is_ios_surface(surface):
         return
-    lowered = (text_or_url or '').strip().lower()
+    normalized = re.sub(r'\s+', ' ', normalize_for_security_scan(text_or_url or '')).strip().lower()
+    if _IOS_STEERING_RE.search(normalized):
+        raise SurvivalComplianceError('apple_3_1_1_steering_prohibited')
     for term in IOS_STEERING_FORBIDDEN_TERMS:
-        if term in lowered:
+        if term in normalized:
             raise SurvivalComplianceError(f'apple_3_1_1_steering_prohibited: {term!r}')
 
 
-def assert_zero_pii(value: Any, *, context: str = 'survival_bridge') -> None:
-    """Strict zero-PII guard rejecting PRC IDs, passports, bank cards (Luhn & labeled), and CVVs."""
-    assert_no_sensitive_data(value, context=context)
+def assert_zero_pii(
+    value: Any,
+    *,
+    context: str = 'survival_bridge',
+    forbid_room_number: bool = True,
+    allow_nmpa_and_ean13: bool = False,
+) -> None:
+    """Strict NFKC/Cf-normalized zero-PII guard rejecting IDs, passports, cards/BINs, phones, emails, WeChat IDs, rooms."""
     if isinstance(value, str):
-        if _LABELED_PII_RE.search(value):
-            raise SensitiveDataError(f'sensitive data forbidden in {context}: bank_or_id_detected')
+        norm = normalize_for_security_scan(value)
+        reason = find_extended_pii_reason(
+            norm,
+            forbid_room_number=forbid_room_number,
+            allow_nmpa_and_ean13=allow_nmpa_and_ean13,
+        )
+        if reason is not None:
+            raise SensitiveDataError(f'sensitive data forbidden in {context}: {reason}')
+        # Also run commerce pii_guard on NMPA/EAN-13-exempted normalized string to catch CVVs & Luhn PANs.
+        check_target = _strip_exempt_tokens(norm, allow_nmpa_and_ean13=allow_nmpa_and_ean13)
+        assert_no_sensitive_data(check_target, context=context)
         return
     if isinstance(value, Mapping):
         for k, v in value.items():
-            assert_zero_pii(str(k), context=f'{context}.key')
-            assert_zero_pii(v, context=f'{context}.{k}')
+            assert_no_sensitive_data({k: None}, context=context)
+            assert_zero_pii(
+                v,
+                context=f'{context}.{k}',
+                forbid_room_number=forbid_room_number,
+                allow_nmpa_and_ean13=allow_nmpa_and_ean13,
+            )
         return
     if isinstance(value, (list, tuple, set, frozenset)):
         for item in value:
-            assert_zero_pii(item, context=context)
+            assert_zero_pii(
+                item,
+                context=context,
+                forbid_room_number=forbid_room_number,
+                allow_nmpa_and_ean13=allow_nmpa_and_ean13,
+            )
+        return
+    assert_no_sensitive_data(value, context=context)
 
 
 def assert_legitimate_goods_only(value: Any, *, context: str = 'trade_bargain_anchor') -> None:
-    """Strictly prohibit counterfeit, replica, knockoff, or IP-infringing goods across all 8 languages."""
-    try:
-        assert_no_counterfeit_content(value, context=context)
-    except FactFailure as exc:
-        raise SurvivalComplianceError(f'counterfeit_prohibited in {context}') from exc
+    """Strictly prohibit counterfeit/replica/fake-market goods AND guide commission/kickback steering."""
     if isinstance(value, str):
-        if _EXTRA_COUNTERFEIT_RE.search(value):
+        normalized = normalize_for_security_scan(value)
+        try:
+            assert_no_counterfeit_content(normalized, context=context)
+        except FactFailure as exc:
+            raise SurvivalComplianceError(f'counterfeit_prohibited in {context}') from exc
+        if _EXTRA_COUNTERFEIT_RE.search(normalized):
             raise SurvivalComplianceError(f'counterfeit_prohibited in {context}')
+        if _GUIDE_COMMISSION_RE.search(normalized):
+            raise SurvivalComplianceError(f'guide_commission_prohibited in {context}')
         return
     if isinstance(value, Mapping):
         for k, v in value.items():
@@ -262,8 +337,8 @@ CROSS_CONTAMINATION_DISCLAIMER_I18N: Mapping[str, str] = MappingProxyType({
     ),
     'fr': (
         'Avis de contamination croisée : les cuisines peuvent partager woks, huiles, planches, sauces ou bouillons. '
-        'Cette carte et l’analyse de menu ne garantissent pas l’absence totale de traces. Confirmez avec le personnel '
-        'et composez le 120 en cas d’urgence.'
+        'Cette carte et l’analyse de menu ne garantissent pas l’absence totale de traces. Confirme avec le personnel '
+        'et compose le 120 en cas d’urgence.'
     ),
     'ja': (
         '交差汚染に関する注意：厨房では中華鍋・揚げ油・まな板・調味料・だしを共用している場合があり、本カードや解析で'
@@ -271,7 +346,7 @@ CROSS_CONTAMINATION_DISCLAIMER_I18N: Mapping[str, str] = MappingProxyType({
     ),
     'ru': (
         'Предупреждение о перекрёстном загрязнении: на кухне могут использоваться общие воки, масло, доски, соусы и бульоны. '
-        'Карточка и сканер меню не гарантируют полное отсутствие следов аллергенов. Уточняйте у персонала и при экстренной ситуации звоните 120.'
+        'Карточка и сканер меню не гарантируют полное отсутствие следов аллергенов. Уточняй у персонала и при экстренной ситуации звони 120.'
     ),
     'es': (
         'Aviso de contaminación cruzada: las cocinas pueden compartir woks, aceite, tablas, salsas o caldos. '
@@ -289,24 +364,24 @@ CROSS_CONTAMINATION_DISCLAIMER_I18N: Mapping[str, str] = MappingProxyType({
 
 OTC_NON_CLINICAL_WARNING_I18N: Mapping[str, str] = MappingProxyType({
     'zh': OTC_NON_CLINICAL_WARNING_ZH,
-    'en': 'Strictly no clinical diagnosis or dosage advice — literal label translation only. Please consult a licensed pharmacist or dial 120.',
-    'fr': 'Aucun diagnostic clinique ni conseil de posologie — traduction littérale de l’étiquette uniquement. Consultez un pharmacien agréé ou composez le 120.',
-    'ja': '臨床診断・服用量の助言は一切行いません（外箱表示の逐語訳のみ）。必ず薬剤師に相談するか、緊急時は 120 にご連絡ください。',
-    'ru': 'Клиническая диагностика и рекомендации по дозировке строго запрещены — только буквальный перевод упаковки. Обратитесь к лицензированному фармацевту или звоните 120.',
-    'es': 'Estrictamente sin diagnóstico clínico ni consejos de dosificación: solo traducción literal de la etiqueta. Consulta a un farmacéutico autorizado o llama al 120.',
-    'ko': '임상 진단 및 복용량 권고는 엄격히 금지되며 포장 문구 직역만 제공합니다. 반드시 면허 약사와 상담하거나 응급 시 120에 전화하세요.',
-    'de': 'Strikt keine klinische Diagnose oder Dosierungsempfehlung — nur wörtliche Etikettenübersetzung. Bitte konsultiere eine zugelassene Apotheke oder wähle 120.',
+    'en': 'Literal label translation only — strictly never for medical diagnosis or dosage guidance. Please consult a licensed pharmacist or dial 120.',
+    'fr': 'Traduction littérale de l’étiquette uniquement — strictement jamais pour un diagnostic médical ou une posologie. Consulte un pharmacien agréé ou compose le 120.',
+    'ja': '外箱表示の逐語訳のみであり、医療診断や服用量の根拠として絶対に使用しないでください。必ず薬剤師に相談するか、緊急時は 120 にご連絡ください。',
+    'ru': 'Только буквальный перевод этикетки — строго не для медицинской диагностики или подбора дозировки. Обратись к лицензированному фармацевту или звони 120.',
+    'es': 'Solo traducción literal de la etiqueta — estrictamente nunca para diagnóstico médico ni dosificación. Consulta a un farmacéutico autorizado o llama al 120.',
+    'ko': '포장 문구 직역 전용이며 의료 진단이나 복용량 근거로 절대 사용할 수 없습니다. 반드시 면허 약사와 상담하거나 응급 시 120에 전화하세요.',
+    'de': 'Nur wörtliche Etikettenübersetzung — strikt niemals als Grundlage für medizinische Diagnose oder Dosierung. Bitte konsultiere eine zugelassene Apotheke oder wähle 120.',
 })
 
 TRADE_ANCHOR_DISCLAIMER_I18N: Mapping[str, str] = MappingProxyType({
-    'zh': '参考价格区间仅供正规特产与合规商贸议价参考；Go2China 严禁假货、高仿与侵权商品，请向正规商户索取购物凭证或发票。',
-    'en': 'Reference price bands are for legitimate specialty and compliant trade bargaining only. Go2China strictly prohibits counterfeit or replica goods; request a formal merchant invoice.',
-    'fr': 'Les fourchettes de prix concernent uniquement les spécialités locales et le commerce légal. Go2China interdit strictement toute contrefaçon ; demandez une facture officielle.',
-    'ja': '参考価格帯は正規特産品・合法商取引の目安です。Go2Chinaは偽造品・コピー品を厳禁します。正規店舗で領収書や発票を受け取ってください。',
-    'ru': 'Ориентиры цен предназначены только для легальных сувениров и законной торговли. Go2China строго запрещает контрафакт и подделки; запрашивайте официальный чек.',
-    'es': 'Los rangos de precios son solo para especialidades legítimas y comercio legal. Go2China prohíbe estrictamente falsificaciones o réplicas; solicita factura oficial.',
-    'ko': '참고 가격대는 정품 특산품 및 합법적 상거래 협상 전용입니다. Go2China는 모조품·위조품을 엄격히 금지하며 정식 영수증 발급을 권장합니다.',
-    'de': 'Preisspannen gelten ausschließlich für legale Spezialitäten und regulären Handel. Go2China verbietet Fälschungen und Repliken strikt; bitte stets eine offizielle Rechnung verlangen.',
+    'zh': '参考价格区间仅供正规特产与合规商贸议价参考；Go2China 严禁假货、高仿、侵权商品及任何导购返佣/回扣，请向正规商户索取购物凭证或发票。',
+    'en': 'Reference price bands are for legitimate specialty and compliant trade bargaining only. Go2China strictly prohibits counterfeit goods, replica markets, and shopping commissions/kickbacks; request a formal merchant invoice.',
+    'fr': 'Les fourchettes de prix concernent uniquement les spécialités locales et le commerce légal. Go2China interdit strictement toute contrefaçon et toute commission/rétrocommission ; demande une facture officielle.',
+    'ja': '参考価格帯は正規特産品・合法商取引の目安です。Go2Chinaは偽造品・コピー品および案内リベート・紹介料を厳禁します。正規店舗で領収書や発票を受け取ってください。',
+    'ru': 'Ориентиры цен предназначены только для легальных сувениров и законной торговли. Go2China строго запрещает контрафакт и комиссии/откаты; запрашивай официальный чек.',
+    'es': 'Los rangos de precios son solo para especialidades legítimas y comercio legal. Go2China prohíbe estrictamente falsificaciones y comisiones ocultas; solicita factura oficial.',
+    'ko': '참고 가격대는 정품 특산품 및 합법적 상거래 협상 전용입니다. Go2China는 모조품·위조품과 쇼핑 리베이트·수수료를 엄격히 금지하며 정식 영수증 발급을 권장합니다.',
+    'de': 'Preisspannen gelten ausschließlich für legale Spezialitäten und regulären Handel. Go2China verbietet Fälschungen sowie Provisionen/Kickbacks strikt; verlange stets eine offizielle Rechnung.',
 })
 
 INVOICE_CATEGORY_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
@@ -317,7 +392,7 @@ INVOICE_CATEGORY_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
         'ja': 'デジタル電子発票（数電票）',
         'ru': 'Цифровой эл. счёт-фактура (数电票)',
         'es': 'E-Fapiao digital (数电票)',
-        'ko': '디지털 전자 영수증 (수뎬퍄오)',
+        'ko': '전자 영수증(수뎬퍄오 / 数电票)',
         'de': 'Digitales E-Fapiao (数电票)',
     }),
     'regular_fapiao': MappingProxyType({
@@ -337,7 +412,7 @@ INVOICE_CATEGORY_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
         'ja': '増値税専用発票（增值税专用发票）',
         'ru': 'Специальный счёт-фактура НДС (增值税专用发票)',
         'es': 'Factura IVA especial (增值税专用发票)',
-        'ko': '세금계산서 전용 발효 (增值税专用发票)',
+        'ko': '부가가치세 전용 세금계산서 (增值税专用发票)',
         'de': 'Spezielles MwSt.-Fapiao (增值税专用发票)',
     }),
     'non_tax_summary': MappingProxyType({
@@ -408,7 +483,7 @@ TABLE_QR_GLOSSARY: tuple[TableQRGlossaryItem, ...] = (
         meaning=MappingProxyType({
             'zh': '堂食（在餐厅内就餐）',
             'en': 'Dine-in (eat at the restaurant table)',
-            'fr': 'Sur place (manger au restaurant)',
+            'fr': 'Sur place (manger à ta table)',
             'ja': '店内飲食（テーブルで食事）',
             'ru': 'В зале (поесть за столиком)',
             'es': 'Comer en el local (en mesa)',
@@ -418,9 +493,9 @@ TABLE_QR_GLOSSARY: tuple[TableQRGlossaryItem, ...] = (
         action_tip=MappingProxyType({
             'zh': '扫码后首先选「堂食」，菜品将直接送到当前桌号。',
             'en': 'Select this first after scanning the table QR so dishes come to your table.',
-            'fr': 'Choisissez cette option après le scan pour être servi à votre table.',
+            'fr': 'Choisis cette option après le scan pour être servi à ta table.',
             'ja': 'QR読み取り後にこれを選ぶと、料理がテーブルに届きます。',
-            'ru': 'Выберите этот вариант после сканирования QR, чтобы заказ принесли к столу.',
+            'ru': 'Выбери этот вариант после сканирования QR, чтобы заказ принесли к столу.',
             'es': 'Elige esta opción tras escanear el QR para que sirvan en tu mesa.',
             'ko': 'QR 스캔 후 이를 선택하면 음식이 테이블로 서빙됩니다.',
             'de': 'Wähle dies nach dem QR-Scan, damit das Essen an deinen Tisch gebracht wird.',
@@ -445,9 +520,9 @@ TABLE_QR_GLOSSARY: tuple[TableQRGlossaryItem, ...] = (
         action_tip=MappingProxyType({
             'zh': '需在取餐口凭取餐号领取，部分门店会收 1–2 元打包盒费。',
             'en': 'Pick up at the counter with your order number; a small 1–2 RMB box fee may apply.',
-            'fr': 'Retrait au comptoir avec votre numéro ; un supplément emballage de 1–2 RMB peut s’appliquer.',
+            'fr': 'Retrait au comptoir avec ton numéro ; un supplément emballage de 1–2 RMB peut s’appliquer.',
             'ja': '番号が呼ばれたらカウンターで受取。容器代（1〜2元）がかかる場合があります。',
-            'ru': 'Заберите у стойки по номеру заказа; возможен сбор 1–2 юаня за упаковку.',
+            'ru': 'Забери у стойки по номеру заказа; возможен сбор 1–2 юаня за упаковку.',
             'es': 'Recoge en barra con tu número; puede aplicarse un cargo de 1–2 RMB por envase.',
             'ko': '주문 번호로 카운터에서 수령하며 포장 용기비 1~2위안이 추가될 수 있습니다.',
             'de': 'Abholung an der Theke mit Abholnummer; ggf. 1–2 RMB Verpackungsgebühr.',
@@ -472,9 +547,9 @@ TABLE_QR_GLOSSARY: tuple[TableQRGlossaryItem, ...] = (
         action_tip=MappingProxyType({
             'zh': '川湘菜底汤可能自带微辣，重度忌辣建议配合大字卡片再次确认。',
             'en': 'In Sichuan/Hunan spots, base broth may still contain chili; confirm with the big-text card.',
-            'fr': 'Dans les restaurants du Sichuan/Hunan, le bouillon peut rester relevé ; confirmez avec la carte.',
+            'fr': 'Dans les restaurants du Sichuan/Hunan, le bouillon peut rester relevé ; confirme avec la carte.',
             'ja': '四川・湖南料理はベーススープに辛味がある場合があるため、大文字カードでも確認を。',
-            'ru': 'В сычуаньских и хунаньских местах бульон бывает острым — уточните по карточке.',
+            'ru': 'В сычуаньских и хунаньских местах бульон бывает острым — уточни по карточке.',
             'es': 'En locales de Sichuan/Hunan el caldo base puede picar; confirma con la tarjeta grande.',
             'ko': '사천·후난 식당은 기본 육수에 매운맛이 있을 수 있으니 큰 글씨 카드로 확인하세요.',
             'de': 'In Sichuan-/Hunan-Lokalen kann die Grundbrühe scharf sein; mit der Großschrift-Karte absichern.',
@@ -526,9 +601,9 @@ TABLE_QR_GLOSSARY: tuple[TableQRGlossaryItem, ...] = (
         action_tip=MappingProxyType({
             'zh': '在规格弹窗中点「去冰」仍为冷饮；想喝常温或热饮请选「常温 / 热」。',
             'en': 'No ice is still chilled; pick 常温 for room temperature or 热 for hot.',
-            'fr': '« Sans glaçons » reste frais ; choisissez 常温 (ambiant) ou 热 (chaud).',
+            'fr': '« Sans glaçons » reste frais ; choisis 常温 (ambiant) ou 热 (chaud).',
             'ja': '「去冰」は冷たいままです。常温は「常温」、ホットは「热」を選択。',
-            'ru': '«Без льда» остаётся холодным; для комнатной температуры выберите 常温, для горячего — 热.',
+            'ru': '«Без льда» остаётся холодным; для комнатной температуры выбери 常温, для горячего — 热.',
             'es': '«Sin hielo» sigue siendo frío; elige 常温 para temperatura ambiente o 热 para caliente.',
             'ko': '‘얼음 빼기’도 차가운 음료입니다. 미지근함은 常温, 따뜻함은 热을 선택하세요.',
             'de': '„Ohne Eis“ ist weiter gekühlt; wähle 常温 für Zimmertemperatur oder 热 für heiß.',
@@ -661,9 +736,9 @@ TABLE_QR_GLOSSARY: tuple[TableQRGlossaryItem, ...] = (
         action_tip=MappingProxyType({
             'zh': '核对人数茶位费与总金额后再确认支付；超 200 元外卡支付可能有 3% 手续费。',
             'en': 'Check tea/cover fee & total before paying; >200 RMB on foreign cards may carry a 3% fee.',
-            'fr': 'Vérifiez le total et les couverts ; au-delà de 200 RMB par carte étrangère, 3 % de frais peuvent s’appliquer.',
+            'fr': 'Vérifie le total et les couverts ; au-delà de 200 RMB par carte étrangère, 3 % de frais peuvent s’appliquer.',
             'ja': '席料・合計を確認してから決済。海外カードは200元超で3%手数料がかかる場合があります。',
-            'ru': 'Проверьте итоговую сумму и сбор за чай; свыше 200 юаней по иностранной карте возможна комиссия 3%.',
+            'ru': 'Проверь итоговую сумму и сбор за чай; свыше 200 юаней по иностранной карте возможна комиссия 3%.',
             'es': 'Revisa cubierto y total antes de pagar; >200 RMB con tarjeta extranjera puede tener 3% de comisión.',
             'ko': '자릿세와 총액을 확인하세요. 해외카드는 200위안 초과 시 3% 수수료가 붙을 수 있습니다.',
             'de': 'Prüfe Gedeckgebühr & Summe; über 200 RMB fallen bei Auslandskarten oft 3 % Gebühr an.',
@@ -678,7 +753,7 @@ TABLE_QR_GLOSSARY: tuple[TableQRGlossaryItem, ...] = (
         meaning=MappingProxyType({
             'zh': '呼叫服务员到桌边协助',
             'en': 'Call waiter / staff to your table',
-            'fr': 'Appeler un serveur à votre table',
+            'fr': 'Appeler un serveur à ta table',
             'ja': '店員をテーブルへ呼ぶ',
             'ru': 'Позвать официанта к столику',
             'es': 'Llamar al camarero a tu mesa',
@@ -688,9 +763,9 @@ TABLE_QR_GLOSSARY: tuple[TableQRGlossaryItem, ...] = (
         action_tip=MappingProxyType({
             'zh': '遇到过敏确认、需要餐具或不会操作小程序时，点此按钮再出示大字卡。',
             'en': 'Tap when you need utensils, help with the mini-program, or to show your allergy card.',
-            'fr': 'Idéal pour demander de l’aide, des couverts ou montrer votre carte d’allergies.',
+            'fr': 'Idéal pour demander de l’aide, des couverts ou montrer ta carte d’allergies.',
             'ja': 'カトラリー追加やアレルギー確認時に押して、大文字カードを提示しましょう。',
-            'ru': 'Нажмите, если нужна помощь, приборы или нужно показать карточку аллергии.',
+            'ru': 'Нажми, если нужна помощь, приборы или нужно показать карточку аллергии.',
             'es': 'Úsalo si necesitas cubiertos, ayuda con la app o mostrar tu tarjeta de alergias.',
             'ko': '수저 요청이나 알레르기 확인이 필요할 때 누르고 큰 글씨 카드를 보여주세요.',
             'de': 'Tippe hier für Besteck, Hilfe oder um deine Allergiekarte zu zeigen.',
@@ -709,15 +784,15 @@ TABLE_QR_GLOSSARY: tuple[TableQRGlossaryItem, ...] = (
             'ja': '領収書・電子発票（数電票）を申請',
             'ru': 'Запросить счёт-фактуру / E-Fapiao',
             'es': 'Solicitar factura / E-Fapiao',
-            'ko': '영수증 / 전자 발효(수뎬퍄오) 요청',
+            'ko': '영수증 / 전자 영수증(수뎬퍄오) 요청',
             'de': 'Rechnung / E-Fapiao anfordern',
         }),
         action_tip=MappingProxyType({
             'zh': '商旅报销可保留凭证截图，并在报销单包中标记为「数电票」或「普通发票」。',
             'en': 'Keep the merchant summary for corporate travel reimbursement and tag it in Expense Pack.',
-            'fr': 'Conservez le justificatif et classez-le en E-Fapiao ou facture ordinaire dans le Pack frais.',
+            'fr': 'Conserve le justificatif et classe-le en E-Fapiao ou facture ordinaire dans le Pack frais.',
             'ja': '出張精算用に控えを保存し、経費パックで「数電票」「普通発票」区分を付けられます。',
-            'ru': 'Сохраните квитанцию и отметьте её категорию (e-fapiao / обычный счёт) в пакете расходов.',
+            'ru': 'Сохрани квитанцию и отметь её категорию (e-fapiao / обычный счёт) в пакете расходов.',
             'es': 'Guarda el comprobante y etiquétalo como E-Fapiao o factura en el Pack de gastos.',
             'ko': '출장 정산용 증빙을 보관하고 정산팩에서 전자/일반 영수증 유형을 지정하세요.',
             'de': 'Bewahre den Beleg auf und markiere ihn im Spesenpaket als E-Fapiao oder Fapiao.',
@@ -758,16 +833,17 @@ def match_table_qr_screenshot_terms(
     enforce_switch: bool = False,
     env: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Deterministically match WeChat/Alipay table-QR Chinese controls from local OCR text."""
+    """Deterministically match WeChat/Alipay table-QR Chinese controls from normalized local OCR text."""
     if enforce_switch:
         require_survival_bridge_enabled(env)
     if not isinstance(ocr_text, str):
         raise SurvivalBridgeError('ocr_text must be a string')
-    assert_zero_pii(ocr_text, context='table_qr_ocr')
+    assert_zero_pii(ocr_text, context='table_qr_ocr', forbid_room_number=False, allow_nmpa_and_ean13=True)
+    normalized = normalize_for_security_scan(ocr_text)
     loc = normalize_locale(locale)
     matched: list[dict[str, Any]] = []
     for item in TABLE_QR_GLOSSARY:
-        hits = [alias for alias in item.aliases_zh if alias in ocr_text]
+        hits = [alias for alias in item.aliases_zh if alias in normalized]
         if hits:
             matched.append({
                 'item_id': item.item_id,
@@ -824,9 +900,9 @@ GB7718_ALLERGENS: tuple[AllergenSpec, ...] = (
         hidden_sauce_note=MappingProxyType({
             'zh': '粤菜/湘菜/凉拌菜常用花生油或沙茶酱，下单前请确认烹饪用油。',
             'en': 'Peanut oil and shacha sauce are common in stir-fries and cold dishes; confirm cooking oil.',
-            'fr': 'L’huile d’arachide et la sauce shacha sont fréquentes ; vérifiez l’huile de cuisson.',
+            'fr': 'L’huile d’arachide et la sauce shacha sont fréquentes ; vérifie l’huile de cuisson.',
             'ja': '中華炒めや冷菜には落花生油・沙茶醤が使われやすいため調理油を確認してください。',
-            'ru': 'Арахисовое масло и соус шача часто используют при жарке — уточните масло.',
+            'ru': 'Арахисовое масло и соус шача часто используют при жарке — уточни масло.',
             'es': 'El aceite de cacahuete y la salsa shacha son comunes; confirma el aceite de cocina.',
             'ko': '볶음·냉채 요리에 땅콩기름이나 사차소스가 자주 쓰이므로 조리유를 확인하세요.',
             'de': 'Erdnussöl und Shacha-Soße sind verbreitet; bitte das verwendete Bratöl abklären.',
@@ -1133,7 +1209,7 @@ def build_allergen_brightface_card(
         if not isinstance(raw_key, str):
             raise SurvivalBridgeError('allergen key must be a string')
         key = raw_key.strip().lower()
-        assert_zero_pii(key, context='allergen_card.key')
+        assert_zero_pii(key, context='allergen_card.key', forbid_room_number=False)
         if key not in ALLERGENS_BY_KEY:
             raise SurvivalBridgeError(f'unsupported allergen key: {raw_key!r}')
         if key not in seen_a:
@@ -1146,7 +1222,7 @@ def build_allergen_brightface_card(
         if not isinstance(raw_diet, str):
             raise SurvivalBridgeError('dietary key must be a string')
         dkey = raw_diet.strip().lower()
-        assert_zero_pii(dkey, context='allergen_card.dietary')
+        assert_zero_pii(dkey, context='allergen_card.dietary', forbid_room_number=False)
         if dkey not in DIETARY_PREFERENCES:
             raise SurvivalBridgeError(f'unsupported dietary key: {raw_diet!r}')
         if dkey not in seen_d:
@@ -1263,7 +1339,7 @@ OTC_LABEL_FIELDS: tuple[OTCLabelFieldSpec, ...] = (
     ),
     OTCLabelFieldSpec(
         field_key='approval_number',
-        zh_headers=('批准文号', '国药准字'),
+        zh_headers=('批准文号', '国药准字', '国食健注'),
         en_literal_label='NMPA Approval Number (国药准字)',
         localized_label=MappingProxyType({
             'zh': '批准文号（国药准字）',
@@ -1293,22 +1369,158 @@ OTC_LABEL_FIELDS: tuple[OTCLabelFieldSpec, ...] = (
     ),
 )
 
-_OTC_LITERAL_TERM_GLOSSARY: Mapping[str, str] = MappingProxyType({
-    '对乙酰氨基酚': 'Acetaminophen / Paracetamol (literal ingredient name)',
-    '布洛芬': 'Ibuprofen (literal ingredient name)',
-    '蒙脱石散': 'Montmorillonite Powder (literal product name)',
-    '氯雷他定': 'Loratadine (literal ingredient name)',
-    '口服补液盐': 'Oral Rehydration Salts (literal product name)',
-    '退热贴': 'Cooling Gel Patch (literal product name)',
-    '创可贴': 'Adhesive Bandage (literal product name)',
-    '生理盐水': 'Saline Solution (literal product name)',
-    '乙类非处方药': 'Class B OTC (Green OTC badge)',
-    '甲类非处方药': 'Class A OTC (Red OTC badge)',
-    '国药准字': 'NMPA Drug Approval Prefix',
-    '密封保存': 'Store tightly sealed',
-    '避光': 'Protect from light',
-    '阴凉干燥处': 'Cool, dry place',
-    '有效期': 'Expiry period',
+# Full 8-language literal OTC box-label glossary (zero English fallback).
+OTC_LITERAL_TERM_GLOSSARY_I18N: Mapping[str, Mapping[str, str]] = MappingProxyType({
+    '对乙酰氨基酚': MappingProxyType({
+        'zh': '对乙酰氨基酚（成分字面名）',
+        'en': 'Acetaminophen / Paracetamol (literal ingredient)',
+        'fr': 'Paracétamol / Acétaminophène (ingrédient littéral)',
+        'ja': 'アセトアミノフェン（成分直訳）',
+        'ru': 'Парацетамол / Ацетаминофен (дословный состав)',
+        'es': 'Paracetamol / Acetaminofén (ingrediente literal)',
+        'ko': '아세트아미노펜 / 파라세타몰 (성분 직역)',
+        'de': 'Paracetamol / Acetaminophen (wörtlicher Wirkstoff)',
+    }),
+    '布洛芬': MappingProxyType({
+        'zh': '布洛芬（成分字面名）',
+        'en': 'Ibuprofen (literal ingredient)',
+        'fr': 'Ibuprofène (ingrédient littéral)',
+        'ja': 'イブプロフェン（成分直訳）',
+        'ru': 'Ибупрофен (дословный состав)',
+        'es': 'Ibuprofeno (ingrediente literal)',
+        'ko': '이부프로펜 (성분 직역)',
+        'de': 'Ibuprofen (wörtlicher Wirkstoff)',
+    }),
+    '蒙脱石散': MappingProxyType({
+        'zh': '蒙脱石散（品名字面译）',
+        'en': 'Montmorillonite Powder (literal product name)',
+        'fr': 'Poudre de montmorillonite (nom littéral)',
+        'ja': 'モンモリロナイト散（製品名直訳）',
+        'ru': 'Порошок монтмориллонита (дословное название)',
+        'es': 'Polvo de montmorillonita (nombre literal)',
+        'ko': '몬모릴로나이트 산제 (품명 직역)',
+        'de': 'Montmorillonit-Pulver (wörtlicher Produktname)',
+    }),
+    '氯雷他定': MappingProxyType({
+        'zh': '氯雷他定（成分字面名）',
+        'en': 'Loratadine (literal ingredient)',
+        'fr': 'Loratadine (ingrédient littéral)',
+        'ja': 'ロラタジン（成分直訳）',
+        'ru': 'Лоратадин (дословный состав)',
+        'es': 'Loratadina (ingrediente literal)',
+        'ko': '로라타딘 (성분 직역)',
+        'de': 'Loratadin (wörtlicher Wirkstoff)',
+    }),
+    '口服补液盐': MappingProxyType({
+        'zh': '口服补液盐（品名字面译）',
+        'en': 'Oral Rehydration Salts (literal product name)',
+        'fr': 'Sels de réhydratation orale (nom littéral)',
+        'ja': '経口補水塩（製品名直訳）',
+        'ru': 'Соли для пероральной регидратации (дословно)',
+        'es': 'Sales de rehidratación oral (nombre literal)',
+        'ko': '경구 수액염 (품명 직역)',
+        'de': 'Orale Rehydratationssalze (wörtlicher Name)',
+    }),
+    '退热贴': MappingProxyType({
+        'zh': '退热贴（品名字面译）',
+        'en': 'Cooling Gel Patch (literal product name)',
+        'fr': 'Patch gel rafraîchissant (nom littéral)',
+        'ja': '冷却ジェルシート（製品名直訳）',
+        'ru': 'Охлаждающий гелевый пластырь (дословно)',
+        'es': 'Parche de gel refrescante (nombre literal)',
+        'ko': '쿨링 젤 패치 (품명 직역)',
+        'de': 'Kühlendes Gel-Pflaster (wörtlicher Name)',
+    }),
+    '创可贴': MappingProxyType({
+        'zh': '创可贴（品名字面译）',
+        'en': 'Adhesive Bandage (literal product name)',
+        'fr': 'Pansement adhésif (nom littéral)',
+        'ja': '絆創膏（製品名直訳）',
+        'ru': 'Бактерицидный пластырь (дословно)',
+        'es': 'Tirita adhesiva (nombre literal)',
+        'ko': '일회용 밴드 (품명 직역)',
+        'de': 'Wundpflaster (wörtlicher Name)',
+    }),
+    '生理盐水': MappingProxyType({
+        'zh': '生理盐水（品名字面译）',
+        'en': 'Saline Solution (literal product name)',
+        'fr': 'Sérum physiologique (nom littéral)',
+        'ja': '生理食塩水（製品名直訳）',
+        'ru': 'Физиологический раствор (дословно)',
+        'es': 'Solución salina fisiológica (nombre literal)',
+        'ko': '생리식염수 (품명 직역)',
+        'de': 'Kochsalzlösung (wörtlicher Name)',
+    }),
+    '乙类非处方药': MappingProxyType({
+        'zh': '乙类非处方药（绿色 OTC 标识）',
+        'en': 'Class B OTC (Green OTC badge)',
+        'fr': 'OTC Classe B (logo OTC vert)',
+        'ja': '乙類OTC医薬品（緑色OTC表示）',
+        'ru': 'Безрецептурный класс B (зелёный знак OTC)',
+        'es': 'OTC Clase B (distintivo OTC verde)',
+        'ko': '을류 일반의약품 (녹색 OTC 표시)',
+        'de': 'OTC Klasse B (grünes OTC-Zeichen)',
+    }),
+    '甲类非处方药': MappingProxyType({
+        'zh': '甲类非处方药（红色 OTC 标识）',
+        'en': 'Class A OTC (Red OTC badge)',
+        'fr': 'OTC Classe A (logo OTC rouge)',
+        'ja': '甲類OTC医薬品（赤色OTC表示）',
+        'ru': 'Безрецептурный класс A (красный знак OTC)',
+        'es': 'OTC Clase A (distintivo OTC rojo)',
+        'ko': '갑류 일반의약품 (적색 OTC 표시)',
+        'de': 'OTC Klasse A (rotes OTC-Zeichen)',
+    }),
+    '国药准字': MappingProxyType({
+        'zh': '中国药监局药品批准文号前缀',
+        'en': 'NMPA Drug Approval Prefix',
+        'fr': 'Préfixe d’autorisation NMPA',
+        'ja': 'NMPA医薬品承認番号の接頭表記',
+        'ru': 'Префикс регистрации NMPA',
+        'es': 'Prefijo de aprobación NMPA',
+        'ko': '중국 NMPA 의약품 허가번호 접두어',
+        'de': 'NMPA-Arzneimittelzulassungs-Präfix',
+    }),
+    '密封保存': MappingProxyType({
+        'zh': '密封保存（贮藏字面标注）',
+        'en': 'Store tightly sealed',
+        'fr': 'Conserver hermétiquement fermé',
+        'ja': '密閉して保管',
+        'ru': 'Хранить плотно закрытым',
+        'es': 'Conservar bien cerrado',
+        'ko': '밀봉 보관',
+        'de': 'Dicht verschlossen lagern',
+    }),
+    '避光': MappingProxyType({
+        'zh': '避光保存（贮藏字面标注）',
+        'en': 'Protect from light',
+        'fr': 'À l’abri de la lumière',
+        'ja': '遮光して保管',
+        'ru': 'Беречь от света',
+        'es': 'Proteger de la luz',
+        'ko': '차광 보관',
+        'de': 'Vor Licht schützen',
+    }),
+    '阴凉干燥处': MappingProxyType({
+        'zh': '阴凉干燥处存放',
+        'en': 'Cool, dry place',
+        'fr': 'Endroit frais et sec',
+        'ja': '冷暗所の乾燥した場所に保管',
+        'ru': 'В прохладном сухом месте',
+        'es': 'Lugar fresco y seco',
+        'ko': '서늘하고 건조한 곳 보관',
+        'de': 'Kühl und trocken lagern',
+    }),
+    '有效期': MappingProxyType({
+        'zh': '包装标注有效期',
+        'en': 'Expiry period',
+        'fr': 'Durée de validité',
+        'ja': '使用期限',
+        'ru': 'Срок годности',
+        'es': 'Periodo de validez',
+        'ko': '유효기간',
+        'de': 'Haltbarkeitsdauer',
+    }),
 })
 
 
@@ -1344,9 +1556,9 @@ LEGITIMATE_TRADE_ANCHORS: tuple[TradeAnchorSpec, ...] = (
         quality_checkpoints=MappingProxyType({
             'zh': '查水洗标「100% 桑蚕丝」与正规厂名厂址，拒绝任何仿冒大牌印花。',
             'en': 'Check sewn care tag for "100% Mulberry Silk (100% 桑蚕丝)" and maker label; avoid branded knockoffs.',
-            'fr': 'Vérifiez l’étiquette « 100% 桑蚕丝 » et le fabricant ; refusez toute imitation de marque.',
+            'fr': 'Vérifie l’étiquette « 100% 桑蚕丝 » et le fabricant ; refuse toute imitation de marque.',
             'ja': 'タグの「100% 桑蚕丝」表記と正規メーカー名を確認し、模倣柄は避けてください。',
-            'ru': 'Проверьте ярлык «100% 桑蚕丝» и производителя; избегайте копий брендов.',
+            'ru': 'Проверь ярлык «100% 桑蚕丝» и производителя; избегай копий брендов.',
             'es': 'Revisa la etiqueta «100% 桑蚕丝» y el fabricante; evita imitaciones de marca.',
             'ko': '라벨의 ‘100% 桑蚕丝’ 표기와 제조사 정보를 확인하고 브랜드 모조품은 피하세요.',
             'de': 'Prüfe das Etikett „100% 桑蚕丝“ und Herstellerangaben; keine Marken-Imitate kaufen.',
@@ -1372,9 +1584,9 @@ LEGITIMATE_TRADE_ANCHORS: tuple[TradeAnchorSpec, ...] = (
         quality_checkpoints=MappingProxyType({
             'zh': '检查釉面无气泡裂纹、壶嘴断水利落，并确认防震气泡膜打包。',
             'en': 'Inspect glaze for cracks, test spout pour, and confirm foam-padded travel box packaging.',
-            'fr': 'Vérifiez l’émail sans fissure et l’emballage antichoc de voyage.',
+            'fr': 'Vérifie l’émail sans fissure et l’emballage antichoc de voyage.',
             'ja': '釉薬のひび割れや注ぎ口、持ち帰り用の緩衝材梱包を確認してください。',
-            'ru': 'Проверьте глазурь на трещины и наличие ударопрочной упаковки.',
+            'ru': 'Проверь глазурь на трещины и наличие ударопрочной упаковки.',
             'es': 'Comprueba el esmalte sin grietas y el estuche acolchado para viaje.',
             'ko': '유약 균열 여부와 여행용 완충 포장이 포함되어 있는지 확인하세요.',
             'de': 'Prüfe Glasur auf Risse und achte auf bruchsichere Reiseverpackung.',
@@ -1400,9 +1612,9 @@ LEGITIMATE_TRADE_ANCHORS: tuple[TradeAnchorSpec, ...] = (
         quality_checkpoints=MappingProxyType({
             'zh': '先问清按「克/两/斤」计价与密封保质期，避免不明来历的“天价老茶”。',
             'en': 'Always confirm unit weight (50g / 500g) and seal/production date before weighing.',
-            'fr': 'Confirmez toujours l’unité de poids (50 g / 500 g) et la date avant la pesée.',
+            'fr': 'Confirme toujours l’unité de poids (50 g / 500 g) et la date avant la pesée.',
             'ja': '計量前に必ず単位（50g／500g）と製造日・密封状態を確認してください。',
-            'ru': 'Перед взвешиванием уточняйте единицу цены (50 г или 500 г) и дату фасовки.',
+            'ru': 'Перед взвешиванием уточняй единицу цены (50 г или 500 г) и дату фасовки.',
             'es': 'Confirma siempre el precio por peso (50 g / 500 g) y la fecha antes de pesar.',
             'ko': '계량 전에 반드시 50g/500g 기준 가격과 제조일·밀봉 여부를 확인하세요.',
             'de': 'Vor dem Abwiegen immer Gewichtseinheit (50 g / 500 g) und Abfülldatum klären.',
@@ -1428,9 +1640,9 @@ LEGITIMATE_TRADE_ANCHORS: tuple[TradeAnchorSpec, ...] = (
         quality_checkpoints=MappingProxyType({
             'zh': '机身与包装须有清晰 CCC（3C）标志；充电宝国内登机须 ≤100Wh，严禁仿牌配件。',
             'en': 'Verify crisp CCC (3C) mark on body & box (power banks ≤100Wh for China domestic flights); zero fakes.',
-            'fr': 'Vérifiez le marquage CCC (3C) net sur l’appareil (≤100 Wh en vol intérieur) ; zéro contrefaçon.',
+            'fr': 'Vérifie le marquage CCC (3C) net sur l’appareil (≤100 Wh en vol intérieur) ; zéro contrefaçon.',
             'ja': '本体と箱の鮮明なCCC（3C）マークを確認（モバイルバッテリーは100Wh以下）。模倣品不可。',
-            'ru': 'Проверьте чёткую маркировку CCC (3C) на корпусе (пауэрбанк ≤100 Вт·ч); без подделок.',
+            'ru': 'Проверь чёткую маркировку CCC (3C) на корпусе (пауэрбанк ≤100 Вт·ч); без подделок.',
             'es': 'Verifica marca CCC (3C) clara en carcasa y caja (baterías ≤100 Wh en vuelos internos).',
             'ko': '본체와 박스의 선명한 CCC(3C) 마크를 확인하세요(보조배터리 국내선 100Wh 이하).',
             'de': 'Deutliches CCC-(3C)-Zeichen prüfen (Powerbanks ≤100 Wh auf Inlandsflügen); keine Fälschungen.',
@@ -1456,9 +1668,9 @@ LEGITIMATE_TRADE_ANCHORS: tuple[TradeAnchorSpec, ...] = (
         quality_checkpoints=MappingProxyType({
             'zh': '只看无侵权商标的国货或无标实用箱包，检查拉链顺滑度与万向轮质保。',
             'en': 'Choose unbranded or legitimate local labels only; test zippers, TSA lock, and caster wheels.',
-            'fr': 'Choisissez uniquement des marques locales légitimes ou sans logo ; testez fermetures et roulettes.',
+            'fr': 'Choisis uniquement des marques locales légitimes ou sans logo ; teste fermetures et roulettes.',
             'ja': '知的財産権を侵害しない無地・正規ブランドのみ選び、ジッパーと車輪を確認。',
-            'ru': 'Выбирайте только модели без чужих логотипов; проверьте молнии и колёсики.',
+            'ru': 'Выбирай только модели без чужих логотипов; проверь молнии и колёсики.',
             'es': 'Elige solo marcas locales legítimas o sin logotipo; revisa cremalleras y ruedas.',
             'ko': '타사 로고 도용 없는 로컬 정품·무지 제품만 고르고 지퍼·바퀴를 점검하세요.',
             'de': 'Nur markenfreie oder legale lokale Produkte wählen; Reißverschlüsse und Rollen testen.',
@@ -1475,20 +1687,21 @@ def analyze_menu_ingredients(
     enforce_switch: bool = False,
     env: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    """AI Lens Trio Mode 1: Pure offline GB 7718 allergen & hidden-sauce highlighter."""
+    """AI Lens Trio Mode 1: Pure offline NFKC/Cf-normalized GB 7718 allergen & hidden-sauce highlighter."""
     if enforce_switch:
         require_ai_lens_trio_enabled(env)
     if not isinstance(ocr_text, str) or not ocr_text.strip():
         raise SurvivalBridgeError('ocr_text is required')
-    assert_zero_pii(ocr_text, context='ai_lens.menu_ingredients')
+    assert_zero_pii(ocr_text, context='ai_lens.menu_ingredients', forbid_room_number=False, allow_nmpa_and_ean13=True)
+    normalized = normalize_for_security_scan(ocr_text)
     loc = normalize_locale(locale)
-    lowered = ocr_text.lower()
+    lowered = normalized.lower()
 
     findings: list[dict[str, Any]] = []
     for spec in GB7718_ALLERGENS:
-        direct_hits = [kw for kw in spec.direct_keywords_zh if kw in ocr_text]
+        direct_hits = [kw for kw in spec.direct_keywords_zh if kw in normalized]
         direct_hits.extend(kw for kw in spec.direct_keywords_en if kw in lowered)
-        hidden_hits = [kw for kw in spec.hidden_sauce_keywords_zh if kw in ocr_text]
+        hidden_hits = [kw for kw in spec.hidden_sauce_keywords_zh if kw in normalized]
         if direct_hits or hidden_hits:
             findings.append({
                 'allergen_key': spec.key,
@@ -1521,23 +1734,25 @@ def analyze_otc_packaging(
     enforce_switch: bool = False,
     env: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    """AI Lens Trio Mode 2: OTC packaging pure literal ZH-EN label translation + hard non-clinical guard."""
+    """AI Lens Trio Mode 2: OTC packaging pure literal label translation + hard non-clinical guard."""
     if enforce_switch:
         require_ai_lens_trio_enabled(env)
     if not isinstance(ocr_text, str) or not ocr_text.strip():
         raise SurvivalBridgeError('ocr_text is required')
-    assert_zero_pii(ocr_text, context='ai_lens.otc_packaging')
+    assert_zero_pii(ocr_text, context='ai_lens.otc_packaging', forbid_room_number=False, allow_nmpa_and_ean13=True)
 
-    # Fail closed if caller tries to sneak clinical diagnosis or dosage advice into input/output.
+    normalized = normalize_for_security_scan(ocr_text)
+    # Fail closed if caller tries to inject clinical diagnosis, prescription, dosage, or cure wording.
+    medical_check_target = _strip_exempt_tokens(normalized, allow_nmpa_and_ean13=True)
     try:
-        assert_no_medical_redline(ocr_text, context='ai_lens.otc_packaging')
+        assert_no_medical_redline(medical_check_target, context='ai_lens.otc_packaging')
     except MedicalRedlineError as exc:
         raise SurvivalComplianceError('otc_clinical_or_dosage_prohibited') from exc
-    if _OTC_CLINICAL_FORBIDDEN_RE.search(ocr_text):
+    if _OTC_CLINICAL_FORBIDDEN_RE.search(normalized):
         raise SurvivalComplianceError('otc_clinical_or_dosage_prohibited')
 
     loc = normalize_locale(locale)
-    lines = [ln.strip() for ln in ocr_text.splitlines() if ln.strip()]
+    lines = [ln.strip() for ln in normalized.splitlines() if ln.strip()]
 
     extracted_sections: list[dict[str, Any]] = []
     for spec in OTC_LABEL_FIELDS:
@@ -1554,9 +1769,13 @@ def analyze_otc_packaging(
             })
 
     literal_glossary_hits = [
-        {'zh': zh_term, 'en_literal': en_literal}
-        for zh_term, en_literal in _OTC_LITERAL_TERM_GLOSSARY.items()
-        if zh_term in ocr_text
+        {
+            'zh': zh_term,
+            'en_literal': localized_map['en'],
+            'localized': localized_map[loc],
+        }
+        for zh_term, localized_map in OTC_LITERAL_TERM_GLOSSARY_I18N.items()
+        if zh_term in normalized
     ]
 
     result = {
@@ -1573,10 +1792,18 @@ def analyze_otc_packaging(
         'literal_glossary_hits': literal_glossary_hits,
         'offline_only': True,
     }
-    # Output defense-in-depth (exclude mandatory warning strings that literally mention banning clinical/dosage advice).
     assert_no_medical_redline(
         {
-            'extracted_sections': extracted_sections,
+            'extracted_sections': [
+                {
+                    **sec,
+                    'raw_zh_lines': [
+                        _strip_exempt_tokens(ln, allow_nmpa_and_ean13=True)
+                        for ln in sec['raw_zh_lines']
+                    ],
+                }
+                for sec in extracted_sections
+            ],
             'literal_glossary_hits': literal_glossary_hits,
         },
         context='ai_lens.otc_packaging.output',
@@ -1591,20 +1818,21 @@ def analyze_trade_bargain_anchor(
     enforce_switch: bool = False,
     env: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    """AI Lens Trio Mode 3: Legitimate specialty & trade reference price anchors (zero counterfeit)."""
+    """AI Lens Trio Mode 3: Legitimate specialty & trade reference price anchors (zero counterfeit / zero kickback)."""
     if enforce_switch:
         require_ai_lens_trio_enabled(env)
     if not isinstance(query_or_ocr_text, str) or not query_or_ocr_text.strip():
         raise SurvivalBridgeError('query_or_ocr_text is required')
-    assert_zero_pii(query_or_ocr_text, context='ai_lens.trade_bargain_anchor')
+    assert_zero_pii(query_or_ocr_text, context='ai_lens.trade_bargain_anchor', forbid_room_number=False, allow_nmpa_and_ean13=True)
     assert_legitimate_goods_only(query_or_ocr_text, context='ai_lens.trade_bargain_anchor')
 
+    normalized = normalize_for_security_scan(query_or_ocr_text)
     loc = normalize_locale(locale)
-    lowered = query_or_ocr_text.lower()
+    lowered = normalized.lower()
 
     matched_anchors = [
         anchor for anchor in LEGITIMATE_TRADE_ANCHORS
-        if any(kw in lowered or kw in query_or_ocr_text for kw in anchor.keywords)
+        if any(kw in lowered or kw in normalized for kw in anchor.keywords)
     ]
     selected = matched_anchors if matched_anchors else list(LEGITIMATE_TRADE_ANCHORS)
 
@@ -1613,6 +1841,7 @@ def analyze_trade_bargain_anchor(
         'mode': 'trade_bargain_anchor',
         'locale': loc,
         'counterfeit_excluded': True,
+        'kickback_commission_excluded': True,
         'legitimate_goods_only': True,
         'matched_directly': bool(matched_anchors),
         'anchors': [
@@ -1661,7 +1890,12 @@ def build_expense_pack_offer_catalog(
     locale: str = 'en',
     env: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Channel-isolated catalog metadata for the $9.99 English Business Travel Expense Pack."""
+    """Channel-isolated catalog metadata for the English Business Travel Expense Pack.
+
+    Apple 3.1.1 strict isolation:
+      - iOS surfaces NEVER expose unconfigured StoreKit SKUs, web checkout rails, or hardcoded Web `$9.99` prices.
+      - Web surfaces settle under HK legal entity with explicit USD $9.99 display pricing.
+    """
     loc = normalize_locale(locale)
     ios_mode = is_ios_surface(surface)
     enabled = is_expense_pack_commercial_enabled(env)
@@ -1669,16 +1903,12 @@ def build_expense_pack_offer_catalog(
     payload: dict[str, Any] = {
         'schema_version': 'g2c-expense-pack-catalog.v1',
         'sku': EXPENSE_PACK_SKU,
-        'apple_product_id': 'space.go2china.app.expense.pack.v1',
         'enabled': enabled,
         'switch_name': SWITCH_EXPENSE_PACK_ENABLED,
         'surface': normalize_surface(surface) or 'ios_native',
         'locale': loc,
         'title': EXPENSE_PACK_UI_COPY_I18N['title'][loc],
         'non_tax_notice': EXPENSE_PACK_UI_COPY_I18N['non_tax_notice'][loc],
-        'price_usd_minor': EXPENSE_PACK_PRICE_USD_MINOR,
-        'price_display_usd': '$9.99',
-        'currency': 'USD',
         'channel': 'apple_iap' if ios_mode else 'web_checkout',
         'legal_entity': 'CN_GZ' if ios_mode else 'HK',
         'apple_3_1_1_isolated': True,
@@ -1693,10 +1923,15 @@ def build_expense_pack_offer_catalog(
             'auto_imports_personal_wallet_statements': False,
         },
     }
-    if not ios_mode:
-        payload['supported_web_rails'] = ['airwallex_hk', 'stripe_hk']
-    else:
+    if ios_mode:
+        payload['storekit_configured'] = False
+        payload['pricing_source'] = 'storekit_runtime_only'
         assert_no_ios_steering(surface, f"{payload['title']} {payload['non_tax_notice']}")
+    else:
+        payload['price_usd_minor'] = EXPENSE_PACK_PRICE_USD_MINOR
+        payload['price_display_usd'] = '$9.99'
+        payload['currency'] = 'USD'
+        payload['supported_web_rails'] = ['airwallex_hk', 'stripe_hk']
     return payload
 
 
@@ -1712,21 +1947,33 @@ def build_travel_expense_pack(
     env: Mapping[str, str] | None = None,
     now: datetime | None = None,
 ) -> dict[str, Any]:
-    """Encapsulated $9.99 Concur/Expensify business travel expense pack generator.
+    """Encapsulated Concur/Expensify business travel expense pack generator.
 
     Enforces:
       - Fail-closed switch check (`CJ_COMMERCE_ENABLED=on` & `CJ_COMMERCE_EXPENSE_PACK_ENABLED=on`)
         whenever `enforce_switch=True`.
-      - Strict zero PII (PRC ID, passport, bank card, CVV) across all fields.
-      - OWASP CSV Formula Injection neutralization (`=`, `+`, `-`, `@`, `\\t`, `\\r`, `\\n`, Cf/WS).
-      - Apple 3.1.1 anti-steering on iOS surfaces.
+      - Strict zero PII (PRC ID, passport, bank card/BIN, phone, email, WeChat ID, room number).
+      - OWASP CSV Formula Injection neutralization (`=`, `+`, `-`, `@`, `\\t`, `\\r`, `\\n`, `Cf`, `Cc`, `\\u2028`, `\\u2029`).
+      - Apple 3.1.1 anti-steering across `trip_title` AND all entry fields on iOS surfaces.
       - Full 8-language localized invoice category metadata + non-tax summary notice.
     """
     if enforce_switch:
         require_expense_pack_enabled(env)
     loc = normalize_locale(locale)
-    assert_zero_pii(trip_title, context='survival_expense_pack.trip_title')
+    assert_zero_pii(trip_title, context='survival_expense_pack.trip_title', forbid_room_number=True)
     assert_no_ios_steering(surface, trip_title)
+    if is_ios_surface(surface):
+        for entry in entries:
+            for field_val in (
+                entry.merchant_en,
+                entry.merchant_zh,
+                entry.city,
+                entry.memo,
+                entry.fx_reference_note,
+                entry.receipt_ref,
+            ):
+                if field_val:
+                    assert_no_ios_steering(surface, field_val)
 
     pack: BusinessExpensePack = generate_business_expense_pack(
         entries,
@@ -1752,6 +1999,8 @@ def build_travel_expense_pack(
         'stores_personal_id_or_bank_card': False,
     }
     if is_ios_surface(surface):
+        response.pop('price_usd_minor', None)
+        response.pop('price_usd_formatted', None)
         assert_no_ios_steering(surface, response['localized_title'])
         assert_no_ios_steering(surface, response['localized_non_tax_notice'])
     return response
@@ -1771,6 +2020,7 @@ __all__ = [
     'LEGITIMATE_TRADE_ANCHORS',
     'LENS_TRIO_MODES',
     'OTC_LABEL_FIELDS',
+    'OTC_LITERAL_TERM_GLOSSARY_I18N',
     'OTC_NON_CLINICAL_WARNING_I18N',
     'OTC_NON_CLINICAL_WARNING_ZH',
     'SUPPORTED_SURVIVAL_LOCALES',

@@ -1,9 +1,10 @@
 import Foundation
 
 /// Full 8-language copy catalog for Build 113-D (Super-App Survival Bridge, AI Lens Trio & Expense Pack).
-/// Zero binary `.text(en, zh)` fallbacks; Spanish uses informal `tú`; Russian uses CLDR plural forms.
+/// Zero binary `.text(en, zh)` fallbacks; Spanish uses informal `tú`; French uses consistent `tu`;
+/// Russian uses CLDR plural forms.
 public enum LioSurvivalBridgeCopy {
-    public static let otcNonClinicalWarningZH = "严禁临床诊断/用药剂量建议，请咨询执业药师或拨打 120"
+    public static let otcNonClinicalWarningZH = "仅字面标签翻译，严禁作为医疗诊断或用药剂量依据，请咨询执业药师或拨打 120"
 
     public static func hubTitle(_ l: LioLanguage) -> String {
         l.pick(
@@ -15,6 +16,19 @@ public enum LioSurvivalBridgeCopy {
             es: "Puente práctico en China",
             ko: "중국 실전 서바이벌 브리지",
             de: "China-Praxisbrücke"
+        )
+    }
+
+    public static func defaultTripTitle(_ l: LioLanguage) -> String {
+        l.pick(
+            en: "China Business Trip",
+            zh: "中国商务出差",
+            fr: "Voyage d’affaires en Chine",
+            ja: "中国出張",
+            ru: "Командировка в Китай",
+            es: "Viaje de negocios a China",
+            ko: "중국 출장",
+            de: "Geschäftsreise China"
         )
     }
 
@@ -72,27 +86,27 @@ public enum LioSurvivalBridgeCopy {
 
     public static func otcNonClinicalWarning(_ l: LioLanguage) -> String {
         l.pick(
-            en: "Strictly no clinical diagnosis or dosage advice — literal packaging label translation only. Consult a licensed pharmacist or dial 120.",
+            en: "Literal packaging label translation only — strictly never for medical diagnosis or dosage guidance. Consult a licensed pharmacist or dial 120.",
             zh: otcNonClinicalWarningZH,
-            fr: "Strictement aucun diagnostic clinique ni conseil de posologie — traduction littérale de la boîte uniquement. Consulte un pharmacien agréé ou appelle le 120.",
-            ja: "臨床診断・服用量の助言は厳禁（外箱表示の逐語訳のみ）。必ず薬剤師に相談するか、緊急時は 120 にご連絡ください。",
-            ru: "Клиническая диагностика и советы по дозировке строго запрещены — только буквальный перевод упаковки. Обратись к лицензированному фармацевту или звони 120.",
-            es: "Estrictamente sin diagnóstico clínico ni consejos de dosificación: solo traducción literal de la caja. Consulta a un farmacéutico autorizado o llama al 120.",
-            ko: "임상 진단 및 복용량 권고는 엄격히 금지되며 포장 문구 직역만 제공합니다. 반드시 면허 약사와 상담하거나 응급 시 120에 전화하세요.",
-            de: "Strikt keine klinische Diagnose oder Dosierungsempfehlung — nur wörtliche Packungsübersetzung. Bitte konsultiere eine Apotheke oder wähle 120."
+            fr: "Traduction littérale de la boîte uniquement — strictement jamais pour un diagnostic médical ou une posologie. Consulte un pharmacien agréé ou appelle le 120.",
+            ja: "外箱表示の逐語訳のみであり、医療診断や服用量の根拠として絶対に使用しないでください。必ず薬剤師に相談するか、緊急時は 120 にご連絡ください。",
+            ru: "Только буквальный перевод упаковки — строго не для медицинской диагностики или подбора дозировки. Обратись к лицензированному фармацевту или звони 120.",
+            es: "Solo traducción literal de la caja — estrictamente nunca para diagnóstico médico ni dosificación. Consulta a un farmacéutico autorizado o llama al 120.",
+            ko: "포장 문구 직역 전용이며 의료 진단이나 복용량 근거로 절대 사용할 수 없습니다. 반드시 면허 약사와 상담하거나 응급 시 120에 전화하세요.",
+            de: "Nur wörtliche Packungsübersetzung — strikt niemals als Grundlage für medizinische Diagnose oder Dosierung. Bitte konsultiere eine Apotheke oder wähle 120."
         )
     }
 
     public static func tradeAnchorDisclaimer(_ l: LioLanguage) -> String {
         l.pick(
-            en: "Reference bands cover legitimate specialties and compliant trade only. Go2China strictly bans counterfeit or replica goods; always ask for a formal merchant invoice.",
-            zh: "参考价格区间仅供正规特产与合规商贸议价参考；Go2China 严禁假货、高仿与侵权商品，请向正规商户索取正规凭证或发票。",
-            fr: "Les fourchettes concernent uniquement les spécialités locales et le commerce légal. Go2China interdit toute contrefaçon ; demande une facture officielle.",
-            ja: "参考価格帯は正規特産品・合法商取引のみ対象です。Go2Chinaは偽造品・コピー品を厳禁します。正規の領収書や発票を受け取ってください。",
-            ru: "Ориентиры цен действуют только для легальных товаров и сувениров. Go2China строго запрещает подделки; всегда проси официальный чек.",
-            es: "Los rangos aplican solo a especialidades legítimas y comercio legal. Go2China prohíbe falsificaciones o réplicas; pide siempre factura oficial.",
-            ko: "참고 가격대는 정품 특산품 및 합법적 상거래 전용입니다. Go2China는 모조품·위조품을 엄격히 금지하며 정식 영수증 발급을 권장합니다.",
-            de: "Preisspannen gelten nur für legale Spezialitäten und regulären Handel. Go2China verbietet Fälschungen und Repliken strikt; verlange stets einen offiziellen Beleg."
+            en: "Reference bands cover legitimate specialties and compliant trade only. Go2China strictly bans counterfeit goods, replica markets, and shopping commissions or kickbacks; always ask for a formal merchant invoice.",
+            zh: "参考价格区间仅供正规特产与合规商贸议价参考；Go2China 严禁假货、高仿、侵权商品及任何导购返佣或回扣，请向正规商户索取正规凭证或发票。",
+            fr: "Les fourchettes concernent uniquement les spécialités locales et le commerce légal. Go2China interdit toute contrefaçon et toute commission ou rétrocommission ; demande une facture officielle.",
+            ja: "参考価格帯は正規特産品・合法商取引のみ対象です。Go2Chinaは偽造品・コピー品および案内リベート・紹介料を厳禁します。正規の領収書や発票を受け取ってください。",
+            ru: "Ориентиры цен действуют только для легальных товаров. Go2China строго запрещает подделки, комиссии и откаты; всегда проси официальный чек.",
+            es: "Los rangos aplican solo a especialidades legítimas y comercio legal. Go2China prohíbe falsificaciones y comisiones ocultas; pide siempre factura oficial.",
+            ko: "참고 가격대는 정품 특산품 및 합법적 상거래 전용입니다. Go2China는 모조품·위조품과 쇼핑 리베이트·수수료를 엄격히 금지하며 정식 영수증 발급을 권장합니다.",
+            de: "Preisspannen gelten nur für legale Spezialitäten und regulären Handel. Go2China verbietet Fälschungen sowie Provisionen oder Kickbacks strikt; verlange stets einen offiziellen Beleg."
         )
     }
 
@@ -111,66 +125,105 @@ public enum LioSurvivalBridgeCopy {
 
     public static func expensePackNonTaxBanner(_ l: LioLanguage) -> String {
         l.pick(
-            en: "Non-Tax-Invoice Summary · Supports Digital E-Fapiao / General Fapiao tags, FX notes & 3% card fee calc. Exports to protected temporary files cleaned automatically on exit. Zero ID, passport, or bank card numbers.",
-            zh: "非税务报销凭证摘要 · 支持数电票/普通发票类别标注、参考汇率备注与外卡 3% 手续费计算。导出文件受端侧加密保护并在退出时自动清理，严禁写入身份证、护照或银行卡号。",
-            fr: "Résumé hors facture fiscale · Gère e-fapiao / facture TVA, taux de change et frais carte 3 %. Export vers fichier temporaire protégé effacé à la sortie. Zéro passeport, pièce d’identité ou carte bancaire.",
-            ja: "非税務サマリー · 数電票／普通発票区分・参考為替・3%外貨カード手数料に対応。保護された一時ファイルへ出力し終了時に自動消去。身分証・パスポート・カード番号は一切記録しません。",
-            ru: "Не налоговый счёт · Поддержка e-fapiao / обычного счёта, курса валют и комиссии 3 %. Защищённый временный файл удаляется при выходе. Без паспорта, ID и банковских карт.",
-            es: "Resumen sin validez fiscal · Etiquetas e-fapiao / factura IVA, tipo de cambio y comisión 3 %. Exportación en archivo temporal protegido borrado al salir. Cero pasaporte, DNI ni tarjetas.",
-            ko: "비세무 정산 요약 · 전자 영수증(수뎬퍄오)/일반 영수증 구분, 참고 환율 및 3% 수수료 지원. 보호된 임시 파일은 종료 시 자동 삭제되며 신분증·여권·카드 번호를 저장하지 않습니다.",
-            de: "Kein Steuerbeleg · Unterstützt E-Fapiao-/Fapiao-Kategorien, Referenzkurs und 3-%-Gebühr. Geschützte Temporärdatei wird beim Verlassen gelöscht. Keine Ausweis-, Pass- oder Bankkartennummern."
+            en: "Non-Tax-Invoice Summary · Supports Digital E-Fapiao / General Fapiao tags, FX notes & 3% card fee calc. Exports to protected temporary files cleaned automatically on exit. Zero ID, passport, bank card, phone, email, or WeChat ID.",
+            zh: "非税务报销凭证摘要 · 支持数电票/普通发票类别标注、参考汇率备注与外卡 3% 手续费计算。导出文件受端侧加密保护并在退出时自动清理，严禁写入身份证、护照、银行卡、手机号、邮箱或微信号。",
+            fr: "Résumé hors facture fiscale · Gère e-fapiao / facture TVA, taux de change et frais carte 3 %. Export vers fichier temporaire protégé effacé à la sortie. Zéro passeport, pièce d’identité, carte bancaire ou téléphone.",
+            ja: "非税務サマリー · 数電票／普通発票区分・参考為替・3%外貨カード手数料に対応。保護された一時ファイルへ出力し終了時に自動消去。身分証・パスポート・カード・電話・メールは一切記録しません。",
+            ru: "Не налоговый счёт · Поддержка e-fapiao / обычного счёта, курса валют и комиссии 3 %. Защищённый временный файл удаляется при выходе. Без паспорта, ID, карт, телефона и email.",
+            es: "Resumen sin validez fiscal · Etiquetas e-fapiao / factura IVA, tipo de cambio y comisión 3 %. Exportación en archivo temporal protegido borrado al salir. Cero pasaporte, DNI, tarjetas ni teléfono.",
+            ko: "비세무 정산 요약 · 전자 영수증(수뎬퍄오)/일반 영수증 구분, 참고 환율 및 3% 수수료 지원. 보호된 임시 파일은 종료 시 자동 삭제되며 신분증·여권·카드·연락처를 저장하지 않습니다.",
+            de: "Kein Steuerbeleg · Unterstützt E-Fapiao-/Fapiao-Kategorien, Referenzkurs und 3-%-Gebühr. Geschützte Temporärdatei wird beim Verlassen gelöscht. Keine Ausweis-, Pass-, Karten- oder Kontaktdaten."
         )
     }
 
     public static func expensePackFailClosedBanner(_ l: LioLanguage) -> String {
         l.pick(
-            en: "In-app pack purchase is currently off in this build (fail-closed). You can still build and inspect sanitized local Concur / Expensify previews below.",
-            zh: "本版本付费报销单包开关默认关闭（fail-closed）。你仍可在下方本地整理并预览脱敏后的 Concur / Expensify 报销单。",
-            fr: "L’achat intégré du pack est désactivé dans cette version. Tu peux préparer et prévisualiser un export local sans données sensibles ci-dessous.",
-            ja: "このビルドではアプリ内購入スイッチがオフです。下で個人情報を除いたConcur / Expensifyのローカルプレビューを確認できます。",
-            ru: "Покупка пакета в приложении сейчас отключена в этой сборке. Ниже доступен безопасный локальный предпросмотр Concur / Expensify.",
-            es: "La compra del pack en la app está desactivada en esta versión. Puedes preparar y revisar la vista previa local sin datos personales abajo.",
-            ko: "이 빌드에서는 앱 내 정산팩 결제가 기본 비활성화되어 있습니다. 아래에서 개인정보가 제거된 로컬 미리보기를 확인할 수 있습니다.",
-            de: "Der In-App-Kauf dieses Pakets ist in diesem Build deaktiviert. Unten kannst du dennoch eine bereinigte lokale Concur-/Expensify-Vorschau erstellen."
+            en: "In-app pack export is currently off in this build (fail-closed). You can still build and inspect an in-memory sanitized Concur / Expensify preview below; file export and sharing stay locked.",
+            zh: "本版本付费报销单导出开关默认关闭（fail-closed）。你仍可在下方本地预览脱敏后的 Concur / Expensify 报销单，但不会写入导出文件或开放分享。",
+            fr: "L’export du pack intégré est désactivé dans cette version. Tu peux voir un aperçu local sans données sensibles ci-dessous, sans écriture ni partage de fichier.",
+            ja: "このビルドではアプリ内出力スイッチがオフです。下で個人情報を除いたローカルプレビューのみ確認でき、ファイル書き出しと共有はロックされています。",
+            ru: "Экспорт пакета в этой сборке отключён по умолчанию. Ниже доступен только локальный предпросмотр без записи файлов и отправки.",
+            es: "La exportación del pack está desactivada en esta versión. Puedes ver la vista previa local abajo sin guardar ni compartir archivos.",
+            ko: "이 빌드에서는 앱 내 정산팩 내보내기가 기본 비활성화되어 있습니다. 아래에서 로컬 미리보기만 볼 수 있으며 파일 저장과 공유는 잠겨 있습니다.",
+            de: "Der In-App-Export dieses Pakets ist in diesem Build deaktiviert. Unten ist nur eine bereinigte lokale Vorschau ohne Dateiausgabe oder Teilen möglich."
         )
     }
 
     public static func piiBlockedNotice(_ l: LioLanguage) -> String {
         l.pick(
-            en: "Blocked: remove any ID card, passport, bank card, CVV, phone, or room number first.",
-            zh: "已拦截：请先移除身份证号、护照号、银行卡号、安全码、手机号或酒店房号。",
-            fr: "Bloqué : supprime d’abord tout numéro de passeport, pièce d’identité, carte bancaire, CVV ou chambre.",
-            ja: "ブロック：身分証・パスポート・銀行カード・CVV・電話番号・部屋番号を削除してください。",
-            ru: "Заблокировано: сначала удали номер паспорта, ID, банковской карты, CVV, телефон или номер комнаты.",
-            es: "Bloqueado: elimina primero cualquier pasaporte, DNI, tarjeta bancaria, CVV, teléfono o habitación.",
-            ko: "차단됨: 신분증·여권·은행카드·CVV·전화번호 또는 객실 번호를 먼저 삭제하세요.",
-            de: "Blockiert: Entferne zuerst Ausweis-, Pass-, Bankkarten-, CVV-, Telefon- oder Zimmernummern."
+            en: "Blocked: remove any ID card, passport, bank card, CVV, phone, email, WeChat ID, or hotel room number first.",
+            zh: "已拦截：请先移除身份证号、护照号、银行卡号、安全码、手机号、邮箱、微信号或酒店房号。",
+            fr: "Bloqué : supprime d’abord tout numéro de passeport, pièce d’identité, carte bancaire, CVV, téléphone, e-mail, WeChat ou chambre.",
+            ja: "ブロック：身分証・パスポート・銀行カード・CVV・電話・メール・WeChat ID・部屋番号を削除してください。",
+            ru: "Заблокировано: сначала удали паспорт, ID, банковскую карту, CVV, телефон, email, WeChat ID или номер комнаты.",
+            es: "Bloqueado: elimina primero cualquier pasaporte, DNI, tarjeta bancaria, CVV, teléfono, correo, WeChat ID o habitación.",
+            ko: "차단됨: 신분증·여권·은행카드·CVV·전화번호·이메일·위챗 ID 또는 객실 번호를 먼저 삭제하세요.",
+            de: "Blockiert: Entferne zuerst Ausweis-, Pass-, Bankkarten-, CVV-, Telefon-, E-Mail-, WeChat- oder Zimmerdaten."
         )
     }
 
     public static func counterfeitBlockedNotice(_ l: LioLanguage) -> String {
         l.pick(
-            en: "Blocked: Go2China only supports legitimate goods and never provides counterfeit or replica pricing.",
-            zh: "已拦截：Go2China 仅支持正规合规特产与商贸品，绝不提供任何高仿、复刻或假货议价参考。",
-            fr: "Bloqué : Go2China prend uniquement en charge les articles authentiques et refuse toute contrefaçon.",
-            ja: "ブロック：Go2Chinaは正規品のみ対象とし、偽造品・コピー品の価格案内は一切行いません。",
-            ru: "Заблокировано: Go2China поддерживает только легальные товары и не предоставляет цены на подделки.",
-            es: "Bloqueado: Go2China solo admite artículos legítimos y nunca ofrece precios de falsificaciones o réplicas.",
-            ko: "차단됨: Go2China는 정품 거래만 지원하며 모조품·복제품 가격 안내는 제공하지 않습니다.",
-            de: "Blockiert: Go2China unterstützt nur legale Waren und bietet keinerlei Preisinfos für Fälschungen."
+            en: "Blocked: Go2China only supports legitimate goods and never provides counterfeit, replica, or fake-market pricing.",
+            zh: "已拦截：Go2China 仅支持正规合规特产与商贸品，绝不提供任何高仿、复刻、假货或仿品市场议价参考。",
+            fr: "Bloqué : Go2China prend uniquement en charge les articles authentiques et refuse toute contrefaçon ou marché de copies.",
+            ja: "ブロック：Go2Chinaは正規品のみ対象とし、偽造品・コピー品や模倣品市場の価格案内は一切行いません。",
+            ru: "Заблокировано: Go2China поддерживает только легальные товары и не предоставляет цены на подделки или рынки реплик.",
+            es: "Bloqueado: Go2China solo admite artículos legítimos y nunca ofrece precios de falsificaciones o mercados de réplicas.",
+            ko: "차단됨: Go2China는 정품 거래만 지원하며 모조품·복제품·짝퉁 시장 가격 안내는 제공하지 않습니다.",
+            de: "Blockiert: Go2China unterstützt nur legale Waren und bietet keinerlei Preisinfos für Fälschungen oder Replikamärkte."
+        )
+    }
+
+    public static func guideCommissionBlockedNotice(_ l: LioLanguage) -> String {
+        l.pick(
+            en: "Blocked: Go2China strictly forbids guide commissions, shopping kickbacks, or rebates and only shows transparent reference ranges.",
+            zh: "已拦截：Go2China 严禁任何导购返佣、回扣或提成引导，仅提供公开透明的正规商品价格区间。",
+            fr: "Bloqué : Go2China interdit strictement toute commission de guide, rétrocommission ou ristourne cachée.",
+            ja: "ブロック：Go2Chinaは案内リベート・紹介料・キックバックを厳禁し、透明な正規参考価格帯のみ表示します。",
+            ru: "Заблокировано: Go2China строго запрещает комиссии гидов, откаты и скрытые реферальные сборы.",
+            es: "Bloqueado: Go2China prohíbe estrictamente comisiones de guías, sobornos o reembolsos ocultos.",
+            ko: "차단됨: Go2China는 가이드 리베이트·수수료·커미션 유도를 엄격히 금지하며 투명한 정품 참고 시세만 제공합니다.",
+            de: "Blockiert: Go2China verbietet Guide-Provisionen, Kickbacks oder verdeckte Rabatte strikt."
         )
     }
 
     public static func otcClinicalBlockedNotice(_ l: LioLanguage) -> String {
         l.pick(
-            en: "Blocked: clinical diagnosis, dosage, or cure wording is not allowed here. Only literal OTC packaging labels are supported.",
-            zh: "已拦截：严禁临床诊断、用药剂量或疗效保证内容；此处仅支持 OTC 包装印刷文字的纯字面翻译。",
-            fr: "Bloqué : aucun diagnostic clinique, dosage ou promesse de guérison n’est autorisé ici ; seule la traduction littérale de la boîte est permise.",
-            ja: "ブロック：臨床診断・服用量・治癒保証に関する内容は扱えません。OTC外箱の字面翻訳のみ対応します。",
-            ru: "Заблокировано: клиническая диагностика, дозировки и обещания излечения запрещены; поддерживается только буквальный перевод упаковки.",
-            es: "Bloqueado: no se admiten diagnósticos clínicos, dosis ni promesas de cura; solo traducción literal del envase OTC.",
-            ko: "차단됨: 임상 진단·복용량·치료 보장 문구는 허용되지 않습니다. OTC 포장 문구 직역만 지원합니다.",
-            de: "Blockiert: Klinische Diagnosen, Dosierungen oder Heilversprechen sind hier unzulässig; nur wörtliche Packungstexte."
+            en: "Blocked: clinical diagnosis, prescription, dosage, or cure wording is not allowed here. Only literal OTC packaging labels are supported.",
+            zh: "已拦截：严禁临床诊断、处方推荐、用药剂量或疗效保证内容；此处仅支持 OTC 包装印刷文字的纯字面翻译。",
+            fr: "Bloqué : aucun diagnostic clinique, prescription, posologie ou promesse de guérison n’est autorisé ici ; seule la traduction littérale de la boîte est permise.",
+            ja: "ブロック：臨床診断・処方・服用量・治癒保証に関する内容は扱えません。OTC外箱の字面翻訳のみ対応します。",
+            ru: "Заблокировано: клиническая диагностика, рецепты, дозировки и обещания излечения запрещены; поддерживается только буквальный перевод упаковки.",
+            es: "Bloqueado: no se admiten diagnósticos clínicos, recetas, dosis ni promesas de cura; solo traducción literal del envase OTC.",
+            ko: "차단됨: 임상 진단·처방·복용량·치료 보장 문구는 허용되지 않습니다. OTC 포장 문구 직역만 지원합니다.",
+            de: "Blockiert: Klinische Diagnosen, Rezepte, Dosierungen oder Heilversprechen sind hier unzulässig; nur wörtliche Packungstexte."
+        )
+    }
+
+    public static func ocrNoTextFoundNotice(_ l: LioLanguage) -> String {
+        l.pick(
+            en: "No clear text was detected in the selected photo. Try a sharper image or paste the text directly.",
+            zh: "未在图片中识别到清晰文字，请换一张更清晰的照片或直接粘贴文字。",
+            fr: "Aucun texte lisible n’a été détecté sur cette photo. Essaie une image plus nette ou colle le texte.",
+            ja: "選択した写真から鮮明な文字を認識できませんでした。別の写真を選ぶか直接入力してください。",
+            ru: "На выбранном фото не удалось распознать чёткий текст. Попробуй более резкое фото или вставь текст вручную.",
+            es: "No se detectó texto nítido en la foto seleccionada. Prueba con una imagen más clara o pega el texto.",
+            ko: "선택한 사진에서 선명한 글자를 인식하지 못했습니다. 더 또렷한 사진을 고르거나 문구를 직접 붙여넣으세요.",
+            de: "Auf dem gewählten Foto wurde kein klarer Text erkannt. Versuche ein schärferes Bild oder füge den Text direkt ein."
+        )
+    }
+
+    public static func ocrLoadFailedNotice(_ l: LioLanguage) -> String {
+        l.pick(
+            en: "Unable to load that photo or the image file is too large. Choose another photo from your library.",
+            zh: "无法加载所选图片或文件过大，请重新从相册选择照片。",
+            fr: "Impossible de charger cette photo ou le fichier est trop volumineux. Choisis une autre photo.",
+            ja: "選択した写真を読み込めないか容量が大きすぎます。別の写真を選び直してください。",
+            ru: "Не удалось загрузить фото или файл слишком большой. Выбери другое фото из галереи.",
+            es: "No se pudo cargar la foto o el archivo es demasiado grande. Elige otra foto de tu galería.",
+            ko: "선택한 사진을 불러올 수 없거나 용량이 너무 큽니다. 앨범에서 다른 사진을 선택하세요.",
+            de: "Das Foto konnte nicht geladen werden oder ist zu groß. Bitte wähle ein anderes Bild aus deiner Mediathek."
         )
     }
 
@@ -239,14 +292,14 @@ public enum LioSurvivalBridgeCopy {
 
     public static func scanScreenshotButton(_ l: LioLanguage) -> String {
         l.pick(
-            en: "Scan Photo On-Device",
-            zh: "本机识别截屏/照片",
-            fr: "Analyser une photo sur l’appareil",
-            ja: "端末内で写真・スクショ認識",
-            ru: "Распознать фото на устройстве",
-            es: "Escanear foto en el dispositivo",
-            ko: "기기 내 사진·스크린샷 인식",
-            de: "Foto lokal auf dem Gerät erkennen"
+            en: "Pick Photo (On-Device OCR)",
+            zh: "从相册选图本机识别",
+            fr: "Choisir une photo (OCR local)",
+            ja: "写真から端末内OCR認識",
+            ru: "Выбрать фото (локальный OCR)",
+            es: "Elegir foto (OCR local)",
+            ko: "앨범 사진 선택 (기기 내 OCR)",
+            de: "Foto wählen (lokale OCR)"
         )
     }
 }
@@ -265,7 +318,7 @@ public enum LioSurvivalBridgeData {
             meaning: LioSurvivalBridgeText(
                 en: "Dine-in (eat at your table)",
                 zh: "堂食（在餐厅内就餐）",
-                fr: "Sur place (à votre table)",
+                fr: "Sur place (à ta table)",
                 ja: "店内飲食（テーブルで食事）",
                 ru: "В зале (за столиком)",
                 es: "Comer en el local (en mesa)",
@@ -566,7 +619,7 @@ public enum LioSurvivalBridgeData {
                 ja: "領収書・電子発票（数電票）を申請",
                 ru: "Запросить счёт-фактуру / E-Fapiao",
                 es: "Solicitar factura / E-Fapiao",
-                ko: "영수증 / 전자 발효(수뎬퍄오) 요청",
+                ko: "영수증 / 전자 영수증(수뎬퍄오) 요청",
                 de: "Rechnung / E-Fapiao anfordern"
             ),
             actionTip: LioSurvivalBridgeText(
@@ -759,7 +812,7 @@ public enum LioSurvivalBridgeData {
         ),
     ]
 
-    // MARK: - 3. OTC Literal Label Translation Definitions
+    // MARK: - 3. OTC Literal Label Translation Definitions (Full 8 Languages)
 
     private struct OTCFieldRule {
         let id: String
@@ -826,7 +879,7 @@ public enum LioSurvivalBridgeData {
         ),
         OTCFieldRule(
             id: "approval_number",
-            zhHeaders: ["批准文号", "国药准字"],
+            zhHeaders: ["批准文号", "国药准字", "国食健注"],
             label: LioSurvivalBridgeText(
                 en: "NMPA Approval Number (国药准字)",
                 zh: "批准文号（国药准字）",
@@ -854,24 +907,150 @@ public enum LioSurvivalBridgeData {
         ),
     ]
 
-    public static let otcLiteralGlossary: [(zh: String, enLiteral: String)] = [
-        ("对乙酰氨基酚", "Acetaminophen / Paracetamol (literal ingredient)"),
-        ("布洛芬", "Ibuprofen (literal ingredient)"),
-        ("蒙脱石散", "Montmorillonite Powder (literal name)"),
-        ("氯雷他定", "Loratadine (literal ingredient)"),
-        ("口服补液盐", "Oral Rehydration Salts (literal name)"),
-        ("退热贴", "Cooling Gel Patch (literal name)"),
-        ("创可贴", "Adhesive Bandage (literal name)"),
-        ("生理盐水", "Saline Solution (literal name)"),
-        ("乙类非处方药", "Class B OTC (Green OTC badge)"),
-        ("甲类非处方药", "Class A OTC (Red OTC badge)"),
-        ("国药准字", "NMPA Drug Approval Prefix"),
-        ("密封保存", "Store tightly sealed"),
-        ("避光", "Protect from light"),
-        ("阴凉干燥处", "Cool, dry place"),
+    public static let otcLiteralGlossary: [(zh: String, localized: LioSurvivalBridgeText)] = [
+        ("对乙酰氨基酚", LioSurvivalBridgeText(
+            en: "Acetaminophen / Paracetamol (literal ingredient)",
+            zh: "对乙酰氨基酚（成分字面名）",
+            fr: "Paracétamol / Acétaminophène (ingrédient littéral)",
+            ja: "アセトアミノフェン（成分直訳）",
+            ru: "Парацетамол / Ацетаминофен (дословно)",
+            es: "Paracetamol / Acetaminofén (ingrediente literal)",
+            ko: "아세트아미노펜 / 파라세타몰 (성분 직역)",
+            de: "Paracetamol / Acetaminophen (wörtlicher Wirkstoff)"
+        )),
+        ("布洛芬", LioSurvivalBridgeText(
+            en: "Ibuprofen (literal ingredient)",
+            zh: "布洛芬（成分字面名）",
+            fr: "Ibuprofène (ingrédient littéral)",
+            ja: "イブプロフェン（成分直訳）",
+            ru: "Ибупрофен (дословно)",
+            es: "Ibuprofeno (ingrediente literal)",
+            ko: "이부프로펜 (성분 직역)",
+            de: "Ibuprofen (wörtlicher Wirkstoff)"
+        )),
+        ("蒙脱石散", LioSurvivalBridgeText(
+            en: "Montmorillonite Powder (literal name)",
+            zh: "蒙脱石散（品名字面译）",
+            fr: "Poudre de montmorillonite (nom littéral)",
+            ja: "モンモリロナイト散（品名直訳）",
+            ru: "Порошок монтмориллонита (дословно)",
+            es: "Polvo de montmorillonita (nombre literal)",
+            ko: "몬모릴로나이트 산제 (품명 직역)",
+            de: "Montmorillonit-Pulver (wörtlicher Name)"
+        )),
+        ("氯雷他定", LioSurvivalBridgeText(
+            en: "Loratadine (literal ingredient)",
+            zh: "氯雷他定（成分字面名）",
+            fr: "Loratadine (ingrédient littéral)",
+            ja: "ロラタジン（成分直訳）",
+            ru: "Лоратадин (дословно)",
+            es: "Loratadina (ingrediente literal)",
+            ko: "로라타딘 (성분 직역)",
+            de: "Loratadin (wörtlicher Wirkstoff)"
+        )),
+        ("口服补液盐", LioSurvivalBridgeText(
+            en: "Oral Rehydration Salts (literal name)",
+            zh: "口服补液盐（品名字面译）",
+            fr: "Sels de réhydratation orale (nom littéral)",
+            ja: "経口補水塩（品名直訳）",
+            ru: "Соли для пероральной регидратации (дословно)",
+            es: "Sales de rehidratación oral (nombre literal)",
+            ko: "경구 수액염 (품명 직역)",
+            de: "Orale Rehydratationssalze (wörtlicher Name)"
+        )),
+        ("退热贴", LioSurvivalBridgeText(
+            en: "Cooling Gel Patch (literal name)",
+            zh: "退热贴（品名字面译）",
+            fr: "Patch gel rafraîchissant (nom littéral)",
+            ja: "冷却ジェルシート（品名直訳）",
+            ru: "Охлаждающий гелевый пластырь (дословно)",
+            es: "Parche de gel refrescante (nombre literal)",
+            ko: "쿨링 젤 패치 (품명 직역)",
+            de: "Kühlendes Gel-Pflaster (wörtlicher Name)"
+        )),
+        ("创可贴", LioSurvivalBridgeText(
+            en: "Adhesive Bandage (literal name)",
+            zh: "创可贴（品名字面译）",
+            fr: "Pansement adhésif (nom littéral)",
+            ja: "絆創膏（品名直訳）",
+            ru: "Бактерицидный пластырь (дословно)",
+            es: "Tirita adhesiva (nombre literal)",
+            ko: "일회용 밴드 (품명 직역)",
+            de: "Wundpflaster (wörtlicher Name)"
+        )),
+        ("生理盐水", LioSurvivalBridgeText(
+            en: "Saline Solution (literal name)",
+            zh: "生理盐水（品名字面译）",
+            fr: "Sérum physiologique (nom littéral)",
+            ja: "生理食塩水（品名直訳）",
+            ru: "Физиологический раствор (дословно)",
+            es: "Solución salina fisiológica (nombre literal)",
+            ko: "생리식염수 (품명 직역)",
+            de: "Kochsalzlösung (wörtlicher Name)"
+        )),
+        ("乙类非处方药", LioSurvivalBridgeText(
+            en: "Class B OTC (Green OTC badge)",
+            zh: "乙类非处方药（绿色 OTC 标识）",
+            fr: "OTC Classe B (logo OTC vert)",
+            ja: "乙類OTC医薬品（緑色OTC表示）",
+            ru: "Безрецептурный класс B (зелёный OTC)",
+            es: "OTC Clase B (distintivo OTC verde)",
+            ko: "을류 일반의약품 (녹색 OTC 표시)",
+            de: "OTC Klasse B (grünes OTC-Zeichen)"
+        )),
+        ("甲类非处方药", LioSurvivalBridgeText(
+            en: "Class A OTC (Red OTC badge)",
+            zh: "甲类非处方药（红色 OTC 标识）",
+            fr: "OTC Classe A (logo OTC rouge)",
+            ja: "甲類OTC医薬品（赤色OTC表示）",
+            ru: "Безрецептурный класс A (красный OTC)",
+            es: "OTC Clase A (distintivo OTC rojo)",
+            ko: "갑류 일반의약품 (적색 OTC 표시)",
+            de: "OTC Klasse A (rotes OTC-Zeichen)"
+        )),
+        ("国药准字", LioSurvivalBridgeText(
+            en: "NMPA Drug Approval Prefix",
+            zh: "中国药监局药品批准文号前缀",
+            fr: "Préfixe d’autorisation NMPA",
+            ja: "NMPA医薬品承認番号の接頭表記",
+            ru: "Префикс регистрации NMPA",
+            es: "Prefijo de aprobación NMPA",
+            ko: "중국 NMPA 의약품 허가번호 접두어",
+            de: "NMPA-Arzneimittelzulassungs-Präfix"
+        )),
+        ("密封保存", LioSurvivalBridgeText(
+            en: "Store tightly sealed",
+            zh: "密封保存（贮藏字面标注）",
+            fr: "Conserver hermétiquement fermé",
+            ja: "密閉して保管",
+            ru: "Хранить плотно закрытым",
+            es: "Conservar bien cerrado",
+            ko: "밀봉 보관",
+            de: "Dicht verschlossen lagern"
+        )),
+        ("避光", LioSurvivalBridgeText(
+            en: "Protect from light",
+            zh: "避光保存（贮藏字面标注）",
+            fr: "À l’abri de la lumière",
+            ja: "遮光して保管",
+            ru: "Беречь от света",
+            es: "Proteger de la luz",
+            ko: "차광 보관",
+            de: "Vor Licht schützen"
+        )),
+        ("阴凉干燥处", LioSurvivalBridgeText(
+            en: "Cool, dry place",
+            zh: "阴凉干燥处存放",
+            fr: "Endroit frais et sec",
+            ja: "冷暗所の乾燥した場所に保管",
+            ru: "В прохладном сухом месте",
+            es: "Lugar fresco y seco",
+            ko: "서늘하고 건조한 곳 보관",
+            de: "Kühl und trocken lagern"
+        )),
     ]
 
-    // MARK: - 4. Legitimate Specialty & Trade Reference Anchors (Zero Counterfeit)
+    // MARK: - 4. Legitimate Specialty & Trade Reference Anchors (Zero Counterfeit / Zero Kickback)
 
     public static let tradeBargainAnchors: [LioTradeBargainAnchor] = [
         LioTradeBargainAnchor(
@@ -1030,17 +1209,18 @@ public enum LioSurvivalBridgeData {
 
     public static let sampleTableQROCR = "桌号 A12 | 堂食 / 外带 | 口味：免辣 少冰 少糖 不要香菜 | 选好了 -> 提交订单 -> 结账 开发票"
     public static let sampleMenuOCR = "宫保鸡丁（花生米、生抽酱油）\n蚝油生菜\n芝麻酱拌面（小麦面粉、香油）"
-    public static let sampleOTCOCR = "乙类非处方药 OTC\n通用名称：布洛芬缓释胶囊\n成分：本品主要成分为布洛芬。\n批准文号：国药准字H10900089\n贮藏：密封保存，阴凉干燥处。\n有效期：36个月"
+    public static let sampleOTCOCR = "乙类非处方药 OTC\n通用名称：布洛芬缓释胶囊\n成分：本品主要成分为布洛芬。\n批准文号：国药准字H10900089\n条形码：6901234567892\n贮藏：密封保存，阴凉干燥处。\n有效期：36个月"
     public static let sampleTradeOCR = "杭州正规桑蚕丝围巾 景德镇旅行茶具"
 
-    // MARK: - Deterministic Pure-Local Analyzers
+    // MARK: - Deterministic Pure-Local Analyzers (NFKC + Cf-stripped)
 
     public static func matchTableQRTerms(in ocrText: String) -> LioTableQRMatchResult {
         if LioSurvivalBridgeComplianceGuard.containsOCRPersonalPII(ocrText) {
             return LioTableQRMatchResult(matchedControls: [], rejectedForPII: true)
         }
+        let normalized = LioSurvivalBridgeComplianceGuard.normalizeForSecurityScan(ocrText)
         let matched = tableQRGlossary.filter { item in
-            item.aliasesZH.contains { alias in ocrText.contains(alias) }
+            item.aliasesZH.contains { alias in normalized.contains(alias) }
         }
         return LioTableQRMatchResult(matchedControls: matched, rejectedForPII: false)
     }
@@ -1142,12 +1322,13 @@ public enum LioSurvivalBridgeData {
                 blockedForPII: true
             )
         }
-        let lowered = ocrText.lowercased()
+        let normalized = LioSurvivalBridgeComplianceGuard.normalizeForSecurityScan(ocrText)
+        let lowered = normalized.lowercased()
         var matches: [LioMenuAllergenMatch] = []
         for rule in allergenRules {
-            var direct = rule.directZH.filter { ocrText.contains($0) }
+            var direct = rule.directZH.filter { normalized.contains($0) }
             direct.append(contentsOf: rule.directEN.filter { lowered.contains($0) })
-            let hidden = rule.hiddenSauceZH.filter { ocrText.contains($0) }
+            let hidden = rule.hiddenSauceZH.filter { normalized.contains($0) }
             if !direct.isEmpty || !hidden.isEmpty {
                 let localizedNames = LioSurvivalBridgeText(
                     en: rule.allergen.title(.english),
@@ -1209,7 +1390,8 @@ public enum LioSurvivalBridgeData {
                 blockedForPII: false
             )
         }
-        let lines = ocrText
+        let normalized = LioSurvivalBridgeComplianceGuard.normalizeForSecurityScan(ocrText)
+        let lines = normalized
             .components(separatedBy: .newlines)
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
@@ -1220,7 +1402,9 @@ public enum LioSurvivalBridgeData {
             return LioOTCLiteralSection(id: rule.id, label: rule.label, rawZHLines: hits)
         }
         let glossaryHits: [LioOTCLiteralHit] = otcLiteralGlossary.compactMap { entry in
-            ocrText.contains(entry.zh) ? LioOTCLiteralHit(zh: entry.zh, enLiteral: entry.enLiteral) : nil
+            normalized.contains(entry.zh)
+                ? LioOTCLiteralHit(zh: entry.zh, enLiteral: entry.localized.en, localized: entry.localized)
+                : nil
         }
         return LioOTCLensResult(
             sections: sections,
@@ -1242,6 +1426,7 @@ public enum LioSurvivalBridgeData {
                 anchors: [],
                 matchedDirectly: false,
                 counterfeitBlocked: false,
+                kickbackBlocked: false,
                 blockedForPII: true,
                 disclaimer: disclaimer
             )
@@ -1251,19 +1436,32 @@ public enum LioSurvivalBridgeData {
                 anchors: [],
                 matchedDirectly: false,
                 counterfeitBlocked: true,
+                kickbackBlocked: false,
                 blockedForPII: false,
                 disclaimer: disclaimer
             )
         }
-        let trimmed = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
-        let lowered = trimmed.lowercased()
-        let matched = trimmed.isEmpty ? [] : tradeBargainAnchors.filter { anchor in
-            anchor.keywords.contains { kw in inputText.contains(kw) || lowered.contains(kw) }
+        if LioSurvivalBridgeComplianceGuard.containsGuideCommissionTerm(inputText) {
+            return LioTradeLensResult(
+                anchors: [],
+                matchedDirectly: false,
+                counterfeitBlocked: false,
+                kickbackBlocked: true,
+                blockedForPII: false,
+                disclaimer: disclaimer
+            )
+        }
+        let normalized = LioSurvivalBridgeComplianceGuard.normalizeForSecurityScan(inputText)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let lowered = normalized.lowercased()
+        let matched = normalized.isEmpty ? [] : tradeBargainAnchors.filter { anchor in
+            anchor.keywords.contains { kw in normalized.contains(kw) || lowered.contains(kw) }
         }
         return LioTradeLensResult(
             anchors: matched.isEmpty ? tradeBargainAnchors : matched,
             matchedDirectly: !matched.isEmpty,
             counterfeitBlocked: false,
+            kickbackBlocked: false,
             blockedForPII: false,
             disclaimer: disclaimer
         )

@@ -1,13 +1,14 @@
 #if os(iOS)
+import ImageIO
 import PhotosUI
 import SwiftUI
-import UIKit
 import Vision
 
 /// Build 113-D (`#2969`): Native 8-language Super-App Survival Bridge, AI Lens Trio & Expense Pack hub.
 ///
-/// Zero external paid APIs: all table-QR glossary matching, Vision OCR recognition, GB 7718 allergen scanning,
-/// OTC literal label translation, legitimate trade anchor matching, and CSV export execute 100% on-device.
+/// Zero external paid APIs: all table-QR glossary matching, Vision OCR recognition (background downsampled
+/// with EXIF orientation & cancellable task), GB 7718 allergen scanning, OTC literal label translation,
+/// legitimate trade anchor matching, and CSV export execute 100% on-device.
 public struct LioSurvivalBridgeView: View {
     public enum Tab: String, CaseIterable, Identifiable {
         case tableQRAllergy
@@ -25,12 +26,27 @@ public struct LioSurvivalBridgeView: View {
         }
     }
 
+    private enum OnDeviceOCROutcome: Sendable {
+        case recognized(String)
+        case noTextFound
+        case loadFailed
+        case cancelled
+    }
+
+    private enum OCRTarget {
+        case tableQR
+        case lensTrio
+    }
+
     private struct PresentedCard: Identifiable {
         let id = UUID()
         let title: String
         let content: LioShowCardContent
         let identifierPrefix: String
     }
+
+    nonisolated private static let maxOCRImageBytes = 25 * 1024 * 1024
+    nonisolated private static let maxOCRPixelSize = 2048
 
     public let language: LioLanguage
     public var isExpensePackEnabled: Bool
@@ -39,6 +55,8 @@ public struct LioSurvivalBridgeView: View {
     @State private var selectedQRCategory: LioTableQRCategory? = nil
     @State private var qrOCRText: String = ""
     @State private var qrPhotoItem: PhotosPickerItem?
+    @State private var isScanningQR: Bool = false
+    @State private var qrOCRStatusNotice: String?
 
     @State private var selectedAllergens: Set<LioFoodAllergen> = [.peanut]
     @State private var selectedDietary: Set<LioSurvivalDietaryPreference> = []
@@ -46,8 +64,10 @@ public struct LioSurvivalBridgeView: View {
     @State private var selectedLensMode: LioLensTrioMode = .menuIngredients
     @State private var lensOCRText: String = ""
     @State private var lensPhotoItem: PhotosPickerItem?
-    @State private var isScanningImage: Bool = false
+    @State private var isScanningLens: Bool = false
+    @State private var lensOCRStatusNotice: String?
 
+    @State private var ocrTask: Task<Void, Never>?
     @State private var presentedCard: PresentedCard?
 
     public init(
@@ -107,11 +127,19 @@ public struct LioSurvivalBridgeView: View {
         }
         .onChange(of: qrPhotoItem) { _, newItem in
             guard let newItem else { return }
-            Task { await recognizeOnDeviceText(from: newItem) { recognized in qrOCRText = recognized } }
+            qrPhotoItem = nil
+            startOnDeviceOCR(for: newItem, target: .tableQR)
         }
         .onChange(of: lensPhotoItem) { _, newItem in
             guard let newItem else { return }
-            Task { await recognizeOnDeviceText(from: newItem) { recognized in lensOCRText = recognized } }
+            lensPhotoItem = nil
+            startOnDeviceOCR(for: newItem, target: .lensTrio)
+        }
+        .onDisappear {
+            ocrTask?.cancel()
+            ocrTask = nil
+            isScanningQR = false
+            isScanningLens = false
         }
     }
 
@@ -126,8 +154,7 @@ public struct LioSurvivalBridgeView: View {
                         Text(tab.title(language))
                             .font(.subheadline.weight(active ? .semibold : .medium))
                             .foregroundStyle(active ? LioTheme.onVermilion : LioTheme.ink)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.85)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(.horizontal, LioTheme.Spacing.sm)
                             .padding(.vertical, LioTheme.Spacing.xs)
                             .frame(minWidth: 44, minHeight: 44)
@@ -186,16 +213,30 @@ public struct LioSurvivalBridgeView: View {
                 }
             }
 
+            if isScanningQR {
+                ProgressView()
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .accessibilityIdentifier("lio.survival.qr.loading")
+            }
+
+            if let qrOCRStatusNotice {
+                Text(qrOCRStatusNotice)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(LioTheme.gold)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.survival.qr.ocr-status")
+            }
+
             TextField(
                 language.pick(
-                    en: "Paste Chinese menu buttons or scan a screenshot (e.g. 堂食 免辣 结账)",
-                    zh: "粘贴点餐页中文字段或本机识别截屏（如：堂食 免辣 少冰 下单）",
-                    fr: "Colle des boutons chinois ou scanne une capture (ex. 堂食 免辣)",
-                    ja: "注文画面の中国語を貼り付け、またはスクショ認識（例：堂食 免辣）",
-                    ru: "Вставь китайские кнопки или выбери скриншот (напр. 堂食 免辣)",
-                    es: "Pega botones chinos o escanea una captura (ej. 堂食 免辣)",
-                    ko: "주문 화면 중국어 붙여넣기 또는 스크린샷 인식 (예: 堂食 免辣)",
-                    de: "Chinesische Schaltflächen einfügen oder Screenshot lokal erkennen (z. B. 堂食 免辣)"
+                    en: "Paste Chinese menu buttons or pick a screenshot from Photos (e.g. 堂食 免辣 结账)",
+                    zh: "粘贴点餐页中文字段，或从相册选择截屏本机识别（如：堂食 免辣 少冰 下单）",
+                    fr: "Colle des boutons chinois ou choisis une capture dans Photos (ex. 堂食 免辣)",
+                    ja: "注文画面の中国語を貼り付け、または写真からスクショ認識（例：堂食 免辣）",
+                    ru: "Вставь китайские кнопки или выбери скриншот из Фото (напр. 堂食 免辣)",
+                    es: "Pega botones chinos o elige una captura de Fotos (ej. 堂食 免辣)",
+                    ko: "주문 화면 중국어 붙여넣기 또는 앨범 스크린샷 인식 (예: 堂食 免辣)",
+                    de: "Chinesische Schaltflächen einfügen oder Screenshot aus Fotos wählen (z. B. 堂食 免辣)"
                 ),
                 text: $qrOCRText,
                 axis: .vertical
@@ -269,8 +310,7 @@ public struct LioSurvivalBridgeView: View {
     private var qrPhotoPickerButton: some View {
         PhotosPicker(selection: $qrPhotoItem, matching: .images) {
             Label(LioSurvivalBridgeCopy.scanScreenshotButton(language), systemImage: "text.viewfinder")
-                .lineLimit(2)
-                .minimumScaleFactor(0.85)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(LioSecondaryButtonStyle())
@@ -279,11 +319,11 @@ public struct LioSurvivalBridgeView: View {
 
     private var qrSampleButton: some View {
         Button {
+            qrOCRStatusNotice = nil
             qrOCRText = LioSurvivalBridgeData.sampleTableQROCR
         } label: {
             Label(LioSurvivalBridgeCopy.loadSampleButton(language), systemImage: "sparkles")
-                .lineLimit(2)
-                .minimumScaleFactor(0.85)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(LioSecondaryButtonStyle())
@@ -294,11 +334,13 @@ public struct LioSurvivalBridgeView: View {
         let selected = selectedQRCategory == category && qrOCRText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         return Button {
             qrOCRText = ""
+            qrOCRStatusNotice = nil
             selectedQRCategory = category
         } label: {
             Text(label)
                 .font(.caption.weight(selected ? .semibold : .medium))
                 .foregroundStyle(selected ? LioTheme.onVermilion : LioTheme.ink)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, LioTheme.Spacing.sm)
                 .frame(minWidth: 44, minHeight: 44)
                 .background(selected ? LioTheme.vermilion : LioTheme.surfaceSunken, in: Capsule())
@@ -330,7 +372,7 @@ public struct LioSurvivalBridgeView: View {
             .font(LioTheme.display(.title3).weight(.bold))
             .fixedSize(horizontal: false, vertical: true)
 
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), spacing: LioTheme.Spacing.xs)], spacing: LioTheme.Spacing.xs) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: LioTheme.Spacing.xs)], spacing: LioTheme.Spacing.xs) {
                 ForEach(LioFoodAllergen.allCases) { allergen in
                     let isOn = selectedAllergens.contains(allergen)
                     Button {
@@ -340,8 +382,7 @@ public struct LioSurvivalBridgeView: View {
                             .font(.caption.weight(isOn ? .semibold : .regular))
                             .foregroundStyle(isOn ? LioTheme.onVermilion : LioTheme.ink)
                             .multilineTextAlignment(.center)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.85)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(.horizontal, LioTheme.Spacing.xs)
                             .padding(.vertical, LioTheme.Spacing.xs)
                             .frame(maxWidth: .infinity, minHeight: 44)
@@ -355,7 +396,7 @@ public struct LioSurvivalBridgeView: View {
                 }
             }
 
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), spacing: LioTheme.Spacing.xs)], spacing: LioTheme.Spacing.xs) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: LioTheme.Spacing.xs)], spacing: LioTheme.Spacing.xs) {
                 ForEach(LioSurvivalDietaryPreference.allCases) { pref in
                     let isOn = selectedDietary.contains(pref)
                     Button {
@@ -365,8 +406,7 @@ public struct LioSurvivalBridgeView: View {
                             .font(.caption.weight(isOn ? .semibold : .regular))
                             .foregroundStyle(isOn ? LioTheme.onVermilion : LioTheme.ink)
                             .multilineTextAlignment(.center)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.85)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(.horizontal, LioTheme.Spacing.xs)
                             .padding(.vertical, LioTheme.Spacing.xs)
                             .frame(maxWidth: .infinity, minHeight: 44)
@@ -404,8 +444,7 @@ public struct LioSurvivalBridgeView: View {
                     )
                 } label: {
                     Label(LioSurvivalBridgeCopy.showBrightFaceButton(language), systemImage: "rectangle.portrait.and.arrow.right")
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.85)
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(LioPrimaryButtonStyle())
@@ -436,8 +475,7 @@ public struct LioSurvivalBridgeView: View {
                                 Label(mode.title(language), systemImage: mode.symbolName)
                                     .font(.caption.weight(active ? .semibold : .medium))
                                     .foregroundStyle(active ? LioTheme.onVermilion : LioTheme.ink)
-                                    .lineLimit(2)
-                                    .minimumScaleFactor(0.85)
+                                    .fixedSize(horizontal: false, vertical: true)
                                     .padding(.horizontal, LioTheme.Spacing.sm)
                                     .frame(minWidth: 44, minHeight: 44)
                                     .background(active ? LioTheme.vermilion : LioTheme.surfaceSunken, in: Capsule())
@@ -459,21 +497,30 @@ public struct LioSurvivalBridgeView: View {
                     }
                 }
 
-                if isScanningImage {
+                if isScanningLens {
                     ProgressView()
                         .frame(maxWidth: .infinity, alignment: .center)
+                        .accessibilityIdentifier("lio.survival.lens.loading")
+                }
+
+                if let lensOCRStatusNotice {
+                    Text(lensOCRStatusNotice)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(LioTheme.gold)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("lio.survival.lens.ocr-status")
                 }
 
                 TextField(
                     language.pick(
-                        en: "Scan photo on-device or paste Chinese label text here",
-                        zh: "本机拍照/选图识别，或直接粘贴菜单/药盒/特产文字",
-                        fr: "Scanne une photo ou colle du texte chinois ici",
-                        ja: "端末内で写真認識、または中国語テキストを入力",
-                        ru: "Распознай фото на устройстве или вставь текст на китайском",
-                        es: "Escanea una foto o pega texto en chino aquí",
-                        ko: "기기 내 사진 인식 또는 중국어 문구 붙여넣기",
-                        de: "Foto lokal erkennen oder chinesischen Text hier einfügen"
+                        en: "Pick a photo from Photos for on-device OCR or paste Chinese label text here",
+                        zh: "从相册选择照片本机识别，或直接粘贴菜单/药盒/特产文字",
+                        fr: "Choisis une photo dans Photos (OCR local) ou colle du texte chinois ici",
+                        ja: "写真から端末内OCR認識、またはメニュー・外箱・特産品テキストを入力",
+                        ru: "Выбери фото из галереи (локальный OCR) или вставь текст на китайском",
+                        es: "Elige una foto de Fotos (OCR local) o pega texto en chino aquí",
+                        ko: "앨범에서 사진을 선택해 기기 내 OCR 인식하거나 중국어 문구를 붙여넣으세요",
+                        de: "Foto aus deiner Mediathek für lokale OCR wählen oder chinesischen Text einfügen"
                     ),
                     text: $lensOCRText,
                     axis: .vertical
@@ -499,9 +546,8 @@ public struct LioSurvivalBridgeView: View {
 
     private var lensPhotoPickerButton: some View {
         PhotosPicker(selection: $lensPhotoItem, matching: .images) {
-            Label(LioSurvivalBridgeCopy.scanScreenshotButton(language), systemImage: "camera.viewfinder")
-                .lineLimit(2)
-                .minimumScaleFactor(0.85)
+            Label(LioSurvivalBridgeCopy.scanScreenshotButton(language), systemImage: "photo.on.rectangle.angled")
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(LioSecondaryButtonStyle())
@@ -510,6 +556,7 @@ public struct LioSurvivalBridgeView: View {
 
     private var lensSampleButton: some View {
         Button {
+            lensOCRStatusNotice = nil
             switch selectedLensMode {
             case .menuIngredients: lensOCRText = LioSurvivalBridgeData.sampleMenuOCR
             case .otcPackaging: lensOCRText = LioSurvivalBridgeData.sampleOTCOCR
@@ -517,8 +564,7 @@ public struct LioSurvivalBridgeView: View {
             }
         } label: {
             Label(LioSurvivalBridgeCopy.loadSampleButton(language), systemImage: "sparkles")
-                .lineLimit(2)
-                .minimumScaleFactor(0.85)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(LioSecondaryButtonStyle())
@@ -545,23 +591,35 @@ public struct LioSurvivalBridgeView: View {
             } else {
                 ForEach(res.matches) { item in
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                        HStack {
-                            Text(item.name.localized(language))
-                                .font(.subheadline.weight(.bold))
-                                .foregroundStyle(LioTheme.vermilion)
-                            Spacer()
-                            Text(item.gb7718Code)
-                                .font(.caption2.monospaced())
-                                .foregroundStyle(LioTheme.inkSecondary)
+                        ViewThatFits(in: .horizontal) {
+                            HStack {
+                                Text(item.name.localized(language))
+                                    .font(.subheadline.weight(.bold))
+                                    .foregroundStyle(LioTheme.vermilion)
+                                Spacer()
+                                Text(item.gb7718Code)
+                                    .font(.caption2.monospaced())
+                                    .foregroundStyle(LioTheme.inkSecondary)
+                            }
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.name.localized(language))
+                                    .font(.subheadline.weight(.bold))
+                                    .foregroundStyle(LioTheme.vermilion)
+                                Text(item.gb7718Code)
+                                    .font(.caption2.monospaced())
+                                    .foregroundStyle(LioTheme.inkSecondary)
+                            }
                         }
                         if !item.directMatches.isEmpty {
                             Text(item.directMatches.joined(separator: " · "))
                                 .font(.caption.weight(.semibold))
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                         if !item.hiddenSauceMatches.isEmpty {
                             Text(item.hiddenSauceMatches.joined(separator: " · "))
                                 .font(.caption)
                                 .foregroundStyle(LioTheme.gold)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                         Text(item.hiddenSauceNote.localized(language))
                             .font(.caption)
@@ -619,6 +677,7 @@ public struct LioSurvivalBridgeView: View {
                         Text(section.label.localized(language))
                             .font(.caption.weight(.bold))
                             .foregroundStyle(LioTheme.porcelain)
+                            .fixedSize(horizontal: false, vertical: true)
                         Text(section.rawZHLines.joined(separator: "\n"))
                             .font(.footnote)
                             .fixedSize(horizontal: false, vertical: true)
@@ -628,17 +687,28 @@ public struct LioSurvivalBridgeView: View {
                     .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
                 }
                 ForEach(res.glossaryHits) { hit in
-                    HStack(alignment: .top) {
-                        Text(hit.zh)
-                            .font(.footnote.weight(.semibold))
-                        Spacer()
-                        Text(hit.enLiteral)
-                            .font(.caption)
-                            .foregroundStyle(LioTheme.inkSecondary)
-                            .multilineTextAlignment(.trailing)
-                            .fixedSize(horizontal: false, vertical: true)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .top) {
+                            Text(hit.zh)
+                                .font(.footnote.weight(.semibold))
+                            Spacer()
+                            Text(hit.localized.localized(language))
+                                .font(.caption)
+                                .foregroundStyle(LioTheme.inkSecondary)
+                                .multilineTextAlignment(.trailing)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(hit.zh)
+                                .font(.footnote.weight(.semibold))
+                            Text(hit.localized.localized(language))
+                                .font(.caption)
+                                .foregroundStyle(LioTheme.inkSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                     .padding(LioTheme.Spacing.xs)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
                 }
             }
@@ -670,6 +740,15 @@ public struct LioSurvivalBridgeView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
                     .accessibilityIdentifier("lio.survival.lens.trade.counterfeit-blocked")
+            } else if res.kickbackBlocked {
+                Text(LioSurvivalBridgeCopy.guideCommissionBlockedNotice(language))
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(LioTheme.vermilion)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(LioTheme.Spacing.sm)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+                    .accessibilityIdentifier("lio.survival.lens.trade.kickback-blocked")
             } else {
                 ForEach(res.anchors) { anchor in
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
@@ -679,6 +758,7 @@ public struct LioSurvivalBridgeView: View {
                         Text(anchor.zhName)
                             .font(.caption)
                             .foregroundStyle(LioTheme.inkSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
                         Text("¥\(anchor.wholesaleMinCNY)–¥\(anchor.wholesaleMaxCNY) / ¥\(anchor.retailMinCNY)–¥\(anchor.retailMaxCNY)")
                             .font(.footnote.weight(.semibold).monospacedDigit())
                             .foregroundStyle(LioTheme.jade)
@@ -694,8 +774,7 @@ public struct LioSurvivalBridgeView: View {
                             )
                         } label: {
                             Label(LioSurvivalBridgeCopy.showBrightFaceButton(language), systemImage: "rectangle.portrait.and.arrow.right")
-                                .lineLimit(2)
-                                .minimumScaleFactor(0.85)
+                                .fixedSize(horizontal: false, vertical: true)
                                 .frame(maxWidth: .infinity, minHeight: 44)
                         }
                         .buttonStyle(LioSecondaryButtonStyle())
@@ -711,30 +790,101 @@ public struct LioSurvivalBridgeView: View {
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
     }
 
-    // MARK: - On-Device Apple Vision OCR (100% Offline, Zero Paid External API)
+    // MARK: - Cancellable Background On-Device Apple Vision OCR (Downsampled + EXIF Orientation)
 
-    private func recognizeOnDeviceText(from item: PhotosPickerItem, onComplete: @escaping @MainActor (String) -> Void) async {
-        isScanningImage = true
-        defer { isScanningImage = false }
-        guard let rawData = try? await item.loadTransferable(type: Data.self),
-              let uiImage = UIImage(data: rawData),
-              let cgImage = uiImage.cgImage else {
-            return
+    private func startOnDeviceOCR(for item: PhotosPickerItem, target: OCRTarget) {
+        ocrTask?.cancel()
+        isScanningQR = (target == .tableQR)
+        isScanningLens = (target == .lensTrio)
+        switch target {
+        case .tableQR:
+            qrOCRStatusNotice = nil
+        case .lensTrio:
+            lensOCRStatusNotice = nil
         }
-        let recognized = await Task.detached(priority: .userInitiated) { () -> String in
+        let currentLanguage = language
+        ocrTask = Task {
+            let outcome = await Self.recognizeTextInBackground(from: item)
+            guard !Task.isCancelled else { return }
+            await MainActor.run {
+                switch target {
+                case .tableQR:
+                    isScanningQR = false
+                    switch outcome {
+                    case .recognized(let text):
+                        qrOCRText = text
+                        qrOCRStatusNotice = nil
+                    case .noTextFound:
+                        qrOCRStatusNotice = LioSurvivalBridgeCopy.ocrNoTextFoundNotice(currentLanguage)
+                    case .loadFailed:
+                        qrOCRStatusNotice = LioSurvivalBridgeCopy.ocrLoadFailedNotice(currentLanguage)
+                    case .cancelled:
+                        break
+                    }
+                case .lensTrio:
+                    isScanningLens = false
+                    switch outcome {
+                    case .recognized(let text):
+                        lensOCRText = text
+                        lensOCRStatusNotice = nil
+                    case .noTextFound:
+                        lensOCRStatusNotice = LioSurvivalBridgeCopy.ocrNoTextFoundNotice(currentLanguage)
+                    case .loadFailed:
+                        lensOCRStatusNotice = LioSurvivalBridgeCopy.ocrLoadFailedNotice(currentLanguage)
+                    case .cancelled:
+                        break
+                    }
+                }
+            }
+        }
+    }
+
+    private static func recognizeTextInBackground(from item: PhotosPickerItem) async -> OnDeviceOCROutcome {
+        guard let rawData = try? await item.loadTransferable(type: Data.self),
+              !rawData.isEmpty,
+              rawData.count <= maxOCRImageBytes else {
+            return Task.isCancelled ? .cancelled : .loadFailed
+        }
+        guard !Task.isCancelled else { return .cancelled }
+
+        let pixelLimit = maxOCRPixelSize
+        let worker = Task.detached(priority: .userInitiated) { () -> OnDeviceOCROutcome in
+            guard !Task.isCancelled else { return .cancelled }
+            guard let source = CGImageSourceCreateWithData(rawData as CFData, nil) else {
+                return .loadFailed
+            }
+            let thumbOptions: [CFString: Any] = [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+                kCGImageSourceThumbnailMaxPixelSize: pixelLimit,
+                kCGImageSourceShouldCacheImmediately: false,
+            ]
+            guard let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, thumbOptions as CFDictionary) else {
+                return .loadFailed
+            }
+            guard !Task.isCancelled else { return .cancelled }
+
             let request = VNRecognizeTextRequest()
             request.recognitionLanguages = ["zh-Hans", "en-US"]
             request.recognitionLevel = .accurate
             request.usesLanguageCorrection = true
             let handler = VNImageRequestHandler(cgImage: cgImage, options: [:])
-            try? handler.perform([request])
-            let observations = request.results ?? []
-            return observations
+            do {
+                try handler.perform([request])
+            } catch {
+                return Task.isCancelled ? .cancelled : .loadFailed
+            }
+            guard !Task.isCancelled else { return .cancelled }
+            let joined = (request.results ?? [])
                 .compactMap { $0.topCandidates(1).first?.string }
                 .joined(separator: "\n")
-        }.value
-        await MainActor.run {
-            onComplete(recognized)
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            return joined.isEmpty ? .noTextFound : .recognized(joined)
+        }
+        return await withTaskCancellationHandler {
+            await worker.value
+        } onCancel: {
+            worker.cancel()
         }
     }
 }

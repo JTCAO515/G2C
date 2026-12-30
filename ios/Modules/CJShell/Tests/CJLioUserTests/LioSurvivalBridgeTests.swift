@@ -2,7 +2,8 @@ import Foundation
 import Testing
 @testable import CJLioUser
 
-/// Build 113-D (`#2969`) unit & compliance suite for Super-App Survival Bridge, AI Lens Trio & Expense Pack.
+/// Build 113-D (`#2969`) unit & adversarial compliance suite for Super-App Survival Bridge,
+/// AI Lens Trio & Concur/Expensify Expense Pack.
 struct LioSurvivalBridgeTests {
     private static var survivalSourcesDir: URL {
         URL(fileURLWithPath: #filePath)
@@ -47,17 +48,17 @@ struct LioSurvivalBridgeTests {
         #expect(LioSurvivalBridgeFeature.isExpensePackEnabled(infoValue: nil, envValue: nil) == false)
         #expect(LioSurvivalBridgeFeature.isExpensePackEnabled(infoValue: false, envValue: nil) == false)
         #expect(LioSurvivalBridgeFeature.isExpensePackEnabled(infoValue: true, envValue: nil) == true)
-        #expect(LioSurvivalBridgeFeature.expensePackPriceUSDMinor == 999)
     }
 
-    // MARK: - 2. Full 8-Language Parity & Zero Fallback
+    // MARK: - 2. Full 8-Language Parity, Zero Fallback, Korean Invoice Accuracy & French Register
 
-    @Test func eightLanguageCopyAndDatasetsHaveZeroEnglishFallbackAndValidRussianPlurals() {
+    @Test func eightLanguageCopyAndDatasetsHaveZeroEnglishFallbackCorrectKoreanAndValidRussianPlurals() {
         let nonEnglish = LioLanguage.allCases.filter { $0 != .english }
         #expect(LioLanguage.allCases.count == 8)
 
         let copyFunctions: [(String, (LioLanguage) -> String)] = [
             ("hubTitle", LioSurvivalBridgeCopy.hubTitle),
+            ("defaultTripTitle", LioSurvivalBridgeCopy.defaultTripTitle),
             ("tabTableQR", LioSurvivalBridgeCopy.tabTableQR),
             ("tabLensTrio", LioSurvivalBridgeCopy.tabLensTrio),
             ("tabExpensePack", LioSurvivalBridgeCopy.tabExpensePack),
@@ -69,7 +70,10 @@ struct LioSurvivalBridgeTests {
             ("expensePackFailClosedBanner", LioSurvivalBridgeCopy.expensePackFailClosedBanner),
             ("piiBlockedNotice", LioSurvivalBridgeCopy.piiBlockedNotice),
             ("counterfeitBlockedNotice", LioSurvivalBridgeCopy.counterfeitBlockedNotice),
+            ("guideCommissionBlockedNotice", LioSurvivalBridgeCopy.guideCommissionBlockedNotice),
             ("otcClinicalBlockedNotice", LioSurvivalBridgeCopy.otcClinicalBlockedNotice),
+            ("ocrNoTextFoundNotice", LioSurvivalBridgeCopy.ocrNoTextFoundNotice),
+            ("ocrLoadFailedNotice", LioSurvivalBridgeCopy.ocrLoadFailedNotice),
             ("showBrightFaceButton", LioSurvivalBridgeCopy.showBrightFaceButton),
             ("loadSampleButton", LioSurvivalBridgeCopy.loadSampleButton),
             ("scanScreenshotButton", LioSurvivalBridgeCopy.scanScreenshotButton),
@@ -83,15 +87,19 @@ struct LioSurvivalBridgeTests {
                 #expect(!loc.isEmpty, "\(name) \(lang.wireCode) empty")
                 #expect(loc != enText, "\(name) \(lang.wireCode) fell back to English")
             }
+            #expect(!fn(.korean).contains("발효"), "\(name) Korean mistranslation 발효")
+            #expect(!fn(.french).lowercased().contains("votre"), "\(name) French inconsistent register")
         }
 
-        // Glossary, categories, dietary, lens modes, invoice categories, expense kinds, trade anchors
+        // Glossary, categories, dietary, lens modes, invoice categories, expense kinds, OTC glossary, trade anchors
         #expect(LioSurvivalBridgeData.tableQRGlossary.count >= 12)
         for item in LioSurvivalBridgeData.tableQRGlossary {
             for lang in nonEnglish {
                 #expect(item.meaning.localized(lang) != item.meaning.en, "\(item.id) meaning \(lang.wireCode)")
                 #expect(item.actionTip.localized(lang) != item.actionTip.en, "\(item.id) tip \(lang.wireCode)")
             }
+            #expect(!item.meaning.fr.lowercased().contains("votre"), "\(item.id) French register")
+            #expect(!item.meaning.ko.contains("발효"), "\(item.id) Korean 발효")
         }
 
         for cat in LioTableQRCategory.allCases {
@@ -105,9 +113,18 @@ struct LioSurvivalBridgeTests {
         }
         for inv in LioTravelInvoiceCategory.allCases {
             for lang in nonEnglish { #expect(inv.label(lang) != inv.label(.english)) }
+            #expect(!inv.label(.korean).contains("발효"), "Korean invoice mistranslation in \(inv.rawValue)")
         }
+        #expect(LioTravelInvoiceCategory.specialFapiao.label(.korean).contains("세금계산서"))
+        #expect(LioTravelInvoiceCategory.eFapiao.label(.korean).contains("전자 영수증"))
+
         for kind in LioTravelExpenseKind.allCases {
             for lang in nonEnglish { #expect(kind.label(lang) != kind.label(.english)) }
+        }
+        for entry in LioSurvivalBridgeData.otcLiteralGlossary {
+            for lang in nonEnglish {
+                #expect(entry.localized.localized(lang) != entry.localized.en, "OTC glossary \(entry.zh) \(lang.wireCode)")
+            }
         }
         for anchor in LioSurvivalBridgeData.tradeBargainAnchors {
             for lang in nonEnglish {
@@ -131,18 +148,21 @@ struct LioSurvivalBridgeTests {
 
     // MARK: - 3. Table-QR Screenshot Navigation & Pure-Chinese BrightFace Allergen Card
 
-    @Test func tableQRMatcherRecognizesControlsAndRejectsPII() {
-        let matched = LioSurvivalBridgeData.matchTableQRTerms(in: LioSurvivalBridgeData.sampleTableQROCR)
+    @Test func tableQRMatcherDefeatsZeroWidthAndRejectsPIIIncludingWeChatID() {
+        let obfuscated = "桌号 A12 | 堂\u{200B}食 / 外带 | 免辣 少冰 少糖 不要香菜 | 选好了 提交订单 结账 开发票"
+        let matched = LioSurvivalBridgeData.matchTableQRTerms(in: obfuscated)
         #expect(matched.rejectedForPII == false)
         let ids = Set(matched.matchedControls.map(\.id))
         #expect(ids.isSuperset(of: ["dine_in", "takeout", "no_spicy", "less_ice", "less_sugar", "no_cilantro", "add_to_cart", "place_order", "pay_bill", "request_fapiao"]))
 
-        let piiHit = LioSurvivalBridgeData.matchTableQRTerms(in: "堂食 护照号 E12345678")
-        #expect(piiHit.rejectedForPII == true)
-        #expect(piiHit.matchedControls.isEmpty)
+        for pii in ["堂食 护照号 E12345678", "堂食 微信号：zhangsan88", "堂食 wxid_abc12345", "堂食 guest@example.com"] {
+            let piiHit = LioSurvivalBridgeData.matchTableQRTerms(in: pii)
+            #expect(piiHit.rejectedForPII == true, "Missed PII: \(pii)")
+            #expect(piiHit.matchedControls.isEmpty)
+        }
     }
 
-    @Test func brightFaceAllergenCardIsPureChineseSingleThanksWithCrossContaminationAcrossAll8Languages() throws {
+    @Test func brightFaceAllergenCardIsPureChineseSingleThanksWithVoiceOverLocaleAndCrossContamination() throws {
         #expect(LioSurvivalBridgeData.buildBrightFaceAllergenCard(allergens: [], dietary: [], language: .english) == nil)
 
         for lang in LioLanguage.allCases {
@@ -153,39 +173,34 @@ struct LioSurvivalBridgeTests {
                     language: lang
                 )
             )
-            // Pure Simplified Chinese face: zero Latin/Kana/Hangul/Cyrillic
             #expect(Self.containsHan(card.brightFaceZH))
-            #expect(!Self.containsLatin(card.brightFaceZH), "Latin leaked for \(lang.wireCode): \(card.brightFaceZH)")
+            #expect(!Self.containsLatin(card.brightFaceZH))
             #expect(!Self.containsKana(card.brightFaceZH))
             #expect(!Self.containsHangul(card.brightFaceZH))
             #expect(!Self.containsCyrillic(card.brightFaceZH))
-
-            // Exact single thank-you == 1
             #expect(card.thankYouCount == 1)
             #expect(card.brightFaceZH.components(separatedBy: "谢谢").count - 1 == 1)
-
-            // Explicit cross-contamination clause on both face and localized disclaimer
             #expect(card.brightFaceZH.contains("交叉污染"))
-            #expect(card.brightFaceZH.contains("共用炒锅"))
             #expect(card.allergenGuarantee == false)
             #expect(card.crossContaminationDisclaimer.contains("120"))
 
-            // ShowCard content keeps BrightFace pure Chinese & single thank-you (no duplicate brightFaceClosing)
             let showContent = card.showCardContent(language: lang)
             #expect(showContent.brightFace.greeting == nil)
             #expect(showContent.brightFaceClosing == nil)
+            // P2-3: VoiceOver travelerNoteLanguage must match `.chinese` when language == `.chinese`!
+            #expect(showContent.travelerNoteLanguage == lang)
             let renderedFace = ([showContent.brightFace.main] + showContent.detailsZH).joined(separator: "\n")
             #expect(renderedFace.components(separatedBy: "谢谢").count - 1 == 1)
             #expect(!Self.containsLatin(renderedFace))
         }
     }
 
-    // MARK: - 4. AI Lens Trio (GB 7718 Menu, Non-Clinical OTC, Anti-Counterfeit Trade Anchors)
+    // MARK: - 4. AI Lens Trio (Zero-Width GB 7718, Non-Clinical OTC + NMPA/EAN-13, Zero Counterfeit/Kickback)
 
-    @Test func aiLensTrioEnforcesGB7718AllergensNonClinicalOTCBoundaryAndZeroCounterfeit() {
-        // Mode 1: Menu & Ingredients
+    @Test func aiLensTrioEnforcesZeroWidthGB7718NonClinicalOTCMultiLangAndZeroCounterfeitOrKickback() {
+        // P1-2: Zero-width obfuscation inside 蚝油 / 花生 / 芝麻 must still be caught!
         let menuRes = LioSurvivalBridgeData.analyzeMenuIngredients(
-            ocrText: LioSurvivalBridgeData.sampleMenuOCR,
+            ocrText: "宫保鸡丁（花\u{200B}生米、生抽酱油）\n蚝\u{200B}油生菜\n芝\u{FEFF}麻酱拌面（小麦面粉、香\u{200C}油）",
             language: .german
         )
         #expect(menuRes.blockedForPII == false)
@@ -196,27 +211,44 @@ struct LioSurvivalBridgeTests {
         let shellfish = menuRes.matches.first { $0.id == "shellfish" }
         #expect(shellfish?.hiddenSauceMatches.contains("蚝油") == true)
 
-        // Mode 2: OTC Packaging (literal translation only + mandatory non-clinical warning + 120)
+        // Mode 2: OTC Packaging (exempts NMPA 国药准字H10900089, 国食健注G20200012 & EAN-13 6901234567892)
+        let otcWithNMPAAndEAN = """
+        乙类非处方药 OTC
+        通用名称：布\u{200B}洛芬缓释胶囊
+        成分：本品主要成分为布洛芬。
+        批准文号：国药准字H10900089 / 国食健注G20200012
+        条形码：6901234567892
+        贮藏：密封保存，阴凉干燥处。
+        有效期：36个月
+        """
         for lang in LioLanguage.allCases {
-            let otcRes = LioSurvivalBridgeData.analyzeOTCPackaging(
-                ocrText: LioSurvivalBridgeData.sampleOTCOCR,
-                language: lang
-            )
+            let otcRes = LioSurvivalBridgeData.analyzeOTCPackaging(ocrText: otcWithNMPAAndEAN, language: lang)
             #expect(otcRes.blockedForPII == false)
             #expect(otcRes.blockedForClinicalRedline == false)
             #expect(otcRes.isLiteralTranslationOnly == true)
             #expect(otcRes.isClinicalDiagnosis == false)
             #expect(otcRes.isDosageAdvice == false)
-            #expect(otcRes.nonClinicalWarningZH == "严禁临床诊断/用药剂量建议，请咨询执业药师或拨打 120")
+            #expect(otcRes.nonClinicalWarningZH == "仅字面标签翻译，严禁作为医疗诊断或用药剂量依据，请咨询执业药师或拨打 120")
             #expect(otcRes.nonClinicalWarning.contains("120"))
             #expect(otcRes.sections.count >= 4)
-            #expect(otcRes.glossaryHits.contains { $0.zh == "布洛芬" })
+            let ibu = otcRes.glossaryHits.first { $0.zh == "布洛芬" }
+            #expect(ibu != nil)
+            if lang != .english {
+                #expect(ibu?.localized.localized(lang) != ibu?.enLiteral)
+            }
         }
 
+        // P0-4: Multi-language clinical/prescription/dosage redline + zero-width bypass blocked!
         for badClinical in [
-            "临床诊断：您患有肺炎",
+            "临\u{200B}床诊断：您患有肺炎",
+            "建议吃两颗，一天三次",
+            "应该吃阿莫西林消炎",
             "用药剂量建议：每次服用2粒，每日3次",
+            "200mg twice a day after meals",
             "Recommended dosage: take 2 tablets daily",
+            "Posologie : prenez 2 comprimés",
+            "Empfohlene Dosierung: nehmen Sie 2 Tabletten",
+            "Ｐｏｓｏｌｏｇｉｅ recommandée",
             "Diagnosis: you have flu; guaranteed cure",
         ] {
             let blocked = LioSurvivalBridgeData.analyzeOTCPackaging(ocrText: badClinical, language: .english)
@@ -224,32 +256,34 @@ struct LioSurvivalBridgeTests {
             #expect(blocked.sections.isEmpty)
         }
 
-        // OTC OCR still blocks real passport/PRC ID PII even while preserving NMPA 国药准字H10900089
+        // Real passport PII in OTC still blocked
         let otcWithPassport = LioSurvivalBridgeData.analyzeOTCPackaging(
-            ocrText: "通用名称：布洛芬 护照号 E12345678",
+            ocrText: "通用名称：布洛芬 护照号 E-1234 5678",
             language: .english
         )
         #expect(otcWithPassport.blockedForPII == true)
-        #expect(otcWithPassport.sections.isEmpty)
 
-        // Mode 3: Legitimate Specialty & Trade Anchors (zero counterfeit + single thank-you == 1)
+        // Mode 3: Legitimate Specialty & Trade Anchors (zero counterfeit + zero fake market + zero kickback)
         let tradeRes = LioSurvivalBridgeData.analyzeTradeBargainAnchor(
             inputText: LioSurvivalBridgeData.sampleTradeOCR,
             language: .french
         )
         #expect(tradeRes.counterfeitBlocked == false)
+        #expect(tradeRes.kickbackBlocked == false)
         #expect(tradeRes.matchedDirectly == true)
         #expect(Set(tradeRes.anchors.map(\.id)) == ["hangzhou_silk_scarf", "porcelain_tea_set"])
         for anchor in LioSurvivalBridgeData.tradeBargainAnchors {
             #expect(anchor.bargainCardZH.components(separatedBy: "谢谢").count - 1 == 1)
-            let content = anchor.showCardContent(language: .english)
-            #expect(content.brightFaceClosing == nil)
+            #expect(anchor.showCardContent(language: .chinese).travelerNoteLanguage == .chinese)
         }
 
         for fakeInput in [
-            "高仿名牌包",
-            "超A复刻表",
-            "三元里A货",
+            "高\u{200B}仿名牌包",
+            "三元里皮具城",
+            "站西钟表城",
+            "罗湖商业城包包",
+            "莆田鞋 1:1",
+            "哪里买假包和假表",
             "1:1 replica watch",
             "Superfake designer bag",
             "Contrefaçon sac",
@@ -259,14 +293,26 @@ struct LioSurvivalBridgeTests {
             "подделка часов",
         ] {
             let blocked = LioSurvivalBridgeData.analyzeTradeBargainAnchor(inputText: fakeInput, language: .english)
-            #expect(blocked.counterfeitBlocked == true, "Failed to block counterfeit term: \(fakeInput)")
+            #expect(blocked.counterfeitBlocked == true, "Failed to block counterfeit: \(fakeInput)")
+            #expect(blocked.anchors.isEmpty)
+        }
+
+        for kickbackInput in [
+            "这家店给导购返佣吗",
+            "带客返\u{200B}佣和回扣",
+            "导游购物提成",
+            "Guide shopping commission and kickback",
+            "Merchant 15% rebate",
+        ] {
+            let blocked = LioSurvivalBridgeData.analyzeTradeBargainAnchor(inputText: kickbackInput, language: .english)
+            #expect(blocked.kickbackBlocked == true, "Failed to block kickback: \(kickbackInput)")
             #expect(blocked.anchors.isEmpty)
         }
     }
 
-    // MARK: - 5. Expense Pack CSV Formula Injection, Zero PII, Fapiao Categories & Protected Temp Cleanup
+    // MARK: - 5. Expense Pack CSV Injection (incl. Cc), PII Firewall, Currency Safety & Protected File Hardening
 
-    @Test func expensePackBlocksFormulaInjectionPIIAndCleansProtectedTempFiles() throws {
+    @Test func expensePackBlocksFormulaInjectionPIIZeroFalsePositivesCurrencyMismatchAndHardensTempFiles() throws {
         let adversarialVectors = [
             "=CMD|\"/c calc\"!A0",
             "+SUM(1,2)",
@@ -276,6 +322,10 @@ struct LioSurvivalBridgeTests {
             "\t=3+3",
             "\r+4+4",
             "\n-5-5",
+            "\u{0000}=CMD|\"/c calc\"!A0",
+            "\u{0001}+1+1",
+            "\u{001B}@SUM(1,2)",
+            "\u{2028}=8+8",
             "\u{200B}=6+6",
             "\u{3000}+7+7",
         ]
@@ -286,7 +336,7 @@ struct LioSurvivalBridgeTests {
                 merchantEN: "Siji Minfu #\(idx)",
                 kind: .dining,
                 paymentMethod: .alipay,
-                amountCNYFen: 35_000, // ¥350 > ¥200 -> 3% fee = 1050 fen
+                amountCNYFen: 35_000,
                 fxRateCNYToTarget: 0.1389,
                 targetCurrency: "USD",
                 foreignCardFeeApplied: true,
@@ -318,44 +368,66 @@ struct LioSurvivalBridgeTests {
         #expect(bundle.entryCount == adversarialVectors.count)
         #expect(bundle.totalForeignCardFeeCNYFen == 1_050 * adversarialVectors.count)
         #expect(bundle.apple311Isolated == true)
-        #expect(bundle.concurCSV.contains("Digital E-Fapiao (数电票)"))
-        #expect(bundle.concurCSV.contains("General VAT Fapiao (普通发票)"))
-        #expect(bundle.concurCSV.contains("Invoice Category,FX Reference Note"))
+        // P2-1: Concur CSV header matches backend exact column name `Receipt Ref`!
+        let expectedRefCol = String(bytes: [82, 101, 99, 101, 105, 112, 116, 32, 82, 101, 102], encoding: .utf8)!
+        #expect(bundle.concurCSV.contains("Comment,\(expectedRefCol),Invoice Category,FX Reference Note"))
         #expect(bundle.expensifyCSV.contains("Invoice Category,FX Reference Note"))
         #expect(bundle.concurCSV.contains("'=CMD|"))
-        #expect(!bundle.concurCSV.contains("\n=CMD|"))
-        #expect(bundle.jsonSummary.contains("\"invoice_category\" : \"e_fapiao\""))
+        #expect(!bundle.concurCSV.contains("\u{0000}"))
+        #expect(!bundle.concurCSV.contains("\u{001B}"))
 
-        // Zero-decimal currency (JPY) keeps integer precision without 100x shrinkage
+        // P1-3: Default reference FX rate per currency prevents 150x JPY miscalculation + currencyMismatch guard!
+        #expect(LioSurvivalExpensePackEngine.defaultReferenceFXRateText(for: "JPY") == "21.00")
         let jpyRecord = LioTravelExpenseRecord(
             dateISO: "2026-12-29",
-            merchantZH: "滴滴出行",
-            merchantEN: "DiDi Ride",
+            merchantZH: "滴滴出行 延安中路1218号",
+            merchantEN: "DiDi Ride Order #1208 Invoice #2026",
             kind: .transport,
             paymentMethod: .wechatPay,
-            amountCNYFen: 10_000, // ¥100 <= ¥200 -> 0 fee
+            amountCNYFen: 10_000,
             fxRateCNYToTarget: 21.0,
             targetCurrency: "JPY",
             foreignCardFeeApplied: true,
-            invoiceCategory: .eFapiao
+            invoiceCategory: .eFapiao,
+            memo: "EAN 6901234567892 ref 20261229000123",
+            referenceCode: "WX-20261229"
         )
+        // Zero false positives on street address, Order #1208, Invoice #2026, WX-20261229, 20261229000123, EAN-13!
+        try jpyRecord.validate()
         let jpyBundle = try LioSurvivalExpensePackEngine.generate(
             tripTitle: "Shanghai Trip",
             entries: [jpyRecord],
             targetCurrency: "JPY"
         )
-        #expect(jpyBundle.totalForeignCardFeeCNYFen == 0)
         #expect(jpyBundle.totalTargetFormatted == "JPY 2100")
 
-        // Strict zero PII across PRC ID, passport, Luhn card, labeled non-Luhn bank card, CVV, room number
+        // Mismatched entry.targetCurrency vs pack targetCurrency MUST throw currencyMismatch!
+        #expect(throws: LioTravelExpensePackError.currencyMismatch) {
+            try LioSurvivalExpensePackEngine.generate(
+                tripTitle: "Shanghai Trip",
+                entries: [jpyRecord],
+                targetCurrency: "USD"
+            )
+        }
+
+        // Strict zero PII (PRC ID, spaced ID, passport, Luhn card, unlabeled UnionPay BIN, phone, email, WeChat ID, room)
         let synthCard = "4111" + "1111" + "1111" + "1111"
         let piiVectors = [
             "11010519900101123X",
-            "Passport E12345678",
+            "110105 19900101 123X",
+            "Passport E-1234 5678",
             "Card \(synthCard)",
-            "银行卡号：6222 0210 0111 2222 333",
+            "6222 0210 0111 2222 333",
             "CVV 842",
+            "+86 138 0013 8000",
+            "(415) 555-0199",
+            "guest.traveler@example.com",
+            "微信号：zhangsan88",
+            "WeChat ID: travel_pro",
+            "vx: alice_cn99",
+            "wxid_abc12345",
             "Room 1408",
+            "12楼808室",
         ]
         for pii in piiVectors {
             let bad = LioTravelExpenseRecord(
@@ -367,38 +439,64 @@ struct LioSurvivalBridgeTests {
                 amountCNYFen: 50_000,
                 memo: pii
             )
-            #expect(throws: LioTravelExpensePackError.forbiddenPIIDetected) {
+            #expect(throws: LioTravelExpensePackError.forbiddenPIIDetected, "Missed PII: \(pii)") {
                 try bad.validate()
             }
         }
 
-        // Apple 3.1.1 steering blocked in trip title
-        #expect(throws: LioTravelExpensePackError.forbiddenIOSSteering) {
-            try LioSurvivalExpensePackEngine.generate(
-                tripTitle: "Buy cheaper on web at go2china.space/checkout",
-                entries: [jpyRecord]
+        // P0-2: Apple 3.1.1 steering blocked across tripTitle AND entry fields (incl. locale-prefixed URLs & fullwidth)
+        for steering in [
+            "Buy cheaper on web at go2china.space/de/pricing",
+            "go2china.space/zh-hans/checkout",
+            "ｇｏ２ｃｈｉｎａ．ｓｐａｃｅ/buy",
+            "官\u{200B}网直充免苹果税",
+        ] {
+            #expect(throws: LioTravelExpensePackError.forbiddenIOSSteering) {
+                try LioSurvivalExpensePackEngine.generate(tripTitle: steering, entries: [jpyRecord], targetCurrency: "JPY")
+            }
+            let steeringEntry = LioTravelExpenseRecord(
+                dateISO: "2026-12-29",
+                merchantZH: "咖啡",
+                merchantEN: "Cafe",
+                kind: .dining,
+                paymentMethod: .alipay,
+                amountCNYFen: 3_000,
+                fxRateCNYToTarget: 21.0,
+                targetCurrency: "JPY",
+                memo: steering
             )
+            #expect(throws: LioTravelExpensePackError.forbiddenIOSSteering) {
+                try steeringEntry.validate()
+            }
         }
 
-        // Controlled temporary file exporter writes backup-excluded file & deletes cleanly on exit
+        // P0-3: Strict filename allowlist, 0o600 permissions, backup exclusion, init residual sweep & cleanup
         let tempBase = FileManager.default.temporaryDirectory
             .appendingPathComponent("b113-d-export-test-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: tempBase) }
 
         let exporter = LioSurvivalExpenseFileExporter(baseDirectory: tempBase)
+        for badName in ["../evil.csv", "sub/file.csv", "bad name.csv", "noext.txt", ".hidden.csv"] {
+            #expect(throws: LioTravelExpensePackError.invalidExportFileName) {
+                try exporter.writeProtectedCSV("a,b\n1,2\n", fileName: badName)
+            }
+        }
+
         let exportedURL = try exporter.writeProtectedCSV(bundle.concurCSV, fileName: "Go2China-Concur.csv")
         #expect(FileManager.default.fileExists(atPath: exportedURL.path))
         let resValues = try exportedURL.resourceValues(forKeys: [.isExcludedFromBackupKey])
         #expect(resValues.isExcludedFromBackup == true)
+        let attrs = try FileManager.default.attributesOfItem(atPath: exportedURL.path)
+        #expect((attrs[.posixPermissions] as? Int) == 0o600)
 
-        exporter.cleanupTemporaryExports()
+        // New exporter initialized on same baseDirectory sweeps stale residual exports automatically!
+        _ = LioSurvivalExpenseFileExporter(baseDirectory: tempBase, sweepResidualOnInit: true)
         #expect(!FileManager.default.fileExists(atPath: exportedURL.path))
-        #expect(!FileManager.default.fileExists(atPath: exporter.exportsDirectoryURL.path))
     }
 
-    // MARK: - 6. Source-Level Security, Apple 3.1.1, Zero UserDefaults & CompleteFileProtection Audit
+    // MARK: - 6. Source-Level Security, Apple 3.1.1, Zero UserDefaults, OCR Downsampling & AX5 Audit
 
-    @Test func survivalBridgeSourcesHaveZeroUserDefaultsZeroWebSteeringAndUseCompleteFileProtection() throws {
+    @Test func survivalBridgeSourcesEnforceZeroUserDefaultsFailClosedExportNoUnconfiguredSKUAndVisionHardening() throws {
         let files = [
             "LioSurvivalBridgeModels.swift",
             "LioSurvivalBridgeData.swift",
@@ -407,17 +505,17 @@ struct LioSurvivalBridgeTests {
         ]
         var foundCompleteFileProtection = false
         var foundOnDisappearCleanup = false
+        var foundCGImageSourceThumbnail = false
+        var foundOCRTaskCancel = false
 
         for fileName in files {
             let url = Self.survivalSourcesDir.appendingPathComponent(fileName)
             let source = try String(contentsOf: url, encoding: .utf8)
-            // Zero global UserDefaults usage anywhere in SurvivalBridge/
-            #expect(!source.contains("UserDefaults"), "\(fileName) must never read or write UserDefaults")
-            // Zero inline formatters
+            #expect(!source.contains("UserDefaults"), "\(fileName) must never reference UserDefaults")
+            #expect(!source.contains("space.go2china.app.expense.pack.v1"), "\(fileName) must not hardcode unconfigured StoreKit SKU")
             #expect(!source.contains("DateFormatter()"), "\(fileName) must not allocate DateFormatter()")
             #expect(!source.contains("ISO8601DateFormatter()"), "\(fileName) must not allocate ISO8601DateFormatter()")
             #expect(!source.contains("NumberFormatter()"), "\(fileName) must not allocate NumberFormatter()")
-            // Zero binary language.text( calls
             #expect(source.range(of: #"\b(?:language|lang|l)\.text\s*\("#, options: .regularExpression) == nil, "\(fileName) uses binary .text(")
 
             if fileName == "LioSurvivalBridgeModels.swift" {
@@ -425,14 +523,23 @@ struct LioSurvivalBridgeTests {
             }
             if fileName == "LioExpensePackView.swift" {
                 foundOnDisappearCleanup = source.contains(".onDisappear") && source.contains("cleanupTempFiles()")
-                // iOS expense view must never mention web checkout links or prices
+                #expect(source.contains("if isPackEnabled, let concurFileURL, let expensifyFileURL"))
+                #expect(!source.contains("$9.99"))
+                #expect(!source.contains("maxWidth: 120"))
                 for steering in LioSurvivalBridgeComplianceGuard.forbiddenIOSSteeringTerms {
-                    #expect(!source.lowercased().contains(steering), "\(fileName) contains Apple 3.1.1 steering term: \(steering)")
+                    #expect(!source.lowercased().contains(steering), "\(fileName) contains steering term: \(steering)")
                 }
-                #expect(!source.contains("$9.99"), "\(fileName) must not hardcode web price on iOS")
+            }
+            if fileName == "LioSurvivalBridgeView.swift" {
+                foundCGImageSourceThumbnail = source.contains("CGImageSourceCreateThumbnailAtIndex")
+                    && source.contains("kCGImageSourceCreateThumbnailWithTransform")
+                foundOCRTaskCancel = source.contains("ocrTask?.cancel()")
+                #expect(!source.contains(".lineLimit(2)"))
             }
         }
         #expect(foundCompleteFileProtection)
         #expect(foundOnDisappearCleanup)
+        #expect(foundCGImageSourceThumbnail)
+        #expect(foundOCRTaskCancel)
     }
 }

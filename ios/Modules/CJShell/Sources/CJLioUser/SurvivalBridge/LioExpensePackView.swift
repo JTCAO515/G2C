@@ -5,18 +5,20 @@ import SwiftUI
 ///
 /// Compliance & privacy invariants:
 /// - Fail-closed commercial gate (`isPackEnabled` defaults to `LioSurvivalBridgeFeature.isExpensePackEnabled()`, off).
-/// - Strict Apple 3.1.1 isolation: zero web pricing, web URLs, or off-app steering on iOS.
+/// - When `isPackEnabled == false`, strictly forbids writing CSV export files or displaying `ShareLink`
+///   (in-memory sanitized preview only).
+/// - Strict Apple 3.1.1 isolation: zero web pricing, web URLs, unconfigured StoreKit SKUs, or off-app steering on iOS.
 /// - Never reads or writes global preference storage.
 /// - Sanitized Concur / Expensify CSV files are written strictly to a `.completeFileProtection`,
-///   backup-excluded temporary folder and deleted automatically on exit, clear, or regenerate.
+///   `0o600`, backup-excluded temporary folder and deleted automatically on exit, error, clear, or regenerate.
 public struct LioExpensePackView: View {
     public let language: LioLanguage
     public var isPackEnabled: Bool
     private let fileExporter: LioSurvivalExpenseFileExporter
 
-    @State private var tripTitle: String = "China Business Trip"
+    @State private var tripTitle: String
     @State private var targetCurrency: String = "USD"
-    @State private var fxRateText: String = "0.1389"
+    @State private var fxRateText: String = LioSurvivalExpensePackEngine.defaultReferenceFXRateText(for: "USD")
     @State private var dateISO: String
     @State private var merchantEN: String = ""
     @State private var merchantZH: String = ""
@@ -45,6 +47,7 @@ public struct LioExpensePackView: View {
         self.isPackEnabled = isPackEnabled
         self.fileExporter = fileExporter
         let today = LioCachedFormatters.isoDayShanghai.withFormatter { $0.string(from: Date()) }
+        _tripTitle = State(initialValue: LioSurvivalBridgeCopy.defaultTripTitle(language))
         _dateISO = State(initialValue: today)
         _records = State(initialValue: initialRecords)
     }
@@ -82,6 +85,11 @@ public struct LioExpensePackView: View {
         .lioNavigationBarBackground()
         .navigationTitle(LioSurvivalBridgeCopy.expensePackTitle(language))
         .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: targetCurrency) { _, newCurrency in
+            fxRateText = LioSurvivalExpensePackEngine.defaultReferenceFXRateText(for: newCurrency)
+            cleanupTempFiles()
+            generatedBundle = nil
+        }
         .onDisappear {
             cleanupTempFiles()
         }
@@ -227,15 +235,15 @@ public struct LioExpensePackView: View {
             .font(.headline)
             .fixedSize(horizontal: false, vertical: true)
 
-            HStack(spacing: LioTheme.Spacing.xs) {
-                TextField("YYYY-MM-DD", text: $dateISO)
-                    .textFieldStyle(.roundedBorder)
-                    .accessibilityIdentifier("lio.survival.expense.date")
-                TextField("¥ CNY", text: $amountCNYText)
-                    .keyboardType(.decimalPad)
-                    .textFieldStyle(.roundedBorder)
-                    .frame(maxWidth: 120)
-                    .accessibilityIdentifier("lio.survival.expense.amount")
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    dateField
+                    amountField
+                }
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                    dateField
+                    amountField
+                }
             }
 
             TextField(
@@ -254,37 +262,15 @@ public struct LioExpensePackView: View {
             .textFieldStyle(.roundedBorder)
             .accessibilityIdentifier("lio.survival.expense.merchant-en")
 
-            HStack(spacing: LioTheme.Spacing.xs) {
-                TextField(
-                    language.pick(
-                        en: "Merchant ZH (e.g. 滴滴出行)",
-                        zh: "商户中文名（如：滴滴出行）",
-                        fr: "Commerçant ZH (ex. 滴滴出行)",
-                        ja: "店舗中国語名（例：滴滴出行）",
-                        ru: "Продавец ZH (напр. 滴滴出行)",
-                        es: "Comercio ZH (ej. 滴滴出行)",
-                        ko: "가맹점 중문명 (예: 滴滴出行)",
-                        de: "Händler ZH (z. B. 滴滴出行)"
-                    ),
-                    text: $merchantZH
-                )
-                .textFieldStyle(.roundedBorder)
-
-                TextField(
-                    language.pick(
-                        en: "City",
-                        zh: "城市",
-                        fr: "Ville",
-                        ja: "都市",
-                        ru: "Город",
-                        es: "Ciudad",
-                        ko: "도시",
-                        de: "Stadt"
-                    ),
-                    text: $cityText
-                )
-                .textFieldStyle(.roundedBorder)
-                .frame(maxWidth: 120)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    merchantZHField
+                    cityField
+                }
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                    merchantZHField
+                    cityField
+                }
             }
 
             ViewThatFits(in: .horizontal) {
@@ -395,6 +381,44 @@ public struct LioExpensePackView: View {
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
     }
 
+    private var dateField: some View {
+        TextField("YYYY-MM-DD", text: $dateISO)
+            .textFieldStyle(.roundedBorder)
+            .accessibilityIdentifier("lio.survival.expense.date")
+    }
+
+    private var amountField: some View {
+        TextField("¥ CNY", text: $amountCNYText)
+            .keyboardType(.decimalPad)
+            .textFieldStyle(.roundedBorder)
+            .accessibilityIdentifier("lio.survival.expense.amount")
+    }
+
+    private var merchantZHField: some View {
+        TextField(
+            language.pick(
+                en: "Merchant ZH (e.g. 滴滴出行)",
+                zh: "商户中文名（如：滴滴出行）",
+                fr: "Commerçant ZH (ex. 滴滴出行)",
+                ja: "店舗中国語名（例：滴滴出行）",
+                ru: "Продавец ZH (напр. 滴滴出行)",
+                es: "Comercio ZH (ej. 滴滴出行)",
+                ko: "가맹점 중문명 (예: 滴滴出行)",
+                de: "Händler ZH (z. B. 滴滴出行)"
+            ),
+            text: $merchantZH
+        )
+        .textFieldStyle(.roundedBorder)
+    }
+
+    private var cityField: some View {
+        TextField(
+            language.pick(en: "City", zh: "城市", fr: "Ville", ja: "都市", ru: "Город", es: "Ciudad", ko: "도시", de: "Stadt"),
+            text: $cityText
+        )
+        .textFieldStyle(.roundedBorder)
+    }
+
     private var kindPicker: some View {
         Picker(
             language.pick(en: "Category", zh: "费用类别", fr: "Catégorie", ja: "費目", ru: "Категория", es: "Categoría", ko: "항목", de: "Kategorie"),
@@ -438,6 +462,9 @@ public struct LioExpensePackView: View {
                             .font(.caption2)
                             .foregroundStyle(LioTheme.inkSecondary)
                             .fixedSize(horizontal: false, vertical: true)
+                        Text("\(item.targetCurrency) @ \(String(format: "%.4f", item.fxRateCNYToTarget))")
+                            .font(.caption2.monospacedDigit())
+                            .foregroundStyle(LioTheme.inkSecondary)
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 2) {
@@ -487,17 +514,28 @@ public struct LioExpensePackView: View {
                 generateSanitizedBundle()
             } label: {
                 Label(
-                    language.pick(
-                        en: "Generate Sanitized Concur / Expensify CSV",
-                        zh: "生成脱敏 Concur / Expensify 报销单",
-                        fr: "Générer le CSV Concur / Expensify sans PII",
-                        ja: "脱敏 Concur / Expensify CSV を作成",
-                        ru: "Создать очищенный CSV Concur / Expensify",
-                        es: "Generar CSV Concur / Expensify sin PII",
-                        ko: "개인정보 제거 Concur / Expensify CSV 생성",
-                        de: "Bereinigte Concur- / Expensify-CSV erstellen"
-                    ),
-                    systemImage: "doc.badge.gearshape"
+                    isPackEnabled
+                        ? language.pick(
+                            en: "Generate Sanitized Concur / Expensify CSV",
+                            zh: "生成脱敏 Concur / Expensify 报销单",
+                            fr: "Générer le CSV Concur / Expensify sans PII",
+                            ja: "脱敏 Concur / Expensify CSV を作成",
+                            ru: "Создать очищенный CSV Concur / Expensify",
+                            es: "Generar CSV Concur / Expensify sin PII",
+                            ko: "개인정보 제거 Concur / Expensify CSV 생성",
+                            de: "Bereinigte Concur- / Expensify-CSV erstellen"
+                        )
+                        : language.pick(
+                            en: "Preview Sanitized CSV (Local Only)",
+                            zh: "仅本地预览脱敏 CSV（不写文件）",
+                            fr: "Aperçu CSV local sans écriture",
+                            ja: "ローカルCSVプレビュー（書出なし）",
+                            ru: "Локальный предпросмотр CSV (без файла)",
+                            es: "Vista previa CSV local (sin archivo)",
+                            ko: "로컬 CSV 미리보기 (파일 미저장)",
+                            de: "Lokale CSV-Vorschau (ohne Dateiausgabe)"
+                        ),
+                    systemImage: isPackEnabled ? "doc.badge.gearshape" : "eye"
                 )
                 .frame(maxWidth: .infinity, minHeight: 44)
             }
@@ -521,7 +559,7 @@ public struct LioExpensePackView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
 
-                    if let concurFileURL, let expensifyFileURL {
+                    if isPackEnabled, let concurFileURL, let expensifyFileURL {
                         ViewThatFits(in: .horizontal) {
                             HStack(spacing: LioTheme.Spacing.xs) {
                                 shareConcurButton(concurFileURL)
@@ -532,29 +570,29 @@ public struct LioExpensePackView: View {
                                 shareExpensifyButton(expensifyFileURL)
                             }
                         }
-                    }
 
-                    Button {
-                        cleanupTempFiles()
-                        generatedBundle = nil
-                    } label: {
-                        Label(
-                            language.pick(
-                                en: "Wipe Temporary Export Files Now",
-                                zh: "立即清理临时导出文件",
-                                fr: "Effacer les fichiers temporaires maintenant",
-                                ja: "一時出力ファイルを今すぐ削除",
-                                ru: "Удалить временные файлы сейчас",
-                                es: "Borrar archivos temporales ahora",
-                                ko: "임시 내보내기 파일 지금 삭제",
-                                de: "Temporäre Exportdateien jetzt löschen"
-                            ),
-                            systemImage: "trash.slash"
-                        )
-                        .frame(maxWidth: .infinity, minHeight: 44)
+                        Button {
+                            cleanupTempFiles()
+                            generatedBundle = nil
+                        } label: {
+                            Label(
+                                language.pick(
+                                    en: "Wipe Temporary Export Files Now",
+                                    zh: "立即清理临时导出文件",
+                                    fr: "Effacer les fichiers temporaires maintenant",
+                                    ja: "一時出力ファイルを今すぐ削除",
+                                    ru: "Удалить временные файлы сейчас",
+                                    es: "Borrar archivos temporales ahora",
+                                    ko: "임시 내보내기 파일 지금 삭제",
+                                    de: "Temporäre Exportdateien jetzt löschen"
+                                ),
+                                systemImage: "trash.slash"
+                            )
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                        .buttonStyle(LioSecondaryButtonStyle())
+                        .accessibilityIdentifier("lio.survival.expense.wipe-temp")
                     }
-                    .buttonStyle(LioSecondaryButtonStyle())
-                    .accessibilityIdentifier("lio.survival.expense.wipe-temp")
                 }
             }
         }
@@ -583,25 +621,118 @@ public struct LioExpensePackView: View {
         .accessibilityIdentifier("lio.survival.expense.share-expensify")
     }
 
+    private func localizedMessage(for error: Error) -> String {
+        if let packError = error as? LioTravelExpensePackError {
+            switch packError {
+            case .forbiddenPIIDetected:
+                return LioSurvivalBridgeCopy.piiBlockedNotice(language)
+            case .forbiddenIOSSteering:
+                return language.pick(
+                    en: "Blocked: remove web-checkout links or fee-comparison phrases.",
+                    zh: "已拦截：请移除外部网页支付链接或费用引导内容。",
+                    fr: "Bloqué : supprime les liens de paiement web ou mentions externes.",
+                    ja: "ブロック：外部Web決済リンクや誘導文言を削除してください。",
+                    ru: "Заблокировано: удали ссылки на веб-оплату или внешние призывы.",
+                    es: "Bloqueado: elimina enlaces de pago web o menciones externas.",
+                    ko: "차단됨: 외부 웹 결제 링크나 유도 문구를 삭제하세요.",
+                    de: "Blockiert: Entferne Web-Zahlungslinks oder externe Kaufhinweise."
+                )
+            case .invalidDate:
+                return language.pick(
+                    en: "Use a valid YYYY-MM-DD date.",
+                    zh: "请填写有效的 YYYY-MM-DD 日期。",
+                    fr: "Utilise une date valide YYYY-MM-DD.",
+                    ja: "有効な YYYY-MM-DD 日付を入力してください。",
+                    ru: "Укажи корректную дату YYYY-MM-DD.",
+                    es: "Usa una fecha válida YYYY-MM-DD.",
+                    ko: "올바른 YYYY-MM-DD 날짜를 입력하세요.",
+                    de: "Bitte gib ein gültiges Datum (YYYY-MM-DD) ein."
+                )
+            case .invalidAmount:
+                return language.pick(
+                    en: "Enter an English merchant name and a valid CNY amount.",
+                    zh: "请填写商户英文名与有效的人民币金额。",
+                    fr: "Saisis un nom de commerçant en anglais et un montant CNY valide.",
+                    ja: "店舗英語名と有効な人民元金額を入力してください。",
+                    ru: "Укажи название продавца на английском и корректную сумму в юанях.",
+                    es: "Introduce el comercio en inglés y un importe válido en CNY.",
+                    ko: "영문 가맹점명과 올바른 위안화 금액을 입력하세요.",
+                    de: "Gib einen englischen Händlernamen und einen gültigen CNY-Betrag ein."
+                )
+            case .invalidFXRate:
+                return language.pick(
+                    en: "Enter a valid positive reference FX rate (1 CNY -> \(targetCurrency)).",
+                    zh: "请填写有效的正数参考汇率（1 CNY 兑换 \(targetCurrency)）。",
+                    fr: "Saisis un taux de change positif valide (1 CNY -> \(targetCurrency)).",
+                    ja: "有効な正の参考為替レート（1 CNY -> \(targetCurrency)）を入力してください。",
+                    ru: "Укажи положительный справочный курс (1 CNY -> \(targetCurrency)).",
+                    es: "Introduce un tipo de cambio positivo válido (1 CNY -> \(targetCurrency)).",
+                    ko: "유효한 양수 참고 환율(1 CNY -> \(targetCurrency))을 입력하세요.",
+                    de: "Gib einen gültigen positiven Referenzkurs ein (1 CNY -> \(targetCurrency))."
+                )
+            case .currencyMismatch:
+                return language.pick(
+                    en: "All entries in one export must match the selected settlement currency (\(targetCurrency)).",
+                    zh: "同一份报销单中的所有条目必须与当前结算币种（\(targetCurrency)）一致。",
+                    fr: "Toutes les dépenses doivent utiliser la devise sélectionnée (\(targetCurrency)).",
+                    ja: "同一パック内の全明細は選択した精算通貨（\(targetCurrency)）と一致させてください。",
+                    ru: "Все записи в одном отчёте должны совпадать с выбранной валютой (\(targetCurrency)).",
+                    es: "Todos los gastos deben coincidir con la divisa seleccionada (\(targetCurrency)).",
+                    ko: "한 정산팩의 모든 항목은 선택한 정산 통화(\(targetCurrency))와 일치해야 합니다.",
+                    de: "Alle Einträge müssen mit der gewählten Abrechnungswährung (\(targetCurrency)) übereinstimmen."
+                )
+            case .emptyEntries:
+                return language.pick(
+                    en: "Enter a trip title and add at least one expense entry.",
+                    zh: "请填写行程标签并至少添加一笔报销记录。",
+                    fr: "Saisis un titre de voyage et ajoute au moins une dépense.",
+                    ja: "出張ラベルを入力し、経費明細を1件以上追加してください。",
+                    ru: "Укажи название поездки и добавь хотя бы одну запись.",
+                    es: "Introduce un título de viaje y añade al menos un gasto.",
+                    ko: "출장 라벨을 입력하고 경비 항목을 1건 이상 추가하세요.",
+                    de: "Gib einen Reisetitel ein und füge mindestens einen Posten hinzu."
+                )
+            case .packDisabled:
+                return LioSurvivalBridgeCopy.expensePackFailClosedBanner(language)
+            case .invalidExportFileName, .exportPathViolation:
+                return language.pick(
+                    en: "Blocked unsafe temporary export path.",
+                    zh: "已拦截不安全的临时导出文件路径。",
+                    fr: "Chemin d’export temporaire non autorisé.",
+                    ja: "安全でない一時出力パスをブロックしました。",
+                    ru: "Небезопасный путь временного файла заблокирован.",
+                    es: "Se bloqueó una ruta de exportación temporal no segura.",
+                    ko: "안전하지 않은 임시 내보내기 경로가 차단되었습니다.",
+                    de: "Unsicherer temporärer Exportpfad wurde blockiert."
+                )
+            }
+        }
+        return language.pick(
+            en: "Unable to create protected temporary export file. Unlock this device and try again.",
+            zh: "暂时无法创建加密临时导出文件，请解锁设备后重试。",
+            fr: "Impossible de créer le fichier temporaire protégé. Déverrouille l’appareil et réessaie.",
+            ja: "保護された一時出力ファイルを作成できませんでした。端末のロックを解除して再試行してください。",
+            ru: "Не удалось создать защищённый временный файл. Разблокируй устройство и повтори.",
+            es: "No se pudo crear el archivo temporal protegido. Desbloquea el teléfono e inténtalo de nuevo.",
+            ko: "보호된 임시 파일을 만들 수 없습니다. 기기 잠금을 해제하고 다시 시도하세요.",
+            de: "Geschützte Temporärdatei konnte nicht erstellt werden. Entsperre das Gerät und versuche es erneut."
+        )
+    }
+
     private func addRecord() {
         let cleanEN = merchantEN.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let majorCNY = LioSourcingNumberParser.parseNonNegativeDecimal(amountCNYText),
               majorCNY > 0,
               let fen = LioExpenseCurrencyFormat.minorUnits(major: majorCNY, currency: "CNY"),
               !cleanEN.isEmpty else {
-            errorNotice = language.pick(
-                en: "Enter an English merchant name and a valid CNY amount.",
-                zh: "请填写商户英文名与有效的人民币金额。",
-                fr: "Saisis un nom de commerçant en anglais et un montant CNY valide.",
-                ja: "店舗英語名と有効な人民元金額を入力してください。",
-                ru: "Укажи название продавца на английском и корректную сумму в юанях.",
-                es: "Introduce el comercio en inglés y un importe válido en CNY.",
-                ko: "영문 가맹점명과 올바른 위안화 금액을 입력하세요.",
-                de: "Gib einen englischen Händlernamen und einen gültigen CNY-Betrag ein."
-            )
+            errorNotice = localizedMessage(for: LioTravelExpensePackError.invalidAmount)
             return
         }
-        let parsedRate = LioSourcingNumberParser.parseNonNegativeDecimal(fxRateText) ?? 0.1389
+        guard let parsedRate = LioSourcingNumberParser.parseNonNegativeDecimal(fxRateText),
+              parsedRate.isFinite, parsedRate > 0 else {
+            errorNotice = localizedMessage(for: LioTravelExpensePackError.invalidFXRate)
+            return
+        }
         let candidate = LioTravelExpenseRecord(
             dateISO: dateISO,
             merchantZH: merchantZH,
@@ -609,7 +740,7 @@ public struct LioExpensePackView: View {
             kind: selectedKind,
             paymentMethod: selectedPayment,
             amountCNYFen: fen,
-            fxRateCNYToTarget: parsedRate > 0 ? parsedRate : 0.1389,
+            fxRateCNYToTarget: parsedRate,
             targetCurrency: targetCurrency,
             foreignCardFeeApplied: foreignCardFeeApplied,
             city: cityText,
@@ -628,21 +759,8 @@ public struct LioExpensePackView: View {
             errorNotice = nil
             cleanupTempFiles()
             generatedBundle = nil
-        } catch LioTravelExpensePackError.forbiddenPIIDetected {
-            errorNotice = LioSurvivalBridgeCopy.piiBlockedNotice(language)
-        } catch LioTravelExpensePackError.invalidDate {
-            errorNotice = language.pick(
-                en: "Use a valid YYYY-MM-DD date.",
-                zh: "请填写有效的 YYYY-MM-DD 日期。",
-                fr: "Utilise une date valide YYYY-MM-DD.",
-                ja: "有効な YYYY-MM-DD 日付を入力してください。",
-                ru: "Укажи корректную дату YYYY-MM-DD.",
-                es: "Usa una fecha válida YYYY-MM-DD.",
-                ko: "올바른 YYYY-MM-DD 날짜를 입력하세요.",
-                de: "Bitte gib ein gültiges Datum (YYYY-MM-DD) ein."
-            )
         } catch {
-            errorNotice = LioSurvivalBridgeCopy.piiBlockedNotice(language)
+            errorNotice = localizedMessage(for: error)
         }
     }
 
@@ -656,27 +774,18 @@ public struct LioExpensePackView: View {
                 requireFeatureEnabled: false,
                 featureEnabled: isPackEnabled
             )
-            let cURL = try fileExporter.writeProtectedCSV(bundle.concurCSV, fileName: "Go2China-Concur-Expense.csv")
-            let eURL = try fileExporter.writeProtectedCSV(bundle.expensifyCSV, fileName: "Go2China-Expensify-Expense.csv")
+            if isPackEnabled {
+                let cURL = try fileExporter.writeProtectedCSV(bundle.concurCSV, fileName: "Go2China-Concur-Expense.csv")
+                let eURL = try fileExporter.writeProtectedCSV(bundle.expensifyCSV, fileName: "Go2China-Expensify-Expense.csv")
+                concurFileURL = cURL
+                expensifyFileURL = eURL
+            }
             generatedBundle = bundle
-            concurFileURL = cURL
-            expensifyFileURL = eURL
             errorNotice = nil
-        } catch LioTravelExpensePackError.forbiddenPIIDetected {
-            errorNotice = LioSurvivalBridgeCopy.piiBlockedNotice(language)
-            generatedBundle = nil
         } catch {
-            errorNotice = language.pick(
-                en: "Unable to create temporary export file. Unlock this device and try again.",
-                zh: "暂时无法创建加密临时导出文件，请解锁设备后重试。",
-                fr: "Impossible de créer le fichier temporaire protégé. Déverrouille l’appareil et réessaie.",
-                ja: "一時出力ファイルを作成できませんでした。端末のロックを解除して再試行してください。",
-                ru: "Не удалось создать защищённый временный файл. Разблокируй устройство и повтори.",
-                es: "No se pudo crear el archivo temporal protegido. Desbloquea el teléfono e inténtalo de nuevo.",
-                ko: "보호된 임시 파일을 만들 수 없습니다. 기기 잠금을 해제하고 다시 시도하세요.",
-                de: "Geschützte Temporärdatei konnte nicht erstellt werden. Entsperre das Gerät und versuche es erneut."
-            )
+            cleanupTempFiles()
             generatedBundle = nil
+            errorNotice = localizedMessage(for: error)
         }
     }
 
