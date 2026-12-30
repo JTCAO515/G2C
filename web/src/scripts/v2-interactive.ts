@@ -125,7 +125,7 @@ function initWebsiteV2() {
         const isHomeRoute =
           pathname === '' ||
           pathname === '/' ||
-          /^\/(?:zh|ja|ko|fr|es|ru|ar)\/?$/.test(pathname);
+          /^\/(?:zh|ja|ko|fr|es|ru|de|ar)\/?$/.test(pathname);
         if (noticeEl && !isHomeRoute && (hasValidCustomRoutes || pathname !== '/')) {
           const selectedOpt = langSelect.selectedOptions?.[0];
           const targetLabel = (selectedOpt?.textContent || target).trim();

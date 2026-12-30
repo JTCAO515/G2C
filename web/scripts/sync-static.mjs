@@ -86,6 +86,7 @@ const MIRRORED_FILES = [
   'checkout/index.html',
   'r/sync/index.html',
   'r/sim/index.html',
+  'r/open/index.html',
   't/index.html',
   'methodology/index.html',
   'terms/index.html',
