@@ -118,7 +118,18 @@
       "intro_long_en": "Built in 1370 during the early Ming Dynasty, Pingyao's massive 6 km earthen-and-brick perimeter wall features six barbican gates and 72 watchtowers. Included inside the 125 CNY 3-day city pass (no standalone wall ticket; single entry only)—climb at the South Gate about an hour before sunset for unforgettable rooftop vistas.",
       "visit_minutes": 90,
       "best_time_zh": "闭馆前1.5小时由迎薰门（南门）登城赏夕阳斜照古城灰瓦",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.21034,
+          "lng": 112.17523
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11061318",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -306,7 +317,18 @@
         "Ignore touts outside the exit offering 'free rides' tied to tours; stick to Didi, official taxis, or your inn's driver.",
         "Private cars cannot enter the ancient walls—confirm which gate is closest to your hotel and use official electric carts for heavy bags."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.154444,
+          "lng": 112.143472
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q21018520",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -437,7 +459,18 @@
       "intro_long_en": "Established in 1823 on West Street, Rishengchang was China's very first specialized draft bank—replacing perilous silver-bullion convoys with watermarked remittance notes and secret cipher codes across the empire. Its compact three-courtyard complex preserves historic counters, ledgers, and anti-theft rooftop wiring; pair with nearby Xietongqing's underground vault.",
       "visit_minutes": 45,
       "best_time_zh": "08:00-09:00首批入馆或16:30后参观，避开狭小院落里的旅行团拥堵",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.204444,
+          "lng": 112.177222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2154709",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -499,7 +532,18 @@
       "intro_long_en": "Part of the Pingyao UNESCO World Heritage listing just 6 km southwest of town (~15 min by taxi), Shuanglin Temple houses over 2,000 astonishing Song-to-Ming painted clay sculptures—most famously the dynamic Weituo Guardian and Guanyin statues. Requires a separate ticket (~28–35 CNY). Note: Thousand-Buddha Hall is undergoing conservation repairs through ~Sept 2028; check current hall access before going.",
       "visit_minutes": 90,
       "best_time_zh": "上午光线清亮适合透过殿门欣赏彩塑细节，殿内严禁闪光灯拍摄",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.170833,
+          "lng": 112.125
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q837991",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

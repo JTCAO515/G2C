@@ -428,7 +428,18 @@
         "JDZ handles domestic flights only—clear international immigration at major hubs (PVG/PEK/CAN/HGH) first.",
         "Check carry-on size limits before flying out with fragile porcelain, or ship larger pieces professionally."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.338611,
+          "lng": 117.175833
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2235470",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -500,7 +511,18 @@
         "Select 'Jingdezhen North' (Jingdezhenbei) on 12306—not the older conventional 'Jingdezhen' station.",
         "Pairs effortlessly by bullet train with Huangshan and Wuyuan for an iconic East China heritage loop."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.341598,
+          "lng": 117.237573
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q42542613",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -449,7 +449,18 @@
         "Confirm whether your ticket says Urumqi South (乌鲁木齐南站) vs. Urumqi Station (乌鲁木齐站).",
         "Bring your original passport and allow extra time for security checks."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.779167,
+          "lng": 87.583333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q986920",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -585,7 +596,18 @@
       "intro_long_en": "At 581 Xibei Road near Metro Line 1's Balou station, this first-grade museum is essential for understanding Silk Road Xinjiang—housing the famous 'Five Stars Rise in the East' Han brocade armguard, remarkably preserved Tarim Basin mummies (including the Beauty of Xiaohe), and Tang-era Turpan manuscripts. Free with advance booking; closed Mondays.",
       "visit_minutes": 180,
       "best_time_zh": "周二至周日上午10:00开馆入场，夏季旅游旺季务必提前数日预约名额",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.818108,
+          "lng": 87.580621
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4306190",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

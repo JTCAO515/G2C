@@ -2056,7 +2056,18 @@
           "https://www.marriott.com/en-us/hotels/xiywi-the-westin-xian/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.216255,
+          "lng": 108.957774
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405123",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2195,13 +2206,73 @@
       "intro_long_en": "Encircling old Xi'an for 13.7 km, the Ming City Wall is ideal for sunset walks and cycling from Yongningmen (South Gate); book real-name tickets via the official WeChat mini-program.",
       "visit_minutes": 150,
       "best_time_zh": "日落前1.5小时从永宁门登城，一次看尽夕阳与城楼亮灯",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.253339,
+          "lng": 108.942226
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1334336",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xa_xian_concert_hall",
+      "city": "xian",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "西安音乐厅",
+      "name_en": "Xi'an Concert Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安大唐不夜城",
+      "address_en": "Grand Tang Mall, Xi'an",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://qjxq.xa.gov.cn/zwgk/ndzdxxgk/ggwh/1932370245449162754.html",
+        "https://www.xa.gov.cn/gk/jyta/zxwytabl/2076864492035166210.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在大唐不夜城听交响乐，注意票面写的是音乐厅还是陕西大剧院。",
+      "intro_short_en": "For orchestral music, check whether your ticket lists this hall or Shaanxi Grand Theatre.",
+      "intro_long_zh": "在大唐不夜城听交响乐，注意票面写的是音乐厅还是陕西大剧院。演出日期和入场要求以当场公告为准。",
+      "intro_long_en": "For orchestral music, check whether your ticket lists this hall or Shaanxi Grand Theatre. Check the date and entry rules for the specific performance.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_xian_concert_hall); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {
@@ -2269,6 +2340,240 @@
       }
     },
     {
+      "id": "pl_xa_xian_joy_city_refund",
+      "city": "xian",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "西安大悦城即买即退集中退付点",
+      "name_en": "Xi'an Joy City Instant Tax Refund Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安大雁塔旁大悦城内",
+      "address_en": "Joy City beside the Giant Wild Goose Pagoda, Xi'an",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2118645027981811714.html",
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2109576265747431425.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大雁塔旁可咨询全市参与商户的退税申请，跨商圈购物也可询问。",
+      "intro_short_en": "Ask about combining eligible refund claims from different shopping areas in Xi'an.",
+      "intro_long_zh": "大雁塔旁可咨询全市参与商户的退税申请，跨商圈购物也可询问。限符合条件的旅客和商户。请核对受理范围及离境手续。",
+      "intro_long_en": "Ask about combining eligible refund claims from different shopping areas in Xi'an. Confirm the shop and purchase qualify, and check what to do at departure.",
+      "services_zh": "大雁塔旁可咨询全市参与商户的退税申请，跨商圈购物也可询问。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_xian_joy_city_refund); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_xa_xian_kaiyuan",
+      "city": "xian",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "开元大剧院",
+      "name_en": "Kaiyuan Grand Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安经开区凤城九路",
+      "address_en": "Fengcheng 9th Road, Xi'an Economic and Technological Development Zone",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://xetdz.xa.gov.cn/xwzx/jkdt/2005453324054241282.html",
+        "https://xetdz.xa.gov.cn/ztzl/dwgkzt/dwyw/2059445224114565122.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "城北的演出场馆，曾安排秦腔与室内乐，分大、小剧场。",
+      "intro_short_en": "Past listings include Qinqiang opera and chamber music. Check the room on your ticket.",
+      "intro_long_zh": "城北的演出场馆，曾安排秦腔与室内乐，分大、小剧场。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Past listings include Qinqiang opera and chamber music. Check the room on your ticket. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_xian_kaiyuan); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_xa_xian_mixc",
+      "city": "xian",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "西安万象城",
+      "name_en": "Xi'an MixC",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安长安南路2899号",
+      "address_en": "2899 Chang'an South Road, Xi'an",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2109576265747431425.html",
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2118645027981811714.html",
+        "https://qjxq.xa.gov.cn/zwgk/ndzdxxgk/zdxm/1977948468974018562.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可逛国际品牌和潮流集合店，别与同在曲江的万象天地混淆。",
+      "intro_short_en": "Use the Chang'an South Road address for the MixC when browsing fashion brands.",
+      "intro_long_zh": "可逛国际品牌和潮流集合店，别与同在曲江的万象天地混淆。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Use the Chang'an South Road address for the MixC when browsing fashion brands. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_xian_mixc); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_xa_xian_qujiang_creative_valley",
+      "city": "xian",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "曲江创意谷",
+      "name_en": "Qujiang Creative Valley",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安雁翔路3369号",
+      "address_en": "3369 Yanxiang Road, Xi'an",
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2109576265747431425.html",
+        "https://www.ccgp-shaanxi.gov.cn/freecms/site/shaanxi/ggxx/info/2026/8a69c7a99e3312f6019ed07b20b84774.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在雁翔路挑选文创商品，逛街后可在同一片区用餐。",
+      "intro_short_en": "Browse local design shops and stop for a meal in the same shopping area.",
+      "intro_long_zh": "在雁翔路挑选文创商品，逛街后可在同一片区用餐。购物前向具体商户确认支付方式及退换货条件。",
+      "intro_long_en": "Browse local design shops and stop for a meal in the same shopping area. Check accepted payment methods and return terms with the individual shop.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_xian_qujiang_creative_valley); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_xa_xian_shaanxi_grand_theatre",
+      "city": "xian",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "陕西大剧院",
+      "name_en": "Shaanxi Grand Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安大唐不夜城",
+      "address_en": "Grand Tang Mall, Xi'an",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://qjxq.xa.gov.cn/zwgk/ndzdxxgk/ggwh/1932370245449162754.html",
+        "https://www.xa.gov.cn/gk/jyta/zxwytabl/2076864492035166210.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大唐不夜城内的剧院，查节目时可留意戏剧、歌剧和音乐会。",
+      "intro_short_en": "Check the programme for plays, opera and concerts at Grand Tang Mall.",
+      "intro_long_zh": "大唐不夜城内的剧院，查节目时可留意戏剧、歌剧和音乐会。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "Check the programme for plays, opera and concerts at Grand Tang Mall. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_xian_shaanxi_grand_theatre); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
       "id": "pl_xa_xian_skp",
       "city": "xian",
       "category": "shopping",
@@ -2320,6 +2625,101 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xa_xian_tang_water_show",
+      "city": "xian",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "大唐芙蓉园《大唐追梦》",
+      "name_en": "Dream of the Tang Dynasty at Tang Paradise",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安大唐芙蓉园景区内",
+      "address_en": "Inside Tang Paradise, Xi'an",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2118645027981811714.html",
+        "https://qjxq.xa.gov.cn/zwgk/ndzdxxgk/ggwh/1932370245449162754.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "园内水舞光影秀，选场次时请核对《大唐追梦》的中文剧名。",
+      "intro_short_en": "A water and light show at Tang Paradise. Look for the title 大唐追梦 when booking.",
+      "intro_long_zh": "园内水舞光影秀，选场次时请核对《大唐追梦》的中文剧名。观演前核对场次、剧场入口和字幕语言。",
+      "intro_long_en": "A water and light show at Tang Paradise. Look for the title 大唐追梦 when booking. Check the programme, entrance and subtitle language before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_xian_tang_water_show); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
+      }
+    },
+    {
+      "id": "pl_xa_xian_xiy_welcome",
+      "city": "xian",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "陕西入境旅客综合服务平台（西安咸阳机场T5）",
+      "name_en": "Shaanxi Inbound Visitor Services at Xi'an Airport T5",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安咸阳国际机场T5航站楼",
+      "address_en": "Terminal 5, Xi'an Xianyang International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlj.xa.gov.cn/wlxw/wlzx/2092403114540838913.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在T5入境后，可集中咨询外币兑换、旅游预订和多语种指引。",
+      "intro_short_en": "Ask for multilingual guidance on currency exchange and travel bookings at Terminal 5.",
+      "intro_long_zh": "在T5入境后，可集中咨询外币兑换、旅游预订和多语种指引。旅客可按标注的位置咨询。出发前先确认服务时段。",
+      "intro_long_en": "Ask for multilingual guidance on currency exchange and travel bookings at Terminal 5. Check that the desk is staffed when you plan to arrive.",
+      "services_zh": "在T5入境后，可集中咨询外币兑换、旅游预订和多语种指引。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_xian_xiy_welcome); 已核官方来源中的场所及位置。英文名称或地址含译写，未核当日营业情况。"
       }
     },
     {

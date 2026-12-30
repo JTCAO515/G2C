@@ -60,13 +60,70 @@
       "intro_long_en": "Stretching 1.4 km from Jingwei Street to the Songhua River Flood Control Monument, Central Street showcases Renaissance, Baroque, and Art Nouveau facades along granite cobblestones. It links easily on foot with Saint Sophia Cathedral, Madieer, and Huamei Western Restaurant.",
       "visit_minutes": 120,
       "best_time_zh": "傍晚亮灯后至20:30；冬季可搭配防洪纪念塔与松花江冰面同游",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 45.769847,
+          "lng": 126.613475
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10875064",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hrb_harbin_hrb",
+      "city": "harbin",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "哈尔滨太平国际机场入境旅客综合服务中心",
+      "name_en": "Harbin Taiping Airport Inbound Passenger Service Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "哈尔滨太平国际机场内",
+      "address_en": "Inside Harbin Taiping International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.hlj.gov.cn/wlt/c114161/202611/c00_31992160.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：入境旅客综合服务中心。英文名供检索或对照中文使用。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "入境后可询问交通、通信和支付指引，再决定是否需要另找柜台。",
+      "intro_short_en": "Ask for transport, connectivity and payment guidance after arrival.",
+      "intro_long_zh": "入境后可询问交通、通信和支付指引，再决定是否需要另找柜台。请按机场现场标识及旅客可进入区域咨询，具体服务时段以现场为准，不承诺全天开放。",
+      "intro_long_en": "Ask for transport, connectivity and payment guidance after arrival. Follow airport signage in accessible passenger areas and verify desk operating hours on arrival.",
+      "services_zh": "入境后可询问交通、通信和支付指引，再决定是否需要另找柜台。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_harbin_hrb); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
       }
     },
     {
@@ -128,7 +185,18 @@
         "Confirm whether your ticket says Harbin Station (哈尔滨站) or Harbin West (哈尔滨西站) before departing.",
         "Carry the original passport used to book on 12306; use the staffed lane if e-gates cannot scan it."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 45.758458,
+          "lng": 126.623897
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1059254",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -196,7 +264,18 @@
         "Show drivers 哈尔滨西站 so you are not driven to central Harbin Station (哈尔滨站).",
         "Bring the exact passport used for booking; use a staffed gate if the scanner fails."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 45.70489,
+          "lng": 126.57203
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5654454",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -266,7 +345,18 @@
         "No metro line reaches HRB yet; rely on official airport shuttle buses, licensed taxis, or DiDi.",
         "Put on full sub-zero outer layers inside the heated terminal before walking out to the bus or taxi stand."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 45.623403,
+          "lng": 126.250328
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1156786",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -331,7 +421,18 @@
       "intro_long_en": "Built each winter from Songhua River ice blocks, this vast park features towering illuminated ice castles, giant ice slides, a Ferris wheel, and heated indoor halls. Enter around 15:00 to catch both daylight carvings and the 16:00 lighting.",
       "visit_minutes": 240,
       "best_time_zh": "12月下旬至次年2月中旬，15:00左右入园兼看日景与16:00亮灯夜景",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 45.777949,
+          "lng": 126.556376
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10895490",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -783,7 +884,18 @@
       "intro_long_en": "Located in Pingfang District, this sobering historical museum combines the 'Black Box' exhibition hall with preserved ruins of Imperial Japan's WWII biological warfare facility. Admission is free by official real-name reservation only; closed Mondays.",
       "visit_minutes": 150,
       "best_time_zh": "周二至周日上午首场入馆，避开寒暑假和冬季周末高峰",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 45.606781,
+          "lng": 126.633217
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q60577004",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -55,7 +55,18 @@
       "intro_long_en": "Perched on the north bank of the Haohe Moat, the China Abacus Museum (opened 2004, later renovated) is the world's largest museum devoted to the abacus and UNESCO-inscribed Chinese Zhusuan mental calculation. Its black-and-white Jiangnan courtyard architecture houses antique calculating treatises, intricate ivory and jade abacuses, a record-breaking giant rosewood abacus, and historical counting devices from Japan, India, and Russia.",
       "visit_minutes": 75,
       "best_time_zh": "周二至周日上午或午后，避开周一闭馆日并可与环濠河北岸漫步串联",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.0255,
+          "lng": 120.85345
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15940575",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -364,7 +375,18 @@
       "hotel_class": null,
       "accepts_foreigners": true,
       "foreign_service": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.962382,
+          "lng": 120.87141
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111406011",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -429,7 +451,18 @@
       "intro_long_en": "Rising ~109 meters above the flat Yangtze Delta plains, Langshan ('Wolf Mountain') is the centerpiece of Nantong's Five Hills and a Buddhist landmark with over 1,400 years of history. Climb forested steps through tiered Guangjiao Temple (founded 669 AD) to summit Zhiyun Pagoda for wide-open views of Yangtze River shipping lanes and riverside parkland.",
       "visit_minutes": 150,
       "best_time_zh": "春秋季晴朗上午（08:00-11:00）登山光线通透且江面视野清晰，秋季山林彩叶尤佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.952778,
+          "lng": 120.8825
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q31394969",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -499,7 +532,18 @@
       "intro_long_en": "Founded in 1905 along the Haohe Moat by scholar-industrialist and reformer Zhang Jian, Nantong Museum is celebrated as China's very first domestically established public museum. Rather than a single building, the leafy campus merges classical Chinese garden pavilions with early 20th-century Western-influenced exhibition halls and Haonan Villa, Zhang Jian's preserved former residence.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周五上午09:00开馆后入苑，先游静谧园林与南中北馆再参观濠南别业",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.013218,
+          "lng": 120.864809
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3329740",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -555,7 +599,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.070195,
+          "lng": 120.855958
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10909104",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -617,7 +672,18 @@
       "intro_long_en": "Tucked in the northeast corner of historic Rugao (a county-level city under Nantong), 400-year-old Shuihui Garden is a national 4A landmark and protected heritage site praised by master scholar Chen Congzhou as China's sole surviving grand Huizhou-style waterscape garden.",
       "visit_minutes": 120,
       "best_time_zh": "3-4月玉兰花期或9-11月秋高气爽时上午游园，光线柔和且游人稀少",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.398014,
+          "lng": 120.564045
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11130470",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -809,7 +875,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.103557,
+          "lng": 120.761105
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q34640706",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -864,7 +941,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.070833,
+          "lng": 120.975556
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q860300",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -542,7 +542,18 @@
           "https://www.hyatt.com/grand-hyatt/en-US/kmggh-grand-hyatt-kunming"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.038967,
+          "lng": 102.719687
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q141251873",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -662,7 +673,18 @@
           "https://www.ihg.com/intercontinental/hotels/us/en/kunming/kmgyr/hoteldetail/rooms"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.982178,
+          "lng": 102.654063
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405196",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -802,6 +824,52 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "昆明市博物馆中英文官网和高德 exact 同为拓东路93号。官网会公布临时开放调整。"
+      }
+    },
+    {
+      "id": "pl_km_kunming_kmg",
+      "city": "kunming",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "昆明长水国际机场境外来宾综合服务中心",
+      "name_en": "Kunming Changshui Airport International Visitor Service Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "昆明长水国际机场B1层国际航班到达大厅",
+      "address_en": "B1 international arrivals hall, Kunming Changshui Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2024/gjcb_1104/3016703.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：B1层国际航班到达大厅。英文名供检索或对照中文使用。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国际到达层可问通信、支付、旅游与交通，电话卡需单独确认条件。",
+      "intro_short_en": "Ask about connectivity, payments, tourism and transport before leaving arrivals.",
+      "intro_long_zh": "国际到达层可问通信、支付、旅游与交通，电话卡需单独确认条件。请按机场现场标识及旅客可进入区域咨询，具体服务时段以现场为准，不承诺全天开放。",
+      "intro_long_en": "Ask about connectivity, payments, tourism and transport before leaving arrivals. Follow airport signage in accessible passenger areas and verify desk operating hours on arrival.",
+      "services_zh": "国际到达层可问通信、支付、旅游与交通，电话卡需单独确认条件。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_kunming_kmg); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
       }
     },
     {

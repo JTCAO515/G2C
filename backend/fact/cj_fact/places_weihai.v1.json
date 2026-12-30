@@ -56,7 +56,18 @@
       "intro_long_en": "Projecting into the Yellow Sea at the easternmost point of mainland China's coastline, Chengshantou is hailed as 'China's Cape of Good Hope' and one of the country's earliest vantage points for ocean sunrises. Dramatic sheer granite cliffs plunge into churning surf alongside ancient imperial monuments linked to Emperor Qin Shi Huang and Emperor Wu of Han.",
       "visit_minutes": 180,
       "best_time_zh": "晴朗清晨观海角日出或上午游览；冬季（11月至次年2月）可顺路前往附近荣成烟墩角观赏越冬大天鹅",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.39555,
+          "lng": 122.70564
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11074544",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -120,7 +131,18 @@
         "Airport shuttle times follow flight schedules—for late-night arrivals, take an official taxi or ride-hailing car.",
         "As a dual-use civil/military airport, please follow crew announcements regarding window shades and photography during taxi, takeoff, and landing."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.186944,
+          "lng": 122.228889
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1192247",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -366,7 +388,18 @@
       "intro_long_en": "Guarding the mouth of Weihai Bay a 20-minute ferry ride from downtown, Liugong Island served as headquarters of the Qing Dynasty's modernized Beiyang Fleet and the pivotal battleground of the 1894–1895 First Sino-Japanese War. Visitors explore the Sino-Japanese War Museum (free once on the island), Admiral's Headquarters, early-1900s British-leasehold villas, and scenic coastal forest trails.",
       "visit_minutes": 270,
       "best_time_zh": "晴朗上午08:30前抵达码头登岛，避开旅游团高峰并留足游览博物院与环岛步道时间",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.506111,
+          "lng": 122.185
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q842587",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

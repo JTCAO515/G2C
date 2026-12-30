@@ -54,7 +54,18 @@
       "intro_long_en": "Shaped like an enormous bronze drum along the Yong River near Qingxiu Mountain, the Anthropology Museum of Guangxi celebrates the textiles, stilt architecture, folk songs, and ceremonial bronze drums of Guangxi's twelve resident ethnic groups.",
       "visit_minutes": 120,
       "best_time_zh": "上午游青秀山、下午避暑参观广西民族博物馆",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.777209,
+          "lng": 108.397774
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q48886574",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

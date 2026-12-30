@@ -52,7 +52,18 @@
       "intro_long_en": "Floating in the middle of the Ou River just north of downtown Wenzhou, Jiangxin Island has inspired Chinese poets since the 5th century. Shaded by ancient banyans, the island combines the iconic East and West Pagodas, Jiangxin Temple, and the preserved Former British Consulate from Wenzhou's treaty-port era.",
       "visit_minutes": 150,
       "best_time_zh": "下午4点后登岛，兼看江风日落与双塔灯光夜景。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.03,
+          "lng": 120.632
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10378569",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -110,7 +121,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.911944,
+          "lng": 120.851944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q716323",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -223,7 +245,18 @@
       "intro_long_en": "Located on Shifu Road, Wenzhou Museum traces five millennia of regional history, featuring Ou-kiln celadon ceramics, Northern Song painted sculptures from Baixiang Pagoda, the origins of Southern Opera (Nanxi), and Wenzhou's maritime trading heritage.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周五上午人流较少；雨天或盛夏避暑首选。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.991944,
+          "lng": 120.694167
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q48885814",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -403,7 +436,18 @@
       "intro_long_en": "Excavated between Wenzhou's historic northern gate and the Ou River, Shuomen Ancient Port reveals Song- and Yuan-dynasty wharves, shipwrecks, and tons of Longquan export celadon shards—vividly illustrating China's Maritime Silk Road directly opposite Jiangxin Island.",
       "visit_minutes": 90,
       "best_time_zh": "可安排在江心屿轮渡前后步行衔接，傍晚灯光与江景俱佳。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.027967,
+          "lng": 120.653703
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q142373182",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -460,7 +504,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.969353,
+          "lng": 120.580913
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1305820",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -115,7 +115,18 @@
       "intro_long_en": "Aligned with the southern axis of Qufu's historic core, the Confucius Museum houses artifacts passed down through the Kong Family Mansion—including Shang and Zhou ritual bronzes, Ming and Qing ceremonial attire, and extensive archival documents. Its clear thematic galleries make it an ideal companion visit before or after exploring the Three Confucian Sites.",
       "visit_minutes": 120,
       "best_time_zh": "建议与三孔错峰安排，避开周一闭馆日；酷暑或雨雪天尤为适宜",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 35.555321,
+          "lng": 116.983627
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q109349289",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -291,7 +302,18 @@
       "intro_long_en": "Sitting immediately east of the Temple of Confucius, the Kong Family Mansion served as both official yamen and family estate for the Dukes Yansheng. Divided into three parallel axes with front administrative halls, inner residential courtyards, and a tranquil rear garden, its 152 remaining structures showcase centuries of imperial patronage and aristocratic life.",
       "visit_minutes": 90,
       "best_time_zh": "建议紧接孔庙之后步行参观，上午10:00前或下午15:00后院落更显清幽",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 35.596944,
+          "lng": 116.986111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5922554",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -404,7 +426,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 35.556547,
+          "lng": 117.06306
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7271613",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -456,7 +489,18 @@
       "hotel_class": null,
       "accepts_foreigners": true,
       "foreign_service": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 35.581535,
+          "lng": 116.9847
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404950",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

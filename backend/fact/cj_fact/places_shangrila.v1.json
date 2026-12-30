@@ -107,7 +107,18 @@
       "intro_long_en": "Right beside Moonlight Square and Guishan Park, Diqing Museum anchors Shangri-La's scenic wonders with galleries dedicated to alpine ecology, ancient Tea Horse Road trade, Tibetan Buddhism, and regional ethnic traditions.",
       "visit_minutes": 75,
       "best_time_zh": "抵香格里拉第一天午后平地漫步参观，周二至周日开放。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.81423,
+          "lng": 99.70641
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q117323948",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -377,7 +388,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 27.8134,
+          "lng": 99.68859
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q122870779",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

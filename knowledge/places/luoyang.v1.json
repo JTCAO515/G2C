@@ -59,7 +59,18 @@
       "intro_long_en": "On Mangshan Ridge at 6 Airport Road, this remarkable free museum lets you walk underground through 25 relocated Han-to-Song brick tombs, mural halls, and Northern Wei Emperor Xuanwu's in-situ mausoleum. Advance official booking is required (closed Mondays; bring passport). While Luoyang Museum is closed for 2026–2027 renovation, this is Luoyang's top open museum. Reach via Bus 83 from Luoyang Station or Line 2 Mangling.",
       "visit_minutes": 150,
       "best_time_zh": "周二至周五上午09:30抵馆光线清爽且地下墓室不拥挤；地宫偏凉建议备薄外套",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.73413,
+          "lng": 112.40897
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q6704640",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -187,7 +198,18 @@
       "intro_long_en": "Beside the archaeological park of China's earliest Bronze Age capital (c. 1800–1500 BC), this striking national museum showcases early bronze ritual vessels, turquoise plaques, and Xia-era urban palace discoveries. Free with advance official booking (closed Mondays; bring passport). Located ~25 km east of downtown—pair easily by taxi with White Horse Temple, or take Bus 210 from Luoyang Longmen HSR Station.",
       "visit_minutes": 150,
       "best_time_zh": "与洛阳东郊白马寺安排在同一日（先看白马寺再打车约25分钟抵二里头博物馆）",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.6832,
+          "lng": 112.6887
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q85874740",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -391,7 +413,18 @@
       "intro_long_en": "A UNESCO World Heritage masterpiece (#1003) from the Northern Wei to Tang dynasties, Longmen lines the Yi River with 2,300+ caves and 100,000+ statues—crowned by the 17m Vairocana Buddha. The 90 CNY ticket covers West Hill, East Hill (best panoramic views), Xiangshan Temple, and Bai Juyi's Garden. Foreigners can book on lmsk.cn's Inbound portal or buy with passport at Northwest Service Area (~10 min from HSR).",
       "visit_minutes": 240,
       "best_time_zh": "清晨08:00开园或午后14:30入园（顺光拍西山大佛，黄昏跨漫水桥赴东山看夕阳与夜景亮灯）",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.555556,
+          "lng": 112.469722
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q273834",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -464,7 +497,18 @@
         "CRITICAL FOREIGN-VISITOR WARNING: Luanchuan (Laojun Mountain), Song (Baiyun Mountain), and Yiyang counties in Luoyang Prefecture are OFF-LIMITS to foreign passport holders—do not book buses or tours there. All urban Luoyang and Yanshi sites welcome foreign passports normally.",
         "Store luggage near the station to visit Longmen Grottoes right upon arrival; bring your physical booking passport for rail gates."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.59395,
+          "lng": 112.45262
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q6704645",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -535,7 +579,18 @@
       "intro_long_en": "Normally a premier national museum—famed for its Tang Sancai black-glazed horse, Cao Wei white jade cup, and Eastern Han stone Bixie—Luoyang Museum CLOSED ALL AREAS from Oct 19, 2026 for an estimated one-year renovation per its Oct 13, 2026 official notice. Skip it until reopening is announced on lymuseum.cn; visit the open Luoyang Ancient Tombs Museum and Erlitou Xia Capital Site Museum instead.",
       "visit_minutes": 180,
       "best_time_zh": "目前闭馆改造中（预计约至2027年秋）；若计划4月赏洛阳牡丹可改为造访邻近的中国国花园或隋唐城遗址植物园",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.6443,
+          "lng": 112.4456
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3431632",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -605,7 +660,18 @@
         "Most high-speed G/D trains use Luoyang Longmen Station in the south rather than here—always check your ticket (Metro Line 2 connects both in ~30 min).",
         "Carry your original passport for rail gates, and decline street touts offering trips to Laojun Mountain (restricted for foreign passports)."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.6873,
+          "lng": 112.4303
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11146226",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -745,7 +811,18 @@
         "LYA is NOT eligible for 240-hour visa-free transit; enter via Zhengzhou Xinzheng Airport (CGO), which covers Henan Province including urban Luoyang.",
         "Luoyang Ancient Tombs Museum is right next to the airport road; remember Luanchuan (Laojun Mountain), Song, and Yiyang counties remain off-limits to foreign passports."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.741278,
+          "lng": 112.387833
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2507600",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -938,7 +1015,18 @@
       "intro_long_en": "Founded in 68 AD during the Eastern Han Dynasty, White Horse Temple is China's first official Buddhist monastery. Alongside serene Ming–Qing timber halls and the Song-era Qiyun Pagoda, its western International Temple zone gathers authentic Indian, Thai, and Burmese Buddhist shrines in one complex. Book ahead via the official WeChat account (no third-party resellers) and carry your passport; ~25–30 min east by taxi.",
       "visit_minutes": 150,
       "best_time_zh": "上午08:30前入寺人少清幽，逛完中轴与国际佛殿苑后可顺路打车前往二里头博物馆",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.723889,
+          "lng": 112.599722
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1264618",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -444,6 +444,52 @@
       }
     },
     {
+      "id": "pl_gl_guilin_kwl",
+      "city": "guilin",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "桂林两江国际机场境外来宾支付服务中心",
+      "name_en": "Guilin Liangjiang Airport Visitor Payment Service Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "桂林两江国际机场境外到达厅附近",
+      "address_en": "Near international arrivals, Guilin Liangjiang Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://tj.gxnews.com.cn/staticpages/20240523/newgx664f47dd-21523838.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：境外来宾支付服务中心。英文名供检索或对照中文使用。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "入境后如需了解移动支付开通方式，可在到达厅附近先咨询。",
+      "intro_short_en": "Ask about local payment options before leaving international arrivals.",
+      "intro_long_zh": "入境后如需了解移动支付开通方式，可在到达厅附近先咨询。请按机场现场标识及旅客可进入区域咨询，具体服务时段以现场为准，不承诺全天开放。",
+      "intro_long_en": "Ask about local payment options before leaving international arrivals. Follow airport signage in accessible passenger areas and verify desk operating hours on arrival.",
+      "services_zh": "入境后如需了解移动支付开通方式，可在到达厅附近先咨询。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_guilin_kwl); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
       "id": "pl_gl_guilin_north_railway",
       "city": "guilin",
       "category": "hub",

@@ -237,7 +237,18 @@
       "intro_long_en": "Yanbian Museum offers essential historical context before exploring Yanji's streets, combining permanent galleries on Balhae-kingdom archaeological finds with vivid displays of ethnic Korean-Chinese architecture, music, cuisine, and migration history. Free with booking; closes early (16:00 winter / 16:30 summer), closed Mondays.",
       "visit_minutes": 90,
       "best_time_zh": "周二至周日上午或午后14:30前入馆，避免错过冬季15:30停止入馆时间",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 42.8877,
+          "lng": 129.4164
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q120640955",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -299,7 +310,18 @@
         "Direct HSR trains from Yanji West to Changbaishan are limited—book early on 12306.",
         "Select 'Yanji West' (HSR), not the conventional downtown 'Yanji' station."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 42.904,
+          "lng": 129.417
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q24837446",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

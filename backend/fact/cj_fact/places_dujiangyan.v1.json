@@ -116,7 +116,18 @@
           "https://www.ihg.com/crowneplaza/hotels/us/en/dujiangyan,-chengdu/ctudu/hoteldetail"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.986918,
+          "lng": 103.658552
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405793",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -299,7 +310,18 @@
         "Evening return trains after South Bridge's night lights sell out fast—book round-trip early on 12306.",
         "At Xipu Station, switch seamlessly from Chengdu Metro to intercity rail using your passport."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.995324,
+          "lng": 103.622207
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5613834",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

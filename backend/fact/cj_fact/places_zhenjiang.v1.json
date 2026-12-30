@@ -54,7 +54,18 @@
       "intro_long_en": "Perched between Jinshan and Jiaoshan on a sheer rocky bluff jutting into the Yangtze River, Beigu Mountain rises ~58 meters yet commands sweeping views that earned it the title 'First Landscape Under Heaven.' Fans of Romance of the Three Kingdoms visit hilltop Ganlu Temple—famed setting of Liu Bei's marriage alliance—while literature lovers admire the river panorama from Beigu Pavilion.",
       "visit_minutes": 90,
       "best_time_zh": "上午08:30-10:30或下午15:00-16:30登北固楼观浩瀚长江与江轮穿行",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.22,
+          "lng": 119.46
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10902620",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -237,7 +248,18 @@
       "intro_long_en": "Located in Jurong roughly 48 km southwest of downtown Zhenjiang, Mount Mao (Maoshan) is one of China's premier Taoist sacred mountains—birthplace of the Shangqing sect and a National 5A Scenic Area. A mandatory hop-on/hop-off park shuttle bus links its summit Taoist palaces, forest springs, and memorial halls across the mountain ridge.",
       "visit_minutes": 270,
       "best_time_zh": "春秋两季（3-5月、10-11月）气候凉爽云雾缥缈，建议上午08:30-09:30抵达游客中心从容游览全山各站",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.78856,
+          "lng": 119.29874
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q13974125",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -521,7 +543,18 @@
       "intro_long_en": "Built along the rocky foot of Yuntai Hill where the Grand Canal once met the Yangtze River ferry, Xijindu has served river travelers for over a millennium—from Tang and Song poets like Wang Anshi and Su Shi to Marco Polo. As the riverbank shifted north over centuries, Tang, Song, Yuan, Ming, Qing, and 19th-century concession-era layers stacked beside one another in less than 500 meters.",
       "visit_minutes": 150,
       "best_time_zh": "下午15:30-20:30最佳：先逛街区古迹与毗邻镇江博物馆，入夜后赏灯笼夜景并品尝周边锅盖面或江鲜",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.217454,
+          "lng": 119.425732
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10520594",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

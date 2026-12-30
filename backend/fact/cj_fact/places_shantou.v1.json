@@ -483,7 +483,18 @@
       "intro_long_en": "Established in 1960 on the northwest corner of Zhongshan Park, Shantou Museum is a national Grade-2 comprehensive museum (which also oversees the Port Opening Culture Exhibition Hall). Its free galleries trace eastern Guangdong archaeology, maritime trade heritage, Chaoshan decorative crafts, and regional calligraphy and painting—providing a calm, air-conditioned cultural retreat between culinary stops.",
       "visit_minutes": 75,
       "best_time_zh": "周二至周日午后避暑或雨天参观，避开周一闭馆",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.365305,
+          "lng": 116.676722
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q133962743",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -535,7 +546,18 @@
       "to_city_en": null,
       "foreigner_tips_zh": null,
       "foreigner_tips_en": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.374639,
+          "lng": 116.750944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11133513",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -704,7 +726,18 @@
       "services_zh": "省属大型公立三级甲等综合医院与广东省高水平医院建设单位（仅提供公开地址、总机及急救联络指引，不涉及任何临床医疗或用药建议）",
       "needs_passport": null,
       "english_support": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.362361,
+          "lng": 116.706957
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30254084",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

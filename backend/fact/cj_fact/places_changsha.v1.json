@@ -61,7 +61,18 @@
       "intro_long_en": "Beside Tianxin Pavilion, China's premier museum dedicated to ancient bamboo and wooden slips showcases over 100,000 Three Kingdoms Sun Wu administrative records unearthed at Zoumalou plus Western Han lacquerware. Admission is permanently free via official channels (bring passport). Unusually for China, it is OPEN on Mondays and CLOSED on Tuesdays—an ideal Monday backup when Hunan Museum is closed.",
       "visit_minutes": 90,
       "best_time_zh": "周一上午错峰参观（可完美填补湖南博物院周一闭馆空档），并顺步游览隔壁天心阁",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.1883,
+          "lng": 112.9776
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q28824296",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -134,7 +145,18 @@
         "Do not confuse Changsha South (HSR) with central Changsha Station; Metro Line 2 links both directly in ~20 minutes.",
         "Carry the original passport used for 12306 booking and allow 45+ minutes before departure during holidays."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.150278,
+          "lng": 113.058889
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q986410",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -291,7 +313,18 @@
         "Transferring to high-speed rail? Take the Changsha Maglev Express straight to Changsha South Station to bypass road traffic.",
         "Flights operate from T1/T2 through late 2026–2027 until the scheduled T3 transition on Oct 28, 2027."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.196667,
+          "lng": 113.220833
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1330618",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -420,7 +453,18 @@
           "https://www.hyatt.com/grand-hyatt/en-US/csxgh-grand-hyatt-changsha"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.19271,
+          "lng": 112.965444
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405080",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -491,7 +535,18 @@
       "intro_long_en": "Changsha's top cultural highlight displays the 2,100-year-old Mawangdui Han Dynasty Tombs—including preserved Lady Dai (Xin Zhui), the 49-gram gauze gown, T-shaped silk banner, and lacquerware. Permanent galleries are strictly FREE via official channels only: book 7 days ahead at 20:00 Beijing Time using your passport, and bring the original passport for entry (closed Mondays).",
       "visit_minutes": 180,
       "best_time_zh": "周二至周五09:00首场入馆直奔三楼马王堆展厅；若遇周一闭馆可先去长沙简牍博物馆",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.21526,
+          "lng": 112.98784
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5942029",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -683,7 +738,18 @@
           "https://www.niccolohotels.com/en/niccolo-changsha/contact-us"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.195785,
+          "lng": 112.973821
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405083",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -818,7 +884,18 @@
           "https://whhlyt.hunan.gov.cn/whhlyt/english/Services/Hotels/202205/t20220531_24796734.html"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.173242,
+          "lng": 113.038
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405105",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

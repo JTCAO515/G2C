@@ -78,7 +78,18 @@
         "Eligible nationals from 57 countries with confirmed onward tickets within 240 hours may apply for 10-day visa-free transit upon arrival at FOC immigration.",
         "Binhai Express trains feature large luggage racks and charging ports; early 06:00 and 06:15 direct trains from Fuzhou Station reach FOC in ~30 minutes."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.935,
+          "lng": 119.663333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1350630",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -144,7 +155,18 @@
       "intro_long_en": "Fuzhou's signature modern greenway, the Jinniushan section of Fudao suspends a gentle, wheelchair-accessible steel-grate skywalk directly through the forest canopy so flora beneath still receives sun and rain. Completely free with no booking needed; enter around Gate 3 (Meifeng Mountain Park) for the most scenic panoramic views over the Min River—wear flat shoes as heels catch in the grates.",
       "visit_minutes": 120,
       "best_time_zh": "春秋晴朗午后16:00-19:00从3号口进入，一次收齐树冠绿意、落日与夜景亮灯",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.08718,
+          "lng": 119.26007
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q65052180",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -211,7 +233,18 @@
       "intro_long_en": "Set on a peninsula beside Fuzhou's West Lake Park, this Grade-1 national museum traces ancient Minyue civilization, Maritime Silk Road export porcelain, Dehua blanc-de-Chine, bodiless lacquerware, and Shoushan stone carvings, alongside a natural history wing. Permanent galleries are strictly free via official channels (closed Mondays; extended to 20:00 on weekends and holidays).",
       "visit_minutes": 150,
       "best_time_zh": "周二至周五上午或周末傍晚延时场入馆人少清净，可顺游西湖公园",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.097029,
+          "lng": 119.282124
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15940835",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -283,7 +316,18 @@
         "Double-check whether your ticket says Fuzhou (downtown) or Fuzhou South (~45–50 min apart on Metro Line 1).",
         "Bring your physical passport for 12306 gate verification (use staffed lanes if needed) and arrive 40+ min early."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.98906,
+          "lng": 119.38675
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5511013",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -355,7 +399,18 @@
         "Locals informally call this 'North Station', but 12306 tickets simply list it as 'Fuzhou' (distinct from 'Fuzhounan').",
         "Check platform screens when boarding Binhai Express F1 to distinguish direct, limited-stop, and local trains to the airport."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.115833,
+          "lng": 119.314722
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q987678",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -626,7 +681,18 @@
       "intro_long_en": "Fuzhou's signature 5A landmark preserves a Tang-and-Song urban grid of three western lanes and seven eastern alleys lined with whitewashed Ming-Qing courtyards and curved saddle-shaped firewalls once home to Lin Zexu, Yan Fu, and Bing Xin. Public lanes and several key residences are free to explore; optional paid courtyards cost 10–20 CNY each or 70 CNY via the reduced combined pass (updated May 2025).",
       "visit_minutes": 180,
       "best_time_zh": "上午08:30-10:30逛清净深巷拍马鞍墙，傍晚亮灯逛南后街并衔接达明美食街",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.08566,
+          "lng": 119.29204
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q6859970",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -763,7 +829,18 @@
       "intro_long_en": "Once Fuzhou's booming Ming-Qing river-trade hub, Shangxiahang charms with stone footbridges over the Sanjie Canal, century-old banyans, historic merchant guild halls, and over 20 intangible-heritage spaces showcasing jasmine tea, Fuzhou lacquerware, and Shoushan stone carving. Quieter and more waterside than Sanfang Qixiang, and easily paired across Jiefang Bridge with Yantai Mountain.",
       "visit_minutes": 120,
       "best_time_zh": "下午16:00入街漫步至19:30看三捷河夜景倒影，随后步行过解放大桥赴烟台山",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 26.056111,
+          "lng": 119.303056
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q118727981",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -109,7 +109,18 @@
           "https://www.hilton.com/ja/hotels/xmncici-conrad-xiamen/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 24.437893,
+          "lng": 118.084423
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q57739907",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1491,6 +1502,55 @@
       }
     },
     {
+      "id": "pl_xm_xiamen_opera",
+      "city": "xiamen",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "闽南戏曲艺术中心",
+      "name_en": "Minnan Traditional Opera Arts Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "集美新城嘉庚艺术中心",
+      "address_en": "Jiageng Arts Centre, Jimei New Town",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/preview/whzx/qgwhxxlb/fj/202207/t20220728_935007.htm",
+        "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202610/t20261016_7226250.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：闽南戏曲艺术中心。英文名供检索或对照中文使用。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "对闽南地方戏有兴趣时，先问当天是否有对外售票场次。",
+      "intro_short_en": "Ask about public performances of local opera before going.",
+      "intro_long_zh": "对闽南地方戏有兴趣时，先问当天是否有对外售票场次。历史演出记录不代表当日排期，出行前请先核对场地、演出场次与官方票务信息。",
+      "intro_long_en": "Ask about public performances of local opera before going. Past programmes do not guarantee a show on your visit date; verify the venue schedule and official ticketing before going.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_xiamen_opera); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
+      }
+    },
+    {
       "id": "pl_xm_xiamen_railway",
       "city": "xiamen",
       "category": "hub",
@@ -1550,6 +1610,52 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "铁路12306的厦门站及既有交通指引与高德 exact 同名铁路站一致，定位厦禾路900号而非集美北站。"
+      }
+    },
+    {
+      "id": "pl_xm_xiamen_xmn",
+      "city": "xiamen",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "厦门高崎机场境外来宾一站式综合服务中心",
+      "name_en": "Xiamen Gaoqi Airport One-Stop Visitor Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "高崎机场T3航站楼国际到达区",
+      "address_en": "Terminal 3 international arrivals, Xiamen Gaoqi Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://swt.fj.gov.cn/xxgk/jgzn/jgcs/kaglc/zwdt/202508/t20250813_6991055.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "证据定位：国际到达区。英文名供检索或对照中文使用。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国际到达后可在T3咨询来厦服务，国内到达旅客先确认能否进入该区域。",
+      "intro_short_en": "An international arrivals help point. Domestic passengers should check access first.",
+      "intro_long_zh": "国际到达后可在T3咨询来厦服务，国内到达旅客先确认能否进入该区域。请按机场现场标识及旅客可进入区域咨询，具体服务时段以现场为准，不承诺全天开放。",
+      "intro_long_en": "An international arrivals help point. Domestic passengers should check access first. Follow airport signage in accessible passenger areas and verify desk operating hours on arrival.",
+      "services_zh": "国际到达后可在T3咨询来厦服务，国内到达旅客先确认能否进入该区域。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-codex-batch5",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Codex 2026-12-30 enrichment (draft pl_cdx_xiamen_xmn); 限地点身份与来源指示的用途。具体营业与服务范围需动态确认。"
       }
     },
     {

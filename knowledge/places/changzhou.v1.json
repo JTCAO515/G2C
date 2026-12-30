@@ -59,7 +59,18 @@
           "https://www.marriott.com/en-us/hotels/czxmc-changzhou-marriott-hotel/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.816148,
+          "lng": 119.967462
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405770",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -125,7 +136,18 @@
         "Changzhou North is closer to Dinosaur Park; central Changzhou Station is closer to Qingguo Lane and Tianning Temple—both sit directly on Metro Line 1.",
         "Foreign passports scan smoothly at e-gates or manual lanes."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.856291,
+          "lng": 119.949996
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4390995",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -191,7 +213,18 @@
         "Changzhou Station connects directly to Metro Line 1; transfer to Line 2 two stops south at Wenhua Gong Station.",
         "Frequent Shanghai–Nanjing trains make Changzhou an effortless day trip from Shanghai, Suzhou, or Nanjing."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.786667,
+          "lng": 119.966944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5072173",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -315,7 +348,18 @@
           "https://www.hilton.com/zh-hant/hotels/czxwdhi-hilton-changzhou/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.709647,
+          "lng": 119.949094
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111405781",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",

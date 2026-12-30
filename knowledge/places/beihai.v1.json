@@ -282,7 +282,18 @@
       "intro_long_en": "Stretching along Beihai's southern waterfront, Silver Beach earns its name from fine quartz sand that shimmers in bright sunlight. Free to enter, the wide flat shore is popular for barefoot evening walks, orange-sky sunsets, and beachfront musical fountain displays.",
       "visit_minutes": 150,
       "best_time_zh": "16:30至日落后光线柔和不晒，最适合踏浪观日落与夜景喷泉",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.408706,
+          "lng": 109.140308
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10903667",
+        "geocoded_on": "2026-12-29",
+        "verified_at": "2026-12-29"
+      },
       "rank": null,
       "review": {
         "status": "approved",
