@@ -762,7 +762,18 @@
       "intro_long_en": "Designated a national 5A scenic area in 2016, Yunlong Lake spans 7.5 sq km of shimmering water ringed by green hills on three sides and downtown Xuzhou on the fourth. Completely free to stroll or cycle, its shoreline links Xiaonanhu gardens, Sugong Pagoda, Xuzhou Concert Hall, the Han Stone Relief Art Museum, and evening lakeside performances.",
       "visit_minutes": 150,
       "best_time_zh": "傍晚 16:30-19:30 沿湖东路与湖中路赏夕阳落日与城市亮灯",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.2446,
+          "lng": 117.1498
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q16868468",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

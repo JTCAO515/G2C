@@ -298,7 +298,18 @@
       "intro_long_en": "Spanning 145,750 hectares where the Tibetan Plateau meets the Hengduan Mountains, Daocheng Yading protects glaciers, alpine meadows, and three towering sacred peaks led by 6,032-meter Chenrezig. Mandatory park buses climb 37 km from the Shangri-La Town visitor center to Zhaguanbeng trailhead, where trails split into lower-effort short routes and high-altitude long routes.",
       "visit_minutes": 480,
       "best_time_zh": "9月下旬至10月下旬彩林雪峰交映最绝美；5-6月草甸野花盛开；冬春季（11月26日-次年4月15日）仅开放短线与中线",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.4635,
+          "lng": 100.2812
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1059996",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

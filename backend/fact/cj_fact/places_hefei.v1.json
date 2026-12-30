@@ -54,7 +54,18 @@
       "intro_long_en": "Stretching along Hefei's historic Baohe moat, Lord Bao Park honors Bao Zheng, the famed Song Dynasty magistrate celebrated across Chinese history for impartiality and integrity. The complex combines Bao's Memorial Temple, Tomb, Qingfeng Pavilion, and Fuzhuang Islet with free timed admission.",
       "visit_minutes": 120,
       "best_time_zh": "春秋上午或午后沿包河漫步",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.858108,
+          "lng": 117.285328
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10901542",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

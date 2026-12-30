@@ -1899,7 +1899,18 @@
       "intro_long_en": "From Dec 1, 2025, Feilai Peak (including Lingyin, Yongfu, and Taoguang temples) offers free entry with mandatory timed real-name booking up to 7 days ahead at 08:00.",
       "visit_minutes": 180,
       "best_time_zh": "提前7日早08:00抢约上午场，避开初一十五与节假日高峰",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.242778,
+          "lng": 120.096667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1070228",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2010,7 +2021,18 @@
       "duration_minutes": 150,
       "language_support": null,
       "price_cny": 0,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.2441,
+          "lng": 120.1152
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11114664",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

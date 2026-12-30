@@ -58,7 +58,18 @@
       "intro_long_en": "Thundering down tiered limestone cliffs along the Guichun River between China and Vietnam, Detian (paired with Vietnam's Ban Gioc) is Asia's largest transnational waterfall and a national 5A showpiece. Peak water volume hits from June through November; explore cascading boardwalks, elevated viewing platforms, optional bamboo rafts right beneath the spray, and an illuminated evening show.",
       "visit_minutes": 210,
       "best_time_zh": "6-11月丰水期上午08:30-11:30顺光观瀑水势最壮观，建议避开正午旅行团高峰",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.856389,
+          "lng": 106.721944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q983252",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -701,7 +712,18 @@
       "intro_long_en": "Guarding a steep mountain pass on the China–Vietnam frontier in Pingxiang, Friendship Pass (historically Zhennan Pass, founded in the Han dynasty) is the only one of China's Nine Famous Passes still operating beside an active Class-I international land border port.",
       "visit_minutes": 120,
       "best_time_zh": "上午09:00-11:30或下午14:00前入园，预留时间登左辅山或金鸡山炮台俯瞰雄关",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 21.976389,
+          "lng": 106.712222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2227338",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

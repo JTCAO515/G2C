@@ -2157,7 +2157,18 @@
       "intro_long_en": "Standing atop a cobblestone hill at 15 Zhejiang Road, this 1934 German-designed cathedral anchors Qingdao's Old Town. Free to admire from the square; modest fee to enter outside Sunday Mass.",
       "visit_minutes": 45,
       "best_time_zh": "上午顺光拍摄双塔红顶与石阶广场，可与中山路、大鲍岛和栈桥串联",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.06776,
+          "lng": 120.31536
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2942408",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -328,7 +328,18 @@
       "intro_long_en": "Crowning Shugang Ridge just steps from Slender West Lake's North Gate, Daming Temple dates to 457–464 AD and is revered as the home monastery of Tang master Jianzhen, who brought Buddhism to Japan. Highlights include the Tang-style Jianzhen Memorial Hall (designed by Liang Sicheng), Song poet Ouyang Xiu's Pingshan Hall, and the nine-story Qiling Pagoda offering sweeping panoramas over Slender West Lake (separate pagoda climb ticket).",
       "visit_minutes": 120,
       "best_time_zh": "上午游完瘦西湖自北门出园，午后登蜀冈逛大明寺、看平山堂与栖灵塔落日全景",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.421667,
+          "lng": 119.408333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5212552",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -391,7 +402,18 @@
       "intro_long_en": "Stretching from Guoqing Road to the historic Dongguan Ferry on the Grand Canal, this flagstone pedestrian lane embodies Yangzhou's salt-merchant heyday with Qing facades, time-honored craft shops (including Xie Fuchun cosmetics), and direct access to Ge Garden's South Gate. Free 24/7—pair the lively main thoroughfare with adjoining Caiyi Street for more down-to-earth neighborhood snacks, then stroll to the canal pier at dusk.",
       "visit_minutes": 120,
       "best_time_zh": "下午游完个园由南门直出东关街，一路逛吃至傍晚灯笼亮起后看东关古渡夜景",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 32.39969,
+          "lng": 119.44064
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5295703",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -765,6 +787,111 @@
       }
     },
     {
+      "id": "pl_yz_yangzhou_ancient_canal_cruise",
+      "city": "yangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "扬州古运河水上游览（东关古渡·大运扬州夜游）",
+      "name_en": "Yangzhou Ancient Grand Canal Cruise (Dongguan Ancient Ferry)",
+      "aliases_zh": [
+        "大运扬州古运河夜游",
+        "东关古渡游船"
+      ],
+      "aliases_en": [
+        "Grand Canal Night Cruise Yangzhou"
+      ],
+      "address_zh": "江苏省扬州市广陵区东关古渡码头",
+      "address_en": "Dongguan Ancient Ferry Pier, Guangling District, Yangzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/local/20250529/1e012f57d3f246f1a8802431f6f19ddb/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "可安排上午参观扬州中国大运河博物馆、傍晚逛东关街后于东关古渡登船夜游；班次与票价以现场公告为准。",
+      "subcategory": "boat_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "东关古渡起航的9.6公里“大运扬州”行进式夜游游船",
+      "intro_short_en": "9.6 km illuminated Grand Canal cruise from Tang-era Dongguan Pier with live poetry shows.",
+      "intro_long_zh": "扬州古运河水上游览从唐代码头遗址东关古渡起航，主打全程约9.6公里的“大运扬州”行进式游船演艺夜游，沿途融合运河两岸灯光秀与李白、杜牧等扬州诗词文化实景演绎；白天航线还可由东关古渡直达运河与长江交汇处的瓜洲古渡。",
+      "intro_long_en": "Departing from the Tang-dynasty Dongguan Ancient Ferry Pier, Yangzhou's Grand Canal boat tour headlines the 9.6-kilometer 'Grand Canal Yangzhou' illuminated evening cruise, pairing waterfront light shows with live actors reciting classic Tang and Song poetry along the water. Daytime cruises also sail south to Guazhou Ancient Ferry where the canal meets the Yangtze.",
+      "booking": "recommended",
+      "booking_channel_zh": "东关古渡等古运河码头售票处及官方线上购票渠道",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_yangzhou_ancient_canal_cruise); 新华社/新华网2025年5月专稿核实东关古渡起航、9.6公里“大运扬州”行进式夜游及日游瓜洲古渡航线"
+      }
+    },
+    {
+      "id": "pl_yz_yangzhou_city_terminal_hub",
+      "city": "yangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "扬州西区城市候机楼与解放桥旅游集散服务点",
+      "name_en": "Yangzhou City Air Terminal & Jiefangqiao Tourist Transfer Point",
+      "aliases_zh": [
+        "扬泰机场西区城市候机楼",
+        "解放桥旅游集散中心"
+      ],
+      "aliases_en": [
+        "Yangzhou West City Air Terminal",
+        "Jiefangqiao Tourist Distribution Center"
+      ],
+      "address_zh": "江苏省扬州市邗江区维扬路252号（西区候机楼）及解放桥旅游集散中心（公交南站台）",
+      "address_en": "252 Weiyang Road (West City Terminal) & Jiefangqiao Hub, Yangzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "邗江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://yangzhou.gov.cn/hdjl/zsk/jtcx/art/2025/art_ecf15480cd594e209428e8cba5766f84.html",
+      "sources": [
+        "https://yangzhou.gov.cn/hdjl/zsk/jtcx/art/2025/art_ecf15480cd594e209428e8cba5766f84.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "班车时刻与票价随季节和航班调整，出发前请以现场公告或官方推荐的“巴士管家”实时查询为准。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "扬州市区机场班车购票与解放桥旅游集散接驳服务点",
+      "intro_short_en": "Official downtown Yangzhou airport shuttle ticketing and Jiefangqiao transfer hub.",
+      "intro_long_zh": "扬州市政府12345公开指引显示，市区往返扬州泰州国际机场设东、西两条班车线路，串联西区城市候机楼（维扬路252号）、解放桥旅游集散中心、东区城市候机楼与扬州汽车东站。旅客可于各城市候机楼现场购票，或通过“巴士管家”APP/微信小程序查询班次与城际拼车。",
+      "intro_long_en": "According to Yangzhou's municipal 12345 transport guide, East and West airport shuttle lines connect downtown to Yangzhou Taizhou International Airport via the West City Air Terminal (252 Weiyang Road), Jiefangqiao Tourist Distribution Center, East City Terminal, and East Bus Station, with on-site tickets or digital booking via Bus365 ('巴士管家').",
+      "services_zh": "扬州市区至扬泰机场东/西线班车现场购票、城际接驳及解放桥旅游集散换乘指引",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_yangzhou_city_terminal_hub); 扬州市人民政府网2025年12345知识库核实维扬路252号西区候机楼、解放桥旅游集散中心及班车购票方式"
+      }
+    },
+    {
       "id": "pl_yz_yangzhou_east_station",
       "city": "yangzhou",
       "category": "hub",
@@ -842,6 +969,210 @@
       }
     },
     {
+      "id": "pl_yz_yangzhou_golden_eagle",
+      "city": "yangzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "扬州金鹰国际购物中心（文昌店）",
+      "name_en": "Yangzhou Golden Eagle International Shopping Center",
+      "aliases_zh": [
+        "扬州金鹰",
+        "金鹰国际购物中心汶河南路店"
+      ],
+      "aliases_en": [
+        "Golden Eagle Yangzhou"
+      ],
+      "address_zh": "江苏省扬州市广陵区汶河南路120号",
+      "address_en": "120 South Wenhe Road, Guangling District, Yangzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jiangsu.chinatax.gov.cn/art/2024/11/6/art_8908_476995.html",
+        "https://govt.chinadaily.com.cn/s/201804/04/WS5b788922498e855160e8f840/golden-eagle-international-shopping-center.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "所引官方来源未载明最新营业时间，出行前请以商场现场公告为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "扬州首家商业综合体离境退税商店，地处文昌核心商圈",
+      "intro_short_en": "Yangzhou's first shopping-mall departure tax-refund store in downtown Guangling.",
+      "intro_long_zh": "扬州金鹰国际购物中心位于广陵区汶河南路120号，营业面积逾4万平方米，是扬州核心商圈的代表性现代百货综合体。该店于2024年通过江苏省税务局备案并正式授牌，成为扬州市首家商业综合体离境退税商店。",
+      "intro_long_en": "Covering over 40,000 square meters at 120 South Wenhe Road in central Guangling District, Yangzhou Golden Eagle International Shopping Center is a premier urban retail hub. Approved by the Jiangsu Tax Bureau in 2024, it became Yangzhou's first shopping-complex departure tax-refund store.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_yangzhou_golden_eagle); 江苏省税务局核实扬州首家商业综合体离境退税商店授牌，中国日报政府频道核实汶河南路120号地址"
+      }
+    },
+    {
+      "id": "pl_yz_yangzhou_grand_canal_theatre",
+      "city": "yangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "扬州运河大剧院",
+      "name_en": "Yangzhou Grand Canal Theatre",
+      "aliases_zh": [
+        "扬州运河大剧院曲艺厅"
+      ],
+      "aliases_en": [
+        "Yangzhou Grand Canal Theater"
+      ],
+      "address_zh": "江苏省扬州市邗江区国展路108号",
+      "address_en": "108 Guozhan Road, Hanjiang District, Yangzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "邗江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jsnews.jschina.com.cn/yz/a/202303/t20230322_3185414.shtml",
+        "https://www.yhwhtzjt.com/home/news/detail?id=297",
+        "https://subsites.chinadaily.com.cn/yangzhoutravel/2022-09/15/c_818250.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "扬州四大演艺厅地标剧院，含地道茶馆式曲艺书场",
+      "intro_short_en": "Flagship four-hall performing arts center with a teahouse-style storytelling hall.",
+      "intro_long_zh": "扬州运河大剧院位于邗江区国展路108号，总建筑面积约14.47万平方米，2021年7月启幕，由歌剧厅（1600座）、戏剧厅（800座）、曲艺厅及多功能厅组成。除引进舞剧《红楼梦》等大型巡演剧目外，曲艺厅还以现代茶馆书场形式常态呈现扬州评话等本土非遗曲艺。",
+      "intro_long_en": "Opened in July 2021 at 108 Guozhan Road in Hanjiang District, the 144,700-square-meter Yangzhou Grand Canal Theatre houses a 1,600-seat opera hall, 800-seat drama hall, multi-function hall, and a dedicated Chinese opera and storytelling hall. Alongside touring musicals and dance dramas, its teahouse-style venue showcases traditional Yangzhou storytelling.",
+      "booking": "recommended",
+      "booking_channel_zh": "扬州运河大剧院官方公众号及正规票务平台按场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_yangzhou_grand_canal_theatre); 中国江苏网、扬州运河文投官网及中国日报扬州旅游频道核实国展路108号地址、14.47万㎡四厅配置与评话演艺"
+      }
+    },
+    {
+      "id": "pl_yz_yangzhou_ich_treasure_hall",
+      "city": "yangzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "扬州非遗珍宝馆（含扬州漆器珍宝馆·文创展销）",
+      "name_en": "Yangzhou Intangible Cultural Heritage Treasure Hall (Lacquerware & Crafts)",
+      "aliases_zh": [
+        "扬州漆器珍宝馆",
+        "扬州486非遗集聚区"
+      ],
+      "aliases_en": [
+        "Yangzhou Lacquerware Treasure Hall",
+        "Yangzhou 486 ICH Cluster"
+      ],
+      "address_zh": "江苏省扬州市北护城河文化旅游集聚区（扬州486非遗集聚区内）",
+      "address_en": "North Moat Cultural Tourism Cluster (Yangzhou 486 ICH Area), Yangzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "邗江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://js.cnr.cn/whly/20240116/t20240116_526560204.shtml",
+        "https://www.ihchina.cn/project_details/14360/",
+        "https://quyu.jschina.com.cn/jrjj/202511/t20251125_s69254c85e4b06cffa215c463.shtml",
+        "https://www.news.cn/culture/20220428/504353c499a040338434d585328ef1ce/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "所引官方来源未载明统一开放时间与精确门牌号，参观购票及文创区营业时段请以馆方当日公告为准。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "“五馆合一”非遗珍宝馆，负一层设大师工作室与文创展销",
+      "intro_short_en": "Five-in-one heritage hall showcasing Yangzhou lacquerware with craft studios and retail.",
+      "intro_long_zh": "扬州非遗珍宝馆由扬州运河文投打造，坐落于北护城河畔扬州486非遗集聚区，总建筑面积约1.3万平方米，汇聚扬州漆器馆、扬州玉雕馆、扬州工艺美术馆、中国剪纸博物馆等精品馆藏上万件。地下一层设有非遗大师工作室、研学基地与官方文创产品展销区，且扬州漆器厂已获离境退税商店标识。",
+      "intro_long_en": "Developed by Yangzhou Grand Canal Cultural Investment within the 486 ICH Cluster along the North Moat, this 13,000-square-meter complex unites galleries for Yangzhou lacquerware, jade carving, paper-cutting, and woodblock printing. Its B1 level hosts master studios and authentic craft retail, while Yangzhou Lacquerware Factory is a certified tax-refund store.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_yangzhou_ich_treasure_hall); 央广网、新华网、中国非遗网与中国江苏网核实五馆合一格局、B1文创展销区及扬州漆器厂非遗与退税资质"
+      }
+    },
+    {
+      "id": "pl_yz_yangzhou_jade_museum",
+      "city": "yangzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "中国扬州玉器博物馆（扬州玉器厂）",
+      "name_en": "China Yangzhou Jade Museum (Yangzhou Jade Factory)",
+      "aliases_zh": [
+        "扬州玉器博物馆",
+        "扬州玉器厂"
+      ],
+      "aliases_en": [
+        "Yangzhou Jade Museum"
+      ],
+      "address_zh": "江苏省扬州市茱萸路280号（扬州玉器厂总部位于广储门外街6号）",
+      "address_en": "280 Zhuyu Road, Yangzhou (Factory HQ: 6 Guangchumenwai Street), Jiangsu",
+      "address_source": "official",
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.yzyq.cn/about/?32.html",
+      "sources": [
+        "https://www.zgjssw.gov.cn/shixianchuanzhen/yangzhou/202511/t20251130_8542501.shtml",
+        "https://www.yzyq.cn/about/?32.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "两处门牌均经官方来源核实；购买高价值玉器建议索取正规发票并通过扬州玉器厂官网精品验证通道核验。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "扬州玉器厂投资建设的官方玉文化展馆与非遗直营品牌",
+      "intro_short_en": "Official jade museum and state heritage factory showcasing Yangzhou jade carving.",
+      "intro_long_zh": "中国扬州玉器博物馆于2025年11月30日正式开馆，位于扬州市茱萸路280号，由扬州运河文化投资集团旗下扬州玉器厂投资建设，占地12400平方米，设常设玉文化展厅与特色体验空间。扬州玉器厂总部位于广储门外街6号，官网提供品牌咨询（0514-87933390）及精品验证服务。",
+      "intro_long_en": "Opened on November 30, 2025 at 280 Zhuyu Road, China Yangzhou Jade Museum is built by the state-owned Yangzhou Jade Factory across 12,400 square meters with permanent jade-culture galleries and interactive halls. The factory headquarters stands at 6 Guangchumenwai Street and offers official authenticity verification via +86-514-87933390.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_yangzhou_jade_museum); 中共江苏省委新闻网核实茱萸路280号新馆开馆，扬州玉器厂官网核实广储门外街6号地址及咨询电话"
+      }
+    },
+    {
       "id": "pl_yz_yangzhou_station",
       "city": "yangzhou",
       "category": "hub",
@@ -904,6 +1235,107 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_yangzhou_subei_hospital",
+      "city": "yangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "江苏省苏北人民医院",
+      "name_en": "Northern Jiangsu People's Hospital",
+      "aliases_zh": [
+        "苏北人民医院",
+        "扬州大学临床医学院"
+      ],
+      "aliases_en": [
+        "Subei People's Hospital"
+      ],
+      "address_zh": "江苏省扬州市广陵区南通西路98号",
+      "address_en": "98 Nantong West Road, Guangling District, Yangzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00510"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供地址导航、官方挂号指引、公开联系电话与120急救提示，严格不涉及任何临床诊疗或药品推荐。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "扬州主城区公立三级甲等综合医院就诊导航",
+      "intro_short_en": "Navigation reference for a Grade-3A public general hospital in central Yangzhou.",
+      "intro_long_zh": "江苏省苏北人民医院（扬州大学临床医学院）是1994年获评的江苏省首批公立三级甲等综合医院，位于扬州市广陵区南通西路98号，地处老城区附近便于导航抵达。外籍旅客可携有效护照至门诊导医台办理实名挂号，公开联系电话0514-87373012；紧急救援请拨打120。",
+      "intro_long_en": "Northern Jiangsu People's Hospital is a historic public Grade-3A general hospital located at 98 Nantong West Road in central Guangling District, Yangzhou. Overseas visitors should bring their valid passport to the outpatient service desk for registration guidance, call +86-514-87373012 for general inquiries, or dial 120 for medical emergencies.",
+      "services_zh": "公立三级甲等综合医院地址导航、实名挂号指引、公开电话0514-87373012及120急救提示",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_yangzhou_subei_hospital); 国家卫健委脑防委大数据平台(ncmi.cn)核实三级甲等、南通西路98号地址与0514-87373012电话；严格非诊疗"
+      }
+    },
+    {
+      "id": "pl_yz_yangzhou_xiefuchun",
+      "city": "yangzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "谢馥春国妆老字号（东关街直营店·传习所）",
+      "name_en": "Xie Fuchun Heritage Cosmetics (Dongguan Street Flagship)",
+      "aliases_zh": [
+        "谢馥春东关街店",
+        "谢馥春传习所"
+      ],
+      "aliases_en": [
+        "Xie Fuchun Cosmetics Yangzhou"
+      ],
+      "address_zh": "江苏省扬州市广陵区东关街（东关街直营店及谢馥春传习所）",
+      "address_en": "Dongguan Street, Guangling District, Yangzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://quyu.jschina.com.cn/jrjj/202511/t20251125_s69254c85e4b06cffa215c463.shtml",
+        "https://www.yhwhtzjt.com/home/news/detail?id=297",
+        "https://jsnews.jschina.com.cn/yz/a/201812/t20181203_2083562.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "所引官方来源未以静态页面载明具体门牌号与营业时间，出行时可在东关街内按标识前往直营门店。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "扬州百年中华老字号国妆直营店，获颁离境退税标识",
+      "intro_short_en": "Historic Yangzhou heritage cosmetics flagship certified as a tax-refund store.",
+      "intro_long_zh": "谢馥春是扬州运河文投旗下著名百年中华老字号国妆品牌，以古法香粉、鸭蛋粉、香油等传统“香、粉、油”产品闻名，在东关街设有直营门店与升级版谢馥春传习所。谢馥春国妆已获扬州市税务部门发放“退税商店”标识，方便境外游客选购非遗伴手礼并按规定退税。",
+      "intro_long_en": "Operated under Yangzhou Grand Canal Cultural Investment, Xie Fuchun is a century-old Chinese time-honored cosmetics house famed for traditional floral powders, duck-egg face powder, and perfumed oils. Its Dongguan Street direct store and craft studio now carry Yangzhou's official tax-refund store designation for overseas gift buyers.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_yangzhou_xiefuchun); 扬州运河文投官网与中国江苏网核实东关街直营店/传习所及扬州税务局离境退税商店标识"
       }
     },
     {

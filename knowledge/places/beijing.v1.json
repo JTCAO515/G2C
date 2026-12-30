@@ -58,7 +58,18 @@
       "intro_long_en": "Housed in preserved 1950s Bauhaus factory halls, 798·751 pairs major venues like UCCA with independent galleries, design shops, and cafés; visit Tuesday to Sunday when galleries open.",
       "visit_minutes": 180,
       "best_time_zh": "周二至周日午后，避开周一画廊集中闭馆日",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.984749,
+          "lng": 116.487871
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1203470",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -183,7 +194,18 @@
       "intro_long_en": "Temple courtyards sit at different heights on western Beijing's hills. Start at the lower temples and choose how far to climb.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.955,
+          "lng": 116.177778
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q798803",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4498,7 +4520,18 @@
       "intro_short_en": "Sprawling Beijing curios and crafts market, liveliest during weekend outdoor fairs.",
       "intro_long_zh": "地铁10号线潘家园站直达的标志性旧货与工艺品市场，汇集书画、珠串、复古海报与民俗摆件，适合周末上午体验老北京淘宝与议价乐趣。",
       "intro_long_en": "Steps from Panjiayuan Metro (Line 10), this sprawling market sells calligraphy, beads, vintage memorabilia, and crafts; visit Saturday or Sunday morning and bargain politely.",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.874,
+          "lng": 116.452
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q4881099",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

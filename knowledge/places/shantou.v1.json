@@ -117,7 +117,18 @@
       "intro_long_en": "Founded during the Qing Jiaqing reign—decades before Shantou officially opened as a treaty port in 1860—Laoma Palace (Tianhou Temple) marks the spiritual birthplace of the port city. Generations of fishermen and departing overseas Chaoshan migrants prayed here to Mazu, goddess of the sea, before boarding junks for Southeast Asia.",
       "visit_minutes": 45,
       "best_time_zh": "周二至周日游览小公园时顺路到访，如遇周末惠民潮剧折子戏演出气氛最佳",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.3575,
+          "lng": 116.671111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11133520",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -178,7 +189,18 @@
       "intro_long_en": "Guangdong's sole island county, Nan'ao Island is reached via the sweeping 9-kilometer Nan'ao Cross-Sea Bridge and makes a quintessential coastal day trip or overnight escape from Shantou. Drive or charter a car along its scenic ring road past crimson Changshanwei Lighthouse, Qian'ao Bay Lighthouse, wind-turbine ridges, and working fishing harbors to reach crescent-shaped Qing'ao Bay and the iconic 'Gate of Nature' marking the Tropic of Cancer.",
       "visit_minutes": 420,
       "best_time_zh": "4-11月晴朗工作日环岛视野最清透，避开五一/国庆及台风天气",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.43521,
+          "lng": 117.05864
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q28794776",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -310,7 +332,18 @@
       "intro_long_en": "Located at 18 Waima Road just steps from Small Park, the Qiaopi Museum is China's first institution dedicated to 'qiaopi'—combined family letters and money-remittance receipts sent home by 19th- and 20th-century overseas Chinese migrants across Southeast Asia, North America, and Oceania, inscribed on UNESCO's Memory of the World Register in 2013.",
       "visit_minutes": 60,
       "best_time_zh": "周二至周日与开埠文化陈列馆、小公园步行串联游览，避开周一闭馆",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 23.35557,
+          "lng": 116.67005
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q142227985",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

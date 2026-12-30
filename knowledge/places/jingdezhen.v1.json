@@ -54,7 +54,18 @@
       "intro_long_en": "China's only 5A-rated ceramic heritage park, showcasing reconstructed working kilns from the Song, Yuan, Ming, and Qing dynasties alongside veteran master artisans demonstrating traditional hand-throwing, trimming, and blue-and-white painting live inside historic workshops, plus porcelain-instrument musical performances.",
       "visit_minutes": 180,
       "best_time_zh": "上午09:00-11:30参观可赶上老艺人工作与整点瓷乐演出",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.286111,
+          "lng": 117.178889
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q17276316",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -366,6 +377,477 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_jdz_jingdezhen_changnanli",
+      "city": "jingdezhen",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "昌南里世界陶瓷潮玩小镇（昌南里艺术中心）",
+      "name_en": "Changnanli Ceramic Pop-Culture Town & Big Bowl Landmark",
+      "aliases_zh": [
+        "陶玩里",
+        "昌南里大碗",
+        "昌南里文化景区"
+      ],
+      "aliases_en": [
+        "Taowanli",
+        "Changnanli Art Center"
+      ],
+      "address_zh": "江西省景德镇市昌江区主城西门户（昌南里世界陶瓷潮玩小镇）",
+      "address_en": "West Gateway, Changjiang District (6km from city center), Jingdezhen, Jiangxi",
+      "address_source": null,
+      "district_zh": "昌江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jdz.gov.cn/zwzx/jrcd/t1075206.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距高铁站与机场约20分钟车程，适合傍晚及夜间前往观赏“大碗”地标灯光。",
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "景德镇巨型“大碗”地标夜景与陶瓷朋克潮玩景区",
+      "intro_short_en": "Giant porcelain-bowl night landmark & ceramic pop-culture art town.",
+      "intro_long_zh": "昌南里世界陶瓷潮玩小镇（简称“陶玩里”）位于景德镇主城西门户，为国家3A级景区，核心地标“大碗”全球潮玩艺术中心融合传统陶瓷与潮流IP，集潮玩展馆、文创街区与璀璨夜景于一体。",
+      "intro_long_en": "Located at Jingdezhen's western gateway 6 km from downtown, this 3A scenic town centers on its iconic giant porcelain-bowl landmark housing the Global Pop-Culture Art Center, blending traditional ceramics with 900+ art IPs and illuminated night views.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_changnanli); 景德镇市人民政府官网2026年1月报道核实3A景区定位、主城西门户位置及“大碗”潮玩艺术中心"
+      }
+    },
+    {
+      "id": "pl_jdz_jingdezhen_first_peoples_hospital",
+      "city": "jingdezhen",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "景德镇市第一人民医院（新院区·三甲公立医院导航）",
+      "name_en": "Jingdezhen First People's Hospital New Campus (Grade-3A)",
+      "aliases_zh": [
+        "景德镇市一院新院区",
+        "景德镇第一人民医院"
+      ],
+      "aliases_en": [
+        "Jingdezhen No.1 People's Hospital"
+      ],
+      "address_zh": "江西省景德镇市昌南新区幸福大道6号",
+      "address_en": "No. 6 Xingfu Avenue, Changnan New District, Jingdezhen, Jiangxi",
+      "address_source": "official",
+      "district_zh": "昌南新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wsjs.jdz.gov.cn/zwzx/gggs/t1106291.shtml",
+        "https://jdz.gov.cn/zmhd/hygq/t1106832.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航信息；老旧地图可能仍指向旧址，请务必导航至“昌南新区幸福大道6号”新院区。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "景德镇三甲公立医院2026新院区导航（老院区停诊）",
+      "intro_short_en": "Grade-3A public hospital new campus (old campus closed Sept 2026); dial 120.",
+      "intro_long_zh": "景德镇市第一人民医院为市属三级甲等综合公立医院，已于2026年9月整体搬迁至昌南新区幸福大道6号新院区（原老院区自2026年9月30日起全面停诊）。外籍旅客就诊请携护照实名挂号；危急情况请直拨120。",
+      "intro_long_en": "Jingdezhen's municipal Grade-3A public general hospital relocated fully in late September 2026 to its new campus at No. 6 Xingfu Avenue, Changnan New District (the former downtown campus is permanently closed). Bring your passport for registration; dial 120 for emergencies.",
+      "services_zh": "三甲公立医院2026新院区地址导航与实名挂号指引；紧急情况请直拨120",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_first_peoples_hospital); 景德镇市卫健委与市政府2026年9月官方公告直接核实三甲资质、幸福大道6号新院区开诊及老院区停诊事实；严守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_jdz_jingdezhen_gaoling_china_village",
+      "city": "jingdezhen",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "高岭·中国村（国家4A级瓷茶田园度假区）",
+      "name_en": "Gaoling China Village (Kaolin & Tea Cultural Resort)",
+      "aliases_zh": [
+        "高岭中国村",
+        "浮梁大唐茶市"
+      ],
+      "aliases_en": [
+        "Gaoling China Village Fuliang"
+      ],
+      "address_zh": "江西省景德镇市浮梁县（高岭·中国村景区）",
+      "address_en": "Gaoling China Village, Fuliang County, Jingdezhen, Jiangxi",
+      "address_source": null,
+      "district_zh": "浮梁县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jdz.gov.cn/zjcd/mljdz/sj/t932853.shtml",
+        "https://paper.people.com.cn/rmrbhwb/html/2021-10/15/content_25883574.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "距景德镇市区较远，建议预留充足往返交通时间。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "高岭土源头国家4A瓷茶田园度假与沉浸演艺景区",
+      "intro_short_en": "4A rural resort in Fuliang celebrating Kaolin clay heritage, tea, and shows.",
+      "intro_long_zh": "高岭·中国村坐落于浮梁县高岭土（Kaolin）命名发源地周边，规划面积26平方公里，获评国家4A级旅游景区，集高岭花海、茶园风光、瓷茶活态演艺与乡村休闲度假于一体，可串联瑶里古镇游览。",
+      "intro_long_en": "Spanning 26 sq km in Fuliang County near the birthplace of Kaolin porcelain clay, this National 4A rural cultural resort combines flower terraces, tea valleys, live heritage storytelling, and countryside leisure easily paired with Yaoli Ancient Town.",
+      "booking": "recommended",
+      "booking_channel_zh": "高岭·中国村景区官方渠道购票入园",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_gaoling_china_village); 景德镇市人民政府官网与人民日报海外版核实4A景区定位、浮梁县高岭土文化渊源与规划分区"
+      }
+    },
+    {
+      "id": "pl_jdz_jingdezhen_hongye_national_porcelain",
+      "city": "jingdezhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "景德镇红叶国瓷馆（景德镇陶瓷集团品牌体验地）",
+      "name_en": "Jingdezhen Hongye National Porcelain Gallery & Flagship",
+      "aliases_zh": [
+        "国瓷红叶",
+        "红叶陶瓷旗舰馆",
+        "景陶集团国瓷馆"
+      ],
+      "aliases_en": [
+        "Guoci Hongye Porcelain Gallery",
+        "Hongye Ceramic Experience Center"
+      ],
+      "address_zh": "江西省景德镇市昌南新区名坊园片区（景德镇陶瓷集团红叶国瓷馆）",
+      "address_en": "Mingfangyuan Area, Changnan New District (Jingdezhen Ceramic Group Hongye Gallery), Jingdezhen, Jiangxi",
+      "address_source": null,
+      "district_zh": "昌南新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/gzxx/202606/t20260608_966167.html",
+        "https://wb.jdz.gov.cn/zwzx/dwcgd/t39232.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "官方直营品质保障，适合担心在非正规市场辨别日用瓷品质的外籍旅客。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家级品牌体验地，景陶集团“红叶”国瓷直营馆",
+      "intro_short_en": "Official state ceramic flagship & factory experience for Hongye porcelain.",
+      "intro_long_zh": "以景德镇陶瓷集团旗下中国名牌“红叶”为核心、依托国瓷馆与现代化生产基地打造的品牌体验地，入选国家发改委与文旅部首批“跟着品牌去旅行”体验地，可观摩制瓷工序、体验画瓷并选购官方直营环保细白瓷。",
+      "intro_long_en": "Selected in China's first national Travel-with-Brands showcase, Jingdezhen Ceramic Group's Hongye National Porcelain Gallery and modern factory let visitors observe 72-step porcelain production, try ceramic painting, and buy official lead-free fine china.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_hongye_national_porcelain); 文化和旅游部2026年6月官网报道与景德镇市外事办官方介绍核实红叶国瓷馆体验与产品定位；未核精确门牌号不硬写"
+      }
+    },
+    {
+      "id": "pl_jdz_jingdezhen_mingfangyuan",
+      "city": "jingdezhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "景德镇名坊园（国家级非遗手工制瓷园区）",
+      "name_en": "Jingdezhen Mingfangyuan Heritage Porcelain Park",
+      "aliases_zh": [
+        "名坊园",
+        "景德镇陶瓷名坊园"
+      ],
+      "aliases_en": [
+        "Mingfangyuan Ceramic Park"
+      ],
+      "address_zh": "江西省景德镇市昌南新区名坊园",
+      "address_en": "Mingfangyuan, Changnan New District, Jingdezhen, Jiangxi",
+      "address_source": null,
+      "district_zh": "昌南新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cnxq.jdz.gov.cn/xqgk/xqfc/t1091313.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与已入库的雕塑瓷厂、陶溪川、陶阳新村夜市定位不同，侧重成规模的非遗工坊与大师品牌馆。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家4A级非遗手工制瓷工坊与大师工作室聚集园",
+      "intro_short_en": "4A heritage park uniting dozens of master porcelain studios and craft kilns.",
+      "intro_long_zh": "坐落于昌南新区的景德镇名坊园为国家4A级景区与“千馆之城”核心承载地，汇聚数十家非遗制瓷工坊与国家级陶瓷大师工作室，集传统手工制瓷展示、文化研学与精品瓷器品鉴选购于一体。",
+      "intro_long_en": "A National 4A scenic area in Changnan New District, Mingfangyuan gathers dozens of intangible heritage porcelain workshops and master studios—offering authentic handmade ceramics, live craft viewing, and curated studio galleries distinct from street markets.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_mingfangyuan); 景德镇昌南新区管委会官网2026年5月报道核实4A景区、非遗工坊与大师工作室集群定位"
+      }
+    },
+    {
+      "id": "pl_jdz_jingdezhen_north_station_luggage",
+      "city": "jingdezhen",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "景德镇北站自助行李寄存与“窑火红”旅客服务点",
+      "name_en": "Jingdezhen North HSR Station Lockers & Passenger Service",
+      "aliases_zh": [
+        "景德镇北站行李寄存柜",
+        "景德镇北站窑火红服务岗"
+      ],
+      "aliases_en": [
+        "Jingdezhen North Station Luggage Lockers"
+      ],
+      "address_zh": "江西省景德镇市高铁景德镇北站站区及站前广场",
+      "address_en": "Jingdezhen North High-Speed Railway Station & Station Plaza, Jingdezhen, Jiangxi",
+      "address_source": null,
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jdz.gov.cn/zwzx/bmdt/t1047628.shtml",
+        "https://jdz.gov.cn/zwzx/ztbd/wmly/t1105058.shtml",
+        "https://jdz.gov.cn/zwzx/bmdt/t1057530.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与高铁枢纽条目 pl_jdz_north_railway 区分，专指站区自助行李寄存与旅游志愿服务；具体计费以储物柜屏幕为准。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "高铁北站智能自助行李寄存柜与“窑火红”换乘服务",
+      "intro_short_en": "Smart self-service luggage lockers & transit help at Jingdezhen North HSR.",
+      "intro_long_zh": "景德镇高铁北站作为核心对外门户与旅游集散枢纽，站区已增设智能自助物品寄存柜、清晰换乘灯箱与公交实时信息屏；暑期及节假日常态化设立“窑火红”志愿服务岗，协助旅客轻装出行与交通换乘。",
+      "intro_long_en": "Jingdezhen North HSR Station features newly installed smart self-service luggage lockers, upgraded transfer signage, live bus screens, and holiday Yaohuohong volunteer desks to help arriving travelers store bags and connect to porcelain districts.",
+      "services_zh": "高铁站区智能自助行李寄存柜、公交与网约车换乘指引、“窑火红”旅游咨询服务",
+      "needs_passport": false,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_north_station_luggage); 景德镇市人民政府官网2025-2026年三篇动态核实高铁北站新增智能储物柜与窑火红志愿服务"
+      }
+    },
+    {
+      "id": "pl_jdz_jingdezhen_taobocheng",
+      "city": "jingdezhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "景德镇陶博城（国际陶瓷博览交易中心）",
+      "name_en": "Jingdezhen Taobocheng International Ceramic Trade Center",
+      "aliases_zh": [
+        "陶博城",
+        "景德镇国际陶瓷交易中心"
+      ],
+      "aliases_en": [
+        "Taobocheng",
+        "ICTE Jingdezhen"
+      ],
+      "address_zh": "江西省景德镇市昌南新区洪源一路与寺山路交叉口（陶博城国际陶瓷交易中心）",
+      "address_en": "Intersection of Hongyuan 1st Rd & Sishan Rd, Changnan New District, Jingdezhen, Jiangxi",
+      "address_source": null,
+      "district_zh": "昌南新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.icte.cn/",
+      "sources": [
+        "https://www.jdz.gov.cn/zjcd/mljdz/sj/t934008.shtml",
+        "https://www.jdz.gov.cn/zwzx/gggs/t1089171.shtml",
+        "https://www.icte.cn/",
+        "https://www.chinanews.com.cn/cj/2024/06-05/10229178.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与已入库的雕塑瓷厂、陶溪川夜市分属不同类型采购地，环境现代化且品类齐全。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "景德镇瓷博会主场馆与1800商位国际陶瓷交易中心",
+      "intro_short_en": "Massive 1,800-stall international ceramic expo & trade mall in Jingdezhen.",
+      "intro_long_zh": "景德镇国际陶瓷博览交易中心（陶博城）由市国控集团打造，总建面约16.32万平方米、布局1800个陶瓷商位，涵盖日用瓷、文旅瓷、艺术陈设瓷及配套物流跨境服务，并设有3600余车位与公交接驳点。",
+      "intro_long_en": "Home to the China Jingdezhen International Ceramic Expo, Taobocheng spans 163,200 sqm with 1,800 stalls across daily tableware, tea sets, and fine art ceramics, supported by logistics services and shuttle bus links in Changnan New District.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_taobocheng); 景德镇市政府官网两篇公告、陶博城官网与中新网交叉核实位置、规模与1800商位配置"
+      }
+    },
+    {
+      "id": "pl_jdz_jingdezhen_taoxichuan_grand_theatre",
+      "city": "jingdezhen",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "景德镇陶溪川大剧院",
+      "name_en": "Jingdezhen Taoxichuan Grand Theatre",
+      "aliases_zh": [
+        "陶溪川大剧院"
+      ],
+      "aliases_en": [
+        "Taoxichuan Grand Theater"
+      ],
+      "address_zh": "江西省景德镇市珠山区陶溪川北路片区（陶溪川大剧院）",
+      "address_en": "Taoxichuan North Road Area, Zhushan District, Jingdezhen, Jiangxi",
+      "address_source": null,
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.jx.chinanews.com.cn/news/2024/1020/104747.html",
+        "https://www.news.cn/politics/20250928/70107f76ba6548c59f802a80a2b29965/c.html",
+        "https://jdz.gov.cn/zwzx/ztbd/ggqsydw/gzdt/t1037289.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与已入库的陶溪川文创街区（pl_jdz_taoxichuan）区分，为独立专业演艺剧场。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "奇普菲尔德设计的红砖地标剧院，常演赣剧与音乐会",
+      "intro_short_en": "David Chipperfield-designed red-brick theatre staging Gan Opera & concerts.",
+      "intro_long_zh": "景德镇陶溪川大剧院由英国建筑大师戴维·奇普菲尔德设计，以现代红砖肌理呼应千年窑厂记忆，常态化上演大型赣剧、交响音乐会与国际文化交流剧目，同时也是南昌至景德镇城际站点巴士的城区停靠节点之一。",
+      "intro_long_en": "Designed by Pritzker Prize laureate David Chipperfield with terracotta-toned brickwork echoing Jingdezhen's kiln heritage, this standalone professional theatre stages Gan Opera, concerts, and Ceramic Expo showcases—distinct from the adjacent Taoxichuan street district.",
+      "booking": "required",
+      "booking_channel_zh": "陶溪川大剧院官方票务渠道购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_taoxichuan_grand_theatre); 中新网江西、新华网与景德镇市政府公告核实建筑设计、赣剧演出及站点巴士节点"
+      }
+    },
+    {
+      "id": "pl_jdz_jingdezhen_taoyangli_visitor_center",
+      "city": "jingdezhen",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "陶阳里历史文化旅游区游客服务中心",
+      "name_en": "Taoyangli Historic District Official Visitor Center",
+      "aliases_zh": [
+        "陶阳里游客中心",
+        "御窑景德镇旅游服务中心"
+      ],
+      "aliases_en": [
+        "Taoyangli Visitor Service Center"
+      ],
+      "address_zh": "江西省景德镇市珠山区陶阳里历史文化旅游区（中华北路与珠山中路片区）",
+      "address_en": "Taoyangli Historic & Cultural District (Zhonghua North Rd / Zhushan Middle Rd Area), Zhushan District, Jingdezhen, Jiangxi",
+      "address_source": null,
+      "district_zh": "珠山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jdz.gov.cn/zwzx/jrcd/t1058747.shtml",
+        "https://www.jdz.gov.cn/zwzx/gggs/t1089171.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与景区条目 pl_jdz_taoyangli_historic_district 区分，专指老城官方游客配套服务中心。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "景德镇老城御窑片区官方智慧导览与接驳服务中心",
+      "intro_short_en": "Official visitor center for Taoyangli smart guiding, tickets, and shuttles.",
+      "intro_long_zh": "陶阳里历史文化旅游区官方游客服务中心位于珠山老城核心，配套智慧导览、官方入园票务咨询、公共休憩设施及中华北路停车场公交接驳指引，为探访御窑厂遗址与明清老弄的游客提供一站式服务支持。",
+      "intro_long_en": "Serving downtown Jingdezhen's Imperial Kiln heritage zone, Taoyangli's official visitor center provides smart tour guidance, ticketing assistance, public facilities, and bus shuttle links to the Zhonghua North Road parking hub.",
+      "services_zh": "智慧导览与路线咨询、官方入园票务协助、公交接驳指引及景区公共便民服务",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_jingdezhen_taoyangli_visitor_center); 景德镇市政府2025年11月陶阳里服务专题与2026年4月出行指南核实游客服务与接驳配套"
       }
     },
     {
@@ -822,7 +1304,18 @@
       "intro_long_en": "Centered on the Ming-Qing Imperial Kiln archaeological site, Taoyangli preserves Longzhu Pavilion, ancient firing remains, the Xu Family wood-burning kiln, merchant guildhalls, and traditional brick-walled alleys that once housed 100,000 ceramic workers. Entry covers the grounds and connects directly with the Imperial Kiln Museum inside.",
       "visit_minutes": 180,
       "best_time_zh": "15:30入园先逛古里弄与龙珠阁，傍晚衔接御窑博物馆夜场灯光",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.296944,
+          "lng": 117.201944
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11071210",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -882,7 +1375,18 @@
       "intro_long_en": "Historically named 'Kiln Village' and nestled beside Gaoling—the birthplace of the world's term 'kaolin' porcelain clay—Yaoli pairs whitewashed Ming-Qing Huizhou courtyard homes and stone arch bridges over a clear mountain stream with ancient porcelain-mining heritage. About 1–1.5 hours from downtown via North Station shuttle or private car.",
       "visit_minutes": 240,
       "best_time_zh": "春秋季晴雨交替晨雾时分赴古镇最似水墨画，建议与寒溪村茶山或丙丁柴窑包车串联",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 29.5323,
+          "lng": 117.5679
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3496635",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

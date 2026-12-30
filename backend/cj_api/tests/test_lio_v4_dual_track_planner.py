@@ -189,9 +189,9 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
         cls.catalog = get_tier1_catalog()
         cls.planner = DualTrackPlanner(catalog=cls.catalog)
 
-    def test_real_tier1_catalog_loads_all_100_city_packs_1744_places_cached_and_versioned(self) -> None:
+    def test_real_tier1_catalog_loads_all_100_city_packs_1920_places_cached_and_versioned(self) -> None:
         self.assertEqual(len(self.catalog.city_keys), 98)
-        self.assertEqual(self.catalog.place_count, 1744)
+        self.assertEqual(self.catalog.place_count, 1920)
         self.assertTrue(self.catalog.catalog_version.startswith('g2c-tier1-catalog.1+'))
         # Read-only cache hit returns the exact same immutable catalog instance
         self.assertIs(get_tier1_catalog(), self.catalog)
@@ -1873,7 +1873,7 @@ class R1AdversarialHardeningTests(unittest.TestCase):
             for raw in json.loads(pack_path.read_text(encoding='utf-8')).get('places', ()):
                 if raw.get('category') == 'experience' and raw.get('booking') == 'required':
                     json_exp_req.add(raw['id'])
-        self.assertEqual(len(json_exp_req), 37)
+        self.assertEqual(len(json_exp_req), 43)
         for pid in json_exp_req:
             rec = self.catalog.get(pid)
             assert rec is not None
@@ -1883,7 +1883,7 @@ class R1AdversarialHardeningTests(unittest.TestCase):
             r for r in (self.catalog.get(e.canonical_id) for e in self.catalog.registry._entities.values())
             if r is not None and r.category == 'service' and r.official_booking.needs_passport
         ]
-        self.assertEqual(len(svc_pass), 51)
+        self.assertEqual(len(svc_pass), 100)
 
         hongyadong = self.catalog.get('pl_cq_hongyadong')
         jingshan = self.catalog.get('pl_bj_jingshan')

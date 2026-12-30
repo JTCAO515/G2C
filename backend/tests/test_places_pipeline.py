@@ -645,24 +645,28 @@ def test_codex_fix_3_d02_curated_coords_backfilled_and_unverified_blocked():
         assert app_places[pid]['lng'] == entry['location']['gcj02']['lng']
 
     # 24/25 original verified Shanghai attractions stay verified; pl_sh_chenshan & Batch-1 new attractions stay
-    # explicitly unverified for GCJ-02/taxi (pl_sh_yufosi_temple carries a CC0 Wikidata WGS-84 reference point only,
-    # never masquerading as GCJ-02, and stays lat/lng=null in LioPlaces.v1.json).
+    # explicitly unverified for GCJ-02/taxi (all 4 now carry CC0 Wikidata WGS-84 reference points only,
+    # never masquerading as GCJ-02, and stay lat/lng=null in LioPlaces.v1.json).
     sh_attractions = [p for p in docs['shanghai'].values() if p['category'] == 'attraction']
-    assert sorted(p['id'] for p in sh_attractions if placelib.coord_status(p) == 'unverified') == [
+    expected_sh_unverified = [
         'pl_sh_chenshan',
         'pl_sh_shanghai_disneyland',
         'pl_sh_top_of_shanghai_tower',
         'pl_sh_yufosi_temple',
     ]
-    yufosi = docs['shanghai']['pl_sh_yufosi_temple']
-    assert placelib.has_wgs84_reference_coords(yufosi) is True
-    assert yufosi['location']['wikidata_qid'] == 'Q967601'
-    assert app_places['pl_sh_yufosi_temple']['lat'] is None and app_places['pl_sh_yufosi_temple']['lng'] is None
-    assert sorted(p['id'] for p in sh_attractions if p['location'] is None) == [
-        'pl_sh_chenshan',
-        'pl_sh_shanghai_disneyland',
-        'pl_sh_top_of_shanghai_tower',
-    ]
+    assert sorted(p['id'] for p in sh_attractions if placelib.coord_status(p) == 'unverified') == expected_sh_unverified
+    for pid, expected_qid in (
+        ('pl_sh_chenshan', 'Q894641'),
+        ('pl_sh_shanghai_disneyland', 'Q865312'),
+        ('pl_sh_top_of_shanghai_tower', 'Q18547'),
+        ('pl_sh_yufosi_temple', 'Q967601'),
+    ):
+        entry = docs['shanghai'][pid]
+        assert placelib.has_wgs84_reference_coords(entry) is True
+        assert entry['location']['wikidata_qid'] == expected_qid
+        assert placelib.can_generate_exact_taxi_destination(entry) is False
+        assert app_places[pid]['lat'] is None and app_places[pid]['lng'] is None
+    assert [p['id'] for p in sh_attractions if p['location'] is None] == []
 
     # Geometric regression checks for Tianzifang (Taikang Rd 210 / OSM way 293829293) and Qibao (within 60m of repo Amap POIs).
     import math
@@ -687,14 +691,18 @@ def test_codex_fix_3_d02_curated_coords_backfilled_and_unverified_blocked():
         entry = docs[city][pid]
         assert entry['location'] is not None and entry['location']['coord_source'] and entry['location']['verified_at']
 
-    # Uncertain entries must stay explicitly unverified (never fabricated) and block exact taxi destinations.
-    for city, pid in (
-        ('beijing', 'pl_bj_badachu'),
-        ('beijing', 'pl_bj_huanghuacheng'),
-        ('shanghai', 'pl_sh_chenshan'),
+    # Uncertain GCJ-02 entries must stay explicitly unverified (never fabricated as GCJ-02) and block exact taxi destinations.
+    for city, pid, expected_qid in (
+        ('beijing', 'pl_bj_badachu', 'Q798803'),
+        ('beijing', 'pl_bj_huanghuacheng', None),
+        ('shanghai', 'pl_sh_chenshan', 'Q894641'),
     ):
         entry = docs[city][pid]
-        assert entry['location'] is None
+        if expected_qid is None:
+            assert entry['location'] is None
+        else:
+            assert placelib.has_wgs84_reference_coords(entry) is True
+            assert entry['location']['wikidata_qid'] == expected_qid
         assert placelib.coord_status(entry) == 'unverified'
         assert placelib.can_generate_exact_taxi_destination(entry) is False
         assert app_places[pid]['lat'] is None and app_places[pid]['lng'] is None
@@ -756,7 +764,7 @@ def test_batch4_100_cities_server_sync_zero_app_bundle_bloat_and_community_isola
                     assert not re.search(r'\bNo\.?\s*[A-Za-z]?\d', entry['address_en'], re.I), (
                         f'unverified door number in address_en: {city}/{entry["id"]}: {entry["address_en"]}'
                     )
-    assert len(official_ids) == 1744
+    assert len(official_ids) == 1920
     # P1-1: dujiangyan/yangshuo physical duplicates removed in favor of existing chengdu/guilin records.
     for dup_id in (
         'pl_djy_irrigation_system', 'pl_djy_guanxian_ancient_town',
@@ -814,15 +822,15 @@ def test_batch5_codex_115_official_places_46_isolated_and_374_wikidata_cc0_wgs84
     zero ODbL/OSM leakage, zero GCJ-02 impersonation, and 0-diff LioPlaces.v1.json (694 entries)."""
     docs = {doc['city']: doc for doc in validate.validate()[0]}
     all_places = [p for doc in docs.values() for p in doc['places']]
-    assert len(all_places) == 1744
+    assert len(all_places) == 1920
 
     gcj_verified = [p for p in all_places if placelib.coord_status(p) == 'verified']
     wgs84_refs = [p for p in all_places if placelib.has_wgs84_reference_coords(p)]
     null_locs = [p for p in all_places if p['location'] is None]
     assert len(gcj_verified) == 636
-    assert len(wgs84_refs) == 374
-    assert len(null_locs) == 734
-    assert len(gcj_verified) + len(wgs84_refs) + len(null_locs) == 1744
+    assert len(wgs84_refs) == 595
+    assert len(null_locs) == 689
+    assert len(gcj_verified) + len(wgs84_refs) + len(null_locs) == 1920
 
     # Every WGS-84 coordinate must be pure CC0 Wikidata, never ODbL/OSM, and never enable GCJ-02 taxi routing.
     for p in wgs84_refs:
@@ -942,5 +950,69 @@ def test_batch5_codex_115_official_places_46_isolated_and_374_wikidata_cc0_wgs84
     outputs = generate.expected(lay)
     assert outputs[generate.server_copy(lay, 'beijing')] == src.read_bytes()
     assert [p['id'] for p in json.loads(outputs[lay.app_path])['places']] == ['pl_bj_gugong']
+
+
+def test_batch6_wave2_176_official_places_4_isolated_and_221_wikidata_cc0_wgs84():
+    """Batch 6 / Wave-2 (#2740): 176 verified 20-city places + 221 new CC0 Wikidata WGS-84 coords (595 total),
+    4 strictly isolated non-qualifying entries, unique global QIDs, zero ODbL/OSM/airline-guide/redirect leakage,
+    and 0-diff LioPlaces.v1.json (694 entries)."""
+    docs = {doc['city']: doc for doc in validate.validate()[0]}
+    all_places = [p for doc in docs.values() for p in doc['places']]
+    assert len(all_places) == 1920
+
+    # Global QID uniqueness across all 595 CC0 Wikidata WGS-84 reference points (374 Batch-5 + 221 Wave-2).
+    wgs84_refs = [p for p in all_places if placelib.has_wgs84_reference_coords(p)]
+    assert len(wgs84_refs) == 595
+    qids = [p['location']['wikidata_qid'] for p in wgs84_refs]
+    assert len(set(qids)) == 595
+
+    wave2_coords = [p for p in wgs84_refs if p['location']['verified_at'] == '2026-12-30']
+    assert len(wave2_coords) == 221
+    for p in wave2_coords:
+        loc = p['location']
+        assert 'gcj02' not in loc
+        assert loc['method'] == 'wikidata-cc0'
+        assert loc['coord_source'] == 'wikidata_cc0'
+        assert loc['license'] == 'CC0-1.0'
+        assert placelib.coord_status(p) == 'unverified'
+        assert placelib.can_generate_exact_taxi_destination(p) is False
+
+    # Batch-6 Wave-2 official places: 176 entries across 20 cities (61 shopping, 57 experience, 58 service).
+    batch6 = [p for p in all_places if p['review']['reviewer'] == 'kb-ingest-wave2-batch6']
+    assert len(batch6) == 176
+    assert len({p['city'] for p in batch6}) == 20
+    assert sum(1 for p in batch6 if p['category'] == 'shopping') == 61
+    assert sum(1 for p in batch6 if p['category'] == 'experience') == 57
+    assert sum(1 for p in batch6 if p['category'] == 'service') == 58
+    import re
+    for p in batch6:
+        assert p['district_zh'], f'{p["id"]} missing district_zh'
+        assert p['location'] is None
+        assert any(u.startswith('https://') for u in p['sources']), f'{p["id"]} missing https source'
+        all_urls = [u for u in [*p['sources'], p['official_url'], p['hours_source']] if u]
+        for u in all_urls:
+            low_u = u.lower()
+            for bad in ('csair.com', 'gtb/index.jsp', 'ddtab=', '&type=', 'icon=4', 'm.hinews.cn', '_surl'):
+                assert bad not in low_u, f'forbidden URL token {bad!r} in {p["id"]}: {u}'
+        if p['address_source'] is None and p['address_en']:
+            assert not re.search(r'\bNo\.?\s*[A-Za-z]?\d', p['address_en'], re.I), p['id']
+
+    # All 12 Wave-2 flagship-city shopping additions are locked in APP_EXCLUDED_IDS so LioPlaces.v1.json stays 694.
+    assert len(generate.APP_EXCLUDED_IDS) == 46
+    app_doc = json.loads(generate.LAYOUT.app_path.read_text(encoding='utf-8'))
+    assert len(app_doc['places']) == 694
+    assert generate.APP_EXCLUDED_IDS.isdisjoint({p['id'] for p in app_doc['places']})
+
+    # Batch-6 community/non-library archive isolates all 4 non-qualifying entries cleanly.
+    b6_archive = json.loads((placelib.PLACES_DIR / 'community' / 'batch6-wave2-community-places.v1.json').read_text(encoding='utf-8'))
+    assert b6_archive['count'] == len(b6_archive['places']) == 4
+    b6_archived_ids = {p['id'] for p in b6_archive['places']}
+    assert b6_archived_ids == {
+        'pl_ys_yangshuo_guilin_romance_park',
+        'pl_tj_tianjin_grand_theatre',
+        'pl_khg_kashgar_laining_airport_services',
+        'pl_yz_yangzhou_airport_service',
+    }
+    assert b6_archived_ids.isdisjoint({p['id'] for p in all_places})
 
 

@@ -57,7 +57,18 @@
       "intro_long_en": "Inscribed by UNESCO in 1997, Pingyao preserves an extraordinary 14th-to-19th-century Ming-Qing walled townscape and former banking capital of Imperial China. Entering the pedestrianized walled streets is free; visiting the 22 interior heritage monuments (City Wall, Rishengchang, County Yamen, Confucian Temple, etc.) requires the 125 CNY 3-day combo pass (one entry per site, passport required).",
       "visit_minutes": 480,
       "best_time_zh": "安排住古城内四合院客栈2晚，清晨07:00或入夜20:30后漫步避开白天旅行团",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.198889,
+          "lng": 112.176667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q500061",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -338,6 +349,264 @@
       }
     },
     {
+      "id": "pl_py_pingyao_donghu_vinegar",
+      "city": "pingyao",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "平遥东湖老醋坊",
+      "name_en": "Pingyao Donghu Mature Vinegar Workshop",
+      "aliases_zh": [
+        "东湖老醋坊",
+        "平遥古城老醋坊"
+      ],
+      "aliases_en": [
+        "Donghu Aged Vinegar House Pingyao"
+      ],
+      "address_zh": "山西省晋中市平遥县平遥古城南大街",
+      "address_en": "South Street, Pingyao Ancient City, Jinzhong, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/gn/2025/10-21/10501923.shtml",
+        "https://www.chinanews.com.cn/cj/2023/02-28/9962334.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "购置瓶装陈醋乘机出行需办理托运并做好防漏缓冲包装。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "平遥南大街传统手工酿醋作坊，品鉴选购山西老陈醋",
+      "intro_short_en": "Artisanal Shanxi mature vinegar workshop & tasting shop on South Street",
+      "intro_long_zh": "位于平遥古城南大街的传统老醋坊，每日清晨酿醋师傅手工翻制醋醅、沿用古法酿造工艺，浓郁醋香是平遥古城鲜活的市井文化符号。游客可现场观摩传统酿醋工艺、品尝不同年份手工老陈醋，并选购密封瓶装或礼盒装山西老陈醋作为平遥特色伴手礼。",
+      "intro_long_en": "Located on Pingyao Ancient City's South Street, Donghu Mature Vinegar Workshop keeps traditional Shanxi handcrafted vinegar brewing alive, with masters turning fermenting mash each morning. Visitors can observe the craft, sample aged vinegars of varying vintages, and purchase sealed bottles (pack liquid bottles in checked luggage for flights).",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_pingyao_donghu_vinegar); 依据中新网2025年10月报道（明确记述南大街平遥东湖老醋坊手工酿醋）及2023年平遥特色产业报道核验。"
+      }
+    },
+    {
+      "id": "pl_py_pingyao_festival_palace",
+      "city": "pingyao",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "平遥电影宫",
+      "name_en": "Pingyao Festival Palace",
+      "aliases_zh": [
+        "平遥国际电影展电影宫"
+      ],
+      "aliases_en": [
+        "PYIFF Festival Palace"
+      ],
+      "address_zh": "山西省晋中市平遥县平遥古城内",
+      "address_en": "Inside Pingyao Ancient City, Jinzhong, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/ent/20250929/a3a59c1789574ae7b6209fa519b9470a/c.html",
+        "https://www.cnr.cn/sx/jdt/20260924/t20260924_527824551.shtml",
+        "https://www.jcgov.gov.cn/dtxx/sxyw/202611/t20261113_2411585.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "9月下旬至10月初影展期间观影门票抢手且古城住宿紧张，计划参加影展须提前规划。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "平遥国际电影展永久主场馆，古城内现代工业风影城",
+      "intro_short_en": "Permanent home of Pingyao International Film Festival inside the old city",
+      "intro_long_zh": "位于平遥古城内由老工业厂房改造而成的文化艺术地标，是平遥国际电影展（PYIFF）的永久举办地，每年秋季吸引来自近40个国家和地区的影人与影迷齐聚。除国际影展展映与论坛外，电影宫全年亦承接山西非物质文化遗产博览会等大型展演及日常观影活动，展现古城古今交融的当代文化气质。",
+      "intro_long_en": "Converted from historic factory buildings inside Pingyao Ancient City, the Festival Palace is the permanent venue for the Pingyao International Film Festival (PYIFF), drawing filmmakers and audiences from nearly 40 countries each autumn. Outside festival weeks, it hosts regular film screenings and major Shanxi intangible-heritage expos.",
+      "booking": "none",
+      "booking_channel_zh": "平遥电影宫官方售票及影展官方渠道",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_pingyao_festival_palace); 依据新华网、央广网2026年第十届影展开幕报道及晋城市政府网2026年11月非遗博览会报道核验。"
+      }
+    },
+    {
+      "id": "pl_py_pingyao_guanyun_beef_museum",
+      "city": "pingyao",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "平遥牛肉博物馆（冠云非遗展陈与官方直营）",
+      "name_en": "Pingyao Beef Museum & Guanyun Official Retail",
+      "aliases_zh": [
+        "冠云平遥牛肉博物馆",
+        "平遥牛肉博物馆"
+      ],
+      "aliases_en": [
+        "Guanyun Pingyao Beef Museum"
+      ],
+      "address_zh": "山西省晋中市平遥县平遥古城北大街（距北门约200米处）",
+      "address_en": "North Street (approx. 200m from North Gate), Pingyao Ancient City, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.chinanews.com.cn/cul/2015/05-12/7269437.shtml",
+        "https://www.sx.chinanews.com.cn/news/2024/0609/232759.html",
+        "https://english.cnipa.gov.cn/attach/0/b1d8547b1eed4b91a3536abc263fb207.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "国际旅客须特别注意目的地国动植物检疫规定，切勿将牛肉制品违规带入禁止肉类入境的国家/地区。",
+      "subcategory": "time_honored_retail",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "16大展厅呈现平遥牛肉非遗老作坊与官方直营厅",
+      "intro_short_en": "16-hall museum of Pingyao GI cured beef heritage & official shop",
+      "intro_long_zh": "坐落于平遥古城北大街距北门约200米处，总建筑面积3320平方米，系统展现国家地理标志保护产品“平遥牛肉”的历史渊源与传统腌卤技艺。馆内分设天下晋商序厅、传承技艺馆、解牛堂、老作坊及售卖厅等16个展厅。与单纯餐馆指南不同，此处兼顾非遗文化展陈与官方直营正品选购。",
+      "intro_long_en": "Situated on North Street about 200 meters inside Pingyao's North Gate, this 3,320-square-meter museum traces the centuries-old craft behind China Geographical Indication Pingyao cured beef across 16 galleries, including historic workshops and an official retail hall. Note: most foreign customs forbid importing meat products—enjoy within China.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_pingyao_guanyun_beef_museum); 依据中新网2015年开馆报道（核验北大街距北门200米、3320平米与16个展厅）、中新山西网及国家知识产权局英文GI文件核验。"
+      }
+    },
+    {
+      "id": "pl_py_pingyao_huanzhen_tech_art",
+      "city": "pingyao",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "SoReal焕真·平遥科技艺术馆",
+      "name_en": "SoReal Huanzhen Pingyao Tech Art Museum",
+      "aliases_zh": [
+        "焕真·平遥科技艺术馆",
+        "焕真科技艺术馆"
+      ],
+      "aliases_en": [
+        "Huanzhen Pingyao Digital Art Museum"
+      ],
+      "address_zh": "山西省晋中市平遥县平遥古城内（原平遥县棉织厂旧址）",
+      "address_en": "Former Pingyao Cotton Mill site inside Pingyao Ancient City, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://local.cctv.com/2024/03/14/ARTI5QCjf3np9HlrvGJO7Cy9240314.shtml",
+        "https://www.news.cn/government/20260930/320569b1b91f46c2938aced484d38a36/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体营业时间与票价未在官方报道中列明，出行前请核对场馆当日公示。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "国家试点室内XR数字光影馆，科技重现千年平遥",
+      "intro_short_en": "National-pilot indoor XR & dome light-art museum inside Pingyao",
+      "intro_long_zh": "由原平遥县棉织厂旧址改造而成，占地约3000平方米，入选文旅部、国家发改委与工信部联合公布的第一批全国智慧旅游沉浸式体验新空间培育试点名单。场馆规划“漫步云桥”“光影四季”“四水归堂”“球幕光影秀”等七大主题区，运用XR、多媒体互动投影与反重力喷泉等数字技术活化平遥文化遗产。",
+      "intro_long_en": "Housed in a converted 3,000-square-meter cotton mill inside Pingyao Ancient City, this venue was selected in China's first national pilot list of smart immersive tourism spaces. Across seven themed zones—including a dome light show and interactive XR multimedia installations—it brings Pingyao's architectural heritage to life indoors.",
+      "booking": "none",
+      "booking_channel_zh": "场馆官方售票窗口或官方线上渠道",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_pingyao_huanzhen_tech_art); 依据央视网（转引山西日报）2024年入选名单报道及新华网2026年9月报道核验。"
+      }
+    },
+    {
+      "id": "pl_py_pingyao_peoples_hospital",
+      "city": "pingyao",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "平遥县人民医院",
+      "name_en": "Pingyao County People's Hospital",
+      "aliases_zh": [
+        "平遥人民医院"
+      ],
+      "aliases_en": [
+        "People's Hospital of Pingyao County"
+      ],
+      "address_zh": "山西省晋中市平遥县曙光路",
+      "address_en": "Shuguang Road, Pingyao County, Jinzhong, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wjw.shanxi.gov.cn/zfxxgk/fdzdgknr/gggs/202203/t20220310_5280462.shtml",
+        "https://wjw.shanxi.gov.cn/xwzx/sxdt/202611/t20261123_10265151.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "依据山西省卫健委官方公示仅标注曙光路（避免第三方门牌号冲突），诚实标注为县级定点公立综合医院。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "平遥县级定点公立综合医院导航与120急救求助",
+      "intro_short_en": "Pingyao's designated county public general hospital & 120 hub",
+      "intro_long_zh": "位于山西省晋中市平遥县曙光路的县级定点公立综合医院（非三甲），承担平遥县及古城旅客的基础门急诊与急救医疗保障。外籍旅客前往门诊挂号请携带护照原件，现场建议配合翻译工具沟通；如遇急危重症请直接拨打120急救电话，由急救系统安排救治或转运。",
+      "intro_long_en": "Located on Shuguang Road in Pingyao County, this is Pingyao's designated county-level public general hospital (not Grade-3A) providing general outpatient and emergency reception. Foreign visitors should bring their original passport for registration and a translation app. For urgent medical emergencies, dial 120 immediately. Navigation only; no clinical advice.",
+      "services_zh": "县级定点公立综合医院位置导航、门急诊挂号证件提示、120紧急医疗救助（非诊疗）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_pingyao_peoples_hospital); 依据山西省卫生健康委员会官网2022年定点名单公示（确认曙光路地址）及2026年11月动态核验，严守非诊疗红线。"
+      }
+    },
+    {
       "id": "pl_py_pingyao_railway_station",
       "city": "pingyao",
       "category": "hub",
@@ -402,6 +671,221 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_py_pingyao_station_bilingual_service",
+      "city": "pingyao",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "平遥古城站中英双语旅客服务台",
+      "name_en": "Pingyao Gucheng Station Bilingual Passenger Service",
+      "aliases_zh": [
+        "平遥古城站双语服务",
+        "平遥古城高铁站旅客服务中心"
+      ],
+      "aliases_en": [
+        "Pingyao High-Speed Rail Station English Service Desk"
+      ],
+      "address_zh": "山西省晋中市平遥县平遥古城站候车室及售票服务台",
+      "address_en": "Waiting Hall & Service Desk, Pingyao Gucheng High-Speed Rail Station, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.news.cn/20240214/b849885348244b42b105906e25df0a5c/c.html",
+          "https://j.people.com.cn/n3/2025/1125/c94475-20394877.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/20240214/b849885348244b42b105906e25df0a5c/c.html",
+        "https://j.people.com.cn/n3/2025/1125/c94475-20394877.html",
+        "https://www.gscn.com.cn/tourism/system/2025/11/28/013419140.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与平遥古城站交通枢纽条目区隔，专注站内中英双语旅客服务；办理铁路购退改签请携带护照原件。",
+      "subcategory": "visitor_center",
+      "hours_zh": "配合平遥古城站高铁列车运营时段提供服务",
+      "hours_source": null,
+      "intro_short_zh": "大西高铁平遥古城站中英双语服务台与出行引导",
+      "intro_short_en": "Bilingual Chinese-English passenger service desk at Pingyao HSR station",
+      "intro_long_zh": "中国铁路太原局集团公司在平遥古城站建立中英双语服务体系，售票窗口与服务台工作人员可用流利英语与外籍旅客沟通，其他岗位亦提供基础英语引导，并主动介绍平遥景点、餐饮与住宿指引。与交通枢纽条目区隔，本条聚焦面向入境散客的站内语言支持与抵离行程协助。",
+      "intro_long_en": "Operated by China Railway Taiyuan Group, Pingyao Gucheng High-Speed Rail Station runs a dedicated Chinese-English bilingual service system. Ticket and service-counter staff communicate fluently in English with international visitors, offering sightseeing, dining, and transfer guidance before heading onward to the walled city.",
+      "services_zh": "售票处与服务台中英双语旅客问询、外籍旅客行程与古城餐饮住宿引导、无障碍与候车便民协助",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_pingyao_station_bilingual_service); 依据新华网2024年报道、人民网2025年11月报道及中国甘肃网2025年11月报道核验中英双语服务体系。"
+      }
+    },
+    {
+      "id": "pl_py_pingyao_tangdu_lacquerware",
+      "city": "pingyao",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "平遥唐都推光漆器博物馆",
+      "name_en": "Pingyao Tangdu Polished Lacquerware Museum",
+      "aliases_zh": [
+        "中国推光漆器博物馆",
+        "唐都推光漆艺文化创意产业园"
+      ],
+      "aliases_en": [
+        "China Polished Lacquerware Museum (Pingyao)"
+      ],
+      "address_zh": "山西省晋中市平遥县平遥古城东大街",
+      "address_en": "East Street, Pingyao Ancient City, Jinzhong, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ihchina.cn/project_details/19051/",
+        "https://www.sx.chinanews.com.cn/news/2024/0220/229550.html",
+        "https://www.news.cn/shuhua/20220415/a56312d98bc64def834c152641004a40/c.html",
+        "https://www.cnr.cn/sx/dslb/jz/20220725/t20220725_525931236.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "天然大漆工艺品怕暴晒与极端干燥，长途国际携带建议选用小巧首饰匣或确认防震包装。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中国四大名漆器之一平遥推光漆器非遗展馆与直营",
+      "intro_short_en": "Museum and showroom of National ICH Pingyao Polished Lacquerware",
+      "intro_long_zh": "依托首批国家级非物质文化遗产“平遥推光漆器髹饰技艺”打造的专题博物馆与文化产业园，平遥推光漆器名列中国四大名漆器并已纳入国礼名录库。馆内陈列衣柜、屏风、漆画与首饰匣等历代精品，并设工艺美术大师工作室与现代漆艺文创展销，游客可直观了解天然大漆描金彩绘与“手掌推光”传统绝技。",
+      "intro_long_en": "Dedicated to Pingyao Polished Lacquerware—one of China's four classic lacquer arts and a National Intangible Cultural Heritage craft—this museum and creative park exhibits hand-polished lacquer screens, paintings, and jewelry boxes. Master artisan studios and an official showroom offer authentic craft pieces ranging from travel-sized keepsakes to collector artworks.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_pingyao_tangdu_lacquerware); 依据中国非遗网、中新山西网、新华网及央广网报道交叉核验，未核实具体门牌号与开放时间留空。"
+      }
+    },
+    {
+      "id": "pl_py_pingyao_visitor_center",
+      "city": "pingyao",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "平遥古城游客服务中心",
+      "name_en": "Pingyao Ancient City Visitor Service Center",
+      "aliases_zh": [
+        "平遥古城游客中心",
+        "平遥古城南门游客中心"
+      ],
+      "aliases_en": [
+        "Pingyao Tourist Service Center"
+      ],
+      "address_zh": "山西省晋中市平遥县平遥古城外围（迎薰公园及停车场片区）",
+      "address_en": "Outer perimeter near Yingxun Park & Parking Hub, Pingyao Ancient City, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://pingyao888.cn/",
+      "sources": [
+        "https://pingyao888.cn/",
+        "https://www.news.cn/ci/20240516/80ced087b5ac49f6b9915700073e8f9e/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "购买平遥古城景点通票及实名入园请携带护照原件；城内客栈通常也支持住客寄存行李。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "平遥古城外围官方游客服务中心，提供咨询与停车集散",
+      "intro_short_en": "Official Pingyao perimeter visitor hub for info, tickets & parking",
+      "intro_long_zh": "建于平遥古城外围迎薰公园及生态停车场片区的官方配套游客服务中心，为进城游客提供景区咨询、旅游导览、通票信息指引与换乘集散服务。因平遥古城内实行步行与游览车管理，外地车辆需在古城外围停车场停放后步入古城，最新景区开放与票务通知可通过平遥古城景区官网查询。",
+      "intro_long_en": "Situated on the outer perimeter of Pingyao Ancient City beside Yingxun Park and the visitor parking hub, the official Visitor Service Center offers scenic inquiries, sightseeing guidance, pass information, and transit staging before entering the vehicle-restricted walled town. Check pingyao888.cn for official notices.",
+      "services_zh": "古城官方旅游咨询、通票导览指引、外围停车场换乘与进城集散服务",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_pingyao_visitor_center); 依据平遥古城景区官网（pingyao888.cn）及新华网2024年报道核验。"
+      }
+    },
+    {
+      "id": "pl_py_pingyao_yingxun_light_show",
+      "city": "pingyao",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "平遥古城迎薰门3D灯光秀",
+      "name_en": "Pingyao Yingxun Gate 3D Light Show",
+      "aliases_zh": [
+        "迎薰门灯光秀",
+        "平遥古城3D灯光秀"
+      ],
+      "aliases_en": [
+        "Pingyao South Gate 3D Projection Show"
+      ],
+      "address_zh": "山西省晋中市平遥县平遥古城迎薰门（南门）广场",
+      "address_en": "Yingxun Gate (South Gate) Square, Pingyao Ancient City, Shanxi",
+      "address_source": null,
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sx.chinanews.com.cn/news/2026/0901/251007.html",
+        "https://www.stdaily.com/web/gdxw/2025-08/06/content_381460.html",
+        "https://paper.people.com.cn/rmrb/pc/content/202507/12/content_30087137.html",
+        "https://www.jcgov.gov.cn/dtxx/ztzl/2023nzt/2023nszjc/qjszsx_50413/202411/t20241106_2058042.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "旺季迎薰门外广场人流密集且可能提前封闭南门通行，城内游客请提前规划绕行出城至南门广场观看。",
+      "subcategory": "immersive_show",
+      "hours_zh": "每晚免费上演，单场时长约18分钟（具体开演时刻随季节调整，以景区当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "以古城墙为巨幕的每晚免费18分钟3D沉浸光影秀",
+      "intro_short_en": "Free nightly 18-minute 3D projection show on Yingxun Gate walls",
+      "intro_long_zh": "以平遥古城南门迎薰门城楼与城墙为天然巨幕打造的公共夜间光影秀，每晚免费向公众上演，时长约18分钟。演出运用3D投影与立体声光电技术，分“混沌、势起、成就、万象、归一”五个篇章演绎平遥千年历史与晋商风云，与付费室内剧《又见平遥》形成“白+黑”互补夜游体验。",
+      "intro_long_en": "Projected directly onto the historic masonry of Pingyao's South Gate (Yingxun Gate), this free nightly 18-minute 3D light show weaves sound and architectural mapping across five chapters recounting Pingyao's millennia of history and Shanxi merchant heritage. Check local seasonal start times and arrive early on holidays.",
+      "booking": "none",
+      "booking_channel_zh": "迎薰门广场免费公开观看，无需购票预约",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_pingyao_yingxun_light_show); 依据中新山西网2026年9月（确认每晚免费上演）、科技日报2025年8月（确认18分钟与5个篇章）、人民日报及晋城市政府网核验。"
       }
     },
     {
@@ -607,7 +1091,18 @@
       "intro_long_en": "Once the bustling financial spine of Qing China, South Street preserves two-story wooden shopfronts, escort agencies, traditional lacquerware boutiques, vinegar shops, and the glazed-tile Market Tower straddling the lane. Free to stroll 24/7—magical after dusk when red lanterns glow along the flagstones.",
       "visit_minutes": 120,
       "best_time_zh": "清晨07:00拍无人古街与市楼，或晚19:30-21:30赏红灯笼夜景",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.203611,
+          "lng": 112.178889
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11061320",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -670,7 +1165,18 @@
       "intro_long_en": "Located 35–40 km south in Lingshi County, the Wang Family Compound dwarfs Qiao Family Courtyard with fortress-walled hillside residences (Gaojiaya and Hongmenbu) spanning over a hundred courtyards and intricate brick, wood, and stone carvings. Easily visited as a half-day private-car trip from Pingyao or via a 16-min bullet train to Lingshi East Station.",
       "visit_minutes": 180,
       "best_time_zh": "上午09:00出发避开团客，登上红门堡顶层城墙俯瞰“王”字形城堡全景",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 36.896111,
+          "lng": 111.867778
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11573026",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -794,7 +1300,18 @@
       "intro_long_en": "Located 12–15 km northeast of Pingyao as part of its UNESCO heritage listing, Zhenguo Temple's Ten Thousand Buddhas Hall (963 AD) is one of China's oldest surviving wooden structures, famed for monumental Five Dynasties bracket sets and contemporary polychrome statues. Separate ticket (~20–25 CNY); note the main hall is undergoing semi-enclosed conservation through ~Sept 2027.",
       "visit_minutes": 60,
       "best_time_zh": "建筑史爱好者可与双林寺安排半日包车联游，去前务必查万佛殿修缮开放公告",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 37.2856,
+          "lng": 112.271
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q839048",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -56,7 +56,18 @@
       "intro_long_en": "Built during the Southern Song dynasty outside Jianchun Gate, this ~400-meter pontoon bridge links over 100 wooden boats with iron cables across the Gong River and remains in daily local use. About 30–40 min by taxi from Ganzhou West HSR Station; pair it on foot with the Song City Wall and Zao'er Alley. Watch for motorbikes and occasional temporary openings for passing boats or floodwater.",
       "visit_minutes": 45,
       "best_time_zh": "清晨07:00-09:00看本地早市烟火或傍晚日落前后拍江面倒影",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 25.867821,
+          "lng": 114.945821
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1241398",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

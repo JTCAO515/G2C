@@ -116,7 +116,18 @@
       "intro_long_en": "Zhuhai's premier family attraction combines a massive whale shark dome, polar exhibits, thrill rides, and an evening fireworks-and-drone finale. Tickets are ID/passport-linked; arrive easily via Zhuhai Chimelong Intercity Station.",
       "visit_minutes": 420,
       "best_time_zh": "开园即入先刷热门展馆与过山车，傍晚留足时间看花车巡游及烟花秀",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.1001,
+          "lng": 113.53
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q16258099",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -241,7 +252,18 @@
       "services_zh": "24小时琴澳「合作查验、一次放行」出入境通关、城轨换乘与跨境巴士接驳",
       "needs_passport": true,
       "english_support": true,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.138922,
+          "lng": 113.548107
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10989720",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -565,7 +587,18 @@
       "intro_long_en": "Winding along the Pearl River Estuary, Lovers' Road is Zhuhai's signature waterfront promenade, anchored by the iconic Fisher Girl statue at Xianglu Bay. Stroll or cycle freely between coastal lookouts, Love Post Office lighthouse, and Yeli Island.",
       "visit_minutes": 150,
       "best_time_zh": "16:30至日落后，一路从爱情邮局、珠海渔女散步至野狸岛看日月贝亮灯",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.26539,
+          "lng": 113.58322
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15908646",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -627,7 +660,18 @@
       "intro_long_en": "Set on Yeli Island just off Lovers' Road, Zhuhai Opera House rises as two luminous white shells nicknamed the Sun and Moon Shell. Yeli Island's waterfront loop is free to walk or bike, especially atmospheric after dusk when the shells illuminate.",
       "visit_minutes": 120,
       "best_time_zh": "日落前登岛环岛骑行，19:00后在海韵城或对岸名亭公园远拍日月贝夜景",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.28628,
+          "lng": 113.58419
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q30941469",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -689,13 +733,491 @@
           "https://www.marriott.com/en-us/hotels/zuhxr-the-st-regis-zhuhai/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.174444,
+          "lng": 113.521667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q17651546",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zuh_zhuhai_chimelong_theater",
+      "city": "zhuhai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "珠海长隆剧院（《长隆秀》国际马戏演艺）",
+      "name_en": "Chimelong Theatre Zhuhai (The Chimelong Show)",
+      "aliases_zh": [
+        "横琴长隆剧院",
+        "珠海长隆大马戏",
+        "长隆秀"
+      ],
+      "aliases_en": [
+        "Hengqin Chimelong Circus",
+        "The Chimelong Show"
+      ],
+      "address_zh": "广东省珠海市横琴粤澳深度合作区富祥湾（横琴长隆旅游度假区内）",
+      "address_en": "Fuxiang Bay, Hengqin Cooperation Zone (inside Chimelong Resort), Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.chimelong.com/zh/chimelongtheatre/",
+      "sources": [
+        "https://www.chimelong.com/zh/chimelongtheatre/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与已入库的海洋王国、飞船乐园为各自独立购票场馆；演出场次随平日/周末及节假日调整，未核固定单一票价故price_cny留null。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "横琴长隆国际大型马戏驻场大秀《长隆秀》，语言无障碍视听盛宴。",
+      "intro_short_en": "International circus spectacular inside Hengqin Chimelong Resort with visual appeal.",
+      "intro_long_zh": "坐落于横琴长隆旅游度假区内的珠海长隆剧院是独立于海洋王国与飞船乐园的室内大型驻场演艺场馆，倾力呈现融合高空杂技、魔术与音乐舞蹈的国际马戏大秀《长隆秀》。演出以视觉与肢体艺术为主，对非中文母语旅客友好；实行实名制购票与入场，具体每日场次与票价以长隆官网公示为准。",
+      "intro_long_en": "A standalone indoor performance arena inside Hengqin Chimelong Resort—ticketed separately from Ocean Kingdom and Chimelong Spaceship—Chimelong Theatre stages The Chimelong Show, an international circus and acrobatics production accessible across language barriers. Real-name ID/passport booking is required; check the official site for daily showtimes.",
+      "booking": "recommended",
+      "booking_channel_zh": "长隆旅游官网、官方App或小程序按场次及座区实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_chimelong_theater); 长隆官网S1页面核实长隆剧院及《长隆秀》实名制购票信息；动态排期与浮动票价留null"
+      }
+    },
+    {
+      "id": "pl_zuh_zhuhai_duty_free_mall",
+      "city": "zhuhai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "珠海免税商场（吉大百货与即买即退试点）",
+      "name_en": "Zhuhai Duty-Free Mall (Jida Department Store)",
+      "aliases_zh": [
+        "吉大免税商场",
+        "珠海百货免税商场"
+      ],
+      "aliases_en": [
+        "Zhuhai Miandui Mall",
+        "Jida Duty-Free Department Store"
+      ],
+      "address_zh": "广东省珠海市香洲区吉大景山路片区（毗邻九洲城）",
+      "address_en": "Jingshan Road area, Jida (beside Jiuzhou City), Xiangzhou District, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://guangdong.chinatax.gov.cn/gdsw/zhsw_dmtxc/2025-08/21/content_ac3f96ed5dd34bdf954a511c7057ef1f.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "请向旅客说明：市区“珠海免税商场”为常规购物商场（适用离境退税），而真正免征关税的口岸免税店位于拱北口岸等旅检隔离区内。",
+      "subcategory": "department_store",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "吉大老牌国企百货商场，珠海首单离境退税“即买即退”落地处。",
+      "intro_short_en": "Historic Jida department store where Zhuhai launched instant tax-refund service.",
+      "intro_long_zh": "位于香洲区吉大商圈的珠海免税商场是珠海历史悠久的国企百货综合体，2025年8月珠海首单境外旅客购物离境退税“即买即退”业务在此落地。注意该商场为市区常规有税百货加离境退税模式，与拱北口岸出入境免税店属不同税收体系，外籍旅客办理“即买即退”需备护照与信用卡预授权。",
+      "intro_long_en": "A longtime state-owned department store in Jida, Zhuhai Duty-Free Mall became the launch site of Zhuhai's first instant VAT refund-upon-purchase transaction for overseas visitors in August 2025. Despite its historic name, it operates as a downtown retail mall with VAT tax-refund service rather than a border duty-free zone.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_duty_free_mall); 广东省税务局S1新闻核实珠海首单即买即退落地于珠海免税商场；门牌与营业时间未在S1原文出现故留null"
+      }
+    },
+    {
+      "id": "pl_zuh_zhuhai_gongbei_duty_free",
+      "city": "zhuhai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "拱北口岸免税店（进境与出境口岸免税店）",
+      "name_en": "Gongbei Port Duty-Free Shops (Arrival & Departure)",
+      "aliases_zh": [
+        "珠海免税拱北口岸进境免税店",
+        "中免拱北口岸免税店"
+      ],
+      "aliases_en": [
+        "Gongbei Border Duty Free",
+        "Zhuhai Duty Free Gongbei Port"
+      ],
+      "address_zh": "广东省珠海市香洲区拱北口岸出入境旅检连廊内",
+      "address_en": "Inside Gongbei Port Cross-Border Inspection Corridors, Xiangzhou District, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ctgdutyfree.com.cn/detail/4239.html",
+      "sources": [
+        "https://www.ctgdutyfree.com.cn/detail/4239.html",
+        "https://pub-zhtb.hizh.cn/a/202305/24/AP646dea05e4b07fb8ab1e246b.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "营业时段随拱北口岸通关时段同步运行；口岸免税商品已免税，不适用离境退税政策，且拱北口岸本身未设离境退税海关验核点。",
+      "subcategory": "duty_free",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "拱北口岸珠澳通道内口岸免税店，含近3889㎡进境旗舰香化区。",
+      "intro_short_en": "Border duty-free shops inside Gongbei Port corridors featuring 100+ luxury brands.",
+      "intro_long_zh": "设于珠澳陆路枢纽拱北口岸出入境旅检连廊内的口岸免税店包含出境与进境区域。其中由珠海免税集团升级运营的拱北口岸进境免税店经营面积近3889平方米、上下两层，汇聚超100个国际高端香化、烟酒与精品品牌；须在正常过关时凭有效出入境证件在通道内选购。",
+      "intro_long_en": "Located inside the cross-border pedestrian corridors between Zhuhai and Macao at Gongbei Port, the arrival and departure duty-free stores include Zhuhai Duty Free's upgraded 3,889-sqm two-level arrival hall carrying over 100 international beauty, spirits, and luxury brands. Accessible only while clearing border control.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_gongbei_duty_free); 中免集团官网S1与珠海特区报S2交叉核实拱北口岸出入境免税店位置与3889平米规模；未核官网精确时段故留null"
+      }
+    },
+    {
+      "id": "pl_zuh_zhuhai_huafa_cpaa_theatre",
+      "city": "zhuhai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "珠海华发中演大剧院",
+      "name_en": "Zhuhai Huafa & CPAA Grand Theatre",
+      "aliases_zh": [
+        "华发中演大剧院",
+        "十字门大剧院"
+      ],
+      "aliases_en": [
+        "Huafa CPAA Grand Theatre",
+        "Zhuhai Huafa Theatre"
+      ],
+      "address_zh": "广东省珠海市香洲区湾仔银湾路1663号",
+      "address_en": "1663 Yinwan Road, Wanzai (Shizimen CBD), Xiangzhou District, Zhuhai, Guangdong",
+      "address_source": "official",
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hfzytheatre.com/",
+      "sources": [
+        "https://www.hfzytheatre.com/",
+        "https://www.hfzytheatre.com/ticket/list.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "官方订票热线400-930-1218；具体入场证件要求与票价视单场演出主办方规则而定。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "十字门滨海专业剧院，常演交响乐、现代舞剧与国际音乐会。",
+      "intro_short_en": "Shizimen waterfront performing arts theatre staging concerts, dance, and drama.",
+      "intro_long_zh": "坐落于香洲区湾仔银湾路1663号十字门中央商务区的珠海华发中演大剧院是珠海重要的专业古典与现代演艺殿堂，常年上演国内外交响音乐会、舞剧、室内乐与话剧。注意打车前往时须与野狸岛上的“珠海大剧院（日月贝）”明确区分，以免跑错场馆。",
+      "intro_long_en": "Located at 1663 Yinwan Road in Shizimen CBD facing Macao across the bay, Zhuhai Huafa & CPAA Grand Theatre hosts symphony concerts, contemporary dance, recitals, and international touring productions. Note that this venue is distinct from the Sun & Moon Shell Zhuhai Opera House on Yeli Island.",
+      "booking": "required",
+      "booking_channel_zh": "华发中演大剧院官网（hfzytheatre.com）或官方微信购票（热线400-930-1218）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_huafa_cpaa_theatre); 华发中演大剧院官网S1首页及演出列表核实银湾路1663号门牌地址与400-930-1218订票热线"
+      }
+    },
+    {
+      "id": "pl_zuh_zhuhai_huafa_mall",
+      "city": "zhuhai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "珠海华发商都（南湾华发商都）",
+      "name_en": "Huafa Mall Zhuhai (Nanwan)",
+      "aliases_zh": [
+        "南湾华发商都",
+        "华发商都"
+      ],
+      "aliases_en": [
+        "Zhuhai Huafa Mall",
+        "Nanwan Huafa Mall"
+      ],
+      "address_zh": "广东省珠海市香洲区南湾片区珠海大道沿线（南湾华发商都）",
+      "address_en": "Along Zhuhai Avenue, Nanwan, Xiangzhou District, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://guangdong.chinatax.gov.cn/gdsw/sfyhzc_gzdt/2026-07/06/content_f3848cde66dc4328b2bc790cdaa3bbf3.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "拱北口岸暂未列入珠海离境退税验核口岸；办理“即买即退”须出示有效出入境证件并办理信用卡预授权，退税商店名录以税务部门最新公示为准。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "珠海大型地标商圈，全市首个离境退税“即买即退”集中退付点。",
+      "intro_short_en": "Major Zhuhai shopping mall hosting the city's first instant tax-refund counter.",
+      "intro_long_zh": "南湾华发商都是珠海核心大型综合购物中心，并设立了珠海全市首个境外旅客购物离境退税“即买即退”集中退付点。符合条件的境外旅客在场内备案退税商店消费满200元即可按规办理退税手续，离境时可选择港珠澳大桥珠海公路口岸、横琴口岸或九洲港口岸完成海关核验。",
+      "intro_long_en": "Nanwan Huafa Mall is Zhuhai's flagship commercial complex and hosts the city's first centralized refund-upon-purchase counter for overseas visitors. Eligible foreign and HK/Macao/Taiwan shoppers spending at least CNY 200 at registered tax-refund stores can process refunds on-site before customs verification at HZMB Zhuhai Port, Hengqin Port, or Jiuzhou Port.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_huafa_mall); 广东省税务局S1报道核实南湾华发商都为全市首个即买即退集中退付点；未核官网门牌与营业时间故留null"
+      }
+    },
+    {
+      "id": "pl_zuh_zhuhai_jinwan_airport_luggage",
+      "city": "zhuhai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "珠海金湾机场行李打包寄存与旅客服务点",
+      "name_en": "Zhuhai Jinwan Airport Luggage Storage & Passenger Services",
+      "aliases_zh": [
+        "珠海机场行李寄存处",
+        "金湾机场失物招领与旅客服务"
+      ],
+      "aliases_en": [
+        "Zhuhai Airport Left Luggage",
+        "ZUH Airport Passenger Service"
+      ],
+      "address_zh": "广东省珠海市金湾区三灶镇珠海金湾机场T1航站楼二楼出发大厅E值机岛对面",
+      "address_en": "Opposite Check-in Island E, 2F Departure Hall, Terminal 1, Zhuhai Jinwan Airport, Jinwan District, Zhuhai",
+      "address_source": null,
+      "district_zh": "金湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zhairport.com/phone/content/details_22_211.html",
+      "sources": [
+        "https://www.zhairport.com/phone/content/details_22_211.html",
+        "https://www.zhairport.com/phone/content/details_22_41470341.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "具体寄存资费以机场现场公示为准；T2启用后的柜台点位若有更新请以现场标识或官网实时提示为准。",
+      "subcategory": "luggage",
+      "hours_zh": "当日最早出港航班起飞前90分钟至出港航班结束",
+      "hours_source": null,
+      "intro_short_zh": "金湾机场T1二楼出发厅官方行李打包寄存与旅客问询失物招领点。",
+      "intro_short_en": "Official luggage wrapping, storage, and lost-and-found services inside ZUH Terminal 1.",
+      "intro_long_zh": "珠海金湾机场行李打包寄存柜台位于T1航站楼二楼出发大厅E值机岛对面（咨询电话0756-7771117），服务时段覆盖当日最早出港航班起飞前90分钟至出港航班结束。办理寄存须凭本人护照或有效证件并接受安检，现金、易碎品及贵重证件不予寄存；机场另提供失物招领与加急值机服务。",
+      "intro_long_en": "Located opposite Check-in Island E on 2F of Terminal 1 at Zhuhai Jinwan Airport (inquiry: 0756-7771117), the official luggage wrapping and storage counter operates from 90 minutes before the first departure until the last departing flight. Valid ID/passport and security screening are required; valuables and cash are not accepted.",
+      "services_zh": "机场行李打包与寄存、失物招领及加急值机旅客指引（咨询电话0756-7771117）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_jinwan_airport_luggage); 珠海机场官网S1服务页核实T1二楼E岛对面位置、营业时段、0756-7771117电话及寄存须知"
+      }
+    },
+    {
+      "id": "pl_zuh_zhuhai_jiuzhou_port_service",
+      "city": "zhuhai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "珠海九洲港口岸客运站与离境退税核验点",
+      "name_en": "Zhuhai Jiuzhou Port Passenger Terminal & Tax-Refund Checkpoint",
+      "aliases_zh": [
+        "九洲港客运码头",
+        "九洲港口岸离境退税点"
+      ],
+      "aliases_en": [
+        "Jiuzhou Port Ferry Terminal",
+        "Jiuzhou Port Tax Refund Point"
+      ],
+      "address_zh": "广东省珠海市香洲区吉大情侣南路片区（九洲港客运站）",
+      "address_en": "Qinglu South Road area, Jida (Jiuzhou Port Passenger Terminal), Xiangzhou District, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://guangdong.chinatax.gov.cn/gdsw/sfyhzc_gzdt/2026-07/06/content_f3848cde66dc4328b2bc790cdaa3bbf3.shtml",
+        "https://www.gd.chinanews.com.cn/2022/2022-04-29/420653.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "办理离境退税请提前抵达预留海关查验未启用商品及发票核对时间；船班与海上游船排期受天气海况影响，请以码头当日公告为准。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "珠海官方离境退税海港口岸与粤港澳客运、海上游船核心码头。",
+      "intro_short_en": "Official maritime departure tax-refund port and Greater Bay Area ferry hub.",
+      "intro_long_zh": "位于香洲区吉大海岸线的九洲港口岸客运站是珠海最早开通境外旅客购物离境退税的海港口岸之一（与港珠澳大桥珠海公路口岸、横琴口岸共同组成珠海三大离境退税口岸），同时承担往返粤港澳水上高速客运以及伶仃洋“海上看珠海”观光游船发船服务，出入境乘船须持有效护照及签证证件。",
+      "intro_long_en": "Along Jida's waterfront, Jiuzhou Port Passenger Terminal is one of Zhuhai's three official departure tax-refund customs ports (alongside HZMB Zhuhai Port and Hengqin Port) as well as a primary hub for cross-bay ferries and Lingdingyang sightseeing cruises. Carry your original passport and valid exit/entry documents.",
+      "services_zh": "九洲港口岸境外旅客离境退税验核、港澳及海岛水上客运与伶仃洋观光游船乘船服务",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_jiuzhou_port_service); 广东省税务局S1与中新网广东S2交叉核实九洲港口岸离境退税资质及水上客运/游船枢纽属性"
+      }
+    },
+    {
+      "id": "pl_zuh_zhuhai_peoples_hospital",
+      "city": "zhuhai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "珠海市人民医院（三甲公立医院急诊与就医导航）",
+      "name_en": "Zhuhai People's Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "暨南大学附属珠海医院",
+        "珠海人民医院本部"
+      ],
+      "aliases_en": [
+        "Zhuhai Hospital Affiliated with Jinan University"
+      ],
+      "address_zh": "广东省珠海市香洲区康宁路79号",
+      "address_en": "79 Kangning Road, Xiangzhou District, Zhuhai, Guangdong",
+      "address_source": "official",
+      "district_zh": "香洲区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00422",
+      "sources": [
+        "https://csp.ncmi.cn/UsersInfo/UserUnit/UserUnitDetailWeb?uid=00422"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "严守非诊疗红线：仅作公开地址、联系电话（0756-2162083）与120急救指引，不提供任何疾病诊断、药品、非处方药或临床建议。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "香洲区康宁路三级甲等综合公立医院，提供紧急就医地址与120导航。",
+      "intro_short_en": "Grade-3A public hospital on Kangning Road for emergency navigation (dial 120).",
+      "intro_long_zh": "珠海市人民医院（暨南大学附属珠海医院）位于香洲区康宁路79号，经国家权威机构信息库核实为三级甲等综合公立医院，公开联系电话0756-2162083。本条目仅提供医院地址导航、挂号提示及120急救号码，就诊须携带护照原件至医院官方渠道或现场窗口实名建档挂号。",
+      "intro_long_en": "Located at 79 Kangning Road in Xiangzhou District, Zhuhai People's Hospital is a verified Grade-3A tertiary public hospital (public phone: 0756-2162083). This entry provides navigation, public contact details, and China's 120 emergency number only; bring your original passport to register via official hospital channels.",
+      "services_zh": "三级甲等综合公立医院门急诊就医地址与120急救导航（仅公共导航，不含任何诊疗或用药建议）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_peoples_hospital); 国家人口健康科学数据中心NCMI S1信息页核实三级甲等资质、康宁路79号门牌及公开电话；严格遵循非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_zuh_zhuhai_space_center",
+      "city": "zhuhai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "珠海太空中心",
+      "name_en": "Zhuhai Space Center",
+      "aliases_zh": [
+        "珠海国际航展中心太空馆"
+      ],
+      "aliases_en": [
+        "Zhuhai Aerospace Land"
+      ],
+      "address_zh": "广东省珠海市金湾区三灶镇金海东路（珠海国际航展中心内）",
+      "address_en": "Jinhai East Road, Sanzao Town (inside Zhuhai International Airshow Center), Jinwan District, Zhuhai, Guangdong",
+      "address_source": null,
+      "district_zh": "金湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://pub-zhtb.hizh.cn/a/202302/21/AP63f4a443e4b02e14917318dd.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "票价按平日/节假日及套票档位调整故price_cny留null；从金湾机场打车前往车程短，注意预留闭馆停检时间。",
+      "subcategory": "interactive",
+      "hours_zh": "周二至周五 10:00-17:00（16:30停检）；周末及节假日 09:30-18:30（18:00停检）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "intro_short_zh": "依托珠海航展打造的常设航空航天科技馆，紧邻金湾机场。",
+      "intro_short_en": "Permanent aerospace science center at Zhuhai Airshow venue near Jinwan Airport.",
+      "intro_long_zh": "依托中国航展场馆资源打造的珠海太空中心位于金湾区珠海国际航展中心内，全室内恒温布展，集中展示空间站展示舱模型及航空航天科技互动体验，适合亲子与航天爱好者，亦可与金湾机场候机行程衔接。周一例行闭馆，航展期开放安排请提前核对官方公告。",
+      "intro_long_en": "Built at the Zhuhai International Airshow Center beside Jinwan Airport, Zhuhai Space Center is a year-round indoor aerospace exhibition featuring space station displays and interactive simulators. Closed on Mondays (except public holidays); visitors should confirm open dates during China Airshow preparation periods.",
+      "booking": "recommended",
+      "booking_channel_zh": "“珠海太空中心”官方微信公众号/小程序按场次实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_zhuhai_space_center); 珠海特区报S2官方报道核实正式营业开放时间与周一闭馆规则；动态票价留null"
       }
     },
     {

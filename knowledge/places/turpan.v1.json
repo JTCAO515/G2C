@@ -124,7 +124,18 @@
       "intro_long_en": "Tucked into a cool, stream-fed canyon along the western Flaming Mountains, Grape Valley pairs shady vineyard lanes with traditional perforated mud-brick raisin drying houses. Since May 1, 2025, general admission is free (shuttle buses ~CNY 23 optional), peaking during July–September harvest.",
       "visit_minutes": 150,
       "best_time_zh": "7月下旬至9月葡萄丰收季，正午酷热时入沟纳凉最惬意",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 42.935,
+          "lng": 89.6425
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q13846598",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

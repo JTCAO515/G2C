@@ -217,7 +217,18 @@
       "intro_long_en": "Co-designed by Dutch studio MVRDV, Tianjin Binhai Library dazzles with a luminous spherical auditorium wrapped in floor-to-ceiling terraced white bookshelves. Free entry (opens 14:00 Mondays). Note it lies in Binhai New Area—take a fast intercity train to Binhai Station or Metro Line 9 (~1 hr).",
       "visit_minutes": 75,
       "best_time_zh": "周二至周五上午开馆后人流较少；切记周一上午闭馆至14:00",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.016,
+          "lng": 117.68117
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q47088811",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -404,7 +415,18 @@
       "intro_long_en": "Built in 1902 as Tianjin's Italian concession, this pedestrian district preserves Mediterranean villas, Marco Polo Square, and Liang Qichao's former residence just a 10–15 minute walk from Tianjin Railway Station.",
       "visit_minutes": 90,
       "best_time_zh": "下午 16:00 至傍晚亮灯，步行衔接天津站与海河沿岸",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 39.133454,
+          "lng": 117.19237
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q10940213",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -558,6 +580,60 @@
       }
     },
     {
+      "id": "pl_tj_tianjin_binhai_airport_tax_refund",
+      "city": "tianjin",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "天津滨海国际机场离境退税口岸服务",
+      "name_en": "Tianjin Binhai International Airport Departure Tax Refund Desk",
+      "aliases_zh": [
+        "天津滨海机场离境退税",
+        "滨海机场海关退税验核"
+      ],
+      "aliases_en": [
+        "TSN Departure Tax Refund",
+        "Tianjin Airport Tax Refund Verification"
+      ],
+      "address_zh": "天津市东丽区天津滨海国际机场出境口岸海关及退税代理区",
+      "address_en": "Customs Verification & Tax Refund Counter, International Departures, Tianjin Binhai International Airport, Dongli District, Tianjin",
+      "address_source": null,
+      "district_zh": "东丽区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://tianjin.chinatax.gov.cn/11258000000/0200/020001/20250714095508615.shtml",
+        "https://www.tjftz.gov.cn/contents/7152/380859.html",
+        "https://www.tjftz.gov.cn/contents/6302/374205.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "办理退税请随身携带未启封退税物品、退税申请单、增值税发票及本人有效出入境证件。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "天津空港离境退税口岸，支持京津“即买即退”跨城互认核验",
+      "intro_short_en": "Tianjin airport departure tax-refund port supporting Beijing-Tianjin instant refund.",
+      "intro_long_zh": "境外旅客在京津离境退税商店购物后，可于天津滨海国际机场国际出境口岸办理海关验核与代理退税；京津已实现“即买即退”互联互认，1万元以下退税申请单实行随机抽检与无纸化办理，建议提前预留值机与验核时间。",
+      "intro_long_en": "International travelers departing via Tianjin Binhai International Airport can complete customs verification and VAT refunds here. Beijing and Tianjin offer mutual recognition for in-store instant refunds, and claims under RMB 10,000 use paperless processing with random inspection.",
+      "services_zh": "离境退税海关验核、京津“即买即退”跨城互认核销及1万元以下小额随机抽检无纸化办理",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_tianjin_binhai_airport_tax_refund); 天津市税务局及天津港保税区管委会官方通告核实京津即买即退互认与1万元以下随机抽检无纸化政策"
+      }
+    },
+    {
       "id": "pl_tj_tianjin_eye",
       "city": "tianjin",
       "category": "attraction",
@@ -637,6 +713,169 @@
       }
     },
     {
+      "id": "pl_tj_tianjin_florentia_village",
+      "city": "tianjin",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "京津佛罗伦萨小镇名品奥特莱斯",
+      "name_en": "Florentia Village Jingjin Outlets",
+      "aliases_zh": [
+        "天津佛罗伦萨小镇",
+        "武清佛罗伦萨小镇"
+      ],
+      "aliases_en": [
+        "Tianjin Florentia Village",
+        "Jingjin Designer Outlets"
+      ],
+      "address_zh": "天津市武清区京津城际铁路武清站正对面",
+      "address_en": "Opposite Wuqing Station (Beijing-Tianjin Intercity Rail), Wuqing District, Tianjin",
+      "address_source": null,
+      "district_zh": "武清区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.florentiavillage.com/jingjin/services"
+        ]
+      },
+      "official_url": "https://www.florentiavillage.com/jingjin",
+      "sources": [
+        "https://www.florentiavillage.com/jingjin",
+        "https://www.florentiavillage.com/jingjin/services",
+        "https://tianjin.chinatax.gov.cn/11200000000/0100/010003/20250530175007956.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "客服中心同时提供轮椅、雨伞租借及行李寄存服务。",
+      "subcategory": "outlet",
+      "hours_zh": "周一至周五 10:00-21:00；周末及法定节假日 09:00-21:00",
+      "hours_source": null,
+      "intro_short_zh": "京津城际武清站对面名品奥莱，支持“即买即退”与行李寄存",
+      "intro_short_en": "Italian-style designer outlet opposite Wuqing HSR Station with instant tax refund.",
+      "intro_long_zh": "位于天津武清站正对面的意式风情名品奥特莱斯，乘京津城际高铁往返便捷。1号门客服中心提供行李寄存及境外旅客离境退税“即买即退”服务（同日累计满200元起，至高享9%退税额，具体适用门店以现场公示为准）。",
+      "intro_long_en": "An Italian-style designer outlet directly across from Wuqing Intercity Railway Station. Gate 1 Customer Service offers luggage storage and in-store instant VAT refunds (minimum RMB 200 same-day spend with passport and foreign credit card pre-authorization; participating stores vary).",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_tianjin_florentia_village); 佛罗伦萨小镇官网及天津税务局通告核实营业时间、1号门客服中心即买即退与行李寄存服务"
+      }
+    },
+    {
+      "id": "pl_tj_tianjin_guangdong_guild_hall",
+      "city": "tianjin",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "天津广东会馆（天津戏剧博物馆）",
+      "name_en": "Tianjin Guangdong Guild Hall (Tianjin Drama Museum)",
+      "aliases_zh": [
+        "广东会馆",
+        "天津戏剧博物馆"
+      ],
+      "aliases_en": [
+        "Guangdong Guild Hall",
+        "Tianjin Museum of Theatre"
+      ],
+      "address_zh": "天津市南开区老城厢鼓楼南街尽头",
+      "address_en": "South end of Gulou South Street, Old Town, Nankai District, Tianjin",
+      "address_source": null,
+      "district_zh": "南开区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.tj.gov.cn/sy/tjxw/202606/t20260620_7320965.html",
+        "https://www.chinanews.com.cn/cul/2025/12-18/10535946.shtml",
+        "https://www.news.cn/photo/20241103/410ee0fe0b0046d09dbeb48dcb048618/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "沉浸式互动演出场次多安排在周末或晚间，行前宜核实当期排期。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "1907年清代古戏楼与戏剧博物馆，主打百年声学戏台与沉浸戏曲",
+      "intro_short_en": "1907 Qing guild hall and drama museum hosting opera and immersive stage shows.",
+      "intro_long_zh": "始建于1907年的岭南与北方合院融合建筑，是天津现存规模最大、保存最完好的清代会馆及天津戏剧博物馆所在地。馆内百年古戏楼以精巧砖木雕刻和无扩音传声声学设计闻名，近年来推出京剧体验与沉浸式互动戏剧，活化传统戏台体验。",
+      "intro_long_en": "Built in 1907, Tianjin's largest and best-preserved Qing-era guild hall now houses the Tianjin Drama Museum. Blending Lingnan masonry with northern courtyard design, its historic theatre stage is celebrated for natural acoustics and hosts Peking Opera experiences and immersive drama shows.",
+      "booking": "recommended",
+      "booking_channel_zh": "博物馆参观与古戏楼沉浸式互动演艺请以馆方最新公告及售票为准",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_tianjin_guangdong_guild_hall); 天津政务网、中新网及新华网核实广东会馆历史定位、戏曲体验与沉浸式戏剧演出"
+      }
+    },
+    {
+      "id": "pl_tj_tianjin_mingliu_teahouse",
+      "city": "tianjin",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "天津名流茶馆（古文化街店）",
+      "name_en": "Tianjin Mingliu Teahouse (Ancient Culture Street)",
+      "aliases_zh": [
+        "名流茶馆",
+        "名流相声茶馆"
+      ],
+      "aliases_en": [
+        "Mingliu Crosstalk Teahouse"
+      ],
+      "address_zh": "天津市南开区古文化街内",
+      "address_en": "Inside Ancient Culture Street, Nankai District, Tianjin",
+      "address_source": null,
+      "district_zh": "南开区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/20251003/2e2290275038474e9fc4cf1daa455491/c.html",
+        "https://www.news.cn/local/20240605/b03c79d78f0a4afc8d1f5ea6533b128a/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "相声以中文与天津方言为主，非中文母语旅客可重在体验老茶馆民俗氛围与传统曲艺形态。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "1991年创立的老牌相声茶馆，逛古文化街听津味相声的经典之选",
+      "intro_short_en": "Classic 1991 crosstalk teahouse inside Ancient Culture Street for folk comedy.",
+      "intro_long_zh": "创立于1991年的天津代表性传统民俗相声茶馆，古文化街店位于5A级景区内，形成了“逛古文化街、喝茶嗑瓜子、听津味相声”的经典组合。演员身着长袍马褂，以醒木、折扇演绎传统逗哏捧哏节目，节假日人气旺盛。",
+      "intro_long_en": "Founded in 1991, Mingliu Teahouse is one of Tianjin's iconic traditional crosstalk (xiangsheng) venues. Its Ancient Culture Street branch pairs tea and sunflower seeds with live folk-comedy performances in a bustling local teahouse atmosphere (performed in Mandarin/Tianjin dialect).",
+      "booking": "recommended",
+      "booking_channel_zh": "演出场次及座位票务以茶馆现场售票处或官方公告为准",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S2 official_fact from Wave-2 20-city enrichment (draft pl_w2_tianjin_mingliu_teahouse); 新华网两篇实地报道核实名流茶馆1991年创立背景及古文化街店演出形态；原官网不支持有效HTTPS故留 null"
+      }
+    },
+    {
       "id": "pl_tj_tianjin_museum",
       "city": "tianjin",
       "category": "attraction",
@@ -712,6 +951,54 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_tianjin_riverside66",
+      "city": "tianjin",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "天津恒隆广场",
+      "name_en": "Riverside 66 Tianjin",
+      "aliases_zh": [
+        "和平路恒隆广场"
+      ],
+      "aliases_en": [
+        "Hang Lung Riverside 66"
+      ],
+      "address_zh": "天津市和平区兴安路166号",
+      "address_en": "166 Xing'an Road, Heping District, Tianjin",
+      "address_source": "official",
+      "district_zh": "和平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hanglung.com/zh-cn/properties/mainland-properties/tainjin/riverside-66",
+      "sources": [
+        "https://www.hanglung.com/zh-cn/properties/mainland-properties/tainjin/riverside-66",
+        "https://www.tjftz.gov.cn/contents/6302/374205.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "和平区海河畔大型现代商业地标，毗邻和平路商圈",
+      "intro_short_en": "Modern flagship shopping complex by the Haihe River in central Heping District.",
+      "intro_long_zh": "坐落于天津和平区兴安路166号的大型现代化购物中心，由恒隆地产运营，紧邻海河与和平路商业街。建筑线条极具现代感，汇集国际时尚服饰、潮流生活与多元餐饮，适合游览意风区或海河沿线后在市中心集中购物。",
+      "intro_long_en": "Operated by Hang Lung Properties at 166 Xing'an Road near the Haihe River and Heping Road, Riverside 66 is a sleek central Tianjin mall offering international fashion, lifestyle retail, and dining. Confirm individual store tax-free eligibility at the information desk.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_tianjin_riverside66); 恒隆地产官网核实兴安路166号官方门牌地址；营业时间及具体场内退税商户未在官网页面明示故留 null"
       }
     },
     {
@@ -795,6 +1082,114 @@
       }
     },
     {
+      "id": "pl_tj_tianjin_station_luggage_service",
+      "city": "tianjin",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "天津站铁路12306旅客服务与“轻装行”行李服务",
+      "name_en": "Tianjin Railway Station 12306 Passenger & Luggage Services",
+      "aliases_zh": [
+        "天津站12306服务台",
+        "天津站轻装行行李服务"
+      ],
+      "aliases_en": [
+        "Tianjin Station 12306 Service Desk",
+        "Tianjin Station Luggage Handling"
+      ],
+      "address_zh": "天津市河北区天津站候车大厅12306服务台及站内服务柜",
+      "address_en": "12306 Service Desk & Station Service Lockers, Tianjin Railway Station, Hebei District, Tianjin",
+      "address_source": null,
+      "district_zh": "河北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.12306.cn/index/view/station/hand.html",
+      "sources": [
+        "https://www.12306.cn/index/view/station/hand.html",
+        "https://www.news.cn/20250628/4f5eec7ba9a740e9a173c9f559ea1303/c.html",
+        "https://www.news.cn/politics/20260121/f14940998c114eb1853842bdcf4e6d36/c.html",
+        "https://www.chinanews.com.cn/sh/2026/01-19/10554313.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "“轻装行”行李需符合动车组单件长宽高之和不超过130厘米、普通旅客每人限重20千克等国铁规程。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "天津站12306综合服务台及铁路“轻装行”同城行李搬运服务",
+      "intro_short_en": "Tianjin Station 12306 passenger desk and official door-to-station luggage handling.",
+      "intro_long_zh": "天津站内设铁路12306客户服务台，为抵离及中转旅客提供车次问询、重点旅客预约协助及遗失物品查找；已购票旅客亦可通过铁路12306官方渠道预约同城35公里内“轻装行”行李门到站/站到门搬运与站内行李服务柜存取。",
+      "intro_long_en": "Tianjin Railway Station provides a 12306 Customer Service Desk for passenger inquiries, accessibility assistance, and lost-and-found support. Ticketed passengers can also book China Railway's official door-to-station or station-to-door luggage transport (within 35 km) via the 12306 app.",
+      "services_zh": "铁路12306服务台问询、重点旅客预约帮扶及12306同城“轻装行”行李搬运寄存",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_tianjin_station_luggage_service); 12306官网、新华网及中新网核实12306服务台功能与铁路轻装行行李搬运服务规则"
+      }
+    },
+    {
+      "id": "pl_tj_tianjin_tmu_general_hospital",
+      "city": "tianjin",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "天津医科大学总医院（急诊与国际诊疗中心导引）",
+      "name_en": "Tianjin Medical University General Hospital (Emergency & International Clinic Navigation)",
+      "aliases_zh": [
+        "天津总医院",
+        "天医总医院国际诊疗中心"
+      ],
+      "aliases_en": [
+        "TMU General Hospital",
+        "Tianjin General Hospital"
+      ],
+      "address_zh": "天津市和平区鞍山道154号",
+      "address_en": "154 Anshan Road, Heping District, Tianjin",
+      "address_source": "official",
+      "district_zh": "和平区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.tjmugh.com.cn/jyzn/gjzlzx/index.shtml",
+      "sources": [
+        "https://www.tjmugh.com.cn/yygk/index.shtml",
+        "https://www.tjmugh.com.cn/jyzn/gjzlzx/index.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "非诊疗导引条目：紧急医疗情况请直接拨打 120，挂号流程与门诊排班请以医院官网最新公告为准。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "和平区三级甲等综合医院院址、国际诊疗中心入口与120急救导引",
+      "intro_short_en": "Grade-3A public hospital in Heping District with international clinic portal & 120 info.",
+      "intro_long_zh": "始建于1946年的大型综合性三级甲等公立医院，位于和平区鞍山道154号，院内设有急诊医学科与国际诊疗中心。本条目仅提供公开地址导航、医院官网就医与预约入口（总机咨询96580）及紧急情况拨打120的实用指引，请随身携带有效护照登记。",
+      "intro_long_en": "A major Grade-3A public general hospital founded in 1946 at 154 Anshan Road, Heping District, featuring an Emergency Department and an International Medical Center. Navigation and public access info only: consult the hospital portal, call 96580 for general registration inquiries, or dial 120 in medical emergencies. Bring your passport.",
+      "services_zh": "三级甲等综合医院院址导引、国际诊疗中心官方挂号入口与120急救电话提示",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_tianjin_tmu_general_hospital); 天津医科大学总医院官网核实三甲资质、鞍山道154号地址、国际诊疗中心入口及96580电话，严格遵守非诊疗红线"
+      }
+    },
+    {
       "id": "pl_tj_tianjin_west_station",
       "city": "tianjin",
       "category": "hub",
@@ -867,6 +1262,55 @@
         "reviewer": "kb-ingest-batch1",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tj_tianjin_yangliuqing_studio",
+      "city": "tianjin",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "天津杨柳青画社（杨柳青木版年画博物馆）",
+      "name_en": "Tianjin Yangliuqing Painting Studio & Woodblock Print Museum",
+      "aliases_zh": [
+        "杨柳青画社",
+        "天津杨柳青木版年画博物馆"
+      ],
+      "aliases_en": [
+        "Yangliuqing New Year Painting Studio"
+      ],
+      "address_zh": "天津市河西区佟楼三合里111号",
+      "address_en": "111 Tonglou Sanheli, Hexi District, Tianjin",
+      "address_source": "official",
+      "district_zh": "河西区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.tjcbcm.com/index.php/index/index/about/cid/218.html",
+      "sources": [
+        "https://www.tjcbcm.com/index.php/index/index/about/cid/218.html",
+        "https://www.tj.gov.cn/sq/yztj/jqjs/202005/t20200520_2467991.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "1958年创立的官方非遗画社，选购正宗杨柳青木版年画与水印画册",
+      "intro_short_en": "Historic 1958 official studio preserving and selling Yangliuqing woodblock prints.",
+      "intro_long_zh": "成立于1958年、隶属天津出版传媒集团的中华老字号与国家级非遗保护单位，位于河西区佟楼三合里111号。集杨柳青木版年画博物馆宣教、传统木版水印技艺与艺术画册出版于一体，适合在市区选购正宗年画与文创伴手礼。",
+      "intro_long_en": "Established in 1958 under Tianjin Publishing & Media Group at 111 Tonglou Sanheli, Hexi District, this official heritage studio safeguards Yangliuqing woodblock New Year prints and water-based woodblock printing, offering authentic prints, art books, and museum displays.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_tianjin_yangliuqing_studio); 天津出版传媒集团官网核实杨柳青画社1958年建社历史及河西区佟楼三合里111号地址"
       }
     },
     {

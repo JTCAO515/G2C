@@ -58,7 +58,18 @@
       "intro_long_en": "Set deep in Tingri County's Qomolangma National Nature Reserve, the official Everest viewing zone near Rongbuk allows road-assisted visitors to stand face-to-face with the north face of Mount Everest at ~5,200 m. All tourist vehicles transfer to electric park shuttles to protect the fragile alpine environment. Official scenic inquiry/emergency hotline: +86 892 826 3013.",
       "visit_minutes": 300,
       "best_time_zh": "4-5月与9-10月旱季云雾最少、见到珠峰全貌与日照金山的概率最高；7-8月雨季多云雾，冬季夜间极寒。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.181111,
+          "lng": 86.803056
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3457459",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -426,7 +437,18 @@
       "intro_long_en": "Standing near the foot of the Rongbuk Glacier at over 5,100 meters, this Nyingma monastery is famed both for its spiritual heritage and as the classic foreground frame for Mount Everest's sheer northern pyramid.",
       "visit_minutes": 60,
       "best_time_zh": "4-5月与9-10月清晨或日落前，避开正午上升云团遮挡峰顶。",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 28.195214,
+          "lng": 86.827904
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q785488",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

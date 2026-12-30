@@ -52,7 +52,18 @@
       "duration_minutes": 90,
       "language_support": null,
       "price_cny": 40,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.80151,
+          "lng": 114.32826
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11065733",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -189,7 +200,18 @@
       "intro_long_en": "Anchoring the northern end of Songdu Imperial Street above the buried foundations of Song and Jin imperial palaces, Dragon Pavilion Park leads visitors along an imperial causeway flanked by Pan and Yang lakes up a dramatic blue-brick terrace to the stately Dragon Pavilion hall. In October and November, it blossoms into the vibrant main venue of China's famed Kaifeng Chrysanthemum Festival.",
       "visit_minutes": 90,
       "best_time_zh": "10月中旬至11月中旬菊花文化节花期最盛；平日建议上午游览以避开正午暴晒",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.8095,
+          "lng": 114.347
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5305247",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -319,7 +341,18 @@
       "intro_long_en": "Erected in 1049 during the Northern Song Dynasty, the 55.88-meter, 13-story octagonal Youguo Temple Pagoda earns its 'Iron Pagoda' nickname from its rust-brown glazed bricks molded to imitate timber brackets and carved with flying apsaras, dragons, and Buddhist motifs. Having withstood nearly 1,000 years of Yellow River floods, wars, and earthquakes, it is Kaifeng's undisputed architectural jewel.",
       "visit_minutes": 75,
       "best_time_zh": "下午 15:30-17:30 阳光斜照褐釉琉璃砖质感最立体，亦可留至黄昏赏塔影湖光",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.816667,
+          "lng": 114.364889
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1561904",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -383,7 +416,18 @@
       "intro_long_en": "Situated beside Zhongyi Lake on Zhengkai Avenue in Kaifeng's new west district, the spacious modern Kaifeng Museum chronicles the city's saga as an eight-dynasty capital. Highlights span Northern Song ceramics, calligraphy, Zhuxianzhen woodblock prints, and immersive archaeological exhibits explaining Kaifeng's extraordinary 'city stacked upon city' strata buried beneath centuries of Yellow River silt.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周五上午入馆，适合作为乘高铁抵离「开封北站」或「宋城路站」前后的顺路室内大馆",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.8046,
+          "lng": 114.2479
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q48886562",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -524,7 +568,18 @@
       "intro_long_en": "Standing on the north shore of East Baogong Lake, Kaifeng Prefecture reconstructs the monumental black-tiled, crimson-walled headquarters where legendary Northern Song statesmen—including righteous Judge Bao Zheng, Ouyang Xiu, and Su Shi—governed the imperial capital. Daily performances of the morning court-opening ceremony, Justice Bao trials, holographic theater, and seasonal evening shows bring Song civic life vividly alive.",
       "visit_minutes": 150,
       "best_time_zh": "上午 08:45 前抵达府门广场观看极具气势的「开衙迎宾」仪式，再顺游府内殿堂与清心楼",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.789892,
+          "lng": 114.34717
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11065738",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

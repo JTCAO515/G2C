@@ -46,9 +46,9 @@ APP_KEYS = ('id', 'city', 'category', 'kind', 'tier', 'rank', 'name_zh', 'name_e
 # copy until the App supports those categories and their practical fields.
 APP_CATEGORIES = ('attraction', 'food', 'shopping', 'hotel', 'hub')
 
-# Server-only Batch-5 Top-20 enrichment shopping entries in App-bundled flagship cities kept out of
+# Server-only Batch-5 & Batch-6 (Wave-2) enrichment shopping entries in App-bundled flagship cities kept out of
 # LioPlaces.v1.json so the frozen 694-entry App bundle, 6 i18n sidecars, and web snapshot stay 0-diff
-# (experience/service are already excluded by APP_CATEGORIES, and hongkong/macau by APP_BUNDLED_CITIES).
+# (experience/service are already excluded by APP_CATEGORIES, and non-flagship cities by APP_BUNDLED_CITIES).
 APP_EXCLUDED_IDS = frozenset((
     'pl_bj_beijing_beijing_gifts_fun',
     'pl_bj_beijing_wangfujing_pek',
@@ -59,6 +59,12 @@ APP_EXCLUDED_IDS = frozenset((
     'pl_cq_chongqing_department_store',
     'pl_cq_chongqing_florentia',
     'pl_cq_chongqing_north_paradise_walk',
+    'pl_dl_dali_aegean_mall',
+    'pl_dl_dali_heqing_silver_town',
+    'pl_dl_dali_xiaguan_tuocha_museum',
+    'pl_fs_foshan_florentia_village',
+    'pl_fs_foshan_folk_art_society',
+    'pl_fs_foshan_wangfujing_ziweigang',
     'pl_gz_guangzhou_grandbuy_beijing_road',
     'pl_gz_guangzhou_wanguo_outlets',
     'pl_hz_hangzhou_hgh_t4_duty_free',
@@ -77,6 +83,12 @@ APP_EXCLUDED_IDS = frozenset((
     'pl_sy_sanya_summer',
     'pl_sz_shenzhen_downtown_duty_free',
     'pl_sz_shenzhen_sun_plaza',
+    'pl_tj_tianjin_florentia_village',
+    'pl_tj_tianjin_riverside66',
+    'pl_tj_tianjin_yangliuqing_studio',
+    'pl_wh_wuhan_heartland_66',
+    'pl_wh_wuhan_wushang_dream_plaza',
+    'pl_wh_wuhan_wushang_mall',
     'pl_xa_xian_mixc',
     'pl_xa_xian_qujiang_creative_valley',
     'pl_zjj_zhangjiajie_brocade',

@@ -54,7 +54,18 @@
       "intro_long_en": "Located roughly 1.1 km north of Qufu's Ming-era city wall, Konglin is an expansive wooded sanctuary holding Confucius' grave alongside over 100,000 burials of his descendants across more than 2,000 years. Shaded by ancient cypresses and lined with stone animal statues, archways, and commemorative stelae, it offers a tranquil contrast to the busy downtown courtyards.",
       "visit_minutes": 90,
       "best_time_zh": "下午游览光线透过林荫极佳；夏季建议做好防蚊与补水",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 35.618611,
+          "lng": 116.986389
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q619258",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -188,7 +199,18 @@
       "intro_long_en": "First established in 478 BC by the Duke of Lu to honor Confucius, this monumental complex spans nine courtyards and more than 100 historic buildings. Highlights include the Apricot Pavilion, thirteen imperial stele pavilions, centuries-old cypresses, and the Great Hall of Perfection (Dacheng Hall) framed by ten deeply carved stone dragon pillars.",
       "visit_minutes": 120,
       "best_time_zh": "建议清晨08:00开门后首批入园以避开旅行团；春秋两季气候最宜步行",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 35.5967,
+          "lng": 116.984
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q339822",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -376,7 +398,18 @@
       "intro_long_en": "Set beside Shengshui Lake roughly 30 km southeast of downtown Qufu at the legendary birthplace of Confucius, Nishan Sacred Land hosts the annual Nishan Forum on World Civilizations. Visitors explore the soaring Grand Hall (Daxuetang), stand beneath the 72-meter statue of Confucius, practice brush-copying Analects excerpts, and watch the indoor ritual-music production 'Golden Sound and Jade Resonance'.",
       "visit_minutes": 240,
       "best_time_zh": "建议午后14:00左右入园，兼顾大学堂参观、礼乐演出及傍晚湖畔夜秀",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 35.503025,
+          "lng": 117.217361
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q6922406",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

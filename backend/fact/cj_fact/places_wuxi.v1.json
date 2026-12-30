@@ -128,7 +128,18 @@
       "intro_long_en": "Merging Xihui Park with historic Huishan quarter, this 5A complex preserves 108 Tang-to-Qing ancestral halls alongside 5th-century Huishan Temple, 'Second Spring Under Heaven,' and Ming-era Jichang Garden—whose borrowed-scenery design inspired Beijing's Summer Palace. Stroll the canal-side lanes free, then buy the 70 CNY combined ticket for Jichang Garden and the heritage core. Direct via Metro Line 4.",
       "visit_minutes": 180,
       "best_time_zh": "11月下旬至12月初赏寄畅园红枫与惠山寺古银杏；平日上午入园清幽出片",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.582032,
+          "lng": 120.268216
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11073375",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -198,7 +209,18 @@
           "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/wuxhr/documents/en_us/home/WUXHRFactSheet.pdf"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.578019,
+          "lng": 120.298506
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2595525",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -332,7 +354,18 @@
       "intro_long_en": "Set on Mashan Peninsula overlooking Lake Tai, this vast 5A Buddhist complex showcases three marvels: the Nine Dragons Bathing Shakyamuni musical fountain, the 88-meter, 725-ton bronze Lingshan Grand Buddha, and the palatial Brahma Palace with soaring dome ceilings and fine wood, jade, and stone carvings. About 50–60 min from downtown with no metro; pair it with nearby Nianhuawan Zen Town for a full day.",
       "visit_minutes": 240,
       "best_time_zh": "上午09:00前抵达先看九龙灌浴固定场次，再登大佛与逛梵宫，午后转场拈花湾",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.431944,
+          "lng": 120.091389
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q2520201",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -467,7 +500,18 @@
       "intro_long_en": "Founded in 1912 by industrialists Rong Zongjing and Rong Desheng at the foot of Longshan Hill overlooking Lake Tai, Wuxi Plum Garden ranks among Jiangnan's top three plum-blossom parks. Explore thousands of winter-spring plum trees, historic Rong villas (Jixue Hall, Tianxin Pavilion), and sculpted rockeries. Directly served by Metro Line 2's western terminus (Meiyuan Kaiyuan Temple), making independent visits effortless.",
       "visit_minutes": 150,
       "best_time_zh": "12月下旬至1月赏蜡梅暗香、2月中旬至3月中旬盛梅花期最美，晴日上午光影清透",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.553127,
+          "lng": 120.216816
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7757538",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -602,7 +646,18 @@
       "intro_long_en": "Celebrated as an open-air museum on a UNESCO-inscribed section of the Grand Canal, the Qingming Bridge district preserves Ming-era arched stonework, ancient kiln heritage, and canal-side white-walled homes. Bustling Nanchang Street lines the west bank with teahouses and boutiques, while quieter Nanxiatang across the water rewards slower wandering. Free 24/7—arrive at twilight as red lanterns reflect across passing canal boats.",
       "visit_minutes": 150,
       "best_time_zh": "17:30-21:00蓝调时刻至夜景亮灯最佳；建议从南禅寺一路步行至清名桥再折返南下塘",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.566011,
+          "lng": 120.30862
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15935314",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -709,6 +764,170 @@
       }
     },
     {
+      "id": "pl_wx_wuxi_airport_tax_refund",
+      "city": "wuxi",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "无锡硕放机场离境退税与旅客服务点",
+      "name_en": "Wuxi Shuofang Airport Departure Tax Refund & Passenger Services",
+      "aliases_zh": [
+        "苏南硕放机场离境退税窗口",
+        "硕放机场580问询与行李服务"
+      ],
+      "aliases_en": [
+        "WUX Airport Departure Tax Refund Counter"
+      ],
+      "address_zh": "江苏省无锡市新吴区无锡硕放机场T1候机楼国际出发隔离厅（离境退税代办点）及国内候机楼大厅",
+      "address_en": "T1 Int'l Departure Airside (Tax Refund) & Domestic Terminal, Wuxi Shuofang Airport",
+      "address_source": null,
+      "district_zh": "新吴区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jiangsu.chinatax.gov.cn/art/2026/4/22/art_8504_1730320.html",
+          "https://en.wuxi.gov.cn/2020-04/16/c_404688.htm"
+        ]
+      },
+      "official_url": "https://en.wuxi.gov.cn/2020-04/16/c_404688.htm",
+      "sources": [
+        "https://jiangsu.chinatax.gov.cn/art/2026/4/22/art_8504_1730320.html",
+        "https://jiangsu.chinatax.gov.cn/art/2025/11/28/art_8265_1672584.html",
+        "https://en.wuxi.gov.cn/2020-04/16/c_404688.htm",
+        "https://jsnews.jschina.com.cn/sz/a/201709/t20170928_1083398.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与机场交通枢纽条目区分，聚焦T1国际出发离境退税口岸及行李问询；机场地铁硕放机场站另设无锡地铁“幸福寄存”服务点。",
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "硕放机场T1国际出发离境退税代办点及行李问询服务",
+      "intro_short_en": "Departure tax-refund counter in T1 Int'l Departures plus airport baggage inquiries.",
+      "intro_long_zh": "无锡硕放机场为江苏两大航空离境退税口岸之一，离境退税代办点位于T1候机楼国际出发隔离厅内，并提供中英文离境退税宣传指引，支持无锡“封装打码”退税商品免拆封核验。机场另设“580”问询台、24小时客服热线0510-96889788及行李查询热线0510-85323007。",
+      "intro_long_en": "One of Jiangsu's two designated aviation tax-refund ports, Wuxi Shuofang Airport hosts its tax-refund agency counter inside T1 International Departures with bilingual policy leaflets and supports un-opened customs verification for sealed-bag items. Airport customer service operates via +86-510-96889788 and baggage inquiries via +86-510-85323007.",
+      "services_zh": "T1国际出发离境退税代办、封装打码核验、580问询台及行李查询（0510-85323007）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuxi_airport_tax_refund); 江苏省税务局、无锡市政府英文网与中国江苏网核实T1国际出发退税点、中英文宣传资料及客服/行李热线"
+      }
+    },
+    {
+      "id": "pl_wx_wuxi_cctv_studios",
+      "city": "wuxi",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "中央电视台无锡影视基地（三国城·水浒城）",
+      "name_en": "CCTV Wuxi Film and TV Base (Three Kingdoms & Water Margin City)",
+      "aliases_zh": [
+        "无锡三国水浒景区",
+        "三国城水浒城",
+        "无锡影视城"
+      ],
+      "aliases_en": [
+        "Three Kingdoms and Water Margin Theme Park",
+        "CCTV Wuxi Studios"
+      ],
+      "address_zh": "江苏省无锡市滨湖区山水西路128号",
+      "address_en": "128 Shanshui West Road, Binhu District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "滨湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34855&curId=10",
+        "https://en.wuxi.gov.cn/2025-10/14/c_1131669.htm",
+        "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+        "https://jsnews.jschina.com.cn/wx/a/202302/t20230222_3167736.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "150元参考票价与08:00-18:30开放时间来源于无锡市政府英文网2025年10月公示页面，具体分城票与联票价格请以现场公告为准。",
+      "subcategory": "show",
+      "hours_zh": "08:00-18:30（参考无锡市政府英文网公示，淡旺季以景区当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "国家5A级影视实景演艺景区，日演20余场马战特技秀",
+      "intro_short_en": "National 5A film studios on Taihu Lake staging 20+ daily historical stunt shows.",
+      "intro_long_zh": "始建于1987年的国家5A级旅游景区，依托太湖山水建有三国城、水浒城与唐城三大影视拍摄景区，占地约100公顷并毗邻200公顷太湖水域。园区每日上演20余场马战特技、历史歌舞与影视特效实景演艺，并可搭乘古战船泛舟太湖。",
+      "intro_long_en": "Established in 1987 and rated a National 5A attraction along Taihu Lake, CCTV Wuxi Film and Television Base spans 100 hectares across Three Kingdoms City, Water Margin City, and Tang City. Visitors can watch over 20 daily live horse-stunt, historical drama, and film-effects performances and board ancient-style boats on Taihu Lake.",
+      "booking": "recommended",
+      "booking_channel_zh": "景区官方售票窗口及官方线上渠道购票（三国水浒联票参考150元）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": 150,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuxi_cctv_studios); 文旅部5A名录、无锡市政府英文网与中国江苏网核实山水西路128号、开放时间、150元参考票价及日演20余场实景秀"
+      }
+    },
+    {
+      "id": "pl_wx_wuxi_center66",
+      "city": "wuxi",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "无锡恒隆广场",
+      "name_en": "Center 66 Wuxi",
+      "aliases_zh": [
+        "恒隆广场无锡"
+      ],
+      "aliases_en": [
+        "Center 66",
+        "Hang Lung Center 66 Wuxi"
+      ],
+      "address_zh": "江苏省无锡市梁溪区人民中路139号",
+      "address_en": "139 Renminzhong Road, Liangxi District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "梁溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hanglung.com/zh-cn/properties/mainland-properties/wuxi/center-66",
+      "sources": [
+        "https://en.wuxi.gov.cn/2025-10/16/c_1132643.htm",
+        "https://www.hanglung.com/zh-cn/properties/mainland-properties/wuxi/center-66"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "shopping_mall",
+      "hours_zh": "10:00-22:00",
+      "hours_source": null,
+      "intro_short_zh": "无锡市中心高端国际名品购物地标，融合明代戏台古建",
+      "intro_short_en": "Downtown Wuxi luxury mall with 200+ international brands and a restored Ming stage.",
+      "intro_long_zh": "无锡恒隆广场位于梁溪区人民中路139号市中心核心商圈，汇聚逾200家高端零售店铺，包括路易威登、卡地亚、古驰、宝格丽、圣罗兰等国际品牌与众多无锡首店。项目同时原址复修保留了始建于约1369年的明代城隍庙古戏台，兼具现代时尚与历史底蕴。",
+      "intro_long_en": "Located at 139 Renminzhong Road in downtown Liangxi District, Center 66 Wuxi houses more than 200 upscale stores including Louis Vuitton, Cartier, Gucci, BVLGARI, and Saint Laurent alongside flagship debut boutiques. Its complex uniquely integrates a restored Ming-era Chenghuang Temple theatre stage dating back to around 1369.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuxi_center66); 无锡市政府英文网与恒隆地产官网核实人民中路139号地址、10:00-22:00营业时间及明代戏台古建特色"
+      }
+    },
+    {
       "id": "pl_wx_wuxi_east_station",
       "city": "wuxi",
       "category": "hub",
@@ -779,6 +998,113 @@
       }
     },
     {
+      "id": "pl_wx_wuxi_grand_orient",
+      "city": "wuxi",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "无锡大东方百货",
+      "name_en": "Wuxi Grand Orient Department Store",
+      "aliases_zh": [
+        "大东方百货",
+        "无锡商业大厦"
+      ],
+      "aliases_en": [
+        "Grand Orient Department Store"
+      ],
+      "address_zh": "江苏省无锡市梁溪区中山路343号",
+      "address_en": "343 Zhongshan Road, Liangxi District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "梁溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://jiangsu.chinatax.gov.cn/art/2025/4/15/art_8267_498936.html",
+          "https://jiangsu.chinatax.gov.cn/art/2025/11/28/art_8265_1672584.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://en.wuxi.gov.cn/2025-10/16/c_1132641.htm",
+        "https://jiangsu.chinatax.gov.cn/art/2025/4/15/art_8267_498936.html",
+        "https://jiangsu.chinatax.gov.cn/art/2025/11/28/art_8265_1672584.html",
+        "https://www.xhby.net/content/s67f7b9b9e4b0d105dab7e796.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "依据江苏省税务局信息，一个密封袋对应一份离境退税单，单价超过2万元的商品不纳入封装袋。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": "周一至周五 10:00-21:30，周六至周日 10:00-22:00",
+      "hours_source": null,
+      "intro_short_zh": "无锡老牌龙头百货，试点离境退税即买即退与封装打码",
+      "intro_short_en": "Landmark Wuxi department store offering instant tax refunds and sealed-bag clearance.",
+      "intro_long_zh": "无锡大东方百货位于梁溪区中山路343号核心商圈，深耕精品百货逾30年。商场不仅是无锡首批离境退税及“即买即退”试点商店，还推行“封装打码”便利措施——境外旅客现场办理退税并封装后，离境时在无锡硕放机场等长三角口岸可享免拆封核验。",
+      "intro_long_en": "Standing at 343 Zhongshan Road for over 30 years, Grand Orient is Wuxi's flagship heritage department store. Beyond supporting departure tax refunds and instant refund-upon-purchase, it participates in Wuxi's sealed-bag barcode pilot, enabling faster un-opened customs verification at Wuxi Shuofang Airport and other Yangtze River Delta ports.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuxi_grand_orient); 无锡市政府英文网核实中山路343号与营业时间，江苏省税务局核实即买即退与封装打码政策"
+      }
+    },
+    {
+      "id": "pl_wx_wuxi_grand_theatre",
+      "city": "wuxi",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "无锡大剧院",
+      "name_en": "Wuxi Grand Theatre",
+      "aliases_zh": [
+        "无锡保利大剧院"
+      ],
+      "aliases_en": [
+        "Wuxi Grand Theater"
+      ],
+      "address_zh": "江苏省无锡市经开区大剧院路1号",
+      "address_en": "1 Dajuyuan Road, Wuxi Economic Development District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "经开区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.polytheatre.com/",
+      "sources": [
+        "https://en.wuxi.gov.cn/2025-10/14/c_1131997.htm",
+        "https://www.polytheatre.com/"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "毗邻无锡万象城（金石路88号），可串联傍晚蠡湖散步、餐饮与夜间观演。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "蠡湖南岸“八翼蝴蝶”造型地标剧院，常演交响歌剧",
+      "intro_short_en": "Iconic lakeside butterfly-wing theatre hosting opera, symphony, and dance.",
+      "intro_long_zh": "无锡大剧院坐落于蠡湖南岸大剧院路1号，总建筑面积约7.8万平方米，八片舒展屋翼如临湖展翅的蝴蝶，夜景灯光璀璨。歌剧厅声学反声板融入京剧脸谱意象，配备专业灯光与数字音响系统，由保利剧院院线运营，常年上演国内外歌剧、舞剧、交响乐与话剧。",
+      "intro_long_en": "Positioned on the south bank of Lihu Lake at 1 Dajuyuan Road, Wuxi Grand Theatre spans 78,000 square meters beneath eight soaring roof wings resembling a butterfly. Operated within the Poly Theatre network, its opera hall combines Peking Opera mask acoustic panels with international sound and lighting for opera, symphony, dance, and drama.",
+      "booking": "recommended",
+      "booking_channel_zh": "保利票务官方渠道及无锡大剧院官方公众号按演出场次购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuxi_grand_theatre); 无锡市政府英文网核实大剧院路1号地址、7.8万㎡建筑特色及演出功能，保利官网核实院线背景"
+      }
+    },
+    {
       "id": "pl_wx_wuxi_museum",
       "city": "wuxi",
       "category": "attraction",
@@ -838,13 +1164,74 @@
       "intro_long_en": "Anchoring Taihu Square beside the Grand Canal, Wuxi Museum displays nearly 40,000 artifacts across 15 permanent galleries—highlighting classical calligraphy and painting, Yixing zisha clay teapots, Huishan clay figurines, and industrial heritage. Admission is completely FREE with walk-in entry (no advance booking needed for individuals; closed Mondays except public holidays). Free lockers available.",
       "visit_minutes": 120,
       "best_time_zh": "周二至周五上午或雨天避暑/避雨最佳，可与临近的君来洲际、南长街串联",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.5665,
+          "lng": 120.265
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q8039396",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_wuxi_peoples_hospital",
+      "city": "wuxi",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "无锡市人民医院",
+      "name_en": "Wuxi People's Hospital",
+      "aliases_zh": [
+        "南京医科大学附属无锡人民医院"
+      ],
+      "aliases_en": [
+        "The Affiliated Wuxi People's Hospital of Nanjing Medical University"
+      ],
+      "address_zh": "江苏省无锡市梁溪区清扬路299号",
+      "address_en": "299 Qingyang Road, Liangxi District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "梁溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://en.wuxi.gov.cn/2025-10/13/c_1131209.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "仅提供地址导航、官方公示门诊时间、总机电话与120急救提示，严禁用于医疗诊断或用药建议。",
+      "subcategory": "visitor_center",
+      "hours_zh": "08:00-11:45、13:00-17:15（门诊参考，急诊与节假日安排以院方公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "无锡中心城区公立三级甲等综合医院就诊导航",
+      "intro_short_en": "Navigation reference for a Grade-3A public general hospital in central Wuxi.",
+      "intro_long_zh": "无锡市人民医院为公立三级甲等综合医院，位于梁溪区清扬路299号。无锡市政府英文门户公示参考门诊时间为08:00-11:45及13:00-17:15，总机咨询电话0510-82700775/82700778。外籍旅客可携有效护照至门诊服务中心办理实名建档挂号，急危重症请拨打120。",
+      "intro_long_en": "Wuxi People's Hospital is a public Grade-3A general hospital at 299 Qingyang Road in Liangxi District. Wuxi's official portal lists outpatient hours as 08:00–11:45 and 13:00–17:15 with general switchboard lines +86-510-82700775 / 82700778. Bring a valid passport for registration help, and dial 120 for emergencies.",
+      "services_zh": "公立三级甲等综合医院导航、门诊挂号指引、总机0510-82700775/82700778及120急救提示",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuxi_peoples_hospital); 无锡市政府英文门户(en.wuxi.gov.cn)核实Grade III Level A、清扬路299号、门诊时段及总机电话；严格非诊疗"
       }
     },
     {
@@ -918,6 +1305,175 @@
       }
     },
     {
+      "id": "pl_wx_wuxi_station_metro_service",
+      "city": "wuxi",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "无锡站“太湖明珠”雷锋服务站与地铁重点枢纽“幸福寄存”",
+      "name_en": "Wuxi Station Service Desk & Metro Hub Luggage Storage",
+      "aliases_zh": [
+        "无锡火车站太湖明珠雷锋服务站",
+        "无锡地铁幸福寄存点"
+      ],
+      "aliases_en": [
+        "Wuxi Railway Station Taihu Pearl Service Desk",
+        "Wuxi Metro Happy Luggage Storage"
+      ],
+      "address_zh": "江苏省无锡市梁溪区无锡火车站候车厅及无锡地铁重点枢纽站客服中心",
+      "address_en": "Wuxi Railway Station & Major Wuxi Metro Hub Customer Centers, Wuxi, Jiangsu",
+      "address_source": null,
+      "district_zh": "梁溪区",
+      "nearest_metro": {
+        "station_zh": "无锡火车站",
+        "station_en": "Wuxi Railway Station",
+        "line": "Line 1 / Line 3",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://en.wuxi.gov.cn/2026-04/14/c_1131408.htm",
+      "sources": [
+        "https://en.wuxi.gov.cn/2026-04/14/c_1131408.htm",
+        "https://www.zgjssw.gov.cn/shixianchuanzhen/wuxi/202503/t20250305_8463043.shtml",
+        "https://economy.jschina.com.cn/rddt/202504/t20250407_3560510.shtml",
+        "https://jsnews.jschina.com.cn/wx/a/202010/t20201022_2651041.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "依据中国江苏网报道，地铁“幸福寄存”须于对应车站客服中心领取寄存牌，并在寄存当日车站运营结束前取回。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "无锡站官方旅客服务台与地铁5大枢纽站“幸福寄存”",
+      "intro_short_en": "Wuxi Railway Station passenger help desk plus same-day luggage storage at 5 Metro hubs.",
+      "intro_long_zh": "无锡火车站内设“太湖明珠”雷锋服务站，面向旅客提供常态化咨询、重点旅客帮扶与失物协寻，并可换乘地铁1号线与3号线。无锡地铁在无锡火车站等枢纽配备文化地图与常态化行李打包点，并在南禅寺站、无锡东站、硕放机场站、惠山古镇站、江阴高铁站5大重点站客服中心设有“幸福寄存”行李暂存服务。",
+      "intro_long_en": "Inside Wuxi Railway Station (connected to Metro Lines 1 and 3), the official Taihu Pearl Service Desk offers travel inquiries, lost-and-found assistance, and special-needs support. Wuxi Metro also provides luggage packing and cultural maps at Wuxi Railway Station and operates same-day 'Happy Storage' luggage desks at 5 key stations including Nanchan Temple, Wuxi East, Shuofang Airport, and Huishan Ancient Town.",
+      "services_zh": "无锡站雷锋服务台问询帮扶、地铁站行李打包及南禅寺/无锡东/硕放机场/惠山古镇站当日行李寄存",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuxi_station_metro_service); 无锡市政府英文网、中共江苏省委新闻网与中国江苏网核实无锡站雷锋服务站及无锡地铁5站幸福寄存与行李打包服务"
+      }
+    },
+    {
+      "id": "pl_wx_wuxi_sunac_resort",
+      "city": "wuxi",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "无锡融创乐园（无锡融创文旅城）",
+      "name_en": "Wuxi Sunac Land (Wuxi Sunac Resort)",
+      "aliases_zh": [
+        "无锡融创文旅城",
+        "融创乐园"
+      ],
+      "aliases_en": [
+        "Wuxi Sunac Resort"
+      ],
+      "address_zh": "江苏省无锡市滨湖区无锡融创文旅城",
+      "address_en": "Wuxi Sunac Resort, Binhu District, Wuxi, Jiangsu",
+      "address_source": null,
+      "district_zh": "滨湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://en.wuxi.gov.cn/2019-07/23/c_465266.htm",
+        "https://www.shobserver.cn/wx/detail.do?id=160548",
+        "https://jsnews.jschina.com.cn/jsyw/202609/t20260907_s6a9e601ce4b02a27aa5a43a8.shtml"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "所引官方来源未载明精确门牌与常年统一开放时间，请于出行前核查各子园区当日运营时间及票务。",
+      "subcategory": "interactive",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "汇聚游乐园、室内雪世界与海世界的大型文旅度假区",
+      "intro_short_en": "240-hectare leisure resort uniting Sunac Land, indoor Snow World, and Ocean Park.",
+      "intro_long_zh": "无锡融创文旅城坐落于滨湖区，占地约240公顷，汇集融创乐园、融创茂（内含水世界、雪世界、海世界）、太湖秀剧场、星级酒店群及滨湖酒吧街等八大业态。园区融合江南文化与大型现代游乐设备，适合全天候亲子与休闲娱乐。",
+      "intro_long_en": "Covering 240 hectares in Binhu District, Wuxi Sunac Resort brings together eight integrated zones including Sunac Land, indoor Water Park, Snow World, and Ocean Park inside Sunac Mall, Taihu Show Theatre, hotels, and lakeside dining—ideal for all-weather family thrills and leisure.",
+      "booking": "recommended",
+      "booking_channel_zh": "无锡融创文旅城官方小程序或现场售票处按子园区购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuxi_sunac_resort); 无锡市政府英文网、上观新闻与中国江苏网核实滨湖区位与八大文旅业态"
+      }
+    },
+    {
+      "id": "pl_wx_wuxi_yaohan",
+      "city": "wuxi",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "无锡八佰伴（中山路店）",
+      "name_en": "Wuxi Yaohan (Zhongshan Road Store)",
+      "aliases_zh": [
+        "无锡八佰伴",
+        "八佰伴中山路店"
+      ],
+      "aliases_en": [
+        "Yaohan Wuxi",
+        "Wuxi Yaohan Shopping Center"
+      ],
+      "address_zh": "江苏省无锡市梁溪区中山路168号",
+      "address_en": "168 Zhongshan Road, Liangxi District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "梁溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://jiangsu.chinatax.gov.cn/art/2025/4/15/art_8267_498936.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://en.wuxi.gov.cn/2025-10/16/c_1132640.htm",
+        "https://en.wuxi.gov.cn/2018-03/16/c_465255.htm",
+        "https://jiangsu.chinatax.gov.cn/art/2025/4/15/art_8267_498936.html",
+        "https://www.xhby.net/content/s67f7b9b9e4b0d105dab7e796.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "“即买即退”须出示有效护照并配合信用卡预授权，离境时仍需携带未拆封物品及单据于口岸海关验核。",
+      "subcategory": "tax_refund_mall",
+      "hours_zh": "周一至周六 10:00-21:30，周日 10:00-21:00",
+      "hours_source": null,
+      "intro_short_zh": "中山路核心高端百货，支持离境退税“即买即退”",
+      "intro_short_en": "Flagship Zhongshan Road luxury department store supporting instant tax refunds.",
+      "intro_long_zh": "无锡八佰伴（中山路店）位于梁溪区中山路168号，集高端名品百货、精品超市与餐饮休闲于一体，汇聚近30家国际一线品牌。该商场已完成江苏省税务局离境退税及“即买即退”试点备案，境外旅客消费后可在工作人员辅导下现场申领退税款。",
+      "intro_long_en": "Located at 168 Zhongshan Road in Liangxi District, Wuxi Yaohan brings together nearly 30 top international labels, a boutique supermarket, and dining. Officially registered under Jiangsu Tax Bureau's departure tax-refund and instant refund-upon-purchase pilot, eligible overseas shoppers can receive staff-assisted on-site tax refunds.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_wuxi_yaohan); 无锡市政府英文网核实中山路168号与营业时间，江苏省税务局及新华报业网核实离境退税即买即退资质"
+      }
+    },
+    {
       "id": "pl_wx_yuantouzhu",
       "city": "wuxi",
       "category": "attraction",
@@ -973,7 +1529,18 @@
       "intro_long_en": "Named for a rocky headland jutting into Lake Tai like a turtle's head, 5A Yuantouzhu is Wuxi's crown jewel. Standard 90 CNY admission includes the ferry across Lake Tai to Taihu Fairy Island, plus classical pavilions, Changchun Bridge, and hilltop views. Late March to early April brings one of Asia's top cherry-blossom spectacles (arrive before 08:00 to beat crowds); winter brings migrating seagulls.",
       "visit_minutes": 240,
       "best_time_zh": "3月下旬至4月上旬赏染井吉野樱（务必08:00前入园避团客与堵车）；11-2月观太湖红嘴鸥",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 31.5178,
+          "lng": 120.228
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q8060083",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

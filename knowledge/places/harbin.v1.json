@@ -562,7 +562,18 @@
       "intro_long_en": "Originally built in 1907, this striking red-brick Byzantine-style Russian Orthodox cathedral now houses the Harbin Architectural Art Gallery. Its surrounding plaza is free to visit and especially photogenic in snowfall or illuminated at night.",
       "visit_minutes": 60,
       "best_time_zh": "清晨拍雪景白鸽或16:30后拍蓝调与夜景灯光",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 45.76818,
+          "lng": 126.62128
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1632027",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -684,7 +695,18 @@
       "intro_long_en": "Located north of the Songhua River in Songbei District, this expansive breeding center lets visitors ride protected safari buses across open tiger enclosures before touring elevated walkways and cub habitats.",
       "visit_minutes": 150,
       "best_time_zh": "上午 09:00-11:00 东北虎较活跃；冬季雪地观虎更具视觉张力",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 45.81333,
+          "lng": 126.59639
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3959995",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -813,7 +835,18 @@
       "intro_long_en": "A green river-island park in summer, Sun Island hosts the renowned International Snow Sculpture Art Expo every winter. Visit in daylight to appreciate the intricate carved white snow reliefs, then ride Metro Line 2 one stop to Ice and Snow World at dusk.",
       "visit_minutes": 180,
       "best_time_zh": "冬季晴天 10:00-14:30 光线最适合拍摄雪雕细节",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 45.788611,
+          "lng": 126.585833
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1960102",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

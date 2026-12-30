@@ -54,7 +54,18 @@
       "intro_long_en": "Part of the western extension of the Huangshan range, Shitai Guniujiang protects pristine subtropical forests and crystalline mountain streams. Along the Longmen trail, visitors walk past jade-green Longmen Pool, multi-tier waterfalls, and the historic Yan Family Village in renowned selenium-rich Shitai County.",
       "visit_minutes": 180,
       "best_time_zh": "5至10月丰水避暑季溪潭颜色最通透；建议从池州市区包车或自驾往返",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.02516,
+          "lng": 117.5355
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q16078737",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -175,7 +186,18 @@
       "intro_long_en": "Sacred to Kshitigarbha (Dizang Bodhisattva), Mount Jiuhua rises in dramatic granite peaks above Chizhou's Qingyang County. Nearly 90 Ming- and Qing-era temples nestle inside its mountain basin and along cliff ledges. Most visitors park or arrive at Kecun Visitor Center at the foot of the mountain and transfer onto mandatory eco-buses to reach Jiuhua Street and upper cableways.",
       "visit_minutes": 480,
       "best_time_zh": "春赏高山杜鹃、秋观红叶与云海（10-11月最清朗）；避开农历大香期及黄金周极高客流",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.482222,
+          "lng": 117.804444
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1154854",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -234,7 +256,18 @@
       "intro_long_en": "Bordering downtown Chizhou, Pingtian Lake spans roughly 1.5 times the area of Hangzhou's West Lake and draws its name from Tang poet Li Bai's verses. Its lakeside greenways, viewing pavilions, and mountain backdrop make it a tranquil, cost-free stop for cycling, birdwatching, or sunset walks.",
       "visit_minutes": 120,
       "best_time_zh": "傍晚16:30-19:00观湖面夕照及城市天际线最惬意",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 30.622715,
+          "lng": 117.490902
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q85881827",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

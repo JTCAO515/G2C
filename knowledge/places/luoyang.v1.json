@@ -277,7 +277,18 @@
           "https://www.ihg.com/holidayinnexpress/hotels/us/en/luoyang/lyaex/hoteldetail"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.619115,
+          "lng": 112.439324
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q111404576",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -434,6 +445,165 @@
       }
     },
     {
+      "id": "pl_ly_luoyang_dahehui",
+      "city": "luoyang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "洛阳大河荟",
+      "name_en": "Luoyang Dahehui Cultural & Commercial Complex",
+      "aliases_zh": [
+        "大河荟",
+        "河洛里非遗天街"
+      ],
+      "aliases_en": [
+        "Dahehui",
+        "Heluoli Intangible Heritage Street"
+      ],
+      "address_zh": "河南省洛阳市洛龙区洛阳龙门站片区（洛阳大河荟）",
+      "address_en": "Luoyang Longmen Station Area, Luolong District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "洛龙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://oss.ly.gov.cn/upload-file/files/20251215/4d504475ff8343eb8c465de28fdd180c.pdf",
+        "https://oss.ly.gov.cn/lyswhgdhlyj/upload/20240909/297ed34a91bc35ac0191d6049ee40032.pdf",
+        "https://www.news.cn/local/20260209/7272236d758b4933a83643be47a3a9b8/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "园区内的《寻迹洛神赋》演艺为独立售票项目，已单列于娱乐分类。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "毗邻高铁龙门站的河洛文创商业与非遗市集综合体",
+      "intro_short_en": "Cultural-retail complex by Longmen HSR Station featuring Heluo craft markets.",
+      "intro_long_zh": "洛阳大河荟以河洛文化为核心，集合“博物馆+”文创商业、《河洛里》非遗美食天街与《归雁》城市生活美学馆，可一站式选购唐风国潮好物与非遗伴手礼，亦便于衔接高铁行程。",
+      "intro_long_en": "Built near Luoyang Longmen HSR Station, Dahehui blends museum-inspired retail, the Heluoli intangible heritage market street, and the Guiyan lifestyle aesthetics pavilion—ideal for Heluo cultural gifts before or after train travel.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_dahehui); 洛阳市人民政府、洛阳市文旅局公开文档 S1 与新华网 S2 交叉核实；原企业站证书过期已剔除"
+      }
+    },
+    {
+      "id": "pl_ly_luoyang_haust_first_hospital",
+      "city": "luoyang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "河南科技大学第一附属医院（三甲公立医院导航）",
+      "name_en": "First Affiliated Hospital of HAUST (Grade-3A Navigation)",
+      "aliases_zh": [
+        "河科大一附院",
+        "洛阳河科大一附院"
+      ],
+      "aliases_en": [
+        "First Affiliated Hospital of Henan University of Science and Technology"
+      ],
+      "address_zh": "河南省洛阳市涧西区景华院区 / 洛龙区开元院区（挂号前请核对具体院区）",
+      "address_en": "Jianxi District (Jinghua Campus) & Luolong District (Kaiyuan Campus), Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "涧西区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://yxb.haust.edu.cn/zsjg1/hnkjdxdyfsyy_lcyxy_.htm",
+      "sources": [
+        "https://yxb.haust.edu.cn/zsjg1/hnkjdxdyfsyy_lcyxy_.htm",
+        "https://zfcg.henan.gov.cn/henan/content?infoId=2048328&channelCode=H600102"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "纯非临床就医导航条目；出发前请通过医院官方预约渠道核对对应院区与门诊时间。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "洛阳省直三级甲等公立综合医院就医导航（急救120）",
+      "intro_short_en": "Grade-3A public hospital navigation in Luoyang; dial 120 for emergencies.",
+      "intro_long_zh": "河南科技大学第一附属医院为河南省直大型三级甲等综合公立医院，在涧西区与洛龙区设有多院区。外籍旅客前往门诊或急诊须携带护照原件办理实名建档挂号；紧急情况请直接拨打120。",
+      "intro_long_en": "A major provincial Grade-3A public general hospital in Luoyang with campuses in Jianxi and Luolong Districts. Foreign visitors should bring their original passport for real-name registration; dial 120 for medical emergencies. Navigation info only.",
+      "services_zh": "三级甲等公立综合医院导览与实名挂号指引；紧急情况请直拨120急救电话",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_haust_first_hospital); 河南科技大学医学部官方页核实三级甲等资质与涧西/洛龙多院区分布；严守非诊疗红线，未核具体门牌号不硬写"
+      }
+    },
+    {
+      "id": "pl_ly_luoyang_jiuzhouchi_night",
+      "city": "luoyang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "隋唐洛阳城九洲池景区夜游",
+      "name_en": "Sui-Tang Luoyang City Jiuzhou Pond Night Tour",
+      "aliases_zh": [
+        "九洲池",
+        "九洲池夜游"
+      ],
+      "aliases_en": [
+        "Jiuzhou Pond",
+        "Jiuzhouchi Imperial Garden"
+      ],
+      "address_zh": "河南省洛阳市西工区唐宫路与定鼎路交叉口附近（隋唐洛阳城国家遗址公园宫城区）",
+      "address_en": "Near Tanggong Rd & Dingding Rd, Xigong District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "西工区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/hn/202305/t20230515_943750.html",
+        "https://hct.henan.gov.cn/2026/05-22/3357519.html",
+        "https://www.hnzwfw.gov.cn/tgljd/detail.html?region=tgljd"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与已入库的明堂天堂、应天门景区相邻但为独立购票园区；演出场次以景区当日公告为准。",
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "隋唐皇家园林夜景灯光与唐风实景演艺打卡地",
+      "intro_short_en": "Illuminated Sui-Tang imperial garden featuring Tang-era night performances.",
+      "intro_long_zh": "九洲池是隋唐洛阳城遗址内的皇家园林景区，入夜后以亭台水景灯光、汉服游园与《凤舞神都》等唐风演艺著称。景区与明堂天堂、应天门相邻但独立游览，适合傍晚至夜间前往。",
+      "intro_long_en": "Set inside the Sui-Tang Luoyang City Palace Area, Jiuzhou Pond recreates an imperial garden illuminated after dusk with pavilion lightscapes, Hanfu strolls, and Tang-style live performances such as Fengwu Shendu, separate from Mingtang and Yingtianmen.",
+      "booking": "recommended",
+      "booking_channel_zh": "隋唐洛阳城官方渠道实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_jiuzhouchi_night); 文化和旅游部与河南省文旅厅公开报道核实九洲池夜游及唐风演艺定位；未核固定门票与开闭园时间留 null"
+      }
+    },
+    {
       "id": "pl_ly_luoyang_longmen_station",
       "city": "luoyang",
       "category": "hub",
@@ -515,6 +685,116 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_luoyang_longmen_station_service",
+      "city": "luoyang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "洛阳龙门站旅客服务与交旅集散点",
+      "name_en": "Luoyang Longmen HSR Station Passenger & Transit Service",
+      "aliases_zh": [
+        "洛阳龙门站服务台",
+        "洛阳龙门站旅游集散服务"
+      ],
+      "aliases_en": [
+        "Luoyang Longmen Station Service Desk"
+      ],
+      "address_zh": "河南省洛阳市洛龙区洛阳龙门高铁站站区及站前交通枢纽",
+      "address_en": "Luoyang Longmen High-Speed Railway Station, Luolong District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "洛龙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://hct.henan.gov.cn/2025/12-15/3274232.html",
+        "https://hct.henan.gov.cn/2023/02-17/2691276.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "与交通枢纽条目 pl_ly_luoyang_longmen_station 区分，聚焦站内旅客服务与旅游接驳指引；具体寄存收费以现场标识或12306公告为准。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "高铁龙门站综合问询、交旅换乘指引与行李协助点",
+      "intro_short_en": "Passenger inquiry, scenic transit guidance, and luggage help at Longmen HSR.",
+      "intro_long_zh": "依托洛阳龙门高铁站打造的综合旅客服务与交旅集散节点，提供问询引导、地铁2号线与景区接驳换乘指引及行李服务咨询，便于抵洛旅客快速前往龙门石窟与市区景点。",
+      "intro_long_en": "Located within the Luoyang Longmen HSR hub, this passenger service point assists travelers with station inquiries, Metro Line 2 and scenic bus transfers toward Longmen Grottoes, and on-site luggage service guidance.",
+      "services_zh": "高铁站综合问询、重点旅客帮扶、龙门石窟交通接驳与行李服务指引",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_longmen_station_service); 河南省文旅厅交旅融合方案与地铁文旅指南核实枢纽换乘服务定位；动态服务期限设 60 天复核"
+      }
+    },
+    {
+      "id": "pl_ly_luoyang_longmen_visitor_center",
+      "city": "luoyang",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "龙门石窟景区游客服务中心",
+      "name_en": "Longmen Grottoes Official Visitor Service Center",
+      "aliases_zh": [
+        "龙门石窟西北游客中心",
+        "龙门石窟服务区"
+      ],
+      "aliases_en": [
+        "Longmen Grottoes Northwest Visitor Center"
+      ],
+      "address_zh": "河南省洛阳市洛龙区龙门石窟景区服务区",
+      "address_en": "Longmen Grottoes Scenic Service Area, Luolong District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "洛龙区",
+      "nearest_metro": {
+        "station_zh": "八里堂站",
+        "station_en": "Balitang",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wwj.henan.gov.cn/2026/01-04/3281340.html",
+        "https://hct.henan.gov.cn/2023/02-17/2691276.html",
+        "https://hnsswt.henan.gov.cn/2026/08-24/3406843.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与景点条目 pl_ly_longmen_grottoes 区分，专指景区官方服务与客流保障设施。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "龙门石窟官方游客咨询、停车接驳与便民服务枢纽",
+      "intro_short_en": "Official Longmen Grottoes center for visitor help, shuttles, and transit.",
+      "intro_long_zh": "龙门石窟官方配套游客服务区，配备5200余固定停车位及临时停车接驳、安全防滑与避雨便民设施，提供官方购票咨询、游览路线指引与现场便民协助，建议外籍游客先至官方窗口咨询避开非正规揽客。",
+      "intro_long_en": "The official service hub supporting Longmen Grottoes offers over 5,200 parking spaces, shuttle connections, route guidance, and on-site assistance. Foreign visitors should consult official counters here and avoid unlicensed touts.",
+      "services_zh": "官方入园与游览咨询、大型停车接驳、便民防雨防滑与现场应急协助",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_longmen_visitor_center); 河南省文物局2026年1月官方通报核实龙门石窟游客服务区停车与保障设施；未核精确寄存收费不编造"
       }
     },
     {
@@ -600,6 +880,54 @@
       }
     },
     {
+      "id": "pl_ly_luoyang_peony_porcelain_museum",
+      "city": "luoyang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "洛阳牡丹瓷博物馆",
+      "name_en": "Luoyang Peony Porcelain Museum & Heritage Gallery",
+      "aliases_zh": [
+        "牡丹瓷博物馆",
+        "洛阳牡丹瓷官方馆"
+      ],
+      "aliases_en": [
+        "Luoyang Peony Porcelain Museum"
+      ],
+      "address_zh": "河南省洛阳市洛龙区安乐镇郑村牡丹宫（龙门大道与牡丹宫路交叉口向东1000米）",
+      "address_en": "Peony Palace, Zhengcun, Anle Town, Luolong District (1km east of Longmen Ave & Mudangong Rd), Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "洛龙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://oss.ly.gov.cn/upload-file/files/20250117/8b8b8b59fef24026a790e4324075a93a.pdf"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "地址、开放时间（每天9:00-17:30，全年开放）及公开咨询电话均直接核自洛阳市人民政府公开博物馆名录PDF。",
+      "subcategory": "heritage_craft",
+      "hours_zh": "09:00-17:30（全年开放，以馆方当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "洛阳官方备案的特色手捏牡丹瓷展陈与工艺窗口",
+      "intro_short_en": "Registered specialty museum showcasing handcrafted Luoyang peony porcelain.",
+      "intro_long_zh": "洛阳牡丹瓷博物馆为洛阳市官方名录备案的非国有博物馆，坐落于洛龙区牡丹宫，集中展示将传统白瓷烧造与洛阳牡丹造型结合的手工牡丹瓷艺术精品，适合欣赏并鉴选地道洛阳工艺伴手礼。",
+      "intro_long_en": "Listed in Luoyang's official registered museum directory, the Peony Porcelain Museum in Luolong District showcases delicate handcrafted white porcelain sculpted into Luoyang's signature peonies—an authentic venue to appreciate local ceramic craft.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_peony_porcelain_museum); 洛阳市人民政府2025年公开博物馆名录PDF直接核实地址、备案状态与全年开放时间"
+      }
+    },
+    {
       "id": "pl_ly_luoyang_station",
       "city": "luoyang",
       "category": "hub",
@@ -678,6 +1006,178 @@
         "reviewer": "kb-ingest-batch4",
         "reviewed_on": "2026-12-29",
         "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ly_luoyang_wangfujing_xigong",
+      "city": "luoyang",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "洛阳王府井百货（解放路商圈）",
+      "name_en": "Luoyang Wangfujing Department Store (Jiefang Road)",
+      "aliases_zh": [
+        "王府井百货洛阳店",
+        "洛阳王府井"
+      ],
+      "aliases_en": [
+        "Wangfujing Department Store Luoyang"
+      ],
+      "address_zh": "河南省洛阳市西工区解放路商圈（地铁2号线解放路站旁）",
+      "address_en": "Jiefang Road Commercial Area (near Metro Line 2 Jiefanglu Station), Xigong District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "西工区",
+      "nearest_metro": {
+        "station_zh": "解放路站",
+        "station_en": "Jiefanglu",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://hct.henan.gov.cn/2023/02-17/2691276.html",
+        "https://hnsswt.henan.gov.cn/2026/08-24/3406843.html",
+        "https://www.ha.chinanews.com.cn/news/hncj/2025/1201/64657.shtml",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnMp/maplist.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "河南省已在郑州、洛阳等市设立离境退税商店，具体门店实时名录可通过商务部全国离境退税综合信息服务平台查询。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "地铁2号线直达的洛阳老牌核心综合百货地标",
+      "intro_short_en": "Central Luoyang department store directly linked to Metro Line 2 Jiefanglu.",
+      "intro_long_zh": "坐落于洛阳西工解放路核心商圈、紧邻地铁2号线解放路站，与新都汇购物公园相邻，集国际与国内服饰美妆、餐饮休闲于一体，是外籍旅客在老城与西工片区游览后补给购物的便利商业体。",
+      "intro_long_en": "Located in Xigong's central Jiefang Road commercial district right by Metro Line 2 Jiefanglu Station, Wangfujing Department Store offers apparel, cosmetics, and dining convenient for city-center shopping. Verify active Tax Free signage before checkout.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_wangfujing_xigong); 河南省文旅厅地铁打卡攻略核实解放路站直达王府井百货，搭配河南省商务厅与商务部离境退税官方查询指引；未核官方门牌号与营业时间留空"
+      }
+    },
+    {
+      "id": "pl_ly_luoyang_xunji_luoshenfu",
+      "city": "luoyang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《寻迹洛神赋》数字行浸演艺",
+      "name_en": "Tracing the Ode to the Luo River Goddess Immersive Show",
+      "aliases_zh": [
+        "寻迹洛神赋",
+        "洛阳大河荟寻迹洛神赋"
+      ],
+      "aliases_en": [
+        "Xunji Luoshenfu",
+        "Luoshenfu Digital Immersive Show"
+      ],
+      "address_zh": "河南省洛阳市洛龙区洛阳龙门站片区洛阳大河荟内",
+      "address_en": "Inside Luoyang Dahehui, Longmen Station Area, Luolong District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "洛龙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zwgk.mct.gov.cn/zfxxgkml/kjjy/202310/P020231011323971548946.docx",
+        "https://hct.henan.gov.cn/2026/05-22/3357519.html",
+        "https://www.news.cn/20250423/307fef39075747f29e9bdcd0628ee5ac/c.html",
+        "https://www.news.cn/local/20260209/7272236d758b4933a83643be47a3a9b8/c.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "与洛阳大河荟商业综合体条目分列，突出独立售票演艺体验。",
+      "subcategory": "immersive_show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中国首部数字行浸演艺，AR与光影演绎河洛千年",
+      "intro_short_en": "China's first digital walk-through show bringing Luoyang's heritage alive.",
+      "intro_long_zh": "位于洛阳大河荟的中国首部数字行浸演艺，以《洛神赋》与十三朝河洛文明为蓝本，融合AR、裸眼3D、数字博物馆与多维光影特效，开创“展、演、秀”一体化观演模式，视觉冲击力强且全天候开放。",
+      "intro_long_en": "Staged inside Luoyang Dahehui, this pioneering digital walk-through production combines AR, naked-eye 3D, holographic lighting, and an immersive digital museum to bring the Ode to the Luo River Goddess and thirteen dynasties of Heluo culture to life.",
+      "booking": "recommended",
+      "booking_channel_zh": "洛阳大河荟官方渠道预约购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_xunji_luoshenfu); 文旅部数字化创新示范案例、河南省文旅厅与新华网交叉核实；原企业站证书过期已剔除，未核实时场次与票价留 null"
+      }
+    },
+    {
+      "id": "pl_ly_luoyang_zhengda_cultural_center",
+      "city": "luoyang",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "洛阳正大文化交流中心（正大剧院）",
+      "name_en": "Luoyang Zhengda Cultural Exchange Center & Theatre",
+      "aliases_zh": [
+        "正大文化交流中心",
+        "洛阳正大剧院"
+      ],
+      "aliases_en": [
+        "Zhengda Theatre Luoyang"
+      ],
+      "address_zh": "河南省洛阳市洛龙区开元湖片区正大国际广场（正大文化交流中心）",
+      "address_en": "Zhengda International Plaza, Kaiyuan Lake Area, Luolong District, Luoyang, Henan",
+      "address_source": null,
+      "district_zh": "洛龙区",
+      "nearest_metro": {
+        "station_zh": "开元湖站",
+        "station_en": "Kaiyuanhu",
+        "line": "Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://hct.henan.gov.cn/2023/08-02/2789675.html",
+        "https://hct.henan.gov.cn/2023/02-17/2691276.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "演出排期以官方微信小程序实时公布为准。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "洛龙新区承办豫剧、曲剧及音乐会的专业大剧院",
+      "intro_short_en": "Major Luolong theatre staging Yu Opera, Qu Opera, and concert performances.",
+      "intro_long_zh": "位于洛阳新区开元湖商圈正大国际广场内、临近地铁2号线开元湖站，是洛阳“中原文化大舞台”重点承演剧场，常态化上演洛阳豫剧院与曲剧院经典戏曲及各类高雅艺术演出。",
+      "intro_long_en": "Located inside Zhengda International Plaza near Metro Line 2 Kaiyuanhu Station, this major Luolong theatre regularly hosts Central Plains Cultural Stage productions including traditional Henan Yu Opera, Qu Opera, and concerts.",
+      "booking": "required",
+      "booking_channel_zh": "“正大文化交流中心”官方微信小程序购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_luoyang_zhengda_cultural_center); 河南省文旅厅官方演展通知核实场馆名称、戏曲展演及微信小程序购票方式；未核门牌号不硬写"
       }
     },
     {
@@ -1092,7 +1592,18 @@
       "intro_long_en": "Once the supreme southern gate of the Sui-Tang Imperial Palace where Empress Wu Zetian ascended the throne, Yingtianmen is now a massive protective Tang-style pavilion over excavated gate foundations. Enter with a ticket and passport to see authentic Sui-Tang rammed-earth piers and watchtower views, or enjoy the illuminated facade and evening projection shows from the free North Plaza right outside Metro Line 1.",
       "visit_minutes": 90,
       "best_time_zh": "傍晚18:30后亮灯时分气势最震撼，可与一街之隔的明堂天堂组成半日加夜游闭环",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 34.6771,
+          "lng": 112.4547
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11491257",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

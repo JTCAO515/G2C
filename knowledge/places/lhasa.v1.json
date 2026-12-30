@@ -75,6 +75,469 @@
       }
     },
     {
+      "id": "pl_ls_lhasa_barkhor_mall",
+      "city": "lhasa",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "拉萨八廓商城",
+      "name_en": "Lhasa Barkhor Shopping Mall",
+      "aliases_zh": [
+        "八廓商城",
+        "拉萨八廓手工艺商城"
+      ],
+      "aliases_en": [
+        "Barkhor Mall Lhasa"
+      ],
+      "address_zh": "西藏自治区拉萨市城关区林廓东路与北京东路交汇片区（八廓商城）",
+      "address_en": "Junction of Linkuo East Road & Beijing East Road, Chengguan District, Lhasa, Tibet",
+      "address_source": null,
+      "district_zh": "城关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlt.xizang.gov.cn/xccx/lytg/202405/t20240517_417048.html",
+      "sources": [
+        "https://wlt.xizang.gov.cn/xccx/lytg/202405/t20240517_417048.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "选购玉石、天珠、唐卡等高价工艺品时请谨慎辨别并索要正规凭证；切勿购买任何涉及濒危动植物或受管制文物类商品。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "拉萨老城室内民族手工艺商城，集中选购藏饰、唐卡与传统器物。",
+      "intro_short_en": "Indoor Tibetan craft mall near Barkhor for handmade jewelry, textiles, and souvenirs.",
+      "intro_long_zh": "位于城关区林廓东路与北京东路片区的拉萨八廓商城是拉萨老城区保护配套的室内大型民族商品与手工艺商城。相较露天八廓街转经道，馆内遮阳避雨、品类集中，涵盖手工藏饰、唐卡、藏式生活器物及编织工艺品，适合游客选购伴手礼（外籍旅客仍须遵循入藏函陪同行程规定）。",
+      "intro_long_en": "Situated near the junction of Linkuo East and Beijing East Roads, Lhasa Barkhor Mall is a spacious indoor marketplace distinct from the open-air Barkhor Kora pilgrimage loop. Sheltered from intense plateau sun, its stalls offer handmade Tibetan jewelry, textiles, traditional household wares, and souvenirs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_lhasa_barkhor_mall); 西藏自治区文化和旅游厅官网S1推介页面核实八廓商城位于城关区林廓东路片区及手工艺品经营业态"
+      }
+    },
+    {
+      "id": "pl_ls_lhasa_gonggar_airport_services",
+      "city": "lhasa",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "拉萨贡嘎国际机场旅客服务、值机指引与行李寄存点",
+      "name_en": "Lhasa Gonggar Airport Passenger Services & Luggage Storage",
+      "aliases_zh": [
+        "拉萨机场行李寄存柜台",
+        "拉萨贡嘎机场T3失物招领与旅客服务"
+      ],
+      "aliases_en": [
+        "LXA Airport Left Luggage",
+        "Lhasa Airport Passenger Service"
+      ],
+      "address_zh": "西藏自治区山南市贡嘎县甲竹林镇拉萨贡嘎国际机场T3航站楼一楼到达区及三楼出发厅",
+      "address_en": "1F Arrival & 3F Departure Halls, Terminal 3, Lhasa Gonggar International Airport, Gonggar County, Shannan, Tibet",
+      "address_source": null,
+      "district_zh": "贡嘎县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250930_502251.html",
+      "sources": [
+        "https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250930_502251.html",
+        "https://wlt.xizang.gov.cn/xwzx_69/xydt/202109/t20210901_257999.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "外籍旅客乘机须随身携带护照原件与有效纸质入藏函；具体寄存资费与开放时段请以柜台现场公示为准。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "拉萨机场T3一楼行李寄存与失物招领点、晚到旅客值机官方指引。",
+      "intro_short_en": "Official T3 luggage storage, lost-and-found, and check-in services at Lhasa Airport.",
+      "intro_long_zh": "拉萨贡嘎国际机场T3航站楼主营国内航班、T2为国际功能区，不支持航站楼内过夜。起飞前40分钟截载（建议国内提前2小时、国际提前3小时到场），T3三楼设自助值机与晚到/特殊旅客柜台（西藏航空G01、其他航司B01）；T3一楼到达区设行李寄存及遗失物品领取柜台，电话0891-6218128。",
+      "intro_long_en": "At Lhasa Gonggar International Airport, Terminal 3 handles domestic flights and Terminal 2 serves international routes; overnight stays inside terminals are not allowed. Check-in closes 40 minutes before departure (arrive 2h domestic / 3h international), with late/special counters on T3 3F and luggage storage & lost-and-found on T3 1F Arrivals (0891-6218128).",
+      "services_zh": "T3一楼行李寄存与失物招领（0891-6218128）、晚到及特殊旅客值机指引",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_lhasa_gonggar_airport_services); 西藏文旅厅转发民航西藏区局2025-09与2021-09 S1通告核实T2/T3分工、40分钟截载、不过夜规则及0891-6218128寄存/失物招领电话"
+      }
+    },
+    {
+      "id": "pl_ls_lhasa_peoples_hospital",
+      "city": "lhasa",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "拉萨市人民医院（三甲公立医院急诊与就医导航）",
+      "name_en": "Lhasa People's Hospital (Grade-3A Public Hospital Navigation)",
+      "aliases_zh": [
+        "拉萨市人民医院中心院区",
+        "北京组团援藏三甲医院"
+      ],
+      "aliases_en": [
+        "Lhasa Municipal People's Hospital"
+      ],
+      "address_zh": "西藏自治区拉萨市城关区蔡公堂街道书山路7号（中心院区；另有北京中路老院区）",
+      "address_en": "7 Shushan Road, Caigongtang Subdistrict, Chengguan District, Lhasa, Tibet (Central Campus; also Beijing Middle Rd campus)",
+      "address_source": "official",
+      "district_zh": "城关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://shb.xizang.gov.cn/hzjl/yzgz/202103/t20210309_243452.html",
+      "sources": [
+        "https://shb.xizang.gov.cn/hzjl/yzgz/202103/t20210309_243452.html",
+        "https://xsbgs.al.gov.cn/info/1134/16048.htm"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "严守非诊疗红线：仅提供公立三甲医院公开院区导航与120急救电话，零诊断、零处方药/非处方药/保健品建议；就诊请确认前往城东书山路7号中心院区或老院区。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "西藏首家地市级三甲综合公立医院，提供院区地址与120急救导航。",
+      "intro_short_en": "Lhasa's municipal Grade-3A public hospital for emergency navigation (dial 120).",
+      "intro_long_zh": "拉萨市人民医院（区别于林廓北路西藏自治区人民医院）在北京医疗“组团式”援藏帮扶下于2018年正式挂牌为西藏首家地市级三级甲等综合公立医院，中心院区位于城关区蔡公堂街道书山路7号，另设有北京中路老院区。本条目仅提供公立三甲地址导航与120急救号码，挂号须携护照原件。",
+      "intro_long_en": "Distinct from Tibet Autonomous Region People's Hospital, Lhasa People's Hospital is Tibet's first municipal-level Grade-3A public hospital, supported by Beijing medical assistance teams. Its Central Campus is at 7 Shushan Road in Chengguan District (with an older campus on Beijing Middle Road). Navigation and China's 120 emergency number only; bring your passport to register.",
+      "services_zh": "拉萨市属三级甲等综合公立医院院区地址与120急救导航（仅公共导航，无诊疗用药建议）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_lhasa_peoples_hospital); 西藏自治区政府驻沪办S1与阿里行署S1核实三甲资质及城关区蔡公堂街道书山路7号中心院区门牌；严格遵守非诊疗红线"
+      }
+    },
+    {
+      "id": "pl_ls_lhasa_princess_jincheng_show",
+      "city": "lhasa",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "《金城公主》历史舞台剧（室内剧场）",
+      "name_en": "Princess Jincheng Indoor Historical Stage Drama",
+      "aliases_zh": [
+        "金城公主剧场",
+        "金城公主舞台剧"
+      ],
+      "aliases_en": [
+        "Princess Jincheng Show Lhasa"
+      ],
+      "address_zh": "西藏自治区拉萨市城关区慈觉林中国西藏文化旅游创意园区",
+      "address_en": "Cijuelin Tibet Cultural & Tourism Creative Park, Chengguan District, Lhasa, Tibet",
+      "address_source": null,
+      "district_zh": "城关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.xizang.gov.cn/xccx/hzhd/201811/t20181107_118375.html",
+        "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS5faa263da3101e7ce972e747.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "因淡旺季排期会有轮休或暂停维护，置信度标medium，务必在出发前经涉藏旅行社或官方渠道二次确认排期。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "慈觉林室内历史舞台剧，作为《文成公主》姊妹篇可兼顾冬游观演。",
+      "intro_short_en": "Indoor Tang-Tibetan stage drama in Cijuelin complementing Princess Wencheng in winter.",
+      "intro_long_zh": "同位于慈觉林中国西藏文化旅游创意园区的《金城公主》历史舞台剧是《文成公主》实景剧的姊妹篇，聚焦唐代金城公主入藏推动唐蕃和盟的历史篇章。全剧在室内专业剧场内上演，克服高原冬季夜间严寒，常于冬游西藏期间接力演出，行前建议先向官方或接待社确认当季开放排期。",
+      "intro_long_en": "Sister production to Princess Wencheng inside Cijuelin Cultural Park, Princess Jincheng recounts the 8th-century Tang-Tibetan alliance inside a climate-controlled theatre—offering a winter-friendly indoor alternative when the outdoor epic closes. Always verify current seasonal performance dates before booking.",
+      "booking": "recommended",
+      "booking_channel_zh": "经官方演出渠道或涉藏接待社核实当季排期后实名订票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_lhasa_princess_jincheng_show); 西藏文旅厅S1与中国日报S2核实室内剧场定位与冬游接力属性；未核实2026年末固定日排期故标medium"
+      }
+    },
+    {
+      "id": "pl_ls_lhasa_princess_wencheng_show",
+      "city": "lhasa",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《文成公主》大型实景剧（慈觉林实景剧场）",
+      "name_en": "Princess Wencheng Live-Action Epic Drama",
+      "aliases_zh": [
+        "文成公主实景剧",
+        "拉萨文成公主剧场"
+      ],
+      "aliases_en": [
+        "Princess Wencheng Outdoor Show Lhasa"
+      ],
+      "address_zh": "西藏自治区拉萨市城关区慈觉林中国西藏文化旅游创意园区（文成公主剧场）",
+      "address_en": "Cijuelin Tibet Cultural & Tourism Creative Park, Chengguan District, Lhasa, Tibet",
+      "address_source": null,
+      "district_zh": "城关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlt.xizang.gov.cn/xwzx_69/tzgg/202508/t20250829_497711.html",
+      "sources": [
+        "https://wlt.xizang.gov.cn/xwzx_69/tzgg/202508/t20250829_497711.html",
+        "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/j3u3t6/stories/WS5faa263da3101e7ce972e747.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "冬季停演期间可核实同园区室内剧《金城公主》是否接力上演；高海拔夜间观演避免匆忙奔跑，注意保暖。",
+      "subcategory": "show",
+      "hours_zh": "演季夜间开演（如2025年9月起调整为每晚21:00开演；冬季停演，具体季节与场次以官方公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "以拉萨河畔山川夜空为幕的大型藏文化实景史诗剧（季节性演出）。",
+      "intro_short_en": "Grand open-air Tibetan historical epic set against Lhasa's mountain skyline (seasonal).",
+      "intro_long_zh": "位于拉萨河南岸慈觉林中国西藏文化旅游创意园区的《文成公主》大型实景剧以真实山川与高原星空为天然舞台，再现唐蕃和亲的历史画卷并融入藏戏、锅庄等非遗歌舞。该剧属季节性露天演出（通常于11月上旬收官、冬季停演），秋季多于21:00开演，观演务必做好高海拔防寒保暖并由接待社核实外宾场次。",
+      "intro_long_en": "Staged outdoors beneath Lhasa's starry sky at Cijuelin Cultural Park, Princess Wencheng weaves Tang-Tibetan history with traditional Tibetan dance, opera, and dramatic mountain backdrops. This is a seasonal outdoor production (typically closing in early November for winter), with autumn shows starting around 21:00; dress warmly for chilly plateau nights.",
+      "booking": "recommended",
+      "booking_channel_zh": "官方购票渠道或由涉藏接待社按座区提前预订（实名核验）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_lhasa_princess_wencheng_show); 西藏文旅厅2025-08 S1公告核实9月起21:00开演时间调整，中国日报S2核实11月上旬演季收官规律"
+      }
+    },
+    {
+      "id": "pl_ls_lhasa_railway_station_services",
+      "city": "lhasa",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "拉萨站旅客服务与自动行李寄存点",
+      "name_en": "Lhasa Railway Station Passenger Services & Luggage Lockers",
+      "aliases_zh": [
+        "拉萨火车站行李寄存",
+        "拉萨站旅客服务中心"
+      ],
+      "aliases_en": [
+        "Lhasa Train Station Left Luggage"
+      ],
+      "address_zh": "西藏自治区拉萨市堆龙德庆区柳梧街道通站路（拉萨站候车厅内）",
+      "address_en": "Inside Lhasa Railway Station Waiting Hall, Tongzhan Road, Liuwu, Doilungdêqên District, Lhasa, Tibet",
+      "address_source": null,
+      "district_zh": "堆龙德庆区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.12306.cn/mormhweb/czyd_2143/xz/ls/201001/t20100122_1625.html",
+      "sources": [
+        "https://wlt.xizang.gov.cn/xwzx_69/jdxw/201901/t20190116_119956.html",
+        "https://cpc.people.com.cn/BIG5/n1/2024/0726/c64387-40286546.html",
+        "https://www.12306.cn/mormhweb/czyd_2143/xz/ls/201001/t20100122_1625.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "medium",
+      "notes": "寄存柜数量与是否收费可能随客流与运营调整，若携带大件行李或长期寄存建议优先寄存于下榻酒店并向站内服务台核实。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "拉萨火车站候车区自动行李寄存柜、重点旅客帮扶与人工核验指引。",
+      "intro_short_en": "Self-service luggage lockers, priority assistance, and manual ID checks at Lhasa Station.",
+      "intro_long_zh": "位于拉萨河南岸柳梧新区的拉萨站为青藏铁路与拉林铁路枢纽，站内配置自动行李寄存柜、免费手机充电设施及老弱病残孕重点旅客帮扶服务。外籍及港澳台旅客持护照或通行证乘车时请走人工实名核验通道并随身备妥入藏函原件；寄存柜具体开放点位与规则以当日站内服务台为准。",
+      "intro_long_en": "Serving Qinghai-Tibet and Lhasa-Nyingchi rail lines in Liuwu New Area, Lhasa Railway Station provides waiting-hall luggage lockers, complimentary phone charging, and priority passenger assistance. Foreign travelers should use staffed passport verification lanes with their original passport and Tibet Travel Permit; confirm locker availability at the station desk.",
+      "services_zh": "火车站候车区自动行李寄存、重点旅客帮扶、免费充电与护照人工核验指引",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_lhasa_railway_station_services); 西藏文旅厅S1、人民网2024-07 S2及12306 S1核实拉萨站自动行李寄存与智能便民服务；现场设施动态调整故标medium"
+      }
+    },
+    {
+      "id": "pl_ls_lhasa_tibet_grand_theatre",
+      "city": "lhasa",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "西藏大剧院",
+      "name_en": "Tibet Grand Theatre",
+      "aliases_zh": [
+        "西藏文化广电艺术中心大剧院"
+      ],
+      "aliases_en": [
+        "Xizang Grand Theatre Lhasa"
+      ],
+      "address_zh": "西藏自治区拉萨市城关区纳金街道（西藏文化广电艺术中心内）",
+      "address_en": "Najin Subdistrict (inside Tibet Cultural & Broadcast Arts Center), Chengguan District, Lhasa, Tibet",
+      "address_source": null,
+      "district_zh": "城关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.news.cn/culture/20231218/c3e1194626e040998a0f8eada375892b/c.html",
+        "https://www.cscec.com/xwzx_new/zqydt_new/202401/3749486.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "日常非每日固定驻场演出，出行前务必核实当月演出排期及外宾入场证件要求。",
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "西藏首个省级标准现代化专业室内大剧院，近1500座高原文化新地标。",
+      "intro_short_en": "Tibet's first provincial-grade modern indoor grand theatre seating nearly 1,500.",
+      "intro_long_zh": "2023年12月正式启用的西藏大剧院是西藏文化广电艺术中心的核心建筑，总建筑面积3.66万平方米，可容纳近1500名观众观演。作为世界屋脊上的现代化专业室内演艺地标，剧院承接原创话剧《老西藏》、高水准民族歌舞、音乐会及重大节庆演出，四季皆宜。",
+      "intro_long_en": "Inaugurated in December 2023 within the Tibet Cultural and Broadcast Arts Center, Tibet Grand Theatre is the region's first provincial-standard modern indoor theatre, spanning 36,600 sqm with nearly 1,500 seats. It hosts original dramas, Tibetan dance galas, and concerts year-round regardless of winter cold.",
+      "booking": "required",
+      "booking_channel_zh": "按单场演出主办方及西藏大剧院官方发布渠道实名购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_lhasa_tibet_grand_theatre); 新华网S2与中建集团S1核实2023年12月启用、3.66万平米及近1500座规模；未在S1/S2正文核实门牌号故留路段表述"
+      }
+    },
+    {
+      "id": "pl_ls_lhasa_tibet_ich_museum",
+      "city": "lhasa",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "西藏非物质文化遗产博物馆（传统手工艺与唐卡官方展馆）",
+      "name_en": "Tibet Intangible Cultural Heritage Museum",
+      "aliases_zh": [
+        "西藏非遗博物馆",
+        "西藏非遗展览展示示范基地"
+      ],
+      "aliases_en": [
+        "Tibet ICH Museum Lhasa"
+      ],
+      "address_zh": "西藏自治区拉萨市城关区拉萨河南岸慈觉林文创园",
+      "address_en": "Cijuelin Cultural & Creative Park, South Bank of Lhasa River, Chengguan District, Lhasa, Tibet",
+      "address_source": null,
+      "district_zh": "城关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlt.xizang.gov.cn/xccx/lytg/202608/t20260803_552378.html",
+      "sources": [
+        "https://wlt.xizang.gov.cn/xccx/lytg/202608/t20260803_552378.html",
+        "https://xz.chinadaily.com.cn/5bd5853ba3101a87ca8ff74a/page_28.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "官方非商业公益展馆（official_only: true）；外籍游客行程须由有资质涉藏接待社凭入藏函统筹安排。",
+      "subcategory": "heritage_craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "世界海拔最高官方非遗展馆，六大展区系统呈现唐卡与藏族工艺。",
+      "intro_short_en": "World's highest ICH museum showcasing Thangka, sand mandalas, and Tibetan crafts.",
+      "intro_long_zh": "坐落于拉萨河南岸慈觉林文创园的西藏非物质文化遗产博物馆是世界上海拔最高的非遗专题博物馆，与罗布林卡旁的西藏博物馆功能互补。馆内围绕六大主题系统展陈彩砂坛城、藏文书法、天然矿植物颜料唐卡绘制、传统金属木石工艺、藏戏与《格萨尔》史诗，是选购高原手工艺品前建立审美认知的官方权威窗口。",
+      "intro_long_en": "Set in Cijuelin Cultural Park on the south bank of the Lhasa River, the world's highest Intangible Cultural Heritage museum complements the Tibet Museum with six curated galleries covering sand mandalas, Tibetan calligraphy, mineral-pigment Thangka painting, metalwork, weaving, Tibetan opera, and the Epic of King Gesar.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_lhasa_tibet_ich_museum); 西藏自治区文化和旅游厅2026-08 S1及中国日报西藏S2核实慈觉林文创园位置与六大非遗主题展区"
+      }
+    },
+    {
+      "id": "pl_ls_lhasa_wanda_plaza",
+      "city": "lhasa",
+      "category": "shopping",
+      "tier": "backup",
+      "name_zh": "拉萨万达广场",
+      "name_en": "Lhasa Wanda Plaza",
+      "aliases_zh": [
+        "拉萨城关万达广场"
+      ],
+      "aliases_en": [
+        "Wanda Plaza Lhasa"
+      ],
+      "address_zh": "西藏自治区拉萨市城关区东城新区（拉萨万达广场）",
+      "address_en": "Dongcheng New Area, Chengguan District, Lhasa, Tibet",
+      "address_source": null,
+      "district_zh": "城关区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wlt.xizang.gov.cn/zwgk_69/xygl/bgfd/202007/t20200724_163363.html"
+      ],
+      "checked_on": "2026-12-30",
+      "confidence": "high",
+      "notes": "拉萨柳梧新区亦已于2025年新开拉萨王府井购物中心（紧邻拉萨站），若住火车站周边可按位置择近前往。",
+      "subcategory": "shopping_mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "全国海拔最高万达广场，拉萨东城大型现代商业与旅行物资补给地。",
+      "intro_short_en": "China's highest-altitude Wanda Plaza for modern retail, groceries, and dining.",
+      "intro_long_zh": "坐落于拉萨市城关区东城新区的拉萨万达广场于2020年8月正式开业，总建筑面积约13.5万平方米，是全国海拔最高的万达广场。场内汇集百余个国内外零售品牌、大型超市、连锁餐饮及激光IMAX影城，适合进藏旅客一站式补给高原防晒防寒服饰与日常旅行物资。",
+      "intro_long_en": "Opened in August 2020 in Chengguan's Dongcheng New Area, Lhasa Wanda Plaza spans 135,000 sqm as China's highest-altitude Wanda mall. With national and international retail brands, a supermarket, dining, and an IMAX cinema, it is a convenient one-stop supply hub for warm gear and travel essentials.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-wave2-batch6",
+        "reviewed_on": "2026-12-30",
+        "note": "Verified S1 official_fact from Wave-2 20-city enrichment (draft pl_w2_lhasa_wanda_plaza); 西藏文旅厅S1（已移除移动端带参副链，仅保留西藏文旅厅官网S1信源）核实城关区东城新区地址与13.5万平米规模；营业时间留null"
+      }
+    },
+    {
       "id": "pl_ls_norbulingka",
       "city": "lhasa",
       "category": "attraction",

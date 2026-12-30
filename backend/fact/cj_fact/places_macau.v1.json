@@ -189,7 +189,18 @@
       "services_zh": "澳珠最繁忙步行陆路口岸（06:00-次日01:00），出珠海侧即达珠海高铁站；但拱北口岸不适用中国240小时过境免签入境，免签过境须改走横琴或港珠澳大桥口岸！",
       "needs_passport": null,
       "english_support": true,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.215833,
+          "lng": 113.549167
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q3272047",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -250,7 +261,18 @@
       "intro_long_en": "Tucked on Macau's quiet southern island, Coloane Village preserves old-world fishing village charm—pastel colonial lanes along Avenida de Cinco de Outubro, the sunny-yellow Chapel of St. Francis Xavier, Tam Kong Temple, and the original Lord Stow's egg tart bakery. Easily reached in ~15 min from Cotai via Bus 21A, 25, or 26A.",
       "visit_minutes": 120,
       "best_time_zh": "工作日上午或午后15:00-17:30漫步海滨并买新鲜出炉葡挞",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.11692,
+          "lng": 113.55144
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q11610891",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -389,7 +411,18 @@
       "duration_minutes": 80,
       "language_support": true,
       "price_cny": null,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.149722,
+          "lng": 113.566111
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q5123666",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -568,7 +601,18 @@
       "intro_long_en": "Built in 1617–1626 immediately east of the Ruins of St. Paul's, Mount Fortress offers sweeping free views over old Macau and Grand Lisboa (escalators save the climb). Inside sits the three-story Macao Museum tracing four centuries of Chinese-Portuguese heritage for just MOP 15 (concessions MOP 8; closed Mondays).",
       "visit_minutes": 120,
       "best_time_zh": "上午避晒入馆吹冷气看展，午后步出大炮台平台俯瞰老城",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.196944,
+          "lng": 113.542222
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q838085",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1091,7 +1135,18 @@
           "https://www.macaotourism.gov.mo/en/accommodation/mandarin-oriental-macau"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.1842,
+          "lng": 113.547
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q15954296",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1318,7 +1373,18 @@
       "intro_long_en": "Macau's signature pedestrian square, paved in iconic black-and-white Portuguese wave cobblestones and framed by pastel neoclassical landmarks including the Municipal Affairs Bureau (Leal Senado), Holy House of Mercy, and St. Dominic's Church. Open free 24/7, it forms the main walking axis to the Ruins of St. Paul's.",
       "visit_minutes": 60,
       "best_time_zh": "清晨欣赏空旷葡式建筑群，或傍晚华灯初上时散步至大三巴",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.193583,
+          "lng": 113.539667
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q837935",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1380,7 +1446,18 @@
       "services_zh": "紧邻澳门国际机场的海上口岸，金光飞航与喷射飞航运营约55-60分钟直达香港上环港澳码头及深圳蛇口，直连澳门轻轨与路氹免费发财车。",
       "needs_passport": null,
       "english_support": true,
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.1639,
+          "lng": 113.576
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q9289281",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1447,7 +1524,18 @@
       "intro_long_en": "Just a 10-minute walk via covered travelators from The Venetian and Galaxy, Taipa Village pairs colonial Portuguese lanes and mint-green Taipa Houses villas with Rua do Cunha—Macau's bustling food alley famous for pork chop buns, almond cookies, crab congee, and Portuguese restaurants.",
       "visit_minutes": 120,
       "best_time_zh": "上午10:30前逛龙环葡韵并避开官也街午后极端人潮",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.15368,
+          "lng": 113.55692
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q7375637",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1576,7 +1664,18 @@
           "https://www.venetianmacao.com/hotel/about-us/contact-us.html"
         ]
       },
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 22.148611,
+          "lng": 113.560556
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1156708",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",

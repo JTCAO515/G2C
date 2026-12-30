@@ -67,7 +67,18 @@
         "Longjia Station is exclusively the airport HSR stop—book tickets from Longjia to 'Changchun' (not Changchun West) for fastest downtown access.",
         "The heated indoor tunnel to the train is a lifesaver in sub-zero Northeast winters."
       ],
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.996111,
+          "lng": 125.685278
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q1197677",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -510,7 +521,18 @@
       "intro_long_en": "Directly accessible by Light Rail Line 3 from Changchun Station, 5A-rated Jingyuetan spans massive planted pine forests and a crescent lake (entry CNY 30). Explore by park shuttle or bike in lush summer/autumn, or experience Vasaloppet China cross-country skiing and snow sculptures in winter.",
       "visit_minutes": 240,
       "best_time_zh": "12月底至2月赏雪雕与瓦萨滑雪节；9-10月赏红叶林海；园区极大宜乘观光车",
-      "location": null,
+      "location": {
+        "wgs84": {
+          "lat": 43.782778,
+          "lng": 125.458333
+        },
+        "method": "wikidata-cc0",
+        "coord_source": "wikidata_cc0",
+        "license": "CC0-1.0",
+        "wikidata_qid": "Q14219794",
+        "geocoded_on": "2026-12-30",
+        "verified_at": "2026-12-30"
+      },
       "rank": null,
       "review": {
         "status": "approved",
