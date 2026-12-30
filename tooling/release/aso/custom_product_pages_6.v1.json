@@ -1,0 +1,531 @@
+{
+  "schema": "g2c-app-store-cpp-6.v1",
+  "version": "1.0.0",
+  "generated_on": "2026-12-30",
+  "issue_refs": [
+    "#2969",
+    "#3649"
+  ],
+  "source_spec": "launch-commercial-kit/01-app-store-10-locale-aso-and-6-cpp.md",
+  "storefront_policy": "overseas_excluding_mainland_china",
+  "excluded_storefronts": [
+    "CHN"
+  ],
+  "limits": {
+    "promotional_text_max_chars": 170,
+    "target_keywords_max_chars": 100,
+    "target_keywords_max_utf8_bytes": 100,
+    "ocr_headline_max_chars": 48,
+    "screens_per_cpp": 6
+  },
+  "visual_direction": {
+    "device_sizes": [
+      "6.9-inch (iPhone 16 Pro Max)",
+      "6.5-inch"
+    ],
+    "palette": {
+      "paper_bg": "#FAF7F5",
+      "headline_plum": "#463549",
+      "seal_cinnabar": "#C23F3C"
+    },
+    "rules": "Real v1.0.0 G2CAppStore UI only; zero BETA badges, zero unreleased paywall tags, zero in-app eSIM checkout UI, zero room/phone/passport PII on show cards."
+  },
+  "attribution_spec": {
+    "store_url_template": "https://apps.apple.com/app/id{APPLE_APP_ID}?ppid={ASC_CPP_UUID}",
+    "required_utm_params": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign"
+    ],
+    "allowed_aasa_deep_link_prefixes": [
+      "/plan",
+      "/t/",
+      "/c/",
+      "/r/",
+      "/h/"
+    ],
+    "forbidden_deep_link_prefixes": [
+      "/concierge",
+      "/checkout",
+      "/start",
+      "/api/",
+      "/login",
+      "/chat",
+      "/privacy"
+    ],
+    "pii_allowed": false
+  },
+  "official_references": [
+    "https://developer.apple.com/app-store/custom-product-pages/",
+    "https://developer.apple.com/app-store/small-business-program/",
+    "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+    "https://www.nia.gov.cn/n741440/n741577/c1829939/content.html",
+    "https://posts.tenpay.com/posts/9e70c66564910e6002958e997eabb18b.html",
+    "https://kyfw.12306.cn/otn/gonggao/luggage.html",
+    "https://ticket.dpm.org.cn/"
+  ],
+  "packs": [
+    {
+      "cpp_id": "cpp-1-240h-visa-transit",
+      "cpp_slot": "CPP-1",
+      "slug": "240h-visa-free-transit",
+      "scenario_zh": "240h 免签中转",
+      "review_status": "ai_draft",
+      "native_reviewed": false,
+      "target_locales": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "de-DE",
+        "fr-FR",
+        "es-MX",
+        "ja",
+        "ko"
+      ],
+      "target_keywords": "China 240h transit,China visa free,30 day China visa,NIA arrival card,China entry rules,layover",
+      "promotional_text": "Check 30-day visa-free & 240-hour transit rules across 65 open ports, run a conservative on-device stay countdown, and open official free NIA arrival card links.",
+      "web_landing_url": "https://go2china.space/tools/visa-free-checker",
+      "secondary_web_landing_urls": [
+        "https://go2china.space/layover"
+      ],
+      "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-1-240h-visa-transit&scene=arrival_240h",
+      "attribution": {
+        "utm_source": "app_store_cpp",
+        "utm_medium": "organic_search",
+        "utm_campaign": "cpp-1-240h-visa-transit",
+        "asc_ppid_state": "pending_asc_creation",
+        "pii_allowed": false
+      },
+      "screenshots": [
+        {
+          "screen_order": 1,
+          "ocr_headline": "240-Hour Visa-Free Transit Stay Timer",
+          "subtitle": "Conservative 10-day on-device countdown with official NIA notices",
+          "ui_storyboard_zh": "展示 LioArrivalMode 240h 倒计时卡片（含 57 国 / 65 口岸标识与以护照入境章为准底注）",
+          "compliance_guard_zh": "标注保守口径、以边检章为准，不承诺必然入境"
+        },
+        {
+          "screen_order": 2,
+          "ocr_headline": "30-Day Visa-Free Passport Eligibility",
+          "subtitle": "Check 50-country unilateral visa-free rules before you book flights",
+          "ui_storyboard_zh": "展示免签资格选择界面（英/澳/德/法/日/韩等护照状态与 NIA 官方溯源标签）",
+          "compliance_guard_zh": "仅引用 nia.gov.cn 官方公告事实"
+        },
+        {
+          "screen_order": 3,
+          "ocr_headline": "Avoid Round-Trip Transit Refusal Traps",
+          "subtitle": "Verify A → China → C third-country rules so airlines never deny boarding",
+          "ui_storyboard_zh": "展示 US → PVG → JP (Valid) vs HK → PVG → HK (Invalid) 对比示意卡",
+          "compliance_guard_zh": "明确非移民与非法律建议免责脚注"
+        },
+        {
+          "screen_order": 4,
+          "ocr_headline": "Free Official NIA Arrival Card Links",
+          "subtitle": "Skip fake paid websites—open official free immigration portals directly",
+          "ui_storyboard_zh": "展示官方 NIA 入口卡片与入境卡中英逐栏对照说明",
+          "compliance_guard_zh": "绝不冒充政府官方 App，明确跳转官网"
+        },
+        {
+          "screen_order": 5,
+          "ocr_headline": "Offline 12367 Immigration Hotline",
+          "subtitle": "One-tap access to 12367, 110, 120 & embassy numbers in Airplane Mode",
+          "ui_storyboard_zh": "展示 LioV4OfflineEmergencyCardView 飞行模式静态应急卡",
+          "compliance_guard_zh": "实机零登录可开，标注 24/7 官方热线"
+        },
+        {
+          "screen_order": 6,
+          "ocr_headline": "Always Follow Your Passport Stamp Date",
+          "subtitle": "Turn layovers into smooth Beijing, Shanghai or Guangzhou trips with Lio",
+          "ui_storyboard_zh": "展示 Lio 48h 浦东/白云中转轻行程卡片与地铁/打车大字卡",
+          "compliance_guard_zh": "底部保留 AI 免责提示"
+        }
+      ],
+      "compliance_notes": "Conservative 10-day on-device countdown only; explicitly non-legal/non-immigration advice; directs travelers to official NIA notices, 12367 hotline, and passport stamp date."
+    },
+    {
+      "cpp_id": "cpp-2-alipay-wechat-foreign-card",
+      "cpp_slot": "CPP-2",
+      "slug": "alipay-wechat-foreign-card",
+      "scenario_zh": "支付宝微信外卡指南",
+      "review_status": "ai_draft",
+      "native_reviewed": false,
+      "target_locales": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "ko",
+        "ja",
+        "ru",
+        "de-DE",
+        "es-MX"
+      ],
+      "target_keywords": "Alipay foreigner,WeChat Pay China,Weixin Pay fee,200 RMB rule,foreign card China,cashless China",
+      "promotional_text": "Link foreign Visa or Mastercard before landing, check Tenpay's verified RMB 200 fee rule, and keep offline backup payment & tax-refund tips ready in mainland China.",
+      "web_landing_url": "https://go2china.space/tools/alipay-wechat-fee-calculator",
+      "secondary_web_landing_urls": [
+        "https://go2china.space/tools/china-tax-refund-calculator"
+      ],
+      "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-2-alipay-wechat-foreign-card&scene=payments",
+      "attribution": {
+        "utm_source": "app_store_cpp",
+        "utm_medium": "organic_search",
+        "utm_campaign": "cpp-2-alipay-wechat-foreign-card",
+        "asc_ppid_state": "pending_asc_creation",
+        "pii_allowed": false
+      },
+      "screenshots": [
+        {
+          "screen_order": 1,
+          "ocr_headline": "Alipay & WeChat Pay Pre-Trip Checklist",
+          "subtitle": "Set up foreign Visa or Mastercard before boarding—not at the airport",
+          "ui_storyboard_zh": "展示行前支付体检清单 UI（绑定外卡、实名验证、小额试付、备用卡勾选态）",
+          "compliance_guard_zh": "不宣称 Go2China 代收或处理 Alipay/WeChat 付款"
+        },
+        {
+          "screen_order": 2,
+          "ocr_headline": "Verified RMB 200 Foreign Card Fee Rule",
+          "subtitle": "See Tenpay's published RMB 200 single-transaction fee threshold clearly",
+          "ui_storyboard_zh": "展示 ¥200 阈值说明卡片（单笔 ≤¥200 免 3% 国际卡手续费，引自 Tenpay 官方公告）",
+          "compliance_guard_zh": "仅引用已核实的 Tenpay 财付通官方规则，绝不编造未核实的支付宝费率"
+        },
+        {
+          "screen_order": 3,
+          "ocr_headline": "11% Departure Tax Refund Calculator",
+          "subtitle": "Estimate net refund from ¥200 threshold & airport customs steps",
+          "ui_storyboard_zh": "展示离境退税计算界面（¥200 起退点、即买即退与机场柜台动线）",
+          "compliance_guard_zh": "明确实际退税额以税务与退税代理柜台核算为准"
+        },
+        {
+          "screen_order": 4,
+          "ocr_headline": "Offline Cash & Card Backup Phrases",
+          "subtitle": "Flip full-screen Chinese cards when a foreign card declines at checkout",
+          "ui_storyboard_zh": "展示 LioV4PureShowCardView 支付受阻大字中文卡（请问可以分两笔刷吗？）",
+          "compliance_guard_zh": "纯净卡零聊天历史、零隐私字段"
+        },
+        {
+          "screen_order": 5,
+          "ocr_headline": "Ask Lio About Local Payment Limits",
+          "subtitle": "Plain-English answers for metro QR codes, taxis, hotels & receipts",
+          "ui_storyboard_zh": "展示 Lio 对话回答卡片（如何刷外卡坐地铁/打滴滴）与底部 AI 免责提示",
+          "compliance_guard_zh": "含真实 LioAnswerFooter 免责声明"
+        },
+        {
+          "screen_order": 6,
+          "ocr_headline": "No In-App Markups — Official Sources",
+          "subtitle": "Transparent verified guides with zero hidden payment fees",
+          "ui_storyboard_zh": "展示来源核验徽章与隐私零追踪摘要卡片",
+          "compliance_guard_zh": "与 v1.0.0 无 App 内收款事实 100% 一致"
+        }
+      ],
+      "compliance_notes": "Cites only Tenpay's verified Weixin Pay RMB 200 rule; never fabricates unverified Alipay fee rates; zero in-app payment processing claims."
+    },
+    {
+      "cpp_id": "cpp-3-high-speed-rail-12306",
+      "cpp_slot": "CPP-3",
+      "slug": "high-speed-rail-12306",
+      "scenario_zh": "高铁 12306",
+      "review_status": "ai_draft",
+      "native_reviewed": false,
+      "target_locales": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "ja",
+        "ko",
+        "fr-FR",
+        "de-DE",
+        "ru"
+      ],
+      "target_keywords": "12306 China train,China bullet train,China metro map,Beijing subway,Shanghai metro,high speed rail",
+      "promotional_text": "Compare door-to-door high-speed rail vs flights across Chinese cities, verify 12306 foreign-passport boarding & 20kg luggage rules, and navigate city metro maps.",
+      "web_landing_url": "https://go2china.space/tools/china-train-vs-flight",
+      "secondary_web_landing_urls": [],
+      "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-3-high-speed-rail-12306&scene=rail_metro",
+      "attribution": {
+        "utm_source": "app_store_cpp",
+        "utm_medium": "organic_search",
+        "utm_campaign": "cpp-3-high-speed-rail-12306",
+        "asc_ppid_state": "pending_asc_creation",
+        "pii_allowed": false
+      },
+      "screenshots": [
+        {
+          "screen_order": 1,
+          "ocr_headline": "12306 Foreign Passport Boarding Guide",
+          "subtitle": "Passport name order, manual gate checks & station arrival buffers",
+          "ui_storyboard_zh": "展示 12306 外籍护照核验与人工检票通道分步指南卡片",
+          "compliance_guard_zh": "绝不上传用户真实护照号，指引直达 12306.cn"
+        },
+        {
+          "screen_order": 2,
+          "ocr_headline": "Train vs Flight Door-to-Door Times",
+          "subtitle": "Compare Beijing–Shanghai & major corridors including airport transfers",
+          "ui_storyboard_zh": "展示门到门高铁与飞机耗时对照卡片（含市区到车站/机场通勤时间）",
+          "compliance_guard_zh": "标注参考耗时以当日班次为准"
+        },
+        {
+          "screen_order": 3,
+          "ocr_headline": "Interactive Mainland China Metro Maps",
+          "subtitle": "Plan station transfers with bilingual Chinese + English station names",
+          "ui_storyboard_zh": "展示北京/上海/广州/成都双语地铁换乘与周边入口图",
+          "compliance_guard_zh": "不含未授权第三方底图截图"
+        },
+        {
+          "screen_order": 4,
+          "ocr_headline": "20kg Carry-On & West Kowloon Rules",
+          "subtitle": "Check official 12306 luggage limits & Hong Kong cross-border notice",
+          "ui_storyboard_zh": "展示官方 20kg / 130cm 行李上限卡片及广深港西九龙特别提示（引自 kyfw.12306.cn）",
+          "compliance_guard_zh": "严格引用官方公告链接"
+        },
+        {
+          "screen_order": 5,
+          "ocr_headline": "Station Boarding & Live Countdown",
+          "subtitle": "Keep platform info, Chinese station names & offline taxi cards handy",
+          "ui_storyboard_zh": "展示行程此刻视图（火车站大字中文名、提前到站倒计时与打车卡入口）",
+          "compliance_guard_zh": "零 PII 与零订单号暴露在锁屏面"
+        },
+        {
+          "screen_order": 6,
+          "ocr_headline": "Direct Official 12306 Railway Links",
+          "subtitle": "Book directly on official 12306 or disclosed partners—zero hidden fees",
+          "ui_storyboard_zh": "展示官方 12306 入口优先与清晰透明外链披露界面",
+          "compliance_guard_zh": "严守 ADR-0018 排序中立原则"
+        }
+      ],
+      "compliance_notes": "Strict ADR-0018 ranking neutrality: official 12306 channels prioritized; zero passport-number collection; zero hidden ticket markups."
+    },
+    {
+      "cpp_id": "cpp-4-attraction-ticket-drops",
+      "cpp_slot": "CPP-4",
+      "slug": "attraction-ticket-drops",
+      "scenario_zh": "景点预约防扑空",
+      "review_status": "ai_draft",
+      "native_reviewed": false,
+      "target_locales": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "fr-FR",
+        "de-DE",
+        "es-ES",
+        "ja",
+        "ko"
+      ],
+      "target_keywords": "Forbidden City ticket,China museum booking,Palace Museum China,Great Wall tickets,Beijing tickets",
+      "promotional_text": "Never miss China museum ticket drops: check exact Beijing release times in your local timezone, get official booking links, and avoid sold-out walks—zero markups.",
+      "web_landing_url": "https://go2china.space/tools/china-ticket-release-calculator",
+      "secondary_web_landing_urls": [],
+      "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-4-attraction-ticket-drops&scene=attractions",
+      "attribution": {
+        "utm_source": "app_store_cpp",
+        "utm_medium": "organic_search",
+        "utm_campaign": "cpp-4-attraction-ticket-drops",
+        "asc_ppid_state": "pending_asc_creation",
+        "pii_allowed": false
+      },
+      "screenshots": [
+        {
+          "screen_order": 1,
+          "ocr_headline": "Exact China Ticket Drop Countdowns",
+          "subtitle": "Know the exact day & hour Palace Museum and top sites release tickets",
+          "ui_storyboard_zh": "展示放票倒计时卡片（如故宫提前 7 天北京时间 20:00 放票，无当日现场票）",
+          "compliance_guard_zh": "严守 ADR-0018：10 大官方独家场馆零佣金、绝不提供违规加价代办"
+        },
+        {
+          "screen_order": 2,
+          "ocr_headline": "Timezone Alerts in Your Local Clock",
+          "subtitle": "Convert Beijing 20:00 drops into New York, London, Sydney or Seoul time",
+          "ui_storyboard_zh": "展示本地时区换算与一键添加本机提醒界面",
+          "compliance_guard_zh": "提醒在端侧本地调度"
+        },
+        {
+          "screen_order": 3,
+          "ocr_headline": "Official-Only Palace Museum Portals",
+          "subtitle": "Direct verified links to ticket.dpm.org.cn & museum booking pages",
+          "ui_storyboard_zh": "展示 Official Only · Zero Commission 徽章卡片（故宫/国博/陕历博/上博东馆等）",
+          "compliance_guard_zh": "10 大官方独家场馆强制无分佣参数"
+        },
+        {
+          "screen_order": 4,
+          "ocr_headline": "Passport Rules & Monday Closure Checks",
+          "subtitle": "Avoid Monday museum closures and bring your physical passport to gates",
+          "ui_storyboard_zh": "展示闭馆日警报与实名护照入园核对清单",
+          "compliance_guard_zh": "提醒以场馆当日公告为准"
+        },
+        {
+          "screen_order": 5,
+          "ocr_headline": "Zero Scalping — Zero Ticket Markups",
+          "subtitle": "Neutral official links first—we never broker restricted museum tickets",
+          "ui_storyboard_zh": "展示透明商业边界说明卡（官方优先、中立排序）",
+          "compliance_guard_zh": "强化品牌中立与零加价边界"
+        },
+        {
+          "screen_order": 6,
+          "ocr_headline": "Smart Backup Plans If Slots Sell Out",
+          "subtitle": "Ask Lio for nearby no-booking parks, hutongs & sunset views instantly",
+          "ui_storyboard_zh": "展示 Lio 故宫没约上替代路线卡片（景山公园/北海/胡同）",
+          "compliance_guard_zh": "纯体验替代路线，零非官方票务导流"
+        }
+      ],
+      "compliance_notes": "Strict ADR-0018 officialOnly museum policy: 0% commission and zero brokering on restricted national venues; clean direct links to official portals."
+    },
+    {
+      "cpp_id": "cpp-5-canton-fair-yiwu-business",
+      "cpp_slot": "CPP-5",
+      "slug": "canton-fair-yiwu-business",
+      "scenario_zh": "广交会义乌商旅",
+      "review_status": "ai_draft",
+      "native_reviewed": false,
+      "target_locales": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "de-DE",
+        "es-MX",
+        "ru",
+        "zh-Hant",
+        "zh-Hans"
+      ],
+      "target_keywords": "Canton Fair,Guangzhou business,Yiwu market,China eSIM check,Pazhou metro,China concierge",
+      "promotional_text": "Navigate Canton Fair, Guangzhou & Yiwu business trips with eSIM compatibility checks, offline Chinese taxi cards, bilingual phone support, and 11% tax-refund tools.",
+      "web_landing_url": "https://go2china.space/tools/china-esim-compatibility-checker",
+      "secondary_web_landing_urls": [
+        "https://go2china.space/tools/china-tax-refund-calculator"
+      ],
+      "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-5-canton-fair-yiwu-business&scene=business",
+      "attribution": {
+        "utm_source": "app_store_cpp",
+        "utm_medium": "organic_search",
+        "utm_campaign": "cpp-5-canton-fair-yiwu-business",
+        "asc_ppid_state": "pending_asc_creation",
+        "pii_allowed": false
+      },
+      "screenshots": [
+        {
+          "screen_order": 1,
+          "ocr_headline": "Canton Fair & Yiwu Business Travel Hub",
+          "subtitle": "Built in Guangzhou for international buyers, exhibitors & work trips",
+          "ui_storyboard_zh": "展示广州/琶洲展馆与义乌/深圳商旅规划视图及中英地点双语卡",
+          "compliance_guard_zh": "严格基于真实已落地导航与商旅工具"
+        },
+        {
+          "screen_order": 2,
+          "ocr_headline": "Check iPhone eSIM Lock Before Flying",
+          "subtitle": "Avoid carrier-locked phone surprises—know if you need a local airport SIM",
+          "ui_storyboard_zh": "展示 eSIM 兼容性自检指引（锁网与国行双卡识别及机场实体卡方案）",
+          "compliance_guard_zh": "v1.0.0 不在 App 内售卖 eSIM，仅作行前兼容指引；严守零网络绕行违规词红线"
+        },
+        {
+          "screen_order": 3,
+          "ocr_headline": "Offline Taxi Cards for Pazhou & Markets",
+          "subtitle": "Flip full-screen Chinese addresses for Pazhou Complex, hotels & factories",
+          "ui_storyboard_zh": "展示 LioV4PureShowCardView 琶洲展馆与酒店大字打车卡（请打表、需要发票）",
+          "compliance_guard_zh": "严禁卡面含房号、手机号或护照号"
+        },
+        {
+          "screen_order": 4,
+          "ocr_headline": "Bilingual Remote Chinese Phone Support",
+          "subtitle": "Need Mandarin calls to hotels, venues or restaurants? Clear help options",
+          "ui_storyboard_zh": "展示 Go2China 商旅本地沟通卡片与支持说明",
+          "compliance_guard_zh": "严守 ADR-0010：仅提供语言与行程协调，不参与贸易签约、货款托管或验货担保"
+        },
+        {
+          "screen_order": 5,
+          "ocr_headline": "Guangzhou–Hong Kong Rail & Airport Tips",
+          "subtitle": "Door-to-door West Kowloon high-speed rail, Baiyun Airport & metro hops",
+          "ui_storyboard_zh": "展示广州南/广州东至香港西九龙高铁与白云机场接驳卡",
+          "compliance_guard_zh": "引自官方 12306 与机场公开信息"
+        },
+        {
+          "screen_order": 6,
+          "ocr_headline": "Clear Boundaries — Zero Hidden Fees",
+          "subtitle": "Private on-device tools, zero ad trackers, adults 18+ business ready",
+          "ui_storyboard_zh": "展示零追踪隐私摘要与行程规划界面",
+          "compliance_guard_zh": "与 PrivacyInfo.xcprivacy 100% 一致"
+        }
+      ],
+      "compliance_notes": "Tightened from upstream spec: replaced browser-only /concierge web URL with zero-checkout /tools/china-esim-compatibility-checker and AASA-allowed /plan Universal Link to enforce Apple 3.1.1 & AASA isolation. Strictly obeys ADR-0010 business boundaries and excludes all restricted network-tunneling terminology."
+    },
+    {
+      "cpp_id": "cpp-6-offline-menu-translation",
+      "cpp_slot": "CPP-6",
+      "slug": "offline-menu-translation",
+      "scenario_zh": "离线菜单翻译",
+      "review_status": "ai_draft",
+      "native_reviewed": false,
+      "target_locales": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "zh-Hans",
+        "zh-Hant",
+        "ja",
+        "ko",
+        "fr-FR",
+        "de-DE",
+        "es-ES",
+        "es-MX",
+        "ru"
+      ],
+      "target_keywords": "Chinese menu translate,offline translator China,China taxi card,China allergy card,Halal China",
+      "promotional_text": "Scan Chinese menus without stress, flip full-screen Simplified Chinese taxi & 9-allergen/Halal cards offline on your iPhone, and speak with local staff clearly.",
+      "web_landing_url": "https://go2china.space/tools/chinese-allergy-halal-card",
+      "secondary_web_landing_urls": [
+        "https://go2china.space/tools/chinese-taxi-address-card"
+      ],
+      "app_deep_link_url": "https://go2china.space/plan?cpp=cpp-6-offline-menu-translation&scene=dining_cards",
+      "attribution": {
+        "utm_source": "app_store_cpp",
+        "utm_medium": "organic_search",
+        "utm_campaign": "cpp-6-offline-menu-translation",
+        "asc_ppid_state": "pending_asc_creation",
+        "pii_allowed": false
+      },
+      "screenshots": [
+        {
+          "screen_order": 1,
+          "ocr_headline": "One-Tap Chinese Menu Scan & Ordering",
+          "subtitle": "Snap paper or wall menus to understand dishes, spice levels & ingredients",
+          "ui_storyboard_zh": "展示菜单拍照识菜界面（菜名中英对照、辣度/主料说明与点单勾选）",
+          "compliance_guard_zh": "明确菜单照片去 EXIF/GPS，服务端不落盘"
+        },
+        {
+          "screen_order": 2,
+          "ocr_headline": "9-Allergen, Halal & Vegetarian Cards",
+          "subtitle": "Show bold Simplified Chinese dietary check cards to restaurant staff",
+          "ui_storyboard_zh": "展示 9 大食物过敏原、清真与素食全屏大字简体中文核对卡",
+          "compliance_guard_zh": "保留沟通辅助声明，不承诺零交叉污染"
+        },
+        {
+          "screen_order": 3,
+          "ocr_headline": "180-Degree Face-to-Face Phrase Flip",
+          "subtitle": "Flip your screen across the table for instant waiter & driver clarity",
+          "ui_storyboard_zh": "展示面对面双向翻转大字对话与出示卡界面",
+          "compliance_guard_zh": "实机 LioV4PureShowCardView 零历史泄漏"
+        },
+        {
+          "screen_order": 4,
+          "ocr_headline": "Offline Large-Type Chinese Taxi Cards",
+          "subtitle": "Works in basements, subways & no-signal alleys with zero login wait",
+          "ui_storyboard_zh": "展示离线大字中文打车与回酒店卡（附不放香菜、微辣、买单快捷短语）",
+          "compliance_guard_zh": "零房号、零手机号、零护照号"
+        },
+        {
+          "screen_order": 5,
+          "ocr_headline": "Saved Strictly On-Device (Zero Upload)",
+          "subtitle": "Your allergy check cards & emergency medical card never leave your iPhone",
+          "ui_storyboard_zh": "展示隐私锁徽章与本机离线存储架构说明卡",
+          "compliance_guard_zh": "与隐私政策 2.0 及 Nutrition Labels 100% 一致"
+        },
+        {
+          "screen_order": 6,
+          "ocr_headline": "Communication Aid + Offline 120 Info",
+          "subtitle": "Built-in mainland China 120 ambulance & 110 police hotlines—always free",
+          "ui_storyboard_zh": "展示离线静态应急卡（120/110/119/122/12308/12367）与非医疗免责声明",
+          "compliance_guard_zh": "严守非医疗诊断与非用药建议合规红线"
+        }
+      ],
+      "compliance_notes": "Strict safety & privacy boundary: communication aid only, never medical advice; allergy check cards and encrypted emergency medical cards stay strictly on-device; displays China 120/110 offline hotlines."
+    }
+  ]
+}
