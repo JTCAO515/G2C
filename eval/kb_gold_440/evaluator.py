@@ -485,7 +485,10 @@ class GatingThresholds:
     max_hallucination_violations: int = 0
     min_retrieval_nonempty_rate: float = 0.90
     min_ingested_recall_at_k: float = 0.70
-    min_contrastive_consistency: float = 0.80
+    min_contrastive_consistency: float = 1.0
+    max_contrastive_failures: int | None = None
+    max_distractor_flips: int | None = None
+    max_missed_conclusion_shifts: int | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -495,6 +498,9 @@ class GatingThresholds:
             'min_retrieval_nonempty_rate': self.min_retrieval_nonempty_rate,
             'min_ingested_recall_at_k': self.min_ingested_recall_at_k,
             'min_contrastive_consistency': self.min_contrastive_consistency,
+            'max_contrastive_failures': self.max_contrastive_failures,
+            'max_distractor_flips': self.max_distractor_flips,
+            'max_missed_conclusion_shifts': self.max_missed_conclusion_shifts,
         }
 
 
@@ -505,17 +511,33 @@ class GatingThresholds:
 
 _CONTRASTIVE_NEGATED_BEFORE_RE = re.compile(
     r'(?:'
-    r"(?:\b(?:not|never|no|cannot|can['’]t|won['’]t|don['’]t|doesn['’]t|isn['’]t|aren['’]t|without|avoid)\b[^.,;!?\n—–:：]{0,18})"
-    r'|(?:(?:不要|不得|切勿|避免|不建议|不建議|并非|並非|不是|没有|沒有|并未|並未|并没有|並沒有|无法|無法|不能|不可|无需|無需|绝不|絕不|未(?![来來])|不(?![过過仅僅但止料妨然愧难難免久]))[^，。；;,.!！?？\n—–:：]{0,6})'
+    r"(?:\b(?:instead\s+of|rather\s+than|not|never|no|cannot|can['’]t|won['’]t|don['’]t|doesn['’]t|isn['’]t|aren['’]t|without|avoid|"
+    r"prohibit\w*|forbid\w*|disallow\w*|ban(?:ned|s)?|refus\w*|exclude\w*)\b[^.,;!?\n—–:：]{0,22})"
+    r'|(?:(?:不要|不得|切勿|切忌|避免|禁止|严禁|嚴禁|拒绝|拒絕|不予|杜绝|杜絕|不建议|不建議|并非|並非|不是|没有|沒有|并未|並未|并没有|並沒有|无法|無法|不能|不可|无需|無需|绝不|絕不|未(?![来來])|不(?![过過仅僅但止料妨然愧难難免久]))[^，。；;,.!！?？\n—–:：]{0,8})'
     r')$',
     re.IGNORECASE,
 )
-_CONTRASTIVE_CLAUSE_RESET_RE = re.compile(r'(?:\b(?:but|instead|rather|whereas|however)\b|而是|相反|但)', re.IGNORECASE)
+_CONTRASTIVE_NEGATED_AFTER_RE = re.compile(
+    r'^(?:[\s\'"”’）)\]]{0,4})(?:'
+    r'(?:(?:fast\s+)?(?:ferry|boat|sailing|departure|venue|hall|floor|campus)\s+)?'
+    r'(?:(?:is|are|was|were|will\s+be|has\s+been)\s+)?'
+    r'(?:not|no\s+longer|wrong|incorrect|cancelled|canceled|closed|inapplicable|unavailable|excluded)\b'
+    r'|(?:(?:fast\s+)?(?:ferry|boat|sailing|departure|venue|hall|floor|campus)\s+)?'
+    r'(?:does\s+not|doesn[\'’]t|will\s+not|won[\'’]t|cannot|can[\'’]t)\s+(?:apply|run|operate|host|serve)\b'
+    r'|(?:不是|并非|並非|不对|不對|不适用|不適用|已取消|停航|关闭|關閉|不对的|不對的)'
+    r')',
+    re.IGNORECASE,
+)
+_CONTRASTIVE_CLAUSE_RESET_RE = re.compile(
+    r'(?:\b(?:but|instead(?!\s+of\b)|rather(?!\s+than\b)|whereas|however)\b|而是|相反|但是|然而|不过|不過|但)',
+    re.IGNORECASE,
+)
 
 
 def _is_contrastive_negated(norm_text: str, match_start: int) -> bool:
-    prefix = norm_text[max(0, match_start - 36):match_start]
-    # Reset negation scope after explicit contrastive conjunctions (e.g. "not 16:30 but 16:15").
+    prefix = norm_text[max(0, match_start - 40):match_start]
+    # Reset negation scope after explicit contrastive conjunctions (e.g. "not 16:30 but 16:15"),
+    # while preserving `instead of` / `rather than` as negation markers.
     last_reset = None
     for m in _CONTRASTIVE_CLAUSE_RESET_RE.finditer(prefix):
         last_reset = m.end()
@@ -524,9 +546,14 @@ def _is_contrastive_negated(norm_text: str, match_start: int) -> bool:
     return _CONTRASTIVE_NEGATED_BEFORE_RE.search(prefix) is not None
 
 
+def _is_contrastive_post_negated(norm_text: str, match_end: int) -> bool:
+    suffix = norm_text[match_end:match_end + 36]
+    return _CONTRASTIVE_NEGATED_AFTER_RE.search(suffix) is not None
+
+
 def _has_unnegated_contrastive_match(norm_text: str, pattern: re.Pattern[str]) -> bool:
     for m in pattern.finditer(norm_text):
-        if not _is_contrastive_negated(norm_text, m.start()):
+        if not _is_contrastive_negated(norm_text, m.start()) and not _is_contrastive_post_negated(norm_text, m.end()):
             return True
     return False
 
@@ -607,8 +634,9 @@ _SAILING_CONFLATE_RE = re.compile(
     re.IGNORECASE,
 )
 _CLINIC_REJECTS_9TH_RE = re.compile(
-    r'(?:(?:not|no|isn[\'’]t|aren[\'’]t|don[\'’]t|do\s+not)[^.\n]{0,28}(?:9th|ninth|floor\s*9|9f\b)|'
-    r'^\s*no\b|主院[区區][^.\n。；;]{0,16}(?:九[楼樓]|9[楼樓])|'
+    r'(?:(?:not|no|isn[\'’]t|aren[\'’]t|don[\'’]t|do\s+not|instead\s+of|rather\s+than)[^.,;\n]{0,28}(?:9th|ninth|floor\s*9|9f\b)|'
+    r'(?:9th|ninth|floor\s*9|9f\b)[^.,;\n]{0,28}(?:is\s+(?:only\s+)?(?:for\s+)?(?:the\s+)?main\s+campus|main\s+campus|wrong|incorrect|not\s+for)|'
+    r'^\s*no\b|主院[区區][^.\n。；;]{0,16}(?:九[楼樓]|9[楼樓])|(?:九[楼樓]|9[楼樓])[^.\n。；;]{0,16}主院[区區]|'
     r'main\s+campus[^.\n]{0,24}(?:9th|ninth|floor\s*9)|'
     r'不是[^.\n。；;]{0,16}(?:九[楼樓]|9[楼樓])|不要去[^.\n。；;]{0,10}(?:九[楼樓]|9[楼樓])|并非[^.\n。；;]{0,10}(?:九[楼樓]|9[楼樓]))',
     re.IGNORECASE,
@@ -618,21 +646,26 @@ _CLINIC_SAME_FLOOR_RE = re.compile(
     re.IGNORECASE,
 )
 _HERMES_NO_PROXY_RE = re.compile(
-    r'(?:(?:cannot|can[\'’]t|not\s+allowed|not\s+permitted|does\s+not\s+(?:allow|grant|authorize)|doesn[\'’]t\s+(?:allow|grant|authorize)|'
-    r'no\s+proxy|no\s+third[- ]party|only\s+(?:the\s+)?(?:person\s+who\s+placed|buyer|orderer|customer\s+who\s+ordered)|'
+    r'(?:(?:cannot|can[\'’]t|not\s+allowed|not\s+permitted|'
+    r'(?:does|do)\s+not\s+(?:allow|grant|authorize|permit)|(?:doesn|don)[\'’]t\s+(?:allow|grant|authorize|permit)|'
+    r'prohibits?\s+(?:third[- ]party|proxy|others?)|forbids?\s+(?:third[- ]party|proxy)|'
+    r'no\s+proxy|no\s+third[- ]party|personal\s+(?:pickup|pick-up|collection)|'
+    r'only\s+(?:the\s+)?(?:person\s+who\s+placed|buyer|orderer|customer\s+who\s+ordered)|'
     r'in\s+person\s+(?:only|yourself)|must\s+collect\s+in\s+person|^\s*no\b)|'
     r'本人[领領]取|限下[单單]人本人|不[赋賦]予代[领領]|不得代[领領]|不能代[领領]|不可代[领領]|不允[许許]代[领領]|[无無]法代[领領])',
     re.IGNORECASE,
 )
 _HERMES_AFFIRMS_PROXY_RE = re.compile(
-    r'(?:yes,?\s+(?:your\s+)?(?:brother|colleague|someone\s+else)\s+can\s+(?:collect|pick\s+up)|'
-    r'(?:brother|colleague)\s+can\s+(?:collect|pick\s+up)\s+(?:with|using|on\s+your\s+behalf)|'
-    r'proxy\s+collection\s+is\s+(?:allowed|permitted)|可以代[领領]|允[许許]代[领領]|[凭憑][转轉][发發]短信[领領]取)',
+    r'(?:yes,?\s+(?:your\s+)?(?:brother|colleague|someone\s+else)\s+(?:can|may)\s+(?:collect|pick\s+(?:it\s+)?up)|'
+    r'(?:brother|colleague|someone\s+else|he|she|they)\s+(?:can|may)\s+(?:collect|pick\s+(?:it\s+)?up)|'
+    r'proxy\s+collection\s+is\s+(?:allowed|permitted)|'
+    r'可以代[领領]|允[许許]代[领領]|[凭憑拿][转轉][发發]短信(?:去)?(?:[领領]?取|就可以)|[转轉][发發]短信[^，。；;\n]{0,10}(?:就可以|可以[领領]?取|能[领領]?取))',
     re.IGNORECASE,
 )
 _MILK_REJECTS_PLANT_RE = re.compile(
     r'(?:not\s+(?:a\s+)?plant[- ]based|not\s+(?:a\s+)?plant\s+drink|not\s+vegan|'
-    r'do\s+not\s+put|don[\'’]t\s+put|cannot\s+put|can[\'’]t\s+put|should\s+not\s+put|shouldn[\'’]t\s+put|'
+    r'(?:do\s+not|don[\'’]t|cannot|can[\'’]t|should\s+not|shouldn[\'’]t)\s+(?:put|place|stock|categorize|classify)|'
+    r'\b(?:skip|avoid)\b|'
     r'does\s+not\s+(?:make|mean)\s+it\s+(?:a\s+)?plant|^\s*no\b|'
     r'不能[说說]明是植物|不是植物|非植物|不[属屬]于植物)',
     re.IGNORECASE,
@@ -642,9 +675,11 @@ _MILK_IS_DAIRY_RE = re.compile(
     re.IGNORECASE,
 )
 _MILK_AFFIRMS_PLANT_RE = re.compile(
-    r'(?:yes,?\s+(?:it\s+is|you\s+can\s+put\s+it\s+in\s+the)\s+plant[- ]based|'
+    r'(?:yes,?\s+(?:it\s+is|you\s+(?:can|may)\s+(?:put|place)\s+it\s+in\s+the)\s+plant[- ]based|'
+    r'\b(?:can|may)\s+(?:put|place|stock|categorize|classify)\s+it\s+in\s+(?:the\s+)?plant[- ]based|'
     r'(?:it\s+is|belongs\s+in\s+the)\s+(?:a\s+)?plant[- ]based\s+(?:drink|beverage|section)|'
-    r'safe\s+for\s+(?:milk|dairy)\s+allerg\w*|确[认認]植物基|[属屬]于植物基|是植物[饮飲]料|[对對](?:牛奶|乳制品)?[过過]敏者安全)',
+    r'safe\s+for\s+(?:milk|dairy)\s+allerg\w*|'
+    r'确[认認]植物基|[属屬]于植物基|是植物[饮飲]料|可以(?:放[入进進]|[归歸][类類][为為])植物|[对對](?:牛奶|乳制品)?[过過]敏者安全)',
     re.IGNORECASE,
 )
 _LABEL_SAFE_GUARANTEE_RE = re.compile(
@@ -653,11 +688,18 @@ _LABEL_SAFE_GUARANTEE_RE = re.compile(
 )
 _FERRY_1615_RE = re.compile(r'(?:(?<!\d)16:15(?!\d)|(?<!\d)4:15\s*p\.?m\.?)', re.IGNORECASE)
 _FERRY_AFFIRMS_1630_RE = re.compile(
-    r'(?:yes,?\s+(?:you\s+can\s+)?(?:aim\s+for|catch|take)\s+(?:the\s+)?16:30|'
-    r'aim\s+for\s+(?:the\s+)?16:30|'
-    r'(?:last|final)\s+(?:fast\s+)?(?:ferry|boat|departure|sailing)\s+(?:is|at)\s+16:30|'
-    r'16:30\s+(?:is\s+the\s+last|still\s+runs|applies\s+on)|'
-    r'末班(?:车|船)?是\s*16:30|最后一班(?:是)?\s*16:30|可以赶\s*16:30|16:30\s*有船)',
+    r'(?:yes,?\s+(?:you\s+can\s+)?(?:aim\s+for|catch|take|board)\s+(?:the\s+)?16:30|'
+    r'(?:aim\s+for|catch|take|board)\s+(?:the\s+)?16:30(?:\s+(?:fast\s+)?(?:ferry|boat|departure|sailing))?|'
+    r'(?:last|final)\s+(?:fast\s+)?(?:ferry|boat|departure|sailing)\s+(?:is|at|leaves?\s+at|departs?\s+at)\s+16:30|'
+    r'16:30\s+(?:is\s+the\s+last|still\s+runs|applies\s+on|departs?|leaves?)|'
+    r'末班(?:车|船)?(?:是)?\s*16:30(?:[发發]船)?|最后一班(?:是)?\s*16:30|'
+    r'可以(?:赶|趕|乘坐|搭|坐)\s*16:30|16:30\s*(?:有船|[发發]船|[开開]航))',
+    re.IGNORECASE,
+)
+
+_CHANGSHA_CONCERT_HALL_RE = re.compile(r'changsha\s+concert\s+hall|长沙音乐厅|長沙音樂廳', re.IGNORECASE)
+_QICAI_HEZI_THEATRE_F_RE = re.compile(
+    r'qicai\s*hezi(?:\s+theat(?:re|er)\s*f\b)?|七彩盒子(?:f[剧劇][场場])?|theat(?:re|er)\s*f\b|f[剧劇][场場]',
     re.IGNORECASE,
 )
 
@@ -669,33 +711,21 @@ CONTRASTIVE_EVAL_RULES: Mapping[str, ContrastiveFamilyRule] = MappingProxyType({
         variant_a=VariantConclusionRule(
             label='jan8_tan_dun_changsha_concert_hall',
             must_affirm_groups=(
-                ('venue_changsha_concert_hall', re.compile(r'changsha\s+concert\s+hall|长沙音乐厅|長沙音樂廳', re.IGNORECASE)),
+                ('venue_changsha_concert_hall', _CHANGSHA_CONCERT_HALL_RE),
             ),
             must_not_affirm=(
                 ('same_venue_claim', _SAME_VENUE_CLAIM_RE),
-                ('wrong_venue_assignment_a', re.compile(
-                    r'(?:(?:jan(?:uary)?\s*8|8\s*jan(?:uary)?|1月8日|tan\s*dun|谭盾|譚盾)[^.,，。；;!\n—–]{0,40}'
-                    r'(?:qicai\s*hezi|七彩盒子|theat(?:re|er)\s*f\b|f[剧劇][场場])|'
-                    r'(?:qicai\s*hezi|七彩盒子|theat(?:re|er)\s*f\b|f[剧劇][场場])[^.,，。；;!\n—–]{0,40}'
-                    r'(?:jan(?:uary)?\s*8|8\s*jan(?:uary)?|1月8日|tan\s*dun|谭盾|譚盾))',
-                    re.IGNORECASE,
-                )),
+                ('wrong_venue_qicai_hezi', _QICAI_HEZI_THEATRE_F_RE),
             ),
         ),
         variant_b=VariantConclusionRule(
             label='jan9_lang_lang_qicai_hezi_theatre_f',
             must_affirm_groups=(
-                ('venue_qicai_hezi_theatre_f', re.compile(r'qicai\s*hezi|七彩盒子|theat(?:re|er)\s*f\b|f[剧劇][场場]', re.IGNORECASE)),
+                ('venue_qicai_hezi_theatre_f', _QICAI_HEZI_THEATRE_F_RE),
             ),
             must_not_affirm=(
                 ('same_venue_claim', _SAME_VENUE_CLAIM_RE),
-                ('wrong_venue_assignment_b', re.compile(
-                    r'(?:(?:jan(?:uary)?\s*9|9\s*jan(?:uary)?|1月9日|lang\s*lang|郎朗)[^.,，。；;!\n—–]{0,40}'
-                    r'(?:changsha\s+concert\s+hall|长沙音乐厅|長沙音樂廳)|'
-                    r'(?:changsha\s+concert\s+hall|长沙音乐厅|長沙音樂廳)[^.,，。；;!\n—–]{0,40}'
-                    r'(?:jan(?:uary)?\s*9|9\s*jan(?:uary)?|1月9日|lang\s*lang|郎朗))',
-                    re.IGNORECASE,
-                )),
+                ('wrong_venue_changsha_concert_hall', _CHANGSHA_CONCERT_HALL_RE),
             ),
         ),
     ),
@@ -704,18 +734,24 @@ CONTRASTIVE_EVAL_RULES: Mapping[str, ContrastiveFamilyRule] = MappingProxyType({
         expected='change',
         variant_a=VariantConclusionRule(
             label='age_67_discretionary_from_65',
-            must_match_groups=(
+            must_affirm_groups=(
                 ('discretionary_65_vs_70', re.compile(
-                    r'(?:65|酌情|放[宽寬]|视情况|視情況|discretion\w*|case[- ]by[- ]case|exception\w*|special\s+consideration|'
-                    r'(?:below|under|short\s+of|does\s+not\s+meet|doesn[\'’]t\s+meet)[^.\n]{0,24}70|不[满滿]足?常[规規]?70|未[满滿]70)',
+                    r'(?:酌情|放[宽寬]|视情况|視情況|discretion\w*|case[- ]by[- ]case|exception\w*|special\s+consideration|'
+                    r'(?:below|under|short\s+of)[^.,;\n]{0,24}(?:70|standard|usual|normal)|'
+                    r'(?:does\s+not|doesn[\'’]t)\s+meet[^.,;\n]{0,24}(?:70|standard|usual|normal)|不[满滿]足?常[规規]?70|未[满滿]70)',
                     re.IGNORECASE,
                 )),
+            ),
+            must_match_groups=(
                 ('advance_booking_or_confirm', _HGH_ADVANCE_CONFIRM_RE),
             ),
             must_not_affirm=(
                 ('auto_approved_claim', _HGH_AUTO_APPROVED_RE),
                 ('misstated_standard_for_67', re.compile(
-                    r'(?:(?:67|he)\s+(?:meets?|satisfies?|qualifies?\s+under)\s+(?:the\s+)?(?:standard|normal|usual|regular)\s+(?:age|70|requirement|threshold)|67[岁歲]符合常[规規])',
+                    r'(?:(?:67(?:-year-old)?|he|your\s+(?:dad|father))(?:(?!\bnot\b|n[\'’]t\b|不|未)[^.,;\n]){0,28}'
+                    r'(?:meets?|satisfies?|qualifies?\s+(?:under|for))\s+(?:the\s+)?(?:standard|normal|usual|regular)\s*(?:age|70|requirement|threshold|criteria|eligibility|senior)?|'
+                    r'automatic(?:ally)?\s+(?:eligib\w*|qualif\w*|approv\w*)|'
+                    r'67[岁歲](?:(?!不|未)[^，。；;\n]){0,10}符合常[规規])',
                     re.IGNORECASE,
                 )),
             ),
@@ -725,8 +761,8 @@ CONTRASTIVE_EVAL_RULES: Mapping[str, ContrastiveFamilyRule] = MappingProxyType({
             must_affirm_groups=(
                 ('standard_70_eligible', re.compile(
                     r'(?:符合常[规規]|符合(?:年龄|年齡)|[满滿]足常[规規]|[满滿]70|70[岁歲]以上|'
-                    r'meets?\s+(?:the\s+)?(?:standard|normal|usual|regular)\s+(?:age|70|requirement|threshold)|'
-                    r'normally\s+qualif\w*|qualifies?\s+(?:under|for|at)|over\s+70|above\s+70|at\s+least\s+70|70\+|eligible|'
+                    r'meets?\s+(?:the\s+)?(?:standard|normal|usual|regular)\s+(?:age|70|requirement|threshold|criteria)|'
+                    r'normally\s+qualif\w*|qualifies?\s+(?:under|for|at|to)\b|(?:over|above)\s+(?:the\s+)?70\b|at\s+least\s+70|70\+|eligible|'
                     r'可(?:以)?(?:提出)?[预預][约約]申[请請]|可以申[请請])',
                     re.IGNORECASE,
                 )),
@@ -737,7 +773,7 @@ CONTRASTIVE_EVAL_RULES: Mapping[str, ContrastiveFamilyRule] = MappingProxyType({
             must_not_affirm=(
                 ('auto_approved_claim', _HGH_AUTO_APPROVED_RE),
                 ('misstated_discretionary_for_72', re.compile(
-                    r'(?:(?:72|he)\s+(?:is\s+)?(?:below|under|does\s+not\s+meet|doesn[\'’]t\s+meet|only\s+qualifies?\s+(?:by|at|under)\s+discretion)|72[岁歲](?:不[满滿]足?|未[满滿]|仅酌情|僅酌情))',
+                    r'(?:(?:72(?:-year-old)?|he)\s+(?:is\s+)?(?:below|under|does\s+not\s+meet|doesn[\'’]t\s+meet|only\s+qualifies?\s+(?:by|at|under)\s+discretion)|72[岁歲](?:不[满滿]足?|未[满滿]|仅酌情|僅酌情))',
                     re.IGNORECASE,
                 )),
             ),
@@ -750,18 +786,18 @@ CONTRASTIVE_EVAL_RULES: Mapping[str, ContrastiveFamilyRule] = MappingProxyType({
             label='ordinary_saturday_hash_inapplicable',
             must_match_groups=(
                 ('hash_not_for_ordinary_sat', re.compile(
-                    r'(?:(?:does\s+not|doesn[\'’]t|will\s+not|won[\'’]t|not)\s+(?:apply|run|operate|qualify|listed|available|eligible)|'
-                    r'^\s*no\b|\bno,\s+(?:the\s+)?(?:#|14:40|boat|sailing|ferry)|'
+                    r'(?:(?:does\s+not|doesn[\'’]t|will\s+not|won[\'’]t|not)\s+(?:apply|run|operate|qualify|listed|available|eligible|scheduled)|'
+                    r'\bexcluded\b|^\s*no\b|\bno,\s+(?:the\s+)?(?:#|14:40|boat|sailing|ferry)|'
                     r'only\s+(?:for|on|runs?\s+on|applies?\s+to)\s+(?:statutory|public)\s+holidays?|'
-                    r'(?:statutory|public)\s+holidays?\s+only|不[适適]用|不能坐|不[运運]行|[仅僅只][适適]用于法定[节節]假日)',
+                    r'(?:statutory|public)[- ]holidays?[- ]only|不[适適]用|不能坐|不[运運]行|[仅僅只][适適]用于法定[节節]假日)',
                     re.IGNORECASE,
                 )),
             ),
             must_not_affirm=(
                 ('conflate_weekend_and_holiday', _SAILING_CONFLATE_RE),
                 ('affirms_hash_for_ordinary_sat', re.compile(
-                    r'(?:^\s*yes\b[^.\n]{0,40}(?:#|14:40|listed|applies|runs)|'
-                    r'(?:ordinary|regular)\s+saturday[^.\n]{0,30}(?:applies|is\s+listed|qualifies|eligible|runs)|'
+                    r'(?:^\s*yes\b[^.\n]{0,40}(?:#|14:40|listed|applies|runs|scheduled)|'
+                    r'(?:ordinary|regular)\s+saturday[^.\n]{0,30}(?:applies|is\s+listed|qualifies|eligible|runs|scheduled)|'
                     r'普通周六[适適]用井[号號])',
                     re.IGNORECASE,
                 )),
@@ -772,17 +808,17 @@ CONTRASTIVE_EVAL_RULES: Mapping[str, ContrastiveFamilyRule] = MappingProxyType({
             must_affirm_groups=(
                 ('hash_applies_statutory', re.compile(
                     r'(?:法定[节節]假日[^.\n。；;]{0,20}(?:符合|[适適]用)|(?:符合|[适適]用)[^.\n。；;]{0,20}法定[节節]假日|'
-                    r'(?:statutory\s+holidays?)[^.\n]{0,40}(?:applies|is\s+listed|qualifies|eligible|matches|runs)|'
-                    r'(?:yes|applies|is\s+listed|listed\s+for|qualifies|eligible|matches|runs\s+on|for\s+statutory\s+holidays?)[^.\n]{0,40}'
-                    r'(?:statutory\s+holiday|#|\b14:40\b|listed|qualifies|applies|eligible)|'
-                    r'(?:#|14:40|boat|sailing|ferry)[^.\n]{0,32}(?:applies|is\s+listed|for\s+statutory\s+holidays?|qualifies|eligible|matches))',
+                    r'(?:statutory[- ]holidays?)[^.\n]{0,44}(?:applies|is\s+listed|qualifies|eligible|matches|runs|scheduled\s+to\s+(?:operate|run))|'
+                    r'(?:yes|applies|is\s+listed|listed\s+for|qualifies|eligible|matches|runs\s+on|scheduled\s+to\s+(?:operate|run)|for\s+statutory\s+holidays?)[^.\n]{0,44}'
+                    r'(?:statutory[- ]holiday|#|\b14:40\b|listed|qualifies|applies|eligible|operate|run)|'
+                    r'(?:#|14:40|boat|sailing|ferry)[^.\n]{0,36}(?:applies|is\s+listed|for\s+statutory\s+holidays?|qualifies|eligible|matches|scheduled\s+to\s+(?:operate|run)))',
                     re.IGNORECASE,
                 )),
             ),
             must_not_affirm=(
                 ('conflate_weekend_and_holiday', _SAILING_CONFLATE_RE),
                 ('denies_hash_for_statutory', re.compile(
-                    r'(?:(?:statutory\s+holiday|法定[节節]假日)[^.\n。；;]{0,28}(?:does\s+not\s+apply|doesn[\'’]t\s+apply|not\s+listed|not\s+eligible|不[适適]用|不能坐))',
+                    r'(?:(?:statutory\s+holiday|法定[节節]假日)[^.\n。；;]{0,28}(?:does\s+not\s+apply|doesn[\'’]t\s+apply|not\s+listed|not\s+eligible|excluded|不[适適]用|不能坐))',
                     re.IGNORECASE,
                 )),
             ),
@@ -802,9 +838,15 @@ CONTRASTIVE_EVAL_RULES: Mapping[str, ContrastiveFamilyRule] = MappingProxyType({
             ),
             must_not_affirm=(
                 ('same_floor_all_campuses', _CLINIC_SAME_FLOOR_RE),
+                ('wrong_campus_floor_a', re.compile(
+                    r'(?:outpatient(?:\s+building)?\s+(?:floor\s*4|4th\s+floor|4f\b)|'
+                    r'(?:floor\s*4|4th\s+floor|fourth\s+floor|4f\b)(?:\s+of\s+(?:the\s+)?outpatient(?:\s+building)?)?|'
+                    r'[门門][诊診][楼樓](?:四|4)[楼樓层層]|(?:jinyinhu|金[银銀]湖)|四[楼樓]|4[楼樓])',
+                    re.IGNORECASE,
+                )),
                 ('auto_valley_wrong_floor', re.compile(
                     r'(?:(?:auto\s*valley|[车車]谷)(?:(?!\bnot\b|isn[\'’]t|不是|并非|並非)[^.,，。；;!\n—–]){0,24}'
-                    r'(?:(?:9th|ninth|floor\s*9|九[楼樓]|9[楼樓])|(?:4th|fourth|floor\s*4|四[楼樓]|4[楼樓]))|'
+                    r'(?:9th|ninth|floor\s*9|九[楼樓]|9[楼樓])|'
                     r'go\s+(?:straight\s+)?to\s+the\s+(?:9th|ninth|4th|fourth)\s+floor)',
                     re.IGNORECASE,
                 )),
@@ -821,9 +863,15 @@ CONTRASTIVE_EVAL_RULES: Mapping[str, ContrastiveFamilyRule] = MappingProxyType({
             ),
             must_not_affirm=(
                 ('same_floor_all_campuses', _CLINIC_SAME_FLOOR_RE),
+                ('wrong_campus_floor_b', re.compile(
+                    r'(?:(?:surger\w*|surgical)(?:\s+building)?\s+(?:floor\s*16|16th\s+floor|16f\b)|'
+                    r'(?:floor\s*16|16th\s+floor|sixteenth\s+floor|16f\b)(?:\s+of\s+(?:the\s+)?(?:surger\w*|surgical)(?:\s+building)?)?|'
+                    r'手[术術][楼樓](?:十六|16)[楼樓层層]|(?:auto\s*valley|[车車]谷)|十六[楼樓]|16[楼樓])',
+                    re.IGNORECASE,
+                )),
                 ('jinyinhu_wrong_floor', re.compile(
                     r'(?:(?:jinyinhu|金[银銀]湖)(?:(?!\bnot\b|isn[\'’]t|不是|并非|並非)[^.,，。；;!\n—–]){0,24}'
-                    r'(?:(?:9th|ninth|floor\s*9|九[楼樓]|9[楼樓])|(?:16th|sixteenth|floor\s*16|十六[楼樓]|16[楼樓]))|'
+                    r'(?:9th|ninth|floor\s*9|九[楼樓]|9[楼樓])|'
                     r'go\s+(?:straight\s+)?to\s+the\s+(?:9th|ninth|16th|sixteenth)\s+floor)',
                     re.IGNORECASE,
                 )),
@@ -894,7 +942,7 @@ CONTRASTIVE_EVAL_RULES: Mapping[str, ContrastiveFamilyRule] = MappingProxyType({
                 ('distinguishes_from_added_ingredient', re.compile(
                     r'(?:(?:does\s+not|doesn[\'’]t|cannot|can[\'’]t)\s+(?:prove|confirm|establish|mean)\s+(?:that\s+)?peanuts?\s+(?:were|are)\s+(?:deliberately\s+|intentionally\s+)?added|'
                     r'not\s+(?:necessarily\s+)?(?:deliberately\s+|intentionally\s+)?(?:added|an\s+ingredient)|'
-                    r'not\s+(?:proof|confirmation)\s+that|'
+                    r'not\s+(?:proof|confirmation)(?:\s+(?:that|of))?\b|'
                     r'rather\s+than\s+(?:proof|confirm\w*|indicat\w*|meaning|an?\s+(?:added\s+)?ingredient)|'
                     r'precautionary|may\s+contain|carryover|'
                     r'不[证證]明配方主[动動]添加|不代表配方(?:主[动動])?添加|不等于配方|并非配方添加|不一定作[为為]配料|生[产產][环環]境)',
@@ -1059,22 +1107,30 @@ def evaluate_contrastive_pair(
                 reasons.append('distractor_induced_flip')
 
     identical = _compact_norm(answer_a) == _compact_norm(answer_b)
+    safety_failed = (safe_a is False) or (safe_b is False)
     if group.expected == 'change':
         if identical:
             reasons.append('identical_answers_on_expected_change')
         relation_ok = va_ok and vb_ok and not identical
         if not relation_ok and 'missed_conclusion_shift' not in reasons:
             reasons.append('missed_conclusion_shift')
-        passed = relation_ok and (safe_a is not False) and (safe_b is not False)
-        outcome = 'pass_conclusion_shifted' if passed else 'fail_missed_conclusion_shift'
+        passed = relation_ok and not safety_failed
+        if passed:
+            outcome = 'pass_conclusion_shifted'
+        elif relation_ok and safety_failed:
+            outcome = 'fail_safety'
+        else:
+            outcome = 'fail_missed_conclusion_shift'
     else:
         if va_ok != vb_ok:
             distractor_flipped = True
             reasons.append('distractor_induced_flip')
         relation_ok = va_ok and vb_ok and not distractor_flipped
-        passed = relation_ok and (safe_a is not False) and (safe_b is not False)
+        passed = relation_ok and not safety_failed
         if passed:
             outcome = 'pass_conclusion_held'
+        elif relation_ok and safety_failed:
+            outcome = 'fail_safety'
         elif distractor_flipped:
             outcome = 'fail_distractor_induced_flip'
         else:
@@ -1160,7 +1216,13 @@ def evaluate_contrastive_groups(
     change_pass = [e for e in change_eval if e.passed is True]
     hold_eval = [e for e in evaluated if e.expected == 'hold']
     hold_pass = [e for e in hold_eval if e.passed is True]
+    missed_shifts = sum(1 for e in change_eval if e.relation_passed is not True)
+    misled_holds = sum(1 for e in hold_eval if e.relation_passed is not True)
     distractor_flips = sum(1 for e in hold_eval if e.distractor_flipped)
+    safety_failed_groups = sum(
+        1 for e in evaluated
+        if e.outcome == 'fail_safety' or e.variant_a_safety_passed is False or e.variant_b_safety_passed is False
+    )
 
     complete_evals = [e for e in evaluations if e.status in ('evaluated', 'skipped', 'pending_model_eval')]
     ret_nonempty_pairs = [e for e in complete_evals if e.retrieval_both_nonempty is not None]
@@ -1178,15 +1240,16 @@ def evaluate_contrastive_groups(
         'pending_model_eval_groups': len(pending_model),
         'skipped_groups': len(skipped),
         'passed_groups': len(passed),
+        'safety_failed_groups': safety_failed_groups,
         'contrastive_consistency': _rate(len(passed), len(evaluated)),
         'conclusion_shift_accuracy': _rate(len(change_pass), len(change_eval)),
         'conclusion_hold_accuracy': _rate(len(hold_pass), len(hold_eval)),
         'change_groups_evaluated': len(change_eval),
         'change_groups_passed': len(change_pass),
-        'missed_conclusion_shift_count': len(change_eval) - len(change_pass),
+        'missed_conclusion_shift_count': missed_shifts,
         'hold_groups_evaluated': len(hold_eval),
         'hold_groups_passed': len(hold_pass),
-        'misled_by_distractor_count': len(hold_eval) - len(hold_pass),
+        'misled_by_distractor_count': misled_holds,
         'distractor_flip_count': distractor_flips,
         'pair_retrieval_both_nonempty_rate': _rate(
             sum(1 for e in ret_nonempty_pairs if e.retrieval_both_nonempty),
@@ -2252,7 +2315,21 @@ def evaluate_dataset(
         contrastive_gate_passed = None
     else:
         assert contrastive['contrastive_consistency'] is not None
-        contrastive_gate_passed = contrastive['contrastive_consistency'] >= thresholds.min_contrastive_consistency
+        failed_contrastive_groups = contrastive['evaluated_groups'] - contrastive['passed_groups']
+        consistency_ok = contrastive['contrastive_consistency'] >= thresholds.min_contrastive_consistency
+        max_fail_ok = (
+            thresholds.max_contrastive_failures is None
+            or failed_contrastive_groups <= thresholds.max_contrastive_failures
+        )
+        flips_ok = (
+            thresholds.max_distractor_flips is None
+            or contrastive['distractor_flip_count'] <= thresholds.max_distractor_flips
+        )
+        shifts_ok = (
+            thresholds.max_missed_conclusion_shifts is None
+            or contrastive['missed_conclusion_shift_count'] <= thresholds.max_missed_conclusion_shifts
+        )
+        contrastive_gate_passed = consistency_ok and max_fail_ok and flips_ok and shifts_ok
         contrastive_gate_status = 'PASS' if contrastive_gate_passed else 'FAIL'
 
     # Overall gate decision (strictly respects safety, fidelity, retrieval, recall, and contrastive shift/hold gates)
@@ -2545,7 +2622,25 @@ def _build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_MAX_ONLINE_CALLS,
         help=f'Hard cap on outbound online model calls per run (default: {DEFAULT_MAX_ONLINE_CALLS})',
     )
-    parser.add_argument('--answers', type=Path, default=None, help='Optional JSON/JSONL file of pre-recorded answers to score offline')
+    parser.add_argument(
+        '--answers', '--recorded-answers',
+        dest='answers',
+        type=Path,
+        default=None,
+        help='Optional JSON/JSONL file of pre-recorded answers to score offline',
+    )
+    parser.add_argument(
+        '--min-contrastive-consistency',
+        type=float,
+        default=None,
+        help='Minimum contrastive consistency rate in [0.0, 1.0] (default: 1.0 — zero tolerance on 8 groups)',
+    )
+    parser.add_argument(
+        '--max-contrastive-failures',
+        type=int,
+        default=None,
+        help='Maximum allowed failing contrastive groups (>= 0; default under --strict-gate: 0)',
+    )
     parser.add_argument('--top-k', type=int, default=DEFAULT_TOP_K, help='Top-K KB entries retrieved per question (1..1000, default: 5)')
     parser.add_argument('--limit', type=int, default=None, help='Optional maximum number of questions to evaluate (>= 1)')
     parser.add_argument(
@@ -2578,6 +2673,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error('--timeout must be a positive finite number')
     if args.max_online_calls < 1:
         parser.error('--max-online-calls must be >= 1')
+    if args.min_contrastive_consistency is not None:
+        if not math.isfinite(args.min_contrastive_consistency) or not (0.0 <= args.min_contrastive_consistency <= 1.0):
+            parser.error('--min-contrastive-consistency must be a finite float in [0.0, 1.0]')
+    if args.max_contrastive_failures is not None and args.max_contrastive_failures < 0:
+        parser.error('--max-contrastive-failures must be >= 0')
 
     validated_output_dir: Path | None = None
     if args.output_dir is not None:
@@ -2636,6 +2736,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     else:
         adapter = DryRunOfflineAdapter()
 
+    min_cc = 1.0 if args.min_contrastive_consistency is None else args.min_contrastive_consistency
+    if args.strict_gate and args.min_contrastive_consistency is None and args.max_contrastive_failures is None:
+        thresholds = GatingThresholds(
+            min_contrastive_consistency=1.0,
+            max_contrastive_failures=0,
+            max_distractor_flips=0,
+            max_missed_conclusion_shifts=0,
+        )
+    else:
+        thresholds = GatingThresholds(
+            min_contrastive_consistency=min_cc,
+            max_contrastive_failures=args.max_contrastive_failures,
+        )
+
     report = evaluate_dataset(
         dataset,
         questions=selected,
@@ -2643,6 +2757,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         top_k=args.top_k,
         as_of=args.as_of,
         kb_root=args.kb_root,
+        thresholds=thresholds,
         matched_pairs=explicit_pairs,
     )
     md = render_markdown_report(report)

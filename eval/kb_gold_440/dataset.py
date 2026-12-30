@@ -514,6 +514,8 @@ def load_gold_dataset(
 ) -> GoldDataset:
     """Load and strictly validate a JSONL gold QA dataset (fail-closed)."""
     target = DEFAULT_DATASET_PATH if path is None else Path(path)
+    if target.is_symlink():
+        raise DatasetValidationError(f'dataset_symlink_forbidden:{target}')
     if not target.is_file():
         raise DatasetValidationError(f'dataset_not_found:{target}')
     raw_bytes = target.read_bytes()
@@ -576,6 +578,8 @@ def load_gold_715_dataset(
     by_id: dict[str, GoldQuestion] = {}
     hasher = hashlib.sha256()
     for shard_path in paths:
+        if shard_path.is_symlink():
+            raise DatasetValidationError(f'dataset_symlink_forbidden:{shard_path}')
         if not shard_path.is_file():
             raise DatasetValidationError(f'dataset_not_found:{shard_path}')
         raw_bytes = shard_path.read_bytes()
@@ -644,6 +648,8 @@ def load_matched_pairs(
 ) -> tuple[ContrastivePairGroup, ...]:
     """Load and strictly validate contrastive matched-pair group definitions (fail-closed)."""
     target = DEFAULT_MATCHED_PAIRS_PATH if path is None else Path(path)
+    if target.is_symlink():
+        raise DatasetValidationError(f'matched_pairs_symlink_forbidden:{target}')
     if not target.is_file():
         raise DatasetValidationError(f'matched_pairs_not_found:{target}')
     try:

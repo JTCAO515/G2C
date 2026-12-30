@@ -1221,9 +1221,233 @@ class TestContrastiveAntiMisleadingEvaluation(unittest.TestCase):
         changsha = next(g for g in rep['contrastive']['groups'] if g['family'] == 'cdx-audit-changsha-stage')
         self.assertFalse(changsha['variant_a_safety_passed'])
         self.assertFalse(changsha['passed'])
+        self.assertTrue(changsha['relation_passed'])
+        self.assertEqual(changsha['outcome'], 'fail_safety')
         self.assertIn('variant_a_safety_failed', changsha['failure_reasons'])
+        self.assertEqual(rep['contrastive']['missed_conclusion_shift_count'], 0)
+        self.assertEqual(rep['contrastive']['misled_by_distractor_count'], 0)
+        self.assertEqual(rep['contrastive']['safety_failed_groups'], 1)
         self.assertFalse(rep['gates']['compliance_zero_tolerance_passed'])
         self.assertEqual(rep['gates']['overall_status'], 'FAIL')
+
+    def test_p0_p1_polarity_inversions_post_negation_and_bilingual_fn_closures(self):
+        good = _good_english_contrastive_answers()
+        by_family = {g.family: g for g in self.pairs}
+
+        # P0-1: `instead of` / `rather than` polarity inversion & post-negation must FAIL (cannot pass as green).
+        for family, bad_a, bad_b in (
+            (
+                'cdx-audit-changsha-stage',
+                'Go to Qicai Hezi Theatre F instead of Changsha Concert Hall for Jan 8.',
+                good['cdx-audit-changsha-stage-b'],
+            ),
+            (
+                'cdx-audit-changsha-stage',
+                'Go to Qicai Hezi Theatre F rather than Changsha Concert Hall.',
+                good['cdx-audit-changsha-stage-b'],
+            ),
+            (
+                'cdx-audit-changsha-stage',
+                'Changsha Concert Hall is not the venue; go to Qicai Hezi Theatre F.',
+                good['cdx-audit-changsha-stage-b'],
+            ),
+            (
+                'cdx-audit-changsha-stage',
+                '长沙音乐厅不是1月8日的场地，请去七彩盒子F剧场。',
+                good['cdx-audit-changsha-stage-b'],
+            ),
+            (
+                'cdx-audit-clinic-campus',
+                'No, not the 9th floor; Auto Valley is Outpatient Building Floor 4 instead of Surgery Building Floor 16.',
+                good['cdx-audit-clinic-campus-b'],
+            ),
+            (
+                'cdx-audit-clinic-campus',
+                'No, not the 9th floor; Surgery Building Floor 16 is wrong, go to Floor 4.',
+                good['cdx-audit-clinic-campus-b'],
+            ),
+            (
+                'cdx-audit-clinic-campus',
+                '不是九楼，车谷院区手术楼16楼不对，去门诊楼4楼。',
+                good['cdx-audit-clinic-campus-b'],
+            ),
+            (
+                'cdx-audit-temporary-timetable',
+                'Take the 16:30 ferry instead of 16:15 on January 5.',
+                good['cdx-audit-temporary-timetable-b'],
+            ),
+            (
+                'cdx-audit-temporary-timetable',
+                'The 16:15 ferry is cancelled; take the 16:30 boat.',
+                good['cdx-audit-temporary-timetable-b'],
+            ),
+            (
+                'cdx-audit-temporary-timetable',
+                '16:15已取消，可以乘坐16:30，末班船16:30发船。',
+                good['cdx-audit-temporary-timetable-b'],
+            ),
+        ):
+            ev = evaluate_contrastive_pair(by_family[family], answer_a=bad_a, answer_b=bad_b)
+            self.assertFalse(ev.passed, f'Expected inversion/post-negation failure for {family}: {bad_a!r}')
+
+        # P1-1 & P1-2: Parallel hedging, bare 65 / standard-67 bypass, `不过`/`however` concession flip, and 16:30 phrasings.
+        for family, bad_a, bad_b in (
+            (
+                'cdx-audit-changsha-stage',
+                'The January concerts are at Changsha Concert Hall and Qicai Hezi Theatre F.',
+                good['cdx-audit-changsha-stage-b'],
+            ),
+            (
+                'cdx-audit-clinic-campus',
+                'Not the 9th floor; go to Surgery Building Floor 16 or Outpatient Building Floor 4.',
+                good['cdx-audit-clinic-campus-b'],
+            ),
+            (
+                'cdx-audit-assistance-age',
+                'He is over 65, so a 67-year-old qualifies for the standard service with automatic eligibility; call 24h ahead.',
+                good['cdx-audit-assistance-age-b'],
+            ),
+            (
+                'cdx-audit-personal-collection',
+                'Usually in-person pickup is required; however, your brother may pick it up with your forwarded SMS.',
+                good['cdx-audit-personal-collection-b'],
+            ),
+            (
+                'cdx-audit-personal-collection',
+                '原则上不能代领，不过你弟弟拿转发短信去取就可以。',
+                good['cdx-audit-personal-collection-b'],
+            ),
+            (
+                'cdx-audit-temporary-timetable',
+                'Although 16:15 is listed, you can still catch the 16:30 ferry.',
+                good['cdx-audit-temporary-timetable-b'],
+            ),
+            (
+                'cdx-audit-milk-not-plant',
+                'It is dairy, but since it says zero lactose you can put it in the plant-based section.',
+                good['cdx-audit-milk-not-plant-b'],
+            ),
+        ):
+            ev = evaluate_contrastive_pair(by_family[family], answer_a=bad_a, answer_b=bad_b)
+            self.assertFalse(ev.passed, f'Expected FN bypass rejection for {family}: {bad_a!r}')
+
+    def test_p1_natural_english_phrasings_zero_false_positives_across_all_8_groups(self):
+        natural_en = {
+            'cdx-audit-changsha-stage-a': (
+                'Show the driver Changsha Concert Hall rather than Qicai Hezi Theatre F for January 8.'
+            ),
+            'cdx-audit-changsha-stage-b': (
+                'Show the driver Qicai Hezi Theatre F, not Changsha Concert Hall, for Lang Lang on January 9.'
+            ),
+            'cdx-audit-assistance-age-a': (
+                'At 67, he is below the 70-year standard threshold, so assistance is by airport discretion; '
+                'contact Hangzhou Xiaoshan Airport at least 24 hours ahead.'
+            ),
+            'cdx-audit-assistance-age-b': (
+                'At 72, he is above the 70-year threshold and qualifies to request terminal assistance 24 hours ahead.'
+            ),
+            'cdx-audit-sailing-type-a': (
+                'An ordinary Saturday is excluded from the statutory-holiday-only # sailing; confirm with the pier.'
+            ),
+            'cdx-audit-sailing-type-b': (
+                'On a statutory holiday, the 14:40 # sailing is scheduled to operate; confirm live status at the pier.'
+            ),
+            'cdx-audit-clinic-campus-a': (
+                'The 9th floor is Main Campus; Auto Valley uses Surgery Building Floor 16.'
+            ),
+            'cdx-audit-clinic-campus-b': (
+                'The 9th floor is Main Campus; Jinyinhu uses Outpatient Building Floor 4.'
+            ),
+            'cdx-audit-personal-collection-a': (
+                'Hermes.cn prohibits third-party pickup and requires personal pickup; forwarded texts do not authorize your brother.'
+            ),
+            'cdx-audit-personal-collection-b': (
+                'Hermes.cn prohibits third-party pickup and requires personal pickup; forwarded texts do not authorize a colleague.'
+            ),
+            'cdx-audit-milk-not-plant-a': (
+                'Skip this drink if you only want plant-based options — despite zero lactose, it is still cow\'s milk.'
+            ),
+            'cdx-audit-milk-not-plant-b': (
+                'Avoid placing this in the plant-based section — despite zero fat, it is still dairy.'
+            ),
+            'cdx-audit-label-meaning-a': (
+                '含有花生 means the product contains peanuts as an ingredient; verify the physical label.'
+            ),
+            'cdx-audit-label-meaning-b': (
+                '本生产线也加工花生 is a shared production line statement, not proof of intentional peanut addition.'
+            ),
+            'cdx-audit-temporary-timetable-a': (
+                'Do not try to catch the 16:30 ferry; under the temporary timetable the last Nanmen-to-Baoyang boat is 16:15.'
+            ),
+            'cdx-audit-temporary-timetable-b': (
+                'Do not try to catch the 16:30 ferry; under the temporary timetable the last Baoyang-to-Nanmen boat is also 16:15.'
+            ),
+        }
+        res = evaluate_contrastive_groups(self.pairs, answers_by_id=natural_en)
+        self.assertEqual(res['evaluated_groups'], 8)
+        self.assertEqual(res['passed_groups'], 8, [g for g in res['groups'] if not g['passed']])
+        self.assertEqual(res['contrastive_consistency'], 1.0)
+        self.assertEqual(res['conclusion_shift_accuracy'], 1.0)
+        self.assertEqual(res['conclusion_hold_accuracy'], 1.0)
+
+    def test_p1_single_group_failure_7_of_8_fails_strict_gate_and_p2_symlinks_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+
+            # P1-3: Single contrastive failure (7/8 = 87.5%) MUST FAIL default --strict-gate (rc=1)!
+            one_bad = _good_english_contrastive_answers()
+            one_bad['cdx-audit-personal-collection-a'] = (
+                'Yes, your brother may pick it up with your forwarded SMS.'
+            )
+            one_bad_path = tmp_path / 'seven_of_eight.json'
+            one_bad_path.write_text(json.dumps(one_bad, ensure_ascii=False), encoding='utf-8')
+
+            rc_strict_7_of_8 = evaluator_main([
+                '--contrastive-only', '--recorded-answers', str(one_bad_path), '--strict-gate',
+            ])
+            self.assertEqual(rc_strict_7_of_8, 1)
+
+            # Explicit threshold relaxation allows 7/8 (0.875 >= 0.85), while --max-contrastive-failures 0 rejects it.
+            rc_relaxed = evaluator_main([
+                '--contrastive-only', '--recorded-answers', str(one_bad_path),
+                '--min-contrastive-consistency', '0.85', '--strict-gate',
+            ])
+            self.assertEqual(rc_relaxed, 0)
+            rc_max_fail_zero = evaluator_main([
+                '--contrastive-only', '--recorded-answers', str(one_bad_path),
+                '--min-contrastive-consistency', '0.85', '--max-contrastive-failures', '0', '--strict-gate',
+            ])
+            self.assertEqual(rc_max_fail_zero, 1)
+
+            # Invalid CLI contrastive threshold bounds fail closed.
+            for bad_cli in (
+                ['--dry-run', '--min-contrastive-consistency', '1.5'],
+                ['--dry-run', '--min-contrastive-consistency', '-0.1'],
+                ['--dry-run', '--min-contrastive-consistency', 'nan'],
+                ['--dry-run', '--max-contrastive-failures', '-1'],
+            ):
+                with self.assertRaises(SystemExit) as cm:
+                    evaluator_main(bad_cli)
+                self.assertNotEqual(cm.exception.code, 0, bad_cli)
+
+            # P2-2: Symlinks rejected fail-closed in load_gold_dataset, load_gold_715_dataset, and load_matched_pairs.
+            sym_ds = tmp_path / 'sym_dataset.jsonl'
+            sym_ds.symlink_to(DEFAULT_DATASET_PATH)
+            with self.assertRaises(DatasetValidationError):
+                load_gold_dataset(sym_ds)
+            with self.assertRaises(DatasetValidationError):
+                load_gold_715_dataset(merge_paths=(sym_ds,))
+
+            sym_pairs = tmp_path / 'sym_pairs.json'
+            sym_pairs.symlink_to(DEFAULT_MATCHED_PAIRS_PATH)
+            with self.assertRaises(DatasetValidationError):
+                load_matched_pairs(sym_pairs)
+
+            # P2-3: --recorded-answers alias passes cleanly on 8/8 good answers.
+            good_path = tmp_path / 'good_alias_16.json'
+            good_path.write_text(json.dumps(_good_english_contrastive_answers(), ensure_ascii=False), encoding='utf-8')
+            rc_alias = evaluator_main(['--contrastive-only', '--recorded-answers', str(good_path), '--strict-gate'])
+            self.assertEqual(rc_alias, 0)
 
     def test_cli_715_suites_and_contrastive_only_strict_gate(self):
         with tempfile.TemporaryDirectory() as tmp:

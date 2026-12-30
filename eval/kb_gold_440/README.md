@@ -32,9 +32,9 @@ python3 -B -m eval.kb_gold_440.evaluator --suite r2-275 --dry-run --strict-gate
 # Full 715 offline dry-run with JSON + Markdown baseline outputs (kept outside git)
 python3 -B -m eval.kb_gold_440.evaluator --dry-run --output-dir .local/eval/kb-gold-715
 
-# Offline scoring of pre-recorded model outputs ({case_id: answer} JSON or JSONL), including 8 contrastive groups
+# Offline scoring of pre-recorded model outputs ({case_id: answer} JSON or JSONL), including zero-tolerance 8-group contrastive gate
 python3 -B -m eval.kb_gold_440.evaluator --dry-run --answers .local/answers.json --json
-python3 -B -m eval.kb_gold_440.evaluator --contrastive-only --answers .local/contrastive_answers.json --strict-gate
+python3 -B -m eval.kb_gold_440.evaluator --contrastive-only --recorded-answers .local/contrastive_answers.json --strict-gate
 
 # Run unit & regression test suite
 pytest -p no:cacheprovider eval/tests/test_kb_gold_440.py backend/tests/test_lio_callsites_inventory.py
