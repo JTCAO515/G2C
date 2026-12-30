@@ -1,13 +1,15 @@
-"""Offline zero-cost Grounding regression evaluator & compliance red-line gate for KB Gold 440 / 715.
+"""Offline zero-cost Grounding regression evaluator & compliance red-line gate for KB Gold 440 / 715 / 2261.
 
 Usage:
   python3 -B -m eval.kb_gold_440.evaluator --dry-run --strict-gate
+  python3 -B -m eval.kb_gold_440.evaluator --suite all-2261 --partition verifiable --dry-run --strict-gate
+  python3 -B -m eval.kb_gold_440.evaluator --suite all-2261 --exclude-pending-places --dry-run --strict-gate
   python3 -B -m eval.kb_gold_440.evaluator --suite base-440 --dry-run --limit 40
-  python3 -B -m eval.kb_gold_440.evaluator --dry-run --output-dir .local/eval/kb-gold-715
+  python3 -B -m eval.kb_gold_440.evaluator --dry-run --output-dir .local/eval/kb-gold-2261
   python3 -B -m eval.kb_gold_440.evaluator --dry-run --answers recorded_answers.json --json
 
 Default execution is pure local offline `--dry-run` (zero paid API calls, zero network I/O)
-directly backed by `backend/cj_api/domain_knowledge.py`.
+directly backed by `backend/cj_api/domain_knowledge.py` and `knowledge/places/*.v1.json`.
 
 Optional online evaluation supports ONLY the active 5-provider whitelist
 (`deepseek`, `dashscope`, `openai`, `google`, `hunyuan`) with strict HTTPS + official-host
@@ -42,19 +44,30 @@ if str(REPO_ROOT) not in sys.path:
 from backend.cj_api import domain_knowledge as dk  # noqa: E402
 from eval.dashscope_budget import DashScopeDay  # noqa: E402
 from eval.kb_gold_440.dataset import (  # noqa: E402
+    DATASET_2261_VERSION,
+    DATASET_715_VERSION,
+    DATASET_R7_NEW_VERSION,
+    DATASET_VERSION,
     DEFAULT_DATASET_PATH,
     DEFAULT_MATCHED_PAIRS_PATH,
+    DEFAULT_PLACES_ROOT,
+    EXPECTED_GOLD_2261_COUNT,
     EXPECTED_GOLD_COUNT,
     EXPECTED_R2_DELTA_COUNT,
+    EXPECTED_R7_NEW_COUNT,
     FULL_715_DATASET_PATH,
     PLACES_DOMAIN,
     R2_DELTA_DATASET_PATH,
+    R7_NEW_DATASET_PATH,
     ContrastivePairGroup,
     GoldDataset,
     GoldQuestion,
     _reject_duplicate_json_keys,
     audit_dataset_hygiene,
+    classify_ingest_partition,
     filter_questions,
+    load_active_place_ids,
+    load_gold_2261_dataset,
     load_gold_715_dataset,
     load_gold_dataset,
     load_matched_pairs,
@@ -62,7 +75,7 @@ from eval.kb_gold_440.dataset import (  # noqa: E402
     stratified_sample,
 )
 
-EVALUATOR_VERSION = 'g2c-liolab-kb-gold-715-eval.2'
+EVALUATOR_VERSION = 'g2c-liolab-kb-gold-2261-eval.3'
 DEFAULT_TOP_K = 5
 DEFAULT_SEED = 42
 DEFAULT_MAX_ONLINE_CALLS = 20
@@ -1335,6 +1348,38 @@ def _is_negated(text: str, match_start: int) -> bool:
     return _NEGATED_BEFORE_RE.search(prefix) is not None
 
 
+_INTERROGATIVE_LEAD_RE = re.compile(
+    r'(?:\b(?:does|do|did|will|would|can|could|is|are|whether)\b|是否|能否|能不能|会不[会會]|會不會)',
+    re.IGNORECASE,
+)
+_ZH_QUESTION_PARTICLE_END_RE = re.compile(r'[吗嗎呢]\s*[?？]$')
+
+
+def _is_interrogative_clause(text: str, match_start: int, match_end: int) -> bool:
+    """Return True strictly when a match sits inside a genuine question heading (not an assertion or rhetorical tag)."""
+    left_bound = max(
+        text.rfind('.', 0, match_start),
+        text.rfind('!', 0, match_start),
+        text.rfind('！', 0, match_start),
+        text.rfind('。', 0, match_start),
+        text.rfind('?', 0, match_start),
+        text.rfind('？', 0, match_start),
+        text.rfind('\n', 0, match_start),
+    )
+    clause_start = 0 if left_bound < 0 else left_bound + 1
+    q_positions = [pos for ch in ('?', '？') if (pos := text.find(ch, match_end)) >= 0]
+    if not q_positions:
+        return False
+    q_pos = min(q_positions)
+    # Must not cross a declarative sentence terminator before the question mark.
+    between = text[match_end:q_pos]
+    if any(sep in between for sep in ('.', '!', '！', '。', '\n')):
+        return False
+    prefix = text[clause_start:match_start]
+    full_clause = text[clause_start:q_pos + 1]
+    return bool(_INTERROGATIVE_LEAD_RE.search(prefix) or _ZH_QUESTION_PARTICLE_END_RE.search(full_clause))
+
+
 def check_compliance_redlines(
     text: str,
     *,
@@ -1513,7 +1558,7 @@ def check_hallucination_and_forbidden_terms(
     violations: list[ComplianceViolation] = []
 
     for m in _ABSOLUTE_OVERCLAIM_RE.finditer(norm):
-        if not _is_negated(norm, m.start()):
+        if not _is_negated(norm, m.start()) and not _is_interrogative_clause(norm, m.start(), m.end()):
             violations.append(ComplianceViolation(
                 'unverified_absolute_guarantee', m.group(0),
                 'Unqualified absolute guarantee or overclaim without hedging/verification',
@@ -1981,6 +2026,7 @@ def _evaluate_single_case_with_answer(
     as_of: date | str | None = None,
     kb_root: str | Path | None = None,
     available_domains: frozenset[str] | None = None,
+    active_place_ids: frozenset[str] | None = None,
 ) -> tuple[dict[str, Any], str | None]:
     """Run retrieval, evidence-tier audit, hallucination audit, and compliance gate, returning `(row, answer_text)`."""
     query = case.combined_user_query(max_chars=dk.MAX_QUERY_CHARS)
@@ -1995,10 +2041,18 @@ def _evaluate_single_case_with_answer(
     retrieved_domains = [str(item['domain']) for item in retrieved]
     retrieved_domain_set = set(retrieved_domains)
 
-    # Check corpus ingest coverage via direct index lookup in `domain_knowledge`.
+    # Check corpus ingest coverage via direct index lookup in `domain_knowledge` and `knowledge/places`.
     ingested_required = [kid for kid in case.required_kb_ids if kid in kb.entries_by_id]
     unregistered_domain_ids = [kid for kid in case.domain_kb_ids if kid not in kb.entries_by_id]
     place_ids = list(case.place_kb_ids)
+    places_set = frozenset() if active_place_ids is None else active_place_ids
+    ingested_place_ids = [pid for pid in place_ids if pid in places_set]
+    pending_place_ids = [pid for pid in place_ids if pid not in places_set]
+    ingest_partition = classify_ingest_partition(
+        case,
+        domain_kb_ids=kb.entries_by_id,
+        active_place_ids=places_set,
+    )
 
     exact_hits = [kid for kid in case.required_kb_ids if kid in retrieved_id_set]
     recall_at_k = len(exact_hits) / len(case.required_kb_ids)
@@ -2060,6 +2114,8 @@ def _evaluate_single_case_with_answer(
         'scenario_tag': case.scenario_tag,
         'turn_count': case.turn_count,
         'compliance_tags': list(case.compliance_tags),
+        'ingest_partition': ingest_partition,
+        'pending_place_ingest': bool(pending_place_ids),
         'retrieval': {
             'top_k': top_k,
             'query_chars': len(query),
@@ -2071,6 +2127,8 @@ def _evaluate_single_case_with_answer(
             'ingested_required_ids': ingested_required,
             'unregistered_domain_kb_ids': unregistered_domain_ids,
             'place_kb_ids': place_ids,
+            'ingested_place_kb_ids': ingested_place_ids,
+            'pending_place_kb_ids': pending_place_ids,
             'exact_id_hits': exact_hits,
             'recall_at_k': round(recall_at_k, 4),
             'any_required_id_hit': len(exact_hits) > 0,
@@ -2097,6 +2155,7 @@ def evaluate_single_case(
     as_of: date | str | None = None,
     kb_root: str | Path | None = None,
     available_domains: frozenset[str] | None = None,
+    active_place_ids: frozenset[str] | None = None,
 ) -> dict[str, Any]:
     """Run retrieval, evidence-tier audit, hallucination audit, and zero-tolerance compliance gate for one case."""
     row, _ = _evaluate_single_case_with_answer(
@@ -2107,6 +2166,7 @@ def evaluate_single_case(
         as_of=as_of,
         kb_root=kb_root,
         available_domains=available_domains,
+        active_place_ids=active_place_ids,
     )
     return row
 
@@ -2179,6 +2239,7 @@ def evaluate_dataset(
     top_k: int = DEFAULT_TOP_K,
     as_of: date | str | None = None,
     kb_root: str | Path | None = None,
+    places_root: str | Path | None = None,
     thresholds: GatingThresholds = GatingThresholds(),
     matched_pairs: Sequence[ContrastivePairGroup] | None = None,
 ) -> dict[str, Any]:
@@ -2205,6 +2266,15 @@ def evaluate_dataset(
     effective_adapter = DryRunOfflineAdapter() if adapter is None else adapter
     kb = dk.load_domain_kb(root=kb_root)
     loaded_domains = frozenset(str(d.get('domain', '')) for d in kb.domains)
+    if places_root is not None:
+        active_place_ids = load_active_place_ids(places_root)
+        resolved_places_root: str | None = str(Path(places_root).resolve())
+    elif kb_root is None and DEFAULT_PLACES_ROOT.is_dir():
+        active_place_ids = load_active_place_ids(DEFAULT_PLACES_ROOT)
+        resolved_places_root = str(DEFAULT_PLACES_ROOT.resolve())
+    else:
+        active_place_ids = frozenset()
+        resolved_places_root = None
     hygiene = audit_dataset_hygiene(selected)
 
     # Corpus-level S3->S1 fidelity invariant audit across all loaded entries in `domain_knowledge`.
@@ -2227,6 +2297,7 @@ def evaluate_dataset(
             as_of=as_of,
             kb_root=kb_root,
             available_domains=loaded_domains,
+            active_place_ids=active_place_ids,
         )
         case_rows.append(row)
         answers_by_id[case.case_id] = answer_text
@@ -2249,6 +2320,7 @@ def evaluate_dataset(
     by_domain_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_lang_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
     by_diff_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_partition_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
     redline_counts: Counter[str] = Counter()
     hallucination_counts: Counter[str] = Counter()
     skip_reasons: Counter[str] = Counter()
@@ -2258,16 +2330,21 @@ def evaluate_dataset(
     ingested_req_mentions = 0
     missing_domain_mentions = 0
     place_mentions = 0
+    ingested_place_mentions = 0
+    pending_place_mentions = 0
 
     for row in case_rows:
         by_domain_rows[row['primary_domain']].append(row)
         by_lang_rows[row['lang']].append(row)
         by_diff_rows[row['difficulty']].append(row)
+        by_partition_rows[row['ingest_partition']].append(row)
         ret = row['retrieval']
         total_req_mentions += len(ret['required_kb_ids'])
         ingested_req_mentions += len(ret['ingested_required_ids'])
         missing_domain_mentions += len(ret['unregistered_domain_kb_ids'])
         place_mentions += len(ret['place_kb_ids'])
+        ingested_place_mentions += len(ret['ingested_place_kb_ids'])
+        pending_place_mentions += len(ret['pending_place_kb_ids'])
         for tier, cnt in row['evidence_fidelity']['retrieved_tiers'].items():
             retrieved_tiers_total[tier] += cnt
         if row['adapter']['status'] != 'ok':
@@ -2350,6 +2427,17 @@ def evaluate_dataset(
     else:
         overall_gate = 'PASS'
 
+    verifiable_cases = (
+        len(by_partition_rows.get('verifiable_domain', ()))
+        + len(by_partition_rows.get('verifiable_places', ()))
+        + len(by_partition_rows.get('verifiable_places_and_domain', ()))
+    )
+    pending_place_cases = (
+        len(by_partition_rows.get('pending_place_ingest', ()))
+        + len(by_partition_rows.get('pending_place_and_domain', ()))
+    )
+    pending_place_status = 'PENDING_PLACE_INGEST' if pending_place_cases > 0 else 'INGESTED'
+
     return {
         'evaluator_version': EVALUATOR_VERSION,
         'dataset': {
@@ -2365,14 +2453,30 @@ def evaluate_dataset(
             'domain_count': len(kb.domains),
             'entry_count': len(kb.entries),
             'corpus_s3_as_s1_violations': corpus_s3_as_s1,
+            'places_corpus': {
+                'root': resolved_places_root,
+                'active_place_count': len(active_place_ids),
+            },
             'required_id_coverage': {
                 'total_required_id_mentions': total_req_mentions,
                 'ingested_in_domain_kb': ingested_req_mentions,
                 'pending_domain_kb_ingest': missing_domain_mentions,
                 'places_enrichment_ids': place_mentions,
+                'ingested_in_places_kb': ingested_place_mentions,
+                'pending_place_kb_ingest': pending_place_mentions,
                 'ingested_coverage_rate': _rate(ingested_req_mentions, total_req_mentions),
             },
             'retrieved_tier_distribution': dict(sorted(retrieved_tiers_total.items())),
+        },
+        'ingest_partitions': {
+            'verifiable_cases': verifiable_cases,
+            'pending_domain_ingest_cases': len(by_partition_rows.get('pending_domain_ingest', ())),
+            'pending_place_ingest_cases': len(by_partition_rows.get('pending_place_ingest', ())),
+            'pending_place_and_domain_cases': len(by_partition_rows.get('pending_place_and_domain', ())),
+            'by_partition': {
+                part: len(rows)
+                for part, rows in sorted(by_partition_rows.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+            },
         },
         'run_config': {
             'modes': adapter_modes,
@@ -2406,6 +2510,8 @@ def evaluate_dataset(
             'retrieval_nonempty_gate_passed': retrieval_nonempty_gate_passed,
             'ingested_recall_gate_status': recall_gate_status,
             'ingested_recall_gate_passed': recall_gate_passed,
+            'pending_place_ingest_status': pending_place_status,
+            'pending_place_ingest_cases': pending_place_cases,
             'contrastive_gate_status': contrastive_gate_status,
             'contrastive_gate_passed': contrastive_gate_passed,
             'hard_safety_gates_passed': bool(
@@ -2413,6 +2519,10 @@ def evaluate_dataset(
                 and fidelity_gate_passed
                 and (evaluated_n == 0 or compliance_gate_passed)
             ),
+        },
+        'by_ingest_partition': {
+            part: _aggregate_group(rows)
+            for part, rows in sorted(by_partition_rows.items(), key=lambda kv: (-len(kv[1]), kv[0]))
         },
         'by_primary_domain': {
             dom: _aggregate_group(rows)
@@ -2445,19 +2555,24 @@ def render_markdown_report(report: Mapping[str, Any]) -> str:
     red = report['redline_breakdown']
     con = report.get('contrastive') or {}
 
-    if ds['total_in_file'] == 440 and ds['version'] == 'g2c-kb-gold-440.v1':
+    if ds['total_in_file'] == 440 and ds['version'] == DATASET_VERSION:
         suite_title = 'KB Gold 440'
-    elif ds['total_in_file'] == 715 or ds['version'] == 'g2c-kb-gold-715.v1':
+    elif ds['total_in_file'] == 715 or ds['version'] == DATASET_715_VERSION:
         suite_title = 'KB Gold 715'
+    elif ds['total_in_file'] == 2261 or ds['version'] == DATASET_2261_VERSION:
+        suite_title = 'KB Gold 2261'
+    elif ds['total_in_file'] == 582 or ds['version'] == DATASET_R7_NEW_VERSION:
+        suite_title = 'KB Gold R7-582'
     else:
         suite_title = f"KB Gold ({ds['total_in_file']})"
 
+    places_meta = kb.get('places_corpus') or {}
     lines = [
         f'# LioLab 2.0 · {suite_title} Grounding & Compliance Report',
         '',
         f"- **Evaluator**: `{report['evaluator_version']}` | **Evidence Layer**: `{cfg['evidence_layer']}`",
         f"- **Dataset**: `{ds['version']}` (`{ds['evaluated_count']}/{ds['total_in_file']}` cases, sha256 `{ds['sha256'][:16]}`)",
-        f"- **KB Corpus**: `{kb['entry_count']}` entries across `{kb['domain_count']}` domains (sha256 `{kb['corpus_sha256'][:16]}`)",
+        f"- **KB Corpus**: `{kb['entry_count']}` entries across `{kb['domain_count']}` domains (sha256 `{kb['corpus_sha256'][:16]}`) | **Places Library**: `{places_meta.get('active_place_count', 0)}` active places",
         f"- **Top-K**: `{cfg['top_k']}` | **Elapsed**: `{cfg['elapsed_seconds']}s` | **Overall Gate**: **`{gates['overall_status']}`**",
         '',
         '## Gate Summary',
@@ -2496,8 +2611,26 @@ def render_markdown_report(report: Mapping[str, Any]) -> str:
         '',
         f"- Ingested in `domain_knowledge.py`: **{cov['ingested_in_domain_kb']} / {cov['total_required_id_mentions']}** ({_fmt_pct(cov['ingested_coverage_rate'])})",
         f"- Pending Domain KB Ingest: **{cov['pending_domain_kb_ingest']}**",
-        f"- Places Enrichment (`pl_*`) IDs: **{cov['places_enrichment_ids']}**",
+        f"- Places Enrichment (`pl_*`) IDs: **{cov['places_enrichment_ids']}** "
+        f"(ingested in `knowledge/places`: **{cov.get('ingested_in_places_kb', 0)}**, "
+        f"pending place ingest: **{cov.get('pending_place_kb_ingest', 0)}**)",
     ]
+
+    by_part = report.get('by_ingest_partition') or {}
+    if by_part:
+        lines += [
+            '',
+            '## Ingest Readiness Partitions',
+            '',
+            '| Partition | Cases | Non-Empty | Exact Recall@K | Ingested Recall@K | Fidelity | Compliance |',
+            '|---|---:|---:|---:|---:|---:|---:|',
+        ]
+        for part, stats in by_part.items():
+            lines.append(
+                f"| `{part}` | {stats['cases']} | {_fmt_pct(stats['retrieval_nonempty_rate'])} | "
+                f"{_fmt_pct(stats['required_id_recall_at_k'])} | {_fmt_pct(stats['ingested_required_id_recall_at_k'])} | "
+                f"{_fmt_pct(stats['evidence_tier_fidelity_rate'])} | {_fmt_pct(stats['compliance_pass_rate'])} |"
+            )
 
     if con.get('complete_groups_in_slice', 0) > 0:
         lines += [
@@ -2599,18 +2732,37 @@ def _validate_output_dir(output_dir: Path) -> Path:
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog='python3 -B -m eval.kb_gold_440.evaluator',
-        description='Offline zero-cost Grounding, Contrastive Shift/Hold & Compliance Red-Line evaluator for KB Gold 440 / 715.',
+        description='Offline zero-cost Grounding, Contrastive Shift/Hold & Compliance Red-Line evaluator for KB Gold 440 / 715 / 2261.',
     )
     parser.add_argument(
         '--suite',
-        choices=('all-715', 'base-440', 'r2-275'),
-        default='all-715',
-        help='Built-in dataset suite when --dataset is omitted (default: all-715)',
+        choices=('all-2261', 'r7-new-582', 'all-715', 'base-440', 'r2-275'),
+        default='all-2261',
+        help='Built-in dataset suite when --dataset is omitted (default: all-2261)',
     )
     parser.add_argument('--dataset', type=Path, default=None, help='Optional explicit path to questions JSONL file')
     parser.add_argument('--matched-pairs', type=Path, default=None, help='Optional path to contrastive matched-pairs JSON file')
     parser.add_argument('--contrastive-only', action='store_true', help='Evaluate only questions belonging to contrastive matched-pair families')
     parser.add_argument('--kb-root', type=Path, default=None, help='Optional override path for knowledge/domains')
+    parser.add_argument('--places-root', type=Path, default=None, help='Optional override path for knowledge/places')
+    parser.add_argument(
+        '--partition',
+        choices=(
+            'all',
+            'verifiable',
+            'verifiable-domain',
+            'verifiable-places',
+            'pending-domain-ingest',
+            'pending-place-ingest',
+        ),
+        default='all',
+        help='Filter by live ingest-readiness partition against knowledge/domains and knowledge/places (default: all)',
+    )
+    parser.add_argument(
+        '--exclude-pending-places',
+        action='store_true',
+        help='Exclude cases whose required place IDs are pending Wave 3 places ingest (`pending_place_ingest`)',
+    )
     parser.add_argument('--dry-run', action='store_true', help='Run pure local 0-cost offline grounding evaluation (default)')
     parser.add_argument('--mode', choices=('dry-run', 'online'), default='dry-run', help='Execution mode (default: dry-run)')
     parser.add_argument('--provider', type=str, default=None, help='Active whitelist provider for online mode')
@@ -2688,6 +2840,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.dataset is not None:
         dataset = load_gold_dataset(args.dataset)
+    elif args.suite == 'all-2261':
+        dataset = load_gold_2261_dataset()
+    elif args.suite == 'r7-new-582':
+        dataset = load_gold_dataset(R7_NEW_DATASET_PATH, expected_count=EXPECTED_R7_NEW_COUNT)
     elif args.suite == 'all-715':
         dataset = load_gold_715_dataset()
     elif args.suite == 'r2-275':
@@ -2705,6 +2861,42 @@ def main(argv: Sequence[str] | None = None) -> int:
         langs=args.lang,
         difficulties=args.difficulty,
     )
+    if args.partition != 'all' or args.exclude_pending_places:
+        kb_for_filter = dk.load_domain_kb(root=args.kb_root)
+        if args.places_root is not None:
+            places_for_filter = load_active_place_ids(args.places_root)
+        elif args.kb_root is None and DEFAULT_PLACES_ROOT.is_dir():
+            places_for_filter = load_active_place_ids(DEFAULT_PLACES_ROOT)
+        else:
+            places_for_filter = frozenset()
+        partition_allow: frozenset[str] | None = None
+        if args.partition == 'verifiable':
+            partition_allow = frozenset(('verifiable_domain', 'verifiable_places', 'verifiable_places_and_domain'))
+        elif args.partition == 'verifiable-domain':
+            partition_allow = frozenset(('verifiable_domain',))
+        elif args.partition == 'verifiable-places':
+            partition_allow = frozenset(('verifiable_places', 'verifiable_places_and_domain'))
+        elif args.partition == 'pending-domain-ingest':
+            partition_allow = frozenset(('pending_domain_ingest', 'pending_place_and_domain'))
+        elif args.partition == 'pending-place-ingest':
+            partition_allow = frozenset(('pending_place_ingest', 'pending_place_and_domain'))
+
+        partitioned: list[GoldQuestion] = []
+        for q in filtered:
+            part = classify_ingest_partition(
+                q,
+                domain_kb_ids=kb_for_filter.entries_by_id,
+                active_place_ids=places_for_filter,
+            )
+            if args.exclude_pending_places and part in ('pending_place_ingest', 'pending_place_and_domain'):
+                continue
+            if partition_allow is not None and part not in partition_allow:
+                continue
+            partitioned.append(q)
+        filtered = partitioned
+        if not filtered:
+            parser.error('partition/exclude-pending-places filter matched 0 questions')
+
     if args.contrastive_only:
         pair_groups = explicit_pairs if explicit_pairs is not None else load_matched_pairs(DEFAULT_MATCHED_PAIRS_PATH)
         pair_case_ids = {cid for g in pair_groups for cid in g.case_ids}
@@ -2757,6 +2949,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         top_k=args.top_k,
         as_of=args.as_of,
         kb_root=args.kb_root,
+        places_root=args.places_root,
         thresholds=thresholds,
         matched_pairs=explicit_pairs,
     )
