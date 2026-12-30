@@ -1,0 +1,347 @@
+"""Build 113-E (#2969): Tests for 8-language GPS-geofenced city audio guide engine MVP."""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+import unittest
+
+from cj_api import audio_guide as ag
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+class TestB113EAudioGuide(unittest.TestCase):
+    def test_feature_switch_fails_closed_by_default_and_on_invalid_values(self):
+        self.assertEqual(ag.SWITCH_AUDIO_GUIDE_ENABLED, 'CJ_AUDIO_GUIDE_ENABLED')
+        self.assertFalse(ag.is_audio_guide_enabled({}))
+        self.assertFalse(ag.is_audio_guide_enabled({'CJ_AUDIO_GUIDE_ENABLED': 'off'}))
+        self.assertFalse(ag.is_audio_guide_enabled({'CJ_AUDIO_GUIDE_ENABLED': 'true'}))
+        self.assertFalse(ag.is_audio_guide_enabled({'CJ_AUDIO_GUIDE_ENABLED': '1'}))
+        self.assertFalse(ag.is_audio_guide_enabled({'CJ_AUDIO_GUIDE_ENABLED': 'yes'}))
+        self.assertFalse(ag.is_audio_guide_enabled({'CJ_AUDIO_GUIDE_ENABLED': ''}))
+        self.assertTrue(ag.is_audio_guide_enabled({'CJ_AUDIO_GUIDE_ENABLED': 'on'}))
+        self.assertTrue(ag.is_audio_guide_enabled({'CJ_AUDIO_GUIDE_ENABLED': ' ON '}))
+
+        with self.assertRaises(ag.AudioGuideDisabledError):
+            ag.require_audio_guide_enabled({})
+        with self.assertRaises(ag.AudioGuideDisabledError):
+            ag.list_audio_guide_packs(enforce_switch=True, env={})
+        with self.assertRaises(ag.AudioGuideDisabledError):
+            ag.get_audio_guide_pack('beijing.palace-museum', enforce_switch=True, env={'CJ_AUDIO_GUIDE_ENABLED': 'off'})
+
+        enabled_packs = ag.list_audio_guide_packs(
+            enforce_switch=True,
+            env={'CJ_AUDIO_GUIDE_ENABLED': 'on'},
+            locale='de',
+        )
+        self.assertEqual(len(enabled_packs), 6)
+
+    def test_three_cities_six_core_packs_and_eight_language_zero_english_fallback(self):
+        self.assertEqual(ag.AUDIO_GUIDE_CITIES, ('beijing', 'shanghai', 'xian'))
+        self.assertEqual(len(ag.AUDIO_GUIDE_PACKS), 6)
+        self.assertEqual(
+            [p.pack_id for p in ag.AUDIO_GUIDE_PACKS],
+            [
+                'beijing.palace-museum',
+                'beijing.national-museum',
+                'beijing.summer-palace',
+                'shanghai.museum',
+                'xian.qin-mausoleum-museum',
+                'xian.shaanxi-history-museum',
+            ],
+        )
+
+        # Verify city filtering
+        self.assertEqual(len(ag.list_audio_guide_packs(city='beijing')), 3)
+        self.assertEqual(len(ag.list_audio_guide_packs(city='shanghai')), 1)
+        self.assertEqual(len(ag.list_audio_guide_packs(city='xian')), 2)
+        with self.assertRaises(ag.AudioGuideError):
+            ag.list_audio_guide_packs(city='atlantis')
+        with self.assertRaises(ag.AudioGuideError):
+            ag.get_audio_guide_pack('nonexistent.pack')
+
+        # Locale normalization rejects ar and zh-Hant -> safely defaults to 'en'
+        for unsupported in ('ar', 'ar-SA', 'zh-Hant', 'zh-TW', 'zh-HK', 'pt-BR', '', None):
+            self.assertEqual(ag.normalize_audio_guide_locale(unsupported), 'en')
+        self.assertEqual(ag.normalize_audio_guide_locale('zh-Hans'), 'zh')
+        self.assertEqual(ag.normalize_audio_guide_locale('de-DE'), 'de')
+        self.assertEqual(ag.normalize_audio_guide_locale('ko_KR'), 'ko')
+
+        # Zero English fallback across all 7 non-English languages for every pack, stop, script & notice
+        non_en = ('zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de')
+        for notice_map in (
+            ag.INDEPENDENT_AUDIO_NOTICE_I18N,
+            ag.PRIVACY_ON_DEVICE_NOTICE_I18N,
+            ag.PREVIEW_UNLOCK_NOTICE_I18N,
+        ):
+            self.assertEqual(set(notice_map.keys()), set(ag.SUPPORTED_AUDIO_GUIDE_LOCALES))
+            for loc in non_en:
+                self.assertNotEqual(notice_map[loc], notice_map['en'], f'Notice fell back to EN for {loc}')
+
+        en_packs = {p['pack_id']: p for p in ag.list_audio_guide_packs(locale='en', is_unlocked=True)}
+        for loc in non_en:
+            loc_packs = {p['pack_id']: p for p in ag.list_audio_guide_packs(locale=loc, is_unlocked=True)}
+            for pack_id, en_pack in en_packs.items():
+                lp = loc_packs[pack_id]
+                for field in ('title', 'subtitle', 'venue_name', 'official_channel_name', 'official_booking_note'):
+                    self.assertTrue(lp[field].strip(), f'{pack_id}.{field} empty for {loc}')
+                    self.assertNotEqual(lp[field], en_pack[field], f'{pack_id}.{field} fell back to EN for {loc}')
+                for en_stop, loc_stop in zip(en_pack['stops'], lp['stops']):
+                    for sfield in ('title', 'summary', 'script'):
+                        self.assertIsInstance(loc_stop[sfield], str)
+                        self.assertTrue(loc_stop[sfield].strip())
+                        self.assertNotEqual(
+                            loc_stop[sfield],
+                            en_stop[sfield],
+                            f'{en_stop["stop_id"]}.{sfield} fell back to EN for {loc}',
+                        )
+
+        # Preview gate hides locked stop scripts when is_unlocked=False, exposes preview chapter 1
+        locked_pack = ag.get_audio_guide_pack('beijing.palace-museum', locale='en', is_unlocked=False)
+        self.assertTrue(locked_pack['stops'][0]['is_preview'])
+        self.assertFalse(locked_pack['stops'][0]['locked'])
+        self.assertIsInstance(locked_pack['stops'][0]['script'], str)
+        self.assertFalse(locked_pack['stops'][1]['is_preview'])
+        self.assertTrue(locked_pack['stops'][1]['locked'])
+        self.assertIsNone(locked_pack['stops'][1]['script'])
+
+    def test_coordinates_and_official_urls_match_verified_knowledge_base_exactly(self):
+        places_by_id: dict[str, dict] = {}
+        for city in ('beijing', 'shanghai', 'xian'):
+            doc = json.loads((ROOT / f'knowledge/places/{city}.v1.json').read_text(encoding='utf-8'))
+            for item in doc['places']:
+                places_by_id[item['id']] = item
+
+        rules_doc = json.loads((ROOT / 'knowledge/attractions/booking-rules.v1.json').read_text(encoding='utf-8'))
+        rules_by_id = {r['id']: r for r in rules_doc['rules']}
+
+        for pack in ag.AUDIO_GUIDE_PACKS:
+            self.assertIn(pack.booking_rule_id, rules_by_id, f'Missing booking rule {pack.booking_rule_id}')
+            expected_url = rules_by_id[pack.booking_rule_id]['official_channel']['url']
+            self.assertEqual(pack.official_ticket_url, expected_url, f'URL mismatch for {pack.pack_id}')
+
+            for stop in pack.stops:
+                self.assertIn(stop.place_id, places_by_id, f'Missing verified place {stop.place_id}')
+                gcj = places_by_id[stop.place_id]['location']['gcj02']
+                self.assertAlmostEqual(stop.latitude, gcj['lat'], places=6)
+                self.assertAlmostEqual(stop.longitude, gcj['lng'], places=6)
+
+    def test_geofence_trigger_hysteresis_debounce_cooldown_and_zero_location_retention(self):
+        stops = ag.get_all_geofence_stops()
+        self.assertEqual(len(stops), 8)  # 6 primary venues + Jingshan axis + Shanghai People's Square
+
+        state = ag.GeofenceSessionState()
+        gugong = next(s for s in stops if s.stop_id == 'bj_gugong_01_axis_gate')
+        jingshan = next(s for s in stops if s.stop_id == 'bj_gugong_03_jingshan_axis')
+
+        # 1. Far away (outside all geofences)
+        res_far = ag.evaluate_geofence_trigger(
+            39.950000, 116.450000, stops=stops, state=state, now_seconds=1000.0
+        )
+        self.assertEqual(res_far.status, 'outside')
+        self.assertIsNone(res_far.triggered_stop_id)
+        self.assertFalse(res_far.user_location_retained)
+        self.assertFalse(res_far.user_location_uploaded)
+
+        # 2. Exact arrival at Forbidden City Meridian Gate (preview stop) -> triggers immediately
+        res_enter = ag.evaluate_geofence_trigger(
+            gugong.latitude, gugong.longitude, stops=stops, state=state, now_seconds=1010.0
+        )
+        self.assertEqual(res_enter.status, 'triggered')
+        self.assertEqual(res_enter.triggered_stop_id, 'bj_gugong_01_axis_gate')
+        self.assertEqual(res_enter.pack_id, 'beijing.palace-museum')
+        self.assertEqual(res_enter.distance_meters, 0.0)
+        self.assertFalse(res_enter.requires_unlock)
+
+        # Verify ZERO user latitude/longitude stored in state or serialized result
+        result_json = json.dumps(res_enter.to_dict(), ensure_ascii=False)
+        self.assertNotIn('latitude', result_json)
+        self.assertNotIn('longitude', result_json)
+        self.assertNotIn('39.917839', result_json)
+        self.assertEqual(set(vars(state).keys()), {'active_stop_ids', 'last_triggered_at'})
+
+        # 3. GPS jitter at ~200m from center (outside 180m trigger, inside 240m exit hysteresis) -> debounced!
+        # ~0.0018 deg latitude ≈ 200 m north
+        jitter_lat = gugong.latitude + 0.0018
+        jitter_dist = ag.haversine_meters(jitter_lat, gugong.longitude, gugong.latitude, gugong.longitude)
+        self.assertGreater(jitter_dist, gugong.trigger_radius_meters)
+        self.assertLess(jitter_dist, gugong.exit_radius_meters)
+        res_jitter = ag.evaluate_geofence_trigger(
+            jitter_lat, gugong.longitude, stops=stops, state=state, now_seconds=1020.0
+        )
+        self.assertEqual(res_jitter.status, 'inside_debounced')
+        self.assertIn('bj_gugong_01_axis_gate', res_jitter.active_stop_ids)
+
+        # Step back inside 180m while still active -> STILL debounced, never double-triggers!
+        res_back_in = ag.evaluate_geofence_trigger(
+            gugong.latitude, gugong.longitude, stops=stops, state=state, now_seconds=1030.0
+        )
+        self.assertEqual(res_back_in.status, 'inside_debounced')
+
+        # 4. Walk cleanly past exit hysteresis (~300m away) -> active zone released
+        far_lat = gugong.latitude + 0.0027
+        res_exit = ag.evaluate_geofence_trigger(
+            far_lat, gugong.longitude, stops=stops, state=state, now_seconds=1050.0
+        )
+        self.assertEqual(res_exit.status, 'outside')
+        self.assertNotIn('bj_gugong_01_axis_gate', res_exit.active_stop_ids)
+
+        # 5. Re-enter BEFORE cooldown (180s) expires -> cooldown_suppressed
+        res_cd = ag.evaluate_geofence_trigger(
+            gugong.latitude, gugong.longitude, stops=stops, state=state, now_seconds=1100.0
+        )
+        self.assertEqual(res_cd.status, 'cooldown_suppressed')
+
+        # Exit again and re-enter AFTER cooldown (1010 + 180 = 1190; use 1250) -> triggers again!
+        ag.evaluate_geofence_trigger(far_lat, gugong.longitude, stops=stops, state=state, now_seconds=1200.0)
+        res_retrigger = ag.evaluate_geofence_trigger(
+            gugong.latitude, gugong.longitude, stops=stops, state=state, now_seconds=1250.0
+        )
+        self.assertEqual(res_retrigger.status, 'triggered')
+
+        # 6. Arrive at locked non-preview geofence (Jingshan Hill) with is_unlocked=False -> locked_preview_only
+        res_locked = ag.evaluate_geofence_trigger(
+            jingshan.latitude, jingshan.longitude, stops=stops, state=state, now_seconds=1300.0, is_unlocked=False
+        )
+        self.assertEqual(res_locked.status, 'locked_preview_only')
+        self.assertEqual(res_locked.triggered_stop_id, 'bj_gugong_03_jingshan_axis')
+        self.assertTrue(res_locked.requires_unlock)
+
+        # Exit and re-arrive with is_unlocked=True -> triggers cleanly
+        state.reset()
+        res_unlocked = ag.evaluate_geofence_trigger(
+            jingshan.latitude, jingshan.longitude, stops=stops, state=state, now_seconds=1400.0, is_unlocked=True
+        )
+        self.assertEqual(res_unlocked.status, 'triggered')
+        self.assertEqual(res_unlocked.triggered_stop_id, 'bj_gugong_03_jingshan_axis')
+        self.assertFalse(res_unlocked.requires_unlock)
+
+        # 7. Poor GPS accuracy (> 150m or negative) -> low_accuracy without mutating state
+        prev_active = set(state.active_stop_ids)
+        res_acc = ag.evaluate_geofence_trigger(
+            gugong.latitude, gugong.longitude,
+            stops=stops, state=state, now_seconds=1450.0,
+            horizontal_accuracy_meters=250.0,
+        )
+        self.assertEqual(res_acc.status, 'low_accuracy')
+        self.assertEqual(state.active_stop_ids, prev_active)
+
+        res_neg_acc = ag.evaluate_geofence_trigger(
+            gugong.latitude, gugong.longitude,
+            stops=stops, state=state, now_seconds=1455.0,
+            horizontal_accuracy_meters=-1.0,
+        )
+        self.assertEqual(res_neg_acc.status, 'low_accuracy')
+
+        # 8. WGS-84 input CRS conversion matches GCJ-02 anchor cleanly
+        state.reset()
+        # Approximate WGS-84 inverse of Shanghai Museum East (31.219913, 121.538745)
+        sh_east = next(s for s in stops if s.stop_id == 'sh_museum_01_east_bronzes')
+        wgs_lat, wgs_lng = sh_east.latitude, sh_east.longitude
+        for _ in range(5):
+            g_lat, g_lng = ag.wgs84_to_gcj02(wgs_lat, wgs_lng)
+            wgs_lat += sh_east.latitude - g_lat
+            wgs_lng += sh_east.longitude - g_lng
+        res_wgs = ag.evaluate_geofence_trigger(
+            wgs_lat, wgs_lng,
+            stops=stops, state=state, now_seconds=1500.0, input_crs='wgs84',
+        )
+        self.assertEqual(res_wgs.status, 'triggered')
+        self.assertEqual(res_wgs.triggered_stop_id, 'sh_museum_01_east_bronzes')
+        self.assertIsNotNone(res_wgs.distance_meters)
+        assert res_wgs.distance_meters is not None
+        self.assertLess(res_wgs.distance_meters, 2.0)
+
+    def test_invalid_coordinates_and_anomalous_radii_fail_closed(self):
+        stops = ag.get_all_geofence_stops()
+        state = ag.GeofenceSessionState()
+
+        bad_coords = [
+            (math.nan, 116.39),
+            (39.91, math.nan),
+            (math.inf, 116.39),
+            (39.91, -math.inf),
+            (91.0, 116.39),
+            (-90.1, 116.39),
+            (39.91, 181.0),
+            (39.91, -180.5),
+            (True, 116.39),
+            ('39.91', 116.39),
+        ]
+        for lat, lng in bad_coords:
+            with self.assertRaises(ag.AudioGuideError, msg=f'Failed to reject ({lat!r}, {lng!r})'):
+                ag.haversine_meters(lat, lng, 39.91, 116.39)  # type: ignore[arg-type]
+            with self.assertRaises(ag.AudioGuideError, msg=f'Geofence failed to reject ({lat!r}, {lng!r})'):
+                ag.evaluate_geofence_trigger(lat, lng, stops=stops, state=state, now_seconds=100.0)  # type: ignore[arg-type]
+
+        # Anomalous trigger radius (>500m or <20m or NaN) fails closed at schema construction
+        sample = stops[0]
+        for bad_radius in (5.0, 501.0, 50_000.0, math.nan, math.inf, -10.0):
+            with self.assertRaises(ag.AudioGuideError, msg=f'Failed to reject radius {bad_radius!r}'):
+                ag.AudioGuideStop(
+                    stop_id='bad_stop',
+                    pack_id=sample.pack_id,
+                    place_id=sample.place_id,
+                    order=1,
+                    is_preview=True,
+                    geofence_enabled=True,
+                    latitude=sample.latitude,
+                    longitude=sample.longitude,
+                    trigger_radius_meters=bad_radius,
+                    exit_hysteresis_meters=60.0,
+                    duration_seconds=120,
+                    titles=sample.titles,
+                    summaries=sample.summaries,
+                    scripts=sample.scripts,
+                )
+
+    def test_adr_0018_zero_ticket_bundling_and_apple_3_1_1_compliance(self):
+        # Every built-in pack across all 8 locales enforces official_only=True, partner_links=False, includes_ticket=False
+        for loc in ag.SUPPORTED_AUDIO_GUIDE_LOCALES:
+            for pack in ag.list_audio_guide_packs(locale=loc, is_unlocked=True):
+                self.assertTrue(pack['official_only'])
+                self.assertFalse(pack['partner_links'])
+                self.assertFalse(pack['includes_ticket'])
+                self.assertEqual(pack['adr_0018_attestation']['ticket_commission_rate'], 0.0)
+                self.assertFalse(pack['adr_0018_attestation']['includes_admission_ticket'])
+                self.assertFalse(pack['adr_0018_attestation']['user_location_uploaded'])
+                self.assertFalse(pack['adr_0018_attestation']['user_location_persisted'])
+                ag.assert_adr_0018_audio_guide_compliance(pack)
+                # Verify zero Apple 3.1.1 steering in any serialized pack text
+                ag.assert_no_ios_audio_steering('ios_native', json.dumps(pack, ensure_ascii=False))
+
+        # Negative ADR-0018 compliance checks
+        base_pack = ag.get_audio_guide_pack('beijing.palace-museum', locale='en', is_unlocked=True)
+        for mutation in (
+            {'official_only': False},
+            {'partner_links': True},
+            {'includes_ticket': True},
+            {'official_ticket_url': 'https://www.klook.com/activity/palace-museum'},
+            {'official_ticket_url': 'https://www.trip.com/travel-guide/forbidden-city'},
+            {'official_ticket_url': 'http://ticket.dpm.org.cn/'},
+            {'official_ticket_url': 'https://unverified-scalper.example.com/'},
+            {'title': 'Forbidden City Audio Guide + Ticket Bundle'},
+            {'subtitle': '含门票代抢票服务'},
+        ):
+            mutated = dict(base_pack)
+            mutated.update(mutation)
+            with self.assertRaises(ag.AudioGuideComplianceError, msg=f'Failed to block {mutation!r}'):
+                ag.assert_adr_0018_audio_guide_compliance(mutated)
+
+        # Negative Apple 3.1.1 steering checks across all iOS surface aliases
+        for surface in ('ios', 'IOS_NATIVE', 'ios_app', 'StoreKit', 'app_store', 'appstore'):
+            for steering_copy in (
+                'Buy on web at go2china.space/checkout for 0% Apple fee',
+                'Unlock cheaper on web: go2china.space/audio',
+                '网页购买更便宜，官网直充免苹果税',
+            ):
+                with self.assertRaises(ag.AudioGuideComplianceError):
+                    ag.assert_no_ios_audio_steering(surface, steering_copy)
+
+        # Non-iOS surface passes steering guard (only iOS surfaces are blocked by 3.1.1)
+        ag.assert_no_ios_audio_steering('web', 'go2china.space/audio')
+
+
+if __name__ == '__main__':
+    unittest.main()
