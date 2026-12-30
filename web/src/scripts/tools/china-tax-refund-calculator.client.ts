@@ -23,6 +23,7 @@ interface TaxRefundClientLabels {
   belowMinHint: string;
   homeEstimateLabel: string;
   deadlineResultLabel: string;
+  daysShortSuffix?: string;
 }
 
 function initTaxRefundTool(): void {
@@ -133,7 +134,8 @@ function initTaxRefundTool(): void {
     if (deadlineOut) {
       if (dl.valid && dl.deadlineDateIso) {
         deadlineOut.hidden = false;
-        deadlineOut.textContent = `${labels.deadlineResultLabel} (${dl.deadlineDays}d): ${dl.deadlineDateIso}`;
+        const daySuffix = labels.daysShortSuffix || 'd';
+        deadlineOut.textContent = `${labels.deadlineResultLabel} (${dl.deadlineDays}${daySuffix}): ${dl.deadlineDateIso}`;
       } else {
         deadlineOut.hidden = true;
       }

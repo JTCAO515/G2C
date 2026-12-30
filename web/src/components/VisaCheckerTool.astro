@@ -6,6 +6,11 @@ import ToolConversionCta from './ToolConversionCta.astro';
 import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
 import { TOOLS_W3_SHARED_I18N } from '../data/tools-w3-shared-i18n';
+import {
+  VISA_RESTRICTED_CITIES_I18N,
+  VISA_STOPOVER_LABELS_I18N,
+  type RestrictedProvinceKey,
+} from '../data/tools-w3-visa-ports-i18n';
 import arrivalRules from '../data/facts/arrival_rules.snapshot.json';
 import { TOOL_DATASET_REFS, TRANSIT_240H_SNAPSHOT_CHECKED_ON } from '../lib/tool-facts-extractors';
 import {
@@ -40,6 +45,8 @@ const v = ui.visa;
 const shared = TOOLS_W3_SHARED_I18N[locale];
 const sv = shared.visa;
 const rv = sv.routeValidator;
+const restrictedCitiesMap = VISA_RESTRICTED_CITIES_I18N[locale];
+const stopoverLabels = VISA_STOPOVER_LABELS_I18N[locale];
 
 const subpath = '/tools/visa-free-checker';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
@@ -293,17 +300,17 @@ function localizeFallbackPublisher(url: string, fallbackEn: string, fallbackZh: 
                 <option value="">{rv.stopoverNoneOption}</option>
                 <optgroup label={rv.stopoverOkGroup}>
                   {okStopovers.map((s) => (
-                    <option value={s.id}>{locale === 'zh' ? s.nameZh : s.nameEn}</option>
+                    <option value={s.id}>{stopoverLabels[s.id] || (locale === 'zh' ? s.nameZh : s.nameEn)}</option>
                   ))}
                 </optgroup>
                 <optgroup label={rv.stopoverTrapGroup}>
                   {trapStopovers.map((s) => (
-                    <option value={s.id}>{locale === 'zh' ? s.nameZh : s.nameEn}</option>
+                    <option value={s.id}>{stopoverLabels[s.id] || (locale === 'zh' ? s.nameZh : s.nameEn)}</option>
                   ))}
                 </optgroup>
                 <optgroup label={rv.stopoverExcludedGroup}>
                   {excludedStopovers.map((s) => (
-                    <option value={s.id}>{locale === 'zh' ? s.nameZh : s.nameEn}</option>
+                    <option value={s.id}>{stopoverLabels[s.id] || (locale === 'zh' ? s.nameZh : s.nameEn)}</option>
                   ))}
                 </optgroup>
               </select>
@@ -420,7 +427,7 @@ function localizeFallbackPublisher(url: string, fallbackEn: string, fallbackZh: 
                   <td>
                     {prov.scope === 'province_wide'
                       ? rv.scopeProvinceWide
-                      : `${rv.scopeCityRestricted}: ${(prov.allowedCitiesEn || []).join(', ')}`}
+                      : `${rv.scopeCityRestricted}: ${restrictedCitiesMap[prov.provinceKey as RestrictedProvinceKey] || (prov.allowedCitiesEn || []).join(', ')}`}
                   </td>
                   <td>
                     {prov.ports

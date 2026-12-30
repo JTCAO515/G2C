@@ -75,6 +75,7 @@ const clientLabels = {
   belowMinHint: t.belowMinHint,
   homeEstimateLabel: sr.homeEstimateLabel,
   deadlineResultLabel: sr.deadlineResultLabel,
+  daysShortSuffix: shared.esim.daysShortSuffix,
 };
 
 const jsonLd = buildToolJsonLd({
@@ -117,7 +118,7 @@ const jsonLd = buildToolJsonLd({
     <article class="doc-card" data-tax-refund-tool>
       <div class="doc-meta-row">
         <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
-        <span class="verified-chip">{t.lastVerifiedLabel}: <time datetime={TAX_REFUND_POLICY_CHECKED_ON}>{TAX_REFUND_POLICY_CHECKED_ON}</time></span>
+        <span class="verified-chip">{t.lastVerifiedLabel}: <time datetime={TAX_REFUND_POLICY_CHECKED_ON} dir="ltr">{TAX_REFUND_POLICY_CHECKED_ON}</time></span>
       </div>
       <h1>{t.heading}</h1>
       <p class="doc-lede">{t.answerFirst}</p>
@@ -133,7 +134,7 @@ const jsonLd = buildToolJsonLd({
         <div class="tool-two-col">
           <div class="tool-step">
             <label for="tax-amount">{t.amountLabel}</label>
-            <input id="tax-amount" class="tool-input" type="number" min="1" step="10" value="2000" inputmode="decimal" />
+            <input id="tax-amount" class="tool-input" type="number" min="1" step="10" value="2000" inputmode="decimal" dir="ltr" />
           </div>
           <div class="tool-step">
             <label for="tax-rate">{t.rateLabel}</label>
@@ -147,7 +148,7 @@ const jsonLd = buildToolJsonLd({
         <div class="tool-two-col">
           <div class="tool-step">
             <label for="tax-agency-fee">{t.agencyFeeLabel}</label>
-            <input id="tax-agency-fee" class="tool-input" type="number" min="0" max="11" step="0.1" value="2" inputmode="decimal" />
+            <input id="tax-agency-fee" class="tool-input" type="number" min="0" max="11" step="0.1" value="2" inputmode="decimal" dir="ltr" />
             <span class="result-meta">{t.agencyFeeHint}</span>
           </div>
           <div class="tool-step">

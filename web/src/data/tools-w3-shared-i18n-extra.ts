@@ -299,6 +299,7 @@ export const TOOLS_W3_SHARED_I18N_EXTRA: Record<
       govSourceLabel: 'China gov.cn : Carte SIM avec passeport et données mobiles',
       lockedHideCheckoutNote: 'Le paiement eSIM web est masqué automatiquement pour cet appareil/verrouillage afin d’éviter tout achat inutilisable.',
       daysShortSuffix: 'j',
+      vsLabel: 'vs',
     },
     allergy: {
       cuisineHeading: 'Allergènes cachés par cuisine régionale chinoise',
@@ -644,6 +645,7 @@ export const TOOLS_W3_SHARED_I18N_EXTRA: Record<
       govSourceLabel: 'China gov.cn: Compra de SIM con pasaporte y datos móviles',
       lockedHideCheckoutNote: 'El pago web de eSIM se oculta automáticamente para este dispositivo/bloqueo para evitar compras incompatibles.',
       daysShortSuffix: 'd',
+      vsLabel: 'vs',
     },
     allergy: {
       cuisineHeading: 'Alérgenos ocultos por cocina regional china',
@@ -989,6 +991,7 @@ export const TOOLS_W3_SHARED_I18N_EXTRA: Record<
       govSourceLabel: 'China gov.cn: Покупка SIM по паспорту и мобильная связь',
       lockedHideCheckoutNote: 'Кнопка покупки веб-eSIM автоматически скрыта для этого устройства/блокировки, чтобы избежать невозвратной покупки.',
       daysShortSuffix: 'д',
+      vsLabel: 'против',
     },
     allergy: {
       cuisineHeading: 'Скрытые аллергены по региональным кухням Китая',
@@ -1334,6 +1337,7 @@ export const TOOLS_W3_SHARED_I18N_EXTRA: Record<
       govSourceLabel: 'China gov.cn: SIM-Karte mit Reisepass & mobile Daten',
       lockedHideCheckoutNote: 'Der Web-eSIM-Checkout wird bei diesem Gerät/SIM-Lock automatisch ausgeblendet, um Fehlkäufe zu verhindern.',
       daysShortSuffix: 'T',
+      vsLabel: 'vs.',
     },
     allergy: {
       cuisineHeading: 'Versteckte Allergene nach chinesischer Regionalküche',
@@ -1429,8 +1433,8 @@ export const TOOLS_W3_SHARED_I18N_EXTRA: Record<
         transitCond: '65 منفذاً مفتوحاً في 24 مقاطعة + تذكرة مؤكدة لبلد أو إقليم ثالث',
       },
       routeValidator: {
-        heading: 'مدقق مسار 65 منفذاً و24 مقاطعة للعبور 240 ساعة (A → الصين → B)',
-        desc: 'تحقق من شرط الإقليم الثالث A → الصين → B، وجميع المنافذ الـ 65 الرسمية (بما فيها 5 منافذ في قوانغدونغ أُضيفت في 5 نوفمبر 2025)، وحدود 18 مقاطعة مفتوحة بالكامل و6 مقاطعات محددة بالمدن.',
+        heading: 'مدقق مسار 65 منفذاً و24 مقاطعة للعبور 240 ساعة (A ← الصين ← B)',
+        desc: 'تحقق من شرط الإقليم الثالث A ← الصين ← B، وجميع المنافذ الـ 65 الرسمية (بما فيها 5 منافذ في قوانغدونغ أُضيفت في 5 نوفمبر 2025)، وحدود 18 مقاطعة مفتوحة بالكامل و6 مقاطعات محددة بالمدن.',
         originLabel: 'جهة القدوم المباشرة قبل البر الصيني (A)',
         destLabel: 'الوجهة المباشرة بعد مغادرة البر الصيني (B)',
         entryPortLabel: 'منفذ الدخول (65 منفذاً رسمياً)',
@@ -1470,18 +1474,18 @@ export const TOOLS_W3_SHARED_I18N_EXTRA: Record<
         stopoverExcludedGroup: '7 مقاطعات وأقاليم مستبعدة من سياسة 240 ساعة',
         clockStartLabel: 'بداية عداد 240 ساعة (بكين)',
         deadlineLabel: 'آخر موعد مغادرة نظامي (بكين)',
-        hkThirdRegionNote: 'تُحتسب كل من هونغ كونغ وماكاو وتايوان إقليماً ثالثاً مستقلاً في قواعد العبور A → الصين → B.',
+        hkThirdRegionNote: 'تُحتسب كل من هونغ كونغ وماكاو وتايوان إقليماً ثالثاً مستقلاً في قواعد العبور A ← الصين ← B.',
         crossProvinceNote: 'يُسمح بالتنقل بين المقاطعات الـ 24 المعتمدة والدخول والخروج من منفذين مختلفين.',
         verdicts: {
           ok: {
             badge: 'المسار مطابق لقواعد 240 ساعة',
-            title: 'مسار A → الصين → B والمنافذ والنطاق الجغرافي مطابقة لقائمة 65 منفذاً',
+            title: 'مسار A ← الصين ← B والمنافذ والنطاق الجغرافي مطابقة لقائمة 65 منفذاً',
             body: 'جهة القدوم مختلفة عن وجهة المغادرة، وكلا المنفذين ضمن الـ 65 منفذاً رسمياً، والمحطة المختارة ضمن النطاق المسموح. احمل نسخة مطبوعة من تذكرة المغادرة المؤكدة بتاريخ ومقعد محددين.',
           },
           blocked_roundtrip_same_region: {
-            badge: 'مرفوض · فخ الذهاب والعودة A → CN → A',
-            title: 'العودة المباشرة إلى نفس البلد أو الإقليم (A → الصين → A) غير مؤهلة لـ 240 ساعة',
-            body: 'ترفض شركات الطيران الصعود إذا كانت الرحلة قبل الصين وبعدها مرتبطة بنفس الإقليم (مثل US→HK→شنغهاي→HK→US). غيّر A أو B إلى دولة أو إقليم ثالث مختلف.',
+            badge: 'مرفوض · فخ الذهاب والعودة A ← CN ← A',
+            title: 'العودة المباشرة إلى نفس البلد أو الإقليم (A ← الصين ← A) غير مؤهلة لـ 240 ساعة',
+            body: 'ترفض شركات الطيران الصعود إذا كانت الرحلة قبل الصين وبعدها مرتبطة بنفس الإقليم (مثل US ← HK ← شنغهاي ← HK ← US). غيّر A أو B إلى دولة أو إقليم ثالث مختلف.',
           },
           blocked_entry_port_ineligible: {
             badge: 'مرفوض · منفذ خارج قائمة 65',
@@ -1554,7 +1558,7 @@ export const TOOLS_W3_SHARED_I18N_EXTRA: Record<
     fee: {
       alipayTableUnverified: 'غير موثق هنا — راجع شاشة دفع Alipay',
       splitOneBillFmt: 'فاتورة واحدة ¥{amt} (رسوم التطبيق ¥0.00)',
-      splitMultiBillFmt: '{count} فواتير ≤ ¥200 → توفير تقديري ¥{save} من رسوم التطبيق',
+      splitMultiBillFmt: '{count} فواتير ≤ ¥200 ← توفير تقديري ¥{save} من رسوم التطبيق',
       alipaySimRuleFmt: '(إعفاء حتى ¥{threshold}، وفوقها {rate}%)',
       tenpaySourceLabel: 'قاعدة Tenpay الرسمية لرسوم البطاقات الأجنبية (Weixin Pay)',
       govSourceLabel: 'China gov.cn: خيارات الدفع للزوار الأجانب',
@@ -1679,6 +1683,7 @@ export const TOOLS_W3_SHARED_I18N_EXTRA: Record<
       govSourceLabel: 'China gov.cn: شراء شريحة SIM بجواز السفر وإرشادات البيانات',
       lockedHideCheckoutNote: 'تم إخفاء زر شراء باقة eSIM عبر الويب تلقائياً لهذه الحالة لمنع شراء شريحة غير متوافقة وغير قابلة للاسترداد.',
       daysShortSuffix: 'ي',
+      vsLabel: 'مقابل',
     },
     allergy: {
       cuisineHeading: 'فحص مسببات الحساسية المخفية حسب المطبخ الصيني الإقليمي',

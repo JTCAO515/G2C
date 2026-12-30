@@ -193,6 +193,10 @@ function drawCanvasStampPng(
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
 
+  // Lock LTR direction so Arabic RTL pages export readable Passport Stamp cards.
+  ctx.direction = 'ltr';
+  ctx.textAlign = 'left';
+
   const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
   grad.addColorStop(0, '#FAF6EF');
   grad.addColorStop(1, '#F2E7DC');

@@ -75,7 +75,7 @@ function initEsimCheckerTool(): void {
     if (tierOut) tierOut.textContent = `${res.suggestedDataTierGb} GB / ${res.recommendedDays}${daySuffix}`;
     if (estGbOut) estGbOut.textContent = `~${res.estimatedTotalGb} GB`;
     if (costOut) {
-      costOut.textContent = `$${res.homeRoamingTotalUsd.toFixed(2)} vs $${res.esimPackEstimateUsd.toFixed(2)}`;
+      costOut.textContent = `$${res.homeRoamingTotalUsd.toFixed(2)} / $${res.esimPackEstimateUsd.toFixed(2)}`;
     }
     if (savingsOut) {
       const sign = res.estimatedSavingsUsd >= 0 ? '+' : '−';

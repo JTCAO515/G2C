@@ -157,6 +157,7 @@ export interface ToolSharedI18nBundle {
     govSourceLabel: string;
     lockedHideCheckoutNote: string;
     daysShortSuffix: string;
+    vsLabel: string;
   };
   allergy: {
     cuisineHeading: string;
@@ -478,6 +479,7 @@ export const TOOLS_W3_SHARED_I18N: Record<ToolLocale, ToolSharedI18nBundle> = {
       govSourceLabel: 'China gov.cn: Applying for a SIM with your passport & mobile data tips',
       lockedHideCheckoutNote: 'Web eSIM Starter Pack checkout is intentionally hidden for this device/lock state to prevent non-refundable purchases on incompatible phones.',
       daysShortSuffix: 'd',
+      vsLabel: 'vs',
     },
     allergy: {
       cuisineHeading: 'Check hidden allergen traps by Chinese regional cuisine',
@@ -828,6 +830,7 @@ export const TOOLS_W3_SHARED_I18N: Record<ToolLocale, ToolSharedI18nBundle> = {
       govSourceLabel: '中国政府网：外籍旅客护照办理手机卡与移动通信指引',
       lockedHideCheckoutNote: '当前设备/锁网状态不适合直接购买 eSIM，网页端已自动隐藏 eSIM 结账按钮，防止误购无法退款。',
       daysShortSuffix: '天',
+      vsLabel: '对比',
     },
     allergy: {
       cuisineHeading: '按中国地方菜系速查隐形过敏原与饮食雷区',
@@ -1178,6 +1181,7 @@ export const TOOLS_W3_SHARED_I18N: Record<ToolLocale, ToolSharedI18nBundle> = {
       govSourceLabel: '中国政府網：パスポートでのSIM購入・モバイル通信案内',
       lockedHideCheckoutNote: '非対応端末での誤購入を防ぐため、この端末・ロック判定では Web eSIM 購入ボタンを自動的に非表示にしています。',
       daysShortSuffix: '日',
+      vsLabel: '対',
     },
     allergy: {
       cuisineHeading: '中国地方料理別の隠れアレルゲン・リスク確認',
@@ -1523,6 +1527,7 @@ export const TOOLS_W3_SHARED_I18N: Record<ToolLocale, ToolSharedI18nBundle> = {
       govSourceLabel: '중국 정부 포털: 여권으로 SIM 구매 및 모바일 데이터 안내',
       lockedHideCheckoutNote: '미지원 단말의 오구매를 방지하기 위해 이 기기/락 상태에서는 웹 eSIM 결제 버튼이 자동으로 숨겨집니다.',
       daysShortSuffix: '일',
+      vsLabel: '대비',
     },
     allergy: {
       cuisineHeading: '중국 지방 요리별 숨은 알레르기 위험 확인',

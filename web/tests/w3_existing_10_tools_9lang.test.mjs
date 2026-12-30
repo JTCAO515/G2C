@@ -80,6 +80,13 @@ const { TOOLS_W3_SHARED_I18N } = await import(
   pathToFileURL(path.join(WEB, 'src/data/tools-w3-shared-i18n.ts')).href
 );
 
+const {
+  VISA_RESTRICTED_CITIES_I18N,
+  VISA_STOPOVER_LABELS_I18N,
+} = await import(
+  pathToFileURL(path.join(WEB, 'src/data/tools-w3-visa-ports-i18n.ts')).href
+);
+
 const LOCALES = [
   { code: 'en', prefix: '', htmlLang: 'en', dir: 'ltr' },
   { code: 'zh', prefix: 'zh/', htmlLang: 'zh-CN', dir: 'ltr' },
@@ -255,16 +262,29 @@ test('T04/T06/T07/T10/T11/T14 pure data-driven logic expansions', () => {
   assert.equal(attractionRules.rules.length, 49, 'expected 49 attraction rules');
   const officialOnlyRules = attractionRules.rules.filter((r) => isOfficialOnlyRule(r));
   assert.equal(officialOnlyRules.length, 30, 'expected exactly 30 ADR-0018 official-only venues');
-  assert.ok(filterAttractionRules(attractionRules.rules, 'beijing', '').length >= 5);
-  assert.ok(
-    filterAttractionRules(attractionRules.rules, '', 'panda').some(
-      (r) => r.id === 'chengdu.panda-base',
-    ),
-  );
+  const beijingOnly = filterAttractionRules(attractionRules.rules, { cityEn: 'Beijing' });
+  assert.ok(beijingOnly.length >= 5 && beijingOnly.length < 49, `expected filtered Beijing rules (<49), got ${beijingOnly.length}`);
+  assert.ok(beijingOnly.every((r) => r.city.en === 'Beijing'), 'cityEn filter leaked non-Beijing venue');
+  const pandaMatch = filterAttractionRules(attractionRules.rules, { query: 'panda' });
+  assert.ok(pandaMatch.length >= 1 && pandaMatch.length < 10, `expected narrow panda search, got ${pandaMatch.length}`);
+  assert.ok(pandaMatch.some((r) => r.id === 'chengdu.panda-base'), 'panda query must match chengdu.panda-base');
+  assert.equal(filterAttractionRules(attractionRules.rules, { query: 'nonexistent-xyz-999' }).length, 0);
   for (const loc of LOCALES) {
     const bcp = resolveFormatLocale(loc.code);
     assert.ok(typeof bcp === 'string' && bcp.length >= 2, `invalid format locale for ${loc.code}`);
   }
+
+  // T01 9-language restricted-city lists & 21 stopover option completeness
+  const restrictedKeys = ['Shanxi', 'Heilongjiang', 'Jiangxi', 'Guangxi', 'Sichuan', 'Yunnan'];
+  for (const loc of LOCALES) {
+    for (const key of restrictedKeys) {
+      assert.ok(VISA_RESTRICTED_CITIES_I18N[loc.code]?.[key], `${loc.code}: missing restricted cities for ${key}`);
+    }
+    for (const stop of TRANSIT_240H_STOPOVER_CHECKS) {
+      assert.ok(VISA_STOPOVER_LABELS_I18N[loc.code]?.[stop.id], `${loc.code}: missing stopover label ${stop.id}`);
+    }
+  }
+  assert.equal(JSON.stringify(TOOLS_W3_SHARED_I18N.ar).includes('→'), false, 'Arabic shared i18n must use RTL ← arrows, not →');
 
   // T10: 100-city taxi directory + 7 phrases + monotonic 1080×1350 PNG layout
   const taxiDir = buildTaxiCityDirectory(citiesSnapshot.cities);
@@ -418,6 +438,18 @@ test('All 90 built tool pages (10 × 9) + 9 hubs: /de routing, zero non-EN Engli
             !html.includes('China gov.cn: Applying for a SIM with your passport'),
             `${rel}: leaked English gov.cn eSIM source label`,
           );
+          if (nonLatinLocales.has(loc.code)) {
+            const visibleHtml = html.replace(/<script[\s\S]*?<\/script>/g, '');
+            assert.ok(!visibleHtml.includes(' vs '), `${rel}: leaked English " vs " in visible HTML`);
+          }
+        }
+        if (route === 'tools/visa-free-checker') {
+          assert.ok(!html.includes('OUTSIDE 11-city limit'), `${rel}: leaked English stopover trap text`);
+          assert.ok(!html.includes('NOT in 24 provinces'), `${rel}: leaked English excluded province text`);
+          assert.ok(!html.includes('Harbin only'), `${rel}: leaked English Harbin only stopover text`);
+          if (nonLatinLocales.has(loc.code)) {
+            assert.ok(!html.includes('Taiyuan, Datong'), `${rel}: leaked English restricted cities in table`);
+          }
         }
       }
 
@@ -432,6 +464,13 @@ test('All 90 built tool pages (10 × 9) + 9 hubs: /de routing, zero non-EN Engli
       if (route === 'tools/china-esim-compatibility-checker') {
         assert.ok(html.includes('data-cta-mode="esim_checkout"'), `${rel}: missing esim_checkout CTA mode`);
         assert.ok(html.includes('id="esim-locked-checkout-note"'), `${rel}: missing locked-phone checkout note`);
+        for (const numId of ['esim-days', 'esim-home-daily', 'esim-pack-usd']) {
+          assert.match(
+            html,
+            new RegExp(`<input[^>]*id="${numId}"[^>]*dir="ltr"`),
+            `${rel}: #${numId} missing explicit dir="ltr"`,
+          );
+        }
       }
 
       if (route === 'tools/chinese-taxi-address-card') {
@@ -445,9 +484,27 @@ test('All 90 built tool pages (10 × 9) + 9 hubs: /de routing, zero non-EN Engli
       if (route === 'tools/chinese-allergy-halal-card') {
         const cuisinesM = html.match(/<script[^>]*id="ah-cuisines-data"[^>]*>([\s\S]*?)<\/script>/);
         assert.ok(cuisinesM, `${rel}: missing 12-cuisine matrix JSON`);
-        assert.equal(JSON.parse(cuisinesM[1]).length, 12, `${rel}: embedded ah-cuisines-data must have 12 cuisines`);
+        const embeddedCuisines = JSON.parse(cuisinesM[1]);
+        assert.equal(embeddedCuisines.length, 12, `${rel}: embedded ah-cuisines-data must have 12 cuisines`);
         assert.ok(html.includes('showcard-zh-lock'), `${rel}: missing .showcard-zh-lock`);
         assert.ok(html.includes('120'), `${rel}: China 120 emergency number missing`);
+        // [P0-1 regression] Zero empty <td> cells & exact 5-column allergen risk alignment
+        assert.equal(/<td[^>]*>\s*<\/td>/.test(html), false, `${rel}: empty <td> cell found in allergy/cuisine table`);
+        const riskLabels = TOOLS_W3_SHARED_I18N[loc.code].allergy.riskLabels;
+        for (const c of embeddedCuisines) {
+          const rowRe = new RegExp(`<tr[^>]*data-cuisine-row="${c.id}"[^>]*>([\\s\\S]*?)<\\/tr>`);
+          const rowM = html.match(rowRe);
+          assert.ok(rowM, `${rel}: missing cuisine row ${c.id}`);
+          const cells = [...rowM[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) =>
+            m[1].replace(/<[^>]+>/g, '').trim(),
+          );
+          assert.equal(cells.length, 6, `${rel}: cuisine ${c.id} must have 6 cells`);
+          assert.equal(cells[1], riskLabels[c.peanut], `${rel}: ${c.id} peanut column mismatch`);
+          assert.equal(cells[2], riskLabels[c.sesame], `${rel}: ${c.id} sesame column mismatch`);
+          assert.equal(cells[3], riskLabels[c.soyWheat], `${rel}: ${c.id} soyWheat column mismatch`);
+          assert.equal(cells[4], riskLabels[c.shellfish], `${rel}: ${c.id} shellfish column mismatch`);
+          assert.equal(cells[5], riskLabels[c.lardTallow], `${rel}: ${c.id} lardTallow column mismatch`);
+        }
       }
 
       if (route === 'tools/china-tax-refund-calculator') {
@@ -456,6 +513,7 @@ test('All 90 built tool pages (10 × 9) + 9 hubs: /de routing, zero non-EN Engli
         assert.ok(html.includes('showcard-zh-lock'), `${rel}: missing Chinese counter showcard lock`);
         assert.ok(html.includes(TAX_REFUND_COUNTER_CARD.zh), `${rel}: missing rendered Chinese counter showcard phrase`);
         assert.ok(html.includes(TAX_REFUND_COUNTER_CARD.customsReminderZh), `${rel}: missing rendered customs reminder`);
+        assert.match(html, /<time[^>]*datetime="[^"]+"[^>]*dir="ltr"/, `${rel}: <time> badge missing dir="ltr"`);
       }
 
       if (route === 'sim') {
@@ -519,10 +577,19 @@ test('On-demand JS split (≤ 12 KB gzip per tool), Canvas LTR lock, zero unsafe
   for (const rel of [
     'src/scripts/tools/chinese-taxi-address-card.client.ts',
     'src/scripts/tools/chinese-allergy-halal-card.client.ts',
+    'src/scripts/china-sim-client.ts',
   ]) {
     const src = fs.readFileSync(path.join(WEB, rel), 'utf8');
     assert.ok(src.includes("ctx.direction = 'ltr'"), `${rel}: missing explicit Canvas LTR lock`);
   }
+
+  // 4b) Tax refund client uses localized daysShortSuffix instead of hardcoded English 'd'
+  const taxClient = fs.readFileSync(
+    path.join(WEB, 'src/scripts/tools/china-tax-refund-calculator.client.ts'),
+    'utf8',
+  );
+  assert.ok(taxClient.includes('labels.daysShortSuffix'), 'tax refund client missing localized daysShortSuffix');
+  assert.equal(taxClient.includes('${dl.deadlineDays}d'), false, 'tax refund client still hardcodes d suffix');
 
   // 5) eSIM client enforces commercial checkout safety gate
   const esimClient = fs.readFileSync(

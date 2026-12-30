@@ -203,11 +203,11 @@ const jsonLd = buildToolJsonLd({
               {REGIONAL_CUISINE_RISK_MATRIX.map((c, i) => (
                 <tr data-cuisine-row={c.id} data-active={i === 0 ? 'true' : 'false'}>
                   <td><strong>{sa.cuisineNames[c.id] || c.cuisineEn}</strong></td>
-                  <td>{sa.riskLabels[c.peanutOil]}</td>
-                  <td>{sa.riskLabels[c.oysterSauce]}</td>
+                  <td>{sa.riskLabels[c.peanut]}</td>
                   <td>{sa.riskLabels[c.sesame]}</td>
-                  <td>{sa.riskLabels[c.soyGluten]}</td>
-                  <td>{sa.riskLabels[c.lard]}</td>
+                  <td>{sa.riskLabels[c.soyWheat]}</td>
+                  <td>{sa.riskLabels[c.shellfish]}</td>
+                  <td>{sa.riskLabels[c.lardTallow]}</td>
                 </tr>
               ))}
             </tbody>

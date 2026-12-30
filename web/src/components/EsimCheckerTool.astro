@@ -157,7 +157,7 @@ const jsonLd = buildToolJsonLd({
         <div class="tool-two-col">
           <div class="tool-step">
             <label for="esim-days">{t.tripDaysLabel}</label>
-            <input id="esim-days" class="tool-input" type="number" min="1" max="90" value="10" inputmode="numeric" />
+            <input id="esim-days" class="tool-input" type="number" min="1" max="90" value="10" inputmode="numeric" dir="ltr" />
           </div>
           <div class="tool-step">
             <label for="esim-usage">{t.usageLabel}</label>
@@ -172,11 +172,11 @@ const jsonLd = buildToolJsonLd({
         <div class="tool-two-col">
           <div class="tool-step">
             <label for="esim-home-daily">{t.homeDailyLabel}</label>
-            <input id="esim-home-daily" class="tool-input" type="number" min="0" max="50" step="0.5" value="10" inputmode="decimal" />
+            <input id="esim-home-daily" class="tool-input" type="number" min="0" max="50" step="0.5" value="10" inputmode="decimal" dir="ltr" />
           </div>
           <div class="tool-step">
             <label for="esim-pack-usd">{t.esimPackLabel}</label>
-            <input id="esim-pack-usd" class="tool-input" type="number" min="0" max="300" step="1" value="18" inputmode="decimal" />
+            <input id="esim-pack-usd" class="tool-input" type="number" min="0" max="300" step="1" value="18" inputmode="decimal" dir="ltr" />
           </div>
         </div>
         <p class="result-meta">{t.pricingHonestyNote}</p>
@@ -204,8 +204,8 @@ const jsonLd = buildToolJsonLd({
               <span class="result-meta" id="esim-est-gb" dir="ltr">~{defaultEval.estimatedTotalGb} GB</span>
             </div>
             <div class="time-tile">
-              <span class="time-tile-label">{t.roamingTotalLabel} vs {t.esimEstimateLabel}</span>
-              <strong id="esim-cost-out" dir="ltr">${defaultEval.homeRoamingTotalUsd.toFixed(2)} vs ${defaultEval.esimPackEstimateUsd.toFixed(2)}</strong>
+              <span class="time-tile-label">{t.roamingTotalLabel} {se.vsLabel} {t.esimEstimateLabel}</span>
+              <strong id="esim-cost-out" dir="ltr">${defaultEval.homeRoamingTotalUsd.toFixed(2)} / ${defaultEval.esimPackEstimateUsd.toFixed(2)}</strong>
               <span class="result-meta" id="esim-savings-out" dir="ltr">{t.savingsLabel}: +${defaultEval.estimatedSavingsUsd.toFixed(2)}</span>
             </div>
           </div>
