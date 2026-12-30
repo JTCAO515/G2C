@@ -19,17 +19,19 @@ class InvalidUpstreamConfigError extends Error {
 
 /**
  * Resolve the HK backend origin from `G2C_WEB_API_BASE`.
- * - Unset or blank -> backward-compatible default (`https://api-beta.go2china.space`).
- * - Set -> must be an exact allowlisted HTTPS origin (`https://api.go2china.space` or
- *   `https://api-beta.go2china.space`) with no userinfo, non-default port, path, query, or hash.
- *   Any other value fails closed with InvalidUpstreamConfigError (preventing SSRF).
+ * - Unset (`undefined`, `null`, or `""`) -> backward-compatible default (`https://api-beta.go2china.space`).
+ * - Set -> must contain no control characters, must not be whitespace-only, and must canonically equal
+ *   an exact allowlisted HTTPS origin (`https://api.go2china.space` or `https://api-beta.go2china.space`,
+ *   with at most one optional trailing `/`) — rejecting userinfo, empty delimiters, backslashes, dot
+ *   segments, non-default ports, paths, queries, or hashes fail-closed (preventing SSRF).
  */
 function resolveHkUpstreamBase(env = process.env) {
   const raw = env?.[ENV_HK_UPSTREAM];
-  if (raw === undefined || raw === null) return DEFAULT_HK_UPSTREAM;
+  if (raw === undefined || raw === null || raw === "") return DEFAULT_HK_UPSTREAM;
   if (typeof raw !== "string") throw new InvalidUpstreamConfigError();
+  if (/[\u0000-\u001F\u007F]/.test(raw)) throw new InvalidUpstreamConfigError();
   const trimmed = raw.trim();
-  if (!trimmed) return DEFAULT_HK_UPSTREAM;
+  if (!trimmed || /[\s\\@?#]/.test(trimmed)) throw new InvalidUpstreamConfigError();
   let parsed;
   try {
     parsed = new URL(trimmed);
@@ -48,7 +50,10 @@ function resolveHkUpstreamBase(env = process.env) {
     throw new InvalidUpstreamConfigError();
   }
   const canonicalOrigin = parsed.origin.toLowerCase();
-  if (!ALLOWED_HK_UPSTREAM_ORIGINS.has(canonicalOrigin)) {
+  if (
+    !ALLOWED_HK_UPSTREAM_ORIGINS.has(canonicalOrigin) ||
+    trimmed.replace(/\/$/, "").toLowerCase() !== canonicalOrigin
+  ) {
     throw new InvalidUpstreamConfigError();
   }
   return canonicalOrigin;

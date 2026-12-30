@@ -460,14 +460,26 @@ test("CSRF fetch metadata, missing session header, upstream 401 cookie clearing 
 });
 
 test("G2C_WEB_API_BASE allows https://api.go2china.space and https://api-beta.go2china.space and blocks SSRF fail-closed across chat, checkout and trip-share", async () => {
-  // 1. Resolver allowlist & backward-compatible default
+  // 1. Resolver allowlist & backward-compatible default (unset / empty only; whitespace-only fails closed)
   assert.equal(resolveHkUpstreamBase({}), hk);
-  assert.equal(resolveHkUpstreamBase({ G2C_WEB_API_BASE: "   " }), hk);
+  assert.equal(resolveHkUpstreamBase({ G2C_WEB_API_BASE: "" }), hk);
   assert.equal(resolveHkUpstreamBase({ G2C_WEB_API_BASE: "https://api.go2china.space" }), hkProd);
   assert.equal(resolveHkUpstreamBase({ G2C_WEB_API_BASE: " https://API.GO2CHINA.SPACE/ " }), hkProd);
   assert.equal(resolveHkUpstreamBase({ G2C_WEB_API_BASE: "https://api-beta.go2china.space/" }), hk);
 
   const ssrfInputs = [
+    "   ",
+    "\r\n",
+    "https://api.go2\r\nchina.space",
+    "https://api.\tgo2china.space",
+    "https://api.go2china.space\r\n",
+    "https://api.go2china.space\u0000",
+    "https://@api.go2china.space",
+    "https://:@api.go2china.space",
+    "https://api.go2china.space?",
+    "https://api.go2china.space#",
+    "https://api.go2china.space\\",
+    "https://api.go2china.space/.",
     "http://api.go2china.space",
     "https://evil.example",
     "https://api.go2china.space.evil.example",
@@ -482,7 +494,7 @@ test("G2C_WEB_API_BASE allows https://api.go2china.space and https://api-beta.go
     "not-a-url",
   ];
   for (const bad of ssrfInputs) {
-    assert.throws(() => resolveHkUpstreamBase({ G2C_WEB_API_BASE: bad }), InvalidUpstreamConfigError, bad);
+    assert.throws(() => resolveHkUpstreamBase({ G2C_WEB_API_BASE: bad }), InvalidUpstreamConfigError, JSON.stringify(bad));
   }
 
   // 2. Production override routes chat.js (including stream-token direct_url), checkout.js, and trip-share.js to api.go2china.space
@@ -564,9 +576,20 @@ test("G2C_WEB_API_BASE allows https://api.go2china.space and https://api-beta.go
   assert.equal(tsRes.statusCode, 200);
   assert.equal(calls.at(-1).url, hkProd + "/v1/trip-shares/ab23cd45ef123");
 
-  // 3. Invalid/SSRF G2C_WEB_API_BASE fails closed with 503 and makes ZERO outbound fetch calls across all three handlers
+  // 3. Invalid/SSRF/CRLF/whitespace G2C_WEB_API_BASE fails closed with 503 and makes ZERO outbound fetch calls across all three handlers
   const callsBeforeSsrf = calls.length;
-  for (const bad of ["http://api.go2china.space", "https://evil.example", "https://api.go2china.space:8443"]) {
+  for (const bad of [
+    "   ",
+    "\r\n",
+    "https://api.go2\r\nchina.space",
+    "https://api.go2china.space\r\n",
+    "https://@api.go2china.space",
+    "https://api.go2china.space?",
+    "https://api.go2china.space/.",
+    "http://api.go2china.space",
+    "https://evil.example",
+    "https://api.go2china.space:8443",
+  ]) {
     process.env.G2C_WEB_API_BASE = bad;
 
     const badChat = await request("options");

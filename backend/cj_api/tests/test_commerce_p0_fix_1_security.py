@@ -1170,6 +1170,9 @@ class TestP110OfficialOnlyTenVenuesAndHardening(unittest.TestCase):
                 self.assertIsNone(match_official_only(venue_name=indep_en), msg=indep_en)
             self.assertEqual(match_official_only(venue_name='南博').venue_id, 'nanjing.nanjing-museum')
             self.assertEqual(match_official_only(venue_name='XMU').venue_id, 'xiamen.xiamen-university')
+            # P2-1: Japanese Shinjitai '跡' -> '迹' normalization hits Liangzhu Ruins accurately.
+            self.assertEqual(match_official_only(venue_name='良渚遺跡').venue_id, 'hangzhou.liangzhu-archaeological-ruins')
+            self.assertEqual(match_official_only(venue_name='良渚遺跡公園').venue_id, 'hangzhou.liangzhu-archaeological-ruins')
 
     def test_multilingual_traditional_zerowidth_parens_and_ssot_aliases_blocked(self):
         env = _env_all_on()
