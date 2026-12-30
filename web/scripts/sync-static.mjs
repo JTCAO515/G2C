@@ -93,6 +93,7 @@ const MIRRORED_FILES = [
   'support/index.html',
   ...TOOL_PREFIXES.map((p) => `${p}sim/index.html`),
   ...TOOL_PREFIXES.map((p) => `${p}layover/index.html`),
+  ...TOOL_PREFIXES.map((p) => `${p}care/index.html`),
   ...GUIDE_PREFIXES.map((p) => `${p}guides/index.html`),
   ...GUIDE_PREFIXES.flatMap((p) => GUIDE_SLUGS.map((s) => `${p}guides/${s}/index.html`)),
   ...GUIDE_PREFIXES.flatMap((p) => GUIDE_SLUGS.map((s) => `${p}guides/${s}.md`)),
