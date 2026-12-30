@@ -290,8 +290,8 @@ const jsonLd = {
         <div class="care-prep-head">
           <h2>{copy.prepHeading}</h2>
           <div class="care-prep-controls">
-            <span class="verified-chip" id="care-prep-progress" dir="auto">
-              {copy.prepProgressLabel}: 0 / {CARE_PREP_ORDER.length}
+            <span class="verified-chip" id="care-prep-progress">
+              {copy.prepProgressLabel}: <span id="care-prep-count" dir="ltr">0 / {CARE_PREP_ORDER.length}</span>
             </span>
             <button type="button" class="btn btn-glass btn-sm" id="care-prep-reset">{copy.prepResetBtn}</button>
           </div>

@@ -98,29 +98,92 @@ test('Care Bridge pure TS engine enforces ADR-0018, GB/T 47801-2026, BrightFace 
     assert.doesNotMatch(joined, FORBIDDEN_CLINICAL_RE, `${card.id} leaked clinical/drug phrase`);
   }
 
-  // Clinical boundary fail-closed detection
-  const sos = detectClinicalBoundary('Severe chest pain and cannot breathe');
-  assert.equal(sos.escalated, true);
-  assert.equal(sos.severity, 'emergency_120');
-  assert.equal(sos.refusedClinicalAdvice, true);
+  // Clinical boundary fail-closed detection: NFKC/zero-width bypasses + 9-language clinical/emergency parity
+  const emergencyPrompts = [
+    'Severe chest pain and cannot breathe',
+    'chest\u200bpain',
+    'ｃｈｅｓｔ　ｐａｉｎ',
+    'c\u200bh\u200be\u200bs\u200bt pain',
+    '胸\u200b痛',
+    '过敏性休克 危及生命',
+    'he\u0301morragie grave',
+    'hémorragie',
+    'starke Blutung',
+    'no puedo respirar',
+    'сильное кровотечение',
+    'не могу дышать',
+    'suicide',
+    'ألم في الصدر وضيق التنفس',
+  ];
+  for (const prompt of emergencyPrompts) {
+    const verdict = detectClinicalBoundary(prompt);
+    assert.equal(verdict.escalated, true, `expected emergency escalation: ${prompt}`);
+    assert.equal(verdict.severity, 'emergency_120', `expected emergency_120: ${prompt}`);
+    assert.equal(verdict.refusedClinicalAdvice, true);
+  }
 
-  const sosAr = detectClinicalBoundary('ألم في الصدر وضيق التنفس');
-  assert.equal(sosAr.escalated, true);
-  assert.equal(sosAr.severity, 'emergency_120');
+  const clinicalPrompts = [
+    'Can you diagnose my fever and tell me what medicine should I take?',
+    'Can I take ibuprofen 400mg for headache?',
+    'ibuprofen 400mg',
+    'paracetamol 500mg for fever',
+    'amoxicillin for sore throat',
+    'high fever and rash what should I do',
+    'should I stop taking metformin',
+    'ｄｏｓａｇｅ for fever',
+    'i\u00adbu\u200bprofen 400mg',
+    '吃\u200b什\u200b么\u200b药',
+    '发烧39度怎么办',
+    '布洛芬一天吃几次',
+    '阿莫西林能治感冒吗',
+    '肚子痛拉肚子怎么办',
+    '고열 해열제',
+    '두통 타이레놀 먹어도 되나요',
+    '頭痛 薬',
+    '高熱 解熱剤',
+    'イブプロフェン 400mg',
+    'Fieber Medikamente',
+    'Kopfschmerzen Ibuprofen 400mg',
+    'Ich habe starke Bauchschmerzen',
+    'fièvre médicament',
+    'mal de tête ibuprofène',
+    "j'ai de la fièvre que prendre",
+    'fiebre ibuprofeno',
+    'dolor de cabeza qué tomo',
+    'tengo fiebre alta',
+    'температура 39 парацетамол',
+    'болит голова какие таблетки',
+    'حرارة مرتفعة ايبوبروفين',
+  ];
+  for (const prompt of clinicalPrompts) {
+    const verdict = detectClinicalBoundary(prompt);
+    assert.equal(verdict.escalated, true, `expected clinical refusal: ${prompt}`);
+    assert.equal(verdict.severity, 'clinical_boundary_refusal', `expected clinical_boundary_refusal: ${prompt}`);
+    assert.equal(verdict.refusedClinicalAdvice, true);
+  }
 
-  const diag = detectClinicalBoundary('Can you diagnose my fever and tell me what medicine should I take?');
-  assert.equal(diag.escalated, true);
-  assert.equal(diag.severity, 'clinical_boundary_refusal');
-  assert.equal(diag.refusedClinicalAdvice, true);
+  const adminPrompts = [
+    'PUMCH IMS phone',
+    'GB/T 47801-2026',
+    'e-invoice',
+    'fasting for health checkup',
+    'passport registration',
+    'GOP direct billing',
+    'Can I take a taxi to Huashan Hospital?',
+    'Can a peizhen escort help with pharmacy pickup and queuing?',
+    'PUMCH IMS official appointment phone and GOP checklist',
+  ];
+  for (const prompt of adminPrompts) {
+    const verdict = detectClinicalBoundary(prompt);
+    assert.equal(verdict.escalated, false, `false positive on admin prompt: ${prompt}`);
+    assert.equal(verdict.severity, 'administrative_ok', `false positive severity: ${prompt}`);
+    assert.equal(verdict.refusedClinicalAdvice, false);
+  }
 
-  const doseZh = detectClinicalBoundary('发烧吃什么药，每天吃几片剂量多少');
-  assert.equal(doseZh.escalated, true);
-  assert.equal(doseZh.severity, 'clinical_boundary_refusal');
-
-  const admin = detectClinicalBoundary('PUMCH IMS official appointment phone and GOP checklist');
-  assert.equal(admin.escalated, false);
-  assert.equal(admin.severity, 'administrative_ok');
-  assert.equal(admin.refusedClinicalAdvice, false);
+  // P2-4: guangzhou-gyfyy-public includes all 3 campuses (Yanjiang, Datansha, Haiyin)
+  const gyfyy = CARE_HOSPITALS.find((h) => h.id === 'guangzhou-gyfyy-public');
+  assert.ok(gyfyy && gyfyy.addressEn.includes('Haiyin: No. 1 Kangda Rd'), 'guangzhou-gyfyy-public missing Haiyin EN address');
+  assert.ok(gyfyy && gyfyy.addressZh.includes('海印院区'), 'guangzhou-gyfyy-public missing Haiyin ZH address');
 });
 
 test('All 9 locales of /care (incl. de & ar RTL), zero English fallback, zero unescaped <, sitemap, llms*, AASA & zero unsafe sinks', () => {
@@ -177,10 +240,12 @@ test('All 9 locales of /care (incl. de & ar RTL), zero English fallback, zero un
     assert.ok(html.includes('外籍护照首次建档与人工挂号'), `${rel}: pure Chinese BrightFace missing`);
     assert.doesNotMatch(html, FORBIDDEN_CLINICAL_RE, `${rel}: clinical/drug phrase leaked into HTML`);
 
-    // Ensure phone numbers & standard codes keep dir="ltr" (critical for Arabic RTL rendering)
+    // Ensure phone numbers, progress ratio & standard codes keep dir="ltr" (critical for Arabic RTL rendering)
     assert.ok(html.includes('href="tel:120" dir="ltr"'), `${rel}: 120 phone link missing dir="ltr"`);
     assert.ok(html.includes('<strong dir="ltr">GB/T 47801-2026</strong>'), `${rel}: GB/T code missing dir="ltr"`);
     assert.ok(html.includes('class="care-phone-chip" dir="ltr">010-69156698<'), `${rel}: hospital phone missing dir="ltr"`);
+    assert.ok(html.includes('<span id="care-prep-count" dir="ltr">0 / 8</span>'), `${rel}: prep progress count missing dir="ltr"`);
+    assert.ok(html.includes('Haiyin: No. 1 Kangda Rd'), `${rel}: guangzhou-gyfyy-public missing Haiyin campus`);
 
     // Verify embedded JSON script has zero unescaped '<'
     const jsonScriptM = html.match(/<script[^>]*id="care-i18n-data"[^>]*>([\s\S]*?)<\/script>/);
@@ -229,10 +294,15 @@ test('All 9 locales of /care (incl. de & ar RTL), zero English fallback, zero un
     assert.ok(excluded.includes(ex), `AASA missing exclude ${ex}`);
   }
 
-  // Zero unsafe DOM sinks or localStorage/cookie PII writes in new client script & lib
+  // Zero unsafe DOM sinks or localStorage/cookie PII writes in new client script & lib,
+  // plus P2-1 empty-submit early return & P2-4 44px touch target on .care-phone-pill.
   const unsafe = /\b(innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval|localStorage|sessionStorage|document\.cookie)\b|\bnew\s+Function\s*\(/;
   for (const rel of ['src/lib/care-bridge.ts', 'src/scripts/care-bridge-client.ts']) {
     const src = fs.readFileSync(path.join(WEB, rel), 'utf8');
     assert.doesNotMatch(src, unsafe, `unsafe DOM sink or storage write in ${rel}`);
   }
+  const clientSrc = fs.readFileSync(path.join(WEB, 'src/scripts/care-bridge-client.ts'), 'utf8');
+  assert.ok(clientSrc.includes('if (!compact)'), 'care-bridge-client.ts must early-return on blank guard submit');
+  const cssSrc = fs.readFileSync(path.join(WEB, 'src/styles/v2.css'), 'utf8');
+  assert.match(cssSrc, /\.care-phone-pill\s*\{[^}]*min-height:\s*44px;/, '.care-phone-pill must enforce min-height: 44px');
 });

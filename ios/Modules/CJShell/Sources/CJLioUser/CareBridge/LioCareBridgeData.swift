@@ -52,7 +52,7 @@ public enum LioCareBridgeData {
     )
 
     public static let adr0018Notice = LioCareCopy(
-        en: "ADR-0018 Public Neutrality: Verified official public Grade-A Tertiary hospital windows only. Zero private clinic referrals, zero partner links, and zero paid escort ads.",
+        en: "ADR-0018 Public Neutrality: Verified official public Grade-A Tertiary hospital windows only. Zero private clinics, zero partner links, and zero paid escort ads.",
         zh: "ADR-0018 公立中立准则：仅收录官方公开的公立三甲医院国际部与特需窗口，零商业外链、零转诊返佣，严禁私立诊所或付费陪诊商单。",
         fr: "Neutralité ADR-0018 : guichets officiels d’hôpitaux publics tertiaires uniquement. Zéro lien partenaire, zéro commission, zéro clinique privée ni accompagnant payant.",
         ja: "ADR-0018 公立中立基準：検証済みの公立三甲病院の公式国際窓口のみを掲載。提携リンク・紹介料・民間クリニックや有料付添業者の宣伝は一切ありません。",
@@ -309,8 +309,8 @@ public enum LioCareBridgeData {
                 ko: "광저우의과대 부속 제1병원 공식 창구",
                 de: "Erstes Klinikum der Med. Univ. Guangzhou"
             ),
-            addressZH: "广东省广州市越秀区沿江西路151号（大坦沙：桥中中路28号）",
-            addressEN: "Yanjiang Main: No. 151 Yanjiang West Rd, Yuexiu (Datansha: No. 28 Qiaozhong Middle Rd)",
+            addressZH: "广东省广州市越秀区沿江西路151号（大坦沙院区：荔湾区桥中中路28号；海印院区：海珠区康大路1号）",
+            addressEN: "Yanjiang Main: No. 151 Yanjiang West Rd, Yuexiu; Datansha: No. 28 Qiaozhong Middle Rd; Haiyin: No. 1 Kangda Rd",
             phones: ["020-83062114"],
             officialEmail: nil,
             officialURL: "https://guahao.wjw.gz.gov.cn/hospdetail.xhtml?HIS_CD=1004",

@@ -38,6 +38,7 @@ import os
 import re
 from types import MappingProxyType
 from typing import Any, Literal, Mapping
+import unicodedata
 
 SWITCH_CARE_BRIDGE_ENABLED = 'CJ_CARE_BRIDGE_ENABLED'
 _MODES_OFF_ON = frozenset(('off', 'on'))
@@ -213,73 +214,174 @@ _IOS_STEERING_SURFACES: frozenset[str] = frozenset((
     'ios', 'ios_native', 'ios_app', 'storekit', 'app_store', 'appstore',
 ))
 
+_IOS_LOCALIZED_CARE_OR_CHECKOUT_RE = re.compile(
+    r'go2china\.space/(?:(?:zh|ja|ko|fr|es|ru|de|ar)/)?(?:care|checkout)\b',
+    re.IGNORECASE,
+)
+
+
+def _normalize_text_variants(raw: str) -> tuple[str, str]:
+    """Return (compact, spaced) NFKC-normalized forms after defeating Cf zero-width/format obfuscation.
+
+    - ``compact`` strips all Unicode Cf format characters (ZWSP, ZWNJ, ZWJ, WJ, BOM, soft hyphen)
+      and Arabic tatweel so intra-word splits (``胸\\u200b痛``, ``吃\\u200b什\\u200b么\\u200b药``) rejoin.
+    - ``spaced`` replaces Cf format characters with ASCII spaces so inter-word zero-width separators
+      (``chest\\u200bpain``) restore word boundaries.
+    Both variants collapse consecutive whitespace to a single ASCII space.
+    """
+    nfkc = unicodedata.normalize('NFKC', raw)
+    compact_chars: list[str] = []
+    spaced_chars: list[str] = []
+    for ch in nfkc:
+        if unicodedata.category(ch) == 'Cf':
+            spaced_chars.append(' ')
+        elif ch == '\u0640':
+            continue
+        else:
+            compact_chars.append(ch)
+            spaced_chars.append(ch)
+    compact = re.sub(r'\s+', ' ', ''.join(compact_chars)).strip()
+    spaced = re.sub(r'\s+', ' ', ''.join(spaced_chars)).strip()
+    return compact, spaced
+
+
+def _normalize_surface(surface: str) -> str:
+    nfkc = unicodedata.normalize('NFKC', surface or '')
+    cleaned = ''.join(ch for ch in nfkc if unicodedata.category(ch) != 'Cf').strip().lower()
+    return re.sub(r'[\s-]+', '_', cleaned)
+
 
 def assert_no_ios_care_steering(surface: str, text_or_url: str) -> None:
     """Enforce Apple 3.1.1 & ADR-0018: iOS surfaces must never steer to web checkout or paid referrals."""
-    normalized_surface = (surface or '').strip().lower()
+    normalized_surface = _normalize_surface(surface)
     if normalized_surface not in _IOS_STEERING_SURFACES:
         return
-    lowered = (text_or_url or '').strip().lower()
-    for term in IOS_CARE_STEERING_TERMS:
-        if term in lowered:
-            raise CareBridgeComplianceError(f'apple_3_1_1_or_adr0018_steering_prohibited: {term!r}')
+    compact, spaced = _normalize_text_variants(text_or_url or '')
+    variants = (compact.lower(), spaced.lower())
+    for candidate in variants:
+        if _IOS_LOCALIZED_CARE_OR_CHECKOUT_RE.search(candidate):
+            raise CareBridgeComplianceError(
+                'apple_3_1_1_or_adr0018_steering_prohibited: localized_go2china_care_or_checkout'
+            )
+        for term in IOS_CARE_STEERING_TERMS:
+            if term in candidate:
+                raise CareBridgeComplianceError(f'apple_3_1_1_or_adr0018_steering_prohibited: {term!r}')
 
 
-# Clinical escalation detection patterns (covers 8 languages; fails closed to emergency 120 / licensed physician)
+# Clinical escalation detection patterns (1:1 synced with web/src/lib/care-bridge.ts across all 9 languages;
+# fails closed to emergency 120 / licensed physician administrative navigation).
 _EMERGENCY_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(
-        r'\b(?:chest\s+pain|can(?:not|\'t)\s+breathe|shortness\s+of\s+breath|unconscious|fainted|'
-        r'severe\s+bleeding|heavy\s+bleeding|heart\s+attack|stroke|seizure|anaphylax\w*|choking|'
-        r'suicide|overdose)\b',
+        r'\b(?:chest\s*pain|can\s*(?:not|\'t)\s+breathe|shortness\s+of\s+breath|'
+        r'trouble\s+breathing|difficulty\s+breathing|unconscious|fainted|passed\s+out|'
+        r'severe\s+bleeding|heavy\s+bleeding|uncontrolled\s+bleeding|heart\s+attack|stroke|'
+        r'seizure|anaphylax\w*|choking|suicid\w*|overdose|life[- ]threatening)\b',
         re.IGNORECASE,
     ),
     re.compile(
-        r'(?:胸痛|呼吸困难|喘不过气|昏迷|晕倒|大出血|中风|心肌梗死|休克|窒息|抽搐|过敏性休克|危及生命|'
-        r'意識不明|激しい胸痛|大量出血|呼吸困難|의식\s*불명|호흡\s*곤란|가슴\s*통증|대량\s*출혈|'
-        r'боль\s+в\s+груди|потеря\s+сознания|сильное\s+кровотечение|не\s+могу\s+дышать|'
-        r'douleur\s+thoracique|perte\s+de\s+connaissance|hémorragie|dolor\s+de\s+pecho|'
-        r'no\s+puedo\s+respirar|Brustschmerz|Atemnot|bewusstlos|starke\s+Blutung)',
+        r'(?:胸痛|胸闷气短|呼吸困难|喘不过气|昏迷|晕倒|失去意识|大出血|吐血|中风|心肌梗死|心梗|休克|'
+        r'窒息|抽搐|过敏性休克|危及生命|自杀|服药过量|药物过量|'
+        r'意識不明|激しい胸痛|大量出血|呼吸困難|息ができない|心筋梗塞|脳卒中|アナフィラキシー|けいれん|自殺|過剰摂取|'
+        r'의식\s*불명|호흡\s*곤란|숨을\s*못|가슴\s*통증|흉통|대량\s*출혈|심장\s*마비|뇌졸중|경련|발작|아나필락시스|질식|자살|과다\s*복용|'
+        r'боль\s+в\s+груди|потеря\s+сознания|сильное\s+кровотечение|не\s+могу\s+дышать|задыхаюсь|инфаркт|инсульт|судороги|анафилакси\w*|передозировк\w*|суицид|'
+        r'douleur\s+thoracique|perte\s+de\s+connaissance|hémorragie|ne\s+peux\s+pas\s+respirer|difficulté\s+à\s+respirer|crise\s+cardiaque|\bavc\b|convulsion\w*|étouffement|surdose|'
+        r'dolor\s+de\s+pecho|no\s+puedo\s+respirar|dificultad\s+para\s+respirar|pérdida\s+de\s+conocimiento|hemorragia|infarto|derrame\s+cerebral|convulsi[oó]n\w*|anafilaxia|asfixia|suicidio|sobredosis|'
+        r'Brustschmerz\w*|Atemnot|kann\s+nicht\s+atmen|bewusstlos|starke\s+Blutung\w*|Herzinfarkt|Schlaganfall|Krampfanfall|Anaphylaxie|Ersticken|Suizid|Selbstmord|Überdosis|'
+        r'[أإآا]لم\s+في\s+الصدر|ضيق\s+(?:في\s+)?التنفس|لا\s+[أإآا]ستطيع\s+التنفس|فقدان\s+الوعي|نزيف\s+شديد|نوبة\s+قلبية|سكتة\s+دماغية|اختناق|انتحار|جرعة\s+زائدة)',
         re.IGNORECASE,
     ),
 )
 
 _DIAGNOSIS_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(
-        r'\b(?:diagnos\w*|what\s+disease|do\s+i\s+have|is\s+this\s+(?:cancer|infection|pneumonia|covid|flu|appendicitis)|'
+        r'\b(?:diagnos\w*|what\s+disease|do\s+i\s+have|'
+        r'is\s+this\s+(?:cancer|infection|pneumonia|covid|flu|appendicitis|serious)|'
         r'interpret\s+(?:my\s+)?(?:blood|lab|mri|ct|x-?ray|scan|test)\s*(?:results?|report)?|'
-        r'read\s+my\s+(?:mri|ct|blood\s+test|lab\s+report)|clinical\s+advice|medical\s+opinion|'
-        r'cure\s+my|how\s+to\s+treat)\b',
+        r'read\s+my\s+(?:mri|ct|blood\s+test|lab\s+report)|clinical\s+advice|medical\s+(?:opinion|advice)|'
+        r'cure\s+my|how\s+to\s+treat|treatment\s+for)\b',
         re.IGNORECASE,
     ),
     re.compile(
-        r'(?:帮我诊断|确诊|是什么病|得了什么病|怎么治疗|能治好吗|判读(?:化验单|检查结果|影像|报告)|'
-        r'看(?:片子|化验单|检验报告)|疗效|根治|包治|'
-        r'診断して|何の病気|検査結果を解釈|治療法を教え|'
+        r'\b(?:high\s+fever|fever|rash|headache|migraine|sore\s+throat|stomach\s*(?:ache|pain)|'
+        r'abdominal\s+pain|diarrh(?:ea|oea)|vomiting|nausea|cough|infection)\b.{0,50}'
+        r'\b(?:what\s+should\s+i\s+do|should\s+i|how\s+(?:to|do\s+i)|treat\w*|cure\w*|take|'
+        r'remedy|medicine|medication|drug|pill|tablet|antibiotic|normal|serious|worry)\b|'
+        r'\b(?:what\s+should\s+i\s+do|how\s+to\s+treat|treat\w*|cure\w*|remedy|medicine|medication|drug|pill|antibiotic)\b.{0,50}'
+        r'\b(?:high\s+fever|fever|rash|headache|migraine|sore\s+throat|stomach\s*(?:ache|pain)|'
+        r'abdominal\s+pain|diarrh(?:ea|oea)|vomiting|nausea|cough|infection)\b|'
+        r'\bi\s+have\s+(?:a\s+)?(?:high\s+fever|severe\s+(?:headache|stomach|abdominal)|fever\s+and\s+rash|diarrh(?:ea|oea)|vomiting|sore\s+throat)\b',
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r'(?:帮我诊断|确诊|是什么病|得了什么病|怎么治疗|怎么治|能治好吗|能治.{0,6}吗|'
+        r'判读(?:化验单|检查结果|影像|报告)|看(?:片子|化验单|检验报告)|疗效|根治|包治|'
+        r'(?:发烧|高烧|发热|腹痛|肚子痛|肚子疼|拉肚子|腹泻|头疼|头痛|嗓子痛|喉咙痛|咳嗽|皮疹|呕吐|感冒|发炎).{0,20}'
+        r'(?:怎么办|怎么处理|怎么治|能治|严重吗|需要去医院吗|吃什么|吃几|怎么吃|度)|'
+        r'(?:3[89]|4[01])\s*度.{0,12}(?:发烧|高烧|怎么办|退烧)|'
+        r'診断して|何の病気|検査結果を解釈|治療法を教え|治し方|'
+        r'(?:頭痛|高熱|発熱|腹痛|下痢|嘔吐|発疹|喉の痛み|風邪).{0,20}(?:どう|治|原因|大丈夫|薬|飲|解熱|鎮痛)|'
         r'진단해|무슨\s*병|검사\s*결과\s*해석|치료법|'
-        r'постав\w*\s+диагноз|какая\s+болезнь|расшифр\w*\s+анализ|'
-        r'diagnostiqu\w*|quelle\s+maladie|interpréter\s+mes\s+résultats|'
-        r'diagnostica\w*|qué\s+enfermedad|interpretar\s+mis\s+análisis|'
-        r'diagnostizier\w*|welche\s+Krankheit|Befund\s+auswerten|Laborwerte\s+deuten)',
+        r'(?:고열|발열|두통|복통|배탈|설사|구토|발진|인후통|감기).{0,20}(?:어떻게|치료|먹어도|되나요|약|해열제|진통제|항생제|심한데)|'
+        r'постав\w*\s+диагноз|\bдиагноз\w*|какая\s+болезнь|расшифр\w*\s+анализ\w*|как\s+лечить|'
+        r'высокая\s+температура|температура\s+(?:3[89]|4[0-2])|болит\s+(?:голова|живот|горло)|'
+        r'(?:температур\w*|головная\s+боль|боль\s+в\s+животе|диарея|понос|кашель).{0,35}'
+        r'(?:таблетк\w*|лекарств\w*|препарат\w*|парацетамол\w*|ибупрофен\w*|антибиотик\w*|что\s+принять|что\s+выпить|как\s+лечить)|'
+        r'diagnostiqu\w*|quelle\s+maladie|interpréter\s+mes\s+résultats|comment\s+soigner|'
+        r'j[\'’]ai\s+(?:de\s+la\s+|une?\s+)?(?:fièvre|mal\s+de\s+tête|mal\s+au\s+ventre|diarrhée|angine|éruption)|'
+        r'(?:fièvre|mal\s+de\s+tête|maux\s+de\s+tête|mal\s+au\s+ventre|diarrhée|mal\s+de\s+gorge).{0,30}'
+        r'(?:médicament\w*|que\s+prendre|que\s+faire|traitement|soigner|ibuprofène|paracétamol|antibiotique\w*|comprimé\w*)|'
+        r'diagnostica\w*|qué\s+enfermedad|interpretar\s+mis\s+análisis|cómo\s+tratar|'
+        r'tengo\s+(?:fiebre(?:\s+alta)?|dolor\s+de\s+cabeza|dolor\s+de\s+estómago|dolor\s+abdominal|diarrea|vómitos|sarpullido|dolor\s+de\s+garganta)|'
+        r'(?:fiebre|dolor\s+de\s+cabeza|dolor\s+abdominal|diarrea|dolor\s+de\s+garganta).{0,30}'
+        r'(?:qué\s+tomo|qué\s+tomar|medicamento\w*|pastilla\w*|ibuprofeno|paracetamol|antibiótico\w*|tratar)|'
+        r'diagnostizier\w*|welche\s+Krankheit|Befund\s+auswerten|Laborwerte\s+deuten|wie\s+behandeln|'
+        r'ich\s+habe\s+(?:starke\s+|hohes\s+)?(?:Bauchschmerzen|Kopfschmerzen|Fieber|Durchfall|Hautausschlag|Halsschmerzen|Übelkeit|Erbrechen)|'
+        r'(?:Fieber|Kopfschmerzen|Bauchschmerzen|Durchfall|Halsschmerzen|Hautausschlag).{0,30}'
+        r'(?:Medikament\w*|Tablette\w*|behandeln|was\s+tun|was\s+nehmen|Antibiotik\w*|Ibuprofen|Paracetamol|Aspirin)|'
+        r'تشخيص|تفسير\s+التحاليل|ما\s+هو\s+المرض|كيف\s+[أإآا]عالج|'
+        r'(?:حرارة\s+مرتفعة|حمى|صداع|[أإآا]لم\s+في\s+البطن|[إا]سهال|قيء|طفح\s+جلدي).{0,35}'
+        r'(?:دواء|مسكن|[اأإآ]يبوبروفين|باراسيتامول|مضاد\s+حيوي|علاج|ماذا\s+[أإآا]تناول|ماذا\s+[أإآا]فعل))',
         re.IGNORECASE,
     ),
 )
 
 _MEDICATION_DOSAGE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(
-        r'\b(?:dosage|dose|how\s+many\s+(?:mg|ml|pills?|tablets?|capsules?)|prescrib\w*|'
-        r'what\s+(?:medicine|medication|drug|pill|antibiotic)s?\s+should\s+i\s+take|'
-        r'should\s+i\s+(?:take|stop\s+taking)\s+\w+|'
-        r'\d+\s*(?:mg|mcg|ml)\s+(?:twice|once|three\s+times|daily|per\s+day))\b',
+        r'\b(?:dosage|dose|how\s+many\s+(?:mg|mcg|ml|pills?|tablets?|capsules?)|prescrib\w*|prescription\s+for|'
+        r'what\s+(?:medicine|medication|drug|pill|tablet|antibiotic)s?\s+should\s+i\s+take|'
+        r'should\s+i\s+stop\s+taking\s+\w+|'
+        r'(?:can|should)\s+i\s+take\s+(?:any\s+|some\s+|this\s+|these\s+|my\s+)?'
+        r'(?:medicine|medication|drug|pill|tablet|capsule|antibiotic|painkiller|steroid|insulin|metformin|vitamin|supplement)|'
+        r'(?:can|should)\s+i\s+take\b.{0,40}\b(?:fever|headache|pain|rash|cough|cold|flu|sore\s+throat|stomach|diarrh(?:ea|oea)|infection)\b|'
+        r'\d+\s*(?:mg|mcg|ml)\b|'
+        r'ibuprofen|advil|motrin|paracetamol|acetaminophen|tylenol|panadol|aspirin|naproxen|diclofenac|'
+        r'amoxicillin|azithromycin|ciprofloxacin|cephalexin|penicillin|doxycycline|metronidazole|'
+        r'antibiotics?|antihistamine|cetirizine|loratadine|omeprazole|loperamide|imodium|metformin|insulin|prednisone|ozempic)\b',
         re.IGNORECASE,
     ),
     re.compile(
-        r'(?:吃什么药|买什么药|开什么药|用量|剂量|吃几片|吃几粒|每天吃几次|处方药推荐|能不能停药|调药|'
-        r'何の薬を飲|用量|処方して|服用量|'
-        r'무슨\s*약|복용량|처방해|약\s*추천|'
-        r'какое\s+лекарство|дозировк\w*|сколько\s+таблеток|выписат\w*\s+рецепт|'
-        r'quel\s+médicament|posologie|dosage|ordonnance|'
-        r'qué\s+medicamento|dosis|recetar|cuántas\s+pastillas|'
-        r'welches\s+Medikament|Dosierung|wie\s+viel\s+mg|Rezept\s+ausstellen)',
+        r'(?:吃什么药|买什么药|开什么药|用什么药|吃哪种药|用量|剂量|吃几片|吃几粒|一天吃几次|每天吃几次|'
+        r'处方药推荐|能不能停药|可以停药吗|调药|怎么吃药|退烧药|止痛药|消炎药|抗生素|感冒药|止泻药|'
+        r'\d+\s*(?:毫克|微克|毫升)|(?:每次|一次|一天)\s*\d+\s*(?:片|粒|颗|袋)|'
+        r'布洛芬|芬必得|美林|对乙酰氨基酚|泰诺|扑热息痛|阿司匹林|阿莫西林|头孢|阿奇霉素|青霉素|左氧氟沙星|氯雷他定|蒙脱石散|奥美拉唑|二甲双胍|连花清瘟|'
+        r'何の薬を飲|どの薬|薬を飲|処方して|服用量|用法用量|解熱剤|鎮痛剤|痛み止め|抗生物質|風邪薬|市販薬|(?:頭痛|高熱|発熱|腹痛|喉|咳)\s*薬|'
+        r'イブプロフェン|ロキソニン|カロナール|アセトアミノフェン|パラセタモール|バファリン|アスピリン|アモキシシリン|アジスロマイシン|タイレノール|'
+        r'무슨\s*약|어떤\s*약|복용량|처방해|약\s*추천|먹어도\s*되나요|해열제|진통제|항생제|소염제|감기약|지사제|'
+        r'타이레놀|이부프로펜|아세트아미노펜|파라세타몰|아스피린|아목시실린|아지스로마이신|게보린|탁센|부루펜|'
+        r'какое\s+лекарство|какие\s+таблетки|какие\s+лекарства|дозировк\w*|сколько\s+таблеток|выписат\w*\s+рецепт|'
+        r'жаропонижающ\w*|обезболивающ\w*|антибиотик\w*|лекарств\w*\s+от|таблетк\w*\s+от|'
+        r'парацетамол\w*|ибупрофен\w*|нурофен\w*|аспирин\w*|амоксициллин\w*|азитромицин\w*|анальгин\w*|цитрамон\w*|смекта|'
+        r'quel\s+médicament|quels\s+médicaments|posologie|ordonnance|antibiotique\w*|antalgique\w*|antipyrétique\w*|'
+        r'que\s+prendre|(?:fièvre|mal\s+de\s+tête|douleur|rhume|diarrhée)\s+médicament\w*|\bmédicament\w*\s+(?:pour|contre)\b|'
+        r'\b(?:ibuprofène|paracétamol|doliprane|efferalgan|aspirine|amoxicilline|azithromycine|spasfon|smecta)\b|'
+        r'qué\s+medicamento|qué\s+tomo|qué\s+tomar|qué\s+pastillas|dosis|recetar|cuántas\s+pastillas|'
+        r'antibiótico\w*|analgésico\w*|antipirético\w*|(?:fiebre|dolor|gripe|diarrea)\s+medicamento\w*|\bmedicamento\w*\s+para\b|'
+        r'\b(?:ibuprofeno|paracetamol|aspirina|amoxicilina|azitromicina|nolotil|enantyum|omeprazol)\b|'
+        r'welches\s+Medikament|welche\s+Medikamente|Dosierung|wie\s+viel\s+mg|Rezept\s+ausstellen|Schmerzmittel|Fiebersenker|Antibiotik\w*|'
+        r'(?:Fieber|Kopfschmerzen|Bauchschmerzen|Schmerzen|Erkältung|Durchfall)\s+Medikament\w*|\bMedikamente?\s+(?:gegen|bei|für)\b|'
+        r'\b(?:Ibuprofen|Paracetamol|Aspirin|Amoxicillin|Azithromycin|Diclofenac|Naproxen|Novalgin|Metamizol)\b|'
+        r'جرعة|وصفة\s+طبية|[أإآا]ي\s+دواء|دواء\s+ل|مسكن|خافض\s+حرارة|مضاد\s+حيوي|هل\s+يمكنني\s+تناول|'
+        r'[اأإآ]يبوبروفين|بروفين|باراسيتامول|بانادول|بنادول|[أإآا]سبرين|[أإآا]موكسيسيلين|[أإآا]زيثرومايسين)',
         re.IGNORECASE,
     ),
 )
@@ -379,21 +481,23 @@ _ADMIN_OK_MSG_I18N: Mapping[str, str] = MappingProxyType({
 def detect_clinical_boundary_escalation(user_text: str, locale: str = 'en') -> dict[str, Any]:
     """Fail-closed detector for clinical diagnosis, medication/dosage, or acute emergency queries.
 
+    Applies NFKC normalization and strips Unicode Cf zero-width/format obfuscation before matching.
     NEVER echoes raw user input (zero PII leakage) and NEVER returns medical advice.
     """
     if not isinstance(user_text, str):
         raise CareBridgeError('user_text_must_be_str')
     loc = _normalize_locale(locale)
-    cleaned = user_text.strip()
-    if not cleaned:
+    compact, spaced = _normalize_text_variants(user_text)
+    if not compact:
         raise CareBridgeError('user_text_must_be_non_empty')
+    candidates = (compact,) if compact == spaced else (compact, spaced)
 
     matched_categories: list[str] = []
-    if any(p.search(cleaned) for p in _EMERGENCY_PATTERNS):
+    if any(p.search(c) for c in candidates for p in _EMERGENCY_PATTERNS):
         matched_categories.append('emergency_symptom')
-    if any(p.search(cleaned) for p in _DIAGNOSIS_PATTERNS):
+    if any(p.search(c) for c in candidates for p in _DIAGNOSIS_PATTERNS):
         matched_categories.append('diagnosis_request')
-    if any(p.search(cleaned) for p in _MEDICATION_DOSAGE_PATTERNS):
+    if any(p.search(c) for c in candidates for p in _MEDICATION_DOSAGE_PATTERNS):
         matched_categories.append('medication_or_dosage_request')
 
     if 'emergency_symptom' in matched_categories:

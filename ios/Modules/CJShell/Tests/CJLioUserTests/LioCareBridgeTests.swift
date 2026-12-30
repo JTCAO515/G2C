@@ -116,7 +116,13 @@ import Testing
             #expect(hospital.partnerLinks == false, "\(hospital.id) must have partnerLinks=false")
             #expect(hospital.commissionRate == 0, "\(hospital.id) must have 0% commission")
             #expect(hospital.officialURL.hasPrefix("https://"), "\(hospital.id) must use official https URL")
+            #expect(!LioCareComplianceGuard.containsForbiddenIOSSteering(hospital.officialURL, surface: "ios"))
         }
+
+        let gyfyy = LioCareBridgeData.hospitals.first { $0.id == "guangzhou-gyfyy-public" }
+        #expect(gyfyy != nil)
+        #expect(gyfyy?.addressZH.contains("海印院区") == true)
+        #expect(gyfyy?.addressEN.contains("Haiyin: No. 1 Kangda Rd") == true)
 
         #expect(LioCareBridgeData.peizhenPositiveRules.map(\.number) == Array(1...12))
         #expect(LioCareBridgeData.peizhenPositiveRules.allSatisfy { $0.isAllowed })
@@ -189,9 +195,25 @@ import Testing
             )
         }
 
-        // Verify guard itself catches prohibited iOS steering phrases
-        #expect(LioCareComplianceGuard.containsForbiddenIOSSteering("Visit go2china.space/care to buy on web"))
-        #expect(LioCareComplianceGuard.containsForbiddenIOSSteering("付费陪诊下单享折扣"))
-        #expect(!LioCareComplianceGuard.containsForbiddenIOSSteering("https://ims.pumch.cn/index.html"))
+        // Verify guard catches prohibited iOS steering phrases across hyphenated/spaced surfaces,
+        // localized /care & /checkout routes, NFKC fullwidth & zero-width obfuscation.
+        for surface in ["ios", "IOS", "ios_native", "ios-native", "iOS App", "app-store", "StoreKit"] {
+            #expect(LioCareComplianceGuard.containsForbiddenIOSSteering("Visit go2china.space/care to buy on web", surface: surface))
+            #expect(LioCareComplianceGuard.containsForbiddenIOSSteering("https://go2china.space/de/care", surface: surface))
+            #expect(LioCareComplianceGuard.containsForbiddenIOSSteering("https://go2china.space/ar/care", surface: surface))
+            #expect(LioCareComplianceGuard.containsForbiddenIOSSteering("https://go2china\u{200B}.space/zh/checkout", surface: surface))
+            #expect(LioCareComplianceGuard.containsForbiddenIOSSteering("ｇｏ２ｃｈｉｎａ．ｓｐａｃｅ／ｃａｒｅ", surface: surface))
+            #expect(LioCareComplianceGuard.containsForbiddenIOSSteering("付费陪诊下单享折扣", surface: surface))
+            #expect(!LioCareComplianceGuard.containsForbiddenIOSSteering("https://ims.pumch.cn/index.html", surface: surface))
+        }
+        #expect(!LioCareComplianceGuard.containsForbiddenIOSSteering("https://go2china.space/de/care", surface: "web"))
+
+        // Verify hospital.officialURL is rendered in LioCareBridgeView for Boao Lecheng & all official portals
+        let viewSrc = try String(
+            contentsOf: Self.careBridgeDir.appendingPathComponent("LioCareBridgeView.swift"),
+            encoding: .utf8
+        )
+        #expect(viewSrc.contains("hospital.officialURL"))
+        #expect(viewSrc.contains("AnyLayout(VStackLayout("))
     }
 }

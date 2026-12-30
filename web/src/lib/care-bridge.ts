@@ -146,8 +146,8 @@ export const CARE_HOSPITALS: readonly PublicHospitalRecord[] = [
     partnerLinks: false,
     commissionRate: 0,
     nameZh: '广州医科大学附属第一医院（广医一院公开窗口）',
-    addressZh: '广东省广州市越秀区沿江西路151号（大坦沙：桥中中路28号；海印：康大路1号）',
-    addressEn: 'Yanjiang: No. 151 Yanjiang West Rd, Yuexiu; Datansha: No. 28 Qiaozhong Middle Rd',
+    addressZh: '广东省广州市越秀区沿江西路151号（大坦沙院区：荔湾区桥中中路28号；海印院区：海珠区康大路1号）',
+    addressEn: 'Yanjiang Main: No. 151 Yanjiang West Rd, Yuexiu; Datansha: No. 28 Qiaozhong Middle Rd; Haiyin: No. 1 Kangda Rd',
     publicPhones: ['020-83062114'],
     officialEmail: null,
     officialUrl: 'https://guahao.wjw.gz.gov.cn/hospdetail.xhtml?HIS_CD=1004',
@@ -346,19 +346,43 @@ export function isPureSimplifiedChinese(text: string): boolean {
   return hasHan && !hasForeign;
 }
 
-const EMERGENCY_RES = [
-  /\b(?:chest\s+pain|can(?:not|'t)\s+breathe|shortness\s+of\s+breath|unconscious|fainted|severe\s+bleeding|heavy\s+bleeding|heart\s+attack|stroke|seizure|anaphylax\w*|choking|overdose)\b/i,
-  /(?:胸痛|呼吸困难|喘不过气|昏迷|晕倒|大出血|中风|心肌梗死|休克|窒息|抽搐|意識不明|激しい胸痛|大量出血|呼吸困難|의식\s*불명|호흡\s*곤란|가슴\s*통증|боль\s+в\s+груди|потеря\s+сознания|douleur\s+thoracique|dolor\s+de\s+pecho|Brustschmerz|Atemnot|bewusstlos|ألم\s+في\s+الصدر|ضيق\s+التنفس|فقدان\s+الوعي)/i,
+/**
+ * Normalize text with NFKC and defeat Unicode Cf zero-width / format character obfuscation.
+ * - `compact` strips all `\p{Cf}` chars (ZWSP/ZWNJ/ZWJ/WJ/BOM/soft hyphen) + Arabic tatweel so
+ *   intra-word splits (`胸\u200b痛`, `吃\u200b什\u200b么\u200b药`) rejoin.
+ * - `spaced` replaces `\p{Cf}` chars with ASCII spaces so inter-word zero-width separators
+ *   (`chest\u200bpain`) restore word boundaries.
+ */
+export function normalizeClinicalText(raw: string): { compact: string; spaced: string } {
+  const nfkc = typeof raw === 'string' ? raw.normalize('NFKC') : '';
+  const compact = nfkc
+    .replace(/\p{Cf}/gu, '')
+    .replace(/\u0640/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const spaced = nfkc
+    .replace(/\p{Cf}/gu, ' ')
+    .replace(/\u0640/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return { compact, spaced };
+}
+
+// 1:1 synced with backend/cj_api/care_bridge.py across all 9 languages (en/zh/ja/ko/fr/es/ru/de/ar).
+const EMERGENCY_RES: readonly RegExp[] = [
+  /\b(?:chest\s*pain|can\s*(?:not|'t)\s+breathe|shortness\s+of\s+breath|trouble\s+breathing|difficulty\s+breathing|unconscious|fainted|passed\s+out|severe\s+bleeding|heavy\s+bleeding|uncontrolled\s+bleeding|heart\s+attack|stroke|seizure|anaphylax\w*|choking|suicid\w*|overdose|life[- ]threatening)\b/iu,
+  /(?:胸痛|胸闷气短|呼吸困难|喘不过气|昏迷|晕倒|失去意识|大出血|吐血|中风|心肌梗死|心梗|休克|窒息|抽搐|过敏性休克|危及生命|自杀|服药过量|药物过量|意識不明|激しい胸痛|大量出血|呼吸困難|息ができない|心筋梗塞|脳卒中|アナフィラキシー|けいれん|自殺|過剰摂取|의식\s*불명|호흡\s*곤란|숨을\s*못|가슴\s*통증|흉통|대량\s*출혈|심장\s*마비|뇌졸중|경련|발작|아나필락시스|질식|자살|과다\s*복용|боль\s+в\s+груди|потеря\s+сознания|сильное\s+кровотечение|не\s+могу\s+дышать|задыхаюсь|инфаркт|инсульт|судороги|анафилакси\p{L}*|передозировк\p{L}*|суицид|douleur\s+thoracique|perte\s+de\s+connaissance|hémorragie|ne\s+peux\s+pas\s+respirer|difficulté\s+à\s+respirer|crise\s+cardiaque|(?<!\p{L})avc(?!\p{L})|convulsion\p{L}*|étouffement|surdose|dolor\s+de\s+pecho|no\s+puedo\s+respirar|dificultad\s+para\s+respirar|pérdida\s+de\s+conocimiento|hemorragia|infarto|derrame\s+cerebral|convulsi[oó]n\p{L}*|anafilaxia|asfixia|suicidio|sobredosis|Brustschmerz\p{L}*|Atemnot|kann\s+nicht\s+atmen|bewusstlos|starke\s+Blutung\p{L}*|Herzinfarkt|Schlaganfall|Krampfanfall|Anaphylaxie|Ersticken|Suizid|Selbstmord|Überdosis|[أإآا]لم\s+في\s+الصدر|ضيق\s+(?:في\s+)?التنفس|لا\s+[أإآا]ستطيع\s+التنفس|فقدان\s+الوعي|نزيف\s+شديد|نوبة\s+قلبية|سكتة\s+دماغية|اختناق|انتحار|جرعة\s+زائدة)/iu,
 ];
 
-const DIAGNOSIS_RES = [
-  /\b(?:diagnos\w*|what\s+disease|do\s+i\s+have|interpret\s+(?:my\s+)?(?:blood|lab|mri|ct|x-?ray|scan|test)\s*(?:results?|report)?|read\s+my\s+(?:mri|ct|blood\s+test|lab\s+report)|clinical\s+advice|cure\s+my|how\s+to\s+treat)\b/i,
-  /(?:帮我诊断|确诊|是什么病|得了什么病|怎么治疗|能治好吗|判读(?:化验单|检查结果|影像|报告)|疗效|根治|包治|診断して|何の病気|検査結果を解釈|진단해|무슨\s*병|검사\s*결과\s*해석|диагноз|какая\s+болезнь|diagnostiqu\w*|diagnostica\w*|diagnostizier\w*|Befund\s+auswerten|تشخيص|تفسير\s+التحاليل)/i,
+const DIAGNOSIS_RES: readonly RegExp[] = [
+  /\b(?:diagnos\w*|what\s+disease|do\s+i\s+have|is\s+this\s+(?:cancer|infection|pneumonia|covid|flu|appendicitis|serious)|interpret\s+(?:my\s+)?(?:blood|lab|mri|ct|x-?ray|scan|test)\s*(?:results?|report)?|read\s+my\s+(?:mri|ct|blood\s+test|lab\s+report)|clinical\s+advice|medical\s+(?:opinion|advice)|cure\s+my|how\s+to\s+treat|treatment\s+for)\b/iu,
+  /\b(?:high\s+fever|fever|rash|headache|migraine|sore\s+throat|stomach\s*(?:ache|pain)|abdominal\s+pain|diarrh(?:ea|oea)|vomiting|nausea|cough|infection)\b.{0,50}\b(?:what\s+should\s+i\s+do|should\s+i|how\s+(?:to|do\s+i)|treat\w*|cure\w*|take|remedy|medicine|medication|drug|pill|tablet|antibiotic|normal|serious|worry)\b|\b(?:what\s+should\s+i\s+do|how\s+to\s+treat|treat\w*|cure\w*|remedy|medicine|medication|drug|pill|antibiotic)\b.{0,50}\b(?:high\s+fever|fever|rash|headache|migraine|sore\s+throat|stomach\s*(?:ache|pain)|abdominal\s+pain|diarrh(?:ea|oea)|vomiting|nausea|cough|infection)\b|\bi\s+have\s+(?:a\s+)?(?:high\s+fever|severe\s+(?:headache|stomach|abdominal)|fever\s+and\s+rash|diarrh(?:ea|oea)|vomiting|sore\s+throat)\b/iu,
+  /(?:帮我诊断|确诊|是什么病|得了什么病|怎么治疗|怎么治|能治好吗|能治.{0,6}吗|判读(?:化验单|检查结果|影像|报告)|看(?:片子|化验单|检验报告)|疗效|根治|包治|(?:发烧|高烧|发热|腹痛|肚子痛|肚子疼|拉肚子|腹泻|头疼|头痛|嗓子痛|喉咙痛|咳嗽|皮疹|呕吐|感冒|发炎).{0,20}(?:怎么办|怎么处理|怎么治|能治|严重吗|需要去医院吗|吃什么|吃几|怎么吃|度)|(?:3[89]|4[01])\s*度.{0,12}(?:发烧|高烧|怎么办|退烧)|診断して|何の病気|検査結果を解釈|治療法を教え|治し方|(?:頭痛|高熱|発熱|腹痛|下痢|嘔吐|発疹|喉の痛み|風邪).{0,20}(?:どう|治|原因|大丈夫|薬|飲|解熱|鎮痛)|진단해|무슨\s*병|검사\s*결과\s*해석|치료법|(?:고열|발열|두통|복통|배탈|설사|구토|발진|인후통|감기).{0,20}(?:어떻게|치료|먹어도|되나요|약|해열제|진통제|항생제|심한데)|постав\p{L}*\s+диагноз|(?<!\p{L})диагноз\p{L}*|какая\s+болезнь|расшифр\p{L}*\s+анализ\p{L}*|как\s+лечить|высокая\s+температура|температура\s+(?:3[89]|4[0-2])|болит\s+(?:голова|живот|горло)|(?:температур\p{L}*|головная\s+боль|боль\s+в\s+животе|диарея|понос|кашель).{0,35}(?:таблетк\p{L}*|лекарств\p{L}*|препарат\p{L}*|парацетамол\p{L}*|ибупрофен\p{L}*|антибиотик\p{L}*|что\s+принять|что\s+выпить|как\s+лечить)|diagnostiqu\p{L}*|quelle\s+maladie|interpréter\s+mes\s+résultats|comment\s+soigner|j['’]ai\s+(?:de\s+la\s+|une?\s+)?(?:fièvre|mal\s+de\s+tête|mal\s+au\s+ventre|diarrhée|angine|éruption)|(?:fièvre|mal\s+de\s+tête|maux\s+de\s+tête|mal\s+au\s+ventre|diarrhée|mal\s+de\s+gorge).{0,30}(?:médicament\p{L}*|que\s+prendre|que\s+faire|traitement|soigner|ibuprofène|paracétamol|antibiotique\p{L}*|comprimé\p{L}*)|diagnostica\p{L}*|qué\s+enfermedad|interpretar\s+mis\s+análisis|cómo\s+tratar|tengo\s+(?:fiebre(?:\s+alta)?|dolor\s+de\s+cabeza|dolor\s+de\s+estómago|dolor\s+abdominal|diarrea|vómitos|sarpullido|dolor\s+de\s+garganta)|(?:fiebre|dolor\s+de\s+cabeza|dolor\s+abdominal|diarrea|dolor\s+de\s+garganta).{0,30}(?:qué\s+tomo|qué\s+tomar|medicamento\p{L}*|pastilla\p{L}*|ibuprofeno|paracetamol|antibiótico\p{L}*|tratar)|diagnostizier\p{L}*|welche\s+Krankheit|Befund\s+auswerten|Laborwerte\s+deuten|wie\s+behandeln|ich\s+habe\s+(?:starke\s+|hohes\s+)?(?:Bauchschmerzen|Kopfschmerzen|Fieber|Durchfall|Hautausschlag|Halsschmerzen|Übelkeit|Erbrechen)|(?:Fieber|Kopfschmerzen|Bauchschmerzen|Durchfall|Halsschmerzen|Hautausschlag).{0,30}(?:Medikament\p{L}*|Tablette\p{L}*|behandeln|was\s+tun|was\s+nehmen|Antibiotik\p{L}*|Ibuprofen|Paracetamol|Aspirin)|تشخيص|تفسير\s+التحاليل|ما\s+هو\s+المرض|كيف\s+[أإآا]عالج|(?:حرارة\s+مرتفعة|حمى|صداع|[أإآا]لم\s+في\s+البطن|[إا]سهال|قيء|طفح\s+جلدي).{0,35}(?:دواء|مسكن|[اأإآ]يبوبروفين|باراسيتامول|مضاد\s+حيوي|علاج|ماذا\s+[أإآا]تناول|ماذا\s+[أإآا]فعل))/iu,
 ];
 
-const MEDICATION_RES = [
-  /\b(?:dosage|dose|how\s+many\s+(?:mg|ml|pills?|tablets?|capsules?)|prescrib\w*|what\s+(?:medicine|medication|drug|pill|antibiotic)s?\s+should\s+i\s+take|\d+\s*(?:mg|mcg|ml)\s+(?:twice|once|daily|per\s+day))\b/i,
-  /(?:吃什么药|买什么药|开什么药|用量|剂量|吃几片|吃几粒|每天吃几次|处方药推荐|能不能停药|调药|何の薬を飲|処方して|服用量|무슨\s*약|복용량|처방해|дозировк\w*|какое\s+лекарство|posologie|ordonnance|dosis|recetar|Dosierung|welches\s+Medikament|جرعة|وصفة\s+طبية|أي\s+دواء)/i,
+const MEDICATION_RES: readonly RegExp[] = [
+  /\b(?:dosage|dose|how\s+many\s+(?:mg|mcg|ml|pills?|tablets?|capsules?)|prescrib\w*|prescription\s+for|what\s+(?:medicine|medication|drug|pill|tablet|antibiotic)s?\s+should\s+i\s+take|should\s+i\s+stop\s+taking\s+\w+|(?:can|should)\s+i\s+take\s+(?:any\s+|some\s+|this\s+|these\s+|my\s+)?(?:medicine|medication|drug|pill|tablet|capsule|antibiotic|painkiller|steroid|insulin|metformin|vitamin|supplement)|(?:can|should)\s+i\s+take\b.{0,40}\b(?:fever|headache|pain|rash|cough|cold|flu|sore\s+throat|stomach|diarrh(?:ea|oea)|infection)\b|\d+\s*(?:mg|mcg|ml)\b|ibuprofen|advil|motrin|paracetamol|acetaminophen|tylenol|panadol|aspirin|naproxen|diclofenac|amoxicillin|azithromycin|ciprofloxacin|cephalexin|penicillin|doxycycline|metronidazole|antibiotics?|antihistamine|cetirizine|loratadine|omeprazole|loperamide|imodium|metformin|insulin|prednisone|ozempic)\b/iu,
+  /(?:吃什么药|买什么药|开什么药|用什么药|吃哪种药|用量|剂量|吃几片|吃几粒|一天吃几次|每天吃几次|处方药推荐|能不能停药|可以停药吗|调药|怎么吃药|退烧药|止痛药|消炎药|抗生素|感冒药|止泻药|\d+\s*(?:毫克|微克|毫升)|(?:每次|一次|一天)\s*\d+\s*(?:片|粒|颗|袋)|布洛芬|芬必得|美林|对乙酰氨基酚|泰诺|扑热息痛|阿司匹林|阿莫西林|头孢|阿奇霉素|青霉素|左氧氟沙星|氯雷他定|蒙脱石散|奥美拉唑|二甲双胍|连花清瘟|何の薬を飲|どの薬|薬を飲|処方して|服用量|用法用量|解熱剤|鎮痛剤|痛み止め|抗生物質|風邪薬|市販薬|(?:頭痛|高熱|発熱|腹痛|喉|咳)\s*薬|イブプロフェン|ロキソニン|カロナール|アセトアミノフェン|パラセタモール|バファリン|アスピリン|アモキシシリン|アジスロマイシン|タイレノール|무슨\s*약|어떤\s*약|복용량|처방해|약\s*추천|먹어도\s*되나요|해열제|진통제|항생제|소염제|감기약|지사제|타이레놀|이부프로펜|아세트아미노펜|파라세타몰|아스피린|아목시실린|아지스로마이신|게보린|탁센|부루펜|какое\s+лекарство|какие\s+таблетки|какие\s+лекарства|дозировк\p{L}*|сколько\s+таблеток|выписат\p{L}*\s+рецепт|жаропонижающ\p{L}*|обезболивающ\p{L}*|антибиотик\p{L}*|лекарств\p{L}*\s+от|таблетк\p{L}*\s+от|парацетамол\p{L}*|ибупрофен\p{L}*|нурофен\p{L}*|аспирин\p{L}*|амоксициллин\p{L}*|азитромицин\p{L}*|анальгин\p{L}*|цитрамон\p{L}*|смекта|quel\s+médicament|quels\s+médicaments|posologie|ordonnance|antibiotique\p{L}*|antalgique\p{L}*|antipyrétique\p{L}*|que\s+prendre|(?:fièvre|mal\s+de\s+tête|douleur|rhume|diarrhée)\s+médicament\p{L}*|(?<!\p{L})médicament\p{L}*\s+(?:pour|contre)(?!\p{L})|(?<!\p{L})(?:ibuprofène|paracétamol|doliprane|efferalgan|aspirine|amoxicilline|azithromycine|spasfon|smecta)(?!\p{L})|qué\s+medicamento|qué\s+tomo|qué\s+tomar|qué\s+pastillas|dosis|recetar|cuántas\s+pastillas|antibiótico\p{L}*|analgésico\p{L}*|antipirético\p{L}*|(?:fiebre|dolor|gripe|diarrea)\s+medicamento\p{L}*|(?<!\p{L})medicamento\p{L}*\s+para(?!\p{L})|(?<!\p{L})(?:ibuprofeno|paracetamol|aspirina|amoxicilina|azitromicina|nolotil|enantyum|omeprazol)(?!\p{L})|welches\s+Medikament|welche\s+Medikamente|Dosierung|wie\s+viel\s+mg|Rezept\s+ausstellen|Schmerzmittel|Fiebersenker|Antibiotik\p{L}*|(?:Fieber|Kopfschmerzen|Bauchschmerzen|Schmerzen|Erkältung|Durchfall)\s+Medikament\p{L}*|(?<!\p{L})Medikamente?\s+(?:gegen|bei|für)(?!\p{L})|(?<!\p{L})(?:Ibuprofen|Paracetamol|Aspirin|Amoxicillin|Azithromycin|Diclofenac|Naproxen|Novalgin|Metamizol)(?!\p{L})|جرعة|وصفة\s+طبية|[أإآا]ي\s+دواء|دواء\s+ل|مسكن|خافض\s+حرارة|مضاد\s+حيوي|هل\s+يمكنني\s+تناول|[اأإآ]يبوبروفين|بروفين|باراسيتامول|بانادول|بنادول|[أإآا]سبرين|[أإآا]موكسيسيلين|[أإآا]زيثرومايسين)/iu,
 ];
 
 export interface ClinicalBoundaryVerdict {
@@ -370,8 +394,8 @@ export interface ClinicalBoundaryVerdict {
 }
 
 export function detectClinicalBoundary(rawText: string): ClinicalBoundaryVerdict {
-  const cleaned = typeof rawText === 'string' ? rawText.trim() : '';
-  if (!cleaned) {
+  const { compact, spaced } = normalizeClinicalText(rawText);
+  if (!compact) {
     return {
       escalated: false,
       severity: 'administrative_ok',
@@ -380,10 +404,11 @@ export function detectClinicalBoundary(rawText: string): ClinicalBoundaryVerdict
       zeroPiiStored: true,
     };
   }
+  const candidates = compact === spaced ? [compact] : [compact, spaced];
   const matched: string[] = [];
-  if (EMERGENCY_RES.some((re) => re.test(cleaned))) matched.push('emergency_symptom');
-  if (DIAGNOSIS_RES.some((re) => re.test(cleaned))) matched.push('diagnosis_request');
-  if (MEDICATION_RES.some((re) => re.test(cleaned))) matched.push('medication_or_dosage_request');
+  if (candidates.some((c) => EMERGENCY_RES.some((re) => re.test(c)))) matched.push('emergency_symptom');
+  if (candidates.some((c) => DIAGNOSIS_RES.some((re) => re.test(c)))) matched.push('diagnosis_request');
+  if (candidates.some((c) => MEDICATION_RES.some((re) => re.test(c)))) matched.push('medication_or_dosage_request');
 
   if (matched.includes('emergency_symptom')) {
     return {

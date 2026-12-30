@@ -398,11 +398,72 @@ public enum LioCareComplianceGuard {
         "官网直充",
         "付费陪诊下单",
         "私立诊所返佣",
+        "paid escort booking",
+        "private clinic referral",
     ]
 
-    public static func containsForbiddenIOSSteering(_ text: String) -> Bool {
-        let lowered = text.lowercased()
-        return forbiddenIOSSteeringTerms.contains { lowered.contains($0) }
+    private static let iosSurfaces: Set<String> = [
+        "ios",
+        "ios_native",
+        "ios_app",
+        "storekit",
+        "app_store",
+        "appstore",
+    ]
+
+    private static let localizedCareOrCheckoutRegex = try! NSRegularExpression(
+        pattern: #"go2china\.space/(?:(?:zh|ja|ko|fr|es|ru|de|ar)/)?(?:care|checkout)\b"#,
+        options: [.caseInsensitive]
+    )
+
+    private static func normalizeVariants(_ text: String) -> (compact: String, spaced: String) {
+        let nfkc = text.precomposedStringWithCompatibilityMapping
+        var compactScalars = String.UnicodeScalarView()
+        var spacedScalars = String.UnicodeScalarView()
+        for scalar in nfkc.unicodeScalars {
+            if scalar.properties.generalCategory == .format {
+                spacedScalars.append(" ")
+            } else {
+                compactScalars.append(scalar)
+                spacedScalars.append(scalar)
+            }
+        }
+        let collapse: (String) -> String = { raw in
+            raw.lowercased()
+                .components(separatedBy: .whitespacesAndNewlines)
+                .filter { !$0.isEmpty }
+                .joined(separator: " ")
+        }
+        return (collapse(String(compactScalars)), collapse(String(spacedScalars)))
+    }
+
+    public static func isIOSSteeringSurface(_ surface: String) -> Bool {
+        let nfkc = surface.precomposedStringWithCompatibilityMapping
+        let stripped = String(nfkc.unicodeScalars.filter { $0.properties.generalCategory != .format })
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
+        let normalized = stripped.replacingOccurrences(
+            of: #"[\s-]+"#,
+            with: "_",
+            options: .regularExpression
+        )
+        return iosSurfaces.contains(normalized)
+    }
+
+    public static func containsForbiddenIOSSteering(_ text: String, surface: String = "ios") -> Bool {
+        guard isIOSSteeringSurface(surface) else { return false }
+        let variants = normalizeVariants(text)
+        let candidates = variants.compact == variants.spaced ? [variants.compact] : [variants.compact, variants.spaced]
+        for candidate in candidates {
+            let range = NSRange(candidate.startIndex..., in: candidate)
+            if localizedCareOrCheckoutRegex.firstMatch(in: candidate, range: range) != nil {
+                return true
+            }
+            if forbiddenIOSSteeringTerms.contains(where: { candidate.contains($0) }) {
+                return true
+            }
+        }
+        return false
     }
 
     public static func countGratitudePhrases(in text: String) -> Int {

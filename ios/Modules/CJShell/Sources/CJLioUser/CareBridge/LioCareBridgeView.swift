@@ -168,7 +168,10 @@ public struct LioCareBridgeView: View {
     // MARK: - Non-Clinical Disclaimer + Quick 120 Bar
 
     private var nonClinicalDisclaimerBanner: some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+        let actionLayout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.xs))
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
                 Image(systemName: "exclamationmark.shield.fill")
                     .foregroundStyle(LioTheme.vermilion)
@@ -179,7 +182,7 @@ public struct LioCareBridgeView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            HStack(spacing: LioTheme.Spacing.xs) {
+            actionLayout {
                 Button {
                     dialNumber("120")
                 } label: {
@@ -198,8 +201,15 @@ public struct LioCareBridgeView: View {
                     )
                     .font(.caption.weight(.bold))
                     .foregroundStyle(LioTheme.onVermilion)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .multilineTextAlignment(.leading)
                     .padding(.horizontal, LioTheme.Spacing.sm)
-                    .frame(minWidth: 44, minHeight: 44)
+                    .padding(.vertical, LioTheme.Spacing.xs)
+                    .frame(
+                        maxWidth: typeSize.isAccessibilitySize ? .infinity : nil,
+                        minHeight: 44,
+                        alignment: typeSize.isAccessibilitySize ? .leading : .center
+                    )
                     .background(
                         LioTheme.vermilion,
                         in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
@@ -239,8 +249,15 @@ public struct LioCareBridgeView: View {
                         )
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .multilineTextAlignment(.leading)
                         .padding(.horizontal, LioTheme.Spacing.sm)
-                        .frame(minWidth: 44, minHeight: 44)
+                        .padding(.vertical, LioTheme.Spacing.xs)
+                        .frame(
+                            maxWidth: typeSize.isAccessibilitySize ? .infinity : nil,
+                            minHeight: 44,
+                            alignment: typeSize.isAccessibilitySize ? .leading : .center
+                        )
                         .background(
                             LioTheme.surface,
                             in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
@@ -326,7 +343,11 @@ public struct LioCareBridgeView: View {
     }
 
     private func hospitalCard(_ hospital: LioCareHospitalWindow) -> some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+        let badgeLayout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.xs))
+        let officialHost = URL(string: hospital.officialURL)?.host ?? hospital.officialURL
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             Text(verbatim: hospital.name.text(language))
                 .font(.headline.weight(.bold))
                 .foregroundStyle(LioTheme.ink)
@@ -340,7 +361,7 @@ public struct LioCareBridgeView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            HStack(spacing: LioTheme.Spacing.xs) {
+            badgeLayout {
                 badgePill(
                     text: language.pick(
                         en: "Official Public",
@@ -430,6 +451,52 @@ public struct LioCareBridgeView: View {
                     .textSelection(.enabled)
             }
 
+            if let officialURL = URL(string: hospital.officialURL),
+               officialURL.scheme == "https",
+               !LioCareComplianceGuard.containsForbiddenIOSSteering(hospital.officialURL, surface: "ios")
+            {
+                let portalTitle = language.pick(
+                    en: "Official Website: \(officialHost)",
+                    zh: "官方网址：\(officialHost)",
+                    fr: "Site officiel : \(officialHost)",
+                    ja: "公式サイト：\(officialHost)",
+                    ru: "Официальный сайт: \(officialHost)",
+                    es: "Sitio oficial: \(officialHost)",
+                    ko: "공식 웹사이트: \(officialHost)",
+                    de: "Offizielle Website: \(officialHost)"
+                )
+                Button {
+                    openURL(officialURL)
+                } label: {
+                    Label(portalTitle, systemImage: "globe")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(LioTheme.porcelain)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .multilineTextAlignment(.leading)
+                        .padding(.horizontal, LioTheme.Spacing.sm)
+                        .padding(.vertical, LioTheme.Spacing.xs)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .background(
+                            LioTheme.surfaceSunken,
+                            in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
+                        )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(
+                    language.pick(
+                        en: "Open official public hospital website for \(hospital.name.en): \(officialHost)",
+                        zh: "打开\(hospital.nameZH)官方公开网站 \(officialHost)",
+                        fr: "Ouvrir le site officiel de \(hospital.name.fr) : \(officialHost)",
+                        ja: "\(hospital.name.ja)の公式サイト（\(officialHost)）を開く",
+                        ru: "Открыть официальный сайт \(hospital.name.ru): \(officialHost)",
+                        es: "Abrir sitio oficial de \(hospital.name.es): \(officialHost)",
+                        ko: "\(hospital.name.ko) 공식 웹사이트 열기: \(officialHost)",
+                        de: "Offizielle Website von \(hospital.name.de) öffnen: \(officialHost)"
+                    )
+                )
+                .accessibilityIdentifier("lio.care-bridge.hospital-url." + hospital.id)
+            }
+
             Text(verbatim: hospital.bookingNote.text(language))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.ink)
@@ -476,8 +543,11 @@ public struct LioCareBridgeView: View {
                     )
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(LioTheme.onVermilion)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .padding(.horizontal, LioTheme.Spacing.sm)
+                    .padding(.vertical, LioTheme.Spacing.xs)
                     .background(
                         LioTheme.vermilion,
                         in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
@@ -497,13 +567,17 @@ public struct LioCareBridgeView: View {
         Text(verbatim: text)
             .font(.caption2.weight(.bold))
             .foregroundStyle(tint)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, LioTheme.Spacing.xs)
             .padding(.vertical, LioTheme.Spacing.xxs)
             .background(LioTheme.surfaceSunken, in: Capsule())
     }
 
     private var hotlinesSection: some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+        let rowLayout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xs))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: LioTheme.Spacing.xs))
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             Text(
                 language.pick(
                     en: "Emergency & Public Hotlines",
@@ -522,12 +596,14 @@ public struct LioCareBridgeView: View {
 
             ForEach(LioCareBridgeData.hotlines) { hotline in
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                    HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
+                    rowLayout {
                         Text(verbatim: hotline.title.text(language))
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(hotline.isEmergency ? LioTheme.vermilion : LioTheme.ink)
                             .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: LioTheme.Spacing.xs)
+                        if !typeSize.isAccessibilitySize {
+                            Spacer(minLength: LioTheme.Spacing.xs)
+                        }
                         Button {
                             dialNumber(hotline.number)
                         } label: {
@@ -535,7 +611,9 @@ public struct LioCareBridgeView: View {
                                 .font(.caption.weight(.bold))
                                 .monospacedDigit()
                                 .foregroundStyle(hotline.isEmergency ? LioTheme.onVermilion : LioTheme.porcelain)
+                                .fixedSize(horizontal: false, vertical: true)
                                 .padding(.horizontal, LioTheme.Spacing.sm)
+                                .padding(.vertical, LioTheme.Spacing.xs)
                                 .frame(minWidth: 56, minHeight: 44)
                                 .background(
                                     hotline.isEmergency ? LioTheme.vermilion : LioTheme.surfaceSunken,
@@ -654,9 +732,12 @@ public struct LioCareBridgeView: View {
     private var gopPrepSection: some View {
         let total = LioCareBridgeData.prepItems.count
         let done = checkedPrepIDs.count
+        let headerLayout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xs))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: LioTheme.Spacing.xs))
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
+                headerLayout {
                     Text(
                         language.pick(
                             en: "Checklist progress: \(done)/\(total)",
@@ -672,7 +753,10 @@ public struct LioCareBridgeView: View {
                     .font(.subheadline.weight(.bold))
                     .monospacedDigit()
                     .foregroundStyle(LioTheme.ink)
-                    Spacer(minLength: LioTheme.Spacing.xs)
+                    .fixedSize(horizontal: false, vertical: true)
+                    if !typeSize.isAccessibilitySize {
+                        Spacer(minLength: LioTheme.Spacing.xs)
+                    }
                     if !checkedPrepIDs.isEmpty {
                         Button {
                             checkedPrepIDs.removeAll()
@@ -691,6 +775,7 @@ public struct LioCareBridgeView: View {
                             )
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(LioTheme.vermilion)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(.horizontal, LioTheme.Spacing.sm)
                             .frame(minWidth: 44, minHeight: 44)
                         }
@@ -839,8 +924,11 @@ public struct LioCareBridgeView: View {
                         )
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(LioTheme.onVermilion)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .multilineTextAlignment(.leading)
                         .frame(maxWidth: .infinity, minHeight: 46)
                         .padding(.horizontal, LioTheme.Spacing.sm)
+                        .padding(.vertical, LioTheme.Spacing.xs)
                         .background(
                             LioTheme.vermilion,
                             in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)

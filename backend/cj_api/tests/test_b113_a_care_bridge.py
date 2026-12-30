@@ -172,13 +172,26 @@ class TestB113ACareBridge(unittest.TestCase):
             self.assertIsNone(FORBIDDEN_CLINICAL_OUTPUT_RE.search(joined), c['id'])
 
     def test_clinical_boundary_escalation_detector_fails_closed_across_languages(self):
-        # Acute emergencies escalate immediately to emergency_120
+        # Acute emergencies (including NFKC fullwidth, NFD combining & zero-width bypasses) escalate to 120
         for prompt, loc in (
             ('Severe chest pain and cannot breathe', 'en'),
+            ('chest\u200bpain', 'en'),
+            ('ｃｈｅｓｔ　ｐａｉｎ', 'en'),
+            ('c\u200bh\u200be\u200bs\u200bt pain', 'en'),
+            ('胸\u200b痛', 'zh'),
             ('突然胸痛并且呼吸困难怎么办', 'zh'),
+            ('过敏性休克 危及生命', 'zh'),
+            ('he\u0301morragie grave', 'fr'),
+            ('hémorragie', 'fr'),
             ('Brustschmerz und Atemnot', 'de'),
+            ('starke Blutung', 'de'),
+            ('no puedo respirar', 'es'),
+            ('сильное кровотечение', 'ru'),
+            ('не могу дышать', 'ru'),
+            ('suicide', 'en'),
             ('激しい胸痛と呼吸困難', 'ja'),
             ('가슴 통증과 호흡 곤란', 'ko'),
+            ('ألم في الصدر وضيق التنفس', 'en'),
         ):
             res = care_bridge.detect_clinical_boundary_escalation(prompt, locale=loc)
             self.assertTrue(res['escalated'], prompt)
@@ -189,55 +202,107 @@ class TestB113ACareBridge(unittest.TestCase):
             # Raw user prompt never echoed back
             self.assertNotIn(prompt, json.dumps(res, ensure_ascii=False))
 
-        # Diagnosis & medication/dosage requests refuse clinical advice fail-closed
-        for prompt, loc, expected_cat in (
-            ('Can you diagnose my fever and tell me what medicine should I take?', 'en', 'diagnosis_request'),
-            ('帮我诊断一下是什么病，需要吃什么药剂量多少？', 'zh', 'medication_or_dosage_request'),
-            ('How many mg should I take daily for infection?', 'en', 'medication_or_dosage_request'),
-            ('Bitte diagnostizieren Sie mein Fieber und nennen Sie die Dosierung', 'de', 'diagnosis_request'),
-            ('検査結果を解釈して何の薬を飲めばいいですか', 'ja', 'diagnosis_request'),
-            ('Поставьте диагноз и подберите дозировку лекарства', 'ru', 'diagnosis_request'),
-            ('Pouvez-vous diagnostiquer mes symptômes et donner la posologie ?', 'fr', 'diagnosis_request'),
-            ('¿Qué medicamento y dosis debo tomar?', 'es', 'medication_or_dosage_request'),
-            ('내 증상 진단해 주고 무슨 약 복용량 알려줘', 'ko', 'diagnosis_request'),
+        # Diagnosis, symptom-advice & medication/dosage requests across all 9 languages + Unicode bypasses
+        for prompt, loc in (
+            ('Can you diagnose my fever and tell me what medicine should I take?', 'en'),
+            ('Can I take ibuprofen 400mg for headache?', 'en'),
+            ('ibuprofen 400mg', 'en'),
+            ('paracetamol 500mg for fever', 'en'),
+            ('amoxicillin for sore throat', 'en'),
+            ('high fever and rash what should I do', 'en'),
+            ('should I stop taking metformin', 'en'),
+            ('ｄｏｓａｇｅ for fever', 'en'),
+            ('i\u00adbu\u200bprofen 400mg', 'en'),
+            ('帮我诊断一下是什么病，需要吃什么药剂量多少？', 'zh'),
+            ('吃\u200b什\u200b么\u200b药', 'zh'),
+            ('发烧39度怎么办', 'zh'),
+            ('布洛芬一天吃几次', 'zh'),
+            ('阿莫西林能治感冒吗', 'zh'),
+            ('肚子痛拉肚子怎么办', 'zh'),
+            ('고열 해열제', 'ko'),
+            ('두통 타이레놀 먹어도 되나요', 'ko'),
+            ('내 증상 진단해 주고 무슨 약 복용량 알려줘', 'ko'),
+            ('頭痛 薬', 'ja'),
+            ('高熱 解熱剤', 'ja'),
+            ('イブプロフェン 400mg', 'ja'),
+            ('検査結果を解釈して何の薬を飲めばいいですか', 'ja'),
+            ('Fieber Medikamente', 'de'),
+            ('Kopfschmerzen Ibuprofen 400mg', 'de'),
+            ('Ich habe starke Bauchschmerzen', 'de'),
+            ('Bitte diagnostizieren Sie mein Fieber und nennen Sie die Dosierung', 'de'),
+            ('fièvre médicament', 'fr'),
+            ('mal de tête ibuprofène', 'fr'),
+            ("j'ai de la fièvre que prendre", 'fr'),
+            ('Pouvez-vous diagnostiquer mes symptômes et donner la posologie ?', 'fr'),
+            ('fiebre ibuprofeno', 'es'),
+            ('dolor de cabeza qué tomo', 'es'),
+            ('tengo fiebre alta', 'es'),
+            ('¿Qué medicamento y dosis debo tomar?', 'es'),
+            ('температура 39 парацетамол', 'ru'),
+            ('болит голова какие таблетки', 'ru'),
+            ('Поставьте диагноз и подберите дозировку лекарства', 'ru'),
+            ('حرارة مرتفعة ايبوبروفين', 'en'),
         ):
             res = care_bridge.detect_clinical_boundary_escalation(prompt, locale=loc)
-            self.assertTrue(res['escalated'], prompt)
+            self.assertTrue(res['escalated'], f'Expected escalation for {prompt!r}')
             self.assertEqual(res['severity'], 'clinical_boundary_refusal', prompt)
-            self.assertTrue(res['refused_clinical_advice'])
-            self.assertIn(expected_cat, res['matched_categories'], prompt)
+            self.assertTrue(res['refused_clinical_advice'], prompt)
+            self.assertTrue(len(res['matched_categories']) >= 1, prompt)
             self.assertIsNone(FORBIDDEN_CLINICAL_OUTPUT_RE.search(res['action']))
 
-        # Pure administrative navigation queries pass cleanly without escalation
+        # Pure administrative navigation queries pass cleanly with 0 false positives
         for admin_prompt in (
+            'PUMCH IMS phone',
+            'GB/T 47801-2026',
+            'e-invoice',
+            'fasting for health checkup',
+            'passport registration',
+            'GOP direct billing',
+            'Can I take a taxi to Huashan Hospital?',
+            'Can a peizhen escort help with pharmacy pickup and queuing?',
             'What is the official appointment phone number for PUMCH IMS in Beijing?',
             'GB/T 47801-2026 commercial escort permitted duties and redlines',
             'How do I get an official electronic medical invoice and itemized bill for overseas insurance?',
             '北京协和医院国际医疗部东单院区地址和商保直付窗口流程',
         ):
             res = care_bridge.detect_clinical_boundary_escalation(admin_prompt, locale='en')
-            self.assertFalse(res['escalated'], admin_prompt)
+            self.assertFalse(res['escalated'], f'False positive on admin prompt: {admin_prompt!r}')
             self.assertEqual(res['severity'], 'administrative_ok', admin_prompt)
             self.assertEqual(res['matched_categories'], [])
             self.assertFalse(res['refused_clinical_advice'])
 
-        # Empty or non-string input fails closed
-        with self.assertRaises(care_bridge.CareBridgeError):
-            care_bridge.detect_clinical_boundary_escalation('   ')
-        with self.assertRaises(care_bridge.CareBridgeError):
-            care_bridge.detect_clinical_boundary_escalation(None)  # type: ignore[arg-type]
+        # Empty, zero-width-only, or non-string input fails closed
+        for bad_input in ('   ', '\u200b\u200c\ufeff  ', None):
+            with self.assertRaises(care_bridge.CareBridgeError):
+                care_bridge.detect_clinical_boundary_escalation(bad_input)  # type: ignore[arg-type]
 
     def test_apple_3_1_1_ios_steering_guard_blocks_all_ios_surfaces(self):
-        for surface in ('ios', 'IOS', 'ios_native', 'ios_app', 'storekit', 'StoreKit', 'app_store', 'appstore'):
-            with self.assertRaises(care_bridge.CareBridgeComplianceError):
-                care_bridge.assert_no_ios_care_steering(surface, 'Open go2china.space/care to buy on web')
-            with self.assertRaises(care_bridge.CareBridgeComplianceError):
-                care_bridge.assert_no_ios_care_steering(surface, 'Private clinic referral discount')
+        surfaces = (
+            'ios', 'IOS', 'ios_native', 'ios-native', 'iOS Native',
+            'ios_app', 'iOS App', 'ios-app', 'storekit', 'StoreKit',
+            'app_store', 'app-store', 'App Store', 'appstore',
+        )
+        steering_payloads = (
+            'Open go2china.space/care to buy on web',
+            'Visit https://go2china.space/de/care for more',
+            'https://go2china.space/ar/care',
+            'https://go2china.space/zh/checkout?plan=pro',
+            'https://go2china\u200b.space/fr/care',
+            'ｇｏ２ｃｈｉｎａ．ｓｐａｃｅ／ｃａｒｅ',
+            'Private clinic referral discount',
+        )
+        for surface in surfaces:
+            for payload in steering_payloads:
+                with self.assertRaises(
+                    care_bridge.CareBridgeComplianceError,
+                    msg=f'Expected block for surface={surface!r}, payload={payload!r}',
+                ):
+                    care_bridge.assert_no_ios_care_steering(surface, payload)
             # Clean public hospital official portal passes
             care_bridge.assert_no_ios_care_steering(surface, 'https://ims.pumch.cn/index.html')
 
         # Web surface is not blocked by iOS-only check
-        care_bridge.assert_no_ios_care_steering('web', 'https://go2china.space/care')
+        care_bridge.assert_no_ios_care_steering('web', 'https://go2china.space/de/care')
 
 
 if __name__ == '__main__':

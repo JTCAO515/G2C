@@ -5,6 +5,7 @@ import {
   CARE_PREP_ORDER,
   detectClinicalBoundary,
   getCareShowCard,
+  normalizeClinicalText,
   type CareCityCode,
   type CareShowCardId,
 } from '../lib/care-bridge';
@@ -52,13 +53,18 @@ function initCareBridge(): void {
   // 2. Ephemeral in-memory GOP & Checkup readiness checklist (zero storage persistence / zero PII)
   const prepCheckboxes = Array.from(root.querySelectorAll<HTMLInputElement>('[data-care-prep-check]'));
   const prepProgressEl = document.getElementById('care-prep-progress');
+  const prepCountEl = document.getElementById('care-prep-count');
   const prepResetBtn = document.getElementById('care-prep-reset');
   const totalPrep = prepCheckboxes.length || CARE_PREP_ORDER.length;
 
   function syncPrepProgress(): void {
     const done = prepCheckboxes.filter((cb) => cb.checked).length;
-    if (prepProgressEl) {
-      prepProgressEl.textContent = `${copy.prepProgressLabel}: ${done} / ${totalPrep}`;
+    if (prepCountEl) {
+      prepCountEl.textContent = `${done} / ${totalPrep}`;
+    } else if (prepProgressEl) {
+      const countSpan = el('span', undefined, `${done} / ${totalPrep}`);
+      countSpan.setAttribute('dir', 'ltr');
+      prepProgressEl.replaceChildren(document.createTextNode(`${copy.prepProgressLabel}: `), countSpan);
     }
   }
 
@@ -140,6 +146,13 @@ function initCareBridge(): void {
   guardForm?.addEventListener('submit', (ev) => {
     ev.preventDefault();
     if (!guardInput || !guardResult) return;
+    const { compact } = normalizeClinicalText(guardInput.value);
+    if (!compact) {
+      guardResult.hidden = true;
+      guardResult.textContent = '';
+      guardResult.classList.remove('care-guard--ok', 'care-guard--refuse', 'care-guard--emergency');
+      return;
+    }
     const verdict = detectClinicalBoundary(guardInput.value);
     guardResult.hidden = false;
     guardResult.classList.remove('care-guard--ok', 'care-guard--refuse', 'care-guard--emergency');
