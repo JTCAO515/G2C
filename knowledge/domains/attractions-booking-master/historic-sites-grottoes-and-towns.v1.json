@@ -291,7 +291,7 @@
         "leshan"
       ],
       "evidence_type": "official_fact",
-      "source_tier": "S1",
+      "source_tier": "S2",
       "confidence": "high",
       "checked_on": "2026-12-29",
       "expires_on": "2027-02-27",
@@ -367,8 +367,8 @@
       "sources": [
         {
           "url": "https://www.hi-leshan.com/index.php?m=home&c=View&a=index&aid=660",
-          "publisher": "乐山官方文旅资讯平台（转引乐山大佛景区公告）",
-          "tier": "S1",
+          "publisher": "乐山国际旅游英文网（乐山市新媒体科技发展有限责任公司运营，转引乐山大佛景区公告）",
+          "tier": "S2",
           "excerpt": "官方指定线上预约小程序为「大佛旅游」，明确游山票与游江船票区分及开放时间。"
         }
       ],

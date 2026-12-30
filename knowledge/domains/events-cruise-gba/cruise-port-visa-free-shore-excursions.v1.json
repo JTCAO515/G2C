@@ -601,6 +601,7 @@
       "domain": "policies_safety",
       "subtopic": "cruise_port_transfer",
       "cities": [
+        "hainan",
         "sanya",
         "haikou"
       ],
@@ -608,36 +609,36 @@
       "source_tier": "S1",
       "confidence": "high",
       "checked_on": "2026-12-29",
-      "expires_on": "2027-02-27",
+      "expires_on": "2027-02-15",
       "update_cadence": "monthly",
-      "title_zh": "三亚凤凰岛国际邮轮港跨海桥管控与海南30天入境免签边界",
-      "title_en": "Sanya Phoenix Island International Cruise Port: Causeway Access & Hainan 30-Day Visa-Free Boundary",
-      "summary_zh": "三亚凤凰岛国际邮轮港坐落于三亚湾人工岛，通过跨海大桥与三亚市区相连且无地铁直达。岛上常规公交不驶入核心码头区，下船旅客需搭乘邮轮/港区接驳车、正规出租车或网约车出岛，或至桥头新风街附近换乘市内公交；政策层面，除全国13港15天邮轮团签外，海南省还实施面向合资格国家（已由59国扩至61国）普通护照的30天入境免签政策，允许旅游、商贸、探亲、医疗、会展、体育竞技等活动，但严格限于海南省行政区域内。",
-      "summary_en": "Sanya Phoenix Island International Cruise Port sits on an artificial island in Sanya Bay linked to downtown by a single marine causeway with no direct metro access. Regular public buses stop on the mainland side near Xinfeng Street, so disembarking passengers rely on port/cruise shuttles, taxis, or ride-hailing across the causeway (which may enforce periodic private-vehicle controls). Beyond the national 15-day cruise group policy, eligible nationals (expanded from 59 to 61 countries) may enter Hainan visa-free for up to 30 days via Sanya/Haikou open ports, strictly limited to Hainan Province.",
+      "title_zh": "三亚凤凰岛国际邮轮港跨海桥管控与海南81国30天入境免签边界",
+      "title_en": "Sanya Phoenix Island International Cruise Port: Causeway Access & Hainan 81-Country 30-Day Visa-Free Boundary",
+      "summary_zh": "三亚凤凰岛国际邮轮港坐落于三亚湾人工岛，通过跨海大桥与三亚市区相连且无地铁直达。岛上常规公交不驶入核心码头区，下船旅客需搭乘邮轮/港区接驳车、正规出租车或网约车出岛，或至桥头新风街附近换乘市内公交；政策层面，除全国13港15天邮轮团签外，依据国家移民管理局2026年第9号公告，自2026年12月18日起海南30天入境免签专项政策已扩大至81国（叠加全国双边互免及单方面免签共108国），允许旅游、商贸、访问、探亲、医疗、会展、体育竞技等活动，但严格限于海南省行政区域内。",
+      "summary_en": "Sanya Phoenix Island International Cruise Port sits on an artificial island in Sanya Bay linked to downtown by a single marine causeway with no direct metro access. Regular public buses stop on the mainland side near Xinfeng Street, so disembarking passengers rely on port/cruise shuttles, taxis, or ride-hailing across the causeway (which may enforce periodic private-vehicle controls). Beyond the national 15-day cruise group policy, under NIA Announcement No. 9 of 2026 effective December 18, 2026, Hainan's dedicated 30-day visa-free entry policy expanded to 81 countries (108 nations total combined with national visa-free frameworks) via Sanya/Haikou open ports, strictly limited to Hainan Province.",
       "applicability": {
-        "who": "乘邮轮靠泊三亚凤凰岛或海口港、或利用海南入境免签政策停留的外籍旅客",
-        "when": "全年适用（冬季11月–次年3月三亚旺季路面与跨海桥车流密集）",
+        "who": "乘邮轮靠泊三亚凤凰岛或海口港、或利用海南81国专项30天入境免签（叠加全国免签共108国）停留的外籍旅客",
+        "when": "全年适用（81国扩容自2026-12-18生效；冬季11月–次年3月三亚旺季路面与跨海桥车流密集）",
         "conditions": [
-          "海南30天入境免签须持指定国家有效普通护照，经海南对外开放口岸（含海口/三亚航空及邮轮口岸）入境，停留期限自入境次日零时起算30天",
+          "海南30天入境免签须持81国海南专项免签名单（或全国免签合计108国）有效普通护照，经海南对外开放口岸（含海口/三亚航空及邮轮口岸）入境，停留期限自入境次日零时起算30天",
           "跨海大桥遇大型活动或港口安保期可能限制非许可社会车辆入岛"
         ],
         "limitations": [
-          "海南30天入境免签仅限在海南省行政区域内活动，不得在未获批中国签证的情况下乘机/乘船前往中国内地其他省份",
-          "海南30天免签不含长期工作或学习目的"
+          "海南30天入境免签仅限在海南省行政区域内活动，不得在未获批中国签证或无全国免签资格的情况下乘机/乘船前往中国内地其他省份",
+          "海南30天免签不含长期工作、学习或新闻采访目的"
         ]
       },
       "actionable_steps_zh": [
-        "确认免签通道：若邮轮仅挂靠三亚一港且你属于海南免签国籍，可凭海南30天入境免签独立下船游览三亚湾、鹿回头或亚龙湾；若后续还挂靠上海/厦门等内地港口，仍须确保后续港口符合单方面免签、15天邮轮团签或持有效签证。",
+        "确认免签通道：若邮轮仅挂靠三亚一港且你属于海南81国专项免签（或全国免签合计108国）国籍，可凭海南30天入境免签独立下船游览三亚湾、鹿回头或亚龙湾；若后续还挂靠上海/厦门等内地港口，仍须确保后续港口符合单方面免签、15天邮轮团签或持有效签证。",
         "出岛交通：先利用船方/港区接驳车出至三亚市区主干道，或在港区指定上客点使用滴滴/正规出租车前往鹿回头、大东海或亚龙湾（亚龙湾距码头较远，往返务必预留充足车程）。",
         "热带防晒与返船：三亚午间紫外线强且旺季海滨道路易堵，靠港1日游切忌同时串联南山寺+亚龙湾+免税城三处远距离点位，宜精选1–2个片区并提前返岛。"
       ],
       "actionable_steps_en": [
-        "Clarify your entry status: if Sanya is your only Chinese port and your passport is on the Hainan visa-free list, you may explore Hainan independently for up to 30 days; if your ship also calls at Shanghai or Xiamen, verify separate eligibility for those mainland ports.",
+        "Clarify your entry status: if Sanya is your only Chinese port and your passport is on Hainan's 81-country dedicated list (108 combined with national visa-free lists), you may explore Hainan independently for up to 30 days; if your ship also calls at Shanghai or Xiamen, verify separate eligibility for those mainland ports.",
         "Use port shuttles, taxis, or DiDi from designated terminal pickup zones to cross the causeway; avoid assuming city buses enter the island terminal.",
         "Do not overpack distant sights (Nanshan Temple, Yalong Bay, Haitang Bay Duty-Free) into one port day; pick 1–2 zones and allow generous return traffic buffer during winter peak season."
       ],
       "pitfalls_or_warnings": [
-        "切勿持海南30天免签入境后试图在三亚直接离船飞往北京、上海或广州——无额外免签/签证资格将在机场或边检受阻。",
+        "切勿持海南30天免签入境后试图在三亚直接离船飞往北京、上海或广州——无额外免签/签证资格将在机场或边检受阻（注：2027-02-01起经广州白云机场24小时内中转仅限往返海南，不可借机游玩内地其他省市）。",
         "海棠湾三亚国际免税城距凤凰岛码头车程较远，靠港1日游务必核对返船死线与旺季环岛高速路况。"
       ],
       "structured_facts": {
@@ -645,7 +646,10 @@
         "direct_metro_available": false,
         "hainan_visa_free_stay_days": 30,
         "hainan_visa_free_geographic_scope": "Hainan Province administrative region only",
-        "hainan_visa_free_countries_expanded_count": 61,
+        "hainan_visa_free_countries_expanded_count": 81,
+        "combined_national_plus_hainan_countries_count": 108,
+        "latest_expansion_announcement": "NIA Announcement No. 9 of 2026 (2026年第9号)",
+        "latest_expansion_effective_date": "2026-12-18",
         "sanya_airport_distance_downtown_km": 14,
         "causeway_shuttle_fare_cny": null
       },
@@ -655,6 +659,18 @@
           "publisher": "National Immigration Administration (NIA)",
           "tier": "S1",
           "excerpt": "Official NIA guide to Hainan Province 30-day visa-free entry policy covering eligible countries, open ports, permitted stay purposes, and Hainan-only geographic scope."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n794014/n1050176/n1050508/c1747146/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "海南区域性入境免签政策与全国性免签叠加便利化说明。"
+        },
+        {
+          "url": "https://www.news.cn/politics/20261217/f971798cf6ab403e865fdb7f4306535a/c.html",
+          "publisher": "新华网（引述国家移民管理局2026年第9号公告）",
+          "tier": "S2",
+          "excerpt": "自2026年12月18日起海南入境免签适用国家新增20国至81国（叠加全国免签共108国），并明确7类事由与30天停留期。"
         },
         {
           "url": "https://hk.ocmfa.gov.cn/eng/fwxx/wgrqz/202408/t20240801_11464564.htm",
@@ -669,7 +685,9 @@
           "excerpt": "Official destination guide to Phoenix Island artificial archipelago and its causeway access in Sanya Bay."
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        "部分2024–2026年中旧网页仍标注59国或61国；国家移民管理局2026年第9号公告已于2026-12-18正式扩至81国（叠加全国免签共108国）。"
+      ],
       "needs_recheck_fields": [
         "causeway_shuttle_fare_cny"
       ]

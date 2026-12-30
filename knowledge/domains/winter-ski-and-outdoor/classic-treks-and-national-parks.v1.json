@@ -76,12 +76,6 @@
           "publisher": "云南省新闻发布与宣传平台（云南宣传网）",
           "tier": "S1",
           "excerpt": "报道丽江虎跳峡景区历时9年闭园升级改造后于2025年初恢复营业。"
-        },
-        {
-          "url": "https://user.guancha.cn/main/content?id=1429160",
-          "publisher": "观察者网风闻社区（引述香格里拉文旅局中虎跳安全封控通告）",
-          "tier": "S2",
-          "excerpt": "报道2025年4月22日起中虎跳峡未开发入口实施物理封闭管控及禁止擅闯“发呆石”等网红点安全提示。"
         }
       ],
       "conflicts": [
@@ -701,12 +695,6 @@
       },
       "sources": [
         {
-          "url": "https://www.sina.cn/news/article/comos_nkfnzvt5620297.html",
-          "publisher": "新浪新闻（汇总华山景区2026年冬季票价、预约与索道检修官方公告）",
-          "tier": "S2",
-          "excerpt": "载明华山冬季门票100元、全网实名分时预约、2026年9月15日起长空栈道/鹞子翻身暂停检修及西峰索道检修实况。"
-        },
-        {
           "url": "https://www.nia.gov.cn/n741440/n741547/c1774117/content.html",
           "publisher": "国家移民管理局官网（转自商务部/文旅部等9部门2026年3月文件）",
           "tier": "S1",
@@ -717,12 +705,20 @@
           "publisher": "西安市人民政府官网",
           "tier": "S1",
           "excerpt": "发布2026—2027年度陕西关中秦岭片区森林草原防灭火封山与严禁火源入山管理规范。"
+        },
+        {
+          "url": "https://www.sina.cn/news/article/comos_nkfnzvt5620297.html",
+          "publisher": "新浪新闻（次级商业门户转载汇总华山景区2026年冬季票价、预约与索道检修通告）",
+          "tier": "S3",
+          "excerpt": "转述华山冬季门票100元、全网实名分时预约、2026年9月15日起长空栈道/鹞子翻身暂停检修及西峰索道检修动态（须以官方公告复核）。"
         }
       ],
       "conflicts": [
         "过往大量英文指南仍称长空栈道全年常规开放且现场30元租安全带即可游览，但自2026年9月15日起长空栈道与鹞子翻身已进入安全升级暂停开放阶段，务必行前核查最新复开公告。"
       ],
       "needs_recheck_fields": [
+        "ticket_price_cny",
+        "changkong_and_yaozifanshen_status",
         "verified_changkong_reopen_date",
         "verified_official_scenic_website_url"
       ]
