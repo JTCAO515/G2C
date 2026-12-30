@@ -33,7 +33,13 @@ from typing import Any, Literal, Mapping, Sequence
 import unicodedata
 
 from ..currency import ZERO_DECIMAL_CURRENCIES as _ZERO_DECIMAL_CURRENCIES, format_iso4217_minor
-from ..orders.pii_guard import assert_no_sensitive_data, generate_safe_opaque_id, is_dob_key, redact_for_log
+from ..orders.pii_guard import (
+    SensitiveDataError,
+    assert_no_sensitive_data,
+    generate_safe_opaque_id,
+    is_dob_key,
+    redact_for_log,
+)
 from ..orders.repository import CommerceOrder
 from ..orders.state_machine import OrderStatus, PaymentStatus, RefundStatus
 from ..pharmacy.bilingual_meds import assert_no_medical_redline
@@ -97,9 +103,19 @@ def _require_strict_int(value: object, field_name: str, *, min_value: int = 0) -
     return value
 
 
+_LABELED_BANK_OR_ID_RE = re.compile(
+    r'(?i)(?:'
+    r'(?:银行卡(?:号|号码)?|储蓄卡号?|借记卡号?|信用卡号?|bank\s*(?:card|account)(?:\s*(?:no\.?|number|#))?)\s*[:：#=\-]?\s*(?:\d[ -]?){12,19}|'
+    r'(?:身份证(?:号|号码)?|居民身份证|national\s*id(?:\s*(?:no\.?|number|#))?)\s*[:：#=\-]?\s*[0-9]{15,18}[0-9Xx]?'
+    r')'
+)
+
+
 def _assert_receipt_safe(value: Any, *, context: str, allow_medical_banner: bool = False) -> None:
     assert_no_sensitive_data(value, context=context)
     if isinstance(value, str):
+        if _LABELED_BANK_OR_ID_RE.search(value):
+            raise SensitiveDataError(f'sensitive data forbidden in {context}: bank_or_id_detected')
         if allow_medical_banner:
             escaped_banner = html.escape(MEDICAL_FEE_DISCLOSURE_EN, quote=True)
             sanitized = value.replace(MEDICAL_FEE_DISCLOSURE_EN, ' ').replace(escaped_banner, ' ')
@@ -809,6 +825,7 @@ FOREIGN_CARD_FEE_THRESHOLD_CNY_MINOR = 20000  # CNY 200.00
 FOREIGN_CARD_FEE_RATE = Decimal('0.03')
 
 WalletPaymentChannel = Literal['alipay', 'wechat_pay', 'g2c_order', 'card', 'cash']
+InvoiceCategory = Literal['e_fapiao', 'regular_fapiao', 'special_fapiao', 'non_tax_summary']
 ExpenseCategory = Literal[
     'dining',
     'transport',
@@ -821,6 +838,18 @@ ExpenseCategory = Literal[
 ]
 
 _WALLET_PAYMENT_CHANNELS: frozenset[str] = frozenset(('alipay', 'wechat_pay', 'g2c_order', 'card', 'cash'))
+INVOICE_CATEGORIES: frozenset[str] = frozenset((
+    'e_fapiao',
+    'regular_fapiao',
+    'special_fapiao',
+    'non_tax_summary',
+))
+_INVOICE_CATEGORY_LABELS: Mapping[str, str] = {
+    'e_fapiao': 'Digital E-Fapiao (数电票)',
+    'regular_fapiao': 'General VAT Fapiao (普通发票)',
+    'special_fapiao': 'Special VAT Fapiao (增值税专用发票)',
+    'non_tax_summary': 'Non-Tax Expense Summary (非税务报销凭证)',
+}
 _EXPENSE_CATEGORIES: frozenset[str] = frozenset((
     'dining',
     'transport',
@@ -929,6 +958,8 @@ class WalletExpenseEntry:
     original_currency: str = 'CNY'
     original_amount_minor: int | None = None
     exact_target_amount_minor: int | None = None
+    invoice_category: InvoiceCategory = 'non_tax_summary'
+    fx_reference_note: str = ''
 
     def __post_init__(self) -> None:
         if not isinstance(self.entry_date, str) or not _ISO_DATE_RE.fullmatch(self.entry_date.strip()):
@@ -941,10 +972,14 @@ class WalletExpenseEntry:
             raise ExpenseReceiptError(f'unsupported payment_channel: {self.payment_channel!r}')
         if self.category not in _EXPENSE_CATEGORIES:
             raise ExpenseReceiptError(f'unsupported expense category: {self.category!r}')
+        if self.invoice_category not in INVOICE_CATEGORIES:
+            raise ExpenseReceiptError(f'unsupported invoice_category: {self.invoice_category!r}')
         if not isinstance(self.merchant_en, str) or not self.merchant_en.strip():
             raise ExpenseReceiptError('merchant_en is required')
         if not isinstance(self.merchant_zh, str):
             raise ExpenseReceiptError('merchant_zh must be a string')
+        if not isinstance(self.fx_reference_note, str):
+            raise ExpenseReceiptError('fx_reference_note must be a string')
         _require_strict_int(self.amount_cny_minor, 'amount_cny_minor', min_value=0)
         orig_currency = validate_currency(self.original_currency)
         if self.original_amount_minor is not None:
@@ -960,7 +995,12 @@ class WalletExpenseEntry:
             raise ExpenseReceiptError('fx_rate_cny_to_target must be > 0')
         if len(self.merchant_en.strip()) > 160 or len(self.merchant_zh.strip()) > 160:
             raise ExpenseReceiptError('merchant name exceeds 160 chars')
-        if len(self.city.strip()) > 80 or len(self.memo.strip()) > 240 or len(self.receipt_ref.strip()) > 64:
+        if (
+            len(self.city.strip()) > 80
+            or len(self.memo.strip()) > 240
+            or len(self.receipt_ref.strip()) > 64
+            or len(self.fx_reference_note.strip()) > 160
+        ):
             raise ExpenseReceiptError('entry metadata exceeds length limits')
 
         # Hard zero-PII & medical redline gate across all text fields.
@@ -972,6 +1012,7 @@ class WalletExpenseEntry:
                 'city': self.city,
                 'memo': self.memo,
                 'receipt_ref': self.receipt_ref,
+                'fx_reference_note': self.fx_reference_note,
             },
             context='expense_pack.entry',
         )
@@ -984,6 +1025,7 @@ class WalletExpenseEntry:
         object.__setattr__(self, 'city', self.city.strip())
         object.__setattr__(self, 'memo', self.memo.strip())
         object.__setattr__(self, 'receipt_ref', self.receipt_ref.strip())
+        object.__setattr__(self, 'fx_reference_note', self.fx_reference_note.strip())
 
     @property
     def foreign_card_fee_cny_minor(self) -> int:
@@ -1058,6 +1100,9 @@ class WalletExpenseEntry:
             'converted_amount_numeric': _format_decimal_amount(converted, self.target_currency),
             'memo': self.memo,
             'receipt_ref': self.receipt_ref,
+            'invoice_category': self.invoice_category,
+            'invoice_category_label': _INVOICE_CATEGORY_LABELS[self.invoice_category],
+            'fx_reference_note': self.fx_reference_note,
         }
 
 
@@ -1126,12 +1171,18 @@ def _build_concur_csv(entries: Sequence[WalletExpenseEntry]) -> str:
         'Foreign Card Fee (CNY)',
         'Comment',
         'Receipt Ref',
+        'Invoice Category',
+        'FX Reference Note',
     ])
     for item in entries:
         vendor = f'{item.merchant_en} ({item.merchant_zh})' if item.merchant_zh else item.merchant_en
         comment_parts = [part for part in (item.memo, 'Non-Tax-Invoice Summary') if part]
         orig_major = _decimal_from_minor(item.original_total_minor, item.original_currency)
         fx_display = '1' if item.original_currency == item.target_currency else str(item.fx_rate_cny_to_target)
+        fx_note = item.fx_reference_note or (
+            f'Orig {item.original_currency} {_format_decimal_amount(orig_major, item.original_currency)} '
+            f'@ ref FX {fx_display} -> {item.target_currency}'
+        )
         writer.writerow([
             _neutralize_csv_cell(item.entry_date),
             _neutralize_csv_cell(_CONCUR_EXPENSE_TYPE_MAP[item.category]),
@@ -1146,6 +1197,8 @@ def _build_concur_csv(entries: Sequence[WalletExpenseEntry]) -> str:
             f'{_decimal_from_minor(item.foreign_card_fee_cny_minor, "CNY"):.2f}',
             _neutralize_csv_cell(' | '.join(comment_parts)),
             _neutralize_csv_cell(item.receipt_ref),
+            _neutralize_csv_cell(_INVOICE_CATEGORY_LABELS[item.invoice_category]),
+            _neutralize_csv_cell(fx_note),
         ])
     return buf.getvalue()
 
@@ -1162,11 +1215,17 @@ def _build_expensify_csv(entries: Sequence[WalletExpenseEntry], trip_tag: str) -
         'Comment',
         'Tag',
         'Reimbursable',
+        'Invoice Category',
+        'FX Reference Note',
     ])
     for item in entries:
         merchant = f'{item.merchant_en} ({item.merchant_zh})' if item.merchant_zh else item.merchant_en
         orig_major = _decimal_from_minor(item.original_total_minor, item.original_currency)
         orig_fmt = f'{item.original_currency} {_format_decimal_amount(orig_major, item.original_currency)}'
+        fx_display = '1' if item.original_currency == item.target_currency else str(item.fx_rate_cny_to_target)
+        fx_note = item.fx_reference_note or (
+            f'Orig {orig_fmt} @ ref FX {fx_display} -> {item.target_currency}'
+        )
         comment_parts = [
             f'Paid via {_PAYMENT_CHANNEL_LABELS[item.payment_channel]}',
             orig_fmt if item.original_currency == item.target_currency else f'{orig_fmt} @ {item.fx_rate_cny_to_target}',
@@ -1186,6 +1245,8 @@ def _build_expensify_csv(entries: Sequence[WalletExpenseEntry], trip_tag: str) -
             _neutralize_csv_cell('; '.join(comment_parts)),
             _neutralize_csv_cell(trip_tag),
             'Yes',
+            _neutralize_csv_cell(_INVOICE_CATEGORY_LABELS[item.invoice_category]),
+            _neutralize_csv_cell(fx_note),
         ])
     return buf.getvalue()
 
